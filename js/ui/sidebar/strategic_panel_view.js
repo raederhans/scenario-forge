@@ -364,7 +364,6 @@ export function createStrategicPanelView({
     graphicsDeleteVertexBtn.addEventListener("pointerdown", handleDeleteGraphicVertex);
     graphicsDeleteVertexBtn.addEventListener("click", handleDeleteGraphicVertex);
     graphicsDeleteVertexBtn.dataset.bound = "true";
-    graphicsActions.appendChild(graphicsDeleteVertexBtn);
 
     const graphicsList = document.createElement("select");
     graphicsList.id = "operationGraphicList";
@@ -749,6 +748,7 @@ export function createStrategicPanelView({
     graphicsBlock.appendChild(graphicsRow);
     graphicsBlock.appendChild(graphicsAdvanced);
     graphicsBlock.appendChild(graphicsEditorHint);
+    graphicsBlock.appendChild(graphicsDeleteVertexBtn);
     graphicsBlock.appendChild(graphicsActions);
     graphicsBlock.appendChild(graphicsList);
     countersBlock.appendChild(unitHeader);
@@ -899,10 +899,10 @@ export function createStrategicPanelView({
     strategicCommandBar.id = "strategicCommandBar";
     strategicCommandBar.className = "strategic-command-bar";
     [
-      ["strategicCommandFrontlineBtn", "frontline", "作战前线"],
-      ["strategicCommandOffensiveBtn", "offensive_line", "进攻线"],
-      ["strategicCommandSpearheadBtn", "spearhead_line", "穿插线"],
-      ["strategicCommandDefensiveBtn", "defensive_line", "防守线"],
+      ["strategicCommandFrontlineBtn", "frontline", "Draw Frontline"],
+      ["strategicCommandOffensiveBtn", "offensive_line", "Draw Offensive Line"],
+      ["strategicCommandSpearheadBtn", "spearhead_line", "Draw Spearhead Line"],
+      ["strategicCommandDefensiveBtn", "defensive_line", "Draw Defensive Line"],
     ].forEach(([id, lineKind, label]) => {
       const button = document.createElement("button");
       button.id = id;

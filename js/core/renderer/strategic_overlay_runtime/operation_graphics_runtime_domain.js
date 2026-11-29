@@ -17,6 +17,10 @@ export function createOperationGraphicsRuntimeDomain({
   getMapLonLatFromEvent,
   getOperationGraphicById,
   getOperationGraphicMinPoints,
+  getOperationalLineById,
+  getOperationalLineMinPoints,
+  ensureOperationalLineEditorState,
+  renderOperationalLineVertices,
   markDirty,
   normalizeOperationGraphicOpacity,
   normalizeOperationGraphicStroke,
@@ -28,28 +32,32 @@ export function createOperationGraphicsRuntimeDomain({
   t,
   updateStrategicOverlayUi,
 }) {
-  const vertexDragSession = {
-    before: null,
-    selectedId: "",
-    vertexIndex: -1,
-    moved: false,
+  const vertexCollections = {
+    operationGraphics: {
+      editorKey: "operationGraphicsEditor",
+      getById: getOperationGraphicById,
+      ensureEditor: ensureOperationGraphicsEditorState,
+      minPoints: getOperationGraphicMinPoints,
+      historyLabel: "operation-graphic",
+      render: () => renderOperationGraphicsIfNeeded({ force: true }),
+    },
+    operationalLines: {
+      editorKey: "operationalLineEditor",
+      getById: getOperationalLineById,
+      ensureEditor: ensureOperationalLineEditorState,
+      minPoints: getOperationalLineMinPoints,
+      historyLabel: "operational-line",
+      render: renderOperationalLineVertices,
+    },
   };
 
-  function resetVertexDragSession() {
-    vertexDragSession.before = null;
-    vertexDragSession.selectedId = "";
-    vertexDragSession.vertexIndex = -1;
-    vertexDragSession.moved = false;
-  }
+  let vertexDragSession = null;
 
-  function getSelectedOperationGraphicForVertex(vertexIndex = -1) {
-    ensureOperationGraphicsEditorState();
-    const selectedId = String(state.operationGraphicsEditor.selectedId || "").trim();
-    const graphic = getOperationGraphicById(selectedId);
-    const normalizedIndex = Number(vertexIndex);
-    if (!graphic || !Number.isInteger(normalizedIndex) || normalizedIndex < 0) return null;
-    if (!Array.isArray(graphic.points) || !Array.isArray(graphic.points[normalizedIndex])) return null;
-    return { graphic, normalizedIndex, selectedId };
+  function getVertexTarget(collection, vertexIndex) {
+    const tools = vertexCollections[collection];
+    tools.ensureEditor();
+    const entity = tools.getById(state[tools.editorKey].selectedId);
+    return Number.isInteger(vertexIndex) && Array.isArray(entity?.points?.[vertexIndex]) ? entity : null;
   }
 
   function appendOperationGraphicVertexFromEvent(event) {
@@ -73,6 +81,7 @@ export function createOperationGraphicsRuntimeDomain({
     stylePreset = defaultOperationGraphicKind,
     width = 0,
   } = {}) {
+    patchStrategicOverlayEditorState(state, "operationalLineEditor", { active: false, mode: "idle", selectedId: null, selectedVertexIndex: -1, points: [] });
     ensureOperationGraphicsEditorState();
     patchStrategicOverlayEditorState(state, "operationGraphicsEditor", {
       active: true,
@@ -126,7 +135,7 @@ export function createOperationGraphicsRuntimeDomain({
       return false;
     }
     ensureOperationGraphicCounter();
-    const before = captureHistoryState({ strategicOverlay: true });
+    const before = captureCollection("operationGraphics");
     const id = `opg_${state.operationGraphicsEditor.counter}`;
     commitStrategicOverlayCollectionsState(state, {
       operationGraphics: [...Array.from(state.operationGraphics), {
@@ -153,7 +162,7 @@ export function createOperationGraphicsRuntimeDomain({
     commitHistoryEntry({
       kind: "finish-operation-graphic",
       before,
-      after: captureHistoryState({ strategicOverlay: true }),
+      after: captureCollection("operationGraphics"),
     });
     markDirty("finish-operation-graphic");
     updateStrategicOverlayUi();
@@ -162,6 +171,7 @@ export function createOperationGraphicsRuntimeDomain({
   }
 
   function selectOperationGraphicById(id) {
+    patchStrategicOverlayEditorState(state, "operationalLineEditor", { active: false, mode: "idle", selectedId: null, selectedVertexIndex: -1, points: [] });
     ensureOperationGraphicsEditorState();
     const selectedId = String(id || "").trim();
     const graphic = getOperationGraphicById(selectedId);
@@ -192,7 +202,7 @@ export function createOperationGraphicsRuntimeDomain({
     ensureOperationGraphicsEditorState();
     const selectedId = String(state.operationGraphicsEditor.selectedId || "").trim();
     if (!selectedId) return false;
-    const before = captureHistoryState({ strategicOverlay: true });
+    const before = captureCollection("operationGraphics");
     const nextGraphics = (state.operationGraphics || []).filter((entry) => String(entry?.id || "") !== selectedId);
     if (nextGraphics.length === (state.operationGraphics || []).length) return false;
     commitStrategicOverlayCollectionsState(state, { operationGraphics: nextGraphics });
@@ -200,7 +210,7 @@ export function createOperationGraphicsRuntimeDomain({
     commitHistoryEntry({
       kind: "delete-operation-graphic",
       before,
-      after: captureHistoryState({ strategicOverlay: true }),
+      after: captureCollection("operationGraphics"),
     });
     markDirty("delete-operation-graphic");
     updateStrategicOverlayUi();
@@ -222,7 +232,7 @@ export function createOperationGraphicsRuntimeDomain({
       });
       return false;
     }
-    const before = captureHistoryState({ strategicOverlay: true });
+    const before = captureCollection("operationGraphics");
     const entityPatch = {};
     if (partial.kind) entityPatch.kind = nextKind;
     if (partial.label !== undefined) entityPatch.label = String(partial.label || "");
@@ -244,7 +254,7 @@ export function createOperationGraphicsRuntimeDomain({
     commitHistoryEntry({
       kind: "update-operation-graphic",
       before,
-      after: captureHistoryState({ strategicOverlay: true }),
+      after: captureCollection("operationGraphics"),
     });
     markDirty("update-operation-graphic");
     updateStrategicOverlayUi();
@@ -252,126 +262,98 @@ export function createOperationGraphicsRuntimeDomain({
     return true;
   }
 
-  function deleteSelectedOperationGraphicVertex() {
-    ensureOperationGraphicsEditorState();
-    const graphic = getOperationGraphicById(state.operationGraphicsEditor.selectedId);
-    const vertexIndex = Number(state.operationGraphicsEditor.selectedVertexIndex);
-    if (!graphic || !Number.isInteger(vertexIndex) || vertexIndex < 0) return false;
-    const minPoints = getOperationGraphicMinPoints(graphic.kind);
-    if (!Array.isArray(graphic.points) || graphic.points.length <= minPoints) return false;
-    const before = captureHistoryState({ strategicOverlay: true });
-    const nextPoints = graphic.points.slice();
-    nextPoints.splice(vertexIndex, 1);
-    patchStrategicOverlayEntityState(state, "operationGraphics", String(graphic.id || ""), {
-      points: nextPoints,
-    });
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", {
-      points: nextPoints,
-      selectedVertexIndex: Math.min(vertexIndex, nextPoints.length - 1),
-    });
-    setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
-    commitHistoryEntry({
-      kind: "delete-operation-graphic-vertex",
-      before,
-      after: captureHistoryState({ strategicOverlay: true }),
-    });
-    markDirty("delete-operation-graphic-vertex");
+  function selectVertex(collection, vertexIndex) {
+    patchStrategicOverlayEditorState(state, vertexCollections[collection].editorKey, { selectedVertexIndex: vertexIndex });
     updateStrategicOverlayUi();
-    renderNow();
+    vertexCollections[collection].render();
+  }
+
+  function setVertexPoints(collection, entity, points, selectedVertexIndex) {
+    patchStrategicOverlayEntityState(state, collection, entity.id, { points });
+    patchStrategicOverlayEditorState(state, vertexCollections[collection].editorKey, { points, selectedVertexIndex });
+    if (collection === "operationalLines" && entity.attachedCounterIds?.length) {
+      setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
+    }
+  }
+
+  function captureCollection(collection) {
+    return captureHistoryState({ strategicOverlay: [collection] });
+  }
+
+  function commitVertexChange(collection, action, before) {
+    const kind = `${action}-${vertexCollections[collection].historyLabel}-vertex`;
+    commitHistoryEntry({ kind, before, after: captureCollection(collection) });
+    markDirty(kind);
+    updateStrategicOverlayUi();
+    vertexCollections[collection].render();
+  }
+
+  function deleteSelectedOperationGraphicVertex(collection = state.operationalLineEditor?.selectedId ? "operationalLines" : "operationGraphics") {
+    const tools = vertexCollections[collection];
+    const index = state[tools.editorKey]?.selectedVertexIndex;
+    const entity = getVertexTarget(collection, index);
+    if (!entity || entity.points.length <= tools.minPoints(entity.kind)) return false;
+    const before = captureCollection(collection);
+    const points = entity.points.slice();
+    points.splice(index, 1);
+    setVertexPoints(collection, entity, points, Math.min(index, points.length - 1));
+    commitVertexChange(collection, "delete", before);
     return true;
   }
 
-  function insertOperationGraphicVertex(insertIndex = -1, coord = null) {
-    ensureOperationGraphicsEditorState();
-    const selectedId = String(state.operationGraphicsEditor.selectedId || "").trim();
-    const graphic = getOperationGraphicById(selectedId);
-    const normalizedIndex = Number(insertIndex);
-    if (!graphic || !Number.isInteger(normalizedIndex) || normalizedIndex < 0) return false;
-    if (!Array.isArray(graphic.points) || normalizedIndex > graphic.points.length) return false;
+  function insertOperationGraphicVertex(insertIndex = -1, coord = null, collection = "operationGraphics") {
+    const tools = vertexCollections[collection];
+    tools.ensureEditor();
+    const entity = tools.getById(state[tools.editorKey].selectedId);
+    const index = Number(insertIndex);
+    if (!Array.isArray(entity?.points) || !Number.isInteger(index) || index < 0 || index > entity.points.length) return false;
     if (!Array.isArray(coord) || coord.length < 2) return false;
-    const lon = Number(coord[0]);
-    const lat = Number(coord[1]);
-    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return false;
-    const before = captureHistoryState({ strategicOverlay: true });
-    const nextPoints = graphic.points.slice();
-    nextPoints.splice(normalizedIndex, 0, [lon, lat]);
-    patchStrategicOverlayEntityState(state, "operationGraphics", selectedId, {
-      points: nextPoints,
-    });
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", {
-      points: nextPoints,
-      selectedVertexIndex: normalizedIndex,
-    });
-    setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
-    commitHistoryEntry({
-      kind: "insert-operation-graphic-vertex",
-      before,
-      after: captureHistoryState({ strategicOverlay: true }),
-    });
-    markDirty("insert-operation-graphic-vertex");
-    updateStrategicOverlayUi();
-    renderOperationGraphicsIfNeeded({ force: true });
+    const point = [Number(coord[0]), Number(coord[1])];
+    if (!point.every(Number.isFinite)) return false;
+    const before = captureCollection(collection);
+    const points = entity.points.slice();
+    points.splice(index, 0, point);
+    setVertexPoints(collection, entity, points, index);
+    commitVertexChange(collection, "insert", before);
     return true;
   }
 
-  function beginOperationGraphicVertexDrag(vertexIndex = -1) {
-    const target = getSelectedOperationGraphicForVertex(vertexIndex);
-    if (!target) {
-      resetVertexDragSession();
+  function beginOperationGraphicVertexDrag(vertexIndex = -1, collection = "operationGraphics") {
+    const index = Number(vertexIndex);
+    const entity = getVertexTarget(collection, index);
+    if (!entity) {
+      vertexDragSession = null;
       return false;
     }
-    vertexDragSession.before = captureHistoryState({ strategicOverlay: true });
-    vertexDragSession.selectedId = target.selectedId;
-    vertexDragSession.vertexIndex = target.normalizedIndex;
-    vertexDragSession.moved = false;
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { selectedVertexIndex: target.normalizedIndex });
-    setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
-    updateStrategicOverlayUi();
-    renderOperationGraphicsIfNeeded({ force: true });
+    vertexDragSession = { collection, id: entity.id, index, before: captureCollection(collection), moved: false };
+    selectVertex(collection, index);
     return true;
   }
 
-  function moveOperationGraphicVertexDrag(vertexIndex = -1, coord = null) {
-    const target = getSelectedOperationGraphicForVertex(vertexIndex);
-    if (!target || !Array.isArray(coord) || coord.length < 2) return false;
-    const lon = Number(coord[0]);
-    const lat = Number(coord[1]);
-    if (!Number.isFinite(lon) || !Number.isFinite(lat)) return false;
-    if (
-      vertexDragSession.selectedId !== target.selectedId
-      || vertexDragSession.vertexIndex !== target.normalizedIndex
-    ) {
-      return false;
-    }
-    target.graphic.points[target.normalizedIndex] = [lon, lat];
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", {
-      points: Array.isArray(target.graphic.points) ? target.graphic.points : [],
-      selectedVertexIndex: target.normalizedIndex,
-    });
-    setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
+  function getDragTarget(collection, index) {
+    if (vertexDragSession?.collection !== collection || vertexDragSession.index !== index) return null;
+    const entity = getVertexTarget(collection, index);
+    return entity?.id === vertexDragSession.id ? entity : null;
+  }
+
+  function moveOperationGraphicVertexDrag(vertexIndex = -1, coord = null, collection = "operationGraphics") {
+    const index = Number(vertexIndex);
+    const entity = getDragTarget(collection, index);
+    if (!entity || !Array.isArray(coord) || coord.length < 2) return false;
+    const point = [Number(coord[0]), Number(coord[1])];
+    if (!point.every(Number.isFinite)) return false;
+    const points = entity.points.slice();
+    points[index] = point;
+    setVertexPoints(collection, entity, points, index);
     vertexDragSession.moved = true;
-    renderOperationGraphicsIfNeeded({ force: true });
+    vertexCollections[collection].render();
     return true;
   }
 
-  function finishOperationGraphicVertexDrag(vertexIndex = -1) {
-    const target = getSelectedOperationGraphicForVertex(vertexIndex);
-    const isActiveSession = !!target
-      && vertexDragSession.selectedId === target.selectedId
-      && vertexDragSession.vertexIndex === target.normalizedIndex;
-    const moved = isActiveSession && vertexDragSession.moved;
-    if (moved) {
-      commitHistoryEntry({
-        kind: "move-operation-graphic-vertex",
-        before: vertexDragSession.before,
-        after: captureHistoryState({ strategicOverlay: true }),
-      });
-      markDirty("move-operation-graphic-vertex");
-      setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
-    }
-    resetVertexDragSession();
-    updateStrategicOverlayUi();
-    renderOperationGraphicsIfNeeded({ force: true });
+  function finishOperationGraphicVertexDrag(vertexIndex = -1, collection = "operationGraphics") {
+    const moved = !!getDragTarget(collection, Number(vertexIndex)) && vertexDragSession.moved;
+    if (moved) commitVertexChange(collection, "move", vertexDragSession.before);
+    vertexDragSession = null;
     return moved;
   }
 
@@ -386,6 +368,7 @@ export function createOperationGraphicsRuntimeDomain({
     insertOperationGraphicVertex,
     moveOperationGraphicVertexDrag,
     selectOperationGraphicById,
+    selectVertex,
     startOperationGraphicDraw,
     undoOperationGraphicVertex,
     updateSelectedOperationGraphic,

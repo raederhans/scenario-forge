@@ -88,6 +88,8 @@ export function createStrategicOverlayRuntimeOwner({
     refreshSpecialZonesWorkbenchUi = () => {},
     renderNow = () => {},
     renderOperationGraphicsIfNeeded = () => {},
+    renderOperationalLinesIfNeeded = () => {},
+    renderUnitCountersIfNeeded = () => {},
     renderSpecialZonesIfNeeded = () => {},
     renderSpecialZoneEditorOverlay = () => {},
     resetUnitCounterEditorState = () => {},
@@ -114,13 +116,20 @@ export function createStrategicOverlayRuntimeOwner({
   const operationGraphicsDomain = createOperationGraphicsRuntimeDomain({
     state,
     defaultOperationGraphicKind,
-    captureHistoryState: (options) => captureHistoryState({ ...options, strategicOverlay: ["operationGraphics"] }),
+    captureHistoryState,
     commitHistoryEntry,
     ensureOperationGraphicCounter,
     ensureOperationGraphicsEditorState,
     getMapLonLatFromEvent,
     getOperationGraphicById,
     getOperationGraphicMinPoints,
+    ensureOperationalLineEditorState,
+    getOperationalLineById,
+    getOperationalLineMinPoints,
+    renderOperationalLineVertices() {
+      renderOperationalLinesIfNeeded({ force: true });
+      if (state.unitCountersDirty) renderUnitCountersIfNeeded({ force: true });
+    },
     markDirty,
     normalizeOperationGraphicOpacity,
     normalizeOperationGraphicStroke,
@@ -212,7 +221,7 @@ export function createStrategicOverlayRuntimeOwner({
     cancelMapPointPick();
     ensureOperationalLineEditorState();
     ensureOperationGraphicsEditorState();
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { selectedId: null });
+    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { active: false, mode: "idle", selectedId: null, selectedVertexIndex: -1, points: [] });
     patchStrategicOverlayEditorState(state, "operationalLineEditor", {
       active: true,
       mode: "draw",
@@ -332,10 +341,10 @@ export function createStrategicOverlayRuntimeOwner({
   function selectOperationalLineById(id) {
     ensureOperationalLineEditorState();
     ensureOperationGraphicsEditorState();
-    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { selectedId: null });
+    patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { active: false, mode: "idle", selectedId: null, selectedVertexIndex: -1, points: [] });
     const selectedId = String(id || "").trim();
     const line = getOperationalLineById(selectedId);
-    const editorPatch = { selectedId: selectedId || null };
+    const editorPatch = { selectedId: selectedId || null, selectedVertexIndex: -1 };
     if (line) {
       Object.assign(editorPatch, {
         kind: String(line.kind || defaultOperationalLineKind),

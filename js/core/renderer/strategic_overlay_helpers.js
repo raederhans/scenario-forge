@@ -21,7 +21,7 @@ export function createStrategicOverlayHelpersOwner({
     selectOperationalLineById,
     getOperationGraphicPreset,
     selectOperationGraphicById,
-    renderOperationGraphicsEditorOverlay,
+    renderOperationGraphicsEditorOverlay = () => {},
     ensureUnitCounterEditorState,
     getProjectedPoint,
     getUnitCounterRenderEntries,
@@ -213,6 +213,7 @@ function renderOperationalLinesOverlay() {
   if (!operationalLinesGroup) return;
   const hidden = state.annotationView?.showOperationalLines === false;
   operationalLinesGroup.attr("display", hidden ? "none" : null);
+  renderOperationGraphicsEditorOverlay();
   if (hidden) return;
   renderStrategicDefs();
   ensureOperationalLineEditorState();
@@ -300,7 +301,6 @@ function renderOperationGraphicsOverlay() {
   if (!operationGraphicsGroup) return;
   const hidden = state.annotationView?.showOperationGraphics === false;
   operationGraphicsGroup.attr("display", hidden ? "none" : null);
-  groupGetters.getOperationGraphicsEditorGroup?.()?.attr("display", hidden ? "none" : null);
   if (hidden) {
     renderOperationGraphicsEditorOverlay();
     return;

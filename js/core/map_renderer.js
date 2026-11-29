@@ -3919,6 +3919,8 @@ const getStrategicOverlayRuntimeOwner = lazyOwner(() => createStrategicOverlayRu
       if (rendererSurfaceHost.getContext()) render();
     },
     renderOperationGraphicsIfNeeded,
+    renderOperationalLinesIfNeeded,
+    renderUnitCountersIfNeeded,
     renderSpecialZonesIfNeeded,
     renderSpecialZoneEditorOverlay,
     resetUnitCounterEditorState,
@@ -11291,7 +11293,7 @@ function ensureOperationGraphicsEditorState() {
   runtimeState.operationGraphicsEditor.stroke = String(runtimeState.operationGraphicsEditor.stroke || "").trim();
   runtimeState.operationGraphicsEditor.width = Math.max(0, Math.min(16, Number(runtimeState.operationGraphicsEditor.width) || 0));
   runtimeState.operationGraphicsEditor.opacity = normalizeOperationGraphicOpacity(runtimeState.operationGraphicsEditor.opacity);
-  runtimeState.operationGraphicsEditor.selectedVertexIndex = Math.max(-1, Number(runtimeState.operationGraphicsEditor.selectedVertexIndex) || -1);
+  runtimeState.operationGraphicsEditor.selectedVertexIndex = Number.isInteger(runtimeState.operationGraphicsEditor.selectedVertexIndex) ? Math.max(-1, runtimeState.operationGraphicsEditor.selectedVertexIndex) : -1;
 }
 
 function ensureOperationalLineEditorState() {
@@ -11310,7 +11312,7 @@ function ensureOperationalLineEditorState() {
   runtimeState.operationalLineEditor.stroke = String(runtimeState.operationalLineEditor.stroke || "").trim();
   runtimeState.operationalLineEditor.width = Math.max(0, Math.min(16, Number(runtimeState.operationalLineEditor.width) || 0));
   runtimeState.operationalLineEditor.opacity = normalizeOperationGraphicOpacity(runtimeState.operationalLineEditor.opacity);
-  runtimeState.operationalLineEditor.selectedVertexIndex = Math.max(-1, Number(runtimeState.operationalLineEditor.selectedVertexIndex) || -1);
+  runtimeState.operationalLineEditor.selectedVertexIndex = Number.isInteger(runtimeState.operationalLineEditor.selectedVertexIndex) ? Math.max(-1, runtimeState.operationalLineEditor.selectedVertexIndex) : -1;
 }
 
 function assignUnitCounterEditorFromCounter(counter = null) {
@@ -11474,6 +11476,7 @@ const getOperationGraphicsEditorRenderOwner = lazyOwner(() => createOperationGra
     rendererSurfaceHost,
     ensureOperationGraphicsEditorState,
     getOperationGraphicById,
+    getOperationalLineById,
     createOperationGraphicPath,
     getProjectedPoint,
     getStrategicOverlayRuntimeOwner,
@@ -11490,14 +11493,7 @@ function getLandFeatureIdFromEvent(event, eventType = "unit-counter-hit") {
 }
 
 function renderOperationGraphicsEditorOverlay() {
-  return getOperationGraphicsEditorRenderOwner().renderOperationGraphicsEditorOverlay((event, datum, points) => {
-    event.stopPropagation();
-    runtimeState.operationGraphicsEditor.selectedVertexIndex = datum.index;
-    runtimeState.operationGraphicsEditor.points = points;
-    runtimeState.operationGraphicsDirty = true;
-    updateStrategicOverlayUi();
-    renderOperationGraphicsIfNeeded({ force: true });
-  });
+  return getOperationGraphicsEditorRenderOwner().renderOperationGraphicsEditorOverlay();
 }
 
 function getUnitCounterIconPath(iconId = "") {

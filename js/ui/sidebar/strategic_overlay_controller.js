@@ -1,3 +1,4 @@
+import { getOperationalLineMinPoints, getOperationGraphicMinPoints } from "../../core/renderer/operation_graphic_geometry.js";
 import { readMapLabelField, syncMapLabelField } from "./strategic_panel_view.js";
 import {
   createUnitCounterCatalog,
@@ -564,6 +565,19 @@ export function createStrategicOverlayController({
       setCounterEditorModalState(!!state.strategicOverlayUi?.counterEditorModalOpen, { restoreFocus: false });
     }
 
+    if (operationGraphicDeleteVertexBtn && hasStrategicOverlayScope(normalizedScopes, "operationalLines", "operationGraphics")) {
+      const isLine = !!state.operationalLineEditor?.selectedId;
+      const editor = isLine ? state.operationalLineEditor : state.operationGraphicsEditor;
+      const items = isLine ? state.operationalLines : state.operationGraphics;
+      const entity = items?.find(item => item.id === editor?.selectedId);
+      const minPoints = isLine ? getOperationalLineMinPoints : getOperationGraphicMinPoints;
+      const index = editor?.selectedVertexIndex;
+      operationGraphicDeleteVertexBtn.disabled = !Number.isInteger(index) || !entity?.points?.[index]
+        || entity.points.length <= minPoints(entity.kind);
+      const hint = isLine ? operationalLineEditorHint : operationGraphicEditorHint;
+      if (hint && hint.nextElementSibling !== operationGraphicDeleteVertexBtn) hint.after(operationGraphicDeleteVertexBtn);
+    }
+
     if (hasStrategicOverlayScope(normalizedScopes, "operationalLines")) {
       recordStrategicOverlayPerfCounter("operationalLines");
     const operationalLineEditor = state.operationalLineEditor || {};
@@ -700,18 +714,11 @@ export function createStrategicOverlayController({
       signatureKey: "graphicOptionsSignature",
     });
     const hasSelectedGraphic = !!String(operationEditor.selectedId || "").trim();
-    const graphicMinPoints = selectedGraphic ? (["encirclement", "theater"].includes(String(selectedGraphic.kind || "")) ? 3 : 2) : 0;
-    const canDeleteVertex = !!selectedGraphic
-      && Number.isInteger(Number(operationEditor.selectedVertexIndex))
-      && Number(operationEditor.selectedVertexIndex) >= 0
-      && Array.isArray(selectedGraphic.points)
-      && selectedGraphic.points.length > graphicMinPoints;
     if (operationGraphicStartBtn) operationGraphicStartBtn.disabled = isGraphicDrawing;
     if (operationGraphicUndoBtn) operationGraphicUndoBtn.disabled = !isGraphicDrawing;
     if (operationGraphicFinishBtn) operationGraphicFinishBtn.disabled = !isGraphicDrawing;
     if (operationGraphicCancelBtn) operationGraphicCancelBtn.disabled = !isGraphicDrawing;
     if (operationGraphicDeleteBtn) operationGraphicDeleteBtn.disabled = !hasSelectedGraphic;
-    if (operationGraphicDeleteVertexBtn) operationGraphicDeleteVertexBtn.disabled = !canDeleteVertex;
     if (operationGraphicEditorHint) {
       operationGraphicEditorHint.textContent = isGraphicDrawing
         ? t("Drawing path.", "ui")
