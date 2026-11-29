@@ -141,7 +141,7 @@ function createReadableLabelPath(points, curved) {
   }
 }
 
-function renderOperationLabels(groups, isLine) {
+function renderOperationLabels(groups, isLine, zoom) {
   const candidates = [];
   const plates = [];
   groups.each(function (datum, index) {
@@ -151,12 +151,12 @@ function renderOperationLabels(groups, isLine) {
     const anchor = datum.labelAnchor;
     label.attr("display", entity.label && anchor ? null : "none")
       .attr("transform", `translate(${anchor?.[0] ?? -9999},${anchor?.[1] ?? -9999})`);
-    const size = entity.labelSize ?? 9;
+    const size = (entity.labelSize ?? 9) / zoom;
     const text = label.select("text")
       .attr("text-anchor", "middle").attr("dominant-baseline", "central")
       .attr("font-family", strategicLineLabelFont).attr("font-size", size)
       .attr("font-weight", isLine ? 700 : 600).attr("letter-spacing", isLine ? "0.05em" : "0.04em")
-      .attr("fill", "#1f2937").attr("dy", null).attr("stroke", null).attr("paint-order", null)
+      .attr("fill", "#1f2937").attr("dy", null).attr("stroke", null).attr("stroke-width", null).attr("paint-order", null)
       .text(entity.label || "");
     const plate = label.select("rect").attr("display", null);
     const d = entity.label && entity.labelOnPath && !datum.geometryPreset?.closed
@@ -188,16 +188,16 @@ function renderOperationLabels(groups, isLine) {
   });
   for (const { text, plate } of plates) {
     const bbox = text.node().getBBox?.();
-    const width = bbox ? bbox.width + (isLine ? 12 : 10) : (isLine ? 56 : 48);
-    const height = bbox ? bbox.height + 6 : 16;
+    const width = bbox ? bbox.width + (isLine ? 12 : 10) / zoom : (isLine ? 56 : 48) / zoom;
+    const height = bbox ? bbox.height + 6 / zoom : 16 / zoom;
     plate.attr("x", -width / 2).attr("y", -height / 2).attr("width", width).attr("height", height)
-      .attr("rx", 2).attr("ry", 2).attr("fill", isLine ? "rgba(248, 244, 233, 0.94)" : "rgba(248, 244, 233, 0.92)")
-      .attr("stroke", "rgba(55, 65, 81, 0.55)").attr("stroke-width", 0.8);
+      .attr("rx", 2 / zoom).attr("ry", 2 / zoom).attr("fill", isLine ? "rgba(248, 244, 233, 0.94)" : "rgba(248, 244, 233, 0.92)")
+      .attr("stroke", "rgba(55, 65, 81, 0.55)").attr("stroke-width", 0.8 / zoom);
   }
   for (const { label, text, plate, id, entity, width } of fits) {
     label.attr("transform", null);
     plate.attr("display", "none");
-    text.text("").attr("dy", width / 2 + 2).attr("stroke", "#f8f4e9").attr("paint-order", "stroke")
+    text.text("").attr("dy", (width / 2 + 2) / zoom).attr("stroke-width", 1 / zoom).attr("stroke", "#f8f4e9").attr("paint-order", "stroke")
       .append("textPath").attr("href", `#${id}`).attr("startOffset", "50%").text(entity.label);
   }
 }
@@ -217,7 +217,7 @@ function getOperationRenderData(entity, kind, geometryPreset, stylePreset, zoom)
     ...geometry, geometryPreset, stylePreset, width,
     dasharray: stylePreset.dasharray?.split(" ").map(n => n / zoom).join(" "),
     opacity: entity.opacity ?? stylePreset.opacity,
-    labelAnchor: getOperationGraphicLabelAnchor(labelPoints, { closed }),
+    labelAnchor: getOperationGraphicLabelAnchor(labelPoints, { closed, zoom }),
   };
 }
 
@@ -259,12 +259,12 @@ function renderOperationalLinesOverlay() {
     .attr("d", (d) => d.ribbon ? d.decoration : d.path)
     .attr("pointer-events", "none")
     .attr("fill", "none")
-    .attr("stroke", (d) => (d.line.id === selectedId ? "rgba(248, 244, 233, 0.96)" : "rgba(17, 24, 39, 0.5)"))
-    .attr("stroke-width", (d) => ((d.ribbon ? 0 : d.width) + (d.line.id === selectedId ? 2.2 : 1.4)) / zoom)
+    .attr("stroke", (d) => d.line.id === selectedId ? "#ffffff" : "#f8f4e9")
+    .attr("stroke-width", (d) => ((d.ribbon ? 0 : d.width) + (d.line.id === selectedId ? 3.6 : 2)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
     .attr("stroke-dasharray", (d) => d.dasharray)
-    .attr("opacity", (d) => d.opacity * (d.line.id === selectedId ? 0.95 : 0.72));
+    .attr("opacity", (d) => d.opacity);
 
   merged.select("path.operational-line-path")
     .attr("d", (d) => d.ribbon ? d.decoration : d.path)
@@ -290,7 +290,7 @@ function renderOperationalLinesOverlay() {
     .attr("stroke-width", (d) => Math.max(14, d.width + 8) / zoom)
     .attr("pointer-events", "stroke");
 
-  renderOperationLabels(merged, true);
+  renderOperationLabels(merged, true, zoom);
 
   merged.on("click", (event, datum) => {
     event.stopPropagation();
@@ -341,12 +341,12 @@ function renderOperationGraphicsOverlay() {
     .attr("d", (d) => d.ribbon ? d.decoration : d.path)
     .attr("pointer-events", "none")
     .attr("fill", "none")
-    .attr("stroke", (d) => (d.graphic.id === selectedId ? "rgba(248, 244, 233, 0.92)" : "rgba(17, 24, 39, 0.45)"))
-    .attr("stroke-width", (d) => ((d.ribbon ? 0 : d.width) + (d.graphic.id === selectedId ? 1.8 : 1.2)) / zoom)
+    .attr("stroke", (d) => d.graphic.id === selectedId ? "#ffffff" : d.ribbon ? "#f8f4e9" : "rgba(17, 24, 39, 0.45)")
+    .attr("stroke-width", (d) => (d.ribbon ? (d.graphic.id === selectedId ? 3.6 : 2) : d.width + (d.graphic.id === selectedId ? 1.8 : 1.2)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
     .attr("stroke-dasharray", (d) => d.dasharray)
-    .attr("opacity", (d) => d.opacity * (d.graphic.id === selectedId ? 0.95 : 0.68))
+    .attr("opacity", (d) => d.ribbon ? d.opacity : d.opacity * (d.graphic.id === selectedId ? 0.95 : 0.68))
     .attr("marker-end", null);
 
   merged.select("path.operation-graphic-path")
@@ -373,7 +373,7 @@ function renderOperationGraphicsOverlay() {
     .attr("stroke-width", (d) => Math.max(10, d.width + 7) / zoom)
     .attr("pointer-events", "stroke");
 
-  renderOperationLabels(merged, false);
+  renderOperationLabels(merged, false, zoom);
 
   merged.on("click", (event, datum) => {
     event.stopPropagation();

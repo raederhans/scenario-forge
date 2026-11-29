@@ -119,7 +119,7 @@ function ribbonPath(curve, start, shaftLength, breadth, head, d3) {
   const left = [], right = [];
   for (const distance of [...curve.distances.filter(d => d < neck), neck]) {
     const frame = frameAt(curve, distance, d3);
-    const radius = breadth * (0.28 + 0.72 * (start + distance) / shaftLength);
+    const radius = breadth * (0.24 + 0.76 * (start + distance) / shaftLength);
     left.push(offset(frame, 0, radius));
     right.push(offset(frame, 0, -radius));
   }
@@ -130,7 +130,7 @@ function ribbonPath(curve, start, shaftLength, breadth, head, d3) {
     const span = Math.hypot(dx, dy);
     if (span) {
       const axis = { ...frame, dx: dx / span, dy: dy / span };
-      left.push(offset(axis, 0, breadth * 1.9), tip, offset(axis, 0, -breadth * 1.9));
+      left.push(offset(axis, 0, breadth * 1.6), tip, offset(axis, 0, -breadth * 1.6));
     }
   }
   return polygonPath([...left, ...right.reverse()]);
@@ -138,15 +138,18 @@ function ribbonPath(curve, start, shaftLength, breadth, head, d3) {
 
 function toothPaths(curve, kind, size, side, closed, d3) {
   const shapes = [];
-  const count = Math.floor(curve.length / (size * 9));
+  const block = kind === "defensive_line";
+  const spacing = size * (kind === "encirclement" ? 9 : 5.6);
+  const count = Math.floor(curve.length / spacing);
+  const halfBase = size * (block ? 1.1 : 1.6);
+  const depth = side * size * (block ? 2.2 : kind === "frontline" ? 2.5 : 3);
   for (let j = 0; j < count; j++) {
-    const frame = frameAt(curve, curve.length * (j + 0.5) / count, d3);
-    const depth = side * size * 3;
-    const outer = kind === "defensive_line"
-      ? [offset(frame, -size * 1.6, depth), offset(frame, size * 1.6, depth)]
+    const frame = frameAt(curve, (curve.length - (count - 1) * spacing) / 2 + j * spacing, d3);
+    const outer = block
+      ? [offset(frame, -halfBase, depth), offset(frame, halfBase, depth)]
       : [offset(frame, 0, depth)];
     if (closed && !d3.polygonContains(curve.points, outer[0])) continue;
-    shapes.push(polygonPath([offset(frame, -size * 1.6, 0), ...outer, offset(frame, size * 1.6, 0)]));
+    shapes.push(polygonPath([offset(frame, -halfBase, 0), ...outer, offset(frame, halfBase, 0)]));
   }
   return shapes.join("");
 }
@@ -170,7 +173,7 @@ export function createOperationLineGeometry(segments, d3, { kind, width, zoom = 
     }).filter(curve => curve.length > 0);
     if (ribbon && curves.length) {
       const total = curves.reduce((sum, curve) => sum + curve.length, 0);
-      const breadth = Math.min(size * { attack: 2.5, offensive_line: 1.7, spearhead_line: 1 }[kind], total / 8);
+      const breadth = Math.min(size * { attack: 2.8, offensive_line: 2.4, spearhead_line: 2 }[kind], total / 8);
       const head = Math.min(curves.at(-1).length * 0.45, breadth * (kind === "spearhead_line" ? 5 : 3));
       let start = 0;
       for (const [i, curve] of curves.entries()) {
@@ -259,7 +262,7 @@ export function getOperationGraphicPreset(kind) {
   const presets = {
     attack: {
       stroke: "#7f1d1d",
-      width: 2.2,
+      width: 3,
       opacity: 0.9,
       dasharray: null,
       markerEnd: null,
@@ -268,7 +271,7 @@ export function getOperationGraphicPreset(kind) {
     },
     retreat: {
       stroke: "#9a3412",
-      width: 1.8,
+      width: 2.5,
       opacity: 0.82,
       dasharray: "7 5",
       markerEnd: "url(#strategic-arrow-retreat)",
@@ -277,7 +280,7 @@ export function getOperationGraphicPreset(kind) {
     },
     supply: {
       stroke: "#475569",
-      width: 1.4,
+      width: 2.5,
       opacity: 0.8,
       dasharray: "4 4",
       markerEnd: "url(#strategic-arrow-supply)",
@@ -286,7 +289,7 @@ export function getOperationGraphicPreset(kind) {
     },
     naval: {
       stroke: "#1e3a8a",
-      width: 1.8,
+      width: 2.5,
       opacity: 0.82,
       dasharray: "8 5",
       markerEnd: "url(#strategic-arrow-naval)",
@@ -295,7 +298,7 @@ export function getOperationGraphicPreset(kind) {
     },
     encirclement: {
       stroke: "#4c1d95",
-      width: 1.7,
+      width: 2.5,
       opacity: 0.76,
       dasharray: null,
       markerEnd: null,
@@ -304,7 +307,7 @@ export function getOperationGraphicPreset(kind) {
     },
     theater: {
       stroke: "#7c2d12",
-      width: 1.9,
+      width: 2.5,
       opacity: 0.74,
       dasharray: "10 5",
       markerEnd: null,
@@ -318,9 +321,9 @@ export function getOperationGraphicPreset(kind) {
 export function getOperationalLinePreset(kind) {
   const presets = {
     frontline: {
-      stroke: "#6b7280",
-      width: 2.1,
-      opacity: 0.82,
+      stroke: "#1f2937",
+      width: 3,
+      opacity: 0.96,
       dasharray: null,
       markerEnd: null,
       curved: true,
@@ -337,7 +340,7 @@ export function getOperationalLinePreset(kind) {
     },
     spearhead_line: {
       stroke: "#991b1b",
-      width: 2.9,
+      width: 2,
       opacity: 0.98,
       dasharray: null,
       markerEnd: null,
@@ -345,9 +348,9 @@ export function getOperationalLinePreset(kind) {
       closed: false,
     },
     defensive_line: {
-      stroke: "#92400e",
-      width: 1.9,
-      opacity: 0.82,
+      stroke: "#593b28",
+      width: 2.5,
+      opacity: 0.94,
       dasharray: null,
       markerEnd: null,
       curved: true,
@@ -422,7 +425,7 @@ export function getOperationGraphicEditorMidpoints(points = [], { closed = false
   return segments;
 }
 
-export function getOperationGraphicLabelAnchor(projectedPoints = [], { closed = false } = {}) {
+export function getOperationGraphicLabelAnchor(projectedPoints = [], { closed = false, zoom = 1 } = {}) {
   if (!Array.isArray(projectedPoints) || projectedPoints.length === 0) {
     return null;
   }
@@ -443,6 +446,6 @@ export function getOperationGraphicLabelAnchor(projectedPoints = [], { closed = 
   const anchorY = (Number(start?.[1] || 0) + Number(end?.[1] || 0)) / 2;
   const dx = Number(end?.[0] || 0) - Number(start?.[0] || 0);
   const dy = Number(end?.[1] || 0) - Number(start?.[1] || 0);
-  const length = Math.max(1, Math.hypot(dx, dy));
-  return [anchorX - (dy / length) * 9, anchorY + (dx / length) * 9];
+  const length = Math.hypot(dx, dy) || 1;
+  return [anchorX - (dy / length) * (9 / zoom), anchorY + (dx / length) * (9 / zoom)];
 }
