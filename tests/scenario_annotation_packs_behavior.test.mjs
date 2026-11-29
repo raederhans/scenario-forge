@@ -52,7 +52,7 @@ test("one batch creates editable entities, preserves edited ids, and undoes all 
     },
   } });
   assert.deepEqual(owner.addScenarioAnnotationPresets(entries), { operationalLines: 1, operationGraphics: 1, unitCounters: 2 });
-  const path = { points: line.points, stroke: null, width: 0, opacity: 1, labelSize: 9, labelOnPath: false };
+  const path = { points: line.points, stroke: null, width: 0, opacity: 1, labelSize: 11, labelOnPath: false };
   assert.deepEqual(state.operationalLines[1], { ...path, kind: "frontline", stylePreset: "frontline",
     id: "preset_rcw_1919_front", label: "Front", attachedCounterIds: [] });
   assert.deepEqual(state.operationGraphics[0], { ...path, kind: "attack", stylePreset: "attack",
