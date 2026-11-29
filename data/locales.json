@@ -294018,6 +294018,14 @@
       "en": "Add parent group",
       "zh": "添加上级地块组"
     },
+    "Add preset lines and arrows": {
+      "en": "Add preset lines and arrows",
+      "zh": "加入预置战线与箭头"
+    },
+    "Add preset unit deployments": {
+      "en": "Add preset unit deployments",
+      "zh": "加入预置部队部署"
+    },
     "Add scenario defense lines": {
       "en": "Add scenario defense lines",
       "zh": "添加剧本预置防线"
@@ -294041,6 +294049,10 @@
     "Added {count} defense lines": {
       "en": "Added {count} defense lines",
       "zh": "已添加 {count} 条防线"
+    },
+    "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
+      "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.",
+      "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。"
     },
     "Adjacency unavailable. Filling matching parcels in the current view.": {
       "en": "Adjacency unavailable. Filling matching parcels in the current view.",

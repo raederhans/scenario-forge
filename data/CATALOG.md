@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1385
+- entries: 1389
 
 ## Counts by role
 
@@ -54,6 +54,7 @@
 | river_partitions | 6 |
 | runtime_asset_registry | 1 |
 | runtime_political_topology | 1 |
+| scenario_annotation_pack | 4 |
 | scenario_country_stats | 3 |
 | scenario_country_stats_manifest | 1 |
 | scenario_registry | 1 |
@@ -120,6 +121,10 @@
 | source:marine_regions_refinement_supplement_v19 | data/marine_regions.additional.source.geojson | source_ledger_asset | geojson | json | schema://geojson/feature_collection/v1 | data/source_ledger.json::marine_regions_refinement_supplement_v19::current_local_sha256 | default | source_ledger | marine_regions_refinement_supplement_v19 |
 | manifest_output:marine_regions.refined.source.geojson | data/marine_regions.refined.source.geojson | marine_refinement_source | geojson | json | schema://geojson/feature_collection/v1 | data/manifest.json::outputs::marine_regions.refined.source.geojson::sha256 | default | tools/build_marine_refinement_sources.py | marine_regions_shared_refinement |
 | defense_line_presets | data/operational_presets/defense_lines.json | defense_line_presets | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.defense_line_presets |  |
+| annotation_pack_hoi4_1936 | data/operational_presets/packs/hoi4_1936.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_hoi4_1936 |  |
+| annotation_pack_hoi4_1939 | data/operational_presets/packs/hoi4_1939.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_hoi4_1939 |  |
+| annotation_pack_rcw_1919 | data/operational_presets/packs/rcw_1919.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_rcw_1919 |  |
+| annotation_pack_tno_1962 | data/operational_presets/packs/tno_1962.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_tno_1962 |  |
 | manifest_output:palette-maps/hgo.audit.json | data/palette-maps/hgo.audit.json | palette_audit | json | json | schema://json/object/v1 | data/manifest.json::outputs::palette-maps/hgo.audit.json::sha256 | default | init_map_data.palette_assets |  |
 | manifest_output:palette-maps/hgo.map.json | data/palette-maps/hgo.map.json | palette_map | json | json | schema://json/object/v1 | data/manifest.json::outputs::palette-maps/hgo.map.json::sha256 | default | tools.import_country_palette |  |
 | manifest_output:palette-maps/hoi4_vanilla.audit.json | data/palette-maps/hoi4_vanilla.audit.json | palette_audit | json | json | schema://json/object/v1 | data/manifest.json::outputs::palette-maps/hoi4_vanilla.audit.json::sha256 | default | init_map_data.palette_assets |  |

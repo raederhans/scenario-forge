@@ -270,22 +270,44 @@ export function createStrategicOverlayRuntimeOwner({
     renderNow();
   }
 
+  function addScenarioAnnotationPresets(entries, kind = "add-scenario-annotations") {
+    const counts = { operationalLines: 0, operationGraphics: 0, unitCounters: 0 };
+    const patch = {};
+    for (const [key, presets] of Object.entries(entries)) {
+      const existing = state[key];
+      const ids = new Set(existing.map(entity => entity.id));
+      const additions = [];
+      for (const entry of presets) {
+        if (ids.has(entry.id)) continue;
+        ids.add(entry.id);
+        if (key === "unitCounters") {
+          const point = [entry.lon, entry.lat];
+          const projected = helpers.getProjection?.()?.(point);
+          const hit = projected && helpers.getLandHitFromPointer(null, {
+            px: projected[0], py: projected[1], lonLat: point, zoomK: 1,
+          }, { enableSnap: false, eventType: "compat" });
+          additions.push(unitCounterDomain.buildPresetUnitCounter(entry, hit?.id || "", existing.length + additions.length));
+        } else {
+          additions.push(entry);
+        }
+      }
+      counts[key] = additions.length;
+      if (additions.length) patch[key] = [...existing, ...additions];
+    }
+    const strategicOverlay = Object.keys(patch);
+    if (strategicOverlay.length) {
+      const before = captureHistoryState({ strategicOverlay });
+      commitStrategicOverlayCollectionsState(state, patch);
+      commitHistoryEntry({ kind, before, after: captureHistoryState({ strategicOverlay }) });
+      markDirty(kind);
+      updateStrategicOverlayUi();
+      renderNow();
+    }
+    return counts;
+  }
+
   function addScenarioDefenseLinePresets(entries) {
-    if (!entries.length) return 0;
-    const before = captureHistoryState({ strategicOverlay: ["operationalLines"] });
-    commitStrategicOverlayCollectionsState(state, {
-      operationalLines: [...state.operationalLines, ...entries],
-    });
-    setStrategicOverlayDirtyState(state, "operationalLinesDirty", true);
-    commitHistoryEntry({
-      kind: "add-scenario-defense-lines",
-      before,
-      after: captureHistoryState({ strategicOverlay: ["operationalLines"] }),
-    });
-    markDirty("add-scenario-defense-lines");
-    updateStrategicOverlayUi();
-    renderNow();
-    return entries.length;
+    return addScenarioAnnotationPresets({ operationalLines: entries }, "add-scenario-defense-lines").operationalLines;
   }
 
   function finishOperationalLineDraw() {
@@ -626,6 +648,7 @@ export function createStrategicOverlayRuntimeOwner({
     deleteSelectedOperationalLine,
     finishOperationalLineDraw,
     addScenarioDefenseLinePresets,
+    addScenarioAnnotationPresets,
     finishSpecialZoneMembershipDrag,
     hasSpecialZoneMembershipDragSession,
     selectOperationalLineById,

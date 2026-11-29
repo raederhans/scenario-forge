@@ -289,6 +289,18 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "添加上级地块组",
     "en": "Add parent group"
   },
+  "Add preset lines and arrows": {
+    "zh": "加入预置战线与箭头",
+    "en": "Add preset lines and arrows"
+  },
+  "Add preset unit deployments": {
+    "zh": "加入预置部队部署",
+    "en": "Add preset unit deployments"
+  },
+  "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
+    "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。",
+    "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units."
+  },
   "Add scenario defense lines": {
     "zh": "添加剧本预置防线",
     "en": "Add scenario defense lines"

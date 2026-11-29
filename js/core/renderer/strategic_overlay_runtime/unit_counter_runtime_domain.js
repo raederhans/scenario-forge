@@ -97,6 +97,62 @@ export function createUnitCounterRuntimeDomain({
     );
   }
 
+  function buildUnitCounter(editor, preset, { id, coord, featureId, nationTag, nationSource, attachment, zIndex }) {
+    const nextToken = String(
+      editor.sidc
+      || editor.symbolCode
+      || preset.baseSidc
+      || (String(editor.renderer || "").toLowerCase() === "milstd" ? defaultUnitCounterMilstdSidc : "")
+    ).trim().toUpperCase();
+    const normalizedCombatState = getNormalizedUnitCounterCombatState(editor);
+    return {
+      id,
+      renderer: String(editor.renderer || preset.defaultRenderer || state.annotationView?.unitRendererDefault || defaultUnitCounterRenderer),
+      sidc: nextToken,
+      symbolCode: nextToken,
+      label: String(editor.label || "").trim(),
+      nationTag,
+      nationSource,
+      presetId: preset.id,
+      iconId: String(editor.iconId || preset.iconId || "").trim().toLowerCase(),
+      unitType: String(editor.unitType || preset.unitType || "").trim().toUpperCase(),
+      echelon: String(editor.echelon || preset.defaultEchelon || "").trim().toLowerCase(),
+      subLabel: String(editor.subLabel || "").trim(),
+      strengthText: String(editor.strengthText || "").trim(),
+      baseFillColor: normalizedCombatState.baseFillColor,
+      organizationPct: normalizedCombatState.organizationPct,
+      equipmentPct: normalizedCombatState.equipmentPct,
+      statsPresetId: normalizedCombatState.statsPresetId,
+      statsSource: normalizedCombatState.statsSource,
+      size: normalizeUnitCounterSizeToken(editor.size || "medium"),
+      facing: 0,
+      zIndex,
+      anchor: {
+        lon: coord[0],
+        lat: coord[1],
+        featureId,
+      },
+      layoutAnchor: {
+        kind: attachment ? "attachment" : "feature",
+        key: attachment?.lineId || featureId,
+        slotIndex: null,
+      },
+      attachment,
+    };
+  }
+
+  function buildPresetUnitCounter(entry, featureId, zIndex) {
+    const preset = getUnitCounterPresetById(entry.presetId);
+    const editor = {
+      ...entry, renderer: defaultUnitCounterRenderer,
+      organizationPct: defaultUnitCounterOrganizationPct, equipmentPct: defaultUnitCounterEquipmentPct,
+    };
+    return buildUnitCounter(editor, preset, {
+      id: entry.id, coord: [entry.lon, entry.lat], featureId, nationTag: entry.nationTag,
+      nationSource: "manual", attachment: null, zIndex,
+    });
+  }
+
   function placeUnitCounterFromEvent(event) {
     ensureUnitCounterEditorState();
     if (!state.unitCounterEditor.active) return false;
@@ -122,49 +178,11 @@ export function createUnitCounterRuntimeDomain({
       : null;
     const before = captureHistoryState({ strategicOverlay: true });
     const id = `unit_${state.unitCounterEditor.counter}`;
-    const nextToken = String(
-      state.unitCounterEditor.sidc
-      || state.unitCounterEditor.symbolCode
-      || preset.baseSidc
-      || (String(state.unitCounterEditor.renderer || "").toLowerCase() === "milstd" ? defaultUnitCounterMilstdSidc : "")
-    ).trim().toUpperCase();
-    const normalizedCombatState = getNormalizedUnitCounterCombatState(state.unitCounterEditor);
-    commitStrategicOverlayCollectionsState(state, {
-      unitCounters: [...Array.from(state.unitCounters), {
-        id,
-        renderer: String(state.unitCounterEditor.renderer || preset.defaultRenderer || state.annotationView?.unitRendererDefault || defaultUnitCounterRenderer),
-        sidc: nextToken,
-        symbolCode: nextToken,
-        label: String(state.unitCounterEditor.label || "").trim(),
-        nationTag: nationResolution.tag,
-        nationSource: requestedNationSource,
-        presetId: preset.id,
-        iconId: String(state.unitCounterEditor.iconId || preset.iconId || "").trim().toLowerCase(),
-        unitType: String(state.unitCounterEditor.unitType || preset.unitType || "").trim().toUpperCase(),
-        echelon: String(state.unitCounterEditor.echelon || preset.defaultEchelon || "").trim().toLowerCase(),
-        subLabel: String(state.unitCounterEditor.subLabel || "").trim(),
-        strengthText: String(state.unitCounterEditor.strengthText || "").trim(),
-        baseFillColor: normalizedCombatState.baseFillColor,
-        organizationPct: normalizedCombatState.organizationPct,
-        equipmentPct: normalizedCombatState.equipmentPct,
-        statsPresetId: normalizedCombatState.statsPresetId,
-        statsSource: normalizedCombatState.statsSource,
-        size: normalizeUnitCounterSizeToken(state.unitCounterEditor.size || "medium"),
-        facing: 0,
-        zIndex: state.unitCounters.length,
-        anchor: {
-          lon: coord[0],
-          lat: coord[1],
-          featureId,
-        },
-        layoutAnchor: {
-          kind: attachment ? "attachment" : "feature",
-          key: attachment?.lineId || featureId,
-          slotIndex: null,
-        },
-        attachment,
-      }],
+    const counter = buildUnitCounter(state.unitCounterEditor, preset, {
+      id, coord, featureId, nationTag: nationResolution.tag, nationSource: requestedNationSource,
+      attachment, zIndex: state.unitCounters.length,
     });
+    commitStrategicOverlayCollectionsState(state, { unitCounters: [...state.unitCounters, counter] });
     patchStrategicOverlayEditorState(state, "unitCounterEditor", {
       counter: state.unitCounterEditor.counter + 1,
       selectedId: id,
@@ -461,6 +479,7 @@ export function createUnitCounterRuntimeDomain({
 
   return {
     beginUnitCounterDrag,
+    buildPresetUnitCounter,
     cancelUnitCounterPlacement,
     deleteSelectedUnitCounter,
     finishUnitCounterDrag,

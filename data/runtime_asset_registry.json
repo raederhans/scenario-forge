@@ -6,6 +6,26 @@
       "role": "defense_line_presets",
       "description": "Scenario defense line presets added on demand as editable operational lines."
     },
+    "annotation_pack_hoi4_1936": {
+      "url": "data/operational_presets/packs/hoi4_1936.json",
+      "role": "scenario_annotation_pack",
+      "description": "Editable scenario annotations for hoi4_1936."
+    },
+    "annotation_pack_hoi4_1939": {
+      "url": "data/operational_presets/packs/hoi4_1939.json",
+      "role": "scenario_annotation_pack",
+      "description": "Editable scenario annotations for hoi4_1939."
+    },
+    "annotation_pack_rcw_1919": {
+      "url": "data/operational_presets/packs/rcw_1919.json",
+      "role": "scenario_annotation_pack",
+      "description": "Editable scenario annotations for rcw_1919."
+    },
+    "annotation_pack_tno_1962": {
+      "url": "data/operational_presets/packs/tno_1962.json",
+      "role": "scenario_annotation_pack",
+      "description": "Editable scenario annotations for tno_1962."
+    },
     "build_manifest": {
       "url": "data/manifest.json",
       "role": "build_manifest",

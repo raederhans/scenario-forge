@@ -3890,6 +3890,8 @@ const getStrategicOverlayRuntimeOwner = lazyOwner(() => createStrategicOverlayRu
     resolveBorderIdentity,
     getDisplayOwnerCode,
     getFeatureOwnerCode,
+    getProjection: () => rendererSurfaceHost.getProjection(),
+    getLandHitFromPointer: (...args) => getHitTestingOwner().getLandHitFromPointer(...args),
     getHitFromEvent,
     getMapLonLatFromEvent,
     getManualSpecialZoneFeatures,
@@ -3956,6 +3958,7 @@ function cancelOperationalLineDraw(...args) { return getStrategicOverlayRuntimeO
 function selectOperationalLineById(...args) { return getStrategicOverlayRuntimeOwner().selectOperationalLineById(...args); }
 function deleteSelectedOperationalLine(...args) { return getStrategicOverlayRuntimeOwner().deleteSelectedOperationalLine(...args); }
 function updateSelectedOperationalLine(...args) { return getStrategicOverlayRuntimeOwner().updateSelectedOperationalLine(...args); }
+function addScenarioAnnotationPresets(...args) { return getStrategicOverlayRuntimeOwner().addScenarioAnnotationPresets(...args); }
 function addScenarioDefenseLinePresets(...args) { return getStrategicOverlayRuntimeOwner().addScenarioDefenseLinePresets(...args); }
 function startOperationGraphicDraw(...args) { return getStrategicOverlayRuntimeOwner().startOperationGraphicDraw(...args); }
 function undoOperationGraphicVertex(...args) { return getStrategicOverlayRuntimeOwner().undoOperationGraphicVertex(...args); }
@@ -13411,6 +13414,7 @@ export {
   deleteSelectedOperationalLine,
   updateSelectedOperationalLine,
   addScenarioDefenseLinePresets,
+  addScenarioAnnotationPresets,
   startOperationGraphicDraw,
   undoOperationGraphicVertex,
   finishOperationGraphicDraw,
