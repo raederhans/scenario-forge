@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
-import { createOperationLineGeometry } from "../js/core/renderer/operation_graphic_geometry.js";
+import { createOperationLineGeometry, getOperationGraphicPreset, getOperationalLinePreset } from "../js/core/renderer/operation_graphic_geometry.js";
 
 const sandbox = {};
 vm.runInNewContext(readFileSync(new URL("../vendor/d3.v7.min.js", import.meta.url), "utf8"), sandbox);
@@ -75,4 +75,28 @@ test("zoom preserves screen-space tooth spacing and size", () => {
   const normal = polygons("frontline", [straight(160)]);
   const zoomed = polygons("frontline", [straight(80)], { zoom: 2 });
   assert.deepEqual(zoomed.map(tooth => tooth.map(([x, y]) => [2 * x, 2 * y])), normal);
+});
+
+test("preset dimensions scale with the width control and remain constant on screen", () => {
+  for (const zoom of [1, 4]) {
+    for (const factor of [1, 2]) {
+      const screen = value => value * zoom / factor;
+      for (const [kind, depth, pitch] of [["frontline", 7.5, 16.8], ["defensive_line", 5.5, 14]]) {
+        const width = getOperationalLinePreset(kind).width * factor;
+        const [first, second] = polygons(kind, [straight(500)], { width, zoom });
+        assert.ok(Math.abs(screen(second[1][0] - first[1][0]) - pitch) < 1e-8);
+        assert.equal(screen(first[1][1]), depth);
+        if (kind === "defensive_line") assert.ok(Math.abs(screen(first[2][0] - first[1][0]) - depth) < 1e-8);
+      }
+      for (const [kind, neck] of [["attack", 16.8], ["offensive_line", 12], ["spearhead_line", 8]]) {
+        const preset = kind === "attack" ? getOperationGraphicPreset(kind) : getOperationalLinePreset(kind);
+        const [arrow] = polygons(kind, [straight(500)], { width: preset.width * factor, zoom });
+        assert.ok(Math.abs(screen(2 * arrow[1][1]) - neck) < 1e-8);
+        if (kind === "attack") {
+          assert.ok(Math.abs(screen(2 * arrow[0][1]) - 4) < 0.1);
+          assert.ok(Math.abs(screen(2 * arrow[2][1]) - 27) < 0.2);
+        }
+      }
+    }
+  }
 });

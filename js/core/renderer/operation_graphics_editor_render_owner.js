@@ -71,6 +71,12 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       kind: editorModel.kind, flipped: editorModel.flipped, width, zoom, closed, curved: stylePreset.curved !== false,
     });
     const previewData = geometry.path ? [{ id: "preview" }] : [];
+    rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("path.operation-graphics-editor-casing")
+      .data(collection === "operationalLines" && !geometry.ribbon ? previewData : [])
+      .join("path").lower().attr("class", "operation-graphics-editor-casing")
+      .attr("d", geometry.path).attr("fill", "none").attr("stroke", "#f8f4e9")
+      .attr("stroke-width", (width + 2) / zoom).attr("stroke-linecap", "round").attr("stroke-linejoin", "round")
+      .attr("opacity", editorModel.opacity).attr("pointer-events", "none");
     const pathSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
       .selectAll("path.operation-graphics-editor-path")
       .data(previewData, (d) => d.id);
@@ -85,8 +91,9 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .merge(pathSelection)
       .attr("d", geometry.ribbon ? geometry.decoration : geometry.path)
       .attr("fill", geometry.ribbon ? (editorModel.stroke || stylePreset.stroke) : closed ? "rgba(59, 130, 246, 0.08)" : "none")
-      .attr("stroke", editorModel.stroke || stylePreset.stroke)
-      .attr("stroke-width", geometry.ribbon ? 0 : width / zoom)
+      .attr("stroke", geometry.ribbon ? "#f8f4e9" : editorModel.stroke || stylePreset.stroke)
+      .attr("stroke-width", (geometry.ribbon ? 2 : width) / zoom)
+      .attr("paint-order", geometry.ribbon ? "stroke fill" : null)
       .attr("stroke-linecap", "round")
       .attr("stroke-linejoin", "round")
       .attr("stroke-dasharray", stylePreset.dasharray?.split(" ").map(n => n / zoom).join(" ") || null)
