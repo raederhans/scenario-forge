@@ -1,5 +1,6 @@
 import {
-  DEFAULT_OPERATION_GRAPHIC_KIND,
+  createOperationLineGeometry,
+  getOperationalLinePreset,
   normalizeOperationGraphicStylePreset,
   normalizeOperationGraphicStroke,
   normalizeOperationGraphicWidth,
@@ -14,79 +15,68 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
   rendererSurfaceHost,
   ensureOperationGraphicsEditorState,
   getOperationGraphicById,
-  createOperationGraphicPath,
+  getOperationalLineById,
+  projectOperationSegments,
   getProjectedPoint,
   getStrategicOverlayRuntimeOwner,
   getMapLonLatFromEvent,
 }) {
   function getOperationGraphicEditorModel() {
     ensureOperationGraphicsEditorState();
-    const isDrawing = !!runtimeState.operationGraphicsEditor.active;
-    if (isDrawing) {
-      const kind = String(runtimeState.operationGraphicsEditor.kind || DEFAULT_OPERATION_GRAPHIC_KIND);
-      return {
-        mode: "draw",
-        graphic: null,
-        points: Array.isArray(runtimeState.operationGraphicsEditor.points) ? runtimeState.operationGraphicsEditor.points : [],
-        kind,
-        stylePreset: normalizeOperationGraphicStylePreset(runtimeState.operationGraphicsEditor.stylePreset, kind),
-        stroke: normalizeOperationGraphicStroke(runtimeState.operationGraphicsEditor.stroke),
-        width: normalizeOperationGraphicWidth(runtimeState.operationGraphicsEditor.width),
-        opacity: normalizeOperationGraphicOpacity(runtimeState.operationGraphicsEditor.opacity),
-        selectedVertexIndex: -1,
-      };
-    }
-    const graphic = getOperationGraphicById(runtimeState.operationGraphicsEditor.selectedId);
-    if (!graphic) {
-      return null;
-    }
-    const kind = String(graphic.kind || DEFAULT_OPERATION_GRAPHIC_KIND);
+    const lineEditor = runtimeState.operationalLineEditor;
+    const isLine = lineEditor?.active || (!runtimeState.operationGraphicsEditor.active && !!lineEditor?.selectedId);
+    const editor = isLine ? lineEditor : runtimeState.operationGraphicsEditor;
+    const visibility = isLine ? "showOperationalLines" : "showOperationGraphics";
+    if (runtimeState.annotationView?.[visibility] === false) return null;
+    const entity = editor.active ? editor : (isLine ? getOperationalLineById : getOperationGraphicById)(editor.selectedId);
+    if (!entity) return null;
+    const preset = isLine ? getOperationalLinePreset : getOperationGraphicPreset;
+    const style = isLine ? entity.stylePreset || entity.kind : normalizeOperationGraphicStylePreset(entity.stylePreset, entity.kind);
     return {
-      mode: "edit",
-      graphic,
-      points: Array.isArray(graphic.points) ? graphic.points : [],
-      kind,
-      stylePreset: normalizeOperationGraphicStylePreset(graphic.stylePreset, kind),
-      stroke: normalizeOperationGraphicStroke(graphic.stroke),
-      width: normalizeOperationGraphicWidth(graphic.width),
-      opacity: normalizeOperationGraphicOpacity(graphic.opacity),
-      selectedVertexIndex: Math.max(-1, Number(runtimeState.operationGraphicsEditor.selectedVertexIndex) || -1),
+      mode: editor.active ? "draw" : "edit",
+      collection: isLine ? "operationalLines" : "operationGraphics",
+      points: entity.points,
+      kind: entity.kind,
+      flipped: entity.flipped,
+      geometryPreset: preset(entity.kind),
+      stylePreset: preset(style),
+      stroke: normalizeOperationGraphicStroke(entity.stroke),
+      width: normalizeOperationGraphicWidth(entity.width),
+      opacity: normalizeOperationGraphicOpacity(entity.opacity),
+      selectedVertexIndex: editor.active ? -1 : editor.selectedVertexIndex,
     };
   }
 
-  function syncInteractionLayerPointerEvents() {
-    if (!rendererSurfaceHost.getInteractionRect()) return;
-    const operationGraphicEditor = runtimeState.operationGraphicsEditor || {};
-    const hasEditableOperationGraphic = runtimeState.annotationView?.showOperationGraphics !== false
-      && !operationGraphicEditor.active
-      && String(operationGraphicEditor.mode || "") === "edit"
-      && !!String(operationGraphicEditor.selectedId || "").trim()
-      && Array.isArray(operationGraphicEditor.points)
-      && operationGraphicEditor.points.length > 0;
-    rendererSurfaceHost.getInteractionRect()
-      .style("pointer-events", hasEditableOperationGraphic ? "none" : "all")
-      .lower();
+  function syncInteractionLayerPointerEvents(editable) {
+    rendererSurfaceHost.getInteractionRect()?.style("pointer-events", editable ? "none" : "all").lower();
   }
 
-  function renderOperationGraphicsEditorOverlay(onVertexClick) {
+  function renderOperationGraphicsEditorOverlay() {
     if (!rendererSurfaceHost.getOperationGraphicsEditorGroup()) return;
-    ensureOperationGraphicsEditorState();
-    const editorModel = runtimeState.annotationView?.showOperationGraphics === false ? null : getOperationGraphicEditorModel();
+    const editorModel = getOperationGraphicEditorModel();
     const points = Array.isArray(editorModel?.points) ? editorModel.points : [];
     const isDrawing = editorModel?.mode === "draw";
     if (!editorModel || points.length === 0) {
       rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("*").remove();
       rendererSurfaceHost.getOperationGraphicsEditorGroup().attr("aria-hidden", "true");
-      syncInteractionLayerPointerEvents();
+      syncInteractionLayerPointerEvents(false);
       return;
     }
-    const geometryPreset = getOperationGraphicPreset(editorModel.kind);
-    const stylePreset = getOperationGraphicPreset(editorModel.stylePreset);
-    const previewPath = createOperationGraphicPath(points, {
-      closed: !!geometryPreset.closed && points.length >= 3,
-      curved: true,
+    const { collection, geometryPreset, stylePreset } = editorModel;
+    const closed = !!geometryPreset.closed && points.length >= 3;
+    const width = editorModel.width || stylePreset.width;
+    const zoom = runtimeState.zoomTransform?.k || 1;
+    const segments = isDrawing ? projectOperationSegments(points, { closed }) : [];
+    const geometry = createOperationLineGeometry(segments, globalThis.d3, {
+      kind: editorModel.kind, flipped: editorModel.flipped, width, zoom, closed, curved: stylePreset.curved !== false,
     });
-    const previewData = previewPath ? [{ id: "preview", d: previewPath, closed: !!geometryPreset.closed && points.length >= 3 }] : [];
+    const previewData = geometry.path ? [{ id: "preview" }] : [];
+    rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("path.operation-graphics-editor-casing")
+      .data(collection === "operationalLines" && !geometry.ribbon ? previewData : [])
+      .join("path").lower().attr("class", "operation-graphics-editor-casing")
+      .attr("d", geometry.path).attr("fill", "none").attr("stroke", "#f8f4e9")
+      .attr("stroke-width", (width + 2) / zoom).attr("stroke-linecap", "round").attr("stroke-linejoin", "round")
+      .attr("opacity", editorModel.opacity).attr("pointer-events", "none");
     const pathSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
       .selectAll("path.operation-graphics-editor-path")
       .data(previewData, (d) => d.id);
@@ -98,22 +88,28 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .attr("pointer-events", "none")
-      .attr("vector-effect", "non-scaling-stroke")
       .merge(pathSelection)
-      .attr("d", (d) => d.d)
-      .attr("fill", (d) => (d.closed ? "rgba(59, 130, 246, 0.08)" : "none"))
-      .attr("stroke", editorModel.stroke || stylePreset.stroke)
-      .attr("stroke-width", Math.max(1.5, editorModel.width || stylePreset.width))
+      .attr("d", geometry.ribbon ? geometry.decoration : geometry.path)
+      .attr("fill", geometry.ribbon ? (editorModel.stroke || stylePreset.stroke) : closed ? "rgba(59, 130, 246, 0.08)" : "none")
+      .attr("stroke", geometry.ribbon ? "#f8f4e9" : editorModel.stroke || stylePreset.stroke)
+      .attr("stroke-width", (geometry.ribbon ? 2 : width) / zoom)
+      .attr("paint-order", geometry.ribbon ? "stroke fill" : null)
       .attr("stroke-linecap", "round")
       .attr("stroke-linejoin", "round")
-      .attr("stroke-dasharray", stylePreset.dasharray || "8 4")
-      .attr("opacity", Number.isFinite(Number(editorModel.opacity)) ? editorModel.opacity : stylePreset.opacity);
+      .attr("stroke-dasharray", stylePreset.dasharray?.split(" ").map(n => n / zoom).join(" ") || null)
+      .attr("marker-end", stylePreset.markerEnd)
+      .attr("opacity", editorModel.opacity);
 
     pathSelection.exit().remove();
+    rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("path.operation-graphics-editor-decoration")
+      .data(!geometry.ribbon && geometry.decoration ? [geometry.decoration] : [])
+      .join("path").attr("class", "operation-graphics-editor-decoration")
+      .attr("d", d => d).attr("fill", editorModel.stroke || stylePreset.stroke)
+      .attr("opacity", editorModel.opacity).attr("pointer-events", "none");
 
     const pointSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
       .selectAll("circle.operation-graphics-editor-point")
-      .data(points.map((coord, index) => ({ coord, index, id: `opg-point-${index}` })), (d) => d.id);
+      .data(points.map((coord, index) => ({ coord, index, collection, id: `${collection}-${editorModel.mode}-${index}` })), (d) => d.id);
 
     const pointEnter = pointSelection
       .enter()
@@ -123,13 +119,13 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("aria-hidden", "true");
 
     pointEnter.merge(pointSelection)
-      .attr("r", 4.2)
+      .attr("r", 4.2 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", (_d, index) => (index === editorModel.selectedVertexIndex ? "#0f172a" : "#ffffff"))
       .attr("stroke", editorModel.stroke || stylePreset.stroke)
-      .attr("stroke-width", (_d, index) => (index === editorModel.selectedVertexIndex ? 2 : 1.3))
-      .attr("pointer-events", "all")
+      .attr("stroke-width", (_d, index) => (index === editorModel.selectedVertexIndex ? 2 : 1.3) / zoom)
+      .attr("pointer-events", isDrawing ? "none" : "all")
       .style("cursor", isDrawing ? "default" : "grab");
 
     pointSelection.exit().remove();
@@ -139,20 +135,23 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
         renderOperationGraphicsEditorOverlay.pointDragBehavior = globalThis.d3.drag()
           .on("start", function onStart(event, datum) {
             event?.sourceEvent?.stopPropagation?.();
-            getStrategicOverlayRuntimeOwner().beginOperationGraphicVertexDrag(datum.index);
+            getStrategicOverlayRuntimeOwner().beginOperationGraphicVertexDrag(datum.index, datum.collection);
             globalThis.d3.select(this).style("cursor", "grabbing");
           })
           .on("drag", function onDrag(event, datum) {
             const coord = getMapLonLatFromEvent(event?.sourceEvent || event);
-            getStrategicOverlayRuntimeOwner().moveOperationGraphicVertexDrag(datum.index, coord);
+            getStrategicOverlayRuntimeOwner().moveOperationGraphicVertexDrag(datum.index, coord, datum.collection);
           })
           .on("end", function onEnd(_event, datum) {
             globalThis.d3.select(this).style("cursor", "grab");
-            getStrategicOverlayRuntimeOwner().finishOperationGraphicVertexDrag(datum.index);
+            getStrategicOverlayRuntimeOwner().finishOperationGraphicVertexDrag(datum.index, datum.collection);
           });
       }
       pointEnter.merge(pointSelection)
-        .on("click", (event, datum) => onVertexClick(event, datum, points))
+        .on("click", (event, datum) => {
+          event.stopPropagation();
+          getStrategicOverlayRuntimeOwner().selectVertex(collection, datum.index);
+        })
         .call(renderOperationGraphicsEditorOverlay.pointDragBehavior);
     }
 
@@ -170,7 +169,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .merge(midpointSelection)
-      .attr("r", 10)
+      .attr("r", 10 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", editorModel.stroke || stylePreset.stroke)
@@ -183,7 +182,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
         this.dataset.skipMidpointClick = "true";
         event.stopPropagation();
         event.preventDefault?.();
-        getStrategicOverlayRuntimeOwner().insertOperationGraphicVertex(datum.insertIndex, datum.coord);
+        getStrategicOverlayRuntimeOwner().insertOperationGraphicVertex(datum.insertIndex, datum.coord, collection);
       })
       .on("click", function onClick(event, datum) {
         if (this.dataset.skipMidpointClick === "true") {
@@ -191,7 +190,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
           return;
         }
         event.stopPropagation();
-        getStrategicOverlayRuntimeOwner().insertOperationGraphicVertex(datum.insertIndex, datum.coord);
+        getStrategicOverlayRuntimeOwner().insertOperationGraphicVertex(datum.insertIndex, datum.coord, collection);
       });
 
     const midpointVisualSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
@@ -205,13 +204,13 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .merge(midpointVisualSelection)
-      .attr("r", 4.6)
+      .attr("r", 4.6 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", editorModel.stroke || stylePreset.stroke)
       .attr("opacity", 0.72)
       .attr("stroke", "#ffffff")
-      .attr("stroke-width", 1)
+      .attr("stroke-width", 1 / zoom)
       .attr("pointer-events", "none");
 
     rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("circle.operation-graphics-editor-point").raise();
@@ -219,7 +218,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
     midpointSelection.exit().remove();
     midpointVisualSelection.exit().remove();
     rendererSurfaceHost.getOperationGraphicsEditorGroup().attr("aria-hidden", "false");
-    syncInteractionLayerPointerEvents();
+    syncInteractionLayerPointerEvents(!isDrawing);
   }
 
   return Object.freeze({ renderOperationGraphicsEditorOverlay });

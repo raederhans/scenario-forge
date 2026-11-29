@@ -1,3 +1,4 @@
+import { getOperationalLinePreset, getOperationGraphicPreset, getOperationalLineMinPoints, getOperationGraphicMinPoints } from "../../core/renderer/operation_graphic_geometry.js";
 import { readMapLabelField, syncMapLabelField } from "./strategic_panel_view.js";
 import {
   createUnitCounterCatalog,
@@ -16,7 +17,7 @@ import { commitMapLabelMove, deleteMapLabel, normalizeOperationLabelSize, placeM
 import { callRuntimeHook, registerRuntimeHook } from "../../core/state/index.js";
 import { getCountryNameOverride } from "../../core/country_name_overrides.js";
 import { getLocalizedScenarioCountryName } from "../../core/scenario/scenario_country_display.js";
-import { loadDefenseLinePresets, buildScenarioDefenseLineEntries } from "../../core/scenario/defense_line_presets.js";
+import { hasScenarioAnnotationPresets, loadScenarioAnnotationEntries } from "../../core/scenario/scenario_annotation_packs.js";
 import { OPERATIONAL_LINE_KIND_LABELS, OPERATION_GRAPHIC_KIND_LABELS } from "./strategic_overlay/type_labels.js";
 
 export function bindMapLabelPanel({ section, state, startPlacement, refresh, focusGeoBounds, countryName }) {
@@ -233,10 +234,7 @@ export function createStrategicOverlayController({
     return label ? (kindLabel ? `${label} (${kindLabel})` : label) : (kindLabel || String(entry.id || ""));
   };
 
-  let defenseLinePayload;
-  let defenseLineLoading = false;
-  let defenseLineButton;
-  let defenseLineStatus;
+  const presetButtons = [];
   const { mapLabelSection, mapLabelSectionToggle } = elements;
   const countryName = code => getCountryNameOverride(state, code) || getLocalizedScenarioCountryName(state.scenarioCountriesByTag?.[code],
     state.countryNames?.[code] || code, name => t(name, "geo"));
@@ -245,58 +243,44 @@ export function createStrategicOverlayController({
   const placementHint = mapLabelSection?.ownerDocument.getElementById("mapLabelPlacementHint");
   const textTool = mapLabelSection?.ownerDocument.getElementById("toolMapTextBtn");
 
-  function refreshDefenseLinePresets() {
-    if (!defenseLineButton) return;
-    defenseLineButton.textContent = t("Add scenario defense lines", "ui");
-    const presets = defenseLinePayload?.scenarios?.[state.activeScenarioId] || [];
-    const existingIds = new Set((state.operationalLines || []).map((line) => line.id));
-    const present = presets.filter((line) => existingIds.has(`preset_${state.activeScenarioId}_${line.id}`)).length;
-    // The preset file is fetched on first click only, so it never joins startup.
-    defenseLineButton.disabled = defenseLineLoading
-      || (!!defenseLinePayload && (!presets.length || present === presets.length));
-    defenseLineStatus.textContent = presets.length
-      ? t("{count} preset lines; {present} already on map", "ui")
-        .replace("{count}", presets.length).replace("{present}", present)
-      : defenseLinePayload ? t("No preset defense lines for this scenario.", "ui") : "";
-  }
-
-  async function fetchDefenseLinePresets() {
-    defenseLineLoading = true;
-    defenseLineButton.disabled = true;
-    try {
-      defenseLinePayload = await loadDefenseLinePresets({});
-    } catch (error) {
-      defenseLineStatus.textContent = error.message;
-      defenseLineButton.disabled = false;
-    } finally {
-      defenseLineLoading = false;
+  function refreshAnnotationPresets() {
+    for (const { button, group, label } of presetButtons) {
+      button.hidden = !hasScenarioAnnotationPresets(state.activeScenarioId, group);
+      button.textContent = t(label, "ui");
+      button.disabled = !!state.scenarioApplyInFlight;
     }
-    if (defenseLinePayload) refreshDefenseLinePresets();
   }
 
   if (operationalLineStartBtn?.parentElement) {
-    defenseLineButton = document.createElement("button");
-    defenseLineButton.type = "button";
-    defenseLineButton.id = "operationalLinePresetsBtn";
-    defenseLineButton.className = operationalLineStartBtn.className;
-    operationalLineStartBtn.parentElement.append(defenseLineButton);
-    defenseLineStatus = document.createElement("div");
-    defenseLineStatus.className = operationalLineEditorHint?.className || "";
-    defenseLineStatus.setAttribute("role", "status");
-    operationalLineStartBtn.parentElement.after(defenseLineStatus);
-    defenseLineButton.addEventListener("click", async () => {
-      if (!defenseLinePayload) await fetchDefenseLinePresets();
-      if (!defenseLinePayload) return;
-      const entries = buildScenarioDefenseLineEntries(
-        defenseLinePayload, state.activeScenarioId, state.operationalLines,
-        { language: state.currentLanguage }
-      );
-      const count = mapRenderer.addScenarioDefenseLinePresets(entries);
-      if (count && showToast) {
-        showToast(t("Added {count} defense lines", "ui").replace("{count}", count));
-      }
-      refreshDefenseLinePresets();
-    });
+    for (const [group, id, label] of [
+      ["operations", "operationalLinePresetsBtn", "Add preset lines and arrows"],
+      ["deployment", "unitDeploymentPresetsBtn", "Add preset unit deployments"],
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.id = id;
+      button.className = operationalLineStartBtn.className;
+      operationalLineStartBtn.parentElement.append(button);
+      presetButtons.push({ button, group, label });
+      button.addEventListener("click", async () => {
+        const scenarioId = state.activeScenarioId;
+        const requestId = state.latestScenarioApplyRequestId;
+        const isCurrent = () => scenarioId === state.activeScenarioId
+          && requestId === state.latestScenarioApplyRequestId && !state.scenarioApplyInFlight;
+        if (!isCurrent()) return;
+        try {
+          const entries = await loadScenarioAnnotationEntries(scenarioId, group, state.currentLanguage);
+          if (!isCurrent()) return;
+          const counts = mapRenderer.addScenarioAnnotationPresets(entries);
+          showToast(t("Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.", "ui")
+            .replace("{lines}", counts.operationalLines).replace("{arrows}", counts.operationGraphics)
+            .replace("{units}", counts.unitCounters));
+        } catch (error) {
+          if (isCurrent()) showToast(error.message);
+        }
+      });
+    }
+    refreshAnnotationPresets();
   }
 
   const unitCounterCatalog = createUnitCounterCatalog({
@@ -474,7 +458,7 @@ export function createStrategicOverlayController({
   };
 
   const refreshStrategicOverlayUI = ({ scopes = "all" } = {}) => {
-    refreshDefenseLinePresets();
+    refreshAnnotationPresets();
     const normalizedScopes = normalizeStrategicOverlayRefreshScopes(scopes);
     const annotationView = normalizeAnnotationView(state.annotationView);
     for (const toggle of annotationToggles) toggle.checked = annotationView[toggle.dataset.annotationView];
@@ -564,6 +548,19 @@ export function createStrategicOverlayController({
       setCounterEditorModalState(!!state.strategicOverlayUi?.counterEditorModalOpen, { restoreFocus: false });
     }
 
+    if (operationGraphicDeleteVertexBtn && hasStrategicOverlayScope(normalizedScopes, "operationalLines", "operationGraphics")) {
+      const isLine = !!state.operationalLineEditor?.selectedId;
+      const editor = isLine ? state.operationalLineEditor : state.operationGraphicsEditor;
+      const items = isLine ? state.operationalLines : state.operationGraphics;
+      const entity = items?.find(item => item.id === editor?.selectedId);
+      const minPoints = isLine ? getOperationalLineMinPoints : getOperationGraphicMinPoints;
+      const index = editor?.selectedVertexIndex;
+      operationGraphicDeleteVertexBtn.disabled = !Number.isInteger(index) || !entity?.points?.[index]
+        || entity.points.length <= minPoints(entity.kind);
+      const hint = isLine ? operationalLineEditorHint : operationGraphicEditorHint;
+      if (hint && hint.nextElementSibling !== operationGraphicDeleteVertexBtn) hint.after(operationGraphicDeleteVertexBtn);
+    }
+
     if (hasStrategicOverlayScope(normalizedScopes, "operationalLines")) {
       recordStrategicOverlayPerfCounter("operationalLines");
     const operationalLineEditor = state.operationalLineEditor || {};
@@ -598,7 +595,7 @@ export function createStrategicOverlayController({
       operationalLineLabelOnPathInput.checked = labelSource.labelOnPath === true;
     }
     if (operationalLineLabelInput) operationalLineLabelInput.value = String(operationalLineEditor.label || selectedOperationalLine?.label || "");
-    if (operationalLineStrokeInput) operationalLineStrokeInput.value = operationalLineStroke || "#7f1d1d";
+    if (operationalLineStrokeInput) operationalLineStrokeInput.value = operationalLineStroke || getOperationalLinePreset(operationalLineKind).stroke;
     if (operationalLineWidthInput) operationalLineWidthInput.value = String(Number(operationalLineWidth || 0).toFixed(1).replace(/\.0$/, ""));
     if (operationalLineOpacityInput) {
       operationalLineOpacityInput.value = String(Number(operationalLineOpacity || 0).toFixed(2).replace(/0+$/, "").replace(/\.$/, ""));
@@ -681,7 +678,7 @@ export function createStrategicOverlayController({
       operationGraphicPresetSelect.value = operationPreset;
     }
     if (operationGraphicStrokeInput) {
-      operationGraphicStrokeInput.value = operationStroke || "#991b1b";
+      operationGraphicStrokeInput.value = operationStroke || getOperationGraphicPreset(operationPreset).stroke;
     }
     if (operationGraphicWidthInput) {
       operationGraphicWidthInput.value = String(Number(operationWidth || 0).toFixed(1).replace(/\.0$/, ""));
@@ -700,18 +697,11 @@ export function createStrategicOverlayController({
       signatureKey: "graphicOptionsSignature",
     });
     const hasSelectedGraphic = !!String(operationEditor.selectedId || "").trim();
-    const graphicMinPoints = selectedGraphic ? (["encirclement", "theater"].includes(String(selectedGraphic.kind || "")) ? 3 : 2) : 0;
-    const canDeleteVertex = !!selectedGraphic
-      && Number.isInteger(Number(operationEditor.selectedVertexIndex))
-      && Number(operationEditor.selectedVertexIndex) >= 0
-      && Array.isArray(selectedGraphic.points)
-      && selectedGraphic.points.length > graphicMinPoints;
     if (operationGraphicStartBtn) operationGraphicStartBtn.disabled = isGraphicDrawing;
     if (operationGraphicUndoBtn) operationGraphicUndoBtn.disabled = !isGraphicDrawing;
     if (operationGraphicFinishBtn) operationGraphicFinishBtn.disabled = !isGraphicDrawing;
     if (operationGraphicCancelBtn) operationGraphicCancelBtn.disabled = !isGraphicDrawing;
     if (operationGraphicDeleteBtn) operationGraphicDeleteBtn.disabled = !hasSelectedGraphic;
-    if (operationGraphicDeleteVertexBtn) operationGraphicDeleteVertexBtn.disabled = !canDeleteVertex;
     if (operationGraphicEditorHint) {
       operationGraphicEditorHint.textContent = isGraphicDrawing
         ? t("Drawing path.", "ui")
@@ -937,7 +927,7 @@ export function createStrategicOverlayController({
         label: String(operationalLineLabelInput?.value || ""),
         labelSize: state.operationalLineEditor?.labelSize,
         labelOnPath: state.operationalLineEditor?.labelOnPath,
-        stroke: String(operationalLineStrokeInput?.value || ""),
+        stroke: String(state.operationalLineEditor?.stroke || ""),
         width: Number(operationalLineWidthInput?.value || 0),
         opacity: Number(operationalLineOpacityInput?.value || 1),
       });
@@ -1052,7 +1042,7 @@ export function createStrategicOverlayController({
         labelSize: state.operationalLineEditor?.labelSize,
         labelOnPath: state.operationalLineEditor?.labelOnPath,
         stylePreset: nextKind,
-        stroke: String(operationalLineStrokeInput?.value || state.operationalLineEditor?.stroke || ""),
+        stroke: String(state.operationalLineEditor?.stroke || ""),
         width: Number(operationalLineWidthInput?.value || state.operationalLineEditor?.width || 0),
         opacity: Number(operationalLineOpacityInput?.value || state.operationalLineEditor?.opacity || 1),
       });
@@ -1202,7 +1192,7 @@ export function createStrategicOverlayController({
         labelSize: state.operationGraphicsEditor?.labelSize,
         labelOnPath: state.operationGraphicsEditor?.labelOnPath,
         stylePreset: String(operationGraphicPresetSelect?.value || state.operationGraphicsEditor?.stylePreset || "attack"),
-        stroke: String(operationGraphicStrokeInput?.value || state.operationGraphicsEditor?.stroke || ""),
+        stroke: String(state.operationGraphicsEditor?.stroke || ""),
         width: Number(operationGraphicWidthInput?.value || state.operationGraphicsEditor?.width || 0),
         opacity: Number(operationGraphicOpacityInput?.value || state.operationGraphicsEditor?.opacity || 1),
       });

@@ -111,7 +111,6 @@ import {
   normalizeOperationGraphicWidth,
   normalizeOperationGraphicOpacity,
   getOperationGraphicLabelAnchor,
-  createProjectedOperationGraphicPath,
   projectOperationGraphicSegments,
   DEFAULT_OPERATION_GRAPHIC_KIND,
   DEFAULT_OPERATIONAL_LINE_KIND,
@@ -1380,8 +1379,7 @@ const getStrategicOverlayHelpersOwner = lazyOwner(() => createStrategicOverlayHe
     getLandFeatureIdFromEvent,
     ensureOperationalLineEditorState,
     getOperationalLinePreset,
-    projectStrategicPoints,
-    createOperationGraphicPath,
+    projectOperationSegments,
     getOperationGraphicLabelAnchor,
     selectOperationalLineById,
     getOperationGraphicPreset,
@@ -3892,6 +3890,8 @@ const getStrategicOverlayRuntimeOwner = lazyOwner(() => createStrategicOverlayRu
     resolveBorderIdentity,
     getDisplayOwnerCode,
     getFeatureOwnerCode,
+    getProjection: () => rendererSurfaceHost.getProjection(),
+    getLandHitFromPointer: (...args) => getHitTestingOwner().getLandHitFromPointer(...args),
     getHitFromEvent,
     getMapLonLatFromEvent,
     getManualSpecialZoneFeatures,
@@ -3919,6 +3919,8 @@ const getStrategicOverlayRuntimeOwner = lazyOwner(() => createStrategicOverlayRu
       if (rendererSurfaceHost.getContext()) render();
     },
     renderOperationGraphicsIfNeeded,
+    renderOperationalLinesIfNeeded,
+    renderUnitCountersIfNeeded,
     renderSpecialZonesIfNeeded,
     renderSpecialZoneEditorOverlay,
     resetUnitCounterEditorState,
@@ -3956,6 +3958,7 @@ function cancelOperationalLineDraw(...args) { return getStrategicOverlayRuntimeO
 function selectOperationalLineById(...args) { return getStrategicOverlayRuntimeOwner().selectOperationalLineById(...args); }
 function deleteSelectedOperationalLine(...args) { return getStrategicOverlayRuntimeOwner().deleteSelectedOperationalLine(...args); }
 function updateSelectedOperationalLine(...args) { return getStrategicOverlayRuntimeOwner().updateSelectedOperationalLine(...args); }
+function addScenarioAnnotationPresets(...args) { return getStrategicOverlayRuntimeOwner().addScenarioAnnotationPresets(...args); }
 function addScenarioDefenseLinePresets(...args) { return getStrategicOverlayRuntimeOwner().addScenarioDefenseLinePresets(...args); }
 function startOperationGraphicDraw(...args) { return getStrategicOverlayRuntimeOwner().startOperationGraphicDraw(...args); }
 function undoOperationGraphicVertex(...args) { return getStrategicOverlayRuntimeOwner().undoOperationGraphicVertex(...args); }
@@ -11291,7 +11294,7 @@ function ensureOperationGraphicsEditorState() {
   runtimeState.operationGraphicsEditor.stroke = String(runtimeState.operationGraphicsEditor.stroke || "").trim();
   runtimeState.operationGraphicsEditor.width = Math.max(0, Math.min(16, Number(runtimeState.operationGraphicsEditor.width) || 0));
   runtimeState.operationGraphicsEditor.opacity = normalizeOperationGraphicOpacity(runtimeState.operationGraphicsEditor.opacity);
-  runtimeState.operationGraphicsEditor.selectedVertexIndex = Math.max(-1, Number(runtimeState.operationGraphicsEditor.selectedVertexIndex) || -1);
+  runtimeState.operationGraphicsEditor.selectedVertexIndex = Number.isInteger(runtimeState.operationGraphicsEditor.selectedVertexIndex) ? Math.max(-1, runtimeState.operationGraphicsEditor.selectedVertexIndex) : -1;
 }
 
 function ensureOperationalLineEditorState() {
@@ -11310,7 +11313,7 @@ function ensureOperationalLineEditorState() {
   runtimeState.operationalLineEditor.stroke = String(runtimeState.operationalLineEditor.stroke || "").trim();
   runtimeState.operationalLineEditor.width = Math.max(0, Math.min(16, Number(runtimeState.operationalLineEditor.width) || 0));
   runtimeState.operationalLineEditor.opacity = normalizeOperationGraphicOpacity(runtimeState.operationalLineEditor.opacity);
-  runtimeState.operationalLineEditor.selectedVertexIndex = Math.max(-1, Number(runtimeState.operationalLineEditor.selectedVertexIndex) || -1);
+  runtimeState.operationalLineEditor.selectedVertexIndex = Number.isInteger(runtimeState.operationalLineEditor.selectedVertexIndex) ? Math.max(-1, runtimeState.operationalLineEditor.selectedVertexIndex) : -1;
 }
 
 function assignUnitCounterEditorFromCounter(counter = null) {
@@ -11449,13 +11452,8 @@ function getProjectedPoint(coord) {
   return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null;
 }
 
-function projectStrategicPoints(points = []) {
-  const segments = projectOperationGraphicSegments(points, rendererSurfaceHost.getProjection(), globalThis.d3);
-  return segments.reduce((best, segment) => segment.length > best.length ? segment : best, []);
-}
-
-function createOperationGraphicPath(points = [], { closed = false, curved = true } = {}) {
-  return createProjectedOperationGraphicPath(points, rendererSurfaceHost.getProjection(), globalThis.d3, { closed, curved });
+function projectOperationSegments(points, options) {
+  return projectOperationGraphicSegments(points, rendererSurfaceHost.getProjection(), globalThis.d3, options);
 }
 
 function getOperationGraphicById(id) {
@@ -11474,7 +11472,8 @@ const getOperationGraphicsEditorRenderOwner = lazyOwner(() => createOperationGra
     rendererSurfaceHost,
     ensureOperationGraphicsEditorState,
     getOperationGraphicById,
-    createOperationGraphicPath,
+    getOperationalLineById,
+    projectOperationSegments,
     getProjectedPoint,
     getStrategicOverlayRuntimeOwner,
     getMapLonLatFromEvent,
@@ -11490,14 +11489,7 @@ function getLandFeatureIdFromEvent(event, eventType = "unit-counter-hit") {
 }
 
 function renderOperationGraphicsEditorOverlay() {
-  return getOperationGraphicsEditorRenderOwner().renderOperationGraphicsEditorOverlay((event, datum, points) => {
-    event.stopPropagation();
-    runtimeState.operationGraphicsEditor.selectedVertexIndex = datum.index;
-    runtimeState.operationGraphicsEditor.points = points;
-    runtimeState.operationGraphicsDirty = true;
-    updateStrategicOverlayUi();
-    renderOperationGraphicsIfNeeded({ force: true });
-  });
+  return getOperationGraphicsEditorRenderOwner().renderOperationGraphicsEditorOverlay();
 }
 
 function getUnitCounterIconPath(iconId = "") {
@@ -13422,6 +13414,7 @@ export {
   deleteSelectedOperationalLine,
   updateSelectedOperationalLine,
   addScenarioDefenseLinePresets,
+  addScenarioAnnotationPresets,
   startOperationGraphicDraw,
   undoOperationGraphicVertex,
   finishOperationGraphicDraw,

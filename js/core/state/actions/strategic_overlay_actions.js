@@ -10,11 +10,11 @@ export const STRATEGIC_OVERLAY_COLLECTION_KEYS = Object.freeze([
 
 export const STRATEGIC_OVERLAY_ENTITY_FIELD_KEYS = Object.freeze({
   operationalLines: Object.freeze([
-    "kind", "label", "labelSize", "labelOnPath", "points", "stylePreset", "stroke", "width", "opacity",
+    "kind", "label", "labelSize", "labelOnPath", "flipped", "points", "stylePreset", "stroke", "width", "opacity",
     "attachedCounterIds",
   ]),
   operationGraphics: Object.freeze([
-    "kind", "label", "labelSize", "labelOnPath", "points", "stylePreset", "stroke", "width", "opacity",
+    "kind", "label", "labelSize", "labelOnPath", "flipped", "points", "stylePreset", "stroke", "width", "opacity",
   ]),
   mapLabels: Object.freeze(["text", "countryCode", "fallbackName", "lon", "lat", "size", "rotation", "curve", "tracking", "uppercase", "colorMode", "replaceCountryName", "preset", "italic", "weight", "color", "opacity"]),
   unitCounters: Object.freeze([

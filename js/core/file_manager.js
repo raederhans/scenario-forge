@@ -314,7 +314,7 @@ function normalizeProjectCoordinatePair(value) {
   return [clamp(lon, -180, 180), clamp(lat, -90, 90)];
 }
 
-function normalizeOperationGraphics(rawGraphics) {
+function normalizeOperationGraphics(rawGraphics, { importing = false } = {}) {
   if (!Array.isArray(rawGraphics)) return [];
   return rawGraphics
     .map((entry, index) => {
@@ -331,6 +331,7 @@ function normalizeOperationGraphics(rawGraphics) {
         kind,
         label: String(raw.label || "").trim(),
         ...(labelSize !== 9 ? { labelSize } : {}),
+        ...(importing || raw.flipped === true ? { flipped: raw.flipped === true } : {}),
         ...(raw.labelOnPath === true ? { labelOnPath: true } : {}),
         points,
         stylePreset: normalizeStrategicKindToken(raw.stylePreset, kind),
@@ -342,7 +343,7 @@ function normalizeOperationGraphics(rawGraphics) {
     .filter(Boolean);
 }
 
-function normalizeOperationalLines(rawLines) {
+function normalizeOperationalLines(rawLines, { importing = false } = {}) {
   if (!Array.isArray(rawLines)) return [];
   return rawLines
     .map((entry, index) => {
@@ -364,6 +365,7 @@ function normalizeOperationalLines(rawLines) {
         kind,
         label: String(raw.label || "").trim(),
         ...(labelSize !== 9 ? { labelSize } : {}),
+        ...(importing || raw.flipped === true ? { flipped: raw.flipped === true } : {}),
         ...(raw.labelOnPath === true ? { labelOnPath: true } : {}),
         points,
         stylePreset: normalizeStrategicKindToken(raw.stylePreset, kind),
@@ -836,8 +838,8 @@ class FileManager {
     data.exportWorkbenchUi = normalizeExportWorkbenchUiState(data.exportWorkbenchUi);
     data.manualSpecialZones = { type: "FeatureCollection", features: [] };
     data.annotationView = normalizeAnnotationView(data.annotationView);
-    data.operationalLines = normalizeOperationalLines(data.operationalLines);
-    data.operationGraphics = normalizeOperationGraphics(data.operationGraphics);
+    data.operationalLines = normalizeOperationalLines(data.operationalLines, { importing: true });
+    data.operationGraphics = normalizeOperationGraphics(data.operationGraphics, { importing: true });
     data.mapLabels = normalizeMapLabels(data.mapLabels, { migrateLegacy: true });
     data.unitCounters = normalizeUnitCounters(data.unitCounters);
     if (!data.layerVisibility || typeof data.layerVisibility !== "object") {

@@ -289,6 +289,18 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "添加上级地块组",
     "en": "Add parent group"
   },
+  "Add preset lines and arrows": {
+    "zh": "加入预置战线与箭头",
+    "en": "Add preset lines and arrows"
+  },
+  "Add preset unit deployments": {
+    "zh": "加入预置部队部署",
+    "en": "Add preset unit deployments"
+  },
+  "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
+    "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。",
+    "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units."
+  },
   "Add scenario defense lines": {
     "zh": "添加剧本预置防线",
     "en": "Add scenario defense lines"
@@ -790,6 +802,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Attack": {
     "zh": "进攻",
     "en": "Attack"
+  },
+  "Attack Style": {
+    "zh": "进攻样式",
+    "en": "Attack Style"
   },
   "Attribution": {
     "zh": "署名",
@@ -2978,6 +2994,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "删除所选",
     "en": "Delete Selected"
   },
+  "Flip Side": {
+    "zh": "翻转朝向",
+    "en": "Flip Side"
+  },
+  "Delete Vertex": {
+    "zh": "删除顶点",
+    "en": "Delete Vertex"
+  },
   "Delete Zone": {
     "zh": "删除区域",
     "en": "Delete Zone"
@@ -3406,6 +3430,22 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "双指拖动平移",
     "en": "Drag with two fingers to pan"
   },
+  "Draw Defensive Line": {
+    "zh": "防守线",
+    "en": "Defensive Line"
+  },
+  "Draw Frontline": {
+    "zh": "作战前线",
+    "en": "Frontline"
+  },
+  "Draw Offensive Line": {
+    "zh": "进攻线",
+    "en": "Offensive Line"
+  },
+  "Draw Spearhead Line": {
+    "zh": "穿插线",
+    "en": "Spearhead Line"
+  },
   "Draw operation graphic": {
     "zh": "绘制作战图形",
     "en": "Draw operation graphic"
@@ -3661,6 +3701,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Encirclement": {
     "zh": "包围",
     "en": "Encirclement"
+  },
+  "Encirclement Style": {
+    "zh": "合围样式",
+    "en": "Encirclement Style"
   },
   "Encoding image…": {
     "zh": "正在编码…",
@@ -6423,7 +6467,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "More options"
   },
   "More points required": {
-    "zh": "需要更多积分",
+    "zh": "还需要更多顶点",
     "en": "More points required"
   },
   "Motorway": {
@@ -6557,6 +6601,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Naval": {
     "zh": "海军",
     "en": "Naval"
+  },
+  "Naval Style": {
+    "zh": "海军样式",
+    "en": "Naval Style"
   },
   "Navigation": {
     "zh": "导航",
@@ -8840,6 +8888,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "撤退",
     "en": "Retreat"
   },
+  "Retreat Style": {
+    "zh": "撤退样式",
+    "en": "Retreat Style"
+  },
   "Retry": {
     "zh": "重试",
     "en": "Retry"
@@ -10795,6 +10847,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "补给",
     "en": "Supply"
   },
+  "Supply Style": {
+    "zh": "补给样式",
+    "en": "Supply Style"
+  },
   "Suppress short primary": {
     "zh": "抑制短初级",
     "en": "Suppress short primary"
@@ -11206,6 +11262,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Theater": {
     "zh": "战区",
     "en": "Theater"
+  },
+  "Theater Style": {
+    "zh": "战区样式",
+    "en": "Theater Style"
   },
   "Thematic": {
     "zh": "专题",
@@ -12741,10 +12801,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "约 {km} 公里",
     "en": "≈ {km} km"
   },
-  "作战前线": {
-    "zh": "作战前线",
-    "en": "作战前线"
-  },
   "先生成或填充地图颜色，再在这里修改图例名称。": {
     "zh": "先生成或填充地图颜色，再在这里修改图例名称。",
     "en": "Generate or fill map colors first, then rename legend entries here."
@@ -12776,18 +12832,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "生成模式": {
     "zh": "生成模式",
     "en": "Generation Mode"
-  },
-  "穿插线": {
-    "zh": "穿插线",
-    "en": "穿插线"
-  },
-  "进攻线": {
-    "zh": "进攻线",
-    "en": "进攻线"
-  },
-  "防守线": {
-    "zh": "防守线",
-    "en": "防守线"
   },
   "面积模式优先现代大国排序": {
     "zh": "面积模式优先现代大国排序",

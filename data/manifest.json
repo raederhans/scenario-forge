@@ -363,10 +363,10 @@
       "geo_entry_count": 73431,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "2a35b0bd6735e9d4c99954792623618d705d1e9064ca075e92daba0fd09c4e4a",
-      "size_bytes": 8638686,
+      "sha256": "1132fe84882e8cf0cfee974cce40c4342c0bdff506d1753adc3842bb402330ed",
+      "size_bytes": 8639995,
       "type": "locales",
-      "ui_entry_count": 3186
+      "ui_entry_count": 3197
     },
     "marine_regions.refined.source.geojson": {
       "artifact_class": "derived",
@@ -633,8 +633,8 @@
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
       "owner": "data/runtime_asset_registry.json",
       "role": "runtime_asset_registry",
-      "sha256": "4f36e4e291746f15e8bf68b3b0a577697321130fe3699e6b29fa1eec1b7333aa",
-      "size_bytes": 389975
+      "sha256": "319144d9f3f7656cbfa8fea0ad642aa670dd68bd91078eb7d34806b0a5e7ba9c",
+      "size_bytes": 390825
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7805,6 +7805,26 @@
         "url": "data/operational_presets/defense_lines.json",
         "role": "defense_line_presets",
         "description": "Scenario defense line presets added on demand as editable operational lines."
+      },
+      "annotation_pack_hoi4_1936": {
+        "url": "data/operational_presets/packs/hoi4_1936.json",
+        "role": "scenario_annotation_pack",
+        "description": "Editable scenario annotations for hoi4_1936."
+      },
+      "annotation_pack_hoi4_1939": {
+        "url": "data/operational_presets/packs/hoi4_1939.json",
+        "role": "scenario_annotation_pack",
+        "description": "Editable scenario annotations for hoi4_1939."
+      },
+      "annotation_pack_rcw_1919": {
+        "url": "data/operational_presets/packs/rcw_1919.json",
+        "role": "scenario_annotation_pack",
+        "description": "Editable scenario annotations for rcw_1919."
+      },
+      "annotation_pack_tno_1962": {
+        "url": "data/operational_presets/packs/tno_1962.json",
+        "role": "scenario_annotation_pack",
+        "description": "Editable scenario annotations for tno_1962."
       },
       "build_manifest": {
         "url": "data/manifest.json",

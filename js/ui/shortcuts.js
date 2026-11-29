@@ -23,6 +23,8 @@ import {
   panMapByPixels,
   resetZoomToFit,
   undoSpecialZoneVertex,
+  undoOperationalLineVertex,
+  undoOperationGraphicVertex,
   zoomByStep,
 } from "../core/map_renderer/public.js";
 const state = runtimeState;
@@ -229,6 +231,10 @@ function initShortcuts({ pan = panMapByPixels, cancelMarquee = cancelSelectionMa
       if (runtimeState.specialZoneEditor?.active && chord !== "Mod+Y") {
         undoSpecialZoneVertex();
         refreshAfterSpecialZoneShortcut();
+      } else if (action === "undo" && runtimeState.operationalLineEditor?.active) {
+        undoOperationalLineVertex();
+      } else if (action === "undo" && runtimeState.operationGraphicsEditor?.active) {
+        undoOperationGraphicVertex();
       } else if (runtimeState.runHistoryActionFn) {
         callRuntimeHook(runtimeState, "runHistoryActionFn", action);
       } else if (action === "redo") redoHistory();

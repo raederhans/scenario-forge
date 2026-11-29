@@ -1,3 +1,5 @@
+import { createOperationLineGeometry } from "./operation_graphic_geometry.js";
+
 // Strategic overlay leaf draw helpers owner for Wave 3 split.
 export function createStrategicOverlayHelpersOwner({
   state,
@@ -15,13 +17,12 @@ export function createStrategicOverlayHelpersOwner({
     getLandFeatureIdFromEvent,
     ensureOperationalLineEditorState,
     getOperationalLinePreset,
-    projectStrategicPoints,
-    createOperationGraphicPath,
+    projectOperationSegments,
     getOperationGraphicLabelAnchor,
     selectOperationalLineById,
     getOperationGraphicPreset,
     selectOperationGraphicById,
-    renderOperationGraphicsEditorOverlay,
+    renderOperationGraphicsEditorOverlay = () => {},
     ensureUnitCounterEditorState,
     getProjectedPoint,
     getUnitCounterRenderEntries,
@@ -40,29 +41,22 @@ function renderStrategicDefs() {
   if (!groupGetters.getStrategicDefs?.()) return;
   const defs = [
     {
-      id: "strategic-arrow-attack",
-      path: "M 0 5 L 8 1.8 L 7 5 L 8 8.2 z",
-      fill: "#7f1d1d",
-      stroke: "#f5d7d3",
-      strokeWidth: 0.45,
-    },
-    {
       id: "strategic-arrow-retreat",
-      path: "M 1 5 L 8 2 L 6.6 5 L 8 8 z",
+      path: "M 10 5 L 2 2 L 3.4 5 L 2 8 z",
       fill: "#9a3412",
       stroke: "#f3dec6",
       strokeWidth: 0.45,
     },
     {
       id: "strategic-arrow-supply",
-      path: "M 0 5 L 6 2.5 L 6 4.2 L 8 4.2 L 8 5.8 L 6 5.8 L 6 7.5 z",
+      path: "M 10 5 L 4 2.5 L 4 4.2 L 2 4.2 L 2 5.8 L 4 5.8 L 4 7.5 z",
       fill: "#475569",
       stroke: "#dbe2eb",
       strokeWidth: 0.5,
     },
     {
       id: "strategic-arrow-naval",
-      path: "M 0 5 L 7 1.6 L 6 5 L 7 8.4 z",
+      path: "M 10 5 L 3 1.6 L 4 5 L 3 8.4 z",
       fill: "#1e3a8a",
       stroke: "#d8e6ff",
       strokeWidth: 0.45,
@@ -75,7 +69,7 @@ function renderStrategicDefs() {
     .append("marker")
     .attr("class", "strategic-marker")
     .attr("markerUnits", "strokeWidth")
-    .attr("orient", "auto-start-reverse")
+    .attr("orient", "auto")
     .attr("refX", 10)
     .attr("refY", 5)
     .attr("markerWidth", 11)
@@ -147,7 +141,7 @@ function createReadableLabelPath(points, curved) {
   }
 }
 
-function renderOperationLabels(groups, isLine) {
+function renderOperationLabels(groups, isLine, zoom) {
   const candidates = [];
   const plates = [];
   groups.each(function (datum, index) {
@@ -157,12 +151,12 @@ function renderOperationLabels(groups, isLine) {
     const anchor = datum.labelAnchor;
     label.attr("display", entity.label && anchor ? null : "none")
       .attr("transform", `translate(${anchor?.[0] ?? -9999},${anchor?.[1] ?? -9999})`);
-    const size = entity.labelSize ?? 9;
+    const size = (entity.labelSize ?? 9) / zoom;
     const text = label.select("text")
       .attr("text-anchor", "middle").attr("dominant-baseline", "central")
       .attr("font-family", strategicLineLabelFont).attr("font-size", size)
       .attr("font-weight", isLine ? 700 : 600).attr("letter-spacing", isLine ? "0.05em" : "0.04em")
-      .attr("fill", "#1f2937").attr("dy", null).attr("stroke", null).attr("paint-order", null)
+      .attr("fill", "#1f2937").attr("dy", null).attr("stroke", null).attr("stroke-width", null).attr("paint-order", null)
       .text(entity.label || "");
     const plate = label.select("rect").attr("display", null);
     const d = entity.label && entity.labelOnPath && !datum.geometryPreset?.closed
@@ -194,18 +188,37 @@ function renderOperationLabels(groups, isLine) {
   });
   for (const { text, plate } of plates) {
     const bbox = text.node().getBBox?.();
-    const width = bbox ? bbox.width + (isLine ? 12 : 10) : (isLine ? 56 : 48);
-    const height = bbox ? bbox.height + 6 : 16;
+    const width = bbox ? bbox.width + (isLine ? 12 : 10) / zoom : (isLine ? 56 : 48) / zoom;
+    const height = bbox ? bbox.height + 6 / zoom : 16 / zoom;
     plate.attr("x", -width / 2).attr("y", -height / 2).attr("width", width).attr("height", height)
-      .attr("rx", 2).attr("ry", 2).attr("fill", isLine ? "rgba(248, 244, 233, 0.94)" : "rgba(248, 244, 233, 0.92)")
-      .attr("stroke", "rgba(55, 65, 81, 0.55)").attr("stroke-width", 0.8);
+      .attr("rx", 2 / zoom).attr("ry", 2 / zoom).attr("fill", isLine ? "rgba(248, 244, 233, 0.94)" : "rgba(248, 244, 233, 0.92)")
+      .attr("stroke", "rgba(55, 65, 81, 0.55)").attr("stroke-width", 0.8 / zoom);
   }
   for (const { label, text, plate, id, entity, width } of fits) {
     label.attr("transform", null);
     plate.attr("display", "none");
-    text.text("").attr("dy", width / 2 + 2).attr("stroke", "#f8f4e9").attr("paint-order", "stroke")
+    text.text("").attr("dy", (width / 2 + 2) / zoom).attr("stroke-width", 1 / zoom).attr("stroke", "#f8f4e9").attr("paint-order", "stroke")
       .append("textPath").attr("href", `#${id}`).attr("startOffset", "50%").text(entity.label);
   }
+}
+
+function getOperationRenderData(entity, kind, geometryPreset, stylePreset, zoom) {
+  const closed = geometryPreset.closed === true;
+  const segments = projectOperationSegments(entity.points, { closed });
+  const width = entity.width > 0 ? entity.width : stylePreset.width;
+  const geometry = createOperationLineGeometry(segments, globalThis.d3, {
+    kind, width, zoom, closed, curved: geometryPreset.curved !== false, flipped: entity.flipped === true,
+  });
+  if (!geometry.path) return null;
+  const labelPoints = closed && entity.label
+    ? projectOperationSegments(entity.points).reduce((best, segment) => segment.length > best.length ? segment : best, [])
+    : geometry.projectedPoints;
+  return {
+    ...geometry, geometryPreset, stylePreset, width,
+    dasharray: stylePreset.dasharray?.split(" ").map(n => n / zoom).join(" "),
+    opacity: entity.opacity ?? stylePreset.opacity,
+    labelAnchor: getOperationGraphicLabelAnchor(labelPoints, { closed, zoom }),
+  };
 }
 
 function renderOperationalLinesOverlay() {
@@ -213,27 +226,18 @@ function renderOperationalLinesOverlay() {
   if (!operationalLinesGroup) return;
   const hidden = state.annotationView?.showOperationalLines === false;
   operationalLinesGroup.attr("display", hidden ? "none" : null);
+  renderOperationGraphicsEditorOverlay();
   if (hidden) return;
   renderStrategicDefs();
   ensureOperationalLineEditorState();
   const lines = Array.isArray(state.operationalLines) ? state.operationalLines : [];
   const selectedId = String(state.operationalLineEditor?.selectedId || "");
+  const zoom = state.zoomTransform?.k || 1;
   const rendered = lines
     .map((line) => {
       const stylePreset = getOperationalLinePreset(line.stylePreset || line.kind);
-      const projectedPoints = projectStrategicPoints(line.points);
-      const path = createOperationGraphicPath(line.points, {
-        closed: false,
-        curved: stylePreset.curved !== false,
-      });
-      if (!path) return null;
-      return {
-        line,
-        stylePreset,
-        path,
-        projectedPoints,
-        labelAnchor: getOperationGraphicLabelAnchor(projectedPoints, { closed: false }),
-      };
+      const data = getOperationRenderData(line, line.kind || "frontline", stylePreset, stylePreset, zoom);
+      return data && { line, ...data };
     })
     .filter(Boolean);
 
@@ -244,6 +248,7 @@ function renderOperationalLinesOverlay() {
   const groupEnter = groups.enter().append("g").attr("class", "operational-line");
   groupEnter.append("path").attr("class", "operational-line-casing");
   groupEnter.append("path").attr("class", "operational-line-path");
+  groupEnter.append("path").attr("class", "operational-line-decoration").attr("pointer-events", "none");
   groupEnter.append("path").attr("class", "operational-line-hit");
   const labelEnter = groupEnter.append("g").attr("class", "operational-line-label");
   labelEnter.append("rect");
@@ -251,40 +256,41 @@ function renderOperationalLinesOverlay() {
 
   const merged = groupEnter.merge(groups);
   merged.select("path.operational-line-casing")
-    .attr("d", (d) => d.path)
+    .attr("d", (d) => d.ribbon ? d.decoration : d.path)
+    .attr("pointer-events", "none")
     .attr("fill", "none")
-    .attr("stroke", (d) => (d.line.id === selectedId ? "rgba(248, 244, 233, 0.96)" : "rgba(17, 24, 39, 0.5)"))
-    .attr("stroke-width", (d) => {
-      const baseWidth = d.line.width > 0 ? d.line.width : d.stylePreset.width;
-      return baseWidth + (d.line.id === selectedId ? 2.2 : 1.4);
-    })
+    .attr("stroke", (d) => d.line.id === selectedId ? "#ffffff" : "#f8f4e9")
+    .attr("stroke-width", (d) => ((d.ribbon ? 0 : d.width) + (d.line.id === selectedId ? 3.6 : 2)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
-    .attr("stroke-dasharray", (d) => d.stylePreset.dasharray || null)
-    .attr("opacity", (d) => (d.line.id === selectedId ? 0.95 : 0.72));
+    .attr("stroke-dasharray", (d) => d.dasharray)
+    .attr("opacity", (d) => d.opacity);
 
   merged.select("path.operational-line-path")
-    .attr("d", (d) => d.path)
-    .attr("fill", "none")
+    .attr("d", (d) => d.ribbon ? d.decoration : d.path)
+    .attr("pointer-events", "none")
+    .attr("fill", (d) => d.ribbon ? (d.line.stroke || d.stylePreset.stroke) : "none")
     .attr("stroke", (d) => d.line.stroke || d.stylePreset.stroke)
-    .attr("stroke-width", (d) => {
-      const baseWidth = d.line.width > 0 ? d.line.width : d.stylePreset.width;
-      return d.line.id === selectedId ? baseWidth + 0.6 : baseWidth;
-    })
+    .attr("stroke-width", (d) => d.ribbon ? 0 : (d.width + (d.line.id === selectedId ? 0.6 : 0)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
-    .attr("stroke-dasharray", (d) => d.stylePreset.dasharray || null)
-    .attr("opacity", (d) => Number.isFinite(Number(d.line.opacity)) ? Number(d.line.opacity) : d.stylePreset.opacity)
+    .attr("stroke-dasharray", (d) => d.dasharray)
+    .attr("opacity", (d) => d.opacity)
     .attr("marker-end", (d) => d.stylePreset.markerEnd || null);
+
+  merged.select("path.operational-line-decoration")
+    .attr("d", (d) => d.ribbon ? null : d.decoration)
+    .attr("fill", (d) => d.line.stroke || d.stylePreset.stroke)
+    .attr("opacity", (d) => d.opacity);
 
   merged.select("path.operational-line-hit")
     .attr("d", (d) => d.path)
     .attr("fill", "none")
     .attr("stroke", "transparent")
-    .attr("stroke-width", (d) => Math.max(14, (d.line.width > 0 ? d.line.width : d.stylePreset.width) + 8))
+    .attr("stroke-width", (d) => Math.max(14, d.width + 8) / zoom)
     .attr("pointer-events", "stroke");
 
-  renderOperationLabels(merged, true);
+  renderOperationLabels(merged, true, zoom);
 
   merged.on("click", (event, datum) => {
     event.stopPropagation();
@@ -300,7 +306,6 @@ function renderOperationGraphicsOverlay() {
   if (!operationGraphicsGroup) return;
   const hidden = state.annotationView?.showOperationGraphics === false;
   operationGraphicsGroup.attr("display", hidden ? "none" : null);
-  groupGetters.getOperationGraphicsEditorGroup?.()?.attr("display", hidden ? "none" : null);
   if (hidden) {
     renderOperationGraphicsEditorOverlay();
     return;
@@ -308,24 +313,13 @@ function renderOperationGraphicsOverlay() {
   renderStrategicDefs();
   const graphics = Array.isArray(state.operationGraphics) ? state.operationGraphics : [];
   const selectedId = String(state.operationGraphicsEditor?.selectedId || "");
+  const zoom = state.zoomTransform?.k || 1;
   const rendered = graphics
     .map((graphic) => {
       const geometryPreset = getOperationGraphicPreset(graphic.kind);
       const stylePreset = getOperationGraphicPreset(graphic.stylePreset || graphic.kind);
-      const projectedPoints = projectStrategicPoints(graphic.points);
-      const path = createOperationGraphicPath(graphic.points, {
-        closed: geometryPreset.closed,
-        curved: geometryPreset.curved,
-      });
-      if (!path) return null;
-      return {
-        graphic,
-        geometryPreset,
-        stylePreset,
-        path,
-        projectedPoints,
-        labelAnchor: getOperationGraphicLabelAnchor(projectedPoints, { closed: geometryPreset.closed }),
-      };
+      const data = getOperationRenderData(graphic, graphic.kind || "attack", geometryPreset, stylePreset, zoom);
+      return data && { graphic, ...data };
     })
     .filter(Boolean);
 
@@ -336,6 +330,7 @@ function renderOperationGraphicsOverlay() {
   const groupEnter = groups.enter().append("g").attr("class", "operation-graphic");
   groupEnter.append("path").attr("class", "operation-graphic-casing");
   groupEnter.append("path").attr("class", "operation-graphic-path");
+  groupEnter.append("path").attr("class", "operation-graphic-decoration").attr("pointer-events", "none");
   groupEnter.append("path").attr("class", "operation-graphic-hit");
   const labelEnter = groupEnter.append("g").attr("class", "operation-graphic-label");
   labelEnter.append("rect");
@@ -343,41 +338,42 @@ function renderOperationGraphicsOverlay() {
 
   const merged = groupEnter.merge(groups);
   merged.select("path.operation-graphic-casing")
-    .attr("d", (d) => d.path)
+    .attr("d", (d) => d.ribbon ? d.decoration : d.path)
+    .attr("pointer-events", "none")
     .attr("fill", "none")
-    .attr("stroke", (d) => (d.graphic.id === selectedId ? "rgba(248, 244, 233, 0.92)" : "rgba(17, 24, 39, 0.45)"))
-    .attr("stroke-width", (d) => {
-      const baseWidth = d.graphic.width > 0 ? d.graphic.width : d.stylePreset.width;
-      return baseWidth + (d.graphic.id === selectedId ? 1.8 : 1.2);
-    })
+    .attr("stroke", (d) => d.graphic.id === selectedId ? "#ffffff" : d.ribbon ? "#f8f4e9" : "rgba(17, 24, 39, 0.45)")
+    .attr("stroke-width", (d) => (d.ribbon ? (d.graphic.id === selectedId ? 3.6 : 2) : d.width + (d.graphic.id === selectedId ? 1.8 : 1.2)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
-    .attr("stroke-dasharray", (d) => d.stylePreset.dasharray || null)
-    .attr("opacity", (d) => (d.graphic.id === selectedId ? 0.95 : 0.68))
+    .attr("stroke-dasharray", (d) => d.dasharray)
+    .attr("opacity", (d) => d.ribbon ? d.opacity : d.opacity * (d.graphic.id === selectedId ? 0.95 : 0.68))
     .attr("marker-end", null);
 
   merged.select("path.operation-graphic-path")
-    .attr("d", (d) => d.path)
-    .attr("fill", (d) => (d.geometryPreset.closed ? "rgba(15, 23, 42, 0.04)" : "none"))
+    .attr("d", (d) => d.ribbon ? d.decoration : d.path)
+    .attr("pointer-events", "none")
+    .attr("fill", (d) => d.ribbon ? (d.graphic.stroke || d.stylePreset.stroke) : (d.geometryPreset.closed ? "rgba(15, 23, 42, 0.04)" : "none"))
     .attr("stroke", (d) => d.graphic.stroke || d.stylePreset.stroke)
-    .attr("stroke-width", (d) => {
-      const baseWidth = d.graphic.width > 0 ? d.graphic.width : d.stylePreset.width;
-      return d.graphic.id === selectedId ? baseWidth + 0.4 : baseWidth;
-    })
+    .attr("stroke-width", (d) => d.ribbon ? 0 : (d.width + (d.graphic.id === selectedId ? 0.4 : 0)) / zoom)
     .attr("stroke-linecap", "round")
     .attr("stroke-linejoin", "round")
-    .attr("stroke-dasharray", (d) => d.stylePreset.dasharray || null)
-    .attr("opacity", (d) => Number.isFinite(Number(d.graphic.opacity)) ? Number(d.graphic.opacity) : d.stylePreset.opacity)
+    .attr("stroke-dasharray", (d) => d.dasharray)
+    .attr("opacity", (d) => d.opacity)
     .attr("marker-end", (d) => d.stylePreset.markerEnd || null);
+
+  merged.select("path.operation-graphic-decoration")
+    .attr("d", (d) => d.ribbon ? null : d.decoration)
+    .attr("fill", (d) => d.graphic.stroke || d.stylePreset.stroke)
+    .attr("opacity", (d) => d.opacity);
 
   merged.select("path.operation-graphic-hit")
     .attr("d", (d) => d.path)
     .attr("fill", "none")
     .attr("stroke", "transparent")
-    .attr("stroke-width", (d) => Math.max(10, (d.graphic.width > 0 ? d.graphic.width : d.stylePreset.width) + 7))
+    .attr("stroke-width", (d) => Math.max(10, d.width + 7) / zoom)
     .attr("pointer-events", "stroke");
 
-  renderOperationLabels(merged, false);
+  renderOperationLabels(merged, false, zoom);
 
   merged.on("click", (event, datum) => {
     event.stopPropagation();

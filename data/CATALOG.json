@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1385,
+    "entries": 1389,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -50,6 +50,7 @@
       "river_partitions": 6,
       "runtime_asset_registry": 1,
       "runtime_political_topology": 1,
+      "scenario_annotation_pack": 4,
       "scenario_country_stats": 3,
       "scenario_country_stats_manifest": 1,
       "scenario_registry": 1,
@@ -78,11 +79,11 @@
     "by_format": {
       "geojson": 157,
       "javascript": 2,
-      "json": 1054,
+      "json": 1058,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1383,
+      "json": 1387,
       "module": 2
     }
   },
@@ -596,6 +597,58 @@
       "schemaRef": "schema://json/object/v1",
       "hashRef": "",
       "owner": "runtime_asset_registry.assets.defense_line_presets",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "annotation_pack_hoi4_1936",
+      "url": "data/operational_presets/packs/hoi4_1936.json",
+      "role": "scenario_annotation_pack",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.annotation_pack_hoi4_1936",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "annotation_pack_hoi4_1939",
+      "url": "data/operational_presets/packs/hoi4_1939.json",
+      "role": "scenario_annotation_pack",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.annotation_pack_hoi4_1939",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "annotation_pack_rcw_1919",
+      "url": "data/operational_presets/packs/rcw_1919.json",
+      "role": "scenario_annotation_pack",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.annotation_pack_rcw_1919",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "annotation_pack_tno_1962",
+      "url": "data/operational_presets/packs/tno_1962.json",
+      "role": "scenario_annotation_pack",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.annotation_pack_tno_1962",
       "cachePolicy": "default",
       "sourceId": "",
       "readMode": "json",

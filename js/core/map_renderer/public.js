@@ -52,6 +52,7 @@ export {
   deleteSelectedOperationGraphicVertex,
   deleteSelectedOperationalLine,
   addScenarioDefenseLinePresets,
+  addScenarioAnnotationPresets,
   deleteSelectedUnitCounter,
   finishOperationGraphicDraw,
   finishOperationalLineDraw,

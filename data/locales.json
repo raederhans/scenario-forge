@@ -294018,6 +294018,14 @@
       "en": "Add parent group",
       "zh": "添加上级地块组"
     },
+    "Add preset lines and arrows": {
+      "en": "Add preset lines and arrows",
+      "zh": "加入预置战线与箭头"
+    },
+    "Add preset unit deployments": {
+      "en": "Add preset unit deployments",
+      "zh": "加入预置部队部署"
+    },
     "Add scenario defense lines": {
       "en": "Add scenario defense lines",
       "zh": "添加剧本预置防线"
@@ -294041,6 +294049,10 @@
     "Added {count} defense lines": {
       "en": "Added {count} defense lines",
       "zh": "已添加 {count} 条防线"
+    },
+    "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
+      "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.",
+      "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。"
     },
     "Adjacency unavailable. Filling matching parcels in the current view.": {
       "en": "Adjacency unavailable. Filling matching parcels in the current view.",
@@ -294519,6 +294531,10 @@
     "Attack": {
       "en": "Attack",
       "zh": "进攻"
+    },
+    "Attack Style": {
+      "en": "Attack Style",
+      "zh": "进攻样式"
     },
     "Attribution": {
       "en": "Attribution",
@@ -296707,6 +296723,10 @@
       "en": "Delete Selected",
       "zh": "删除所选"
     },
+    "Delete Vertex": {
+      "en": "Delete Vertex",
+      "zh": "删除顶点"
+    },
     "Delete Zone": {
       "en": "Delete Zone",
       "zh": "删除区域"
@@ -297135,6 +297155,22 @@
       "en": "Drag with two fingers to pan",
       "zh": "双指拖动平移"
     },
+    "Draw Defensive Line": {
+      "en": "Defensive Line",
+      "zh": "防守线"
+    },
+    "Draw Frontline": {
+      "en": "Frontline",
+      "zh": "作战前线"
+    },
+    "Draw Offensive Line": {
+      "en": "Offensive Line",
+      "zh": "进攻线"
+    },
+    "Draw Spearhead Line": {
+      "en": "Spearhead Line",
+      "zh": "穿插线"
+    },
     "Draw operation graphic": {
       "en": "Draw operation graphic",
       "zh": "绘制作战图形"
@@ -297390,6 +297426,10 @@
     "Encirclement": {
       "en": "Encirclement",
       "zh": "包围"
+    },
+    "Encirclement Style": {
+      "en": "Encirclement Style",
+      "zh": "合围样式"
     },
     "Encoding image…": {
       "en": "Encoding image…",
@@ -297985,6 +298025,10 @@
     "Flat Blue keeps the ocean fill clean with no bathymetry overlay.": {
       "en": "Flat Blue keeps the ocean fill clean with no bathymetry overlay.",
       "zh": "纯蓝模式仅保留干净的海洋底色，不叠加测深效果。"
+    },
+    "Flip Side": {
+      "en": "Flip Side",
+      "zh": "翻转朝向"
     },
     "Follow style": {
       "en": "Follow style",
@@ -300153,7 +300197,7 @@
     },
     "More points required": {
       "en": "More points required",
-      "zh": "需要更多积分"
+      "zh": "还需要更多顶点"
     },
     "Motorway": {
       "en": "Motorway",
@@ -300286,6 +300330,10 @@
     "Naval": {
       "en": "Naval",
       "zh": "海军"
+    },
+    "Naval Style": {
+      "en": "Naval Style",
+      "zh": "海军样式"
     },
     "Navigation": {
       "en": "Navigation",
@@ -302569,6 +302617,10 @@
       "en": "Retreat",
       "zh": "撤退"
     },
+    "Retreat Style": {
+      "en": "Retreat Style",
+      "zh": "撤退样式"
+    },
     "Retry": {
       "en": "Retry",
       "zh": "重试"
@@ -304524,6 +304576,10 @@
       "en": "Supply",
       "zh": "补给"
     },
+    "Supply Style": {
+      "en": "Supply Style",
+      "zh": "补给样式"
+    },
     "Suppress short primary": {
       "en": "Suppress short primary",
       "zh": "抑制短初级"
@@ -304935,6 +304991,10 @@
     "Theater": {
       "en": "Theater",
       "zh": "战区"
+    },
+    "Theater Style": {
+      "en": "Theater Style",
+      "zh": "战区样式"
     },
     "Thematic": {
       "en": "Thematic",
@@ -306470,10 +306530,6 @@
       "en": "≈ {km} km",
       "zh": "约 {km} 公里"
     },
-    "作战前线": {
-      "en": "作战前线",
-      "zh": "作战前线"
-    },
     "先生成或填充地图颜色，再在这里修改图例名称。": {
       "en": "Generate or fill map colors first, then rename legend entries here.",
       "zh": "先生成或填充地图颜色，再在这里修改图例名称。"
@@ -306505,18 +306561,6 @@
     "生成模式": {
       "en": "Generation Mode",
       "zh": "生成模式"
-    },
-    "穿插线": {
-      "en": "穿插线",
-      "zh": "穿插线"
-    },
-    "进攻线": {
-      "en": "进攻线",
-      "zh": "进攻线"
-    },
-    "防守线": {
-      "en": "防守线",
-      "zh": "防守线"
     },
     "面积模式优先现代大国排序": {
       "en": "Prefer modern major-power order for area modes",
