@@ -1,4 +1,5 @@
 import {
+  createOperationLineGeometry,
   getOperationalLinePreset,
   normalizeOperationGraphicStylePreset,
   normalizeOperationGraphicStroke,
@@ -15,7 +16,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
   ensureOperationGraphicsEditorState,
   getOperationGraphicById,
   getOperationalLineById,
-  createOperationGraphicPath,
+  projectOperationSegments,
   getProjectedPoint,
   getStrategicOverlayRuntimeOwner,
   getMapLonLatFromEvent,
@@ -35,6 +36,8 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       mode: editor.active ? "draw" : "edit",
       collection: isLine ? "operationalLines" : "operationGraphics",
       points: entity.points,
+      kind: entity.kind,
+      flipped: entity.flipped,
       geometryPreset: preset(entity.kind),
       stylePreset: preset(style),
       stroke: normalizeOperationGraphicStroke(entity.stroke),
@@ -60,11 +63,14 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       return;
     }
     const { collection, geometryPreset, stylePreset } = editorModel;
-    const previewPath = createOperationGraphicPath(points, {
-      closed: !!geometryPreset.closed && points.length >= 3,
-      curved: stylePreset.curved !== false,
+    const closed = !!geometryPreset.closed && points.length >= 3;
+    const width = editorModel.width || stylePreset.width;
+    const zoom = runtimeState.zoomTransform?.k || 1;
+    const segments = isDrawing ? projectOperationSegments(points, { closed }) : [];
+    const geometry = createOperationLineGeometry(segments, globalThis.d3, {
+      kind: editorModel.kind, flipped: editorModel.flipped, width, zoom, closed, curved: stylePreset.curved !== false,
     });
-    const previewData = previewPath ? [{ id: "preview", d: previewPath, closed: !!geometryPreset.closed && points.length >= 3 }] : [];
+    const previewData = geometry.path ? [{ id: "preview" }] : [];
     const pathSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
       .selectAll("path.operation-graphics-editor-path")
       .data(previewData, (d) => d.id);
@@ -76,18 +82,23 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .attr("pointer-events", "none")
-      .attr("vector-effect", "non-scaling-stroke")
       .merge(pathSelection)
-      .attr("d", (d) => d.d)
-      .attr("fill", (d) => (d.closed ? "rgba(59, 130, 246, 0.08)" : "none"))
+      .attr("d", geometry.ribbon ? geometry.decoration : geometry.path)
+      .attr("fill", geometry.ribbon ? (editorModel.stroke || stylePreset.stroke) : closed ? "rgba(59, 130, 246, 0.08)" : "none")
       .attr("stroke", editorModel.stroke || stylePreset.stroke)
-      .attr("stroke-width", Math.max(1.5, editorModel.width || stylePreset.width))
+      .attr("stroke-width", geometry.ribbon ? 0 : width / zoom)
       .attr("stroke-linecap", "round")
       .attr("stroke-linejoin", "round")
-      .attr("stroke-dasharray", stylePreset.dasharray || "8 4")
-      .attr("opacity", Number.isFinite(Number(editorModel.opacity)) ? editorModel.opacity : stylePreset.opacity);
+      .attr("stroke-dasharray", stylePreset.dasharray?.split(" ").map(n => n / zoom).join(" ") || null)
+      .attr("marker-end", stylePreset.markerEnd)
+      .attr("opacity", editorModel.opacity);
 
     pathSelection.exit().remove();
+    rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("path.operation-graphics-editor-decoration")
+      .data(!geometry.ribbon && geometry.decoration ? [geometry.decoration] : [])
+      .join("path").attr("class", "operation-graphics-editor-decoration")
+      .attr("d", d => d).attr("fill", editorModel.stroke || stylePreset.stroke)
+      .attr("opacity", editorModel.opacity).attr("pointer-events", "none");
 
     const pointSelection = rendererSurfaceHost.getOperationGraphicsEditorGroup()
       .selectAll("circle.operation-graphics-editor-point")

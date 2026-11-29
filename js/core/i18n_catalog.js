@@ -2982,6 +2982,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "删除所选",
     "en": "Delete Selected"
   },
+  "Flip Side": {
+    "zh": "翻转朝向",
+    "en": "Flip Side"
+  },
   "Delete Vertex": {
     "zh": "删除顶点",
     "en": "Delete Vertex"

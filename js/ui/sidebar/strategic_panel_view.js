@@ -1,4 +1,5 @@
-import { applyMapLabelStyleToPreset, freezeVisibleCountryLabels } from "../../core/map_renderer/public.js";
+import { applyMapLabelStyleToPreset, freezeVisibleCountryLabels, updateSelectedOperationalLine } from "../../core/map_renderer/public.js";
+import { STATE_BUS_EVENTS, subscribeStateBusEvent } from "../../core/state/index.js";
 import { createUnitCounterPreview } from "./unit_counter_preview.js";
 import { createButton } from "../components/button.js";
 import { createTextInput } from "../components/text_input.js";
@@ -277,6 +278,18 @@ export function createStrategicPanelView({
     operationalLineStyleRow.appendChild(operationalLineWidthInput);
     operationalLineStyleRow.appendChild(operationalLineOpacityInput);
     appendOperationLabelControls(operationalLineStyleRow, "operationalLine");
+    const flipLabel = buildCheckboxLabel("operationalLineFlipSideInput", "Flip Side", "checkbox-label");
+    const flipInput = flipLabel.querySelector("input");
+    const syncFlipSide = () => {
+      const editor = runtimeState.operationalLineEditor;
+      const line = runtimeState.operationalLines?.find(item => item.id === editor?.selectedId);
+      flipInput.disabled = editor?.active || !["frontline", "defensive_line"].includes(line?.kind);
+      flipInput.checked = !flipInput.disabled && line.flipped === true;
+    };
+    flipInput.addEventListener("change", () => updateSelectedOperationalLine({ flipped: flipInput.checked }));
+    subscribeStateBusEvent(STATE_BUS_EVENTS.UPDATE_STRATEGIC_OVERLAY_UI, syncFlipSide);
+    syncFlipSide();
+    operationalLineStyleRow.appendChild(flipLabel);
 
     const operationalLineEditorHint = document.createElement("p");
     operationalLineEditorHint.id = "operationalLineEditorHint";

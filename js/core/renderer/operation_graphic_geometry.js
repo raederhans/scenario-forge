@@ -28,7 +28,7 @@ function unwrapCoordinates(coordinates) {
 export function projectOperationGraphicSegments(points, projection, d3, { closed = false } = {}) {
   const coordinates = (Array.isArray(points) ? points : []).filter((point) =>
     Array.isArray(point) && Number.isFinite(Number(point[0])) && Number.isFinite(Number(point[1])));
-  if (!projection || coordinates.length < 2) return [];
+  if (!projection || coordinates.length < (closed ? 3 : 2)) return [];
   const projected = coordinates.map(projection).filter((point) =>
     point && Number.isFinite(point[0]) && Number.isFinite(point[1]));
   if (!projection.stream || !d3?.geoStream) return projected.length >= 2 ? [projected] : [];
@@ -60,10 +60,133 @@ export function projectOperationGraphicSegments(points, projection, d3, { closed
 export function createProjectedOperationGraphicPath(points, projection, d3, { closed = false, curved = true } = {}) {
   if (!d3?.line || !Array.isArray(points) || points.length < (closed ? 3 : 2)) return "";
   const segments = projectOperationGraphicSegments(points, projection, d3, { closed });
-  const curve = closed
-    ? (curved && segments.length === 1 ? d3.curveCatmullRomClosed.alpha(0.5) : d3.curveLinearClosed)
+  return segments.map(d3.line().curve(operationCurve(d3, closed, curved, segments.length))).join("");
+}
+
+function operationCurve(d3, closed, curved, count) {
+  return closed
+    ? (curved && count === 1 ? d3.curveCatmullRomClosed.alpha(0.5) : d3.curveLinearClosed)
     : (curved ? d3.curveCatmullRom.alpha(0.5) : d3.curveLinear);
-  return segments.map((segment) => d3.line().curve(curve)(segment) || "").join("");
+}
+
+function sampleCurve(line, segment, tolerance) {
+  const points = [];
+  function add(x, y) {
+    const last = points.at(-1);
+    if (!last || x !== last[0] || y !== last[1]) points.push([x, y]);
+  }
+  line.context({
+    moveTo: add, lineTo: add,
+    closePath() { add(...points[0]); },
+    bezierCurveTo(ax, ay, bx, by, x, y) {
+      const [sx, sy] = points.at(-1);
+      const bend = Math.max(Math.hypot(sx - 2 * ax + bx, sy - 2 * ay + by),
+        Math.hypot(ax - 2 * bx + x, ay - 2 * by + y));
+      const steps = Math.max(1, Math.ceil(Math.sqrt(bend / tolerance)));
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        add(u ** 3 * sx + 3 * u * t * (u * ax + t * bx) + t ** 3 * x,
+          u ** 3 * sy + 3 * u * t * (u * ay + t * by) + t ** 3 * y);
+      }
+    },
+  })(segment);
+  const distances = [0];
+  for (let i = 1; i < points.length; i++) {
+    distances.push(distances[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  }
+  return { points, distances, length: distances.at(-1) };
+}
+
+function frameAt(curve, distance, d3) {
+  const { points, distances } = curve;
+  const i = Math.min(points.length - 2, d3.bisectRight(distances, distance) - 1);
+  const [x, y] = points[i], [ex, ey] = points[i + 1];
+  const length = distances[i + 1] - distances[i];
+  const dx = (ex - x) / length, dy = (ey - y) / length;
+  return { x: x + dx * (distance - distances[i]), y: y + dy * (distance - distances[i]), dx, dy };
+}
+
+function offset({ x, y, dx, dy }, along, across) {
+  return [x + dx * along - dy * across, y + dy * along + dx * across];
+}
+
+function polygonPath(points) {
+  return `M${points.join("L")}Z`;
+}
+
+function ribbonPath(curve, start, shaftLength, breadth, head, d3) {
+  const neck = curve.length - head;
+  const left = [], right = [];
+  for (const distance of [...curve.distances.filter(d => d < neck), neck]) {
+    const frame = frameAt(curve, distance, d3);
+    const radius = breadth * (0.28 + 0.72 * (start + distance) / shaftLength);
+    left.push(offset(frame, 0, radius));
+    right.push(offset(frame, 0, -radius));
+  }
+  if (head) {
+    const frame = frameAt(curve, neck, d3);
+    const tip = curve.points.at(-1);
+    const dx = tip[0] - frame.x, dy = tip[1] - frame.y;
+    const span = Math.hypot(dx, dy);
+    if (span) {
+      const axis = { ...frame, dx: dx / span, dy: dy / span };
+      left.push(offset(axis, 0, breadth * 1.9), tip, offset(axis, 0, -breadth * 1.9));
+    }
+  }
+  return polygonPath([...left, ...right.reverse()]);
+}
+
+function toothPaths(curve, kind, size, side, closed, d3) {
+  const shapes = [];
+  const count = Math.floor(curve.length / (size * 9));
+  for (let j = 0; j < count; j++) {
+    const frame = frameAt(curve, curve.length * (j + 0.5) / count, d3);
+    const depth = side * size * 3;
+    const outer = kind === "defensive_line"
+      ? [offset(frame, -size * 1.6, depth), offset(frame, size * 1.6, depth)]
+      : [offset(frame, 0, depth)];
+    if (closed && !d3.polygonContains(curve.points, outer[0])) continue;
+    shapes.push(polygonPath([offset(frame, -size * 1.6, 0), ...outer, offset(frame, size * 1.6, 0)]));
+  }
+  return shapes.join("");
+}
+
+export function createOperationLineGeometry(segments, d3, { kind, width, zoom = 1, flipped = false, closed = false, curved = true }) {
+  const line = d3.line().curve(operationCurve(d3, closed, curved, segments.length));
+  const path = segments.map(segment => line(segment)).join("");
+  const ribbon = ["attack", "offensive_line", "spearhead_line"].includes(kind);
+  const teeth = ["frontline", "defensive_line"].includes(kind) || (kind === "encirclement" && closed);
+  const shapes = [];
+  if (ribbon || teeth) {
+    const size = width / zoom;
+    const curves = segments.map(segment => {
+      const curve = sampleCurve(line, segment, 0.35 / zoom);
+      if (ribbon && segment.length > 2 && curve.length < size * 8) {
+        const first = segment[0], tip = segment.at(-1);
+        const tail = first[0] === tip[0] && first[1] === tip[1] ? segment.at(-2) : first;
+        return sampleCurve(d3.line(), [tail, tip], 0.35 / zoom);
+      }
+      return curve;
+    }).filter(curve => curve.length > 0);
+    if (ribbon && curves.length) {
+      const total = curves.reduce((sum, curve) => sum + curve.length, 0);
+      const breadth = Math.min(size * { attack: 2.5, offensive_line: 1.7, spearhead_line: 1 }[kind], total / 8);
+      const head = Math.min(curves.at(-1).length * 0.45, breadth * (kind === "spearhead_line" ? 5 : 3));
+      let start = 0;
+      for (const [i, curve] of curves.entries()) {
+        shapes.push(ribbonPath(curve, start, total - head, breadth, i === curves.length - 1 ? head : 0, d3));
+        start += curve.length;
+      }
+    }
+    if (teeth) {
+      for (const curve of curves) {
+        const side = closed ? -Math.sign(d3.polygonArea(curve.points)) : flipped ? -1 : 1;
+        shapes.push(toothPaths(curve, kind, size, side, closed, d3));
+      }
+    }
+  }
+  const projectedPoints = segments.reduce((best, segment) => segment.length > best.length ? segment : best, []);
+  return { path, ribbon, decoration: shapes.join(""), projectedPoints };
 }
 
 export function getLineMidpointFromCoordinates(coordinates = []) {
@@ -139,7 +262,7 @@ export function getOperationGraphicPreset(kind) {
       width: 2.2,
       opacity: 0.9,
       dasharray: null,
-      markerEnd: "url(#strategic-arrow-attack)",
+      markerEnd: null,
       curved: true,
       closed: false,
     },
@@ -174,7 +297,7 @@ export function getOperationGraphicPreset(kind) {
       stroke: "#4c1d95",
       width: 1.7,
       opacity: 0.76,
-      dasharray: "6 4",
+      dasharray: null,
       markerEnd: null,
       curved: true,
       closed: true,
@@ -198,7 +321,7 @@ export function getOperationalLinePreset(kind) {
       stroke: "#6b7280",
       width: 2.1,
       opacity: 0.82,
-      dasharray: "10 5",
+      dasharray: null,
       markerEnd: null,
       curved: true,
       closed: false,
@@ -208,7 +331,7 @@ export function getOperationalLinePreset(kind) {
       width: 2.5,
       opacity: 0.94,
       dasharray: null,
-      markerEnd: "url(#strategic-arrow-attack)",
+      markerEnd: null,
       curved: true,
       closed: false,
     },
@@ -216,8 +339,8 @@ export function getOperationalLinePreset(kind) {
       stroke: "#991b1b",
       width: 2.9,
       opacity: 0.98,
-      dasharray: "14 5 2 5",
-      markerEnd: "url(#strategic-arrow-attack)",
+      dasharray: null,
+      markerEnd: null,
       curved: true,
       closed: false,
     },
@@ -225,7 +348,7 @@ export function getOperationalLinePreset(kind) {
       stroke: "#92400e",
       width: 1.9,
       opacity: 0.82,
-      dasharray: "5 4",
+      dasharray: null,
       markerEnd: null,
       curved: true,
       closed: false,

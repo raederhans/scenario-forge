@@ -298014,6 +298014,10 @@
       "en": "Flat Blue keeps the ocean fill clean with no bathymetry overlay.",
       "zh": "纯蓝模式仅保留干净的海洋底色，不叠加测深效果。"
     },
+    "Flip Side": {
+      "en": "Flip Side",
+      "zh": "翻转朝向"
+    },
     "Follow style": {
       "en": "Follow style",
       "zh": "跟随"

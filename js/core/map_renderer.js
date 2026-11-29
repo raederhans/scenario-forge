@@ -111,7 +111,6 @@ import {
   normalizeOperationGraphicWidth,
   normalizeOperationGraphicOpacity,
   getOperationGraphicLabelAnchor,
-  createProjectedOperationGraphicPath,
   projectOperationGraphicSegments,
   DEFAULT_OPERATION_GRAPHIC_KIND,
   DEFAULT_OPERATIONAL_LINE_KIND,
@@ -1380,8 +1379,7 @@ const getStrategicOverlayHelpersOwner = lazyOwner(() => createStrategicOverlayHe
     getLandFeatureIdFromEvent,
     ensureOperationalLineEditorState,
     getOperationalLinePreset,
-    projectStrategicPoints,
-    createOperationGraphicPath,
+    projectOperationSegments,
     getOperationGraphicLabelAnchor,
     selectOperationalLineById,
     getOperationGraphicPreset,
@@ -11451,13 +11449,8 @@ function getProjectedPoint(coord) {
   return Number.isFinite(x) && Number.isFinite(y) ? [x, y] : null;
 }
 
-function projectStrategicPoints(points = []) {
-  const segments = projectOperationGraphicSegments(points, rendererSurfaceHost.getProjection(), globalThis.d3);
-  return segments.reduce((best, segment) => segment.length > best.length ? segment : best, []);
-}
-
-function createOperationGraphicPath(points = [], { closed = false, curved = true } = {}) {
-  return createProjectedOperationGraphicPath(points, rendererSurfaceHost.getProjection(), globalThis.d3, { closed, curved });
+function projectOperationSegments(points, options) {
+  return projectOperationGraphicSegments(points, rendererSurfaceHost.getProjection(), globalThis.d3, options);
 }
 
 function getOperationGraphicById(id) {
@@ -11477,7 +11470,7 @@ const getOperationGraphicsEditorRenderOwner = lazyOwner(() => createOperationGra
     ensureOperationGraphicsEditorState,
     getOperationGraphicById,
     getOperationalLineById,
-    createOperationGraphicPath,
+    projectOperationSegments,
     getProjectedPoint,
     getStrategicOverlayRuntimeOwner,
     getMapLonLatFromEvent,

@@ -386,6 +386,7 @@ export function createStrategicOverlayRuntimeOwner({
     if (partial.kind !== undefined) entityPatch.kind = nextKind;
     if (partial.label !== undefined) entityPatch.label = String(partial.label || "");
     if (partial.labelSize !== undefined) entityPatch.labelSize = normalizeOperationLabelSize(partial.labelSize);
+    if (partial.flipped !== undefined) entityPatch.flipped = partial.flipped === true;
     if (partial.labelOnPath !== undefined) entityPatch.labelOnPath = partial.labelOnPath === true;
     if (partial.stylePreset !== undefined) entityPatch.stylePreset = normalizeOperationalLineStylePreset(partial.stylePreset, nextKind);
     if (partial.stroke !== undefined) entityPatch.stroke = normalizeOperationGraphicStroke(partial.stroke) || null;

@@ -55,8 +55,7 @@ function renderLabels(t) {
     helpers: {
       ensureOperationalLineEditorState() {},
       getOperationalLinePreset: () => ({ width: 2, curved: false }),
-      projectStrategicPoints: points => points,
-      createOperationGraphicPath: points => context.d3.line()(points),
+      projectOperationSegments: points => [points],
       getOperationGraphicLabelAnchor: () => [12, 8],
     },
   });
