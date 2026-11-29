@@ -17,7 +17,7 @@ import { commitMapLabelMove, deleteMapLabel, normalizeOperationLabelSize, placeM
 import { callRuntimeHook, registerRuntimeHook } from "../../core/state/index.js";
 import { getCountryNameOverride } from "../../core/country_name_overrides.js";
 import { getLocalizedScenarioCountryName } from "../../core/scenario/scenario_country_display.js";
-import { loadDefenseLinePresets, buildScenarioDefenseLineEntries } from "../../core/scenario/defense_line_presets.js";
+import { hasScenarioAnnotationPresets, loadScenarioAnnotationEntries } from "../../core/scenario/scenario_annotation_packs.js";
 import { OPERATIONAL_LINE_KIND_LABELS, OPERATION_GRAPHIC_KIND_LABELS } from "./strategic_overlay/type_labels.js";
 
 export function bindMapLabelPanel({ section, state, startPlacement, refresh, focusGeoBounds, countryName }) {
@@ -234,10 +234,7 @@ export function createStrategicOverlayController({
     return label ? (kindLabel ? `${label} (${kindLabel})` : label) : (kindLabel || String(entry.id || ""));
   };
 
-  let defenseLinePayload;
-  let defenseLineLoading = false;
-  let defenseLineButton;
-  let defenseLineStatus;
+  const presetButtons = [];
   const { mapLabelSection, mapLabelSectionToggle } = elements;
   const countryName = code => getCountryNameOverride(state, code) || getLocalizedScenarioCountryName(state.scenarioCountriesByTag?.[code],
     state.countryNames?.[code] || code, name => t(name, "geo"));
@@ -246,58 +243,44 @@ export function createStrategicOverlayController({
   const placementHint = mapLabelSection?.ownerDocument.getElementById("mapLabelPlacementHint");
   const textTool = mapLabelSection?.ownerDocument.getElementById("toolMapTextBtn");
 
-  function refreshDefenseLinePresets() {
-    if (!defenseLineButton) return;
-    defenseLineButton.textContent = t("Add scenario defense lines", "ui");
-    const presets = defenseLinePayload?.scenarios?.[state.activeScenarioId] || [];
-    const existingIds = new Set((state.operationalLines || []).map((line) => line.id));
-    const present = presets.filter((line) => existingIds.has(`preset_${state.activeScenarioId}_${line.id}`)).length;
-    // The preset file is fetched on first click only, so it never joins startup.
-    defenseLineButton.disabled = defenseLineLoading
-      || (!!defenseLinePayload && (!presets.length || present === presets.length));
-    defenseLineStatus.textContent = presets.length
-      ? t("{count} preset lines; {present} already on map", "ui")
-        .replace("{count}", presets.length).replace("{present}", present)
-      : defenseLinePayload ? t("No preset defense lines for this scenario.", "ui") : "";
-  }
-
-  async function fetchDefenseLinePresets() {
-    defenseLineLoading = true;
-    defenseLineButton.disabled = true;
-    try {
-      defenseLinePayload = await loadDefenseLinePresets({});
-    } catch (error) {
-      defenseLineStatus.textContent = error.message;
-      defenseLineButton.disabled = false;
-    } finally {
-      defenseLineLoading = false;
+  function refreshAnnotationPresets() {
+    for (const { button, group, label } of presetButtons) {
+      button.hidden = !hasScenarioAnnotationPresets(state.activeScenarioId, group);
+      button.textContent = t(label, "ui");
+      button.disabled = !!state.scenarioApplyInFlight;
     }
-    if (defenseLinePayload) refreshDefenseLinePresets();
   }
 
   if (operationalLineStartBtn?.parentElement) {
-    defenseLineButton = document.createElement("button");
-    defenseLineButton.type = "button";
-    defenseLineButton.id = "operationalLinePresetsBtn";
-    defenseLineButton.className = operationalLineStartBtn.className;
-    operationalLineStartBtn.parentElement.append(defenseLineButton);
-    defenseLineStatus = document.createElement("div");
-    defenseLineStatus.className = operationalLineEditorHint?.className || "";
-    defenseLineStatus.setAttribute("role", "status");
-    operationalLineStartBtn.parentElement.after(defenseLineStatus);
-    defenseLineButton.addEventListener("click", async () => {
-      if (!defenseLinePayload) await fetchDefenseLinePresets();
-      if (!defenseLinePayload) return;
-      const entries = buildScenarioDefenseLineEntries(
-        defenseLinePayload, state.activeScenarioId, state.operationalLines,
-        { language: state.currentLanguage }
-      );
-      const count = mapRenderer.addScenarioDefenseLinePresets(entries);
-      if (count && showToast) {
-        showToast(t("Added {count} defense lines", "ui").replace("{count}", count));
-      }
-      refreshDefenseLinePresets();
-    });
+    for (const [group, id, label] of [
+      ["operations", "operationalLinePresetsBtn", "Add preset lines and arrows"],
+      ["deployment", "unitDeploymentPresetsBtn", "Add preset unit deployments"],
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.id = id;
+      button.className = operationalLineStartBtn.className;
+      operationalLineStartBtn.parentElement.append(button);
+      presetButtons.push({ button, group, label });
+      button.addEventListener("click", async () => {
+        const scenarioId = state.activeScenarioId;
+        const requestId = state.latestScenarioApplyRequestId;
+        const isCurrent = () => scenarioId === state.activeScenarioId
+          && requestId === state.latestScenarioApplyRequestId && !state.scenarioApplyInFlight;
+        if (!isCurrent()) return;
+        try {
+          const entries = await loadScenarioAnnotationEntries(scenarioId, group, state.currentLanguage);
+          if (!isCurrent()) return;
+          const counts = mapRenderer.addScenarioAnnotationPresets(entries);
+          showToast(t("Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.", "ui")
+            .replace("{lines}", counts.operationalLines).replace("{arrows}", counts.operationGraphics)
+            .replace("{units}", counts.unitCounters));
+        } catch (error) {
+          if (isCurrent()) showToast(error.message);
+        }
+      });
+    }
+    refreshAnnotationPresets();
   }
 
   const unitCounterCatalog = createUnitCounterCatalog({
@@ -475,7 +458,7 @@ export function createStrategicOverlayController({
   };
 
   const refreshStrategicOverlayUI = ({ scopes = "all" } = {}) => {
-    refreshDefenseLinePresets();
+    refreshAnnotationPresets();
     const normalizedScopes = normalizeStrategicOverlayRefreshScopes(scopes);
     const annotationView = normalizeAnnotationView(state.annotationView);
     for (const toggle of annotationToggles) toggle.checked = annotationView[toggle.dataset.annotationView];
