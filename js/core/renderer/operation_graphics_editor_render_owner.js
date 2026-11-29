@@ -119,12 +119,12 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("aria-hidden", "true");
 
     pointEnter.merge(pointSelection)
-      .attr("r", 4.2)
+      .attr("r", 4.2 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", (_d, index) => (index === editorModel.selectedVertexIndex ? "#0f172a" : "#ffffff"))
       .attr("stroke", editorModel.stroke || stylePreset.stroke)
-      .attr("stroke-width", (_d, index) => (index === editorModel.selectedVertexIndex ? 2 : 1.3))
+      .attr("stroke-width", (_d, index) => (index === editorModel.selectedVertexIndex ? 2 : 1.3) / zoom)
       .attr("pointer-events", isDrawing ? "none" : "all")
       .style("cursor", isDrawing ? "default" : "grab");
 
@@ -169,7 +169,7 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .merge(midpointSelection)
-      .attr("r", 10)
+      .attr("r", 10 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", editorModel.stroke || stylePreset.stroke)
@@ -204,13 +204,13 @@ export function createOperationGraphicsEditorRenderOwner(runtimeState, {
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .merge(midpointVisualSelection)
-      .attr("r", 4.6)
+      .attr("r", 4.6 / zoom)
       .attr("cx", (d) => getProjectedPoint(d.coord)?.[0] ?? -9999)
       .attr("cy", (d) => getProjectedPoint(d.coord)?.[1] ?? -9999)
       .attr("fill", editorModel.stroke || stylePreset.stroke)
       .attr("opacity", 0.72)
       .attr("stroke", "#ffffff")
-      .attr("stroke-width", 1)
+      .attr("stroke-width", 1 / zoom)
       .attr("pointer-events", "none");
 
     rendererSurfaceHost.getOperationGraphicsEditorGroup().selectAll("circle.operation-graphics-editor-point").raise();

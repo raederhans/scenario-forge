@@ -1,4 +1,4 @@
-import { getOperationalLineMinPoints, getOperationGraphicMinPoints } from "../../core/renderer/operation_graphic_geometry.js";
+import { getOperationalLinePreset, getOperationGraphicPreset, getOperationalLineMinPoints, getOperationGraphicMinPoints } from "../../core/renderer/operation_graphic_geometry.js";
 import { readMapLabelField, syncMapLabelField } from "./strategic_panel_view.js";
 import {
   createUnitCounterCatalog,
@@ -595,7 +595,7 @@ export function createStrategicOverlayController({
       operationalLineLabelOnPathInput.checked = labelSource.labelOnPath === true;
     }
     if (operationalLineLabelInput) operationalLineLabelInput.value = String(operationalLineEditor.label || selectedOperationalLine?.label || "");
-    if (operationalLineStrokeInput) operationalLineStrokeInput.value = operationalLineStroke || "#7f1d1d";
+    if (operationalLineStrokeInput) operationalLineStrokeInput.value = operationalLineStroke || getOperationalLinePreset(operationalLineKind).stroke;
     if (operationalLineWidthInput) operationalLineWidthInput.value = String(Number(operationalLineWidth || 0).toFixed(1).replace(/\.0$/, ""));
     if (operationalLineOpacityInput) {
       operationalLineOpacityInput.value = String(Number(operationalLineOpacity || 0).toFixed(2).replace(/0+$/, "").replace(/\.$/, ""));
@@ -678,7 +678,7 @@ export function createStrategicOverlayController({
       operationGraphicPresetSelect.value = operationPreset;
     }
     if (operationGraphicStrokeInput) {
-      operationGraphicStrokeInput.value = operationStroke || "#991b1b";
+      operationGraphicStrokeInput.value = operationStroke || getOperationGraphicPreset(operationPreset).stroke;
     }
     if (operationGraphicWidthInput) {
       operationGraphicWidthInput.value = String(Number(operationWidth || 0).toFixed(1).replace(/\.0$/, ""));
@@ -927,7 +927,7 @@ export function createStrategicOverlayController({
         label: String(operationalLineLabelInput?.value || ""),
         labelSize: state.operationalLineEditor?.labelSize,
         labelOnPath: state.operationalLineEditor?.labelOnPath,
-        stroke: String(operationalLineStrokeInput?.value || ""),
+        stroke: String(state.operationalLineEditor?.stroke || ""),
         width: Number(operationalLineWidthInput?.value || 0),
         opacity: Number(operationalLineOpacityInput?.value || 1),
       });
@@ -1042,7 +1042,7 @@ export function createStrategicOverlayController({
         labelSize: state.operationalLineEditor?.labelSize,
         labelOnPath: state.operationalLineEditor?.labelOnPath,
         stylePreset: nextKind,
-        stroke: String(operationalLineStrokeInput?.value || state.operationalLineEditor?.stroke || ""),
+        stroke: String(state.operationalLineEditor?.stroke || ""),
         width: Number(operationalLineWidthInput?.value || state.operationalLineEditor?.width || 0),
         opacity: Number(operationalLineOpacityInput?.value || state.operationalLineEditor?.opacity || 1),
       });
@@ -1192,7 +1192,7 @@ export function createStrategicOverlayController({
         labelSize: state.operationGraphicsEditor?.labelSize,
         labelOnPath: state.operationGraphicsEditor?.labelOnPath,
         stylePreset: String(operationGraphicPresetSelect?.value || state.operationGraphicsEditor?.stylePreset || "attack"),
-        stroke: String(operationGraphicStrokeInput?.value || state.operationGraphicsEditor?.stroke || ""),
+        stroke: String(state.operationGraphicsEditor?.stroke || ""),
         width: Number(operationGraphicWidthInput?.value || state.operationGraphicsEditor?.width || 0),
         opacity: Number(operationGraphicOpacityInput?.value || state.operationGraphicsEditor?.opacity || 1),
       });

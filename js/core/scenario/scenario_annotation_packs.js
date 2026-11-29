@@ -44,7 +44,7 @@ export async function loadScenarioAnnotationEntries(scenarioId, group, language,
   const path = entry => ({
     ...identity(entry), kind: entry.kind, stylePreset: entry.kind,
     points: entry.points.map(point => [...point]), stroke: null, width: 0, opacity: 1,
-    labelSize: 9, labelOnPath: false,
+    labelSize: 11, labelOnPath: false,
   });
   return {
     operationalLines: [
