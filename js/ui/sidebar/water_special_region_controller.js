@@ -59,20 +59,12 @@ export function createWaterSpecialRegionController({
     clearWaterFamilyOverrideBtn,
     specialRegionInspectorSection,
     scenarioSpecialRegionVisibilityToggle,
-    scenarioSpecialRegionVisibilityHint,
     scenarioReliefOverlayVisibilityToggle,
-    scenarioReliefOverlayVisibilityHint,
     specialRegionSearchInput,
     specialRegionList,
     specialRegionInspectorEmpty,
     specialRegionInspectorSelected,
     specialRegionInspectorDetailHint,
-    specialRegionColorRow,
-    specialRegionColorLabel,
-    specialRegionColorSwatch,
-    specialRegionColorValue,
-    specialRegionColorInput,
-    clearSpecialRegionColorBtn,
   } = elements;
 
   const {
@@ -92,7 +84,6 @@ export function createWaterSpecialRegionController({
   } = helpers;
 
   let waterInspectorColorPickerOpen = false;
-  let specialRegionColorPickerOpen = false;
   const waterInspectorDetail = waterInspectorEmpty?.closest?.("#waterInspectorDetail") || null;
   const waterEmptyHint = waterInspectorEmpty?.querySelector?.("#waterInspectorEmptyHint");
   const lakeSettingsButton = waterInspectorEmpty?.querySelector?.("#waterInspectorLakeSettingsBtn");
@@ -108,12 +99,6 @@ export function createWaterSpecialRegionController({
     if (!waterInspectorColorInput) return;
     waterInspectorColorPickerOpen = false;
     waterInspectorColorInput.blur();
-  };
-
-  const closeSpecialRegionColorPicker = () => {
-    if (!specialRegionColorInput) return;
-    specialRegionColorPickerOpen = false;
-    specialRegionColorInput.blur();
   };
 
   const getWaterSearchTerm = () => (waterSearchInput?.value || "").trim().toLowerCase();
@@ -1271,7 +1256,7 @@ export function createWaterSpecialRegionController({
       !!runtimeState.showScenarioReliefOverlays &&
       (Array.isArray(runtimeState.scenarioReliefOverlaysData?.features) ? runtimeState.scenarioReliefOverlaysData.features.length : 0) > 0;
     const hasScenarioInspectorContent = hasVisibleSpecialRegions || hasVisibleReliefOverlays;
-    const selectedSpecialRegionId = ensureSelectedSpecialRegion();
+    ensureSelectedSpecialRegion();
     if (specialRegionInspectorSection) {
       specialRegionInspectorSection.classList.toggle("hidden", !hasActiveScenario);
       specialRegionInspectorSection.classList.toggle("is-empty-scenario-panel", hasActiveScenario && !hasScenarioInspectorContent);
@@ -1279,11 +1264,9 @@ export function createWaterSpecialRegionController({
     if (scenarioSpecialRegionVisibilityToggle) {
       scenarioSpecialRegionVisibilityToggle.checked = !!runtimeState.showScenarioSpecialRegions;
     }
-    scenarioSpecialRegionVisibilityHint?.classList.add("hidden");
     if (scenarioReliefOverlayVisibilityToggle) {
       scenarioReliefOverlayVisibilityToggle.checked = !!runtimeState.showScenarioReliefOverlays;
     }
-    scenarioReliefOverlayVisibilityHint?.classList.add("hidden");
   };
 
   const renderSpecialRegionInspectorDetail = () => {
@@ -1305,48 +1288,18 @@ export function createWaterSpecialRegionController({
     specialRegionInspectorSelected.classList.toggle("hidden", isEmpty);
 
     if (!feature) {
-      if (specialRegionColorRow) specialRegionColorRow.classList.add("hidden");
       if (specialRegionInspectorDetailHint) {
         specialRegionInspectorDetailHint.classList.add("hidden");
         specialRegionInspectorDetailHint.textContent = "";
       }
-      if (specialRegionColorInput) {
-        specialRegionColorInput.disabled = true;
-      }
-      if (clearSpecialRegionColorBtn) {
-        clearSpecialRegionColorBtn.disabled = true;
-      }
-      specialRegionColorPickerOpen = false;
       scheduleAdaptiveInspectorHeights();
       return;
     }
 
-    const featureColor = getSpecialFeatureColor(selectedId, feature);
     if (specialRegionInspectorDetailHint) {
       const meta = getSpecialFeatureMeta(feature);
       specialRegionInspectorDetailHint.classList.toggle("hidden", !meta);
       specialRegionInspectorDetailHint.textContent = meta;
-    }
-    if (specialRegionColorRow) {
-      specialRegionColorRow.classList.add("hidden");
-    }
-    if (specialRegionColorLabel) {
-      specialRegionColorLabel.textContent = t("Special Region Color", "ui");
-    }
-    if (specialRegionColorSwatch) {
-      specialRegionColorSwatch.style.backgroundColor = featureColor;
-      specialRegionColorSwatch.title =
-        `${t("Edit special region color", "ui")}: ${getSpecialFeatureDisplayName(feature)} (${featureColor.toUpperCase()})`;
-    }
-    if (specialRegionColorValue) {
-      specialRegionColorValue.textContent = featureColor.toUpperCase();
-    }
-    if (specialRegionColorInput) {
-      specialRegionColorInput.disabled = true;
-      specialRegionColorInput.value = featureColor;
-    }
-    if (clearSpecialRegionColorBtn) {
-      clearSpecialRegionColorBtn.disabled = true;
     }
     scheduleAdaptiveInspectorHeights();
   };
@@ -1703,38 +1656,6 @@ export function createWaterSpecialRegionController({
     specialRegionSearchInput.dataset.bound = "true";
   }
 
-  if (specialRegionColorSwatch && specialRegionColorInput && !specialRegionColorSwatch.dataset.bound) {
-    specialRegionColorSwatch.addEventListener("click", () => {
-      if (specialRegionColorInput.disabled) return;
-      specialRegionColorPickerOpen = true;
-      specialRegionColorInput.focus({ preventScroll: true });
-      if (typeof specialRegionColorInput.showPicker === "function") {
-        specialRegionColorInput.showPicker();
-      } else {
-        specialRegionColorInput.click();
-      }
-    });
-    specialRegionColorSwatch.dataset.bound = "true";
-  }
-
-  if (specialRegionColorInput && !specialRegionColorInput.dataset.bound) {
-    specialRegionColorInput.addEventListener("change", () => {
-      closeSpecialRegionColorPicker();
-      renderSpecialRegionList();
-    });
-    specialRegionColorInput.addEventListener("blur", () => {
-      specialRegionColorPickerOpen = false;
-    });
-    specialRegionColorInput.dataset.bound = "true";
-  }
-
-  if (clearSpecialRegionColorBtn && !clearSpecialRegionColorBtn.dataset.bound) {
-    clearSpecialRegionColorBtn.addEventListener("click", () => {
-      renderSpecialRegionList();
-    });
-    clearSpecialRegionColorBtn.dataset.bound = "true";
-  }
-
   if (waterSearchInput && !waterSearchInput.dataset.bound) {
     waterSearchInput.addEventListener("input", () => {
       renderWaterRegionList();
@@ -1746,7 +1667,6 @@ export function createWaterSpecialRegionController({
 
   return {
     bindEvents,
-    closeSpecialRegionColorPicker,
     closeWaterInspectorColorPicker,
     renderSpecialRegionInspectorUi,
     renderSpecialRegionList,

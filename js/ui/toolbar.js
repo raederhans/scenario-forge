@@ -217,10 +217,8 @@ function initToolbar({ render } = {}) {
   const recentContainer = document.getElementById("recentColors");
   const paletteLibraryToggle = document.getElementById("paletteLibraryToggle");
   const paletteLibraryPanel = document.getElementById("paletteLibraryPanel");
-  const paletteLibrarySources = document.getElementById("paletteLibrarySources");
   const paletteLibrarySearch = document.getElementById("paletteLibrarySearch");
   const paletteLibrarySearchClear = document.getElementById("paletteLibrarySearchClear");
-  const paletteLibrarySummary = document.getElementById("paletteLibrarySummary");
   const paletteLibraryList = document.getElementById("paletteLibraryList");
   const presetPolitical = document.getElementById("presetPolitical");
   const presetClear = document.getElementById("presetClear");
@@ -1420,10 +1418,8 @@ function initToolbar({ render } = {}) {
     themeSelect,
     paletteLibraryToggle,
     paletteLibraryPanel,
-    paletteLibrarySources,
     paletteLibrarySearch,
     paletteLibrarySearchClear,
-    paletteLibrarySummary,
     paletteLibraryList,
     paletteLibraryToggleLabel,
     applyPaletteLibraryColor,
@@ -1504,6 +1500,7 @@ function initToolbar({ render } = {}) {
     }
     setToolCursorClass();
     toolGuidance.sync();
+    riverCellPicker.syncToolLabel();
     updateDirtyIndicator();
   }
   registerRuntimeHook(state, "updateToolUIFn", updateToolUI);

@@ -277,8 +277,7 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
       } catch (error) {
         if (events.signal.aborted) return;
         console.error("Failed to apply scenario:", error);
-        const message = String(error?.message || "").trim() || t("Unable to apply scenario.", "ui");
-        showToast(message, {
+        showToast(t("Unable to apply scenario.", "ui"), {
           title: t("Scenario failed", "ui"),
           tone: "error",
           duration: 5200,
@@ -320,8 +319,7 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
       } catch (error) {
         if (events.signal.aborted) return;
         console.error("Failed to exit scenario:", error);
-        const message = String(error?.message || "").trim() || t("Unable to exit scenario.", "ui");
-        showToast(message, {
+        showToast(t("Unable to exit scenario.", "ui"), {
           title: t("Scenario failed", "ui"),
           tone: "error",
           duration: 5200,
