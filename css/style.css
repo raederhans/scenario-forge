@@ -2806,8 +2806,13 @@ details.card[open]:not(.editor-scenario-menu) > summary::after {
 }
 
 .strategic-workspace-actions {
-  align-items: center;
-  justify-content: flex-end;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.strategic-workspace-actions > button {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 .strategic-workspace-icon-close {
@@ -2943,7 +2948,8 @@ details.card[open]:not(.editor-scenario-menu) > summary::after {
   word-break: keep-all;
 }
 
-#strategicOverlayPanel.is-workspace-modal .strategic-workspace-actions {
+#strategicOverlayPanel:not(.is-workspace-modal) .strategic-workspace-section-lines > .section-header,
+#strategicOverlayPanel.is-workspace-modal[data-workspace-section="label"] #strategicOverlayPublishStatus {
   display: none;
 }
 
@@ -3944,7 +3950,7 @@ body.counter-editor-modal-open {
   contain-intrinsic-size: 220px;
 }
 
-.counter-editor-hoi4-card.is-candidate {
+body.developer-mode .counter-editor-hoi4-card.is-candidate {
   border-color: rgba(127, 29, 29, 0.26);
   box-shadow: var(--shadow-1);
 }
@@ -6234,6 +6240,18 @@ body.counter-editor-modal-open {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.annotation-visibility {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: var(--space-2);
+}
+
+.annotation-visibility > legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
 }
 
 .inspector-utilities-shell {
