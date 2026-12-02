@@ -2159,7 +2159,6 @@
                 <select id="themeSelect" name="quick-palette-source" autocomplete="off" class="select-input palette-library-source-select">
                   <option value="HOI4 Vanilla" data-i18n="HOI4 Vanilla">HOI4 Vanilla</option>
                 </select>
-                <div id="paletteLibrarySources" class="palette-library-sources hidden" hidden role="tablist" aria-label="Palette Source" data-i18n-aria-label="Palette Source"></div>
               </div>
               <label id="lblPaletteSearch" class="visually-hidden" for="paletteLibrarySearch" data-i18n="Search Colors">Search Colors</label>
               <div class="search-field palette-library-search-row">
@@ -2167,7 +2166,6 @@
                 <input id="paletteLibrarySearch" type="text" name="palette-library-search" autocomplete="off" spellcheck="false" placeholder="Search countries or colors" data-i18n-placeholder="Search countries or colors" class="input palette-library-search-input" />
                 <button id="paletteLibrarySearchClear" type="button" class="palette-library-search-clear hidden" data-i18n-aria-label="Clear color search" aria-label="Clear color search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-close"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               </div>
-              <div id="paletteLibrarySummary" class="body-text mt-2 hidden" hidden data-i18n="0 colors">0 colors</div>
               <div id="paletteLibraryList" class="palette-library-list mt-3 u-scroll-y"></div>
             </div>
           </div>
@@ -2308,16 +2306,18 @@
                     <select id="riverPaintRiverSelect" class="dock-select" aria-label="Filter by river" aria-controls="riverPaintLocationSelect" hidden disabled></select>
                     <div class="river-paint-location-row">
                       <select id="riverPaintLocationSelect" class="dock-select" aria-label="Go to river location" aria-describedby="riverPaintLocationResults" hidden disabled></select>
-                      <button id="riverPaintLocationGoBtn" type="button" class="dock-segment-btn" aria-label="Go to selected location" hidden disabled data-i18n="Go">Go</button>
+                      <button id="riverPaintLocationGoBtn" type="button" class="dock-segment-btn" aria-label="Go to selected location" data-i18n-aria-label="Go to selected location" title="Go to selected location" data-i18n-title="Go to selected location" hidden disabled><svg class="ui-icon ui-icon-locate" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg></button>
                     </div>
                     <small id="riverPaintLocationResults" role="status" aria-live="polite" aria-atomic="true"></small>
                     <section id="riverCellPicker" hidden aria-labelledby="riverCellPickerTitle">
-                      <strong id="riverCellPickerTitle">River cells</strong>
+                      <div class="river-cell-picker-header">
+                        <strong id="riverCellPickerTitle">River cells</strong>
+                        <button id="riverCellCloseBtn" type="button" class="dock-segment-btn" aria-label="Close" data-i18n-aria-label="Close" title="Close" data-i18n-title="Close"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                      </div>
                       <select id="riverCellSelect" class="dock-select" aria-label="Choose river cell"></select>
                       <svg id="riverCellPreview" viewBox="0 0 240 104" role="img"></svg>
                       <small id="riverCellPreviewCaption"></small>
-                      <button id="riverCellApplyBtn" type="button" class="dock-segment-btn" data-i18n="Apply current tool">Apply current tool</button>
-                      <button id="riverCellCloseBtn" type="button" class="dock-segment-btn" data-i18n="Close">Close</button>
+                      <button id="riverCellApplyBtn" type="button" class="dock-segment-btn">Fill</button>
                     </section>
                   </div>
                 </div>
@@ -2768,16 +2768,10 @@
                   <input id="scenarioSpecialRegionVisibilityToggle" type="checkbox" class="checkbox-input" checked />
                   <span id="lblScenarioSpecialRegionVisibilityToggle" data-i18n="Show Scenario Special Regions">Show Scenario Special Regions</span>
                 </label>
-                <p data-page-note id="scenarioSpecialRegionVisibilityHint" class="sidebar-tool-hint mt-2 hidden" data-i18n="Toggle Atlantropa-style scenario regions without affecting the base map.">
-                  Toggle Atlantropa-style scenario regions without affecting the base map.
-                </p>
                 <label class="toggle-label mt-3">
                   <input id="scenarioReliefOverlayVisibilityToggle" type="checkbox" class="checkbox-input" checked />
                   <span id="lblScenarioReliefOverlayVisibilityToggle" data-i18n="Show Scenario Relief Overlays">Show Scenario Relief Overlays</span>
                 </label>
-                <p data-page-note id="scenarioReliefOverlayVisibilityHint" class="sidebar-tool-hint mt-2 hidden" data-i18n="Toggle shoreline, basin contour, and texture overlays for the active scenario.">
-                  Toggle shoreline, basin contour, and texture overlays for the active scenario.
-                </p>
               </div>
               <div class="card-flat inspector-search-block">
                 <label id="lblSpecialRegionSearch" class="visually-hidden" for="specialRegionSearch" data-i18n="Search Special Regions">Search Special Regions</label>
@@ -2807,27 +2801,6 @@
                 </div>
                 <div id="specialRegionInspectorSelected" class="hidden">
                   <p id="specialRegionInspectorDetailHint" class="sidebar-tool-hint mt-2 hidden"></p>
-                  <div id="specialRegionColorRow" class="inspector-color-row mt-3 hidden">
-                    <h3 id="specialRegionColorLabel" class="sidebar-field-label" data-i18n="Special Region Color Preview">Special Region Color Preview</h3>
-                    <div class="inspector-color-row-main mt-2">
-                      <button
-                        id="specialRegionColorSwatch"
-                        type="button"
-                        class="inspector-color-swatch-btn"
-                        aria-label="Edit special region color"
-                      ></button>
-                      <div id="specialRegionColorValue" class="inspector-color-value">#d6c19a</div>
-                      <input
-                        id="specialRegionColorInput"
-                        type="color"
-                        value="#d6c19a"
-                        class="inspector-color-native-input"
-                        tabindex="-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <button id="clearSpecialRegionColorBtn" type="button" class="sidebar-action-secondary is-danger mt-3">Special Region Overrides Retired</button>
-                  </div>
                 </div>
               </div>
             </div>

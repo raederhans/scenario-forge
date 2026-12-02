@@ -188,6 +188,7 @@
 .editor-workspace .river-paint-location-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .editor-workspace #riverPaintLocationResults { font-size: var(--fs-xs); line-height: 1.5; color: var(--text-secondary); }
 .editor-workspace #riverCellPicker { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.editor-workspace .river-cell-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .editor-workspace #riverCellPickerTitle { font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .editor-workspace :is(#riverPaintNavigation, #riverPaintSearchInput, #riverPaintRiverSelect, #riverPaintLocationSelect, #riverPaintLocationGoBtn, #riverPaintLocationResults, #riverCellPicker)[hidden] { display: none; }
 .editor-workspace #riverCellSelect { width: 100%; background-repeat: no-repeat; background-position: right 8px center; background-size: 12px; }

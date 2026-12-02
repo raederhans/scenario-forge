@@ -656,20 +656,12 @@ function initSidebar({ render } = {}) {
   const clearWaterFamilyOverrideBtn = document.getElementById("clearWaterFamilyOverrideBtn");
   const specialRegionInspectorSection = document.getElementById("specialRegionInspectorSection");
   const scenarioSpecialRegionVisibilityToggle = document.getElementById("scenarioSpecialRegionVisibilityToggle");
-  const scenarioSpecialRegionVisibilityHint = document.getElementById("scenarioSpecialRegionVisibilityHint");
   const scenarioReliefOverlayVisibilityToggle = document.getElementById("scenarioReliefOverlayVisibilityToggle");
-  const scenarioReliefOverlayVisibilityHint = document.getElementById("scenarioReliefOverlayVisibilityHint");
   const specialRegionSearchInput = document.getElementById("specialRegionSearch");
   const specialRegionList = document.getElementById("specialRegionList");
   const specialRegionInspectorEmpty = document.getElementById("specialRegionInspectorEmpty");
   const specialRegionInspectorSelected = document.getElementById("specialRegionInspectorSelected");
   const specialRegionInspectorDetailHint = document.getElementById("specialRegionInspectorDetailHint");
-  const specialRegionColorRow = document.getElementById("specialRegionColorRow");
-  const specialRegionColorLabel = document.getElementById("specialRegionColorLabel");
-  const specialRegionColorSwatch = document.getElementById("specialRegionColorSwatch");
-  const specialRegionColorValue = document.getElementById("specialRegionColorValue");
-  const specialRegionColorInput = document.getElementById("specialRegionColorInput");
-  const clearSpecialRegionColorBtn = document.getElementById("clearSpecialRegionColorBtn");
   const selectedCountryActionsSection = document.getElementById("selectedCountryActionsSection");
   initSelectionPanel();
   initDevWorkspace();
@@ -697,7 +689,6 @@ function initSidebar({ render } = {}) {
     getCountryInspectorColorPickerOpen: () => countryInspectorColorPickerOpen,
     closeCountryInspectorColorPicker: () => closeCountryInspectorColorPicker(),
     closeWaterInspectorColorPicker: () => closeWaterInspectorColorPicker(),
-    closeSpecialRegionColorPicker: () => closeSpecialRegionColorPicker(),
   });
 
   if (!(runtimeState.expandedInspectorContinents instanceof Set)) {
@@ -1262,7 +1253,6 @@ function initSidebar({ render } = {}) {
 
   let bindWaterSpecialRegionEvents = () => {};
   let closeWaterInspectorColorPicker = () => {};
-  let closeSpecialRegionColorPicker = () => {};
   let renderWaterInteractionUi = () => {};
   let renderWaterRegionList = () => {};
   let refreshWaterRegionRows = () => {};
@@ -1656,7 +1646,6 @@ function initSidebar({ render } = {}) {
   ({
     bindEvents: bindWaterSpecialRegionEvents,
     closeWaterInspectorColorPicker,
-    closeSpecialRegionColorPicker,
     renderSpecialRegionInspectorUi,
     renderSpecialRegionList,
     refreshSpecialRegionRows,
@@ -1706,20 +1695,12 @@ function initSidebar({ render } = {}) {
       clearWaterFamilyOverrideBtn,
       specialRegionInspectorSection,
       scenarioSpecialRegionVisibilityToggle,
-      scenarioSpecialRegionVisibilityHint,
       scenarioReliefOverlayVisibilityToggle,
-      scenarioReliefOverlayVisibilityHint,
       specialRegionSearchInput,
       specialRegionList,
       specialRegionInspectorEmpty,
       specialRegionInspectorSelected,
       specialRegionInspectorDetailHint,
-      specialRegionColorRow,
-      specialRegionColorLabel,
-      specialRegionColorSwatch,
-      specialRegionColorValue,
-      specialRegionColorInput,
-      clearSpecialRegionColorBtn,
     },
     helpers: {
       mapRenderer,

@@ -9,10 +9,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "--- 省/区域 ---",
     "en": "--- Provinces/Regions ---"
   },
-  "0 colors": {
-    "zh": "0 种颜色",
-    "en": "0 colors"
-  },
   "0–200 m shelf": {
     "zh": "0–200 米 陆架",
     "en": "0–200 m shelf"
@@ -511,8 +507,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "All matching presets moved to Releasable Countries."
   },
   "All member ids": {
-    "zh": "全部成员 ID",
-    "en": "All member ids"
+    "zh": "全部成员",
+    "en": "All members"
   },
   "All selected parcels were skipped.": {
     "zh": "已跳过所有选中的地块。",
@@ -3639,10 +3635,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "编辑作战线",
     "en": "Edit operational line"
   },
-  "Edit special region color": {
-    "zh": "编辑特殊区域颜色",
-    "en": "Edit special region color"
-  },
   "Edit the small project legend list for the current working map.": {
     "zh": "编辑当前工作地图的小型图例列表。",
     "en": "Edit the small project legend list for the current working map."
@@ -4226,6 +4218,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "填充不透明度",
     "en": "Fill opacity"
   },
+  "Fill river cell": {
+    "zh": "填色",
+    "en": "Fill"
+  },
   "Fill tool": {
     "zh": "填充工具",
     "en": "Fill tool"
@@ -4528,6 +4524,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "前往国家列表",
     "en": "Go to country list"
   },
+  "Go to selected location": {
+    "zh": "定位所选地点",
+    "en": "Go to selected location"
+  },
   "Government": {
     "zh": "政体",
     "en": "Government"
@@ -4607,6 +4607,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "HGO and identity": {
     "zh": "HGO 与身份",
     "en": "HGO and identity"
+  },
+  "HGO color": {
+    "zh": "HGO 色值",
+    "en": "HGO color"
   },
   "HGO editor": {
     "zh": "HGO 编辑器",
@@ -7624,7 +7628,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Color"
   },
   "Paint only unpainted regions": {
-    "zh": "只涂未涂过的地块",
+    "zh": "仅涂未上色地块",
     "en": "Paint only unpainted regions"
   },
   "Paint regions to generate a legend.": {
@@ -7808,6 +7812,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Physical region names": {
     "zh": "地貌区域名称",
     "en": "Physical region names"
+  },
+  "Pick color": {
+    "zh": "取色",
+    "en": "Pick color"
   },
   "Pick the target and the owner before painting.": {
     "zh": "绘制前先选目标和归属方。",
@@ -8985,10 +8993,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "返回",
     "en": "Return to"
   },
-  "Return to: {action}": {
-    "zh": "回到：{action}",
-    "en": "Return to: {action}"
-  },
   "Review": {
     "zh": "审查",
     "en": "Review"
@@ -9597,10 +9601,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "场景恢复失败",
     "en": "Scenario recovery failed"
   },
-  "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles.": {
-    "zh": "当前剧本的地形覆盖层处于可见状态。平移和缩放期间会继续显示缓存纹理，并在视图稳定后进行精确重绘。",
-    "en": "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles."
-  },
   "Scenario required.": {
     "zh": "需要先应用场景。",
     "en": "Scenario required."
@@ -9620,10 +9620,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Scenario runtime overlays were degraded. Editing remains available.": {
     "zh": "场景运行时覆盖层已降级，但仍可继续编辑。",
     "en": "Scenario runtime overlays were degraded. Editing remains available."
-  },
-  "Scenario special regions are currently visible and interactive.": {
-    "zh": "当前剧本特殊区域可见且可交互。",
-    "en": "Scenario special regions are currently visible and interactive."
   },
   "Scenario special zone layer asset could not be loaded. Retry from the workbench.": {
     "zh": "无法加载剧本特殊区域图层资产。请在工作台重试。",
@@ -9758,8 +9754,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search country, ISO-2, or source tag..."
   },
   "Search feature id or country code": {
-    "zh": "搜索地块 ID 或国家代码",
-    "en": "Search feature id or country code"
+    "zh": "搜索地名或编号",
+    "en": "Search by place name or number"
   },
   "Search internal presets, symbols, keywords...": {
     "zh": "搜索内部预设、符号、关键字...",
@@ -10636,21 +10632,9 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "特区",
     "en": "Special Region"
   },
-  "Special Region Color": {
-    "zh": "特殊区域颜色",
-    "en": "Special Region Color"
-  },
-  "Special Region Color Preview": {
-    "zh": "特殊区域颜色预览",
-    "en": "Special Region Color Preview"
-  },
   "Special Region Overrides": {
     "zh": "特殊区域覆盖",
     "en": "Special Region Overrides"
-  },
-  "Special Region Overrides Retired": {
-    "zh": "特殊区域覆盖已退役",
-    "en": "Special Region Overrides Retired"
   },
   "Special Region Reference": {
     "zh": "特殊区域参考",
@@ -11620,10 +11604,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "去向：{countries}",
     "en": "To {countries}"
   },
-  "Toggle Atlantropa-style scenario regions without affecting the base map.": {
-    "zh": "切换 Atlantropa 风格的剧本区域而不影响基础地图。",
-    "en": "Toggle Atlantropa-style scenario regions without affecting the base map."
-  },
   "Toggle Selected": {
     "zh": "切换所选",
     "en": "Toggle Selected"
@@ -11663,10 +11643,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Toggle right panel": {
     "zh": "切换右侧面板",
     "en": "Toggle right panel"
-  },
-  "Toggle shoreline, basin contour, and texture overlays for the active scenario.": {
-    "zh": "切换活动场景的海岸线、盆地轮廓和纹理叠加。",
-    "en": "Toggle shoreline, basin contour, and texture overlays for the active scenario."
   },
   "Toggle zone membership": {
     "zh": "切换特殊区域成员资格",
@@ -11869,11 +11845,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Ultra (2×)"
   },
   "Unable to apply scenario.": {
-    "zh": "无法应用剧本。",
-    "en": "Unable to apply scenario."
+    "zh": "未能打开剧本",
+    "en": "Unable to open scenario."
   },
   "Unable to exit scenario.": {
-    "zh": "无法退出剧本。",
+    "zh": "未能退出剧本",
     "en": "Unable to exit scenario."
   },
   "Unable to export the map snapshot.": {
@@ -12491,14 +12467,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "When off, macro ocean regions stay hidden from inspector selection and map picking.": {
     "zh": "关闭后，宏观海洋区域不会出现在检视器选择和地图拾取中。",
     "en": "When off, macro ocean regions stay hidden from inspector selection and map picking."
-  },
-  "When off, scenario special regions are hidden and ignore hover, click, and paint.": {
-    "zh": "关闭后，剧本特殊区域会被隐藏，并忽略悬停、点击和涂色。",
-    "en": "When off, scenario special regions are hidden and ignore hover, click, and paint."
-  },
-  "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario.": {
-    "zh": "关闭后，当前剧本的海岸线、盆地等高线和纹理覆盖层将被隐藏。",
-    "en": "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario."
   },
   "When the selected country comes from HGO data, review its HGO names, flag option, and ideology label before changing ownership.": {
     "zh": "选中的国家来自 HGO 数据时，先检查 HGO 名称、旗帜选项和意识形态标签，再修改归属。",

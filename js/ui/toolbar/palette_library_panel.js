@@ -227,10 +227,8 @@ function createPaletteLibraryPanelController({
   themeSelect = null,
   paletteLibraryToggle = null,
   paletteLibraryPanel = null,
-  paletteLibrarySources = null,
   paletteLibrarySearch = null,
   paletteLibrarySearchClear = null,
-  paletteLibrarySummary = null,
   paletteLibraryList = null,
   paletteLibraryToggleLabel = null,
   applyPaletteLibraryColor = null,
@@ -482,30 +480,6 @@ function createPaletteLibraryPanelController({
     renderPaletteLibrary();
   }
 
-  const renderPaletteLibrarySourceTabs = (sourceOptions) => {
-    if (!paletteLibrarySources) return;
-    paletteLibrarySources.replaceChildren();
-    if (!sourceOptions.length) {
-      paletteLibrarySources.classList.add("hidden");
-      return;
-    }
-    paletteLibrarySources.classList.remove("hidden");
-    sourceOptions.forEach((optionData) => {
-      const button = document.createElement("button");
-      const isActive = optionData.value === runtimeState.activePaletteId;
-      button.type = "button";
-      button.className = "palette-library-source-btn";
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-selected", String(isActive));
-      button.classList.toggle("is-active", isActive);
-      button.textContent = optionData.label;
-      button.addEventListener("click", async () => {
-        await handlePaletteSourceChange(optionData.value);
-      });
-      paletteLibrarySources.appendChild(button);
-    });
-  };
-
   const updatePaletteLibraryGroupingControls = (mode) => {
     if (!paletteLibraryGroupingControls) return;
     paletteLibraryGroupingControls.setAttribute("aria-label", t("Palette grouping", "ui"));
@@ -549,7 +523,7 @@ function createPaletteLibraryPanelController({
       paletteLibraryGroupingControls.appendChild(button);
     });
 
-    paletteLibrarySources?.insertAdjacentElement("afterend", paletteLibraryGroupingControls);
+    themeSelect?.insertAdjacentElement("afterend", paletteLibraryGroupingControls);
     updatePaletteLibraryGroupingControls(mode);
   };
 
@@ -640,17 +614,10 @@ function createPaletteLibraryPanelController({
 
     const searchTerm = String(runtimeState.paletteLibrarySearch || "").trim().toLowerCase();
     paletteLibrarySearchClear?.classList.toggle("hidden", !searchTerm);
-    const sourceOptions = getPaletteSourceOptions();
-    renderPaletteLibrarySourceTabs(sourceOptions);
     const groupingMode = normalizePaletteLibraryGroupingMode(runtimeState.paletteLibraryGroupingMode);
     runtimeState.paletteLibraryGroupingMode = groupingMode;
     ensurePaletteLibraryGroupingControls(groupingMode);
     const sourceLabel = runtimeState.activePaletteMeta?.display_name || runtimeState.currentPaletteTheme || "Palette";
-    const summarizeResults = (count) => (
-      runtimeState.currentLanguage === "zh"
-        ? `${count} 个颜色，来源 ${sourceLabel}`
-        : `${count} colors from ${sourceLabel}`
-    );
     let entries = [];
     if (runtimeState.activePalettePack?.entries) {
       entries = buildPaletteLibraryEntries();
@@ -693,9 +660,6 @@ function createPaletteLibraryPanelController({
     const focusedRowKey = getPaletteLibraryRows().find((row) => row === document.activeElement)?.dataset.paletteRowKey;
     paletteLibraryList.replaceChildren();
     paletteLibraryList.dataset.groupingMode = groupingMode;
-    if (paletteLibrarySummary) {
-      paletteLibrarySummary.textContent = summarizeResults(filtered.length);
-    }
 
     if (!groupedEntries.length) {
       const empty = document.createElement("div");

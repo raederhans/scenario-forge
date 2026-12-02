@@ -33,7 +33,7 @@ export function createResponsiveSidebarCollapseController({ left, right, applyLe
 export function createSidebarLayoutController({
   runtimeState, sidebar, leftSidebar, list, presetTree, t,
   refreshStrategicOverlay, showProperty, getCountryInspectorColorPickerOpen,
-  closeCountryInspectorColorPicker, closeWaterInspectorColorPicker, closeSpecialRegionColorPicker,
+  closeCountryInspectorColorPicker, closeWaterInspectorColorPicker,
 }) {
   const leftSidebarContent = document.getElementById("leftSidebarContent");
   const leftSidebarCollapseBtn = document.getElementById("leftSidebarCollapseBtn");
@@ -606,14 +606,12 @@ export function createSidebarLayoutController({
           closeCountryInspectorColorPicker();
         }
         closeWaterInspectorColorPicker();
-        closeSpecialRegionColorPicker();
       }, { passive: true });
       sidebar.addEventListener("wheel", () => {
         if (getCountryInspectorColorPickerOpen()) {
           closeCountryInspectorColorPicker();
         }
         closeWaterInspectorColorPicker();
-        closeSpecialRegionColorPicker();
       }, { passive: true });
       sidebar.dataset.adaptiveInspectorBound = "true";
     }
