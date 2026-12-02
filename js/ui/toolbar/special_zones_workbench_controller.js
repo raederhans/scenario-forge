@@ -1,4 +1,5 @@
 import { createUiIcon } from "../components/ui_icons.js";
+import { getGeoFeatureDisplayLabel } from "../../core/i18n.js";
 // Layer-based Special Zones workbench controller.
 // 这个控制器只管理 special zone layer UI；toolbar.js 继续负责弹层、焦点和跨面板仲裁。
 
@@ -622,7 +623,11 @@ function createSpecialZonesWorkbenchController({
     }
   };
 
-  const getMemberName = (featureId) => runtimeState.landIndex?.get(featureId)?.properties?.name || featureId;
+  const getMemberFeature = (featureId) => runtimeState.landIndex?.get(featureId);
+  const getMemberName = (featureId) => {
+    const feature = getMemberFeature(featureId);
+    return (feature && getGeoFeatureDisplayLabel(feature)) || feature?.properties?.name || featureId;
+  };
 
   const renderMemberDrawerRows = (layer, searchTerm = "") => {
     if (!memberDrawerNode || !layer) return;
@@ -634,10 +639,10 @@ function createSpecialZonesWorkbenchController({
     const members = layer.memberFeatureIds.map((featureId) => {
       const name = getMemberName(featureId);
       nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
-      return { featureId, name };
+      return { featureId, name, rawName: String(getMemberFeature(featureId)?.properties?.name || "") };
     });
-    const filtered = members.filter(({ featureId, name }) => (
-      name.toLowerCase().includes(query) || featureId.toLowerCase().includes(query)
+    const filtered = members.filter(({ featureId, name, rawName }) => (
+      name.toLowerCase().includes(query) || rawName.toLowerCase().includes(query) || featureId.toLowerCase().includes(query)
     ));
     filtered.slice(0, MEMBER_DRAWER_RENDER_LIMIT).forEach(({ featureId, name }) => {
       const row = document.createElement("div");

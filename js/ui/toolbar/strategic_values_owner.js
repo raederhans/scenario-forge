@@ -175,7 +175,7 @@ export function createStrategicValuesOwner({
     }
     const previous = nodes.strategicValuesInspect?.value || "";
     const query = String(nodes.strategicValuesSearch?.value || "").trim().toLowerCase();
-    const matches = view.mappedBucketIds.flatMap((id, index) => {
+    const matches = view.mappedBucketIds.flatMap((id) => {
       const bucket = view.payload.buckets[id];
       const tag = bucket.owner_tag;
       const district = runtimeState.scenarioDistrictGroupsData?.tags?.[tag]?.districts?.[`state_${bucket.state_id}`];
@@ -183,8 +183,9 @@ export function createStrategicValuesOwner({
       const country = getCountryNameOverride(runtimeState, tag) || getLocalizedScenarioCountryName(
         runtimeState.scenarioCountriesByTag?.[tag], runtimeState.countryNames?.[tag], (name) => t(name, "geo"),
       );
-      const fallback = t("Region {number}", "ui", { number: bucket.state_id ?? index + 1 });
-      const label = [region || (bucket.state_id != null || !country ? fallback : ""), country].filter(Boolean).join(" · ");
+      // 只有真实地区编号才显示「地区 N」；国家汇总桶没有编号，名字缺失时退回国家代码或桶标识。
+      const stateLabel = region || (bucket.state_id != null ? t("Region {number}", "ui", { number: bucket.state_id }) : "");
+      const label = [stateLabel, country || (stateLabel ? "" : tag || id)].filter(Boolean).join(" · ");
       const searchable = `${label} ${id} ${tag || ""} ${bucket.state_id ?? ""}`.toLowerCase();
       return searchable.includes(query) ? [[id, label]] : [];
     });

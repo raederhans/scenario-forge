@@ -101,8 +101,10 @@ function showProjectMergeReport({ documentRef, state, t, showToast, mapRenderer,
       const report = plan.report;
       const count = (key, value) => t(key, "ui").replace("{count}", value);
       const actions = { matched: "Existing", registered: "Register", skipped: "Skipped" };
+      // 项目国家因颜色被占用而改色，也算冲突，确认前就要看到。
       const collisions = report.colorChanges.reduce((total, change) =>
-        total + (change.reason === "collision" ? change.count : 0), 0);
+        total + (change.reason === "collision" ? change.count : 0), 0)
+        + report.countryChanges.filter(({ color, nextColor }) => nextColor && nextColor !== color).length;
       counts.textContent = [
         commit && t("The map changed. Review the updated merge report.", "ui"),
         count("Will write {count} parcels", report.writtenCount),
@@ -250,6 +252,7 @@ export function createProjectSupportDiagnosticsController({
     fileInput.id = "projectFileInput";
     fileInput.type = "file";
     fileInput.accept = ".json,.zip,application/json,application/zip,application/x-zip-compressed";
+    fileInput.className = "hidden";
     fileInput.setAttribute("aria-label", t("Load Project", "ui"));
     fileInput.setAttribute("data-i18n-aria-label", "Load Project");
 

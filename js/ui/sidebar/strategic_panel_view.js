@@ -272,8 +272,10 @@ export function createStrategicPanelView({
     operationalLineStyleRow.appendChild(operationalLineStrokeInput);
     for (const [input, key] of [[operationalLineWidthInput, "Line Width"], [operationalLineOpacityInput, "Opacity"]]) {
       const label = document.createElement("label");
-      label.textContent = t(key, "ui");
-      label.appendChild(input);
+      const text = document.createElement("span");
+      text.dataset.i18n = key;
+      text.textContent = t(key, "ui");
+      label.append(text, input);
       operationalLineStyleRow.appendChild(label);
     }
     appendOperationLabelControls(operationalLineStyleRow, "operationalLine");
