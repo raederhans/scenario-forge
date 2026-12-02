@@ -16,7 +16,6 @@ export function createWorkspaceChromeSupportSurfaceController({
   state,
   getSupportSurfaceViewFromUrl = () => "",
   scenarioGuideBtn = null,
-  utilitiesGuideBtn = null,
   scenarioGuidePopover = null,
   scenarioGuideBackdrop = null,
   openScenarioGuideSurface,
@@ -350,7 +349,7 @@ export function createWorkspaceChromeSupportSurfaceController({
       if (!isSpecialZoneInline() && specialZonePopover && !specialZonePopover.classList.contains("hidden") && !insideSpecialZone) {
         closeSpecialZonePopover?.();
       }
-      const insideScenarioGuide = target.closest("#scenarioGuidePopover, #scenarioGuideBtn, #utilitiesGuideBtn, #scenarioGuideBackdrop");
+      const insideScenarioGuide = target.closest("#scenarioGuidePopover, #scenarioGuideBtn, #scenarioGuideBackdrop");
       if (scenarioGuidePopover && !scenarioGuidePopover.classList.contains("hidden") && !insideScenarioGuide) {
         closeScenarioGuidePopover();
       }

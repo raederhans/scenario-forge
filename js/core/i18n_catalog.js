@@ -158,8 +158,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "A country needs a specific HGO display name, flag variant, or ideology label before export."
   },
   "A dedicated workspace for HGO maps.": {
-    "zh": "专为 HGO 地图提供的编辑空间。",
-    "en": "A dedicated workspace for HGO maps."
+    "zh": "编辑 HGO 地图的颜色和标签。",
+    "en": "Edit colors and labels on HGO maps."
   },
   "AUTO": {
     "zh": "汽车",
@@ -2158,6 +2158,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "颜色",
     "en": "Colors"
   },
+  "Color conflicts: {count}": {
+    "zh": "颜色冲突：{count}",
+    "en": "Color conflicts: {count}"
+  },
   "Colors not in this scenario: {count}": {
     "zh": "当前剧本没有的颜色：{count}",
     "en": "Colors not in this scenario: {count}"
@@ -2461,6 +2465,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Copy ID": {
     "zh": "复制 ID",
     "en": "Copy ID"
+  },
+  "Copy unmatched parcel IDs": {
+    "zh": "复制未匹配地块编号",
+    "en": "Copy unmatched parcel IDs"
   },
   "Copy IDs": {
     "zh": "复制编号",
@@ -3163,7 +3171,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Dev Workspace"
   },
   "Developer mode": {
-    "zh": "开发模式",
+    "zh": "开发者模式",
     "en": "Developer mode"
   },
   "Development quick actions": {
@@ -3367,8 +3375,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Download Project"
   },
   "Download Snapshot": {
-    "zh": "下载快照",
-    "en": "Download Snapshot"
+    "zh": "下载图片",
+    "en": "Download image"
   },
   "Download original JSON": {
     "zh": "下载原始 JSON",
@@ -3954,8 +3962,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Export parcel statistics (CSV)"
   },
   "Export preview canvas": {
-    "zh": "导出预览画布",
-    "en": "Export preview canvas"
+    "zh": "预览",
+    "en": "Preview"
   },
   "Export preview ready": {
     "zh": "导出预览已就绪",
@@ -4572,8 +4580,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "HGO preview helps you inspect the HGO source layer beside the active scenario map. It is best used before ownership, label, or color decisions."
   },
   "HGO projects open in the HGO editor. Save the current workspace before switching editors.": {
-    "zh": "HGO 项目在 HGO 编辑器中打开。切换编辑器前，请先保存当前工作。",
-    "en": "HGO projects open in the HGO editor. Save the current workspace before switching editors."
+    "zh": "切换编辑器前，请先保存当前项目。",
+    "en": "Save your current project before switching editors."
   },
   "HGO reconstruction": {
     "zh": "HGO 重建",
@@ -6286,9 +6294,13 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "并入某国…",
     "en": "Merge into country…"
   },
+  "More file actions": {
+    "zh": "更多",
+    "en": "More file actions"
+  },
   "Merge into current map…": {
-    "zh": "合并到当前地图…",
-    "en": "Merge into current map…"
+    "zh": "合并到当前地图",
+    "en": "Merge into current map"
   },
   "Merge project paint: {name}": {
     "zh": "合并项目涂色：{name}",
@@ -7631,6 +7643,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Pan right on focused map (Shift for larger steps)": {
     "zh": "地图获得焦点时向右平移（按住 Shift 加大步长）",
     "en": "Pan right on focused map (Shift for larger steps)"
+  },
+  "Pan map (hold Shift for larger steps)": {
+    "zh": "平移地图（按住 Shift 加速）",
+    "en": "Pan map (hold Shift for larger steps)"
   },
   "Pan up on focused map (Shift for larger steps)": {
     "zh": "地图获得焦点时向上平移（按住 Shift 加大步长）",
@@ -9897,8 +9913,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Select the country in the country list, then click its color swatch in the Inspector to change its base color."
   },
   "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.": {
-    "zh": "选中国家，在检查器中启用 HGO 身份视图，选择目标身份选项，然后检查地图标签和旗帜预览。",
-    "en": "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview."
+    "zh": "选中国家，在检查器中打开 HGO 身份。",
+    "en": "Select a country and open HGO identity in the Inspector."
   },
   "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.": {
     "zh": "选中地图要素，阅读检查器，设置当前归属方，然后使用激活、填充、橡皮擦或场景操作。",
@@ -11064,8 +11080,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "The active track determines which sites appear in the preview."
   },
   "The app does not upload anything. Use a public file URL that supports CORS, such as a Gist Raw URL or a raw.githubusercontent.com URL. Anyone with the link can view the file. File size limits apply.": {
-    "zh": "粘贴公开的原始文件链接（如 Gist Raw），拿到链接的人都能查看。",
-    "en": "Paste a public raw file link, such as Gist Raw. Anyone with the link can view the file."
+    "zh": "粘贴项目文件直链，获得链接的人都能查看。",
+    "en": "Paste a direct link to the project file. Anyone with the link can view it."
   },
   "The capital is outside this country (its map star is hidden)": {
     "zh": "首都不在本国境内（地图上不显示星标）",
@@ -11128,8 +11144,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "The complete reference group must be loaded before filling it."
   },
   "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.": {
-    "zh": "上下文栏显示剧本、当前国家、选中对象和模式。上色前，确认剧本和当前选色即可。",
-    "en": "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color."
+    "zh": "上色前，在顶栏确认剧本、当前国家和选中对象。",
+    "en": "Check the scenario, active country and selection in the context bar before painting."
   },
   "The control deck now binds the new display schema on the right side while the left column stays contextual.": {
     "zh": "控制面板现在将新的显示模式绑定在右侧，而左列保持上下文状态。",
@@ -12414,6 +12430,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Will merge into {country}": {
     "zh": "将并入{country}",
     "en": "Will merge into {country}"
+  },
+  "View change details": {
+    "zh": "查看变更明细",
+    "en": "View change details"
   },
   "Will write {count} parcels": {
     "zh": "将为 {count} 个地块写入涂色",

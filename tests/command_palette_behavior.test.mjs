@@ -170,6 +170,7 @@ test("disabled and missing buttons are omitted and ? lists shortcuts", () => {
   for (const shortcut of ["F / Q", "1 / 2 / 3 / 4 / 5 / 6", "Alt+Click", "Double-click"]) {
     assert.ok(keys.includes(shortcut));
   }
+  assert.deepEqual(keys.filter(key => key.includes("←") || /^Arrow(Up|Down|Left|Right)$/.test(key)), ["← ↑ ↓ →"]);
   h.press("Enter");
   assert.deepEqual(h.clicks, []);
 });

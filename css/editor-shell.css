@@ -115,7 +115,7 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-2);
 }
-.editor-project-bar .editor-help-menu [role="menuitem"] {
+.editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -132,8 +132,9 @@
   font-size: var(--fs-sm);
   white-space: nowrap;
 }
-.editor-project-bar .editor-help-menu [role="menuitem"]:hover,
-.editor-project-bar .editor-help-menu [role="menuitem"]:focus-visible { background: var(--accent-soft); }
+.editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]):hover,
+.editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]):focus-visible { background: var(--accent-soft); }
+.editor-help-menu [aria-checked="true"]::after { content: "✓" / ""; }
 .editor-country-empty { padding: var(--space-5) var(--space-2); text-align: center; }
 .editor-country-empty > svg { color: var(--ink-500); }
 .editor-country-empty h3 { margin: var(--space-3) 0 var(--space-2); color: var(--ink-900); font-size: var(--fs-sm); }
@@ -175,7 +176,7 @@
 .editor-command-option:hover, .editor-command-option[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
 .editor-command-empty { padding: var(--space-4); text-align: center; color: var(--ink-500); }
 .editor-help-menu kbd, .editor-command-option kbd { color: var(--ink-500); font-size: var(--fs-xs); }
-.editor-help-menu [role="menuitem"]:focus-visible, .editor-country-empty button:focus-visible, .editor-command-search:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.editor-help-menu [role^="menuitem"]:not([hidden]):focus-visible, .editor-country-empty button:focus-visible, .editor-command-search:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* GitHub 链接移进帮助菜单后，压过它在顶栏时的旧 ID 规则（含窄屏隐藏）。 */
 .editor-project-bar .editor-help-menu #workspaceGithubLink { display: flex; min-height: var(--control-compact); padding: var(--space-2); font-size: var(--fs-sm); font-weight: 400; }
 } /* end @layer overrides */

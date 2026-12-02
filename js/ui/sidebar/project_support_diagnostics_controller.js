@@ -50,39 +50,44 @@ function showProjectMergeReport({ documentRef, state, t, showToast, mapRenderer,
   dialog.appendChild(element("h2", title));
   const overwrite = checkbox("Overwrite painted parcels");
   const keepOriginal = checkbox("Keep original colors");
+  const counts = documentRef.createElement("div");
+  counts.className = "app-dialog-details";
+  counts.setAttribute("aria-live", "polite");
+  const breakdown = documentRef.createElement("details");
+  breakdown.appendChild(element("summary", t("View change details", "ui")));
   const details = documentRef.createElement("div");
   details.className = "app-dialog-details";
-  details.setAttribute("aria-live", "polite");
+  breakdown.appendChild(details);
   const footer = documentRef.createElement("div");
   footer.className = "app-dialog-footer";
-  const button = (key, onClick) => {
+  const button = (key, onClick, parent = footer) => {
     const node = element("button", t(key, "ui"));
     node.type = "button";
     node.className = "btn-secondary";
     node.addEventListener("click", onClick);
-    footer.appendChild(node);
+    parent.appendChild(node);
     return node;
   };
   let plan;
-  const copy = button("Copy IDs", async () => {
+  const copy = button("Copy unmatched parcel IDs", async () => {
     try {
       await navigator.clipboard.writeText(plan.report.unmatchedIds.join("\n"));
       showToast(t("Copied", "ui"));
     } catch {
       showToast(t("Clipboard unavailable", "ui"), { tone: "error" });
     }
-  });
+  }, breakdown);
   const locate = button("Locate on Map", () => {
     const features = plan.report.unmatchedIds.map(id => state.landIndex?.get(id)).filter(feature => feature?.geometry);
     if (features.length) {
       dialog.close();
       focusLandFeatures(features, mapRenderer.focusGeoBounds);
     }
-  });
+  }, breakdown);
   button("Cancel", () => dialog.close());
   const apply = button("Apply", () => update(true));
   apply.className = "btn-primary";
-  dialog.append(details, footer);
+  dialog.append(counts, breakdown, footer);
 
   function update(commit = false) {
     try {
@@ -96,10 +101,15 @@ function showProjectMergeReport({ documentRef, state, t, showToast, mapRenderer,
       const report = plan.report;
       const count = (key, value) => t(key, "ui").replace("{count}", value);
       const actions = { matched: "Existing", registered: "Register", skipped: "Skipped" };
-      details.textContent = [
+      const collisions = report.colorChanges.reduce((total, change) =>
+        total + (change.reason === "collision" ? change.count : 0), 0);
+      counts.textContent = [
         commit && t("The map changed. Review the updated merge report.", "ui"),
         count("Will write {count} parcels", report.writtenCount),
         count("Skipped parcels: {count}", report.skippedCount),
+        count("Color conflicts: {count}", collisions),
+      ].filter(Boolean).join("\n");
+      details.textContent = [
         count("Migrated parcels: {count}", report.migratedCount),
         count("Unmatched parcels: {count}", report.unmatchedIds.length),
         ...report.unmatchedGroups.map(({ srcTag, color, count }) => `${[srcTag, color].filter(Boolean).join(" / ")} → ${count}`),
@@ -223,7 +233,7 @@ export function createProjectSupportDiagnosticsController({
     const downloadBtn = documentRef.createElement("button");
     downloadBtn.id = "downloadProjectBtn";
     downloadBtn.type = "button";
-    downloadBtn.className = "btn-primary";
+    downloadBtn.className = "btn-primary btn--primary";
     downloadBtn.setAttribute("data-i18n", "Download Project");
     downloadBtn.textContent = t("Download Project", "ui");
 
@@ -240,7 +250,6 @@ export function createProjectSupportDiagnosticsController({
     fileInput.id = "projectFileInput";
     fileInput.type = "file";
     fileInput.accept = ".json,.zip,application/json,application/zip,application/x-zip-compressed";
-    fileInput.className = "hidden";
     fileInput.setAttribute("aria-label", t("Load Project", "ui"));
     fileInput.setAttribute("data-i18n-aria-label", "Load Project");
 
@@ -253,16 +262,53 @@ export function createProjectSupportDiagnosticsController({
     projectSaveStatus.classList.add("hidden");
     projectSaveStatus.textContent = "";
 
-    actions.appendChild(downloadBtn);
+    const primaryActions = documentRef.createElement("div");
+    primaryActions.className = "sidebar-equal-actions";
+    primaryActions.append(downloadBtn, uploadBtn);
+    actions.append(primaryActions, projectDownloadOptions, fileInput);
+
+    const more = documentRef.createElement("button");
+    more.className = "btn--icon";
+    more.type = "button";
+    more.dataset.i18nTitle = "More file actions";
+    more.dataset.i18nAriaLabel = "More file actions";
+    more.title = t("More file actions", "ui");
+    more.setAttribute("aria-label", more.title);
+    more.appendChild(createUiIcon("ellipsis", { doc: documentRef }));
+    const moreActions = documentRef.createElement("div");
+    moreActions.id = "projectMoreActions";
+    moreActions.hidden = true;
+    more.setAttribute("aria-controls", moreActions.id);
+    more.setAttribute("aria-expanded", "false");
+    const moreMenu = documentRef.createElement("div");
+    moreMenu.className = "project-more-menu";
+    const setMoreOpen = (open) => {
+      moreActions.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    };
+    more.addEventListener("click", () => setMoreOpen(moreActions.hidden));
+    moreActions.addEventListener("click", () => {
+      setMoreOpen(false);
+      more.focus();
+    });
+    moreMenu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !moreActions.hidden) {
+        event.stopPropagation();
+        setMoreOpen(false);
+        more.focus();
+      }
+    });
+    documentRef.addEventListener("click", (event) => {
+      if (!moreActions.hidden && !moreMenu.contains(event.target)) setMoreOpen(false);
+    });
+    moreMenu.append(more, moreActions);
+    actions.appendChild(moreMenu);
     const saveAsBtn = documentRef.createElement("button");
     saveAsBtn.id = "projectSaveAsBtn";
     saveAsBtn.type = "button";
     saveAsBtn.className = "btn-secondary";
     saveAsBtn.setAttribute("data-i18n", "Save a copy…");
     saveAsBtn.textContent = t("Save a copy…", "ui");
-    actions.appendChild(saveAsBtn);
-    actions.appendChild(projectDownloadOptions);
-    actions.appendChild(uploadBtn);
     const mergeBtn = documentRef.createElement("button");
     mergeBtn.id = "mergeProjectBtn";
     mergeBtn.type = "button";
@@ -295,9 +341,8 @@ export function createProjectSupportDiagnosticsController({
         mergeBtn.disabled = false;
       }
     });
-    actions.append(mergeBtn, mergeInput);
+    moreActions.append(saveAsBtn, mergeBtn, mergeInput);
     actions.appendChild(projectSaveStatus);
-    actions.appendChild(fileInput);
 
     if (globalThis.showOpenFilePicker && globalThis.indexedDB) {
       const recent = documentRef.createElement("details");
@@ -1264,7 +1309,12 @@ export function createProjectSupportDiagnosticsController({
     if (countryName) {
       const fill = documentRef.createElement("button");
       fill.type = "button";
-      fill.textContent = t("Fill country name", "ui");
+      fill.className = "legend-fill-name";
+      fill.title = t("Fill country name", "ui");
+      fill.setAttribute("aria-label", fill.title);
+      fill.dataset.i18nTitle = "Fill country name";
+      fill.dataset.i18nAriaLabel = "Fill country name";
+      fill.appendChild(createUiIcon("annotations", { doc: documentRef }));
       fill.addEventListener("click", () => {
         input.value = countryName;
         saveLabel();
