@@ -388,7 +388,7 @@ export function bindUnitCounterSidebarEvents({
   }
   if (unitCounterLibraryExportBtn && !unitCounterLibraryExportBtn.dataset.bound) {
     unitCounterLibraryExportBtn.addEventListener("click", () => {
-      unitCounterCatalog.exportReviewDraft();
+      if (state.ui?.developerMode) unitCounterCatalog.exportReviewDraft();
     });
     unitCounterLibraryExportBtn.dataset.bound = "true";
   }
@@ -396,6 +396,7 @@ export function bindUnitCounterSidebarEvents({
     unitCounterCatalogGrid.addEventListener("click", (event) => {
       const reviewButton = event.target instanceof HTMLElement ? event.target.closest("[data-hoi4-review-action]") : null;
       if (reviewButton instanceof HTMLButtonElement) {
+        if (!state.ui?.developerMode) return;
         const action = String(reviewButton.dataset.hoi4ReviewAction || "").trim();
         const entryId = String(reviewButton.dataset.hoi4EntryId || "").trim();
         const currentPresetId = String(state.unitCounterEditor?.presetId || DEFAULT_UNIT_COUNTER_PRESET_ID).trim();

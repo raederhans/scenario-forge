@@ -220,32 +220,27 @@ export function createStrategicPanelView({
     hint.dataset.pageNote = "";
     hint.textContent = t("Lines, graphics and unit counters are saved with the project and included in exports.", "ui");
 
-    const publishStatus = document.createElement("p");
+    const mapLabelToggle = buildButton("mapLabelSectionToggle", "Map lettering");
+    const publishStatus = document.createElement("span");
     publishStatus.id = "strategicOverlayPublishStatus";
-    publishStatus.className = "sidebar-tool-hint strategic-overlay-publish-status";
-    publishStatus.setAttribute("role", "status");
-    publishStatus.setAttribute("aria-live", "polite");
-    publishStatus.setAttribute("aria-atomic", "true");
-    publishStatus.title = t("Project export saves Strategic annotations.", "ui");
-    publishStatus.textContent = `0 ${t("lines", "ui")} · 0 ${t("graphics", "ui")} · 0 ${t("counters", "ui")} · 0 ${t("map labels", "ui")} · ${t("Export as Strategic annotations", "ui")}`;
+    publishStatus.className = "strategic-accordion-badge hidden";
+    mapLabelToggle.appendChild(publishStatus);
 
-    const workspaceIconCloseBtn = buildButton("strategicOverlayIconCloseBtn", "Close");
-    workspaceIconCloseBtn.classList.add("secondary", "strategic-workspace-icon-close", "hidden");
-    headerCopy.appendChild(title);
-    headerCopy.appendChild(hint);
-    headerCopy.appendChild(publishStatus);
-    headerCopy.appendChild(buildButton("mapLabelSectionToggle", "Map lettering"));
-    headerRow.appendChild(headerCopy);
-    headerRow.appendChild(workspaceIconCloseBtn);
-
-    const workspaceActions = buildRow();
-    workspaceActions.className = "strategic-workspace-actions mt-2";
     const workspaceOpenBtn = buildButton("strategicOverlayOpenWorkspaceBtn", "Open Workspace");
     workspaceOpenBtn.classList.add("secondary");
-    const workspaceCloseBtn = buildButton("strategicOverlayCloseWorkspaceBtn", "Close Workspace");
-    workspaceCloseBtn.classList.add("secondary", "hidden");
-    workspaceActions.appendChild(workspaceOpenBtn);
-    workspaceActions.appendChild(workspaceCloseBtn);
+    const workspaceActions = document.createElement("div");
+    workspaceActions.className = "strategic-workspace-actions";
+    workspaceActions.append(mapLabelToggle, workspaceOpenBtn);
+
+    const workspaceIconCloseBtn = createButton({
+      id: "strategicOverlayIconCloseBtn",
+      className: "btn-secondary secondary strategic-workspace-icon-close hidden",
+      title: t("Close Workspace", "ui"),
+      ariaLabel: t("Close Workspace", "ui"),
+    });
+    setUiIcon(workspaceIconCloseBtn, "close");
+    headerCopy.append(title, hint, workspaceActions);
+    headerRow.append(headerCopy, workspaceIconCloseBtn);
 
     const operationalLineBlock = document.createElement("div");
     operationalLineBlock.className = "frontline-workbench-block strategic-workspace-section strategic-workspace-section-lines";
@@ -275,8 +270,12 @@ export function createStrategicPanelView({
     operationalLineOpacityInput.max = "1";
     operationalLineOpacityInput.step = "0.05";
     operationalLineStyleRow.appendChild(operationalLineStrokeInput);
-    operationalLineStyleRow.appendChild(operationalLineWidthInput);
-    operationalLineStyleRow.appendChild(operationalLineOpacityInput);
+    for (const [input, key] of [[operationalLineWidthInput, "Line Width"], [operationalLineOpacityInput, "Opacity"]]) {
+      const label = document.createElement("label");
+      label.textContent = t(key, "ui");
+      label.appendChild(input);
+      operationalLineStyleRow.appendChild(label);
+    }
     appendOperationLabelControls(operationalLineStyleRow, "operationalLine");
     const flipLabel = buildCheckboxLabel("operationalLineFlipSideInput", "Flip Side", "checkbox-label");
     const flipInput = flipLabel.querySelector("input");
@@ -540,7 +539,7 @@ export function createStrategicPanelView({
     unitCounterLibraryVariantRow.append(unitCounterLibrarySmallVariantBtn, unitCounterLibraryLargeVariantBtn);
     const unitCounterLibraryReviewBar = document.createElement("div");
     unitCounterLibraryReviewBar.id = "unitCounterLibraryReviewBar";
-    unitCounterLibraryReviewBar.className = "counter-editor-library-review-bar hidden";
+    unitCounterLibraryReviewBar.className = "counter-editor-library-review-bar dev-only hidden";
     const unitCounterLibraryReviewSummary = document.createElement("div");
     unitCounterLibraryReviewSummary.id = "unitCounterLibraryReviewSummary";
     unitCounterLibraryReviewSummary.className = "counter-editor-library-review-summary";
@@ -750,7 +749,6 @@ export function createStrategicPanelView({
     unitList.size = 4;
 
     strategicOverlaySection.appendChild(headerRow);
-    strategicOverlaySection.appendChild(workspaceActions);
     operationalLineBlock.appendChild(operationalLineHeader);
     operationalLineBlock.appendChild(operationalLineRow);
     operationalLineBlock.appendChild(operationalLineStyleRow);
@@ -931,7 +929,6 @@ export function createStrategicPanelView({
   const strategicWorkspaceBackdropEl = document.getElementById("strategicWorkspaceBackdrop");
   const strategicCommandButtons = Array.from(document.querySelectorAll("#strategicCommandBar .strategic-command-btn"));
   const strategicOverlayOpenWorkspaceBtn = document.getElementById("strategicOverlayOpenWorkspaceBtn");
-  const strategicOverlayCloseWorkspaceBtn = document.getElementById("strategicOverlayCloseWorkspaceBtn");
   const strategicOverlayIconCloseBtn = document.getElementById("strategicOverlayIconCloseBtn");
   const strategicOverlayPublishStatus = document.getElementById("strategicOverlayPublishStatus");
   const operationalLineKindSelect = document.getElementById("operationalLineKindSelect");
@@ -1021,7 +1018,6 @@ export function createStrategicPanelView({
       strategicOverlaySection,
       strategicWorkspaceBackdropEl,
       strategicOverlayOpenWorkspaceBtn,
-      strategicOverlayCloseWorkspaceBtn,
       strategicOverlayIconCloseBtn,
       strategicOverlayPublishStatus,
       unitCounterDetailDrawer,

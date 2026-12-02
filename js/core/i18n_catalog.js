@@ -297,9 +297,38 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "加入预置部队部署",
     "en": "Add preset unit deployments"
   },
-  "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
-    "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。",
-    "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units."
+  "Added {count} lines.": {
+    "zh": "已加入 {count} 条作战线。",
+    "en": {
+      "one": "Added {count} line.",
+      "other": "Added {count} lines."
+    }
+  },
+  "Added {count} arrows.": {
+    "zh": "已加入 {count} 个箭头。",
+    "en": {
+      "one": "Added {count} arrow.",
+      "other": "Added {count} arrows."
+    }
+  },
+  "Added {count} units.": {
+    "zh": "已加入 {count} 支部队。",
+    "en": {
+      "one": "Added {count} unit.",
+      "other": "Added {count} units."
+    }
+  },
+  "Zoom above 600% to see units.": {
+    "zh": "放大到 600% 以上即可看到部队。",
+    "en": "Zoom above 600% to see units."
+  },
+  "No new annotations.": {
+    "zh": "没有新增标注。",
+    "en": "No new annotations."
+  },
+  "Could not load scenario annotations.": {
+    "zh": "未能载入剧本标注。",
+    "en": "Could not load scenario annotations."
   },
   "Add scenario defense lines": {
     "zh": "添加剧本预置防线",
@@ -3924,10 +3953,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Export actions": {
     "zh": "导出操作",
     "en": "Export actions"
-  },
-  "Export as Strategic annotations": {
-    "zh": "作为战略标注导出",
-    "en": "Export as Strategic annotations"
   },
   "Export failed · Cross-origin SVG": {
     "zh": "导出失败 · 跨域 SVG",
@@ -8272,10 +8297,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "项目导出会保留这些图层。",
     "en": "Project export preserves these layers."
   },
-  "Project export saves Strategic annotations.": {
-    "zh": "项目导出会保存战略标注。",
-    "en": "Project export saves Strategic annotations."
-  },
   "Project exported. Appearance and transport settings are saved in the JSON file.": {
     "zh": "项目已导出。外观和交通设置已保存到 JSON 文件。",
     "en": "Project exported. Appearance and transport settings are saved in the JSON file."
@@ -9677,8 +9698,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search Countries"
   },
   "Search HOI4 sprite names, labels, keywords...": {
-    "zh": "搜索钢铁雄心 4 精灵名称、标签、关键字...",
-    "en": "Search HOI4 sprite names, labels, keywords..."
+    "zh": "搜索单位图标…",
+    "en": "Search unit icons…"
   },
   "Search Special Regions": {
     "zh": "搜索特殊区域",
