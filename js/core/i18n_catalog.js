@@ -2374,6 +2374,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "腐败控制",
     "en": "Control of corruption"
   },
+  "Control points": {
+    "zh": "控制点",
+    "en": "Control points"
+  },
   "Control visible transport context on the main map.": {
     "zh": "控制主地图上的交通背景。",
     "en": "Control visible transport context on the main map."
@@ -2989,6 +2993,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Delete Line": {
     "zh": "删除线条",
     "en": "Delete Line"
+  },
+  "Delete point {number}": {
+    "zh": "删除第 {number} 个控制点",
+    "en": "Delete point {number}"
   },
   "Delete Selected": {
     "zh": "删除所选",
@@ -5352,8 +5360,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Land area"
   },
   "Land cover": {
-    "zh": "地表覆被",
-    "en": "Land cover"
+    "zh": "植被与覆盖",
+    "en": "Vegetation and land cover"
   },
   "Land cover reference: 2019.": {
     "zh": "地表覆被参考年份：2019。",
@@ -5372,8 +5380,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Landform strength"
   },
   "Landforms": {
-    "zh": "地形",
-    "en": "Landforms"
+    "zh": "地貌类别",
+    "en": "Landform categories"
   },
   "Landings/day": {
     "zh": "日均起降",
@@ -8624,6 +8632,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "区域着色",
     "en": "Region shading"
   },
+  "Region {number}": {
+    "zh": "地区 {number}",
+    "en": "Region {number}"
+  },
   "Regional": {
     "zh": "区域性",
     "en": "Regional"
@@ -9119,6 +9131,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Russian Civil War": {
     "zh": "俄国内战",
     "en": "Russian Civil War"
+  },
+  "Search regions or countries": {
+    "zh": "搜索地区或国家",
+    "en": "Search regions or countries"
   },
   "SIDC (e.g. 130310001412110000000000000000)": {
     "zh": "SIDC（例如 130310001412110000000000000000）",

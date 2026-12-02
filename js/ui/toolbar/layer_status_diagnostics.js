@@ -158,22 +158,21 @@ function formatCount(count, noun, translate) {
   return `${safeCount.toLocaleString()} ${translateUi(translate, noun)}`;
 }
 
-function buildEnabledSummary({
+function getEnabledSummaryKey({
   enabled,
   loadedCount,
   visibleCount,
   loadStatus,
-  translate,
 }) {
-  if (!enabled) return translateUi(translate, "Hidden");
-  if (loadStatus === "loading") return translateUi(translate, "Loading…");
-  if (loadStatus === "error") return translateUi(translate, "Load error");
+  if (!enabled) return "Hidden";
+  if (loadStatus === "loading") return "Loading…";
+  if (loadStatus === "error") return "Load error";
   const visible = normalizeFiniteCount(visibleCount);
   const loaded = normalizeFiniteCount(loadedCount);
-  if (visible != null && visible > 0) return translateUi(translate, "Visible");
-  if (visible === 0) return translateUi(translate, "Not in current view");
-  if (loaded != null && loaded > 0) return translateUi(translate, "Ready");
-  return translateUi(translate, "Waiting for data");
+  if (visible != null && visible > 0) return "Visible";
+  if (visible === 0) return "Not in current view";
+  if (loaded != null && loaded > 0) return "Ready";
+  return "Waiting for data";
 }
 
 function getPhysicalStatusInputs(state) {
@@ -247,8 +246,8 @@ function createLayerDiagnostic(definition, state, translate) {
     : loadStatus === "error"
       ? STATUS_SEVERITY.WARNING
       : STATUS_SEVERITY.ACTIVE;
-  const summary = buildEnabledSummary({
-    enabled, loadedCount, visibleCount, loadStatus: baseLoadStatus, translate,
+  const summaryKey = getEnabledSummaryKey({
+    enabled, loadedCount, visibleCount, loadStatus: baseLoadStatus,
   });
   const resourceSummaries = !enabled ? [] : resourceIssues.map((issue) => (
     `${translateUi(translate, issue.label)}: ${translateUi(translate, issue.loadStatus === "error" ? "Load error" : "Loading…")}`
@@ -261,7 +260,8 @@ function createLayerDiagnostic(definition, state, translate) {
     visibleCount,
     loadStatus,
     severity,
-    summary: sanitizeLayerStatusText(joinStatusParts(summary, ...resourceSummaries)),
+    showStatus: resourceSummaries.length > 0 || !["Ready", "Visible", "Hidden"].includes(summaryKey),
+    summary: sanitizeLayerStatusText(joinStatusParts(translateUi(translate, summaryKey), ...resourceSummaries)),
     detail: joinStatusParts(
       formatCount(visibleCount, "visible", translate),
       formatCount(loadedCount, "loaded", translate),
@@ -291,8 +291,10 @@ export function buildBathymetryDiagnostic(state = {}, { translate } = {}) {
     : [];
   let summary = "";
   let detail = "";
+  let showStatus = true;
   let severity = STATUS_SEVERITY.ACTIVE;
   if (!enabled) {
+    showStatus = false;
     summary = translateUi(translate, "Hidden");
     severity = STATUS_SEVERITY.MUTED;
   } else if (preset === "flat") {
@@ -317,6 +319,7 @@ export function buildBathymetryDiagnostic(state = {}, { translate } = {}) {
     );
     severity = load.status === "partial" ? STATUS_SEVERITY.WARNING : STATUS_SEVERITY.MUTED;
   } else if (visibility.status === "ready" && visibleCount > 0) {
+    showStatus = load.status === "partial";
     summary = joinStatusParts(
       translateUi(translate, "Visible"),
       load.status === "partial" ? translateUi(translate, "Some data failed to load") : "",
@@ -331,6 +334,7 @@ export function buildBathymetryDiagnostic(state = {}, { translate } = {}) {
     );
     severity = load.status === "partial" ? STATUS_SEVERITY.WARNING : STATUS_SEVERITY.ACTIVE;
   } else if (load.status === "ready") {
+    showStatus = false;
     summary = translateUi(translate, "Ready");
     detail = `${translateUi(translate, "source")} ${source}`;
     severity = STATUS_SEVERITY.ACTIVE;
@@ -348,6 +352,7 @@ export function buildBathymetryDiagnostic(state = {}, { translate } = {}) {
   );
   return {
     id: "bathymetry",
+    showStatus,
     label: contract?.label || "Bathymetry",
     enabled,
     loadedCount: normalizeFiniteCount(load.loadedTileCount ?? visibility.loadedTileCount) ?? 0,
@@ -364,6 +369,7 @@ export function buildTextureDiagnostic(state = {}, { translate } = {}) {
   const enabled = mode !== "none";
   return {
     id: "texture",
+    showStatus: false,
     label: contract?.label || "Texture",
     enabled,
     severity: enabled ? STATUS_SEVERITY.ACTIVE : STATUS_SEVERITY.MUTED,
@@ -383,6 +389,7 @@ export function buildDayNightDiagnostic(state = {}, { translate } = {}) {
   }[mode] || mode;
   return {
     id: "day-night",
+    showStatus: false,
     label: contract?.label || "Day / Night",
     enabled,
     severity: enabled ? STATUS_SEVERITY.ACTIVE : STATUS_SEVERITY.MUTED,
@@ -488,6 +495,7 @@ export function buildTransportMasterDiagnostic(state = {}, { translate } = {}) {
   }
   return {
     id: "transport",
+    showStatus: masterEnabled && selectedFamilies.length === 0,
     label: contract?.label || "Transport",
     enabled: masterEnabled,
     selectedFamilies,

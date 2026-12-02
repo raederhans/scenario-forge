@@ -438,7 +438,9 @@
                   <input id="physicalRainforestEmphasis" type="range" min="0" max="100" value="72" class="range-input" />
                   </div>
                   <div class="physical-class-list">
-<fieldset id="physicalLandformClasses" class="physical-class-group"><legend data-i18n="Landforms">Landforms</legend>
+                  <details class="editor-disclosure">
+                  <summary id="physicalLandformSummary" data-i18n="Landforms">Landform categories</summary>
+                  <fieldset id="physicalLandformClasses" class="physical-class-group" aria-labelledby="physicalLandformSummary">
                   <label class="toggle-label">
                   <input id="physicalClassMountain" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassMountain" data-i18n="High Relief Mountains">High Relief Mountains</span>
@@ -467,7 +469,12 @@
                   <input id="physicalClassWetlands" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassWetlands" data-i18n="Wetlands & Delta">Wetlands &amp; Delta</span>
                   </label>
-                  </fieldset><fieldset id="physicalCoverClasses" class="physical-class-group"><legend data-i18n="Land cover">Land cover</legend><label class="toggle-label physical-atlas-group-start">
+                  </fieldset>
+                  </details>
+                  <details class="editor-disclosure">
+                  <summary id="physicalCoverSummary" data-i18n="Land cover">Vegetation and land cover</summary>
+                  <fieldset id="physicalCoverClasses" class="physical-class-group" aria-labelledby="physicalCoverSummary">
+                  <label class="toggle-label physical-atlas-group-start">
                   <input id="physicalClassForestTemperate" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassForestTemperate" data-i18n="Other forests">Other forests</span>
                   </label>
@@ -486,7 +493,9 @@
                   <label class="toggle-label">
                   <input id="physicalClassTundra" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassTundra" data-i18n="Tundra & Ice">Tundra &amp; Ice</span>
-                  </label></fieldset>
+                  </label>
+                  </fieldset>
+                  </details>
                   </div>
                   </div>
                   </details>
@@ -578,11 +587,17 @@
                   <input id="physicalIntensityFieldEnabled" type="checkbox" class="checkbox-input" />
                   <span id="lblPhysicalIntensityFieldEnabled" data-i18n="Enable Channel">Enable Channel</span>
                   </label>
-                  <div class="physical-tool-actions">
-                  <button id="physicalIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                  <button id="physicalIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                  <button id="physicalIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                  <button id="physicalIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                  <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                  <button id="physicalIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                    <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                    <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                    <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                   </div>
                   <div>
                   <div class="range-row">
@@ -741,11 +756,17 @@
                                 <input id="urbanIntensityFieldEnabled" type="checkbox" class="checkbox-input" />
                                 <span id="lblUrbanIntensityFieldEnabled" data-i18n="Enable Glow Field">Enable Glow Field</span>
                               </label>
-                              <div class="flex items-center justify-between gap-2">
-                                <button id="urbanIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                                <button id="urbanIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                                <button id="urbanIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                                <button id="urbanIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                              <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                                <button id="urbanIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                                  <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                                  <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                                  <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                               </div>
                               <div>
                                 <div class="range-row">
@@ -1076,6 +1097,7 @@
                         </div>
                         <input id="dayNightTwilightWidth" type="range" min="2" max="28" value="10" class="range-input" />
                       </div>
+                      <div id="dayNightModernLightsControls" class="space-y-2" hidden>
                       <div class="section-header-block mt-3" data-i18n="Modern only">Modern only</div>
                       <div>
                         <div class="range-row">
@@ -1163,6 +1185,8 @@
                           class="range-input"
                         />
                       </div>
+                      </div>
+                      <div id="dayNightHistoricalLightsControls" class="space-y-2" hidden>
                       <div id="lblDayNightHistoricalOnly" class="section-header-block mt-3" data-i18n="Historical only">Historical only</div>
                       <div>
                         <div class="range-row">
@@ -1203,6 +1227,7 @@
                           value="46"
                           class="range-input"
                         />
+                      </div>
                       </div>
                     </div>
                   </details>
@@ -1491,7 +1516,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblAirportCoverageReach" class="range-label" for="airportCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="airportCoverageReachValue" class="range-value">50%</span>
@@ -1562,7 +1587,7 @@
                               <input id="airportScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblAirportScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblAirportScope" class="range-label" for="airportScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="airportScope" class="select-input">
                                 <option value="international" data-i18n="International">International</option>
@@ -1570,7 +1595,7 @@
                                 <option value="all_civil" data-i18n="All Civil">All Civil</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblAirportImportanceThreshold" class="range-label" for="airportImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="airportImportanceThreshold" class="select-input">
                                 <option value="primary" data-i18n="Primary">Primary</option>
@@ -1605,7 +1630,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblPortCoverageReach" class="range-label" for="portCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="portCoverageReachValue" class="range-value">50%</span>
@@ -1676,7 +1701,7 @@
                               <input id="portScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblPortScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblPortTier" class="range-label" for="portTier" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="portTier" class="select-input">
                                 <option value="core" data-i18n="Core">Core</option>
@@ -1684,7 +1709,7 @@
                                 <option value="expanded" data-i18n="Expanded">Expanded</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblPortImportanceThreshold" class="range-label" for="portImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="portImportanceThreshold" class="select-input">
                                 <option value="primary" data-i18n="Primary">Primary</option>
@@ -1723,7 +1748,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblRailCoverageReach" class="range-label" for="railCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="railCoverageReachValue" class="range-value">20%</span>
@@ -1772,14 +1797,14 @@
                               <input id="railScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblRailScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRailScope" class="range-label" for="railScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="railScope" class="select-input">
                                 <option value="mainline_only" selected data-i18n="Mainline Only">Mainline Only</option>
                                 <option value="mainline_plus_regional" data-i18n="Mainline + Regional">Mainline + Regional</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRailImportanceThreshold" class="range-label" for="railImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="railImportanceThreshold" class="select-input">
                                 <option value="primary" selected data-i18n="Primary">Primary</option>
@@ -1814,7 +1839,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblRoadCoverageReach" class="range-label" for="roadCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="roadCoverageReachValue" class="range-value">20%</span>
@@ -1863,14 +1888,14 @@
                               <input id="roadScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblRoadScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRoadScope" class="range-label" for="roadScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="roadScope" class="select-input">
                                 <option value="motorway_only" selected data-i18n="Motorway Only">Motorway Only</option>
                                 <option value="motorway_trunk" data-i18n="Motorway + Trunk">Motorway + Trunk</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRoadImportanceThreshold" class="range-label" for="roadImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="roadImportanceThreshold" class="select-input">
                                 <option value="primary" selected data-i18n="Primary">Primary</option>
@@ -2097,7 +2122,7 @@
                       <summary class="section-header" data-i18n="Inspect region values">Inspect region values</summary>
                       <div class="appearance-control-card-stack mt-3">
                         <label for="strategicValuesSearch" class="range-label" data-i18n="Find source region">Find source region</label>
-                        <input id="strategicValuesSearch" type="search" class="select-input" placeholder="ID / tag" aria-label="Find source region" data-i18n-aria-label="Find source region"/>
+                        <input id="strategicValuesSearch" type="search" class="select-input" placeholder="Search regions or countries" data-i18n-placeholder="Search regions or countries" aria-label="Find source region" data-i18n-aria-label="Find source region"/>
                         <label for="strategicValuesInspect" class="range-label" data-i18n="Source region">Source region</label>
                         <select id="strategicValuesInspect" class="select-input" data-app-select-skip="true"></select>
                         <output id="strategicValuesInspectValue" class="strategic-values-inspection" aria-live="polite"></output>
@@ -2520,11 +2545,17 @@
                           <input id="oceanDepthFieldEnabled" type="checkbox" class="checkbox-input" />
                           <span id="lblOceanDepthFieldEnabled" data-i18n="Enable Channel">Enable Channel</span>
                         </label>
-                        <div class="flex items-center justify-between gap-2">
-                          <button id="oceanDepthFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                          <button id="oceanDepthFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                          <button id="oceanDepthFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                          <button id="oceanDepthFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                        <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                          <button id="oceanDepthFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                            <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                            <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                            <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                         </div>
                         <div>
                           <div class="range-row">
