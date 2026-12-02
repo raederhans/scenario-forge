@@ -97,8 +97,6 @@ export function createRiverPaintControls({ state, button, statusNode = null, loc
       locationSelect.value = matches.some(location => location.id === selectedId) ? selectedId : '';
     }
     if (locationButton) {
-      locationButton.textContent = zh() ? '定位' : 'Go';
-      locationButton.setAttribute('aria-label', zh() ? '定位所选地点' : 'Go to selected location');
       locationButton.disabled = !available || !locationSelect?.value;
     }
     onSync();

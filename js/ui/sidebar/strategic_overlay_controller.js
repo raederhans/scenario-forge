@@ -111,7 +111,6 @@ export function createStrategicOverlayController({
     strategicOverlaySection,
     strategicWorkspaceBackdropEl,
     strategicOverlayOpenWorkspaceBtn,
-    strategicOverlayCloseWorkspaceBtn,
     strategicOverlayIconCloseBtn,
     strategicOverlayPublishStatus,
     unitCounterDetailDrawer,
@@ -272,11 +271,16 @@ export function createStrategicOverlayController({
           const entries = await loadScenarioAnnotationEntries(scenarioId, group, state.currentLanguage);
           if (!isCurrent()) return;
           const counts = mapRenderer.addScenarioAnnotationPresets(entries);
-          showToast(t("Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.", "ui")
-            .replace("{lines}", counts.operationalLines).replace("{arrows}", counts.operationGraphics)
-            .replace("{units}", counts.unitCounters));
-        } catch (error) {
-          if (isCurrent()) showToast(error.message);
+          const messages = [];
+          if (counts.operationalLines) messages.push(t("Added {count} lines.", "ui", { count: counts.operationalLines }));
+          if (counts.operationGraphics) messages.push(t("Added {count} arrows.", "ui", { count: counts.operationGraphics }));
+          if (counts.unitCounters) {
+            messages.push(t("Added {count} units.", "ui", { count: counts.unitCounters }));
+            messages.push(t("Zoom above 600% to see units.", "ui"));
+          }
+          showToast(messages.join(" ") || t("No new annotations.", "ui"));
+        } catch {
+          if (isCurrent()) showToast(t("Could not load scenario annotations.", "ui"));
         }
       });
     }
@@ -396,26 +400,6 @@ export function createStrategicOverlayController({
     return cancelled;
   };
 
-  const refreshStrategicOverlayPublishStatus = () => {
-    if (!strategicOverlayPublishStatus) return;
-    const lineCount = Array.isArray(state.operationalLines) ? state.operationalLines.length : 0;
-    const graphicCount = Array.isArray(state.operationGraphics) ? state.operationGraphics.length : 0;
-    const counterCount = Array.isArray(state.unitCounters) ? state.unitCounters.length : 0;
-    const countText = `${state.mapLabels?.length || 0} ${t("map labels", "ui")}`;
-    const nextText = `${lineCount} ${t("lines", "ui")} · ${graphicCount} ${t("graphics", "ui")} · ${counterCount} ${t("counters", "ui")} · ${countText} · ${t("Export as Strategic annotations", "ui")}`;
-    const nextTitle = t("Project export saves Strategic annotations.", "ui");
-    const nextLabel = `${lineCount} ${t("lines", "ui")}, ${graphicCount} ${t("graphics", "ui")}, ${counterCount} ${t("counters", "ui")}, ${countText}. ${nextTitle}`;
-    if (strategicOverlayPublishStatus.textContent !== nextText) {
-      strategicOverlayPublishStatus.textContent = nextText;
-    }
-    if (strategicOverlayPublishStatus.title !== nextTitle) {
-      strategicOverlayPublishStatus.title = nextTitle;
-    }
-    if (strategicOverlayPublishStatus.getAttribute("aria-label") !== nextLabel) {
-      strategicOverlayPublishStatus.setAttribute("aria-label", nextLabel);
-    }
-  };
-
   const setStrategicWorkspaceModalState = (nextOpen, section = "line") => {
     const wasOpen = !!state.strategicOverlayUi?.modalOpen;
     const nextIsOpen = !!nextOpen;
@@ -441,16 +425,13 @@ export function createStrategicOverlayController({
       const open = nextIsOpen && section === "label";
       mapLabelSection.hidden = !open;
       syncMapLabelHandles(document.querySelector("#map-svg .map-label-handles"), state);
-      mapLabelSectionToggle.textContent = t(open ? "Strategic Annotations" : "Map lettering", "ui");
+      mapLabelSectionToggle.firstChild.textContent = t(open ? "Strategic Annotations" : "Map lettering", "ui");
     }
     if (strategicWorkspaceBackdropEl) {
       strategicWorkspaceBackdropEl.classList.toggle("hidden", !nextIsOpen);
     }
     if (strategicOverlayOpenWorkspaceBtn) {
       strategicOverlayOpenWorkspaceBtn.classList.toggle("hidden", nextIsOpen);
-    }
-    if (strategicOverlayCloseWorkspaceBtn) {
-      strategicOverlayCloseWorkspaceBtn.classList.toggle("hidden", !nextIsOpen);
     }
     if (strategicOverlayIconCloseBtn) {
       strategicOverlayIconCloseBtn.classList.toggle("hidden", !nextIsOpen);
@@ -487,7 +468,11 @@ export function createStrategicOverlayController({
     // 所有 strategic 子面板都走同一个 scoped refresh 入口。
     // 这样外层只要声明“哪块脏了”，而不是分别记住几十个局部刷新函数。
     ensureStrategicOverlayUiState();
-    refreshStrategicOverlayPublishStatus();
+    if (strategicOverlayPublishStatus) {
+      const count = state.mapLabels.length;
+      strategicOverlayPublishStatus.textContent = count ? String(count) : "";
+      strategicOverlayPublishStatus.classList.toggle("hidden", !count);
+    }
     if (mapLabelSection) {
       const { selectedId, active } = state.mapLabelEditor;
       const selected = state.mapLabels.find(label => label.id === selectedId);
@@ -892,12 +877,6 @@ export function createStrategicOverlayController({
       setStrategicWorkspaceModalState(true, preferredSection);
     });
     strategicOverlayOpenWorkspaceBtn.dataset.bound = "true";
-  }
-  if (strategicOverlayCloseWorkspaceBtn && !strategicOverlayCloseWorkspaceBtn.dataset.bound) {
-    strategicOverlayCloseWorkspaceBtn.addEventListener("click", () => {
-      setStrategicWorkspaceModalState(false, String(state.strategicOverlayUi?.modalSection || "line"));
-    });
-    strategicOverlayCloseWorkspaceBtn.dataset.bound = "true";
   }
   if (strategicOverlayIconCloseBtn && !strategicOverlayIconCloseBtn.dataset.bound) {
     strategicOverlayIconCloseBtn.addEventListener("click", () => {

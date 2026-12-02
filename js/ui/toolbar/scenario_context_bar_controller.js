@@ -113,7 +113,7 @@ function createScenarioContextBarController({
     const activeScenario = String(runtimeState.activeScenarioManifest?.display_name || runtimeState.activeScenarioId || "").trim();
     const activeCode = String(runtimeState.activeSovereignCode || "").trim().toUpperCase();
     const activeLabel = activeCode ? getCountryLabel(activeCode) : translateUi("None");
-    const activeValue = activeCode ? `${activeLabel} (${activeCode})` : translateUi("None");
+    const activeTitle = activeCode && activeLabel !== activeCode ? `${activeLabel} (${activeCode})` : activeLabel;
     scenarioContextBar.classList.toggle("is-scenario", !!activeScenario);
     scenarioContextBar.classList.toggle("is-collapsed", !!runtimeState.ui.scenarioBarCollapsed);
     if (scenarioContextScenarioText) {
@@ -122,8 +122,8 @@ function createScenarioContextBarController({
       scenarioContextScenarioText.setAttribute("title", `${translateUi("Scenario")}: ${scenarioValue}`);
     }
     if (scenarioContextActiveText) {
-      scenarioContextActiveText.textContent = activeValue;
-      scenarioContextActiveText.setAttribute("title", `${translateUi("Country")}: ${activeValue}`);
+      scenarioContextActiveText.textContent = activeLabel;
+      scenarioContextActiveText.setAttribute("title", `${translateUi("Country")}: ${activeTitle}`);
     }
     if (scenarioContextCollapseBtn) {
       setUiIcon(scenarioContextCollapseBtn, runtimeState.ui.scenarioBarCollapsed ? "chevron-down" : "chevron-up");

@@ -1,3 +1,5 @@
+import { getLocalizedScenarioCountryName } from "../../core/scenario/scenario_country_display.js";
+import { getCountryNameOverride } from "../../core/country_name_overrides.js";
 import { callRuntimeHook } from "../../core/state/index.js";
 import { setThematicWgiStyleState } from "../../core/state/actions/thematic_wgi_actions.js";
 import { setPopulationStyleState } from "../../core/state/actions/population_spatial_actions.js";
@@ -173,22 +175,26 @@ export function createStrategicValuesOwner({
     }
     const previous = nodes.strategicValuesInspect?.value || "";
     const query = String(nodes.strategicValuesSearch?.value || "").trim().toLowerCase();
-    const matchingBuckets = view.mappedBucketIds.filter((id) => {
+    const matches = view.mappedBucketIds.flatMap((id) => {
       const bucket = view.payload.buckets[id];
-      return !query || `${id} ${bucket.owner_tag || ""} ${bucket.state_id ?? ""}`.toLowerCase().includes(query);
+      const tag = bucket.owner_tag;
+      const district = runtimeState.scenarioDistrictGroupsData?.tags?.[tag]?.districts?.[`state_${bucket.state_id}`];
+      const region = (zh() ? district?.name_zh : district?.name_en) || district?.name_en || district?.name_zh;
+      const country = getCountryNameOverride(runtimeState, tag) || getLocalizedScenarioCountryName(
+        runtimeState.scenarioCountriesByTag?.[tag], runtimeState.countryNames?.[tag], (name) => t(name, "geo"),
+      );
+      // 只有真实地区编号才显示「地区 N」；国家汇总桶没有编号，名字缺失时退回国家代码或桶标识。
+      const stateLabel = region || (bucket.state_id != null ? t("Region {number}", "ui", { number: bucket.state_id }) : "");
+      const label = [stateLabel, country || (stateLabel ? "" : tag || id)].filter(Boolean).join(" · ");
+      const searchable = `${label} ${id} ${tag || ""} ${bucket.state_id ?? ""}`.toLowerCase();
+      return searchable.includes(query) ? [[id, label]] : [];
     });
-    renderOptions(nodes.strategicValuesInspect, [
-      ["", say("Choose a region", "选择区域")],
-      ...matchingBuckets.map((id) => {
-        const bucket = view.payload.buckets[id];
-        return [id, `${id} · ${bucket.owner_tag || "—"} · ${bucket.state_id ?? "—"}`];
-      }),
-    ]);
-    if (nodes.strategicValuesInspect) nodes.strategicValuesInspect.value = matchingBuckets.includes(previous) ? previous : "";
+    renderOptions(nodes.strategicValuesInspect, [["", say("Choose a region", "选择区域")], ...matches]);
+    if (nodes.strategicValuesInspect) nodes.strategicValuesInspect.value = matches.some(([id]) => id === previous) ? previous : "";
     if (nodes.strategicValuesInspect) nodes.strategicValuesInspect.disabled = status !== "ready" || view.mappedBucketIds.length === 0;
     const inspected = getStrategicBucketInspection(view, nodes.strategicValuesInspect?.value);
     setText("strategicValuesInspectValue", inspected
-      ? `${inspected.id} · ${say("state", "地区")} ${inspected.stateId || "—"} · ${say("owner", "归属")} ${inspected.owner || "—"} · ${metric ? `${metricName(metric)}: ${inspected.hasValue ? inspected.value.toLocaleString() : say("No value", "无数值")}` : say("Select a metric", "选择指标")}`
+      ? metric ? `${metricName(metric)}: ${inspected.hasValue ? inspected.value.toLocaleString() : say("No value", "无数值")}` : say("Select a metric", "选择指标")
       : status === "ready" ? say("Choose a mapped region to inspect its value.", "选择已映射区域以查看数值。") : "");
   };
 

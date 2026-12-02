@@ -144,8 +144,10 @@ export function createIntensityFieldEditorSection({
       });
       const deleteButton = documentRef.createElement("button");
       deleteButton.type = "button";
-      deleteButton.className = "sidebar-action-secondary";
-      deleteButton.textContent = t("Delete", "ui");
+      deleteButton.className = "sidebar-action-secondary intensity-field-delete";
+      deleteButton.title = t("Delete point {number}", "ui", { number: index + 1 });
+      deleteButton.setAttribute("aria-label", deleteButton.title);
+      deleteButton.innerHTML = '<svg class="ui-icon ui-icon-trash" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>';
       deleteButton.addEventListener("click", () => deleteSelectedPoint(point.id));
       row.appendChild(selectButton);
       row.appendChild(deleteButton);
@@ -166,10 +168,10 @@ export function createIntensityFieldEditorSection({
       if (input) input.checked = inputChannelId === channelId;
     });
     if (nodes.enabled) nodes.enabled.checked = !!channel.enabled;
-    if (nodes.toolToggleBtn) nodes.toolToggleBtn.textContent = active ? t("Exit Tool", "ui") : t("Enter Tool", "ui");
-    if (nodes.paintBtn) nodes.paintBtn.disabled = active && tool.subMode === "paint";
-    if (nodes.eraseBtn) nodes.eraseBtn.disabled = active && tool.subMode === "erase";
-    if (nodes.pointsBtn) nodes.pointsBtn.disabled = active && tool.subMode === "points";
+    if (nodes.toolToggleBtn) nodes.toolToggleBtn.hidden = !active;
+    for (const mode of FIELD_SUBMODES) {
+      nodes[`${mode}Btn`]?.setAttribute("aria-pressed", String(active && tool.subMode === mode));
+    }
     if (nodes.weight) nodes.weight.value = String(Math.round(clamp(strength, 0, 2) * 100));
     if (nodes.weightValue) nodes.weightValue.textContent = `${Math.round(clamp(strength, 0, 2) * 100)}%`;
     if (nodes.radius) nodes.radius.value = String(Math.round(clamp(radiusDeg, 0.25, 30) * 100));
@@ -246,11 +248,8 @@ export function createIntensityFieldEditorSection({
 
     if (nodes.toolToggleBtn && nodes.toolToggleBtn.dataset.bound !== "true") {
       nodes.toolToggleBtn.addEventListener("click", () => {
-        const active = isSectionToolActive();
-        setToolState({
-          active: !active,
-          channelId: getSelectedChannelId(),
-        });
+        setToolState({ active: false });
+        nodes[`${getToolState().subMode}Btn`]?.focus();
         render();
       });
       nodes.toolToggleBtn.dataset.bound = "true";

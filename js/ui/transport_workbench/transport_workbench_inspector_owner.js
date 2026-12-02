@@ -123,7 +123,7 @@ export function formatTransportWorkbenchRoadHiddenReason(reason) {
 export function buildManifestOnlyInspectorRows(family, previewSnapshot, dataContract) {
   if (previewSnapshot?.status === "error") {
     return [
-      ["Error", previewSnapshot.error || "Unknown error"],
+      ["Status", "Map data could not be loaded"],
       ["Source and use", dataContract?.governance || "—"],
     ];
   }
@@ -276,7 +276,7 @@ export function buildTransportWorkbenchInspectorModel({
   if (previewSnapshot?.status === "error"
     && ["road", "rail", "airport", "port", "mineral_resources", "energy_facilities"].includes(familyId)) {
     rows = [
-      ["Error", previewSnapshot.error || "Unknown error"],
+      ["Status", "Map data could not be loaded"],
       ["Source and use", dataContract?.governance || "—"],
     ];
   } else if (familyId === "road" && previewSnapshot?.status === "ready") {
@@ -472,7 +472,7 @@ export function buildTransportWorkbenchInspectorModel({
     if (totalFeatures > 0 && visibleFeatures === 0) {
       stateCards.push(createStateCard(
         "No features match the current filters",
-        "Switch the source track or relax the active land filters to bring industrial land back into view.",
+        "Switch the data source or broaden the land filters.",
         "soft",
       ));
     }
@@ -510,15 +510,15 @@ export function buildTransportWorkbenchInspectorModel({
     }
   } else if (familyId === "industrial_zones" && previewSnapshot?.status === "error") {
     stateCards.push(createStateCard(
-      "Industrial land preview failed",
-      previewSnapshot.error || "Industrial land could not be loaded.",
+      "Industrial land could not be loaded.",
+      "",
       "emphasis",
     ));
     rows = [["Source and use", dataContract?.governance || "—"]];
   } else if (familyId === "industrial_zones") {
     stateCards.push(createStateCard(
       "Preparing industrial land preview",
-      "Loading…",
+      "",
       "soft",
     ));
     rows = [
@@ -534,7 +534,7 @@ export function buildTransportWorkbenchInspectorModel({
     if (totalFeatures > 0 && visibleFeatures === 0) {
       stateCards.push(createStateCard(
         "No features match the current filters",
-        "Relax the active hub category or operator type filters to bring logistics hubs back into view.",
+        "Broaden the hub category or operator filters.",
         "soft",
       ));
     }
@@ -565,15 +565,15 @@ export function buildTransportWorkbenchInspectorModel({
     }
   } else if (familyId === "logistics_hubs" && previewSnapshot?.status === "error") {
     stateCards.push(createStateCard(
-      "Logistics hub preview failed",
-      previewSnapshot.error || "Logistics hubs could not be loaded.",
+      "Logistics hubs could not be loaded.",
+      "",
       "emphasis",
     ));
     rows = [["Source and use", dataContract?.governance || "—"]];
   } else if (familyId === "logistics_hubs") {
     stateCards.push(createStateCard(
       "Preparing logistics hub preview",
-      "Loading…",
+      "",
       "soft",
     ));
     rows = [
@@ -671,11 +671,13 @@ export function createTransportWorkbenchInspectorOwner({
     }
     const title = document.createElement("div");
     title.className = "transport-workbench-note-title";
-    title.textContent = titleText;
+    title.textContent = t(titleText, "ui");
+    card.appendChild(title);
+    if (!bodyText) return card;
     const body = document.createElement("p");
     body.className = "transport-workbench-note-text";
-    body.textContent = bodyText;
-    card.append(title, body);
+    body.textContent = t(bodyText, "ui");
+    card.appendChild(body);
     return card;
   };
 

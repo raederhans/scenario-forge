@@ -367,22 +367,20 @@ export function createTransportAppearanceController({
     if (transportVisualMode) transportVisualMode.disabled = !transportEnabled;
     if (transportFacilityUnderlyingMapSelection) transportFacilityUnderlyingMapSelection.disabled = !transportEnabled;
 
-    const airportManual = String(airportConfig.scopeLinkMode || "linked") === "manual";
-    const portManual = String(portConfig.scopeLinkMode || "linked") === "manual";
-    const railManual = String(railConfig.scopeLinkMode || "linked") === "manual";
-    const roadManual = String(roadConfig.scopeLinkMode || "linked") === "manual";
-    if (airportCoverageReach) airportCoverageReach.disabled = !transportEnabled || airportManual;
-    if (airportScope) airportScope.disabled = !transportEnabled || !airportManual;
-    if (airportImportanceThreshold) airportImportanceThreshold.disabled = !transportEnabled || !airportManual;
-    if (portCoverageReach) portCoverageReach.disabled = !transportEnabled || portManual;
-    if (portTier) portTier.disabled = !transportEnabled || !portManual;
-    if (portImportanceThreshold) portImportanceThreshold.disabled = !transportEnabled || !portManual;
-    if (railCoverageReach) railCoverageReach.disabled = !transportEnabled || railManual;
-    if (railScope) railScope.disabled = !transportEnabled || !railManual;
-    if (railImportanceThreshold) railImportanceThreshold.disabled = !transportEnabled || !railManual;
-    if (roadCoverageReach) roadCoverageReach.disabled = !transportEnabled || roadManual;
-    if (roadScope) roadScope.disabled = !transportEnabled || !roadManual;
-    if (roadImportanceThreshold) roadImportanceThreshold.disabled = !transportEnabled || !roadManual;
+    for (const [config, reach, scope, threshold] of [
+      [airportConfig, airportCoverageReach, airportScope, airportImportanceThreshold],
+      [portConfig, portCoverageReach, portTier, portImportanceThreshold],
+      [railConfig, railCoverageReach, railScope, railImportanceThreshold],
+      [roadConfig, roadCoverageReach, roadScope, roadImportanceThreshold],
+    ]) {
+      const manual = config.scopeLinkMode === "manual";
+      for (const [control, hidden] of [[reach, manual], [scope, !manual], [threshold, !manual]]) {
+        if (!control) continue;
+        const row = control.closest("[data-transport-scope-row]");
+        if (row) row.hidden = hidden;
+        control.disabled = !transportEnabled || hidden;
+      }
+    }
 
     setTransportAppearanceGroupEnabled(transportAirportControls, transportEnabled);
     setTransportAppearanceGroupEnabled(transportPortControls, transportEnabled);

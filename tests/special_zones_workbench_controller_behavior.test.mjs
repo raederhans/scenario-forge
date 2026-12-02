@@ -209,3 +209,33 @@ test("new scenario layer ignores stale optional layer load after scenario change
     globalThis.document = previousDocument;
   }
 });
+
+test("member drawer searches names and numbers and removes only from the row button", async (context) => {
+  const previousDocument = globalThis.document;
+  globalThis.document = createTestDocument();
+  context.after(() => { globalThis.document = previousDocument; });
+  const container = new TestElement("section");
+  const ids = Array.from({ length: 81 }, (_, index) => `parcel-${index}`);
+  const layer = createLayerFromPreset("custom", { id: "local-layer", memberFeatureIds: ids });
+  const runtimeState = {
+    landIndex: new Map(ids.map((id, index) => [id, { properties: { name: index < 2 ? "Delta" : "" } }])),
+    specialZoneLayers: { layers: [layer], activeLayerId: layer.id },
+  };
+  const controller = createSpecialZonesWorkbenchController({ runtimeState, container, t: value => value });
+  controller.renderSpecialZonesWorkbenchUi();
+  await findButtonByText(container, "View all (81)").click();
+  const rows = () => container.querySelectorAll(".special-zone-member-drawer-row");
+  const search = container.querySelector(".special-zone-member-drawer-search");
+  const filter = (query) => { search.value = query; search.fire("input"); };
+  assert.equal(rows().length, 80);
+  filter("DELTA");
+  assert.deepEqual(rows().map(row => row.children[0].textContent), ["Delta (parcel-0)", "Delta (parcel-1)"]);
+  await rows()[0].click();
+  assert.equal(rows().length, 2);
+  const remove = rows()[0].children[1];
+  assert.equal(remove.getAttribute("aria-label"), "Remove member: Delta (parcel-0)");
+  await remove.click();
+  assert.deepEqual(rows().map(row => row.children[0].textContent), ["Delta"]);
+  filter("PARCEL-80");
+  assert.equal(rows()[0].children[0].textContent, "parcel-80");
+});

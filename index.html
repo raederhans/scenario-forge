@@ -61,6 +61,7 @@
             <div class="workspace-file-actions">
               <button id="workspaceSaveBtn" type="button" class="btn-primary" data-i18n="Save project">Save project</button>
               <button id="workspaceExportBtn" type="button" class="btn-secondary" data-i18n="Export image">Export image</button>
+              <button id="developerModeBtn" hidden class="hidden" type="button" role="menuitemcheckbox" aria-checked="false" data-i18n="Developer mode">Developer mode</button>
               <a id="workspaceGithubLink" class="btn-secondary" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" aria-label="Star Scenario Forge on GitHub" data-i18n-aria-label="Star Scenario Forge on GitHub" title="Star Scenario Forge on GitHub" data-i18n-title="Star Scenario Forge on GitHub">
                 <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
               </a>
@@ -438,7 +439,9 @@
                   <input id="physicalRainforestEmphasis" type="range" min="0" max="100" value="72" class="range-input" />
                   </div>
                   <div class="physical-class-list">
-<fieldset id="physicalLandformClasses" class="physical-class-group"><legend data-i18n="Landforms">Landforms</legend>
+                  <details class="editor-disclosure">
+                  <summary id="physicalLandformSummary" data-i18n="Landforms">Landform categories</summary>
+                  <fieldset id="physicalLandformClasses" class="physical-class-group" aria-labelledby="physicalLandformSummary">
                   <label class="toggle-label">
                   <input id="physicalClassMountain" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassMountain" data-i18n="High Relief Mountains">High Relief Mountains</span>
@@ -467,7 +470,12 @@
                   <input id="physicalClassWetlands" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassWetlands" data-i18n="Wetlands & Delta">Wetlands &amp; Delta</span>
                   </label>
-                  </fieldset><fieldset id="physicalCoverClasses" class="physical-class-group"><legend data-i18n="Land cover">Land cover</legend><label class="toggle-label physical-atlas-group-start">
+                  </fieldset>
+                  </details>
+                  <details class="editor-disclosure">
+                  <summary id="physicalCoverSummary" data-i18n="Land cover">Vegetation and land cover</summary>
+                  <fieldset id="physicalCoverClasses" class="physical-class-group" aria-labelledby="physicalCoverSummary">
+                  <label class="toggle-label physical-atlas-group-start">
                   <input id="physicalClassForestTemperate" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassForestTemperate" data-i18n="Other forests">Other forests</span>
                   </label>
@@ -486,7 +494,9 @@
                   <label class="toggle-label">
                   <input id="physicalClassTundra" type="checkbox" class="checkbox-input" checked /><span class="physical-class-swatch" aria-hidden="true"></span>
                   <span id="lblPhysicalClassTundra" data-i18n="Tundra & Ice">Tundra &amp; Ice</span>
-                  </label></fieldset>
+                  </label>
+                  </fieldset>
+                  </details>
                   </div>
                   </div>
                   </details>
@@ -578,11 +588,17 @@
                   <input id="physicalIntensityFieldEnabled" type="checkbox" class="checkbox-input" />
                   <span id="lblPhysicalIntensityFieldEnabled" data-i18n="Enable Channel">Enable Channel</span>
                   </label>
-                  <div class="physical-tool-actions">
-                  <button id="physicalIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                  <button id="physicalIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                  <button id="physicalIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                  <button id="physicalIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                  <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                  <button id="physicalIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                    <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                    <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                    <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                  </button>
+                  <button id="physicalIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                   </div>
                   <div>
                   <div class="range-row">
@@ -741,11 +757,17 @@
                                 <input id="urbanIntensityFieldEnabled" type="checkbox" class="checkbox-input" />
                                 <span id="lblUrbanIntensityFieldEnabled" data-i18n="Enable Glow Field">Enable Glow Field</span>
                               </label>
-                              <div class="flex items-center justify-between gap-2">
-                                <button id="urbanIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                                <button id="urbanIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                                <button id="urbanIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                                <button id="urbanIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                              <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                                <button id="urbanIntensityFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                                  <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                                  <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                                  <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                                </button>
+                                <button id="urbanIntensityFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                               </div>
                               <div>
                                 <div class="range-row">
@@ -1076,6 +1098,7 @@
                         </div>
                         <input id="dayNightTwilightWidth" type="range" min="2" max="28" value="10" class="range-input" />
                       </div>
+                      <div id="dayNightModernLightsControls" class="space-y-2" hidden>
                       <div class="section-header-block mt-3" data-i18n="Modern only">Modern only</div>
                       <div>
                         <div class="range-row">
@@ -1163,6 +1186,8 @@
                           class="range-input"
                         />
                       </div>
+                      </div>
+                      <div id="dayNightHistoricalLightsControls" class="space-y-2" hidden>
                       <div id="lblDayNightHistoricalOnly" class="section-header-block mt-3" data-i18n="Historical only">Historical only</div>
                       <div>
                         <div class="range-row">
@@ -1203,6 +1228,7 @@
                           value="46"
                           class="range-input"
                         />
+                      </div>
                       </div>
                     </div>
                   </details>
@@ -1491,7 +1517,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblAirportCoverageReach" class="range-label" for="airportCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="airportCoverageReachValue" class="range-value">50%</span>
@@ -1562,7 +1588,7 @@
                               <input id="airportScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblAirportScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblAirportScope" class="range-label" for="airportScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="airportScope" class="select-input">
                                 <option value="international" data-i18n="International">International</option>
@@ -1570,7 +1596,7 @@
                                 <option value="all_civil" data-i18n="All Civil">All Civil</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblAirportImportanceThreshold" class="range-label" for="airportImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="airportImportanceThreshold" class="select-input">
                                 <option value="primary" data-i18n="Primary">Primary</option>
@@ -1605,7 +1631,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblPortCoverageReach" class="range-label" for="portCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="portCoverageReachValue" class="range-value">50%</span>
@@ -1676,7 +1702,7 @@
                               <input id="portScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblPortScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblPortTier" class="range-label" for="portTier" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="portTier" class="select-input">
                                 <option value="core" data-i18n="Core">Core</option>
@@ -1684,7 +1710,7 @@
                                 <option value="expanded" data-i18n="Expanded">Expanded</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblPortImportanceThreshold" class="range-label" for="portImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="portImportanceThreshold" class="select-input">
                                 <option value="primary" data-i18n="Primary">Primary</option>
@@ -1723,7 +1749,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblRailCoverageReach" class="range-label" for="railCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="railCoverageReachValue" class="range-value">20%</span>
@@ -1772,14 +1798,14 @@
                               <input id="railScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblRailScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRailScope" class="range-label" for="railScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="railScope" class="select-input">
                                 <option value="mainline_only" selected data-i18n="Mainline Only">Mainline Only</option>
                                 <option value="mainline_plus_regional" data-i18n="Mainline + Regional">Mainline + Regional</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRailImportanceThreshold" class="range-label" for="railImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="railImportanceThreshold" class="select-input">
                                 <option value="primary" selected data-i18n="Primary">Primary</option>
@@ -1814,7 +1840,7 @@
                           </label>
                         </section>
 
-                        <div>
+                        <div data-transport-scope-row>
                           <div class="range-row">
                             <label id="lblRoadCoverageReach" class="range-label" for="roadCoverageReach" data-i18n="Coverage Reach">Coverage Reach</label>
                             <span id="roadCoverageReachValue" class="range-value">20%</span>
@@ -1863,14 +1889,14 @@
                               <input id="roadScopeLinked" type="checkbox" class="checkbox-input" checked />
                               <span id="lblRoadScopeLinked" data-i18n="Link Scope To Reach">Link Scope To Reach</span>
                             </label>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRoadScope" class="range-label" for="roadScope" data-i18n="Manual Scope">Manual Scope</label>
                               <select id="roadScope" class="select-input">
                                 <option value="motorway_only" selected data-i18n="Motorway Only">Motorway Only</option>
                                 <option value="motorway_trunk" data-i18n="Motorway + Trunk">Motorway + Trunk</option>
                               </select>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div data-transport-scope-row hidden class="flex items-center justify-between gap-3">
                               <label id="lblRoadImportanceThreshold" class="range-label" for="roadImportanceThreshold" data-i18n="Manual Threshold">Manual Threshold</label>
                               <select id="roadImportanceThreshold" class="select-input">
                                 <option value="primary" selected data-i18n="Primary">Primary</option>
@@ -2097,7 +2123,7 @@
                       <summary class="section-header" data-i18n="Inspect region values">Inspect region values</summary>
                       <div class="appearance-control-card-stack mt-3">
                         <label for="strategicValuesSearch" class="range-label" data-i18n="Find source region">Find source region</label>
-                        <input id="strategicValuesSearch" type="search" class="select-input" placeholder="ID / tag" aria-label="Find source region" data-i18n-aria-label="Find source region"/>
+                        <input id="strategicValuesSearch" type="search" class="select-input" placeholder="Search regions or countries" data-i18n-placeholder="Search regions or countries" aria-label="Find source region" data-i18n-aria-label="Find source region"/>
                         <label for="strategicValuesInspect" class="range-label" data-i18n="Source region">Source region</label>
                         <select id="strategicValuesInspect" class="select-input" data-app-select-skip="true"></select>
                         <output id="strategicValuesInspectValue" class="strategic-values-inspection" aria-live="polite"></output>
@@ -2133,7 +2159,6 @@
                 <select id="themeSelect" name="quick-palette-source" autocomplete="off" class="select-input palette-library-source-select">
                   <option value="HOI4 Vanilla" data-i18n="HOI4 Vanilla">HOI4 Vanilla</option>
                 </select>
-                <div id="paletteLibrarySources" class="palette-library-sources hidden" hidden role="tablist" aria-label="Palette Source" data-i18n-aria-label="Palette Source"></div>
               </div>
               <label id="lblPaletteSearch" class="visually-hidden" for="paletteLibrarySearch" data-i18n="Search Colors">Search Colors</label>
               <div class="search-field palette-library-search-row">
@@ -2141,7 +2166,6 @@
                 <input id="paletteLibrarySearch" type="text" name="palette-library-search" autocomplete="off" spellcheck="false" placeholder="Search countries or colors" data-i18n-placeholder="Search countries or colors" class="input palette-library-search-input" />
                 <button id="paletteLibrarySearchClear" type="button" class="palette-library-search-clear hidden" data-i18n-aria-label="Clear color search" aria-label="Clear color search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-close"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
               </div>
-              <div id="paletteLibrarySummary" class="body-text mt-2 hidden" hidden data-i18n="0 colors">0 colors</div>
               <div id="paletteLibraryList" class="palette-library-list mt-3 u-scroll-y"></div>
             </div>
           </div>
@@ -2208,18 +2232,6 @@
             <div id="zoomUtilitySystemGroup" class="shell-utility-group shell-utility-group-system" role="group" aria-label="System status" data-i18n-aria-label="System status">
               <button id="btnToggleLang" class="zoom-btn zoom-pill-btn zoom-language-btn shell-utility-status-btn" type="button" aria-label="Language" data-i18n-aria-label="Language" title="Language" data-i18n-title="Language">
                 Language
-              </button>
-              <button
-                id="developerModeBtn"
-                class="zoom-btn zoom-pill-btn developer-mode-btn shell-utility-status-btn"
-                type="button"
-                aria-pressed="false"
-                aria-label="Developer mode"
-                data-i18n-aria-label="Developer mode"
-                title="Developer mode"
-                data-i18n-title="Developer mode"
-              >
-                Dev
               </button>
             </div>
             <div id="zoomUtilityWorkspaceGroup" class="shell-utility-group shell-utility-group-workspace hidden" role="group" aria-label="Workspace entry" data-i18n-aria-label="Workspace entry" aria-hidden="true">
@@ -2294,16 +2306,18 @@
                     <select id="riverPaintRiverSelect" class="dock-select" aria-label="Filter by river" aria-controls="riverPaintLocationSelect" hidden disabled></select>
                     <div class="river-paint-location-row">
                       <select id="riverPaintLocationSelect" class="dock-select" aria-label="Go to river location" aria-describedby="riverPaintLocationResults" hidden disabled></select>
-                      <button id="riverPaintLocationGoBtn" type="button" class="dock-segment-btn" aria-label="Go to selected location" hidden disabled data-i18n="Go">Go</button>
+                      <button id="riverPaintLocationGoBtn" type="button" class="dock-segment-btn" aria-label="Go to selected location" data-i18n-aria-label="Go to selected location" title="Go to selected location" data-i18n-title="Go to selected location" hidden disabled><svg class="ui-icon ui-icon-locate" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z"/></svg></button>
                     </div>
                     <small id="riverPaintLocationResults" role="status" aria-live="polite" aria-atomic="true"></small>
                     <section id="riverCellPicker" hidden aria-labelledby="riverCellPickerTitle">
-                      <strong id="riverCellPickerTitle">River cells</strong>
+                      <div class="river-cell-picker-header">
+                        <strong id="riverCellPickerTitle">River cells</strong>
+                        <button id="riverCellCloseBtn" type="button" class="dock-segment-btn" aria-label="Close" data-i18n-aria-label="Close" title="Close" data-i18n-title="Close"><svg class="ui-icon ui-icon-close" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                      </div>
                       <select id="riverCellSelect" class="dock-select" aria-label="Choose river cell"></select>
                       <svg id="riverCellPreview" viewBox="0 0 240 104" role="img"></svg>
                       <small id="riverCellPreviewCaption"></small>
-                      <button id="riverCellApplyBtn" type="button" class="dock-segment-btn" data-i18n="Apply current tool">Apply current tool</button>
-                      <button id="riverCellCloseBtn" type="button" class="dock-segment-btn" data-i18n="Close">Close</button>
+                      <button id="riverCellApplyBtn" type="button" class="dock-segment-btn">Fill</button>
                     </section>
                   </div>
                 </div>
@@ -2520,11 +2534,17 @@
                           <input id="oceanDepthFieldEnabled" type="checkbox" class="checkbox-input" />
                           <span id="lblOceanDepthFieldEnabled" data-i18n="Enable Channel">Enable Channel</span>
                         </label>
-                        <div class="flex items-center justify-between gap-2">
-                          <button id="oceanDepthFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Enter Tool">Enter Tool</button>
-                          <button id="oceanDepthFieldPaintBtn" type="button" class="sidebar-action-secondary" data-i18n="Paint">Paint</button>
-                          <button id="oceanDepthFieldEraseBtn" type="button" class="sidebar-action-secondary" data-i18n="Erase">Erase</button>
-                          <button id="oceanDepthFieldPointsBtn" type="button" class="sidebar-action-secondary" data-i18n="Points">Points</button>
+                        <div class="intensity-field-tools" role="group" aria-label="Local adjustments" data-i18n-aria-label="Local adjustments">
+                          <button id="oceanDepthFieldPaintBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Paint" title="Paint" data-i18n-aria-label="Paint" data-i18n-title="Paint">
+                            <svg class="ui-icon ui-icon-paint" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 4-3 3 3-9 10-3-3z M9 14c-5-1-3 5-7 6 4 2 10 0 9-4"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldEraseBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Erase" title="Erase" data-i18n-aria-label="Erase" data-i18n-title="Erase">
+                            <svg class="ui-icon ui-icon-erase" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 11-11 7 7-11 11H8z M8 9l7 7 M10 21h11"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldPointsBtn" type="button" class="sidebar-action-secondary" aria-pressed="false" aria-label="Control points" title="Control points" data-i18n-aria-label="Control points" data-i18n-title="Control points">
+                            <svg class="ui-icon ui-icon-points" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z M6 17l4-7m4 0 4 7"/></svg>
+                          </button>
+                          <button id="oceanDepthFieldToolToggleBtn" type="button" class="sidebar-action-secondary" data-i18n="Finish" hidden>Finish</button>
                         </div>
                         <div>
                           <div class="range-row">
@@ -2748,16 +2768,10 @@
                   <input id="scenarioSpecialRegionVisibilityToggle" type="checkbox" class="checkbox-input" checked />
                   <span id="lblScenarioSpecialRegionVisibilityToggle" data-i18n="Show Scenario Special Regions">Show Scenario Special Regions</span>
                 </label>
-                <p data-page-note id="scenarioSpecialRegionVisibilityHint" class="sidebar-tool-hint mt-2 hidden" data-i18n="Toggle Atlantropa-style scenario regions without affecting the base map.">
-                  Toggle Atlantropa-style scenario regions without affecting the base map.
-                </p>
                 <label class="toggle-label mt-3">
                   <input id="scenarioReliefOverlayVisibilityToggle" type="checkbox" class="checkbox-input" checked />
                   <span id="lblScenarioReliefOverlayVisibilityToggle" data-i18n="Show Scenario Relief Overlays">Show Scenario Relief Overlays</span>
                 </label>
-                <p data-page-note id="scenarioReliefOverlayVisibilityHint" class="sidebar-tool-hint mt-2 hidden" data-i18n="Toggle shoreline, basin contour, and texture overlays for the active scenario.">
-                  Toggle shoreline, basin contour, and texture overlays for the active scenario.
-                </p>
               </div>
               <div class="card-flat inspector-search-block">
                 <label id="lblSpecialRegionSearch" class="visually-hidden" for="specialRegionSearch" data-i18n="Search Special Regions">Search Special Regions</label>
@@ -2787,27 +2801,6 @@
                 </div>
                 <div id="specialRegionInspectorSelected" class="hidden">
                   <p id="specialRegionInspectorDetailHint" class="sidebar-tool-hint mt-2 hidden"></p>
-                  <div id="specialRegionColorRow" class="inspector-color-row mt-3 hidden">
-                    <h3 id="specialRegionColorLabel" class="sidebar-field-label" data-i18n="Special Region Color Preview">Special Region Color Preview</h3>
-                    <div class="inspector-color-row-main mt-2">
-                      <button
-                        id="specialRegionColorSwatch"
-                        type="button"
-                        class="inspector-color-swatch-btn"
-                        aria-label="Edit special region color"
-                      ></button>
-                      <div id="specialRegionColorValue" class="inspector-color-value">#d6c19a</div>
-                      <input
-                        id="specialRegionColorInput"
-                        type="color"
-                        value="#d6c19a"
-                        class="inspector-color-native-input"
-                        tabindex="-1"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <button id="clearSpecialRegionColorBtn" type="button" class="sidebar-action-secondary is-danger mt-3">Special Region Overrides Retired</button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -3004,7 +2997,7 @@
                   <button type="button" id="saveSnapshot" class="btn-secondary" data-i18n="Save a snapshot now">Save a snapshot now</button>
                   <ul id="localHistoryList"></ul>
                 </details>
-                <button type="button" id="territorySummaryButton" class="btn-secondary" aria-controls="territorySummaryPanel" aria-expanded="false" data-i18n="Territory change summary">Territory change summary</button>
+                <button type="button" id="territorySummaryButton" class="project-review-link" aria-controls="territorySummaryPanel" aria-expanded="false" data-i18n="Territory change summary">Territory change summary</button>
                 <div id="territorySummaryPanel" hidden>
                   <textarea id="territorySummaryText" class="text-input" rows="4" readonly aria-label="Territory change summary" data-i18n-aria-label="Territory change summary"></textarea>
                   <button type="button" id="copyTerritorySummary" class="btn-secondary" data-i18n="Copy as text">Copy as text</button>
@@ -3089,8 +3082,8 @@
                 <p class="sidebar-tool-hint inspector-frontline-intro hidden sidebar-help-copy" data-i18n="Frontlines and strategic annotations workspace.">
                   Frontlines and strategic annotations workspace.
                 </p>
-                <fieldset class="inspector-stack">
-                  <legend data-i18n="Annotation visibility">Annotation visibility</legend>
+                <fieldset class="inspector-stack annotation-visibility">
+                  <legend class="section-header" data-i18n="Annotation visibility">Annotation visibility</legend>
                   <label><input type="checkbox" data-annotation-view="showMapLabels" checked> <span data-i18n="Map lettering">Map lettering</span></label>
                   <label><input type="checkbox" data-annotation-view="showOperationalLines" checked> <span data-i18n="Operational lines">Operational lines</span></label>
                   <label><input type="checkbox" data-annotation-view="showOperationGraphics" checked> <span data-i18n="Operation graphics">Operation graphics</span></label>
@@ -3141,7 +3134,6 @@
                 <div class="inspector-utilities-shell sidebar-tool-panel">
                   <div class="inspector-utility-stack">
                     <div class="inspector-utility-actions sidebar-support-actions" role="group" aria-label="Utilities" data-i18n-aria-label="Utilities">
-                      <button id="utilitiesGuideBtn" hidden class="btn-secondary sidebar-support-entry-btn" type="button" data-i18n="Guide">Guide</button>
                       <button id="dockReferenceBtn" class="btn-secondary sidebar-support-entry-btn" type="button" data-i18n="Reference">Reference</button>
                     </div>
 
@@ -3249,7 +3241,7 @@
                 <div class="transport-workbench-meta-strip">
                   <div class="transport-workbench-meta-pill">
                     <span class="transport-workbench-meta-label" data-i18n="Sample">Sample</span>
-                    <strong id="transportWorkbenchCountryStatus" class="transport-workbench-meta-value" data-i18n="Japan">Japan</strong>
+                    <strong id="transportWorkbenchCountryStatus" class="transport-workbench-meta-value">Japan</strong>
                   </div>
                   <label class="transport-workbench-meta-pill transport-workbench-pack-picker">
                     <span class="transport-workbench-meta-label" data-i18n="Dataset">Dataset</span>
@@ -3262,13 +3254,13 @@
               </section>
 
               <section class="transport-workbench-column transport-workbench-column-preview" aria-labelledby="transportWorkbenchPreviewTitle">
-                <h3 id="transportWorkbenchPreviewTitle" class="visually-hidden" data-i18n="Japan preview">Japan preview</h3>
+                <h3 id="transportWorkbenchPreviewTitle" class="visually-hidden">Japan preview</h3>
                 <div class="transport-workbench-preview-shell">
                   <div id="transportWorkbenchPreviewCanvas" class="transport-workbench-preview-canvas" aria-hidden="true">
                     <div id="transportWorkbenchPreviewControls" class="transport-workbench-preview-controls" role="group" aria-label="Preview controls" data-i18n-aria-label="Preview controls">
-                      <button id="transportWorkbenchZoomOutBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom out" data-i18n-aria-label="Zoom out" title="Zoom out">&minus;</button>
-                      <button id="transportWorkbenchZoomInBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom in" data-i18n-aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-plus"><path d="M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-                      <button id="transportWorkbenchRotateBtn" type="button" class="transport-workbench-preview-control-btn transport-workbench-preview-control-btn-rotate" aria-label="Rotate preview 90 degrees" data-i18n-aria-label="Rotate preview 90 degrees" title="Rotate preview 90 degrees">90&deg;</button>
+                      <button id="transportWorkbenchZoomOutBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom out" data-i18n-aria-label="Zoom out" title="Zoom out" data-i18n-title="Zoom out"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-minus"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                      <button id="transportWorkbenchZoomInBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom in" data-i18n-aria-label="Zoom in" title="Zoom in" data-i18n-title="Zoom in"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-plus"><path d="M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                      <button id="transportWorkbenchRotateBtn" type="button" class="transport-workbench-preview-control-btn transport-workbench-preview-control-btn-rotate" aria-label="Rotate preview 90 degrees" data-i18n-aria-label="Rotate preview 90 degrees" title="Rotate preview 90 degrees" data-i18n-title="Rotate preview 90 degrees">90&deg;</button>
                     </div>
                     <div id="transportWorkbenchCarrierMount" class="transport-workbench-carrier-mount"></div>
                     <div id="transportWorkbenchLayerOrderPanel" class="transport-workbench-layer-order hidden" aria-live="polite">
@@ -3293,9 +3285,6 @@
                   <div id="transportWorkbenchInspectorTabs" class="transport-workbench-inspector-tabs" role="tablist" aria-label="Workbench inspector tabs" data-i18n-aria-label="Workbench inspector tabs">
                     <button id="transportWorkbenchInspectorTabInspect" type="button" class="transport-workbench-inspector-tab is-active" data-transport-inspector-tab="inspect" role="tab" aria-selected="true" aria-controls="transportWorkbenchInspectorPanelInspect" tabindex="0" data-i18n="Inspect">Inspect</button>
                     <button id="transportWorkbenchInspectorTabDisplay" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="display" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelDisplay" tabindex="-1" data-i18n="Display">Display</button>
-                    <button id="transportWorkbenchInspectorTabAggregation" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="aggregation" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelAggregation" tabindex="-1" data-i18n="Aggregation">Aggregation</button>
-                    <button id="transportWorkbenchInspectorTabLabels" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="labels" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelLabels" tabindex="-1" data-i18n="Labels">Labels</button>
-                    <button id="transportWorkbenchInspectorTabCoverage" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="coverage" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelCoverage" tabindex="-1" data-i18n="Coverage">Coverage</button>
                     <button id="transportWorkbenchInspectorTabData" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="data" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelData" tabindex="-1" data-i18n="Data">Data</button>
                   </div>
                   <div class="transport-workbench-inspector-panels">
@@ -3310,15 +3299,6 @@
                     </section>
                     <section id="transportWorkbenchInspectorPanelDisplay" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabDisplay">
                       <div id="transportWorkbenchDisplaySections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelAggregation" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabAggregation">
-                      <div id="transportWorkbenchAggregationSections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelLabels" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabLabels">
-                      <div id="transportWorkbenchLabelSections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelCoverage" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabCoverage">
-                      <div id="transportWorkbenchCoverageSections" class="transport-workbench-control-sections" aria-live="polite"></div>
                     </section>
                     <section id="transportWorkbenchInspectorPanelData" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabData">
                       <div id="transportWorkbenchDataSections" class="transport-workbench-control-sections" aria-live="polite"></div>
@@ -3350,19 +3330,17 @@
         <h2 id="exportWorkbenchTitle" class="visually-hidden" data-i18n="Export workbench">Export workbench</h2>
         <div class="export-workbench-shell">
           <div class="export-workbench-topbar">
-            <div class="export-workbench-topbar-copy">
-              <div class="export-workbench-topbar-kicker" data-i18n="Export">Export</div>
-            </div>
             <button id="exportWorkbenchAdvancedBtn" type="button" class="btn-secondary export-workbench-advanced-btn" aria-expanded="false" aria-controls="exportWorkbenchParams exportWorkbenchLayers" data-i18n="Advanced settings">Advanced settings</button>
             <button
               id="exportWorkbenchCloseBtn"
               type="button"
               class="export-workbench-close-btn"
               aria-label="Close export workbench"
-              data-i18n="Close"
+              title="Close export workbench"
+              data-i18n-title="Close export workbench"
               data-i18n-aria-label="Close export workbench"
             >
-              Close
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-close"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </button>
           </div>
           <div
@@ -3422,7 +3400,7 @@
 
             <section class="export-workbench-column export-workbench-column-preview" aria-labelledby="exportWorkbenchPreviewTitle">
               <div class="export-workbench-preview-header">
-                <h4 id="exportWorkbenchPreviewTitle" class="export-workbench-column-title" data-i18n="Export preview canvas">Export preview canvas</h4>
+                <h4 id="exportWorkbenchPreviewTitle" class="export-workbench-column-title" data-i18n="Export preview canvas">Preview</h4>
                 <div class="export-workbench-preview-controls">
                   <div class="export-workbench-preview-toggle" role="group" aria-label="Preview mode" data-i18n-aria-label="Preview mode">
                     <button type="button" class="export-workbench-preview-toggle-btn is-active" data-export-preview-mode="main" aria-pressed="true" data-i18n="Main image">Main image</button>
@@ -3515,10 +3493,12 @@
             </select>
             </div>
             <p id="exportWorkbenchResolutionHint" class="sidebar-help-copy" data-i18n="Preview rendering and final export resolution are independent. Final export is capped at 8K (7680 × 4320).">Preview rendering and final export resolution are independent. Final export is capped at 8K (7680 × 4320).</p>
-            <button id="exportCopyBtn" class="btn-secondary" type="button" data-i18n="Copy image">Copy image</button>
-            <button id="exportWorkbenchSnapshotBtn" class="btn-primary export-workbench-snapshot-btn" type="button" data-i18n="Download Snapshot">
-              Download Snapshot
-            </button>
+            <div class="export-workbench-actions">
+              <button id="exportCopyBtn" class="btn-secondary" type="button" data-i18n="Copy image">Copy image</button>
+              <button id="exportWorkbenchSnapshotBtn" class="btn-primary export-workbench-snapshot-btn" type="button" data-i18n="Download Snapshot">
+                Download image
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -3676,7 +3656,7 @@
         <section id="scenarioGuideSectionPrepare" class="scenario-guide-manual-section hidden" data-guide-panel="prepare" role="tabpanel" aria-labelledby="scenarioGuideTabPrepare scenarioGuidePreparationTitle" hidden>
           <h4 id="scenarioGuidePreparationTitle" class="scenario-guide-manual-title" data-i18n="Before you edit">Before you edit</h4>
           <div class="scenario-guide-bilingual-copy">
-            <p data-i18n="The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.">The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.</p>
+            <p data-i18n="The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.">Check the scenario, active country and selection in the context bar before painting.</p>
           </div>
           <div class="scenario-guide-bilingual-copy">
             <p data-i18n="Save the current project with Ctrl+S before opening another file. Opening a project replaces the map and its settings.">Save the current project with Ctrl+S before opening another file. Opening a project replaces the map and its settings.</p>
@@ -3688,20 +3668,15 @@
 
         <section id="scenarioGuideSectionHgo" class="scenario-guide-manual-section hidden" data-guide-panel="hgo" role="tabpanel" aria-labelledby="scenarioGuideTabHgo scenarioGuideHgoTitle" hidden>
           <h4 id="scenarioGuideHgoTitle" class="scenario-guide-manual-title" data-i18n="HGO and identity">HGO and identity</h4>
-          <p class="scenario-guide-manual-lead" data-i18n="Edit HGO maps in the separate editor, or review HGO names and flags in the Inspector.">Edit HGO maps in the separate editor, or review HGO names and flags in the Inspector.</p>
           <div class="scenario-guide-tool-accordion">
             <details class="scenario-guide-tool-panel" open>
               <summary class="scenario-guide-tool-summary">
                 <span class="scenario-guide-tool-title" data-i18n="HGO editor">HGO editor</span>
-                <span class="scenario-guide-tool-summary-copy" data-i18n="A dedicated workspace for HGO maps.">A dedicated workspace for HGO maps.</span>
+                <span class="scenario-guide-tool-summary-copy" data-i18n="A dedicated workspace for HGO maps.">Edit colors and labels on HGO maps.</span>
               </summary>
               <div class="scenario-guide-tool-body">
-                <p data-i18n="Select a land or sea state to change its color or label. Undo changes, save your HGO project, or export a PNG.">Select a land or sea state to change its color or label. Undo changes, save your HGO project, or export a PNG.</p>
                 <p><a href="apps/hgo/index.html" data-i18n="Open HGO editor">Open HGO editor</a></p>
-                <ul class="scenario-guide-tool-steps">
-                  <li><strong data-i18n="Order">Order</strong><span data-i18n="Open the editor, select a state on the map or through search, then edit its color or label.">Open the editor, select a state on the map or through search, then edit its color or label.</span></li>
-                  <li><strong data-i18n="Save">Save</strong><span data-i18n="HGO projects open in the HGO editor. Save the current workspace before switching editors.">HGO projects open in the HGO editor. Save the current workspace before switching editors.</span></li>
-                </ul>
+                <p data-i18n="HGO projects open in the HGO editor. Save the current workspace before switching editors.">Save your current project before switching editors.</p>
               </div>
             </details>
             <details class="scenario-guide-tool-panel">
@@ -3710,12 +3685,7 @@
                 <span class="scenario-guide-tool-summary-copy" data-i18n="Review names, flags, and ideology variants.">Review names, flags, and ideology variants.</span>
               </summary>
               <div class="scenario-guide-tool-body">
-                <p data-i18n="The Inspector can show HGO names, flag options, and ideology labels for the selected country. Treat these as identity choices for display and review.">The Inspector can show HGO names, flag options, and ideology labels for the selected country. Treat these as identity choices for display and review.</p>
-                <ul class="scenario-guide-tool-steps">
-                  <li><strong data-i18n="Use when">Use when</strong><span data-i18n="A country needs a specific HGO display name, flag variant, or ideology label before export.">A country needs a specific HGO display name, flag variant, or ideology label before export.</span></li>
-                  <li><strong data-i18n="Order">Order</strong><span data-i18n="Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.">Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.</span></li>
-                  <li><strong data-i18n="Check">Check</strong><span data-i18n="The visible name, flag option, ideology label, and active owner should match your scenario notes.">The visible name, flag option, ideology label, and active owner should match your scenario notes.</span></li>
-                </ul>
+                <p data-i18n="Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.">Select a country and open HGO identity in the Inspector.</p>
               </div>
             </details>
           </div>

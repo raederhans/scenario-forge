@@ -114,7 +114,7 @@ test("buttons load on click, hide for empty scenarios, and discard a stale deplo
     const buttons = [];
     createStrategicOverlayController({ state: uiState,
       elements: { operationalLineStartBtn: { parentElement: { append: button => buttons.push(button) } } },
-      helpers: { t: key => key, showToast: message => messages.push(message), mapRenderer: {
+      helpers: { t: (key, _scope, params = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(params[name])), showToast: message => messages.push(message), mapRenderer: {
         addScenarioAnnotationPresets(entries) {
           added.push(entries);
           return { operationalLines: 0, operationGraphics: 0, unitCounters: entries.unitCounters.length };
@@ -143,6 +143,6 @@ test("buttons load on click, hide for empty scenarios, and discard a stale deplo
   uiState.currentLanguage = "en";
   await current;
   assert.equal(added[0].unitCounters[0].label, "集团军");
-  assert.deepEqual(messages, ["Added 0 lines, 0 arrows and 2 units. Zoom above 600% to see units."]);
+  assert.deepEqual(messages, ["Added 2 units. Zoom above 600% to see units."]);
   assert.equal(fetch.mock.callCount(), 1);
 });

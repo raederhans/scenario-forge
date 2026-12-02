@@ -462,7 +462,7 @@ function createExportWorkbenchController({
 
       const handle = document.createElement("span");
       handle.className = "export-workbench-layer-handle";
-      handle.textContent = ":::";
+      handle.setAttribute("aria-hidden", "true");
       item.appendChild(handle);
 
       const name = document.createElement("span");

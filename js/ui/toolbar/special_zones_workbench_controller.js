@@ -1,4 +1,5 @@
 import { createUiIcon } from "../components/ui_icons.js";
+import { getGeoFeatureDisplayLabel } from "../../core/i18n.js";
 // Layer-based Special Zones workbench controller.
 // 这个控制器只管理 special zone layer UI；toolbar.js 继续负责弹层、焦点和跨面板仲裁。
 
@@ -622,21 +623,37 @@ function createSpecialZonesWorkbenchController({
     }
   };
 
+  const getMemberFeature = (featureId) => runtimeState.landIndex?.get(featureId);
+  const getMemberName = (featureId) => {
+    const feature = getMemberFeature(featureId);
+    return (feature && getGeoFeatureDisplayLabel(feature)) || feature?.properties?.name || featureId;
+  };
+
   const renderMemberDrawerRows = (layer, searchTerm = "") => {
     if (!memberDrawerNode || !layer) return;
     const list = memberDrawerNode.querySelector("[data-special-zone-member-drawer-list]");
     if (!list) return;
     list.replaceChildren();
     const query = String(searchTerm || "").trim().toLowerCase();
-    const filtered = layer.memberFeatureIds.filter((featureId) => (
-      !query || String(featureId).toLowerCase().includes(query)
+    const nameCounts = new Map();
+    const members = layer.memberFeatureIds.map((featureId) => {
+      const name = getMemberName(featureId);
+      nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
+      return { featureId, name, rawName: String(getMemberFeature(featureId)?.properties?.name || "") };
+    });
+    const filtered = members.filter(({ featureId, name, rawName }) => (
+      name.toLowerCase().includes(query) || rawName.toLowerCase().includes(query) || featureId.toLowerCase().includes(query)
     ));
-    filtered.slice(0, MEMBER_DRAWER_RENDER_LIMIT).forEach((featureId) => {
-      const row = document.createElement("button");
-      row.type = "button";
+    filtered.slice(0, MEMBER_DRAWER_RENDER_LIMIT).forEach(({ featureId, name }) => {
+      const row = document.createElement("div");
       row.className = "special-zone-member-drawer-row";
-      row.textContent = featureId;
-      row.addEventListener("click", () => {
+      const label = document.createElement("span");
+      label.textContent = nameCounts.get(name) > 1 && name !== featureId ? `${name} (${featureId})` : name;
+      const removeLabel = `${translate("Remove member")}: ${label.textContent}`;
+      const remove = createComponentButton({ variant: "icon", size: "sm", title: removeLabel, ariaLabel: removeLabel });
+      remove.appendChild(createUiIcon("minus"));
+      row.append(label, remove);
+      remove.addEventListener("click", () => {
         updateState({
           action: "removeMembers",
           layerId: layer.id,
@@ -867,7 +884,7 @@ function createSpecialZonesWorkbenchController({
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "special-zone-member-chip";
-        chip.textContent = runtimeState.landIndex?.get(featureId)?.properties?.name || featureId;
+        chip.textContent = getMemberName(featureId);
         chip.title = translate("Remove member");
         chip.addEventListener("click", () => updateState({ action: "removeMembers", layerId: layer.id, featureIds: [featureId] }, "special-zone-members-remove"));
         ids.appendChild(chip);

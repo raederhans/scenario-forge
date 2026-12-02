@@ -9,10 +9,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "--- 省/区域 ---",
     "en": "--- Provinces/Regions ---"
   },
-  "0 colors": {
-    "zh": "0 种颜色",
-    "en": "0 colors"
-  },
   "0–200 m shelf": {
     "zh": "0–200 米 陆架",
     "en": "0–200 m shelf"
@@ -158,8 +154,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "A country needs a specific HGO display name, flag variant, or ideology label before export."
   },
   "A dedicated workspace for HGO maps.": {
-    "zh": "专为 HGO 地图提供的编辑空间。",
-    "en": "A dedicated workspace for HGO maps."
+    "zh": "编辑 HGO 地图的颜色和标签。",
+    "en": "Edit colors and labels on HGO maps."
   },
   "AUTO": {
     "zh": "汽车",
@@ -297,9 +293,38 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "加入预置部队部署",
     "en": "Add preset unit deployments"
   },
-  "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
-    "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。",
-    "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units."
+  "Added {count} lines.": {
+    "zh": "已加入 {count} 条作战线。",
+    "en": {
+      "one": "Added {count} line.",
+      "other": "Added {count} lines."
+    }
+  },
+  "Added {count} arrows.": {
+    "zh": "已加入 {count} 个箭头。",
+    "en": {
+      "one": "Added {count} arrow.",
+      "other": "Added {count} arrows."
+    }
+  },
+  "Added {count} units.": {
+    "zh": "已加入 {count} 支部队。",
+    "en": {
+      "one": "Added {count} unit.",
+      "other": "Added {count} units."
+    }
+  },
+  "Zoom above 600% to see units.": {
+    "zh": "放大到 600% 以上即可看到部队。",
+    "en": "Zoom above 600% to see units."
+  },
+  "No new annotations.": {
+    "zh": "没有新增标注。",
+    "en": "No new annotations."
+  },
+  "Could not load scenario annotations.": {
+    "zh": "未能载入剧本标注。",
+    "en": "Could not load scenario annotations."
   },
   "Add scenario defense lines": {
     "zh": "添加剧本预置防线",
@@ -482,8 +507,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "All matching presets moved to Releasable Countries."
   },
   "All member ids": {
-    "zh": "全部成员 ID",
-    "en": "All member ids"
+    "zh": "全部成员",
+    "en": "All members"
   },
   "All selected parcels were skipped.": {
     "zh": "已跳过所有选中的地块。",
@@ -1251,6 +1276,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "宽松主要级别",
     "en": "Broad major"
   },
+  "Broaden the hub category or operator filters.": {
+    "zh": "请放宽枢纽类别或运营方筛选。",
+    "en": "Broaden the hub category or operator filters."
+  },
   "Browse All Colors": {
     "zh": "浏览全部颜色",
     "en": "Browse All Colors"
@@ -1516,8 +1545,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Check the donor geography before editing."
   },
   "Checking pack source before apply": {
-    "zh": "正在检查交通包来源，完成后才能应用。",
-    "en": "Checking pack source before apply"
+    "zh": "正在准备地图数据",
+    "en": "Preparing map data"
   },
   "Checks": {
     "zh": "检查",
@@ -1526,6 +1555,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Chevrons": {
     "zh": "箭纹",
     "en": "Chevrons"
+  },
+  "China": {
+    "zh": "中国",
+    "en": "China"
   },
   "China Region": {
     "zh": "中国区域",
@@ -1584,8 +1617,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Choose a line type below or from the bottom command bar to begin drawing."
   },
   "Choose a pack for this layer": {
-    "zh": "请选择此图层的数据包",
-    "en": "Choose a pack for this layer"
+    "zh": "请选择适用于此图层的地图数据",
+    "en": "Choose map data for this layer"
   },
   "Choose a quick color": {
     "zh": "选择快捷色",
@@ -2158,6 +2191,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "颜色",
     "en": "Colors"
   },
+  "Color conflicts: {count}": {
+    "zh": "颜色冲突：{count}",
+    "en": "Color conflicts: {count}"
+  },
   "Colors not in this scenario: {count}": {
     "zh": "当前剧本没有的颜色：{count}",
     "en": "Colors not in this scenario: {count}"
@@ -2374,6 +2411,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "腐败控制",
     "en": "Control of corruption"
   },
+  "Control points": {
+    "zh": "控制点",
+    "en": "Control points"
+  },
   "Control visible transport context on the main map.": {
     "zh": "控制主地图上的交通背景。",
     "en": "Control visible transport context on the main map."
@@ -2461,6 +2502,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Copy ID": {
     "zh": "复制 ID",
     "en": "Copy ID"
+  },
+  "Copy unmatched parcel IDs": {
+    "zh": "复制未匹配地块编号",
+    "en": "Copy unmatched parcel IDs"
   },
   "Copy IDs": {
     "zh": "复制编号",
@@ -2990,6 +3035,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "删除线条",
     "en": "Delete Line"
   },
+  "Delete point {number}": {
+    "zh": "删除第 {number} 个控制点",
+    "en": "Delete point {number}"
+  },
   "Delete Selected": {
     "zh": "删除所选",
     "en": "Delete Selected"
@@ -3163,7 +3212,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Dev Workspace"
   },
   "Developer mode": {
-    "zh": "开发模式",
+    "zh": "开发者模式",
     "en": "Developer mode"
   },
   "Development quick actions": {
@@ -3367,8 +3416,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Download Project"
   },
   "Download Snapshot": {
-    "zh": "下载快照",
-    "en": "Download Snapshot"
+    "zh": "下载图片",
+    "en": "Download image"
   },
   "Download original JSON": {
     "zh": "下载原始 JSON",
@@ -3585,10 +3634,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Edit operational line": {
     "zh": "编辑作战线",
     "en": "Edit operational line"
-  },
-  "Edit special region color": {
-    "zh": "编辑特殊区域颜色",
-    "en": "Edit special region color"
   },
   "Edit the small project legend list for the current working map.": {
     "zh": "编辑当前工作地图的小型图例列表。",
@@ -3909,10 +3954,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "导出操作",
     "en": "Export actions"
   },
-  "Export as Strategic annotations": {
-    "zh": "作为战略标注导出",
-    "en": "Export as Strategic annotations"
-  },
   "Export failed · Cross-origin SVG": {
     "zh": "导出失败 · 跨域 SVG",
     "en": "Export failed · Cross-origin SVG"
@@ -3954,8 +3995,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Export parcel statistics (CSV)"
   },
   "Export preview canvas": {
-    "zh": "导出预览画布",
-    "en": "Export preview canvas"
+    "zh": "预览",
+    "en": "Preview"
   },
   "Export preview ready": {
     "zh": "导出预览已就绪",
@@ -4177,6 +4218,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "填充不透明度",
     "en": "Fill opacity"
   },
+  "Fill river cell": {
+    "zh": "填色",
+    "en": "Fill"
+  },
   "Fill tool": {
     "zh": "填充工具",
     "en": "Fill tool"
@@ -4351,6 +4396,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "碎片数",
     "en": "Fragments"
   },
+  "France": {
+    "zh": "法国",
+    "en": "France"
+  },
   "Freeze visible country names": {
     "zh": "固定当前视图所有国名",
     "en": "Freeze visible country names"
@@ -4443,6 +4492,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "几何来源",
     "en": "Geometry source"
   },
+  "Germany": {
+    "zh": "德国",
+    "en": "Germany"
+  },
   "Gestures": {
     "zh": "手势",
     "en": "Gestures"
@@ -4470,6 +4523,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Go to country list": {
     "zh": "前往国家列表",
     "en": "Go to country list"
+  },
+  "Go to selected location": {
+    "zh": "定位所选地点",
+    "en": "Go to selected location"
   },
   "Government": {
     "zh": "政体",
@@ -4551,6 +4608,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "HGO 与身份",
     "en": "HGO and identity"
   },
+  "HGO color": {
+    "zh": "HGO 色值",
+    "en": "HGO color"
+  },
   "HGO editor": {
     "zh": "HGO 编辑器",
     "en": "HGO editor"
@@ -4572,8 +4633,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "HGO preview helps you inspect the HGO source layer beside the active scenario map. It is best used before ownership, label, or color decisions."
   },
   "HGO projects open in the HGO editor. Save the current workspace before switching editors.": {
-    "zh": "HGO 项目在 HGO 编辑器中打开。切换编辑器前，请先保存当前工作。",
-    "en": "HGO projects open in the HGO editor. Save the current workspace before switching editors."
+    "zh": "切换编辑器前，请先保存当前项目。",
+    "en": "Save your current project before switching editors."
   },
   "HGO reconstruction": {
     "zh": "HGO 重建",
@@ -4887,6 +4948,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "包容性",
     "en": "Inclusion"
   },
+  "India": {
+    "zh": "印度",
+    "en": "India"
+  },
   "Indicator": {
     "zh": "指标",
     "en": "Indicator"
@@ -4912,7 +4977,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Industrial land carrier"
   },
   "Industrial land could not be loaded.": {
-    "zh": "无法加载工业用地。",
+    "zh": "无法载入工业用地。",
     "en": "Industrial land could not be loaded."
   },
   "Industrial land defaults to aggregated pattern reading before raw polygon inspection.": {
@@ -5352,8 +5417,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Land area"
   },
   "Land cover": {
-    "zh": "地表覆被",
-    "en": "Land cover"
+    "zh": "植被与覆盖",
+    "en": "Vegetation and land cover"
   },
   "Land cover reference: 2019.": {
     "zh": "地表覆被参考年份：2019。",
@@ -5372,8 +5437,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Landform strength"
   },
   "Landforms": {
-    "zh": "地形",
-    "en": "Landforms"
+    "zh": "地貌类别",
+    "en": "Landform categories"
   },
   "Landings/day": {
     "zh": "日均起降",
@@ -5900,7 +5965,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Logistics hub workbench"
   },
   "Logistics hubs could not be loaded.": {
-    "zh": "无法加载物流枢纽。",
+    "zh": "无法载入物流枢纽。",
     "en": "Logistics hubs could not be loaded."
   },
   "Logistics hubs default to aggregation so you can read corridors and hot zones before drilling into points.": {
@@ -6142,6 +6207,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "地图内容分区",
     "en": "Map content sections"
   },
+  "Map data could not be loaded": {
+    "zh": "无法载入地图数据",
+    "en": "Map data could not be loaded"
+  },
   "Map detail": {
     "zh": "地图详细程度",
     "en": "Map detail"
@@ -6286,9 +6355,13 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "并入某国…",
     "en": "Merge into country…"
   },
+  "More file actions": {
+    "zh": "更多",
+    "en": "More file actions"
+  },
   "Merge into current map…": {
-    "zh": "合并到当前地图…",
-    "en": "Merge into current map…"
+    "zh": "合并到当前地图",
+    "en": "Merge into current map"
   },
   "Merge project paint: {name}": {
     "zh": "合并项目涂色：{name}",
@@ -6773,6 +6846,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "No facility details available yet.": {
     "zh": "暂无设施详情。",
     "en": "No facility details available."
+  },
+  "No features match the current filters": {
+    "zh": "当前筛选没有结果",
+    "en": "No features match the current filters"
   },
   "No file selected": {
     "zh": "也可将项目文件拖到地图上。",
@@ -7503,8 +7580,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Pack details"
   },
   "Pack source check failed": {
-    "zh": "包来源检查失败",
-    "en": "Pack source check failed"
+    "zh": "所选数据暂不可用",
+    "en": "The selected map data is currently unavailable"
   },
   "Pack version": {
     "zh": "数据包版本",
@@ -7551,7 +7628,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Color"
   },
   "Paint only unpainted regions": {
-    "zh": "只涂未涂过的地块",
+    "zh": "仅涂未上色地块",
     "en": "Paint only unpainted regions"
   },
   "Paint regions to generate a legend.": {
@@ -7631,6 +7708,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Pan right on focused map (Shift for larger steps)": {
     "zh": "地图获得焦点时向右平移（按住 Shift 加大步长）",
     "en": "Pan right on focused map (Shift for larger steps)"
+  },
+  "Pan map (hold Shift for larger steps)": {
+    "zh": "平移地图（按住 Shift 加速）",
+    "en": "Pan map (hold Shift for larger steps)"
   },
   "Pan up on focused map (Shift for larger steps)": {
     "zh": "地图获得焦点时向上平移（按住 Shift 加大步长）",
@@ -7731,6 +7812,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Physical region names": {
     "zh": "地貌区域名称",
     "en": "Physical region names"
+  },
+  "Pick color": {
+    "zh": "取色",
+    "en": "Pick color"
   },
   "Pick the target and the owner before painting.": {
     "zh": "绘制前先选目标和归属方。",
@@ -7992,6 +8077,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "正在准备导出数据…",
     "en": "Preparing export data…"
   },
+  "Preparing industrial land preview": {
+    "zh": "正在准备工业用地预览",
+    "en": "Preparing industrial land preview"
+  },
+  "Preparing logistics hub preview": {
+    "zh": "正在准备物流枢纽预览",
+    "en": "Preparing logistics hub preview"
+  },
   "Preparing preview…": {
     "zh": "正在准备预览…",
     "en": "Preparing preview…"
@@ -8227,10 +8320,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Project export preserves these layers.": {
     "zh": "项目导出会保留这些图层。",
     "en": "Project export preserves these layers."
-  },
-  "Project export saves Strategic annotations.": {
-    "zh": "项目导出会保存战略标注。",
-    "en": "Project export saves Strategic annotations."
   },
   "Project exported. Appearance and transport settings are saved in the JSON file.": {
     "zh": "项目已导出。外观和交通设置已保存到 JSON 文件。",
@@ -8624,6 +8713,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "区域着色",
     "en": "Region shading"
   },
+  "Region {number}": {
+    "zh": "地区 {number}",
+    "en": "Region {number}"
+  },
   "Regional": {
     "zh": "区域性",
     "en": "Regional"
@@ -8900,10 +8993,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "返回",
     "en": "Return to"
   },
-  "Return to: {action}": {
-    "zh": "回到：{action}",
-    "en": "Return to: {action}"
-  },
   "Review": {
     "zh": "审查",
     "en": "Review"
@@ -9112,6 +9201,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "跑道",
     "en": "Runway"
   },
+  "Russia": {
+    "zh": "俄罗斯",
+    "en": "Russia"
+  },
   "Russia Region": {
     "zh": "俄罗斯区域",
     "en": "Russia Region"
@@ -9119,6 +9212,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Russian Civil War": {
     "zh": "俄国内战",
     "en": "Russian Civil War"
+  },
+  "Search regions or countries": {
+    "zh": "搜索地区或国家",
+    "en": "Search regions or countries"
   },
   "SIDC (e.g. 130310001412110000000000000000)": {
     "zh": "SIDC（例如 130310001412110000000000000000）",
@@ -9504,10 +9601,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "场景恢复失败",
     "en": "Scenario recovery failed"
   },
-  "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles.": {
-    "zh": "当前剧本的地形覆盖层处于可见状态。平移和缩放期间会继续显示缓存纹理，并在视图稳定后进行精确重绘。",
-    "en": "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles."
-  },
   "Scenario required.": {
     "zh": "需要先应用场景。",
     "en": "Scenario required."
@@ -9527,10 +9620,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Scenario runtime overlays were degraded. Editing remains available.": {
     "zh": "场景运行时覆盖层已降级，但仍可继续编辑。",
     "en": "Scenario runtime overlays were degraded. Editing remains available."
-  },
-  "Scenario special regions are currently visible and interactive.": {
-    "zh": "当前剧本特殊区域可见且可交互。",
-    "en": "Scenario special regions are currently visible and interactive."
   },
   "Scenario special zone layer asset could not be loaded. Retry from the workbench.": {
     "zh": "无法加载剧本特殊区域图层资产。请在工作台重试。",
@@ -9621,8 +9710,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search Countries"
   },
   "Search HOI4 sprite names, labels, keywords...": {
-    "zh": "搜索钢铁雄心 4 精灵名称、标签、关键字...",
-    "en": "Search HOI4 sprite names, labels, keywords..."
+    "zh": "搜索单位图标…",
+    "en": "Search unit icons…"
   },
   "Search Special Regions": {
     "zh": "搜索特殊区域",
@@ -9665,8 +9754,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search country, ISO-2, or source tag..."
   },
   "Search feature id or country code": {
-    "zh": "搜索地块 ID 或国家代码",
-    "en": "Search feature id or country code"
+    "zh": "搜索地名或编号",
+    "en": "Search by place name or number"
   },
   "Search internal presets, symbols, keywords...": {
     "zh": "搜索内部预设、符号、关键字...",
@@ -9825,8 +9914,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Select a transport pack"
   },
   "Select a transport pack before applying to the main map": {
-    "zh": "先选择交通包，再应用到主地图。",
-    "en": "Select a transport pack before applying to the main map"
+    "zh": "先选择地图数据",
+    "en": "Select map data first"
   },
   "Select a water region to inspect": {
     "zh": "选择一个水域地块进行查看",
@@ -9897,8 +9986,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Select the country in the country list, then click its color swatch in the Inspector to change its base color."
   },
   "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.": {
-    "zh": "选中国家，在检查器中启用 HGO 身份视图，选择目标身份选项，然后检查地图标签和旗帜预览。",
-    "en": "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview."
+    "zh": "选中国家，在检查器中打开 HGO 身份。",
+    "en": "Select a country and open HGO identity in the Inspector."
   },
   "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.": {
     "zh": "选中地图要素，阅读检查器，设置当前归属方，然后使用激活、填充、橡皮擦或场景操作。",
@@ -9977,8 +10066,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Selected special region was deleted."
   },
   "Selected transport pack is unavailable": {
-    "zh": "当前选择的交通包不可用。",
-    "en": "Selected transport pack is unavailable"
+    "zh": "所选数据暂不可用",
+    "en": "The selected map data is currently unavailable"
   },
   "Selected {name}": {
     "zh": "已选择 {name}",
@@ -10543,21 +10632,9 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "特区",
     "en": "Special Region"
   },
-  "Special Region Color": {
-    "zh": "特殊区域颜色",
-    "en": "Special Region Color"
-  },
-  "Special Region Color Preview": {
-    "zh": "特殊区域颜色预览",
-    "en": "Special Region Color Preview"
-  },
   "Special Region Overrides": {
     "zh": "特殊区域覆盖",
     "en": "Special Region Overrides"
-  },
-  "Special Region Overrides Retired": {
-    "zh": "特殊区域覆盖已退役",
-    "en": "Special Region Overrides Retired"
   },
   "Special Region Reference": {
     "zh": "特殊区域参考",
@@ -10867,6 +10944,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "切换语言",
     "en": "Switch language"
   },
+  "Switch the data source or broaden the land filters.": {
+    "zh": "请切换数据来源，或放宽用地筛选。",
+    "en": "Switch the data source or broaden the land filters."
+  },
   "Switch to Fill or Eraser before running a batch action.": {
     "zh": "运行批量操作前，请先切换到填充或橡皮擦。",
     "en": "Switch to Fill or Eraser before running a batch action."
@@ -11064,8 +11145,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "The active track determines which sites appear in the preview."
   },
   "The app does not upload anything. Use a public file URL that supports CORS, such as a Gist Raw URL or a raw.githubusercontent.com URL. Anyone with the link can view the file. File size limits apply.": {
-    "zh": "粘贴公开的原始文件链接（如 Gist Raw），拿到链接的人都能查看。",
-    "en": "Paste a public raw file link, such as Gist Raw. Anyone with the link can view the file."
+    "zh": "粘贴项目文件直链，获得链接的人都能查看。",
+    "en": "Paste a direct link to the project file. Anyone with the link can view it."
   },
   "The capital is outside this country (its map star is hidden)": {
     "zh": "首都不在本国境内（地图上不显示星标）",
@@ -11128,8 +11209,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "The complete reference group must be loaded before filling it."
   },
   "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.": {
-    "zh": "上下文栏显示剧本、当前国家、选中对象和模式。上色前，确认剧本和当前选色即可。",
-    "en": "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color."
+    "zh": "上色前，在顶栏确认剧本、当前国家和选中对象。",
+    "en": "Check the scenario, active country and selection in the context bar before painting."
   },
   "The control deck now binds the new display schema on the right side while the left column stays contextual.": {
     "zh": "控制面板现在将新的显示模式绑定在右侧，而左列保持上下文状态。",
@@ -11523,10 +11604,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "去向：{countries}",
     "en": "To {countries}"
   },
-  "Toggle Atlantropa-style scenario regions without affecting the base map.": {
-    "zh": "切换 Atlantropa 风格的剧本区域而不影响基础地图。",
-    "en": "Toggle Atlantropa-style scenario regions without affecting the base map."
-  },
   "Toggle Selected": {
     "zh": "切换所选",
     "en": "Toggle Selected"
@@ -11566,10 +11643,6 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Toggle right panel": {
     "zh": "切换右侧面板",
     "en": "Toggle right panel"
-  },
-  "Toggle shoreline, basin contour, and texture overlays for the active scenario.": {
-    "zh": "切换活动场景的海岸线、盆地轮廓和纹理叠加。",
-    "en": "Toggle shoreline, basin contour, and texture overlays for the active scenario."
   },
   "Toggle zone membership": {
     "zh": "切换特殊区域成员资格",
@@ -11772,11 +11845,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Ultra (2×)"
   },
   "Unable to apply scenario.": {
-    "zh": "无法应用剧本。",
-    "en": "Unable to apply scenario."
+    "zh": "未能打开剧本",
+    "en": "Unable to open scenario."
   },
   "Unable to exit scenario.": {
-    "zh": "无法退出剧本。",
+    "zh": "未能退出剧本",
     "en": "Unable to exit scenario."
   },
   "Unable to export the map snapshot.": {
@@ -11854,6 +11927,14 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Unit counters": {
     "zh": "单位计数器",
     "en": "Unit counters"
+  },
+  "United Kingdom": {
+    "zh": "英国",
+    "en": "United Kingdom"
+  },
+  "United States": {
+    "zh": "美国",
+    "en": "United States"
   },
   "Unknown": {
     "zh": "未知",
@@ -12387,14 +12468,6 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "关闭后，宏观海洋区域不会出现在检视器选择和地图拾取中。",
     "en": "When off, macro ocean regions stay hidden from inspector selection and map picking."
   },
-  "When off, scenario special regions are hidden and ignore hover, click, and paint.": {
-    "zh": "关闭后，剧本特殊区域会被隐藏，并忽略悬停、点击和涂色。",
-    "en": "When off, scenario special regions are hidden and ignore hover, click, and paint."
-  },
-  "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario.": {
-    "zh": "关闭后，当前剧本的海岸线、盆地等高线和纹理覆盖层将被隐藏。",
-    "en": "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario."
-  },
   "When the selected country comes from HGO data, review its HGO names, flag option, and ideology label before changing ownership.": {
     "zh": "选中的国家来自 HGO 数据时，先检查 HGO 名称、旗帜选项和意识形态标签，再修改归属。",
     "en": "When the selected country comes from HGO data, review its HGO names, flag option, and ideology label before changing ownership."
@@ -12414,6 +12487,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Will merge into {country}": {
     "zh": "将并入{country}",
     "en": "Will merge into {country}"
+  },
+  "View change details": {
+    "zh": "查看变更明细",
+    "en": "View change details"
   },
   "Will write {count} parcels": {
     "zh": "将为 {count} 个地块写入涂色",
@@ -12730,6 +12807,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "{color} · disconnected fragment ({count} regions)": {
     "zh": "{color} · 不相连的小碎片（{count} 块）",
     "en": "{color} · disconnected fragment ({count} regions)"
+  },
+  "{country} preview": {
+    "zh": "{country}预览",
+    "en": "{country} preview"
   },
   "{count} features selected.": {
     "zh": "已选择 {count} 个地块。",

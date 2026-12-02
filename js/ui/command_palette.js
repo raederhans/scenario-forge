@@ -131,7 +131,11 @@ export function initCommandPalette({ documentRef = document, t, getCommands }) {
     results.tabIndex = help ? 0 : -1;
     input.hidden = help;
     const rows = help
-      ? shortcuts.filter(row => row.action !== "toggleDeveloperModeFn" || isDeveloperModeEntryVisible())
+      ? shortcuts.filter(row => !["up", "down", "right"].includes(row.action)
+        && (row.action !== "toggleDeveloperModeFn" || isDeveloperModeEntryVisible()))
+        .map(row => row.action === "left"
+          ? { group: row.group, label: "Pan map (hold Shift for larger steps)", shortcut: "← ↑ ↓ →" }
+          : row)
       : getCommands().filter(({ button, label, key }) =>
         button && !button.disabled && `${t(label, "ui")} ${key} ${label}`.toLowerCase().includes(query)
       ).slice(0, 50);

@@ -184,6 +184,7 @@ export function createAppearanceControlsController({
   };
   const setLayerStatusNode = (node, diagnostic) => {
     if (!node || !diagnostic) return;
+    node.hidden = diagnostic.showStatus === false;
     const summary = sanitizeLayerStatusText(diagnostic.summary);
     if (node.dataset.statusSummary !== summary) {
       node.textContent = summary;
