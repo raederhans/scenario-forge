@@ -251,7 +251,6 @@ function initToolbar({ render } = {}) {
   const scenarioContextSelectionText = document.getElementById("scenarioContextSelectionText");
   const scenarioTransportWorkbenchBtn = document.getElementById("scenarioTransportWorkbenchBtn");
   const scenarioGuideBtn = document.getElementById("scenarioGuideBtn");
-  const utilitiesGuideBtn = document.getElementById("utilitiesGuideBtn");
   const scenarioGuideBackdrop = document.getElementById("scenarioGuideBackdrop");
   const scenarioGuidePopover = document.getElementById("scenarioGuidePopover");
   const scenarioGuideCloseBtn = document.getElementById("scenarioGuideCloseBtn");
@@ -389,7 +388,6 @@ function initToolbar({ render } = {}) {
   const scenarioGuidePopoverController = createScenarioGuidePopoverController({
     state,
     scenarioGuideBtn,
-    utilitiesGuideBtn,
     scenarioGuideBackdrop,
     scenarioGuidePopover,
     scenarioGuideCloseBtn,
@@ -460,16 +458,9 @@ function initToolbar({ render } = {}) {
     const entryVisible = isDeveloperModeEntryVisible();
     document.body?.classList.toggle("developer-mode", !!runtimeState.ui.developerMode);
     if (developerModeBtn) {
-      // .zoom-btn 自带 display，单靠 hidden 属性压不住，同时挂全局 .hidden 类。
       developerModeBtn.hidden = !entryVisible;
       developerModeBtn.classList.toggle("hidden", !entryVisible);
-      const buttonLabel = runtimeState.ui.developerMode
-        ? t("Hide development workspace", "ui")
-        : t("Show development workspace", "ui");
-      developerModeBtn.classList.toggle("is-active", !!runtimeState.ui.developerMode);
-      developerModeBtn.setAttribute("aria-pressed", runtimeState.ui.developerMode ? "true" : "false");
-      developerModeBtn.setAttribute("aria-label", buttonLabel);
-      developerModeBtn.setAttribute("title", buttonLabel);
+      developerModeBtn.setAttribute("aria-checked", String(!!runtimeState.ui.developerMode));
     }
     zoomUtilityWorkspaceGroup?.classList.add("hidden");
     zoomUtilityWorkspaceGroup?.setAttribute("aria-hidden", "true");
@@ -604,7 +595,6 @@ function initToolbar({ render } = {}) {
     state,
     getSupportSurfaceViewFromUrl,
     scenarioGuideBtn,
-    utilitiesGuideBtn,
     scenarioGuidePopover,
     scenarioGuideBackdrop,
     openScenarioGuideSurface,
@@ -806,13 +796,11 @@ function initToolbar({ render } = {}) {
   const resolveExportWorkbenchFocusReturnTrigger = (trigger) => {
     if (!(trigger instanceof HTMLElement)) return trigger;
     if (!trigger.closest?.("#scenarioGuidePopover")) return trigger;
-    if (isVisibleFocusTarget(utilitiesGuideBtn)) return utilitiesGuideBtn;
     if (isVisibleFocusTarget(scenarioGuideBtn)) return scenarioGuideBtn;
     return trigger;
   };
   const resolveScenarioGuideFocusReturnTrigger = (trigger) => {
     if (isVisibleFocusTarget(trigger)) return trigger;
-    if (isVisibleFocusTarget(utilitiesGuideBtn)) return utilitiesGuideBtn;
     if (isVisibleFocusTarget(scenarioGuideBtn)) return scenarioGuideBtn;
     return trigger;
   };

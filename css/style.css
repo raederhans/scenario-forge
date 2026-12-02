@@ -5457,7 +5457,9 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
 }
 
 .export-workbench-layer-handle {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  width: 10px;
+  height: 15px;
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) 0 0 / 5px 5px;
   color: var(--ink-400);
   cursor: grab;
 }
@@ -5551,13 +5553,6 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
   padding: 2px 2px 0;
 }
 
-.export-workbench-topbar-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.export-workbench-topbar-kicker,
 .export-workbench-column-kicker {
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -5885,7 +5880,7 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
 .export-workbench-footer {
   display: grid;
   grid-template-columns: minmax(150px, 1fr) minmax(90px, 0.6fr) minmax(180px, 1.2fr) auto;
-  align-items: end;
+  align-items: start;
   gap: 10px 14px;
   padding: 10px 2px 2px;
   border-top: 1px solid var(--line-1);
@@ -5896,10 +5891,21 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
   min-height: var(--control-md);
 }
 
-.export-workbench-snapshot-btn {
-  min-height: var(--control-md);
+.export-workbench-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   grid-column: 4;
   grid-row: 1;
+  align-self: center;
+}
+
+.export-workbench-actions > button {
+  width: auto;
+}
+
+.export-workbench-snapshot-btn {
+  min-height: var(--control-md);
   white-space: nowrap;
 }
 
@@ -5925,7 +5931,6 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
   padding: 8px 14px;
 }
 
-.export-workbench-topbar-copy { flex: 1 1 auto; }
 .export-workbench-preview-controls { flex: 0 0 auto; }
 .export-workbench-preview-controls .app-select-shell { width: 180px; min-width: 180px; }
 .export-workbench-preview-toggle-btn { width: auto; white-space: nowrap; }
@@ -6078,8 +6083,7 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
   }
 
   .export-workbench-preview-select,
-  .export-workbench-format-select,
-  .export-workbench-snapshot-btn {
+  .export-workbench-format-select {
     width: 100%;
     min-width: 0;
   }
@@ -6093,7 +6097,7 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .export-workbench-snapshot-btn {
+  .export-workbench-actions {
     grid-column: 1 / -1;
     grid-row: auto;
   }
@@ -6417,6 +6421,39 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
   flex-direction: column;
   gap: 9px;
   margin-top: 4px;
+}
+
+.project-more-menu {
+  position: relative;
+  align-self: flex-start;
+}
+
+#projectMoreActions:not([hidden]) {
+  position: absolute;
+  z-index: var(--z-popover);
+  display: grid;
+  gap: 4px;
+  width: max-content;
+  padding: var(--space-2);
+  background: var(--surface-panel);
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+}
+
+.project-review-link {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.legend-fill-name {
+  flex: 0 0 var(--control-compact);
+  width: var(--control-compact);
+  padding: 0;
 }
 
 .project-file-options {
@@ -10538,12 +10575,6 @@ details.card:not(.editor-scenario-menu) > summary {
 
 .zoom-language-btn {
   font-family: inherit;
-}
-
-.developer-mode-btn.is-active {
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  color: var(--color-accent);
 }
 
 .dev-workspace-toggle {

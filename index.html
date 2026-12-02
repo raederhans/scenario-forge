@@ -61,6 +61,7 @@
             <div class="workspace-file-actions">
               <button id="workspaceSaveBtn" type="button" class="btn-primary" data-i18n="Save project">Save project</button>
               <button id="workspaceExportBtn" type="button" class="btn-secondary" data-i18n="Export image">Export image</button>
+              <button id="developerModeBtn" hidden class="hidden" type="button" role="menuitemcheckbox" aria-checked="false" data-i18n="Developer mode">Developer mode</button>
               <a id="workspaceGithubLink" class="btn-secondary" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" aria-label="Star Scenario Forge on GitHub" data-i18n-aria-label="Star Scenario Forge on GitHub" title="Star Scenario Forge on GitHub" data-i18n-title="Star Scenario Forge on GitHub">
                 <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
               </a>
@@ -2234,18 +2235,6 @@
               <button id="btnToggleLang" class="zoom-btn zoom-pill-btn zoom-language-btn shell-utility-status-btn" type="button" aria-label="Language" data-i18n-aria-label="Language" title="Language" data-i18n-title="Language">
                 Language
               </button>
-              <button
-                id="developerModeBtn"
-                class="zoom-btn zoom-pill-btn developer-mode-btn shell-utility-status-btn"
-                type="button"
-                aria-pressed="false"
-                aria-label="Developer mode"
-                data-i18n-aria-label="Developer mode"
-                title="Developer mode"
-                data-i18n-title="Developer mode"
-              >
-                Dev
-              </button>
             </div>
             <div id="zoomUtilityWorkspaceGroup" class="shell-utility-group shell-utility-group-workspace hidden" role="group" aria-label="Workspace entry" data-i18n-aria-label="Workspace entry" aria-hidden="true">
               <button
@@ -3035,7 +3024,7 @@
                   <button type="button" id="saveSnapshot" class="btn-secondary" data-i18n="Save a snapshot now">Save a snapshot now</button>
                   <ul id="localHistoryList"></ul>
                 </details>
-                <button type="button" id="territorySummaryButton" class="btn-secondary" aria-controls="territorySummaryPanel" aria-expanded="false" data-i18n="Territory change summary">Territory change summary</button>
+                <button type="button" id="territorySummaryButton" class="project-review-link" aria-controls="territorySummaryPanel" aria-expanded="false" data-i18n="Territory change summary">Territory change summary</button>
                 <div id="territorySummaryPanel" hidden>
                   <textarea id="territorySummaryText" class="text-input" rows="4" readonly aria-label="Territory change summary" data-i18n-aria-label="Territory change summary"></textarea>
                   <button type="button" id="copyTerritorySummary" class="btn-secondary" data-i18n="Copy as text">Copy as text</button>
@@ -3172,7 +3161,6 @@
                 <div class="inspector-utilities-shell sidebar-tool-panel">
                   <div class="inspector-utility-stack">
                     <div class="inspector-utility-actions sidebar-support-actions" role="group" aria-label="Utilities" data-i18n-aria-label="Utilities">
-                      <button id="utilitiesGuideBtn" hidden class="btn-secondary sidebar-support-entry-btn" type="button" data-i18n="Guide">Guide</button>
                       <button id="dockReferenceBtn" class="btn-secondary sidebar-support-entry-btn" type="button" data-i18n="Reference">Reference</button>
                     </div>
 
@@ -3369,19 +3357,17 @@
         <h2 id="exportWorkbenchTitle" class="visually-hidden" data-i18n="Export workbench">Export workbench</h2>
         <div class="export-workbench-shell">
           <div class="export-workbench-topbar">
-            <div class="export-workbench-topbar-copy">
-              <div class="export-workbench-topbar-kicker" data-i18n="Export">Export</div>
-            </div>
             <button id="exportWorkbenchAdvancedBtn" type="button" class="btn-secondary export-workbench-advanced-btn" aria-expanded="false" aria-controls="exportWorkbenchParams exportWorkbenchLayers" data-i18n="Advanced settings">Advanced settings</button>
             <button
               id="exportWorkbenchCloseBtn"
               type="button"
               class="export-workbench-close-btn"
               aria-label="Close export workbench"
-              data-i18n="Close"
+              title="Close export workbench"
+              data-i18n-title="Close export workbench"
               data-i18n-aria-label="Close export workbench"
             >
-              Close
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-close"><path d="M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 6 6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </button>
           </div>
           <div
@@ -3441,7 +3427,7 @@
 
             <section class="export-workbench-column export-workbench-column-preview" aria-labelledby="exportWorkbenchPreviewTitle">
               <div class="export-workbench-preview-header">
-                <h4 id="exportWorkbenchPreviewTitle" class="export-workbench-column-title" data-i18n="Export preview canvas">Export preview canvas</h4>
+                <h4 id="exportWorkbenchPreviewTitle" class="export-workbench-column-title" data-i18n="Export preview canvas">Preview</h4>
                 <div class="export-workbench-preview-controls">
                   <div class="export-workbench-preview-toggle" role="group" aria-label="Preview mode" data-i18n-aria-label="Preview mode">
                     <button type="button" class="export-workbench-preview-toggle-btn is-active" data-export-preview-mode="main" aria-pressed="true" data-i18n="Main image">Main image</button>
@@ -3534,10 +3520,12 @@
             </select>
             </div>
             <p id="exportWorkbenchResolutionHint" class="sidebar-help-copy" data-i18n="Preview rendering and final export resolution are independent. Final export is capped at 8K (7680 × 4320).">Preview rendering and final export resolution are independent. Final export is capped at 8K (7680 × 4320).</p>
-            <button id="exportCopyBtn" class="btn-secondary" type="button" data-i18n="Copy image">Copy image</button>
-            <button id="exportWorkbenchSnapshotBtn" class="btn-primary export-workbench-snapshot-btn" type="button" data-i18n="Download Snapshot">
-              Download Snapshot
-            </button>
+            <div class="export-workbench-actions">
+              <button id="exportCopyBtn" class="btn-secondary" type="button" data-i18n="Copy image">Copy image</button>
+              <button id="exportWorkbenchSnapshotBtn" class="btn-primary export-workbench-snapshot-btn" type="button" data-i18n="Download Snapshot">
+                Download image
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -3695,7 +3683,7 @@
         <section id="scenarioGuideSectionPrepare" class="scenario-guide-manual-section hidden" data-guide-panel="prepare" role="tabpanel" aria-labelledby="scenarioGuideTabPrepare scenarioGuidePreparationTitle" hidden>
           <h4 id="scenarioGuidePreparationTitle" class="scenario-guide-manual-title" data-i18n="Before you edit">Before you edit</h4>
           <div class="scenario-guide-bilingual-copy">
-            <p data-i18n="The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.">The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.</p>
+            <p data-i18n="The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.">Check the scenario, active country and selection in the context bar before painting.</p>
           </div>
           <div class="scenario-guide-bilingual-copy">
             <p data-i18n="Save the current project with Ctrl+S before opening another file. Opening a project replaces the map and its settings.">Save the current project with Ctrl+S before opening another file. Opening a project replaces the map and its settings.</p>
@@ -3707,20 +3695,15 @@
 
         <section id="scenarioGuideSectionHgo" class="scenario-guide-manual-section hidden" data-guide-panel="hgo" role="tabpanel" aria-labelledby="scenarioGuideTabHgo scenarioGuideHgoTitle" hidden>
           <h4 id="scenarioGuideHgoTitle" class="scenario-guide-manual-title" data-i18n="HGO and identity">HGO and identity</h4>
-          <p class="scenario-guide-manual-lead" data-i18n="Edit HGO maps in the separate editor, or review HGO names and flags in the Inspector.">Edit HGO maps in the separate editor, or review HGO names and flags in the Inspector.</p>
           <div class="scenario-guide-tool-accordion">
             <details class="scenario-guide-tool-panel" open>
               <summary class="scenario-guide-tool-summary">
                 <span class="scenario-guide-tool-title" data-i18n="HGO editor">HGO editor</span>
-                <span class="scenario-guide-tool-summary-copy" data-i18n="A dedicated workspace for HGO maps.">A dedicated workspace for HGO maps.</span>
+                <span class="scenario-guide-tool-summary-copy" data-i18n="A dedicated workspace for HGO maps.">Edit colors and labels on HGO maps.</span>
               </summary>
               <div class="scenario-guide-tool-body">
-                <p data-i18n="Select a land or sea state to change its color or label. Undo changes, save your HGO project, or export a PNG.">Select a land or sea state to change its color or label. Undo changes, save your HGO project, or export a PNG.</p>
                 <p><a href="apps/hgo/index.html" data-i18n="Open HGO editor">Open HGO editor</a></p>
-                <ul class="scenario-guide-tool-steps">
-                  <li><strong data-i18n="Order">Order</strong><span data-i18n="Open the editor, select a state on the map or through search, then edit its color or label.">Open the editor, select a state on the map or through search, then edit its color or label.</span></li>
-                  <li><strong data-i18n="Save">Save</strong><span data-i18n="HGO projects open in the HGO editor. Save the current workspace before switching editors.">HGO projects open in the HGO editor. Save the current workspace before switching editors.</span></li>
-                </ul>
+                <p data-i18n="HGO projects open in the HGO editor. Save the current workspace before switching editors.">Save your current project before switching editors.</p>
               </div>
             </details>
             <details class="scenario-guide-tool-panel">
@@ -3729,12 +3712,7 @@
                 <span class="scenario-guide-tool-summary-copy" data-i18n="Review names, flags, and ideology variants.">Review names, flags, and ideology variants.</span>
               </summary>
               <div class="scenario-guide-tool-body">
-                <p data-i18n="The Inspector can show HGO names, flag options, and ideology labels for the selected country. Treat these as identity choices for display and review.">The Inspector can show HGO names, flag options, and ideology labels for the selected country. Treat these as identity choices for display and review.</p>
-                <ul class="scenario-guide-tool-steps">
-                  <li><strong data-i18n="Use when">Use when</strong><span data-i18n="A country needs a specific HGO display name, flag variant, or ideology label before export.">A country needs a specific HGO display name, flag variant, or ideology label before export.</span></li>
-                  <li><strong data-i18n="Order">Order</strong><span data-i18n="Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.">Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.</span></li>
-                  <li><strong data-i18n="Check">Check</strong><span data-i18n="The visible name, flag option, ideology label, and active owner should match your scenario notes.">The visible name, flag option, ideology label, and active owner should match your scenario notes.</span></li>
-                </ul>
+                <p data-i18n="Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.">Select a country and open HGO identity in the Inspector.</p>
               </div>
             </details>
           </div>

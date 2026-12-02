@@ -34,6 +34,24 @@ function createController({ documentRef, hosts, state: runtimeState = state, hel
   });
 }
 
+test("secondary file actions open from More and Escape restores focus", context => {
+  const fixture = createMountDocument(context);
+  createController({ ...fixture, helpers: {} });
+  const { documentRef } = fixture;
+  const menu = documentRef.getElementById("projectMoreActions");
+  const trigger = documentRef.querySelector('[aria-controls="projectMoreActions"]');
+  assert.equal(menu.hidden, true);
+  assert.equal(menu.contains(documentRef.getElementById("projectSaveAsBtn")), true);
+  const merge = documentRef.getElementById("mergeProjectBtn");
+  assert.equal(menu.contains(merge), true);
+  trigger.click();
+  assert.equal(menu.hidden, false);
+  merge.focus();
+  merge.fire("keydown", { key: "Escape" });
+  assert.equal(menu.hidden, true);
+  assert.equal(documentRef.activeElement, trigger);
+});
+
 test("merging a preview requires fresh confirmation after an edit", async context => {
   const fixture = createMountDocument(context);
   const get = fixture.documentRef.getElementById;
@@ -56,6 +74,10 @@ test("merging a preview requires fresh confirmation after an edit", async contex
   await change(input);
   const dialog = fixture.documentRef.querySelector("dialog");
   assert.ok(dialog?.open, alerts.join("\n"));
+  const details = dialog.querySelector("details");
+  assert.equal(Boolean(details.open), false);
+  assert.equal(details.querySelector("summary").textContent, "View change details");
+  assert.ok(details.querySelectorAll("button").some(node => node.textContent === "Copy unmatched parcel IDs"));
   const apply = dialog.querySelectorAll("button").find(node => node.textContent === "Apply");
   const overwrite = dialog.querySelectorAll("label").find(node => node.textContent === "Overwrite painted parcels").children[0];
   overwrite.checked = true;

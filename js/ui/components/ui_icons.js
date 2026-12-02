@@ -26,6 +26,7 @@ const ICON_PATHS = Object.freeze({
   "chevron-left": ["m15 6-6 6 6 6"],
   "chevron-down": ["m6 9 6 6 6-6"],
   "chevron-up": ["m6 15 6-6 6 6"],
+  ellipsis: ["M5 12h.2m6.8 0h.2m6.8 0h.2"],
   plus: ["M12 5v14", "M5 12h14"],
   minus: ["M5 12h14"],
   close: ["M6 6l12 12", "M18 6 6 18"],

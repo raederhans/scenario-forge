@@ -437,7 +437,6 @@ function updateUIText() {
     ["uploadProjectBtn", "Load Project"],
     ["lblLegendProject", "Legend"],
     ["lblUtilities", "Utilities"],
-    ["utilitiesGuideBtn", "Guide"],
     ["dockReferenceBtn", "Reference"],
     ["dockExportBtn", "Open workbench"],
     ["referenceToolHint", "Upload a local image, align it with opacity / scale / offsets, then keep those alignment values in the project. The image file itself needs to be uploaded again when you restore the project."],
