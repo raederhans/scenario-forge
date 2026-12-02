@@ -153,12 +153,6 @@ export const ROAD_CLASS_OPTIONS = [
   { value: "primary", label: "Primary" },
 ];
 
-export const ROAD_REF_CLASS_OPTIONS = [
-  ...ROAD_CLASS_OPTIONS,
-  { value: "secondary", label: "Secondary", disabled: true },
-  { value: "tertiary", label: "Tertiary", disabled: true },
-];
-
 export const RAIL_STATUS_OPTIONS = [
   { value: "active", label: "Active" },
   { value: "disused", label: "Disused" },
@@ -622,7 +616,7 @@ export const TRANSPORT_WORKBENCH_CONTROL_SCHEMAS = deepFreeze({
       title: "Labels",
       controls: [
         { type: "toggle", key: "showRefs", label: "Show refs", description: "Turns road reference labels on or off." },
-        { type: "multi", key: "refClasses", label: "Ref classes", options: ROAD_REF_CLASS_OPTIONS, description: "Primary is now available. Lower classes stay visible in UI but disabled until data lands." },
+        { type: "multi", key: "refClasses", label: "Ref classes", options: ROAD_CLASS_OPTIONS },
         { type: "select", key: "labelDensityPreset", label: "Label density", description: "Controls how aggressively refs fill the corridor.", options: TRANSPORT_WORKBENCH_LABEL_DENSITY_OPTIONS },
         { type: "toggle", key: "allowPrimaryRefsAtHighZoom", label: "Allow primary refs at high zoom", description: "Primary refs stay gated until closer inspection." },
       ],

@@ -3249,7 +3249,7 @@
                 <div class="transport-workbench-meta-strip">
                   <div class="transport-workbench-meta-pill">
                     <span class="transport-workbench-meta-label" data-i18n="Sample">Sample</span>
-                    <strong id="transportWorkbenchCountryStatus" class="transport-workbench-meta-value" data-i18n="Japan">Japan</strong>
+                    <strong id="transportWorkbenchCountryStatus" class="transport-workbench-meta-value">Japan</strong>
                   </div>
                   <label class="transport-workbench-meta-pill transport-workbench-pack-picker">
                     <span class="transport-workbench-meta-label" data-i18n="Dataset">Dataset</span>
@@ -3262,13 +3262,13 @@
               </section>
 
               <section class="transport-workbench-column transport-workbench-column-preview" aria-labelledby="transportWorkbenchPreviewTitle">
-                <h3 id="transportWorkbenchPreviewTitle" class="visually-hidden" data-i18n="Japan preview">Japan preview</h3>
+                <h3 id="transportWorkbenchPreviewTitle" class="visually-hidden">Japan preview</h3>
                 <div class="transport-workbench-preview-shell">
                   <div id="transportWorkbenchPreviewCanvas" class="transport-workbench-preview-canvas" aria-hidden="true">
                     <div id="transportWorkbenchPreviewControls" class="transport-workbench-preview-controls" role="group" aria-label="Preview controls" data-i18n-aria-label="Preview controls">
-                      <button id="transportWorkbenchZoomOutBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom out" data-i18n-aria-label="Zoom out" title="Zoom out">&minus;</button>
-                      <button id="transportWorkbenchZoomInBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom in" data-i18n-aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-plus"><path d="M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-                      <button id="transportWorkbenchRotateBtn" type="button" class="transport-workbench-preview-control-btn transport-workbench-preview-control-btn-rotate" aria-label="Rotate preview 90 degrees" data-i18n-aria-label="Rotate preview 90 degrees" title="Rotate preview 90 degrees">90&deg;</button>
+                      <button id="transportWorkbenchZoomOutBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom out" data-i18n-aria-label="Zoom out" title="Zoom out" data-i18n-title="Zoom out"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-minus"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                      <button id="transportWorkbenchZoomInBtn" type="button" class="transport-workbench-preview-control-btn" aria-label="Zoom in" data-i18n-aria-label="Zoom in" title="Zoom in" data-i18n-title="Zoom in"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true" focusable="false" class="ui-icon ui-icon-plus"><path d="M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                      <button id="transportWorkbenchRotateBtn" type="button" class="transport-workbench-preview-control-btn transport-workbench-preview-control-btn-rotate" aria-label="Rotate preview 90 degrees" data-i18n-aria-label="Rotate preview 90 degrees" title="Rotate preview 90 degrees" data-i18n-title="Rotate preview 90 degrees">90&deg;</button>
                     </div>
                     <div id="transportWorkbenchCarrierMount" class="transport-workbench-carrier-mount"></div>
                     <div id="transportWorkbenchLayerOrderPanel" class="transport-workbench-layer-order hidden" aria-live="polite">
@@ -3293,9 +3293,6 @@
                   <div id="transportWorkbenchInspectorTabs" class="transport-workbench-inspector-tabs" role="tablist" aria-label="Workbench inspector tabs" data-i18n-aria-label="Workbench inspector tabs">
                     <button id="transportWorkbenchInspectorTabInspect" type="button" class="transport-workbench-inspector-tab is-active" data-transport-inspector-tab="inspect" role="tab" aria-selected="true" aria-controls="transportWorkbenchInspectorPanelInspect" tabindex="0" data-i18n="Inspect">Inspect</button>
                     <button id="transportWorkbenchInspectorTabDisplay" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="display" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelDisplay" tabindex="-1" data-i18n="Display">Display</button>
-                    <button id="transportWorkbenchInspectorTabAggregation" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="aggregation" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelAggregation" tabindex="-1" data-i18n="Aggregation">Aggregation</button>
-                    <button id="transportWorkbenchInspectorTabLabels" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="labels" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelLabels" tabindex="-1" data-i18n="Labels">Labels</button>
-                    <button id="transportWorkbenchInspectorTabCoverage" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="coverage" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelCoverage" tabindex="-1" data-i18n="Coverage">Coverage</button>
                     <button id="transportWorkbenchInspectorTabData" type="button" class="transport-workbench-inspector-tab" data-transport-inspector-tab="data" role="tab" aria-selected="false" aria-controls="transportWorkbenchInspectorPanelData" tabindex="-1" data-i18n="Data">Data</button>
                   </div>
                   <div class="transport-workbench-inspector-panels">
@@ -3310,15 +3307,6 @@
                     </section>
                     <section id="transportWorkbenchInspectorPanelDisplay" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabDisplay">
                       <div id="transportWorkbenchDisplaySections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelAggregation" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabAggregation">
-                      <div id="transportWorkbenchAggregationSections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelLabels" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabLabels">
-                      <div id="transportWorkbenchLabelSections" class="transport-workbench-control-sections" aria-live="polite"></div>
-                    </section>
-                    <section id="transportWorkbenchInspectorPanelCoverage" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabCoverage">
-                      <div id="transportWorkbenchCoverageSections" class="transport-workbench-control-sections" aria-live="polite"></div>
                     </section>
                     <section id="transportWorkbenchInspectorPanelData" class="transport-workbench-inspector-panel hidden" role="tabpanel" aria-labelledby="transportWorkbenchInspectorTabData">
                       <div id="transportWorkbenchDataSections" class="transport-workbench-control-sections" aria-live="polite"></div>
