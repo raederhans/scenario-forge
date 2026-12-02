@@ -314,9 +314,6 @@ function initToolbar({ render } = {}) {
   const transportWorkbenchInspectorEmptyTitle = document.getElementById("transportWorkbenchInspectorEmptyTitle");
   const transportWorkbenchInspectorEmptyBody = document.getElementById("transportWorkbenchInspectorEmptyBody");
   const transportWorkbenchDisplaySections = document.getElementById("transportWorkbenchDisplaySections");
-  const transportWorkbenchAggregationSections = document.getElementById("transportWorkbenchAggregationSections");
-  const transportWorkbenchLabelSections = document.getElementById("transportWorkbenchLabelSections");
-  const transportWorkbenchCoverageSections = document.getElementById("transportWorkbenchCoverageSections");
   const transportWorkbenchDataSections = document.getElementById("transportWorkbenchDataSections");
   const transportWorkbenchFamilyTabs = Array.from(document.querySelectorAll(".transport-workbench-family-tab"));
   const protectPaint = document.getElementById("onlyUnpainted");
@@ -587,9 +584,6 @@ function initToolbar({ render } = {}) {
     transportWorkbenchInspectorEmptyTitle,
     transportWorkbenchInspectorEmptyBody,
     transportWorkbenchDisplaySections,
-    transportWorkbenchAggregationSections,
-    transportWorkbenchLabelSections,
-    transportWorkbenchCoverageSections,
     transportWorkbenchDataSections,
     transportWorkbenchFamilyTabs,
   });

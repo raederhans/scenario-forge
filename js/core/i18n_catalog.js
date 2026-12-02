@@ -1251,6 +1251,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "宽松主要级别",
     "en": "Broad major"
   },
+  "Broaden the hub category or operator filters.": {
+    "zh": "请放宽枢纽类别或运营方筛选。",
+    "en": "Broaden the hub category or operator filters."
+  },
   "Browse All Colors": {
     "zh": "浏览全部颜色",
     "en": "Browse All Colors"
@@ -1516,8 +1520,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Check the donor geography before editing."
   },
   "Checking pack source before apply": {
-    "zh": "正在检查交通包来源，完成后才能应用。",
-    "en": "Checking pack source before apply"
+    "zh": "正在准备地图数据",
+    "en": "Preparing map data"
   },
   "Checks": {
     "zh": "检查",
@@ -1526,6 +1530,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Chevrons": {
     "zh": "箭纹",
     "en": "Chevrons"
+  },
+  "China": {
+    "zh": "中国",
+    "en": "China"
   },
   "China Region": {
     "zh": "中国区域",
@@ -1584,8 +1592,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Choose a line type below or from the bottom command bar to begin drawing."
   },
   "Choose a pack for this layer": {
-    "zh": "请选择此图层的数据包",
-    "en": "Choose a pack for this layer"
+    "zh": "请选择适用于此图层的地图数据",
+    "en": "Choose map data for this layer"
   },
   "Choose a quick color": {
     "zh": "选择快捷色",
@@ -4359,6 +4367,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "碎片数",
     "en": "Fragments"
   },
+  "France": {
+    "zh": "法国",
+    "en": "France"
+  },
   "Freeze visible country names": {
     "zh": "固定当前视图所有国名",
     "en": "Freeze visible country names"
@@ -4450,6 +4462,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Geometry source": {
     "zh": "几何来源",
     "en": "Geometry source"
+  },
+  "Germany": {
+    "zh": "德国",
+    "en": "Germany"
   },
   "Gestures": {
     "zh": "手势",
@@ -4895,6 +4911,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "包容性",
     "en": "Inclusion"
   },
+  "India": {
+    "zh": "印度",
+    "en": "India"
+  },
   "Indicator": {
     "zh": "指标",
     "en": "Indicator"
@@ -4920,7 +4940,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Industrial land carrier"
   },
   "Industrial land could not be loaded.": {
-    "zh": "无法加载工业用地。",
+    "zh": "无法载入工业用地。",
     "en": "Industrial land could not be loaded."
   },
   "Industrial land defaults to aggregated pattern reading before raw polygon inspection.": {
@@ -5908,7 +5928,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Logistics hub workbench"
   },
   "Logistics hubs could not be loaded.": {
-    "zh": "无法加载物流枢纽。",
+    "zh": "无法载入物流枢纽。",
     "en": "Logistics hubs could not be loaded."
   },
   "Logistics hubs default to aggregation so you can read corridors and hot zones before drilling into points.": {
@@ -6149,6 +6169,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Map content sections": {
     "zh": "地图内容分区",
     "en": "Map content sections"
+  },
+  "Map data could not be loaded": {
+    "zh": "无法载入地图数据",
+    "en": "Map data could not be loaded"
   },
   "Map detail": {
     "zh": "地图详细程度",
@@ -6781,6 +6805,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "No facility details available yet.": {
     "zh": "暂无设施详情。",
     "en": "No facility details available."
+  },
+  "No features match the current filters": {
+    "zh": "当前筛选没有结果",
+    "en": "No features match the current filters"
   },
   "No file selected": {
     "zh": "也可将项目文件拖到地图上。",
@@ -7511,8 +7539,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Pack details"
   },
   "Pack source check failed": {
-    "zh": "包来源检查失败",
-    "en": "Pack source check failed"
+    "zh": "所选数据暂不可用",
+    "en": "The selected map data is currently unavailable"
   },
   "Pack version": {
     "zh": "数据包版本",
@@ -7999,6 +8027,14 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Preparing export data…": {
     "zh": "正在准备导出数据…",
     "en": "Preparing export data…"
+  },
+  "Preparing industrial land preview": {
+    "zh": "正在准备工业用地预览",
+    "en": "Preparing industrial land preview"
+  },
+  "Preparing logistics hub preview": {
+    "zh": "正在准备物流枢纽预览",
+    "en": "Preparing logistics hub preview"
   },
   "Preparing preview…": {
     "zh": "正在准备预览…",
@@ -9124,6 +9160,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "跑道",
     "en": "Runway"
   },
+  "Russia": {
+    "zh": "俄罗斯",
+    "en": "Russia"
+  },
   "Russia Region": {
     "zh": "俄罗斯区域",
     "en": "Russia Region"
@@ -9841,8 +9881,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Select a transport pack"
   },
   "Select a transport pack before applying to the main map": {
-    "zh": "先选择交通包，再应用到主地图。",
-    "en": "Select a transport pack before applying to the main map"
+    "zh": "先选择地图数据",
+    "en": "Select map data first"
   },
   "Select a water region to inspect": {
     "zh": "选择一个水域地块进行查看",
@@ -9993,8 +10033,8 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Selected special region was deleted."
   },
   "Selected transport pack is unavailable": {
-    "zh": "当前选择的交通包不可用。",
-    "en": "Selected transport pack is unavailable"
+    "zh": "所选数据暂不可用",
+    "en": "The selected map data is currently unavailable"
   },
   "Selected {name}": {
     "zh": "已选择 {name}",
@@ -10882,6 +10922,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Switch language": {
     "zh": "切换语言",
     "en": "Switch language"
+  },
+  "Switch the data source or broaden the land filters.": {
+    "zh": "请切换数据来源，或放宽用地筛选。",
+    "en": "Switch the data source or broaden the land filters."
   },
   "Switch to Fill or Eraser before running a batch action.": {
     "zh": "运行批量操作前，请先切换到填充或橡皮擦。",
@@ -11871,6 +11915,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "单位计数器",
     "en": "Unit counters"
   },
+  "United Kingdom": {
+    "zh": "英国",
+    "en": "United Kingdom"
+  },
+  "United States": {
+    "zh": "美国",
+    "en": "United States"
+  },
   "Unknown": {
     "zh": "未知",
     "en": "Unknown"
@@ -12746,6 +12798,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "{color} · disconnected fragment ({count} regions)": {
     "zh": "{color} · 不相连的小碎片（{count} 块）",
     "en": "{color} · disconnected fragment ({count} regions)"
+  },
+  "{country} preview": {
+    "zh": "{country}预览",
+    "en": "{country} preview"
   },
   "{count} features selected.": {
     "zh": "已选择 {count} 个地块。",
