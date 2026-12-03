@@ -92,7 +92,7 @@ export function createPoliticalIdRasterRuntimeOwner({
   const sourcePreparationStats = { started: 0, cancelled: 0, committed: 0, lastMs: 0, maxSliceMs: 0, commitMs: 0 };
   let committedPlan = null, manifestKey = "", manifestPromise = null, assetError = "", assetTimeout = false;
   let directFrame = null, publishedEntries = [], publishedPalette = null, publishedBaselinePalette = null;
-  let publishedPaletteKey = "", publishedResult = null, stagedFrame = null;
+  let publishedPaletteKey = "", publishedResult = null, stagedFrame = null, supersededCheck = null;
   let stagedRejectionReason = "", stagedRejections = 0;
   let publishedEditRenderQueued = false;
   let gpuPreparation = null, gpuAcceptedKey = "";
@@ -1681,7 +1681,23 @@ export function createPoliticalIdRasterRuntimeOwner({
       directFrame = null; publishedBaselinePalette = null; publishedPalette = null; publishedEntries = [];
       account();
     }
+    if (directFrame && snapshot) {
+      directFrame.palette = publishedPalette; directFrame.paletteKey = publishedPaletteKey;
+      directFrame.superseded = isPublishedFrameSuperseded();
+    }
     return directFrame;
+  }
+
+  // Scenario data arrives in stages, and a later stage can replace most features
+  // of the published tiles. Those tiles then show neither its borders nor its colors.
+  function isPublishedFrameSuperseded() {
+    if (snapshot.entries === publishedEntries) return false;
+    if (supersededCheck?.entries !== snapshot.entries || supersededCheck.published !== publishedEntries) {
+      const current = getEntryIndex(snapshot.entries);
+      const kept = publishedEntries.reduce((count, entry) => count + current.has(entry.id), 0);
+      supersededCheck = { entries: snapshot.entries, published: publishedEntries, result: kept * 2 < publishedEntries.length };
+    }
+    return supersededCheck.result;
   }
 
   // The scene owner calls this once when changing the displayed source frame.
@@ -1759,6 +1775,9 @@ export function createPoliticalIdRasterRuntimeOwner({
       });
     },
     isSourcePreparing: () => !!sourcePreparation,
+    // The accepted features and live colors, for layers that outlive one frame.
+    getSceneSource: () => snapshot && { sceneKey: snapshot.sceneKey, entries: snapshot.entries, palette: snapshot.palette,
+      paletteKey: `${namespace}:${snapshot.paletteRevision}:${paletteVersion}` },
     prepareSource: () => {
       stopNavigationProduction(true);
       if (!usable()) return false;

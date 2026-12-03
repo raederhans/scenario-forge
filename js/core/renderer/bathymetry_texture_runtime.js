@@ -1,6 +1,6 @@
 import { resolveDataUrl } from "../data_base_url.js";
-import { createProjectionInverseParams, invertProjectedPoint } from './bathymetry_texture_math.js';
-import { buildBathymetryColorRamp } from './bathymetry_texture_palette.js';
+import { createProjectionInverseParams, decodeBathymetryDepth, invertProjectedPoint } from './bathymetry_texture_math.js';
+import { buildBathymetryColorRamp, depthToToneIndex } from './bathymetry_texture_palette.js';
 import { createBathymetryTextureSource } from './bathymetry_texture_source.js';
 import { createBathymetryTextureRenderer, estimateGeographicBounds } from './bathymetry_texture_renderer.js';
 
@@ -18,6 +18,7 @@ export function createBathymetryTextureRuntime({
   let tileBatch = null, detailPending = false;
   let gpuReadyTimer = null;
   let lastOutput = null;
+  let toneSurface = null, toneRevision = 0;
 
   const matrixOf = (transform) => ({ a: transform.a, b: transform.b, c: transform.c, d: transform.d, e: transform.e, f: transform.f });
   // now · last⁻¹: maps pixels of the previous output onto the current canvas transform.
@@ -161,6 +162,61 @@ export function createBathymetryTextureRuntime({
     if (!disposed && source.getRevision() !== revision) onAssetsChanged('bathymetry-tile');
   }
 
+  function syncRamp(oceanStyle, baseRgb, preset) {
+    const key = [baseRgb.r, baseRgb.g, baseRgb.b, preset, oceanStyle.scale].join('|');
+    if (key !== rampKey) {
+      ramp = buildBathymetryColorRamp({ baseRgb, preset, scale: oceanStyle.scale });
+      rampKey = key;
+    }
+    return key;
+  }
+
+  // Depth tones of the whole world on a longitude/latitude grid. Reads the loaded
+  // images through a CPU canvas, so it never waits for the GPU.
+  function readWorldTones(source, overlay, scale) {
+    const perDegree = 4, width = 360 * perDegree, height = 180 * perDegree;
+    const read = (image, w, h) => {
+      const context = createCanvas(w, h).getContext('2d', { willReadFrequently: true });
+      context.imageSmoothingEnabled = false;
+      context.drawImage(image, 0, 0, w, h);
+      return context.getImageData(0, 0, w, h).data;
+    };
+    const { encoding } = source.getManifest();
+    const tones = Uint8Array.from({ length: 256 }, (_, v) => depthToToneIndex(decodeBathymetryDepth(v, encoding), scale));
+    const pixels = read(source.getOverview(), width, height);
+    const data = Uint8Array.from({ length: width * height }, (_, i) => tones[pixels[i * 4]]);
+    if (overlay) {
+      const [west, south, east, north] = overlay.bounds;
+      const left = Math.round((west + 180) * perDegree), top = Math.round((90 - north) * perDegree);
+      const w = Math.round(((east - west + 360) % 360 || 360) * perDegree), h = Math.round((north - south) * perDegree);
+      const patch = read(overlay.bitmap, w, h);
+      for (let i = 0; i < w * h; i++) {
+        // Zero marks places without scenario depth.
+        if (patch[i * 4]) data[(top + Math.floor(i / w)) * width + (left + i % w) % width] = tones[patch[i * 4]];
+      }
+    }
+    return { data, width, height };
+  }
+
+  /**
+   * The sea bed as indexed color, for a map that keeps its own pixels: `colors`
+   * is the RGBA ramp and read() the world's tones. Null when depth is not drawn;
+   * `key` is null while its data is still loading.
+   */
+  function getToneSurface({ oceanStyle, baseRgb, preset = oceanStyle.preset }) {
+    if (!isStyleActive(oceanStyle, preset) || status === 'error') return null;
+    if (status !== 'ready') return { key: null };
+    const colorKey = `${syncRamp(oceanStyle, baseRgb, preset)}|${oceanStyle.opacity}`;
+    const source = global.value, overlay = scenario.value;
+    if (toneSurface?.source === source && toneSurface.overlay === overlay && toneSurface.colorKey === colorKey) return toneSurface;
+    if (toneSurface?.source !== source || toneSurface.overlay !== overlay) toneRevision++;
+    const { scale } = ramp, alpha = Math.min(1, oceanStyle.opacity), under = [baseRgb.r, baseRgb.g, baseRgb.b, 255];
+    toneSurface = { source, overlay, colorKey, key: `${toneRevision}|${scale}`,
+      colors: Uint8Array.from(ramp, (value, i) => Math.round(value * alpha + under[i % 4] * (1 - alpha))),
+      read: () => readWorldTones(source, overlay, scale) };
+    return toneSurface;
+  }
+
   function draw(context, { oceanStyle, baseRgb, preset = oceanStyle.preset, isExport = false, reuseLastOutput = false }) {
     if (!isStyleActive(oceanStyle, preset)) {
       status = 'off';
@@ -172,11 +228,7 @@ export function createBathymetryTextureRuntime({
     }
     ensure();
     if (status !== 'ready') return getState();
-    const key = [baseRgb.r, baseRgb.g, baseRgb.b, preset, oceanStyle.scale].join('|');
-    if (key !== rampKey) {
-      ramp = buildBathymetryColorRamp({ baseRgb, preset, scale: oceanStyle.scale });
-      rampKey = key;
-    }
+    const key = syncRamp(oceanStyle, baseRgb, preset);
     const transform = context.getTransform();
     // During a zoom or pan gesture the previous frame's depth image is moved
     // with the camera instead of re-shading every frame; the idle render that
@@ -241,6 +293,7 @@ export function createBathymetryTextureRuntime({
   function dispose() {
     disposed = true;
     lastOutput = null;
+    toneSurface = null;
     clearTimeout(gpuReadyTimer);
     gpuReadyTimer = null;
     if (global.value) releaseSource(global.value);
@@ -251,6 +304,6 @@ export function createBathymetryTextureRuntime({
     status = 'off';
   }
 
-  return { ensure, draw, prepareForSurface, setScenarioOverlayUrl, getState, dispose,
+  return { ensure, draw, getToneSurface, prepareForSurface, setScenarioOverlayUrl, getState, dispose,
     hasPendingDetail: () => detailPending };
 }
