@@ -2,7 +2,8 @@
   "version": 1,
   "scenarios": [
     "hoi4_1936",
-    "hoi4_1939"
+    "hoi4_1939",
+    "blank_base"
   ],
   "area_tolerance_degrees2": 1e-09,
   "entries": [

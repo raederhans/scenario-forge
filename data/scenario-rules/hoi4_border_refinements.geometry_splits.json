@@ -2,7 +2,8 @@
   "version": 1,
   "scenarios": [
     "hoi4_1936",
-    "hoi4_1939"
+    "hoi4_1939",
+    "blank_base"
   ],
   "area_tolerance_degrees2": 1e-09,
   "entries": [
@@ -61,7 +62,17 @@
         "suffix": "REST",
         "name_en": "Malbork County · Free City rural district",
         "name_zh": "马尔堡县 · 但泽自由市乡村区",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Malbork County · Remainder",
+            "name_zh": "马尔堡县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Malbork County · Remainder",
+            "name_zh": "马尔堡县 · 余部"
+          }
+        }
       },
       "sources": [
         "https://www.openstreetmap.org/relation/1645604"
@@ -92,7 +103,17 @@
         "suffix": "REST",
         "name_en": "Nowy Dwór Gdański County · Free City rural district",
         "name_zh": "新德武尔县 · 但泽自由市乡村区",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Nowy Dwór Gdański County · Remainder",
+            "name_zh": "新德武尔县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Nowy Dwór Gdański County · Remainder",
+            "name_zh": "新德武尔县 · 余部"
+          }
+        }
       },
       "sources": [
         "https://www.openstreetmap.org/relation/5313887"
@@ -158,7 +179,17 @@
         "suffix": "REST",
         "name_en": "Vilnius County (Lithuanian part)",
         "name_zh": "维尔纽斯县（立陶宛控制部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Vilnius County · Remainder",
+            "name_zh": "维尔纽斯县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Vilnius County · Remainder",
+            "name_zh": "维尔纽斯县 · 余部"
+          }
+        }
       },
       "sources": [
         "https://www.openstreetmap.org/relation/968952",
@@ -222,7 +253,17 @@
         "suffix": "REST",
         "name_en": "Primorje-Gorski Kotar (Yugoslav part)",
         "name_zh": "滨海-戈尔斯基科塔尔（南斯拉夫部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Primorje-Gorski Kotar · Remainder",
+            "name_zh": "滨海-戈尔斯基科塔尔 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Primorje-Gorski Kotar · Remainder",
+            "name_zh": "滨海-戈尔斯基科塔尔 · 余部"
+          }
+        }
       },
       "sources": [
         "https://www.openstreetmap.org/relation/2260028",
@@ -390,7 +431,17 @@
         "suffix": "REST",
         "name_en": "Ústí nad Orlicí District (Czech part)",
         "name_zh": "奥尔利采河畔乌斯季县（捷克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Ústí nad Orlicí District · Remainder",
+            "name_zh": "奥尔利采河畔乌斯季县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Ústí nad Orlicí District · Remainder",
+            "name_zh": "奥尔利采河畔乌斯季县 · 余部"
+          }
+        }
       },
       "notes": "Lanškroun and Králíky were annexed in 1938; Ústí nad Orlicí, Česká Třebová and Žamberk stayed in the Protectorate. SO POÚ approximation.",
       "sources": [
@@ -421,7 +472,17 @@
         "suffix": "REST",
         "name_en": "Olomouc District (Czech part)",
         "name_zh": "奥洛穆茨县（捷克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Olomouc District · Remainder",
+            "name_zh": "奥洛穆茨县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Olomouc District · Remainder",
+            "name_zh": "奥洛穆茨县 · 余部"
+          }
+        }
       },
       "notes": "Šternberk, Uničov and Moravský Beroun were Sudeten; Olomouc and Litovel stayed in the Protectorate. SO POÚ approximation.",
       "sources": [
@@ -452,7 +513,17 @@
         "suffix": "REST",
         "name_en": "Náchod District (Czech part)",
         "name_zh": "纳霍德县（捷克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Náchod District · Remainder",
+            "name_zh": "纳霍德县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Náchod District · Remainder",
+            "name_zh": "纳霍德县 · 余部"
+          }
+        }
       },
       "notes": "The Broumov basin and Teplice nad Metují were annexed in 1938; Náchod, Hronov and Police nad Metují stayed Czech. SO POÚ approximation.",
       "sources": [
@@ -607,7 +678,17 @@
         "suffix": "REST",
         "name_en": "Bratislava IV (Slovak part)",
         "name_zh": "布拉迪斯拉发第四区（斯洛伐克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Bratislava IV · Remainder",
+            "name_zh": "布拉迪斯拉发第四区 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Bratislava IV · Remainder",
+            "name_zh": "布拉迪斯拉发第四区 · 余部"
+          }
+        }
       },
       "notes": "Devín was annexed by Germany in November 1938; Devínska Nová Ves, Dúbravka and Karlova Ves stayed Slovak.",
       "sources": [
@@ -638,7 +719,17 @@
         "suffix": "REST",
         "name_en": "Senec District (Slovak part)",
         "name_zh": "塞内茨县（斯洛伐克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Senec District · Remainder",
+            "name_zh": "塞内茨县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Senec District · Remainder",
+            "name_zh": "塞内茨县 · 余部"
+          }
+        }
       },
       "notes": "First Vienna Award: Senec, Tomášov and the Žitný ostrov villages went to Hungary; Ivanka pri Dunaji, Bernolákovo and Chorvátsky Grob stayed Slovak. Municipality approximation.",
       "sources": [
@@ -700,7 +791,17 @@
         "suffix": "REST",
         "name_en": "Michalovce District (Slovak part)",
         "name_zh": "米哈洛夫采县（斯洛伐克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Michalovce District · Remainder",
+            "name_zh": "米哈洛夫采县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Michalovce District · Remainder",
+            "name_zh": "米哈洛夫采县 · 余部"
+          }
+        }
       },
       "notes": "First Vienna Award: Veľké Kapušany and the Uh lowland villages went to Hungary; Michalovce stayed Slovak. Municipality approximation.",
       "sources": [
@@ -762,7 +863,17 @@
         "suffix": "REST",
         "name_en": "Snina District (Slovak part)",
         "name_zh": "斯尼纳县（斯洛伐克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Snina District · Remainder",
+            "name_zh": "斯尼纳县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Snina District · Remainder",
+            "name_zh": "斯尼纳县 · 余部"
+          }
+        }
       },
       "notes": "After the March–April 1939 Slovak–Hungarian war, Stakčín and the upper Cirocha and Ulička valleys went to Hungary; Snina stayed Slovak. Municipalities east of 22.25° E.",
       "sources": [
@@ -793,7 +904,17 @@
         "suffix": "REST",
         "name_en": "Alytus County (Lithuanian part)",
         "name_zh": "阿利图斯县（立陶宛控制部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Alytus County · Remainder",
+            "name_zh": "阿利图斯县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Alytus County · Remainder",
+            "name_zh": "阿利图斯县 · 余部"
+          }
+        }
       },
       "notes": "The Vilnius–Grodno railway (Valkininkai, Varėna station, Marcinkonys) and Druskininkai were Polish 1922–1939; Alytus, Merkinė and Senoji Varėna stayed Lithuanian. Varėna eldership is clipped at 54.232° N between the two Varėnas.",
       "sources": [
@@ -824,7 +945,17 @@
         "suffix": "REST",
         "name_en": "Iława County (East Prussian part)",
         "name_zh": "伊瓦瓦县（东普鲁士部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Iława County · Remainder",
+            "name_zh": "伊瓦瓦县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Iława County · Remainder",
+            "name_zh": "伊瓦瓦县 · 余部"
+          }
+        }
       },
       "notes": "Lubawa town and rural commune were Polish from 1920; Iława (Deutsch Eylau) and Susz stayed in East Prussia.",
       "sources": [
@@ -855,7 +986,17 @@
         "suffix": "REST",
         "name_en": "Gliwice County (German part)",
         "name_zh": "格利维采县（德国部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Gliwice County · Remainder",
+            "name_zh": "格利维采县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Gliwice County · Remainder",
+            "name_zh": "格利维采县 · 余部"
+          }
+        }
       },
       "notes": "1922 Upper Silesian partition: Knurów and Gierałtowice were Polish; Pyskowice, Toszek and Sośnicowice stayed German.",
       "sources": [
@@ -1041,7 +1182,17 @@
         "suffix": "REST",
         "name_en": "Zadar County (Yugoslav part)",
         "name_zh": "扎达尔县（南斯拉夫部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Zadar County · Remainder",
+            "name_zh": "扎达尔县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Zadar County · Remainder",
+            "name_zh": "扎达尔县 · 余部"
+          }
+        }
       },
       "notes": "Treaty of Rapallo: Zara with Borgo Erizzo, Boccagnazzo and Cerno was Italian; Bibinje, Murvica and Zemunik stayed Yugoslav. Settlement approximation.",
       "sources": [
@@ -1282,7 +1433,17 @@
         "suffix": "REST",
         "name_en": "Sobrance District (Slovak part)",
         "name_zh": "索布兰采县（斯洛伐克部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Sobrance District · Remainder",
+            "name_zh": "索布兰采县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Sobrance District · Remainder",
+            "name_zh": "索布兰采县 · 余部"
+          }
+        }
       },
       "notes": "After the March–April 1939 Slovak–Hungarian war, Sobrance and most of its district went to Hungary.",
       "sources": [
@@ -1337,7 +1498,17 @@
               "porajarvi_border_soviet"
             ]
           },
-          "full_name": true
+          "full_name": true,
+          "scenario_names": {
+            "blank_base": {
+              "name_en": "Porosozero area",
+              "name_zh": "波罗索泽罗一带"
+            },
+            "tno_1962": {
+              "name_en": "Porosozero area",
+              "name_zh": "波罗索泽罗一带"
+            }
+          }
         }
       ],
       "remainder": {

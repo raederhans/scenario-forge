@@ -143,6 +143,9 @@ def load_features(scenario_dir: Path = SCENARIO_DIR):
     def resolve_prov(feature_id, cntr, admin1):
         if feature_id in hier_by_id:
             return hier_by_id[feature_id]
+        if "__SPLIT_" in feature_id:
+            # 拆分子块与父地块同省。
+            return resolve_prov(feature_id.rsplit("__SPLIT_", 1)[0], cntr, admin1)
         if feature_id in merges:
             votes = Counter(hier_by_id[leaf] for leaf in merged_leaves(feature_id) if leaf in hier_by_id)
             if votes:

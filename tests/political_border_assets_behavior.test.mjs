@@ -27,7 +27,7 @@ function graphEdges(graph) {
 test('current TNO political mesh retains every known Swiss seam segment across coarse/detail promotions', () => {
   const manifest=read('data/scenarios/tno_1962/manifest.json');
   const chunks=read(manifest.detail_chunk_manifest_url).chunks;
-  const selected=new Set(['AT342','CH055','CH070','ITC41']);
+  const selected=new Set(['AT342','CH055','CH070__SPLIT_REST','ITC41']);
   const coarseChunk=chunks.find(c=>c.layer==='political'&&c.lod==='coarse');
   const coarse=decodeScenarioChunkPayload(read(coarseChunk.url),topojson);
   coarse.features=coarse.features.filter(f=>selected.has(featureId(f)));
