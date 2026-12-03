@@ -938,16 +938,23 @@ export function createTransportWorkbenchRightDeckOwner({
 
   const renderTabSections = (family, config, tabId, mountNode) => {
     if (!isElementLike(mountNode)) return;
+    const advancedOpen = mountNode.querySelector(`[data-advanced-family="${family.id}"]`)?.open;
     mountNode.replaceChildren();
     if (family.id === "layers") return;
     const densityFamily = TRANSPORT_WORKBENCH_DENSITY_FAMILY_IDS.has(family.id);
+    const advancedNodes = [];
     const shellSectionIds = { display_mode: "display", aggregation_mode: "aggregation", label_strategy: "labels" };
     getSectionsForTab(family.id, tabId).forEach((section) => {
       const shellId = densityFamily && shellSectionIds[section.key];
       const node = shellId
         ? createShellCard(family, shellId, config)
         : createSectionNode(family, section, config);
-      if (node) mountNode.appendChild(node);
+      if (!node) return;
+      if (densityFamily && ["style", "aggregation_mode", "label_strategy"].includes(section.key)) {
+        advancedNodes.push(node);
+      } else {
+        mountNode.appendChild(node);
+      }
     });
     if (tabId === "data") {
       if (family.id === "port") mountNode.appendChild(createShellCard(family, "coverage", config));
@@ -958,12 +965,15 @@ export function createTransportWorkbenchRightDeckOwner({
     }
     if (tabId === "display" && densityFamily) {
       const advanced = document.createElement("details");
+      advanced.dataset.advancedFamily = family.id;
+      advanced.open = !!advancedOpen;
       advanced.className = "transport-workbench-advanced";
       const summary = document.createElement("summary");
       summary.textContent = translate("Advanced");
       advanced.appendChild(summary);
       const body = document.createElement("div");
       body.className = "transport-workbench-section-body transport-workbench-section-body-advanced";
+      body.append(...advancedNodes);
       appendAdvancedRange("aggregation", family, config, body);
       appendAdvancedRange("labels", family, config, body);
       advanced.appendChild(body);

@@ -1022,7 +1022,10 @@ export function createCountryInspectorController({
       swatch.className = "hgo-identity-palette-swatch";
       swatch.style.backgroundColor = identity.paletteColor;
       const label = document.createElement("span");
-      label.textContent = `HGO palette ${identity.paletteColor}`;
+      label.textContent = `${t("HGO color", "ui")} `;
+      const value = document.createElement("code");
+      value.textContent = identity.paletteColor;
+      label.appendChild(value);
       palette.appendChild(swatch);
       palette.appendChild(label);
       detail.appendChild(palette);

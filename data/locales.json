@@ -293738,10 +293738,6 @@
       "en": "--- Provinces/Regions ---",
       "zh": "--- 省/区域 ---"
     },
-    "0 colors": {
-      "en": "0 colors",
-      "zh": "0 种颜色"
-    },
     "0–200 m shelf": {
       "en": "0–200 m shelf",
       "zh": "0–200 米 陆架"
@@ -293887,8 +293883,8 @@
       "zh": "导出前，某个国家需要指定 HGO 显示名称、旗帜变体或意识形态标签时使用。"
     },
     "A dedicated workspace for HGO maps.": {
-      "en": "A dedicated workspace for HGO maps.",
-      "zh": "专为 HGO 地图提供的编辑空间。"
+      "en": "Edit colors and labels on HGO maps.",
+      "zh": "编辑 HGO 地图的颜色和标签。"
     },
     "AUTO": {
       "en": "AUTO",
@@ -294046,13 +294042,30 @@
       "en": "Add zone members",
       "zh": "添加特殊区域成员"
     },
+    "Added {count} arrows.": {
+      "en": {
+        "one": "Added {count} arrow.",
+        "other": "Added {count} arrows."
+      },
+      "zh": "已加入 {count} 个箭头。"
+    },
     "Added {count} defense lines": {
       "en": "Added {count} defense lines",
       "zh": "已添加 {count} 条防线"
     },
-    "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.": {
-      "en": "Added {lines} lines, {arrows} arrows and {units} units. Zoom above 600% to see units.",
-      "zh": "已加入 {lines} 条线、{arrows} 个箭头、{units} 个部队。兵棋放大到 600% 以上后可见。"
+    "Added {count} lines.": {
+      "en": {
+        "one": "Added {count} line.",
+        "other": "Added {count} lines."
+      },
+      "zh": "已加入 {count} 条作战线。"
+    },
+    "Added {count} units.": {
+      "en": {
+        "one": "Added {count} unit.",
+        "other": "Added {count} units."
+      },
+      "zh": "已加入 {count} 支部队。"
     },
     "Adjacency unavailable. Filling matching parcels in the current view.": {
       "en": "Adjacency unavailable. Filling matching parcels in the current view.",
@@ -294211,8 +294224,8 @@
       "zh": "所有匹配预设都已移动到“可释放国家”中。"
     },
     "All member ids": {
-      "en": "All member ids",
-      "zh": "全部成员 ID"
+      "en": "All members",
+      "zh": "全部成员"
     },
     "All selected parcels were skipped.": {
       "en": "All selected parcels were skipped.",
@@ -294980,6 +294993,10 @@
       "en": "Broad major",
       "zh": "宽松主要级别"
     },
+    "Broaden the hub category or operator filters.": {
+      "en": "Broaden the hub category or operator filters.",
+      "zh": "请放宽枢纽类别或运营方筛选。"
+    },
     "Browse All Colors": {
       "en": "Browse All Colors",
       "zh": "浏览全部颜色"
@@ -295245,8 +295262,8 @@
       "zh": "编辑前检查来源地理。"
     },
     "Checking pack source before apply": {
-      "en": "Checking pack source before apply",
-      "zh": "正在检查交通包来源，完成后才能应用。"
+      "en": "Preparing map data",
+      "zh": "正在准备地图数据"
     },
     "Checks": {
       "en": "Checks",
@@ -295255,6 +295272,10 @@
     "Chevrons": {
       "en": "Chevrons",
       "zh": "箭纹"
+    },
+    "China": {
+      "en": "China",
+      "zh": "中国"
     },
     "China Region": {
       "en": "China Region",
@@ -295313,8 +295334,8 @@
       "zh": "在下方或底部命令栏中选择线型以开始绘制。"
     },
     "Choose a pack for this layer": {
-      "en": "Choose a pack for this layer",
-      "zh": "请选择此图层的数据包"
+      "en": "Choose map data for this layer",
+      "zh": "请选择适用于此图层的地图数据"
     },
     "Choose a quick color": {
       "en": "Choose a quick color",
@@ -295867,6 +295888,10 @@
       "en": "Color bake",
       "zh": "颜色烘焙"
     },
+    "Color conflicts: {count}": {
+      "en": "Color conflicts: {count}",
+      "zh": "颜色冲突：{count}"
+    },
     "Color health check": {
       "en": "Color health check",
       "zh": "颜色体检"
@@ -296103,6 +296128,10 @@
       "en": "Control of corruption",
       "zh": "腐败控制"
     },
+    "Control points": {
+      "en": "Control points",
+      "zh": "控制点"
+    },
     "Control visible transport context on the main map.": {
       "en": "Control visible transport context on the main map.",
       "zh": "控制主地图上的交通背景。"
@@ -296219,6 +296248,10 @@
       "en": "Copy the selected feature's tag into the owner input",
       "zh": "将所选地块的标签填入归属输入框"
     },
+    "Copy unmatched parcel IDs": {
+      "en": "Copy unmatched parcel IDs",
+      "zh": "复制未匹配地块编号"
+    },
     "Copy zone members": {
       "en": "Copy zone members",
       "zh": "复制特殊区域成员"
@@ -296270,6 +296303,10 @@
     "Could not import the project.": {
       "en": "Could not import the project.",
       "zh": "无法导入项目。"
+    },
+    "Could not load scenario annotations.": {
+      "en": "Could not load scenario annotations.",
+      "zh": "未能载入剧本标注。"
     },
     "Could not restore {resource}.": {
       "en": "Could not restore {resource}.",
@@ -296755,6 +296792,10 @@
       "en": "Delete operational line",
       "zh": "删除作战线"
     },
+    "Delete point {number}": {
+      "en": "Delete point {number}",
+      "zh": "删除第 {number} 个控制点"
+    },
     "Delete project city": {
       "en": "Delete project city",
       "zh": "删除项目城市"
@@ -296889,7 +296930,7 @@
     },
     "Developer mode": {
       "en": "Developer mode",
-      "zh": "开发模式"
+      "zh": "开发者模式"
     },
     "Development quick actions": {
       "en": "Development quick actions",
@@ -297092,8 +297133,8 @@
       "zh": "下载项目"
     },
     "Download Snapshot": {
-      "en": "Download Snapshot",
-      "zh": "下载快照"
+      "en": "Download image",
+      "zh": "下载图片"
     },
     "Download original JSON": {
       "en": "Download original JSON",
@@ -297310,10 +297351,6 @@
     "Edit operational line": {
       "en": "Edit operational line",
       "zh": "编辑作战线"
-    },
-    "Edit special region color": {
-      "en": "Edit special region color",
-      "zh": "编辑特殊区域颜色"
     },
     "Edit the small project legend list for the current working map.": {
       "en": "Edit the small project legend list for the current working map.",
@@ -297634,10 +297671,6 @@
       "en": "Export actions",
       "zh": "导出操作"
     },
-    "Export as Strategic annotations": {
-      "en": "Export as Strategic annotations",
-      "zh": "作为战略标注导出"
-    },
     "Export failed · Cross-origin SVG": {
       "en": "Export failed · Cross-origin SVG",
       "zh": "导出失败 · 跨域 SVG"
@@ -297679,8 +297712,8 @@
       "zh": "导出地块统计 CSV"
     },
     "Export preview canvas": {
-      "en": "Export preview canvas",
-      "zh": "导出预览画布"
+      "en": "Preview",
+      "zh": "预览"
     },
     "Export preview ready": {
       "en": "Export preview ready",
@@ -297902,6 +297935,10 @@
       "en": "Fill opacity",
       "zh": "填充不透明度"
     },
+    "Fill river cell": {
+      "en": "Fill",
+      "zh": "填色"
+    },
     "Fill tool": {
       "en": "Fill tool",
       "zh": "填充工具"
@@ -298080,6 +298117,10 @@
       "en": "Fragments",
       "zh": "碎片数"
     },
+    "France": {
+      "en": "France",
+      "zh": "法国"
+    },
     "Freeze visible country names": {
       "en": "Freeze visible country names",
       "zh": "固定当前视图所有国名"
@@ -298172,6 +298213,10 @@
       "en": "Geometry source",
       "zh": "几何来源"
     },
+    "Germany": {
+      "en": "Germany",
+      "zh": "德国"
+    },
     "Gestures": {
       "en": "Gestures",
       "zh": "手势"
@@ -298199,6 +298244,10 @@
     "Go to country list": {
       "en": "Go to country list",
       "zh": "前往国家列表"
+    },
+    "Go to selected location": {
+      "en": "Go to selected location",
+      "zh": "定位所选地点"
     },
     "Government": {
       "en": "Government",
@@ -298280,6 +298329,10 @@
       "en": "HGO and identity",
       "zh": "HGO 与身份"
     },
+    "HGO color": {
+      "en": "HGO color",
+      "zh": "HGO 色值"
+    },
     "HGO editor": {
       "en": "HGO editor",
       "zh": "HGO 编辑器"
@@ -298301,8 +298354,8 @@
       "zh": "HGO 预览可以把 HGO 来源图层放在当前剧本地图旁边检查，适合在决定归属、标签或颜色前使用。"
     },
     "HGO projects open in the HGO editor. Save the current workspace before switching editors.": {
-      "en": "HGO projects open in the HGO editor. Save the current workspace before switching editors.",
-      "zh": "HGO 项目在 HGO 编辑器中打开。切换编辑器前，请先保存当前工作。"
+      "en": "Save your current project before switching editors.",
+      "zh": "切换编辑器前，请先保存当前项目。"
     },
     "HGO reconstruction": {
       "en": "HGO reconstruction",
@@ -298616,6 +298669,10 @@
       "en": "Inclusion",
       "zh": "包容性"
     },
+    "India": {
+      "en": "India",
+      "zh": "印度"
+    },
     "Indicator": {
       "en": "Indicator",
       "zh": "指标"
@@ -298642,7 +298699,7 @@
     },
     "Industrial land could not be loaded.": {
       "en": "Industrial land could not be loaded.",
-      "zh": "无法加载工业用地。"
+      "zh": "无法载入工业用地。"
     },
     "Industrial land defaults to aggregated pattern reading before raw polygon inspection.": {
       "en": "Industrial land defaults to aggregated pattern reading before raw polygon inspection.",
@@ -299081,8 +299138,8 @@
       "zh": "陆地面积"
     },
     "Land cover": {
-      "en": "Land cover",
-      "zh": "地表覆被"
+      "en": "Vegetation and land cover",
+      "zh": "植被与覆盖"
     },
     "Land cover reference: 2019.": {
       "en": "Land cover reference: 2019.",
@@ -299101,8 +299158,8 @@
       "zh": "地形强度"
     },
     "Landforms": {
-      "en": "Landforms",
-      "zh": "地形"
+      "en": "Landform categories",
+      "zh": "地貌类别"
     },
     "Landings/day": {
       "en": "Landings/day",
@@ -299630,7 +299687,7 @@
     },
     "Logistics hubs could not be loaded.": {
       "en": "Logistics hubs could not be loaded.",
-      "zh": "无法加载物流枢纽。"
+      "zh": "无法载入物流枢纽。"
     },
     "Logistics hubs default to aggregation so you can read corridors and hot zones before drilling into points.": {
       "en": "Logistics hubs default to aggregation so you can read corridors and hot zones before drilling into points.",
@@ -299871,6 +299928,10 @@
       "en": "Map content sections",
       "zh": "地图内容分区"
     },
+    "Map data could not be loaded": {
+      "en": "Map data could not be loaded",
+      "zh": "无法载入地图数据"
+    },
     "Map detail": {
       "en": "Map detail",
       "zh": "地图详细程度"
@@ -300016,8 +300077,8 @@
       "zh": "并入某国…"
     },
     "Merge into current map…": {
-      "en": "Merge into current map…",
-      "zh": "合并到当前地图…"
+      "en": "Merge into current map",
+      "zh": "合并到当前地图"
     },
     "Merge project paint: {name}": {
       "en": "Merge project paint: {name}",
@@ -300186,6 +300247,10 @@
     "More fields": {
       "en": "More details",
       "zh": "更多信息"
+    },
+    "More file actions": {
+      "en": "More file actions",
+      "zh": "更多"
     },
     "More filters": {
       "en": "More filters",
@@ -300503,6 +300568,10 @@
       "en": "No facility details available.",
       "zh": "暂无设施详情。"
     },
+    "No features match the current filters": {
+      "en": "No features match the current filters",
+      "zh": "当前筛选没有结果"
+    },
     "No file selected": {
       "en": "You can also drop a project file onto the map.",
       "zh": "也可将项目文件拖到地图上。"
@@ -300590,6 +300659,10 @@
     "No mineral site selected": {
       "en": "No mineral site selected",
       "zh": "未选择矿点"
+    },
+    "No new annotations.": {
+      "en": "No new annotations.",
+      "zh": "没有新增标注。"
     },
     "No operation graphics": {
       "en": "No operation graphics",
@@ -301232,8 +301305,8 @@
       "zh": "数据包详情"
     },
     "Pack source check failed": {
-      "en": "Pack source check failed",
-      "zh": "包来源检查失败"
+      "en": "The selected map data is currently unavailable",
+      "zh": "所选数据暂不可用"
     },
     "Pack version": {
       "en": "Pack version",
@@ -301281,7 +301354,7 @@
     },
     "Paint only unpainted regions": {
       "en": "Paint only unpainted regions",
-      "zh": "只涂未涂过的地块"
+      "zh": "仅涂未上色地块"
     },
     "Paint regions to generate a legend.": {
       "en": "Paint regions to generate a legend.",
@@ -301356,6 +301429,10 @@
     "Pan left on focused map (Shift for larger steps)": {
       "en": "Pan left on focused map (Shift for larger steps)",
       "zh": "地图获得焦点时向左平移（按住 Shift 加大步长）"
+    },
+    "Pan map (hold Shift for larger steps)": {
+      "en": "Pan map (hold Shift for larger steps)",
+      "zh": "平移地图（按住 Shift 加速）"
     },
     "Pan right on focused map (Shift for larger steps)": {
       "en": "Pan right on focused map (Shift for larger steps)",
@@ -301460,6 +301537,10 @@
     "Physical region names": {
       "en": "Physical region names",
       "zh": "地貌区域名称"
+    },
+    "Pick color": {
+      "en": "Pick color",
+      "zh": "取色"
     },
     "Pick the target and the owner before painting.": {
       "en": "Pick the target and the owner before painting.",
@@ -301721,6 +301802,14 @@
       "en": "Preparing export data…",
       "zh": "正在准备导出数据…"
     },
+    "Preparing industrial land preview": {
+      "en": "Preparing industrial land preview",
+      "zh": "正在准备工业用地预览"
+    },
+    "Preparing logistics hub preview": {
+      "en": "Preparing logistics hub preview",
+      "zh": "正在准备物流枢纽预览"
+    },
     "Preparing preview…": {
       "en": "Preparing preview…",
       "zh": "正在准备预览…"
@@ -301956,10 +302045,6 @@
     "Project export preserves these layers.": {
       "en": "Project export preserves these layers.",
       "zh": "项目导出会保留这些图层。"
-    },
-    "Project export saves Strategic annotations.": {
-      "en": "Project export saves Strategic annotations.",
-      "zh": "项目导出会保存战略标注。"
     },
     "Project exported. Appearance and transport settings are saved in the JSON file.": {
       "en": "Project exported. Appearance and transport settings are saved in the JSON file.",
@@ -302353,6 +302438,10 @@
       "en": "Region shading",
       "zh": "区域着色"
     },
+    "Region {number}": {
+      "en": "Region {number}",
+      "zh": "地区 {number}"
+    },
     "Regional": {
       "en": "Regional",
       "zh": "区域性"
@@ -302629,10 +302718,6 @@
       "en": "Return to",
       "zh": "返回"
     },
-    "Return to: {action}": {
-      "en": "Return to: {action}",
-      "zh": "回到：{action}"
-    },
     "Review": {
       "en": "Review",
       "zh": "审查"
@@ -302840,6 +302925,10 @@
     "Runway": {
       "en": "Runway",
       "zh": "跑道"
+    },
+    "Russia": {
+      "en": "Russia",
+      "zh": "俄罗斯"
     },
     "Russia Region": {
       "en": "Russia Region",
@@ -303233,10 +303322,6 @@
       "en": "Scenario recovery failed",
       "zh": "场景恢复失败"
     },
-    "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles.": {
-      "en": "Scenario relief overlays are currently visible. Cached relief stays visible during pan and zoom, then redraws exactly after the view settles.",
-      "zh": "当前剧本的地形覆盖层处于可见状态。平移和缩放期间会继续显示缓存纹理，并在视图稳定后进行精确重绘。"
-    },
     "Scenario required.": {
       "en": "Scenario required.",
       "zh": "需要先应用场景。"
@@ -303256,10 +303341,6 @@
     "Scenario runtime overlays were degraded. Editing remains available.": {
       "en": "Scenario runtime overlays were degraded. Editing remains available.",
       "zh": "场景运行时覆盖层已降级，但仍可继续编辑。"
-    },
-    "Scenario special regions are currently visible and interactive.": {
-      "en": "Scenario special regions are currently visible and interactive.",
-      "zh": "当前剧本特殊区域可见且可交互。"
     },
     "Scenario special zone layer asset could not be loaded. Retry from the workbench.": {
       "en": "Scenario special zone layer asset could not be loaded. Retry from the workbench.",
@@ -303350,8 +303431,8 @@
       "zh": "搜索国家"
     },
     "Search HOI4 sprite names, labels, keywords...": {
-      "en": "Search HOI4 sprite names, labels, keywords...",
-      "zh": "搜索钢铁雄心 4 精灵名称、标签、关键字..."
+      "en": "Search unit icons…",
+      "zh": "搜索单位图标…"
     },
     "Search Special Regions": {
       "en": "Search Special Regions",
@@ -303394,8 +303475,8 @@
       "zh": "搜索国家、ISO-2 或来源 tag..."
     },
     "Search feature id or country code": {
-      "en": "Search feature id or country code",
-      "zh": "搜索地块 ID 或国家代码"
+      "en": "Search by place name or number",
+      "zh": "搜索地名或编号"
     },
     "Search internal presets, symbols, keywords...": {
       "en": "Search internal presets, symbols, keywords...",
@@ -303416,6 +303497,10 @@
     "Search region name or ID…": {
       "en": "Search region name or ID…",
       "zh": "搜索地块名称或 ID…"
+    },
+    "Search regions or countries": {
+      "en": "Search regions or countries",
+      "zh": "搜索地区或国家"
     },
     "Search sea, lake, or strait...": {
       "en": "Search sea, lake, or strait...",
@@ -303554,8 +303639,8 @@
       "zh": "选择交通资源包"
     },
     "Select a transport pack before applying to the main map": {
-      "en": "Select a transport pack before applying to the main map",
-      "zh": "先选择交通包，再应用到主地图。"
+      "en": "Select map data first",
+      "zh": "先选择地图数据"
     },
     "Select a water region to inspect": {
       "en": "Select a water region to inspect",
@@ -303626,8 +303711,8 @@
       "zh": "要给国家换色，先在国家列表中选中它，再点击检查器中的色块修改底色。"
     },
     "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.": {
-      "en": "Select the country, enable the HGO identity view in Inspector, pick the intended identity option, then review the map label and flag preview.",
-      "zh": "选中国家，在检查器中启用 HGO 身份视图，选择目标身份选项，然后检查地图标签和旗帜预览。"
+      "en": "Select a country and open HGO identity in the Inspector.",
+      "zh": "选中国家，在检查器中打开 HGO 身份。"
     },
     "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.": {
       "en": "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.",
@@ -303706,8 +303791,8 @@
       "zh": "已删除所选特殊区域。"
     },
     "Selected transport pack is unavailable": {
-      "en": "Selected transport pack is unavailable",
-      "zh": "当前选择的交通包不可用。"
+      "en": "The selected map data is currently unavailable",
+      "zh": "所选数据暂不可用"
     },
     "Selected {name}": {
       "en": "Selected {name}",
@@ -304272,21 +304357,9 @@
       "en": "Special Region",
       "zh": "特区"
     },
-    "Special Region Color": {
-      "en": "Special Region Color",
-      "zh": "特殊区域颜色"
-    },
-    "Special Region Color Preview": {
-      "en": "Special Region Color Preview",
-      "zh": "特殊区域颜色预览"
-    },
     "Special Region Overrides": {
       "en": "Special Region Overrides",
       "zh": "特殊区域覆盖"
-    },
-    "Special Region Overrides Retired": {
-      "en": "Special Region Overrides Retired",
-      "zh": "特殊区域覆盖已退役"
     },
     "Special Region Reference": {
       "en": "Special Region Reference",
@@ -304596,6 +304669,10 @@
       "en": "Switch language",
       "zh": "切换语言"
     },
+    "Switch the data source or broaden the land filters.": {
+      "en": "Switch the data source or broaden the land filters.",
+      "zh": "请切换数据来源，或放宽用地筛选。"
+    },
     "Switch to Fill or Eraser before running a batch action.": {
       "en": "Switch to Fill or Eraser before running a batch action.",
       "zh": "运行批量操作前，请先切换到填充或橡皮擦。"
@@ -304793,8 +304870,8 @@
       "zh": "当前来源类别决定预览中显示哪些地点。"
     },
     "The app does not upload anything. Use a public file URL that supports CORS, such as a Gist Raw URL or a raw.githubusercontent.com URL. Anyone with the link can view the file. File size limits apply.": {
-      "en": "Paste a public raw file link, such as Gist Raw. Anyone with the link can view the file.",
-      "zh": "粘贴公开的原始文件链接（如 Gist Raw），拿到链接的人都能查看。"
+      "en": "Paste a direct link to the project file. Anyone with the link can view it.",
+      "zh": "粘贴项目文件直链，获得链接的人都能查看。"
     },
     "The capital is outside this country (its map star is hidden)": {
       "en": "The capital is outside this country (its map star is hidden)",
@@ -304857,8 +304934,8 @@
       "zh": "请先加载完整参考分组，再进行填色。"
     },
     "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.": {
-      "en": "The context bar shows the scenario, active country, selection and mode. Before painting, check the scenario and your current color.",
-      "zh": "上下文栏显示剧本、当前国家、选中对象和模式。上色前，确认剧本和当前选色即可。"
+      "en": "Check the scenario, active country and selection in the context bar before painting.",
+      "zh": "上色前，在顶栏确认剧本、当前国家和选中对象。"
     },
     "The control deck now binds the new display schema on the right side while the left column stays contextual.": {
       "en": "The control deck now binds the new display schema on the right side while the left column stays contextual.",
@@ -305252,10 +305329,6 @@
       "en": "To {countries}",
       "zh": "去向：{countries}"
     },
-    "Toggle Atlantropa-style scenario regions without affecting the base map.": {
-      "en": "Toggle Atlantropa-style scenario regions without affecting the base map.",
-      "zh": "切换 Atlantropa 风格的剧本区域而不影响基础地图。"
-    },
     "Toggle Selected": {
       "en": "Toggle Selected",
       "zh": "切换所选"
@@ -305295,10 +305368,6 @@
     "Toggle right panel": {
       "en": "Toggle right panel",
       "zh": "切换右侧面板"
-    },
-    "Toggle shoreline, basin contour, and texture overlays for the active scenario.": {
-      "en": "Toggle shoreline, basin contour, and texture overlays for the active scenario.",
-      "zh": "切换活动场景的海岸线、盆地轮廓和纹理叠加。"
     },
     "Toggle zone membership": {
       "en": "Toggle zone membership",
@@ -305501,12 +305570,12 @@
       "zh": "超清（2×）"
     },
     "Unable to apply scenario.": {
-      "en": "Unable to apply scenario.",
-      "zh": "无法应用剧本。"
+      "en": "Unable to open scenario.",
+      "zh": "未能打开剧本"
     },
     "Unable to exit scenario.": {
       "en": "Unable to exit scenario.",
-      "zh": "无法退出剧本。"
+      "zh": "未能退出剧本"
     },
     "Unable to export the map snapshot.": {
       "en": "Unable to export the map snapshot.",
@@ -305583,6 +305652,14 @@
     "Unit counters": {
       "en": "Unit counters",
       "zh": "单位计数器"
+    },
+    "United Kingdom": {
+      "en": "United Kingdom",
+      "zh": "英国"
+    },
+    "United States": {
+      "en": "United States",
+      "zh": "美国"
     },
     "Unknown": {
       "en": "Unknown",
@@ -305904,6 +305981,10 @@
       "en": "View all",
       "zh": "查看全部"
     },
+    "View change details": {
+      "en": "View change details",
+      "zh": "查看变更明细"
+    },
     "View details": {
       "en": "View details",
       "zh": "查看详情"
@@ -306116,14 +306197,6 @@
       "en": "When off, macro ocean regions stay hidden from inspector selection and map picking.",
       "zh": "关闭后，宏观海洋区域不会出现在检视器选择和地图拾取中。"
     },
-    "When off, scenario special regions are hidden and ignore hover, click, and paint.": {
-      "en": "When off, scenario special regions are hidden and ignore hover, click, and paint.",
-      "zh": "关闭后，剧本特殊区域会被隐藏，并忽略悬停、点击和涂色。"
-    },
-    "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario.": {
-      "en": "When off, shoreline, basin contour, and texture overlays are hidden for the active scenario.",
-      "zh": "关闭后，当前剧本的海岸线、盆地等高线和纹理覆盖层将被隐藏。"
-    },
     "When the selected country comes from HGO data, review its HGO names, flag option, and ideology label before changing ownership.": {
       "en": "When the selected country comes from HGO data, review its HGO names, flag option, and ideology label before changing ownership.",
       "zh": "选中的国家来自 HGO 数据时，先检查 HGO 名称、旗帜选项和意识形态标签，再修改归属。"
@@ -306223,6 +306296,10 @@
     "Zoom": {
       "en": "Zoom",
       "zh": "缩放"
+    },
+    "Zoom above 600% to see units.": {
+      "en": "Zoom above 600% to see units.",
+      "zh": "放大到 600% 以上即可看到部队。"
     },
     "Zoom gate": {
       "en": "Zoom gate",
@@ -306459,6 +306536,10 @@
     "{color} · disconnected fragment ({count} regions)": {
       "en": "{color} · disconnected fragment ({count} regions)",
       "zh": "{color} · 不相连的小碎片（{count} 块）"
+    },
+    "{country} preview": {
+      "en": "{country} preview",
+      "zh": "{country}预览"
     },
     "{count} features selected.": {
       "en": "{count} features selected.",

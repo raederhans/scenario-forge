@@ -96,6 +96,9 @@
 .physical-hint { margin: 0; font-size: var(--fs-xs); line-height: 1.6; color: var(--text-secondary); }
 .physical-tool-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .physical-tool-actions button { white-space: normal; min-height: var(--control-md); padding: 6px 8px; }
+.intensity-field-tools { display: flex; align-items: center; gap: 4px; }
+.intensity-field-tools button[aria-pressed="true"] { background: var(--accent); color: white; }
+.intensity-field-tools button:focus-visible, .intensity-field-delete:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .physical-class-list { display: grid; gap: 8px; }
 .physical-class-group { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; min-width: 0; }
 .physical-class-group + .physical-class-group { margin-top: 14px; }
@@ -185,6 +188,7 @@
 .editor-workspace .river-paint-location-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .editor-workspace #riverPaintLocationResults { font-size: var(--fs-xs); line-height: 1.5; color: var(--text-secondary); }
 .editor-workspace #riverCellPicker { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.editor-workspace .river-cell-picker-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .editor-workspace #riverCellPickerTitle { font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .editor-workspace :is(#riverPaintNavigation, #riverPaintSearchInput, #riverPaintRiverSelect, #riverPaintLocationSelect, #riverPaintLocationGoBtn, #riverPaintLocationResults, #riverCellPicker)[hidden] { display: none; }
 .editor-workspace #riverCellSelect { width: 100%; background-repeat: no-repeat; background-position: right 8px center; background-size: 12px; }

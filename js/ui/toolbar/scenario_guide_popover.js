@@ -5,7 +5,6 @@
 function createScenarioGuidePopoverController({
   state,
   scenarioGuideBtn = null,
-  utilitiesGuideBtn = null,
   scenarioGuideBackdrop = null,
   scenarioGuidePopover = null,
   scenarioGuideCloseBtn = null,
@@ -69,12 +68,6 @@ function createScenarioGuidePopoverController({
       scenarioGuideBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
       scenarioGuideBtn.setAttribute("title", isOpen ? t("Hide guide", "ui") : t("Show guide", "ui"));
     }
-    if (utilitiesGuideBtn) {
-      utilitiesGuideBtn.classList.toggle("is-active", isOpen);
-      utilitiesGuideBtn.textContent = t("Guide", "ui");
-      utilitiesGuideBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      utilitiesGuideBtn.setAttribute("title", isOpen ? t("Hide guide", "ui") : t("Show guide", "ui"));
-    }
   };
 
   const openScenarioGuideSurface = ({ focusOverlaySurface = null } = {}) => {
@@ -122,15 +115,6 @@ function createScenarioGuidePopoverController({
         onToggle?.(scenarioGuideBtn);
       });
       scenarioGuideBtn.dataset.bound = "true";
-    }
-
-    if (utilitiesGuideBtn && !utilitiesGuideBtn.dataset.bound) {
-      utilitiesGuideBtn.setAttribute("aria-haspopup", "dialog");
-      utilitiesGuideBtn.setAttribute("aria-controls", "scenarioGuidePopover");
-      utilitiesGuideBtn.addEventListener("click", () => {
-        onToggle?.(utilitiesGuideBtn);
-      });
-      utilitiesGuideBtn.dataset.bound = "true";
     }
 
     scenarioGuideNavButtons.forEach((button) => {

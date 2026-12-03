@@ -84,8 +84,6 @@ export function createTransportWorkbenchShellOwner({
   previewControls = null,
   carrierMount = null,
   layerOrderPanel = null,
-  zoomOutButton = null,
-  zoomInButton = null,
   rotateButton = null,
   inspectorTitle = null,
   inspectorEmptyTitle = null,
@@ -106,9 +104,6 @@ export function createTransportWorkbenchShellOwner({
     const currentQuarterTurns = normalizeQuarterTurns(carrierViewState.quarterTurns);
     const defaultQuarterTurns = normalizeQuarterTurns(carrierViewState.defaultQuarterTurns);
     const isAlternateTurn = currentQuarterTurns !== defaultQuarterTurns;
-    if (syncTextContent(zoomOutButton, "-")) updated += 1;
-    if (syncTextContent(zoomInButton, "+")) updated += 1;
-    if (syncTextContent(rotateButton, "90°")) updated += 1;
     if (syncClassToggle(rotateButton, "is-active", isAlternateTurn)) updated += 1;
     if (syncAttribute(rotateButton, "aria-pressed", isAlternateTurn ? "true" : "false")) updated += 1;
     return { updated };
@@ -135,7 +130,8 @@ export function createTransportWorkbenchShellOwner({
     if (syncAttribute(scenarioButton, "title", isOpen ? translate("Close transport workbench") : translate("Open transport workbench"))) updated += 1;
     if (syncTextContent(title, translate(family.title))) updated += 1;
     if (syncTextContent(lensTitle, translate(family.lensTitle))) updated += 1;
-    if (syncTextContent(countryStatus, context.activePackMeta?.country || uiState.sampleCountry)) updated += 1;
+    const country = translate(context.activePackMeta?.country || uiState.sampleCountry);
+    if (syncTextContent(countryStatus, country)) updated += 1;
     updated += syncTransportWorkbenchPackSelectOptions({
       selectNode: packSelect,
       packOptions: listPackOptions({ familyId: family.id }),
@@ -143,7 +139,7 @@ export function createTransportWorkbenchShellOwner({
     }).updated;
     const previewTitleLabel = family.id === "layers"
       ? translate(family.previewTitle)
-      : (uiState.sampleCountry === "Japan" ? translate("Japan preview") : `${uiState.sampleCountry} preview`);
+      : translate("{country} preview", { country });
     if (syncTextContent(previewTitle, previewTitleLabel)) updated += 1;
     const applyButtonState = getApplyButtonState(family.id) || {};
     if (isInfoPopoverOpen()) {

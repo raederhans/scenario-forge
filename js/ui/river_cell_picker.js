@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { getRiverPaintRuntime } from '../core/river_paint/runtime.js';
 
 // Transient UI selection only: project paint and history remain owned by the editor.
@@ -37,6 +38,10 @@ export function createRiverCellPicker({ state, panel, select, preview, applyButt
     }
     preview.setAttribute('aria-label', zh() ? '左：分区在地块中的位置；右：所选分区放大' : 'Left: location within parent. Right: selected cell enlarged.');
   }
+  function syncToolLabel() {
+    const action = { fill: 'Fill river cell', eraser: 'Erase', eyedropper: 'Pick color' }[state.currentTool];
+    applyButton.textContent = t(action || 'Apply current tool', 'ui');
+  }
   function sync() {
     const parent = currentParent();
     panel.hidden = !parent;
@@ -60,9 +65,8 @@ export function createRiverCellPicker({ state, panel, select, preview, applyButt
       return option;
     }));
     select.value = cellId;
-    applyButton.textContent = zh() ? '应用当前工具' : 'Apply current tool';
+    syncToolLabel();
     applyButton.disabled = !cell;
-    if (closeButton) closeButton.textContent = zh() ? '关闭' : 'Close';
     if (caption) caption.textContent = zh() ? '左：地块内位置　右：分区放大' : 'Left: location · Right: enlarged cell';
     draw(parent, cell);
   }
@@ -87,7 +91,7 @@ export function createRiverCellPicker({ state, panel, select, preview, applyButt
   select.addEventListener('change', change); applyButton.addEventListener('click', apply);
   closeButton?.addEventListener('click', close);
   sync();
-  return { open, sync, dispose() { select.removeEventListener('change', change);
+  return { open, sync, syncToolLabel, dispose() { select.removeEventListener('change', change);
     applyButton.removeEventListener('click', apply); panel.hidden = true;
     closeButton?.removeEventListener('click', close);
     selectedPack = null; parentId = ''; cellId = ''; } };

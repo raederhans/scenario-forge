@@ -24,9 +24,8 @@ export function bindHistoryPanel(dropdown) {
       const pending = index < future.length;
       row.disabled = current;
       row.textContent = pending ? getHistoryActionLabel("Redo", entry)
-        : t(current ? "Current: {action}" : "Return to: {action}", "ui", {
-          action: getHistoryActionLabel(null, entry),
-        });
+        : current ? t("Current: {action}", "ui", { action: getHistoryActionLabel(null, entry) })
+          : getHistoryActionLabel(null, entry);
       row.addEventListener("click", () => {
         const stack = pending ? state.historyFuture : state.historyPast;
         const position = stack.indexOf(entry);

@@ -470,7 +470,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       dot.hidden = true;
       btn.replaceChildren(createUiIcon(key, { doc: documentRef }), name, dot);
       const syncStatus = () => {
-        const strip = host.querySelector(".layer-status-strip");
+        const strip = host.querySelector("[data-layer-status-id]:not([hidden])");
         dot.hidden = !strip;
         if (strip) {
           dot.dataset.statusTone = strip.dataset.statusTone;
@@ -478,7 +478,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
         }
       };
       // 预设、项目加载等会直接改复选框的 checked 而不派发 change；它们都会刷新属性页里的状态条，借这里同步眼睛开关。
-      new MutationObserver(() => { syncStatus(); scheduleVisibilityRefresh(); }).observe(host, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-status-tone"] });
+      new MutationObserver(() => { syncStatus(); scheduleVisibilityRefresh(); }).observe(host, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-status-tone", "hidden"] });
       syncStatus();
       const row = make("div", "list-row editor-layer-row");
       row.dataset.layerKey = key;
@@ -555,14 +555,15 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   refreshLayerVisibility();
   const palette = left.querySelector(".color-library-card");
   if (palette) { palette.open = true; tasks.get("palette").host.append(palette); }
-  for (const id of ["inspectorUtilitiesSection", "utilitiesGuideBtn", "dockReferenceBtn"]) {
+  for (const id of ["inspectorUtilitiesSection", "dockReferenceBtn"]) {
     if (get(id)) get(id).hidden = true;
   }
   get("dockReferenceBtn")?.addEventListener("click", () => get("editorLayer-reference")?.click());
 
   const projectPanel = get("projectSidebarPanel");
   addProperty("project", "Project", [projectPanel]);
-  projectPanel?.querySelectorAll("details").forEach((details) => { details.open = true; });
+  const projectFiles = get("projectLegendSection");
+  if (projectFiles) projectFiles.open = true;
   const projectBtn = move("inspectorSidebarTabProject", top);
   if (projectBtn) {
     propertyEntries.get("project").trigger = projectBtn;
@@ -665,7 +666,6 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   for (const [name, value] of Object.entries({ d: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3v.1", stroke: "currentColor", "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" })) helpPath.setAttribute(name, value);
   helpIcon.append(helpPath);
   helpButton.append(helpIcon);
-  // 指南仍是顶栏上可见的独立按钮（指南弹层关闭时焦点要回到它）；帮助菜单只放快捷键、命令面板和 GitHub。
   helpButton.setAttribute("aria-label", t("Help", "ui"));
   helpButton.dataset.i18nAriaLabel = "Help";
   helpButton.title = t("Help", "ui");
@@ -676,6 +676,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   paletteShortcut.textContent = shortcutLabel("palette");
   paletteButton.append(make("span", "", "Command palette"), paletteShortcut);
   helpMenu.append(paletteButton);
+  const developerMode = move("developerModeBtn", helpMenu);
   const github = move("workspaceGithubLink", helpMenu);
   if (github) {
     github.textContent = "GitHub";
@@ -683,11 +684,11 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
     github.rel = "noopener";
   }
   for (const item of helpMenu.children) {
-    item.setAttribute("role", "menuitem");
+    if (item !== developerMode) item.setAttribute("role", "menuitem");
     item.tabIndex = -1;
-    item.addEventListener("click", () => closeHelp());
+    item.addEventListener("click", () => closeHelp(item === developerMode));
   }
-  const helpItems = () => [...helpMenu.children].filter((item) => !item.disabled);
+  const helpItems = () => [...helpMenu.children].filter((item) => !item.hidden && !item.disabled);
   help.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !helpMenu.hidden) {
       event.preventDefault();

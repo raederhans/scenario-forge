@@ -100,6 +100,8 @@ function collectTextureNodes(documentRef) {
     dayNightCityLightsEnabled: documentRef.getElementById("dayNightCityLightsEnabled"),
     dayNightCityLightsStyle: documentRef.getElementById("dayNightCityLightsStyle"),
     dayNightCityLightsIntensity: documentRef.getElementById("dayNightCityLightsIntensity"),
+    dayNightModernLightsControls: documentRef.getElementById("dayNightModernLightsControls"),
+    dayNightHistoricalLightsControls: documentRef.getElementById("dayNightHistoricalLightsControls"),
     dayNightCityLightsTextureOpacity: documentRef.getElementById("dayNightCityLightsTextureOpacity"),
     dayNightCityLightsCorridorStrength: documentRef.getElementById("dayNightCityLightsCorridorStrength"),
     dayNightCityLightsCoreSharpness: documentRef.getElementById("dayNightCityLightsCoreSharpness"),
@@ -317,6 +319,8 @@ export function createAppearanceTextureOwner({
     }
     const modernLightsControlsEnabled = dayNight.cityLightsEnabled && dayNight.cityLightsStyle === "modern";
     const historicalLightsControlsEnabled = dayNight.cityLightsEnabled && dayNight.cityLightsStyle === "historical_1930s";
+    if (nodes.dayNightModernLightsControls) nodes.dayNightModernLightsControls.hidden = !modernLightsControlsEnabled;
+    if (nodes.dayNightHistoricalLightsControls) nodes.dayNightHistoricalLightsControls.hidden = !historicalLightsControlsEnabled;
     if (nodes.dayNightCityLightsIntensity) {
       nodes.dayNightCityLightsIntensity.value = String(Math.round(dayNight.cityLightsIntensity * 100));
       nodes.dayNightCityLightsIntensity.disabled = !dayNight.cityLightsEnabled;

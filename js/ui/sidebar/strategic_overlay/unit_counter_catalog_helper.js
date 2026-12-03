@@ -280,11 +280,11 @@ export function createUnitCounterCatalog({
     const subtitle = document.createElement("span");
     subtitle.className = "counter-editor-symbol-card-subtitle";
     const meta = document.createElement("div");
-    meta.className = "counter-editor-hoi4-meta";
+    meta.className = "counter-editor-hoi4-meta dev-only";
     const tags = document.createElement("div");
     tags.className = "counter-editor-hoi4-tags";
     const actions = document.createElement("div");
-    actions.className = "counter-editor-hoi4-actions";
+    actions.className = "counter-editor-hoi4-actions dev-only";
     const mappingBtn = document.createElement("button");
     mappingBtn.type = "button";
     mappingBtn.className = "counter-editor-hoi4-action-btn";
@@ -343,14 +343,20 @@ export function createUnitCounterCatalog({
     record.tags.replaceChildren();
     const visiblePresetIds = mappedPresetIds.length ? mappedPresetIds : [""];
     visiblePresetIds.forEach((presetId) => {
-      const tag = document.createElement("span");
+      const tag = document.createElement(presetId ? "button" : "span");
       tag.className = "counter-editor-hoi4-tag";
+      if (presetId) {
+        tag.type = "button";
+        tag.dataset.unitCounterCatalogPreset = presetId;
+      } else {
+        tag.classList.add("dev-only");
+      }
       tag.textContent = presetId ? formatUnitCounterPresetChipLabel(presetId) : t("Unmapped", "ui");
       record.tags.appendChild(tag);
     });
     if (isCurrentPresetCandidate) {
       const candidateTag = document.createElement("span");
-      candidateTag.className = "counter-editor-hoi4-tag is-candidate";
+      candidateTag.className = "counter-editor-hoi4-tag is-candidate dev-only";
       candidateTag.textContent = t("Current Candidate", "ui");
       record.tags.appendChild(candidateTag);
     }
