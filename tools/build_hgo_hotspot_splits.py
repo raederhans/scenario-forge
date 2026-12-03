@@ -842,7 +842,7 @@ def main(argv=None):
     places = read(ASSETS / "default/places.json")["places"]
     topology = _absolute_topology(read(DATA / "scenarios/hoi4_1936/runtime_topology.topo.json"))
     rows = {r["properties"]["id"]: r for r in topology["objects"]["political"]["geometries"]}
-    rules = dict(version=1, scenarios=["hoi4_1936", "hoi4_1939"], area_tolerance_degrees2=1e-9, entries=[])
+    rules = dict(version=1, scenarios=["hoi4_1936", "hoi4_1939", "blank_base"], area_tolerance_degrees2=1e-9, entries=[])
     features = []
     source_path = Path(os.path.relpath(args.sources, args.rules.parent)).as_posix()
     for region in regions:

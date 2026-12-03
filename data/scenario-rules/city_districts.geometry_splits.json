@@ -3,7 +3,8 @@
   "scenarios": [
     "modern_world",
     "hoi4_1936",
-    "hoi4_1939"
+    "hoi4_1939",
+    "blank_base"
   ],
   "area_tolerance_degrees2": 1e-09,
   "entries": [
@@ -23,13 +24,25 @@
             "values": [
               "berlin_east"
             ]
+          },
+          "scenario_names": {
+            "tno_1962": {
+              "name_en": "East",
+              "name_zh": "东部"
+            }
           }
         }
       ],
       "remainder": {
         "suffix": "WEST",
         "name_en": "West Berlin",
-        "name_zh": "西柏林"
+        "name_zh": "西柏林",
+        "scenario_names": {
+          "tno_1962": {
+            "name_en": "West",
+            "name_zh": "西部"
+          }
+        }
       },
       "sources": [
         "OpenStreetMap Berlin borough boundaries"
@@ -66,7 +79,8 @@
       "notes": "Buda = districts I, II, III, XI, XII and XXII. Modern World keeps HU110 whole: reviewed Danube river-paint packs already split it.",
       "scenarios": [
         "hoi4_1936",
-        "hoi4_1939"
+        "hoi4_1939",
+        "blank_base"
       ]
     },
     {

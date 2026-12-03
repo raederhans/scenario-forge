@@ -126,7 +126,28 @@
       ],
       "owner": "ALB"
     },
-    "AL034": {
+    "AL034__SPLIT_GALICHITSA": {
+      "controller": "ALB",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ALB"
+    },
+    "AL034__SPLIT_OUTER_VLORE": {
+      "controller": "ALB",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ALB"
+    },
+    "AL034__SPLIT_POGRADEC": {
+      "controller": "ALB",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ALB"
+    },
+    "AL034__SPLIT_PRESPA": {
       "controller": "ALB",
       "cores": [
         "ITA"
@@ -283,6 +304,216 @@
         "ANG"
       ],
       "owner": "ANG"
+    },
+    "ARE-349__SPLIT_ABU_DHABI_CITY": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_AL_AIN": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_AL_WAGAN": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_ASAB": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_CENTRAL_ABU_DHABI": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_INNER_ABU_DHABI": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_REMAH": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_SVEIHAN": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARE-349__SPLIT_WEST_REMAH": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ARM-1555__SPLIT_BASKOY": {
+      "controller": "ARM",
+      "cores": [
+        "ARM"
+      ],
+      "owner": "ARM"
+    },
+    "ARM-1555__SPLIT_KARAKALE": {
+      "controller": "ARM",
+      "cores": [
+        "ARM"
+      ],
+      "owner": "ARM"
+    },
+    "ARM-1555__SPLIT_KIRAC": {
+      "controller": "ARM",
+      "cores": [
+        "ARM"
+      ],
+      "owner": "ARM"
+    },
+    "ARM-1555__SPLIT_SALUT": {
+      "controller": "ARM",
+      "cores": [
+        "ARM"
+      ],
+      "owner": "ARM"
+    },
+    "AT112__SPLIT_NORTH_BURGENLAND": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT112__SPLIT_SOPRON": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT113__SPLIT_BURGENLAND": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT113__SPLIT_SZOMBATHELY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT211__SPLIT_EBRIACH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT211__SPLIT_KLAGENFURT_LAND": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT211__SPLIT_VOLKERMARKT": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_CARINTHIA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_EBENTHAL": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_EBRIACH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_GALLIZIEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_GRAFENSTEIN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT212__SPLIT_RUCKERSDORF": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT213__SPLIT_RUCKERSDORF": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT213__SPLIT_TAINACH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT213__SPLIT_VOLKERMARKT": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT213__SPLIT_WOLFSBERG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
     },
     "ATLISL_adriatica_CRO_3": {
       "controller": "ITA",
@@ -1155,6 +1386,293 @@
       ],
       "owner": "RKK"
     },
+    "BA_ADM1_54001226B17629474923252__SPLIT_BOSNIA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_BUGOJNO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_CAZIN": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_DRVAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_HERZEGOVINA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_ILIDZA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_LIVNO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_MOSKO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_MOSTAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_BUGOJNO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_SOKOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_STOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_NOVI_GRAD": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_PODOVI": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_POSAVINA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_SOKOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_STOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_WEST_DRVAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_ZALOM": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B17629474923252__SPLIT_ZEBE": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_BIJELJINA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_BOSNIA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_BRCKO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_BUGOJNO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_DRVAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_ILIDZA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_MOSKO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_MOSTAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_BUGOJNO": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_SOKOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STEPEN": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_NOVI_GRAD": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_PODOVI": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_POSAVINA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_RIJEKA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_SOKOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_SRPSKA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_STEPEN": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_STOLAC": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "BA_ADM1_54001226B66267900922909__SPLIT_ZALOM": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
     "BE_MRG_15f4aef6c612": {
       "controller": "BRG",
       "cores": [
@@ -1176,7 +1694,63 @@
       ],
       "owner": "BRG"
     },
-    "BE_MRG_49096f4ef44b": {
+    "BE_MRG_49096f4ef44b__SPLIT_EUPEN_MALMEDY": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_HASSELT": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_KELMIS": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_LIEGE": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_MALDINGEN": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_REINARTZHOF": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_SPA": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_VERVIERS": {
+      "controller": "BRG",
+      "cores": [
+        "BRG"
+      ],
+      "owner": "BRG"
+    },
+    "BE_MRG_49096f4ef44b__SPLIT_VOEREN": {
       "controller": "BRG",
       "cores": [
         "BRG"
@@ -1322,6 +1896,76 @@
         "HAU"
       ],
       "owner": "HAU"
+    },
+    "BG413__SPLIT_BANSKO": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG413__SPLIT_DOSPAT": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG413__SPLIT_SANDANSKI": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_EDIRNE": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_HUHLA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_KEMAL": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_MERIC": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_ORESTIADA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_ORMENIO": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "BG422__SPLIT_SVILENGRAD": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
     },
     "BI_ADM1_BDI-2632": {
       "controller": "GEA",
@@ -1690,7 +2334,105 @@
       ],
       "owner": "OE03"
     },
-    "BY_INT_BREST": {
+    "BY_INT_BREST__SPLIT_CHERNYANY": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_DOBROMYSL": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_DUBICHNO": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_DYMNA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_KAMENETS": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_KHOTYNICHI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_LUSINO": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_MALKOVICHI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_MEDNO": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_NORTH_PINSK": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_NOWOGRODEK": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_OGORODNIKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_PINSK": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_POLESIE": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_BREST__SPLIT_VYGONOSCHI": {
       "controller": "OE03",
       "cores": [
         "RKO"
@@ -1704,7 +2446,126 @@
       ],
       "owner": "OE03"
     },
-    "BY_INT_GRODNO": {
+    "BY_INT_GRODNO__SPLIT_BAKSHTY": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_BOROVIKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_BYAROZAWKA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_CENTRAL_INDURA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_GONCHARY": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_KURILOVICHI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_MANCHIKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_NORTH_KAMENETS": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_OSZMIANA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_PIESKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_PORASLI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_SLONIM": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_SOUTH_INDURA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_TSATSKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_VAVERKA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_WEST_BOROVIKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_WEST_PIESKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_INT_GRODNO__SPLIT_ZELWA": {
       "controller": "OE03",
       "cores": [
         "RKO"
@@ -1746,7 +2607,42 @@
       ],
       "owner": "OE03"
     },
-    "BY_RAY_67162791B13547290723272": {
+    "BY_RAY_67162791B13547290723272__SPLIT_CENTRAL_KOROBCHITSY": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_GRODNO": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_INDURA": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_NORTH_MONKI": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_SOUTH_KOROBCHITSY": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_SZTABIN": {
       "controller": "GER",
       "cores": [
         "RKO"
@@ -1781,7 +2677,21 @@
       ],
       "owner": "OE03"
     },
-    "BY_RAY_67162791B18933715013959": {
+    "BY_RAY_67162791B18933715013959__SPLIT_BYENYAKONI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B18933715013959__SPLIT_HALSHANY": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B18933715013959__SPLIT_STAKAI": {
       "controller": "OE03",
       "cores": [
         "RKO"
@@ -1865,7 +2775,56 @@
       ],
       "owner": "OE03"
     },
-    "BY_RAY_67162791B59963656038120": {
+    "BY_RAY_67162791B59963656038120__SPLIT_DUBICHNO": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_DYMNA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_KAMENETS": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_MEDNO": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_MUCHAVEC": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_NORTH_VOLCHIN": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_OGORODNIKI": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B59963656038120__SPLIT_OGORODNIKI_2": {
       "controller": "OE03",
       "cores": [
         "RKO"
@@ -1879,7 +2838,21 @@
       ],
       "owner": "OE03"
     },
-    "BY_RAY_67162791B66420794580046": {
+    "BY_RAY_67162791B66420794580046__SPLIT_EAST_ASTRYNA": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B66420794580046__SPLIT_MASTY": {
+      "controller": "OE03",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE03"
+    },
+    "BY_RAY_67162791B66420794580046__SPLIT_PIESKI": {
       "controller": "OE03",
       "cores": [
         "RKO"
@@ -2740,6 +3713,20 @@
       ],
       "owner": "GCO"
     },
+    "CH070__SPLIT_CAMPIONE": {
+      "controller": "SWI",
+      "cores": [
+        "SWI"
+      ],
+      "owner": "SWI"
+    },
+    "CH070__SPLIT_REST": {
+      "controller": "SWI",
+      "cores": [
+        "SWI"
+      ],
+      "owner": "SWI"
+    },
     "CI_ADM1_83157122B12160353323799": {
       "controller": "GUI",
       "cores": [
@@ -3286,6 +4273,20 @@
       ],
       "owner": "XIK"
     },
+    "CN_CITY_17275852B83272093468807__SPLIT_KWANTUNG": {
+      "controller": "JAP",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "JAP"
+    },
+    "CN_CITY_17275852B83272093468807__SPLIT_REST": {
+      "controller": "JAP",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "JAP"
+    },
     "CN_CITY_17275852B85360434089813": {
       "controller": "XIK",
       "cores": [
@@ -3293,7 +4294,14 @@
       ],
       "owner": "XIK"
     },
-    "CN_CITY_17275852B86000242921086": {
+    "CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN": {
+      "controller": "GXC",
+      "cores": [
+        "GXC"
+      ],
+      "owner": "GXC"
+    },
+    "CN_CITY_17275852B86000242921086__SPLIT_REST": {
       "controller": "GXC",
       "cores": [
         "GXC"
@@ -3328,7 +4336,14 @@
       ],
       "owner": "XIK"
     },
-    "CN_CITY_17275852B89468905887192": {
+    "CN_CITY_17275852B89468905887192__SPLIT_GUANGZHOUWAN": {
+      "controller": "GXC",
+      "cores": [
+        "GXC"
+      ],
+      "owner": "GXC"
+    },
+    "CN_CITY_17275852B89468905887192__SPLIT_REST": {
       "controller": "GXC",
       "cores": [
         "GXC"
@@ -3342,7 +4357,14 @@
       ],
       "owner": "XIK"
     },
-    "CN_CITY_17275852B90470795224142": {
+    "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN": {
+      "controller": "GXC",
+      "cores": [
+        "GXC"
+      ],
+      "owner": "GXC"
+    },
+    "CN_CITY_17275852B90470795224142__SPLIT_REST": {
       "controller": "GXC",
       "cores": [
         "GXC"
@@ -4659,6 +5681,104 @@
       ],
       "owner": "ICVE"
     },
+    "CZ_ADM2_57006924B30982913442521__SPLIT_LANDSKRON": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B30982913442521__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B34464963037986__SPLIT_NETOLICE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B34464963037986__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B40201864279221__SPLIT_BRAUNAU": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B40201864279221__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B62007249383837__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B62007249383837__SPLIT_STERNBERG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B91865699855455__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B91865699855455__SPLIT_ZAOLZIE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B92931687173289__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B92931687173289__SPLIT_TAUS": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B95695201424764__SPLIT_JEVISOVICE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_ADM2_57006924B95695201424764__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
     "CZ_MRG_16303fe61c1d": {
       "controller": "GER",
       "cores": [
@@ -4680,7 +5800,14 @@
       ],
       "owner": "GER"
     },
-    "CZ_MRG_9096ecd76bb9": {
+    "CZ_MRG_9096ecd76bb9__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "CZ_MRG_9096ecd76bb9__SPLIT_SCHONHENGST": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -4716,6 +5843,132 @@
       "owner": "GER"
     },
     "CZ_MRG_ea0c37760bf3": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE138__SPLIT_BUSINGEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE138__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE300__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE300__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF01__SPLIT_PADBORG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF01__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF02__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF02__SPLIT_SOUTH_DAMP": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF04__SPLIT_EAST_KIEL_CANAL": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF04__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF07__SPLIT_HUSUM": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF07__SPLIT_PADBORG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF07__SPLIT_RUDBOL": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF07__SPLIT_SCHLESWIG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF0C__SPLIT_ALS": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF0C__SPLIT_DAMP": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF0C__SPLIT_PADBORG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEF0C__SPLIT_SCHLESWIG": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -4967,7 +6220,35 @@
       ],
       "owner": "GER"
     },
-    "DE_MRG_d67a0e4a728d": {
+    "DE_MRG_d67a0e4a728d__SPLIT_DAMP": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE_MRG_d67a0e4a728d__SPLIT_EAST_KIEL_CANAL": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE_MRG_d67a0e4a728d__SPLIT_RENDSBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE_MRG_d67a0e4a728d__SPLIT_SOUTH_DAMP": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE_MRG_d67a0e4a728d__SPLIT_WEST_SCHLESWIG": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -5058,6 +6339,20 @@
       ],
       "owner": "IDJI"
     },
+    "DK_HIST_NORTH_SCHLESWIG__SPLIT_SYDJYLLAND": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DK_HIST_NORTH_SCHLESWIG__SPLIT_TONDERN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
     "DZA-2143": {
       "controller": "IAL",
       "cores": [
@@ -5093,7 +6388,84 @@
       ],
       "owner": "SLG"
     },
-    "DZA-2148": {
+    "DZA-2148__SPLIT_AIN_SEFRA": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_BENI_OUNIF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_DJENIENE_BOUREZG": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_EASTERN_OUM_EL_ASSEL": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_EAST_ADRAR": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_EAST_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_NORTH_ADRAR": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_NORTH_BENI_OUNIF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_OUM_EL_ASSEL": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_SOUTH_AIN_SEFRA": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2148__SPLIT_WEST_BENI_OUNIF": {
       "controller": "SLG",
       "cores": [
         "SLG"
@@ -5107,12 +6479,131 @@
       ],
       "owner": "SLG"
     },
-    "DZA-2150": {
+    "DZA-2150__SPLIT_EAST_TINDOUF": {
       "controller": "SLG",
       "cores": [
         "SLG"
       ],
       "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_NORTH_CENTRAL_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_NORTH_ERG_CHECH": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_OUM_EL_ASSEL": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_OUTER_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_SOUTHWEST_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_SOUTH_CENTRAL_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_SOUTH_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_WEST_ERG_CHECH": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2150__SPLIT_WEST_TINDOUF": {
+      "controller": "SLG",
+      "cores": [
+        "SLG"
+      ],
+      "owner": "SLG"
+    },
+    "DZA-2188__SPLIT_CENTRAL_IN_AMENAS": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_EAST_AIN_SALAH": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_EAST_IN_DAMENAS": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_IN_AMENAS": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_OUTER_IN_DAMENAS": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_SOUTH_AIN_SALAH": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
+    },
+    "DZA-2188__SPLIT_SOUTH_IN_DAMENAS": {
+      "controller": "IAL",
+      "cores": [
+        "IAL"
+      ],
+      "owner": "IAL"
     },
     "DZA-2190": {
       "controller": "SLG",
@@ -5226,6 +6717,447 @@
       ],
       "owner": "ISUE"
     },
+    "EGY-1540__SPLIT_BORG_EL_ARAB": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_CARA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_EAST_QATTARA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_EL_SALLOUM": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_MARSA_MATRUH": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_NORTH_CARA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_QATTARA_CANAL_SITE": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_SIDI_BARRANI": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_SIWA_OASIS": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_SOUTH_EL_SALLOUM": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_SOUTH_QATTARA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1540__SPLIT_WEST_SIWA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1556__SPLIT_HALAIB": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1556__SPLIT_REST": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_BIR_AL_ABED": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_EAST_BIR_AL_ABED": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_HASNA": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_NEKHEL": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_NORTH_SINAI": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_RAFAH": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_SOUTH_ARISH": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_WEST_RAFAH": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EGY-1558__SPLIT_ZARANIK": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "EH_ADMIN0_PASSTHROUGH__SPLIT_RDO": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "EH_ADMIN0_PASSTHROUGH__SPLIT_SHM": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "EL511__SPLIT_IPSALA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL511__SPLIT_KESAN": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL511__SPLIT_LULEBURGAZ": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL511__SPLIT_UZUMKOPRU": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL513__SPLIT_ALEXANDROUPOLI": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL513__SPLIT_IPSALA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL513__SPLIT_MERIC": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL513__SPLIT_UZUMKOPRU": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL521__SPLIT_CENTRAL_MACEDONIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL521__SPLIT_KATERINI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL522__SPLIT_CENTRAL_MACEDONIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL522__SPLIT_CHALKIDIKI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL526__SPLIT_CENTRAL_MACEDONIA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL526__SPLIT_CHALKIDIKI": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "EL531__SPLIT_DISPILLO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL531__SPLIT_EAST_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL531__SPLIT_KOZANI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL531__SPLIT_PTOLEMAIDA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL531__SPLIT_SIMANTRO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL532__SPLIT_EAST_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL532__SPLIT_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL532__SPLIT_PRESPA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL532__SPLIT_SIMANTRO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL533__SPLIT_EAST_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL533__SPLIT_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL541__SPLIT_ARTA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL541__SPLIT_PARGA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL541__SPLIT_PREVEZA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL541__SPLIT_WEST_IOANNINA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_CENTRAL_EPIRUS": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_CENTRAL_EPIRUS_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_ERSEKE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_KONITSA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_METSOVO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_METSOVO_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_NORTH_EPIRUS": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_PARGA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "EL543__SPLIT_SARANDE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
     "EL621": {
       "controller": "ITA",
       "cores": [
@@ -5281,6 +7213,38 @@
         "AOI"
       ],
       "owner": "IERI"
+    },
+    "ES300__SPLIT_CITY": {
+      "controller": "IBR",
+      "cores": [
+        "SPR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES300__SPLIT_REST": {
+      "controller": "IBR",
+      "cores": [
+        "SPR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES512__SPLIT_LLIVIA": {
+      "controller": "IBR",
+      "cores": [
+        "SPR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES512__SPLIT_REST": {
+      "controller": "IBR",
+      "cores": [
+        "SPR",
+        "IBR"
+      ],
+      "owner": "IBR"
     },
     "ET_ADM1_ETH-3109": {
       "controller": "IETH",
@@ -5358,6 +7322,349 @@
         "AOI"
       ],
       "owner": "IETH"
+    },
+    "FI1D7__SPLIT_AJOS": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_ENONTEKIO": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_INARI": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_KITTILA": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_KURSU": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_LAPPI": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_LOUE": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_LUOSTO": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_NARKAUS": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_NORTH_KEMPELE": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_NORTH_LI": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_NORTH_VAALA": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_POKKA": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FI1D7__SPLIT_VUOTSO": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "FR_ARR_06002__SPLIT_REST__SPLIT_NICE": {
+      "controller": "ITA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "ITA"
+    },
+    "FR_ARR_06002__SPLIT_REST__SPLIT_TENDE": {
+      "controller": "ITA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "ITA"
+    },
+    "FR_ARR_57003__SPLIT_MANDEREN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57003__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_ALSACE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_HATTIGNY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_INNER_ALSACE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_INNER_MOSELLE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_SARREBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57005__SPLIT_SAVERNE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57006__SPLIT_HAGUENAU": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57006__SPLIT_MOSELLE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57006__SPLIT_SARREBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57007__SPLIT_BRIEY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57007__SPLIT_CATTENOM": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57007__SPLIT_HAYANGE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57007__SPLIT_MANDEREN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57007__SPLIT_THIONVILLE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57009__SPLIT_HAYANGE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57009__SPLIT_INNER_MOSELLE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57009__SPLIT_METZ": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57009__SPLIT_VIGNY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_57009__SPLIT_WOIPPY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67003__SPLIT_ALSACE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67003__SPLIT_SAVERNE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67003__SPLIT_STRASBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67004__SPLIT_ALSACE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67004__SPLIT_HAGUENAU": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67004__SPLIT_MOSELLE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67004__SPLIT_SARREBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67004__SPLIT_STRASBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67005__SPLIT_COLMAR": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_67005__SPLIT_STRASBOURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_68002__SPLIT_COLMAR": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "FR_ARR_68002__SPLIT_KINTZHEIM": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
     },
     "FR_MRG_0a0901a977d5": {
       "controller": "FRA",
@@ -5667,6 +7974,27 @@
       ],
       "owner": "RKK"
     },
+    "GEO-3038__SPLIT_JAVAKH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "GEO-3038__SPLIT_SAMTSKHE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "GEO-3038__SPLIT_TURKGOZU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
     "GEO-3039": {
       "controller": "RKK",
       "cores": [
@@ -5681,14 +8009,28 @@
       ],
       "owner": "GUC"
     },
-    "GH_ADM1_GHA-2155": {
+    "GH_ADM1_GHA-2155__SPLIT_REST": {
       "controller": "GHA",
       "cores": [
         "GHA"
       ],
       "owner": "GHA"
     },
-    "GH_ADM1_GHA-2156": {
+    "GH_ADM1_GHA-2155__SPLIT_WTO": {
+      "controller": "GHA",
+      "cores": [
+        "GHA"
+      ],
+      "owner": "GHA"
+    },
+    "GH_ADM1_GHA-2156__SPLIT_REST": {
+      "controller": "GHA",
+      "cores": [
+        "GHA"
+      ],
+      "owner": "GHA"
+    },
+    "GH_ADM1_GHA-2156__SPLIT_WTO": {
       "controller": "GHA",
       "cores": [
         "GHA"
@@ -5744,7 +8086,14 @@
       ],
       "owner": "GHA"
     },
-    "GH_ADM1_GHA-2173": {
+    "GH_ADM1_GHA-2173__SPLIT_REST": {
+      "controller": "GHA",
+      "cores": [
+        "GHA"
+      ],
+      "owner": "GHA"
+    },
+    "GH_ADM1_GHA-2173__SPLIT_WTO": {
       "controller": "GHA",
       "cores": [
         "GHA"
@@ -5856,12 +8205,243 @@
       ],
       "owner": "ITA"
     },
+    "GR_ADM1_GRC-2892__SPLIT_DISPILLO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_EAST_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_ERSEKE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_KASTORIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_KOZANI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_NORTH_EPIRUS": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_PRESPA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_PTOLEMAIDA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_SARANDE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2892__SPLIT_SIMANTRO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_ARTA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_ERSEKE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_KONITSA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_METSOVO": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_METSOVO_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_PARGA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_PARGA_2": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_PREVEZA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_SARANDE": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2949__SPLIT_WEST_IOANNINA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2991__SPLIT_CENTRAL_MACEDONIA": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2991__SPLIT_CHALKIDIKI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
+    "GR_ADM1_GRC-2991__SPLIT_KATERINI": {
+      "controller": "GRE",
+      "cores": [
+        "GRE"
+      ],
+      "owner": "GRE"
+    },
     "GR_ADM1_GRC-2992": {
       "controller": "GRE",
       "cores": [
         "BUL"
       ],
       "owner": "GRE"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_ALEXANDROUPOLI": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_IPSALA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_KESAN": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_LULEBURGAZ": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_MERIC": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "GR_ADM1_GRC-3001__SPLIT_UZUMKOPRU": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
     },
     "GW_ADM1_GNB-5500": {
       "controller": "IGUI",
@@ -5935,49 +8515,203 @@
       ],
       "owner": "IGUI"
     },
-    "HR031": {
+    "HR025__SPLIT_OSIJEK": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR025__SPLIT_SARVAS": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR025__SPLIT_VINKOVCI": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR026__SPLIT_OTOK": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR026__SPLIT_VINKOVCI": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR026__SPLIT_VUKOVAR": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "HR031__SPLIT_ABBAZIA": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR032": {
+    "HR031__SPLIT_CHERSO": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR033": {
+    "HR031__SPLIT_FIUME": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR034": {
+    "HR031__SPLIT_REST": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR035": {
+    "HR032__SPLIT_KARLOBAG": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR036": {
+    "HR032__SPLIT_KORENICA": {
       "controller": "ITA",
       "cores": [
         "ITA"
       ],
       "owner": "ITA"
     },
-    "HR037": {
+    "HR032__SPLIT_NORTHERN_DALMATIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR033__SPLIT_REST": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR033__SPLIT_ZARA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR034__SPLIT_BRUSKA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR034__SPLIT_CETINA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR034__SPLIT_MURVICA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR035__SPLIT_DALMATIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR035__SPLIT_DALMATIAN_ISLANDS": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR035__SPLIT_METKOVIC": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR036__SPLIT_CANFANARO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR036__SPLIT_GIMINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR036__SPLIT_MEDOLINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR036__SPLIT_POLA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR036__SPLIT_VALDARSA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR037__SPLIT_MERDARI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR037__SPLIT_NEUM": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "HR037__SPLIT_WEST_DUBORVNIK": {
       "controller": "ITA",
       "cores": [
         "ITA"
@@ -5990,6 +8724,202 @@
         "HAI"
       ],
       "owner": "DOM"
+    },
+    "HU110__SPLIT_BUDA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU110__SPLIT_PEST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU221__SPLIT_ABDA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU221__SPLIT_FERTOD": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU221__SPLIT_SOPRON": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU221__SPLIT_TET": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU221__SPLIT_VAMOSSZABADI": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU222__SPLIT_KAM": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU222__SPLIT_SZOMBATHELY": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU222__SPLIT_VASVAR": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU222__SPLIT_ZALALOVO": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU311__SPLIT_CIGAND": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU311__SPLIT_HRAN": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU311__SPLIT_MEZOKOVESD": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU311__SPLIT_MISKOLC": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU323__SPLIT_CIGAND": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU323__SPLIT_NYIREGYHAZA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU323__SPLIT_SZATMARCSEKE": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU331__SPLIT_BACS_KISKUN": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU331__SPLIT_BAJA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU331__SPLIT_KECSKEMET": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "HU331__SPLIT_REM": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "IE041__SPLIT_CAVAN_MONAGHAN": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "IE041__SPLIT_CLONES": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "IE041__SPLIT_DONEGAL": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "IE041__SPLIT_LOUGH_SWILLY": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "IE041__SPLIT_MANORHAMILTON": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "IE041__SPLIT_SLIGO": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
     },
     "IN_ADM2_76128533B15567489974292": {
       "controller": "PAK",
@@ -6103,6 +9033,20 @@
       ],
       "owner": "RAJ"
     },
+    "IN_ADM2_76128533B9892158671522__SPLIT_DECCAN_STATES": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_ADM2_76128533B9892158671522__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
     "IN_MRG_0002559134aa": {
       "controller": "RAJ",
       "cores": [
@@ -6159,7 +9103,14 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_0de8d89a2f89": {
+    "IN_MRG_0de8d89a2f89__SPLIT_BHADRACHALAM": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_0de8d89a2f89__SPLIT_REST": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6173,7 +9124,14 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_16da719e5c4e": {
+    "IN_MRG_16da719e5c4e__SPLIT_PARBHANI": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_16da719e5c4e__SPLIT_REST": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6187,7 +9145,21 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_1acfce2cdace": {
+    "IN_MRG_1acfce2cdace__SPLIT_RAICHUR": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_1acfce2cdace__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_1acfce2cdace__SPLIT_REST_2": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6271,7 +9243,21 @@
       ],
       "owner": "AZH"
     },
-    "IN_MRG_39e1573b0992": {
+    "IN_MRG_39e1573b0992__SPLIT_MANDI": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_39e1573b0992__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_39e1573b0992__SPLIT_REST_2": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6327,7 +9313,14 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_4d898a5137a3": {
+    "IN_MRG_4d898a5137a3__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_4d898a5137a3__SPLIT_REST_2": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6488,14 +9481,28 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_7779e13ac7b3": {
+    "IN_MRG_7779e13ac7b3__SPLIT_MANDI": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_77d8a688f4ee": {
+    "IN_MRG_7779e13ac7b3__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_77d8a688f4ee__SPLIT_ODISHA_STATES": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_77d8a688f4ee__SPLIT_REST": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6530,7 +9537,21 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_7bdc9fb12bc4": {
+    "IN_MRG_7bdc9fb12bc4__SPLIT_JALNA": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_7bdc9fb12bc4__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_7bdc9fb12bc4__SPLIT_REST_2": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6558,7 +9579,14 @@
       ],
       "owner": "AZH"
     },
-    "IN_MRG_886776fba38b": {
+    "IN_MRG_886776fba38b__SPLIT_COCHIN": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_886776fba38b__SPLIT_REST": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6684,7 +9712,21 @@
       ],
       "owner": "RAJ"
     },
-    "IN_MRG_d11bffed2078": {
+    "IN_MRG_d11bffed2078__SPLIT_HASSAN": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_d11bffed2078__SPLIT_REST": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "IN_MRG_d11bffed2078__SPLIT_REST_2": {
       "controller": "RAJ",
       "cores": [
         "RAJ"
@@ -6789,6 +9831,167 @@
       ],
       "owner": "AZH"
     },
+    "IRN-3237__SPLIT_AVACIQ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_DUSTAN": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_KAPUT": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_KHOY": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_MAKU": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_NANAS": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_NORTH_TIBRIZ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_OSHNAVIEH": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_RAVYAN": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_SAHAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_SHOWT": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_SOUTH_MARAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_SOUTH_TIBRIZ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_WESTERN_NANAS": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3237__SPLIT_WEST_AZERBAIJAN": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_MARAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_NORTH_MARAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_NORTH_TIBRIZ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_SAHAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_SOUTH_MARAND": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_SOUTH_TIBRIZ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_TIBRIZ": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "IRN-3238__SPLIT_WEST_AZERBAIJAN": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
     "IRQ-3046": {
       "controller": "BKU",
       "cores": [
@@ -6796,21 +9999,119 @@
       ],
       "owner": "BKU"
     },
-    "IRQ-3049": {
+    "IRQ-3049__SPLIT_ARBIL": {
       "controller": "BKU",
       "cores": [
         "BKU"
       ],
       "owner": "BKU"
     },
-    "IRQ-3050": {
+    "IRQ-3049__SPLIT_KIRKUK": {
       "controller": "BKU",
       "cores": [
         "BKU"
       ],
       "owner": "BKU"
     },
-    "IRQ-3051": {
+    "IRQ-3050__SPLIT_ARBIL": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3050__SPLIT_KIRKUK": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3050__SPLIT_SHAQLAWA": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3050__SPLIT_SORAN": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3050__SPLIT_SOUTH_SHAQLAWA": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_AL_SHIRQAT": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_BARDARASH": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_HATRA": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_MOSUL": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_QARYAT_AL_ASHIQ": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_SHAYKHAN": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_SOUTH_MOSUL": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_SOUTH_SHAQLAWA": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_SOUTH_SINJAR": {
+      "controller": "BKU",
+      "cores": [
+        "BKU"
+      ],
+      "owner": "BKU"
+    },
+    "IRQ-3051__SPLIT_TAL_AFAR": {
       "controller": "BKU",
       "cores": [
         "BKU"
@@ -6823,6 +10124,111 @@
         "BKU"
       ],
       "owner": "BKU"
+    },
+    "IRQ-3222__SPLIT_AL_ZUBAIR": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3222__SPLIT_BASRA": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3222__SPLIT_CHIBAYISH": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3222__SPLIT_NORTH_BASRA": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3222__SPLIT_QASR_IBN_DARAHIM": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3222__SPLIT_SHAFI": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_AL_HAJARA": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_AL_SALMAN": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_AL_ZUBAIR": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_BATHA": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_DHI_QAR": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_IRAQ_NEUTRAL_ZONE": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_NASRIYAH": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_NORTHEAST_NEUTRAL_ZONE": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
+    },
+    "IRQ-3223__SPLIT_SOUTH_DHI_QAR": {
+      "controller": "IRQ",
+      "cores": [
+        "IRQ"
+      ],
+      "owner": "IRQ"
     },
     "IRQ-3242": {
       "controller": "BKU",
@@ -6845,7 +10251,56 @@
       ],
       "owner": "IRQ"
     },
-    "ISR-3053": {
+    "ISR-3053__SPLIT_DIMONA": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_EILAT": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_EZUZ": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_LAHAV": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_NEGEV": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_NEGEV_HIGHLANDS": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_TLALIM": {
+      "controller": "IME",
+      "cores": [
+        "IME"
+      ],
+      "owner": "IME"
+    },
+    "ISR-3053__SPLIT_YERUHAM": {
       "controller": "IME",
       "cores": [
         "IME"
@@ -6887,12 +10342,376 @@
       ],
       "owner": "IME"
     },
+    "ITH10__SPLIT_BRUNICO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_LACES": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_MELAGO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_MERANO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_MERANO_MERAN": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_NORTH_TRENTINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_SUDTIROL": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH10__SPLIT_WEST_SUDTIROL": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH20__SPLIT_NORTH_TRENTINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH20__SPLIT_ROVERETO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH20__SPLIT_TRENTINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH20__SPLIT_WEST_SUDTIROL": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH20__SPLIT_WEST_TRENTINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH41__SPLIT_FRIULI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH41__SPLIT_NORTH_FRIULI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_AUPA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_DOGNA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_FRIULI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_GORIZIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_MARANO_LAGUNARE": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_MORTEGLIANO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_NORTH_FRIULI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_NORTH_GORIZIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_POCENIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_TARVISIO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_VALBRUNA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH42__SPLIT_VKENTZI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH59__SPLIT_REST": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITH59__SPLIT_SAN_MARINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITI43__SPLIT_CITY": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ITI43__SPLIT_PROVINCE": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
     "JM": {
       "controller": "JAM",
       "cores": [
         "CAN"
       ],
       "owner": "JAM"
+    },
+    "JOR-850__SPLIT_AL_MAFRAQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_AL_MAFRAQ_6801": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_AZRAQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_EAST_MAFRAQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_NORTHEAST_AL_MAFRAQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_QASR_AL_HALLABAT": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_RUSSEIFA": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_RWASHIED": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-850__SPLIT_UMM_EL_JIMAAL": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_ALTUBAIQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_AL_JAFR": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_AL_JAFR_5668": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_AL_MUDAWWARA": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_CENTRAL_AL_JAFR": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_EAST_AL_JAFR": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_KAF": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_MA_AN": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_NORTH_ALTUBAIQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_SHOBAK": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_SHOBAK_5670": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
+    },
+    "JOR-853__SPLIT_WEST_ALTUBAIQ": {
+      "controller": "JOR",
+      "cores": [
+        "JOR"
+      ],
+      "owner": "JOR"
     },
     "KE_ADM1_KEN-1193": {
       "controller": "IKEN",
@@ -6971,6 +10790,62 @@
       ],
       "owner": "GEA"
     },
+    "LBY-2882__SPLIT_AL_JAWSH": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_AWBARI": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_GADAMIS": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_NALUT": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_SINAWIN": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_TABAQAH": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_TIJI": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2882__SPLIT_WAZIN": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
     "LBY-2964": {
       "controller": "LBA",
       "cores": [
@@ -6978,21 +10853,273 @@
       ],
       "owner": "LBA"
     },
-    "LBY-2965": {
+    "LBY-2965__SPLIT_AL_JAWF": {
       "controller": "LBA",
       "cores": [
         "ITA"
       ],
       "owner": "LBA"
     },
-    "LBY-2967": {
+    "LBY-2965__SPLIT_CENTRAL_SARRA": {
       "controller": "LBA",
       "cores": [
         "ITA"
       ],
       "owner": "LBA"
     },
-    "LBY-2969": {
+    "LBY-2965__SPLIT_EAST_AL_JAWF": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_EAST_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_EAST_SARRA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_EAST_WATH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_INNER_SARRA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_NORTHEAST_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_NORTH_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_SARRA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_SOUTH_SARRA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_TAZIRBU": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2965__SPLIT_WEST_AL_JAWF": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_AWBARI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_CENTRAL_AWBARI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_EAST_ARBARI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_INNER_EAST_AWBARI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_INNER_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_NORTH_GERMA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_OUTER_WADDAN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_WADDAN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2967__SPLIT_WEST_AL_FUQAHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_CENTRAL_GHAT": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_CENTRAL_QATRUN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_CENTRAL_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_EAST_GHAT": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_EAST_QATRUN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_EAST_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_GHAT": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_INNER_CENTRAL_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_INNER_LIBYAN_SAHARA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_INNER_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_NORTHEAST_QATRUN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_QATRUN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_SABHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_WATH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_WEST_AL_FUQAHA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2969__SPLIT_WEST_TAZIRBU": {
       "controller": "LBA",
       "cores": [
         "ITA"
@@ -7013,10 +11140,269 @@
       ],
       "owner": "LBA"
     },
-    "LBY-2983": {
+    "LBY-2983__SPLIT_AJDABIYA": {
       "controller": "LBA",
       "cores": [
         "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_AJDABIYA_7267": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_AWJILAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_CENTRAL_JALU": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_CENTRAL_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_EAST_AJDABIYA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_EAST_JALU": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_EAST_MARADAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_EAST_ZILLAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_INNER_AWJILAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_JAKHARRAD": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_JALU": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_MARADAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_NORTHEAST_ADJABIA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_NORTHEAST_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_NORTH_KUFRAH": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_NORTH_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_OUTER_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_RAS_LANUF": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_SOUTH_AJDABIYA": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_SOUTH_JAKHARRAD": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_WEST_CENTRAL_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_WEST_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2983__SPLIT_ZALTAN": {
+      "controller": "LBA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_ADAM": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_AL_JAGHBUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_CENTRAL_JAGHBUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_CENTRAL_JARABUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_CYRENAICA": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_DERNA": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_JAKHARRAD": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_JARABUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_MECHILI": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_NORTH_JAGHBUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_NORTH_JARABUB": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_SOUTH_JAKHARRAD": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
+      ],
+      "owner": "LBA"
+    },
+    "LBY-2987__SPLIT_WATH": {
+      "controller": "LBA",
+      "cores": [
+        "LBA"
       ],
       "owner": "LBA"
     },
@@ -7097,14 +11483,28 @@
       ],
       "owner": "LTH"
     },
-    "LT011": {
+    "LT011__SPLIT_REST": {
       "controller": "OE02",
       "cores": [
         "RKO"
       ],
       "owner": "OE02"
     },
-    "LT021": {
+    "LT011__SPLIT_WILNO": {
+      "controller": "OE02",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE02"
+    },
+    "LT021__SPLIT_POLISH": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "LT021__SPLIT_REST": {
       "controller": "GER",
       "cores": [
         "RKO"
@@ -7118,7 +11518,15 @@
       ],
       "owner": "OE02"
     },
-    "LT023": {
+    "LT023__SPLIT_MEMEL": {
+      "controller": "OE02",
+      "cores": [
+        "GER",
+        "RKO"
+      ],
+      "owner": "OE02"
+    },
+    "LT023__SPLIT_REST": {
       "controller": "OE02",
       "cores": [
         "GER",
@@ -7140,7 +11548,14 @@
       ],
       "owner": "OE02"
     },
-    "LT027": {
+    "LT027__SPLIT_POGEGEN": {
+      "controller": "OE02",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE02"
+    },
+    "LT027__SPLIT_REST": {
       "controller": "OE02",
       "cores": [
         "RKO"
@@ -7154,7 +11569,14 @@
       ],
       "owner": "OE02"
     },
-    "LT029": {
+    "LT029__SPLIT_POLISH": {
+      "controller": "OE02",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE02"
+    },
+    "LT029__SPLIT_REST": {
       "controller": "OE02",
       "cores": [
         "RKO"
@@ -7168,7 +11590,77 @@
       ],
       "owner": "OE00"
     },
-    "LV005": {
+    "LV005__SPLIT_BALVI": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_DAUGAVPILS": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_JEKABPILS": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_KRASLAVA": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_LATGALE": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_REZEKNE": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_REZEKNE_5789": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_SKRUDALIENA": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_TILZA": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_ZEMGALE": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "LV005__SPLIT_ZILUPE": {
       "controller": "OE00",
       "cores": [
         "RKO"
@@ -7203,7 +11695,14 @@
       ],
       "owner": "OE00"
     },
-    "MAR-1445": {
+    "MAR-1445__SPLIT_REST": {
+      "controller": "MOR",
+      "cores": [
+        "MOR"
+      ],
+      "owner": "MOR"
+    },
+    "MAR-1445__SPLIT_TANGIER": {
       "controller": "MOR",
       "cores": [
         "MOR"
@@ -7217,7 +11716,14 @@
       ],
       "owner": "MOR"
     },
-    "MAR-1447": {
+    "MAR-1447__SPLIT_FRENCH": {
+      "controller": "MOR",
+      "cores": [
+        "MOR"
+      ],
+      "owner": "MOR"
+    },
+    "MAR-1447__SPLIT_REST": {
       "controller": "MOR",
       "cores": [
         "MOR"
@@ -7266,7 +11772,30 @@
       ],
       "owner": "MOR"
     },
-    "MAR-1455": {
+    "MAR-1454__SPLIT_REST": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-1454__SPLIT_SPANISH": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-1455__SPLIT_IFNI": {
+      "controller": "MOR",
+      "cores": [
+        "MOR"
+      ],
+      "owner": "MOR"
+    },
+    "MAR-1455__SPLIT_REST": {
       "controller": "MOR",
       "cores": [
         "MOR"
@@ -7286,6 +11815,102 @@
         "MOR"
       ],
       "owner": "MOR"
+    },
+    "MAR-3457__SPLIT_IFNI": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_ABTEH": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_ASSA": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_BIR_LAHLOU": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_EL_OUATIA": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_GUELMIM": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_INNER_CAPE_JUBY": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_LAAYOUNE": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_MSIED": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_SOUTH_MSIED": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_TATA": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MAR-3457__SPLIT_REST__SPLIT_ZAG": {
+      "controller": "IBR",
+      "cores": [
+        "MOR",
+        "IBR"
+      ],
+      "owner": "IBR"
     },
     "MDA-1628": {
       "controller": "TNS",
@@ -7315,7 +11940,28 @@
       ],
       "owner": "TNS"
     },
-    "MDA-1652": {
+    "MDA-1650__SPLIT_BENDER": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "MDA-1650__SPLIT_LEFT": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "MDA-1652__SPLIT_LEFT": {
+      "controller": "TNS",
+      "cores": [
+        "TNS"
+      ],
+      "owner": "TNS"
+    },
+    "MDA-1652__SPLIT_RIGHT": {
       "controller": "TNS",
       "cores": [
         "TNS"
@@ -7371,6 +12017,27 @@
       ],
       "owner": "ITA"
     },
+    "ME_ADM1_MNE-1509__SPLIT_ANDRIJEVICA": {
+      "controller": "MNT",
+      "cores": [
+        "MNT"
+      ],
+      "owner": "MNT"
+    },
+    "ME_ADM1_MNE-1509__SPLIT_PETNIJCA": {
+      "controller": "MNT",
+      "cores": [
+        "MNT"
+      ],
+      "owner": "MNT"
+    },
+    "ME_ADM1_MNE-1509__SPLIT_SOUTH_KOLASIN": {
+      "controller": "MNT",
+      "cores": [
+        "MNT"
+      ],
+      "owner": "MNT"
+    },
     "ME_ADM1_MNE-1518": {
       "controller": "ITA",
       "cores": [
@@ -7378,12 +12045,68 @@
       ],
       "owner": "ITA"
     },
-    "MK006": {
+    "MK003__SPLIT_BOJANE": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "MK003__SPLIT_PCINJA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "MK003__SPLIT_WEST_MACEDONIA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "MK006__SPLIT_BOJANE": {
       "controller": "ALB",
       "cores": [
         "BUL"
       ],
       "owner": "ALB"
+    },
+    "MK006__SPLIT_ELEZ_HAN": {
+      "controller": "ALB",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "ALB"
+    },
+    "MK006__SPLIT_TETOVO": {
+      "controller": "ALB",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "ALB"
+    },
+    "MK007__SPLIT_DIMITROVERAD": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "MK007__SPLIT_KRIVE_PALANKA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
+    },
+    "MK007__SPLIT_MACEDONIA": {
+      "controller": "BUL",
+      "cores": [
+        "BUL"
+      ],
+      "owner": "BUL"
     },
     "ML_ADM1_MLI-2688": {
       "controller": "AZW",
@@ -7546,7 +12269,175 @@
       ],
       "owner": "MON"
     },
-    "MR_ADM1_MRT-2783": {
+    "MR_ADM1_MRT-2783__SPLIT_AIN_BEN_TILI": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_BIR_MOGHREIN": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_CENTRAL_AIN_BEN_TILI": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_CENTRAL_BIR_MOGHREIN": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_CENTRAL_CHEGGAA": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_CENTRAL_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_EAST_BIN_MOHGREIN": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_EAST_CENTRAL_CHEGGA": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_EAST_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_FDERIK": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_FORT_TRINQUET": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_INNER_NORTHEAST_FDERIK": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_INNER_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_INNER_WEST_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_NORTHEAST_FDERIK": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_NORTH_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_OUTER_BIR_MOGHREIN": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_OUTER_WEST_CENTRAL_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_SOUTH_AIN_BEN_TILI": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_SOUTH_BIR_MOGHREIN": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_CHEGGA": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_WEST_CHEGGA": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_WEST_TOURINE": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "MR_ADM1_MRT-2783__SPLIT_ZOUERAT": {
       "controller": "IBR",
       "cores": [
         "IBR"
@@ -7889,7 +12780,14 @@
       ],
       "owner": "AYR"
     },
-    "NG_ADM1_NGA-2839": {
+    "NG_ADM1_NGA-2839__SPLIT_NCM": {
+      "controller": "CAO",
+      "cores": [
+        "CAO"
+      ],
+      "owner": "CAO"
+    },
+    "NG_ADM1_NGA-2839__SPLIT_REST": {
       "controller": "CAO",
       "cores": [
         "CAO"
@@ -7945,7 +12843,14 @@
       ],
       "owner": "CAO"
     },
-    "NG_ADM1_NGA-2848": {
+    "NG_ADM1_NGA-2848__SPLIT_NCM": {
+      "controller": "CAO",
+      "cores": [
+        "CAO"
+      ],
+      "owner": "CAO"
+    },
+    "NG_ADM1_NGA-2848__SPLIT_REST": {
       "controller": "CAO",
       "cores": [
         "CAO"
@@ -8134,7 +13039,14 @@
       ],
       "owner": "CAO"
     },
-    "NG_ADM1_NGA-2881": {
+    "NG_ADM1_NGA-2881__SPLIT_NCM": {
+      "controller": "CAO",
+      "cores": [
+        "CAO"
+      ],
+      "owner": "CAO"
+    },
+    "NG_ADM1_NGA-2881__SPLIT_REST": {
       "controller": "CAO",
       "cores": [
         "CAO"
@@ -8220,6 +13132,90 @@
       ],
       "owner": "RKN"
     },
+    "NO074__SPLIT_DIVIDALEN": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_ETELA_VARNANKI": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_FINNMARK": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_HELLIGSKOGEN": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_KUNES": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_NORJA": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_NYELV": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_OLDERDALEN": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_TANA": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_TROMS": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_VAGGE": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "NO074__SPLIT_VARDO": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
     "NO_PRIMARY_GAP_15": {
       "controller": "RKNO",
       "cores": [
@@ -8283,7 +13279,14 @@
       ],
       "owner": "RKNO"
     },
-    "PAK-1108__SPLIT_KLT": {
+    "PAK-1108__SPLIT_KLT__SPLIT_BALUCHISTAN_STATES": {
+      "controller": "KLT",
+      "cores": [
+        "KLT"
+      ],
+      "owner": "KLT"
+    },
+    "PAK-1108__SPLIT_KLT__SPLIT_REST": {
       "controller": "KLT",
       "cores": [
         "KLT"
@@ -8297,21 +13300,42 @@
       ],
       "owner": "PAK"
     },
-    "PAK-1113": {
+    "PAK-1113__SPLIT_BAHAWALPUR": {
       "controller": "PAK",
       "cores": [
         "RAJ"
       ],
       "owner": "PAK"
     },
-    "PAK-1114": {
+    "PAK-1113__SPLIT_REST": {
       "controller": "PAK",
       "cores": [
         "RAJ"
       ],
       "owner": "PAK"
     },
-    "PAK-1123": {
+    "PAK-1114__SPLIT_KHAIRPUR": {
+      "controller": "PAK",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "PAK"
+    },
+    "PAK-1114__SPLIT_REST": {
+      "controller": "PAK",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "PAK"
+    },
+    "PAK-1123__SPLIT_FRONTIER_STATES": {
+      "controller": "PAK",
+      "cores": [
+        "AFG"
+      ],
+      "owner": "PAK"
+    },
+    "PAK-1123__SPLIT_REST": {
       "controller": "PAK",
       "cores": [
         "AFG"
@@ -8815,7 +13839,56 @@
       ],
       "owner": "GER"
     },
-    "PL_MRG_44c900e7cbdd": {
+    "PL_MRG_44c900e7cbdd__SPLIT_BIALYSTOK": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_EAST_BIALYSTOK": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_GONIADZ": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_MSCIWUJE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_NAGORKI": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_PLATNICA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_POPKI": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_WLODKI": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -8871,7 +13944,14 @@
       ],
       "owner": "RKP"
     },
-    "PL_MRG_8119670edfb9": {
+    "PL_MRG_8119670edfb9__SPLIT_POLISH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_8119670edfb9__SPLIT_REST": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -8906,14 +13986,140 @@
       ],
       "owner": "GER"
     },
-    "PL_MRG_c5cfb391c06f": {
+    "PL_MRG_c5cfb391c06f__SPLIT_JANOWKA": {
       "controller": "RKP",
       "cores": [
         "RKP"
       ],
       "owner": "RKP"
     },
-    "PL_MRG_c908eb11c602": {
+    "PL_MRG_c5cfb391c06f__SPLIT_LUBLIN": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_MRG_c5cfb391c06f__SPLIT_LUKOW": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_MRG_c5cfb391c06f__SPLIT_WEST_CHELM": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_ALLENSTEIN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_ARYS": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_DZIALDOWO": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_EAST_SOLDAU": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_GARDIENEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_GUTTSTADT": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_HOHENSTEIN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_KURKI": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_MARIENWERDER": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_NIKOLAIKEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_ORTELSBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_ORTELSBURG_7428": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_PASSENHEIM": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_PLOSNICA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_RASTENBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_c908eb11c602__SPLIT_SENSBURG": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -8927,7 +14133,28 @@
       ],
       "owner": "RKP"
     },
-    "PL_MRG_ce21dcd4a2c0": {
+    "PL_MRG_ce21dcd4a2c0__SPLIT_GRUZIADZ": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_ce21dcd4a2c0__SPLIT_KISIELICE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_ce21dcd4a2c0__SPLIT_NORTH_KUYAVIA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_ce21dcd4a2c0__SPLIT_REST": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -8962,7 +14189,70 @@
       ],
       "owner": "GER"
     },
-    "PL_MRG_eb6bfbc84cb1": {
+    "PL_MRG_eb6bfbc84cb1__SPLIT_DANZIG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_DANZIG_2": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_GNIEW": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_KARTUZY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_LAUENBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_NORTH_KUYAVIA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_POMORZE_GDANSKIE": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_SOUTH_KARTUZY": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_MRG_eb6bfbc84cb1__SPLIT_REST__SPLIT_SUSZ": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -8983,7 +14273,42 @@
       ],
       "owner": "GER"
     },
-    "PL_POW_0601": {
+    "PL_POW_0601__SPLIT_EAST_OKUNINKA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_0601__SPLIT_JANOWKA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_0601__SPLIT_KOROLOWKA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_0601__SPLIT_OKUNINKA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_0601__SPLIT_WEST_CHELM": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_0601__SPLIT_WLODAWA": {
       "controller": "RKP",
       "cores": [
         "RKP"
@@ -9046,17 +14371,45 @@
       ],
       "owner": "RKP"
     },
-    "PL_POW_1465": {
+    "PL_POW_1465__SPLIT_LEFT": {
       "controller": "RKP",
       "cores": [
         "RKP"
       ],
       "owner": "RKP"
     },
-    "PL_POW_2001": {
+    "PL_POW_1465__SPLIT_PRAGA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_2001__SPLIT_MONKI": {
       "controller": "GER",
       "cores": [
         "RKO"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2001__SPLIT_SZELIGI": {
+      "controller": "GER",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2005__SPLIT_OGORODNIKI": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2005__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
       ],
       "owner": "GER"
     },
@@ -9067,12 +14420,761 @@
       ],
       "owner": "GER"
     },
+    "PL_POW_2201__SPLIT_EAST_BUTOW": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2201__SPLIT_REIHERSHORST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2201__SPLIT_SCHWARZ_DAMERKOW": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2201__SPLIT_SIANOWO": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2209__SPLIT_DANZIG__SPLIT_MARIENBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2209__SPLIT_DANZIG__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2209__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2210__SPLIT_DANZIG__SPLIT_KAHLBERG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2210__SPLIT_DANZIG__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2210__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2405__SPLIT_POLISH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2405__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2478__SPLIT_POLISH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2478__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
     "PL_POW_2661": {
       "controller": "RKP",
       "cores": [
         "RKP"
       ],
       "owner": "RKP"
+    },
+    "PL_POW_2802__SPLIT_BRAUNSBERG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2802__SPLIT_HEILSBERG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2802__SPLIT_SCHONFELD": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2802__SPLIT_WORMDITT": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2804__SPLIT_MALDEUTEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2804__SPLIT_SCHONFELD": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2807__SPLIT_LUBAWA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2807__SPLIT_REST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2808__SPLIT_LISSEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2808__SPLIT_OSTPREUEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2817__SPLIT_DZIALDOWO": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2817__SPLIT_KURKI": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2817__SPLIT_MAZURIA": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2818__SPLIT_ANGERBURG": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2818__SPLIT_DARKEHMEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2818__SPLIT_GOLDAP": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_2818__SPLIT_LOTZEN": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "RO111__SPLIT_ALESD": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO111__SPLIT_BELUS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO111__SPLIT_CAREI": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO111__SPLIT_HUEDEIN": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO111__SPLIT_ORADEA_COUNTY": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO111__SPLIT_TURDA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO112__SPLIT_BORCA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO112__SPLIT_NORTH_TRANSILVANIA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO112__SPLIT_SOUTH_BORSA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO112__SPLIT_VISEUL_DE_SUS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO113__SPLIT_APUSENI_MOUNTAINS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO113__SPLIT_CLUJ": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO113__SPLIT_NAPOCA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO113__SPLIT_NORTH_TRANSILVANIA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_BORSA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_CAVNIC": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_IEUD": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_MARAMURES": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_NORTH_IEUD": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_ROHIA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO114__SPLIT_VISEUL_DE_SUS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO115__SPLIT_BOGDAND": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO115__SPLIT_DOBA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO115__SPLIT_MARMARATIEI": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO115__SPLIT_SATU_MARE": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO115__SPLIT_ZALAU": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO116__SPLIT_ALESD": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO116__SPLIT_CAVNIC": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO116__SPLIT_NAPOCA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO116__SPLIT_ZALAU": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO123__SPLIT_COVASNA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO123__SPLIT_PASUL_TULGHES": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO124__SPLIT_MOINESTI": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO124__SPLIT_NORTH_PASUL_TULGHES": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO124__SPLIT_ROZNOV": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO215__SPLIT_INNER_MOLDOVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO215__SPLIT_SOUTHERN_BUCOVINA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO215__SPLIT_SUCEAVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO421__SPLIT_BELUS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO421__SPLIT_CRISANA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO421__SPLIT_DEVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO421__SPLIT_OTELU_ROSU": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO422__SPLIT_BANAT": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO422__SPLIT_PASUL_VALCAN": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO422__SPLIT_PORTILE_DE_FIER": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO422__SPLIT_SOUTH_BANAT": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_CARANSEBES": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_DEVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_FIBIS": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_OTELU_ROSU": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_PECICA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_RADNA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_SATCHINEZ": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RO424__SPLIT_TIMISORA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "RS121__SPLIT_KULA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS121__SPLIT_OSIJEK": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS121__SPLIT_SOMBOR": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS123__SPLIT_BECEJ": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS123__SPLIT_ILOK": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS123__SPLIT_KULA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS123__SPLIT_SYRMIA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS123__SPLIT_TEMERIN": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "RS127__SPLIT_IRIG": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "RS127__SPLIT_JAMENA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "RS127__SPLIT_KUSMIN": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "RS127__SPLIT_SREMSKA_MITROVICA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "RS127__SPLIT_SYRMIA": {
+      "controller": "CRO",
+      "cores": [
+        "CRO"
+      ],
+      "owner": "CRO"
+    },
+    "RS211__SPLIT_BRODAREVO": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS211__SPLIT_MOKRA_GORA": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS211__SPLIT_PRIJEPOLJE": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS211__SPLIT_ZLATIBOR": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS217__SPLIT_DRAGA": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS217__SPLIT_DUBNICA": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS217__SPLIT_KRALJEVO": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS217__SPLIT_NOVI_PAZAR": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
+    },
+    "RS217__SPLIT_SJENICA": {
+      "controller": "SER",
+      "cores": [
+        "SER"
+      ],
+      "owner": "SER"
     },
     "RS228": {
       "controller": "BUL",
@@ -9087,14 +15189,28 @@
       ],
       "owner": "WRS"
     },
-    "RU_CITY_MOSCOW": {
+    "RU_CITY_MOSCOW__SPLIT_CITY": {
       "controller": "RKM",
       "cores": [
         "RKM"
       ],
       "owner": "RKM"
     },
-    "RU_CITY_SAINT_PETERSBURG": {
+    "RU_CITY_MOSCOW__SPLIT_SOUTHWEST": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_CITY_SAINT_PETERSBURG__SPLIT_REST": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI": {
       "controller": "RKM",
       "cores": [
         "RKM"
@@ -9591,7 +15707,21 @@
       ],
       "owner": "RKK"
     },
-    "RU_MRG_44732ad635df": {
+    "RU_MRG_44732ad635df__SPLIT_KARAFUTO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "RU_MRG_44732ad635df__SPLIT_REST": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "RU_MRG_44732ad635df__SPLIT_REST_2": {
       "controller": "JAP",
       "cores": [
         "JAP"
@@ -9948,7 +16078,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_MRG_69c47d13e0ea": {
+    "RU_MRG_69c47d13e0ea__SPLIT_KARAFUTO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "RU_MRG_69c47d13e0ea__SPLIT_REST": {
       "controller": "JAP",
       "cores": [
         "JAP"
@@ -11530,7 +17667,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_RAY_50074027B19741518738580": {
+    "RU_RAY_50074027B19741518738580__SPLIT_KACENI": {
+      "controller": "OE01",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE01"
+    },
+    "RU_RAY_50074027B19741518738580__SPLIT_REST": {
       "controller": "OE01",
       "cores": [
         "RKO"
@@ -12123,6 +18267,20 @@
       ],
       "owner": "RKM"
     },
+    "RU_RAY_50074027B39999494546000__SPLIT_REST": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "RU_RAY_50074027B39999494546000__SPLIT_SOVIET": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
     "RU_RAY_50074027B40112285502062": {
       "controller": "NRL",
       "cores": [
@@ -12450,7 +18608,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_RAY_50074027B5223158268211": {
+    "RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE": {
+      "controller": "OE01",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE01"
+    },
+    "RU_RAY_50074027B5223158268211__SPLIT_REST": {
       "controller": "OE01",
       "cores": [
         "RKO"
@@ -12547,6 +18712,20 @@
         "URL"
       ],
       "owner": "URL"
+    },
+    "RU_RAY_50074027B55571784565288__SPLIT_REST": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "RU_RAY_50074027B55571784565288__SPLIT_SALLA": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
     },
     "RU_RAY_50074027B5573235052647": {
       "controller": "TAT",
@@ -13556,7 +19735,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_RAY_50074027B88274438285408": {
+    "RU_RAY_50074027B88274438285408__SPLIT_ABRENE": {
+      "controller": "OE00",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE00"
+    },
+    "RU_RAY_50074027B88274438285408__SPLIT_REST": {
       "controller": "OE00",
       "cores": [
         "RKO"
@@ -13605,7 +19791,14 @@
       ],
       "owner": "ORN"
     },
-    "RU_RAY_50074027B90555869339870": {
+    "RU_RAY_50074027B90555869339870__SPLIT_LATVIAN": {
+      "controller": "OE01",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE01"
+    },
+    "RU_RAY_50074027B90555869339870__SPLIT_PETSERI": {
       "controller": "OE01",
       "cores": [
         "RKO"
@@ -13815,7 +20008,14 @@
       ],
       "owner": "RKU"
     },
-    "RU_RAY_50074027B99227036451137": {
+    "RU_RAY_50074027B99227036451137__SPLIT_JAANILINN": {
+      "controller": "OE01",
+      "cores": [
+        "RKO"
+      ],
+      "owner": "OE01"
+    },
+    "RU_RAY_50074027B99227036451137__SPLIT_REST": {
       "controller": "OE01",
       "cores": [
         "RKO"
@@ -13883,6 +20083,314 @@
       ],
       "owner": "GEA"
     },
+    "SAU-848__SPLIT_BIR_IBN_HIRMAS": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_DUBA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_HALAT_AMMAR": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_MAGNA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_MEEGOWA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_NORTH_TABUK": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_OUTER_TAYMA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_SHUWAQ": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_SOUTH_AL_QALIBAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_TABUK": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-848__SPLIT_TAYMA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_ALMSNAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_AL_QAISUMAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_ARAR": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_EAST_RAFHA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_HAFAR_AL_BATIN": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_NORTH_HAFAR_AL_BATIN": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_RAFHA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_RAWDAT_HABBAS": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_SAUDI_NEUTRAL_ZONE": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_SHA_YA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-861__SPLIT_WEST_ALMSNAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_ALWASEI": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_AL_JAWF": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_AL_QALIBAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_EAST_HAQL": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_HALAT_AMMAR": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_HAQL": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_KAF": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_MAGNA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_MEEGOWA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_NORTH_TABUK": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_OUTER_TAYMA": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_SOUTH_AL_QALIBAH": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SAU-862__SPLIT_SOUTH_KAF": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SE332__SPLIT_HAPARANDA": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_LANNAVAARA": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_LULEA": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_MERKENES": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_NORRBOTTEN": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_PAJALA": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_PITEA": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_RITSEM": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "SE332__SPLIT_VASTERBOTTEN": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
     "SGP-4871": {
       "controller": "SHO",
       "cores": [
@@ -13932,12 +20440,264 @@
       ],
       "owner": "ITA"
     },
+    "SI038__SPLIT_ITALIAN": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI038__SPLIT_YUGOSLAV": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
     "SI041": {
       "controller": "ITA",
       "cores": [
         "GER"
       ],
       "owner": "ITA"
+    },
+    "SI043__SPLIT_IDRIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI043__SPLIT_LOGATEC": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI043__SPLIT_POSTUMIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI043__SPLIT_VKENTZI": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI044__SPLIT_GIMINO": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI044__SPLIT_POSTUMIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SI044__SPLIT_SOUTH_IDRIA": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "SK_ADM2_56367889B14569056094647__SPLIT_HU": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B14569056094647__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B15407569919112__SPLIT_LEVICE": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B15407569919112__SPLIT_PODHAJSKA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B15407569919112__SPLIT_SURANY": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B4918056975771__SPLIT_GALANTA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B4918056975771__SPLIT_SAFA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B4918056975771__SPLIT_SOUTH_NYITRA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B4918056975771__SPLIT_WESTERN_SLOVAKIA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B51237059400968__SPLIT_DEVIN": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B51237059400968__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B62094256812316__SPLIT_HU": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B62094256812316__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B65708067786299__SPLIT_REST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B65708067786299__SPLIT_SK": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B66923754975257__SPLIT_HU": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B66923754975257__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B690835779632__SPLIT_PETRZALKA": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B690835779632__SPLIT_REST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "SK_ADM2_56367889B83569782265262__SPLIT_ORAVA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B83569782265262__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B94927774956455__SPLIT_JAVORINA": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B94927774956455__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B94951233476884__SPLIT_HU": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B94951233476884__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B97606993013938__SPLIT_HU": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
+    },
+    "SK_ADM2_56367889B97606993013938__SPLIT_REST": {
+      "controller": "SLO",
+      "cores": [
+        "SLO"
+      ],
+      "owner": "SLO"
     },
     "SK_MRG_351edc5a6c69": {
       "controller": "SLO",
@@ -14319,12 +21079,187 @@
       ],
       "owner": "ISTP"
     },
+    "SYR-134__SPLIT_KESSAB": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-134__SPLIT_REST": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
     "SYR-135": {
       "controller": "SNS",
       "cores": [
         "SNS"
       ],
       "owner": "SNS"
+    },
+    "SYR-136__SPLIT_AL_TABQAH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_EAST_MANBIJ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_KOBANE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_MADAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_MANBIJ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_MARKADAH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_RAQQA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_RESAFA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_SOUTHERN_RAQQA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_SOUTH_MADAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-136__SPLIT_SOUTH_MANBIJ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_ALEPPO": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_AL_BAB": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_AL_SAFIRAH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_AL_TABQAH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_ANADAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_DABIQ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_KOBANE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_MANBIJ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_RESAFA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_SOUTH_AL_BAB": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_SOUTH_ANADAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-137__SPLIT_SOUTH_MANBIJ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
     },
     "SYR-138": {
       "controller": "SNS",
@@ -14340,7 +21275,175 @@
       ],
       "owner": "SNS"
     },
-    "SYR-142": {
+    "SYR-141__SPLIT_AALOUA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_AL_HASEKE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_AL_MNAJEER": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_DEIR_EZ_ZOR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_GER_ZERO": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_NORTH_DEIR_EZ_ZOR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_RAQQA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_SOUTH_AALOUA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_TALL_TAMR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-141__SPLIT_TAL_ERPHAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "SYR-142__SPLIT_ABU_HAMAN": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_AL_BUKAMAL": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_AL_MAYADIN": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_AL_MNAJEER": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_AL_TABQAH": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_DEIR_EZ_ZOR": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_EAST_MANBIJ": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_HAJIN": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_MARKADAH": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_NORTH_DEIR_EZ_ZOR": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_RAQQA": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_SOUTHERN_RAQQA": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_SOUTH_AL_BUKAMAL": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_SOUTH_AL_MAYADIN": {
+      "controller": "SNS",
+      "cores": [
+        "SNS"
+      ],
+      "owner": "SNS"
+    },
+    "SYR-142__SPLIT_SOUTH_MADAN": {
       "controller": "SNS",
       "cores": [
         "SNS"
@@ -14723,6 +21826,405 @@
         "IBR"
       ],
       "owner": "ITIM"
+    },
+    "TR100__SPLIT_ASIA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR100__SPLIT_EUROPE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR621__SPLIT_ADANA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR621__SPLIT_ALADAG": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR621__SPLIT_CEYHAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR621__SPLIT_FEKE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR621__SPLIT_KOZAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_ANAMUR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_BOLKAR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_MERSIN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_MUT": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_SILIFKE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR622__SPLIT_TARSUS": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR631__SPLIT_KESSAB": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR631__SPLIT_NORTH": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR631__SPLIT_SANJAK": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_AFSIN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_EKINOZU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_ELBISTAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_GOKSUN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_MARAS": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_SATIRHUYUK": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR632__SPLIT_TEKIR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR905__SPLIT_ARTVIN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR905__SPLIT_HOPA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR905__SPLIT_SAVSAT": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TR905__SPLIT_YUSUFELI": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_ASKALE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_ERZURUM": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_HORASAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_ISPIR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_OLTU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_PASINLER": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA11__SPLIT_PAZARYOLU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_BASKOY": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_CILDIR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_DIGOR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_KAGIZMAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_KARAKALE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_KARS": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_KIRAC": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_ODALAR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA22__SPLIT_SARIKAMIS": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA24__SPLIT_ARDAHAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA24__SPLIT_CILDIR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA24__SPLIT_KOLKOY": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRA24__SPLIT_TURKGOZU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRB21__SPLIT_AVACIQ": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRB21__SPLIT_BASKALE": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRB21__SPLIT_GEVAS": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRB21__SPLIT_RAVYAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRB21__SPLIT_VAN": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRC21__SPLIT_KECIBURCU": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRC21__SPLIT_SIVEREK": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRC21__SPLIT_SURUC": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRC21__SPLIT_URFA": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
+    },
+    "TRC21__SPLIT_VIRANSEHIR": {
+      "controller": "TUR",
+      "cores": [
+        "TUR"
+      ],
+      "owner": "TUR"
     },
     "TT": {
       "controller": "TRI",
@@ -15923,7 +23425,14 @@
       ],
       "owner": "RKP"
     },
-    "UA_RAY_74538382B19464931464269": {
+    "UA_RAY_74538382B19464931464269__SPLIT_LEFT": {
+      "controller": "TNS",
+      "cores": [
+        "TNS"
+      ],
+      "owner": "TNS"
+    },
+    "UA_RAY_74538382B19464931464269__SPLIT_REST": {
       "controller": "TNS",
       "cores": [
         "TNS"
@@ -15951,7 +23460,14 @@
       ],
       "owner": "RKU"
     },
-    "UA_RAY_74538382B20694939957091": {
+    "UA_RAY_74538382B20694939957091__SPLIT_BUKOVINA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "UA_RAY_74538382B20694939957091__SPLIT_GALICIA": {
       "controller": "RKP",
       "cores": [
         "RKP"
@@ -15992,6 +23508,20 @@
         "RKU"
       ],
       "owner": "RKU"
+    },
+    "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "UA_RAY_74538382B22557738225705__SPLIT_REST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
     },
     "UA_RAY_74538382B23045356862491": {
       "controller": "RKU",
@@ -16280,7 +23810,14 @@
       ],
       "owner": "RKU"
     },
-    "UA_RAY_74538382B36952464312213": {
+    "UA_RAY_74538382B36952464312213__SPLIT_BUKOVINA": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "UA_RAY_74538382B36952464312213__SPLIT_GALICIA": {
       "controller": "RKP",
       "cores": [
         "RKP"
@@ -16545,6 +24082,20 @@
         "RKU"
       ],
       "owner": "RKU"
+    },
+    "UA_RAY_74538382B49148069101278__SPLIT_REST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
     },
     "UA_RAY_74538382B49623999622134": {
       "controller": "RKP",
@@ -17372,6 +24923,20 @@
       ],
       "owner": "RKU"
     },
+    "UA_RAY_74538382B92550814183987__SPLIT_REST": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
     "UA_RAY_74538382B92678915216320": {
       "controller": "RKU",
       "cores": [
@@ -17427,6 +24992,34 @@
         "RKU"
       ],
       "owner": "RKU"
+    },
+    "UA_RAY_74538382B95854535176158__SPLIT_REST": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA": {
+      "controller": "ROM",
+      "cores": [
+        "ROM"
+      ],
+      "owner": "ROM"
+    },
+    "UA_RAY_74538382B96313823976943__SPLIT_REST": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
+    },
+    "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE": {
+      "controller": "HUN",
+      "cores": [
+        "HUN"
+      ],
+      "owner": "HUN"
     },
     "UA_RAY_74538382B97249439308301": {
       "controller": "RKP",
@@ -17544,40 +25137,89 @@
       ],
       "owner": "NIE"
     },
-    "UKN07": {
+    "UKN07__SPLIT_ARMAGH": {
       "controller": "NIE",
       "cores": [
         "NIE"
       ],
       "owner": "NIE"
     },
-    "UKN08": {
+    "UKN07__SPLIT_BELFAST": {
       "controller": "NIE",
       "cores": [
         "NIE"
       ],
       "owner": "NIE"
     },
-    "UKN09": {
+    "UKN08__SPLIT_ARMAGH": {
       "controller": "NIE",
       "cores": [
         "NIE"
       ],
       "owner": "NIE"
     },
-    "UKN0B": {
+    "UKN08__SPLIT_BELFAST": {
       "controller": "NIE",
       "cores": [
         "NIE"
       ],
       "owner": "NIE"
     },
-    "UKN0C": {
+    "UKN09__SPLIT_BELFAST": {
       "controller": "NIE",
       "cores": [
         "NIE"
       ],
       "owner": "NIE"
+    },
+    "UKN09__SPLIT_REST": {
+      "controller": "NIE",
+      "cores": [
+        "NIE"
+      ],
+      "owner": "NIE"
+    },
+    "UKN0B__SPLIT_ARMAGH": {
+      "controller": "NIE",
+      "cores": [
+        "NIE"
+      ],
+      "owner": "NIE"
+    },
+    "UKN0B__SPLIT_NORTHERN_IRELAND": {
+      "controller": "NIE",
+      "cores": [
+        "NIE"
+      ],
+      "owner": "NIE"
+    },
+    "UKN0C__SPLIT_BELFAST": {
+      "controller": "NIE",
+      "cores": [
+        "NIE"
+      ],
+      "owner": "NIE"
+    },
+    "UKN0C__SPLIT_NORTHERN_IRELAND": {
+      "controller": "NIE",
+      "cores": [
+        "NIE"
+      ],
+      "owner": "NIE"
+    },
+    "UKN0G__SPLIT_ENNISKILLEN": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
+    },
+    "UKN0G__SPLIT_NORTHERN_IRELAND": {
+      "controller": "IRE",
+      "cores": [
+        "IRE"
+      ],
+      "owner": "IRE"
     },
     "UK_MRG_05f15fd7e833": {
       "controller": "ENG",

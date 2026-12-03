@@ -118,3 +118,53 @@ def test_missing_remainder_with_uncovered_area_is_rejected():
     del rules["entries"][0]["remainder"]
     with pytest.raises(ValueError, match="south.*original"):
         split_topology(topology, rules)
+
+
+def test_float_specks_go_to_the_touching_sibling_when_enabled():
+    topology, rules = fixture()
+    # The west mask also catches a 2e-4° square inside the east half: clipping leaves it as a detached speck.
+    speck = box(1.5, 0.5, 1.5002, 0.5002)
+    mask = shapely.union_all([box(-1, -1, 1, 3), speck])
+    rules["entries"] = [{
+        "id": "west", "feature_ids": ["original"],
+        "parts": [{"suffix": "WEST", "name_en": "West", "name_zh": "西", "polygon": mapping(mask)}],
+        "remainder": {"suffix": "EAST", "name_en": "East", "name_zh": "东"}, "sources": ["synthetic"],
+    }]
+    def pieces(rule_set):
+        result, splits, _report = split_topology(topology, rule_set)
+        rows = {row["properties"]["id"]: row for row in result["objects"]["political"]["geometries"]}
+        return [_decode_geometry(result, rows[fid]) for fid in splits["original"]]
+
+    west, east = pieces(rules)
+    assert west.geom_type == "MultiPolygon"
+
+    rules["speck_area_degrees2"] = 1e-7
+    west, east = pieces(rules)
+    assert west.equals(box(0, 0, 1, 2))
+    assert east.equals(box(1, 0, 2, 2))
+
+
+def test_exact_noding_keeps_neighbouring_splits_and_t_junctions_edge_matched():
+    from map_builder.coverage_validation import coverage_is_valid_exact
+    from shapely.geometry import Polygon
+    # Two parents share a slanted edge and are cut by one slanted mask; the east neighbour touches the
+    # east parent's long edge with an extra vertex of its own (a T-junction, as in TNO's Algeria).
+    west = Polygon([(0, 0), (1.3, 0.1), (0.7, 2.1), (0, 2)])
+    east = Polygon([(1.3, 0.1), (2.9, 0.3), (2.3, 2.3), (0.7, 2.1)])
+    t_vertex = (2.9 + (2.3 - 2.9) / 3, 0.3 + (2.3 - 0.3) / 3)
+    neighbour = Polygon([(2.9, 0.3), (4, 0.4), (4, 2.4), (2.3, 2.3), t_vertex])
+    topology = _encode_exact_coverage(["west", "east", "neighbour"], [west, east, neighbour])
+    mask = Polygon([(-1, -1), (5, -1), (5, 0.9), (-1, 1.37)])
+    rules = {"area_tolerance_degrees2": 1e-9, "exact_noding": True, "entries": [{
+        "id": "south", "feature_ids": ["west", "east"],
+        "parts": [{"suffix": "SOUTH", "name_en": "South", "name_zh": "南", "polygon": mapping(mask)}],
+        "remainder": {"suffix": "NORTH", "name_en": "North", "name_zh": "北"}, "sources": ["synthetic"],
+    }]}
+    result, splits, _report = split_topology(topology, rules)
+    rows = {row["properties"]["id"]: row for row in result["objects"]["political"]["geometries"]}
+    pieces = {fid: _decode_geometry(result, row) for fid, row in rows.items()}
+    assert set(splits) == {"west", "east"}
+    assert coverage_is_valid_exact(pieces.values())
+    assert abs(shapely.union_all(list(pieces.values())).area - (west.area + east.area + neighbour.area)) < 1e-12
+    shared = set(arc_ids(rows["west__SPLIT_SOUTH"]["arcs"])) & set(arc_ids(rows["east__SPLIT_SOUTH"]["arcs"]))
+    assert shared, "children on either side of the parents' common edge share an arc"

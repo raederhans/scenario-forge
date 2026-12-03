@@ -22,7 +22,7 @@ class TnoBorderContinuityTests(unittest.TestCase):
         dz = {str(g['properties']['id']): _decode_geometry(topology, g)
               for g in topology['objects']['political']['geometries']
               if str(g['properties']['id']).startswith('DZA-')}
-        self.assertEqual(len(dz), 48)
+        self.assertEqual(len(dz), 75)  # 48 source provinces, several cut by the HOI4 border sync
         self.assertTrue(coverage_is_valid_exact(dz.values()), 'source provinces must share edges without overlapping')
         a, b = dz['DZA-2143'], dz['DZA-2189']
         for lat in (28, 29):

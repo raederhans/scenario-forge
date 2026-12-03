@@ -2,7 +2,8 @@
   "version": 1,
   "scenarios": [
     "hoi4_1936",
-    "hoi4_1939"
+    "hoi4_1939",
+    "blank_base"
   ],
   "area_tolerance_degrees2": 1e-09,
   "description": "Fourth wave of HOI4 interwar border refinements, applied after hoi4_border_refinements.geometry_splits.json.",
@@ -31,7 +32,17 @@
         "suffix": "REST",
         "name_en": "Utena County (Lithuanian part)",
         "name_zh": "乌田纳县（立陶宛控制部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Utena County · Remainder",
+            "name_zh": "乌田纳县 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Utena County · Remainder",
+            "name_zh": "乌田纳县 · 余部"
+          }
+        }
       },
       "notes": "Ignalina, Turmantas and the site of later Visaginas lay on the Polish side of the 1922–1939 line (OpenHistoricalMap 1924–1938 Poland outline); a small second slice west of Molėtai sits on the same line.",
       "sources": [
@@ -156,7 +167,17 @@
         "suffix": "REST",
         "name_en": "Pytalovsky District (Soviet part)",
         "name_zh": "皮塔洛夫斯基区（苏联部分）",
-        "full_name": true
+        "full_name": true,
+        "scenario_names": {
+          "blank_base": {
+            "name_en": "Pytalovsky District · Remainder",
+            "name_zh": "皮塔洛夫斯基区 · 余部"
+          },
+          "tno_1962": {
+            "name_en": "Pytalovsky District · Remainder",
+            "name_zh": "皮塔洛夫斯基区 · 余部"
+          }
+        }
       },
       "notes": "Abrene district was Latvian from 1920 to 1940 (OpenHistoricalMap 1920–1940 Latvia outline).",
       "sources": [

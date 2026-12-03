@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from collections import defaultdict
 from copy import deepcopy
-from itertools import combinations
 import argparse
+import functools
 import json
 from pathlib import Path
 import sys
@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import numpy as np
 import shapely
 from pyproj import Geod
 from shapely.geometry import LineString, shape, mapping
@@ -95,6 +96,16 @@ def entry_parts(entry):
 
 def entry_child_ids(entry, parent):
     return [parent + "__SPLIT_" + part["suffix"] for part in entry_parts(entry)]
+
+
+def scenario_entry(entry, scenario):
+    """Apply a part's per-scenario name override (``scenario_names: {scenario: {name_en, name_zh}}``)."""
+    entry = deepcopy(entry)
+    for key in ("parts", "remainder", "inside", "outside"):
+        definitions = entry.get(key)
+        for part in definitions if isinstance(definitions, list) else [definitions] if definitions else []:
+            part.update(part.pop("scenario_names", {}).get(scenario, {}))
+    return entry
 
 
 def load_cut_geometry(spec, rules_dir):
@@ -186,6 +197,217 @@ def compile_external_parts(rules, rules_dir, topology, lineage=None):
     return result
 
 
+NODE_DISTANCE = 1e-9
+
+
+def _segments(lines):
+    # Unique segments: a mask edge lying on the outline would otherwise appear twice, and polygonize
+    # drops the faces around a doubled edge.
+    unique = {tuple(sorted(pair)) for line in lines
+              for pair in zip(line.coords, list(line.coords)[1:]) if pair[0] != pair[1]}
+    return [LineString(pair) for pair in sorted(unique)]
+
+
+def cut_linework(original, polygons):
+    """Crossings of the masks with the parent's outline, and the mask lines inside the parent.
+
+    Clipping each mask in turn computes every crossing again in a separate overlay; the copies differ in
+    the last bits, so sibling and neighbour edges stop matching exactly. With ``exact_noding`` the
+    crossings are computed once here, inserted into the shared arcs, and reused by every side.
+    """
+    boundary = original.boundary
+    lines = shapely.union_all([boundary, *[polygon.boundary for polygon in polygons]])
+    known = {tuple(p) for p in shapely.get_coordinates(boundary)}
+    interior, outline = [], []
+    for piece in shapely.get_parts(lines):
+        middle = piece.interpolate(0.5, normalized=True)
+        if boundary.distance(middle) < NODE_DISTANCE:
+            outline.append(piece)
+        elif original.contains(middle):
+            interior.append(piece)
+    # Walk the noded outline back into whole rings: each crossing then sits between the two original
+    # vertices of the segment it was computed on. Guessing by distance fails on hairline spikes, where
+    # both edges of the spike pass within 1e-17 of the crossing.
+    crossings = defaultdict(set)
+    for line in shapely.get_parts(shapely.line_merge(shapely.MultiLineString(outline))):
+        coords = [tuple(p) for p in line.coords]
+        closed = coords[0] == coords[-1]
+        if closed:
+            coords = coords[:-1]
+        anchors = [i for i, p in enumerate(coords) if p in known]
+        for i, point in enumerate(coords):
+            if point in known:
+                continue
+            before = [a for a in anchors if a < i] or ([anchors[-1]] if closed and anchors else [])
+            after = [a for a in anchors if a > i] or ([anchors[0]] if closed and anchors else [])
+            crossings[point].add(tuple(sorted((coords[before[-1]], coords[after[0]])))
+                                 if before and after else None)
+    return dict(crossings), interior
+
+
+def arc_index_tree(topology):
+    envelopes = [shapely.envelope(shapely.multipoints(arc)) for arc in topology["arcs"]]
+    return shapely.STRtree(envelopes)
+
+
+def _nearest_segment(arc, point):
+    coords = np.asarray(arc, dtype=float)
+    a, b = coords[:-1], coords[1:]
+    d = b - a
+    length2 = (d * d).sum(axis=1)
+    t = np.where(length2 > 0, ((point - a) * d).sum(axis=1) / np.where(length2 > 0, length2, 1), 0)
+    closest = a + np.clip(t, 0, 1)[:, None] * d
+    distance = np.hypot(*(closest - point).T)
+    k = int(distance.argmin())
+    return k, float(distance[k]), float(t[k])
+
+
+def assign_crossings(topology, row, crossings, inserts, tree):
+    """Node the parent's own segment each crossing was computed on, and every neighbour arc passing
+    within NODE_DISTANCE of it (outlines that run along each other without sharing vertices)."""
+    own = set(arc_ids(row["arcs"]))
+    segments = defaultdict(list)
+    for index in own:
+        arc = topology["arcs"][index]
+        for k, (a, b) in enumerate(zip(arc, arc[1:])):
+            segments[tuple(sorted((tuple(a), tuple(b))))].append((index, k))
+    for point, keys in crossings.items():
+        location = np.asarray(point, dtype=float)
+        placed = [hit for key in keys if key for hit in segments.get(key, ())]
+        if not placed:
+            index = min(own, key=lambda index: _nearest_segment(topology["arcs"][index], location)[1])
+            placed = [(index, _nearest_segment(topology["arcs"][index], location)[0])]
+        for index, k in placed:
+            inserts[index][k].add(point)
+        for index in tree.query(shapely.Point(point), predicate="dwithin", distance=NODE_DISTANCE):
+            index = int(index)
+            if index in own:
+                continue
+            k, distance, t = _nearest_segment(topology["arcs"][index], location)
+            if distance < NODE_DISTANCE and 0 < t < 1:
+                inserts[index][k].add(point)
+
+
+def _on_segment(coords, a, b):
+    """Runs of consecutive ``coords`` within NODE_DISTANCE of segment a-b, strictly between its ends."""
+    d = b - a
+    length2 = float((d * d).sum())
+    if length2 == 0 or not len(coords):
+        return []
+    t = ((coords - a) * d).sum(axis=1) / length2
+    closest = a + np.clip(t, 0, 1)[:, None] * d
+    hit = (np.hypot(*(closest - coords).T) < NODE_DISTANCE) & (t > 0) & (t < 1)
+    runs, current = [], []
+    for row, flag in zip(coords.tolist(), hit):
+        if flag:
+            current.append(tuple(row))
+        elif current:
+            runs.append(current)
+            current = []
+    return runs + ([current] if current else [])
+
+
+def node_arcs(topology, inserts, tree):
+    """Insert the crossings; a segment that gets one also takes the neighbour vertices lying on it.
+
+    TNO has T-junctions where a neighbour's vertex sits on a long edge without being one of its vertices.
+    Bending that edge at a crossing would push such a vertex across it, so it is inserted as well."""
+    # Neighbour runs are read from the arcs as they were before any insertion.
+    snapshot = {index: np.asarray(topology["arcs"][index], dtype=float) for index in inserts}
+    original = lambda index: snapshot[index] if index in snapshot else np.asarray(topology["arcs"][index], dtype=float)
+    for index, by_segment in inserts.items():
+        arc = topology["arcs"][index]
+        noded = [arc[0]]
+        for k, (a, b) in enumerate(zip(arc, arc[1:])):
+            distance = lambda p: (p[0]-a[0])**2 + (p[1]-a[1])**2
+            crossings = sorted(by_segment.get(k, ()), key=distance)
+            runs = []
+            if crossings:
+                start, end = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+                for other in tree.query(LineString([a, b]), predicate="dwithin", distance=NODE_DISTANCE):
+                    if int(other) != index:
+                        # Keep the neighbour's own order: its vertices can fold back by 1e-13 along the edge.
+                        for run in _on_segment(original(int(other)), start, end):
+                            runs.append(run if distance(run[0]) <= distance(run[-1]) else run[::-1])
+            sequence = [p for run in sorted(runs, key=lambda run: distance(run[0])) for p in run]
+            for point in crossings:
+                # A crossing can fall inside a neighbour run's span; put it where it lies along the edge.
+                position = next((i for i, p in enumerate(sequence) if distance(p) > distance(point)), len(sequence))
+                sequence.insert(position, point)
+            seen = {tuple(a), tuple(b)}
+            for p in sequence:
+                if p not in seen:
+                    seen.add(p)
+                    noded.append(list(p))
+            noded.append(b)
+        topology["arcs"][index] = noded
+
+
+def screen_insertions(topology, row, inserts, tree, arc_features, by_id):
+    """Try each arc's insertions on a scratch copy and keep only those that leave every parcel on that
+    arc valid. Returns None when one of the parent's own arcs cannot take its crossings.
+
+    TNO has hairline spikes whose return edge grazes an earlier vertex by 1e-15; bending such an edge by
+    a crossing flips that vertex to the other side. A neighbour arc that cannot take the point keeps its
+    old T-junction; a parent whose own outline cannot take it keeps sequential clipping.
+    """
+    own = set(arc_ids(row["arcs"]))
+    kept = {}
+    for index, by_segment in inserts.items():
+        scratch = dict(topology)
+        scratch["arcs"] = list(topology["arcs"])
+        node_arcs(scratch, {index: by_segment}, tree)
+        if all(_decode_geometry(scratch, by_id[fid]).is_valid or not _decode_geometry(topology, by_id[fid]).is_valid
+               for fid in arc_features[index]):
+            kept[index] = by_segment
+        elif index in own:
+            return None
+    return kept
+
+
+def noded_partition(original, interior, polygons, keep_remainder):
+    """Faces of the already noded outline plus the interior mask lines, each given to the first mask
+    holding it (the remainder takes the rest), merged without another overlay."""
+    rings = [ring for polygon in shapely.get_parts(original) for ring in [polygon.exterior, *polygon.interiors]]
+    faces = [face for face in shapely.get_parts(shapely.polygonize(_segments([*rings, *interior])).geoms)
+             if original.contains(face.point_on_surface())]
+    groups = [[] for _ in range(len(polygons) + (1 if keep_remainder else 0))]
+    for face in faces:
+        probe = face.point_on_surface()
+        index = next((i for i, polygon in enumerate(polygons) if polygon.contains(probe)), None)
+        if index is None:
+            if not keep_remainder:
+                raise ValueError("Split without remainder must cover parent")
+            index = len(polygons)
+        groups[index].append(face)
+    return [shapely.coverage_union_all(group) if group else shapely.Polygon() for group in groups]
+
+
+def absorb_specks(parts, limit, exact=False):
+    """Hand each detached bit smaller than ``limit`` to the sibling it touches most.
+
+    Sequential clipping against masks drawn on a different resolution leaves float residue of a few
+    square metres; publishing rounds such bits into degenerate rings. Moving them between siblings keeps
+    the parent's ground unchanged.
+    """
+    parts = list(parts)
+    for index, part in enumerate(parts):
+        components = sorted(getattr(part, "geoms", [part]), key=lambda c: c.area, reverse=True)
+        kept = components[:1]
+        for component in components[1:]:
+            halo = component.buffer(1e-7)
+            shares = [(halo.intersection(other).area, other_index) for other_index, other in enumerate(parts)
+                      if other_index != index and component.area < limit and halo.intersects(other)]
+            if not shares:
+                kept.append(component)
+                continue
+            target = max(shares)[1]
+            merge = shapely.coverage_union_all if exact else shapely.union_all
+            parts[target] = merge([parts[target], component])
+        parts[index] = kept[0] if len(kept) == 1 else shapely.MultiPolygon(kept)
+    return parts
+
+
 def split_topology(topology, rules, lineage=None):
     validate_partition_plan(rules)
     result = _absolute_topology(topology)
@@ -194,7 +416,37 @@ def split_topology(topology, rules, lineage=None):
     lineage = lineage or {}
     splits, additions, geometries, measurements = {}, [], {}, []
     cuts = defaultdict(list)
+    exact = bool(rules.get("exact_noding"))
     tolerance = rules["area_tolerance_degrees2"]
+    interiors = {}
+    if exact:
+        inserts = defaultdict(lambda: defaultdict(set))
+        tree = arc_index_tree(result)
+        arc_features = defaultdict(set)
+        for row in rows:
+            for index in arc_ids(row.get("arcs", [])):
+                arc_features[index].add(row["properties"]["id"])
+        for entry in rules["entries"]:
+            polygons = [shape(entry["polygon"])] if "polygon" in entry else [shape(part["polygon"]) for part in entry["parts"]]
+            for parent in entry["feature_ids"]:
+                if parent in by_id and not any(child in by_id for child in entry_child_ids(entry, parent)):
+                    crossings, interior = cut_linework(_decode_geometry(result, by_id[parent]), polygons)
+                    local = defaultdict(lambda: defaultdict(set))
+                    assign_crossings(result, by_id[parent], crossings, local, tree)
+                    local = screen_insertions(result, by_id[parent], local, tree, arc_features, by_id)
+                    if local is None:
+                        print(f"exact noding fell back to clipping: {parent}", file=sys.stderr)
+                        continue
+                    interiors[parent] = interior
+                    for index, by_segment in local.items():
+                        for k, points in by_segment.items():
+                            inserts[index][k].update(points)
+        touched = {fid for index in inserts for fid in arc_features[index]}
+        before = {fid for fid in touched if _decode_geometry(result, by_id[fid]).is_valid}
+        node_arcs(result, inserts, tree)
+        broken = sorted(fid for fid in before if not _decode_geometry(result, by_id[fid]).is_valid)
+        if broken:
+            raise ValueError(f"Exact noding made parcels invalid: {broken[:5]}")
     for entry in rules["entries"]:
         definitions = entry_parts(entry)
         polygons = [shape(entry["polygon"])] if "polygon" in entry else [shape(part["polygon"]) for part in entry["parts"]]
@@ -213,26 +465,52 @@ def split_topology(topology, rules, lineage=None):
             original = _decode_geometry(result, row)
             remaining = original
             parts = []
-            for polygon in polygons:
+            noded = exact and parent in interiors
+            if noded:
+                keep = "polygon" in entry or "remainder" in entry
+                try:
+                    parts = noded_partition(original, interiors[parent], polygons, keep)
+                except ValueError:
+                    raise ValueError(f"Split without remainder must cover parent: {entry['id']}: {parent}")
+                if rules.get("speck_area_degrees2"):
+                    parts = absorb_specks(parts, rules["speck_area_degrees2"], True)
+                if any(p.is_empty or not p.is_valid or p.geom_type not in {"Polygon", "MultiPolygon"} for p in parts)                         or abs(sum(p.area for p in parts) - original.area) > tolerance:
+                    # Crossings from neighbouring parents can meet this outline's own in ways the face
+                    # walk does not resolve; clip this parent the old way on its already noded outline.
+                    print(f"exact noding fell back to clipping: {parent}", file=sys.stderr)
+                    parts, noded = [], False
+            for polygon in (() if noded else polygons):
                 clipped = remaining.intersection(polygon)
                 if clipped.geom_type == "GeometryCollection":
                     clipped = shapely.union_all([g for g in clipped.geoms if g.geom_type in {"Polygon", "MultiPolygon"}])
                 parts.append(clipped)
                 remaining = remaining.difference(polygon)
-            if "polygon" in entry or "remainder" in entry:
+            if noded:
+                pass
+            elif "polygon" in entry or "remainder" in entry:
                 if remaining.geom_type == "GeometryCollection":
                     remaining = shapely.union_all([g for g in remaining.geoms if g.geom_type in {"Polygon", "MultiPolygon"}])
                 parts.append(remaining)
             elif not remaining.is_empty:
                 raise ValueError(f"Split without remainder must cover parent: {entry['id']}: {parent}")
+            if rules.get("speck_area_degrees2") and not noded:
+                parts = absorb_specks(parts, rules["speck_area_degrees2"])
             if any(p.is_empty or not p.is_valid or p.geom_type not in {"Polygon", "MultiPolygon"} for p in parts):
                 raise ValueError(f"Split must produce valid polygonal parts: {entry['id']}: {parent}")
-            drift = original.symmetric_difference(shapely.union_all(parts)).area
-            overlap = sum(a.intersection(b).area for a, b in combinations(parts, 2))
+            union = shapely.union_all(parts)
+            if original.symmetric_difference(union).area > tolerance:
+                # GEOS's cascaded union drops ground on some dense TNO parcels (SAU-862 lost 0.057 deg²);
+                # folding the parts one at a time does not.
+                union = functools.reduce(lambda a, b: a.union(b), parts)
+            drift = original.symmetric_difference(union).area
+            # Overlap as area counted twice: pairwise intersections misreport on dense parcels where one
+            # piece nests in another's notch (GEOS returned the whole piece for several TNO parcels).
+            overlap = max(0.0, sum(p.area for p in parts) - union.area)
             if drift > tolerance or overlap > tolerance or abs(sum(p.area for p in parts)-original.area) > tolerance:
                 raise ValueError(f"Split coverage mismatch: {parent}")
             splits[parent] = children
-            for index in arc_ids(row["arcs"]):
+            for index in (() if noded else arc_ids(row["arcs"])):
+                # Exact mode noded the arcs up front; a parent that fell back still needs its cuts.
                 cuts[index].extend(polygon.boundary for polygon in polygons)
             for child, part, definition in zip(children, parts, definitions):
                 props = deepcopy(row["properties"])
@@ -278,12 +556,17 @@ def run_scenario(scenario_dir, rules):
     after, splits, measurements = split_topology(before, rules, feature_splits)
     if not splits:
         return {"changed": 0, "measurements": []}
-    owners = read(scenario_dir / "owners.by_feature.json")["owners"]
-    cores = read(scenario_dir / "cores.by_feature.json")["cores"]
-    controller_path = scenario_dir / "controllers.by_feature.json"
-    controllers = read(controller_path)["controllers"] if controller_path.exists() else owners
-    assignments = {child: dict(parent_id=parent, owner=owners[parent], controller=controllers[parent], cores=cores[parent])
-                   for parent, children in splits.items() for child in children}
+    lineage = {child: parent for parent, children in splits.items() for child in children}
+    if scenario_dir.name == "blank_base":
+        # blank_base is ownerless: children carry no assignment rows.
+        assignments = {}
+    else:
+        owners = read(scenario_dir / "owners.by_feature.json")["owners"]
+        cores = read(scenario_dir / "cores.by_feature.json")["cores"]
+        controller_path = scenario_dir / "controllers.by_feature.json"
+        controllers = read(controller_path)["controllers"] if controller_path.exists() else owners
+        assignments = {child: dict(parent_id=parent, owner=owners[parent], controller=controllers[parent], cores=cores[parent])
+                       for child, parent in lineage.items()}
     feature_splits.update(splits)
 
     def leaves(fid):
@@ -299,8 +582,8 @@ def run_scenario(scenario_dir, rules):
     shared_names = read(ROOT / "data/locales.json")["geo"]
     for row in after["objects"]["political"]["geometries"]:
         props = row["properties"]
-        if props["id"] in assignments:
-            parent = assignments[props["id"]]["parent_id"]
+        if props["id"] in lineage:
+            parent = lineage[props["id"]]
             source_names = patch["geo"].get("id::"+parent) or patch["geo"].get(parent) or shared_names.get("id::"+parent, {})
             for lang in ("en", "zh") if not props.pop("full_name", False) else ():
                 suffix = props["name_"+lang].rsplit(" · ", 1)[-1]
@@ -308,6 +591,8 @@ def run_scenario(scenario_dir, rules):
             props["name"] = props["name_en"]
             props["aliases"] = list(dict.fromkeys([*props.get("aliases", []), *source_names.values()]))
             patch["geo"]["id::"+props["id"]] = {"en": props["name_en"], "zh": props["name_zh"]}
+    # The frontend resolves split names through the patch's id:: keys, so the patch must be registered.
+    manifest.setdefault("geo_locale_patch_url", f"data/scenarios/{scenario_dir.name}/geo_locale_patch.json")
     write_json(scenario_dir / "manifest.json", manifest)
     write_json(scenario_dir / "geo_locale_patch.json", patch)
     write(topology_path, after)
@@ -329,7 +614,7 @@ def main(argv=None):
     external = any("polygon_source" in part for entry in rules["entries"] for part in entry.get("parts", []))
     for scenario in scenarios:
         # An entry may narrow the file's scenarios with its own "scenarios" list.
-        scoped = {**rules, "entries": [entry for entry in rules["entries"]
+        scoped = {**rules, "entries": [scenario_entry(entry, scenario) for entry in rules["entries"]
                                        if scenario in entry.get("scenarios", [scenario])]}
         if external:
             directory = ROOT / "data/scenarios" / scenario

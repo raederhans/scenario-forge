@@ -26,6 +26,12 @@
     ]
   },
   "scenario_feature_splits": {
+    "blank_base": {
+      "HU110": [
+        "HU110__SPLIT_BUDA",
+        "HU110__SPLIT_PEST"
+      ]
+    },
     "hoi4_1936": {
       "HU110": [
         "HU110__SPLIT_BUDA",
@@ -42,7 +48,8 @@
   "scenarios": [
     "modern_world",
     "hoi4_1936",
-    "hoi4_1939"
+    "hoi4_1939",
+    "blank_base"
   ],
   "semantics": "Copy parent paint and list membership to all children; explicit child paint wins. Runtime authority: scenario manifest hierarchy_overrides.feature_splits.",
   "version": 1
