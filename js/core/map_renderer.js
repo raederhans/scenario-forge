@@ -71,6 +71,7 @@ import { readPoliticalRenderPolicy, writePoliticalRenderMode, writePoliticalIdRa
 import { collectPoliticalRasterDisplayFeatures, collectPoliticalRasterDisplayFeaturesAsync } from "./renderer/political_id_raster_source.js";
 import { createPoliticalIdRasterRuntimeOwner } from "./renderer/political_id_raster_runtime_owner.js";
 import { createTnoRasterSceneOwner } from "./renderer/tno_raster_scene_owner.js";
+import { createPoliticalWorldBaseOwner } from "./renderer/political_world_base.js";
 import { createOverviewFrameOwner } from "./renderer/overview_frame_owner.js";
 import { createNavigationSceneOwner } from "./renderer/navigation_scene_owner.js";
 import { createLabelDrawSnapshotOwner } from "./renderer/label_draw_snapshot.js";
@@ -644,6 +645,7 @@ let countryFillPaletteOwner = null;
 let geometryRasterRuntimeOwner = null;
 let politicalIdRasterRuntimeOwner = null;
 let tnoRasterSceneOwner = null;
+let politicalWorldBaseOwner = null;
 let tnoRasterSceneFailure = "";
 let politicalPassUsesDirectScene = false;
 let politicalEntriesInvalidationEpoch = 0;
@@ -3145,6 +3147,8 @@ function resetPoliticalRasterPolicy() {
   physicalViewportCacheOwner?.clear();
   politicalIdRasterRuntimeOwner?.dispose();
   politicalIdRasterRuntimeOwner = null;
+  politicalWorldBaseOwner?.dispose();
+  politicalWorldBaseOwner = null;
   tnoRasterSceneOwner?.dispose();
   tnoRasterSceneOwner = null;
   tnoRasterSceneFailure = "";
@@ -3199,6 +3203,7 @@ function getTnoRasterSceneOwner() {
       getDirectFrame: () => politicalIdRasterRuntimeOwner?.getDirectFrame(),
       getNavigationSnapshot: () => politicalIdRasterRuntimeOwner?.getNavigationSnapshot(),
       getOverviewFrame: () => politicalIdRasterRuntimeOwner?.getOverviewFrame(),
+      getWorldBaseLayer: (transform, dpr) => politicalWorldBaseOwner?.getLayer(transform, dpr),
       capturePublishedColorBaseline: options => politicalIdRasterRuntimeOwner?.capturePublishedColorBaseline(options),
       ensurePassCoverage: transform => {
         const canvas = rendererSurfaceHost.getMapCanvas();
@@ -3226,6 +3231,34 @@ function getTnoRasterSceneOwner() {
     },
   });
   return tnoRasterSceneOwner;
+}
+
+function getPoliticalSceneSource() {
+  const source = politicalIdRasterRuntimeOwner?.getSceneSource();
+  return source?.sceneKey === [runtimeState.activeScenarioId, runtimeState.sceneGeneration].join(":") ? source : null;
+}
+
+function getPoliticalWorldBaseOwner() {
+  politicalWorldBaseOwner ||= createPoliticalWorldBaseOwner({
+    // A scenario's features arrive in stages. Plain land stands in for the missing ones.
+    getSource: () => {
+      const source = getPoliticalSceneSource();
+      return source && runtimeState.activeScenarioManifest?.detail_chunk_manifest_url
+        && runtimeState.scenarioPoliticalChunkData?.globalCoverage !== true
+        ? { ...source, land: runtimeState.landBgData?.features } : source;
+    },
+    getProjection: () => rendererSurfaceHost.getProjection(),
+    getGround: () => {
+      const sea = getOceanBaseFillColor(), oceanStyle = getOceanStyleConfig();
+      return { sea, land: globalThis.d3.interpolateRgb(sea, LAND_FILL_COLOR)(0.35), tones: doesOceanStyleRequireBathymetry(oceanStyle)
+        ? getBathymetryTextureRuntime().getToneSurface({ oceanStyle, baseRgb: globalThis.d3.rgb(sea) }) : null };
+    },
+    createGpu: () => getTnoRasterSceneOwner().createWorldBaseGpu(),
+    onReady: () => {
+      if (runtimeState.renderPhase !== RENDER_PHASE_IDLE) requestRendererRender("political-world-base-ready");
+    },
+  });
+  return politicalWorldBaseOwner;
 }
 
 function getPoliticalIdRasterRuntimeOwner() {
@@ -3756,7 +3789,13 @@ const getDrawCanvasOrchestrationOwner = lazyOwner(() => createDrawCanvasOrchestr
       const directScene = isTnoRasterSceneSelected();
       const gesture = runtimeState.renderPhase === RENDER_PHASE_INTERACTING
         || runtimeState.renderPhase === RENDER_PHASE_SETTLING;
-      if (!exportRenderInProgress && directScene && gesture) politicalIdRasterRuntimeOwner?.updateNavigationDemand(transform);
+      if (!exportRenderInProgress && directScene && gesture) {
+        // Continuous input can outrun every exact frame after a scenario switch.
+        // The features are still prepared, in slices, so that the base can appear.
+        if (!getPoliticalSceneSource()) getPoliticalIdRasterRuntimeOwner().prepareSource();
+        politicalIdRasterRuntimeOwner.updateNavigationDemand(transform);
+        getPoliticalWorldBaseOwner().update({ moving: true });
+      }
       const drawn = !exportRenderInProgress && (directScene
         ? !!tnoRasterSceneOwner?.presentNavigation(transform, politicalIdRasterRuntimeOwner?.getNavigationSnapshot(), { refresh: false,
           allowPartialPasses: gesture,
@@ -3790,6 +3829,7 @@ const getDrawCanvasOrchestrationOwner = lazyOwner(() => createDrawCanvasOrchestr
         targetTransform: cloneZoomTransform(transform),
         transform: presented ? cloneZoomTransform(transform) : cache.lastFrame?.transform,
       };
+      if (!exportRenderInProgress && phase === RENDER_PHASE_IDLE && isTnoRasterSceneSelected()) getPoliticalWorldBaseOwner().update({ moving: false });
       if (presented) {
         getRendererViewportUpdateOwner().applyViewportTransform(transform);
         getRendererFitProjectionOwner().syncRegionalFrameClip(transform, getOceanBaseFillColor());
@@ -13055,6 +13095,8 @@ function resetRendererTransactionState({
   contextLayerRenderScheduler.reset();
   politicalIdRasterRuntimeOwner?.dispose();
   politicalIdRasterRuntimeOwner = null;
+  politicalWorldBaseOwner?.dispose();
+  politicalWorldBaseOwner = null;
   tnoRasterSceneOwner?.dispose();
   tnoRasterSceneOwner = null;
   tnoRasterSceneFailure = "";
@@ -13364,6 +13406,7 @@ export function getPoliticalIdRasterDiagnostics(options) {
     canvasResources: getRenderCacheOwner().getSurfaceDiagnostics(),
     scene: { active: false, frames: 0, textureUploads: 0, bytes: 0,
       ...tnoRasterSceneOwner?.getDiagnostics(options), failure: tnoRasterSceneFailure,
+      worldBase: politicalWorldBaseOwner?.getStats() || null,
       borderCanvas: borderCanvasPreparationOwner?.getStats(),
       physicalCanvas: { ...physicalViewportCacheOwner?.getStats(), fullWorld: false, pending: !!physicalViewportCacheOwner?.getPendingPromise() } },
     waterPreparation: scenarioRegionOverlayRenderOwner?.getPreparationDiagnostics(),

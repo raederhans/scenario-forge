@@ -60,3 +60,22 @@ test('late scenario overlay leaves the current bathymetry bitmap active', async 
   assert.equal(overlay.bitmap.url, 'new.png');
   assert.deepEqual(overlay.bounds, [-20, -10, 20, 10]);
 });
+
+test('the indexed sea follows the loaded data and the style colors', async () => {
+  const oceanStyle = { experimentalAdvancedStyles: true, preset: 'bathymetry_soft', opacity: 1, scale: 1 };
+  const baseRgb = { r: 100, g: 150, b: 200 };
+  const h = harness({ loadImageBitmap: async url => bitmap(url) });
+  assert.equal(h.runtime.getToneSurface({ oceanStyle: { ...oceanStyle, opacity: 0 }, baseRgb }), null);
+  assert.equal(h.runtime.getToneSurface({ oceanStyle, baseRgb }).key, null);
+  await h.runtime.ensure();
+  const first = h.runtime.getToneSurface({ oceanStyle, baseRgb });
+  assert.ok(first.key);
+  assert.equal(h.runtime.getToneSurface({ oceanStyle, baseRgb }), first);
+  const recolored = h.runtime.getToneSurface({ oceanStyle, baseRgb: { r: 10, g: 20, b: 30 } });
+  assert.equal(recolored.key, first.key);
+  assert.notDeepEqual(recolored.colors, first.colors);
+  h.runtime.setScenarioOverlayUrl('overlay');
+  assert.equal(h.runtime.getToneSurface({ oceanStyle, baseRgb }).key, null);
+  await h.runtime.ensure();
+  assert.notEqual(h.runtime.getToneSurface({ oceanStyle, baseRgb }).key, first.key);
+});

@@ -6,6 +6,7 @@ import { getUncoveredRectangles, getUncoveredRatio } from "./political_id_raster
 const POLITICAL_TEXTURE_LIMIT = 80 * 1024 * 1024;
 const SCENE_TEXTURE_LIMIT = 160 * 1024 * 1024;
 const POLITICAL_TEXTURE_HARD_LIMIT = scaleRasterViewportBudget(POLITICAL_TEXTURE_LIMIT, RASTER_BUDGET_MAX_PIXELS, 1);
+const WORLD_BASE_TEXTURE_LIMIT = 32 * 1024 * 1024;
 const validTransform = value => !!value && [value.x, value.y, value.k].every(Number.isFinite) && value.k > 0;
 const validLayout = value => !!value && [value.offsetX ?? 0, value.offsetY ?? 0].every(Number.isFinite);
 
@@ -15,7 +16,7 @@ export function createTnoRasterSceneOwner({
 } = {}) {
   const resourceOwner = Symbol("tno-raster-scene");
   const revisions = new Map();
-  let canvas = null, compositor = null, mapCanvas = null, politicalGpu = null;
+  let canvas = null, compositor = null, mapCanvas = null, politicalGpu = null, worldBaseGpu = null;
   let active = false, disposed = false, previousVisibility = null;
   let fallbackReason = "not-presented", totalFrameMs = 0, view = null;
   let published = null, overview = null, publications = 0, retainedFrames = 0, usingOverview = false;
@@ -123,6 +124,8 @@ export function createTnoRasterSceneOwner({
   function releaseSurface() {
     cancelPublicationPreparation();
     hide("surface-replaced");
+    worldBaseGpu?.dispose();
+    worldBaseGpu = null;
     compositor?.dispose();
     compositor = null;
     politicalGpu = null;
@@ -184,6 +187,13 @@ export function createTnoRasterSceneOwner({
       hide(`gpu-unavailable: ${error.message}`);
       throw error;
     }
+  }
+  // An independent political instance in the shared context. It survives the
+  // replacement of the sharp frame, so it has its own fixed allowance.
+  function createWorldBaseGpu() {
+    const { gl } = ensureSurface();
+    worldBaseGpu = createGpu({ canvas, gl, maxTextureBytes: WORLD_BASE_TEXTURE_LIMIT });
+    return worldBaseGpu;
   }
   function notePassCommit(name) {
     cancelPublicationPreparation();
@@ -280,14 +290,19 @@ export function createTnoRasterSceneOwner({
     }
     if (composedWithOverview) addScene(overview.frame, overview.passes, overview.names);
     addScene(frame, passes, names, clip);
-    const missing = [];
+    const missing = [], groundGaps = [];
     const ratios = {};
+    let isGround = true;
     for (const [name, rectangles] of regions) {
       const gaps = getUncoveredRectangles(rectangles, viewport);
+      // The world base replaces the ground: the political layer and whatever is
+      // painted under it. Missing overlays above it are simply left out.
+      if (isGround) groundGaps.push(...gaps);
+      if (name === "political") isGround = false;
       ratios[name] = gaps.reduce((sum, rect) => sum + rect.width * rect.height, 0) / (viewport.width * viewport.height);
       missing.push(...gaps);
     }
-    const result = { politicalUncoveredRatio: ratios.political, passUncoveredRatios: ratios,
+    const result = { politicalUncoveredRatio: ratios.political, passUncoveredRatios: ratios, groundGaps,
       sceneIncompleteRatio: 1 - getUncoveredRatio(missing, viewport) };
     coverageCache = { key, result };
     if (stageTimingsEnabled) {
@@ -297,6 +312,31 @@ export function createTnoRasterSceneOwner({
         tileKeys: (frame.plan.tiles || []).map(tile => tile.key), tileCount: frame.plan.tiles?.length || 0 });
     }
     return result;
+  }
+  function setVisible(transform, dpr) {
+    if (previousVisibility === null) previousVisibility = mapCanvas.style.visibility || "";
+    mapCanvas.style.visibility = "hidden";
+    canvas.style.display = "block";
+    active = true;
+    view = { x: transform.x, y: transform.y, k: transform.k, dpr, width: mapCanvas.width, height: mapCanvas.height };
+  }
+  // Without a usable sharp frame the 2D canvas underneath still shows whatever
+  // it last painted, at the old camera. The world base follows the view instead.
+  function presentWorldBase(transform, reason) {
+    const dpr = h.getDpr?.(), draw = h.getWorldBaseLayer?.(transform, dpr);
+    if (!draw) return false;
+    const { width, height } = mapCanvas;
+    canvas.style.width = mapCanvas.style.width || `${width / dpr}px`;
+    canvas.style.height = mapCanvas.style.height || `${height / dpr}px`;
+    try {
+      compositor.render({ width, height, layers: [{ name: "world-base", draw }], preserveLayers: true,
+        reservedTextureBytes: politicalGpu?.getStats().gpuTextureBytes || 0 });
+    } catch { return false; }
+    setVisible(transform, dpr);
+    composedWithOverview = false; usingOverview = false; partialPasses = true;
+    fallbackReason = reason; lastPresentationState = "world-base";
+    politicalUncoveredRatio = 1; passUncoveredRatios = {}; sceneIncompleteRatio = 1;
+    return true;
   }
   // allowPartialPasses: while the view moves, a retained pass texture that no
   // longer covers the viewport is composed over its painted extent and the
@@ -314,13 +354,17 @@ export function createTnoRasterSceneOwner({
     if (publicationPreparation && !preparationCurrent(publicationPreparation, { identity: !refresh })) cancelPublicationPreparation();
     if (disposed) return hide("disposed");
     if (!compositor?.isAvailable() || surface.getMapCanvas() !== mapCanvas) return hide("surface-unavailable");
+    // A still view keeps the 2D canvas unless the scene is already in front of
+    // it: that canvas is exact for its own camera until the first gesture.
+    const unavailable = reason => (allowPartialPasses || holdPartialUntilExact && active)
+      && validTransform(transform) && presentWorldBase(transform, reason) ? allowPartialPasses : hide(reason);
     const navigation = navigationSnapshot && published;
     let frame = navigation ? navigationSnapshot : h.getDirectFrame();
-    if (!frame || frame.complete === false || frame.gpu !== politicalGpu || !frame.gpu?.isAvailable()) return hide("direct-frame-unavailable");
+    if (!frame || frame.complete === false || frame.gpu !== politicalGpu || !frame.gpu?.isAvailable()) return unavailable("direct-frame-unavailable");
     if (!validTransform(transform) || !validTransform(frame.transform) || !validLayout(frame.layout)
-      || !Number.isFinite(frame.dpr) || frame.dpr <= 0) return hide("invalid-direct-frame");
+      || !Number.isFinite(frame.dpr) || frame.dpr <= 0) return unavailable("invalid-direct-frame");
     const dpr = h.getDpr?.() ?? frame.dpr;
-    if (dpr !== frame.dpr) return hide("direct-frame-dpr-mismatch");
+    if (dpr !== frame.dpr) return unavailable("direct-frame-dpr-mismatch");
     const width = mapCanvas.width, height = mapCanvas.height;
     // Match the editor's logical surface, not the bordered container's content
     // box. Percentage sizing would shrink only the GPU layer by the borders.
@@ -408,7 +452,8 @@ export function createTnoRasterSceneOwner({
       if (name === "political") {
         layers.push({ name, clip, draw: output => {
           if (frame.drawTiles) frame.gpu.setDrawTiles(frame.drawTiles, frame.revision ?? frame);
-          if (navigation) frame.gpu.setPalette(frame.palette, frame.paletteKey);
+          // Outdated tiles need their own colors: the live palette no longer has their features.
+          if (navigation || frame.superseded) frame.gpu.setPalette(frame.palette, frame.paletteKey);
           frame.gpu.drawLayer({ ...output, transform: directTransform });
         } });
         continue;
@@ -417,7 +462,7 @@ export function createTnoRasterSceneOwner({
       const source = saved || h.getPassCanvas(name);
       const reference = saved?.reference || h.getPassReferenceTransform(name);
       const layout = saved?.layout || h.getPassLayout(name);
-      if (!source || source.width <= 0 || source.height <= 0 || !validTransform(reference) || !validLayout(layout)) return hide(`pass-unavailable:${name}`);
+      if (!source || source.width <= 0 || source.height <= 0 || !validTransform(reference) || !validLayout(layout)) return unavailable(`pass-unavailable:${name}`);
       const scale = transform.k / reference.k;
       const x = transform.x - reference.x * scale, y = transform.y - reference.y * scale;
       const layerTransform = { a: scale * (saved?.scaleX || 1), d: scale * (saved?.scaleY || 1),
@@ -426,7 +471,7 @@ export function createTnoRasterSceneOwner({
       if (!composedWithOverview && (layerTransform.e > 1e-6 || layerTransform.f > 1e-6
         || layerTransform.e + source.width * scale < width - 1e-6
         || layerTransform.f + source.height * scale < height - 1e-6)) {
-        if (!(partialAllowed && saved)) return hide("pass-coverage");
+        if (!(partialAllowed && saved)) return unavailable("pass-coverage");
         uncoveredPass = true;
       }
       const revision = saved?.revision ?? (revisions.get(name) || 0);
@@ -439,6 +484,13 @@ export function createTnoRasterSceneOwner({
     if (navigation && measuredCoverage.politicalUncoveredRatio > 0) {
       if (!partialAllowed) return hide("direct-frame-coverage");
       uncoveredPass = true;
+    }
+    const outdated = partialAllowed && !navigation && frame.superseded;
+    const clips = outdated ? [{ x: 0, y: 0, width, height }] : measuredCoverage.groundGaps;
+    const worldBase = partialAllowed && clips.length ? h.getWorldBaseLayer?.(transform, dpr) : null;
+    if (worldBase) {
+      layers.splice(layers.findIndex(layer => layer.name === "political"), Number(!!outdated), { name: "world-base",
+        draw: output => worldBase({ ...output, clips }) });
     }
     const start = performance.now();
     try {
@@ -464,13 +516,9 @@ export function createTnoRasterSceneOwner({
             { ...passSnapshots.get(layer.sourceName), textureName: layer.name, scaleX: layer.scaleX, scaleY: layer.scaleY }])) };
         }
       }
-      if (previousVisibility === null) previousVisibility = mapCanvas.style.visibility || "";
-      mapCanvas.style.visibility = "hidden";
-      canvas.style.display = "block";
-      active = true;
+      setVisible(transform, dpr);
       partialPasses = uncoveredPass;
       fallbackReason = "";
-      view = { x: transform.x, y: transform.y, k: transform.k, dpr, width, height };
       account();
       ({ politicalUncoveredRatio, passUncoveredRatios, sceneIncompleteRatio } = measuredCoverage);
       return !(uncoveredPass && !allowPartialPasses) && !(retain && holdPartialUntilExact);
@@ -524,7 +572,7 @@ export function createTnoRasterSceneOwner({
       privateTextureBytes: stats.privateTextureBytes || 0, maxUploadTaskMs: stats.maxUploadTaskMs || 0,
     };
   }
-  return { ensureGpu, preparePublication, cancelPublicationPreparation, present,
+  return { ensureGpu, createWorldBaseGpu, preparePublication, cancelPublicationPreparation, present,
     presentNavigation: (transform, navigationSnapshot, options) => present(transform, { ...options, navigationSnapshot }),
     notePassCommit, clear, dispose, getPresentationState, getDiagnostics, isActive: () => active };
 }

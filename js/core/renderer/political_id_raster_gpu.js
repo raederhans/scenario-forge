@@ -529,7 +529,8 @@ export function createPoliticalIdRasterGpu({
         throw error;
       }
     }
-    function drawLayer({ width, height, transform = {} } = {}) {
+    // clips: draw only inside these output rectangles (top-left device pixels).
+    function drawLayer({ width, height, transform = {}, clips = null } = {}) {
       assertAvailable();
       if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0
         || width > limit || height > limit || !paletteTexture) throw new RangeError("Invalid ID raster frame.");
@@ -557,7 +558,16 @@ export function createPoliticalIdRasterGpu({
         gl.uniform2f(uniforms.extent, resource.width, resource.height);
         gl.uniform2f(uniforms.sampleOffset, resource.sampleOffsetX, resource.sampleOffsetY);
         gl.uniform1i(uniforms.edgeWidth, resource.edgeWidth);
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
+        if (!clips) { gl.drawArrays(gl.TRIANGLES, 0, 6); continue; }
+        gl.enable(gl.SCISSOR_TEST);
+        for (const clip of clips) {
+          const left = Math.max(0, Math.floor(clip.x)), top = Math.max(0, Math.floor(clip.y));
+          const right = Math.min(width, Math.ceil(clip.x + clip.width)), bottom = Math.min(height, Math.ceil(clip.y + clip.height));
+          if (right <= left || bottom <= top) continue;
+          gl.scissor(left, height - bottom, right - left, bottom - top);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+        gl.disable(gl.SCISSOR_TEST);
       }
       draws++;
       return true;

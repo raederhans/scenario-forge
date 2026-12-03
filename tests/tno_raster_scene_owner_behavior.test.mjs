@@ -111,3 +111,37 @@ function harness() {
       outputX: -40, outputY: -20, outputWidth: 400, outputHeight: 300 } };
   return { owner, helpers, compositor, map, passes, currentFrame, setDpr: value => dpr = value };
 }
+
+test("a moving view fills what its textures do not reach with the world base", () => {
+  const h = coverageHarness(1), frames = [], drawn = [];
+  h.compositor.render = ({ layers }) => { frames.push(layers.map(layer => layer.name));
+    layers.find(layer => layer.name === "world-base")?.draw({ width: h.map.width, height: h.map.height }); return true; };
+  h.helpers.getWorldBaseLayer = () => options => drawn.push(options.clips);
+  assert.equal(h.owner.present(h.transform), true);
+  assert.deepEqual(frames.at(-1), ["base", "political", "labels"]);
+  assert.equal(h.owner.present({ ...h.transform, x: 25 }, { refresh: false, allowPartialPasses: true }), true);
+  assert.deepEqual(frames.at(-1), ["base", "world-base", "political", "labels"]);
+  assert.ok(drawn[0].length && drawn[0].every(rect => rect.x === 0 && rect.width === 25 && rect.height === h.map.height));
+  h.owner.dispose();
+});
+
+test("after a pixel ratio change the base follows the view until the exact frame", () => {
+  const h = coverageHarness(1);
+  let base = null;
+  h.helpers.getWorldBaseLayer = () => base;
+  assert.equal(h.owner.present(h.transform), true);
+  h.setDpr(1.5);
+  const moved = { ...h.transform, x: 25 };
+  assert.equal(h.owner.present(moved, { refresh: false, allowPartialPasses: true }), false);
+  assert.equal(h.map.style.visibility, "visible");
+
+  base = () => true;
+  assert.equal(h.owner.present(moved, { refresh: false, allowPartialPasses: true }), true);
+  assert.equal(h.map.style.visibility, "hidden");
+  // The base stays up after the gesture but does not count as the exact frame.
+  assert.equal(h.owner.present(moved, { refresh: false, holdPartialUntilExact: true }), false);
+  assert.equal(h.map.style.visibility, "hidden");
+  assert.equal(h.owner.present(moved), false);
+  assert.equal(h.map.style.visibility, "visible");
+  h.owner.dispose();
+});
