@@ -408,7 +408,72 @@ def absorb_specks(parts, limit, exact=False):
     return parts
 
 
-def split_topology(topology, rules, lineage=None):
+def merge_detached_parts(parts, exact=False):
+    """Keep each part's largest piece; hand every detached piece to the sibling it touches most.
+
+    Masks drawn on another source's parcels leave exclaves where the outlines disagree. Within one parent
+    the siblings share owner and outline, so moving such a piece changes no colour or border between
+    owners. A piece that touches no sibling (an island) stays where it is.
+    """
+    count = lambda items: sum(len(shapely.get_parts(item)) for item in items)
+    for _ in range(3):
+        before = count(parts)
+        parts = absorb_specks(parts, float("inf"), exact)
+        if count(parts) == before:
+            break
+    return parts
+
+
+def fold_exclaves_into_neighbours(result, by_id, geometries, parent_of, owners, exact):
+    """Move a child's detached pieces that touch no sibling into the same-owner parcel they touch most.
+
+    Such pieces are exclaves the parent already had (TNO merged parcels carry many); once the parent is
+    cut small they stand out. Only parcels of the child's owner take them, unsplit neighbours or children
+    of other parents, so no border between owners moves. Returns the unsplit neighbours' new geometries;
+    children are updated in ``geometries``.
+    """
+    children = set(geometries)
+    parents = set(parent_of.values())
+    owner_of = lambda fid: owners.get(parent_of[fid]) if fid in children else owners.get(fid)
+    outside = [fid for fid in by_id if fid not in children and fid not in parents and owners.get(fid) is not None]
+    shapes = {fid: _decode_geometry(result, by_id[fid]) for fid in outside}
+    candidates = [*outside, *sorted(children)]
+    tree = shapely.STRtree([shapes[fid] if fid in shapes else geometries[fid] for fid in candidates])
+    grown = {}
+    current = lambda fid: geometries[fid] if fid in children else grown.get(fid, shapes[fid])
+    merge = shapely.coverage_union_all if exact else shapely.union_all
+    for child in sorted(children):
+        components = sorted(shapely.get_parts(geometries[child]), key=lambda c: c.area, reverse=True)
+        if len(components) < 2:
+            continue
+        owner, kept = owner_of(child), components[:1]
+        for component in components[1:]:
+            halo = component.buffer(1e-7)
+            shares = [(halo.intersection(current(fid)).area, fid)
+                      for fid in (candidates[int(i)] for i in tree.query(halo, predicate="intersects"))
+                      if fid != child and owner_of(fid) == owner]
+            shares = [share for share in shares if share[0] > 0]
+            if not shares:
+                kept.append(component)
+                continue
+            target = max(shares)[1]
+            # Coverage union needs exactly matching edges; a neighbour outside the noded parents may not
+            # have them, and GEOS then raises or returns an invalid shape.
+            try:
+                joined = merge([current(target), component])
+            except shapely.errors.GEOSException:
+                joined = None
+            if joined is None or not joined.is_valid:
+                joined = shapely.union_all([current(target), component])
+            if target in children:
+                geometries[target] = joined
+            else:
+                grown[target] = joined
+        geometries[child] = kept[0] if len(kept) == 1 else shapely.MultiPolygon(kept)
+    return grown
+
+
+def split_topology(topology, rules, lineage=None, owners=None):
     validate_partition_plan(rules)
     result = _absolute_topology(topology)
     rows = result["objects"]["political"]["geometries"]
@@ -474,6 +539,8 @@ def split_topology(topology, rules, lineage=None):
                     raise ValueError(f"Split without remainder must cover parent: {entry['id']}: {parent}")
                 if rules.get("speck_area_degrees2"):
                     parts = absorb_specks(parts, rules["speck_area_degrees2"], True)
+                if rules.get("merge_detached_parts"):
+                    parts = merge_detached_parts(parts, True)
                 if any(p.is_empty or not p.is_valid or p.geom_type not in {"Polygon", "MultiPolygon"} for p in parts)                         or abs(sum(p.area for p in parts) - original.area) > tolerance:
                     # Crossings from neighbouring parents can meet this outline's own in ways the face
                     # walk does not resolve; clip this parent the old way on its already noded outline.
@@ -495,6 +562,8 @@ def split_topology(topology, rules, lineage=None):
                 raise ValueError(f"Split without remainder must cover parent: {entry['id']}: {parent}")
             if rules.get("speck_area_degrees2") and not noded:
                 parts = absorb_specks(parts, rules["speck_area_degrees2"])
+            if rules.get("merge_detached_parts") and not noded:
+                parts = merge_detached_parts(parts)
             if any(p.is_empty or not p.is_valid or p.geom_type not in {"Polygon", "MultiPolygon"} for p in parts):
                 raise ValueError(f"Split must produce valid polygonal parts: {entry['id']}: {parent}")
             union = shapely.union_all(parts)
@@ -531,20 +600,32 @@ def split_topology(topology, rules, lineage=None):
                                          overlap_degrees2=overlap, sources=entry["sources"]))
     if not splits:
         return topology, {}, []
-    encoded = _encode_exact_coverage(list(geometries), list(geometries.values()))
+    grown = {}
+    if rules.get("merge_detached_parts") and owners:
+        parent_of = {child: parent for parent, children in splits.items() for child in children}
+        grown = fold_exclaves_into_neighbours(result, by_id, geometries, parent_of, owners, exact)
+        for row, measurement in zip(additions, measurements):
+            part = geometries[measurement["child_id"]]
+            row["type"] = part.geom_type
+            measurement.update(area_km2=area_km2(part), area_degrees2=part.area)
+    targets = [by_id[fid] for fid in grown]
+    for row in targets:
+        row["type"] = grown[row["properties"]["id"]].geom_type
+    encoded = _encode_exact_coverage([*geometries, *grown], [*geometries.values(), *grown.values()])
     offset = len(result["arcs"])
     result["arcs"].extend(encoded["arcs"])
-    for row, encoded_row in zip(additions, encoded["objects"]["political"]["geometries"]):
+    for row, encoded_row in zip([*additions, *targets], encoded["objects"]["political"]["geometries"]):
         row["arcs"] = _offset_arcs(encoded_row["arcs"], offset)
     rows[:] = [row for row in rows if row["properties"]["id"] not in splits] + additions
     share_cut_arcs(result, cuts)
     _update_bbox(result)
-    for row in additions:
+    expected = {**geometries, **grown}
+    for row in [*additions, *targets]:
         fid = row["properties"]["id"]
         actual = _decode_geometry(result, row)
-        if not actual.is_valid or actual.symmetric_difference(geometries[fid]).area > tolerance:
+        if not actual.is_valid or actual.symmetric_difference(expected[fid]).area > tolerance:
             raise ValueError(f"Encoded split changed geometry: {fid}")
-    refresh_neighbors(topology, result, set(geometries))
+    refresh_neighbors(topology, result, set(expected))
     return result, splits, measurements
 
 
@@ -553,7 +634,9 @@ def run_scenario(scenario_dir, rules):
     before = read(topology_path)
     manifest = read(scenario_dir / "manifest.json")
     feature_splits = manifest.setdefault("hierarchy_overrides", {}).setdefault("feature_splits", {})
-    after, splits, measurements = split_topology(before, rules, feature_splits)
+    owner_path = scenario_dir / "owners.by_feature.json"
+    owners = read(owner_path)["owners"] if scenario_dir.name != "blank_base" and owner_path.exists() else None
+    after, splits, measurements = split_topology(before, rules, feature_splits, owners)
     if not splits:
         return {"changed": 0, "measurements": []}
     lineage = {child: parent for parent, children in splits.items() for child in children}
@@ -561,7 +644,6 @@ def run_scenario(scenario_dir, rules):
         # blank_base is ownerless: children carry no assignment rows.
         assignments = {}
     else:
-        owners = read(scenario_dir / "owners.by_feature.json")["owners"]
         cores = read(scenario_dir / "cores.by_feature.json")["cores"]
         controller_path = scenario_dir / "controllers.by_feature.json"
         controllers = read(controller_path)["controllers"] if controller_path.exists() else owners

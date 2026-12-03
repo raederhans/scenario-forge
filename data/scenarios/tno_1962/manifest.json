@@ -4786,12 +4786,12 @@
   "scenario_atlantropa_topology_url": "data/scenarios/tno_1962/scenario_atlantropa.topo.json",
   "scenario_contract_profile": "tno_full",
   "scenario_id": "tno_1962",
-  "snapshot_fingerprint": "bd8e38446b0c25fca16e192f45aac7ff7cb239808072ac9bbb6e545e73cfc7db",
+  "snapshot_fingerprint": "277d3774d7dabedff2d58025f8e0918074feb51aa1710db725b814d1f505dd37",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "detail_chunk_manifest_sha256": "8a85816c3de3c34fd8003d47e307cd134f3bb86ba53eab796e7c88aa904bf15c",
-    "runtime_bootstrap_topology_sha256": "e498c4769c6fe8c1fdf8c3e5dee80f16a404630f5040dd057baa3cb322126af6",
-    "runtime_topology_sha256": "50866ca038127ecd6ff69bd6c9d663ac258a23a4f9f5689843a65102af7dd73a"
+    "detail_chunk_manifest_sha256": "4c80427e0fe71f0ec3413e49aa3dea069b0ab24b05e1f1bb88d8e0d56b66924a",
+    "runtime_bootstrap_topology_sha256": "33e4b7192259353622e8eabdb297be668661a88b76cf50deb163e5339377a461",
+    "runtime_topology_sha256": "df45e5f831424084189b51834a483311767295ac26bdd7a6db0203ff69fc1e51"
   },
   "special_regions_url": "data/scenarios/tno_1962/special_regions.geojson",
   "special_zone_layers_url": "data/scenarios/tno_1962/special_zone_layers.json",

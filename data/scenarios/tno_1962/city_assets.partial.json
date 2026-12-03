@@ -48082,7 +48082,7 @@
     "CITY::ne::1159141805": {
       "city_id": "CITY::ne::1159141805",
       "stable_key": "id::CITY::ne::1159141805",
-      "host_feature_id": "IN_MRG_77d8a688f4ee__SPLIT_REST"
+      "host_feature_id": "IN_MRG_77d8a688f4ee__SPLIT_ODISHA_STATES"
     },
     "CITY::ne::1159141819": {
       "city_id": "CITY::ne::1159141819",
@@ -50747,7 +50747,7 @@
     "CITY::gn::174506": {
       "city_id": "CITY::gn::174506",
       "stable_key": "id::CITY::gn::174506",
-      "host_feature_id": "SYR-142__SPLIT_HAJIN"
+      "host_feature_id": "SYR-142__SPLIT_AL_MAYADIN"
     },
     "CITY::gn::1805298": {
       "city_id": "CITY::gn::1805298",
@@ -53382,7 +53382,7 @@
     "CITY::gn::739110": {
       "city_id": "CITY::gn::739110",
       "stable_key": "id::CITY::gn::739110",
-      "host_feature_id": "TR100__SPLIT_EUROPE"
+      "host_feature_id": "TR100__SPLIT_ASIA"
     },
     "CITY::gn::739634": {
       "city_id": "CITY::gn::739634",
@@ -53422,7 +53422,7 @@
     "CITY::gn::745039": {
       "city_id": "CITY::gn::745039",
       "stable_key": "id::CITY::gn::745039",
-      "host_feature_id": "TR100__SPLIT_EUROPE"
+      "host_feature_id": "TR100__SPLIT_ASIA"
     },
     "CITY::gn::745527": {
       "city_id": "CITY::gn::745527",
@@ -53922,7 +53922,7 @@
     "CITY::ne::1159127243": {
       "city_id": "CITY::ne::1159127243",
       "stable_key": "id::CITY::ne::1159127243",
-      "host_feature_id": "ITI43__SPLIT_PROVINCE"
+      "host_feature_id": "ITI43__SPLIT_CITY"
     },
     "CITY::ne::1159127453": {
       "city_id": "CITY::ne::1159127453",
@@ -54052,7 +54052,7 @@
     "CITY::ne::1159129767": {
       "city_id": "CITY::ne::1159129767",
       "stable_key": "id::CITY::ne::1159129767",
-      "host_feature_id": "ITH42__SPLIT_NORTH_FRIULI"
+      "host_feature_id": "ITH42__SPLIT_POCENIA"
     },
     "CITY::ne::1159130087": {
       "city_id": "CITY::ne::1159130087",
@@ -54547,7 +54547,7 @@
     "CITY::ne::1159146453": {
       "city_id": "CITY::ne::1159146453",
       "stable_key": "id::CITY::ne::1159146453",
-      "host_feature_id": "NO074__SPLIT_NYELV"
+      "host_feature_id": "NO074__SPLIT_VARDO"
     },
     "CITY::ne::1159146463": {
       "city_id": "CITY::ne::1159146463",

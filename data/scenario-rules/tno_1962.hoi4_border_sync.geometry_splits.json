@@ -16553,6 +16553,7 @@
     }
   ],
   "exact_noding": true,
+  "merge_detached_parts": true,
   "scenarios": [
     "tno_1962"
   ],
