@@ -260,6 +260,7 @@
 
 .cd-parties li > span {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cd-parties em,

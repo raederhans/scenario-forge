@@ -31,6 +31,16 @@
       "role": "build_manifest",
       "description": "Build output manifest consumed by startup cache and runtime asset hashing."
     },
+    "country_profiles_hoi4_1936": {
+      "url": "data/country_profiles/v1/hoi4_1936.json",
+      "role": "country_profiles",
+      "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+    },
+    "country_profiles_hoi4_1939": {
+      "url": "data/country_profiles/v1/hoi4_1939.json",
+      "role": "country_profiles",
+      "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+    },
     "country_profiles_tno_1962": {
       "url": "data/country_profiles/v1/tno_1962.json",
       "role": "country_profiles",

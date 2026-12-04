@@ -12,6 +12,8 @@ import {
 } from "./ui_contract.js";
 
 const POST_LABELS = {
+  head_of_state: "Head of State",
+  deputy: "Deputy Leader",
   head_of_government: "Head of Government",
   foreign_minister: "Foreign Minister",
   economy_minister: "Economy Minister",
@@ -40,13 +42,17 @@ function el(tag, className = "", text = "") {
   return node;
 }
 
+let stylesReady = null;
+
 function loadStyles() {
-  if (document.getElementById("countryDossierStyles")) return;
-  const link = el("link");
-  link.id = "countryDossierStyles";
-  link.rel = "stylesheet";
-  link.href = new URL("../../css/components/country-dossier.css", import.meta.url).href;
-  document.head.appendChild(link);
+  stylesReady ??= new Promise((resolve) => {
+    const link = el("link");
+    link.rel = "stylesheet";
+    link.addEventListener("load", resolve);
+    link.href = new URL("../../css/components/country-dossier.css", import.meta.url).href;
+    document.head.appendChild(link);
+  });
+  return stylesReady;
 }
 
 function formatPopulation(value, zh) {
@@ -111,8 +117,8 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
     const node = panel("", "cd-leader");
     node.appendChild(profile.leader.portrait ? image(profile.leader.portrait) : el("span", "cd-no-portrait", "?"));
     node.appendChild(el("b", "", text(profile.leader.name)));
-    const subtype = doc.subtypes[profile.leader.subtype];
-    node.appendChild(el("small", "", subtype ? text(subtype.name) : tr("National Leader")));
+    const title = profile.leader.title || doc.subtypes[profile.leader.subtype]?.name;
+    node.appendChild(el("small", "", title ? text(title) : tr("National Leader")));
     return node;
   };
 
@@ -149,7 +155,10 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
 
   const economy = () => {
     const node = panel("Economy", "cd-economy");
-    const { type, subtype, gdp, gdp_estimated: estimated } = profile.economy || {};
+    const {
+      type, subtype, gdp, gdp_estimated: estimated,
+      civilian_factories: civilian, military_factories: military,
+    } = profile.economy || {};
     const item = (label, value, unit = "") => {
       const box = el("div");
       box.append(el("small", "", tr(label)), value);
@@ -165,6 +174,8 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
       const [value, unit] = formatGdp(gdp, zh);
       item("GDP", el("strong", "", `${estimated ? "≈ " : ""}${value}`), unit);
     }
+    if (civilian !== undefined) item("Civilian Factories", el("strong", "", String(civilian)));
+    if (military !== undefined) item("Military Factories", el("strong", "", String(military)));
     if (profile.population) {
       const [value, unit] = formatPopulation(profile.population, zh);
       item("Population", el("strong", "", value), unit);
@@ -216,10 +227,10 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
 
   const adopted = (group) => doc.policy_groups[group].filter((category) => profile.policies[category]);
 
-  const development = () => {
-    const node = panel("National Development");
+  const policyRow = (title, group, filled) => {
+    const node = panel(title);
     const grid = el("div", "cd-development");
-    adopted("development").forEach((category) => grid.appendChild(policy(category, true)));
+    adopted(group).forEach((category) => grid.appendChild(policy(category, filled)));
     node.appendChild(grid);
     return node;
   };
@@ -258,7 +269,8 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
     body.appendChild(row);
   }
   if (profile.spirits) body.appendChild(spirits());
-  if (profile.policies) body.append(development(), policies());
+  if (doc.policy_groups.laws) body.append(policyRow("Policies", "laws", false));
+  else if (profile.policies) body.append(policyRow("National Development", "development", true), policies());
   return body;
 }
 
@@ -330,7 +342,7 @@ function drawTerritory(canvas, { features, owned, color }) {
 
 export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, getTerritory }) {
   activeDossier?.close();
-  loadStyles();
+  const styled = loadStyles();
   const previouslyFocused = captureFocusOrigin(document);
   const overlay = el("div", "country-dossier-overlay");
   const dialog = el("div", "country-dossier");
@@ -387,7 +399,7 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
   });
   globalThis.requestAnimationFrame(() => {
     if (getActiveModal() === dialog) focusSurface(dialog);
-    // 先让档案出现，再画版图。
-    setTimeout(() => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color }), 30);
+    // 先让档案出现，再画版图；画布尺寸来自样式表。
+    styled.then(() => setTimeout(() => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color }), 30));
   });
 }

@@ -80,7 +80,7 @@ class Text:
         return {"zh": zh or en, "en": en or zh} if zh or en else None
 
 
-def opening_entries(text: str) -> list:
+def opening_entries(text: str, cutoff: str = CUTOFF) -> list:
     """Flatten a country history up to the scenario date, assuming every expansion is owned."""
     entries = _parse(text)
     result = []
@@ -90,13 +90,15 @@ def opening_entries(text: str) -> list:
             if key.lower() in ("limit", "else"):
                 continue
             if key.lower() == "if" and isinstance(value, list):
+                if any(first(test, "has_dlc") for name, test in first(value, "limit") or [] if name == "NOT"):
+                    value = first(value, "else") or []
                 walk(value)
             else:
                 result.append((key, value))
 
     walk([entry for entry in entries if not DATE_RE.fullmatch(entry[0])])
     for date, items in sorted((e for e in entries if DATE_RE.fullmatch(e[0])), key=lambda e: _date(e[0])):
-        if _date(date) <= _date(CUTOFF):
+        if _date(date) <= _date(cutoff):
             walk(items)
     return result
 
@@ -106,15 +108,16 @@ def names_of(value) -> list[str]:
 
 
 class GameFiles:
-    def __init__(self):
-        print("读取游戏文件…")
+    def __init__(self, mod: Path = TNO, chinese: Path = TNO_ZH / "localisation"):
+        print(f"读取游戏文件 {mod.name}…")
+        roots = (GAME, mod) if mod != GAME else (GAME,)
         self.text = Text(
-            localisation(TNO_ZH / "localisation", GAME / "localisation/simp_chinese"),
-            localisation(TNO / "localisation/english", GAME / "localisation/english"),
+            localisation(chinese, GAME / "localisation/simp_chinese"),
+            localisation(mod / "localisation/english", GAME / "localisation/english", mod / "localisation/replace"),
         )
-        self.histories = read_histories(TNO / "history/countries")
+        self.histories = read_histories(mod / "history/countries")
         self.ideas, self.categories = {}, defaultdict(list)
-        for root in (GAME, TNO):
+        for root in roots:
             for path in sorted((root / "common/ideas").glob("*.txt")):
                 for key, blocks in _parse(read(path)):
                     if key != "ideas" or not isinstance(blocks, list):
@@ -122,11 +125,11 @@ class GameFiles:
                     for category, items in blocks:
                         for idea, body in items if isinstance(items, list) else []:
                             if isinstance(body, list):
-                                self.ideas[idea] = (category, first(body, "picture"))
+                                self.ideas[idea] = (category, first(body, "picture"), first(body, "name"))
                                 if idea not in self.categories[category]:
                                     self.categories[category].append(idea)
         self.characters, self.advisors = {}, {}
-        for path in sorted((TNO / "common/characters").rglob("*.txt")):
+        for path in sorted((mod / "common/characters").rglob("*.txt")):
             for key, blocks in _parse(read(path)):
                 for character, body in blocks if key == "characters" and isinstance(blocks, list) else []:
                     if isinstance(body, list):
@@ -134,23 +137,24 @@ class GameFiles:
                         for role in self.roles(character, "advisor"):
                             self.advisors[first(role, "idea_token") or character] = (character, first(role, "slot"))
         self.ideologies, self.subtypes = {}, {}
-        for path in sorted((TNO / "common/ideologies").glob("*.txt")):
+        for path in sorted((mod / "common/ideologies").glob("*.txt")):
             for key, blocks in _parse(read(path)):
                 for ideology, body in blocks if key == "ideologies" and isinstance(blocks, list) else []:
                     self.ideologies[ideology] = [int(v) for v, _ in first(body, "color") or []]
                     for subtype, _ in first(body, "types") or []:
                         self.subtypes[subtype] = ideology
         self.sprites = {}
-        for root in (GAME, TNO):
+        for root in roots:
             for path in (root / "interface").rglob("*.gfx"):
                 for match in re.finditer(r'name\s*=\s*"?([^"\s}]+)"?[^{}]*?texturefile\s*=\s*"?([^"\s}]+)"?', read(path), re.I | re.S):
                     self.sprites[match[1]] = match[2].replace("//", "/").replace("\\", "/")
         self.images = {}
-        for root in (GAME, TNO):
+        for root in roots:
             for path in (root / "gfx").rglob("*"):
                 self.images[path.relative_to(root).as_posix().lower()] = path
         self.gdp = {}
-        self._read_gdp(_parse(read(TNO / "common/on_actions/ZZZ_economy_definitions.txt")), None)
+        if mod == TNO:
+            self._read_gdp(_parse(read(TNO / "common/on_actions/ZZZ_economy_definitions.txt")), None)
 
     def _read_gdp(self, entries, tag):
         for key, value in entries:
@@ -232,7 +236,8 @@ def enlarge_flag(image: Image.Image, scale: int = 4) -> Image.Image:
 class Assets:
     """Collect images once, under stable ids."""
 
-    def __init__(self):
+    def __init__(self, folder: str = SCENARIO):
+        self.folder = OUTPUT / folder
         self.files: dict[str, Path] = {}
         self.icons: list[Path] = []
 
@@ -253,7 +258,7 @@ class Assets:
         return self.icons.index(path)
 
     def write(self, used: str):
-        folder = OUTPUT / SCENARIO
+        folder = self.folder
         folder.mkdir(parents=True, exist_ok=True)
         for old in folder.glob("*.webp"):
             old.unlink()
@@ -263,6 +268,8 @@ class Assets:
             image = open_image(path)
             if key.startswith("f_"):
                 image = enlarge_flag(image.convert("RGB"))
+            elif key.startswith("s_") and image.height > 120:
+                image = image.crop((0, 0, image.width, image.width)).resize((96, 96), Image.Resampling.LANCZOS)
             image.save(folder / f"{key}.webp", quality=82, alpha_quality=80, method=6)
         rows = -(-len(self.icons) // ICON_COLUMNS)
         sheet = Image.new("RGBA", (ICON_COLUMNS * ICON_SIZE, rows * ICON_SIZE))
@@ -313,9 +320,10 @@ class ProfileBuilder:
             }
         return options
 
-    def idea_icon(self, idea: str) -> Path | None:
-        picture = self.game.ideas[idea][1]
-        return self.game.sprite(*([f"GFX_idea_{picture}", picture] if picture else []), f"GFX_idea_{idea}")
+    def idea_icon(self, idea: str, game: GameFiles | None = None) -> Path | None:
+        game = game or self.game
+        picture = game.ideas[idea][1]
+        return game.sprite(*([f"GFX_idea_{picture}", picture] if picture else []), f"GFX_idea_{idea}")
 
     def ideology(self, ideology: str) -> str:
         if ideology not in self.ideologies:

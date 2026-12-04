@@ -12,7 +12,7 @@ for (const scenarioId of COUNTRY_PROFILE_SCENARIOS) {
   const countries = readJson(`data/scenarios/${scenarioId}/countries.json`).countries;
 
   test(`${scenarioId}: every country with territory has a leader and a ruling party`, () => {
-    const nonPolitical = ["AQ", "ATL"];
+    const nonPolitical = ["AQ", "ATA", "ATL"];
     for (const [tag, country] of Object.entries(countries)) {
       if (!country.feature_count || nonPolitical.includes(tag)) continue;
       const profile = doc.countries[tag];
