@@ -293,6 +293,12 @@ class ProfileBuilder:
         self.population = {tag: row.get("scenario_population") for tag, row in stats.items()}
         self.ideologies, self.subtypes, self.spirits, self.policies = {}, {}, {}, {}
         self.game_tags = {**GAME_TAG_ALIASES[SCENARIO], **self.rules["game_tags"]}
+        # Suzerains dress their subjects: `NOR = { set_cosmetic_tag = NOR_GER }` sits in the German history.
+        self.cosmetics = {
+            subject: first(block, "set_cosmetic_tag")
+            for history in self.game.histories.values() for subject, block in opening_entries(history)
+            if subject in self.game.histories and isinstance(block, list) and first(block, "set_cosmetic_tag")
+        }
 
     def policy_category(self, category: str) -> list[str]:
         game = self.game
@@ -351,6 +357,25 @@ class ProfileBuilder:
             person["portrait"] = self.assets.image(path, size)
         return person
 
+    def opening_leader(self, entries: list, ruling: str) -> dict | None:
+        """The first recruited leader of the ruling ideology, unless the history then appoints another one."""
+        game, leader = self.game, None
+        for key, value in entries:
+            if key == "create_country_leader":
+                subtype = first(value, "ideology")
+                if game.subtypes.get(subtype) == ruling:
+                    name = first(value, "name")
+                    leader = {"name": game.text.get(name) or {"zh": name, "en": name}, **self.subtype(subtype)}
+                    if path := self.game.sprite(first(value, "picture")):
+                        leader["portrait"] = self.assets.image(path, "large")
+            elif key == "promote_character" or (key == "recruit_character" and not leader):
+                character, chosen = (first(value, "character"), first(value, "ideology")) if isinstance(value, list) else (value, None)
+                subtypes = [chosen] if chosen else [first(role, "ideology") for role in game.roles(character, "country_leader")]
+                subtype = next((item for item in subtypes if game.subtypes.get(item) == ruling), None)
+                if subtype:
+                    leader = {**self.person(character, "large"), **self.subtype(subtype)}
+        return leader
+
     def from_game(self, game_tag: str) -> dict:
         game = self.game
         entries = opening_entries(game.histories[game_tag])
@@ -360,27 +385,20 @@ class ProfileBuilder:
         if ruling:
             profile["ideology"] = self.ideology(ruling)
         cosmetic = [value for key, value in entries if key == "set_cosmetic_tag"]
-        flag_tags = [*cosmetic[-1:], game_tag]
+        flag_tags = [tag for tag in (self.cosmetics.get(game_tag), *cosmetic[-1:], game_tag) if tag]
         profile.update(self.flag(*(name for tag in flag_tags for name in (f"{tag}_{ruling}", tag))))
-        for key, character in entries:
-            if key != "recruit_character" or "leader" in profile:
-                continue
-            for role in game.roles(character, "country_leader"):
-                subtype = first(role, "ideology")
-                if ruling and game.subtypes.get(subtype) == ruling:
-                    profile["leader"] = {**self.person(character, "large"), **self.subtype(subtype)}
-                    break
+        if ruling and (leader := self.opening_leader(entries, ruling)):
+            profile["leader"] = leader
         popularity = [value for key, value in entries if key == "set_popularities"]
         if popularity:
+            renamed = {first(value, "ideology"): first(value, "name") for key, value in entries if key == "set_party_name"}
+            # A government may rule without any support of its own, so it is always listed.
+            shares = {**({ruling: 0} if ruling else {}), **dict(popularity[-1])}
             profile["parties"] = [
                 {"ideology": self.ideology(ideology), "share": float(share),
-                 "name": game.text.get(f"{game_tag}_{ideology}_party", ideology)}
-                for ideology, share in popularity[-1] if float(share) > 0
+                 "name": game.text.get(*filter(None, [renamed.get(ideology)]), f"{game_tag}_{ideology}_party", ideology)}
+                for ideology, share in shares.items() if float(share) > 0 or ideology == ruling
             ]
-            # A ruling movement may be split into factions; the strongest one then stands for the government.
-            factions = [party for party in profile["parties"] if party["ideology"].startswith(f"{ruling}_")]
-            if factions and all(party["ideology"] != ruling for party in profile["parties"]):
-                profile["ideology"] = max(factions, key=lambda party: party["share"])["ideology"]
         variables = {name: value for key, block in entries if key == "set_variable" and isinstance(block, list)
                      for name, value in block if isinstance(value, str)}
         economy = {field: text for field in ("type", "subtype")
@@ -418,7 +436,7 @@ class ProfileBuilder:
                 effect = variables.get(f"{category}_effectiveness")
                 policies[category] = [self.policy_category(category).index(idea)] + ([round(float(effect))] if effect else [])
         for field, slots in (("cabinet", CABINET), ("military", MILITARY)):
-            people = [{"post": slot, **person} for slot in slots for person in posts[slot][:1]][:4]
+            people = [{"post": slot, **person} for slot in slots for person in posts[slot]]
             if people:
                 profile[field] = people
         if spirits:
@@ -435,7 +453,11 @@ class ProfileBuilder:
         profile.update(self.flag(rule["flag"]) if "flag" in rule else {"flag": base["flag"]} if "flag" in base else {})
         profile["leader"] = self.rule_person(rule["leader"], "large")
         if "party" in rule and "ideology" in profile:
-            profile["parties"] = [{"ideology": profile["ideology"], "share": 100.0, "name": rule["party"]}]
+            # The balance of power carries over; the base country's other party names do not.
+            profile["parties"] = [
+                {**party, "name": rule["party"] if party["ideology"] == profile["ideology"] else self.ideologies[party["ideology"]]["name"]}
+                for party in profile["parties"]
+            ]
         if "cabinet" in rule:
             profile["cabinet"] = [{"post": slot, **self.rule_person(person, "small")} for slot, person in rule["cabinet"].items()]
         if "based_on" in rule:

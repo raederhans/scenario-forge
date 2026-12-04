@@ -50,7 +50,9 @@ function loadStyles() {
 }
 
 function formatPopulation(value, zh) {
-  if (zh) return value >= 1e8 ? [(value / 1e8).toFixed(2), "亿"] : [Math.round(value / 1e4).toLocaleString("en"), "万"];
+  if (zh && value >= 1e8) return [(value / 1e8).toFixed(2), "亿"];
+  if (zh && value >= 1e5) return [Math.round(value / 1e4).toLocaleString("en"), "万"];
+  if (zh) return [value.toLocaleString("en"), "人"];
   return value >= 1e6 ? [(value / 1e6).toFixed(1), "million"] : [value.toLocaleString("en"), ""];
 }
 
@@ -128,7 +130,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
     sorted.forEach((party) => {
       const ideology = doc.ideologies[party.ideology];
       const active = party.ideology === profile.ideology;
-      svg.appendChild(createArc(start, party.share / total, ideology.color, active));
+      if (party.share) svg.appendChild(createArc(start, party.share / total, ideology.color, active));
       start += party.share / total;
       const row = el("li", active ? "is-ruling" : "");
       const mark = el("b");
@@ -136,7 +138,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
       const copy = el("span", "", text(party.name));
       const ideologyName = text(ideology.name) === text(party.name) ? "" : text(ideology.name);
       copy.appendChild(el("small", "", [ideologyName, active && tr("In power")].filter(Boolean).join(" · ")));
-      row.append(mark, copy, el("em", "", `${Number(party.share.toFixed(1))}%`));
+      row.append(mark, copy, el("em", "", party.share ? `${Number(party.share.toFixed(1))}%` : ""));
       list.appendChild(row);
     });
     chart.append(svg, icon(doc.ideologies[profile.ideology]?.icon, "cd-donut-icon"));
@@ -207,7 +209,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
     options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
     copy.append(el("small", "", text(name)), text(options[position].name), steps);
     card.append(icon(options[position].icon), copy);
-    if (effectiveness && !filled) card.appendChild(el("em", "", `${effectiveness}%`));
+    if (effectiveness !== undefined && !filled) card.appendChild(el("em", "", `${effectiveness}%`));
     card.title = options.map((option) => text(option.name)).join(" / ");
     return card;
   };
@@ -250,7 +252,8 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
   body.appendChild(top);
   const staff = [["Cabinet", profile.cabinet], ["Armed Forces", profile.military]].filter(([, members]) => members);
   if (staff.length) {
-    const row = el("div", `cd-staff${staff.length === 1 ? " is-single" : ""}`);
+    const stacked = staff.length === 1 || staff.some(([, members]) => members.length > 4);
+    const row = el("div", `cd-staff${stacked ? " is-single" : ""}`);
     staff.forEach(([title, members]) => row.appendChild(people(title, members)));
     body.appendChild(row);
   }
@@ -259,14 +262,20 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
   return body;
 }
 
-function radiansFrom(center, point) {
-  return globalThis.d3.geoDistance(center, point);
-}
+const getRings = ({ type, coordinates }) => (type === "Polygon" ? coordinates : coordinates.flat());
 
-function firstPoint(geometry) {
-  let value = geometry?.coordinates;
-  while (Array.isArray(value?.[0])) value = value[0];
-  return value;
+// 几何的经纬范围是否伸进以 center 为圆心的视野。
+function isInView(geometry, [lon, lat], radius) {
+  let [west, south, east, north] = [180, 90, -180, -90];
+  getRings(geometry).forEach((ring) => ring.forEach(([x, y]) => {
+    const offset = ((x - lon + 540) % 360) - 180;
+    west = Math.min(west, offset);
+    east = Math.max(east, offset);
+    south = Math.min(south, y);
+    north = Math.max(north, y);
+  }));
+  const nearest = [Math.max(west, Math.min(0, east)), Math.max(south, Math.min(lat, north))];
+  return globalThis.d3.geoDistance([0, lat], nearest) < radius;
 }
 
 // 标题背景：以该国为中心重画当前地图上的疆域，邻国只作暗色衬底。
@@ -282,28 +291,41 @@ function drawTerritory(canvas, { features, owned, color }) {
   const context = canvas.getContext("2d");
   context.scale(ratio, ratio);
   const center = d3.geoCentroid(territory);
-  const reach = Math.max(...owned.map((feature) => radiansFrom(center, firstPoint(feature.geometry))));
-  const projection = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).clipAngle(Math.min(170, reach * 180 / Math.PI + 45))
+  const projection = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]])
     .fitExtent([[width * 0.56, 14], [width * 0.96, height - 14]], territory);
-  const path = d3.geoPath(projection, context);
-  const draw = (shape, fill, stroke, lineWidth) => {
+  const scale = projection.scale();
+  const [originX, originY] = projection(center);
+  // 半个像素以内的细节在缩略图上看不出来；投影对侧的地块会被拉成环，不画。
+  const tolerance = 30 / scale;
+  const farSide = scale * 1.9;
+  const drawLand = (items, fill) => {
     context.beginPath();
-    path(shape);
-    if (fill) {
-      context.fillStyle = fill;
-      context.fill();
-    }
-    context.strokeStyle = stroke;
-    context.lineWidth = lineWidth;
+    items.forEach(({ geometry }) => getRings(geometry).forEach((ring) => {
+      let last = null;
+      const points = ring.filter((point) => {
+        if (last && Math.abs(point[0] - last[0]) < tolerance && Math.abs(point[1] - last[1]) < tolerance) return false;
+        last = point;
+        return true;
+      }).map((point) => projection(point));
+      if (points.some(([x, y]) => Math.hypot(x - originX, y - originY) > farSide)) return;
+      // 子路径上万时 closePath 极慢，直接连回起点。
+      context.moveTo(...points.at(-1));
+      points.forEach(([x, y]) => context.lineTo(x, y));
+    }));
+    context.fillStyle = fill;
+    context.fill();
+    context.strokeStyle = fill;
+    context.lineWidth = 0.9;
     context.stroke();
   };
+  context.beginPath();
+  d3.geoPath(projection, context)(d3.geoGraticule10());
+  context.strokeStyle = "rgba(200, 165, 106, .22)";
+  context.lineWidth = 0.7;
+  context.stroke();
   const ownedSet = new Set(owned);
-  const span = width / projection.scale();
-  const neighbours = features.filter((feature) => !ownedSet.has(feature)
-    && radiansFrom(center, firstPoint(feature.geometry)) < span);
-  draw(d3.geoGraticule10(), "", "rgba(200, 165, 106, .22)", 0.7);
-  draw({ type: "FeatureCollection", features: neighbours }, "#36433f", "#36433f", 0.7);
-  draw(territory, color, color, 0.9);
+  drawLand(features.filter((feature) => !ownedSet.has(feature) && isInView(feature.geometry, center, width / scale)), "#36433f");
+  drawLand(owned, color);
 }
 
 export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, getTerritory }) {
@@ -345,7 +367,8 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
     activeDossier = null;
     document.removeEventListener("keydown", handleKeydown, true);
     overlay.remove();
-    restoreFocusOrigin(previouslyFocused);
+    // 弹层打开期间检查器可能重绘过身份卡。
+    restoreFocusOrigin(previouslyFocused, document.querySelector(".country-dossier-card"));
   };
   function handleKeydown(event) {
     if (event.defaultPrevented || getActiveModal() !== dialog) return;
@@ -363,7 +386,7 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
     if (event.target === overlay) close();
   });
   globalThis.requestAnimationFrame(() => {
-    focusSurface(dialog);
+    if (getActiveModal() === dialog) focusSurface(dialog);
     // 先让档案出现，再画版图。
     setTimeout(() => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color }), 30);
   });

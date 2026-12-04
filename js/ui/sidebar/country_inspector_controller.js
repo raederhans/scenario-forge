@@ -931,6 +931,8 @@ export function createCountryInspectorController({
   const openSelectedCountryDossier = async (countryState, { scenarioId, doc, profile }, flagUrl) => {
     const { openCountryDossier } = await import("../country_dossier.js");
     const code = countryState.code;
+    // 下载期间用户可能已换了国家或剧本。
+    if (runtimeState.activeScenarioId !== scenarioId || runtimeState.selectedInspectorCountryCode !== code) return;
     const zh = runtimeState.currentLanguage === "zh";
     const political = getPoliticalIdentity(runtimeState, code);
     const capital = getScenarioCapital(code);
@@ -986,6 +988,7 @@ export function createCountryInspectorController({
     if (!detail) return;
     const identity = countryState ? getCountryHgoIdentity(countryState) : null;
     const dossier = countryState ? getCountryProfile(countryState.code) : null;
+    const hadFocus = document.activeElement?.parentElement === detail;
     detail.replaceChildren();
     if (!identity && !dossier) {
       detail.classList.add("hidden");
@@ -995,8 +998,9 @@ export function createCountryInspectorController({
 
     const header = document.createElement(dossier ? "button" : "div");
     header.className = "hgo-identity-detail-header";
-    const hgoFlagUrl = getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
+    const hgoFlagUrl = (dossier && getFlagTierUrl(identity, "full", { allowPreferredFallback: false }))
       || getFlagTierUrl(identity, "medium", { allowPreferredFallback: false })
+      || getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
       || getFlagTierUrl(identity, "small");
     const flagUrl = (!identity?.flag?.preferredVariantKey
       && getCountryProfileImagePath(dossier?.scenarioId, dossier?.profile.flag)) || hgoFlagUrl;
@@ -1038,6 +1042,7 @@ export function createCountryInspectorController({
     header.appendChild(copy);
     if (dossier) appendDossierSummary(header, copy, dossier);
     detail.appendChild(header);
+    if (hadFocus && dossier) header.focus({ preventScroll: true });
     if (!identity) return;
 
     const names = identity.hgoNames || {};
@@ -1068,7 +1073,7 @@ export function createCountryInspectorController({
       const options = [
         ...(hasBaseFlag ? [{
           key: "",
-          label: t("Base flag", "ui"),
+          label: t(dossier?.profile.flag ? "Scenario default" : "Base flag", "ui"),
         }] : []),
         ...variants.map((variant) => ({
           key: variant.key,

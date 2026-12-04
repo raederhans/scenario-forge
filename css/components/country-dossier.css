@@ -411,12 +411,6 @@
   background: var(--cd-brass);
 }
 
-@media (min-width: 821px) {
-  .cd-policy-group summary {
-    pointer-events: none;
-  }
-}
-
 @media (max-width: 820px) {
   .country-dossier-overlay {
     padding: 0;
