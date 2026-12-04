@@ -8533,7 +8533,7 @@ body.scenario-guide-open #devWorkspaceToggleBtn {
   width: 48px;
   height: 30px;
   object-fit: cover;
-  border-radius: var(--radius-sm);
+  border-radius: 2px;
   border: 1px solid var(--line-2);
   background: var(--surface-sunken);
 }

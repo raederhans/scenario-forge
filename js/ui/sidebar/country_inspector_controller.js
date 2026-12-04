@@ -1301,7 +1301,7 @@ export function createCountryInspectorController({
       modernNamesList.className = "inspector-modern-names-list";
       modernNamesBlock.append(label, modernNamesList);
       const siblings = Array.from(countryInspectorSelected.children || []);
-      const anchor = siblings[siblings.indexOf(inspectorBreadcrumb) + 1] || null;
+      const anchor = siblings[siblings.indexOf(ensureHgoIdentityDetail()) + 1] || null;
       countryInspectorSelected.insertBefore(modernNamesBlock, anchor);
     }
     modernNamesBlock.hidden = false;
