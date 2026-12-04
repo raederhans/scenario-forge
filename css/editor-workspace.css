@@ -34,6 +34,8 @@
 @layer overrides {
 .editor-empty-hint { color: var(--type-help-color); font-size: var(--type-help); line-height: var(--type-help-leading); margin: 8px 0; font-weight: var(--type-help-weight); letter-spacing: 0; }
 .editor-selected-name { font-weight: 600; color: var(--text-primary); font-size: var(--fs-md); margin: 0 0 12px; line-height: 1.5; }
+/* 国家身份卡已含国名。 */
+.editor-property-panel:has(.country-dossier-card) > .editor-selected-name { display: none; }
 .editor-project-bar #workspaceSaveStatus { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; font-size: var(--editor-meta-size); }
 .editor-project-bar .editor-scenario-menu { position: relative; margin: 0; padding: 0; border: 0; background: transparent; flex-shrink: 0; }
 .editor-scenario-menu > .sidebar-details-body { position: absolute; top: 38px; left: 0; width: 300px; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--surface-panel); box-shadow: var(--shadow-2); }

@@ -1,0 +1,63 @@
+{
+  "comment": "国家档案的手写部分。game_tags：剧本国家在游戏里的代码不同。leaders：替换游戏里空缺或占位的领导人，可附执政势力名称。flags：换用另一面游戏旗帜。gdp_like：缺少 GDP 的国家按所列国家的人均水平估算。custom：游戏里没有对应国家，政策、支持率和经济形态沿用 based_on 指定的国家，这里只写不同的地方。flag 为空时不用游戏旗帜。portrait 是游戏或模组 gfx/leaders 下的路径，character 引用游戏里已有的人物。",
+  "game_tags": {
+    "AOI": "IEA", "BDI": "BRD", "BOP": "YGR", "FRA": "FRS", "GCE": "CRN", "GCO": "COG", "GEA": "GRO",
+    "GMA": "GAN", "GXC": "GUX", "IAL": "ILG", "MWI": "RMB", "MZB": "GZS", "NIE": "ULS", "ORS": "DRL", "PUE": "PUR",
+    "RGC": "SIC", "RKK": "CAU", "RKM": "MCW", "RKN": "HOL", "RKNO": "NOR", "RKO": "OST", "RKP": "GGN",
+    "RKU": "UKR", "RUR": "KEM", "TZA": "TNZ", "UGA": "UGD"
+  },
+  "leaders": {
+    "ARE": { "zh": "沙赫布特·本·苏丹·阿勒纳哈扬", "en": "Shakhbut bin Sultan Al Nahyan", "party": { "zh": "阿勒纳哈扬王室", "en": "House of Nahyan" }, "portrait": "SAU/Portrait_Arabia_Generic_1.dds" },
+    "KOR": { "zh": "田中武雄", "en": "Tanaka Takeo", "party": { "zh": "朝鲜总督府", "en": "Government-General of Korea" }, "portrait": "Generics/Asia_generic_1.png" },
+    "KUW": { "zh": "阿卜杜拉·萨利姆·萨巴赫", "en": "Abdullah Al-Salim Al-Sabah", "party": { "zh": "萨巴赫王室", "en": "House of Sabah" }, "portrait": "SAU/Portrait_Arabia_Generic_2.dds" },
+    "PUE": { "zh": "路易斯·穆尼奥斯·马林", "en": "Luis Muñoz Marín", "portrait": "Generics/latam_generic_1.png" },
+    "QAT": { "zh": "艾哈迈德·本·阿里·阿勒萨尼", "en": "Ahmad bin Ali Al Thani", "party": { "zh": "阿勒萨尼王室", "en": "House of Thani" }, "portrait": "SAU/Portrait_Arabia_Generic_3.dds" }
+  },
+  "flags": { "IME": "ITA", "KOR": "JAP" },
+  "gdp_like": {
+    "ARE": "IRQ", "BHR": "IRQ", "DEN": "SWE", "JTWN": "MAN", "KOR": "MAN", "KUW": "IRQ", "MLD": "CEY", "QAT": "IRQ", "RGC": "CHI", "SCO": "ENG", "WLS": "ENG"
+  },
+  "custom": {
+    "LBA": { "based_on": "ITA", "leader": { "zh": "安杰洛·皮乔利", "en": "Angelo Piccioli", "portrait": "Generics/AmericaEurope_generic_2.png" } },
+    "MAL": { "based_on": "JAP", "flag": "MLY", "leader": { "zh": "易卜拉欣·耶谷", "en": "Ibrahim Yaacob", "portrait": "Generics/Asia_generic_3.png" }, "party": { "zh": "马来青年同盟", "en": "Kesatuan Melayu Muda" } },
+    "OE00": { "based_on": "RKO", "leader": { "character": "DST_Otto_Heinrich_Drechsler" } },
+    "OE01": { "based_on": "RKO", "leader": { "zh": "卡尔-西格蒙德·利茨曼", "en": "Karl-Siegmund Litzmann", "portrait": "Generics/Reich_generic_1.png" } },
+    "OE02": { "based_on": "RKO", "leader": { "zh": "阿德里安·冯·伦特恩", "en": "Adrian von Renteln", "portrait": "Generics/Reich_generic_2.png" } },
+    "OE03": { "based_on": "RKO", "leader": { "zh": "库尔特·冯·戈特贝格", "en": "Curt von Gottberg", "portrait": "Generics/Reich_generic_3.png" } },
+    "IDJI": { "based_on": "AOI", "leader": { "zh": "伦佐·梅雷加齐", "en": "Renzo Meregazzi", "portrait": "Generics/AmericaEurope_generic_1.png" } },
+    "IERI": { "based_on": "AOI", "leader": { "zh": "马蒂诺·马里奥·莫雷诺", "en": "Martino Mario Moreno", "portrait": "Generics/AmericaEurope_generic_2.png" } },
+    "IETH": { "based_on": "AOI", "leader": { "character": "IEA_Enrico_Cerulli" } },
+    "IKEN": { "based_on": "AOI", "leader": { "zh": "古列尔莫·纳西", "en": "Guglielmo Nasi", "portrait": "Generics/AmericaEurope_generic_3.png" } },
+    "ISOM": { "based_on": "AOI", "leader": { "zh": "弗朗切斯科·萨韦里奥·卡罗塞利", "en": "Francesco Saverio Caroselli", "portrait": "Generics/AmericaEurope_generic_4.png" } },
+    "ISUE": { "based_on": "ITA", "leader": { "zh": "安杰洛·亚基诺", "en": "Angelo Iachino", "portrait": "Generics/AmericaEurope_generic_5.png" } },
+    "ICVE": { "based_on": "IBR", "leader": { "zh": "西尔维诺·西尔韦里奥·马克斯", "en": "Silvino Silvério Marques", "portrait": "Generics/AmericaEurope_generic_1.png" } },
+    "IGUI": { "based_on": "IBR", "leader": { "zh": "安东尼奥·佩肖托·科雷亚", "en": "António Peixoto Correia", "portrait": "Generics/AmericaEurope_generic_2.png" } },
+    "ISTP": { "based_on": "IBR", "leader": { "zh": "曼努埃尔·阿布兰特斯·阿马拉尔", "en": "Manuel Abrantes Amaral", "portrait": "Generics/AmericaEurope_generic_3.png" } },
+    "ITIM": { "based_on": "IBR", "leader": { "zh": "菲利佩·特穆多·巴拉塔", "en": "Filipe Themudo Barata", "portrait": "Generics/AmericaEurope_generic_4.png" } },
+    "SGN": { "based_on": "IBR", "leader": { "zh": "福斯蒂诺·鲁伊斯·冈萨雷斯", "en": "Faustino Ruiz González", "portrait": "Generics/AmericaEurope_generic_5.png" } },
+    "JHAW": { "based_on": "JAP", "leader": { "character": "JAP_Kusaka_Ryunosuke" } },
+    "JTWN": { "based_on": "JAP", "leader": { "zh": "长谷川清", "en": "Hasegawa Kiyoshi", "portrait": "Generics/Asia_generic_2.png" } },
+    "NCP": {
+      "based_on": "CHI", "flag": "NCC",
+      "leader": { "character": "CHI_wang_yintai" },
+      "party": { "zh": "新民会", "en": "Xinmin Hui" },
+      "cabinet": {
+        "head_of_government": { "zh": "苏体仁", "en": "Su Tiren" },
+        "economy_minister": { "zh": "汪时璟", "en": "Wang Shijing" },
+        "security_minister": { "zh": "门致中", "en": "Men Zhizhong" }
+      }
+    },
+    "QMA": {
+      "based_on": "GMA",
+      "leader": { "zh": "石觉", "en": "Shi Jue", "portrait": "Generics/Asia_generic_4.png" },
+      "party": { "zh": "第十三军司令部", "en": "13th Army Command" }
+    },
+    "PCZ": { "based_on": "USA", "leader": { "zh": "威廉·阿诺德·卡特", "en": "William Arnold Carter", "portrait": "Generics/AmericaEurope_generic_1.png" } },
+    "BHR": { "based_on": "QAT", "flag": "BHR_neutrality", "leader": { "zh": "伊萨·本·萨勒曼·阿勒哈利法", "en": "Isa bin Salman Al Khalifa", "portrait": "SAU/Portrait_Arabia_Generic_2.dds" }, "party": { "zh": "阿勒哈利法王室", "en": "House of Khalifa" } },
+    "MLD": { "based_on": "QAT", "flag": "", "leader": { "zh": "穆罕默德·法里德·迪迪", "en": "Mohamed Fareed Didi", "portrait": "SAU/Portrait_Arabia_Generic_1.dds" }, "party": { "zh": "马尔代夫苏丹宫廷", "en": "Sultanate Court" } },
+    "MON": { "based_on": "BRY", "flag": "", "leader": { "zh": "尤睦佳·泽登巴尔", "en": "Yumjaagiin Tsedenbal", "portrait": "Generics/Asia_generic_5.png" }, "party": { "zh": "蒙古人民革命党", "en": "Mongolian People's Revolutionary Party" } },
+    "OUR": { "based_on": "URL", "leader": { "zh": "奥伦堡—乌拉尔联席会议", "en": "Orenburg-Ural Joint Council", "portrait": "Generics/Russia_generic_1.png" }, "party": { "zh": "联席会议", "en": "Joint Council" } },
+    "URA": { "based_on": "SVR", "leader": { "character": "NOV_Alexander_Pokryshkin" }, "party": { "zh": "红军航空兵司令部", "en": "Red Air Force Command" } },
+    "RFA": { "based_on": "SBA", "flag": "", "party": { "zh": "各自为政的村社与匪帮", "en": "Scattered Communes and Gangs" }, "leader": { "zh": "无人统治", "en": "No One Rules", "portrait": "Generics/leader_unknown.png" } }
+  }
+}

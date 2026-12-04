@@ -157,6 +157,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "编辑 HGO 地图的颜色和标签。",
     "en": "Edit colors and labels on HGO maps."
   },
+  "Armed Forces": {
+    "zh": "军方",
+    "en": "Armed Forces"
+  },
   "AUTO": {
     "zh": "汽车",
     "en": "AUTO"
@@ -313,6 +317,114 @@ export const UI_COPY_CATALOG = Object.freeze({
       "one": "Added {count} unit.",
       "other": "Added {count} units."
     }
+  },
+  "Cabinet": {
+    "zh": "内阁",
+    "en": "Cabinet"
+  },
+  "Chief of Air Force": {
+    "zh": "空军总长",
+    "en": "Chief of Air Force"
+  },
+  "Chief of Army": {
+    "zh": "陆军总长",
+    "en": "Chief of Army"
+  },
+  "Chief of Navy": {
+    "zh": "海军总长",
+    "en": "Chief of Navy"
+  },
+  "Country details": {
+    "zh": "国家详情",
+    "en": "Country details"
+  },
+  "Economic Policy": {
+    "zh": "经济",
+    "en": "Economic Policy"
+  },
+  "Economic System": {
+    "zh": "经济形态",
+    "en": "Economic System"
+  },
+  "Economy": {
+    "zh": "经济",
+    "en": "Economy"
+  },
+  "Economy Minister": {
+    "zh": "经济部长",
+    "en": "Economy Minister"
+  },
+  "Foreign Minister": {
+    "zh": "外交部长",
+    "en": "Foreign Minister"
+  },
+  "GDP": {
+    "zh": "GDP",
+    "en": "GDP"
+  },
+  "Head of Government": {
+    "zh": "政府首脑",
+    "en": "Head of Government"
+  },
+  "High Command": {
+    "zh": "最高统帅部",
+    "en": "High Command"
+  },
+  "In power": {
+    "zh": "执政",
+    "en": "In power"
+  },
+  "Labour": {
+    "zh": "劳工",
+    "en": "Labour"
+  },
+  "Marks show the option's position; percentages show enforcement.": {
+    "zh": "短线为所处档位，百分比为执行度",
+    "en": "Marks show the option's position; percentages show enforcement."
+  },
+  "Military Policy": {
+    "zh": "军事",
+    "en": "Military Policy"
+  },
+  "Military Theorist": {
+    "zh": "军事理论家",
+    "en": "Military Theorist"
+  },
+  "National Development": {
+    "zh": "国力水平",
+    "en": "National Development"
+  },
+  "National Leader": {
+    "zh": "国家领导人",
+    "en": "National Leader"
+  },
+  "National Spirits": {
+    "zh": "国家精神",
+    "en": "National Spirits"
+  },
+  "Party Support": {
+    "zh": "政党支持率",
+    "en": "Party Support"
+  },
+  "Policies": {
+    "zh": "政策",
+    "en": "Policies"
+  },
+  "Political Rights": {
+    "zh": "政治",
+    "en": "Political Rights"
+  },
+  "Population": {
+    "zh": "人口",
+    "en": "Population"
+  },
+  "Security Minister": {
+    "zh": "安全部长",
+    "en": "Security Minister"
+  },
+  "Society": {
+    "zh": "社会",
+    "en": "Society"
   },
   "Zoom above 600% to see units.": {
     "zh": "放大到 600% 以上即可看到部队。",
