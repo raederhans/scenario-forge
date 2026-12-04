@@ -21,12 +21,18 @@ ALLIANCE_NAMES = {
     "triumvirate": ("Triumvirate", "三巨头"),
 }
 DATE_RE = re.compile(r"\d{4}(?:\.\d{1,2}){2,3}")
+# Scenario tags whose game tag differs; country profiles read the same table.
 GAME_TAG_ALIASES = {
     "tno_1962": {
         "KGZ": "KYR", "TJK": "TAJ", "TKM": "TRK", "CEY": "CYL",
         "ARE": "UAE", "SIA": "THA", "TAT": "TAR", "ORN": "ORE",
         "VOK": "VOR", "WLS": "WAL", "PFC": "KMC", "MC": "MOC",
         "BOT": "BTS", "VMT": "VIC", "RAJ": "IND",
+        "AOI": "IEA", "BDI": "BRD", "BOP": "YGR", "FRA": "FRS", "GCE": "CRN", "GCO": "COG",
+        "GEA": "GRO", "GMA": "GAN", "GXC": "GUX", "IAL": "ILG", "MWI": "RMB", "MZB": "GZS",
+        "NIE": "ULS", "ORS": "DRL", "PUE": "PUR", "RGC": "SIC", "RKK": "CAU", "RKM": "MCW",
+        "RKN": "HOL", "RKNO": "NOR", "RKO": "OST", "RKP": "GGN", "RKU": "UKR", "RUR": "KEM",
+        "TZA": "TNZ", "UGA": "UGD",
     },
 }
 

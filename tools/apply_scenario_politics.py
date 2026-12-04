@@ -31,7 +31,18 @@ _HOI4_OVERRIDES = {
     **{tag: {"ruling_ideology": "neutrality"} for tag in _CHINESE_CLIQUES},
     "SMN": {"ruling_ideology": "fascism"},
 }
-MANUAL_OVERRIDES = {"hoi4_1936": _HOI4_OVERRIDES, "hoi4_1939": _HOI4_OVERRIDES}
+# Countries TNO does not have at game start take the stance of the country their profile is based on
+# (`based_on` in data/scenario-rules/tno_1962.country_profiles.json).
+_TNO_OVERRIDES = {
+    **{tag: {"ruling_ideology": ideology} for tag, ideology in {
+        "BHR": "conservatism", "LBA": "fascism", "MAL": "fascism", "MLD": "conservatism",
+        "MON": "communist", "NCP": "despotism", "OUR": "despotism", "QMA": "despotism",
+        "RFA": "socialist", "SGN": "despotism", "URA": "despotism",
+    }.items()},
+    # The German history invites France under its old tag, FRA instead of FRS.
+    "FRA": {"alliance": "einheitspakt"},
+}
+MANUAL_OVERRIDES = {"hoi4_1936": _HOI4_OVERRIDES, "hoi4_1939": _HOI4_OVERRIDES, "tno_1962": _TNO_OVERRIDES}
 
 
 def compact(payload: object) -> str:

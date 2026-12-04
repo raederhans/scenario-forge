@@ -4786,7 +4786,7 @@
   "scenario_atlantropa_topology_url": "data/scenarios/tno_1962/scenario_atlantropa.topo.json",
   "scenario_contract_profile": "tno_full",
   "scenario_id": "tno_1962",
-  "snapshot_fingerprint": "277d3774d7dabedff2d58025f8e0918074feb51aa1710db725b814d1f505dd37",
+  "snapshot_fingerprint": "78067c2452a2f867500d96a0189a9a03df2fb4ae94c1c737be2758c8da25afd6",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "detail_chunk_manifest_sha256": "4c80427e0fe71f0ec3413e49aa3dea069b0ab24b05e1f1bb88d8e0d56b66924a",

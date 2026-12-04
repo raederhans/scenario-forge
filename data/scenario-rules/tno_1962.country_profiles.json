@@ -1,11 +1,5 @@
 {
-  "comment": "国家档案的手写部分。game_tags：剧本国家在游戏里的代码不同。leaders：替换游戏里空缺或占位的领导人，可附执政势力名称。flags：换用另一面游戏旗帜。gdp_like：缺少 GDP 的国家按所列国家的人均水平估算。custom：游戏里没有对应国家，政策、支持率和经济形态沿用 based_on 指定的国家，这里只写不同的地方。flag 为空时不用游戏旗帜。portrait 是游戏或模组 gfx/leaders 下的路径，character 引用游戏里已有的人物。",
-  "game_tags": {
-    "AOI": "IEA", "BDI": "BRD", "BOP": "YGR", "FRA": "FRS", "GCE": "CRN", "GCO": "COG", "GEA": "GRO",
-    "GMA": "GAN", "GXC": "GUX", "IAL": "ILG", "MWI": "RMB", "MZB": "GZS", "NIE": "ULS", "ORS": "DRL", "PUE": "PUR",
-    "RGC": "SIC", "RKK": "CAU", "RKM": "MCW", "RKN": "HOL", "RKNO": "NOR", "RKO": "OST", "RKP": "GGN",
-    "RKU": "UKR", "RUR": "KEM", "TZA": "TNZ", "UGA": "UGD"
-  },
+  "comment": "国家档案的手写部分。leaders：替换游戏里空缺或占位的领导人，可附执政势力名称。flags：换用另一面游戏旗帜。gdp_like：缺少 GDP 的国家按所列国家的人均水平估算。custom：游戏里没有对应国家，政策、支持率和经济形态沿用 based_on 指定的国家，这里只写不同的地方。flag 为空时不用游戏旗帜。portrait 是游戏或模组 gfx/leaders 下的路径，character 引用游戏里已有的人物。",
   "leaders": {
     "ARE": { "zh": "沙赫布特·本·苏丹·阿勒纳哈扬", "en": "Shakhbut bin Sultan Al Nahyan", "party": { "zh": "阿勒纳哈扬王室", "en": "House of Nahyan" }, "portrait": "SAU/Portrait_Arabia_Generic_1.dds" },
     "KOR": { "zh": "田中武雄", "en": "Tanaka Takeo", "party": { "zh": "朝鲜总督府", "en": "Government-General of Korea" }, "portrait": "Generics/Asia_generic_1.png" },
