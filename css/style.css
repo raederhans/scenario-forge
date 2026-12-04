@@ -8538,6 +8538,41 @@ body.scenario-guide-open #devWorkspaceToggleBtn {
   background: var(--surface-sunken);
 }
 
+.country-dossier-card {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.country-dossier-card:hover .country-dossier-card-more {
+  text-decoration: underline;
+}
+
+.country-dossier-card-party,
+.country-dossier-card-more {
+  display: block;
+  font-size: var(--type-meta);
+}
+
+.country-dossier-card-more {
+  margin-top: 3px;
+  color: var(--accent);
+}
+
+.country-dossier-card-leader {
+  width: 42px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+}
+
 .hgo-identity-detail-copy,
 .hgo-identity-name-row,
 .hgo-identity-palette-row {

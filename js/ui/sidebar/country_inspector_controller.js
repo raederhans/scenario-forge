@@ -17,6 +17,10 @@ import { collectOwnerStats } from "../../core/legend_manager.js";
 import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
 import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
+import {
+  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getLoadedCountryProfiles, getRulingParty,
+  loadCountryProfiles, setDataImageSource,
+} from "../../core/country_profiles.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
 import { setUiIcon } from "../components/ui_icons.js";
 import { formatModernPlaceName } from "../../core/renderer/modern_place_name.js";
@@ -215,7 +219,8 @@ export function createCountryInspectorController({
   };
 
   const getFlagTierUrl = (identity, preferredTier = "small", { allowPreferredFallback = true } = {}) => {
-    const tier = identity?.flag?.preferredVariantFlag
+    const tier = identity?.flag?.preferredVariant?.tiers?.[preferredTier]
+      || identity?.flag?.preferredVariantFlag
       || identity?.flag?.base?.[preferredTier]
       || (allowPreferredFallback ? identity?.flag?.preferredBaseFlag : null);
     return String(tier?.pngPath || tier?.png_path || "").trim();
@@ -899,31 +904,108 @@ export function createCountryInspectorController({
     return detail;
   };
 
-  const renderHgoIdentityDetail = (countryState) => {
+  const getCountryProfile = (code) => {
+    const scenarioId = runtimeState.activeScenarioId;
+    if (!COUNTRY_PROFILE_SCENARIOS.includes(scenarioId)) return null;
+    const doc = getLoadedCountryProfiles(scenarioId);
+    if (!doc) {
+      loadCountryProfiles(scenarioId).then((loaded) => {
+        const selected = runtimeState.selectedInspectorCountryCode;
+        if (loaded && runtimeState.activeScenarioId === scenarioId) {
+          renderHgoIdentityDetail(getLatestCountryStatesByCode().get(selected));
+        }
+      });
+      return null;
+    }
+    const profile = doc.countries[code];
+    return profile ? { scenarioId, doc, profile } : null;
+  };
+
+  const getScenarioCapital = (code, cities = getEffectiveCityCollection()?.features || []) => {
+    const override = runtimeState.capitalOverrides?.[code];
+    return override
+      ? cities.find((feature) => getCityOverrideId(feature) === override.cityId)
+      : cities.find((feature) => feature.properties.__city_capital_tags?.includes(code));
+  };
+
+  const openSelectedCountryDossier = async (countryState, { scenarioId, doc, profile }, flagUrl) => {
+    const { openCountryDossier } = await import("../country_dossier.js");
+    const code = countryState.code;
+    const zh = runtimeState.currentLanguage === "zh";
+    const political = getPoliticalIdentity(runtimeState, code);
+    const capital = getScenarioCapital(code);
+    const color = globalThis.d3.hcl(getDisplayCountryColor(countryState));
+    // 国家色用在深色底上，过暗的颜色要提亮才看得出版图。
+    color.l = Math.max(color.l, 50);
+    openCountryDossier({
+      scenarioId, doc, profile, zh, flagUrl,
+      name: getCountryInspectorDisplayName(countryState, getCountryHgoIdentity(countryState)),
+      color: color.formatHex(),
+      facts: [
+        political.alliance && getAllianceOption(runtimeState, political.alliance).label,
+        political.ideologySource === "override"
+          ? getIdeologyOption(political.ideology, zh).label
+          : doc.ideologies[profile.ideology]?.name[zh ? "zh" : "en"],
+        capital && `${t("Capital", "ui")} ${cityLabel(capital)}`,
+        new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of)),
+      ],
+      getTerritory: () => {
+        const entries = [...(runtimeState.landIndex || [])].filter(([, feature]) => feature?.geometry);
+        const owned = entries.filter(([id, feature]) =>
+          callRuntimeHook(runtimeState, "resolveBorderIdentityFn", id, feature) === code).map(([, feature]) => feature);
+        return { features: entries.map(([, feature]) => feature), owned };
+      },
+    });
+  };
+
+  const appendDossierSummary = (header, copy, { scenarioId, profile }) => {
+    const party = getRulingParty(profile);
+    const language = runtimeState.currentLanguage === "zh" ? "zh" : "en";
+    if (party) {
+      const line = document.createElement("span");
+      line.className = "country-dossier-card-party";
+      line.textContent = party.name[language];
+      copy.appendChild(line);
+    }
+    const more = document.createElement("span");
+    more.className = "country-dossier-card-more";
+    more.textContent = `${t("Country details", "ui")} ›`;
+    copy.appendChild(more);
+    const leaderPath = getCountryProfileImagePath(scenarioId, profile.leader.portrait);
+    if (leaderPath) {
+      const leader = document.createElement("img");
+      leader.className = "country-dossier-card-leader";
+      leader.alt = "";
+      setDataImageSource(leader, leaderPath);
+      header.appendChild(leader);
+    }
+  };
+
+  function renderHgoIdentityDetail(countryState) {
     const detail = ensureHgoIdentityDetail();
     if (!detail) return;
-    const identity = getCountryHgoIdentity(countryState);
+    const identity = countryState ? getCountryHgoIdentity(countryState) : null;
+    const dossier = countryState ? getCountryProfile(countryState.code) : null;
     detail.replaceChildren();
-    if (!countryState || !identity) {
+    if (!identity && !dossier) {
       detail.classList.add("hidden");
       return;
     }
     detail.classList.remove("hidden");
 
-    const header = document.createElement("div");
+    const header = document.createElement(dossier ? "button" : "div");
     header.className = "hgo-identity-detail-header";
-    const flagUrl = getFlagTierUrl(identity, "medium", { allowPreferredFallback: false })
-      || getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
+    const hgoFlagUrl = getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
+      || getFlagTierUrl(identity, "medium", { allowPreferredFallback: false })
       || getFlagTierUrl(identity, "small");
+    const flagUrl = (!identity?.flag?.preferredVariantKey
+      && getCountryProfileImagePath(dossier?.scenarioId, dossier?.profile.flag)) || hgoFlagUrl;
     if (flagUrl) {
       const flag = document.createElement("img");
       flag.className = "hgo-identity-detail-flag";
-      const resolvedFlagUrl = resolveDataUrl(flagUrl);
-      if (isExternalDataUrl(resolvedFlagUrl, flagUrl)) flag.crossOrigin = "anonymous";
-      flag.src = resolvedFlagUrl;
+      setDataImageSource(flag, flagUrl);
       flag.alt = "";
       flag.setAttribute("aria-hidden", "true");
-      flag.loading = "lazy";
       flag.decoding = "async";
       header.appendChild(flag);
     }
@@ -934,8 +1016,13 @@ export function createCountryInspectorController({
     title.className = "hgo-identity-detail-title";
     title.textContent = getCountryInspectorDisplayName(countryState, identity);
     copy.appendChild(title);
+    if (dossier) {
+      header.type = "button";
+      header.classList.add("country-dossier-card");
+      header.addEventListener("click", () => openSelectedCountryDossier(countryState, dossier, flagUrl));
+    }
     const showDetails = isCountryInspectorDetailsVisible();
-    if (showDetails) {
+    if (showDetails && identity) {
       const badges = document.createElement("div");
       badges.className = "hgo-identity-badges";
       appendHgoBadge(badges, getHgoMatchLabel(identity.matchKind), {
@@ -949,7 +1036,9 @@ export function createCountryInspectorController({
       copy.appendChild(badges);
     }
     header.appendChild(copy);
+    if (dossier) appendDossierSummary(header, copy, dossier);
     detail.appendChild(header);
+    if (!identity) return;
 
     const names = identity.hgoNames || {};
     if (showDetails && Object.keys(names).length > 0) {
@@ -1030,7 +1119,7 @@ export function createCountryInspectorController({
       palette.appendChild(label);
       detail.appendChild(palette);
     }
-  };
+  }
 
   const getInspectorScrollContainer = () => list?.closest?.(".editor-task-body") || list;
 
@@ -1319,9 +1408,7 @@ export function createCountryInspectorController({
     if (scenario) {
       entries = listCountryCities(runtimeState, code, { cityCollection: collection });
       const override = runtimeState.capitalOverrides?.[code];
-      capital = override
-        ? features.find(feature => getCityOverrideId(feature) === override.cityId)
-        : features.find(feature => feature.properties.__city_capital_tags?.includes(code));
+      capital = getScenarioCapital(code, features);
       const source = override ? (override.cityId === null ? "Explicitly no capital" : "Project setting")
         : (capital ? "Scenario default" : "Not set");
       capitalStatus.textContent = [capital && cityLabel(capital), t(source, "ui")].filter(Boolean).join(" · ");

@@ -1,0 +1,370 @@
+import { getCountryProfileImagePath, setDataImageSource } from "../core/country_profiles.js";
+import { resolveDataUrl } from "../core/data_base_url.js";
+import { t } from "../core/i18n.js";
+import { setUiIcon } from "./components/ui_icons.js";
+import {
+  applyDialogContract,
+  captureFocusOrigin,
+  focusSurface,
+  getActiveModal,
+  restoreFocusOrigin,
+  trapSurfaceTab,
+} from "./ui_contract.js";
+
+const POST_LABELS = {
+  head_of_government: "Head of Government",
+  foreign_minister: "Foreign Minister",
+  economy_minister: "Economy Minister",
+  security_minister: "Security Minister",
+  army_chief: "Chief of Army",
+  navy_chief: "Chief of Navy",
+  air_chief: "Chief of Air Force",
+  theorist: "Military Theorist",
+  high_command: "High Command",
+};
+const POLICY_COLUMNS = [["political"], ["social"], ["labour"], ["economy", "military"]];
+const POLICY_GROUP_LABELS = {
+  political: "Political Rights",
+  social: "Society",
+  labour: "Labour",
+  economy: "Economic Policy",
+  military: "Military Policy",
+};
+const SVG_NS = "http://www.w3.org/2000/svg";
+let activeDossier = null;
+
+function el(tag, className = "", text = "") {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function loadStyles() {
+  if (document.getElementById("countryDossierStyles")) return;
+  const link = el("link");
+  link.id = "countryDossierStyles";
+  link.rel = "stylesheet";
+  link.href = new URL("../../css/components/country-dossier.css", import.meta.url).href;
+  document.head.appendChild(link);
+}
+
+function formatPopulation(value, zh) {
+  if (zh) return value >= 1e8 ? [(value / 1e8).toFixed(2), "亿"] : [Math.round(value / 1e4).toLocaleString("en"), "万"];
+  return value >= 1e6 ? [(value / 1e6).toFixed(1), "million"] : [value.toLocaleString("en"), ""];
+}
+
+// 数据单位是十亿美元，中文按“亿美元”显示。
+function formatGdp(value, zh) {
+  const digits = (number) => number.toLocaleString("en", { maximumSignificantDigits: number < 1000 ? 3 : 4 });
+  return zh ? [digits(value * 10), "亿美元"] : [digits(value), "billion USD"];
+}
+
+function createArc(start, share, color, active) {
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  const circle = document.createElementNS(SVG_NS, "circle");
+  const length = Math.max(0.6, circumference * share - 2);
+  for (const [name, value] of Object.entries({
+    r: radius, fill: "none", stroke: color, "stroke-width": active ? 18 : 13,
+    "stroke-dasharray": `${length} ${circumference}`, "stroke-dashoffset": -circumference * start,
+  })) circle.setAttribute(name, value);
+  return circle;
+}
+
+function createDossierView({ scenarioId, doc, profile, zh }) {
+  const text = (value) => value?.[zh ? "zh" : "en"] || "";
+  const tr = (key) => t(key, "ui");
+
+  const icon = (index, className = "cd-icon") => {
+    const node = el("span", className);
+    if (!Number.isInteger(index)) return node;
+    const { columns, count } = doc.icon_sheet;
+    const rows = Math.ceil(count / columns);
+    const sheet = resolveDataUrl(getCountryProfileImagePath(scenarioId, "icons"));
+    const glyph = el("i");
+    glyph.style.backgroundImage = `url("${sheet}")`;
+    glyph.style.backgroundSize = `${columns * 100}% ${rows * 100}%`;
+    glyph.style.backgroundPosition =
+      `${(index % columns) / (columns - 1) * 100}% ${Math.floor(index / columns) / Math.max(1, rows - 1) * 100}%`;
+    node.appendChild(glyph);
+    return node;
+  };
+
+  const image = (imageId, className = "") => {
+    const node = el("img", className);
+    node.alt = "";
+    node.decoding = "async";
+    setDataImageSource(node, getCountryProfileImagePath(scenarioId, imageId));
+    return node;
+  };
+
+  const panel = (title, className = "") => {
+    const node = el("section", `cd-panel ${className}`.trim());
+    if (title) node.appendChild(el("h3", "", tr(title)));
+    return node;
+  };
+
+  const leader = () => {
+    const node = panel("", "cd-leader");
+    node.appendChild(profile.leader.portrait ? image(profile.leader.portrait) : el("span", "cd-no-portrait", "?"));
+    node.appendChild(el("b", "", text(profile.leader.name)));
+    const subtype = doc.subtypes[profile.leader.subtype];
+    node.appendChild(el("small", "", subtype ? text(subtype.name) : tr("National Leader")));
+    return node;
+  };
+
+  const parties = () => {
+    const node = panel("Party Support", "cd-parties");
+    const body = el("div", "cd-parties-body");
+    const chart = el("div", "cd-donut");
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "-64 -64 128 128");
+    svg.setAttribute("aria-hidden", "true");
+    const list = el("ul");
+    const sorted = [...profile.parties].sort((a, b) => b.share - a.share);
+    const total = sorted.reduce((sum, party) => sum + party.share, 0);
+    let start = 0;
+    sorted.forEach((party) => {
+      const ideology = doc.ideologies[party.ideology];
+      const active = party.ideology === profile.ideology;
+      svg.appendChild(createArc(start, party.share / total, ideology.color, active));
+      start += party.share / total;
+      const row = el("li", active ? "is-ruling" : "");
+      const mark = el("b");
+      mark.style.background = ideology.color;
+      const copy = el("span", "", text(party.name));
+      const ideologyName = text(ideology.name) === text(party.name) ? "" : text(ideology.name);
+      copy.appendChild(el("small", "", [ideologyName, active && tr("In power")].filter(Boolean).join(" · ")));
+      row.append(mark, copy, el("em", "", `${Number(party.share.toFixed(1))}%`));
+      list.appendChild(row);
+    });
+    chart.append(svg, icon(doc.ideologies[profile.ideology]?.icon, "cd-donut-icon"));
+    body.append(chart, list);
+    node.appendChild(body);
+    return node;
+  };
+
+  const economy = () => {
+    const node = panel("Economy", "cd-economy");
+    const { type, subtype, gdp, gdp_estimated: estimated } = profile.economy || {};
+    const item = (label, value, unit = "") => {
+      const box = el("div");
+      box.append(el("small", "", tr(label)), value);
+      if (unit) box.append(` ${unit}`);
+      node.appendChild(box);
+      return box;
+    };
+    if (type) {
+      const box = item("Economic System", text(type));
+      if (subtype) box.appendChild(el("small", "", text(subtype)));
+    }
+    if (gdp) {
+      const [value, unit] = formatGdp(gdp, zh);
+      item("GDP", el("strong", "", `${estimated ? "≈ " : ""}${value}`), unit);
+    }
+    if (profile.population) {
+      const [value, unit] = formatPopulation(profile.population, zh);
+      item("Population", el("strong", "", value), unit);
+    }
+    return node;
+  };
+
+  const people = (title, members) => {
+    const node = panel(title);
+    const grid = el("div", "cd-people");
+    members.forEach((member) => {
+      const card = el("div");
+      const copy = el("span");
+      copy.append(el("small", "", tr(POST_LABELS[member.post])), text(member.name));
+      card.append(member.portrait ? image(member.portrait) : el("span", "cd-no-portrait", "?"), copy);
+      grid.appendChild(card);
+    });
+    node.appendChild(grid);
+    return node;
+  };
+
+  const spirits = () => {
+    const node = panel("National Spirits");
+    const grid = el("div", "cd-spirits");
+    profile.spirits.forEach((id) => {
+      const card = el("div");
+      const spirit = doc.spirits[id];
+      if (spirit.image) card.appendChild(image(spirit.image));
+      card.append(text(spirit.name));
+      grid.appendChild(card);
+    });
+    node.appendChild(grid);
+    return node;
+  };
+
+  const policy = (category, filled = false) => {
+    const [position, effectiveness] = profile.policies[category];
+    const { name, options } = doc.policies[category];
+    const card = el("div", "cd-policy");
+    const copy = el("span", "cd-policy-copy");
+    const steps = el("span", "cd-steps");
+    options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
+    copy.append(el("small", "", text(name)), text(options[position].name), steps);
+    card.append(icon(options[position].icon), copy);
+    if (effectiveness && !filled) card.appendChild(el("em", "", `${effectiveness}%`));
+    card.title = options.map((option) => text(option.name)).join(" / ");
+    return card;
+  };
+
+  const adopted = (group) => doc.policy_groups[group].filter((category) => profile.policies[category]);
+
+  const development = () => {
+    const node = panel("National Development");
+    const grid = el("div", "cd-development");
+    adopted("development").forEach((category) => grid.appendChild(policy(category, true)));
+    node.appendChild(grid);
+    return node;
+  };
+
+  const policies = () => {
+    const node = panel("Policies");
+    node.firstChild.appendChild(el("span", "cd-note", tr("Marks show the option's position; percentages show enforcement.")));
+    const columns = el("div", "cd-policy-columns");
+    POLICY_COLUMNS.forEach((groups) => {
+      const column = el("div");
+      groups.forEach((group) => {
+        const section = el("details", "cd-policy-group");
+        section.open = !globalThis.matchMedia("(max-width: 820px)").matches;
+        section.appendChild(el("summary", "", tr(POLICY_GROUP_LABELS[group])));
+        adopted(group).forEach((category) => section.appendChild(policy(category)));
+        column.appendChild(section);
+      });
+      columns.appendChild(column);
+    });
+    node.appendChild(columns);
+    return node;
+  };
+
+  const body = el("div", "cd-body");
+  const top = el("div", "cd-top");
+  top.appendChild(leader());
+  if (profile.parties) top.appendChild(parties());
+  if (profile.economy || profile.population) top.appendChild(economy());
+  top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
+  body.appendChild(top);
+  const staff = [["Cabinet", profile.cabinet], ["Armed Forces", profile.military]].filter(([, members]) => members);
+  if (staff.length) {
+    const row = el("div", `cd-staff${staff.length === 1 ? " is-single" : ""}`);
+    staff.forEach(([title, members]) => row.appendChild(people(title, members)));
+    body.appendChild(row);
+  }
+  if (profile.spirits) body.appendChild(spirits());
+  if (profile.policies) body.append(development(), policies());
+  return body;
+}
+
+function radiansFrom(center, point) {
+  return globalThis.d3.geoDistance(center, point);
+}
+
+function firstPoint(geometry) {
+  let value = geometry?.coordinates;
+  while (Array.isArray(value?.[0])) value = value[0];
+  return value;
+}
+
+// 标题背景：以该国为中心重画当前地图上的疆域，邻国只作暗色衬底。
+function drawTerritory(canvas, { features, owned, color }) {
+  const { d3 } = globalThis;
+  const territory = { type: "FeatureCollection", features: owned };
+  const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!owned.length || !width || !height) return;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const context = canvas.getContext("2d");
+  context.scale(ratio, ratio);
+  const center = d3.geoCentroid(territory);
+  const reach = Math.max(...owned.map((feature) => radiansFrom(center, firstPoint(feature.geometry))));
+  const projection = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]]).clipAngle(Math.min(170, reach * 180 / Math.PI + 45))
+    .fitExtent([[width * 0.56, 14], [width * 0.96, height - 14]], territory);
+  const path = d3.geoPath(projection, context);
+  const draw = (shape, fill, stroke, lineWidth) => {
+    context.beginPath();
+    path(shape);
+    if (fill) {
+      context.fillStyle = fill;
+      context.fill();
+    }
+    context.strokeStyle = stroke;
+    context.lineWidth = lineWidth;
+    context.stroke();
+  };
+  const ownedSet = new Set(owned);
+  const span = width / projection.scale();
+  const neighbours = features.filter((feature) => !ownedSet.has(feature)
+    && radiansFrom(center, firstPoint(feature.geometry)) < span);
+  draw(d3.geoGraticule10(), "", "rgba(200, 165, 106, .22)", 0.7);
+  draw({ type: "FeatureCollection", features: neighbours }, "#36433f", "#36433f", 0.7);
+  draw(territory, color, color, 0.9);
+}
+
+export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, getTerritory }) {
+  activeDossier?.close();
+  loadStyles();
+  const previouslyFocused = captureFocusOrigin(document);
+  const overlay = el("div", "country-dossier-overlay");
+  const dialog = el("div", "country-dossier");
+  dialog.style.setProperty("--cd-nation", color);
+  applyDialogContract(dialog, { labelledBy: "countryDossierTitle" });
+
+  const header = el("header", "cd-header");
+  const map = el("canvas", "cd-map");
+  map.setAttribute("aria-hidden", "true");
+  const copy = el("div", "cd-heading");
+  const title = el("h2", "", name);
+  title.id = "countryDossierTitle";
+  const chips = el("div", "cd-facts");
+  facts.filter(Boolean).forEach((fact) => chips.appendChild(el("span", "", fact)));
+  copy.append(title, chips);
+  header.appendChild(map);
+  if (flagUrl) {
+    const flag = el("img", "cd-flag");
+    flag.alt = "";
+    setDataImageSource(flag, flagUrl);
+    header.appendChild(flag);
+  }
+  const closeButton = el("button", "cd-close");
+  closeButton.type = "button";
+  closeButton.setAttribute("aria-label", t("Close", "ui"));
+  setUiIcon(closeButton, "close");
+  header.append(copy, closeButton);
+  dialog.append(header, createDossierView({ scenarioId, doc, profile, zh }));
+  overlay.appendChild(dialog);
+  document.body.appendChild(overlay);
+
+  const close = () => {
+    if (activeDossier?.dialog !== dialog) return;
+    activeDossier = null;
+    document.removeEventListener("keydown", handleKeydown, true);
+    overlay.remove();
+    restoreFocusOrigin(previouslyFocused);
+  };
+  function handleKeydown(event) {
+    if (event.defaultPrevented || getActiveModal() !== dialog) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close();
+      return;
+    }
+    trapSurfaceTab(event, dialog);
+  }
+  activeDossier = { dialog, close };
+  document.addEventListener("keydown", handleKeydown, true);
+  closeButton.addEventListener("click", close);
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) close();
+  });
+  globalThis.requestAnimationFrame(() => {
+    focusSurface(dialog);
+    // 先让档案出现，再画版图。
+    setTimeout(() => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color }), 30);
+  });
+}

@@ -162,6 +162,7 @@ DATA_RUNTIME_FILES = (
 # 新增浏览器直接读取的 runtime import 或 manifest URL 时，要同步把文件放进这里。
 DATA_RUNTIME_DIRS = (
     "bathymetry",
+    "country_profiles",
     "feature-migrations",
     "operational_presets",
     "palette-maps",
@@ -175,7 +176,7 @@ HGO_IDENTITY_RUNTIME_FILES = (
     "hgo_place_names.json",
     "hgo_identity_aliases.json",
 )
-HGO_IDENTITY_FLAG_TIERS = ("small", "medium")
+HGO_IDENTITY_FLAG_TIERS = ("small", "medium", "full")
 PAGES_CITY_ALIAS_STABLE_KEY_LIMIT = 2500
 PAGES_CITY_ALIAS_ENTRY_LIMIT = PAGES_CITY_ALIAS_STABLE_KEY_LIMIT
 PAGES_LOCAL_PREVIEW_SCENARIO_IDS: set[str] = set()

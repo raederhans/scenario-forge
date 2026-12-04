@@ -633,8 +633,8 @@
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
       "owner": "data/runtime_asset_registry.json",
       "role": "runtime_asset_registry",
-      "sha256": "319144d9f3f7656cbfa8fea0ad642aa670dd68bd91078eb7d34806b0a5e7ba9c",
-      "size_bytes": 390825
+      "sha256": "fbf21658906532d0752bec9adcbdf766b2495512c777e837daa757c8e9b21b5f",
+      "size_bytes": 391057
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7830,6 +7830,11 @@
         "url": "data/manifest.json",
         "role": "build_manifest",
         "description": "Build output manifest consumed by startup cache and runtime asset hashing."
+      },
+      "country_profiles_tno_1962": {
+        "url": "data/country_profiles/v1/tno_1962.json",
+        "role": "country_profiles",
+        "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
       },
       "country_feature_policies": {
         "url": "data/country_feature_policies.json",
