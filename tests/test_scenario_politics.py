@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+import re
 import unittest
 
 from scenario_builder.hoi4.politics import annotate_countries, evaluate_histories
@@ -46,6 +49,15 @@ class PoliticsTests(unittest.TestCase):
         self.assertEqual(result["alliances"]["allies"]["member_count"], 3)
         self.assertEqual(audit["alliance_members"]["allies"], ["RAJ", "SIA", "SUB"])
         self.assertEqual(audit["unmatched_members"], [])
+
+    def test_tno_ideologies_match_country_profiles(self):
+        data = Path(__file__).resolve().parents[1] / "data"
+        countries = json.loads((data / "scenarios/tno_1962/countries.json").read_bytes())["countries"]
+        profiles = json.loads((data / "country_profiles/v1/tno_1962.json").read_bytes())["countries"]
+        self.assertEqual(
+            {tag: countries[tag]["ruling_ideology"] for tag in profiles},
+            {tag: re.sub(r"_\d$", "", profile.get("ideology", "")) for tag, profile in profiles.items()},
+        )
 
 
 if __name__ == "__main__":

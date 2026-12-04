@@ -10,7 +10,7 @@
     "bathymetry_texture/manifest.json": "30549f1f70786d9255f3f4dd5060376896bd74178b71625af90380bae646eee9",
     "city_overrides.json": "8d1ca0646bcadbba7c48c6173f9e67d4dfa109f2e32ea4d7b38f0d546098be20",
     "cores.by_feature.json": "e4b24b89c7a2710ff8135af4ef0f8921e8d7b64fd4da0b63dc6bad823e052244",
-    "countries.json": "f5fab7ccca459643e7d2a70bb0263f169e0098efa81d9f45cdf86c20964418b7",
+    "countries.json": "7bd2583b6e6bb9bc5165c07caa845af224159a13a8fa968d3e226e982e35ad38",
     "geo_locale_patch.json": "9662c24f048d150896ac9a1cd3b298cb9adebdd3c500e03dacfe12642a39d58b",
     "owners.by_feature.json": "ea74f7b291278b52b03b2f2c20b9811417f8e3f5759dcd92765c837f9f7d2df7",
     "relief_overlays.geojson": "218747a97fedbddaf7fdc0203d8f20d5d686eb66bfc96c5876bf4261a00ebeda",
@@ -34,14 +34,14 @@
     "runtime_topology.bootstrap.topo.json": "33e4b7192259353622e8eabdb297be668661a88b76cf50deb163e5339377a461",
     "scenario_atlantropa.topo.json": "9010ba05c6b71aa9475f3e07d6ce4256e63d5456ce6fcde2e282d16f95a77121",
     "scenario_atlantropa_metadata.json": "99b4a3065aef076c96bd386cdcab9f456ff41c896b63ea3198a09b0dff146a46",
-    "startup.bundle.en.json": "fc360c5495ec3227a7817995b2d701d462d7dd5227aaba6f27e5aaf24d96790e",
-    "startup.bundle.en.json.gz": "780dcb7d877fcbbcb9db704f0e92b1290e2290a19093ca1ab44ea8c53215fe3f",
-    "startup.bundle.zh.json": "bbad1232ecf42e03d5be38386469393437ea652cd65176c21538b48cc0c215fb",
-    "startup.bundle.zh.json.gz": "67ec98caf40bb2036143a0154cd16f884dd075db363d9946578965683711b779"
+    "startup.bundle.en.json": "2edeb7d66526d78cff8994b33a8d2afa2e3ee819ea062c76b0cb43fc4916c78b",
+    "startup.bundle.en.json.gz": "77ef9beca8eec6a27a62007f873a7710cb6263b190c8251ca2bedd533709d544",
+    "startup.bundle.zh.json": "6de5deab720783b608e0ace527aab3e66c40e29472c4323c012727daf11f248f",
+    "startup.bundle.zh.json.gz": "e079a1b38cd00461761befaffb880b4816ea383f0f7eec5954f40af5f0843669"
   },
   "profile": "tno_full",
   "report_paths": {},
   "scenario_id": "tno_1962",
-  "snapshot_fingerprint": "277d3774d7dabedff2d58025f8e0918074feb51aa1710db725b814d1f505dd37",
+  "snapshot_fingerprint": "78067c2452a2f867500d96a0189a9a03df2fb4ae94c1c737be2758c8da25afd6",
   "water_count": 285
 }

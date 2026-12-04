@@ -292,7 +292,7 @@ class ProfileBuilder:
         stats = json.loads(read(ROOT / f"data/thematic_layers/scenario/country_stats_v1/{SCENARIO}.json"))["countries"]
         self.population = {tag: row.get("scenario_population") for tag, row in stats.items()}
         self.ideologies, self.subtypes, self.spirits, self.policies = {}, {}, {}, {}
-        self.game_tags = {**GAME_TAG_ALIASES[SCENARIO], **self.rules["game_tags"]}
+        self.game_tags = GAME_TAG_ALIASES[SCENARIO]
         # Suzerains dress their subjects: `NOR = { set_cosmetic_tag = NOR_GER }` sits in the German history.
         self.cosmetics = {
             subject: first(block, "set_cosmetic_tag")
