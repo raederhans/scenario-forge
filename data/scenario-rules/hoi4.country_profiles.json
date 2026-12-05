@@ -1,5 +1,5 @@
 {
-  "comment": "HOI4 国家档案的手写部分，1936 与 1939 共用；人员任期在 hoi4_people/。flags：own 用游戏里该国自己的旗，HGO:代码 用 HGO 模组的旗，其余是游戏旗帜文件名；没有写的属国沿用宗主国旗。economies：World Ablaze 的经济方针对应的经济形态名称；systems：模组里没有的国家用哪一种，默认农业经济。parties：游戏支持率与剧本日期不符的国家。second_posts：第二号人物是国家元首或副手的国家，其余按领导人职务判断。portraits：头像文件里用了另一种拼写的人。hidden_spirits：只是游戏机制或与剧本日期不符、不展示的国家精神。hoi4_1936、hoi4_1939 里的条目只用于对应剧本。",
+  "comment": "HOI4 国家档案的手写部分，1936 与 1939 共用；人员任期在 hoi4_people/。flags：own 用游戏里该国自己的旗，HGO:代码 用 HGO 模组的旗，其余是游戏旗帜文件名；没有写的属国沿用宗主国旗。economies：World Ablaze 的经济方针对应的经济形态名称；systems：模组里没有的国家用哪一种，默认农业经济。parties：游戏支持率与剧本日期不符的国家。second_posts：第二号人物是国家元首或副手的国家，其余按领导人职务判断。portraits：头像文件里用了另一种拼写的人。archetypes：不按通用规则推定政策原型的国家。hidden_spirits：只是游戏机制或与剧本日期不符、不展示的国家精神。hoi4_1936、hoi4_1939 里的条目只用于对应剧本。",
   "flags": {
     "ABD": "HGO:ABD",
     "AJM": "HGO:AJM",
@@ -158,6 +158,7 @@
     "Pyotr Irklis": "Peteris Irklis",
     "Geoffry Northcote": "Geoffrey Northcote"
   },
+  "archetypes": {"CAN": "dominion", "NZL": "dominion", "EGY": "parliamentary", "FRO": "dominion", "LIE": "parliamentary", "MCO": "authoritarian_conservative", "JCJ": "soviet", "THG": "soviet", "QML": "colony"},
   "hidden_spirits": {"idea_VEN_blockade_inactive": "游戏机制", "HOL_colonial_government": "冰岛不是殖民地"},
   "systems": {"LIE": "full_privatization", "MCO": "full_privatization", "SMN": "full_privatization", "TGR": "full_privatization"},
   "parties": {"FRA": [["democratic", 64, "Parti Radical", "激进党"], ["fascism", 1, "Mouvement Franciste", "法兰西主义运动"], ["neutrality", 15, "Action Française", "法兰西行动"], ["communism", 20, "Parti Communiste Français", "法国共产党"]],

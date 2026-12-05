@@ -1,0 +1,130 @@
+{
+  "archetypes": {
+    "parliamentary": {
+      "name": ["议会民主制", "Parliamentary Democracy"],
+      "enforcement": "general",
+      "policies": {
+        "party_system": "multiparty", "franchise": "universal", "press": "free", "assembly": "free", "religion": "tolerant_establishment",
+        "policing": "civil_police", "immigration": "quota", "refugees": "vetted",
+        "health": "sickness_insurance", "education": "compulsory_primary", "penal": "prisons", "women": "suffrage",
+        "minorities": "equal_in_law", "colonial_status": "no_distinction", "homosexuality": "criminal",
+        "unions": "free", "wages": "collective", "workhours": "eight", "unemployment": "insurance", "pensions": "contributory",
+        "child_labour": "banned", "forced_labour": "abolished",
+        "monetary": "managed", "income_tax": "progressive", "industry_control": "light", "land": "smallholders",
+        "training": "basic", "civil_military": "civilian_control", "arms_limits": "unrestricted", "laws_of_war": "ratified"
+      }
+    },
+    "presidential_republic_latin": {
+      "base": "parliamentary",
+      "name": ["寡头共和制", "Oligarchic Republic"],
+      "enforcement": "partial",
+      "policies": {
+        "party_system": "dominant_party", "franchise": "census", "press": "censored", "assembly": "licensed", "religion": "tolerant_establishment",
+        "policing": "gendarmerie", "immigration": "selective", "health": "charity", "education": "church_private", "penal": "harsh",
+        "women": "traditional", "minorities": "assimilation", "unions": "restricted", "wages": "none", "workhours": "eight",
+        "unemployment": "poor_relief", "pensions": "officials", "child_labour": "restricted", "forced_labour": "abolished",
+        "monetary": "exchange_control", "income_tax": "indirect", "industry_control": "light", "land": "estates",
+        "training": "drill", "civil_military": "army_autonomy", "laws_of_war": "ratified"
+      }
+    },
+    "authoritarian_conservative": {
+      "base": "parliamentary",
+      "name": ["保守威权政体", "Authoritarian Conservative Regime"],
+      "enforcement": "general",
+      "policies": {
+        "party_system": "national_front", "franchise": "census", "press": "censored", "assembly": "licensed", "religion": "state_church",
+        "policing": "political_police", "immigration": "selective", "refugees": "professionals",
+        "health": "sickness_insurance", "education": "compulsory_primary", "penal": "political_justice", "women": "traditional",
+        "minorities": "assimilation", "unions": "restricted", "wages": "sectoral", "workhours": "eight", "unemployment": "public_works",
+        "pensions": "contributory", "monetary": "exchange_control", "income_tax": "flat", "industry_control": "cartels", "land": "estates",
+        "training": "basic", "civil_military": "army_autonomy"
+      }
+    },
+    "military_regime": {
+      "base": "authoritarian_conservative",
+      "name": ["军人政权", "Military Regime"],
+      "enforcement": "partial",
+      "policies": {
+        "party_system": "no_parties", "franchise": "none", "assembly": "banned", "policing": "gendarmerie", "penal": "martial",
+        "civil_military": "military_rule", "health": "officials_only", "pensions": "officials"
+      }
+    },
+    "fascist": {
+      "base": "authoritarian_conservative",
+      "name": ["法西斯一党制", "Fascist One-Party State"],
+      "enforcement": "strict",
+      "policies": {
+        "party_system": "one_party", "franchise": "single_list", "press": "propaganda", "assembly": "banned", "policing": "political_police",
+        "refugees": "refused", "penal": "political_justice", "women": "traditional", "unions": "corporatist", "wages": "state_scale",
+        "unemployment": "public_works", "pensions": "state", "monetary": "exchange_control", "industry_control": "state_holding",
+        "land": "price_support", "training": "schooling", "civil_military": "party_control", "arms_limits": "rearming"
+      }
+    },
+    "soviet": {
+      "base": "parliamentary",
+      "name": ["苏维埃一党制", "Soviet One-Party State"],
+      "enforcement": "strict",
+      "policies": {
+        "party_system": "one_party", "franchise": "single_list", "press": "propaganda", "assembly": "banned", "religion": "state_atheism",
+        "policing": "terror", "immigration": "closed", "refugees": "refused", "health": "free_care", "education": "state_universal",
+        "penal": "camps", "women": "equal", "minorities": "autonomy", "colonial_status": "no_distinction", "homosexuality": "criminal",
+        "unions": "corporatist", "wages": "state_scale", "workhours": "eight", "unemployment": "full_employment", "pensions": "state",
+        "child_labour": "banned", "forced_labour": "camp_labour", "monetary": "clearing", "income_tax": "flat", "industry_control": "nationalised",
+        "land": "collective", "training": "basic", "civil_military": "party_control", "laws_of_war": "not_ratified"
+      }
+    },
+    "traditional_monarchy": {
+      "base": "parliamentary",
+      "name": ["传统君主制", "Traditional Monarchy"],
+      "enforcement": "nominal",
+      "policies": {
+        "party_system": "no_parties", "franchise": "notables", "press": "official", "assembly": "banned", "religion": "state_church",
+        "policing": "customary", "immigration": "closed", "refugees": "vetted", "health": "none", "education": "restricted",
+        "penal": "customary", "women": "restricted", "minorities": "assimilation", "unions": "banned", "wages": "none", "workhours": "unlimited",
+        "unemployment": "none", "pensions": "none", "child_labour": "legal", "forced_labour": "corvee", "monetary": "silver_or_none",
+        "income_tax": "none", "industry_control": "laissez_faire", "land": "estates", "training": "none", "civil_military": "army_autonomy",
+        "laws_of_war": "not_ratified"
+      }
+    },
+    "warlord": {
+      "base": "traditional_monarchy",
+      "name": ["军阀割据", "Warlord Regime"],
+      "enforcement": "nominal",
+      "policies": {
+        "party_system": "dominant_party", "franchise": "none", "press": "censored", "religion": "secular", "policing": "gendarmerie",
+        "penal": "martial", "women": "traditional", "forced_labour": "corvee", "income_tax": "indirect", "land": "estates", "training": "drill",
+        "civil_military": "warlordism"
+      }
+    },
+    "colony": {
+      "base": "traditional_monarchy",
+      "name": ["殖民统治", "Colonial Rule"],
+      "enforcement": "partial",
+      "policies": {
+        "party_system": "no_parties", "franchise": "notables", "press": "censored", "assembly": "licensed", "religion": "tolerant_establishment",
+        "policing": "colonial", "immigration": "settler", "refugees": "refused", "health": "charity", "education": "church_private",
+        "penal": "harsh", "women": "traditional", "minorities": "assimilation", "colonial_status": "native_code", "unions": "restricted",
+        "wages": "none", "workhours": "ten", "unemployment": "none", "pensions": "officials", "child_labour": "legal", "forced_labour": "colonial",
+        "monetary": "managed", "income_tax": "indirect", "industry_control": "light", "land": "estates", "training": "drill",
+        "civil_military": "civilian_control", "laws_of_war": "ratified"
+      }
+    },
+    "colony_british": {"base": "colony", "name": ["英国殖民地（间接统治）", "British Colony (Indirect Rule)"],
+      "policies": {"colonial_status": "native_code", "forced_labour": "corvee", "policing": "colonial"}},
+    "colony_french": {"base": "colony", "name": ["法国殖民地（土著法典）", "French Colony (Indigénat)"],
+      "policies": {"colonial_status": "native_code", "forced_labour": "colonial", "religion": "laicite"}},
+    "colony_portuguese": {"base": "colony", "name": ["葡萄牙殖民地", "Portuguese Colony"],
+      "policies": {"forced_labour": "colonial", "colonial_status": "assimilation", "religion": "state_church"}},
+    "colony_belgian": {"base": "colony", "name": ["比利时殖民地", "Belgian Colony"],
+      "policies": {"forced_labour": "colonial", "colonial_status": "segregation", "religion": "state_church"}},
+    "colony_japanese": {"base": "colony", "name": ["日本殖民地（皇民化）", "Japanese Colony"],
+      "policies": {"colonial_status": "assimilation", "minorities": "assimilation", "policing": "gendarmerie", "press": "official", "forced_labour": "colonial"}},
+    "dominion": {"base": "parliamentary", "name": ["自治领", "Dominion"],
+      "policies": {"immigration": "selective", "colonial_status": "segregation", "arms_limits": "unrestricted"}},
+    "protectorate_traditional": {"base": "traditional_monarchy", "name": ["受保护的传统政权", "Protected Traditional State"],
+      "enforcement": "nominal", "policies": {"policing": "customary", "education": "restricted", "civil_military": "civilian_control"}},
+    "soviet_republic": {"base": "soviet", "name": ["加盟或自治共和国", "Soviet Republic"]},
+    "puppet_regime": {"base": "military_regime", "name": ["扶植政权", "Client Regime"], "enforcement": "partial",
+      "policies": {"party_system": "national_front", "press": "official", "policing": "gendarmerie", "civil_military": "army_autonomy"}}
+  }
+}

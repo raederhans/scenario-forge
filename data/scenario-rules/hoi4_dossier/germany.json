@@ -1,0 +1,74 @@
+{
+  "comment": "逐国手写档案（data/scenario-rules/hoi4_dossier/<区域>.json）。每国按书签分 hoi4_1936 / hoi4_1939；某书签没写的字段沿用构建器的游戏数据或原型推定。parties.items 每项为 [基础意识形态, 细分类型, 份额, 英文名, 中文名]，基础意识形态只用 democratic / neutrality / fascism / communism，细分类型 id 见 hoi4.party_subtypes.json。parties.basis 说明份额依据：election（注明选举与口径）或 estimate（非选举估计）。policies 值为选项 id 或 [选项 id, 贯彻程度]；不适用的类别直接不写。archetype 指定推定原型，手写 policies 覆盖其上。",
+  "GER": {
+    "archetype": "fascist",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "纳粹执政第三年。去年恢复义务兵役、公开扩军，莱茵兰仍是非军事区，再过两个月国防军就会开进去。沙赫特靠外汇管制和清算贸易维持重整军备，失业大幅回落；《纽伦堡法》刚剥夺了犹太人的公民权。",
+        "en": "The third year of Nazi rule. Conscription returned last year and rearmament is now open; the Rhineland is still demilitarised, two months before the troops march in. Schacht's exchange controls and clearing trade keep rearmament funded and unemployment has fallen sharply; the Nuremberg Laws have just stripped Jews of citizenship."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "一党统治下的政治力量估计", "en": "Estimated political forces under one-party rule"},
+        "items": [
+          ["fascism", "national_socialism", 70, "National Socialist German Workers' Party", "民族社会主义德意志工人党"],
+          ["neutrality", "conservative_nationalism", 12, "Conservative nationalists (former DNVP, Stahlhelm, officer corps)", "保守民族主义者（原国家人民党、钢盔团、军官团）"],
+          ["democratic", "political_catholicism", 6, "Political Catholicism (dissolved Centre Party)", "政治天主教（已解散的中央党）"],
+          ["democratic", "social_democracy", 6, "Social Democrats in exile and underground (Sopade)", "流亡与地下社会民主党（Sopade）"],
+          ["communism", "marxism_leninism", 6, "Communist Party of Germany (underground)", "德国共产党（地下）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["propaganda", "strict"],
+        "assembly": ["banned", "strict"], "religion": ["church_struggle", "partial"], "policing": ["political_police", "strict"],
+        "immigration": ["ethnic", "partial"], "refugees": ["refused", "strict"],
+        "health": ["sickness_insurance", "general"], "education": ["state_universal", "strict"], "penal": ["camps", "strict"],
+        "women": ["traditional", "general"], "minorities": ["racial_laws", "strict"], "homosexuality": ["criminal", "strict"],
+        "unions": ["corporatist", "strict"], "wages": ["state_scale", "general"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"], "pensions": ["contributory", "general"], "child_labour": ["banned", "general"],
+        "forced_labour": ["labour_service", "general"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["progressive", "general"], "industry_control": ["cartels", "strict"],
+        "land": ["price_support", "general"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "general"], "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "powerhouse", "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "advanced", "literacy": "tertiary", "public_health": "advanced", "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "奥地利和苏台德已经并入，捷克其余部分在三月沦为保护国。四年计划把经济转向自给与军备，劳动力开始短缺。军方高层在 1938 年被清洗，希特勒亲掌国防军最高统帅部。对波兰的作战计划已经定下，与苏联的条约正在秘密谈判。",
+        "en": "Austria and the Sudetenland have been annexed and the rest of Czechia became a protectorate in March. The Four Year Plan has turned the economy to autarky and arms, and labour is now short. The army leadership was purged in 1938 and Hitler commands the Wehrmacht through the OKW. The attack on Poland is planned and a pact with the Soviet Union is being negotiated in secret."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "一党统治下的政治力量估计", "en": "Estimated political forces under one-party rule"},
+        "items": [
+          ["fascism", "national_socialism", 78, "National Socialist German Workers' Party", "民族社会主义德意志工人党"],
+          ["neutrality", "conservative_nationalism", 9, "Conservative opposition circles (army, foreign office)", "保守派反对圈子（军方、外交部）"],
+          ["democratic", "political_catholicism", 4, "Political Catholicism", "政治天主教"],
+          ["democratic", "social_democracy", 5, "Social Democrats in exile and underground (Sopade)", "流亡与地下社会民主党（Sopade）"],
+          ["communism", "marxism_leninism", 4, "Communist Party of Germany (underground)", "德国共产党（地下）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["propaganda", "strict"],
+        "assembly": ["banned", "strict"], "religion": ["church_struggle", "general"], "policing": ["political_police", "strict"],
+        "immigration": ["ethnic", "general"], "refugees": ["refused", "strict"],
+        "health": ["sickness_insurance", "general"], "education": ["state_universal", "strict"], "penal": ["camps", "strict"],
+        "women": ["traditional", "partial"], "minorities": ["persecution", "strict"], "homosexuality": ["criminal", "strict"],
+        "unions": ["corporatist", "strict"], "wages": ["state_scale", "strict"], "workhours": ["ten", "general"],
+        "unemployment": ["full_employment", "general"], "pensions": ["contributory", "general"], "child_labour": ["banned", "general"],
+        "forced_labour": ["labour_service", "strict"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["progressive", "general"], "industry_control": ["state_holding", "strict"],
+        "land": ["price_support", "strict"],
+        "training": ["schooling", "general"], "civil_military": ["party_control", "partial"], "arms_limits": ["rearming", "strict"],
+        "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "powerhouse", "industrial_equipment": "advanced", "agriculture": "early_machines",
+        "research": "advanced", "literacy": "tertiary", "public_health": "advanced", "administration": "efficient"
+      }
+    }
+  }
+}
