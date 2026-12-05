@@ -205,7 +205,9 @@ class Hoi4Profiles(ProfileBuilder):
         terms = self.people.get(tag, {}).get(post, [])
         if terms and isinstance(terms[0], str):
             return tuple(terms)
-        return next(((en, zh) for until, en, zh in terms if not until or until > self.as_of), None)
+        # 人名留空的任期表示这段时间该职位还不存在或空缺。
+        current = next(((en, zh) for until, en, zh in terms if not until or until > self.as_of), None)
+        return current if current and current[0] else None
 
     def own_holder(self, tag: str, post: str) -> bool:
         """Skip the suzerain's ministers, a person holding more posts, and a deputy already listed as minister."""

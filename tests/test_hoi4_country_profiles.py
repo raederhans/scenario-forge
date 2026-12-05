@@ -111,3 +111,10 @@ def test_dossier_tags_and_duplicates(tmp_path):
     (tmp_path / "two.json").write_text(entry)
     with pytest.raises(ValueError, match="GER/hoi4_1936/tag: duplicate.*one.json.*two.json"):
         load_dossiers(tmp_path, "hoi4_1936", {"GER": {}})
+
+
+@pytest.mark.parametrize("as_of, expected", [("1936-01-01", None), ("1939-08-14", ("Kidispei Choodu", "基季斯佩·乔杜"))])
+def test_blank_term_marks_post_not_yet_created(builder, as_of, expected):
+    builder.as_of = as_of
+    builder.people = {"TAN": {"air_chief": [["1937-01-01", "", ""], ["", "Kidispei Choodu", "基季斯佩·乔杜"]]}}
+    assert builder.holder("TAN", "air_chief") == expected
