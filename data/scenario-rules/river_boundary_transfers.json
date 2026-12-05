@@ -22,7 +22,15 @@
     "Pripyat",
     "Don",
     "Volga",
-    "Oka",
+    {
+      "name": "Oka",
+      "bbox": [
+        30,
+        50,
+        50,
+        60
+      ]
+    },
     "Kama",
     "Belaya",
     "Severnaya Dvina",
@@ -54,7 +62,9 @@
     "min_face_km2": 20,
     "min_face_fraction": 0.03,
     "core_buffer_km": 1.5,
-    "min_shared_km": 2
+    "min_shared_km": 2,
+    "max_face_km2": 5000,
+    "max_receiver_growth": 1.0
   },
   "excluded_feature_ids": [
     "US_ZN_29_002__R",
@@ -65,6 +75,9 @@
     "US_ZN_22_008__R"
   ],
   "excluded_notes": "大城市所在的大面积美国分区（堪萨斯城、塔尔萨、阿尔伯克基、威奇托、新奥尔良、巴吞鲁日）：转移会把城市所在一岸并给邻区，保持原状。",
+  "excluded_split_rules": [
+    "river_cities.geometry_splits.json"
+  ],
   "scenarios": [
     "blank_base",
     "modern_world",
