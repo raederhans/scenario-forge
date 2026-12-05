@@ -966,7 +966,7 @@
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_manifest.schema.json",
       "size_bytes": 187828,
-      "sha256": "375990a95545ac22fb90738cd3476faae4d0e54e2b7b534ffef5f41f206e61e3",
+      "sha256": "992af3f367da8ef80326d42fdff79544a7e5fb3fe0777bbfbf117bb9fce6f7d8",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/overview.json": {
@@ -985,8 +985,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3659096,
-      "sha256": "e58a2986bdb085be5ce0fd8800016aa3a1fc75c34318b0ee2d7a10491171de07",
+      "size_bytes": 3658612,
+      "sha256": "4f322746efb3d46b41592853b4b42dc110492a59c0bc9e0c3e7d033a8aac8713",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1936.json": {
@@ -995,8 +995,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4391690,
-      "sha256": "e8600b709759692cfd707018d19db058a278674d04decc063e99b8123bb0e5fd",
+      "size_bytes": 4389424,
+      "sha256": "9960c8ceb7b0fe7ec602094fd1f7612c0b3581abee48315cd58dc17cc3dd5fe3",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1939.json": {
@@ -1005,8 +1005,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4392202,
-      "sha256": "b786f6cf86e695f8e4fb4143aa5632732496fd2f7ce4e6011ae910fc72e72be2",
+      "size_bytes": 4389869,
+      "sha256": "048f7d84286a4b638503a57d2af78b533f594064b9db3930705973cff0195e77",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/tno_1962.json": {
@@ -1015,8 +1015,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3107066,
-      "sha256": "7fd28ad32eb44a9b777e51f8dddfdcb17765081484a1686e19b57d0111a9df6d",
+      "size_bytes": 3121650,
+      "sha256": "486abdf7a8a5cbb2c29f9ab4841446a0f00487d1fba85ac67b1ab38801eb9b1a",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/tiles/r384_c1152.json": {
@@ -7785,8 +7785,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "schema://json/object/v1",
-      "size_bytes": 9016871,
-      "sha256": "b304941d88647f991e0873fcf4f70b3da22f8e2132e85af43370b8b334d45e33"
+      "size_bytes": 6693287,
+      "sha256": "b3224a0b29917be5efd7245623bf99b43cfe391c09e4ee7e35d42d45ed3f3046"
     },
     "thematic_layers/population/ghsl_population_2020_v1/source_ledger.json": {
       "role": "population_spatial_provenance",

@@ -8,7 +8,7 @@
   "generated_at": "2026-05-31T23:17:04Z",
   "input_sha": {
     "bathymetry_texture/manifest.json": "30549f1f70786d9255f3f4dd5060376896bd74178b71625af90380bae646eee9",
-    "city_overrides.json": "73719b184b10f024bb5443e012d761afd627efbc0819f896d38fe712d8d83f0a",
+    "city_overrides.json": "93d701c93d33a52778d5c29f92def1a0db937476c5ccffd95223be579c5cb5a9",
     "cores.by_feature.json": "6d7a9f98b413221ef3e3384577926e8577b729f9c1ba261f34091a3d9a378d7f",
     "countries.json": "913a7938ef9ab2ff06e0951d0a48c1ff64c9ff94ec0d7a534b0b07d7432c7981",
     "geo_locale_patch.json": "25d5937342c233243221d8732b1ee70d898e9c29702df2dcda5a0f02bde6de23",
@@ -18,7 +18,7 @@
     "scenario_atlantropa.topo.json": "9010ba05c6b71aa9475f3e07d6ce4256e63d5456ce6fcde2e282d16f95a77121",
     "scenario_atlantropa_metadata.json": "99b4a3065aef076c96bd386cdcab9f456ff41c896b63ea3198a09b0dff146a46",
     "special_regions.geojson": "ed778c73ea51338d6576fb5992b189f2b94d9f3d5e199f46c1af520d6b0b3e6c",
-    "special_zone_layers.json": "47a5d57e6c46433622542d6f4170b4976eebf631797a0002b3698e1294eda23f",
+    "special_zone_layers.json": "0dd5cf13eac68b37029bec70d685cdc576659e7c5ae95448f1e1063251de40ba",
     "strategic_values.by_feature.json": "1f6b623fc02e0d8983c329ec27633ecd30502d82b1fe823ad6c99c5c01035423",
     "water_regions.geojson": "41beb3ab13d191ab3626cc205a5a73c1510350d92b402d03309e4dd80c5050ad"
   },
@@ -34,14 +34,14 @@
     "runtime_topology.bootstrap.topo.json": "33e4b7192259353622e8eabdb297be668661a88b76cf50deb163e5339377a461",
     "scenario_atlantropa.topo.json": "9010ba05c6b71aa9475f3e07d6ce4256e63d5456ce6fcde2e282d16f95a77121",
     "scenario_atlantropa_metadata.json": "99b4a3065aef076c96bd386cdcab9f456ff41c896b63ea3198a09b0dff146a46",
-    "startup.bundle.en.json": "34cccd52feb39bc0fbc7876eb2c3cb98af0b3f63c76ad6b80ae5815d59e9776e",
-    "startup.bundle.en.json.gz": "01e225345c7f10c72fec1eabb4412e38afb3d80a5d21d837930aa9c73cac45d8",
-    "startup.bundle.zh.json": "f948db73d23176952f57216a9dc86c8ca5d015719984cb63d3294e1209cf4798",
-    "startup.bundle.zh.json.gz": "3ca750a8763e85e0dbd8ed82bf6a461ff74196e573879c4aa99d8ad68472c39b"
+    "startup.bundle.en.json": "37f36ee49bdecb34b3c4bf1f3c04b9d83c3bd50fd8bc2ba6a25469bf055a2d61",
+    "startup.bundle.en.json.gz": "8e271e53206effab404020911a7018afaa9e515deb339e0b0cbf7d1229daa7c8",
+    "startup.bundle.zh.json": "655d4efaf9c8f14034a2c39171c8f37b8950437d6809e98d03ec673b5c504fca",
+    "startup.bundle.zh.json.gz": "50f82c340f092012c4e97d05544af25bf9f5ed6ed07ea63f5a6fef4527d8e257"
   },
   "profile": "tno_full",
   "report_paths": {},
   "scenario_id": "tno_1962",
-  "snapshot_fingerprint": "6499ac4e5e2b1f934385c713def8d272014c4e6387bea187aadf46527cdb7cc2",
+  "snapshot_fingerprint": "1a222e3518f2bedccacc58ada6111098d5757870247747c81486ef7735e6b407",
   "water_count": 285
 }

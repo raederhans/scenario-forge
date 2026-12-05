@@ -7,14 +7,14 @@
   "feature_count": 14834,
   "generated_at": "2026-06-13T22:53:26.473496+00:00",
   "input_sha": {
-    "capital_hints.json": "6716efc21a06b8bdaead866d5d7658c9bfea35b309bef2ac0f327c5a8699afbc",
-    "city_overrides.json": "660b6b7cb9d480d5e5c40187083a6eb9c1f7e1a894b943983b98ec1d4565439d",
+    "capital_hints.json": "5048fdf808a1385e4d0a75661476f174b3c2c82f1f0089cb18985e98797bfb3f",
+    "city_overrides.json": "37e572ffa2979d1315501fc87a9fbe1f82eeb485b13d398b30cfef13e3fec918",
     "cores.by_feature.json": "1fff65916b710000cdf1ae593eb175a8e8e56c4e72e894bb9356e47d15b06607",
     "countries.json": "22a322524e74ca5fc9cc5272c0473cd8eed9ddd98a878f36872f67e6ddd88986",
     "geo_locale_patch.json": "34d642b4e1ddae275ada478b97740a779a2c6029029d95773aea2c86226bafc1",
     "owners.by_feature.json": "16bd6bfa33d0283185771fde2b049953d4036a1830e7850a09f95fe43f21e9dc",
     "runtime_topology.topo.json": "11b155210ed3fa9cd5211f1fb5e567f28b00ef1bffbc5d363fe43be50ca0d811",
-    "special_zone_layers.json": "b8ff6c47e1774cb1cb56c01c73df5c314410c04655a457808a8ee93916103f98",
+    "special_zone_layers.json": "bd7952869214d7ee2f599aab037c94abc8a75616f12a49191433d59581ebefc8",
     "strategic_values.by_feature.json": "daab92e428d31bbb1e4e914d279cb02ce4bd809ae7e10f293be69ae3638e380f"
   },
   "output_sha": {
@@ -25,14 +25,14 @@
     "mesh_pack.json": "822088ee8ab29a9c21c30397411205e0baba7d93d0c0ad58323f693529684d79",
     "runtime_meta.json": "6cf419badfccc2b15a8fb7eaf03804e477cb26563d72cec9a7c8a2f0e1dd9597",
     "runtime_topology.bootstrap.topo.json": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
-    "startup.bundle.en.json": "38f4a8d4aac0a1530b76a3888a6eca7aae01ec8e3953f8a6f682f10a03ea185e",
-    "startup.bundle.en.json.gz": "6411f02ae383455e6e192fd71c7fc27e1fbf06835e7ce863c5816f21fd1a3891",
-    "startup.bundle.zh.json": "5d34867caa89926c98586637caf4cc68da5087e095144c449e0de8fe36bb78e0",
-    "startup.bundle.zh.json.gz": "cf66739e38ecc46615a405b93118f40a541c89058d8bf055ba28c06481ed8128"
+    "startup.bundle.en.json": "1997acf6af248cfe1f31861b2dec3d9e577108a7b11685d87cdfb1d3da037b8d",
+    "startup.bundle.en.json.gz": "f4e641954cf4631f4069c6dd048da11e12da5589924c107f94fdac7fe0daad63",
+    "startup.bundle.zh.json": "a5373ed26e889fbc1f68c2da4da34e82d45f30772cdd754c34802ea66e3c5417",
+    "startup.bundle.zh.json.gz": "e003d1665340165817d0f5d626f6605af45b6f30f10f85caba0dd4c30989698b"
   },
   "profile": "hoi4_chunked",
   "report_paths": {},
   "scenario_id": "hoi4_1936",
-  "snapshot_fingerprint": "38ccbd1d8995a05912f1e05a47dab61ca77f442872f57dc2448177f5ad70b0bb",
+  "snapshot_fingerprint": "065b42864de1ce428d8c2da63f28bb053ac2006b53593c65e0f6ece9d7edf0bc",
   "water_count": 0
 }

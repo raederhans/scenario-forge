@@ -69,15 +69,20 @@ class ScenarioData:
     def by_names(self, names, *, cntr_code, bbox):
         lon0, lat0, lon1, lat1 = bbox
         wanted = set(names)
-        hits = []
+        hits, found = [], set()
         for fid in self.features:
             props = self.props(fid)
-            if props.get("cntr_code") != cntr_code or props.get("name") not in wanted:
+            # 切分出的子块既可按自身名称点名，也可按 aliases 第一项里的原地块名点名。
+            names = [props.get("name")]
+            if "__SPLIT_" in fid and props.get("aliases"):
+                names.append(props["aliases"][0])
+            name = next((n for n in names if n in wanted), None)
+            if props.get("cntr_code") != cntr_code or name is None:
                 continue
             pt = self.point(fid)
             if lon0 <= pt.x <= lon1 and lat0 <= pt.y <= lat1:
                 hits.append(fid)
-        found = {self.props(fid).get("name") for fid in hits}
+                found.add(name)
         missing = sorted(wanted - found)
         if missing:
             raise ValueError(f"按名称未找到地块：{missing}")

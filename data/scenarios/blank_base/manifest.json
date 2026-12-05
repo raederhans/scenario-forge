@@ -4166,7 +4166,7 @@
   "runtime_topology_url": "data/scenarios/blank_base/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "c91ef942d6527c2b7668f80a4a57086dfce2ccab1ece38b7118b79b1f4f89cd0",
+  "snapshot_fingerprint": "f8e5c75fb3c6cb4b7f3119a702c22b4031e2d54e6c7e0d80ef2f3611a6e7b34d",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "ownerless_restoration_sources": [

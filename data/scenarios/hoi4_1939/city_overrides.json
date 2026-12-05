@@ -691,7 +691,7 @@
     },
     "CHI": {
       "country_code": "CN",
-      "host_feature_id": "CN_CITY_17275852B61145215456285",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_SOUTH",
       "urban_match_id": "",
       "lon": 106.55771,
       "lat": 29.56026,
@@ -1002,7 +1002,7 @@
       "base_tier": "major",
       "population": 9904000,
       "country_code": "FR",
-      "host_feature_id": "FR_ARR_75001",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE",
       "urban_match_id": "UA_1FE53B0A1603",
       "lon": 2.3488,
       "lat": 48.85341,
@@ -1048,7 +1048,7 @@
       "base_tier": "major",
       "population": 3000000,
       "country_code": "CN",
-      "host_feature_id": "CN_CITY_17275852B84192730453130",
+      "host_feature_id": "CN_CITY_17275852B84192730453130__SPLIT_EAST",
       "urban_match_id": "",
       "lon": 103.83987,
       "lat": 36.05701,
@@ -2252,7 +2252,7 @@
     },
     "RGC": {
       "country_code": "CN",
-      "host_feature_id": "CN_CITY_17275852B45149819427590",
+      "host_feature_id": "CN_CITY_17275852B45149819427590__SPLIT_SOUTH",
       "urban_match_id": "",
       "lon": 118.77778,
       "lat": 32.06167,
@@ -5831,7 +5831,7 @@
     },
     "JCC": {
       "country_code": "CN",
-      "host_feature_id": "CN_CITY_17275852B52250123531455",
+      "host_feature_id": "CN_CITY_17275852B52250123531455__SPLIT_WEST",
       "urban_match_id": "",
       "lon": 114.26667,
       "lat": 30.58333,
@@ -34732,7 +34732,7 @@
       },
       {
         "city_id": "CITY::ne::1159150695",
-        "host_feature_id": "RU_RAY_50074027B44365109797977",
+        "host_feature_id": "RU_RAY_50074027B44365109797977__SPLIT_EAST",
         "stable_key": "id::CITY::ne::1159150695",
         "base_name": {
           "en": "Nizhny Novgorod",
@@ -34760,7 +34760,7 @@
       },
       {
         "city_id": "CITY::ne::1159150697",
-        "host_feature_id": "RU_CITY_VOLGOGRAD",
+        "host_feature_id": "RU_CITY_VOLGOGRAD__SPLIT_WEST",
         "stable_key": "id::CITY::ne::1159150697",
         "base_name": {
           "en": "Volgograd",

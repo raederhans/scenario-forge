@@ -18,10 +18,10 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "c91ef942d6527c2b7668f80a4a57086dfce2ccab1ece38b7118b79b1f4f89cd0",
+  "snapshot_fingerprint": "f8e5c75fb3c6cb4b7f3119a702c22b4031e2d54e6c7e0d80ef2f3611a6e7b34d",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "95ce337d2f78e779985b8227d5c7fdd6096e41dc43ca257874f86ba0c741408d",
+    "build_snapshot_sha256": "3b0fedd9c40eda0b4150a95ed80e5e6cdac314d63749c40b197185e5c5c51094",
     "ownerless_restoration_sources": [
       {
         "path": "data/ne_10m_admin_1_states_provinces.shp",

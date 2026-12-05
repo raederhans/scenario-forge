@@ -7,8 +7,8 @@
   "feature_count": 14836,
   "generated_at": "2026-06-13T22:56:20.686233+00:00",
   "input_sha": {
-    "capital_hints.json": "7c277b7c932bc89ca8ab4e3c745522c5cc59197c151d9fc3b7f6ed945a24ae4d",
-    "city_overrides.json": "2c76f71b90a47dcfb4ddcb83e34395f22557f5675a8fd6786e816e8dda89d990",
+    "capital_hints.json": "38a8b6d87d9c7ef5f21e9dcbf8e293bb3bfed7fa9e55dafd3f59ebf2395a8801",
+    "city_overrides.json": "864b484825ddc88a93b46fd5e279056fde2ca52ff1b9589bdd9dcbad02ca11ec",
     "cores.by_feature.json": "522a67b310f9a54146588700548500cae5756f39f6cc2fb59dc97097b1e21057",
     "countries.json": "34900722703230f4e9f1894bca4915306662185ea7e21464fd8927fb1b4adfa6",
     "geo_locale_patch.json": "920ea58bb30918a5c056fce21f1db1fd2353f29dfa6309b209de706af7b5afd7",
@@ -25,14 +25,14 @@
     "mesh_pack.json": "7c13349bded6e2b0554f023b970a0a30e158489c7a9df3d9d878f3e7f17b0408",
     "runtime_meta.json": "bfcd49954d69e3fe99ff1a3e884a69174645aef4741ac5001e7dbf2c8f2a0061",
     "runtime_topology.bootstrap.topo.json": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
-    "startup.bundle.en.json": "60b64ebc9fb15cf3f5b5086e54ff939527ba1dd1e04618588151d01f48a8cb28",
-    "startup.bundle.en.json.gz": "002e2e3a5d29f197fcaa48a02f4fbe304611b726ea1070363df14b85cddfaed7",
-    "startup.bundle.zh.json": "f2a947bed2f054429124cbbd039cb7a4d8d0f5e51412f12db381eafa89e77b21",
-    "startup.bundle.zh.json.gz": "37f57c19f1a226c8e81654af61aee6f4190546a30152d272ef2f3a19f721c089"
+    "startup.bundle.en.json": "523e0dd9d9700a5666f1c1f7ee706eef17b1ecc3f978ac8ea7cd9f9c8b3b7219",
+    "startup.bundle.en.json.gz": "67ee2d6111597502fbe42394c695c397895c8747cb3a6c18eb1fa9717ba8db91",
+    "startup.bundle.zh.json": "2d1590aa751e097b494a8c954b59aabc57ca63f141ea960606c0fa7348cf7750",
+    "startup.bundle.zh.json.gz": "d3bb52d1945ca3668bb60438bee7bce63488b46915da7dc8a5b1fd362349e24e"
   },
   "profile": "hoi4_chunked",
   "report_paths": {},
   "scenario_id": "hoi4_1939",
-  "snapshot_fingerprint": "9854b9277ddb5ee8a5729fc90411a78fb4287632833f4b63d7a34679aff99d9e",
+  "snapshot_fingerprint": "35793a0544bfedf70108e25723b52f3c17a5509cb4a9e4352a3f1573c34d282d",
   "water_count": 0
 }

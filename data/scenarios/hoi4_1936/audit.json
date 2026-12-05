@@ -107022,10 +107022,10 @@
   "reverse_coverage_gap_count": 0,
   "scenario_id": "hoi4_1936",
   "scenario_rule_blockers": [],
-  "snapshot_fingerprint": "38ccbd1d8995a05912f1e05a47dab61ca77f442872f57dc2448177f5ad70b0bb",
+  "snapshot_fingerprint": "065b42864de1ce428d8c2da63f28bb053ac2006b53593c65e0f6ece9d7edf0bc",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "3edfdaa5f4896496d5018278dd0cd37a726b92efedb59abbbdc69adbef95d801",
+    "build_snapshot_sha256": "02c7e61bd52ec864e40db9fb28a7076e7d59a8081d7fcac533b3cb00d63878df",
     "detail_chunk_manifest_sha256": "fb97e7c796e0b021aa7e8f0277a67ed2b2f34609b84a0b6d02f60ba7f3f7d1f0",
     "runtime_bootstrap_topology_sha256": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
     "runtime_topology_sha256": "11b155210ed3fa9cd5211f1fb5e567f28b00ef1bffbc5d363fe43be50ca0d811"

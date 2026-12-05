@@ -5161,7 +5161,7 @@
   "runtime_topology_url": "data/scenarios/hoi4_1936/runtime_topology.topo.json",
   "scenario_contract_profile": "hoi4_chunked",
   "scenario_id": "hoi4_1936",
-  "snapshot_fingerprint": "38ccbd1d8995a05912f1e05a47dab61ca77f442872f57dc2448177f5ad70b0bb",
+  "snapshot_fingerprint": "065b42864de1ce428d8c2da63f28bb053ac2006b53593c65e0f6ece9d7edf0bc",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "detail_chunk_manifest_sha256": "fb97e7c796e0b021aa7e8f0277a67ed2b2f34609b84a0b6d02f60ba7f3f7d1f0",

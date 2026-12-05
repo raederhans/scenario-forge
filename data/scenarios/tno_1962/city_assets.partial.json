@@ -56230,7 +56230,7 @@
           "zh": "Osiedle Kosmonautow"
         },
         "city_id": "CITY::gn::12047617",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Osiedle Kosmonautow",
@@ -56244,7 +56244,7 @@
           "zh": "Kozanow"
         },
         "city_id": "CITY::gn::12047636",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Kozanow",
@@ -56258,7 +56258,7 @@
           "zh": "Rejon placu Swietego Macieja"
         },
         "city_id": "CITY::gn::12047644",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Rejon placu Swietego Macieja",
@@ -56272,7 +56272,7 @@
           "zh": "Rozanka-Polanka"
         },
         "city_id": "CITY::gn::12047651",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Rozanka-Polanka",
@@ -56300,7 +56300,7 @@
           "zh": "Srodmiescie"
         },
         "city_id": "CITY::gn::13562332",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Srodmiescie",
@@ -57056,7 +57056,7 @@
           "zh": "Grzegorzki"
         },
         "city_id": "CITY::gn::3098171",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Grzegorzki",
@@ -57406,7 +57406,7 @@
           "zh": "Bienczyce"
         },
         "city_id": "CITY::gn::775984",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Bienczyce",
@@ -57434,7 +57434,7 @@
           "zh": "Gadow-Popowice Poludniowe"
         },
         "city_id": "CITY::gn::8425959",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Gadow-Popowice Poludniowe",
@@ -57448,7 +57448,7 @@
           "zh": "Pilczyce-Kozanow-Popowice Polnocne"
         },
         "city_id": "CITY::gn::8425966",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Pilczyce-Kozanow-Popowice Polnocne",
@@ -57462,7 +57462,7 @@
           "zh": "Osiedle Powstancow Slaskich"
         },
         "city_id": "CITY::gn::8425974",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Osiedle Powstancow Slaskich",
@@ -57476,7 +57476,7 @@
           "zh": "Przedmiescie Olawskie"
         },
         "city_id": "CITY::gn::8425975",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Przedmiescie Olawskie",
@@ -57490,7 +57490,7 @@
           "zh": "Karlowice-Rozanka"
         },
         "city_id": "CITY::gn::8425978",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Karlowice-Rozanka",
@@ -57504,7 +57504,7 @@
           "zh": "Biskupin-Sepolno-Dabie-Bartoszowice"
         },
         "city_id": "CITY::gn::8425987",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Biskupin-Sepolno-Dabie-Bartoszowice",
@@ -57518,7 +57518,7 @@
           "zh": "Olbin"
         },
         "city_id": "CITY::gn::8425989",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Olbin",
@@ -58246,7 +58246,7 @@
           "zh": "弗罗茨瓦夫"
         },
         "city_id": "CITY::ne::1159139051",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Breslau",
@@ -59170,7 +59170,7 @@
           "zh": "克拉科夫"
         },
         "city_id": "CITY::ne::1159149709",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Krakau",

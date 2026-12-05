@@ -63,8 +63,8 @@
           "unallocated_total": 0
         },
         "land_area_km2": {
-          "source_total": 145388019.49016732,
-          "allocated_total": 145388019.49016756,
+          "source_total": 145388096.76306215,
+          "allocated_total": 145388096.7630628,
           "unallocated_total": 0
         }
       },
@@ -80,15 +80,15 @@
           "manpower": 180000.0
         }
       ],
-      "cross_country_buckets": 254,
+      "cross_country_buckets": 255,
       "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326"
+      "geometry_version": "11b155210ed3fa9cd5211f1fb5e567f28b00ef1bffbc5d363fe43be50ca0d811"
     },
     "hoi4_1939": {
       "metrics": {
         "manpower": {
           "source_total": 2075053129.0,
-          "allocated_total": 2074793828.9999998,
+          "allocated_total": 2074793829.0,
           "unallocated_total": 259300.0
         },
         "factories_total": {
@@ -147,8 +147,8 @@
           "unallocated_total": 0
         },
         "land_area_km2": {
-          "source_total": 145388019.49016732,
-          "allocated_total": 145388019.49016756,
+          "source_total": 145388096.7665191,
+          "allocated_total": 145388096.76651976,
           "unallocated_total": 0
         }
       },
@@ -164,16 +164,16 @@
           "manpower": 180000.0
         }
       ],
-      "cross_country_buckets": 271,
+      "cross_country_buckets": 272,
       "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "9ff6743894a24b34f22d166dc5f9a6bb1d09ded3521cf3d3736a0ce201f51f5f"
+      "geometry_version": "f9ff21afe254a3f78c2a5072e2797c427620fb748747b4eb717b3cd97ef1007e"
     },
     "tno_1962": {
       "metrics": {
         "manpower": {
           "source_total": 3110913022.0,
-          "allocated_total": 3099498089.0,
-          "unallocated_total": 11414933.0
+          "allocated_total": 3099474839.0,
+          "unallocated_total": 11438183.0
         },
         "factories_total": {
           "source_total": 0.0,
@@ -231,8 +231,8 @@
           "unallocated_total": 0.0
         },
         "land_area_km2": {
-          "source_total": 144481734.31352428,
-          "allocated_total": 144481734.313524,
+          "source_total": 144481739.95935038,
+          "allocated_total": 144481739.95935035,
           "unallocated_total": 0
         }
       },
@@ -406,11 +406,21 @@
           "id": "pool:ZZZ",
           "owner_tag": "ZZZ",
           "manpower": 104.0
+        },
+        {
+          "id": "s1377",
+          "owner_tag": "MOC",
+          "manpower": 22500.0
+        },
+        {
+          "id": "s1379",
+          "owner_tag": "VAC",
+          "manpower": 750.0
         }
       ],
-      "cross_country_buckets": 293,
+      "cross_country_buckets": 321,
       "unallocated_manpower_zero_population_weight": 9927988.0,
-      "geometry_version": "2f15c4b5ac44871b5294f3dff9148963bb531df889808940a2c98fd4ee8a793d"
+      "geometry_version": "76ffd08cad614d668a01661a8445867a6b9e8645c612a53665a1e23655c9fbb8"
     }
   }
 }

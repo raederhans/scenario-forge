@@ -7,8 +7,8 @@
   "feature_count": 13592,
   "generated_at": "2026-10-09T04:45:08.827883+00:00",
   "input_sha": {
-    "capital_hints.json": "92d397769fe5695ee895174cf569378a35b88eee9da91483498196fc861c2e86",
-    "city_overrides.json": "fe9f58d4bfc8d1ee8a0741e88134f1e5dcf2d526e304cad7486cf0a19e2dacb9",
+    "capital_hints.json": "91833838151b8b6182095b22d6ab101ec9d8872de0a12625e1ce7a05ba68e71d",
+    "city_overrides.json": "3788d52d16b4667075a60ce750867f5e6c9bea95079c7de852e01a28690b8e5b",
     "cores.by_feature.json": "2dab11f5bebf058fb19d364aad8e78bfceacda7712c57c62aa3cd328faf032b7",
     "countries.json": "96979a1c14ac4c5f83d5b622e92844afa07a1c2cec98fc0826ec1a086fea67ea",
     "geo_locale_patch.json": "f0b102f32d476998ba144bdd3a3f674f823f375c22aae8f06df02d62a4e07dfb",
@@ -20,6 +20,6 @@
   "profile": "lightweight_base",
   "report_paths": {},
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "c91ef942d6527c2b7668f80a4a57086dfce2ccab1ece38b7118b79b1f4f89cd0",
+  "snapshot_fingerprint": "f8e5c75fb3c6cb4b7f3119a702c22b4031e2d54e6c7e0d80ef2f3611a6e7b34d",
   "water_count": 0
 }
