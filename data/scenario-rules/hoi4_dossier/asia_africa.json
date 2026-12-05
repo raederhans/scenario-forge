@@ -1,0 +1,266 @@
+{
+  "JAP": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "海军出身的冈田启介主持内阁，大藏大臣高桥是清正设法收住赤字，陆军却要求追加军费。众议院里，政友会与民政党仍为预算争票。日本已在 1934 年底通知退出《华盛顿海军条约》，条约对主力舰的限制还要维持到 1936 年底。",
+        "en": "Retired admiral Keisuke Okada heads the cabinet. Finance Minister Korekiyo Takahashi is trying to rein in deficit spending as the army presses for more funds and the Seiyūkai and Minseitō contest budget votes in the lower house. Japan gave notice in late 1934 that it would leave the Washington Naval Treaty, whose limits on capital ships still run to the end of 1936."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "天皇任命内阁、众议院审议预算体制下的政治力量估计，兼计军部与议会各派的影响。", "en": "Estimated influence over an imperially appointed cabinet and a budget voted by the Diet, including the services and parliamentary parties."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 30, "Okada cabinet and its senior bureaucratic supporters", "冈田内阁及支持它的高级官僚"],
+          ["democratic", "conservatism", 23, "Rikken Seiyūkai", "立宪政友会"],
+          ["democratic", "liberalism", 20, "Rikken Minseitō", "立宪民政党"],
+          ["fascism", "statism_militarism", 15, "Army officers around the Control Faction (Tōseiha)", "陆军统制派及其支持者"],
+          ["fascism", "ultranationalism", 8, "Imperial Way Faction and allied young officers", "皇道派及亲近它的青年军官"],
+          ["democratic", "social_democracy", 4, "Social Masses Party and organised labour", "社会大众党与有组织的劳工"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["manhood", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "strict"],
+        "penal": ["political_justice", "partial"], "women": ["working", "general"],
+        "minorities": ["assimilation", "general"], "colonial_status": ["assimilation", "partial"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "unemployment": ["public_works", "partial"], "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"], "monetary": ["exchange_control", "general"],
+        "income_tax": ["progressive", "general"], "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "strict"], "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["not_ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "industrial", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "advanced", "literacy": "primary", "public_health": "developed", "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "平沼骐一郎内阁沿用《国家总动员法》，把钢材和外汇优先拨给军需工厂。日军已占领武汉，中国政府仍在重庆指挥抵抗。自五月起，关东军又在满洲国与蒙古交界的诺门罕同苏蒙军队交战。",
+        "en": "Kiichirō Hiranuma’s cabinet uses the National Mobilisation Law to give munitions plants priority for steel and foreign exchange. Japanese forces hold Wuhan, but the Chinese government continues to direct resistance from Chongqing. Since May the Kwantung Army has also been fighting Soviet and Mongolian forces at Nomonhan on the Manchukuo–Mongolia frontier."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "对华战争与国家总动员体制下的政治力量估计，按内阁决策、军部人事与议会动员的影响划分。", "en": "Estimated influence on cabinet decisions, service appointments and votes in the Diet under wartime mobilisation."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 33, "Hiranuma cabinet and its conservative bureaucratic allies", "平沼内阁及其保守官僚盟友"],
+          ["fascism", "statism_militarism", 29, "Army General Staff and the Army Ministry’s mobilisation faction", "陆军参谋本部与陆军省内主张扩大动员的军官"],
+          ["neutrality", "conservative_nationalism", 12, "Navy leadership around Admiral Mitsumasa Yonai", "以米内光政为代表的海军首脑"],
+          ["democratic", "liberalism", 12, "Rikken Minseitō", "立宪民政党"],
+          ["democratic", "conservatism", 10, "Rikken Seiyūkai (rival factions)", "立宪政友会各派"],
+          ["democratic", "social_democracy", 4, "Social Masses Party", "社会大众党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["manhood", "general"],
+        "press": ["censored", "strict"], "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "strict"],
+        "health": ["state_insurance", "partial"], "education": ["compulsory_primary", "strict"],
+        "penal": ["political_justice", "general"], "women": ["working", "general"],
+        "minorities": ["assimilation", "strict"], "colonial_status": ["assimilation", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "strict"],
+        "wages": ["none", "general"], "forced_labour": ["labour_service", "partial"],
+        "pensions": ["officials", "general"], "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "strict"], "land": ["smallholders", "partial"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "strict"],
+        "arms_limits": ["rearming", "strict"], "laws_of_war": ["atrocities", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "industrial", "industrial_equipment": "assembly_lines", "agriculture": "traditional",
+        "research": "advanced", "literacy": "primary", "public_health": "developed", "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年元旦最近一届众议院选举在 1932 年，1939 年书签对应 1937 年选举。组阁并不取决于众议院多数，故两期均估算政治影响。1939 年政友会已经分裂，仍按共同出身合列。",
+      "选举、学校和保险主要按日本本土判断。初等教育已普及，中学尚有入学门槛。1936 年的工时限制主要保护受《工厂法》覆盖的妇女和少年，1938 年《国民健康保险法》施行后各地设立保险组合的进度也有差别。",
+      "土地一栏取小农经营的自有耕地，日本农村另有大量佃农。神社祭祀被政府列为国民仪礼，佛教等宗教仍可活动。殖民地同化另按朝鲜与台湾判断。",
+      "战争法规在 1936 年按日本签署而未批准的 1929 年《战俘待遇公约》判断，1939 年则按侵华日军在南京等地对俘虏和平民的实际处置判断。",
+      "两期内阁名单按总理、外务、大藏、内务四职核对。冈田与平沼分别领衔，第二人物栏按首相头衔显示为国家元首，裕仁对应此栏。陆海军分别取两位参谋首长。航空栏取陆军航空系统，1939 年东条英机任陆军航空总监。海军航空兵另有指挥系统。"
+    ]
+  },
+  "CHI": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年十一月，财政部长孔祥熙推行法币改革，南京政府开始以纸币收兑白银。十二月，蒋介石接任行政院长，北平学生走上街头，反对日本推动华北自治。红军主力已在陕北落脚，南京对西南各省的军队和税收仍难直接支配。",
+        "en": "In November 1935 Finance Minister H. H. Kung introduced the fabi currency and the Nanjing government began exchanging notes for silver. In December Chiang Kai-shek took over as premier, while students in Beiping marched against Japanese efforts to detach North China. The main Communist Red Army has reached northern Shaanxi, and Nanjing still has little direct control over troops and tax receipts in much of the southwest."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "国民党训政体制下的政治力量估计，按中央党政机关、地方军队与党外组织各自能动员的力量划分。", "en": "Estimated political forces under Kuomintang tutelage, weighted by control of central institutions, regional armies and organisations outside the party."},
+        "items": [
+          ["neutrality", "tridemism", 47, "Kuomintang central leadership and Chiang Kai-shek’s officer corps", "国民党中央与蒋介石的嫡系军官"],
+          ["neutrality", "warlordism", 17, "Southwestern military leaders (Guangxi and Guangdong)", "西南地方实力派（新桂系与广东陈济棠部）"],
+          ["neutrality", "warlordism", 16, "Other regional commands, including the Northeast Army and Shanxi", "东北军、晋系等地方军政势力"],
+          ["neutrality", "tridemism", 10, "Wang Jingwei and his Kuomintang associates", "汪精卫及其国民党内支持者"],
+          ["communism", "marxism_leninism", 7, "Chinese Communist Party and the Red Army", "中国共产党与红军"],
+          ["democratic", "social_liberalism", 3, "Student and civic national-salvation associations", "学生与各界抗日救亡团体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["political_police", "partial"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["none", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["managed", "general"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "partial"],
+        "training": ["schooling", "partial"], "civil_military": ["warlordism", "general"],
+        "arms_limits": ["unrestricted", "general"], "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "武汉和广州已在 1938 年十月失守，蒋介石从重庆主持抗战。沿江内迁的工厂在后方复工，军需还要靠去年底通车的滇缅公路从缅甸运入。八路军在华北敌后扩展根据地，共产党代表仍在重庆的国民参政会占有席位。",
+        "en": "Wuhan and Guangzhou fell in October 1938, and Chiang Kai-shek directs the war from Chongqing. Factories evacuated up the Yangtze are resuming production inland, while supplies arrive from Burma over the road opened late last year. The Communist Eighth Route Army is expanding its bases behind Japanese lines in North China, and Communist delegates still hold seats on the People’s Political Council in Chongqing."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "国民党战时训政与第二次国共合作下的政治力量估计，计入各方军队、根据地和在国民参政会中的影响。", "en": "Estimated political forces under wartime Kuomintang rule and the Second United Front, taking account of armies, base areas and influence in the People’s Political Council."},
+        "items": [
+          ["neutrality", "tridemism", 52, "Kuomintang central government and Chiang Kai-shek’s commanders", "国民党中央政府与蒋介石嫡系将领"],
+          ["neutrality", "warlordism", 14, "New Guangxi Clique and its armies", "新桂系及其部队"],
+          ["neutrality", "warlordism", 14, "Other provincial commanders, including Shanxi and Yunnan", "晋系、滇系等地方将领"],
+          ["communism", "marxism_leninism", 15, "Chinese Communist Party (Eighth Route and New Fourth Armies)", "中国共产党（八路军与新四军）"],
+          ["democratic", "social_liberalism", 5, "National Salvation Association and independent councillors", "全国各界救国联合会与无党派参政员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["none", "general"],
+        "press": ["censored", "strict"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["political_police", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["martial", "general"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["none", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["corvee", "partial"], "monetary": ["exchange_control", "partial"],
+        "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "partial"], "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "partial"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "security_minister", "bookmark": "hoi4_1939",
+        "current": ["He Jian", "何键"], "suggested": ["Chou Chung-yüeh", "周钟岳"],
+        "basis": "按内政部部长取人。1939 年五月，周钟岳接替何键掌内政部，何键转任军事委员会抚恤委员会主任委员。八月书签已经过这次交接。"
+      }
+    ],
+    "notes": [
+      "1936 年的地方将领多有国民党党籍，此处按实际掌握的军队单列。1939 年只计抗战政府、合作力量与其政治腹地。汪精卫已于 1938 年十二月出走，两期份额的划分随之改变。",
+      "选举栏取中央政权的产生方式。1939 年国民参政会容纳了国民党以外的人士，参政员由政府遴聘，参政会没有组阁权。女性参与救护、教育和生产，亦有人受聘为参政员。",
+      "土地政策取租佃关系较重的地区，其他地区广有自耕农。八小时取《工厂法》的普通工时，只在部分工厂落实。1939 年国家控股主要指资源委员会经营的电力、矿冶和机器工业，累进所得税也只覆盖一部分收入。",
+      "1936 年设备档反映沿海工厂已使用电力，1939 年则取内迁后国统区能够开工的厂矿。沦陷区产能未计入。科研一栏包括中央研究院及迁往昆明等地的大学。",
+      "两期第二人物栏按国家元首显示，林森均为国民政府主席。若另列行政院长，1936 年元旦为蒋介石，1939 年八月为孔祥熙。外长分别为张群、王宠惠，财政部长两期均为孔祥熙。1936 年元旦的内政部长为蒋作宾。",
+      "陆军栏按军政部长取何应钦，海军栏按海军部及战时海军总司令部取陈绍宽。航空机关曾数度改组，任期表列陈庆云和周至柔分任两期航空首长。陈庆云在元旦的职务仍需查航空委员会及所属机关的职员录核实。"
+    ]
+  },
+  "AEF": {
+    "archetype": "colony_french",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "代理总督马塞尔·马尔谢苏从布拉柴维尔管辖加蓬、中刚果、乌班吉沙立和乍得。刚果—大洋铁路于 1934 年全线通车，河运货物可以换装火车运往黑角港，沿线村庄仍承受多年强征劳工造成的人口损失。马茨瓦创办的友爱会在中刚果仍有追随者，尤其集中在布拉柴维尔周边的刚果人村镇。",
+        "en": "Acting Governor-General Marcel Marchessou administers Gabon, Middle Congo, Ubangi-Shari and Chad from Brazzaville. With the Congo–Ocean Railway completed in 1934, river cargo can reach Pointe-Noire by rail, while villages along the line still bear the human cost of years of forced recruitment. André Matswa’s Amicale retains followers in Middle Congo, especially in Kongo communities around Brazzaville."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "法国任命总督、属民受土著法典管辖体制下的政治力量估计，按行政强制力、地方中介和群众组织的影响划分。", "en": "Estimated political forces under an appointed French governor and the indigénat, weighted by administrative power, local intermediaries and organised followings."},
+        "items": [
+          ["democratic", "conservatism", 51, "Governor-General’s administration in Brazzaville (French Third Republic)", "布拉柴维尔总督府（法兰西第三共和国）"],
+          ["neutrality", "traditional_authority", 20, "Canton chiefs and customary authorities", "各区酋长与地方传统首领"],
+          ["neutrality", "authoritarian_conservatism", 14, "Concessionaires and European trading houses", "特许经营公司与欧洲商行"],
+          ["democratic", "national_liberation", 9, "André Matswa’s Amicale and its supporters in the Pool", "安德烈·马茨瓦的友爱会与普尔地区支持者"],
+          ["democratic", "political_catholicism", 6, "Catholic missions, African catechists and mission schools", "天主教传教站、非洲传道员与教会学校"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "partial"], "policing": ["colonial", "general"],
+        "health": ["charity", "partial"], "education": ["church_private", "partial"],
+        "penal": ["harsh", "general"], "women": ["working", "partial"],
+        "minorities": ["racial_laws", "strict"], "colonial_status": ["native_code", "strict"],
+        "unions": ["restricted", "strict"], "wages": ["customary", "partial"],
+        "unemployment": ["none", "general"], "pensions": ["officials", "partial"],
+        "child_labour": ["legal", "partial"], "forced_labour": ["colonial", "general"],
+        "monetary": ["gold_standard", "general"],
+        "industry_control": ["light", "partial"], "land": ["communal", "partial"],
+        "training": ["drill", "general"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "pre_industrial", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "basic", "literacy": "basic", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "莱昂·索洛米亚克在布拉柴维尔代理总督，费利克斯·埃布埃则在拉密堡治理乍得。在乍得南部与乌班吉沙立，行政官通过地方首领催种棉花，农户把收成交给享有收购特许权的公司，再用现金缴纳人头税。铁路与河运交会的布拉柴维尔既是征税中心，也是马茨瓦运动仍能动员追随者的地方。",
+        "en": "Léon Solomiac is acting governor-general in Brazzaville, while Félix Éboué governs Chad from Fort-Lamy. In southern Chad and Ubangi-Shari, officials enlist local chiefs to enforce cotton planting, and households sell their crop to licensed buyers to raise cash for the head tax. Brazzaville, where rail and river traffic meet, is both a centre of revenue collection and a stronghold of Matswa’s following."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "法国殖民行政与地方征税、征种制度下的政治力量估计，同时计入马茨瓦运动在中刚果的动员能力。", "en": "Estimated political forces under French rule, taking account of who enforces taxes and cotton planting and of the Matswanist following in Middle Congo."},
+        "items": [
+          ["democratic", "conservatism", 49, "Acting governor-general and the territorial administrations", "代理总督与各地殖民行政机关"],
+          ["neutrality", "traditional_authority", 21, "Canton chiefs, village heads and customary authorities", "各区酋长、村长与地方传统首领"],
+          ["neutrality", "authoritarian_conservatism", 14, "Cotton concessionaires and export merchants", "棉花特许经营公司与出口商行"],
+          ["democratic", "national_liberation", 10, "Matswanist networks among the Kongo of Middle Congo", "中刚果地区刚果人的马茨瓦运动"],
+          ["democratic", "political_catholicism", 6, "Catholic missions and African parish networks", "天主教传教站与非洲教区社群"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "partial"], "policing": ["colonial", "general"],
+        "health": ["charity", "partial"], "education": ["church_private", "partial"],
+        "penal": ["harsh", "general"], "women": ["working", "partial"],
+        "minorities": ["racial_laws", "strict"], "colonial_status": ["native_code", "strict"],
+        "unions": ["restricted", "general"], "wages": ["customary", "partial"],
+        "unemployment": ["none", "general"], "pensions": ["officials", "partial"],
+        "child_labour": ["legal", "partial"], "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "partial"], "land": ["communal", "partial"],
+        "training": ["drill", "general"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "pre_industrial", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "basic", "literacy": "basic", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "leader", "bookmark": "hoi4_1936",
+        "current": "总督马塞尔·马尔谢苏", "suggested": "代理总督马塞尔·马尔谢苏",
+        "basis": "总督爱德华·勒纳尔 1935 年三月遇空难身亡后由马尔谢苏署理，元旦仍在任，职衔应标明代理（Acting Governor-General）。"
+      },
+      {
+        "post": "leader", "bookmark": "hoi4_1939",
+        "current": "总督莱昂·索洛米亚克", "suggested": "代理总督莱昂·索洛米亚克",
+        "basis": "弗朗索瓦·雷斯特卸任后由索洛米亚克署理，职衔应标明代理（Acting Governor-General）。乍得总督埃布埃此时的辖区只到乍得。"
+      }
+    ],
+    "notes": [
+      "总督府的基础意识形态随剧本继承法国，细分取保守共和官署的近似项。两期份额衡量影响殖民地治理的能力。总督由法国任命，大多数非洲居民是受土著法典约束的法国属民，无从投票选出领地政府。",
+      "地方首领既掌握传统权威，也有人是行政官为征税征工而任命的中介。教会的影响来自学校、诊所和本地传道网络。马茨瓦友爱会起初侧重互助和争取公民权，其群众基础主要在中刚果。这里只估它在整个法属赤道非洲所占的分量。",
+      "土地取村社习惯用地，殖民当局另向公司授予森林采伐和农产收购特许权。属民缴纳的人头税按人征收，现有所得税选项难以表达。货币按当地发行法郎与法国法郎的联系判断，法国在 1936 年九月放弃金本位。",
+      "铁路、港口与少数加工厂集中使用机械，多数农户仍靠手工耕种粮食，部分地区还须种植商品棉。城镇殖民医院与防治昏睡病的巡回医疗队覆盖有限，乡间就医也依赖传教站，两期卫生水平按广大农村取值。",
+      "两期总督兼领殖民地行政，外交由巴黎处理。财政、治安分别由预算机关与地方行政体系经办，尚缺两期可核实的主管姓名。陆军驻军属法国殖民军体系，驻军司令姓名待考。当地未设独立海军、空军军种首长。"
+    ]
+  }
+}

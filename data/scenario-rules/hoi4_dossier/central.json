@@ -1,0 +1,370 @@
+{
+  "ITA": {
+    "archetype": "fascist",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 10 月，墨索里尼下令从厄立特里亚和意属索马里入侵埃塞俄比亚。国联制裁生效后，王后埃莱娜在 12 月 18 日的「献金日」捐出结婚戒指，政府号召全国家庭交出黄金支援战争。",
+        "en": "In October 1935 Mussolini ordered the invasion of Ethiopia from Eritrea and Italian Somaliland. After League of Nations sanctions took effect, Queen Elena donated her wedding ring on 18 December as the government called on Italian families to give gold for the war."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "法西斯一党统治下的政治力量估计，计入王室、天主教组织及地下反对派", "en": "Estimated political influence under Fascist one-party rule, including the Crown, Catholic associations and clandestine opposition"},
+        "items": [
+          ["fascism", "fascism", 64, "National Fascist Party (PNF)", "国家法西斯党"],
+          ["neutrality", "monarchism", 17, "House of Savoy and royalist officers", "萨伏依王室与保王派军官"],
+          ["democratic", "political_catholicism", 10, "Catholic Action and former Popular Party circles", "天主教进行会与原人民党人士"],
+          ["democratic", "democratic_socialism", 4, "Italian Socialist Party in exile", "流亡的意大利社会党"],
+          ["communism", "marxism_leninism", 3, "Communist Party of Italy (underground)", "意大利共产党（地下）"],
+          ["democratic", "social_liberalism", 2, "Justice and Liberty (Giustizia e Libertà)", "正义与自由运动"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "strict"],
+        "religion": ["state_church", "general"], "policing": ["political_police", "strict"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "strict"], "women": ["traditional", "general"],
+        "minorities": ["assimilation", "general"], "colonial_status": ["native_code", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["corporatist", "strict"],
+        "wages": ["collective", "general"], "workhours": ["forty", "partial"],
+        "unemployment": ["insurance", "partial"], "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"], "forced_labour": ["colonial", "general"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "general"], "land": ["estates", "general"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["naval_treaty", "general"], "laws_of_war": ["atrocities", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "3 月，新设的法西斯与法团院取代众议院，党和法团机构的成员凭职务取得席位。4 月意军占领阿尔巴尼亚，维托里奥·埃马努埃莱三世又接受了阿尔巴尼亚王冠。5 月 22 日，外长齐亚诺在柏林签下德意《钢铁条约》。",
+        "en": "In March the Chamber of Fasces and Corporations replaced the Chamber of Deputies, with seats attached to offices in the party and the corporations. Italian troops occupied Albania in April and Victor Emmanuel III accepted its crown. On 22 May Foreign Minister Ciano signed the Pact of Steel in Berlin."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "法西斯与法团院成立后，一党统治下的政治力量估计", "en": "Estimated political influence under one-party rule after the Chamber of Fasces and Corporations opened"},
+        "items": [
+          ["fascism", "fascism", 70, "National Fascist Party (PNF)", "国家法西斯党"],
+          ["neutrality", "monarchism", 15, "House of Savoy and royalist officers", "萨伏依王室与保王派军官"],
+          ["democratic", "political_catholicism", 8, "Catholic Action and former Popular Party circles", "天主教进行会与原人民党人士"],
+          ["communism", "marxism_leninism", 3, "Communist Party of Italy (underground and in exile)", "地下和流亡的意大利共产党"],
+          ["democratic", "democratic_socialism", 2, "Italian Socialist Party in exile", "流亡的意大利社会党"],
+          ["democratic", "social_liberalism", 2, "Justice and Liberty (Giustizia e Libertà)", "正义与自由运动"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["none", "strict"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "strict"],
+        "religion": ["state_church", "general"], "policing": ["political_police", "strict"],
+        "immigration": ["ethnic", "general"], "refugees": ["refused", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "strict"], "women": ["traditional", "general"],
+        "minorities": ["racial_laws", "strict"], "colonial_status": ["segregation", "strict"],
+        "homosexuality": ["legal", "general"], "unions": ["corporatist", "strict"],
+        "wages": ["collective", "general"], "workhours": ["forty", "partial"],
+        "unemployment": ["insurance", "partial"], "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"], "forced_labour": ["colonial", "general"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "strict"], "land": ["estates", "general"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["rearming", "general"], "laws_of_war": ["atrocities", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developed", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "王室和军队在向墨索里尼政府效忠的同时保有独立的任命与宣誓关系。天主教进行会获准从事宗教活动，成员的组织影响另列一项。",
+      "1936 年沿用上次全国表决的单一名单制度。1939 年法西斯与法团院的议席随党职和法团职务取得，已无全国选举。",
+      "工时取工业部门推广的四十小时周，军工加班和农业使其覆盖有限。工资按受国家监督的法团集体合同归类。",
+      "《罗科刑法典》没有将成年人自愿的同性性行为单列为罪，警察仍可用行政流放（confino）迫害当事人。殖民强制劳动及战时暴行分别按殖民地用工和侵埃战争的实际做法填写。",
+      "都灵的菲亚特工厂代表工业流水线水平，1939 年米拉菲奥里新厂落成。城市医疗保险和疟疾防治扩大了公共卫生服务，南部乡村的覆盖仍较薄弱。",
+      "两个书签的政府首脑均为墨索里尼，第二席按国家元首展示国王维托里奥·埃马努埃莱三世。墨索里尼兼内政，外交从他本人转为齐亚诺，财政均为保罗·塔翁·迪雷韦尔。",
+      "陆军按陆军参谋长取拜斯特罗基、帕里亚尼，巴多格里奥担任的是跨军种总参谋长。海军卡瓦尼亚里和空军瓦莱在两期均任本军种参谋长。"
+    ]
+  },
+  "SOV": {
+    "archetype": "soviet",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "第二个五年计划进入第四年。顿巴斯矿工斯达汉诺夫在 1935 年 8 月创下采煤纪录后，重工业人民委员奥尔忠尼启则把超额完成定额的竞赛推广到工厂。面包配给已经取消，集体农庄仍须按国家定额交粮。",
+        "en": "The Second Five-Year Plan has entered its fourth year. After the Donbas miner Stakhanov set a coal-cutting record in August 1935, Heavy Industry Commissar Ordzhonikidze promoted competitions to exceed output norms in factories. Bread rationing has ended, but collective farms still owe compulsory grain deliveries to the state."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "联共（布）一党统治下的政治力量估计，按掌握干部、计划、军队和警察的机构划分", "en": "Estimated political influence under Bolshevik one-party rule, apportioned among the institutions controlling appointments, planning, the armed forces and the police"},
+        "items": [
+          ["communism", "stalinism", 61, "All-Union Communist Party (Bolsheviks), Stalin's Secretariat and regional party secretaries", "联共（布）斯大林领导的书记处与地方党委书记"],
+          ["communism", "marxism_leninism", 18, "Economic planners and industrial commissariats (Gosplan and Heavy Industry)", "国家计划委员会与重工业人民委员部等经济机关"],
+          ["communism", "marxism_leninism", 12, "Red Army leadership in the Defence Commissariat", "国防人民委员部的红军领导层"],
+          ["communism", "stalinism", 9, "People's Commissariat of Internal Affairs under Yagoda", "雅戈达领导的内务人民委员部"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["census", "general"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "strict"],
+        "religion": ["state_atheism", "strict"], "policing": ["political_police", "strict"],
+        "immigration": ["closed", "strict"], "refugees": ["vetted", "partial"],
+        "health": ["free_care", "partial"], "education": ["state_universal", "general"],
+        "penal": ["camps", "strict"], "women": ["equal", "general"],
+        "minorities": ["autonomy", "partial"], "homosexuality": ["criminal", "strict"],
+        "unions": ["corporatist", "strict"], "wages": ["state_scale", "strict"],
+        "workhours": ["eight", "partial"], "unemployment": ["full_employment", "general"],
+        "pensions": ["state", "partial"], "child_labour": ["restricted", "general"],
+        "forced_labour": ["camp_labour", "strict"], "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["nationalised", "strict"],
+        "land": ["collective", "general"], "training": ["basic", "general"],
+        "civil_military": ["party_control", "general"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["not_ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "advanced", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "5 月，人民委员会主席莫洛托夫接替李维诺夫，兼掌外交。8 月 12 日，伏罗希洛夫在莫斯科与英法军事代表团开始会谈，红军能否经波兰领土迎击德军仍是悬案。远东的哈拉哈河一带，苏蒙军队与日满军队仍在交战。",
+        "en": "In May Molotov, chairman of the Council of People's Commissars, took over foreign affairs from Litvinov. Voroshilov opened military talks with British and French delegations in Moscow on 12 August, with the question of Red Army passage through Poland still unresolved. In the Far East, Soviet and Mongolian troops are fighting Japanese and Manchukuoan forces around Khalkhin Gol."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "大清洗后联共（布）一党统治下的政治力量估计，按各机构对中央决策的影响划分", "en": "Estimated political influence under Bolshevik one-party rule after the Great Purge, apportioned by each institution's influence on central decisions"},
+        "items": [
+          ["communism", "stalinism", 72, "All-Union Communist Party (Bolsheviks), Stalin's leadership and party apparatus", "联共（布）斯大林领导层与各级党组织"],
+          ["communism", "stalinism", 14, "People's Commissariat of Internal Affairs under Beria", "贝利亚领导的内务人民委员部"],
+          ["communism", "marxism_leninism", 8, "Gosplan under Voznesensky and the industrial commissariats", "沃兹涅先斯基领导的国家计划委员会与工业人民委员部"],
+          ["communism", "marxism_leninism", 6, "Red Army leadership in the Defence Commissariat", "国防人民委员部的红军领导层"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "strict"],
+        "religion": ["state_atheism", "strict"], "policing": ["terror", "strict"],
+        "immigration": ["closed", "strict"], "refugees": ["vetted", "strict"],
+        "health": ["free_care", "partial"], "education": ["state_universal", "general"],
+        "penal": ["camps", "strict"], "women": ["equal", "general"],
+        "minorities": ["persecution", "general"], "homosexuality": ["criminal", "strict"],
+        "unions": ["corporatist", "strict"], "wages": ["state_scale", "strict"],
+        "workhours": ["eight", "partial"], "unemployment": ["full_employment", "general"],
+        "pensions": ["state", "partial"], "child_labour": ["restricted", "general"],
+        "forced_labour": ["camp_labour", "strict"], "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["nationalised", "strict"],
+        "land": ["collective", "strict"], "training": ["schooling", "general"],
+        "civil_military": ["party_control", "strict"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["not_ratified", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "powerhouse",
+        "industrial_equipment": "assembly_lines", "agriculture": "tractors",
+        "research": "advanced", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "党政军警均受联共（布）领导。份额按各自掌握的人事任免、资源分配和强制权力估算，党员按其主要权力来源只列一次。经济机关和军队的类型沿用马克思列宁主义。",
+      "1936 年元旦仍沿用旧宪制，上级苏维埃间接产生，部分按生计来源界定的人群被剥夺选举权。词表用 census 近似这种资格限制。1939 年按新宪法享有普选权，1937 年最高苏维埃选举的实际安排是每区一名候选人。",
+      "1936 年的民族自治体现加盟共和国与民族地区的正式建制。1939 年的国家迫害体现针对特定族群的内务部行动和强制迁徙，两期都存在共和国建制。",
+      "工时取最接近一般工业班次的八小时档，当时许多工人实行七小时工作日。战争法按苏联未加入 1929 年战俘公约填写。苏联已加入同年的伤病员公约。",
+      "工业装备按大型钢厂、汽车厂和拖拉机厂判断。1939 年农业机械化指机器拖拉机站向农庄集中提供动力，农庄并非户户拥有机器。",
+      "两期均由斯大林掌党、莫洛托夫主持人民委员会。外交由李维诺夫转为莫洛托夫兼任，财政由格林科转为兹韦列夫，内务由雅戈达转为贝利亚。",
+      "陆军按总参谋长取叶戈罗夫、沙波什尼科夫。海军按海军部队首长奥尔洛夫、海军人民委员库兹涅佐夫取值。空军两期分别由阿尔克斯尼斯、洛克季奥诺夫主掌。"
+    ]
+  },
+  "POL": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "毕苏斯基在 1935 年 5 月去世，刚生效的《四月宪法》把任免政府的大权交给总统莫希奇茨基。反对党抵制了 9 月的议会选举，支持政府的无党派合作集团也在 10 月解散。总统身边的文官与武装力量总监察长雷兹-希米格维分别掌握人事和军权。",
+        "en": "Piłsudski died in May 1935, shortly after the April Constitution gave President Mościcki broad powers to appoint and dismiss governments. The opposition boycotted the September parliamentary election, and the Nonpartisan Bloc for Cooperation with the Government dissolved in October. Civilian appointments centre on the presidency, while Inspector General Rydz-Śmigły oversees the armed forces."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "萨纳齐亚政权下的政治力量估计，计入抵制 1935 年议会选举的主要反对党", "en": "Estimated political influence under Sanation rule, including major opposition parties that boycotted the 1935 parliamentary election"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 36, "Sanation government circles around President Mościcki", "莫希奇茨基总统身边的萨纳齐亚执政派"],
+          ["neutrality", "conservative_nationalism", 15, "Piłsudskiite officers around Inspector General Rydz-Śmigły", "以总监察长雷兹-希米格维为首的毕苏斯基派军官"],
+          ["democratic", "agrarianism", 17, "People's Party (Stronnictwo Ludowe)", "人民党（农民运动）"],
+          ["neutrality", "conservative_nationalism", 14, "National Party (National Democracy)", "民族党（民族民主派）"],
+          ["democratic", "democratic_socialism", 10, "Polish Socialist Party (PPS)", "波兰社会党"],
+          ["democratic", "regionalism", 5, "Ukrainian National Democratic Alliance (UNDO)", "乌克兰民族民主联盟"],
+          ["democratic", "social_democracy", 3, "General Jewish Labour Bund in Poland", "波兰犹太工人总联盟（崩得）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "general"],
+        "minorities": ["assimilation", "general"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"], "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "general"],
+        "forced_labour": ["camp_labour", "partial"], "monetary": ["gold_standard", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["smallholders", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "5 月 5 日，外长贝克在众议院公开拒绝德国要求将但泽并入帝国的主张。8 月初，波兰海关稽查员在但泽的执勤权又引起华沙与自由市参议院交涉。克维亚特科夫斯基主持的中央工业区已在斯塔洛瓦沃拉建起钢铁和军械工厂。",
+        "en": "On 5 May Foreign Minister Beck told the Sejm that Poland would not accept Germany's demand to annex Danzig. In early August the powers of Polish customs inspectors in the Free City brought Warsaw into another dispute with its Senate. In the Central Industrial District championed by Kwiatkowski, the steel and armaments works at Stalowa Wola are now in operation."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "萨纳齐亚政权下的政治力量估计，综合政府任命权、军方影响和议会外动员能力", "en": "Estimated political influence under Sanation rule, taking account of government patronage, military influence and mobilisation outside parliament"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 38, "Camp of National Unity (OZN), backed by Rydz-Śmigły", "雷兹-希米格维支持的民族团结营"],
+          ["neutrality", "authoritarian_conservatism", 14, "Presidential circle around Mościcki and Kwiatkowski", "莫希奇茨基与克维亚特科夫斯基的总统派"],
+          ["democratic", "agrarianism", 17, "People's Party (Stronnictwo Ludowe)", "人民党（农民运动）"],
+          ["neutrality", "conservative_nationalism", 12, "National Party (National Democracy)", "民族党（民族民主派）"],
+          ["democratic", "democratic_socialism", 10, "Polish Socialist Party (PPS)", "波兰社会党"],
+          ["democratic", "regionalism", 5, "Ukrainian National Democratic Alliance (UNDO)", "乌克兰民族民主联盟"],
+          ["democratic", "social_democracy", 4, "General Jewish Labour Bund in Poland", "波兰犹太工人总联盟（崩得）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["national_front", "partial"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "general"],
+        "minorities": ["assimilation", "general"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"], "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "general"],
+        "forced_labour": ["camp_labour", "partial"], "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["smallholders", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1935 年选举法保留男女选举权，却把众议院提名权交给受当局影响的选区代表会议。1936 年的执政派按解散后的无党派合作集团留下的总统和军方网络划分。1939 年把 1937 年成立的民族团结营单列。",
+      "民族党代表民族民主派，长期与萨纳齐亚争权。乌克兰民族民主联盟和犹太工人总联盟各有自己的组织与选民，此处只计两组织的影响。",
+      "1934 年设立的别列扎·卡尔图斯卡拘禁营收押未经普通法院审判的政治犯，并强迫被拘者劳动。强迫劳动一项仅指这类拘禁设施。",
+      "货币制度以书签当天为准。元旦仍维持兹罗提的金平价，1936 年 4 月才实施外汇管制。国营企业在煤炭、运输和军工中占重要位置。中央工业区的投产尚未改变多数人口依靠农业的格局。",
+      "两期总统均为莫希奇茨基，贝克掌外交，克维亚特科夫斯基掌财政。元旦由津德拉姆-科希恰乌科夫斯基组阁、拉奇凯维奇掌内政。1939 年由斯克瓦德科夫斯基兼总理和内政部长。",
+      "雷兹-希米格维按平时武装力量总监察长列入陆军席，日常总参谋长另为瓦茨瓦夫·斯塔赫维奇。海军领导机关两期均由希维尔斯基主持。空军平时指挥职位先后为赖斯基、卡尔库斯，1939 年 8 月尚须区别于扎永茨的防空监察职务。"
+    ]
+  },
+  "HUN": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年春，摄政霍尔蒂同意根伯什提前改选议会，执政的民族统一党借此把一批忠于首相的议员送进下院。布达佩斯的城市选民可以秘密投票，许多乡村选区仍须公开表态，独立小农党在这种制度下成为下院最大的反对党。",
+        "en": "In spring 1935 Regent Horthy agreed to Gömbös's request for an early election, allowing the governing Party of National Unity to bring a cohort loyal to the prime minister into the lower house. Budapest voters had a secret ballot, but voters in many rural districts still had to vote openly. The Independent Smallholders emerged as the largest opposition party in the house."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "霍尔蒂摄政体制下的政治力量估计，参考 1935 年选举及摄政、军官团的院外影响", "en": "Estimated political influence under Horthy's regency, informed by the 1935 election and the influence of the regent and officers outside parliament"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 48, "Party of National Unity (NEP), Gömbös's governing party", "民族统一党（根伯什的执政党）"],
+          ["neutrality", "conservative_nationalism", 17, "Horthy's regency circle and conservative officers", "霍尔蒂摄政集团与保守派军官"],
+          ["democratic", "agrarianism", 16, "Independent Smallholders' Party", "独立小农党"],
+          ["democratic", "political_catholicism", 8, "Christian Economic and Social Party", "基督教经济社会党"],
+          ["democratic", "social_democracy", 7, "Social Democratic Party of Hungary", "匈牙利社会民主党"],
+          ["fascism", "national_socialism", 4, "Hungarian National Socialist groups and Szálasi's Party of National Will", "匈牙利国家社会主义团体与萨拉希的民族意志党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["census", "strict"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "partial"],
+        "minorities": ["assimilation", "general"], "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"], "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"], "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["cartels", "partial"],
+        "land": ["estates", "general"], "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"], "arms_limits": ["treaty_bound", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "泰莱基在 2 月接替伊姆雷迪出任首相，匈军于 3 月占领喀尔巴阡鲁塞尼亚。5 月通过的第二部《犹太人法》按出身界定犹太人，并进一步限制从业资格。同月举行全国不记名投票，执政的匈牙利生活党取得下院多数，箭十字党跃居反对党首位。",
+        "en": "Teleki succeeded Imrédy as prime minister in February, and Hungarian forces occupied Carpathian Ruthenia in March. The second anti-Jewish law, passed in May, defined Jewish status by ancestry and further restricted access to the professions. In that month's secret-ballot election, the governing Party of Hungarian Life won a lower-house majority and the Arrow Cross became the largest opposition party."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "霍尔蒂摄政体制下的政治力量估计，参考 1939 年 5 月下院选举及摄政的组阁权", "en": "Estimated political influence under Horthy's regency, informed by the May 1939 lower-house election and the regent's power to appoint governments"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 50, "Party of Hungarian Life (MÉP), Teleki's governing party", "匈牙利生活党（泰莱基的执政党）"],
+          ["fascism", "national_socialism", 20, "Arrow Cross Party and other Hungarian National Socialist groups", "箭十字党及其他匈牙利国家社会主义团体"],
+          ["neutrality", "conservative_nationalism", 13, "Horthy's regency circle and conservative officers", "霍尔蒂摄政集团与保守派军官"],
+          ["democratic", "agrarianism", 9, "Independent Smallholders' Party", "独立小农党"],
+          ["democratic", "social_democracy", 5, "Social Democratic Party of Hungary", "匈牙利社会民主党"],
+          ["democratic", "political_catholicism", 3, "United Christian Party", "联合基督教党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["census", "strict"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "strict"], "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"], "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"], "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["labour_service", "partial"], "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"], "industry_control": ["cartels", "general"],
+        "land": ["estates", "general"], "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"], "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两期按摄政亲自任命首相的威权体制估算权力分布。1939 年虽已实行全国秘密投票，年龄、教育和居住资格仍限制投票权。执政的匈牙利生活党承接民族统一党组织，萨拉希的箭十字党属于反对派。",
+      "天主教在学校与公共生活中占优势，加尔文宗和路德宗亦有受承认的教会机构。此处选用容许多种宗派的档位。",
+      "1936 年《特里亚农条约》仍限制军队规模，航空力量借民航机构掩护。1938 年杰尔计划开始扩大军费，同年布莱德协议承认匈牙利享有军备平等权，故 1939 年取公开重整军备。",
+      "1939 年《国防法》纳入不持武器的劳动役，已开始征集。工业和社会保险的评估须考虑布达佩斯工厂与大地产雇农之间的差距。",
+      "两期摄政均为霍尔蒂。总理依次为根伯什、泰莱基，外交为卡尼奥、恰基，财政为福比尼、雷梅尼-施内勒，内政为科兹马、凯赖斯泰什-菲舍尔。",
+      "陆军按总参谋长取绍姆库蒂、韦尔特。海军席按多瑙河水上部队取迪特里希、塔什纳迪。空军席随军用航空从民航掩护转为公开建制，取凯奈谢、哈里。本地任期表可定位两期人选，水上部队交接日期缺少独立材料。"
+    ]
+  }
+}
