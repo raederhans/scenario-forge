@@ -1,4 +1,3 @@
-import { getActiveRiverPack } from "./river_paint/partition_model.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { normalizeHexColor } from "./color_hex_utils.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
@@ -117,28 +116,10 @@ export function normalizeLegendControl(value) {
   };
 }
 
-function* legendPaintSurfaces(appState) {
-  const pack = getActiveRiverPack(appState.riverPaint, appState.activeScenarioId, appState.scenarioBaselineHash || "");
-  const splitParents = new Set(pack?.parents.map(parent => parent.parentId) || []);
-  for (const [id, color] of Object.entries(appState.colors || {})) {
-    if (!splitParents.has(id)) yield { id, color };
-  }
-  if (pack) {
-    const boundary = getMapDataBoundary(appState);
-    for (const parent of pack.parents) for (const cell of parent.cells) {
-      yield {
-        id: parent.parentId,
-        color: boundary.paint.resolveRiverCellColor(cell.id).color || appState.colors?.[parent.parentId],
-        geometry: cell.geometry,
-      };
-    }
-  }
-}
-
 export function getLegendPaintColors(appState) {
   const colors = new Set();
-  for (const surface of legendPaintSurfaces(appState)) {
-    const color = normalizeColor(surface.color);
+  for (const value of Object.values(appState.colors || {})) {
+    const color = normalizeColor(value);
     if (color) colors.add(color);
   }
   return colors;
@@ -154,13 +135,13 @@ function rankLegendEditorColors(appState, getFeatureArea) {
   });
   const totals = new Map();
   let useArea = true;
-  for (const surface of legendPaintSurfaces(appState)) {
-    const color = normalizeColor(surface.color);
+  for (const [id, value] of Object.entries(appState.colors || {})) {
+    const color = normalizeColor(value);
     if (!color) continue;
-    const geometry = surface.geometry || appState.landIndex?.get(surface.id)?.geometry;
+    const geometry = appState.landIndex?.get(id)?.geometry;
     if (!geometry) useArea = false;
     const area = geometry ? getFeatureArea({ type: "Feature", geometry }) : 0;
-    const owner = resolveOwner(surface.id, color);
+    const owner = resolveOwner(id, color);
     const entry = totals.get(color) || { color, area: 0, count: 0, owners: new Map() };
     entry.area += area;
     entry.count++;
@@ -190,7 +171,7 @@ export function getLegendEditorEntries(appState, getFeatureArea, getCountryName)
       appState.sceneGeneration, appState.scenarioDataGeneration, appState.activeScenarioId,
       appState.topologyRevision, appState.landIndex, appState.mapSemanticMode,
       appState.scenarioCountriesByTag, appState.scenarioBaselineOwnersByFeatureId, appState.scenarioAutoShellOwnerByFeatureId,
-      appState.riverPaint, appState.scenarioBaselineHash, getFeatureArea,
+      getFeatureArea,
     ];
     const cached = editorRankings.get(appState);
     if (cached && inputs.every((value, index) => value === cached.inputs[index])) {
@@ -238,6 +219,5 @@ export function getLegendColorRevisionKey(appState) {
     Number(appState.colorRevision), appState.sceneGeneration == null ? null : Number(appState.sceneGeneration),
     appState.scenarioDataGeneration == null ? null : Number(appState.scenarioDataGeneration),
     String(appState.activeScenarioId || ""), Number(appState.legendConfig.maxItems), normalizeColorOrder(appState.legendColorOrder),
-    String(appState.riverPaint?.pack?.packId || ""), String(appState.scenarioBaselineHash || ""),
   ]);
 }

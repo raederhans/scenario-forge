@@ -17,18 +17,11 @@ import { createPhysicalViewportCacheOwner } from "./renderer/physical_viewport_c
 import { planPhysicalViewportSurface } from "./renderer/physical_raster_surface.js";
 import { analyzeScenarioPoliticalDerivedStateCoverageChunked } from "./renderer/scenario_chunk_promotion_helpers.js";
 import { getPoliticalDisplayModeSignature } from "./political_display_mode.js";
-import { getThematicWgiSignature, isThematicWgiActive } from "./thematic/thematic_wgi_view_model.js";
+import { getThematicWgiSignature } from "./thematic/thematic_wgi_view_model.js";
 import { getPopulationSignature, isPopulationRequested, isPopulationActive, POPULATION_UNESTIMATED_COLOR } from "./thematic/population_spatial_view_model.js";
 import { getPopulationHeatmapSnapshot, ensurePopulationHeatmapData } from "./thematic/population_spatial_runtime.js";
 import { samplePopulationDensityLonLat } from "./thematic/population_spatial_data.js";
 import { createPopulationHeatmapRenderOwner, getPopulationViewportDetailTileIds } from "./renderer/population_heatmap_render_owner.js";
-import { clearAllRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
-import { getEditedRiverParentIds } from "./river_paint/partition_model.js";
-import { getRiverPaintRuntime } from "./river_paint/runtime.js";
-import { createRiverPaintRenderOwner } from "./river_paint/render_owner.js";
-import { createRiverInternalContourOwner } from "./river_paint/internal_contour_owner.js";
-import { createRiverContourRenderOwner } from "./river_paint/contour_render_owner.js";
-import { createRiverPaintEditorOwner } from "./river_paint/editor_owner.js";
 import { createBathymetryTextureRuntime } from "./renderer/bathymetry_texture_runtime.js";
 import { calculateRenderPassSurfaceLayout } from "./renderer/render_cache_surface_resources.js";
 import { loadBathymetryImageBitmap } from "./renderer/bathymetry_texture_source.js";
@@ -795,8 +788,7 @@ const getRenderPassSignaturePolicy = lazyOwner(() => createRenderPassSignaturePo
     getLakeStyleConfig,
     stableJson,
     getDayNightRuntimeOwner,
-    getPaintContourRevision: () => [getPaintContourRuntimeOwner().getRevision(),
-      getRiverInternalContourOwner().getRevision(), hasVisibleRiverPartitions()].join("|"),
+    getPaintContourRevision: () => getPaintContourRuntimeOwner().getRevision(),
     getPoliticalBorderRevision: () => getPoliticalBorderRuntimeOwner().getRevision(),
     getCountryLabelSuppressionSignature: () => labelsRuntime.getCountryLabelSuppressionSignature(),
     getBorderAppearanceRevision: () => String(runtimeState.styleConfig?.internalBorders?.colorMode || "auto").trim().toLowerCase() === "manual"
@@ -830,7 +822,6 @@ const getTransientOverlayRenderOwner = lazyOwner(() => createTransientOverlayRen
   getFeatureId,
   getActiveFacilityHighlightEntry: getFacilityInteractionRuntime().getActiveFacilityHighlightEntry,
   buildFacilityEntryKey: getFacilityInteractionRuntime().buildFacilityEntryKey,
-  getRiverCellFeature: id => getRiverPaintRuntime(runtimeState).getCellFeature(id),
 }));
 
 const getSelectionOverlayOwner = lazyOwner(() => createSelectionOverlayOwner({
@@ -1987,66 +1978,10 @@ function getPoliticalBorderDiagnostics() {
   return getPoliticalBorderRuntimeOwner().diagnostics();
 }
 
-let riverInternalContourOwner = null;
-let riverContourRenderOwner = null;
-function hasVisibleRiverPartitions() {
-  return debugMode === "PROD" && !runtimeState.strategicChoroplethMetric
-    && !isThematicWgiActive(runtimeState) && !isPopulationActive(runtimeState)
-    && !!getRiverPaintRuntime(runtimeState).getActivePack();
-}
-const getRiverPaintRenderOwner = lazyOwner(() => createRiverPaintRenderOwner({
-  state: runtimeState,
-  getContext: () => rendererSurfaceHost.getContext(),
-  getPath: () => rendererSurfaceHost.getPathCanvas(),
-  getProjectionKey: getOverlayProjectionSignature,
-  isVisible: pathBoundsInScreen,
-  isEnabled: () => debugMode === "PROD" && !runtimeState.strategicChoroplethMetric && !isThematicWgiActive(runtimeState) && !isPopulationActive(runtimeState),
-  fallbackColor: LAND_FILL_COLOR,
-}));
-function getRiverInternalContourOwner() {
-  if (!riverInternalContourOwner) riverInternalContourOwner = createRiverInternalContourOwner({
-    state: runtimeState,
-    getActivePack: () => hasVisibleRiverPartitions() ? getRiverPaintRuntime(runtimeState).getActivePack() : null,
-    getCellFeature: id => getRiverPaintRuntime(runtimeState).getCellFeature(id),
-    resolveCellColor: id => getMapDataBoundary(runtimeState).paint.resolveRiverCellColor(id).color || LAND_FILL_COLOR,
-  });
-  return riverInternalContourOwner;
-}
-function getRiverContourRenderOwner() {
-  if (!riverContourRenderOwner) riverContourRenderOwner = createRiverContourRenderOwner({
-    getContext: () => rendererSurfaceHost.getContext(),
-    getPath: () => rendererSurfaceHost.getPathCanvas(),
-    getProjectionKey: getOverlayProjectionSignature,
-    getOrderedEntries: () => {
-      if (!hasVisibleRiverPartitions()) return [];
-      const layout = getRenderPassLayout("political");
-      const width = Math.max(Number(layout?.paddedWidth || 0), Number(runtimeState.width || 0), 1);
-      const height = Math.max(Number(layout?.paddedHeight || 0), Number(runtimeState.height || 0), 1);
-      const entries = collectVisibleLandSpatialItems()
-        || runtimeState.landData?.features || [];
-      return orderPoliticalShellUnderlayFirst(entries.filter(entry => {
-        const feature = entry.feature || entry;
-        return !shouldExcludePoliticalVisualFeature(feature, getFeatureId(feature))
-          && !shouldSkipFeature(feature, width, height, { forceProd: true });
-      }));
-    },
-    getParentMeshes: id => getRiverInternalContourOwner().getParentMeshes(id),
-  });
-  return riverContourRenderOwner;
-}
 const selectPickedColor = createPickedColorHandler(runtimeState, {
   selectTool: tool => callRuntimeHook(runtimeState, "runToolSelectionFn", tool),
   notifyPicked: () => showToast(t("Color picked", "ui"), { duration: 1200 }),
 });
-
-const getRiverPaintEditorOwner = lazyOwner(() => createRiverPaintEditorOwner({
-  state: runtimeState, captureHistoryState, commitHistoryEntry,
-  refreshParents: refreshResolvedColorsForFeatures, markDirty, addRecentColor, nowMs,
-  selectColor: selectPickedColor,
-  announce: reason => showToast(runtimeState.currentLanguage === "zh"
-    ? `沿河分区暂不可编辑：${reason}。未修改整块颜色。`
-    : `River cell not editable: ${reason}. The parent was not painted.`, { tone: "warning" }),
-}));
 
 const {
   getPaintContourRuntimeOwner,
@@ -2069,14 +2004,11 @@ const {
   isScenarioShellFeature: (feature, id) => isScenarioShellFeature(feature, id),
   getEffectiveWaterRegionFeatures,
   buildAtlantropaLandLikeFeatureCollection,
-  hasVisibleRiverPartitions,
   shouldExcludePoliticalVisualFeature: (feature, id) => shouldExcludePoliticalVisualFeature(feature, id),
   isAtlantropaSeaFeature,
   LAND_FILL_COLOR,
   invalidateRenderPasses,
   requestRendererRender,
-  getRiverInternalContourOwner,
-  getRiverContourRenderOwner,
 });
 
 registerRuntimeHook(runtimeState, "resolveBorderIdentityFn", resolveBorderIdentity);
@@ -2142,7 +2074,6 @@ function getBorderDrawOwner() {
       getClassifiedBorderMeshes,
       getPaintContourCoastMesh: () => hidesRegionalBackdrop(runtimeState.activeScenarioManifest)
         ? null : getPaintContourRuntimeOwner().getCoastMesh(),
-      drawRiverInternalContours: options => getRiverContourRenderOwner().draw(options),
       getPoliticalBorderMeshes: () => {
         const classification = getClassifiedBorderMeshes();
         return classification
@@ -2918,7 +2849,6 @@ const getClickSelectionTransactionOwner = lazyOwner(() => createClickSelectionTr
     ensureLeafDetailReady,
     fillFromDoubleClick,
     getFeatureCountryCodeNormalized,
-    handleRiverPaintClick: (hit, options) => getRiverPaintEditorOwner().handleClick(hit, options),
     getFeaturePaintColor,
     getHitFromEvent,
     getMapLonLatFromEvent,
@@ -3126,7 +3056,7 @@ const getContextPassOrchestratorOwner = lazyOwner(() => createContextPassOrchest
 function getPoliticalIdRasterEligibilityReason() {
   return getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,
     debugMode, firstVisible: runtimeState.firstVisibleFramePainted,
-    riverPartitions: hasVisibleRiverPartitions(), scenarioId: runtimeState.activeScenarioId });
+    scenarioId: runtimeState.activeScenarioId });
 }
 
 function isPoliticalIdRasterSelected() { return getPoliticalIdRasterEligibilityReason() === "eligible"; }
@@ -3316,7 +3246,6 @@ function getPoliticalIdRasterRuntimeOwner() {
           }
         }
         await yieldControl();
-        if (hasVisibleRiverPartitions()) return orderPoliticalShellUnderlayFirst(entries).map(entry => entry.feature);
         return { features: entries.map(entry => entry.feature), originalIndices: entries.map(entry => entry.drawOrder),
           isUnderlay: composePoliticalFeaturePolicy().isPoliticalUnderlayFeature };
       },
@@ -3342,7 +3271,7 @@ function getPoliticalIdRasterRuntimeOwner() {
         const geometryContentVersion = [getObjectIdentityToken(runtimeState.landData?.features),
           isPoliticalIdRasterPrimary() ? getObjectIdentityToken(runtimeState.landDataFull?.features) : "fine",
           runtimeState.topologyRevision, runtimeState.scenarioDataGeneration, runtimeState.sovereigntyRevision,
-          isScenarioAtlantropaVisible(), hasVisibleRiverPartitions(), layout.paddedWidth, layout.paddedHeight].join(":");
+          isScenarioAtlantropaVisible(), layout.paddedWidth, layout.paddedHeight].join(":");
         return {
           directFrameKey: getPoliticalDirectFrameKey(),
           sceneKey: [runtimeState.activeScenarioId, runtimeState.sceneGeneration].join(":"),
@@ -3376,7 +3305,7 @@ function getGeometryRasterRuntimeOwner() {
     helpers: {
       pointRadius: PATH_POINT_RADIUS,
       isEnabled: () => geometryWorkerEnabled && isBootInteractionReady() && debugMode === "PROD"
-        && !isPoliticalRasterWorkerBitmapEnabled() && !hasVisibleRiverPartitions(),
+        && !isPoliticalRasterWorkerBitmapEnabled(),
       isPoliticalEnabled: () => !isPoliticalIdRasterSelected(),
       getPoliticalLayout: () => getRenderPassLayout("political"),
       getPoliticalSignature: () => getRenderPassSignature("political", runtimeState.zoomTransform),
@@ -3460,7 +3389,6 @@ function getPoliticalPassOrchestratorOwner() {
       isPoliticalRasterWorkerBitmapEnabled,
       hasPendingPoliticalColorEdit,
       isExportRendering: () => exportRenderInProgress,
-      hasInlinePoliticalPartitions: hasVisibleRiverPartitions,
       isPoliticalIdRasterSelected,
       isPoliticalIdRasterPrimary,
     },
@@ -3487,7 +3415,6 @@ function getPoliticalPassOrchestratorOwner() {
       drawPoliticalIdRasterFine: () => getPoliticalIdRasterRuntimeOwner().draw(),
       cancelNativeBackgroundPreparation: () => politicalBackgroundRenderOwner?.cancelScenarioPoliticalBackgroundDeferredFullCache(
         "political-id-raster-primary", { force: true }),
-      drawPoliticalPartitions: k => getRiverPaintRenderOwner().draw(k),
       clearPendingPoliticalColorEdit,
     },
   });
@@ -3592,8 +3519,7 @@ function getPoliticalBackgroundRenderOwner() {
 const getPoliticalPartialRepaintOwner = lazyOwner(() => createPoliticalPartialRepaintOwner({
   surface: rendererSurfaceHost,
   getters: {
-    drawWorkerPoliticalFine: () => hasVisibleRiverPartitions() ? null : getGeometryRasterRuntimeOwner().drawPolitical(),
-    hasInlinePoliticalPartitions: hasVisibleRiverPartitions,
+    drawWorkerPoliticalFine: () => getGeometryRasterRuntimeOwner().drawPolitical(),
     isPoliticalIdRasterSelected,
     hasNativePoliticalIdRasterFrame: () => politicalIdRasterRuntimeOwner?.hasNativeFrame() === true,
     getRuntimeState: () => runtimeState,
@@ -3650,7 +3576,6 @@ const getPoliticalPartialRepaintOwner = lazyOwner(() => createPoliticalPartialRe
     clearPendingPoliticalColorEdit,
     setPassReferenceTransform,
     recordPassTiming,
-    drawPartitionForParent: (feature, k) => getRiverPaintRenderOwner().draw(k, getFeatureId(feature)),
     onPartialRepaint: () => {
       getPoliticalPassOrchestratorOwner().noteNativePartialRepaint();
       if (isPoliticalIdRasterSelected()) politicalIdRasterRuntimeOwner?.noteNativePartialRepaint();
@@ -6164,7 +6089,6 @@ function composePoliticalFeaturePolicy() {
     getSafeCanvasColor,
     hasPendingPoliticalColorEdit,
     getRenderPassCacheState,
-    isStablePaintOrderEnabled: hasVisibleRiverPartitions,
   });
   return owner;
 }
@@ -6173,7 +6097,6 @@ const {
   isScenarioShellFeature,
   hasVisiblePoliticalForegroundColorOverride,
   orderPoliticalShellUnderlayFirst,
-  getStablePoliticalDrawRank,
   shouldExcludeRuntimeOnlyShellFallbackPoliticalFeature,
   isAntarcticSectorFeature,
   shouldExcludePoliticalVisualFeature,
@@ -6399,7 +6322,6 @@ function rebuildPoliticalLandCollections() {
   atlantropaMs = nowMs() - atlantropaStartedAt;
 
   const interactiveStartedAt = nowMs();
-  fullCollection = getRiverPaintRuntime(runtimeState).pinCollection(fullCollection);
   const interactiveCollection = buildInteractiveLandData(fullCollection);
   interactiveMs = nowMs() - interactiveStartedAt;
   runtimeState.landDataFull = fullCollection;
@@ -7026,7 +6948,6 @@ function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = "refresh-co
     clearPoliticalPatchOverlay("empty-pending-edit");
     return false;
   }
-  if (hasVisibleRiverPartitions()) return deferPreview("river-parent-order");
   // Reject large transactions before resolving IDs or traversing coordinates.
   if (politicalPatchPreviewBudget.exceedsFeatureLimit(ids.length)) return deferPreview("feature-budget");
   if (!rendererSurfaceHost.getPoliticalPatchContext()?.canvas || !rendererSurfaceHost.getProjection() || !rendererSurfaceHost.getPathCanvas()) return deferPreview("preview-surface-unavailable");
@@ -7200,7 +7121,7 @@ function refreshResolvedColorsForFeatures(featureIds, { renderNow = false, input
   }
   getCountryFillPaletteOwner().notifyColorsChanged(ids);
   labelsRuntime.notifyCountryLabelColorsChanged(ids);
-  notifyPaintContourColorsChanged(getRiverPaintRuntime(runtimeState).expandDirtyIds(ids));
+  notifyPaintContourColorsChanged(ids);
   refreshInspectorDrillMembership();
   if (!markPendingPoliticalColorEdit(Array.from(pendingRenderIds), {
     startedAt: inputStartedAt,
@@ -8199,15 +8120,10 @@ function getActiveInteractionCompositePassNames() {
 const getHitTestingOwner = lazyOwner(() => createHitTestingOwner({
   state: runtimeState,
   deps: {
-    getRiverPaintRuntime,
     getPoliticalFeaturePathEntry,
-    orderPoliticalShellUnderlayFirst,
     shouldExcludePoliticalInteractionFeature,
-    shouldExcludePoliticalVisualFeature,
-    getStablePoliticalDrawRank,
     isLakeInteractionEnabled,
     getSpatialBucketKey,
-    hasVisibleRiverPartitions,
     isPoliticalIdRasterSelected,
     readSearchParam,
     recordRenderPerfMetric,
@@ -10170,9 +10086,7 @@ function drawPoliticalWorkerBitmapResult(result, workerIdentity) {
   return getPoliticalPartialRepaintOwner().drawPoliticalWorkerBitmapResult(result, workerIdentity);
 }
 function drawPoliticalFeature(feature, index, options = {}) {
-  const drawn = getPoliticalPartialRepaintOwner().drawPoliticalFeature(feature, index, options);
-  if (drawn) getRiverPaintRenderOwner().draw(options.k, getFeatureId(feature));
-  return drawn;
+  return getPoliticalPartialRepaintOwner().drawPoliticalFeature(feature, index, options);
 }
 function tryPartialPoliticalPassRepaint(transform, nextSignature, timings) {
   exactCompositeReuseOwner?.invalidate();
@@ -10411,38 +10325,6 @@ function replayNavigationLabels(transform) {
     transform, runtimeState.dpr, getRenderPassSignature);
 }
 
-function applyRiverPaintCellById(parentId, cellId) {
-  if (runtimeState.startupReadonly || !runtimeState.riverPaint?.editMode) return false;
-  const runtime = getRiverPaintRuntime(runtimeState);
-  const pack = runtime.getActivePack();
-  const cell = runtime.getCellFeature(cellId);
-  if (!pack || cell?.properties?.__riverParentId !== parentId) return false;
-  return getRiverPaintEditorOwner().handleClick({ id: parentId, targetType: 'land',
-    riverCellId: cellId, riverPackId: pack.packId });
-}
-
-function focusRiverPaintParentById(id) {
-  const parent = getRiverPaintRuntime(runtimeState).getActivePack()?.parents
-    .find(entry => entry.parentId === id);
-  const projection = rendererSurfaceHost.getProjection();
-  const interactionRect = rendererSurfaceHost.getInteractionRect();
-  const zoomBehavior = rendererSurfaceHost.getZoomBehavior();
-  if (!parent || !projection || !interactionRect?.node() || !zoomBehavior
-    || !globalThis.d3?.geoPath || !(runtimeState.width > 0) || !(runtimeState.height > 0)) return false;
-  const bounds = globalThis.d3.geoPath(projection).bounds(parent.parentGeometry);
-  if (!bounds.flat().every(Number.isFinite)) return false;
-  const [[x0, y0], [x1, y1]] = bounds;
-  const scale = Math.max(MIN_ZOOM_SCALE, Math.min(MAX_ZOOM_SCALE,
-    runtimeState.width * 0.6 / Math.max(0.01, x1 - x0),
-    runtimeState.height * 0.6 / Math.max(0.01, y1 - y0)));
-  const nextTransform = globalThis.d3.zoomIdentity
-    .translate(runtimeState.width / 2, runtimeState.height / 2)
-    .scale(scale).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
-  globalThis.d3.select(interactionRect.node()).transition().duration(420)
-    .call(zoomBehavior.transform, nextTransform);
-  return true;
-}
-
 function captureProjectView() {
   const projection = rendererSurfaceHost.getProjection();
   const { width, height, zoomTransform } = runtimeState;
@@ -10594,7 +10476,7 @@ function renderPassToCache(passName, drawFn, transform, timings) {
     physicalViewportCacheOwner?.noteNativeDraw(getRenderPassCacheState().canvases.physicalBase);
   }
   const directPolitical = passName === "political" && !exportRenderInProgress
-    && isTnoRasterSceneSelected() && !hasVisibleRiverPartitions() && !!runtimeState.landData?.features?.length;
+    && isTnoRasterSceneSelected() && !!runtimeState.landData?.features?.length;
   if (directPolitical) passStart = nowMs();
   const hostResult = getRenderPassCacheHostOwner().prepareRenderPassHost({
     drawWithoutCanvas: directPolitical ? (withNativeTarget) => getPoliticalPassOrchestratorOwner()
@@ -10914,7 +10796,6 @@ function getExportRenderBytes(passNames, pixelRatio) {
     bathymetryCoverage: !hidesRegionalBackdrop(runtimeState.activeScenarioManifest)
       && !!runtimeState.styleConfig?.ocean?.experimentalAdvancedStyles && runtimeState.styleConfig.ocean.preset !== "flat",
     physicalIntensity: !!runtimeState.showPhysical && ["physicalAtlas", "physicalContour"].some((id) => runtimeState.intensityFields?.channels?.[id]?.enabled),
-    riverInternalContours: hasVisibleRiverPartitions(),
   });
 }
 
@@ -10925,10 +10806,6 @@ function getMapExportFrame() {
 function renderExportPassesToCanvas(passNames, { pixelRatio = null } = {}) {
   passNames = filterCurrentEnabledRenderPasses(passNames);
   if (passNames.includes("populationHeatmap")) assertPopulationHeatmapReadyForExport();
-  const riverPartitionsRequired = !isThematicWgiActive(runtimeState) && !isPopulationActive(runtimeState);
-  if (riverPartitionsRequired && (passNames.includes("political") || passNames.includes("borders"))) {
-    getRiverPaintRuntime(runtimeState).assertReadyForExport();
-  }
   const width = Number(runtimeState.colorCanvas?.width || 0);
   const height = Number(runtimeState.colorCanvas?.height || 0);
   if (!width || !height) return null;
@@ -10937,9 +10814,6 @@ function renderExportPassesToCanvas(passNames, { pixelRatio = null } = {}) {
     const contourStatus = getPaintContourRuntimeOwner().diagnostics().status;
     if (contourStatus === "building" || contourStatus === "error") {
       throw new Error(`Paint contours are ${contourStatus}; prepare contours before exporting borders.`);
-    }
-    if (riverPartitionsRequired && hasVisibleRiverPartitions() && getRiverInternalContourOwner().diagnostics().status !== "ready") {
-      throw new Error("River internal contours are not ready; prepare contours before exporting borders.");
     }
     const politicalStatus = getPoliticalBorderRuntimeOwner().diagnostics().status;
     if (politicalStatus === "pending" || politicalStatus === "error") {
@@ -11019,7 +10893,6 @@ function renderExportPassesToCanvas(passNames, { pixelRatio = null } = {}) {
     releaseVisibleScope();
     getRenderCacheOwner().syncSurfaceResourceAccounting();
     exportRenderInProgress = previousExportState;
-    riverContourRenderOwner?.dispose();
   }
   assertBathymetryDetailReadyForExport(passNames);
   return exportCanvas;
@@ -11721,7 +11594,7 @@ function autoFillMap(mode = "region", { recordHistory = true, styleUpdates = nul
     }));
   }
 
-  const historyFeatureIds = [...new Set([...Object.keys(runtimeState.visualOverrides || {}), ...getEditedRiverParentIds(runtimeState.riverPaint)])];
+  const historyFeatureIds = Object.keys(runtimeState.visualOverrides || {});
   const historyOwnerCodes = Array.from(new Set([
     ...Object.keys(runtimeState.sovereignBaseColors || {}),
     ...Object.keys(nextCountryBaseColors || {}),
@@ -11737,7 +11610,6 @@ function autoFillMap(mode = "region", { recordHistory = true, styleUpdates = nul
     })
     : null;
 
-  clearAllRiverPaintOverridesState(runtimeState);
   runtimeState.visualOverrides = {};
   runtimeState.sovereignBaseColors = sanitizeCountryColorMap(nextCountryBaseColors);
 
@@ -12571,9 +12443,8 @@ function fillSelectedParcels(options = {}) {
   const total = new Set(runtimeState.devSelectionOrder).size;
   if (blockStartupReadonlyInteraction()) return { changed: 0, skipped: total };
   const color = ColorManager.normalizeHexColor((options instanceof Event ? null : options.color) ?? runtimeState.selectedColor);
-  const riverParents = new Set(getEditedRiverParentIds(runtimeState.riverPaint));
   const ids = getFillTargetPolicy().unprotectedIds(getDevSelectionIds()).filter(id =>
-    runtimeState.visualOverrides?.[id] !== color || riverParents.has(id));
+    runtimeState.visualOverrides?.[id] !== color);
   if (!ids.length) {
     if (total) showToast(t("All selected parcels were skipped.", "ui"), { tone: "info" });
     return { changed: 0, skipped: total };
@@ -12829,8 +12700,6 @@ function applyBrushHit(hit) {
   if (!requestLeafDetailPromotion(countryCode, { announce: true })) {
     return false;
   }
-  const riverResult = getRiverPaintEditorOwner().handleBrush(hit, brushSession);
-  if (riverResult.consumed) return riverResult.changed;
   const targetIds = resolveInteractionTargetIds(feature, id);
   const selectedColor = getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR);
 
@@ -13127,9 +12996,6 @@ function resetRendererTransactionState({
   tnoRasterSceneFailure = "";
   politicalPassUsesDirectScene = false;
   disposePaintContoursIfCreated();
-  riverInternalContourOwner?.dispose();
-  riverInternalContourOwner = null;
-  riverContourRenderOwner?.dispose();
   politicalBorderRuntimeOwner?.dispose();
   return getRendererTransactionResetOwner().resetRendererTransactionState({
     cancelSecondarySpatialBuild,
@@ -13207,8 +13073,7 @@ export async function prepareScenarioPoliticalChunkPromotion({ politicalPayload,
   await yieldToMain();
   if (!current()) return { status: "cancelled" };
   const extras = buildAtlantropaLandLikeFeatureCollection(expectedAtlantropaFeatures || []);
-  const fullCollection = getRiverPaintRuntime(runtimeState).pinCollection(
-    appendUniqueFeatureCollections(composed.collection, extras, { publish: false }));
+  const fullCollection = appendUniqueFeatureCollections(composed.collection, extras, { publish: false });
   const [view, sourceCountriesPreparation] = await Promise.all([
     collectionOwner.preparePoliticalCollectionViewChunked(fullCollection, options),
     getBorderMeshOwner().prepareSourceCountrySets({ fullCollection, ...options }),
@@ -13546,8 +13411,6 @@ export {
   isOpenOceanOverlayActive,
   focusWaterRegionById,
   focusGeoBounds,
-  focusRiverPaintParentById,
-  applyRiverPaintCellById,
   isExportRenderOverBudget,
   getOceanBaseFillColor,
   getMapExportFrame,

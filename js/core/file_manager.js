@@ -4,9 +4,8 @@ import { normalizeProjectCountriesPayload, serializeProjectCountries } from "./p
 import { normalizePoliticalOverrides, normalizePoliticalAlliances } from "./political_overrides.js";
 import { normalizeCapitalOverrides, normalizeProjectCities } from "./capital_overrides.js";
 import { buildDefaultFileStem } from "./file_name_policy.js";
-import { normalizeRiverPaintState } from "./river_paint/partition_model.js";
+import { normalizeHexColor } from "./color_hex_utils.js";
 import { TNO_TAG_MIGRATION_VERSION } from "./country_code_aliases.js";
-import { verifyApprovedRiverPack } from "./river_paint/pilot_loader.js";
 import { normalizePaintMode } from "./map_editing_policy.js";
 import { normalizeRenderingStyleConfig } from "./renderer/display_quality_policy.js";
 import { normalizeStrategicValuesStyle } from "./thematic/strategic_values_view_model.js";
@@ -493,6 +492,21 @@ function normalizeUnitCounters(rawCounters) {
     .filter(Boolean);
 }
 
+function convertLegacyRiverPaint(data) {
+  const { pack, overrides = {} } = data.riverPaint;
+  const colors = new Map(Object.entries(overrides).map(([id, value]) => [id, normalizeHexColor(value)]));
+  const converted = [];
+  for (const { parentId, cells } of pack?.parents || []) {
+    const color = colors.get(cells[0]?.id);
+    if (!color || !cells.every(cell => colors.get(cell.id) === color)) continue;
+    converted.push([parentId, color]);
+    for (const cell of cells) colors.delete(cell.id);
+  }
+  data.visualOverrides = { ...data.visualOverrides, ...Object.fromEntries(converted) };
+  data.ignoredPaintEntries = colors.size;
+  delete data.riverPaint;
+}
+
 class FileManager {
   static buildProjectPayload(appState) {
     if (!appState) return null;
@@ -525,10 +539,9 @@ class FileManager {
     // export 的职责是把当前 runtimeState 收敛成稳定 schema。
     // 这里宁可集中做一次 normalize，也不要让读取方承担多套历史字段和 UI 派生状态。
     const payload = {
-      schemaVersion: appState.riverPaint?.pack ? 23 : 22,
+      schemaVersion: 22,
       projectName: appState.projectName || "",
       viewState: appState === runtimeState ? callRuntimeHook(appState, "captureProjectViewFn") ?? null : appState.viewState ?? null,
-      ...(appState.riverPaint?.pack ? { riverPaint: normalizeRiverPaintState(appState.riverPaint) } : {}),
       sovereignBaseColors: appState.sovereignBaseColors || {},
       visualOverrides: appState.visualOverrides || {},
       waterRegionOverrides: appState.waterRegionOverrides || {},
@@ -744,7 +757,8 @@ class FileManager {
     data.viewState = Array.isArray(view?.center) && view.center.length === 2 && view.center.every(Number.isFinite)
       && Number.isFinite(view.k) && view.k > 0 ? { center: [...view.center], k: view.k } : null;
     data.projectName = typeof data.projectName === "string" ? data.projectName : "";
-    if (data.riverPaint != null) data.riverPaint = normalizeRiverPaintState(data.riverPaint);
+    delete data.ignoredPaintEntries;
+    if (data.riverPaint) convertLegacyRiverPaint(data);
 
     // import 是旧 schema、缺省字段和 UI/场景派生状态重新归一化的唯一入口。
     // 回调拿到的必须已经是可直接进入运行时的稳定形态，避免把兼容判断分散到各个调用点。
@@ -955,15 +969,6 @@ class FileManager {
     try {
       if (projectEditor(payload) !== "main") return await routeHgoProject(payload);
       const data = FileManager.normalizeImportedProjectData(payload);
-      if (data.riverPaint?.pack) {
-        await verifyApprovedRiverPack(data.riverPaint.pack);
-        if (data.scenario?.id !== data.riverPaint.pack.sceneId
-          || data.scenario?.baselineHash !== data.riverPaint.pack.source.baselineHash) {
-          throw Object.assign(new Error("Saved river partitions do not match the project scenario baseline"), {
-            userMessage: t("The saved river regions require the original version of the map.", "ui"),
-          });
-        }
-      }
       let importResult = null;
       if (typeof callback === "function") {
         // callback 负责把归一化后的项目状态真正接到运行时；

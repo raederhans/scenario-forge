@@ -1,7 +1,5 @@
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
-import { getRiverPaintRuntime } from "./river_paint/runtime.js";
-import { getRiverParentCompatibility } from "./river_paint/partition_model.js";
 import { getScenarioCountryTags } from "./state/actions/scenario_activation_actions.js";
 import { getLocalizedScenarioCountryName } from "./scenario/scenario_country_display.js";
 import { getCountryNameOverride } from "./country_name_overrides.js";
@@ -10,25 +8,19 @@ import { getGeoFeatureDisplayLabel, t } from "./i18n.js";
 export function getTerritoryChanges(state) {
   const { reference } = getMapDataBoundary(state);
   const tags = getScenarioCountryTags(state.scenarioCountriesByTag);
-  const pack = getRiverPaintRuntime(state).getActivePack();
   const resolveOwner = createBorderIdentityResolver({
     sovereignBaseColors: state.sovereignBaseColors,
     getCountryTags: () => tags,
-    getReferenceOwner: (_, parentId) => reference.getBaseGroupCode(parentId),
-    getOverrideColor: (id, parentId) => (id !== parentId && state.riverPaint.overrides[id]) || state.visualOverrides?.[parentId],
+    getReferenceOwner: id => reference.getBaseGroupCode(id),
+    getOverrideColor: id => state.visualOverrides?.[id],
   });
   const rows = [];
-  for (const parentId of reference.getScenarioFeatureIds()) {
-    const from = reference.getScenarioGroupCode(parentId);
-    const feature = state.landIndex?.get(parentId);
-    const partition = pack && getRiverParentCompatibility(pack, feature, parentId);
-    const ids = partition?.status === "ready" ? partition.parent.cells.map(cell => cell.id) : [parentId];
-    for (const id of ids) {
-      const to = resolveOwner(id, parentId);
-      if (from !== to) {
-        const name = getGeoFeatureDisplayLabel(feature || { id: parentId }, parentId);
-        rows.push({ id, name, from, to });
-      }
+  for (const id of reference.getScenarioFeatureIds()) {
+    const from = reference.getScenarioGroupCode(id);
+    const to = resolveOwner(id);
+    if (from !== to) {
+      const name = getGeoFeatureDisplayLabel(state.landIndex?.get(id) || { id }, id);
+      rows.push({ id, name, from, to });
     }
   }
   return rows;

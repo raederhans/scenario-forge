@@ -76,7 +76,7 @@
       "sources": [
         "OpenStreetMap Budapest district boundaries"
       ],
-      "notes": "Buda = districts I, II, III, XI, XII and XXII. Modern World keeps HU110 whole: reviewed Danube river-paint packs already split it.",
+      "notes": "Buda = districts I, II, III, XI, XII and XXII. Modern World keeps HU110 whole.",
       "scenarios": [
         "hoi4_1936",
         "hoi4_1939",

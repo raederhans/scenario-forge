@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { prepareProjectMergeFile } from "../js/core/project_merge_funnel.js";
 import { state } from "../js/core/state.js";
 import { initShortcuts } from "../js/ui/shortcuts.js";
 import { createProjectSupportDiagnosticsController } from "../js/ui/sidebar/project_support_diagnostics_controller.js";
-import { realPilot } from "./helpers/river_paint_fixture.mjs";
 import { harness } from "./helpers/toolbar_document_fixture.mjs";
 
 function setDocument(t, fields) {
@@ -14,32 +12,6 @@ function setDocument(t, fields) {
 }
 
 const file = payload => ({ name: "paint.json", text: async () => JSON.stringify(payload) });
-
-test("only an approved river pack bound to the source project can supply parent paint", async t => {
-  const pack = realPilot();
-  const { parentId, cells } = pack.parents[0];
-  const overrides = Object.fromEntries(cells.map(({ id }) => [id, "#abcdef"]));
-  const scenario = { id: pack.sceneId, baselineHash: pack.source.baselineHash };
-  setDocument(t, { activeScenarioId: "target", runtimeFeatureIds: ["land", parentId], visualOverrides: {},
-    historyPast: [], historyFuture: [] });
-  async function preview(sourcePack, sourceScenario) {
-    const source = { scenario: sourceScenario, colors: { land: "#123456" }, riverPaint: { pack: sourcePack, overrides } };
-    return (await prepareProjectMergeFile(file(source), { loadReference: async () => ({}) }))();
-  }
-  const approved = await preview(pack, scenario);
-  assert.equal(approved.report.writtenCount, 2);
-  const altered = { ...pack, source: { ...pack.source, baseCommit: "unreviewed" } };
-  for (const [sourcePack, sourceScenario] of [[altered, scenario], [pack, { ...scenario, id: "other" }],
-    [pack, { ...scenario, baselineHash: "other" }], [{}, scenario]]) {
-    state.visualOverrides = {};
-    const merge = await preview(sourcePack, sourceScenario);
-    assert.deepEqual(merge.report.unmatchedIds.sort(), Object.keys(overrides).sort());
-    assert.equal(merge.report.skippedCount, cells.length);
-    assert.equal(merge.report.writtenCount, 1);
-    assert.equal(merge.commit(), "merged");
-    assert.deepEqual(state.visualOverrides, { land: "#123456" });
-  }
-});
 
 test("undo leaves map history intact while the merge report is open and resumes on close", async t => {
   const { doc, win } = harness(t);

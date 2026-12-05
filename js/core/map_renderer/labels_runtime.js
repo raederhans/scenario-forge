@@ -465,7 +465,7 @@ export function createLabelsRuntime({
   function isCapitalVisible(city) {
     if (!runtimeState.activeScenarioId) return true;
     const key = [runtimeState.colorRevision, runtimeState.visualOverrides, runtimeState.sovereignBaseColors,
-      runtimeState.scenarioCountriesByTag, runtimeState.riverPaint?.overrides,
+      runtimeState.scenarioCountriesByTag,
       runtimeState.capitalOverrides, runtimeState.projectCities];
     if (!capitalVisibilityKey || key.some((value, index) => value !== capitalVisibilityKey[index])) {
       capitalVisibilityKey = key;

@@ -25,8 +25,7 @@ export function commitFeaturePaint(batches, {
   const historyIds = gesture?.type === "double-click" && gesture.leadingClickTimeStamp && state.onlyUnpainted
     ? [...featureIds, gesture.featureId] : featureIds;
   const before = captureHistoryState({ featureIds: historyIds });
-  // Last batch wins for overlapping targets. Apply each color as a batch so
-  // parent/river cleanup is not repeated once per feature on large fills.
+  // Last batch wins for overlapping targets.
   const idsByColor = new Map();
   for (const [id, color] of paints) {
     if (!idsByColor.has(color)) idsByColor.set(color, []);
@@ -37,7 +36,6 @@ export function commitFeaturePaint(batches, {
   }
   const after = captureHistoryState({ featureIds: historyIds });
   const changed = featureIds.filter((id) => before.visualOverrides[id] !== after.visualOverrides[id]).length;
-  // A parent color can stay equal while its river-cell overrides are cleared.
   // Map/inspector clicks retain their existing feedback for unchanged edits;
   // bulk sidebar edits skip it, and neither path creates empty history entries.
   if (!recordUnchanged && !hasHistoryDelta(before, after)) return { featureIds, changed };

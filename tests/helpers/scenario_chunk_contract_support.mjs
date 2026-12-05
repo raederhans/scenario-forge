@@ -421,7 +421,6 @@ function createPoliticalPolicyFixture() {
     pendingPoliticalColorEditRevision: 1,
     pendingPoliticalColorEditScenarioId: "test",
   };
-  let stablePaintOrderEnabled = false;
   const policy = createPoliticalFeaturePolicy(runtimeState, {
     getSafeCanvasColor: (value, fallback = null) => (typeof value === "string" && value.trim() ? value : fallback),
     hasPendingPoliticalColorEdit: () => cache.pendingPoliticalColorEditIds.size > 0
@@ -434,7 +433,6 @@ function createPoliticalPolicyFixture() {
     isInteractiveAtlantropaBooleanWeldIslandFeature: () => false,
     isScenarioAtlantropaVisible: () => true,
     isBaseGeographyScenarioFeature: (feature) => feature?.properties?.render_as_base_geography === true,
-    isStablePaintOrderEnabled: () => stablePaintOrderEnabled,
   });
   return {
     ...policy,
@@ -442,7 +440,6 @@ function createPoliticalPolicyFixture() {
     setPendingColorEditIds: (ids) => { cache.pendingPoliticalColorEditIds = new Set(ids || []); },
     setMapSemanticMode: (value) => { runtimeState.mapSemanticMode = value; },
     setPoliticalSourceFeatures: (features) => { runtimeState.landData = { features }; },
-    setStablePaintOrderEnabled: (value) => { stablePaintOrderEnabled = !!value; },
   };
 }
 

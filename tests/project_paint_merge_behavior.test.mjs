@@ -5,13 +5,12 @@ import { planProjectPaintMerge as plan, applyProjectPaintMerge } from "../js/cor
 import { buildProjectCountryEntry } from "../js/core/project_countries.js";
 import { state } from "../js/core/state.js";
 import { readRegisteredRuntimeHookSource, registerRuntimeHook } from "../js/core/state/index.js";
-import { makeFixture } from "./helpers/river_paint_fixture.mjs";
 
 const target = () => ({
   activeScenarioId: "target", scenarioCountriesByTag: { GER: { display_name: "Germany" }, FRA: { display_name: "France" } },
   sovereignBaseColors: { GER: "#112233", FRA: "#880000" }, countryPalette: {}, scenarioBaselineOwnersByFeatureId: { A: "GER", B: "FRA" },
   runtimeFeatureIds: ["C"], visualOverrides: {}, waterRegionOverrides: {}, waterRegionsById: new Map([["sea", {}]]),
-  legendLabels: {}, countryNameOverrides: {}, riverPaint: { pack: null, overrides: {} },
+  legendLabels: {}, countryNameOverrides: {},
 });
 
 test("fill blanks preserves explicit paint, uses only current IDs and reports invalid colors and unmatched IDs", () => {
@@ -42,8 +41,7 @@ test("a target merge cannot assign two different current country colors to the s
 });
 
 test("one undo restores the pre-merge content", async t => {
-  const { pack, cells, state: fixture } = await makeFixture();
-  const initial = { ...target(), ...fixture, historyPast: [], historyFuture: [], isDirty: false, dirtyRevision: 0, lastDirtyReason: "",
+  const initial = { ...target(), historyPast: [], historyFuture: [], isDirty: false, dirtyRevision: 0, lastDirtyReason: "",
     runtimeFeatureIds: ["P", "N"], countryNameOverrides: { P01: { en: "Original" }, P02: { zh: "保留" } },
     capitalOverrides: { P01: { cityId: "original" } }, legendLabels: { "#abcdef": "Existing legend" }, legendColorOrder: ["#abcdef"],
     visualOverrides: { B: "#999999" } };
@@ -54,14 +52,14 @@ test("one undo restores the pre-merge content", async t => {
   Object.assign(state, initial);
   registerRuntimeHook(state, "refreshColorStateFn", () => {});
   t.after(() => { registerRuntimeHook(state, "refreshColorStateFn", previous); Object.assign(state, saved); });
-  const snapshot = () => structuredClone(Object.fromEntries(["visualOverrides", "waterRegionOverrides", "riverPaint", "scenarioCountriesByTag",
+  const snapshot = () => structuredClone(Object.fromEntries(["visualOverrides", "waterRegionOverrides", "scenarioCountriesByTag",
     "countryPalette", "sovereignBaseColors", "legendLabels", "countryNameOverrides", "capitalOverrides"].map(key => [key, state[key]])));
   const before = snapshot();
-  const source = { scenario: { id: pack.sceneId, baselineHash: pack.source.baselineHash }, projectCountries: [{ tag: "P01", name: "One" }, { tag: "P02", name: "Two" }],
+  const source = { scenario: { id: initial.activeScenarioId }, projectCountries: [{ tag: "P01", name: "One" }, { tag: "P02", name: "Two" }],
     sovereignBaseColors: { P01: "#999", P02: "#abcdef", FR: "#fafafa" }, visualOverrides: { N: "#999" },
     countryNameOverrides: { P01: { zh: "一" }, P02: { en: "Second" }, FR: { en: "Ignore" } },
     legendLabels: { "#999": "One", "#abc": "New", "#123456": "Ship" },
-    waterRegionOverrides: { sea: "#123456" }, riverPaint: { pack, overrides: { [cells[0].id]: "#999" } } };
+    waterRegionOverrides: { sea: "#123456" } };
   const result = plan(source, state, { fileName: "paint.json" });
   assert.deepEqual(snapshot(), before);
   assert.equal(applyProjectPaintMerge(state, result), true);

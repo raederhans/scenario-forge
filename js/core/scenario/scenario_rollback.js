@@ -124,7 +124,6 @@ const ROLLBACK_REQUIRED_KEYS = Object.freeze([
   "politicalAlliances",
   "projectCities",
   "cityNameOverrides",
-  "riverPaint",
   "sovereignBaseColors",
   "activeSovereignCode",
   "selectedWaterRegionId",
@@ -415,7 +414,6 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       politicalAlliances: snapshot.politicalAlliances,
       projectCities: cloneScenarioStateValue(snapshot.projectCities),
       cityNameOverrides: cloneScenarioStateValue(snapshot.cityNameOverrides),
-      riverPaint: cloneScenarioStateValue(snapshot.riverPaint),
       sovereignBaseColors:
         cloneScenarioStateValue(snapshot.sovereignBaseColors),
       topologyDetail: cloneScenarioStateValue(snapshot.topologyDetail),

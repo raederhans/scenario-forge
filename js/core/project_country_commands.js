@@ -6,8 +6,6 @@ import { t } from "./i18n.js";
 import { allocateProjectCountryTag, isProjectCountry, normalizeProjectCountryName, registerProjectCountryState, unregisterProjectCountryState } from "./project_countries.js";
 import { flushRenderBoundary } from "./render_boundary.js";
 import { applyColorReplacement, replacementScope } from "./replace_color_command.js";
-import { getRiverPartitionIndex } from "./river_paint/partition_model.js";
-import { getRiverPaintRuntime } from "./river_paint/runtime.js";
 import { getLocalizedScenarioCountryName } from "./scenario/scenario_country_display.js";
 import { state } from "./state.js";
 import { selectInspectorCountryState } from "./state/actions/editor_input_actions.js";
@@ -29,8 +27,7 @@ export function registerColorAsProjectCountry(color, { name } = {}) {
   if (!state.activeScenarioId || !hex) return false;
   const paint = replacementScope(state, hex);
   const matches = (id, feature) => callRuntimeHook(state, "resolveBorderIdentityFn", id, feature) === `color:${hex}`;
-  if (!paint.featureIds.some(id => matches(id, state.landIndex?.get(id)))
-    && !paint.riverCellIds.some(id => matches(id, getRiverPaintRuntime(state).getCellFeature(id)))) return false;
+  if (!paint.featureIds.some(id => matches(id, state.landIndex?.get(id)))) return false;
   const tag = allocateProjectCountryTag(state);
   if (!tag) return false;
   const countryName = normalizeProjectCountryName(name?.trim() || state.legendLabels?.[hex] || t("New country {n}", "ui", {
@@ -40,9 +37,7 @@ export function registerColorAsProjectCountry(color, { name } = {}) {
   const before = captureHistoryState(scope);
   registerProjectCountryState(state, { tag, color: hex, name: countryName });
   selectInspectorCountryState(state, tag);
-  const cells = getRiverPartitionIndex(state.riverPaint?.pack)?.cells;
-  const featureIds = [...new Set([...paint.featureIds, ...paint.riverCellIds.map(id => cells.get(id).parentId)])];
-  callRuntimeHook(state, "refreshColorStateFn", { renderNow: true, ...(paint.featureIds.length ? { featureIds } : {}) });
+  callRuntimeHook(state, "refreshColorStateFn", { renderNow: true, featureIds: paint.featureIds });
   finishEdit("register-project-country", countryName, scope, before);
   return tag;
 }

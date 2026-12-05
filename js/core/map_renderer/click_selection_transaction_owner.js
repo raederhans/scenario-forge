@@ -167,7 +167,6 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
   }
   const getClickState = requireFunction(getters.getClickState, "getters.getClickState");
   const getSelectedFacilityEntry = requireFunction(getters.getSelectedFacilityEntry, "getters.getSelectedFacilityEntry");
-  const handleRiverPaintClick = typeof services.handleRiverPaintClick === "function" ? services.handleRiverPaintClick : () => false;
   const { clearClickHoverIds, consumeSuppressedBrushClick, removeClickCountryColors, removeClickWaterRegionOverride, setClickActiveSovereignCode, setClickCountryColors, setClickHoverOverlayDirty, setClickSelectedColor, setClickSelectedSpecialRegionId, setClickSelectedWaterRegionId, setFacilityInfoCardExpanded, setHoveredFacilityEntry, setSelectedFacilityEntry } = requirePorts(effects, CLICK_SELECTION_ACTION_NAMES, "effects");
   const { appendOperationalLineVertexFromEvent, appendOperationGraphicVertexFromEvent, appendSpecialZoneVertexFromEvent, applyFacilityInfoCardState, commitVisualFeaturePaint, applyVisualSubdivisionFill, applyWaterRegionFill, blockStartupReadonlyInteraction, captureHistoryState, clearInspectorLandSelection, commitHistoryEntry, dismissOnboardingHint, ensureLeafDetailReady, getFeatureCountryCodeNormalized, getFeaturePaintColor, getHitFromEvent, getHoveredFacilityEntryFromEvent, getIntensityFieldTool, getSafeCanvasColor, getSpecialRegionColor, getWaterRegionColor, handleSpecialZoneMembershipClick, isDoubleClickBatchEligible, isFacilityDetailsSurfaceActive, isMacroOceanWaterRegion, isOpenOceanPaintEnabled, markDirty, noteRenderAction, nowMs, placeUnitCounterFromEvent, queueTooltipUpdate, refreshSidebarAfterPaint, refreshSpecialRegionSidebarRowsNow, refreshWaterRegionSidebarRowsNow, renderHoverOverlayIfNeeded, requestInteractionRender, resolveInteractionTargetIds, shouldBlockUnderlyingSelectionForFacility, shouldRequireLeafDetail, syncInspectorCountryToLandSelection, toggleFeatureInDevSelection, updateDevSelectedHit, warnIncompletePaintTargets } = requirePorts(services, CLICK_SELECTION_SERVICE_NAMES, "services");
 
@@ -450,7 +449,6 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
       return;
     }
     const pickColor = isColorPick(state.currentTool, event);
-    if (handleRiverPaintClick(landHit, { pickColor })) return;
     if (pickColor) {
       // Sample persistent paint, never a heatmap/highlight rendered into colors.
       const picked = getSafeCanvasColor(getFeaturePaintColor(landId), null);

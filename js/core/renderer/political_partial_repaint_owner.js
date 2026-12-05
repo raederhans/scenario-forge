@@ -13,9 +13,6 @@ export function createPoliticalPartialRepaintOwner({
   const getDebugMode = requireFunction(getters.getDebugMode, "getters.getDebugMode");
   const getDefaultTransform = requireFunction(getters.getDefaultTransform, "getters.getDefaultTransform");
   const getRenderPassCacheState = requireFunction(getters.getRenderPassCacheState, "getters.getRenderPassCacheState");
-  const hasInlinePoliticalPartitions = typeof getters.hasInlinePoliticalPartitions === "function"
-    ? getters.hasInlinePoliticalPartitions
-    : () => false;
   const requiredHelpers = [
     "nowMs",
     "getFeatureId",
@@ -175,9 +172,6 @@ export function createPoliticalPartialRepaintOwner({
     canvasWidth = 0,
     canvasHeight = 0,
   } = {}) {
-    if (hasInlinePoliticalPartitions()) {
-      return { packet: null, packetBuildMs: 0, reason: "inline-political-partitions" };
-    }
     const state = getRuntimeState();
     const startedAt = helper.nowMs();
     if (getDebugMode() !== "PROD" || !surface.getProjection()) {
@@ -508,7 +502,7 @@ export function createPoliticalPartialRepaintOwner({
       effect.withRenderTarget(passContext, () => {
         backgroundGroupCount = effect.drawPoliticalBackgroundFillsForEntries(redrawEntries);
         helper.orderPoliticalShellUnderlayFirst(redrawEntries).forEach(({ feature, index, path }) => {
-          const drawn = drawPoliticalFeature(feature, index, {
+          drawPoliticalFeature(feature, index, {
             k: transform.k,
             canvasWidth,
             canvasHeight,
@@ -517,7 +511,6 @@ export function createPoliticalPartialRepaintOwner({
             transform,
             metricsCollector: partialFeatureMetrics,
           });
-          if (drawn) effects.drawPartitionForParent?.(feature, transform.k);
         });
       });
     } finally {
@@ -687,8 +680,7 @@ export function createPoliticalPartialRepaintOwner({
   }
 
   function drawPoliticalFineFeatureLoop({ k, identity, viewport }) {
-    const inlinePoliticalPartitions = hasInlinePoliticalPartitions();
-    const workerFrame = inlinePoliticalPartitions ? null : getters.drawWorkerPoliticalFine?.();
+    const workerFrame = getters.drawWorkerPoliticalFine?.();
     if (workerFrame) return workerFrame;
     const state = getRuntimeState();
     const islandNeighbors = getDebugMode() === "ISLANDS" ? helper.getIslandNeighborGraph() : null;
@@ -719,7 +711,7 @@ export function createPoliticalPartialRepaintOwner({
         id: helper.getFeatureId(feature) || `feature-${index}`,
       }));
     helper.orderPoliticalShellUnderlayFirst(featureEntries).forEach(({ feature, drawOrder }) => {
-      const drawn = drawPoliticalFeature(feature, drawOrder, {
+      drawPoliticalFeature(feature, drawOrder, {
         k,
         canvasWidth: identity.canvasWidth,
         canvasHeight: identity.canvasHeight,
@@ -732,7 +724,6 @@ export function createPoliticalPartialRepaintOwner({
         countPathBuild: false,
         metricsCollector: featureMetrics,
       });
-      if (drawn && inlinePoliticalPartitions) effects.drawPartitionForParent?.(feature, k);
     });
     return featureMetrics;
   }

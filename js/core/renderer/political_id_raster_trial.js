@@ -95,7 +95,7 @@ export function writePoliticalIdRasterPreference(enabled) {
   }
 }
 
-export function getPoliticalIdRasterEligibility({ requested, exporting, debugMode, firstVisible, riverPartitions, scenarioId }) {
+export function getPoliticalIdRasterEligibility({ requested, exporting, debugMode, firstVisible, scenarioId }) {
   if (!requested) return "off";
   if (!isDirectRasterSceneScenario(scenarioId)) return "unsupported-scenario";
   if (exporting) return "export";
@@ -103,7 +103,6 @@ export function getPoliticalIdRasterEligibility({ requested, exporting, debugMod
   // Read-only startup may use the raster once a frame is visible: otherwise a
   // full vector pass is drawn first and replaced by the raster seconds later.
   if (!firstVisible) return "startup";
-  if (riverPartitions) return "river-partitions";
   return "eligible";
 }
 
