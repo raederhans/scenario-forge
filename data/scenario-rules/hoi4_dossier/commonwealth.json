@@ -1,0 +1,1153 @@
+{
+  "AST": {
+    "archetype": "dominion",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "莱昂斯与厄尔·佩吉在1934年大选后重组联合政府。羊毛和小麦的外销收入渐有起色，但失业救济仍主要靠各州，悉尼的朗派工党也还没有回到联邦工党的队伍里。",
+        "en": "Joseph Lyons and Earle Page renewed their coalition after the 1934 election. Wool and wheat exports were recovering, but the states still carried most of the burden of unemployment relief, and Jack Lang’s Labour organisation in Sydney remained outside the federal party."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1934年9月联邦众议院大选，按74个有表决权席位的当选结果计算。新南威尔士州朗派另计。",
+          "en": "Seats won at the September 1934 federal election, as a share of the 74 voting seats in the House. Lang Labor in New South Wales is counted separately."
+        },
+        "items": [
+          ["democratic", "conservatism", 43.24, "United Australia Party (Lyons)", "统一澳大利亚党（莱昂斯）"],
+          ["democratic", "social_democracy", 24.32, "Australian Labor Party (federal organisation)", "澳大利亚工党（联邦组织）"],
+          ["democratic", "agrarianism", 20.27, "Country Party and allied country members", "乡村党及乡村派盟友"],
+          ["democratic", "social_democracy", 12.17, "Australian Labor Party (NSW, Lang Labor)", "澳大利亚工党新州朗派"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["ethnic", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["sectoral", "strict"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "莱昂斯4月病逝，佩吉短暂看守政府后，孟席斯接任总理。乡村党拒绝入阁，统一澳大利亚党只得以少数政府执政。南面的肯布拉港也卷入了对日政策之争，码头工人曾拒装运往日本的生铁。",
+        "en": "Lyons died in April and Menzies became prime minister after Page’s short caretaker ministry. The Country Party stayed out of the cabinet, leaving Menzies to govern with a UAP minority. At Port Kembla, waterside workers had challenged government policy towards Japan by refusing to load pig iron for export."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1937年10月联邦众议院大选，按74个有表决权席位计算；工党两派已合流。",
+          "en": "Seats won at the October 1937 federal election, out of 74 voting House seats. Federal and Lang Labor had reunited."
+        },
+        "items": [
+          ["democratic", "social_democracy", 39.19, "Australian Labor Party (John Curtin)", "澳大利亚工党（约翰·柯廷）"],
+          ["democratic", "conservatism", 37.84, "United Australia Party (Robert Menzies)", "统一澳大利亚党（罗伯特·孟席斯）"],
+          ["democratic", "agrarianism", 21.62, "Country Party (Earle Page)", "乡村党（厄尔·佩吉）"],
+          ["democratic", "agrarianism", 1.35, "Independent Country member for Wimmera (Alexander Wilson)", "维默拉选区独立乡村派议员（亚历山大·威尔逊）"]
+        ],
+        "ruling": 1
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["ethnic", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["sectoral", "strict"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1934年莱昂斯是联合内阁的总理。1937年工党取得29席，统一澳大利亚党28席、乡村党16席，两党合计仍占多数。1939年4月佩吉与孟席斯决裂，乡村党留在议会支持非工党政府，所以执政项指定份额居次的统一澳大利亚党。",
+      "联邦强制投票只约束有登记资格的人。当时多数原住民被排除在联邦选民名册之外；各州保护局还可干预住所、就业与子女监护。移民项反映白澳政策所用的听写测试与入境许可。",
+      "殖民等级指澳属巴布亚和新几内亚委任统治地。工资项按仲裁裁决的行业覆盖取值，州立医院、慈善医院与互助会并存。军队素质按人数占优势的业余民兵评定，常备参谋与海空军另有专业训练。",
+      "两期总理下的第二席列澳洲总督。1939年戈布尔在威廉斯赴英国任职期间代理空军参谋长；孟席斯除任总理外兼任财政部长。"
+    ]
+  },
+  "CAN": {
+    "archetype": "dominion",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "麦肯齐·金在1935年10月击败贝内特，第三次出任总理。阿尔伯塔的社会信用派刚在省内取得政权，又把代表送进渥太华；西部农民最关心的是旱灾、债务和小麦卖价。",
+        "en": "Mackenzie King defeated Bennett in October 1935 to become prime minister for a third time. Social Credit followed its Alberta provincial victory by sending members to Ottawa, where drought, debt and the price of wheat were urgent business for prairie farmers."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年10月14日联邦众议院大选，按各派在245席中所获议席计算。",
+          "en": "Seats won by each grouping in the 245-seat House of Commons at the federal election of 14 October 1935."
+        },
+        "items": [
+          ["democratic", "liberalism", 70.61, "Liberal Party (Mackenzie King)", "自由党（麦肯齐·金）"],
+          ["democratic", "conservatism", 15.92, "Conservative Party", "保守党"],
+          ["democratic", "agrarianism", 6.94, "Social Credit", "社会信用党"],
+          ["democratic", "democratic_socialism", 2.86, "Co-operative Commonwealth Federation", "合作社联邦联盟"],
+          ["democratic", "social_liberalism", 0.41, "Reconstruction Party (H. H. Stevens)", "重建党（亨利·史蒂文斯）"],
+          ["democratic", "regionalism", 3.26, "Other candidates, including independents and Liberal-Progressives", "其他候选人（含独立人士及自由进步派）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "partial"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["refused", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "partial"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "乔治六世与伊丽莎白王后在5至6月巡访加拿大，国王在渥太华亲自批准议会法案。麦肯齐·金与司法部长拉普安特坚持，欧洲若爆发战争，是否参战须由加拿大议会决定；魁北克仍记得上次大战的征兵危机。",
+        "en": "George VI and Queen Elizabeth toured Canada in May and June, and the King gave royal assent to legislation in Ottawa in person. Mackenzie King and his justice minister, Ernest Lapointe, maintained that Parliament would decide Canada’s course if war came to Europe. Memories of the last war’s conscription crisis remained vivid in Quebec."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "最近一届仍是1935年10月联邦大选。这里按全国有效票比例列示，以反映重建党与合作社联邦联盟在议席以外的支持；小党合并取余数。",
+          "en": "The October 1935 federal election was still the latest. National shares of valid votes show support for Reconstruction and the CCF beyond their seat totals. Smaller tickets are grouped in the balance."
+        },
+        "items": [
+          ["democratic", "liberalism", 44.68, "Liberal Party (Mackenzie King)", "自由党（麦肯齐·金）"],
+          ["democratic", "conservatism", 29.84, "Conservative Party", "保守党"],
+          ["democratic", "agrarianism", 4.1, "Social Credit", "社会信用党"],
+          ["democratic", "democratic_socialism", 9.31, "Co-operative Commonwealth Federation", "合作社联邦联盟"],
+          ["democratic", "social_liberalism", 8.72, "Reconstruction Party (H. H. Stevens)", "重建党（亨利·史蒂文斯）"],
+          ["democratic", "regionalism", 3.35, "Other candidates, including independents and Liberal-Progressives", "其他候选人（含独立人士及自由进步派）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "partial"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["refused", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["price_support", "partial"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年用议席说明自由党如何取得多数，1939年用同届选举的得票说明反对力量的分布。1938年曼尼恩接替贝内特出任保守党领袖；重建党的独席议员史蒂文斯此后回到保守党，表中仍按选举时的党籍归票。",
+      "社会信用在草原省份以货币改革吸引农民，细分近取农民主义。联邦妇女选举权已经确立，但《印第安人法》下的身份限制与部分省份针对亚裔居民的选举限制仍影响联邦选民名册。",
+      "养老金按联邦与各省分担、需审查收入的高龄津贴处理。失业救济主要由省市发放；1939年加拿大银行已转为公有，魁北克的封门法也限制了左翼团体的活动。",
+      "总督特威兹缪尔在两期均代表王室，麦肯齐·金兼管外交。克罗伊尔在1936年以高级航空军官身份主管空军，到1939年所任职衔已是空军参谋长。"
+    ]
+  },
+  "NZL": {
+    "archetype": "dominion",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "萨维奇在1935年11月大选中把工党首次送上执政席。新内阁12月向过节的失业者发放额外救济；财政部长纳什着手筹办乳品保价，让奶农在英国市场价格波动时也能预知收入。",
+        "en": "The November 1935 election brought Michael Joseph Savage and the first Labour government to office. The new cabinet provided extra relief for the unemployed at Christmas. Finance Minister Walter Nash was preparing a guaranteed dairy price to shelter farm incomes from swings in the British market."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年众议院大选，按全部80席计算，含毛利选区；拉塔纳运动的两席按当选身份单列。",
+          "en": "Seats won in the 1935 general election, out of all 80 House seats including the Māori electorates. The two Rātana members are shown under their election affiliation."
+        },
+        "items": [
+          ["democratic", "democratic_socialism", 66.25, "New Zealand Labour Party", "新西兰工党"],
+          ["democratic", "conservatism", 23.75, "United–Reform Coalition (National Government)", "联合党与改革党联盟（国民政府）"],
+          ["democratic", "regionalism", 5, "Independent members", "独立议员"],
+          ["democratic", "agrarianism", 2.5, "Country Party", "乡村党"],
+          ["democratic", "regionalism", 2.5, "Rātana movement (Western and Southern Māori)", "拉塔纳运动（毛利西部与南部选区）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "萨维奇在1938年大选击败汉密尔顿领导的国家党。4月起，失业、疾病和老年给付按《社会保障法》新制办理；公立医院待遇已在7月生效，而普通门诊如何付费，政府仍在与医生交涉。",
+        "en": "Savage defeated Adam Hamilton’s National Party in the 1938 election. New unemployment, sickness and age benefits took effect under the Social Security Act in April. Public hospital benefits followed in July, while the terms for paying general practitioners were still under negotiation."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1938年众议院大选，按80席计算。工党53席内，将代表北部、西部、南部三个毛利选区的拉塔纳盟员单列。",
+          "en": "Seats won in the 1938 general election, out of 80. Within Labour’s 53 seats, its Rātana members for Northern, Western and Southern Māori are shown separately."
+        },
+        "items": [
+          ["democratic", "democratic_socialism", 62.5, "Labour Party (other Labour members)", "工党（其余工党议员）"],
+          ["democratic", "conservatism", 31.25, "New Zealand National Party", "新西兰国家党"],
+          ["democratic", "regionalism", 3.75, "Rātana members of the Labour caucus", "工党议会党团内的拉塔纳议员"],
+          ["democratic", "regionalism", 2.5, "Independent members (Harry Atmore and Charles Wilkinson)", "独立议员（哈里·阿特莫尔、查尔斯·威尔金森）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["free_care", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["sectoral", "strict"],
+        "workhours": ["forty", "general"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["social_security", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1935年的联合党与改革党在1936年合组国家党。拉塔纳是由毛利宗教运动发展出的政治组织，主张政府兑现《怀唐伊条约》；其议员加入工党党团后，仍可按毛利选区辨认。",
+      "1936年初的工会与工资评估考虑了萧条期间强制仲裁受到削弱。到1939年已恢复仲裁、推广每周四十小时工时，乳品按保证价格收购；进口许可与外汇管制自1938年12月施行。",
+      "殖民等级指西萨摩亚委任统治地等属地。军队按本土小规模常备干部与地方部队估计；海军席在两期均对应皇家海军新西兰分舰队。彼得·弗雷泽按副手列席，总理仍是萨维奇。"
+    ]
+  },
+  "NFL": {
+    "archetype": "colony_british",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1934年2月，圣约翰斯的民选政府交权，总督与六名获任命的委员接管各部。伦敦以财政援助担保纽芬兰继续偿债；沿岸渔村的鳕鱼卖不出好价，许多人家仍靠按人口核发的口粮过冬。",
+        "en": "In February 1934 the elected administration in St John’s gave way to the governor and six appointed commissioners. London’s financial assistance kept Newfoundland current on its debt. With salt cod fetching poor prices, many outport families depended through the winter on relief rations calculated by household size."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "责任政府中止、政府委员会统治下的政治力量估计，按拨款权、渔货赊销关系及各教派办学网络划分。",
+          "en": "Estimated political forces under the Commission of Government, by control over grants, the fishery credit trade and denominational schools."
+        },
+        "items": [
+          ["neutrality", "colonial_administration", 58, "Governor and Commission of Government", "总督与政府委员会"],
+          ["democratic", "conservatism", 17, "St John’s saltfish exporters and outport merchants", "圣约翰斯咸鱼出口商与沿岸商号"],
+          ["democratic", "christian_democracy", 11, "Denominational school boards and churches", "各教派学务委员会与教会"],
+          ["democratic", "agrarianism", 8, "Fishing households and the Fishermen’s Protective Union network", "渔户与渔民保护联盟的地方组织"],
+          ["democratic", "social_democracy", 6, "Railway, dock and other trade unions", "铁路、码头及其他行业工会"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["traditional", "partial"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["poor_relief", "strict"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "partial"],
+        "training": ["none", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "沃尔温主持的政府委员会仍向英国自治领事务大臣负责。政府在沿岸推行小型医院与合作社，护林警队把救济调查和执法带到偏远村落。大瀑布城与科纳布鲁克的造纸厂则把岛上的林业直接连到海外新闻纸市场。",
+        "en": "Humphrey Walwyn’s commission still answered to the British Dominions Secretary. Cottage hospitals and co-operatives were spreading along the coast, and the Rangers handled relief enquiries as well as policing in remote settlements. The mills at Grand Falls and Corner Brook tied the island’s forests to the overseas newsprint trade."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "委员会政府下的政治力量估计，按行政拨款、鱼货与纸浆出口、地方合作组织及工会的实际影响划分。",
+          "en": "Estimated political forces under commission rule, weighing public spending, fish and newsprint exports, local co-operatives and organised labour."
+        },
+        "items": [
+          ["neutrality", "colonial_administration", 54, "Governor Walwyn and the six commissioners", "沃尔温总督与六名委员"],
+          ["democratic", "conservatism", 18, "Saltfish exporters and pulp-and-paper companies", "咸鱼出口商与纸浆造纸企业"],
+          ["democratic", "christian_democracy", 10, "Churches and denominational education boards", "教会与各教派学务委员会"],
+          ["democratic", "agrarianism", 10, "Outport fishing communities and co-operatives", "沿岸渔村与合作社"],
+          ["democratic", "social_democracy", 8, "Railway, paper-mill and longshore unions", "铁路、造纸与码头工会"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "strict"],
+        "health": ["free_care", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["traditional", "partial"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["poor_relief", "strict"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["none", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "foreign_minister",
+        "bookmark": "hoi4_1936",
+        "current": "马尔科姆·麦克唐纳",
+        "suggested": "留空（由英国处理对外关系）",
+        "basis": "麦克唐纳担任英国自治领事务大臣，主管伦敦与委员会的往来；圣约翰斯没有由他担任的外交部长职位。"
+      },
+      {
+        "post": "foreign_minister",
+        "bookmark": "hoi4_1939",
+        "current": "托马斯·因斯基普",
+        "suggested": "留空（由英国处理对外关系）",
+        "basis": "因斯基普在伦敦任自治领事务大臣，不是委员会成员。"
+      }
+    ],
+    "notes": [
+      "剧本政体疑误：两期均标作民主。自1934年2月起自治领暂停责任政府与议会选举，立法、行政均归总督主持的委员会，故显式指定该委员会，以殖民当局表示其权力来源。",
+      "六名委员分管部门，英方和纽芬兰各出三人；本地前政客可担任委员，地方商号、教会和工会也保有影响。各派份额衡量治理和交涉能力。以前享有议会投票权的妇女与男子一样，暂时没有全国选举可参加。",
+      "教育依教派分办。老年给付受高龄门槛、财力审查和预算限制；沿岸医院由政府补助并向家庭收取小额费用，1939年的公费医疗只取部分覆盖。工业设备按少数大型造纸厂与广大渔村之间的落差评定。",
+      "委员会主席统领行政，第二席依现表作委员副手。两个书签上均无本地常备陆、海、空军的独立首长；皇家纽芬兰警队与护林警队承担治安职责。"
+    ]
+  },
+  "SAF": {
+    "archetype": "dominion",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "赫尔佐格与史末资已将各自主流派合组统一党，马兰则带着反对合并的国民党人另立门户。1935年12月，来自各地的非洲人代表在布隆方丹举行全非大会，反对把开普黑人选民移出共同选民名册。",
+        "en": "Hertzog and Smuts had merged the main bodies of their parties into the United Party, leaving D. F. Malan to lead the Nationalists who rejected fusion. In December 1935 African delegates gathered at the All-African Convention in Bloemfontein to oppose the removal of Cape African voters from the common roll."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933年5月众议院大选，按150席计。国民党75席与南非党61席按当时的赫尔佐格－史末资选举联盟合列；合并与分裂另见说明。",
+          "en": "Seats won in the May 1933 House of Assembly election, out of 150. The National Party’s 75 and South African Party’s 61 are grouped under the Hertzog–Smuts electoral pact, before the subsequent fusion and splits."
+        },
+        "items": [
+          ["democratic", "conservatism", 90.67, "Hertzog–Smuts coalition (principal constituent parties of the United Party)", "赫尔佐格－史末资联盟（统一党的两个主要前身）"],
+          ["democratic", "social_democracy", 1.33, "Labour Party", "工党"],
+          ["democratic", "liberalism", 1.33, "Centre Party (Tielman Roos)", "中间党（蒂尔曼·罗斯）"],
+          ["democratic", "regionalism", 6.67, "Independents and other constituency members", "独立及其他地方议员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["census", "strict"],
+        "press": ["free", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["harsh", "general"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["segregation", "strict"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "strict"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "统一党在1938年大选赢得111个普通选区，赫尔佐格继续执政。牛车队纪念大迁徙百周年的活动让阿非利卡民族主义者聚到一起，1939年初又成立了牛车哨兵组织。赫尔佐格主张欧洲开战时保持中立，副总理史末资则认同英国的防务立场。",
+        "en": "The United Party won 111 ordinary constituencies in 1938 and Hertzog retained office. The Great Trek centenary ox-wagon journeys drew Afrikaner nationalists together, and the Ossewabrandwag was founded early in 1939. Hertzog favoured neutrality in a European war, while his deputy Smuts identified with Britain’s defence."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1938年5月众议院大选，按普通选区150席计算。开普非洲人另选的三名代表不在本次改选之列。",
+          "en": "Shares of the 150 ordinary seats contested at the May 1938 House election. The three representatives elected separately by Cape Africans were outside that contest."
+        },
+        "items": [
+          ["democratic", "conservatism", 74, "United Party (Hertzog and Smuts)", "统一党（赫尔佐格与史末资）"],
+          ["neutrality", "conservative_nationalism", 18, "Purified National Party (D. F. Malan)", "纯净国民党（丹尼尔·弗朗索瓦·马兰）"],
+          ["democratic", "conservatism", 5.33, "Dominion Party (Charles Stallard)", "自治领党（查尔斯·斯托拉德）"],
+          ["democratic", "social_democracy", 2, "Labour Party", "工党"],
+          ["democratic", "regionalism", 0.67, "Independent member", "独立议员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["census", "strict"],
+        "press": ["free", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["refused", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["harsh", "general"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["segregation", "strict"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "strict"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "strict"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1933年的136席是两党协调提名时的成绩。1934年组成统一党时，马兰派与主张密切联系英国的自治领党人均留在党外；不能据136席倒算1936年各派人数。1938年两支反对派都已用自己的名称参加大选。",
+      "两届均有竞争，但参选与投票权由种族、性别及地区决定。白人妇女已有投票权；1936年《土著代表法》又把开普黑人选民从共同名册移出，只许另选白人代表。选举份额因此无法衡量非洲人国民大会等组织的社会基础。",
+      "土地法限制非洲人可购地的区域，矿山、铁路与保留地之间的劳工流动又受通行证制约。工资与养老金取部分覆盖，工业设备反映兰德矿区、电力公司与伊斯科钢厂，卫生和识字按全体居民评估；殖民等级指西南非洲委任统治地。",
+      "史末资是赫尔佐格的内阁副手，两期均以副手列席。范赖内费尔德主持国防军总参谋部。海军在萧条中裁掉舰艇，仅留少数人员与志愿预备役，两期不另补独立海军首长。"
+    ]
+  },
+  "RAJ": {
+    "archetype": "colony_british",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "威灵登总督仍通过行政会议掌握中央政府。1935年《印度政府法》已经御准，拟让各省部长向民选议会负责；但拟议中的全印联邦还要等各土邦自行决定是否加入，国防与外交仍由总督控制。",
+        "en": "Viceroy Willingdon still governed the centre through his Executive Council. The Government of India Act 1935 had received royal assent and provided for provincial ministries responsible to elected legislatures. The proposed all-India federation depended on the princes’ accession, and defence and external affairs remained with the viceroy."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "总督行政会议统治下的政治力量估计，兼顾1934年中央立法议会选举、土邦加入联邦的谈判及全国性群众组织。",
+          "en": "Estimated political forces under the Viceroy’s Executive Council, taking account of the 1934 central election, negotiations on princely accession and organised movements beyond the electorate."
+        },
+        "items": [
+          ["neutrality", "colonial_administration", 43, "Viceroy’s Executive Council and Indian Civil Service", "总督行政会议与印度文官系统"],
+          ["democratic", "national_liberation", 26, "Indian National Congress", "印度国民大会党"],
+          ["neutrality", "monarchism", 12, "Chamber of Princes and princely courts", "王公院与各土邦宫廷"],
+          ["democratic", "agrarianism", 8, "Punjab Unionists and provincial landed interests", "旁遮普联合党与各省地主集团"],
+          ["democratic", "regionalism", 6, "All-India Muslim League (M. A. Jinnah)", "全印穆斯林联盟（真纳）"],
+          ["democratic", "social_liberalism", 3, "Depressed Classes organisations associated with B. R. Ambedkar", "安贝德卡尔等人组织的受压迫阶层团体"],
+          ["communism", "marxism_leninism", 2, "Underground Communist Party of India and labour organisers", "地下印度共产党与工运组织者"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"],
+        "franchise": ["census", "strict"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"],
+        "policing": ["colonial", "strict"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["restricted", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["none", "general"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "各省自治已实行两年，国大党在八省执政；旁遮普仍由西坎达尔·哈亚特·汗的联合党主持，孟加拉则由法兹勒·胡克组阁。鲍斯4月辞去国大党主席，转而组织前进同盟。林利思戈总督仍掌握印度是否卷入欧洲战争的决定权。",
+        "en": "Two years into provincial autonomy, Congress held office in eight provinces. Sikandar Hayat Khan’s Unionists governed Punjab and Fazlul Huq headed the Bengal ministry. Bose resigned the Congress presidency in April and organised the Forward Bloc, while Viceroy Linlithgow retained the authority to commit India to a European war."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "省自治与总督中央行政并行体制下的政治力量估计，计入1937年省选后各党组阁实绩、土邦的联邦谈判地位及工农运动。",
+          "en": "Estimated political forces under provincial autonomy and viceregal rule at the centre, weighing ministries formed after the 1937 provincial elections, the princes’ federal bargaining position and labour and peasant organisation."
+        },
+        "items": [
+          ["neutrality", "colonial_administration", 36, "Viceroy Linlithgow and the central executive", "林利思戈总督与中央行政会议"],
+          ["democratic", "national_liberation", 31, "Indian National Congress and its provincial ministries", "印度国民大会党与国大党省内阁"],
+          ["neutrality", "monarchism", 9, "Princely rulers and the Chamber of Princes", "土邦统治者与王公院"],
+          ["democratic", "regionalism", 8, "All-India Muslim League", "全印穆斯林联盟"],
+          ["democratic", "agrarianism", 8, "Punjab Unionist Party and Bengal’s Krishak Praja Party", "旁遮普联合党与孟加拉农民人民党"],
+          ["democratic", "democratic_socialism", 4, "Congress left and the new Forward Bloc", "国大党左翼与新成立的前进同盟"],
+          ["democratic", "social_democracy", 2, "Ambedkar’s Independent Labour Party", "安贝德卡尔的独立工党"],
+          ["communism", "marxism_leninism", 2, "Communist Party of India and associated organisers", "印度共产党及其工农组织者"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"],
+        "franchise": ["census", "strict"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["secular", "partial"],
+        "policing": ["colonial", "strict"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["restricted", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["none", "general"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1936",
+        "current": "乔治五世",
+        "suggested": "威灵登侯爵（总督兼任）",
+        "basis": "乔治五世是印度皇帝。德里的中央行政由总督兼行政会议主席威灵登主持，当时没有对中央议会负责的印度总理。"
+      },
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1939",
+        "current": "乔治六世",
+        "suggested": "林利思戈侯爵（总督兼任）",
+        "basis": "乔治六世是印度皇帝。省自治实施后，中央行政会议依然由总督主持。"
+      }
+    ],
+    "notes": [
+      "1934年的中央选举只涉及部分席位；1937年的选举产生省议会，两者都不能选出中央政府。王公一项衡量其对联邦方案的议价能力，未把地图上单列的土邦并入英印直辖省。1939年将国大党内围绕鲍斯组织的左翼从主体中分出估计。",
+      "妇女投票受财产、教育或家庭资格限制。选举又按教派等分别造册；种族立法项反映殖民统治下的法律与任官差别。国大党上台的若干省份放松了新闻与集会限制，总督仍保有特别权力。",
+      "土地项近取孟加拉等地的大地主制，南部与西部另有直接向耕户征税的制度。棉纺、黄麻、钢铁和铁路工场可使用动力设备，多数村庄仍靠畜力，卫生与识字档按全体人口估计。",
+      "陆军席是驻印总司令卡塞尔斯，海军席是印度海军司令，空军席依现表取驻印航空部队总指挥。外交席的梅特卡夫与卡罗是办理对外事务的高级文官，外交决策权归总督。"
+    ]
+  },
+  "PHI": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935年11月15日，奎松与奥斯梅尼亚在马尼拉就任自治邦首任总统与副总统，美国高级专员接替总督。12月21日签署的第一号自治邦法案规定组建本地国防军，奎松请麦克阿瑟担任军事顾问。",
+        "en": "Quezon and Osmeña took office in Manila on 15 November 1935 as the Commonwealth’s first president and vice-president, and a US high commissioner replaced the governor-general. Commonwealth Act No. 1, signed on 21 December, provided for a Philippine defence force, with Douglas MacArthur advising Quezon on its organisation."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年9月17日自治邦首次总统选举，以总统候选人的全国有效票计，取一位小数；副总统另投一票。",
+          "en": "National shares of valid presidential votes at the first Commonwealth election on 17 September 1935, rounded to one decimal. The vice-presidency was voted on separately."
+        },
+        "items": [
+          ["democratic", "national_liberation", 68, "Nacionalista coalition (Manuel L. Quezon)", "国民党联盟（曼努埃尔·奎松）"],
+          ["neutrality", "conservative_nationalism", 17.5, "National Socialist Party (Emilio Aguinaldo)", "国家社会主义党（埃米利奥·阿奎纳多）"],
+          ["democratic", "social_liberalism", 14.5, "Republican Party (Gregorio Aglipay)", "共和党（格雷戈里奥·阿格利派）"],
+          ["democratic", "regionalism", 0, "Other presidential candidacies", "其他总统候选人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["census", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["laicite", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938年11月选出的国民议会98席尽归国民党，这是妇女在1937年公投取得选举权后首次参加全国议会选举。在马尼拉，犹太社群已借助奎松总统和时任美国高级专员麦克纳特的支持，让一批逃离德国与奥地利的难民取得入境许可。",
+        "en": "The Nacionalistas took all 98 Assembly seats in November 1938, the first nationwide legislative election in which women could vote after the 1937 plebiscite. In Manila, the Jewish community had secured admission for refugees from Germany and Austria with the support of Quezon and the then US high commissioner, Paul McNutt."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "最近一次全国选举为1938年11月8日国民议会选举，以全部98席的议席比例计；反对派与独立候选人均无当选。",
+          "en": "Shares of all 98 seats in the National Assembly election of 8 November 1938, the latest nationwide election. No opposition or independent candidate won a seat."
+        },
+        "items": [
+          ["democratic", "national_liberation", 100, "Nacionalista Party (Quezon–Osmeña)", "国民党（奎松与奥斯梅尼亚）"],
+          ["democratic", "social_democracy", 0, "Popular Front opposition", "人民阵线反对派"],
+          ["democratic", "national_liberation", 0, "Other opposition tickets outside the Popular Front", "人民阵线以外的其他反对派"],
+          ["democratic", "regionalism", 0, "Independent Assembly candidates", "独立议会候选人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["census", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["laicite", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["professionals", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["none", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "foreign_minister",
+        "bookmark": "hoi4_1936",
+        "current": "科德尔·赫尔",
+        "suggested": "留空（对外事务由美国保留）",
+        "basis": "赫尔是美国国务卿。自治邦成立时美国保留外交权限，马尼拉没有由赫尔出任的自治邦外长。"
+      },
+      {
+        "post": "foreign_minister",
+        "bookmark": "hoi4_1939",
+        "current": "科德尔·赫尔",
+        "suggested": "留空（对外事务仍由美国保留）",
+        "basis": "自治过渡期内，华盛顿仍掌对外关系。赫尔并未加入奎松内阁。"
+      },
+      {
+        "post": "army_chief",
+        "bookmark": "hoi4_1936",
+        "current": "道格拉斯·麦克阿瑟",
+        "suggested": "留空（首任陆军参谋长尚未就职）",
+        "basis": "麦克阿瑟是总统的军事顾问。首任参谋长何塞·德洛斯雷耶斯到1936年1月才就职，任期表也把他的任期起点放在元旦之后。"
+      },
+      {
+        "post": "navy_chief",
+        "bookmark": "hoi4_1936",
+        "current": "奥林·古尔德·默芬",
+        "suggested": "留空（近海巡逻队尚未组建）",
+        "basis": "默芬指挥美国亚洲舰队。后来由安德拉达指挥的菲律宾陆军近海巡逻队此时尚未成立。"
+      }
+    ],
+    "notes": [
+      "1935年国民党两派共同推举奎松和奥斯梅尼亚。阿奎纳多的党名沿用当时称呼，细分按老革命军人支持的民族保守派处理。其他总统候选人的票数合计取一位小数后为零。",
+      "1938年的零值是席位数。国民党在各地仍须面对反对派和独立候选人；马尼拉的美国高级专员也保有监督权，两者的影响不能用国会议席充分表示。",
+      "宪法要求选民能读写，妇女须在专门公投中获得至少三十万票赞成才能取得选举权。菲律宾公立小学与师范教育已有基础，群岛间入学机会差异很大；土地按吕宋中部等商业农业区的大庄园与佃租关系取值。",
+      "1939年难民准入考虑职业、担保与工作机会。八小时工作日按1939年第444号自治邦法案的适用范围取部分执行，农业劳工等仍在例外之列。",
+      "奥斯梅尼亚按副总统列为副手，巴尔德斯在1939年8月任菲律宾陆军参谋长。空军项须区分驻菲美军航空队与从菲律宾警备队航空分队发展而来的本地陆军航空队，两期本地指挥官的任命材料待核。"
+    ]
+  },
+  "EGY": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935年11月，学生在开罗为恢复宪政上街，与警察发生流血冲突。12月12日，福阿德一世恢复1923年宪法，纳西姆帕夏仍任首相。华夫脱党要求英国结束军事占领，意大利入侵埃塞俄比亚则令英埃双方都开始重算尼罗河与苏伊士的防务。",
+        "en": "Students demonstrating for constitutional government clashed with police in Cairo in November 1935. Fuad I restored the 1923 constitution on 12 December, with Tawfik Nasim Pasha still prime minister. The Wafd pressed for an end to British occupation, while Italy’s invasion of Ethiopia forced both Cairo and London to reconsider the defence of the Nile and Suez."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "恢复宪法、尚待改选的王国体制下的政治力量估计。华夫脱党抵制了1931年选举，王室任命权、英军驻扎与街头动员另计。",
+          "en": "Estimated political forces after the restoration of the constitution and before fresh elections. The Wafd had boycotted the 1931 election. Royal appointments, the British garrison and popular mobilisation all mattered."
+        },
+        "items": [
+          ["neutrality", "monarchism", 31, "Fuad I’s palace and the non-party Nasim ministry", "福阿德一世王宫与纳西姆无党派内阁"],
+          ["democratic", "national_liberation", 35, "Wafd Party (Mustafa al-Nahhas)", "华夫脱党（穆斯塔法·纳哈斯）"],
+          ["neutrality", "colonial_administration", 17, "British High Commission and garrison", "英国高级专员公署与驻军"],
+          ["democratic", "liberalism", 8, "Liberal Constitutional Party", "自由宪政党"],
+          ["neutrality", "conservative_nationalism", 5, "Ismaʿil Sidqi and conservative landed networks", "伊斯梅尔·西德基与保守地主集团"],
+          ["neutrality", "clerical_authoritarianism", 4, "Muslim Brotherhood (Hasan al-Banna)", "穆斯林兄弟会（哈桑·班纳）"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "partial"],
+        "homosexuality": ["legal", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "法鲁克罢免纳哈斯后，由自由宪政党领袖穆罕默德·马哈茂德主持的联合内阁仍在任。1936年条约把英国在运河区驻军的权利写入同盟安排；埃及已加入国际联盟，领事裁判权正按蒙特勒公约逐步取消。",
+        "en": "Following Farouk’s dismissal of Nahhas, the coalition cabinet headed by Liberal Constitutionalist leader Mohamed Mahmoud was still in office. The 1936 alliance provided for British troops in the Canal Zone. Egypt had joined the League of Nations and the capitulations were being wound down under the Montreux Convention."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "宫廷干预组阁及1938年选举下的政治力量估计。分别衡量内阁、王室、华夫脱群众组织、脱离华夫脱的萨阿德派及英国的条约权力。",
+          "en": "Estimated political forces given palace intervention in cabinet formation and the 1938 election, weighing ministers, court patronage, Wafd mobilisation, the Saadist split and British treaty powers."
+        },
+        "items": [
+          ["democratic", "liberalism", 19, "Liberal Constitutional Party (Mohamed Mahmoud’s cabinet)", "自由宪政党（穆罕默德·马哈茂德内阁）"],
+          ["neutrality", "monarchism", 22, "Farouk’s palace and royal advisers", "法鲁克王宫与宫廷顾问"],
+          ["democratic", "national_liberation", 26, "Wafd Party (Nahhas)", "华夫脱党（纳哈斯）"],
+          ["democratic", "liberalism", 12, "Saadist Institutional Party (Ahmad Mahir and Nuqrashi)", "萨阿德制度党（艾哈迈德·马希尔与努克拉希）"],
+          ["neutrality", "colonial_administration", 12, "British Embassy and treaty garrison", "英国大使馆与条约驻军"],
+          ["neutrality", "clerical_authoritarianism", 6, "Muslim Brotherhood and its branches", "穆斯林兄弟会及其各地分会"],
+          ["fascism", "ultranationalism", 3, "Young Egypt (Ahmad Husayn)", "青年埃及党（艾哈迈德·侯赛因）"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "partial"],
+        "homosexuality": ["legal", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["civilian_control", "partial"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "army_chief",
+        "bookmark": "hoi4_1936",
+        "current": "穆罕默德·陶菲克·阿卜杜拉",
+        "suggested": "查尔顿·沃森·斯平克斯（Charlton Watson Spinks，埃军萨达尔）",
+        "basis": "元旦时英国籍萨达尔仍是埃及陆军最高军事长官，斯平克斯在1936年条约签订后才卸任。现表列的是内阁军事部门主管。"
+      },
+      {
+        "post": "navy_chief",
+        "bookmark": "hoi4_1936",
+        "current": "穆罕默德·陶菲克·阿卜杜拉",
+        "suggested": "留空（独立海军司令未设）",
+        "basis": "海岸警卫职能与内阁陆海军事务当时均有主管，现代埃及海军及其独立指挥机构则在二战后才建立。"
+      },
+      {
+        "post": "army_chief",
+        "bookmark": "hoi4_1939",
+        "current": "侯赛因·西里",
+        "suggested": "暂缺（埃军总参谋长人选待核）",
+        "basis": "西里是工程师出身的内阁部长，表中按陆海军部职权列入，不足以认定其出任陆军总参谋长。阿齐兹·阿里·米斯里在1939年出掌总参谋部，尚须核对具体到任日。"
+      },
+      {
+        "post": "navy_chief",
+        "bookmark": "hoi4_1939",
+        "current": "侯赛因·西里",
+        "suggested": "留空（独立海军司令未设）",
+        "basis": "内阁部长主管军事事务不等于指挥一个独立海军；书签日海岸警卫力量仍须与战后成立的海军区分。"
+      }
+    ],
+    "notes": [
+      "1936年纳西姆是福阿德任命的无党派首相，恢复宪法也得到华夫脱支持。华夫脱的全国动员力量估得较高；行政权仍在纳西姆内阁，故指定宫廷与现内阁合项执政。",
+      "剧本政体疑误：1939年8月14日剧本为中立，首相仍是自由宪政党的马哈茂德，故以该党的自由主义细分点名执政。法鲁克有任免权，政府依靠宫廷、萨阿德派等盟友，首相本党并非估计中的最大力量。阿里·马希尔在书签之后才接任。",
+      "1938年新议会产生于王宫解散华夫脱多数议会之后，行政当局强力介入。兄弟会主张以伊斯兰教规范政治，细分近取教权威权主义；其影响通过布道、慈善和地方分会估算。",
+      "宪法以伊斯兰教为国教，民事权利与属人法、外国侨民所享治外法权并存。殖民等级仅指英埃共管苏丹，埃及名义上共管而实际行政主导权在英国；货币随英镑，主要出口是长绒棉。1939年税制档考虑当年开征的分类所得税。 英埃条约规定驻军与军事协助，未给埃军设置类似战败国和约的兵额上限。",
+      "两期首相与君主应分别看待。1939年8月仍由法鲁克与马哈茂德分别占两席；空军按陆军航空兵脱离陆军前后的本地航空指挥职务取现表人名。"
+    ]
+  }
+}

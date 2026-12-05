@@ -1,0 +1,643 @@
+{
+  "GXC": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "李宗仁、白崇禧手握桂军，黄旭初在南宁主持省政。推行「三自」政策的干部下到村街，同一批成年男子农忙时耕作、平时受训，省里既借民团维持治安，也靠它补充正规军。两广在广州的西南政务委员会合力抵挡南京收权。",
+        "en": "Li Zongren and Bai Chongxi command the Guangxi army while Huang Xuchu runs the provincial government in Nanning. Under the Three-Self programme, village and town cadres organise men to drill between harvests, keep order and supply the regular army with recruits. Guangxi and Guangdong use the Southwest Political Council in Guangzhou to resist Nanjing's efforts to centralise authority."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "「三自」省政下的政治力量估计，分别计入桂军指挥权、省府财权和村街民团的动员能力。", "en": "Estimated influence under the Three-Self programme, weighing army command, control of provincial revenue and the village militias' ability to muster men."},
+        "items": [
+          ["neutrality", "warlordism", 45, "Li Zongren, Bai Chongxi and the Guangxi field commanders", "李宗仁、白崇禧与桂军将领"],
+          ["neutrality", "tridemism", 24, "Huang Xuchu's provincial administration", "黄旭初省政府与建设干部"],
+          ["neutrality", "authoritarian_conservatism", 18, "County militia officers and village heads", "县民团干部与村街长"],
+          ["neutrality", "tridemism", 8, "Civilian Kuomintang leaders on the Southwest Political Council", "西南政务委员会的国民党文人派"],
+          ["communism", "marxism_leninism", 5, "Underground Communist organisers in the Youjiang region", "右江地区中共地下组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "unemployment": ["public_works", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "forced_labour": ["labour_service", "partial"],
+        "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["warlordism", "strict"], "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "李宗仁在第五战区指挥作战，白崇禧以国民政府军事委员会副参谋总长身份参与全国军务，桂林的省政府仍由黄旭初掌印。广州、武汉失守后，桂林聚集了一批南来的报人、剧团和难民。征兵和转运军粮则仍要通过桂系经营多年的县、村组织。",
+        "en": "Li Zongren commands the Fifth War Area and Bai Chongxi serves as deputy chief of the national general staff. Huang Xuchu still governs Guangxi from Guilin, where journalists, theatre companies and refugees have gathered since the fall of Guangzhou and Wuhan. Recruiting men and moving grain still depend on the county and village organisations built by the clique."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "抗战时期桂系省政下的政治力量估计，按出省作战的桂军、省内征调体系和桂林救亡组织分别衡量。", "en": "Estimated wartime influence of Guangxi commanders in the field, the provincial requisitioning authorities and the resistance associations in Guilin."},
+        "items": [
+          ["neutrality", "warlordism", 36, "Guangxi commanders serving in the national war areas", "编入各战区的桂系将领"],
+          ["neutrality", "tridemism", 27, "Huang Xuchu and the provincial government in Guilin", "黄旭初与桂林省政府"],
+          ["neutrality", "authoritarian_conservatism", 17, "County mobilisation officials and village militia heads", "县级动员干部与村街民团"],
+          ["neutrality", "tridemism", 11, "Military Affairs Commission and central Kuomintang officials", "军事委员会与国民党中央驻桂人员"],
+          ["democratic", "national_liberation", 6, "Guilin cultural associations and refugee relief committees", "桂林文化界救亡团体与难民救济会"],
+          ["communism", "marxism_leninism", 3, "Communist organisers around the Eighth Route Army office in Guilin", "八路军桂林办事处与中共地方组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "refugees": ["asylum", "partial"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "penal": ["martial", "general"],
+        "women": ["working", "partial"], "minorities": ["equal_in_law", "nominal"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "general"],
+        "wages": ["customary", "general"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "nominal"],
+        "forced_labour": ["labour_service", "general"], "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "partial"], "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"], "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "「三自」指自卫、自治、自给。村街长兼办团务，按地方动员能力分出一项，军官按野战部队指挥权计。1939 年省政仍有连续性，桂军在省外须服从战区调度。",
+      "1936 年外事按甘介侯的两广交涉职务计。1939 年刁作谦依交涉辖区列名，未见当日名册。林伟成离桂后，中央空军驻桂部队及桂林行营江防机关均不折算为省属军种。"
+    ]
+  },
+  "YUE": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "陈济棠握有第一集团军，林云陔主持省政府。广东的糖厂、纺织厂和公路正在按三年建设计划扩充。广州还设有西南政务委员会和国民党西南执行部，胡汉民的党内同人借这两处机关与南京分庭抗礼。",
+        "en": "Chen Jitang commands the First Army Group and Lin Yungai chairs the provincial government. Guangdong's three-year construction plan is expanding sugar mills, textile works and roads. Guangzhou also houses the Southwest Political Council and the Kuomintang's Southwest Executive Headquarters, through which Hu Hanmin's allies challenge Nanjing within the party."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "西南政务委员会与粤军并立格局下的政治力量估计，按部队、党务、省营事业和商界筹款能力划分。", "en": "Estimated influence under the Southwest Political Council and the Guangdong army, weighing troops, party offices, provincial enterprises and commercial finance."},
+        "items": [
+          ["neutrality", "warlordism", 42, "Chen Jitang's First Army Group headquarters and loyal commanders", "陈济棠第一集团军总部与亲信将领"],
+          ["neutrality", "tridemism", 19, "Hu Hanmin's allies in the Southwest Executive Headquarters", "胡汉民系与国民党西南执行部"],
+          ["neutrality", "authoritarian_conservatism", 16, "Lin Yungai's provincial administration and public enterprises", "林云陔省政府与省营实业部门"],
+          ["neutrality", "military_dictatorship", 12, "Guangdong Air Force officers under Huang Guangrui", "黄光锐所部广东空军军官"],
+          ["democratic", "regionalism", 8, "Guangzhou chambers of commerce and merchant associations", "广州商会与行业公所"],
+          ["communism", "marxism_leninism", 3, "Underground Communist labour organisers in the Pearl River Delta", "珠江三角洲中共地下工运组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["civil_police", "partial"],
+        "health": ["charity", "general"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "general"], "land": ["estates", "general"],
+        "training": ["schooling", "general"], "civil_military": ["warlordism", "strict"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "粤军总部与空军分列，黄光锐直接掌握飞机和飞行员。胡汉民一项按国民党内拥护西南两机关的政治网络估计，日常省政则归林云陔。",
+      "货币按广东省银行发行毫洋券、另有中央法币流通的局面估计，不能把南京在 1935 年宣布的币制改革视为已经统一全省。甘介侯按两广交涉职务与广西共列。"
+    ]
+  },
+  "LUQ": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "韩复榘凭第三路军控制山东省政府，济南和津浦、胶济两路是他收税养兵的枢纽。1935 年底日本推动华北数省脱离南京，河北、察哈尔已另设政务委员会，韩仍保有自己的省主席与军队指挥权。",
+        "en": "Han Fuju controls the Shandong government through the Third Route Army. Jinan, where the Tianjin–Pukou and Jiaoji railways meet, is central to the revenues that pay his troops. Japanese pressure to detach the northern provinces from Nanjing in late 1935 helped bring about a separate council for Hebei and Chahar, while Han retains his chairmanship and command in Shandong."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "第三路军主政下的政治力量估计，按韩系将领、省府、县乡治安和铁路沿线商界的影响划分。", "en": "Estimated influence under the Third Route Army, weighing Han's commanders, provincial officials, rural security organisations and commercial interests along the railways."},
+        "items": [
+          ["neutrality", "warlordism", 51, "Han Fuju and the Third Route Army commanders", "韩复榘与第三路军将领"],
+          ["neutrality", "authoritarian_conservatism", 18, "Provincial civil and finance departments in Jinan", "济南省府民政与财政系统"],
+          ["neutrality", "traditional_authority", 14, "County gentry and rural self-defence leaders", "县乡士绅与联庄自卫首领"],
+          ["neutrality", "tridemism", 9, "Kuomintang provincial party officers linked to Nanjing", "联络南京的国民党山东省党务人员"],
+          ["democratic", "regionalism", 6, "Jinan merchants and railway-town chambers of commerce", "济南商界与铁路市镇商会"],
+          ["communism", "marxism_leninism", 2, "Underground Communist railway and rural organisers", "中共铁路与农村地下组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["harsh", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "nominal"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["smallholders", "partial"],
+        "training": ["basic", "general"], "civil_military": ["warlordism", "strict"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early",
+        "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "工业与财政以省府能直接支配的济南和内地为主。青岛是院辖市，其港务与日资棉纺厂不能悉数计入韩部。乡村建设运动以邹平等试验县最突出，教育水平按全省估计。",
+      "孙桐萱按韩部主要陆军将领列名。山东原有航空人员与飞机在 1935 年由中央接收，元旦无从按原航空队补列省属空军首长。"
+    ]
+  },
+  "HNN": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "何键在长沙主持湖南省政府，刘建绪等湘军将领参加对红军的追堵。1935 年十一月，贺龙、任弼时率红二、六军团从桑植出发，省府在湘西征粮派夫，仍得借助县里的保安队和地方武装。",
+        "en": "He Jian chairs the Hunan government in Changsha, and commanders including Liu Jianxu have joined the pursuit of the Red Army. He Long and Ren Bishi led the Second and Sixth Red Army Corps out of Sangzhi in November 1935. In western Hunan the province still relies on county security forces and local armed groups to collect grain and call up porters."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "何键省政府与湘军治省下的政治力量估计，兼计南京对追剿军的调度和湘西县乡武装的议价能力。", "en": "Estimated influence under He Jian and the Hunan army, including Nanjing's direction of the anti-Communist campaign and the bargaining power of armed groups in western counties."},
+        "items": [
+          ["neutrality", "warlordism", 46, "He Jian's Hunan army officers and provincial headquarters", "何键系湘军军官与省府军政班底"],
+          ["neutrality", "tridemism", 18, "Nanjing's campaign command and provincial Kuomintang officers", "南京追剿指挥机关与国民党省党务人员"],
+          ["neutrality", "traditional_authority", 16, "Landed gentry, lineage heads and rural security leaders", "地主士绅、宗族首领与乡村保防人员"],
+          ["neutrality", "warlordism", 11, "Western Hunan local commanders and county militias", "湘西地方将领与县属团防武装"],
+          ["democratic", "regionalism", 6, "Changsha educators, professional associations and merchants", "长沙教育界、职业团体与商人"],
+          ["communism", "marxism_leninism", 3, "Communist underground and former western Hunan base-area cadres", "中共地下组织与湘西原苏区干部"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "general"],
+        "training": ["basic", "general"], "civil_military": ["warlordism", "general"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early",
+        "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "共产党的份额只计仍在省内活动的力量。矿山与长沙沿江工业足以单列初步工业化，农业与识字水平则兼计湘西山区。",
+      "何键兼掌省政和军权，刘建绪按湘军方面的实际指挥列名。萧恩承的长沙交涉职务在元旦后数日可见，确切到任日仍待考。"
+    ]
+  },
+  "KHM": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "马仲英在 1934 年进入苏联后，马虎山代理国民革命军第三十六师师长，以和阗为驻地控制塔里木盆地南缘的绿洲。南京给了部队番号，军粮和军饷却取自本地田赋、商税与征发。迪化的盛世才难以越过驻军向这些绿洲发号施令。",
+        "en": "Since Ma Zhongying crossed into the Soviet Union in 1934, Ma Hushan has led the National Revolutionary Army's 36th Division from Khotan, holding oases along the southern rim of the Tarim Basin. Nanjing supplied the division's designation, but local land taxes, trade levies and requisitions feed and pay its men. Sheng Shicai in Dihua has little authority in the garrison towns."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "第三十六师驻防下的政治力量估计，按师部对武力与赋役的控制、绿洲社区实际交涉能力划分。", "en": "Estimated influence under the 36th Division garrisons, weighing military control of levies against the ability of oasis communities to negotiate demands."},
+        "items": [
+          ["neutrality", "warlordism", 57, "Ma Hushan's divisional headquarters and Hui officers", "马虎山师部与回族军官"],
+          ["neutrality", "military_dictatorship", 18, "Outlying garrison commanders of the 36th Division", "第三十六师各绿洲驻军长官"],
+          ["neutrality", "traditional_authority", 12, "Uyghur village headmen and irrigation elders", "维吾尔村社头人与水利管事"],
+          ["neutrality", "traditional_authority", 8, "Mosque scholars and shrine custodians", "清真寺经师与麻扎管理者"],
+          ["democratic", "regionalism", 5, "Khotan bazaar merchants and caravan traders", "和阗巴扎商人与商队货主"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "strict"],
+        "press": ["official", "partial"], "assembly": ["licensed", "general"],
+        "policing": ["gendarmerie", "strict"], "health": ["none", "general"],
+        "education": ["church_private", "general"], "penal": ["martial", "strict"],
+        "women": ["traditional", "general"], "minorities": ["equal_in_law", "nominal"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["none", "general"],
+        "forced_labour": ["corvee", "general"], "monetary": ["silver_or_none", "partial"],
+        "income_tax": ["indirect", "partial"], "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"], "training": ["drill", "general"],
+        "civil_military": ["military_rule", "strict"], "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "illiterate",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "按马虎山驻军实际控制的和阗绿洲带估计。师部与各地驻军分计军令和征收权，维吾尔社区则按用水、宗教与市集中的具体权威区分。1933 年和阗起事者的旧政府此时已经瓦解。",
+      "教育选项中的宗教与私学在当地主要指清真寺经学教育。军队的税粮、运输与军需差事由部属办理，独立的省级财政、外交和军种首长缺少书签日在任依据。",
+      "民族一栏取中华民国法律名义上的平等，驻军实际把沉重的粮饷与劳役摊在当地维吾尔居民身上。战俘公约一栏沿用中国的批准状态，军政区没有独立缔约权。"
+    ]
+  },
+  "SHX": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "阎锡山在太原绥靖公署掌军，山西省营西北实业公司经营机器、采矿等事业，太原兵工厂供给晋绥军枪炮。村政和编组闾邻的办法把省里的命令传到乡间，南京给晋军番号，却很难调走阎的部队。",
+        "en": "Yan Xishan commands the army from his Taiyuan pacification headquarters. The provincial Northwest Industries Company runs engineering and mining enterprises, while the Taiyuan arsenal supplies the Shanxi–Suiyuan army. Village administrations and neighbourhood groups carry provincial orders into the countryside, giving Yan far more control over his troops than their designations from Nanjing suggest."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "太原绥靖公署治晋下的政治力量估计，按晋绥军统率权、省营实业与县村行政网络划分。", "en": "Estimated influence under the Taiyuan pacification headquarters, weighing field command, provincial enterprises and the county and village administration."},
+        "items": [
+          ["neutrality", "warlordism", 43, "Yan Xishan's headquarters and Shanxi officers", "阎锡山绥靖公署与晋军嫡系"],
+          ["neutrality", "authoritarian_conservatism", 21, "Provincial administrators and Northwest Industries managers", "省府官员与西北实业公司经理人员"],
+          ["neutrality", "warlordism", 15, "Fu Zuoyi and the Suiyuan commands", "傅作义与绥远驻军将领"],
+          ["neutrality", "traditional_authority", 13, "County notables and village administration heads", "县乡士绅与村政负责人"],
+          ["neutrality", "tridemism", 6, "Central Kuomintang representatives and party officials", "国民党中央驻晋代表与党务人员"],
+          ["communism", "marxism_leninism", 2, "Underground Communists among students and industrial workers", "学生与产业工人中的地下党员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "unemployment": ["public_works", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "monetary": ["managed", "partial"],
+        "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "strict"],
+        "land": ["smallholders", "general"], "training": ["schooling", "general"],
+        "civil_military": ["warlordism", "strict"], "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "太原在 1937 年十一月失守，阎锡山已在黄河西岸的陕西宜川秋林设第二战区长官部，靠晋西诸县维系省政。牺牲救国同盟会和新军替战区动员了大批军民，许多干部却听从共产党领导。阎在三月召开的秋林会议上，要求加强对这些组织的控制。",
+        "en": "Since the fall of Taiyuan in November 1937, Yan Xishan has moved his Second War Area headquarters to Qiulin in Yichuan, Shaanxi, across the Yellow River from the western Shanxi counties that sustain his government. The Sacrifice League and the New Army have mobilised recruits for the war, but many of their cadres take their lead from the Communists. At the March Qiulin conference Yan pressed to bring both organisations under closer control."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "第二战区在失地后维持省政下的政治力量估计，分别衡量晋绥旧军、新军与八路军根据地的动员权。", "en": "Estimated influence within the resistance camp after the loss of Taiyuan, distinguishing the old Shanxi army, the New Army and the Eighth Route Army's base areas."},
+        "items": [
+          ["neutrality", "warlordism", 36, "Yan Xishan's headquarters and the old Shanxi army", "阎锡山长官部与晋绥旧军"],
+          ["communism", "marxism_leninism", 22, "Communist-led Eighth Route Army and base-area administrations", "八路军与中共根据地政权"],
+          ["communism", "marxism_leninism", 17, "Communist organisers in the Sacrifice League and Shanxi New Army", "牺盟会与山西新军中的中共干部"],
+          ["neutrality", "authoritarian_conservatism", 14, "Provincial and county officials in unoccupied western Shanxi", "晋西未沦陷区的省县官员"],
+          ["neutrality", "tridemism", 7, "Chongqing's Military Affairs Commission representatives", "重庆军事委员会驻战区人员"],
+          ["neutrality", "traditional_authority", 4, "Village elders and local defence leaders", "村中士绅与地方自卫首领"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "partial"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "nominal"],
+        "penal": ["martial", "general"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"], "wages": ["customary", "general"],
+        "unemployment": ["poor_relief", "partial"], "forced_labour": ["labour_service", "partial"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "partial"], "land": ["smallholders", "partial"],
+        "training": ["basic", "partial"], "civil_military": ["army_autonomy", "general"],
+        "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic",
+        "public_health": "makeshift", "administration": "contested"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1936",
+        "current": ["Zhao Daiwen","赵戴文"],
+        "suggested": ["Xu Yongchang","徐永昌"],
+        "basis": "以山西省政府主席对应省政首长。徐永昌自 1931 年起任省主席，赵戴文于 1936 年稍后接任。元旦应列徐永昌，1939 年八月仍列赵戴文。"
+      }
+    ],
+    "notes": [
+      "1936 年绥远驻军计入晋绥军的军政网络。1939 年按阎在第二战区仍能号令或必须协商的力量估计。日军占领区另有政权，太原兵工厂和沦陷区煤矿亦从阎可用的工业中扣除。",
+      "牺盟会与决死队中另有非中共成员。两项共产主义力量分别计算战区编制内的新军干部与另有指挥系统的八路军，估计的是对山西抗战事务的影响。",
+      "1936 年晋绥航空队仍在，关于队长交接的记载不一，暂缺确切人选。该队于 1937 年并入中央航空系统。"
+    ]
+  },
+  "XSM": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "马鸿逵自 1933 年入宁夏主政，省府能从黄河灌区征粮，也能从省城往来的商货抽税，两项收入都要供军。族兄马鸿宾自有一支受南京承认的部队，同马鸿逵有亲缘，任免军官和发饷却各有门路。",
+        "en": "Ma Hongkui has governed Ningxia since arriving in 1933. Grain from the Yellow River irrigation districts and taxes on goods passing through the provincial capital help pay his army. His cousin Ma Hongbin holds a separate Nationalist command with its own officers and payroll."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "马鸿逵治宁体制下的政治力量估计，按省府财权、两支马部兵力和灌区县乡组织划分。", "en": "Estimated influence under Ma Hongkui in Ningxia, weighing provincial revenues, the two distinct Ma commands and the organisation of the irrigation districts."},
+        "items": [
+          ["neutrality", "warlordism", 49, "Ma Hongkui's officers and provincial headquarters", "马鸿逵嫡系军官与省府军政班底"],
+          ["neutrality", "warlordism", 18, "Ma Hongbin's separately commanded troops", "马鸿宾所部"],
+          ["neutrality", "authoritarian_conservatism", 14, "Provincial civil officials, tax collectors and irrigation administrators", "省府文官、税务与水利人员"],
+          ["neutrality", "traditional_authority", 12, "Mosque communities and rural notables in the irrigated districts", "灌区清真寺社群与乡绅"],
+          ["neutrality", "tridemism", 7, "Nanjing-appointed officials and provincial Kuomintang organisers", "南京委派人员与国民党省党务干部"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "nominal"],
+        "penal": ["martial", "partial"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"], "wages": ["customary", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "nominal"],
+        "forced_labour": ["corvee", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "partial"],
+        "training": ["drill", "general"], "civil_military": ["warlordism", "strict"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "包头在 1937 年失守后，宁夏东北面隔着河套便是绥西战事。马鸿逵以第十七集团军总司令身份受国民政府调遣，征粮、筹马、任用本部军官仍由省里经手。马鸿宾的第八十一军另有军令系统，两部协防西北也各自筹饷。",
+        "en": "Since Baotou fell in 1937, the fighting in western Suiyuan has lain beyond the great bend of the Yellow River to Ningxia's northeast. Ma Hongkui answers to the national government as commander of the 17th Army Group, but the province still requisitions grain and horses and staffs his units. Ma Hongbin's 81st Corps has a separate command and payroll even as the two forces share in the defence of the northwest."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "抗战西北防务下的政治力量估计，按集团军、省府征调、马鸿宾所部及中央军令的影响划分。", "en": "Estimated wartime influence over northwestern defence, including army-group command, provincial requisitions, Ma Hongbin's corps and national military orders."},
+        "items": [
+          ["neutrality", "warlordism", 42, "Ma Hongkui's 17th Army Group headquarters", "马鸿逵第十七集团军总部与嫡系"],
+          ["neutrality", "warlordism", 23, "Ma Hongbin and the 81st Corps", "马鸿宾与第八十一军"],
+          ["neutrality", "authoritarian_conservatism", 15, "Ningxia officials administering grain taxes and transport", "宁夏省府粮税与转运官员"],
+          ["neutrality", "tridemism", 11, "National Military Affairs Commission liaison and supply officers", "国民政府军事委员会联络与军需人员"],
+          ["neutrality", "traditional_authority", 9, "Irrigation-district notables and mosque community elders", "灌区乡绅与清真寺社群长老"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["martial", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"], "wages": ["customary", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "nominal"],
+        "forced_labour": ["labour_service", "partial"], "monetary": ["managed", "partial"],
+        "income_tax": ["indirect", "general"], "industry_control": ["light", "partial"],
+        "land": ["estates", "partial"], "training": ["basic", "partial"],
+        "civil_military": ["army_autonomy", "general"], "laws_of_war": ["ratified", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic",
+        "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "XSM 取宁夏马鸿逵一支的省政。马鸿宾有独立的中央番号，在此只计与宁夏防务、两家协调有关的分量，青海和河西两支另列。",
+      "土地按引黄灌区判断，有佃户、自耕农和掌握水权的大户。南部旱作与边缘牧区条件不同。马氏家族的宗教背景有助于地方联络，省令与军令仍出自世俗官署。",
+      "马鸿宾在陆军栏代表另一主要统兵者，马鸿逵直属部队的人事并不归他统管。两期均缺可确定的省属外事及海空军首长。"
+    ]
+  },
+  "HBC": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年十二月十八日，冀察政务委员会在北平成立，由宋哲元主持，第二十九军是他的后盾。一二·九运动的学生反对华北自治，日方则施压要求冀察疏远南京。通州还有殷汝耕另立的冀东政权，宋的政令到不了那里。",
+        "en": "The Hebei–Chahar Political Council opened in Beiping on 18 December 1935 under Song Zheyuan, backed by the 29th Army. Students of the December Ninth Movement opposed northern autonomy while Japan pressed the council to loosen ties with Nanjing. At Tongzhou, Yin Rugeng's separate East Hebei regime lies beyond Song's authority."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "新设冀察政务委员会下的政治力量估计，兼计二十九军、南京任命的委员、日方对地方交涉的压力与学生动员。", "en": "Estimated influence under the newly appointed council, including the 29th Army, Nanjing's appointees, Japanese pressure in local negotiations and student mobilisation."},
+        "items": [
+          ["neutrality", "warlordism", 44, "Song Zheyuan and the 29th Army command", "宋哲元与第二十九军将领"],
+          ["neutrality", "authoritarian_conservatism", 19, "Civilian councillors and Beiping–Tianjin municipal officials", "文职委员与平津市政官员"],
+          ["neutrality", "tridemism", 13, "Nanjing government representatives and loyalist officials", "南京政府代表与拥护中央的官员"],
+          ["fascism", "statism_militarism", 11, "Japanese garrison officers and military liaison missions", "日本驻屯军军官与特务机关"],
+          ["democratic", "national_liberation", 8, "Beiping student unions and December Ninth activists", "北平学联与一二·九运动学生"],
+          ["democratic", "regionalism", 5, "Beiping and Tianjin chambers of commerce", "北平、天津商会"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "nominal"], "franchise": ["none", "strict"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["civil_police", "general"],
+        "health": ["charity", "general"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "nominal"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "nominal"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["smallholders", "partial"],
+        "training": ["basic", "general"], "civil_military": ["military_rule", "general"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early",
+        "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic",
+        "public_health": "developing", "administration": "contested"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "委员会是南京任命的区域机关。日方的一项表示驻屯和交涉带来的施压能力。冀东政权、租界内的市政和日军指挥权均未并入宋哲元的省政。",
+      "北平高校、研究机关和平津工业使科研和设备水平高于许多内地省份，乡村识字及医疗仍远落后于两市。学生项包括不同党派及无党派学生，按抗日救亡的共同诉求归类。",
+      "宋哲元兼第二十九军军长。秦德纯、冯治安按宋的政军副手与主要师长理解。已有航空训练记载，元旦在任的航空首长仍待考。"
+    ]
+  },
+  "GMA": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "马步青的骑兵第五师驻凉州（武威），把守兰州西通甘州、肃州的河西走廊。部队吃的是沿线绿洲的粮草，驮运皮毛和茶货的商队也要在沿途缴税。弟弟马步芳在青海有自己的军队，凉州的军饷和人事由兄长经手。",
+        "en": "Ma Buqing's 5th Cavalry Division is based at Liangzhou (Wuwei), on the Hexi Corridor west from Lanzhou towards Ganzhou and Suzhou. The oasis farms feed his men and horses, and caravans carrying hides and tea pay levies along the road. His younger brother Ma Bufang has his own troops in Qinghai, while pay and appointments in Liangzhou remain in Buqing's hands."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "凉州骑兵驻防下的政治力量估计，按军饷、马匹、县署征收与沿途商运的支配能力划分。", "en": "Estimated influence under the Liangzhou cavalry garrison, weighing command of pay and remounts, county levies and the caravan trade."},
+        "items": [
+          ["neutrality", "warlordism", 52, "Ma Buqing and the 5th Cavalry Division officers", "马步青与骑兵第五师军官"],
+          ["neutrality", "authoritarian_conservatism", 18, "Corridor county magistrates and revenue offices", "走廊各县县署与征收机关"],
+          ["neutrality", "traditional_authority", 13, "Oasis irrigation heads and local religious notables", "绿洲渠长与地方宗教人士"],
+          ["democratic", "regionalism", 10, "Liangzhou merchants and caravan proprietors", "凉州商号与驼队货主"],
+          ["neutrality", "warlordism", 7, "Qinghai officers linked to Ma Bufang's command", "与马步芳部有联系的青海军官"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "nominal"], "franchise": ["none", "general"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["church_private", "partial"],
+        "penal": ["martial", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"], "forced_labour": ["corvee", "partial"],
+        "income_tax": ["indirect", "general"], "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"], "training": ["drill", "general"],
+        "civil_military": ["warlordism", "strict"], "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1937 年春西路军在河西战败后，马步青仍以凉州为军政据点。抗战使甘新公路成了苏联物资运往兰州的通道，军车要用油，驮队要草料，沿路县署得同时应付中央转运机关和马部驻军的征调。",
+        "en": "Ma Buqing still commands from Liangzhou after the defeat of the Red Army's Western Route Army in Hexi in spring 1937. The Gansu–Xinjiang road now carries Soviet supplies to Lanzhou. Trucks need fuel and pack animals need fodder, leaving county offices to meet demands from both the national transport authorities and Ma's garrisons."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "抗战运输通道下的政治力量估计，按马部驻防、省县征调、中央转运机关与本地运输业的影响划分。", "en": "Estimated influence along the wartime supply road, weighing Ma's garrisons, provincial and county requisitions, national transport agencies and local carriers."},
+        "items": [
+          ["neutrality", "warlordism", 44, "Ma Buqing's Liangzhou headquarters and cavalry commanders", "马步青凉州司令部与骑兵将领"],
+          ["neutrality", "authoritarian_conservatism", 18, "Gansu provincial and corridor county officials", "甘肃省府驻河西人员与沿线县署"],
+          ["neutrality", "tridemism", 16, "Nationalist highway and military transport authorities", "国民政府公路与军运机关"],
+          ["democratic", "regionalism", 12, "Hauliers, caravan merchants and fodder contractors", "汽车运输商、驼商与草料商"],
+          ["neutrality", "traditional_authority", 10, "Irrigation communities and rural notables supplying grain", "负担军粮的渠户与乡绅"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "nominal"], "franchise": ["none", "general"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "nominal"],
+        "penal": ["martial", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"], "unemployment": ["poor_relief", "partial"],
+        "forced_labour": ["labour_service", "partial"], "monetary": ["managed", "partial"],
+        "income_tax": ["indirect", "general"], "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"], "training": ["basic", "partial"],
+        "civil_military": ["warlordism", "general"], "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "河西是马步青在甘肃省境内的驻防和筹饷区，凉州军令所及与甘肃省的行政辖区并不重合。1936 年青海一项只计兄弟两部之间的军官联络。",
+      "1939 年中央通过军运取得沿线影响，马步青仍掌握驻军任用。过境的车辆、油料和军械不能算作河西本地的工业产能。军需及县署既有征粮征税职能，尚难确认两期有单设且可指名的财政、治安或外事首长。"
+    ]
+  },
+  "QMA": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "马麟在西宁任青海省政府主席，侄子马步芳却已掌握父亲马麒留下的部队。1932 年青藏双方在玉树一带交战时，出兵的是马步芳所部。省府能向农业县征粮派款，到牧区筹措牲畜却还得同藏族部落头人和寺院交涉。",
+        "en": "Ma Lin chairs the Qinghai government in Xining, but his nephew Ma Bufang already controls the troops inherited from his father, Ma Qi. It was Ma Bufang's troops that fought Tibetan forces near Yushu in 1932. The province levies grain and money in the farming counties, while obtaining livestock in the pastoral districts requires negotiation with Tibetan chiefs and monasteries."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "马麟任省主席、马步芳握兵体制下的政治力量估计，按省印、军权与农牧区实际动员能力划分。", "en": "Estimated influence with Ma Lin holding the provincial seal and Ma Bufang commanding the troops, taking account of authority in both farming and pastoral districts."},
+        "items": [
+          ["neutrality", "warlordism", 38, "Ma Bufang and the officers of Ma Qi's former army", "马步芳与马麒旧部军官"],
+          ["neutrality", "authoritarian_conservatism", 30, "Chairman Ma Lin and the provincial administration", "马麟主席与青海省府班底"],
+          ["neutrality", "traditional_authority", 15, "Tibetan pastoral chiefs and monastic estates", "藏族牧区头人与寺院庄园"],
+          ["neutrality", "traditional_authority", 10, "Mosque communities and local notables in the Hezhou–Xining network", "河州至西宁的清真寺社群与地方显贵"],
+          ["neutrality", "tridemism", 7, "Kuomintang provincial officials linked to Nanjing", "联络南京的国民党省党务人员"]
+        ],
+        "ruling": 1
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["secular", "partial"], "policing": ["customary", "partial"],
+        "health": ["charity", "partial"], "education": ["church_private", "general"],
+        "penal": ["martial", "partial"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"], "unemployment": ["poor_relief", "partial"],
+        "forced_labour": ["corvee", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["communal", "partial"],
+        "training": ["drill", "general"], "civil_military": ["warlordism", "general"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "illiterate",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "马步芳已正式出任青海省政府主席，西宁的省印和军令归于一人。马彪率青海骑兵东出抗日，补充兵马和军费仍须向本省征集。国民政府能给部队番号、指定战场，西宁以下的人事与草场纠纷却仍由马氏官兵和各地头人料理。",
+        "en": "Ma Bufang now holds both the provincial chairmanship and military command in Xining. Ma Biao has taken Qinghai cavalry east to fight Japan, while the province must find remounts, recruits and money. The national government assigns units to the front, but Ma's officers and local chiefs still handle appointments and grazing disputes at home."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "马步芳兼掌省政与军权下的政治力量估计，兼计骑兵东调后的中央军令、留守官员与牧区动员。", "en": "Estimated influence under Ma Bufang's combined civil and military rule, including national authority over troops sent east and the power of officials and pastoral leaders at home."},
+        "items": [
+          ["neutrality", "warlordism", 51, "Ma Bufang's family command and Qinghai cavalry officers", "马步芳家族司令部与青海骑兵军官"],
+          ["neutrality", "authoritarian_conservatism", 17, "Xining provincial departments and county administrators", "西宁省府各厅与县政人员"],
+          ["neutrality", "traditional_authority", 14, "Pastoral chiefs and Tibetan Buddhist monasteries", "牧区部落头人与藏传佛教寺院"],
+          ["neutrality", "tridemism", 10, "National Military Affairs Commission and wartime liaison officers", "国民政府军事委员会与战时联络人员"],
+          ["neutrality", "traditional_authority", 8, "Eastern Qinghai mosque communities and grain merchants", "青海东部清真寺社群与粮商"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["martial", "general"], "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "nominal"], "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"], "unemployment": ["poor_relief", "partial"],
+        "forced_labour": ["labour_service", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["communal", "partial"],
+        "training": ["basic", "partial"], "civil_military": ["warlordism", "general"],
+        "laws_of_war": ["ratified", "nominal"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "illiterate",
+        "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年执政项取掌省印的马麟。马步芳所占份额更高，依据是他实际掌握青海主力部队。1939 年主席和军权已集中到马步芳手中，两期权力结构不同。",
+      "土地的部族共有主要指牧区对草场的集体使用，并存头人、寺院权利。河湟谷地另有自耕和租佃。宗教选项取省政府制度，清真寺和藏传佛教寺院各自有教育与调解职能。",
+      "马彪率远征骑兵列入马步芳军官集团，主力留守、补给与任命仍取决于西宁。两期没有足以落到书签日的独立省属外交、海军或航空首长人选。"
+    ]
+  }
+}

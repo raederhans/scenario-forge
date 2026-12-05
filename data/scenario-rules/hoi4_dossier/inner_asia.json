@@ -1,0 +1,371 @@
+{
+  "PRC": {
+    "archetype": "soviet",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "中央红军在1935年10月抵达陕北，11月同陕北红军在直罗镇打退东北军，西北办事处得以依托当地原有的县、乡苏维埃征粮筹款。12月的瓦窑堡会议决定争取更广泛的抗日同盟，张闻天主持中央工作，毛泽东执掌西北革命军事委员会。",
+        "en": "The Central Red Army reached northern Shaanxi in October 1935. Its November victory alongside local Red Army troops against the Northeast Army at Zhiluozhen gave the Northwest Office room to draw grain and revenue from existing county and township soviets. In December the Wayaobu conference called for a broader anti-Japanese alliance, with Zhang Wentian directing central Party work and Mao Zedong chairing the Northwest Revolutionary Military Commission."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "中共中央落脚陕北、由西北办事处行使政权下的政治力量估计，按党内决策、部队指挥和基层征粮动员分配。", "en": "Estimated influence after the CCP centre moved to northern Shaanxi, weighted by authority in Party decisions, army commands and the local soviets on which the Northwest Office depended for grain."},
+        "items": [
+          ["communism", "marxism_leninism", 38, "Chinese Communist Party Central Committee at Wayaobu", "瓦窑堡的中共中央"],
+          ["communism", "marxism_leninism", 27, "First Front Army commanders and political commissars", "红一方面军指挥员与政治委员"],
+          ["communism", "marxism_leninism", 21, "Cadres of the old Shaanxi–Gansu base around Liu Zhidan and Xi Zhongxun", "刘志丹、习仲勋等陕甘老根据地干部"],
+          ["communism", "left_socialism", 14, "Poor-peasant associations and village soviet delegates", "贫农组织与乡苏维埃代表"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "partial"],
+        "press": ["official", "general"], "assembly": ["licensed", "general"],
+        "religion": ["laicite", "partial"], "policing": ["political_police", "general"],
+        "health": ["officials_only", "partial"], "education": ["compulsory_primary", "nominal"],
+        "penal": ["political_justice", "general"], "women": ["equal", "partial"], "minorities": ["equal_in_law", "partial"],
+        "unions": ["corporatist", "partial"], "wages": ["collective", "partial"], "workhours": ["eight", "nominal"],
+        "unemployment": ["none", "general"], "pensions": ["none", "general"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"], "monetary": ["silver_or_none", "general"],
+        "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "partial"], "land": ["smallholders", "general"],
+        "training": ["basic", "partial"], "civil_military": ["party_control", "strict"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "illiterate", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "延安的陕甘宁边区政府由林伯渠主持，1月召开的第一届边区参议会通过了《抗战时期施政纲领》。朱德指挥的八路军主力在华北敌后作战，边区既要为前方培养干部，又要在粮食和经费吃紧时组织军民生产。",
+        "en": "Lin Boqu heads the Shaan-Gan-Ning Border Region government in Yan'an, where the first Border Region Assembly adopted a wartime programme in January. The main Eighth Route Army formations under Zhu De are fighting behind Japanese lines in northern China. The border region trains cadres for the front and organises troops and civilians to produce food and supplies as grain and funds run short."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "抗日统一战线下的政治力量估计，兼计边区参议会、边区政府与八路军总部的影响；参议会代表的选举没有产生可用的分党得票。", "en": "Estimated influence within the anti-Japanese united front, including the Border Region Assembly, the regional government and Eighth Route Army headquarters. The assembly elections yielded no usable party vote totals."},
+        "items": [
+          ["communism", "marxism_leninism", 43, "Chinese Communist Party central leadership in Yan'an", "延安中共中央"],
+          ["communism", "marxism_leninism", 24, "Eighth Route Army headquarters and field commanders", "八路军总部与各师指挥员"],
+          ["communism", "marxism_leninism", 17, "Border Region government cadres around Lin Boqu", "林伯渠等边区政府干部"],
+          ["communism", "left_socialism", 10, "Peasant, labour and women's associations in the border counties", "边区各县的农会、工会与妇女团体"],
+          ["democratic", "regionalism", 6, "Non-party local notables participating in border region and county assemblies", "参加边区和县级参议会的党外地方人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["universal", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["political_police", "general"], "refugees": ["vetted", "general"],
+        "health": ["free_care", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "partial"], "women": ["suffrage", "general"], "minorities": ["equal_in_law", "general"],
+        "unions": ["restricted", "general"], "wages": ["collective", "partial"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"], "pensions": ["none", "general"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"], "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "partial"], "land": ["smallholders", "general"],
+        "training": ["schooling", "general"], "civil_military": ["party_control", "strict"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "illiterate", "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年的苏区选举有阶级资格限制，单一名单是目录里对党主导的苏维埃选举最接近的一档。1939年边区已扩大选举权，沿用抗日民族统一战线口径；此时尚未推行后来的三三制。",
+      "1936年分地后以农户耕作为主。统一战线成立后停止没收地主土地，新区推行减租减息，老区保留分地结果。1939年流通的有法币和边区银行光华商店代价券，正式边币发行要到1941年。",
+      "军队素质按长征后保留下来的骨干和八路军正规部队定档。识字与卫生按一般村庄判断，延安的抗大、卫生学校和医院所能覆盖的人口有限。",
+      "人物表的第二栏在本国显示为副手：1936年张闻天负中央总责，西北办事处另由博古主持；1939年林伯渠主持边区政府。朱德两期分别按红军总司令、八路军总指挥列名，1936年元旦他本人尚未抵达陕北。1939年周恩来一栏按对国民政府的联络职能理解。两期均无独立海、空军首长。"
+    ]
+  },
+  "SIK": {
+    "archetype": "warlord",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1934年苏联出兵解了迪化之围，盛世才凭省军和苏联贷款保住边防督办的位置。省城的反帝会宣传民族平等，喀什噶尔的维吾尔第六师仍听麻木提指挥，和田则由马虎山的第三十六师自行征税。",
+        "en": "Soviet intervention lifted the siege of Dihua in 1934, and provincial troops and Soviet credit have kept Sheng Shicai in office as military governor. The Anti-Imperialist Association preaches ethnic equality in the provincial capital. In Kashgar the Uyghur Sixth Division still answers to Mahmut Muhiti, while in Khotan Ma Hushan's 36th Division collects its own taxes."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "督办以省军和反帝会组织统治下的政治力量估计，按对省府人事、军饷和南疆驻军的影响划分。", "en": "Estimated influence under the military governor and the Anti-Imperialist Association, based on control of provincial appointments, army pay and garrisons in the south."},
+        "items": [
+          ["neutrality", "warlordism", 42, "Sheng Shicai's military governorate and provincial army loyalists", "盛世才的督办公署与省军嫡系"],
+          ["communism", "stalinism", 19, "Soviet consular mission and military and financial advisers", "苏联领事机构与驻省军事、财政顾问"],
+          ["neutrality", "warlordism", 17, "Mahmut Muhiti and the Uyghur Sixth Division in Kashgar", "喀什噶尔麻木提·穆依提的维吾尔第六师"],
+          ["neutrality", "authoritarian_conservatism", 13, "Provincial civil administration under Chairman Li Rong", "李溶主席主持的省府文官系统"],
+          ["democratic", "regionalism", 9, "Uyghur educators and local ethnic cultural associations", "维吾尔教育界与地方各族文化促进会"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"], "franchise": ["none", "general"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"], "policing": ["political_police", "partial"],
+        "education": ["church_private", "partial"], "health": ["officials_only", "partial"],
+        "penal": ["martial", "partial"], "women": ["traditional", "general"], "minorities": ["equal_in_law", "partial"],
+        "unions": ["restricted", "partial"], "wages": ["customary", "general"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "partial"], "training": ["basic", "partial"], "civil_military": ["warlordism", "general"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "illiterate", "public_health": "makeshift", "administration": "contested"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1937年南疆兵变后，苏军协助盛世才击败了喀什与和田的反抗部队，督办公署把军政权力伸进南疆。《新疆日报》号召援助抗战，苏联援华物资沿公路经哈密东运；在迪化，毛泽民已参与整顿全省财政，督办也在以阴谋案为名清洗旧部。",
+        "en": "Soviet forces helped Sheng Shicai defeat the rebellious commands of Kashgar and Khotan in 1937, extending the writ of his governorate into southern Xinjiang. The Xinjiang Daily calls for support for China's war effort as Soviet supplies travel east through Hami. In Dihua, Mao Zemin has taken up provincial financial reform while Sheng purges former associates on conspiracy charges."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "南疆独立军头被清除、督办借苏援集中权力下的政治力量估计，分别计入掌握强制机关、信贷运输与财政行政的人马。", "en": "Estimated influence after Sheng eliminated the independent southern commands and consolidated power with Soviet aid, distinguishing control over coercive institutions, credit and transport, and provincial finances."},
+        "items": [
+          ["neutrality", "warlordism", 52, "Sheng Shicai's governorate, provincial army and security service", "盛世才督办公署、省军与公安机关"],
+          ["communism", "stalinism", 22, "Soviet consuls, military advisers and transport personnel", "苏联领事、军事顾问及运输机构"],
+          ["neutrality", "authoritarian_conservatism", 12, "Li Rong's provincial civil administration", "李溶主持的省府文官系统"],
+          ["communism", "marxism_leninism", 9, "Chinese Communist cadres in the provincial administration around Mao Zemin", "毛泽民等在省府任职的中共干部"],
+          ["democratic", "regionalism", 5, "Local educators and delegates of the ethnic cultural associations", "各族文化促进会的地方教育界与代表"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["none", "strict"],
+        "press": ["propaganda", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["secular", "partial"], "policing": ["terror", "general"],
+        "education": ["compulsory_primary", "partial"], "health": ["free_care", "partial"],
+        "penal": ["political_justice", "strict"], "women": ["working", "partial"], "minorities": ["equal_in_law", "partial"],
+        "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "monetary": ["managed", "general"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["estates", "partial"], "training": ["schooling", "partial"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "illiterate", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均列共产主义。盛世才提倡六大政策，1938年秘密加入苏联共产党，但军饷、人事和公安权一直掌握在督办公署。两期均指定盛的军政集团执政。反帝会是他组织官员和地方代表的渠道。",
+      "1936年的和田军政区在剧本中另列KHM，马虎山所部不计入省府份额。麻木提的部队在名义上已编为省军第六师。1939年这两支独立武力均已瓦解。",
+      "土地按绿洲的租佃与水权关系定档，北疆另有广大的牧区。1939年的公费医疗与学校扩张主要见于迪化和县城，省营矿业和苏联设备也集中于少数地点。",
+      "李溶以省政府主席列民政首位，盛世才亲自处理对苏交涉。毛泽民在新疆使用化名周彬。航空栏按省航空队职能理解，两期队务主官的交接年月仍待考；省军没有独立海军。"
+    ]
+  },
+  "TIB": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "十三世达赖喇嘛于1933年圆寂，热振活佛摄政，司伦朗敦与噶厦在拉萨料理政务。热振已到拉姆拉错观湖寻访转世的征兆；在新一世达赖喇嘛确定之前，调粮、征役和任命宗本仍要经由摄政府、僧俗官员与庄园办理。",
+        "en": "Following the Thirteenth Dalai Lama's death in 1933, Reting Rinpoche holds the regency, with the senior minister Langdun and the Kashag conducting government business in Lhasa. Reting has visited Lake Lhamo Latso for signs to guide the search for the reincarnation. Grain deliveries, labour dues and district appointments still pass through the regency, monastic and lay officials, and estate stewards."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "摄政时期僧俗合治下的政治力量估计，按摄政印信、噶厦议政、寺院会议和庄园所能调动的人力区分。", "en": "Estimated influence under the regency, distinguishing the regent's seal, the Kashag's deliberations, the great monasteries' assemblies and the manpower of the estates."},
+        "items": [
+          ["neutrality", "clerical_authoritarianism", 30, "Reting Rinpoche and the regent's monastic household", "热振活佛与摄政僧官亲信"],
+          ["neutrality", "traditional_authority", 25, "Langdun and the Kashag's lay and monastic ministers", "司伦朗敦与噶厦僧俗噶伦"],
+          ["neutrality", "clerical_authoritarianism", 24, "Assemblies of Drepung, Sera and Ganden monasteries", "哲蚌、色拉、甘丹三大寺的僧众会议"],
+          ["neutrality", "traditional_authority", 14, "Aristocratic estate households and district officials", "贵族庄园家族与各宗官员"],
+          ["neutrality", "conservative_nationalism", 7, "Officers of the Tibetan army and supporters of military reform", "藏军军官与主张整顿军制者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"], "franchise": ["notables", "general"],
+        "assembly": ["licensed", "general"], "religion": ["state_church", "strict"], "policing": ["customary", "general"],
+        "immigration": ["closed", "partial"], "health": ["charity", "partial"], "education": ["church_private", "general"],
+        "penal": ["customary", "general"], "women": ["traditional", "general"], "unemployment": ["poor_relief", "partial"],
+        "wages": ["customary", "general"], "forced_labour": ["corvee", "general"], "monetary": ["silver_or_none", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "general"], "training": ["drill", "partial"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "寻访人员已在安多塔克泽找到拉木登珠。这个孩子正由家人和迎接队伍护送入藏，尚未在拉萨坐床。司伦朗敦已于春季辞职，热振主持摄政，噶厦负责沿途迎接的开支和与各方的往来。",
+        "en": "The search party has identified Lhamo Dhondup at Taktser in Amdo. The child is travelling to central Tibet with his family and an escort, and his enthronement in Lhasa still lies ahead. Langdun resigned as senior minister in the spring, leaving Reting as regent and the Kashag to arrange the reception and conduct the correspondence."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "朗敦辞任、转世灵童赴拉萨途中摄政体制下的政治力量估计，按继任事务、财政和地方动员权划分。", "en": "Estimated influence under the regency after Langdun's resignation, as the child travelled to Lhasa, weighted by authority over the succession, revenues and local mobilisation."},
+        "items": [
+          ["neutrality", "clerical_authoritarianism", 37, "Reting Rinpoche and the regency secretariat", "热振活佛与摄政办事僧官"],
+          ["neutrality", "clerical_authoritarianism", 24, "Delegates of Drepung, Sera and Ganden", "哲蚌、色拉、甘丹三大寺代表"],
+          ["neutrality", "traditional_authority", 20, "Lay and monastic ministers of the Kashag", "噶厦僧俗噶伦"],
+          ["neutrality", "traditional_authority", 13, "Aristocratic estate households and district officials", "贵族庄园家族与各宗官员"],
+          ["neutrality", "conservative_nationalism", 6, "Officers commanding the Tibetan army's regiments", "藏军各代本所领的军官"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"], "franchise": ["notables", "general"],
+        "assembly": ["licensed", "general"], "religion": ["state_church", "strict"], "policing": ["customary", "general"],
+        "immigration": ["closed", "partial"], "health": ["charity", "partial"], "education": ["church_private", "general"],
+        "penal": ["customary", "general"], "women": ["traditional", "general"], "unemployment": ["poor_relief", "partial"],
+        "wages": ["customary", "general"], "forced_labour": ["corvee", "general"], "monetary": ["silver_or_none", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "general"], "training": ["drill", "partial"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government", "bookmark": "hoi4_1939", "current": ["Bhondong Tseten Dorje", "邦仲·次丹多吉"], "suggested": null,
+        "basis": "按1936年朗敦所任司伦的同一口径，1939年朗敦辞职后未另任司伦，噶厦在摄政之下合议。建议本期留空。"
+      },
+      {
+        "post": "foreign_minister", "bookmark": "hoi4_1936", "current": ["Tsesum Phunkhang", "孜苏·平康"], "suggested": "噶厦合议",
+        "basis": "拉萨与驻外代表、英印方面的正式往来由噶厦办理，专设外事机构要到1942年。按书签日的对外交涉职能可列噶厦。"
+      },
+      {
+        "post": "foreign_minister", "bookmark": "hoi4_1939", "current": ["Tsesum Phunkhang", "孜苏·平康"], "suggested": "噶厦合议",
+        "basis": "1939年的交涉仍由噶厦承办。平康后来主持外事的经历不足以把1942年设立的职务提前列入本期。"
+      }
+    ],
+    "notes": [
+      "两期取拉萨政府实际管辖范围。摄政、内阁和三大寺常由同一批家族或僧侣联系，份额按各自在议事时代表的机构分开估计。1939年8月仍由热振执政。",
+      "显贵代表指僧俗官员和寺院代表参加大会。土地包括政府、寺院和贵族庄园；支应运输的人畜差役与庄园劳役地租都计入徭役。银币与拉萨发行的纸钞并行，跨境贸易也用印度卢比。",
+      "教育与识字包括寺院经学和官员文书训练，医疗包括门孜康的藏医教育与施诊。财政、治安、陆军的人名依现表按实际职能对照，僧俗官员往往分掌钱粮、拉萨城务与各地兵营，个人权限难以一一折合为部会。海、空军均无独立主官。"
+    ]
+  },
+  "MON": {
+    "archetype": "soviet",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1932年武装起事后，根登政府放缓了强制集体化，牧户重新自行经营畜群，寺院仍聚有大批僧侣。1935年蒙古与满洲国部队在边界发生冲突，德米德领导的人民革命军依靠苏联装备；根登在莫斯科承受着扩大军费、加紧打击寺院的压力。",
+        "en": "After the armed uprising of 1932, Genden's government drew back from forced collectivisation. Herders again manage their own animals, and monasteries still house large communities of monks. Clashes with Manchukuo in 1935 exposed the People's Revolutionary Army's reliance on Soviet equipment under Demid, while Moscow has pressed Genden to increase military spending and act against the monasteries."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "蒙古人民革命党执政、根登主持新方针下的政治力量估计，计入部长会议、军队、苏联驻蒙代表与寺院的地方影响。", "en": "Estimated influence under the Mongolian People's Revolutionary Party and Genden's New Turn, including the Council of Ministers, the army, Soviet representatives and the local standing of monasteries."},
+        "items": [
+          ["communism", "marxism_leninism", 32, "Mongolian People's Revolutionary Party supporters of Genden's cabinet", "蒙古人民革命党内支持根登内阁者"],
+          ["communism", "stalinism", 17, "Party cadres pressing for closer alignment with Moscow", "党内主张进一步靠拢莫斯科的干部"],
+          ["communism", "marxism_leninism", 15, "People's Revolutionary Army command under Demid", "德米德领导的人民革命军指挥层"],
+          ["communism", "stalinism", 15, "Soviet plenipotentiary and military advisers", "苏联驻蒙全权代表与军事顾问"],
+          ["neutrality", "clerical_authoritarianism", 14, "Senior lamas and monastic estates", "上层喇嘛与寺院属产管理者"],
+          ["neutrality", "traditional_authority", 7, "Herding households influential in the pastoral districts", "牧区有声望的牧户"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "partial"],
+        "press": ["official", "general"], "assembly": ["licensed", "general"], "religion": ["church_struggle", "partial"],
+        "policing": ["political_police", "general"], "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["suffrage", "partial"],
+        "wages": ["customary", "general"], "workhours": ["eight", "partial"], "unemployment": ["none", "general"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "partial"], "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"], "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "general"],
+        "land": ["communal", "general"], "training": ["schooling", "partial"], "civil_military": ["party_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "阿玛尔在3月被撤职后，乔巴山出任总理，同时掌握内务部和军队。1937年以来的逮捕和处决已摧毁大部分寺院组织，连小呼拉尔主席道格萨姆也在7月被捕。哈拉哈河战事自5月持续至今，蒙古骑兵与苏军并肩迎战日满部队。",
+        "en": "Choibalsan became premier after Amar's removal in March and also controls the interior ministry and the armed forces. Arrests and executions since 1937 have destroyed most monastic institutions, and even Dogsom, chairman of the State Little Khural, was arrested in July. Fighting has continued along the Khalkhin Gol since May, with Mongolian cavalry and Soviet troops facing Japanese and Manchukuoan forces."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "清洗后的人民革命党一党统治与边境战事下的政治力量估计，权重计入内务机关的拘捕权和苏军的战地指挥权。", "en": "Estimated political influence under the purged one-party regime during the border war, including the arrest powers of the interior ministry and the Soviet command's authority in the field."},
+        "items": [
+          ["communism", "stalinism", 44, "Mongolian People's Revolutionary Party leadership and Choibalsan's interior ministry", "蒙古人民革命党领导层与乔巴山的内务部"],
+          ["communism", "stalinism", 28, "Soviet military command and political advisers in Mongolia", "驻蒙苏军指挥部与政治顾问"],
+          ["communism", "marxism_leninism", 15, "Mongolian People's Revolutionary Army and cavalry commands", "蒙古人民革命军与骑兵部队指挥层"],
+          ["communism", "marxism_leninism", 10, "Provincial administrations and district khural delegates", "各省行政机关与地方呼拉尔代表"],
+          ["neutrality", "traditional_authority", 3, "Surviving lamas and their pastoral patrons", "幸存的喇嘛及其牧区施主"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "general"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "general"], "religion": ["state_atheism", "strict"],
+        "policing": ["terror", "strict"], "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "strict"], "women": ["suffrage", "general"], "minorities": ["persecution", "partial"],
+        "wages": ["state_scale", "partial"], "workhours": ["eight", "partial"], "unemployment": ["none", "general"],
+        "pensions": ["officials", "partial"], "child_labour": ["restricted", "partial"], "forced_labour": ["camp_labour", "partial"],
+        "monetary": ["managed", "general"], "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "general"],
+        "land": ["communal", "general"], "training": ["schooling", "general"], "civil_military": ["party_control", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government", "bookmark": "hoi4_1939", "current": ["Darizavyn Losol", "达理扎布·洛索勒"], "suggested": null,
+        "basis": "领袖栏已列总理，此栏展示小呼拉尔主席团主席。道格萨姆1939年7月被捕后职位悬空，直到1940年7月由布木增德接任；洛索勒不是这段空档的国家元首。"
+      }
+    ],
+    "notes": [
+      "1936年元旦尚在根登任内，苏蒙互助议定书到3月才签订。1939年8月14日哈拉哈河仍在交战，按当时已投入的苏蒙军力估算政治影响。",
+      "土地栏取共用牧场。土地归国家，牧户按季迁徙，多数牲畜仍属各户。乌兰巴托的皮革、毛纺等工厂已用机器，给全国工业设备定档时仍以牧区手工业为主。",
+      "1939年清洗中有大批布里亚特人因跨境关系遭逮捕，少数民族一栏据此定为部分迫害。军队素质的变化反映德米德死后大批军官遭清洗。",
+      "按总理兼外长、财政、内务和军队总指挥核对人物。1936年阿玛尔以小呼拉尔主席团主席列第二栏；两期航空首长按本国航空兵看待，苏联驻蒙航空部队另有指挥。库苏古尔湖上有船运，未据此增列海军首长。"
+    ]
+  },
+  "TAN": {
+    "archetype": "soviet",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "克孜勒的党务由图瓦人民革命党总书记萨尔察克·托卡掌握，楚尔米特达日主持部长会议。学校已开始教授用拉丁字母拼写的图瓦文；城外牧户按季节迁营，毛皮、羊毛和牲畜多由合作社收购，运往苏联换取布匹、面粉和农具。",
+        "en": "In Kyzyl, Salchak Toka directs the Tuvan People's Revolutionary Party as general secretary, while Churmit-Dazhy chairs the Council of Ministers. Schools have begun teaching Tuvan in a Latin alphabet. Beyond the capital, herders move camp with the seasons, and cooperatives buy furs, wool and livestock for the Soviet trade in cloth, flour and tools."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "人民革命党领导小呼拉尔和部长会议体制下的政治力量估计，按任免、对苏贸易和旗一级地方事务中的影响分配。", "en": "Estimated influence under the People's Revolutionary Party, the Little Khural and the Council of Ministers, weighted by appointments, trade with the USSR and authority in the banner districts."},
+        "items": [
+          ["communism", "stalinism", 35, "Tuvan People's Revolutionary Party Central Committee around Salchak Toka", "萨尔察克·托卡领导的图瓦人民革命党中央"],
+          ["communism", "marxism_leninism", 22, "Churmit-Dazhy's Council of Ministers and district administrators", "楚尔米特达日的部长会议与地方行政干部"],
+          ["communism", "stalinism", 17, "Soviet mission, trade representatives and technical advisers", "苏联驻图瓦代表、贸易机构与技术顾问"],
+          ["communism", "marxism_leninism", 11, "Revolutionary Youth League and literacy organisers", "革命青年团与扫盲组织者"],
+          ["neutrality", "traditional_authority", 15, "Pastoral elders, lamas and shamans with local followings", "牧区长者与仍有信众的喇嘛、萨满"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "partial"],
+        "press": ["official", "general"], "assembly": ["licensed", "general"], "religion": ["church_struggle", "general"],
+        "policing": ["political_police", "general"], "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "partial"], "minorities": ["equal_in_law", "partial"],
+        "wages": ["customary", "general"], "workhours": ["eight", "nominal"], "unemployment": ["none", "general"],
+        "pensions": ["none", "general"], "child_labour": ["restricted", "nominal"], "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "general"], "industry_control": ["state_holding", "partial"], "land": ["communal", "general"],
+        "training": ["basic", "partial"], "civil_military": ["party_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "pre_industrial", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "basic", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938年，前部长会议主席楚尔米特达日等人被控替日本从事间谍活动，遭到处决。如今托卡仍掌党，翁达尔·巴伊尔主持政府；克孜勒的干部、教师和人民革命军军官大量依靠苏联培养，牧户也越来越依赖合作社出售畜产品。",
+        "en": "In 1938 former premier Churmit-Dazhy and other officials were executed on charges of spying for Japan. Toka remains in charge of the party and Ondar Bair heads the government. Kyzyl relies heavily on Soviet training for officials, teachers and army officers, while herders increasingly depend on the cooperatives to sell their produce."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1938年政治审判后人民革命党一党统治下的政治力量估计，按党和内务系统、对苏关系、部长会议及地方组织的影响分配。", "en": "Estimated political influence after the trials of 1938 under one-party rule, distinguishing the party and security apparatus, Soviet ties, the Council of Ministers and local organisations."},
+        "items": [
+          ["communism", "stalinism", 46, "Tuvan People's Revolutionary Party leadership and Toka's security officials", "图瓦人民革命党领导层与托卡倚重的内务干部"],
+          ["communism", "stalinism", 21, "Soviet mission and advisers in Kyzyl", "苏联驻克孜勒代表与顾问"],
+          ["communism", "marxism_leninism", 16, "Council of Ministers under Ondar Bair and the trading cooperatives", "翁达尔·巴伊尔主持的部长会议与贸易合作社"],
+          ["communism", "marxism_leninism", 10, "Revolutionary Youth League and cadres in the banner districts", "革命青年团与各旗基层干部"],
+          ["neutrality", "traditional_authority", 7, "Pastoral elders and surviving religious networks", "牧区长者与残存的宗教团体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "general"],
+        "press": ["propaganda", "general"], "assembly": ["banned", "general"], "religion": ["state_atheism", "general"],
+        "policing": ["terror", "general"], "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "strict"], "women": ["suffrage", "general"], "minorities": ["equal_in_law", "partial"],
+        "wages": ["state_scale", "partial"], "workhours": ["eight", "partial"], "unemployment": ["none", "general"],
+        "pensions": ["none", "general"], "child_labour": ["restricted", "partial"], "forced_labour": ["labour_service", "partial"],
+        "monetary": ["managed", "general"], "industry_control": ["state_holding", "general"], "land": ["communal", "general"],
+        "training": ["basic", "general"], "civil_military": ["party_control", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两个书签都在图瓦人民共和国时期，按克孜勒本地的党、政府和军队列档。苏联代表能影响贷款、供货和干部培养，因而单列。1938年审判削弱了部长会议中与托卡分庭抗礼的干部。",
+      "青年团在牧区开办识字活动，拉丁字母图瓦文已进入学校和报纸。两期的识字档位均计入新文字的初学者，不用更晚的西里尔字母普及率倒推。",
+      "共用牧场与家庭占有畜群并存。供销合作社能控制收购和日用品供应，尚不足以据此将全国牧业列为集体农庄。货币栏按图瓦银行发行的阿克沙定档。",
+      "人物表将托卡列为党领袖，楚尔米特达日与翁达尔·巴伊尔分别列为两期政府首脑。财政、内务的兼任及1939年航空主官的职衔缺少可据以改名的任免材料，沿用现表；小规模航空分队与独立空军部之间仍有区别。图瓦没有海军。"
+    ]
+  }
+}

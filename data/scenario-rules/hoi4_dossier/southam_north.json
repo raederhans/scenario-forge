@@ -1,0 +1,604 @@
+{
+  "BOL": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935年6月停火后，从查科前线回来的士兵在拉巴斯面对物价上涨和拖欠的军饷。特哈达·索尔萨诺靠自由党人和军方维持政府；布宜诺斯艾利斯的和谈还没有划定玻利维亚与巴拉圭的边界。",
+        "en": "The men returning to La Paz after the June 1935 ceasefire faced rising prices and arrears of army pay. Tejada Sorzano relied on Liberals and the high command to keep his government together, while the Buenos Aires peace talks had yet to settle the frontier with Paraguay."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "查科停战后临时政府下的政治力量估计。1934年11月军方迫使萨拉曼卡交权，由副总统继任。",
+          "en": "Estimated political influence after the Chaco armistice. The vice-president had succeeded Salamanca after the high command forced him from office in November 1934."
+        },
+        "items": [
+          ["democratic", "liberalism", 27, "Liberal Party of President Tejada Sorzano", "特哈达·索尔萨诺总统的自由党"],
+          ["neutrality", "military_dictatorship", 26, "Chaco high command and younger front-line officers", "查科战区统帅部与前线少壮军官"],
+          ["neutrality", "authoritarian_conservatism", 21, "Tin-mining houses and their banking allies", "锡矿业巨头与往来银行"],
+          ["democratic", "conservatism", 14, "Republican factions and provincial landowners", "共和党各派与地方庄园主"],
+          ["communism", "anarchism", 8, "Local Workers’ Federation of La Paz and anarchist craft unions", "拉巴斯地方工人联合会与无政府主义手工业工会"],
+          ["communism", "trotskyism", 4, "Revolutionary Workers’ Party (POR)", "革命工人党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "partial"],
+        "franchise": ["census", "strict"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["gendarmerie", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "women": ["traditional", "general"],
+        "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "partial"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["corvee", "general"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "strict"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "military_regime",
+      "summary": {
+        "zh": "1938年7月签订的和约结束了查科领土争端，退伍军人出身的布施仍须为军费和进口筹措外汇。1939年4月他宣布独裁，6月又下令矿商把出口所得外汇全数交给中央银行，矛头直指帕蒂尼奥等三大锡业集团。",
+        "en": "The peace treaty of July 1938 settled the Chaco dispute, but Busch, himself a veteran, still needed foreign exchange to pay for the army and imports. He assumed dictatorial powers in April 1939. In June he ordered mining companies to surrender all export exchange to the central bank, directly challenging Patiño and the other two major tin groups."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "布施1939年4月宣布独裁后的政治力量估计，区分总统的退伍军人班底、常备军统帅和矿业资方。",
+          "en": "Estimated political influence after Busch assumed dictatorial powers in April 1939, distinguishing his veterans’ circle from the regular high command and the mining houses."
+        },
+        "items": [
+          ["neutrality", "military_dictatorship", 36, "Busch’s military socialists and Chaco veterans", "布施的军事社会主义派与查科退伍军人"],
+          ["neutrality", "conservative_nationalism", 20, "Senior officers around General Quintanilla", "金塔尼利亚将军周围的高级军官"],
+          ["neutrality", "authoritarian_conservatism", 19, "Patiño, Hochschild and Aramayo mining interests", "帕蒂尼奥、霍赫希尔德和阿拉马约三大矿业集团"],
+          ["communism", "left_socialism", 13, "Workers’ Confederation of Bolivia (CSTB) and labour delegates", "玻利维亚工人联合会与劳工代表"],
+          ["democratic", "liberalism", 9, "Displaced Liberal and Republican politicians", "失势的自由党与共和党政客"],
+          ["fascism", "falangism", 3, "Bolivian Socialist Falange", "玻利维亚社会主义长枪党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["none", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["gendarmerie", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["corvee", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年的执政集团按总统的自由党归类。战后许多军官同时也是退伍军人，1939年按其效忠布施或职业统帅部分列。",
+      "国有石油公司YPFB已经接收标准石油在玻利维亚的资产；锡矿仍属私营。1939年矿业外汇须交售央行，不能据此把整个采矿业算作国有。5月颁布的劳动法令主要影响矿区和城市，庄园上的原住民劳役仍在继续。",
+      "海军首长两期留空，的的喀喀湖上的军事运输不足以认定当时设有全国海军司令。1939年4月布施中止宪政后，原副总统巴尔迪维耶索的实际权限有争议，未据名义任期改动副手栏。"
+    ]
+  },
+  "COL": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "洛佩斯·普马雷霍把咖啡出口和关税以外的财源列为改革重点，1935年的税法要求高收入者和获得超额利润的企业多缴税。国会又在12月通过第68号法律，给分散在波哥大各处的国立大学各院系建立统一校政。",
+        "en": "Seeking revenue beyond the coffee trade and customs, López Pumarejo secured a 1935 tax law that placed more of the burden on high incomes and excess profits. In December Congress passed Law 68, bringing the scattered faculties of the National University in Bogotá under a common administration."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1935年众议院选举遭保守党抵制，自由党主导国会。此处估计执政党各派、抵制选举者和工人组织的实际政治力量。",
+          "en": "Estimated political influence under Liberal dominance after the Conservatives boycotted the 1935 Chamber election, including Liberal factions, abstentionists and organised labour."
+        },
+        "items": [
+          ["democratic", "social_liberalism", 37, "Liberal Party (López’s reform wing)", "自由党（洛佩斯改革派）"],
+          ["democratic", "liberalism", 20, "Moderate Liberals around Eduardo Santos", "爱德华多·桑托斯周围的温和自由党人"],
+          ["democratic", "conservatism", 32, "Conservative Party and Catholic electoral networks", "保守党与天主教选区组织"],
+          ["democratic", "radicalism", 8, "Gaitán’s followers from the National Revolutionary Left Union", "盖坦及原全国革命左翼联盟追随者"],
+          ["communism", "marxism_leninism", 3, "Communist Party of Colombia and affiliated labour organisers", "哥伦比亚共产党及其工运组织者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["census", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["free", "partial"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["officials", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "桑托斯上任已一年，保守党结束弃选，重返众议院。洛佩斯时期通过的第200号土地法仍在施行，1939年设立的领土信贷院则从农村住房贷款入手，把中央政府的信贷送往乡间。",
+        "en": "Santos had been in office a year, and the Conservatives had ended their electoral boycott and returned to the Chamber of Representatives. Land Law 200, passed under López, remained in force. The Territorial Credit Institute, established in 1939, was to bring government credit to the countryside through loans for rural housing."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1939年3月全国众议院选举，按议席比例粗取整：自由党约占三分之二，保守党约占三分之一。没有单独党团的政治力量列零席。",
+          "en": "Approximate shares of seats in the March 1939 national Chamber election, roughly two thirds Liberal and one third Conservative. Organisations without a separate delegation are shown with zero seats."
+        },
+        "items": [
+          ["democratic", "liberalism", 67, "Colombian Liberal Party (Santos government, including the López wing)", "哥伦比亚自由党（桑托斯政府，含洛佩斯派）"],
+          ["democratic", "conservatism", 33, "Colombian Conservative Party", "哥伦比亚保守党"],
+          ["communism", "marxism_leninism", 0, "Communist Party of Colombia", "哥伦比亚共产党"],
+          ["democratic", "social_democracy", 0, "Confederation of Colombian Workers (CTC, no separate slate)", "哥伦比亚工人联合会（无独立名单）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "refugees": ["vetted", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["officials", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "partial"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年元旦仍在当年修宪之前。当时全国总统和众议院选举对男性选民另设识字或财产等资格；1939年已取消这些资格，妇女仍无全国选举权。",
+      "1935年的抵制使保守党在议会外仍有的地方和教会影响无法从席次读出。1939年改按众议院选举，多数党内的桑托斯派、洛佩斯派和盖坦派没有可核实的独立席数，合列自由党。两大党席次仅按约数表达，工会成员随党参选也计入相应党团。",
+      "两个书签的陆军与航空栏沿用战争部长的合署口径；海军另有主管。部长名册可以确认主管部门，现有材料不足以另列航空兵实任司令。"
+    ]
+  },
+  "ECU": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "archetype": "military_regime",
+      "summary": {
+        "zh": "1935年9月，基多驻军拥立工程师费德里科·帕埃斯为最高元首。他借重国防部长恩里克斯·加略维持军队支持，也给社会主义者留下了入阁和组织工人的余地。",
+        "en": "In September 1935 the Quito garrison put the engineer Federico Páez in office as supreme chief. Páez relied on his defence minister, Enríquez Gallo, for army support, while leaving room for socialists in government and for labour organising."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1935年9月驻军拥立最高元首后的政治力量估计，计入早期政府中的社会主义者和被排除在内阁外的地区力量。",
+          "en": "Estimated political influence under the supreme chief installed by the garrison in September 1935, including socialist participants in the early government and regional forces outside it."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 27, "Páez and the supreme chief’s civil administration", "帕埃斯与最高元首府的文官"],
+          ["neutrality", "military_dictatorship", 26, "Army officers around War Minister Enríquez Gallo", "军政部长恩里克斯·加略周围的军官"],
+          ["democratic", "liberalism", 16, "Radical Liberal Party and coastal commercial circles", "激进自由党与沿海商界"],
+          ["democratic", "political_catholicism", 15, "Conservative Party and Catholic landowners of the Sierra", "保守党与高地天主教庄园主"],
+          ["democratic", "democratic_socialism", 10, "Ecuadorian Socialist Party and organised workers", "厄瓜多尔社会党与有组织工人"],
+          ["neutrality", "conservative_nationalism", 6, "Followers of the deposed Velasco Ibarra", "被赶下台的贝拉斯科·伊瓦拉的追随者"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["none", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "women": ["suffrage", "partial"],
+        "unions": ["restricted", "partial"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "strict"]
+      },
+      "development": {
+        "army_quality": "factions",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "制宪议会于1938年12月推举基多医生奥雷利奥·莫斯克拉·纳尔瓦埃斯为总统，他随即借助军队解散了这个议会。恩里克斯留下的《劳动法典》仍然有效，但1939年春教师、学生和工人发动罢课罢工时，政府以关停学校和拘捕组织者回应。",
+        "en": "In December 1938 the Constituent Assembly chose Quito physician Aurelio Mosquera Narváez as president. He soon dissolved that same assembly with army support. The Labour Code inherited from Enríquez remained in force, but the government answered the teachers’, students’ and workers’ protests of spring 1939 with school closures and arrests."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "制宪议会解散、自由党借军方支持执政下的政治力量估计；议会推选总统的票数不能代表全国党派份额。",
+          "en": "Estimated political influence under Liberal rule with army backing after the Constituent Assembly was dissolved. The assembly vote for president gives no national party shares."
+        },
+        "items": [
+          ["democratic", "liberalism", 34, "Radical Liberal Party (Mosquera and Arroyo del Río)", "激进自由党（莫斯克拉与阿罗约·德尔里奥）"],
+          ["neutrality", "military_dictatorship", 19, "Quito garrison and senior officers", "基多驻军与高级军官"],
+          ["democratic", "political_catholicism", 19, "Conservative Party and Catholic organisations in the Sierra", "保守党与高地天主教团体"],
+          ["democratic", "democratic_socialism", 12, "Ecuadorian Socialist Party, teachers and labour organisers", "厄瓜多尔社会党、教师与工运组织者"],
+          ["neutrality", "conservative_nationalism", 12, "Velasquista movement", "贝拉斯科派运动"],
+          ["communism", "marxism_leninism", 4, "Communist Party of Ecuador", "厄瓜多尔共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["census", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "women": ["suffrage", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "leader",
+        "bookmark": "hoi4_1936",
+        "current": ["Federico Páez", "费德里科·帕埃斯"],
+        "suggested": ["Federico Páez (Encargado del Mando Supremo)", "费德里科·帕埃斯（执掌最高权力）"],
+        "basis": "元旦时帕埃斯的正式身份是1935年9月上台的最高权力执掌者；到1937年制宪议会召开才改称临时总统。建议在本期标明任职身份。"
+      }
+    ],
+    "notes": [
+      "剧本政体疑误：1936年将执政方列为民主派。帕埃斯本人是文官，却由驻军拥立，以最高元首身份行使非常权力；执政项取其个人政府，另列支持他的军官。1939年执政者才是有党籍的激进自由党总统。",
+      "1929年宪法承认能读写的妇女有投票权。1936年元旦没有可行使这项权利的全国选举；1939年妇女参政仍受识字资格限制。",
+      "高地庄园中的瓦西蓬戈佃户以劳役换取小块土地。劳役项只反映这种庄园义务；1938年《劳动法典》的工时与工资规定在乡间落实有限。",
+      "军种栏中恩里克斯·加略和加洛·普拉萨的重复记录按国防部长统辖军种理解，无法据此认定各自兼任舰队或飞行部队的作战指挥官。"
+    ]
+  },
+  "PRU": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1933年桑切斯·塞罗遇刺后，制宪议会选出将军奥斯卡·贝纳维德斯完成总统任期。与哥伦比亚的莱蒂西亚争端已由1934年的里约议定书收束，但国内的和解只维持了片刻：哈亚·德拉托雷重新转入地下，北海岸种植园仍是阿普拉党的据点。",
+        "en": "After Sánchez Cerro’s assassination in 1933, the Constituent Congress chose General Óscar Benavides to complete his term. The 1934 Rio protocol settled the Leticia dispute with Colombia. The domestic truce proved shorter: Haya de la Torre was back in hiding, and the northern coastal plantations remained an Aprista stronghold."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "议会推选将军继任、阿普拉党遭禁的局势下对政治力量的估计，计入无法以本党名义参选的组织。",
+          "en": "Estimated political influence under a general selected by Congress, including APRA and other groups unable to contest elections under their own names."
+        },
+        "items": [
+          ["neutrality", "military_dictatorship", 32, "Benavides government and loyal army commanders", "贝纳维德斯政府与效忠总统的陆军将领"],
+          ["democratic", "democratic_socialism", 26, "Peruvian Aprista Party (APRA, underground)", "秘鲁阿普拉党（地下）"],
+          ["neutrality", "authoritarian_conservatism", 18, "Export oligarchy and former Civilista networks", "出口业寡头与原文官党人脉"],
+          ["fascism", "fascism", 14, "Revolutionary Union of Luis A. Flores", "路易斯·弗洛雷斯的革命联盟"],
+          ["democratic", "liberalism", 7, "Independent constitutional opposition around Luis Antonio Eguiguren", "路易斯·安东尼奥·埃吉古伦周围的独立宪政派"],
+          ["communism", "marxism_leninism", 3, "Peruvian Communist Party and clandestine labour organisers", "秘鲁共产党与地下工运组织者"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "general"],
+        "franchise": ["census", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["political_police", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "workhours": ["eight", "partial"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1936年大选遭作废后，国会把贝纳维德斯的任期延长了三年。1939年2月，内政部长罗德里格斯·拉米雷斯趁总统离开利马夺取政府宫，当天兵败身亡。6月的公民投票扩大了总统职权，10月的继任选举尚未举行。",
+        "en": "After the 1936 election was annulled, Congress extended Benavides’s term by three years. In February 1939 Interior Minister Rodríguez Ramírez seized the presidential palace while Benavides was away from Lima and was killed the same day. A June plebiscite enlarged presidential powers, with the succession election still due in October."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1936年大选作废、1939年6月就修宪举行公投后的政治力量估计。公投没有产生分党票数。",
+          "en": "Estimated political influence after the 1936 election was annulled and the June 1939 constitutional plebiscite held. The plebiscite produced no party vote."
+        },
+        "items": [
+          ["neutrality", "military_dictatorship", 34, "Benavides government and loyal garrisons", "贝纳维德斯政府与效忠总统的驻军"],
+          ["democratic", "democratic_socialism", 24, "Peruvian Aprista Party and northern labour networks", "秘鲁阿普拉党与北海岸劳工组织"],
+          ["democratic", "liberalism", 19, "Manuel Prado’s electoral coalition and banking circles", "曼努埃尔·普拉多的竞选联盟与银行界"],
+          ["democratic", "conservatism", 13, "National Patriotic Front of José Quesada", "何塞·克萨达的民族爱国阵线"],
+          ["fascism", "fascism", 7, "Revolutionary Union (Flores in exile)", "革命联盟（弗洛雷斯流亡中）"],
+          ["communism", "marxism_leninism", 3, "Peruvian Communist Party", "秘鲁共产党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "general"],
+        "franchise": ["census", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["political_police", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["military_rule", "general"],
+        "arms_limits": ["rearming", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两个书签均将秘鲁列为法西斯。贝纳维德斯以陆军和保守精英为依托；穿黑衫、采用法西斯组织方式的是弗洛雷斯的革命联盟，二者分列。",
+      "阿普拉党当时兼有反帝民族主义、劳工组织和中产改革派，用民主社会主义近似其社会基础。1939年的普拉多、克萨达两项表示竞选联盟的影响，未使用10月的票数。",
+      "1936年8月第8433号法创设强制工人社会保险，故只在1939年列入。山地庄园佃户提供的劳役与已废除的全国公路劳役制度分开判断。",
+      "海军与航空两栏按海军航空部部长的合署口径记录，1936年的梅尔卡多和1939年的萨尔迪亚斯均不另作两名军官。"
+    ]
+  },
+  "VEN": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "胡安·比森特·戈麦斯于1935年12月17日在马拉凯去世，陆海军部长埃莱亚萨尔·洛佩斯·孔特雷拉斯将军接掌总统职权。首都街头出现针对戈麦斯亲信的示威，流亡者开始返乡，而各州军政长官和马拉开波湖畔的外国石油公司仍掌握着各自的地盘。",
+        "en": "Juan Vicente Gómez died at Maracay on 17 December 1935, and his war and navy minister, General Eleazar López Contreras, assumed the presidency. Demonstrators turned on Gómez’s associates in Caracas and exiles began to return. State governors and the foreign oil companies around Lake Maracaibo still held sway in their respective territories."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "戈麦斯去世后军政交接下的政治力量估计，按政府、地方旧部、石油利益及尚在重组的反对派区分。",
+          "en": "Estimated political influence during the succession after Gómez’s death, distinguishing the new executive, provincial Gomecistas, oil interests and the opposition just beginning to regroup."
+        },
+        "items": [
+          ["neutrality", "military_dictatorship", 34, "López Contreras and the regular officer corps", "洛佩斯·孔特雷拉斯与职业军官团"],
+          ["neutrality", "authoritarian_conservatism", 30, "Gomecista governors, family clients and estate owners", "戈麦斯派州长、家族门客与庄园主"],
+          ["democratic", "conservatism", 17, "Oil concessionaires and their Venezuelan commercial allies", "石油特许经营商与委内瑞拉商界盟友"],
+          ["democratic", "radicalism", 11, "Generation of 1928 student leaders and returning exiles", "一九二八年一代学生领袖与回国流亡者"],
+          ["democratic", "social_democracy", 5, "Independent oilfield and port labour organisers", "油田与港口的独立劳工组织者"],
+          ["communism", "marxism_leninism", 3, "Communist Party of Venezuela (clandestine cells)", "委内瑞拉共产党（秘密支部）"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["political_police", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["ten", "nominal"],
+        "pensions": ["officials", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "洛佩斯·孔特雷拉斯用石油收入修路，并由1936年成立的卫生与社会救济部组织灭疟。1936年的《劳动法》给工会取得合法地位的途径，但总统下令结束马拉开波油区的罢工后，又于1937年将贝坦科尔特等反对派领袖驱逐出境。",
+        "en": "López Contreras used oil revenues to build roads, and the Ministry of Health and Social Assistance established in 1936 organised malaria control. The 1936 Labour Law gave unions a route to legal recognition. After ordering an end to the oil strike around Lake Maracaibo, the president expelled Betancourt and other opposition leaders in 1937."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1936年宪法下由国会选举总统、左翼公开活动受限时的政治力量估计，计入合法地方组织与地下政团。",
+          "en": "Estimated influence under the 1936 constitution, with the president elected by Congress and open activity on the left restricted. Legal local organisations and clandestine groups are included."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 38, "López Contreras administration and its administrative reformers", "洛佩斯·孔特雷拉斯政府与行政改革派"],
+          ["neutrality", "military_dictatorship", 21, "War Minister Medina Angarita and the career officers", "陆海军部长梅迪纳·安加里塔与职业军官"],
+          ["democratic", "conservatism", 17, "Oil concessionaires, importers and provincial landowners", "石油特许经营商、进口商与各州庄园主"],
+          ["democratic", "social_democracy", 12, "National Democratic Party (PDN, underground)", "民族民主党（地下）"],
+          ["democratic", "political_catholicism", 6, "National Student Union and Catholic associations", "全国学生联合会与天主教社团"],
+          ["communism", "marxism_leninism", 6, "Communist Party of Venezuela and oilfield militants", "委内瑞拉共产党与油田工运积极分子"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "general"],
+        "franchise": ["census", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["political_police", "general"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "leader",
+        "bookmark": "hoi4_1936",
+        "current": ["Eleazar López Contreras", "埃莱亚萨尔·洛佩斯·孔特雷拉斯"],
+        "suggested": ["Eleazar López Contreras (acting president)", "埃莱亚萨尔·洛佩斯·孔特雷拉斯（代行总统职权）"],
+        "basis": "戈麦斯于1935年12月17日去世，洛佩斯先接掌余下任期。国会到1936年4月才选举他出任新一届总统，两个书签宜区别标示。"
+      }
+    ],
+    "notes": [
+      "剧本政体疑误：两个书签均列为法西斯。1936年元旦的权力来自戈麦斯留下的军政体系；1939年洛佩斯已引入公共卫生和劳工行政，仍藉军队、国会间选及反共产主义条款控制政治。两期均未见执政的法西斯群众政党。",
+      "1936年的显贵选举指决定总统继任的国会层级；1939年的资格限制指可参加基层选举的识字男子。国会仍选举总统，地方票数不宜换算成总统候选人支持率。",
+      "1928年《劳动法》规定九小时工作日，执行有限，1936年元旦按最接近的十小时档表示。1936年7月的新法改定八小时工作日。",
+      "石油项包括本地承包商和进口商借特许权施加的影响。石油生产设备远胜一般工场，两期工业基础取全国水平；国库收入仍以石油租税和关税为重。",
+      "陆、海军栏均由同一名陆海军部长主管；1939年政府副手与内政部长同为彼得里，按既有合署口径处理。"
+    ]
+  }
+}

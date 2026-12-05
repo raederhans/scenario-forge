@@ -1,0 +1,795 @@
+{
+  "ALB": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "索古一世在 1935 年菲耶尔叛乱失败后任命迈赫迪·弗拉舍里组阁。新首相希望整顿官署和财政，但王宫仍掌握宪兵与地方任命，修路和维持军队又有赖于同意大利谈妥贷款。",
+        "en": "After the failed Fier uprising of 1935, King Zog appointed Mehdi Frashëri to form a cabinet. Frashëri wanted to reform public administration and finance, but the palace controlled the gendarmerie and local appointments, and paying for roads and the army depended on loan negotiations with Italy."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "索古王国间接选举与王室任命制下的政治力量估计。",
+          "en": "Estimated influence under Zog’s system of indirect elections and royal appointments."
+        },
+        "items": [
+          ["neutrality", "monarchism", 36, "Zog’s palace and royal household", "索古王宫与王室近臣"],
+          ["neutrality", "authoritarian_conservatism", 17, "Mehdi Frashëri’s reform cabinet and civil servants", "迈赫迪·弗拉舍里的改革内阁与文官"],
+          ["neutrality", "traditional_authority", 18, "Landowning beys of central and southern Albania", "中南部的贝伊地主"],
+          ["neutrality", "conservative_nationalism", 14, "Army officers and the Royal Gendarmerie", "陆军军官与王家宪兵"],
+          ["neutrality", "traditional_authority", 9, "Northern highland chiefs (bajraktars)", "北部山区的旗长"],
+          ["democratic", "radicalism", 6, "Republican opponents and émigrés around Fan Noli", "共和派反对人士与范·诺利周围的流亡者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "partial"],
+        "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["legal", "partial"],
+        "monetary": ["gold_standard", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "partial"],
+        "training": ["drill", "general"],
+        "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "pre_industrial",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "basic",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "puppet_regime",
+      "summary": {
+        "zh": "意军 4 月 7 日登陆，索古出走；地拉那的制宪会议随后把王冠献给意大利国王维托里奥·埃马努埃莱三世。维拉齐主持本地内阁，王国总督雅科莫尼代表新君主行使权力，外交与军队指挥已并入意大利体系。",
+        "en": "Italian troops landed on 7 April and Zog fled. An assembly in Tirana offered the crown to Victor Emmanuel III of Italy. Vërlaci heads the local cabinet, Lieutenant-General of the Crown Jacomoni acts for the new sovereign, and diplomacy and military command have passed into Italian hands."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "意大利占领和两国共戴一君体制下的政治力量估计，按地拉那的内阁、党组织与驻军各自能支配的事务划分。",
+          "en": "Estimated influence under occupation and the union of the crowns, distinguishing the cabinet in Tirana, the party apparatus and the occupying authorities."
+        },
+        "ruling": 0,
+        "items": [
+          ["fascism", "fascism", 30, "Vërlaci cabinet and the Albanian Fascist Party under Tefik Mborja", "维拉齐内阁与泰菲克·姆博里亚主持的阿尔巴尼亚法西斯党"],
+          ["neutrality", "colonial_administration", 34, "Jacomoni’s lieutenancy, Italian advisers and occupation command", "雅科莫尼总督府、意大利顾问与占领军司令部"],
+          ["neutrality", "traditional_authority", 16, "Landowners and local notables cooperating with the new regime", "与新政权合作的地主和地方显贵"],
+          ["neutrality", "monarchism", 9, "Zogist loyalists and former royal officers", "拥护索古的保王派与原王国军官"],
+          ["democratic", "national_liberation", 8, "Nationalist opponents of the occupation", "反对占领的民族主义者"],
+          ["communism", "marxism_leninism", 3, "Communist circles in Korçë and other towns", "科尔察等城市的共产主义小组"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["propaganda", "general"],
+        "assembly": ["banned", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["settler", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["legal", "partial"],
+        "monetary": ["managed", "strict"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "general"],
+        "training": ["basic", "partial"],
+        "civil_military": ["military_rule", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "contested"
+      }
+    },
+    "people_review": [
+      {
+        "post": "foreign_minister",
+        "bookmark": "hoi4_1939",
+        "current": ["Galeazzo Ciano", "加莱阿佐·齐亚诺"],
+        "suggested": ["", ""],
+        "basis": "按本国外交部长取人。1939 年 6 月两国外交机构合并，杰米尔·迪诺的本地部长任期结束。齐亚诺在罗马以意大利外交大臣身份承接事务，此时地拉那已无独立的外交部长席位。"
+      }
+    ],
+    "notes": [
+      "剧本政体疑误：1939 年仍标 neutrality。维拉齐的本地政府和唯一合法的阿尔巴尼亚法西斯党列作执政力量；总督府与占领军虽有更大的实际决定权，却不占本地执政党一席。",
+      "1936 年以中南部庄园代表土地所有权，北部山区另有家族共有地与习惯法。战前金法郎与占领后挂钩里拉的法郎分列；1939 年石油开采与意资工程足以构成初步工业，但多数生产仍依靠人畜力。",
+      "1939 年共产主义力量按地方小组列入，全国性的阿尔巴尼亚共产党要到 1941 年才成立。1936 年军职按王国军队取人，1939 年古佐尼按驻阿意军司令理解。海军并入意军后无独立部队首长，两期均未列本国空军首长。"
+    ]
+  },
+  "AND": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1933 年改革把投票权从户主扩大到全体成年男性公民。总议长佩雷·托雷斯主持六个堂区选出的山谷总委员会；恩坎普的新水电站已开始对外送电，特许公司修筑的公路也方便了山民往返法国和西班牙。",
+        "en": "The suffrage movement of 1933 won the vote for adult male citizens who were not heads of households. Syndic General Pere Torres presides over a council elected by the six parishes. The new hydroelectric station at Encamp already sells power across the border, and roads built under the concession have improved access to both frontiers."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "双采邑君主制下的政治力量估计。堂区选举产生个人议员，联席亲王另有任命代表和行使司法权的渠道。",
+          "en": "Estimated political influence under the co-principality. Parishes elected individual councillors, while the co-princes appointed representatives and exercised judicial powers."
+        },
+        "items": [
+          ["neutrality", "traditional_authority", 32, "Syndic General Pere Torres and the General Council majority", "总议长佩雷·托雷斯与总委员会多数派"],
+          ["neutrality", "traditional_authority", 24, "Parish councils and established pastoral households", "堂区议事会与经营牧场的老户"],
+          ["democratic", "radicalism", 18, "Male-suffrage reformers and Andorran émigré associations", "男性普选改革派与旅外安道尔人社团"],
+          ["neutrality", "clerical_authoritarianism", 14, "Episcopal co-prince’s representative and parish clergy", "主教亲王代表与堂区神职人员"],
+          ["neutrality", "traditional_authority", 12, "French co-prince’s representative and officials", "法国亲王代表及其属官"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["free", "partial"],
+        "assembly": ["free", "partial"],
+        "religion": ["state_church", "general"],
+        "policing": ["civil_police", "partial"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "partial"],
+        "women": ["working", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "child_labour": ["legal", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["none", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "partial"],
+        "training": ["drill", "nominal"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["not_ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "西班牙内战结束后，总议长弗朗塞斯克·凯拉特仍要处理难民越过山口、边境通商和补给的问题。法国宪兵从 1936 年起进驻山谷，维持秩序已不只靠堂区召集的民兵；国内税收与牧地仍由总委员会和各堂区分管。",
+        "en": "With the Spanish Civil War over, Syndic General Francesc Cairat still has to deal with refugees crossing the passes, frontier trade and supplies. French gendarmes have been in the valleys since 1936, supplementing the parish militia, while the General Council and parishes retain their respective powers over revenue and pasture."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "西班牙内战结束后双亲王与总委员会分掌权力下的政治力量估计，法国派驻宪兵单列在法方代表项内。",
+          "en": "Estimated influence shared between the co-princes and the General Council after the Spanish Civil War, including the French gendarmes with the French representative."
+        },
+        "items": [
+          ["neutrality", "traditional_authority", 34, "Syndic General Francesc Cairat and his council supporters", "总议长弗朗塞斯克·凯拉特与支持他的总委员"],
+          ["neutrality", "traditional_authority", 20, "Parish councils and common-pasture households", "堂区议事会与有公地放牧权的农牧户"],
+          ["neutrality", "traditional_authority", 21, "French co-prince’s representative and Baulard’s gendarmes", "法国亲王代表与博拉尔宪兵队"],
+          ["neutrality", "clerical_authoritarianism", 15, "Bishop of Urgell’s representatives and parish clergy", "乌赫尔主教的代表与堂区神职人员"],
+          ["democratic", "regionalism", 10, "Reform-minded voters and Andorran associations abroad", "主张改革的选民与旅外安道尔人社团"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["free", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["state_church", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["asylum", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "partial"],
+        "women": ["working", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "child_labour": ["legal", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["none", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "partial"],
+        "training": ["drill", "nominal"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["not_ratified", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "当时有六个堂区。堂区议员以个人身份当选，没有可据以分配亲王代表、堂区显贵和改革派的全国党派票数。两期按这些人在议会、司法与治安上的权限估计；法国席指亲王派驻本地的代表。",
+      "共有牧场主要指高山夏牧地，谷底农田亦有私产。电站和公路是特许经营的大工程，手工设备档取多数农户与作坊。货币档表示借用法国法郎和西班牙比塞塔，本地没有独立发行机关。",
+      "总议长与副议长分居前两栏，总议长兼列的外交、财政按其处理对外联络和委员会收支理解。1939 年治安栏取法方宪兵指挥博拉尔。陆军质量以堂区民兵作近似，两期均无常备三军首长。"
+    ]
+  },
+  "GRE": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "乔治二世在 1935 年 11 月返国，任命无党派的德梅尔齐斯组织看守内阁，并赦免了一批参与三月兵变的韦尼泽洛斯派人士。军内清洗留下的裂痕尚未弥合，人民党与自由党都在为 1 月 26 日的议会选举拉票。",
+        "en": "George II returned in November 1935, appointed the independent Demertzis to head a caretaker cabinet and granted an amnesty to Venizelists involved in the March revolt. The officer corps remains divided by the purges, and the People’s Party and the Liberals are canvassing for the parliamentary election on 26 January."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "王政复辟后看守内阁下的政治力量估计。韦尼泽洛斯派抵制了 1935 年 6 月议会选举，11 月王政公投也未产生新的执政多数。",
+          "en": "Estimated influence under the caretaker cabinet after the restoration. The Venizelists boycotted the June 1935 parliamentary election, and the November monarchy plebiscite did not return a governing majority."
+        },
+        "ruling": 0,
+        "items": [
+          ["neutrality", "monarchism", 15, "Demertzis caretaker cabinet and the king’s advisers", "德梅尔齐斯看守内阁与国王顾问"],
+          ["democratic", "conservatism", 27, "People’s Party of Panagis Tsaldaris", "帕纳伊斯·察尔达里斯的人民党"],
+          ["democratic", "liberalism", 28, "Liberal Party and allied Venizelists", "自由党与韦尼泽洛斯派盟友"],
+          ["neutrality", "conservative_nationalism", 15, "Kondylis and the royalist officers of the National Radical Party", "孔季利斯与民族激进党的保王派军官"],
+          ["communism", "marxism_leninism", 8, "Communist Party of Greece and militant trade unionists", "希腊共产党与激进工会人士"],
+          ["neutrality", "authoritarian_conservatism", 7, "Ioannis Metaxas’s Freethinkers’ Party", "扬尼斯·梅塔克萨斯的自由思想者党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["gendarmerie", "general"],
+        "refugees": ["asylum", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "factions",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "contested"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "authoritarian_conservative",
+      "summary": {
+        "zh": "梅塔克萨斯凭国王支持统治已满三年，议会仍未复会，马尼亚达基斯的保安机关追查地下共产党，国家青年组织则把学生编入队列。意大利 4 月占领阿尔巴尼亚，使希腊西北边境直接面对意军；英法随后向希腊提供了独立保证。",
+        "en": "Metaxas has ruled with the king’s backing for three years. Parliament remains closed, Maniadakis’s security services pursue the underground Communists, and the National Youth Organisation enrols schoolchildren. Italy’s occupation of Albania in April brought its forces to the northwestern frontier and prompted Britain and France to guarantee Greek independence."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "八月四日政权解散议会、禁止政党活动后的政治力量估计。",
+          "en": "Estimated political influence under the Fourth of August regime after the dissolution of parliament and suppression of party activity."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 34, "Metaxas cabinet, security apparatus and regime officials", "梅塔克萨斯内阁、保安机关与政权官员"],
+          ["neutrality", "monarchism", 25, "George II’s court and the royalist officer corps", "乔治二世的宫廷与保王派军官团"],
+          ["democratic", "liberalism", 15, "Venizelist Liberal networks in exile and at home", "国内与流亡的韦尼泽洛斯派自由党人士"],
+          ["democratic", "conservatism", 9, "Former People’s Party deputies and local patrons", "原人民党议员与地方支持者"],
+          ["fascism", "ultranationalism", 9, "Authoritarian nationalist organisers in the National Youth Organisation (EON)", "国家青年组织（EON）中的威权民族主义骨干"],
+          ["communism", "marxism_leninism", 8, "Communist Party of Greece and underground labour organisers", "地下希腊共产党与工运组织者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["propaganda", "strict"],
+        "assembly": ["banned", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["political_police", "strict"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "strict"],
+        "women": ["traditional", "general"],
+        "minorities": ["assimilation", "strict"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "general"],
+        "wages": ["sectoral", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年 1 月 1 日由国王委任的无党派看守内阁执政，自由党和人民党各有更多支持者，组阁权仍在王室。后来 1 月 26 日选出的议席不能用于元旦。",
+      "1939 年八月四日政权没有建立执政群众党。梅塔克萨斯的行政班底、支持国王的军官、青年组织骨干分别估计；青年组织一项只计其组织者，未将入队儿童算作政治支持者。",
+      "土地档反映两战间分地、难民定居后的小农经济。1936 年女性仅有受资格限制的市政选举权。工人社会保险机构 IKA 于 1937 年开始给付，1939 年疾病与养老保险主要覆盖城市雇员。",
+      "任期表首栏是首相，两期依次为德梅尔齐斯、梅塔克萨斯，二人亦兼外交；第二栏展示国王乔治二世。军职按各军种参谋机关取人，1939 年萨克拉里乌任海军参谋长，舰队司令另有其人。"
+    ]
+  },
+  "POR": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1933 年宪法下的第一届国民议会已开会近一年，全部议席都在萨拉查的国民联盟手中。工人与雇主被编入分立的法团组织，罢工受到禁止；罗朗·普雷图追随者在 1935 年试图以兵变推翻政府，也已遭到镇压。",
+        "en": "The first National Assembly under the 1933 constitution has been sitting for nearly a year, with every seat held by Salazar’s National Union. Workers and employers are organised separately under the corporative system, and strikes are banned. An attempted revolt involving followers of Rolão Preto was suppressed in 1935."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "新国家体制下的政治力量估计。1934 年国民议会选举只有国民联盟名单，按议席无法区分总统、军方和法团的影响。",
+          "en": "Estimated influence in the Estado Novo. Only the National Union stood in the 1934 Assembly election, so seats do not measure the separate weight of the president, armed forces and corporations."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 37, "Salazar’s National Union and ministerial circle", "萨拉查的国民联盟与内阁班底"],
+          ["neutrality", "military_dictatorship", 23, "President Carmona and officers of the 1926 movement", "卡尔莫纳总统与参加 1926 年政变的军官"],
+          ["neutrality", "clerical_authoritarianism", 13, "Catholic hierarchy and Catholic Action networks", "天主教会高层与天主教进行会社团"],
+          ["neutrality", "traditional_authority", 10, "Employers’ guilds and southern estate owners", "雇主公会与南部庄园主"],
+          ["democratic", "radicalism", 8, "Republican opposition and exiles of the First Republic", "共和派反对人士与第一共和国流亡者"],
+          ["fascism", "integralism", 5, "Rolão Preto’s dissident National Syndicalists", "罗朗·普雷图的反政府国家工团派"],
+          ["communism", "anarchism", 4, "Underground General Confederation of Labour (CGT) militants", "地下劳工总联合会（CGT）的无政府工团派"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "general"],
+        "franchise": ["single_list", "general"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "partial"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "strict"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["estates", "partial"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "佛朗哥取得胜利前夕，萨拉查于 3 月 17 日同西班牙签署友好互不侵犯条约，同时保留葡英同盟。国内由葡萄牙军团组织反共志愿者，政治警察则把一部分反对派囚徒押往佛得角的塔拉法尔营。",
+        "en": "On 17 March, shortly before Franco’s victory, Salazar signed a treaty of friendship and non-aggression with Spain while retaining the British alliance. At home the Portuguese Legion organises anti-communist volunteers, and the political police have sent opposition prisoners to the Tarrafal camp in Cape Verde."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1938 年无竞争的国民议会选举后，新国家体制下的政治力量估计。",
+          "en": "Estimated political influence in the Estado Novo after the uncontested National Assembly election of 1938."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 44, "National Union and Salazar’s cabinet", "国民联盟与萨拉查内阁"],
+          ["neutrality", "conservative_nationalism", 17, "Carmona’s presidential circle and senior officers", "卡尔莫纳总统身边的保守军官"],
+          ["neutrality", "clerical_authoritarianism", 12, "Catholic hierarchy and Catholic Action", "天主教会高层与天主教进行会"],
+          ["neutrality", "traditional_authority", 10, "Corporative Chamber employers and estate interests", "法团院中的雇主与大地产代表"],
+          ["fascism", "ultranationalism", 8, "Militant nationalist wing of the Portuguese Legion", "葡萄牙军团中的激进民族主义派"],
+          ["democratic", "radicalism", 5, "Republican opposition and exiles", "共和派反对人士与流亡者"],
+          ["communism", "marxism_leninism", 4, "Underground Portuguese Communist Party", "地下葡萄牙共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["single_list", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "partial"],
+        "policing": ["political_police", "strict"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "strict"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["camps", "partial"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "strict"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["estates", "partial"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "国民联盟统一提名议员，另有财产、识字和学历等选民资格。女性投票权只及符合较高教育等条件的少数人。卡尔莫纳的军人支持者与内阁文官分列；1939 年国民联盟的权重上升，萨拉查已兼掌外交和陆军部。",
+      "1933 年宪法沿用政教分离，天主教会却有组织学校、慈善和社团的优势，故取部分执行。两期均早于 1940 年与教廷签署的协约。",
+      "本土工时与社保主要覆盖城镇雇员，集体合同由获认可的法团组织签订。1935 年开始建立分行业的保险基金。土地项侧重阿连特茹的大庄园，北方以小块农田为多。",
+      "土著法典与强制用工取自安哥拉、莫桑比克等非洲属地；塔拉法尔于 1936 年秋收押首批政治犯，仅在后一书签体现。埃斯库多当时随英镑浮动。",
+      "首栏为部长会议主席萨拉查，第二栏为总统卡尔莫纳。萨拉查两期兼掌财政，外交从蒙泰罗转由他兼任。航空栏按陆军航空兵取人，海军另有航空部队。"
+    ]
+  },
+  "SMN": {
+    "archetype": "fascist",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "蒂塔诺山上仍每半年更换两名执政官，但大议会的席位在 1932 年已由法西斯单一名单包揽，外交国务秘书朱利亚诺·戈齐得以跨越任期掌握实权。1932 年通车的电气铁路把首都接到了意大利的里米尼，山上的采石场、店铺和旅馆都靠山下的市场。",
+        "en": "Two Captains Regent still take office every six months on Monte Titano, but a single Fascist list took all the Council seats in 1932. Foreign Secretary Giuliano Gozi wields power across successive regencies. The electric railway opened in 1932 links the capital to Rimini, the Italian market for its quarries, shops and hotels."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "法西斯党垄断大议会选举提名下的政治力量估计，兼计地方互助团体与流亡反对派。",
+          "en": "Estimated influence under the Fascist monopoly on Council nominations, including local associations and the opposition in exile."
+        },
+        "items": [
+          ["fascism", "fascism", 52, "Sammarinese Fascist Party and Giuliano Gozi’s secretariat", "圣马力诺法西斯党与朱利亚诺·戈齐的国务秘书班底"],
+          ["neutrality", "traditional_authority", 19, "Established council families and local landowners", "大议会中的传统家族与本地地主"],
+          ["democratic", "political_catholicism", 12, "Parish clergy and Catholic associations", "堂区教士与天主教社团"],
+          ["democratic", "democratic_socialism", 12, "Socialist Party veterans, mutual-aid organisers and exiles", "社会党旧部、互助组织者与流亡人士"],
+          ["democratic", "radicalism", 5, "Democratic republicans and liberal professionals", "民主共和派与自由派专业人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["single_list", "strict"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "partial"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["gold_standard", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938 年的单一名单选举延续了戈齐派对大议会的控制。1939 年 3 月 31 日，共和国同意大利签订《友好睦邻公约》，重新订定两国间的关税、司法协助和财政安排；意大利里拉在境内流通，共和国仍由两名执政官共同署令。",
+        "en": "The single-list election of 1938 renewed Gozi’s hold on the Council. On 31 March 1939 the republic signed a Convention of Friendship and Good Neighbourliness with Italy covering customs, judicial assistance and financial arrangements. Italian lire circulate in the republic, whose two Captains Regent still issue decrees jointly."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1938 年单一名单连任、对意公约续订后的政治力量估计。",
+          "en": "Estimated influence after the single-list election of 1938 and the new convention with Italy."
+        },
+        "items": [
+          ["fascism", "fascism", 57, "Sammarinese Fascist Party and the Gozi administration", "圣马力诺法西斯党与戈齐政府"],
+          ["neutrality", "traditional_authority", 18, "Conservative councillors and property-owning families", "保守派大议员与有产家族"],
+          ["democratic", "political_catholicism", 11, "Catholic parish networks and lay associations", "天主教堂区与平信徒社团"],
+          ["democratic", "democratic_socialism", 10, "Socialist networks among emigrants and working families", "侨民及工人家庭中的社会党人"],
+          ["democratic", "radicalism", 4, "Republican democrats outside the Fascist list", "法西斯名单之外的共和民主派"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["single_list", "strict"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "partial"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1932 年与 1938 年两次选举均只有法西斯名单。堂区、家族与流亡者的影响通过人事和互助关系估计；不以意大利国家法西斯党充作本地政府。",
+      "货币档随意大利里拉取值，意大利在 1936 年秋贬值并脱离原有金平价。电气铁路与采石业是当地经济特色，电气化未普及到多数作坊和农田。",
+      "军队档按传统民兵和卫队取值。戈齐以外交国务秘书身份居首，第二人物栏用蓬佩奥·里吉代表当届执政官；每届实为两人共同任职。现有资料不足以在两个书签分别补齐另一名执政官。内陆共和国无海军，亦无独立空军。"
+    ]
+  },
+  "YUG": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "彼得二世尚未成年，保罗亲王主持摄政。斯托亚迪诺维奇在 1935 年组阁后，把塞尔维亚激进派、科罗舍茨的斯洛文尼亚人民党和斯帕霍的南斯拉夫穆斯林组织结成执政联盟；马切克领导的克罗地亚农民党仍在野，要求扩大克罗地亚自治权。",
+        "en": "Peter II is still a minor and Prince Paul heads the regency. After forming a cabinet in 1935, Stojadinović brought Serbian Radicals, Korošec’s Slovene People’s Party and Spaho’s Yugoslav Muslim Organisation into the governing coalition. Maček’s Croatian Peasant Party remains in opposition and wants an end to centralism."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "摄政与公开投票制下的政治力量估计。1935 年 5 月的官派名单由耶夫蒂奇领衔；6 月更换首相，新执政联盟的三支力量按入阁后的影响分别估计。",
+          "en": "Estimated influence under the regency and open voting. Jevtić led the government list in May 1935; after the change of premier in June the three elements of the new coalition are estimated separately."
+        },
+        "ruling": 0,
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 25, "Stojadinović’s Radicals in the Yugoslav Radical Union (JRZ)", "南斯拉夫激进联盟（JRZ）中斯托亚迪诺维奇的激进派"],
+          ["neutrality", "monarchism", 19, "Prince Paul’s regency and senior royal officers", "保罗亲王的摄政委员会与王国高级军官"],
+          ["democratic", "agrarianism", 24, "Croatian Peasant Party and its Peasant–Democratic Coalition allies", "克罗地亚农民党与农民民主联盟盟友"],
+          ["democratic", "political_catholicism", 10, "Korošec’s Slovene People’s Party wing of the JRZ", "激进联盟中科罗舍茨的斯洛文尼亚人民党派"],
+          ["neutrality", "traditional_authority", 7, "Spaho’s Yugoslav Muslim Organisation wing of the JRZ", "激进联盟中斯帕霍的南斯拉夫穆斯林组织派"],
+          ["neutrality", "conservative_nationalism", 9, "Jevtić and the Yugoslav National Party old guard", "耶夫蒂奇与南斯拉夫民族党旧部"],
+          ["democratic", "liberalism", 6, "Serbian Democratic and Agrarian opposition groups", "塞尔维亚民主党与农民派反对团体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"],
+        "policing": ["gendarmerie", "strict"],
+        "immigration": ["selective", "general"],
+        "refugees": ["asylum", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "保罗亲王在 2 月撤换斯托亚迪诺维奇，交给新首相茨韦特科维奇的首要事务，是同马切克谈妥克罗地亚的地位。双方仍在磋商自治地区的边界以及由贝尔格莱德保留哪些职权；德国已是重要贸易伙伴，意军又在 4 月进驻南部邻国阿尔巴尼亚。",
+        "en": "Prince Paul dismissed Stojadinović in February and tasked the new premier, Cvetković, with reaching a settlement with Maček over Croatia. The boundaries of the proposed autonomous territory and the powers to be retained by Belgrade are still under negotiation. Germany is a major trading partner, and Italian troops have occupied neighbouring Albania since April."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1938 年 12 月议会选举和次年 2 月换相后，摄政体制下的政治力量估计。政府名单得票约 54%，马切克联合反对派约 45%；公开投票和多数奖励席使议席严重偏向政府。",
+          "en": "Estimated influence under the regency after the December 1938 election and the change of premier in February. The government list polled about 54% and Maček’s united opposition about 45%; open voting and the seat bonus heavily favoured the government."
+        },
+        "ruling": 0,
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 21, "Cvetković cabinet and its supporters in the Yugoslav Radical Union", "茨韦特科维奇内阁与激进联盟内的支持者"],
+          ["democratic", "agrarianism", 28, "Maček’s Croatian Peasant Party and its Peasant–Democratic Coalition partners", "马切克的克罗地亚农民党与农民民主联盟伙伴"],
+          ["neutrality", "monarchism", 20, "Prince Paul’s regency and the royal officer corps", "保罗亲王的摄政委员会与王国军官团"],
+          ["democratic", "political_catholicism", 9, "Slovene People’s Party wing around Anton Korošec", "安东·科罗舍茨的斯洛文尼亚人民党派"],
+          ["neutrality", "traditional_authority", 6, "Bosnian Muslim politicians of the Yugoslav Muslim Organisation", "南斯拉夫穆斯林组织中的波斯尼亚穆斯林人士"],
+          ["democratic", "liberalism", 8, "Serbian opposition Democrats, Radicals and Agrarians", "塞尔维亚反对派中的民主党人、激进党人与农民派"],
+          ["neutrality", "conservative_nationalism", 5, "Supporters of the ousted premier Stojadinović", "被免职的前首相斯托亚迪诺维奇的支持者"],
+          ["communism", "marxism_leninism", 3, "Underground Communist Party of Yugoslavia", "地下南斯拉夫共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["manhood", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "partial"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "monetary": ["clearing", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1935 年和 1938 年均要求选民公开报票，并给予全国领先名单额外议席。两届当选后首相均在书签前更换。份额按更换后的执政关系拆分，斯洛文尼亚与波斯尼亚的联盟成员不重复计入首相派。",
+      "1939 年马切克领导最大的单一反对力量；首相由摄政任命，并有激进联盟内多派支持，因此显式指定较小的内阁派执政。书签是 8 月 14 日，8 月 26 日成立的克罗地亚自治省尚不存在。",
+      "1931 年宪法承认多种宗教信仰，王室与塞尔维亚正教会关系尤其密切。农业档以大量小农经营为准；识字与供电在斯洛文尼亚和北部城镇远高于南方乡村。",
+      "后期货币档反映同德国日益重要的双边清算贸易。社会保险起初以工伤与疾病给付为主，工人养老制度在 1937 年开始施行，两期均未普及农民。",
+      "两期以摄政保罗亲王居首。1936 年斯托亚迪诺维奇兼外交，1939 年首相茨韦特科维奇与外长钦察尔-马尔科维奇分任；均按当时内阁核对。陆军栏取王国总参谋长，海空两栏取军种指挥系统。"
+    ]
+  }
+}

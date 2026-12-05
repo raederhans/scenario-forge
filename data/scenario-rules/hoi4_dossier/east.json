@@ -1,0 +1,437 @@
+{
+  "BUL": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 11 月，鲍里斯三世任命曾在宫廷任职的外交官克塞伊万诺夫为首相。国王已把发动五月政变的军官逐出内阁，却保留了他们解散议会、取缔政党的政令，农民联盟只能靠乡村旧部联系支持者。",
+        "en": "In November 1935 Boris III appointed Georgi Kyoseivanov, a diplomat who had served at court, as prime minister. The king has removed the officers behind the May coup from the cabinet but retained their decrees dissolving parliament and banning parties. The Agrarian Union relies on old village contacts to reach its supporters."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "议会解散、国王任命无党派内阁之下的政治力量估计，兼计驻军和旧党在各地的组织。", "en": "Estimated political influence after parliament was dissolved, including the Crown's non-party cabinet, the garrisons and the surviving local networks of the former parties."},
+        "items": [
+          ["neutrality", "monarchism", 41, "Boris III and the Kyoseivanov cabinet", "鲍里斯三世的宫廷与克塞伊万诺夫内阁"],
+          ["neutrality", "authoritarian_conservatism", 17, "Military League and Zveno circles", "军人同盟与环节集团旧部"],
+          ["democratic", "agrarianism", 19, "Bulgarian Agrarian National Union factions", "保加利亚农民联盟各派"],
+          ["democratic", "liberalism", 9, "Nikola Mushanov's Democrats and former parliamentary allies", "穆沙诺夫的民主党人与前议会盟友"],
+          ["fascism", "fascism", 8, "Aleksandar Tsankov's National Social Movement", "灿科夫的民族社会运动"],
+          ["communism", "marxism_leninism", 6, "Underground Bulgarian Communists and Workers' Party organisers", "地下共产党人与工人党组织者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"], "franchise": ["none", "strict"],
+        "press": ["censored", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "general"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "partial"], "women": ["working", "partial"],
+        "minorities": ["assimilation", "partial"], "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "general"], "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["labour_service", "general"], "monetary": ["exchange_control", "general"],
+        "land": ["smallholders", "general"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "partial"], "arms_limits": ["treaty_bound", "partial"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938 年春，保加利亚人再次选出国民议会，候选人须以个人名义参选，克塞伊万诺夫在议会中取得多数。同年 7 月签署的《萨洛尼卡协定》解除了《讷伊条约》的军备限制。鲍里斯三世得以公开扩军，南多布罗加仍在罗马尼亚手中。",
+        "en": "Bulgarians elected a National Assembly again in spring 1938. Candidates had to stand as individuals and Kyoseivanov secured a majority. The Salonika Agreement of July 1938 lifted the arms restrictions imposed at Neuilly, allowing Boris III to rearm openly while Southern Dobruja remains in Romanian hands."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "禁党令下的政治力量估计，参考 1938 年无党籍选举后政府议员、反对派议员与军队各自能动员的力量。", "en": "Estimated influence under the party ban, taking account of government deputies, opposition deputies and the armed forces after the non-party election of 1938."},
+        "items": [
+          ["neutrality", "monarchism", 47, "Royal cabinet and Kyoseivanov's government deputies", "王室内阁与支持克塞伊万诺夫的议员"],
+          ["democratic", "agrarianism", 18, "Agrarian opposition around the Vrabcha and Pladne groups", "弗拉布查派与普拉德内派农民反对力量"],
+          ["neutrality", "authoritarian_conservatism", 13, "War Ministry and senior officers around Teodosi Daskalov", "达斯卡洛夫领导的陆军部与高级军官"],
+          ["democratic", "liberalism", 9, "Democratic opposition around Nikola Mushanov", "穆沙诺夫周围的民主派反对议员"],
+          ["fascism", "ultranationalism", 7, "National Legions and Tsankov's nationalist followers", "民族军团与灿科夫的民族主义追随者"],
+          ["communism", "marxism_leninism", 6, "Bulgarian Workers' Party underground", "保加利亚工人党地下组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "general"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "partial"],
+        "minorities": ["assimilation", "partial"], "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "general"], "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["labour_service", "general"], "monetary": ["clearing", "general"],
+        "land": ["smallholders", "general"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "partial"], "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [
+      {"post": "army_chief", "bookmark": "hoi4_1936", "current": "Hristo Lukov", "suggested": "Todor Georgiev（托多尔·格奥尔基耶夫）", "basis": "按军令系统取陆军参谋长。格奥尔基耶夫在 1934 至 1936 年间掌参谋部，卢科夫在克塞伊万诺夫内阁任陆军部长。"},
+      {"post": "army_chief", "bookmark": "hoi4_1939", "current": "Teodosi Daskalov", "suggested": "Nikola Hadzhipetkov（尼古拉·哈吉佩特科夫）", "basis": "总参谋长约尔丹·佩耶夫于 1938 年 10 月遇刺，哈吉佩特科夫继掌参谋部。达斯卡洛夫在八月书签任陆军部长。"}
+    ],
+    "notes": [
+      "两期均以王室对内阁的任命权为准。1936 年元旦尚无议会，1938 年虽恢复投票，政党仍不能提名。已婚、离婚或丧偶妇女取得国民议会选举投票权，单身未婚妇女仍受排除。",
+      "劳动役按战后设立的劳动义务制填写，征集青年从事道路等公共工程。小农户和合作社经营谷物、烟草，工人保险及工时限制主要覆盖城镇受雇者。",
+      "1939 年对德贸易大量使用双边清算。军备一栏按条约的法律效力划分，1936 年已有规避限制的训练，1939 年可以公开采购武器。",
+      "海军两期分别取伊万诺夫、瓦里克莱奇科夫。博伊德夫通常从 1936 年起计入航空兵指挥序列，交接的月份仍需核实，元旦席位暂存疑。"
+    ]
+  },
+  "CZE": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "马萨里克因健康原因辞职后，国民议会于 1935 年 12 月 18 日选出外交部长贝奈斯接任总统。农民党人米兰·霍查主持多党内阁并暂掌外交。五月大选得票最多的亨莱因仍坐在反对席上，苏台德边区的德语工业城镇是他的票仓。",
+        "en": "After Masaryk resigned on health grounds, the National Assembly elected Foreign Minister Edvard Beneš president on 18 December 1935. Agrarian premier Milan Hodža leads a coalition and is temporarily handling foreign affairs. Henlein, whose party won the most votes in May on the strength of the German-speaking industrial borderlands, remains in opposition."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1935 年 5 月 19 日众议院选举，各名单所得席位占 300 席的比例。按政治家族或所代表的行业合列小党。", "en": "Seats won in the Chamber of Deputies election of 19 May 1935, out of 300. Smaller lists are grouped by political family or economic constituency."},
+        "ruling": 0,
+        "items": [
+          ["democratic", "agrarianism", 15, "Republican Party of Farmers and Peasants (Hodža's Agrarians)", "霍查所属的农业与小农共和党（农民党）"],
+          ["democratic", "social_democracy", 25.67, "Czechoslovak and German Social Democrats, and the Czechoslovak National Socialists", "捷克斯洛伐克社民党、德意志社民党与捷克斯洛伐克民族社会党"],
+          ["fascism", "ultranationalism", 14.67, "Konrad Henlein's Sudeten German Party", "康拉德·亨莱因的苏台德德意志人党"],
+          ["democratic", "regionalism", 10.33, "Slovak Autonomist Bloc and the separate Hungarian-led electoral alliance", "斯洛伐克自治派集团与匈牙利族政党主导的选举联盟"],
+          ["communism", "marxism_leninism", 10, "Communist Party of Czechoslovakia", "捷克斯洛伐克共产党"],
+          ["democratic", "conservatism", 7.33, "Czechoslovak Tradesmen's Party and German Farmers' League", "捷克斯洛伐克工商党与德意志农民同盟"],
+          ["democratic", "political_catholicism", 9.33, "Czechoslovak People's Party and German Christian Social People's Party", "捷克斯洛伐克人民党与德意志基督教社会人民党"],
+          ["neutrality", "conservative_nationalism", 7.67, "National Unification and the National Fascist Community", "民族统一党与民族法西斯共同体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"], "franchise": ["universal", "strict"],
+        "press": ["free", "general"], "assembly": ["free", "general"],
+        "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"], "refugees": ["asylum", "partial"],
+        "health": ["sickness_insurance", "general"], "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"], "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"], "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"], "wages": ["collective", "general"],
+        "workhours": ["eight", "general"], "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "general"], "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"], "monetary": ["exchange_control", "general"],
+        "industry_control": ["cartels", "partial"], "land": ["smallholders", "general"],
+        "training": ["schooling", "general"], "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"], "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "industrial", "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "advanced", "literacy": "primary", "public_health": "developed", "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "霍查以农民党 45 席领衔组阁。合列的温和左翼三党席位较多，各有党团；两个社民党各得 38、11 席，民族社会党得 28 席。单一政党中亨莱因以得票居首，议席却以 44 比 45 落后农民党。",
+      "工商党 17 席、德意志农民同盟 5 席，均代表特定行业加入联合政府。两支天主教名单各得 22、6 席。赫林卡等人的自治集团 22 席，匈牙利族主导的另一张名单 9 席。民族统一党 17 席与民族法西斯共同体 6 席合列，细分类型取占多数的一方。",
+      "民族社会党是贝奈斯所属的捷克民主派。亨莱因此时公开要求苏台德德意志人的民族权利，党内已有激进民族派，按极端民族主义归类。少数民族可以办学并在符合人口门槛的地区使用本族语言。",
+      "军工与机械化取比尔森斯柯达工厂、布尔诺兵工厂及西部工业带的水平；斯洛伐克和喀尔巴阡山麓仍以农业为生。失业救济通过有国家补助的工会基金发放，覆盖取部分。",
+      "霍查任总理并代掌外交，第二人物栏所列贝奈斯为总统。克雷伊奇主管总参谋部，法伊弗尔主管国防部航空部门。多瑙河内河舰艇归陆军河防部队，海军首长留空。"
+    ]
+  },
+  "DNZ": {
+    "archetype": "fascist",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "福斯特的纳粹党在 1935 年 4 月人民议会选举中取得多数，却未拿到修宪所需的三分之二席位。参议院主席格赖泽执掌行政，反对党仍能就竞选中的胁迫向国联高级专员肖恩·莱斯特申诉；波兰依条约经办自由市的对外关系。",
+        "en": "Forster's Nazis won the April 1935 Volkstag election but fell short of the two-thirds majority needed to change the constitution. Arthur Greiser heads the Senate, while opposition parties can still petition League High Commissioner Seán Lester over electoral intimidation. Poland conducts the Free City's foreign relations under treaty."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1935 年 4 月 7 日但泽人民议会选举，按开票分配的 72 席计算。竞选受到胁迫，但反对党分别参选并保住阻止修宪的席位。", "en": "Shares of the 72 Volkstag seats awarded at the election of 7 April 1935. Despite intimidation, opposition lists contested the election and retained a blocking minority."},
+        "items": [
+          ["fascism", "national_socialism", 59.72, "NSDAP, Danzig branch", "纳粹党但泽支部"],
+          ["democratic", "social_democracy", 16.67, "Social Democratic Party of the Free City of Danzig", "但泽自由市社会民主党"],
+          ["democratic", "political_catholicism", 13.89, "Danzig Centre Party", "但泽中央党"],
+          ["neutrality", "conservative_nationalism", 4.16, "German National People's Party of Danzig", "但泽德意志国家人民党"],
+          ["communism", "marxism_leninism", 2.78, "Communist Party of Danzig", "但泽共产党"],
+          ["democratic", "regionalism", 2.78, "Polish electoral list", "波兰裔选民名单"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"], "policing": ["political_police", "general"],
+        "refugees": ["vetted", "partial"], "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"], "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "general"], "minorities": ["persecution", "partial"],
+        "homosexuality": ["criminal", "general"], "unions": ["restricted", "general"],
+        "unemployment": ["public_works", "general"], "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"], "monetary": ["managed", "general"],
+        "industry_control": ["light", "general"], "land": ["smallholders", "partial"],
+        "arms_limits": ["treaty_bound", "strict"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "industrial", "industrial_equipment": "electrified", "agriculture": "early_machines",
+        "research": "modern", "literacy": "secondary", "public_health": "developed", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "8 月初，自由市当局与波兰海关监察员就边境执法权限发生争执，华沙要求但泽保证监察员能够继续履职。福斯特推动归并德国，格赖泽仍任参议院主席；国联高级专员布尔克哈特于 8 月 11 日与希特勒会面。",
+        "en": "A dispute in early August over Polish customs inspectors' authority at the frontier prompted Warsaw to demand assurances that they could continue their work. Forster is pressing for union with Germany while Greiser remains Senate president. League High Commissioner Carl Burckhardt met Hitler on 11 August."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "但泽的德语反对党被迫解散、议会任期获延长后的政治力量估计，按党部、参议院、地方武装和仍能活动的社团分别计。", "en": "Estimated influence after Danzig's German-speaking opposition parties were suppressed and the Volkstag's term extended, distinguishing the party, Senate, local armed formations and surviving associations."},
+        "items": [
+          ["fascism", "national_socialism", 50, "Albert Forster and the Danzig Nazi Party organisation", "福斯特与纳粹党但泽大区党部"],
+          ["fascism", "national_socialism", 26, "Arthur Greiser and the Nazi Senate administration", "格赖泽与纳粹参议院行政机关"],
+          ["fascism", "national_socialism", 13, "Militarised Danzig police and local SS formations", "但泽军事化警察与地方党卫队"],
+          ["democratic", "regionalism", 6, "Polish community associations and Polish representatives", "波兰裔居民社团与波兰裔代表"],
+          ["democratic", "political_catholicism", 3, "Catholic parishes and former Centre circles", "天主教堂区与原中央党人士"],
+          ["democratic", "social_democracy", 2, "Former Social Democratic and independent labour circles", "原社会民主党人与独立工运人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "general"], "franchise": ["none", "general"],
+        "press": ["propaganda", "strict"], "assembly": ["banned", "general"],
+        "religion": ["secular", "general"], "policing": ["political_police", "strict"],
+        "refugees": ["refused", "general"], "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"], "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"], "minorities": ["racial_laws", "strict"],
+        "homosexuality": ["criminal", "general"], "unions": ["corporatist", "strict"],
+        "unemployment": ["public_works", "general"], "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"], "monetary": ["exchange_control", "general"],
+        "industry_control": ["cartels", "partial"], "land": ["smallholders", "partial"],
+        "training": ["basic", "partial"], "civil_military": ["party_control", "general"],
+        "arms_limits": ["treaty_bound", "nominal"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "industrial", "industrial_equipment": "electrified", "agriculture": "early_machines",
+        "research": "modern", "literacy": "secondary", "public_health": "developed", "administration": "functional"
+      }
+    },
+    "people_review": [
+      {"post": "foreign_minister", "bookmark": "hoi4_1936", "current": "Józef Beck", "suggested": null, "basis": "《凡尔赛条约》第 104 条将自由市对外关系交波兰经办；贝克作为波兰外长行使条约职权，没有在格赖泽的参议院兼任外长。"},
+      {"post": "foreign_minister", "bookmark": "hoi4_1939", "current": "Józef Beck", "suggested": null, "basis": "8 月 14 日自由市仍适用对波条约。华沙外长与但泽参议院分属两个政府，本地外长席宜留空。"}
+    ],
+    "notes": [
+      "1936 年保留各名单实际争得的席位，份额不能直接解读为民意。1939 年已无同等条件的投票；福斯特的党部与格赖泽的人事、警务系统各有权力。波兰组织仍有活动余地。",
+      "1938 年 11 月参议院将纽伦堡种族法规引入自由市，1939 年许多犹太家庭正在变卖财产筹措旅费。但泽盾与波兰关境仍然存在，货币沿用自由市制度。",
+      "1936 年没有常备陆军，发展栏只能取最接近的征召兵档，实际武力是警察。1939 年取埃伯哈特指挥的军事化部队。两期均未设独立海、空军，港务、造船厂与海军建制分开看。",
+      "两期福斯特均按实际掌权的大区党领袖取人，格赖泽按参议院主席取人。国联高级专员负责监督自由市章程，未列为本地内阁成员。"
+    ]
+  },
+  "ROM": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "国家自由党在 1933 年大选中取得众议院多数；首相杜卡遇刺后，同党的特特雷斯库于 1934 年 1 月接掌内阁。卡罗尔二世倚重这位首相，也通过宫廷亲信干预任命。外长蒂图列斯库则把罗马尼亚的安全寄托在小协约国与巴尔干协约上。",
+        "en": "The National Liberals hold a majority from the 1933 election. After Premier Duca's assassination his fellow Liberal Gheorghe Tătărescu took office in January 1934. Carol II backs the premier but also intervenes in appointments through his court circle, while Foreign Minister Titulescu relies on the Little Entente and Balkan Pact for security."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1933 年 12 月 20 日众议院选举，按多数奖励制分配的 387 席计算。铁卫团在投票前遭取缔。", "en": "Shares of the 387 seats in the Chamber of Deputies elected on 20 December 1933 under the majority-bonus system. The Iron Guard was banned before polling day."},
+        "items": [
+          ["democratic", "liberalism", 77.52, "National Liberal Party (PNL)", "国家自由党"],
+          ["democratic", "agrarianism", 7.49, "National Peasants' Party (PNȚ)", "国家农民党"],
+          ["democratic", "liberalism", 2.58, "National Liberal Party–Brătianu", "国家自由党布勒蒂亚努派"],
+          ["fascism", "ultranationalism", 2.33, "A. C. Cuza's National Christian Defence League", "库扎的民族基督教保卫联盟"],
+          ["democratic", "regionalism", 2.33, "Magyar Party", "匈牙利族党"],
+          ["democratic", "agrarianism", 7.75, "Other lists, including Lupu's Peasants and the National Agrarians", "其余名单（含卢普的农民党及民族农业党）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["manhood", "general"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["working", "partial"],
+        "minorities": ["equal_in_law", "partial"], "homosexuality": ["partial", "partial"],
+        "unions": ["restricted", "partial"], "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"], "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"], "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary", "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "authoritarian_conservative",
+      "summary": {
+        "zh": "卡罗尔二世废止旧党后，以民族复兴阵线统合政界；1939 年 6 月，只有阵线认可的候选人能按职业组别竞逐议席。首相克利内斯库继续搜捕铁卫团成员。德国已在 3 月签下发展罗马尼亚经济的协定，英法又在 4 月向罗马尼亚的独立作出保证。",
+        "en": "After suppressing the old parties, Carol II brought politicians into his National Renaissance Front. Only approved candidates could contest the June 1939 election by occupational college, and Premier Armand Călinescu continues to pursue the Iron Guard. Germany signed an economic development agreement in March, and Britain and France guaranteed Romanian independence in April."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "王室独裁与民族复兴阵线垄断提名下的政治力量估计，按宫廷任命权、地方组织和武装力量划分。", "en": "Estimated influence under the royal dictatorship and the Front's monopoly on nominations, considering court appointments, provincial organisation and command of armed forces."},
+        "items": [
+          ["neutrality", "monarchism", 42, "Carol II's court and National Renaissance Front leadership", "卡罗尔二世的宫廷与民族复兴阵线领导层"],
+          ["neutrality", "authoritarian_conservatism", 18, "Călinescu's Interior Ministry, prefects and security apparatus", "克利内斯库的内政部、各县长官与保安机关"],
+          ["neutrality", "conservative_nationalism", 12, "Royal army and the General Staff", "王国陆军与总参谋部"],
+          ["democratic", "agrarianism", 10, "Iuliu Maniu's former National Peasants' networks", "马纽领导的原国家农民党地方组织"],
+          ["fascism", "legionarism", 9, "Underground Legionary Movement after Codreanu's death", "科德里亚努死后的地下军团运动"],
+          ["democratic", "liberalism", 7, "Dinu Brătianu's National Liberal circles outside the Front", "迪努·布勒蒂亚努周围未加入阵线的自由党人"],
+          ["communism", "marxism_leninism", 2, "Clandestine Communist Party of Romania", "地下罗马尼亚共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["census", "strict"],
+        "press": ["censored", "strict"], "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "strict"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "strict"], "women": ["suffrage", "partial"],
+        "minorities": ["racial_laws", "general"], "homosexuality": ["partial", "general"],
+        "unions": ["corporatist", "general"], "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"], "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"], "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1933 年过四成票即享多数奖励，国家自由党的 300 席高估了其选民占比。选举表保留当年党名；库扎与戈加的组织于 1935 年合为民族基督教党。铁卫团虽有街头力量，在这届分席中没有席位。",
+      "1939 年投票资格同时受年龄、识字和职业限制，符合条件的妇女可投票。1938 年公民资格复审使大批犹太居民丧失国籍；军团运动本身则遭王室镇压。",
+      "1936 年各省尚沿用不同来源的刑法，同性关系的入罪范围随地区而异。1937 年生效的统一刑法以造成公众丑闻为处罚条件。两期均取部分入罪。",
+      "土地改革后，多数农家经营小块土地。普洛耶什蒂的采油与炼油设施、雷希察的冶金厂设备远胜农村，工业设备与全国工业化程度分别评定。",
+      "1936 年两个人物席依次为首相特特雷斯库和国王卡罗尔，1939 年依次为国王和首相克利内斯库，后者兼内政。航空席取主管航空事务的伊里梅斯库、泰奥多雷斯库，陆军席取总参谋长。"
+    ]
+  },
+  "SLO": {
+    "archetype": "puppet_regime",
+    "hoi4_1939": {
+      "summary": {
+        "zh": "3 月 14 日，布拉迪斯拉发的议会宣布独立。蒂索政府与德国签了保护条约，旋即在东部与匈牙利发生边境战争并割让土地。7 月 21 日通过的宪法设立总统职位，议会尚未选出总统，蒂索仍以总理身份主持政府。",
+        "en": "The Diet in Bratislava declared independence on 14 March. Tiso's government signed a protection treaty with Germany and ceded eastern territory after a brief border war with Hungary. The constitution adopted on 21 July established a presidency, but the Diet has yet to elect a president and Tiso still governs as prime minister."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "独立后赫林卡党主政、德国依据保护条约干预国防外交之下的政治力量估计。地方党组织、卫队及少数民族政党分别列计。", "en": "Estimated political influence under Hlinka party rule and Germany's treaty role in defence and foreign affairs. The party apparatus, Guard and minority parties are counted separately."},
+        "items": [
+          ["fascism", "clerical_fascism", 43, "Tiso and the parish and district organisations of Hlinka's Slovak People's Party", "蒂索与赫林卡斯洛伐克人民党的堂区和县级组织"],
+          ["fascism", "ultranationalism", 20, "Tuka's radical wing and the Hlinka Guard", "图卡的激进派与赫林卡卫队"],
+          ["neutrality", "conservative_nationalism", 13, "Defence Ministry and Slovak officers around Ferdinand Čatloš", "恰特洛什领导的国防部与斯洛伐克军官"],
+          ["fascism", "national_socialism", 10, "Franz Karmasin's German Party", "弗朗茨·卡尔马辛的德意志党"],
+          ["democratic", "agrarianism", 6, "Former Agrarian and Czechoslovak republican opposition circles", "原农民党人与支持捷克斯洛伐克共和国的反对人士"],
+          ["neutrality", "conservative_nationalism", 5, "János Esterházy and the Hungarian Party in Slovakia", "埃斯特哈齐·亚诺什与斯洛伐克境内的匈牙利族党"],
+          ["communism", "marxism_leninism", 3, "Underground Communist Party of Slovakia", "地下斯洛伐克共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["national_front", "strict"], "franchise": ["single_list", "general"],
+        "press": ["censored", "strict"], "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"], "women": ["traditional", "general"],
+        "minorities": ["racial_laws", "general"], "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"], "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["clearing", "general"], "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"], "training": ["basic", "partial"],
+        "civil_military": ["army_autonomy", "partial"], "arms_limits": ["treaty_bound", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "独立时沿用 1938 年 12 月自治时期以单一名单选出的议会。赫林卡党掌握提名与行政，德意志党和匈牙利族党能代表各自族群活动。卡尔马辛既是本地德裔领袖，也同柏林保持联系。",
+      "蒂索依靠教士、县党部与原自治派人士执政；图卡和卫队要求加快仿效德国。保护条约准许德国在西部保护区行使军事权，并要求两国协调军队建设和外交，军备约束据此填写。",
+      "宗教取天主教在学校与政治中的优先地位，路德宗等教会仍有组织。1939 年 4 月政府已界定犹太人身份并限制部分职业；按书签前的法令判断。",
+      "工业取瓦赫河谷军工、电力和布拉迪斯拉发工厂，南部铁路枢纽及农田已在维也纳仲裁后割让。新军接收了捷克斯洛伐克的装备，捷克军官离开后指挥人员短缺。",
+      "8 月蒂索为总理并兼内政，第二席按副手列副总理图卡。久尔昌斯基掌外交，普鲁任斯基掌财政。恰特洛什主管国防，普拉尼赫指挥航空兵；无独立海军。"
+    ]
+  },
+  "TUR": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 2 月，土耳其妇女首次参加大国民议会选举，阿塔图尔克的共和人民党仍掌握候选人名单。伊诺努内阁正实施第一个五年工业计划。9 月投产的国营开塞利棉纺厂使用苏联提供的设备和技术，加工安纳托利亚出产的棉花。",
+        "en": "Women voted in a Grand National Assembly election for the first time in February 1935, with Atatürk's Republican People's Party retaining control of nominations. İnönü's cabinet is carrying out the First Five-Year Industrial Plan. At Kayseri a state cotton mill equipped with Soviet machinery and technical assistance opened in September to process Anatolian cotton."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "共和人民党掌握两级选举提名权之下的政治力量估计，按党政中枢、总参谋部、银行企业及地方社会的影响划分。", "en": "Estimated political influence under the CHP's control of nominations in the indirect election, apportioned among the party leadership, General Staff, business circles and provincial networks."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 46, "Atatürk, İnönü and the Republican People's Party leadership", "阿塔图尔克、伊诺努与共和人民党领导层"],
+          ["neutrality", "conservative_nationalism", 18, "Marshal Fevzi Çakmak and the General Staff", "费夫齐·恰克马克元帅与总参谋部"],
+          ["neutrality", "authoritarian_conservatism", 14, "Celal Bayar, İş Bank and industrial backers within the CHP", "杰拉勒·拜亚尔及党内实业银行与工商界人士"],
+          ["neutrality", "traditional_authority", 11, "Provincial landowners and notables mediating with Ankara", "在安卡拉与乡村之间居间的地方地主和名流"],
+          ["neutrality", "traditional_authority", 8, "Kurdish tribal and religious notables outside government patronage", "政府任用体系之外的库尔德部族与宗教领袖"],
+          ["communism", "marxism_leninism", 3, "Underground Communist Party of Turkey and labour circles", "地下土耳其共产党与工运人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "general"], "policing": ["gendarmerie", "general"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "partial"],
+        "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "partial"], "women": ["suffrage", "general"],
+        "minorities": ["assimilation", "general"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "wages": ["none", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"], "forced_labour": ["corvee", "partial"],
+        "monetary": ["exchange_control", "general"], "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "general"], "land": ["smallholders", "partial"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["treaty_bound", "strict"], "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "阿塔图尔克去世后，伊诺努继任总统；1939 年 1 月，他用长期主持卫生事务的赛达姆接替拜亚尔出任总理。5 月安卡拉与伦敦发表地中海安全合作宣言。7 月法军撤离哈塔伊，安塔基亚和伊斯肯德伦港已划入土耳其。",
+        "en": "İnönü succeeded Atatürk as president and in January 1939 replaced Premier Bayar with Refik Saydam, his long-serving health minister. In May Ankara and London issued a declaration on security cooperation in the Mediterranean. French troops left Hatay in July, and Antakya and the port of İskenderun are now part of Turkey."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1939 年 3 月无反对党竞争的议会选举后，按伊诺努的干部任命、军方权力、党内经济派别和地方组织估计政治力量。", "en": "Estimated political influence after the March 1939 parliamentary election without opposition parties, reflecting İnönü's appointments, military authority, economic factions and provincial organisation."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 51, "İnönü, Saydam and the Republican People's Party executive", "伊诺努、赛达姆与共和人民党执行机关"],
+          ["neutrality", "conservative_nationalism", 21, "Çakmak's General Staff and army inspectors", "恰克马克领导的总参谋部与陆军各监察区"],
+          ["neutrality", "traditional_authority", 11, "Provincial notables and landowners aligned with the CHP", "依附共和人民党的地方名流与地主"],
+          ["neutrality", "authoritarian_conservatism", 9, "Former premier Bayar's banking and industrial circles", "前总理拜亚尔的银行界与实业界支持者"],
+          ["neutrality", "traditional_authority", 5, "Surviving independent Kurdish tribal and religious networks", "尚能自行活动的库尔德部族与宗教组织"],
+          ["communism", "marxism_leninism", 3, "Clandestine Turkish Communist and workers' circles", "土耳其共产党地下组织与工运人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["universal", "partial"],
+        "press": ["censored", "strict"], "assembly": ["licensed", "strict"],
+        "religion": ["laicite", "strict"], "policing": ["gendarmerie", "general"],
+        "immigration": ["ethnic", "general"], "refugees": ["vetted", "general"],
+        "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "penal": ["political_justice", "general"], "women": ["suffrage", "general"],
+        "minorities": ["assimilation", "strict"], "homosexuality": ["legal", "general"],
+        "unions": ["banned", "general"], "wages": ["none", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["corvee", "partial"], "monetary": ["clearing", "general"],
+        "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "strict"],
+        "land": ["smallholders", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"], "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两期男性与女性均可参加两级选举。党为部分独立候选人留席，1939 年又在党内设独立组监督政府，候选提名和组阁权仍由共和人民党掌握。拜亚尔一项估计其人脉能动员的实业界力量。",
+      "世俗化按废除宗教法院、统一学校及取缔教团填写。宗教事务局仍管理清真寺与伊玛目。1937 年世俗主义写入宪法，1937 至 1938 年德尔西姆遭军事镇压和强制迁徙，改变了东部部族的处境。",
+      "《安置法》优先接纳可融入土耳其语文化的移民。部分离开德国的学者受聘于大学。医疗取卫生部的免费防疫、诊疗服务，乡村医生稀少，全国尚无普遍疾病保险。",
+      "田间多用畜力，东南另有大地产。公路税可用筑路劳动抵缴，劳役据此取部分。1936 年《劳动法》于 1937 年生效，八小时制主要适用于法定规模的非农业单位；1938 年社团法又禁止以阶级为基础的组织。",
+      "海峡军备按 1936 年元旦仍有效的洛桑非军事化安排填写。7 月《蒙特勒公约》恢复土方设防权；1939 年仍须遵守军舰通过海峡的规则。国营纺织厂扩建和卡拉比克钢厂建设提高了工业设备水平。",
+      "两期财政部长均为富阿特·阿拉勒。军种按总参谋长恰克马克、舰队司令奥坎及航空系统取人；航空兵当时隶属陆军，沿用任期表的亚卡尔、多安。"
+    ]
+  }
+}

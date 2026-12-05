@@ -1,0 +1,344 @@
+{
+  "COS": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "里卡多·希门尼斯的第三届总统任期还剩四个月，民族共和党推出主持过公共工程的莱昂·科尔特斯参加二月大选。1934 年大西洋沿岸香蕉工人罢工后，庄园里的计件工资和联合果品公司的承包制度，也成了曼努埃尔·莫拉在国会追问的问题。",
+        "en": "Ricardo Jiménez has four months left in his third presidential term. The National Republicans have nominated León Cortés, who ran public works, for the February election. After the 1934 Atlantic banana strike, Manuel Mora has brought plantation piece rates and United Fruit's use of contractors onto the floor of Congress."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1934 年国会期中改选，以本轮改选议席为分母，按党系粗估席次比例。", "en": "1934 midterm congressional election, approximate party-group shares of the seats up for renewal."},
+        "items": [
+          ["democratic", "liberalism", 60, "National Republican Party (Jiménez)", "民族共和党（希门尼斯派）"],
+          ["democratic", "conservatism", 25, "Republican opposition lists", "共和派反对党名单"],
+          ["communism", "marxism_leninism", 10, "Workers' and Peasants' Bloc", "工农联盟"],
+          ["democratic", "regionalism", 5, "Provincial and independent lists", "地方与独立名单"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["manhood", "general"], "press": ["free", "general"],
+        "assembly": ["free", "partial"], "religion": ["tolerant_establishment", "general"], "policing": ["civil_police", "general"],
+        "education": ["compulsory_primary", "general"], "health": ["charity", "general"], "penal": ["prisons", "general"],
+        "women": ["traditional", "general"], "unions": ["free", "partial"], "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"], "unemployment": ["public_works", "partial"], "pensions": ["officials", "partial"],
+        "land": ["smallholders", "general"], "industry_control": ["light", "general"], "income_tax": ["indirect", "general"],
+        "civil_military": ["civilian_control", "general"], "training": ["drill", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "科尔特斯执政三年，太平洋岸的香蕉园和铁路把联合果品公司的投资引向了南部，政府同时兴建公路、校舍和机场。国会里，医生弗朗西斯科·巴尔加斯以瓜纳卡斯特省的名义要求道路和医疗经费，工农联盟则继续替种植园工人发声。",
+        "en": "Three years into Cortés's presidency, banana plantations and railways have drawn United Fruit's investment south along the Pacific coast, while the government builds roads, schools and airfields. In Congress, physician Francisco Vargas presses for roads and medical services for Guanacaste, while the Workers' and Peasants' Bloc speaks for plantation labour."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1938 年国会期中改选，以本轮改选议席为分母，按党系粗估席次比例。", "en": "1938 midterm congressional election, approximate party-group shares of the seats up for renewal."},
+        "items": [
+          ["democratic", "conservatism", 70, "National Republican Party (Cortés)", "民族共和党（科尔特斯派）"],
+          ["democratic", "liberalism", 15, "Opposition republican and independent lists", "共和派反对党与独立名单"],
+          ["communism", "marxism_leninism", 10, "Workers' and Peasants' Bloc", "工农联盟"],
+          ["democratic", "regionalism", 5, "Guanacaste Brotherhood (Francisco Vargas)", "瓜纳卡斯特兄弟会（弗朗西斯科·巴尔加斯）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["manhood", "general"], "press": ["free", "general"],
+        "assembly": ["free", "partial"], "religion": ["tolerant_establishment", "general"], "policing": ["civil_police", "general"],
+        "education": ["compulsory_primary", "general"], "health": ["charity", "general"], "penal": ["prisons", "general"],
+        "immigration": ["selective", "strict"], "refugees": ["refused", "general"], "women": ["traditional", "general"],
+        "unions": ["restricted", "partial"], "wages": ["sectoral", "partial"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"], "pensions": ["officials", "partial"], "land": ["smallholders", "general"],
+        "industry_control": ["light", "general"], "income_tax": ["indirect", "general"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "国会每两年改选部分席位。1934 年工农联盟已有候选人当选，1938 年瓜纳卡斯特兄弟会凭省内选票取得议席。两届各党逐省所得席数尚缺完整名册，表列比例是暂估值，不能据此反推官方席数。工农联盟是共产党参加选举时使用的名称。",
+      "土地取中央谷地的咖啡小农。加工厂和出口商掌握收购与信贷，两岸蕉区则有大块公司用地。医疗取慈善医院和救济委员会，公共卫生部门另办防疫。科尔特斯时期的难民限制主要影响欧洲犹太移民。",
+      "总统由希门尼斯换为科尔特斯，第二席按总统职位的指定继任人核对。陆军栏分别取总统军事幕僚蒙赫和科托。两期都未确认另设海军或军事航空首长，民航人员不列入。"
+    ]
+  },
+  "ELS": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "埃尔南德斯·马丁内斯将军在 1935 年作为唯一候选人当选总统，三月从代总统梅嫩德斯手中接回政权。1932 年起义及随后的大屠杀摧毁了西部咖啡区的农民组织，地主仍靠国民警卫队维持庄园秩序。",
+        "en": "General Hernández Martínez stood unopposed in 1935 and took the presidency back from acting president Menéndez in March. The 1932 uprising and the massacres that followed broke peasant organisations in the western coffee districts, where planters still rely on the National Guard to police their estates."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1935 年总统选举仅一人参选，按马丁内斯军政府下的政治力量估计。", "en": "Estimated political forces under Martínez's military government following the uncontested presidential election of 1935."},
+        "items": [
+          ["neutrality", "military_dictatorship", 42, "National Pro Patria Party (Martínez and the presidency)", "国家爱国党（马丁内斯与总统府）"],
+          ["neutrality", "military_dictatorship", 25, "Army commanders and National Guard", "陆军将领与国民警卫队"],
+          ["neutrality", "authoritarian_conservatism", 22, "Coffee growers and exporters", "咖啡庄园主与出口商"],
+          ["democratic", "political_catholicism", 8, "Catholic clergy and lay associations", "天主教神职人员与教友团体"],
+          ["communism", "marxism_leninism", 3, "Underground Communist Party of El Salvador", "地下萨尔瓦多共产党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["one_party", "general"], "franchise": ["single_list", "strict"], "press": ["censored", "strict"],
+        "assembly": ["banned", "general"], "religion": ["secular", "general"], "policing": ["gendarmerie", "strict"],
+        "penal": ["martial", "general"], "minorities": ["persecution", "general"], "women": ["traditional", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"], "unions": ["banned", "general"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "pensions": ["officials", "partial"],
+        "land": ["estates", "strict"], "monetary": ["managed", "general"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"], "training": ["schooling", "partial"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "制宪议会已在一月颁布新宪法，并为马丁内斯本人开了连任的例外，他从三月起再任六年。新宪法给部分妇女以选举权，但这次总统任命由制宪议会作出，西部各省的治安仍在军警手中。",
+        "en": "In January the Constituent Assembly adopted a constitution with an exception allowing Martínez himself to succeed to a further six-year term beginning in March. The constitution enfranchised some women, but the assembly itself chose the president. The army and constabulary still police the western departments."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1939 年制宪议会指定总统续任后，按马丁内斯政权下的政治力量估计。", "en": "Estimated political forces after the Constituent Assembly chose Martínez for a further term in 1939."},
+        "items": [
+          ["neutrality", "military_dictatorship", 50, "National Pro Patria Party and presidential appointees", "国家爱国党与总统任命的官员"],
+          ["neutrality", "military_dictatorship", 23, "Army officers and National Guard", "陆军军官团与国民警卫队"],
+          ["neutrality", "authoritarian_conservatism", 19, "Coffee estate and export interests", "咖啡庄园主与出口商"],
+          ["democratic", "political_catholicism", 6, "Catholic clergy and lay associations", "天主教神职人员与教友团体"],
+          ["communism", "marxism_leninism", 2, "Clandestine communist and labour circles", "地下共产党人与工运团体"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["censored", "strict"],
+        "assembly": ["banned", "general"], "religion": ["secular", "general"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "strict"], "minorities": ["persecution", "general"], "women": ["suffrage", "partial"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"], "unions": ["banned", "general"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "pensions": ["officials", "partial"],
+        "land": ["estates", "strict"], "monetary": ["managed", "general"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"], "training": ["schooling", "partial"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均标为 fascism。马丁内斯曾向欧洲独裁政权示好，但其统治所依靠的是军队、警卫队和咖啡地主，国家爱国党承担选举与动员职能，两期均按军人独裁列。",
+      "1932 年镇压集中于西部皮皮尔人等原住民社区，许多幸存者此后放弃在公共场合穿传统服饰、说纳瓦特语。地下左翼份额只计残存联系。1939 年妇女投票仍有学历、年龄和婚姻条件，且总统由制宪议会选出。",
+      "马丁内斯两期均任总统。梅嫩德斯在 1934 至 1935 年曾代理总统，书签内按副手及军事主管理解。陆空分别取梅嫩德斯和穆内斯，两期海防均未确认另有海军首长。"
+    ]
+  },
+  "GUA": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "豪尔赫·乌维科将军本应在 1937 年交卸总统职务，1935 年的公民投票已同意把他的任期延至 1943 年。庄园债役虽已废止，缺少土地的农民却须按《游民法》证明受雇天数，许多高地玛雅村庄也得出工修路。",
+        "en": "General Jorge Ubico was due to leave office in 1937, but a 1935 plebiscite extended his term to 1943. Estate debt peonage has been abolished. Under the vagrancy law, farmers with too little land must document their days in paid work, and many highland Maya villages also supply road labour."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1935 年延任公投缺乏竞争，按乌维科军政体系下的政治力量估计。", "en": "Estimated political forces under Ubico following the uncompetitive 1935 extension plebiscite."},
+        "items": [
+          ["neutrality", "military_dictatorship", 45, "Progressive Liberal Party and Ubico's presidential staff", "自由进步党与乌维科的总统幕僚"],
+          ["neutrality", "military_dictatorship", 25, "Army and departmental political chiefs", "陆军与各省军政长官"],
+          ["neutrality", "authoritarian_conservatism", 18, "Coffee planters and exporters", "咖啡庄园主与出口商"],
+          ["neutrality", "authoritarian_conservatism", 8, "United Fruit and railway concession interests", "联合果品公司与铁路特许经营集团"],
+          ["neutrality", "traditional_authority", 4, "Maya community elders and local authorities", "玛雅村社长老与地方领袖"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["censored", "strict"],
+        "assembly": ["banned", "general"], "religion": ["secular", "general"], "policing": ["political_police", "strict"],
+        "penal": ["political_justice", "strict"], "minorities": ["persecution", "general"], "women": ["traditional", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"], "unions": ["banned", "strict"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "forced_labour": ["corvee", "strict"],
+        "pensions": ["officials", "partial"], "land": ["estates", "strict"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"], "civil_military": ["military_rule", "strict"], "training": ["schooling", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "illiterate", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "乌维科已进入延长的总统任期，他任命的省长既管警察，也监督乡村征工。德国商号在上韦拉帕斯经营咖啡庄园，联合果品公司则已在太平洋岸的蒂基萨特铺设铁路，把新开的蕉园接上出口线路。",
+        "en": "Ubico is governing under his extended mandate. His departmental chiefs oversee both the police and rural labour recruitment. German firms operate coffee estates in Alta Verapaz, while United Fruit has laid track around Tiquisate on the Pacific side to connect its new banana plantations to the export railway."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "乌维科延任后，按总统任免权、省级军政指挥权与出口特许权估计政治力量。", "en": "Estimated political forces in Ubico's extended term, based on presidential patronage, departmental commands and export concessions."},
+        "items": [
+          ["neutrality", "military_dictatorship", 49, "Progressive Liberal Party and presidential administration", "自由进步党与总统府"],
+          ["neutrality", "military_dictatorship", 23, "Army, departmental chiefs and National Police", "陆军、省级长官与国家警察"],
+          ["neutrality", "authoritarian_conservatism", 15, "Coffee planters and export houses", "咖啡庄园主与出口商号"],
+          ["neutrality", "authoritarian_conservatism", 10, "United Fruit and railway concession interests", "联合果品公司与铁路特许经营集团"],
+          ["neutrality", "traditional_authority", 3, "Maya community elders and local authorities", "玛雅村社长老与地方领袖"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["censored", "strict"],
+        "assembly": ["banned", "strict"], "religion": ["secular", "general"], "policing": ["political_police", "strict"],
+        "penal": ["political_justice", "strict"], "minorities": ["persecution", "general"], "women": ["traditional", "general"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"], "unions": ["banned", "strict"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "forced_labour": ["corvee", "strict"],
+        "pensions": ["officials", "partial"], "land": ["estates", "strict"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "general"], "civil_military": ["military_rule", "strict"], "training": ["schooling", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "illiterate", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "自由进步党围绕总统任命组织。省长、驻军和警察另按指挥权计入。玛雅长老的份额指村社分配用地、应对征工时的发言权，全国人口占比远高于此。",
+      "1934 年的《游民法》按持有耕地的多寡规定最低受雇天数，公路法另要求出工或缴纳代役金。劳役取两者实际施加的强制，土地取咖啡与香蕉出口区，高地亦有村社耕地。",
+      "两期均由乌维科执政，雷耶斯掌军务。外交栏先后列斯金纳-克莱和萨拉萨尔，航空栏先后列梅希亚和谢拉。财政和治安沿用现有任期，尚缺逐月任命公报。未确认两期另有独立海军首长。"
+    ]
+  },
+  "HON": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "archetype": "presidential_republic_latin",
+      "summary": {
+        "zh": "蒂武西奥·卡里亚斯·安迪诺在 1932 年大选中击败自由党人苏尼加·乌埃特，镇压选后叛乱，于次年二月接任总统。原宪法只给他四年任期，制宪议会代表选举已定在一月举行，总统能否留任又成了两党争端。",
+        "en": "Tiburcio Carías Andino defeated Liberal candidate Zúñiga Huete in 1932, put down a post-election revolt and took office the following February. The constitution gives him four years. Elections to a constituent assembly are due in January, and his political future again divides the two parties."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1932 年全国总统选举，两位候选人有效得票率取整。军官与北岸劳工未单独提名候选人。", "en": "1932 national presidential election, rounded shares of valid votes for the two candidates. Army officers and north-coast labour fielded no separate tickets."},
+        "items": [
+          ["democratic", "conservatism", 57, "National Party of Honduras (Carías Andino)", "洪都拉斯国民党（卡里亚斯·安迪诺）"],
+          ["democratic", "liberalism", 43, "Liberal Party of Honduras (Zúñiga Huete)", "洪都拉斯自由党（苏尼加·乌埃特）"],
+          ["neutrality", "military_dictatorship", 0, "Garrison commanders", "地方驻军司令"],
+          ["communism", "left_socialism", 0, "Organised banana and railway workers of the north coast", "北部沿岸香蕉园与铁路工人组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["manhood", "general"], "press": ["censored", "general"],
+        "assembly": ["licensed", "general"], "religion": ["secular", "general"], "policing": ["gendarmerie", "general"],
+        "penal": ["political_justice", "partial"], "women": ["traditional", "general"], "unions": ["restricted", "general"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "land": ["estates", "partial"], "industry_control": ["light", "general"],
+        "monetary": ["managed", "general"], "income_tax": ["indirect", "general"], "civil_military": ["army_autonomy", "general"],
+        "training": ["schooling", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1936 年制宪议会已把卡里亚斯和副总统威廉斯的任期延至 1943 年，今年国会又把终点推到 1949 年。苏尼加·乌埃特等自由党人流亡国外，北岸蕉区的罢工也难以组织，特古西加尔巴则继续把有限的军费用于航空学校和机队。",
+        "en": "The 1936 assembly extended the terms of Carías and Vice President Williams to 1943, and Congress has now extended them again to 1949. Liberal leaders including Zúñiga Huete are in exile, strikes are difficult to organise in the northern banana districts, and Tegucigalpa continues to devote scarce military funds to its aviation school and aircraft."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1939 年国会再次延长总统任期后，按卡里亚斯统治下的政治力量估计。", "en": "Estimated political forces under Carías after Congress extended his tenure again in 1939."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 48, "National Party of Honduras (Carías machine)", "洪都拉斯国民党（卡里亚斯派）"],
+          ["neutrality", "military_dictatorship", 23, "War Ministry and loyal garrison commanders", "陆军部与效忠总统的驻军司令"],
+          ["neutrality", "authoritarian_conservatism", 15, "North-coast banana and railway concessionaires", "北部沿岸香蕉与铁路特许经营集团"],
+          ["democratic", "liberalism", 11, "Liberal Party of Honduras, including exiles", "洪都拉斯自由党及流亡组织"],
+          ["communism", "left_socialism", 3, "Banana workers' and railwaymen's circles", "香蕉园与铁路工人团体"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["none", "general"], "press": ["censored", "strict"],
+        "assembly": ["banned", "general"], "religion": ["secular", "general"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "general"], "women": ["traditional", "general"], "unions": ["banned", "general"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "pensions": ["officials", "partial"], "land": ["estates", "partial"],
+        "industry_control": ["light", "general"], "monetary": ["managed", "general"], "income_tax": ["indirect", "general"],
+        "civil_military": ["military_rule", "general"], "training": ["schooling", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：1936 年元旦仍在 1932 年竞争性选举授予的任期内，按保守派国民党列。至 1939 年八月，总统已两度通过议会延任，虽沿用国民党党名，剧本仍标 democratic 已难反映其威权统治。",
+      "1932 年的两张选票都得到过在职军人及劳工选民支持。两项零份额仅表示没有独立候选票。1939 年的无选举档指总统职位，国会仍在运作。",
+      "北部沿海有公司经营的铁路、码头、医院和香蕉园。内地的小农与牧业占地甚广，土地档只部分适用。航空学校的受训飞行员在全军中占很小一部分。",
+      "两期总统与副总统均为卡里亚斯和威廉斯。加尔韦斯按军务部长列入陆军栏，航空主管先后取布鲁克斯和斯图尔特。外交、财政及内政按任期表在任记录，未确认独立海军首长。"
+    ]
+  },
+  "NIC": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "美国海军陆战队已在 1933 年撤走，民选总统胡安·包蒂斯塔·萨卡萨却调不动由索摩查掌握的国民警卫队。1934 年桑地诺在马那瓜与总统会谈后被警卫队杀害，他在塞哥维亚山区的旧部也受到追捕。",
+        "en": "The US Marines left in 1933, but elected president Juan Bautista Sacasa has little command over Somoza's National Guard. Guardsmen killed Sandino in Managua in 1934 after his talks with the president and pursued his former followers in the Segovias."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "萨卡萨当选后总统府与国民警卫队分掌文武权力，按 1936 年元旦的政治力量估计。", "en": "Estimated political forces on 1 January 1936 under the division of authority between Sacasa's elected presidency and the National Guard."},
+        "items": [
+          ["democratic", "liberalism", 31, "Liberal Party (President Sacasa's civilian supporters)", "自由党（萨卡萨总统的文官派）"],
+          ["neutrality", "military_dictatorship", 41, "National Guard command (Anastasio Somoza García)", "国民警卫队司令部（安纳斯塔西奥·索摩查·加西亚）"],
+          ["democratic", "conservatism", 18, "Conservative Party and Granada notables", "保守党与格拉纳达地方名流"],
+          ["neutrality", "authoritarian_conservatism", 7, "Liberal officeholders backing Somoza", "自由党内支持索摩查的官员"],
+          ["democratic", "national_liberation", 3, "Survivors of Sandino's movement in the Segovias", "塞哥维亚山区幸存的桑地诺派"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["manhood", "partial"], "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"], "religion": ["secular", "general"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "partial"], "women": ["traditional", "general"], "unions": ["restricted", "general"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "pensions": ["officials", "partial"], "land": ["estates", "general"],
+        "industry_control": ["light", "general"], "income_tax": ["indirect", "general"], "civil_military": ["army_autonomy", "strict"],
+        "training": ["basic", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "contested"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "military_regime",
+      "summary": {
+        "zh": "索摩查在 1936 年逼走萨卡萨，次年就任总统，国民警卫队仍听命于他。制宪议会今年通过新宪法，把他的任期延至 1947 年。五月，罗斯福在华盛顿以国宾礼节接待了他。",
+        "en": "Somoza forced Sacasa out in 1936, took the presidency the following year and retained command of the National Guard. This year's Constituent Assembly adopted a new constitution and gave him a term running to 1947. Roosevelt received him on a state visit to Washington in May."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1939 年制宪议会延长任期后，按索摩查政权下的政治力量估计。", "en": "Estimated political forces under Somoza after the Constituent Assembly extended his tenure in 1939."},
+        "items": [
+          ["neutrality", "military_dictatorship", 46, "Nationalist Liberal Party (Somoza and presidential appointees)", "民族主义自由党（索摩查与总统任命的官员）"],
+          ["neutrality", "military_dictatorship", 31, "National Guard officer corps and departmental commands", "国民警卫队军官团与各省指挥部"],
+          ["democratic", "conservatism", 14, "Conservative Party and Granada landowners", "保守党与格拉纳达地主"],
+          ["democratic", "liberalism", 7, "Independent anti-Somoza Liberals", "反索摩查的自由党人"],
+          ["democratic", "national_liberation", 2, "Former Sandinistas and their local networks", "桑地诺旧部与乡村联络网"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["single_list", "general"], "press": ["censored", "general"],
+        "assembly": ["licensed", "strict"], "religion": ["secular", "general"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "general"], "women": ["traditional", "general"], "unions": ["restricted", "general"],
+        "wages": ["customary", "general"], "workhours": ["eight", "partial"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "pensions": ["officials", "partial"], "land": ["estates", "general"],
+        "industry_control": ["light", "general"], "income_tax": ["indirect", "general"], "civil_military": ["military_rule", "strict"],
+        "training": ["basic", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1939", "current": "Francisco Navarro", "suggested": null, "basis": "第二席显示副手。1939 年宪法改由国会遴选总统指定继任人，纳瓦罗在旧制下的副总统任职不应直接延至八月。未能确认书签日的第一指定继任人。"}
+    ],
+    "notes": [
+      "剧本政体疑误：1936 年元旦剧本标 neutrality。萨卡萨经 1932 年选举就职，内阁仍由自由党文官主持，故执政项指定萨卡萨一派。警卫队独占全国武装，按实际权力估计份额高于总统府。到 1939 年八月，索摩查已兼有总统权力和军权。",
+      "1936 年的索摩查派按其权力来源分列军官和文职盟友。1939 年的反索摩查自由党人仍是分散派系。两期的桑地诺派只计幸存的地方联系，1934 年后已难以作为统一军队行动。",
+      "1939 年宪法列出八小时工作制等劳工保障，实际推行主要限于城市雇员。咖啡、大牧场与大西洋岸的出口特许区之外仍有许多自给农户。",
+      "两期总统先后为萨卡萨、索摩查，1936 年副总统为埃斯皮诺萨。外交先后列阿圭略、科尔德罗，财政先后列卡斯特罗、拉米雷斯。陆空两栏的索摩查均按警卫队总指挥兼辖理解，尚缺单独航空队长的任命记录。海上巡防也归警卫队。"
+    ]
+  }
+}

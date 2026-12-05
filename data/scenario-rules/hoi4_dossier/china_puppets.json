@@ -1,0 +1,361 @@
+{
+  "CNZ": {
+    "archetype": "puppet_regime",
+    "hoi4_1939": {
+      "summary": {
+        "zh": "在平绥铁路穿过长城的张家口，于品卿、杜运宇从1937年起以察南自治政府最高委员的身份主持政务。县署仍向张家口交税，但同城的蒙疆联合委员会已经把察南、晋北和蒙古联盟的金融、交通等事务合在一处办理。",
+        "en": "At Kalgan, where the Peiping–Suiyuan railway crosses the Great Wall, Yu Pinqing and Du Yunyu have served as supreme councillors of the South Chahar Autonomous Government since 1937. County offices still remit taxes to Kalgan, but the Mengjiang Joint Committee, also based there, already handles banking and transport across South Chahar, North Shanxi and the Mongol Union."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "最高委员任命制下的政治力量估计，按对县署、财政和驻军的影响分配", "en": "Estimated political influence under the appointed supreme councillors, based on control of county offices, revenue and troops"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 28, "Supreme councillors Yu Pinqing and Du Yunyu and the Kalgan secretariat", "于品卿、杜运宇两最高委员与张家口秘书机关"],
+          ["fascism", "statism_militarism", 34, "Japanese garrison and advisers to the Mengjiang Joint Committee", "日军驻军与蒙疆联合委员会日籍顾问"],
+          ["neutrality", "traditional_authority", 16, "Kalgan merchants, freight houses and chamber of commerce", "张家口商会、货栈与转运商"],
+          ["neutrality", "authoritarian_conservatism", 14, "County magistrates and rural notables of southern Chahar", "察南县长与乡绅"],
+          ["communism", "marxism_leninism", 8, "Communist organisers in the Shanxi–Chahar–Hebei border region", "晋察冀边区中共地方组织"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "strict"], "press": ["censored", "strict"],
+        "assembly": ["licensed", "general"], "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "penal": ["martial", "partial"], "health": ["charity", "partial"], "education": ["restricted", "general"],
+        "women": ["traditional", "general"], "unions": ["restricted", "general"], "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"], "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "nominal"],
+        "child_labour": ["restricted", "nominal"], "monetary": ["managed", "general"], "income_tax": ["indirect", "general"], "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "partial"], "training": ["drill", "partial"], "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "rudimentary", "administration": "contested"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1939", "current": ["Du Yunyu", "杜运宇"], "suggested": "杜运宇（与于品卿并列的最高委员）", "basis": "察南自治政府设两名最高委员。保留杜运宇可以展示共同执政，职衔应与于品卿并列。"},
+      {"post": "foreign_minister", "bookmark": "hoi4_1939", "current": ["Yu Pinqing", "于品卿"], "suggested": null, "basis": "于品卿以最高委员身份参加蒙疆联合委员会，现有任期表将他兼列外交。察南本级未见其另受外交部长任命的依据。"}
+    ],
+    "notes": [
+      "8月使用察南自治政府本名。察南政厅是9月1日合并后设置的地方机关。驻军与日籍顾问对铁路和财政的支配力最大，执政栏列本地签发政令的两名最高委员。",
+      "货币按蒙疆银行在张家口发行的钞票判断。工业设备的蒸汽档取平绥铁路机务和运输作业；当地皮毛、粮食加工业仍以作坊为主。"
+    ]
+  },
+  "JBZ": {
+    "archetype": "puppet_regime",
+    "hoi4_1939": {
+      "summary": {
+        "zh": "日军占领大同后，夏恭于1937年10月出任晋北自治政府最高委员。大同煤炭可以从平绥铁路外运，守住矿区和车站的驻军因而能左右政府收入；出了铁路沿线，县署征粮还要面对晋绥军和八路军的争夺。",
+        "en": "After Japanese troops took Datong, Xia Gong became supreme councillor of the North Shanxi Autonomous Government in October 1937. Datong coal leaves on the Peiping–Suiyuan railway, giving the garrisons at the mines and stations leverage over government revenues. Off the railway, county officials compete with Shanxi-Suiyuan troops and the Eighth Route Army for grain."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "大同占领当局与乡村抗战武装并存下的政治力量估计", "en": "Estimated political forces under occupation in Datong and competing military authority in the countryside"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 26, "Xia Gong and the Datong autonomous government", "夏恭与大同自治政府官员"],
+          ["fascism", "statism_militarism", 33, "Japanese garrison and military advisers in the mining district", "大同驻军与矿区日籍军事顾问"],
+          ["neutrality", "traditional_authority", 15, "County gentry, grain dealers and village heads", "各县乡绅、粮商与村长"],
+          ["neutrality", "military_dictatorship", 9, "Local constabulary and mine guards", "地方警备队与矿警"],
+          ["neutrality", "warlordism", 8, "Yan Xishan's surviving county and military networks", "阎锡山旧属县政与晋绥军网络"],
+          ["communism", "marxism_leninism", 9, "Eighth Route Army units and village organisers", "八路军部队与乡村抗日组织"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "strict"], "press": ["official", "general"],
+        "assembly": ["licensed", "general"], "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "penal": ["martial", "general"], "health": ["charity", "partial"], "education": ["restricted", "general"],
+        "women": ["traditional", "general"], "unions": ["restricted", "strict"], "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"], "unemployment": ["none", "general"], "child_labour": ["restricted", "nominal"], "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "partial"], "training": ["drill", "partial"], "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "rudimentary", "administration": "contested"
+      }
+    },
+    "people_review": [
+      {"post": "foreign_minister", "bookmark": "hoi4_1939", "current": ["Xia Gong", "夏恭"], "suggested": null, "basis": "夏恭以最高委员身份参加蒙疆各政府的共同事务，晋北本级未见单设外交部或任命他兼部长的依据。"}
+    ],
+    "notes": [
+      "晋北自治政府在1939年9月合并后才改设晋北政厅。8月仍由夏恭署名施政；最大的一支力量列驻军，因为占领当局掌握矿区和干线的警备。",
+      "工业化档位取大同煤矿与铁路设施，农业和识字水平按所辖县份估计。矿山经营受日方统制，不能据此将全部县域经济列为国有。地方官署职员与日籍顾问头衔不一，现表其他姓名缺乏足以逐人改定的任命资料。"
+    ]
+  },
+  "NCP": {
+    "archetype": "puppet_regime",
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1937年12月，王克敏等北洋旧人在北京重挂五色旗，成立中华民国临时政府。到1939年夏，城内的中国联合准备银行已发行联银券，县城里的新民会也在组织宣讲；日军控制的铁路一带与八路军活动的乡村，收粮征税各有一套人马。",
+        "en": "In December 1937 Wang Kemin and other former Beiyang officials raised the five-colour flag in Beijing and proclaimed the Provisional Government. By summer 1939 the Federal Reserve Bank of China is issuing its own notes and the New People's Society holds meetings in county towns. Along the Japanese-held railways and in villages reached by the Eighth Route Army, rival officials collect grain and taxes."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "日军监督下华北临时政府及其辖境内政治力量估计，兼计县以下的动员能力", "en": "Estimated influence in North China under the Japanese-supervised Provisional Government, including the ability to mobilise villages"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 27, "Wang Kemin and the former Beiyang officials of the executive committee", "王克敏与行政委员会北洋旧官僚"],
+          ["fascism", "statism_militarism", 30, "Japanese North China Area Army and its military missions", "日本华北方面军及各地特务机关"],
+          ["neutrality", "conservative_nationalism", 10, "New People's Society organisers and Confucian lecturers", "新民会组织人员与儒学讲师"],
+          ["neutrality", "warlordism", 10, "Qi Xieyuan's public security forces", "齐燮元的治安军系"],
+          ["neutrality", "traditional_authority", 8, "County notables and merchant associations", "各县士绅与商会"],
+          ["communism", "marxism_leninism", 10, "Communist base-area governments and Eighth Route Army organisers", "中共根据地政权与八路军地方组织"],
+          ["neutrality", "tridemism", 5, "Underground Kuomintang and Nationalist guerrilla networks", "国民党地下组织与国军游击系统"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "general"], "franchise": ["none", "strict"], "press": ["propaganda", "general"],
+        "assembly": ["licensed", "strict"], "religion": ["secular", "partial"], "policing": ["political_police", "general"],
+        "penal": ["martial", "general"], "education": ["compulsory_primary", "partial"], "health": ["charity", "partial"],
+        "women": ["traditional", "general"], "unions": ["restricted", "strict"], "wages": ["customary", "general"],
+        "workhours": ["unlimited", "partial"], "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "forced_labour": ["corvee", "partial"], "monetary": ["exchange_control", "general"], "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "general"], "land": ["smallholders", "partial"], "training": ["schooling", "partial"],
+        "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "developing", "administration": "contested"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "王克敏掌行政委员会，汤尔和任议政委员会委员长，按本档第二席的副手口径保留。日军在军事与人事上有最终决定权，故份额略高于执政的北洋官僚。新民会承担宣传和居民动员，归入官方阵线。",
+      "联银券的流通靠占领区税收与兑换管制维持，边区仍有其他货币。产业统制取华北开发公司的铁路、煤矿和电业投资；公共卫生的设施主要集中在平津。海空军两栏均无可核实的本地独立军种首长。"
+    ]
+  },
+  "RGC": {
+    "archetype": "puppet_regime",
+    "hoi4_1939": {
+      "summary": {
+        "zh": "梁鸿志于1938年3月在南京成立维新政府，靠接收江浙皖县署和上海市政机关维持税源。1939年5月，华兴商业银行在上海开业发行华兴券，但商人结算仍广用法币；汪精卫已到上海同日方商谈另组政府，梁的行政院仍在办公。",
+        "en": "Liang Hongzhi's Reformed Government, founded in Nanjing in March 1938, draws revenue from county offices in Jiangsu, Zhejiang and Anhui and from the Shanghai municipal administration. The Hua Hsing Commercial Bank opened in Shanghai in May 1939 to issue notes, though merchants still use Nationalist fabi. Wang Jingwei is in Shanghai negotiating a new government with Japan while Liang's Executive Yuan remains in office."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "华中占领区行政院、地方市政网络与各方武装并存下的政治力量估计", "en": "Estimated influence among the Executive Yuan, municipal networks and rival armed organisations in occupied central China"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 24, "Liang Hongzhi and the former Anfu officials in Nanjing", "梁鸿志与南京安福系旧官僚"],
+          ["fascism", "statism_militarism", 32, "Japanese Central China Expeditionary Army and special service missions", "日本华中派遣军与各地特务机关"],
+          ["neutrality", "authoritarian_conservatism", 14, "Shanghai municipal officials and merchant intermediaries", "上海市政官员与商界中间人"],
+          ["neutrality", "warlordism", 10, "Ren Yuandao's pacification troops", "任援道的绥靖军系"],
+          ["neutrality", "tridemism", 7, "Wang Jingwei's peace movement in Shanghai", "汪精卫在沪和平运动集团"],
+          ["neutrality", "tridemism", 8, "Chongqing-aligned underground and guerrilla units", "效忠重庆的地下组织与游击部队"],
+          ["communism", "marxism_leninism", 5, "New Fourth Army and Communist organisers south of the Yangtze", "江南新四军与中共地方组织"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "strict"], "press": ["censored", "general"],
+        "assembly": ["licensed", "general"], "religion": ["secular", "general"], "policing": ["political_police", "general"],
+        "penal": ["martial", "partial"], "health": ["charity", "general"], "education": ["compulsory_primary", "partial"],
+        "women": ["working", "partial"], "unions": ["restricted", "general"], "wages": ["customary", "partial"],
+        "workhours": ["unlimited", "partial"], "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "partial"], "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["state_holding", "partial"], "land": ["estates", "general"], "training": ["basic", "partial"], "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "developing", "administration": "contested"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "日军握有驻防和任命否决权，份额高于梁系；当地政府仍由梁鸿志主持。温宗尧任立法院长，按第二席的副手口径保留。上海的汪派此时是与梁竞争的筹组者，不能提前列为执政党。",
+      "南京、沪西与沿江纺织厂的电力和机器设备拉高了工业档位。上海公共租界、法租界另有警察、金融及救济机关，不能把它们的管辖能力算给维新政府。"
+    ]
+  },
+  "EHC": {
+    "archetype": "puppet_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "通州城里的招牌刚换过：殷汝耕在1935年11月宣布冀东脱离南京，12月25日将自治委员会改为冀东防共自治政府。《塘沽协定》规定的非武装区内，原有保安队成了他手里最要紧的兵力，山海关一线的日货走私则让沿途关卡有利可图。",
+        "en": "The signs in Tongzhou have just changed. Yin Ju-keng declared eastern Hebei independent of Nanjing in November 1935 and turned his autonomous council into the East Hebei Anti-Communist Autonomous Government on 25 December. In the demilitarised zone created by the Tanggu Truce, the existing Peace Preservation Corps supplies his main armed force, while Japanese goods smuggled through Shanhaiguan bring profits to those who control the checkpoints."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "通州新政府接收非武装区县政与保安队后的政治力量估计", "en": "Estimated political influence after the Tongzhou government took over county offices and security forces in the demilitarised zone"},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 30, "Yin Ju-keng and the former demilitarised-zone commissioners", "殷汝耕与原非武装区行政专员班底"],
+          ["fascism", "statism_militarism", 25, "Japanese military missions and their liaison officers", "日军特务机关与联络军官"],
+          ["neutrality", "warlordism", 21, "Peace Preservation Corps detachment commanders", "冀东保安队各总队长"],
+          ["neutrality", "traditional_authority", 14, "County gentry, grain merchants and village heads", "各县乡绅、粮商与村长"],
+          ["neutrality", "tridemism", 10, "Officials and local activists retaining ties to Nanjing", "与南京保持联系的官员与地方人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["none", "strict"], "press": ["censored", "general"],
+        "assembly": ["licensed", "general"], "religion": ["secular", "partial"], "policing": ["gendarmerie", "general"],
+        "penal": ["political_justice", "partial"], "health": ["charity", "partial"], "education": ["restricted", "partial"],
+        "women": ["traditional", "general"], "unions": ["restricted", "partial"], "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"], "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "nominal"],
+        "child_labour": ["restricted", "nominal"], "monetary": ["silver_or_none", "partial"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["smallholders", "partial"],
+        "training": ["drill", "general"], "civil_military": ["army_autonomy", "partial"], "arms_limits": ["treaty_bound", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {"post": "army_chief", "bookmark": "hoi4_1936", "current": ["Zhang Qingyu", "张庆余"], "suggested": "张庆余（保安第一总队长）", "basis": "张庆余所指挥的是冀东保安队第一总队，另有张砚田等总队长各自领兵。若以他代表本地兵力，应标明其指挥范围。"}
+    ],
+    "notes": [
+      "殷汝耕能直接动用的是通州机关。日方的政策影响、各保安总队的武力以及各县对南京的残余联系分开估计。海空军两栏在这个以保安队维持的非武装区留空。",
+      "军备限制指《塘沽协定》对中国正规军进入该区的限制，保安队仍可携械。工业取唐山、开滦煤矿和北宁铁路的既有设施；通州政府对矿业资本和海关征收的控制有限。",
+      "南京刚推行法币改革，冀东没有统一发行的本地货币。货币档取商路上银元和不同来源的钞票并用。"
+    ]
+  },
+  "MAN": {
+    "archetype": "puppet_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "溥仪登基已近两年，1935年访日归来后仍在新京宫中主持典礼，张景惠则接替郑孝胥执掌国务院。满洲国在1935年买下苏联在北满铁路的权益，满洲里经哈尔滨至绥芬河的干线由此交给满铁经营。",
+        "en": "Nearly two years after his enthronement, Puyi is back from his 1935 visit to Japan and presides over court ceremonies in Xinjing, while Zhang Jinghui has succeeded Zheng Xiaoxu as premier. Manchukuo's purchase of Soviet interests in the North Manchuria Railway in 1935 brought the trunk line from Manzhouli through Harbin to Suifenhe under South Manchuria Railway management."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "关东军监督下帝制官署、协和会与各地武装之间的政治力量估计", "en": "Estimated political influence among imperial offices, the Concordia Association and regional armed forces under Kwantung Army supervision"},
+        "items": [
+          ["fascism", "statism_militarism", 18, "Concordia Association central and provincial branches", "满洲国协和会中央与各省本部"],
+          ["fascism", "statism_militarism", 32, "Kwantung Army and Japanese officials in the General Affairs Board", "关东军与总务厅日籍官僚"],
+          ["neutrality", "authoritarian_conservatism", 17, "Zhang Jinghui's State Council and former Fengtian officials", "张景惠国务院与奉系旧官僚"],
+          ["neutrality", "monarchism", 13, "Puyi's court and Qing restoration loyalists", "溥仪宫廷与清室遗老"],
+          ["neutrality", "warlordism", 10, "Provincial commanders of the Manchukuo army", "满洲国军各地旧部将领"],
+          ["neutrality", "conservative_nationalism", 5, "Remnants of the anti-Japanese volunteer armies", "抗日义勇军余部"],
+          ["communism", "marxism_leninism", 5, "Communist-led Northeast People's Revolutionary Army", "中共领导的东北人民革命军"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "general"], "franchise": ["none", "strict"], "press": ["propaganda", "general"],
+        "assembly": ["licensed", "strict"], "religion": ["secular", "partial"], "policing": ["political_police", "strict"],
+        "immigration": ["settler", "partial"], "penal": ["political_justice", "general"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"], "women": ["traditional", "general"], "minorities": ["equal_in_law", "nominal"],
+        "unions": ["restricted", "strict"], "wages": ["customary", "general"], "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"], "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "strict"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["estates", "partial"], "training": ["basic", "partial"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "诺门罕一带自5月起交战，满洲国骑兵随关东军迎战蒙古和苏联部队，边界之争已经打成了需要铁路持续输送给养的大仗。产业开发五年计划进入第三年，鲇川义介主持的满业集团正扩充鞍山昭和制钢所，协和会则在城乡编组居民。",
+        "en": "Fighting around Nomonhan since May has drawn Manchukuo cavalry into battle alongside the Kwantung Army against Mongolian and Soviet troops, and the border dispute now requires a steady flow of supplies by rail. In the third year of the industrial five-year plan, Yoshisuke Aikawa's Manchurian Industrial Development Company is expanding the Shōwa Steel Works at Anshan, while the Concordia Association organises residents in towns and villages."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "产业开发五年计划与诺门罕战事下的政治力量估计，计入满业和东北抗联的组织影响", "en": "Estimated political forces during the five-year industrial plan and the Nomonhan fighting, including the industrial holding company and the anti-Japanese resistance"},
+        "items": [
+          ["fascism", "statism_militarism", 21, "Concordia Association organisers and local branches", "协和会组织干部与基层分会"],
+          ["fascism", "statism_militarism", 34, "Kwantung Army headquarters and Japanese supervisory officials", "关东军司令部与日籍监理官僚"],
+          ["neutrality", "authoritarian_conservatism", 15, "Zhang Jinghui's State Council and provincial officials", "张景惠国务院与各省官僚"],
+          ["neutrality", "authoritarian_conservatism", 11, "Aikawa's industrial holding company and economic planners", "鲇川满业集团与产业计划官员"],
+          ["neutrality", "monarchism", 7, "Imperial household and Qing loyalists", "帝室近臣与清室遗老"],
+          ["neutrality", "warlordism", 6, "Manchukuo army district commanders", "满洲国军各军管区将领"],
+          ["communism", "marxism_leninism", 6, "Northeast Anti-Japanese United Army", "东北抗日联军"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["national_front", "strict"], "franchise": ["none", "strict"], "press": ["propaganda", "strict"],
+        "assembly": ["licensed", "strict"], "religion": ["secular", "partial"], "policing": ["political_police", "strict"],
+        "immigration": ["settler", "general"], "penal": ["political_justice", "strict"], "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "partial"], "women": ["traditional", "general"], "minorities": ["equal_in_law", "nominal"],
+        "unions": ["restricted", "strict"], "wages": ["customary", "partial"], "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"], "forced_labour": ["labour_service", "general"],
+        "monetary": ["exchange_control", "strict"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "strict"],
+        "land": ["estates", "partial"], "training": ["schooling", "partial"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "industrial", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [
+      {"post": "air_chief", "bookmark": "hoi4_1936", "current": ["Yu Zhishan", "于芷山"], "suggested": null, "basis": "1936年元旦于芷山任军政部大臣。陆军已有少量航空人员和飞机，满洲国飞行队至1937年才正式组建，军政大臣职衔不足以认定他另任空军首长。"},
+      {"post": "navy_chief", "bookmark": "hoi4_1939", "current": ["Yin Zuoqian", "尹祚乾"], "suggested": "按江上军司令核名，独立海军首长留空", "basis": "1939年2月水上部队已改编为隶属陆军的江上军。任期表把原江防舰队的尹祚乾无期限延用到8月，不能据早期舰队职务认定改编后的司令。"}
+    ],
+    "notes": [
+      "两期均以协和会代表政权公开组织民众的渠道，以关东军代表实际决定国防、人事与预算的力量，后者份额较高。1939年将满业单列；宫廷虽保有仪典与任命名义，掌握的资源已远少于产业统制机关。",
+      "《人权保障法》的平等条文和官方的‘五族协和’按名义平等处理。日籍官员、铁路职工及农业移民在薪给、住房、学校和土地分配上均有优待，乡村治安还受到集家并屯的强制迁徙影响。",
+      "1935年底满洲国圆已脱离银本位并与日元挂钩。1939年的工业档取钢煤产出、电力与干线铁路；研究档计入满铁的调查、实验设施，学校及医院在铁路附属地与内地农村的覆盖相差很大。",
+      "劳役一栏反映军用工程、工矿招工与农村征发。1939年尚未实施次年的国兵法，陆军训练按军官学校和军管区部队判断。"
+    ]
+  },
+  "MEN": {
+    "archetype": "puppet_regime",
+    "hoi4_1936": {
+      "archetype": "traditional_monarchy",
+      "summary": {
+        "zh": "百灵庙的蒙古地方自治政务委员会由云端旺楚克任委员长，秘书长德穆楚克栋鲁普以锡林郭勒盟王公身份奔走各旗，谋求把分属于数省的蒙旗纳入同一套自治机关。察东已有李守信受日方支援的部队，德王自己的保安队与这些部队仍各有指挥。",
+        "en": "At Bailingmiao, Prince Yondonwangchug chairs the Mongol Local Autonomy Political Affairs Committee. Its secretary-general Demchugdongrub, a prince of the Shilingol League, is canvassing the banners for an autonomous administration spanning several provinces. Li Shouxin already commands Japanese-backed troops in eastern Chahar, separately from the prince's own security forces."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "蒙政会与察哈尔盟旗分掌人马、牧地和经费下的政治力量估计", "en": "Estimated influence among the autonomy committee and the banners controlling armed retainers, pasture and revenues"},
+        "items": [
+          ["neutrality", "traditional_authority", 30, "Prince De's autonomy organisers and Shilingol followers", "德王的自治运动班底与锡林郭勒盟追随者"],
+          ["neutrality", "traditional_authority", 23, "Prince Yun and the senior princes on the autonomy committee", "云王与蒙政会资深盟旗王公"],
+          ["neutrality", "warlordism", 18, "Li Shouxin's eastern Chahar troops", "李守信察东部队"],
+          ["neutrality", "clerical_authoritarianism", 11, "Buddhist monasteries and influential incarnate lamas", "各旗佛寺与有影响的活佛"],
+          ["fascism", "statism_militarism", 11, "Kwantung Army liaison officers on the Chahar frontier", "关东军在察哈尔边境的联络军官"],
+          ["neutrality", "tridemism", 7, "Nanjing-linked officials and provincial intermediaries", "联系南京的蒙政会成员与省府代表"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["notables", "partial"], "press": ["official", "partial"],
+        "assembly": ["licensed", "partial"], "religion": ["tolerant_establishment", "general"], "policing": ["customary", "general"],
+        "penal": ["customary", "general"], "health": ["charity", "partial"], "education": ["church_private", "partial"],
+        "women": ["traditional", "general"], "minorities": ["autonomy", "partial"], "wages": ["customary", "general"],
+        "unemployment": ["none", "general"], "pensions": ["none", "general"], "monetary": ["silver_or_none", "general"],
+        "industry_control": ["light", "nominal"], "land": ["communal", "partial"], "training": ["drill", "partial"],
+        "civil_military": ["warlordism", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "pre_industrial", "industrial_equipment": "hand_tools", "agriculture": "subsistence",
+        "research": "makeshift", "literacy": "illiterate", "public_health": "makeshift", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "云王去世后，德王在厚和（归绥）以主席身份主持蒙古联盟自治政府，李守信领蒙古军。张家口的蒙疆联合委员会已把银行和交通等事务集中办理；8月14日，厚和的政府与察南、晋北两个自治政府仍各有名义和辖区。",
+        "en": "Since Prince Yun's death, Prince De has chaired the Mongol United Autonomous Government at Hohhot (Guisui), with Li Shouxin commanding the Mongol Army. The Mengjiang Joint Committee in Kalgan already coordinates banking and transport. On 14 August the Hohhot government and the autonomous governments of South Chahar and North Shanxi still have separate administrations and jurisdictions."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "蒙古联盟自治政府、蒙古军与日方共同控制蒙疆事务下的政治力量估计", "en": "Estimated political influence under the Mongol United Autonomous Government, the Mongol Army and Japanese supervision of joint affairs"},
+        "items": [
+          ["neutrality", "traditional_authority", 29, "Prince De and the Hohhot autonomy administration", "德王与厚和自治政府官员"],
+          ["fascism", "statism_militarism", 30, "Japanese garrisons and advisers to the joint administration", "日本驻军与联合委员会日籍顾问"],
+          ["neutrality", "warlordism", 21, "Li Shouxin and the Mongol Army cavalry commanders", "李守信与蒙古军骑兵将领"],
+          ["neutrality", "traditional_authority", 10, "Banner princes and pastoral officials outside Hohhot", "厚和以外的旗王公与牧地官员"],
+          ["neutrality", "clerical_authoritarianism", 6, "Monastic estates and senior lamas", "寺院领地与上层喇嘛"],
+          ["neutrality", "conservative_nationalism", 4, "Local networks supporting Suiyuan's anti-Japanese forces", "接应绥远抗日部队的地方力量"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"], "franchise": ["notables", "nominal"], "press": ["official", "general"],
+        "assembly": ["licensed", "general"], "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "partial"],
+        "penal": ["martial", "partial"], "health": ["charity", "partial"], "education": ["restricted", "general"],
+        "women": ["traditional", "general"], "minorities": ["autonomy", "partial"], "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"], "workhours": ["unlimited", "general"], "unemployment": ["poor_relief", "nominal"],
+        "monetary": ["managed", "partial"], "income_tax": ["indirect", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["communal", "partial"], "training": ["basic", "partial"], "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "basic", "public_health": "rudimentary", "administration": "contested"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1936", "current": ["Li Shouxin", "李守信"], "suggested": null, "basis": "此栏在本剧本显示副手。李守信此时带兵驻察东；百灵庙蒙政会由云王任委员长、德王任秘书长，未见李在该会任德王副手。"},
+      {"post": "foreign_minister", "bookmark": "hoi4_1936", "current": ["Wu Heling", "吴鹤龄"], "suggested": null, "basis": "吴鹤龄参与蒙古自治政治活动，但元旦的蒙政会仍是南京承认的地方自治机关，不能据其对外联络活动列为一国外交部长。"},
+      {"post": "army_chief", "bookmark": "hoi4_1936", "current": ["Li Shouxin", "李守信"], "suggested": "李守信（察东部队指挥官）", "basis": "察东部队与百灵庙保安队各有指挥。蒙古军政府和统一的蒙古军司令系统在该书签日尚未成立。"}
+    ],
+    "notes": [
+      "1936年5月才成立蒙古军政府。元旦的德王是自治运动的实际领袖，蒙政会法定委员长是云王；原型取传统君主制以反映各旗世袭札萨克的权力。财务和治安只能按蒙政会及盟旗职能理解，尚难坐实任期表中两位人员所辖的具体机关。",
+      "1939年8月的政府本名为蒙古联盟自治政府。9月1日联合自治政府成立后的新职务未提前计入；8月仍以德王政府为执政力量，控制驻军和联合机构的日方份额略高。",
+      "共有土地取旗界内牧户共用草场的习惯，分配牧场的权力多在王公和寺院手中。1939年的农业、设备与货币也计入归绥等农耕市镇及铁路沿线，牧区的交易与公共服务较少依赖城镇机构。"
+    ]
+  }
+}
