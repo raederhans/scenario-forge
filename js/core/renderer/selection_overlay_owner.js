@@ -11,8 +11,8 @@ export function createSelectionOverlayOwner({
   getTopojson,
   getFeatureId,
   getEntityFeatureId,
-  getCountryFeatureIds,
-  getCountryOutlineFeatureIds = getCountryFeatureIds,
+  getCountryMembership,
+  getCountryMembershipRevision,
   getSelectionBoundary = () => null,
   getSelectionBoundaryRevision = () => 0,
   getZoomScale = () => 1,
@@ -47,6 +47,7 @@ export function createSelectionOverlayOwner({
       String(selection.label || ""),
       getLandFeatures()?.length || 0,
       getSelectionBoundaryRevision(),
+      selection.countryCode && !selection.featureIds?.length ? getCountryMembershipRevision() : null,
       getTopologyRevision(),
     ]);
   }
@@ -163,18 +164,18 @@ export function createSelectionOverlayOwner({
     const featureLookup = getLandIndex() instanceof Map && getLandIndex().size
       ? getLandIndex()
       : new Map(landFeatures.map((feature) => [getFeatureId(feature), feature]).filter(([featureId]) => featureId));
-    const memberIds = featureIds.length ? featureIds : normalizeIds(Array.from(getCountryFeatureIds(code) || []));
+    const { memberIds, outlineIds } = featureIds.length
+      ? { memberIds: featureIds, outlineIds: featureIds } : getCountryMembership(code);
     const data = memberIds
       .map((featureId) => featureLookup.get(featureId))
       .filter(Boolean);
     const renderAsGroup = featureIds.length !== 1 || selectionState.groupMode === true;
     // A country outline also spans its non-interactive shell parcels: by owner for
     // a country, by surrounding members for an explicit group.
-    const outlineIds = featureIds.length ? memberIds : normalizeIds(Array.from(getCountryOutlineFeatureIds(code) || []));
-    let geometry = renderAsGroup
+    let geometry = renderAsGroup && memberIds.length
       ? getSelectionBoundary(new Set(outlineIds), { adoptPassive: featureIds.length > 0 }) : null;
-    if (renderAsGroup && !geometry) {
-      const merged = buildDevSelectionOverlayData(memberIds, data, true);
+    if (renderAsGroup && memberIds.length && !geometry) {
+      const merged = buildDevSelectionOverlayData(outlineIds, data, true);
       if (merged !== data) geometry = merged[0].geometry;
     }
     inspectorFallback = renderAsGroup && !geometry;

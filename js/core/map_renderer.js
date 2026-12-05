@@ -35,6 +35,7 @@ import { loadBathymetryImageBitmap } from "./renderer/bathymetry_texture_source.
 import { createOceanSurfacePattern } from "./renderer/ocean_surface_pattern.js";
 import { resolveWaterRegionOverride } from "./renderer/water_region_color.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
+import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision, getSelectableCountry } from "./effective_country_membership.js";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "./renderer/cached_surface_coverage.js";
 import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
@@ -852,8 +853,8 @@ const getSelectionOverlayOwner = lazyOwner(() => createSelectionOverlayOwner({
   getTopojson: () => globalThis.topojson,
   getFeatureId,
   getEntityFeatureId,
-  getCountryFeatureIds: getFeatureIdsForOwner,
-  getCountryOutlineFeatureIds: (code) => getFeatureIdsForOwner(code, { includeShells: true }),
+  getCountryMembership: code => getEffectiveCountryMembership(runtimeState, code, { resolveBorderIdentity }),
+  getCountryMembershipRevision: () => getEffectiveCountryMembershipRevision(runtimeState),
   getDevGroup: () => rendererSurfaceHost.getDevSelectionGroup(),
   getInspectorGroup: () => rendererSurfaceHost.getInspectorHighlightGroup(),
   getPath: () => rendererSurfaceHost.getPathSvg(),
@@ -6679,6 +6680,7 @@ function rebuildResolvedColors() {
   const colorSourceFeatures = getResolvedColorSourceFeatures();
   if (!colorSourceFeatures.length) {
     replaceResolvedColorsState(state, nextColors);
+    refreshInspectorDrillMembership();
     recordColorRebuildDiagnostics(runtimeState, {
       phase: "color-rebuild-empty-source", previousColorRevision, sourceFeatureCount: 0, resolvedColorCount: 0,
     });
@@ -6719,6 +6721,7 @@ function rebuildResolvedColors() {
   getCountryFillPaletteOwner().invalidate();
   labelsRuntime.invalidateCountryLabelCoverage();
   notifyPaintContourColorsChanged();
+  refreshInspectorDrillMembership();
   retargetPendingPoliticalColorEditRevisionAfterColorRebuild(previousColorRevision);
   invalidateRenderPasses(getPhysicalInputInvalidationPasses(colorsChanged
     ? ["physicalBase", "political", "contextBase"] : ["physicalBase", "contextBase"]), "rebuild-colors");
@@ -7198,6 +7201,7 @@ function refreshResolvedColorsForFeatures(featureIds, { renderNow = false, input
   getCountryFillPaletteOwner().notifyColorsChanged(ids);
   labelsRuntime.notifyCountryLabelColorsChanged(ids);
   notifyPaintContourColorsChanged(getRiverPaintRuntime(runtimeState).expandDirtyIds(ids));
+  refreshInspectorDrillMembership();
   if (!markPendingPoliticalColorEdit(Array.from(pendingRenderIds), {
     startedAt: inputStartedAt,
     inputLabel,
@@ -12064,18 +12068,11 @@ function clearInspectorLandSelection() {
   return true;
 }
 
-function syncInspectorCountryToLandSelection(feature, featureId, hit = null, event = null) {
+export function syncInspectorCountryToLandSelection(feature, featureId, hit = null, event = null) {
   if (event?.detail >= 2) return false;
-  const identity = resolveBorderIdentity(featureId, feature);
+  const identity = getSelectableCountry(resolveBorderIdentity(featureId, feature), feature);
   if (identity?.startsWith("color:")) return clearInspectorLandSelection();
-  const ownerCode = canonicalCountryCode(identity);
-  const featureCode = canonicalCountryCode(
-    ownerCode
-      || hit?.countryCode
-      || getFeatureCountryCodeNormalized(feature)
-      || getFeatureInteractionCountryCodeNormalized(feature, featureId)
-  );
-  const nextCode = ownerCode || featureCode;
+  const nextCode = identity || canonicalCountryCode(hit?.countryCode || getFeatureInteractionCountryCodeNormalized(feature, featureId));
   if (!nextCode) return false;
 
   const previousCode = canonicalCountryCode(runtimeState.selectedInspectorCountryCode);
@@ -12098,7 +12095,10 @@ function syncInspectorCountryToLandSelection(feature, featureId, hit = null, eve
   return nextCode !== previousCode;
 }
 
+let inspectorDrillMembershipRevision = null;
+
 function applyInspectorDrillSelection({ level, countryCode, group, featureId }) {
+  inspectorDrillMembershipRevision = level === "country" ? null : getEffectiveCountryMembershipRevision(runtimeState);
   if (level === "group") {
     selectInspectorGroupState(runtimeState, countryCode, group);
     setInspectorFeatureHighlight(group.children, { groupMode: true, label: group.label });
@@ -12110,6 +12110,31 @@ function applyInspectorDrillSelection({ level, countryCode, group, featureId }) 
   } else {
     selectInspectorCountryState(runtimeState, countryCode);
   }
+}
+
+function refreshInspectorDrillMembership() {
+  const { inspectorSelectionLevel: level, selectedInspectorCountryCode: countryCode } = runtimeState;
+  if (level !== "group" && level !== "feature") return;
+  const revision = getEffectiveCountryMembershipRevision(runtimeState);
+  if (revision.every((part, i) => part === inspectorDrillMembershipRevision?.[i])) return;
+  inspectorDrillMembershipRevision = revision;
+
+  if (level === "feature") {
+    const id = runtimeState.inspectorSelectionFeatureId;
+    const feature = runtimeState.landIndex.get(id);
+    if (getSelectableCountry(resolveBorderIdentity(id, feature), feature) === countryCode) return;
+  }
+  const group = level === "group" && callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn",
+    countryCode, null, runtimeState.inspectorSelectionGroupId);
+  if (group) {
+    const ids = runtimeState.inspectorHighlightFeatureIds;
+    if (group.children.length === ids.length && group.children.every((id, i) => id === ids[i])) return;
+    setInspectorFeatureHighlight(group.children, { groupMode: true, label: group.label });
+  } else {
+    selectInspectorCountryState(runtimeState, countryCode);
+    renderInspectorHighlightOverlayIfNeeded();
+  }
+  scheduleSidebarRefresh({ ownerCodes: [countryCode] });
 }
 
 function stepUpInspectorSelection() {
@@ -13257,6 +13282,7 @@ export async function prepareScenarioPoliticalChunkPromotion({ politicalPayload,
     getCountryFillPaletteOwner().invalidate();
     labelsRuntime.invalidateCountryLabelCoverage();
     notifyPaintContourColorsChanged();
+    refreshInspectorDrillMembership();
     queueIndexUiRefresh({ renderCountryList: true, renderWaterRegionList: true, renderSpecialRegionList: true }, "deferred");
     finalizeIndexBuildEffects();
     politicalDerivedStateCache.commit({ identity: getPoliticalDerivedStateIdentity(), collection: fullCollection,

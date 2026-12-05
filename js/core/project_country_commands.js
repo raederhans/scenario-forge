@@ -10,6 +10,7 @@ import { getRiverPartitionIndex } from "./river_paint/partition_model.js";
 import { getRiverPaintRuntime } from "./river_paint/runtime.js";
 import { getLocalizedScenarioCountryName } from "./scenario/scenario_country_display.js";
 import { state } from "./state.js";
+import { selectInspectorCountryState } from "./state/actions/editor_input_actions.js";
 import { commitChange } from "./state/changes.js";
 import { callRuntimeHook } from "./state/index.js";
 
@@ -38,11 +39,11 @@ export function registerColorAsProjectCountry(color, { name } = {}) {
   const scope = { ownerCodes: [tag], projectCountries: [tag] };
   const before = captureHistoryState(scope);
   registerProjectCountryState(state, { tag, color: hex, name: countryName });
+  selectInspectorCountryState(state, tag);
   const cells = getRiverPartitionIndex(state.riverPaint?.pack)?.cells;
   const featureIds = [...new Set([...paint.featureIds, ...paint.riverCellIds.map(id => cells.get(id).parentId)])];
   callRuntimeHook(state, "refreshColorStateFn", { renderNow: true, ...(paint.featureIds.length ? { featureIds } : {}) });
   finishEdit("register-project-country", countryName, scope, before);
-  state.selectedInspectorCountryCode = tag;
   return tag;
 }
 

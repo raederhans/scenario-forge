@@ -1,9 +1,9 @@
 import { isProjectCountry } from "./project_countries.js";
+import { getEffectiveCountryMembership } from "./effective_country_membership.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { markDirty } from "./dirty_state.js";
 import { captureHistoryState, pushHistoryEntry } from "./history_manager.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
-import { resolveCatalogEntryForTag, resolvePresetFeatureIds } from "./releasable_manager.js";
 import { getEditedRiverParentIds } from "./river_paint/partition_model.js";
 import { getRiverPaintRuntime } from "./river_paint/runtime.js";
 import { restoreRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
@@ -17,9 +17,9 @@ export function getCountryMemberIds(source, code) {
     : reference.getGeographicCountryFeatureIds(code);
 }
 
-function projectCountryPaint(source, code, confirmed = null) {
+function projectCountryPaint(source, code, { confirmed, memberIds } = {}) {
   const belongs = (id, feature) => callRuntimeHook(source, "resolveBorderIdentityFn", id, feature) === code;
-  const featureIds = Object.keys(source.visualOverrides || {}).filter(id =>
+  const featureIds = memberIds ?? Object.keys(source.visualOverrides || {}).filter(id =>
     (!confirmed || confirmed.has(id)) && belongs(id, source.landIndex?.get(id)));
   const parents = new Set(featureIds);
   const riverCellIds = [];
@@ -40,15 +40,9 @@ export function getCountryOverrideIds(source, code) {
     Object.hasOwn(source.visualOverrides || {}, id) || riverParents.has(id));
 }
 
-export function getCountryLocateIds(source, code) {
-  if (isProjectCountry(source, code)) return projectCountryPaint(source, code).parents;
-  const members = getCountryMemberIds(source, code);
-  if (!source.activeScenarioId || !source.scenarioCountriesByTag?.[code]?.releasable) return members;
-  const entry = resolveCatalogEntryForTag(code, source.activeScenarioId);
-  if (!entry) return members;
-  const released = resolvePresetFeatureIds(entry).filter(id =>
-    callRuntimeHook(source, "resolveBorderIdentityFn", id, source.landIndex?.get(id)) === code);
-  return [...new Set([...members, ...released])];
+export function getCountryLocateIds(source, code, memberIds = getEffectiveCountryMembership(source, code).memberIds) {
+  const ids = isProjectCountry(source, code) ? projectCountryPaint(source, code, { memberIds }).parents : memberIds;
+  return ids.filter(id => source.landIndex?.get(id)?.geometry);
 }
 
 export function resetCountryOverrides(ids, code) {
@@ -58,7 +52,7 @@ export function resetCountryOverrides(ids, code) {
     commitFeaturePaint([{ ids, color: null }], { kind, refresh });
     return;
   }
-  const { parents, featureIds, riverCellIds } = projectCountryPaint(state, code, new Set(ids));
+  const { parents, featureIds, riverCellIds } = projectCountryPaint(state, code, { confirmed: new Set(ids) });
   if (!parents.length) return;
   const scope = { featureIds, riverCellIds };
   const before = captureHistoryState(scope);

@@ -14,6 +14,7 @@ import { captureHistoryState, pushHistoryEntry } from "../../core/history_manage
 import { commitChange } from "../../core/state/changes.js";
 import { callRuntimeHook, on, STATE_BUS_EVENTS } from "../../core/state/index.js";
 import { getCountryLocateIds, getCountryMemberIds, getCountryOverrideIds, resetCountryOverrides } from "../../core/country_override_reset_command.js";
+import { getEffectiveCountryMembership } from "../../core/effective_country_membership.js";
 import { collectOwnerStats } from "../../core/legend_manager.js";
 import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
@@ -1336,11 +1337,6 @@ export function createCountryInspectorController({
     }
   };
 
-  const getLoadedCountryFeatures = (code) => {
-    const ids = getCountryLocateIds(runtimeState, code);
-    return ids.map((id) => runtimeState.landIndex?.get(id)).filter((feature) => feature?.geometry);
-  };
-
   const resetButton = countryInspectorSelected?.querySelector("#resetCountryOverrides");
   const unregisterButton = countryInspectorSelected?.querySelector("#unregisterProjectCountry");
   const nameInput = countryInspectorSelected?.querySelector("#countryNameOverride");
@@ -1527,6 +1523,7 @@ export function createCountryInspectorController({
     requestAnimationFrame(() => {
       territoryUpdatePending = false;
       updateTerritoryStats();
+      if (locateButton && runtimeState.selectedInspectorCountryCode) updateCountryLocateState(runtimeState.selectedInspectorCountryCode);
     });
   }
   function updateTerritoryStats() {
@@ -1601,7 +1598,17 @@ export function createCountryInspectorController({
     resetButton.disabled = count === 0;
   };
 
-  let locateButton;
+  let locateButton, territoryHint;
+  const updateCountryLocateState = (code) => {
+    const { memberIds } = getEffectiveCountryMembership(runtimeState, code);
+    const ids = getCountryLocateIds(runtimeState, code, memberIds);
+    locateButton.disabled = !ids.length;
+    territoryHint.hidden = !!ids.length;
+    territoryHint.textContent = ids.length ? "" : memberIds.length
+      ? t("Region is not loaded yet.", "ui") : t("No current territory", "ui");
+    return ids;
+  };
+
   const renderCountryLocateButton = (code) => {
     if (!locateButton) {
       locateButton = document.createElement("button");
@@ -1609,14 +1616,17 @@ export function createCountryInspectorController({
       locateButton.className = "sidebar-action-secondary mt-2";
       locateButton.dataset.i18n = "Locate on Map";
       locateButton.addEventListener("click", () => {
-        const features = getLoadedCountryFeatures(runtimeState.selectedInspectorCountryCode);
-        locateButton.disabled = !features.length;
+        const ids = updateCountryLocateState(runtimeState.selectedInspectorCountryCode);
+        const features = ids.map(id => runtimeState.landIndex.get(id));
         if (features.length) focusLandFeatures(features, focusGeoBounds);
       });
       countryInspectorSelected.appendChild(locateButton);
+      territoryHint = document.createElement("p");
+      territoryHint.className = "inspector-form-hint";
+      countryInspectorSelected.appendChild(territoryHint);
     }
     locateButton.textContent = t("Locate on Map", "ui");
-    locateButton.disabled = !getLoadedCountryFeatures(code).length;
+    updateCountryLocateState(code);
   };
 
   const renderCountryInspectorDetail = () => {
