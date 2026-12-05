@@ -268,7 +268,9 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
     lines = [line for _, line in named]
     river_tree = STRtree(lines)
     transfers = []
-    while True:
+    # 一对地块之间只按第一次的方向转移：河道穿过转出的面时，接收方会再切出一面还回来，来回不止。
+    moved = set()
+    for _ in range(settings.get("max_passes", 20)):
         skipped = Counter()
         start = len(transfers)
         tree = STRtree(shapes)
@@ -299,7 +301,7 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
                 eligible = []
                 reason = "no_shared_edge"
                 for b in adjacent:
-                    if b == a or ids[b] in excluded or FRAGMENT.search(ids[b]):
+                    if b == a or ids[b] in excluded or FRAGMENT.search(ids[b]) or (b, a) in moved:
                         continue
                     # 接收方最多长到原来的 1 + max_receiver_growth 倍，避免小地块吞下大片对岸。
                     if area > settings.get("max_receiver_growth", 1.0) * area_km2(shapes[b]):
@@ -320,12 +322,15 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
                         continue
                     k = max(hits, key=lambda k: face.boundary.intersection(lines[k]).length)
                     transfers.append({"from": ids[a], "to": key, "km2": area, "river": named[k][0]})
+                    moved.add((a, b))
                     tree = STRtree(shapes)
                     break
                 else:
                     skipped[reason] += 1
         if len(transfers) == start:
             break
+    else:
+        skipped["unconverged_after_max_passes"] += 1
     if transfers:
         if "computed_neighbors" in political:
             neighbors = [[] for _ in rows]

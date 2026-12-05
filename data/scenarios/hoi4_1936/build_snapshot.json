@@ -8,31 +8,31 @@
   "generated_at": "2026-06-13T22:53:26.473496+00:00",
   "input_sha": {
     "capital_hints.json": "6716efc21a06b8bdaead866d5d7658c9bfea35b309bef2ac0f327c5a8699afbc",
-    "city_overrides.json": "7372c3569c7a551c0ad59c8324f6899ca9d6dba5319d0eec28560d1d04fa21ed",
+    "city_overrides.json": "660b6b7cb9d480d5e5c40187083a6eb9c1f7e1a894b943983b98ec1d4565439d",
     "cores.by_feature.json": "1fff65916b710000cdf1ae593eb175a8e8e56c4e72e894bb9356e47d15b06607",
     "countries.json": "22a322524e74ca5fc9cc5272c0473cd8eed9ddd98a878f36872f67e6ddd88986",
     "geo_locale_patch.json": "34d642b4e1ddae275ada478b97740a779a2c6029029d95773aea2c86226bafc1",
     "owners.by_feature.json": "16bd6bfa33d0283185771fde2b049953d4036a1830e7850a09f95fe43f21e9dc",
-    "runtime_topology.topo.json": "18e1167ee055dc519a77678cd97ab3892c53f9b6769bed9711f9ed726adf0c0c",
+    "runtime_topology.topo.json": "11b155210ed3fa9cd5211f1fb5e567f28b00ef1bffbc5d363fe43be50ca0d811",
     "special_zone_layers.json": "b8ff6c47e1774cb1cb56c01c73df5c314410c04655a457808a8ee93916103f98",
     "strategic_values.by_feature.json": "daab92e428d31bbb1e4e914d279cb02ce4bd809ae7e10f293be69ae3638e380f"
   },
   "output_sha": {
     "context_lod.manifest.json": "00627f5fac8ac15d0891d1c8d7370df654aeb1f9f23bed5aa547a8cce32baf75",
-    "detail_chunks.manifest.json": "418cf1fd0bda45fefa1f576368e04818b5bdd21b0a18e237ce9c6036305d47e4",
+    "detail_chunks.manifest.json": "fb97e7c796e0b021aa7e8f0277a67ed2b2f34609b84a0b6d02f60ba7f3f7d1f0",
     "geo_aliases.startup.json": "4f7305098141306feb704b6fa96525f5438c4ccef07921bcc58058561ff35b75",
     "locales.startup.json": "f98547c3cd135f449c730e950ebfefe8522a57270b30b8189bd0095667a169fa",
-    "mesh_pack.json": "bcb753d9c41364f2f8f7b7ce80cdf99e5e3e70c3614e020dc836d735fa2ad613",
+    "mesh_pack.json": "822088ee8ab29a9c21c30397411205e0baba7d93d0c0ad58323f693529684d79",
     "runtime_meta.json": "6cf419badfccc2b15a8fb7eaf03804e477cb26563d72cec9a7c8a2f0e1dd9597",
-    "runtime_topology.bootstrap.topo.json": "c0400f191db5e4b9cd706a1212add8209e1ee8e7eec41c4482c5dd160465cd3c",
-    "startup.bundle.en.json": "631dab13a05b21cdfef3906ca7657c4b8e19fe5976d965e57b2279d064892109",
-    "startup.bundle.en.json.gz": "5aaf9251f0dceccf6952561495f81d6898274bd60d5210ed3ef570ecbba6dfe2",
-    "startup.bundle.zh.json": "237a149e9893baacfd80587964e41752bba745f1dd30899b29cb97bc09553f5f",
-    "startup.bundle.zh.json.gz": "4ef9126566025c528130913b13e3c8ff004021601893dde5d56e242d9a598977"
+    "runtime_topology.bootstrap.topo.json": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
+    "startup.bundle.en.json": "38f4a8d4aac0a1530b76a3888a6eca7aae01ec8e3953f8a6f682f10a03ea185e",
+    "startup.bundle.en.json.gz": "6411f02ae383455e6e192fd71c7fc27e1fbf06835e7ce863c5816f21fd1a3891",
+    "startup.bundle.zh.json": "5d34867caa89926c98586637caf4cc68da5087e095144c449e0de8fe36bb78e0",
+    "startup.bundle.zh.json.gz": "cf66739e38ecc46615a405b93118f40a541c89058d8bf055ba28c06481ed8128"
   },
   "profile": "hoi4_chunked",
   "report_paths": {},
   "scenario_id": "hoi4_1936",
-  "snapshot_fingerprint": "28450ce0a6d60827e026e04e4efae51f4c90811703da0372a23e5f647453dd7d",
+  "snapshot_fingerprint": "38ccbd1d8995a05912f1e05a47dab61ca77f442872f57dc2448177f5ad70b0bb",
   "water_count": 0
 }

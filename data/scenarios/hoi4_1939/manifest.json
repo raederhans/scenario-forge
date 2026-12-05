@@ -5157,12 +5157,12 @@
   "runtime_topology_url": "data/scenarios/hoi4_1939/runtime_topology.topo.json",
   "scenario_contract_profile": "hoi4_chunked",
   "scenario_id": "hoi4_1939",
-  "snapshot_fingerprint": "1bb26bbeea41928301c75d1f5cb96d016ca5680c3c893f6dcaa611d14a25ab76",
+  "snapshot_fingerprint": "9854b9277ddb5ee8a5729fc90411a78fb4287632833f4b63d7a34679aff99d9e",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "detail_chunk_manifest_sha256": "3f9da3d995487dea7f5daba4965110c25c050d3a42c93dc9c1f51a8555171422",
-    "runtime_bootstrap_topology_sha256": "c0400f191db5e4b9cd706a1212add8209e1ee8e7eec41c4482c5dd160465cd3c",
-    "runtime_topology_sha256": "e39b6d06cdac62eaae28c6d6af50710d3eb8fce2dfb4e9aab265fb2cd1b581c0"
+    "detail_chunk_manifest_sha256": "cd2bd24b6a9166e7a0ee7b21c5b98c51f566ebd1e0bcbdcc491ab670d4158988",
+    "runtime_bootstrap_topology_sha256": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
+    "runtime_topology_sha256": "f9ff21afe254a3f78c2a5072e2797c427620fb748747b4eb717b3cd97ef1007e"
   },
   "special_zone_layers_url": "data/scenarios/hoi4_1939/special_zone_layers.json",
   "startup_bootstrap_strategy": "chunked-coarse-first",

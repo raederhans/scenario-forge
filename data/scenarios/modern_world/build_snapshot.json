@@ -8,18 +8,18 @@
   "generated_at": "2026-09-27T13:55:57.885587+00:00",
   "input_sha": {
     "capital_hints.json": "683ca232a288dfbdf0817548ccb0aeb0b7a0f196c153983dc59b99d1afa2f258",
-    "city_overrides.json": "49022fad14b4da9b8250341603d05c98294416be41650ce4b331be008e338a9c",
+    "city_overrides.json": "074b1f9772c8df1c5496c15018e388ebca595d211ffac4e8bab2a04fe4695a6a",
     "cores.by_feature.json": "e6229421fd80e143d248283d27fdcfe31b08071ce727f3278a27c6d57703cc1f",
     "countries.json": "e6d9fd924a73aa2631cd26995c847cdb1e905a6baedbc59dcec2e29ee95f1cc8",
     "geo_locale_patch.json": "01aa440d1cdc9c82287a779ef18497b371cb917967e351142e5daebf294901d2",
     "owners.by_feature.json": "93fdced758e1862c31a2fd79eb5481ee36fde376539aeffe29e94fcb91a41669",
-    "runtime_topology.topo.json": "dde3b8ca0acd290e261e354bd37087f85d231ba3563cd8a2d8171dfd20d5b608",
+    "runtime_topology.topo.json": "f852c60d3fe1a3c78107075b964f8c62b1af8e6f48e6752145ef310d46a216f2",
     "special_zone_layers.json": "2dc725d3ccaa7453286f8381e6b4c151e53a7274e730ca6ce84eee17563080f0"
   },
   "output_sha": {},
   "profile": "lightweight_base",
   "report_paths": {},
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "b76f2a359504317bd35279962ee4b9ad44878aeb2c0f54382e7c83887c302682",
+  "snapshot_fingerprint": "fd485015878f84cdf251f8a6a8034dde97243e45019c9dcd0467ad449a029fdc",
   "water_count": 0
 }

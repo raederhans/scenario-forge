@@ -1768,7 +1768,7 @@
       ]
     },
     "CITY::ne::1159147285": {
-      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B22727597704873",
+      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B60251523265063",
       "display_name": {
         "en": "Kustanay",
         "zh": "库斯塔奈"
@@ -3015,7 +3015,7 @@
     "CITY::gn::1519843": {
       "city_id": "CITY::gn::1519843",
       "stable_key": "id::CITY::gn::1519843",
-      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B78781143088389"
+      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B22727597704873"
     },
     "CITY::gn::1519948": {
       "city_id": "CITY::gn::1519948",
@@ -3325,7 +3325,7 @@
     "CITY::gn::3084074": {
       "city_id": "CITY::gn::3084074",
       "stable_key": "id::CITY::gn::3084074",
-      "host_feature_id": "PL_MRG_c93ffd9ad4b7__SPLIT_GRUZIADZ"
+      "host_feature_id": "PL_MRG_c93ffd9ad4b7__SPLIT_NORTH_KUYAVIA"
     },
     "CITY::gn::3084130": {
       "city_id": "CITY::gn::3084130",
@@ -3375,7 +3375,7 @@
     "CITY::gn::3089658": {
       "city_id": "CITY::gn::3089658",
       "stable_key": "id::CITY::gn::3089658",
-      "host_feature_id": "PL_MRG_27e4456cebfb"
+      "host_feature_id": "PL_MRG_28fa0ad78ed7"
     },
     "CITY::gn::3089823": {
       "city_id": "CITY::gn::3089823",
@@ -3440,7 +3440,7 @@
     "CITY::gn::3096328": {
       "city_id": "CITY::gn::3096328",
       "stable_key": "id::CITY::gn::3096328",
-      "host_feature_id": "PL_MRG_27e4456cebfb"
+      "host_feature_id": "PL_MRG_28fa0ad78ed7"
     },
     "CITY::gn::3096525": {
       "city_id": "CITY::gn::3096525",
@@ -4545,7 +4545,7 @@
     "CITY::gn::532715": {
       "city_id": "CITY::gn::532715",
       "stable_key": "id::CITY::gn::532715",
-      "host_feature_id": "RU_RAY_50074027B99457892446306__SPLIT_REST"
+      "host_feature_id": "RU_MRG_852ed1368c51"
     },
     "CITY::gn::533067": {
       "city_id": "CITY::gn::533067",
@@ -5525,7 +5525,7 @@
     "CITY::gn::625818": {
       "city_id": "CITY::gn::625818",
       "stable_key": "id::CITY::gn::625818",
-      "host_feature_id": "BY_INT_BREST__SPLIT_PINSK"
+      "host_feature_id": "BY_INT_BREST__SPLIT_NORTH_PINSK"
     },
     "CITY::gn::627145": {
       "city_id": "CITY::gn::627145",
@@ -7885,7 +7885,7 @@
     "CITY::ne::1159139069": {
       "city_id": "CITY::ne::1159139069",
       "stable_key": "id::CITY::ne::1159139069",
-      "host_feature_id": "PL_MRG_c93ffd9ad4b7__SPLIT_KISIELICE"
+      "host_feature_id": "PL_POW_0406"
     },
     "CITY::ne::1159139117": {
       "city_id": "CITY::ne::1159139117",
@@ -7965,7 +7965,7 @@
     "CITY::ne::1159142429": {
       "city_id": "CITY::ne::1159142429",
       "stable_key": "id::CITY::ne::1159142429",
-      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B78781143088389"
+      "host_feature_id": "KAZ-3196__RCW_KAZ_9891525B22727597704873"
     },
     "CITY::ne::1159142433": {
       "city_id": "CITY::ne::1159142433",
@@ -8190,7 +8190,7 @@
     "CITY::ne::1159145111": {
       "city_id": "CITY::ne::1159145111",
       "stable_key": "id::CITY::ne::1159145111",
-      "host_feature_id": "BY_INT_BREST__SPLIT_PINSK"
+      "host_feature_id": "BY_INT_BREST__SPLIT_NORTH_PINSK"
     },
     "CITY::ne::1159145133": {
       "city_id": "CITY::ne::1159145133",
@@ -8970,7 +8970,7 @@
     "CITY::ne::1159149559": {
       "city_id": "CITY::ne::1159149559",
       "stable_key": "id::CITY::ne::1159149559",
-      "host_feature_id": "RU_RAY_50074027B40271227634983"
+      "host_feature_id": "RU_MRG_6deffab1860c"
     },
     "CITY::ne::1159149561": {
       "city_id": "CITY::ne::1159149561",
@@ -9191,6 +9191,26 @@
       "city_id": "CITY::ne::1159151421",
       "stable_key": "id::CITY::ne::1159151421",
       "host_feature_id": "IRN-3245__SPLIT_REST"
+    },
+    "CITY::gn::3085172": {
+      "city_id": "CITY::gn::3085172",
+      "stable_key": "id::CITY::gn::3085172",
+      "host_feature_id": "PL_POW_0403"
+    },
+    "CITY::ne::1159114919": {
+      "city_id": "CITY::ne::1159114919",
+      "stable_key": "id::CITY::ne::1159114919",
+      "host_feature_id": "RO225"
+    },
+    "CITY::ne::1159148105": {
+      "city_id": "CITY::ne::1159148105",
+      "stable_key": "id::CITY::ne::1159148105",
+      "host_feature_id": "RU_RAY_50074027B37288894870067"
+    },
+    "CITY::gn::480122": {
+      "city_id": "CITY::gn::480122",
+      "stable_key": "id::CITY::gn::480122",
+      "host_feature_id": "RU_RAY_50074027B8395031141899"
     }
   }
 }

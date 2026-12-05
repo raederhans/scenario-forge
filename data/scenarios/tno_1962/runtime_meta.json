@@ -1,6 +1,6 @@
 {
   "coverage_ledger_hashes": {
-    "atlantropa_donor_ledger": "b09290f5b15a3a5b24307c1405917f929a54593374cb0c8dde3452901d74bece",
+    "atlantropa_donor_ledger": "36bf1907a0871f5d49dc93e684881e5c1dec0ea66aa8b59848f9c89833fd6649",
     "geometry_drop_audit": "3a99fc40c55aaa5044fadfc73322ee33988ed0c5d7d1190b19d89df5226597dc"
   },
   "coverage_ledger_paths": {
@@ -15,12 +15,12 @@
   },
   "generated_at": "2026-05-31T23:17:04Z",
   "layer_chunk_counts": {
-    "political": 241,
+    "political": 240,
     "relief": 4,
     "scenario_atlantropa": 3,
     "water": 9
   },
-  "political_chunk_count": 241,
+  "political_chunk_count": 240,
   "runtime_topology_object_count": 7,
   "runtime_topology_object_names": [
     "context_land_mask",
@@ -35,6 +35,6 @@
   "scenario_atlantropa_chunk_count": 3,
   "scenario_id": "tno_1962",
   "startup_topology_url": "data/scenarios/tno_1962/runtime_topology.bootstrap.topo.json",
-  "total_chunk_count": 257,
+  "total_chunk_count": 256,
   "version": 1
 }

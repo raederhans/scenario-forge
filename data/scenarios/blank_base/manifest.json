@@ -4166,7 +4166,7 @@
   "runtime_topology_url": "data/scenarios/blank_base/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "7355ae21a80cf1a7f6918ae782da853e41d537e5a4014a1c55c488ed675c6f6b",
+  "snapshot_fingerprint": "c91ef942d6527c2b7668f80a4a57086dfce2ccab1ece38b7118b79b1f4f89cd0",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "ownerless_restoration_sources": [
@@ -4205,7 +4205,7 @@
     ],
     "ownerless_topology_source": "data/scenarios/modern_world/runtime_topology.topo.json",
     "ownerless_topology_source_sha256": "917320332f37571d2fa1cca21881e0b5fc2cc9ede4966abe914a1e9259eabf1e",
-    "runtime_topology_sha256": "57cd8097d5d0a4d8d54c773f3271a6a7ca0126582e1c428ac58d3e5f854dc1e1"
+    "runtime_topology_sha256": "6c6af46c75ef68af9c4f8799a2435cf9d9121f029885bd23d0f1a05c360d79b2"
   },
   "special_zone_layers_url": "data/scenarios/blank_base/special_zone_layers.json",
   "style_defaults": {

@@ -1,6 +1,6 @@
 {
   "artifact_counts": {
-    "chunk_count": 257,
+    "chunk_count": 256,
     "feature_count": 10926,
     "water_count": 285
   },
@@ -119954,13 +119954,13 @@
   "reverse_coverage_gap_count": 0,
   "scenario_id": "tno_1962",
   "scenario_rule_blockers": [],
-  "snapshot_fingerprint": "c289e54e39460c3e2fbd79833d4e570373f0302d3bd02306dd6901efa5a8ebf4",
+  "snapshot_fingerprint": "6499ac4e5e2b1f934385c713def8d272014c4e6387bea187aadf46527cdb7cc2",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "e9056b206527791ddd59f36ad494ab07f11a67c93bf32fa61c106fa909420cdb",
-    "detail_chunk_manifest_sha256": "241cd373515063171c5d1da276f8851f53fd1570fc0f7aa589cd4e046bddc438",
+    "build_snapshot_sha256": "42cdbe60b4cb9ab08190d60564b3f59db4a105cbd89060badf667a9971614a8f",
+    "detail_chunk_manifest_sha256": "fd2299a6fe3f92119bf1962cdc9ec7fba83e8929b716245e77101cb4e8aa83f8",
     "runtime_bootstrap_topology_sha256": "33e4b7192259353622e8eabdb297be668661a88b76cf50deb163e5339377a461",
-    "runtime_topology_sha256": "4311f8c51ced5b83a4908503aee63ec28f46530d09efad6eef242130ac266ab9"
+    "runtime_topology_sha256": "76ffd08cad614d668a01661a8445867a6b9e8645c612a53665a1e23655c9fbb8"
   },
   "summary": {
     "approximate_count": 1078,

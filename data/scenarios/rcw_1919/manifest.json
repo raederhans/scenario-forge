@@ -3615,12 +3615,12 @@
   "runtime_topology_url": "data/scenarios/rcw_1919/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "rcw_1919",
-  "snapshot_fingerprint": "fedd32473dd2fc8b3e65b2f83c4794111bf238a24471f4f2ff6817b5f10bcda9",
+  "snapshot_fingerprint": "fecabc3ac2975939f3cd889d5b0978149de1fd937800d4936ea198e4b67e037e",
   "source": {
     "base_scenario": "hoi4_1936",
     "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "runtime_topology_sha256": "40df4362c62eedc14a4026f2a5c0aed035f38cd9e8a39ade7f71c69d19ebc781"
+    "runtime_topology_sha256": "a2cf14b993dd71dfa3f9a9e36f43db6bc4a352643b4cddfbe1e0794d89b9e7df"
   },
   "special_zone_layers_url": "data/scenarios/rcw_1919/special_zone_layers.json",
   "style_defaults": {
