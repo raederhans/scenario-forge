@@ -238,15 +238,3 @@ test("deferred metadata cannot publish after a scenario switch", async (t) => {
   await bundle.deferredMetadataLoadPromise;
   assert.equal(appState.scenarioDistrictGroupsData?.scenario_id === "alpha", false);
 });
-
-test('river paint is cleared on scenario exit before post effects', async () => {
-  const { makeFixture } = await import('./helpers/river_paint_fixture.mjs');
-  const { state: source } = await makeFixture();
-  const runtimeState = createBaseState({ riverPaint: source.riverPaint });
-  let observed = null;
-  const lifecycle = createLifecycleRuntime(runtimeState, {
-    runPostScenarioClearEffects: () => { observed = runtimeState.riverPaint; },
-  });
-  lifecycle.clearActiveScenario();
-  assert.deepEqual(observed, { schemaVersion: 1, editMode: false, pack: null, overrides: {} });
-});

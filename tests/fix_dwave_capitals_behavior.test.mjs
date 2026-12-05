@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { state, registerRuntimeHook } from "../js/core/state.js";
 import { addProjectCity, listCountryCities } from "../js/core/capital_overrides.js";
-import { d3, feature, rectangle } from "./helpers/river_paint_fixture.mjs";
+import { createRequire } from "node:module";
+
+const d3 = createRequire(import.meta.url)("../vendor/d3.v7.min.js");
+const parcel = x => ({ type: "Feature", properties: {}, geometry: { type: "Polygon",
+  coordinates: [[[x, 0], [x, 2], [x + 2, 2], [x + 2, 0], [x, 0]]] } });
 
 const point = { name: { en: "Port", zh: "港口" }, lon: 1, lat: 1, hostFeatureId: "" };
 const options = { resolveBorderIdentity: id => state.sovereigntyByFeatureId[id] };
@@ -14,8 +18,7 @@ test.beforeEach(() => {
     cityNameOverrides: {}, historyPast: [], historyFuture: [], worldCitiesData: { features: [] },
     scenarioCountriesByTag: { AA: { feature_count: 0 }, BB: {} },
     sovereigntyByFeatureId: { land: "AA", foreign: "BB" },
-    landIndex: new Map([["land", feature("land", rectangle(0, 0, 2, 2))],
-      ["foreign", feature("foreign", rectangle(3, 0, 5, 2))]]),
+    landIndex: new Map([["land", parcel(0)], ["foreign", parcel(3)]]),
   });
   registerRuntimeHook(state, "resolveBorderIdentityFn", options.resolveBorderIdentity);
 });

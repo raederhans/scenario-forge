@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { state } from "../js/core/state.js";
-import { makeFixture } from "./helpers/river_paint_fixture.mjs";
 import { getTerritoryChanges, formatTerritorySummary, buildTerritoryChangesCsv } from "../js/core/territory_change_summary.js";
 
 test("territory summary groups baseline transfers by painted country, including unloaded parcels", () => {
@@ -31,13 +30,4 @@ test("territory summary groups baseline transfers by painted country, including 
   ].join("\r\n"));
   state.activeScenarioId = "";
   assert.equal(formatTerritorySummary(getTerritoryChanges(state), state), "No territory changes.");
-});
-
-test("a painted river parcel compares against its parent baseline without counting the parent twice", async () => {
-  const { state, cells } = await makeFixture();
-  state.scenarioBaselineOwnersByFeatureId = { P: "FR" };
-  state.sovereignBaseColors.DE = "#aa1122";
-  state.visualOverrides.P = "#aa1122";
-  state.riverPaint = { ...state.riverPaint, overrides: { [cells[0].id]: "#ff0000" } };
-  assert.deepEqual(getTerritoryChanges(state), [{ id: cells[1].id, name: "P", from: "FR", to: "DE" }]);
 });

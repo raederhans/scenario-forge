@@ -19,6 +19,28 @@ function deferred() {
   return { promise, resolve };
 }
 
+test('v23 imports consolidate uniformly painted parcels and report discarded colors', async () => {
+  const visualOverrides = { A: '#010101', B: '#020202', D: '#040404' };
+  const pack = { parents: ['A', 'B', 'C'].map(parentId => ({
+    parentId, cells: [1, 2].map(n => ({ id: parentId + n })),
+  })) };
+  const riverPaint = { schemaVersion: 1, pack, overrides: {
+    A1: '#ABCDEF', A2: '#abcdef', B1: '#123456', B2: '#654321', C1: '#112233',
+  } };
+  const prepare = project => prepareImportedProjectState({
+    data: FileManager.normalizeImportedProjectData(project), ui, debugState: {},
+    getScenarioManagerModule: async () => ({ prepareScenarioForProjectImport: async () => null }),
+  });
+  const imported = await prepare({ schemaVersion: 23, visualOverrides, riverPaint });
+  assert.deepEqual(imported.data.visualOverrides, { ...visualOverrides, A: '#abcdef' });
+  assert.equal(imported.importSummary.ignoredEntries, 3);
+  const saved = FileManager.buildProjectPayload({ ...state, ...imported.data, riverPaint });
+  assert.equal(Object.hasOwn(saved, 'riverPaint'), false);
+  const ordinary = await prepare({ schemaVersion: 22, visualOverrides });
+  assert.deepEqual(ordinary.data.visualOverrides, visualOverrides);
+  assert.equal(ordinary.importSummary.ignoredEntries, null);
+});
+
 test('required scenario preparation rejects without resetting the existing document', async () => {
   const before = { colors: state.visualOverrides, past: state.historyPast, future: state.historyFuture,
     dirty: state.isDirty, scene: state.activeScenarioId };

@@ -1530,7 +1530,7 @@ export function createCountryInspectorController({
     const code = runtimeState.selectedInspectorCountryCode;
     if (!territoryText || !code) return;
     const key = [runtimeState.activeScenarioId, runtimeState.landData?.features, runtimeState.colorRevision,
-      runtimeState.scenarioBaselineOwnersByFeatureId, runtimeState.scenarioCountriesByTag, runtimeState.riverPaint,
+      runtimeState.scenarioBaselineOwnersByFeatureId, runtimeState.scenarioCountriesByTag,
       runtimeState.sovereignBaseColors];
     if (key.some((value, i) => value !== territoryKey[i]) || !statsByCode) {
       gains = new Map();

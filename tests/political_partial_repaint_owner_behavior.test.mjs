@@ -3,7 +3,6 @@ import test from "node:test";
 
 import { createPoliticalPartialRepaintOwner } from "../js/core/renderer/political_partial_repaint_owner.js";
 import { isPoliticalFeaturePathEntryCurrent } from "../js/core/renderer/political_path_cache_owner.js";
-import { createPoliticalFeaturePolicy } from "../js/core/renderer/political_feature_policy.js";
 
 function createHarness(overrides = {}) {
   const events = [];
@@ -107,54 +106,6 @@ function createHarness(overrides = {}) {
   });
   return { owner, state, cache, context, events, feature, transform };
 }
-
-test("inline river partial loops replay intersecting parent units in global source order", () => {
-  let h;
-  let policy;
-  const candidates = [];
-  const paths = new Map();
-  h = createHarness({
-    getters: {
-      hasInlinePoliticalPartitions: () => true,
-
-    },
-    helpers: {
-      orderPoliticalShellUnderlayFirst: (entries) => policy.orderPoliticalShellUnderlayFirst(entries),
-      collectLandSpatialItemsForProjectedRects: () => ({ items: candidates, overflow: false }),
-      getPoliticalPathCacheHandle: () => ({ valid: true, map: paths }),
-      shouldExcludePoliticalVisualFeature: (feature) => feature.hidden === true,
-    },
-    effects: { drawPartitionForParent: (feature, k) => {
-      h.events.push(["cells", feature.id, k], ["contour", feature.id, k]);
-    } },
-  });
-  const lower = h.feature;
-  const upper = { id: "upper", geometry: {} };
-  const third = { id: "third", geometry: {} };
-  const underlay = { id: "primary", properties: { __source: "primary" }, geometry: {} };
-  const hidden = { id: "hidden", geometry: {}, hidden: true };
-  h.state.landData.features = [lower, underlay, upper, hidden, third];
-  h.state.visualOverrides = { "land-1": "#ff0000" };
-  for (const [drawOrder, feature] of h.state.landData.features.entries()) {
-    h.state.landIndex.set(feature.id, feature);
-    paths.set(feature.id, { path: { id: feature.id }, geometryRef: feature.geometry });
-    candidates.unshift({ id: feature.id, feature, drawOrder });
-  }
-  policy = createPoliticalFeaturePolicy(h.state, {
-    getFeatureId: (feature) => feature?.id || "",
-    getSafeCanvasColor: (color, fallback) => color || fallback,
-    hasPendingPoliticalColorEdit: () => true,
-    getRenderPassCacheState: () => ({ pendingPoliticalColorEditIds: new Set(["land-1"]) }),
-    isStablePaintOrderEnabled: () => true,
-  });
-  const units = () => h.events.filter((event) => Array.isArray(event)
-    && ["fill", "cells", "contour"].includes(event[0]))
-    .map(([kind, value]) => `${kind}:${value?.id || value}`);
-  const expected = ["primary", "land-1", "upper", "third"]
-    .flatMap((id) => [`fill:${id}`, `cells:${id}`, `contour:${id}`]);
-  assert.equal(h.owner.tryPartialPoliticalPassRepaint(h.transform, "next", {}), true);
-  assert.deepEqual(units(), expected, "a dirty lower face replays every upper face that intersects its dirty area");
-});
 
 test("partial draw exceptions restore canvas and preserve fallback state", () => {
   const { owner, cache, context, events, transform } = createHarness();

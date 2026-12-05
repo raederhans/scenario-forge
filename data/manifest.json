@@ -629,12 +629,12 @@
       "type": "json"
     },
     "runtime_asset_registry.json": {
-      "artifact_class": "manual",
-      "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "owner": "data/runtime_asset_registry.json",
       "role": "runtime_asset_registry",
-      "sha256": "b084ce711cbf00fc7f6259a28bfc14ccd00bc054106b25945fe16d95ab623a7b",
-      "size_bytes": 391525
+      "artifact_class": "manual",
+      "owner": "data/runtime_asset_registry.json",
+      "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
+      "size_bytes": 389401,
+      "sha256": "d729f04b57ed760d5897466d6e4171befdc4eb095e8b0bbb17510c1f6179f0b4"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -8530,42 +8530,6 @@
         "role": "context_layer",
         "family_id": "physical_region_labels",
         "description": "Natural Earth bilingual physical reference labels"
-      },
-      "river_partitions:modern_world_wave3": {
-        "url": "data/river_partitions/modern_world_wave3.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed 302-parent Modern World river pack; preserves all twelve wave2 parent records and excludes the five deferred joint candidates."
-      },
-      "river_partitions:modern_world_wave2": {
-        "url": "data/river_partitions/modern_world_wave2.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed twelve-parent Modern World river pack; retains all original pilot cells and adds Oder, Yangtze and Yellow River sites."
-      },
-      "river_partitions:modern_world_pilot": {
-        "url": "data/river_partitions/modern_world_pilot.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed six-parent river-paint pilot bound to the Modern World baseline; independent from reference topology."
-      },
-      "river_partitions:modern_world_wave5": {
-        "url": "data/river_partitions/modern_world_wave5.transport.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed 376-parent Modern World river pack in lossless indexed transport; preserves all 302 wave3 parent records."
-      },
-      "river_partitions:modern_world_wave6": {
-        "url": "data/river_partitions/modern_world_wave6.transport.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed 382-parent Modern World river pack in lossless indexed transport; preserves all 376 wave5 parent records and excludes seven held internal-seam overlap candidates."
-      },
-      "river_partitions:modern_world_wave7": {
-        "url": "data/river_partitions/modern_world_wave7.transport.json",
-        "role": "river_partitions",
-        "family_id": "river_paint",
-        "description": "Reviewed 389-parent Modern World river pack in lossless indexed transport; preserves all 382 wave6 parent records and admits seven overlaps with ordered parent visibility and layered internal contours."
       },
       "thematic_wgi_metrics": {
         "url": "data/thematic_layers/political/wgi_state_capacity_v1/metrics.admin0.json",

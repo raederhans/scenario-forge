@@ -5,12 +5,11 @@ import { getParentMergedParents, resolveParentMergedBorderKeys, resolveParentMer
 import { getScenarioCountryTags } from "../state/actions/scenario_activation_actions.js";
 import { normalizeScenarioDistrictGroupsPayload } from "../scenario/scenario_districts.js";
 import { separatesPoliticalBorders } from "./political_border_policy.js";
-import { getRiverPaintRuntime } from "../river_paint/runtime.js";
 import { getMapDataBoundary } from "../map_data_boundary.js";
 import { normalizeMapSemanticMode } from "../state.js";
 import { isColorResolutionOceanFeature } from "./color_resolution_strategy.js";
-import { isThematicWgiActive } from "../thematic/thematic_wgi_view_model.js";
-import { isPopulationActive } from "../thematic/population_spatial_view_model.js";
+
+const EMPTY_FEATURES = Object.freeze([]);
 
 export function createPaintContourAssembly({
   runtimeState,
@@ -22,14 +21,11 @@ export function createPaintContourAssembly({
   isScenarioShellFeature,
   getEffectiveWaterRegionFeatures,
   buildAtlantropaLandLikeFeatureCollection,
-  hasVisibleRiverPartitions,
   shouldExcludePoliticalVisualFeature,
   isAtlantropaSeaFeature,
   LAND_FILL_COLOR,
   invalidateRenderPasses,
   requestRendererRender,
-  getRiverInternalContourOwner,
-  getRiverContourRenderOwner,
 }) {
   let paintContourRuntimeOwner = null;
   let borderPaletteSource = null, borderPaletteColorRevision = -1, borderPaletteRevision = '';
@@ -53,13 +49,8 @@ export function createPaintContourAssembly({
     sovereignBaseColors: () => runtimeState.sovereignBaseColors,
     getCountryTags: getBorderCountryTags,
     getRevision: getBorderPaletteRevision,
-    getReferenceOwner: (id, feature) => {
-      const parent = getRiverPaintRuntime(runtimeState).getParentFeature(feature);
-      return canonicalCountryCode(getDisplayOwnerCode(parent, feature?.properties?.__riverParentId || id));
-    },
-    getOverrideColor: (id, feature) => feature?.properties?.__riverParentId
-      ? runtimeState.riverPaint?.overrides?.[id] || runtimeState.visualOverrides?.[feature.properties.__riverParentId]
-      : runtimeState.visualOverrides?.[id],
+    getReferenceOwner: (id, feature) => canonicalCountryCode(getDisplayOwnerCode(feature, id)),
+    getOverrideColor: id => runtimeState.visualOverrides?.[id],
   });
   let borderDistrictSource = null, borderDistrictGeneration = -1, borderDistrictGroups = new Map();
   function resolveClassifiedBorderFeature(feature, id) {
@@ -77,13 +68,11 @@ export function createPaintContourAssembly({
         borderDistrictGroups.set(tag, groups);
       }
     }
-    const parent = getRiverPaintRuntime(runtimeState).getParentFeature(feature);
-    const parentId = feature?.properties?.__riverParentId || id;
     const identityKey = resolveBorderIdentity(id, feature);
-    const reference = canonicalCountryCode(getDisplayOwnerCode(parent, parentId));
+    const reference = canonicalCountryCode(getDisplayOwnerCode(feature, id));
     const districts = borderDistrictGroups.get(identityKey);
-    const sourceParentKey = districts?.get(parentId)
-      || (reference === identityKey ? runtimeState.parentGroupByFeatureId?.get(parentId) : '') || '';
+    const sourceParentKey = districts?.get(id)
+      || (reference === identityKey ? runtimeState.parentGroupByFeatureId?.get(id) : '') || '';
     // A same-colour subject (Catalonia in Spain) draws only a regional line
     // against its parent; it never forms a national border of its own.
     const { borderKey, parentKey } = resolveParentMergedBorderKeys({ borderKey: identityKey, reference,
@@ -91,8 +80,8 @@ export function createPaintContourAssembly({
     // A country with scenario districts uses them as its only subdivision; its
     // source admin1 lines (e.g. the German Länder) would redraw a retired system.
     if (districts) return { borderKey, parentKey, provinceKey: '' };
-    const admin1 = getAdmin1Group(parent);
-    const sourceCountry = canonicalCountryCode(getFeatureCountryCodeNormalized(parent));
+    const admin1 = getAdmin1Group(feature);
+    const sourceCountry = canonicalCountryCode(getFeatureCountryCodeNormalized(feature));
     return { borderKey, parentKey,
       provinceKey: admin1 && isBorderHomeCountry(borderKey, sourceCountry) ? `${sourceCountry}::${admin1}` : '' };
   }
@@ -128,7 +117,7 @@ export function createPaintContourAssembly({
   // the surfaces lack them. Contours add them back as coverage-only features.
   let contourSourceBase = null, contourSourceFull = null, contourSourceFeatures = null;
   function getPaintContourSourceFeatures() {
-    const base = getRiverPaintRuntime(runtimeState).surfaces();
+    const base = runtimeState.landData?.features || EMPTY_FEATURES;
     const full = runtimeState.landDataFull?.features;
     if (base !== contourSourceBase || full !== contourSourceFull) {
       contourSourceBase = base; contourSourceFull = full;
@@ -148,7 +137,6 @@ export function createPaintContourAssembly({
         state: runtimeState,
         getFeatures: getPaintContourSourceFeatures,
         getFeatureId,
-        resolveSourceFeatureId: (feature, id) => feature?.properties?.__riverParentId || id,
         resolveClassification: resolveClassifiedBorderFeature,
         isCoverageOnly: (feature, id) => isScenarioShellFeature(feature, id),
         getWaterMaskSources: () => ({
@@ -160,34 +148,22 @@ export function createPaintContourAssembly({
         getClassificationRevision: () => [runtimeState.sovereignBaseColors, getBorderPaletteRevision(),
           runtimeState.scenarioDistrictGroupsData, runtimeState.scenarioDataGeneration, runtimeState.parentGroupByFeatureId,
           runtimeState.scenarioCountriesByTag],
-        resolveBoundaryKey: (feature, id) => {
-          const parent = getRiverPaintRuntime(runtimeState).getParentFeature(feature);
-          return canonicalCountryCode(getDisplayOwnerCode(parent, feature?.properties?.__riverParentId || id));
-        },
+        resolveBoundaryKey: (feature, id) => canonicalCountryCode(getDisplayOwnerCode(feature, id)),
         getBoundaryRevision: () => [runtimeState.sovereigntyRevision, runtimeState.scenarioDataGeneration,
-          runtimeState.scenarioShellOverlayRevision, hasVisibleRiverPartitions()].join("|"),
+          runtimeState.scenarioShellOverlayRevision].join("|"),
         separatePoliticalBorders: () => separatesPoliticalBorders(runtimeState),
-        isArcEligible: (leftId, rightId) => {
-          if (!hasVisibleRiverPartitions()) return true;
-          const runtime = getRiverPaintRuntime(runtimeState);
-          const parentId = runtime.getCellFeature(leftId)?.properties?.__riverParentId;
-          return !parentId || parentId !== runtime.getCellFeature(rightId)?.properties?.__riverParentId;
-        },
         // Visible shell fills cover gaps between source admin parcels; without
         // them the parcel edges beside each fill would be classified as coast.
         isEligible: (feature, id) => !shouldExcludePoliticalVisualFeature(feature, id)
           && !isColorResolutionOceanFeature(feature, id, { isAtlantropaSeaFeature })
           && (!feature.properties?.atl_color_rule || feature.properties.atl_color_rule === "owner"),
         resolveColor: (feature, id) => {
-          const color = (feature?.properties?.__riverParentId
-            ? getMapDataBoundary(runtimeState).paint.resolveRiverCellColor(id)
-            : getMapDataBoundary(runtimeState).paint.resolveFeatureColor(id, {
-              getBaseGroupCode: () => getMapDataBoundary(runtimeState).reference.getBaseGroupCode(feature),
-            })).color || (normalizeMapSemanticMode(runtimeState.mapSemanticMode) === "blank" ? "#d7d3c7" : LAND_FILL_COLOR);
+          const color = getMapDataBoundary(runtimeState).paint.resolveFeatureColor(id, {
+            getBaseGroupCode: () => getMapDataBoundary(runtimeState).reference.getBaseGroupCode(feature),
+          }).color || (normalizeMapSemanticMode(runtimeState.mapSemanticMode) === "blank" ? "#d7d3c7" : LAND_FILL_COLOR);
           const parents = getParentMergedParents(runtimeState.scenarioCountriesByTag);
           if (!parents.size) return color;
-          const parent = getRiverPaintRuntime(runtimeState).getParentFeature(feature);
-          const owner = canonicalCountryCode(getDisplayOwnerCode(parent, feature?.properties?.__riverParentId || id));
+          const owner = canonicalCountryCode(getDisplayOwnerCode(feature, id));
           return resolveParentMergedContourColor({ color, owner, parents, baseColors: runtimeState.sovereignBaseColors });
         },
         onChange: (reason) => {
@@ -202,23 +178,15 @@ export function createPaintContourAssembly({
   }
 
   async function ensurePaintContoursReady() {
-    const riverPartitionsRequired = !isThematicWgiActive(runtimeState) && !isPopulationActive(runtimeState);
-    if (riverPartitionsRequired) getRiverPaintRuntime(runtimeState).assertReadyForExport();
-    await Promise.all([
-      getPaintContourRuntimeOwner().ensureReady(),
-      ...(riverPartitionsRequired ? [getRiverInternalContourOwner().ensureReady()] : []),
-    ]);
+    await getPaintContourRuntimeOwner().ensureReady();
   }
 
   function getPaintContourDiagnostics() {
-    return { ...getPaintContourRuntimeOwner().diagnostics(),
-      internal: getRiverInternalContourOwner().diagnostics(), visibility: getRiverContourRenderOwner().diagnostics() };
+    return getPaintContourRuntimeOwner().diagnostics();
   }
 
   function notifyPaintContourColorsChanged(ids = null) {
-    const globalChanged = getPaintContourRuntimeOwner().notifyPaintChanged(ids);
-    const internalChanged = getRiverInternalContourOwner().notifyPaintChanged(ids);
-    if (globalChanged || internalChanged) invalidateRenderPasses("borders", "paint-contours-colors");
+    if (getPaintContourRuntimeOwner().notifyPaintChanged(ids)) invalidateRenderPasses("borders", "paint-contours-colors");
   }
   function disposePaintContoursIfCreated() {
     return paintContourRuntimeOwner?.dispose();

@@ -44,8 +44,7 @@ from an earlier plan that applies to every scenario of the later one.
 scenarios. Owners, cores and HOI4 states come from those scenarios alone, and
 contiguity must hold in each of them. A scope names both HOI4 scenarios or
 neither. Hierarchy, quick-fill, China prefecture and every protection rule stay
-global, except river-paint packs: they belong to one scenario (`sceneId`), so
-only a scope that includes it protects their parcels. The plan tool refuses a candidate member that an applied plan already
+global. The plan tool refuses a candidate member that an applied plan already
 merged away in any scenario of the new scope. The apply tool then:
 
 - leaves the base topologies, `hierarchy.json` and the China crosswalk
@@ -103,10 +102,7 @@ together only where every scenario assigns them identically:
   its leaves' lists;
 - features with their own `display.fragmentCamouflage` rule in
   `country_feature_policies.json` are never merged, since a merge would widen
-  or drop that rule;
-- parents and contour supports of reviewed river-paint packs
-  (`data/river_partitions/*.json`) are never merged, because their geometry
-  fingerprints are part of each approved pack identity.
+  or drop that rule.
 
 Inconsistent candidates are split into the largest consistent subsets that are
 still contiguous; singletons stay unmerged. Merged IDs are
@@ -238,15 +234,8 @@ the plan's scenarios only (`--dry-run` lists them):
 1. The political ID raster assets of the scoped HOI4 1936, HOI4 1939 and TNO 1962
    scenarios (`node tools/build_political_id_raster_assets.mjs --scenario <id>`,
    then again with `--extend true`). The dev server must serve this checkout.
-2. When `modern_world` is in scope, the river-paint packs
-   (`python tools/repin_river_partition_packs.py`). The new topology bytes and
-   owner baseline change each pack's `source` (`landDigest`, `baselineHash`).
-   The script rebuilds every pack from its own recorded rivers, parents and
-   lake option, refuses any change to `parents` or `support`, regenerates the
-   `.transport.json` downloads, and replaces each `packId` and
-   `canonicalSha256` in `js/core/river_paint/pilot_manifest.js`.
-3. `scenario.baselineHash` in the scoped `landing/assets/sample-projects/*`.
-4. The landing hero maps (`tools/build_landing_europe_1936_showcase.py`, for
+2. `scenario.baselineHash` in the scoped `landing/assets/sample-projects/*`.
+3. The landing hero maps (`tools/build_landing_europe_1936_showcase.py`, for
    blank, HOI4 1936/1939 and TNO 1962), whose metadata counts scenario features,
    and the landing map stage (`tools/build_landing_history_scrubber.py`, for
    HOI4 1936/1939, TNO 1962 and Modern World). CI compares these bytes on Linux,

@@ -26,13 +26,11 @@ function harness(features = []) {
     isScenarioShellFeature: feature => !!feature.properties.shell,
     getEffectiveWaterRegionFeatures: () => [],
     buildAtlantropaLandLikeFeatureCollection: () => null,
-    hasVisibleRiverPartitions: () => false,
     shouldExcludePoliticalVisualFeature: () => false,
     isAtlantropaSeaFeature: () => false,
     LAND_FILL_COLOR: "#aaaaaa",
     invalidateRenderPasses() {},
     requestRendererRender() {},
-    getRiverInternalContourOwner: () => ({ ensureReady: async () => {} }),
   });
   return { state, assembly, owners };
 }

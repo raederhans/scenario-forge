@@ -1,6 +1,5 @@
 import { isMapPointPickActive } from "../map_point_picker.js";
 import { applyFeaturePaintState } from "../state/color_state.js";
-import { restoreRiverPaintOverridesState } from "../state/actions/river_paint_actions.js";
 
 export function isBrushPanGesture(state, event) {
   return !!(state.brushModeEnabled && (isMapPointPickActive(state) || event?.shiftKey || state.brushPanModifierActive));
@@ -45,9 +44,6 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       lastX: Number(event.clientX || 0),
       lastY: Number(event.clientY || 0),
       visitedFeatureIds: new Set(),
-      visitedRiverCellIds: new Set(),
-      affectedRiverCellIds: new Set(),
-      riverParentIds: new Set(),
       visitedWaterRegionIds: new Set(),
       visitedSpecialRegionIds: new Set(),
       affectedFeatureIds: new Set(),
@@ -70,7 +66,6 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     for (const [id, color] of Object.entries(current.before.visualOverrides || {})) {
       applyFeaturePaintState(runtimeState, [id], color, { remove: color === null });
     }
-    restoreRiverPaintOverridesState(runtimeState, current.before.riverPaintOverrides);
     for (const [id, color] of Object.entries(current.before.waterRegionOverrides || {})) {
       if (color === null) delete runtimeState.waterRegionOverrides[id];
       else runtimeState.waterRegionOverrides[id] = color;
@@ -99,8 +94,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     const featureIds = Array.from(current.affectedFeatureIds);
     const waterRegionIds = Array.from(current.affectedWaterRegionIds);
     const specialRegionIds = Array.from(current.affectedSpecialRegionIds);
-    const riverCellIds = Array.from(current.affectedRiverCellIds || []);
-    const after = captureHistoryState({ featureIds, waterRegionIds, specialRegionIds, ...(riverCellIds.length ? { riverCellIds } : {}) });
+    const after = captureHistoryState({ featureIds, waterRegionIds, specialRegionIds });
     pushHistoryEntry({
       kind: runtimeState.currentTool === "eraser" ? "brush-erase" : "brush-fill",
       before: current.before,
@@ -114,7 +108,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     }
     markDirty("brush-stroke");
     refreshSidebarAfterPaint({
-      featureIds: [...new Set([...featureIds, ...(current.riverParentIds || [])])],
+      featureIds,
       waterRegionIds,
       specialRegionIds,
     });

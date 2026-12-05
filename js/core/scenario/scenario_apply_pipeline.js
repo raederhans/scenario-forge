@@ -1,6 +1,5 @@
 import { baseCityNameOverrides } from "../capital_overrides.js";
 import { isRegionalScenario } from "./scenario_region.js";
-import { createDefaultRiverPaintState } from "../river_paint/partition_model.js";
 // Scenario apply pipeline.
 // 这个模块只负责“准备 staged apply runtimeState”和“把 staged runtimeState 落到 runtime runtimeState”。
 // scenario_manager.js 继续保留事务协调、回滚、post-apply、入口控制。
@@ -491,7 +490,6 @@ function createScenarioApplyPipeline({
       politicalAlliances: {},
       projectCities: [],
       cityNameOverrides: baseCityNameOverrides(runtimeState.cityNameOverrides),
-      riverPaint: createDefaultRiverPaintState(),
       scenarioGeneratedColorTags: staged.scenarioGeneratedColorTags || [],
       scenarioFixedOwnerColors: fixedOwnerColors,
       sovereignBaseColors: fixedOwnerColors,
