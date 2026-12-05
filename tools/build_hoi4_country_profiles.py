@@ -156,8 +156,7 @@ class Hoi4Profiles(ProfileBuilder):
         return {"name": {"en": holder[0], "zh": holder[1]}, **self.portrait(tag, holder[0], size)}
 
     def ruling(self, tag: str) -> str:
-        row = self.countries[tag]
-        return row.get("ruling_ideology") or (self.ruling(row["parent_owner_tag"]) if row.get("parent_owner_tag") else "neutrality")
+        return self.countries[tag]["ruling_ideology"]
 
     def opening_ideas(self, game: GameFiles, tag: str) -> list[str]:
         ideas: dict[str, None] = {}
@@ -176,10 +175,10 @@ class Hoi4Profiles(ProfileBuilder):
             yield tag
             tag = self.countries.get(tag, {}).get("parent_owner_tag")
 
-    def party_list(self, tag: str, ruling: str) -> list[dict]:
+    def party_list(self, tag: str, ruling: str) -> tuple[list[dict], str]:
         if tag in self.rules["parties"]:
             return [{"ideology": self.ideology(ideology), "share": share, "name": {"en": en, "zh": zh}}
-                    for ideology, share, en, zh in self.rules["parties"][tag]]
+                    for ideology, share, en, zh in self.rules["parties"][tag]], "manual"
         game, text = self.game, self.game.text
         source = next((item for item in self.lineage(tag) if "set_popularities" in game.histories.get(item, "")), None)
         shares, renamed = {ruling: 0 if source else 100}, {}
@@ -204,7 +203,7 @@ class Hoi4Profiles(ProfileBuilder):
                 name = dict(zip(("en", "zh"), self.holder(tag, "party")))
             if float(share) > 0 or ideology == ruling:
                 parties.append({"ideology": self.ideology(ideology), "share": float(share), "name": name})
-        return parties
+        return parties, "own" if own else "parent" if source else "default"
 
     def law(self, category: str, idea: str) -> list[int]:
         options = LAWS[category]
@@ -275,7 +274,7 @@ class Hoi4Profiles(ProfileBuilder):
         governor = next(item for item in self.lineage(tag) if item in self.people)
         profile["leader"] = self.appointee(governor, "leader", "large")
         profile["leader"]["title"] = dict(zip(("en", "zh"), self.holder(governor, "title")))
-        profile["parties"] = self.party_list(tag, ruling)
+        profile["parties"], profile["parties_source"] = self.party_list(tag, ruling)
         for field, posts in (("cabinet", CABINET), ("military", MILITARY)):
             people = [{"post": self.second_post(tag) if post == "head_of_government" else post, **self.appointee(tag, post, "small")}
                       for post in posts if self.own_holder(tag, post)]

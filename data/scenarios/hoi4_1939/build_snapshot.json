@@ -7,10 +7,10 @@
   "feature_count": 14795,
   "generated_at": "2026-06-13T22:56:20.686233+00:00",
   "input_sha": {
-    "capital_hints.json": "c83068ea27f9a6496ddc1a5804aa3d52ea9c31eb76154b462d7db45ac51c1cbd",
-    "city_overrides.json": "5598f1ed3f9b19c8f671c38c61bef394c3d02eb49438b8e7df6bead222cb48eb",
+    "capital_hints.json": "7c277b7c932bc89ca8ab4e3c745522c5cc59197c151d9fc3b7f6ed945a24ae4d",
+    "city_overrides.json": "5b4b09af8fbf3c8b082c901a0b5eceabfbac3c9013ed7f2c2366ab1009b48fc3",
     "cores.by_feature.json": "0f59ff2b33c3efbb79df2e6d7fa5140b89ec134425f251eb8ad15ca7f821ec2d",
-    "countries.json": "670bd5e0df4df2f8fd40fd0d593878c797a8ad3f1e32fd0e35e6695de5f05a76",
+    "countries.json": "a3bfb5c00a761c85bd9c5a4340d88a465d12e87f26718a47f2ae11405d0c8ab3",
     "geo_locale_patch.json": "93c6bb3601592e68c226ff04434d883aaeaa787779ec4f71375c959174513983",
     "owners.by_feature.json": "8e063a3ddd7d63e6e791254d07f46b83c8b944784ad31df2847b5e612cbdb0ab",
     "runtime_topology.topo.json": "9ff6743894a24b34f22d166dc5f9a6bb1d09ded3521cf3d3736a0ce201f51f5f",
@@ -25,14 +25,14 @@
     "mesh_pack.json": "16c9ccd88546002648113708d5c321aa934badbce7f7e251d5a4ef3895867cd2",
     "runtime_meta.json": "bfcd49954d69e3fe99ff1a3e884a69174645aef4741ac5001e7dbf2c8f2a0061",
     "runtime_topology.bootstrap.topo.json": "c0400f191db5e4b9cd706a1212add8209e1ee8e7eec41c4482c5dd160465cd3c",
-    "startup.bundle.en.json": "388b8e0d897a5f97f04d75f20d38f1dbbbc353aa4b598408a1ff88a1b920afb3",
-    "startup.bundle.en.json.gz": "14c482ed3f22eda26f81fb99e3aa0e1e01a01b0ba936229dc5b5fe02db757deb",
-    "startup.bundle.zh.json": "a97fb755948ccf37d1d545f4f006cbbac58245720cb092c1116462bb78a3193e",
-    "startup.bundle.zh.json.gz": "d45098eebc7433719b338928dcf76b7deb88c6a475b2bbef5ff382c8d3c80556"
+    "startup.bundle.en.json": "4b6da7b9a2ffb5a33db6ad028c0656bb90eef7761fd7a8e0da948c07ca37eece",
+    "startup.bundle.en.json.gz": "b93beb3d8b5079ef2f4a7918dfd14f8d23b9693eb1eb83becd3ae76d84ad6890",
+    "startup.bundle.zh.json": "9e72c3526a71c1615dafff962c556e31cded185e02b714c72632003412f90780",
+    "startup.bundle.zh.json.gz": "dd90779c8c34c0a1968e136cba74baa23c7a1446907a43952704e416ca9e9834"
   },
   "profile": "hoi4_chunked",
   "report_paths": {},
   "scenario_id": "hoi4_1939",
-  "snapshot_fingerprint": "2339d4237a80a7271400d79a4d12a4b9e3942eacd2b8126e9114be3c28a0eebd",
+  "snapshot_fingerprint": "70db43f783ff785dc6168148e4dfcc7229beeae72815d8eee89ed0b2ee281fea",
   "water_count": 0
 }
