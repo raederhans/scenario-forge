@@ -413,6 +413,8 @@ def process_scenario(directory, rivers, config, dry_run):
     transfers, report = transfer_topology(
         topology, rivers, **assignments, groups=scenario_groups(directory),
         excluded=excluded_ids(config), settings=config.get("settings", {}))
+    if report["skipped"].get("unconverged_after_max_passes"):
+        raise RuntimeError(f"{directory.name}: 转移在 max_passes 内未收敛（可能有多块地块循环转让），不写入")
     report_path = ROOT / ".runtime/reports/generated" / f"{directory.name}.river-transfers.json"
     report_path.parent.mkdir(parents=True, exist_ok=True)
     summary = dict(scenario=directory.name, **report)
