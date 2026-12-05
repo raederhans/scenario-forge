@@ -1,6 +1,6 @@
 {
   "audit_url": "data/scenarios/blank_base/audit.json",
-  "baseline_hash": "d780c98c2b0df2fb3260db76ebb253e4c9ef6729db20c8c203c4a532a6058a04",
+  "baseline_hash": "2b6d6f318a6ebf6cef1430734302188c08f15817213a344df33fac6d10cdaad2",
   "bookmark_date": "2026.1.1.12",
   "bookmark_description": "Editable ownerless map canvas with full province geometry and no pre-assigned ownership, controllers, or cores.",
   "bookmark_name": "Blank Map",
@@ -2424,6 +2424,10 @@
         "AT113__SPLIT_BURGENLAND",
         "AT113__SPLIT_SZOMBATHELY"
       ],
+      "AT130": [
+        "AT130__SPLIT_EAST",
+        "AT130__SPLIT_WEST"
+      ],
       "AT211": [
         "AT211__SPLIT_VOLKERMARKT",
         "AT211__SPLIT_EBRIACH",
@@ -2577,6 +2581,10 @@
         "BY_RAY_67162791B66420794580046__SPLIT_MASTY",
         "BY_RAY_67162791B66420794580046__SPLIT_EAST_ASTRYNA"
       ],
+      "CH013": [
+        "CH013__SPLIT_WEST",
+        "CH013__SPLIT_EAST"
+      ],
       "CH057": [
         "CH057__SPLIT_BUSINGEN",
         "CH057__SPLIT_REST"
@@ -2585,9 +2593,49 @@
         "CH070__SPLIT_CAMPIONE",
         "CH070__SPLIT_REST"
       ],
+      "CN_CITY_17275852B1441354643708": [
+        "CN_CITY_17275852B1441354643708__SPLIT_NORTH",
+        "CN_CITY_17275852B1441354643708__SPLIT_SOUTH"
+      ],
+      "CN_CITY_17275852B17052950603257": [
+        "CN_CITY_17275852B17052950603257__SPLIT_WEST",
+        "CN_CITY_17275852B17052950603257__SPLIT_EAST"
+      ],
+      "CN_CITY_17275852B45149819427590": [
+        "CN_CITY_17275852B45149819427590__SPLIT_NORTH",
+        "CN_CITY_17275852B45149819427590__SPLIT_SOUTH"
+      ],
+      "CN_CITY_17275852B47086513907411": [
+        "CN_CITY_17275852B47086513907411__SPLIT_SOUTH",
+        "CN_CITY_17275852B47086513907411__SPLIT_NORTH"
+      ],
+      "CN_CITY_17275852B52250123531455": [
+        "CN_CITY_17275852B52250123531455__SPLIT_WEST",
+        "CN_CITY_17275852B52250123531455__SPLIT_EAST"
+      ],
+      "CN_CITY_17275852B61145215456285": [
+        "CN_CITY_17275852B61145215456285__SPLIT_SOUTH",
+        "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+      ],
+      "CN_CITY_17275852B62742745762805": [
+        "CN_CITY_17275852B62742745762805__SPLIT_NORTH",
+        "CN_CITY_17275852B62742745762805__SPLIT_SOUTH"
+      ],
       "CN_CITY_17275852B83272093468807": [
         "CN_CITY_17275852B83272093468807__SPLIT_KWANTUNG",
         "CN_CITY_17275852B83272093468807__SPLIT_REST"
+      ],
+      "CN_CITY_17275852B84087342889910": [
+        "CN_CITY_17275852B84087342889910__SPLIT_EAST",
+        "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+      ],
+      "CN_CITY_17275852B84192730453130": [
+        "CN_CITY_17275852B84192730453130__SPLIT_WEST",
+        "CN_CITY_17275852B84192730453130__SPLIT_EAST"
+      ],
+      "CN_CITY_17275852B84765963113471": [
+        "CN_CITY_17275852B84765963113471__SPLIT_SOUTH",
+        "CN_CITY_17275852B84765963113471__SPLIT_NORTH"
       ],
       "CN_CITY_17275852B86000242921086": [
         "CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN",
@@ -2596,6 +2644,10 @@
       "CN_CITY_17275852B89468905887192": [
         "CN_CITY_17275852B89468905887192__SPLIT_GUANGZHOUWAN",
         "CN_CITY_17275852B89468905887192__SPLIT_REST"
+      ],
+      "CN_CITY_17275852B90337226463204": [
+        "CN_CITY_17275852B90337226463204__SPLIT_NORTH",
+        "CN_CITY_17275852B90337226463204__SPLIT_SOUTH"
       ],
       "CN_CITY_17275852B90470795224142": [
         "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN",
@@ -2636,6 +2688,30 @@
       "DE300": [
         "DE300__SPLIT_EAST",
         "DE300__SPLIT_WEST"
+      ],
+      "DE501": [
+        "DE501__SPLIT_SOUTH",
+        "DE501__SPLIT_NORTH"
+      ],
+      "DE712": [
+        "DE712__SPLIT_SOUTH",
+        "DE712__SPLIT_NORTH"
+      ],
+      "DEA12": [
+        "DEA12__SPLIT_WEST",
+        "DEA12__SPLIT_EAST"
+      ],
+      "DEA22": [
+        "DEA22__SPLIT_EAST",
+        "DEA22__SPLIT_WEST"
+      ],
+      "DEA23": [
+        "DEA23__SPLIT_EAST",
+        "DEA23__SPLIT_WEST"
+      ],
+      "DED21": [
+        "DED21__SPLIT_WEST",
+        "DED21__SPLIT_EAST"
       ],
       "DEF07": [
         "DEF07__SPLIT_HUSUM",
@@ -2767,6 +2843,10 @@
         "FR_ARR_06002__SPLIT_REST__SPLIT_TENDE",
         "FR_ARR_06002__SPLIT_REST__SPLIT_NICE"
       ],
+      "FR_ARR_31003": [
+        "FR_ARR_31003__SPLIT_WEST",
+        "FR_ARR_31003__SPLIT_EAST"
+      ],
       "FR_ARR_57005": [
         "FR_ARR_57005__SPLIT_ALSACE",
         "FR_ARR_57005__SPLIT_INNER_ALSACE",
@@ -2817,6 +2897,18 @@
       "FR_ARR_68002": [
         "FR_ARR_68002__SPLIT_KINTZHEIM",
         "FR_ARR_68002__SPLIT_COLMAR"
+      ],
+      "FR_ARR_69001": [
+        "FR_ARR_69001__SPLIT_EAST",
+        "FR_ARR_69001__SPLIT_WEST"
+      ],
+      "FR_ARR_75001": [
+        "FR_ARR_75001__SPLIT_RIVE_GAUCHE",
+        "FR_ARR_75001__SPLIT_RIVE_DROITE"
+      ],
+      "FR_ARR_76003": [
+        "FR_ARR_76003__SPLIT_SOUTH",
+        "FR_ARR_76003__SPLIT_NORTH"
       ],
       "GB_NUTS1_UKN": [
         "GB_NUTS1_UKN__SPLIT_NORTHERN_IRELAND",
@@ -3493,6 +3585,10 @@
         "PL_MRG_c93ffd9ad4b7__SPLIT_NORTH_KUYAVIA",
         "PL_MRG_c93ffd9ad4b7__SPLIT_GRUZIADZ"
       ],
+      "PL_POW_0264": [
+        "PL_POW_0264__SPLIT_EAST",
+        "PL_POW_0264__SPLIT_WEST"
+      ],
       "PL_POW_0601": [
         "PL_POW_0601__SPLIT_WEST_CHELM",
         "PL_POW_0601__SPLIT_WLODAWA",
@@ -3500,6 +3596,10 @@
         "PL_POW_0601__SPLIT_JANOWKA",
         "PL_POW_0601__SPLIT_EAST_OKUNINKA",
         "PL_POW_0601__SPLIT_OKUNINKA"
+      ],
+      "PL_POW_1261": [
+        "PL_POW_1261__SPLIT_SOUTH",
+        "PL_POW_1261__SPLIT_NORTH"
       ],
       "PL_POW_1465": [
         "PL_POW_1465__SPLIT_PRAGA",
@@ -3688,25 +3788,81 @@
         "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI",
         "RU_CITY_SAINT_PETERSBURG__SPLIT_REST"
       ],
+      "RU_CITY_VOLGOGRAD": [
+        "RU_CITY_VOLGOGRAD__SPLIT_EAST",
+        "RU_CITY_VOLGOGRAD__SPLIT_WEST"
+      ],
       "RU_MRG_eefc121c2bf0": [
         "RU_MRG_eefc121c2bf0__SPLIT_KARAFUTO",
         "RU_MRG_eefc121c2bf0__SPLIT_REST"
+      ],
+      "RU_RAY_50074027B12201890066789": [
+        "RU_RAY_50074027B12201890066789__SPLIT_NORTH",
+        "RU_RAY_50074027B12201890066789__SPLIT_SOUTH"
+      ],
+      "RU_RAY_50074027B16590534350990": [
+        "RU_RAY_50074027B16590534350990__SPLIT_EAST",
+        "RU_RAY_50074027B16590534350990__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B18253095483754": [
+        "RU_RAY_50074027B18253095483754__SPLIT_WEST",
+        "RU_RAY_50074027B18253095483754__SPLIT_EAST"
       ],
       "RU_RAY_50074027B19741518738580": [
         "RU_RAY_50074027B19741518738580__SPLIT_KACENI",
         "RU_RAY_50074027B19741518738580__SPLIT_REST"
       ],
+      "RU_RAY_50074027B32234523409019": [
+        "RU_RAY_50074027B32234523409019__SPLIT_EAST",
+        "RU_RAY_50074027B32234523409019__SPLIT_WEST"
+      ],
       "RU_RAY_50074027B39999494546000": [
         "RU_RAY_50074027B39999494546000__SPLIT_SOVIET",
         "RU_RAY_50074027B39999494546000__SPLIT_REST"
+      ],
+      "RU_RAY_50074027B41842513634160": [
+        "RU_RAY_50074027B41842513634160__SPLIT_WEST",
+        "RU_RAY_50074027B41842513634160__SPLIT_EAST"
+      ],
+      "RU_RAY_50074027B44365109797977": [
+        "RU_RAY_50074027B44365109797977__SPLIT_EAST",
+        "RU_RAY_50074027B44365109797977__SPLIT_WEST"
       ],
       "RU_RAY_50074027B5223158268211": [
         "RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE",
         "RU_RAY_50074027B5223158268211__SPLIT_REST"
       ],
+      "RU_RAY_50074027B53792659884597": [
+        "RU_RAY_50074027B53792659884597__SPLIT_WEST",
+        "RU_RAY_50074027B53792659884597__SPLIT_EAST"
+      ],
+      "RU_RAY_50074027B54461280140401": [
+        "RU_RAY_50074027B54461280140401__SPLIT_WEST",
+        "RU_RAY_50074027B54461280140401__SPLIT_EAST"
+      ],
       "RU_RAY_50074027B55571784565288": [
         "RU_RAY_50074027B55571784565288__SPLIT_SALLA",
         "RU_RAY_50074027B55571784565288__SPLIT_REST"
+      ],
+      "RU_RAY_50074027B57358126207690": [
+        "RU_RAY_50074027B57358126207690__SPLIT_EAST",
+        "RU_RAY_50074027B57358126207690__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B59422198546785": [
+        "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
+        "RU_RAY_50074027B59422198546785__SPLIT_SOUTH"
+      ],
+      "RU_RAY_50074027B61241799946425": [
+        "RU_RAY_50074027B61241799946425__SPLIT_EAST",
+        "RU_RAY_50074027B61241799946425__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B67860704242461": [
+        "RU_RAY_50074027B67860704242461__SPLIT_EAST",
+        "RU_RAY_50074027B67860704242461__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B71829249339229": [
+        "RU_RAY_50074027B71829249339229__SPLIT_WEST",
+        "RU_RAY_50074027B71829249339229__SPLIT_EAST"
       ],
       "RU_RAY_50074027B88274438285408": [
         "RU_RAY_50074027B88274438285408__SPLIT_ABRENE",
@@ -3715,6 +3871,10 @@
       "RU_RAY_50074027B90555869339870": [
         "RU_RAY_50074027B90555869339870__SPLIT_PETSERI",
         "RU_RAY_50074027B90555869339870__SPLIT_LATVIAN"
+      ],
+      "RU_RAY_50074027B94286516956529": [
+        "RU_RAY_50074027B94286516956529__SPLIT_NORTH",
+        "RU_RAY_50074027B94286516956529__SPLIT_SOUTH"
       ],
       "RU_RAY_50074027B99227036451137": [
         "RU_RAY_50074027B99227036451137__SPLIT_JAANILINN",
@@ -3982,6 +4142,14 @@
       "UA_SHELL_FB_204": [
         "UA_SHELL_FB_204__SPLIT_AKKERMAN",
         "UA_SHELL_FB_204__SPLIT_OVIDIOPOL"
+      ],
+      "US_ZN_27_013": [
+        "US_ZN_27_013__SPLIT_SOUTH",
+        "US_ZN_27_013__SPLIT_NORTH"
+      ],
+      "US_ZN_29_012": [
+        "US_ZN_29_012__SPLIT_SOUTH",
+        "US_ZN_29_012__SPLIT_NORTH"
       ]
     }
   },
@@ -3998,7 +4166,7 @@
   "runtime_topology_url": "data/scenarios/blank_base/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "3fbe2fce1b6f7cf095ac5e2e9e2876b48698833179c5bb85b3458aee9ba6feaa",
+  "snapshot_fingerprint": "f8e5c75fb3c6cb4b7f3119a702c22b4031e2d54e6c7e0d80ef2f3611a6e7b34d",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "ownerless_restoration_sources": [
@@ -4037,7 +4205,7 @@
     ],
     "ownerless_topology_source": "data/scenarios/modern_world/runtime_topology.topo.json",
     "ownerless_topology_source_sha256": "917320332f37571d2fa1cca21881e0b5fc2cc9ede4966abe914a1e9259eabf1e",
-    "runtime_topology_sha256": "d4cde5eebbc48438b4b3d4147e5c1f2c54137703818e6f90038ced76afd81926"
+    "runtime_topology_sha256": "6c6af46c75ef68af9c4f8799a2435cf9d9121f029885bd23d0f1a05c360d79b2"
   },
   "special_zone_layers_url": "data/scenarios/blank_base/special_zone_layers.json",
   "style_defaults": {
@@ -4054,24 +4222,24 @@
   "summary": {
     "approximate_count": 0,
     "blocker_count": 0,
-    "changed_feature_count": 13550,
+    "changed_feature_count": 13592,
     "controller_count": 0,
     "controller_rule_count": 0,
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 13550,
+    "feature_count": 13592,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
     "owner_count": 0,
     "quality_counts": {
-      "ownerless_editable_topology": 13550
+      "ownerless_editable_topology": 13592
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "ownerless_editable_topology": 13550
+      "ownerless_editable_topology": 13592
     },
     "synthetic_count": 0,
     "synthetic_owner_feature_count": 0,

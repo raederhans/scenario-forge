@@ -7,17 +7,17 @@
   "scenarios": {
     "hoi4_1936": {
       "path": "hoi4_1936.json",
-      "baseline_hash": "7253e394f32f4564a73b5c7a21608fda3a3874384c3c2e9ea26f93d9e7ba401a",
+      "baseline_hash": "c01f7617939cc345a6b9320b9ffcb5e1b0dcfd0ba36ddaf7294432cc93f90825",
       "as_of_date": "1936.1.1.12"
     },
     "hoi4_1939": {
       "path": "hoi4_1939.json",
-      "baseline_hash": "3c3f592ec12c121fa3697dfb6393cfe5a9180064a24849ff3cc203ec6989bff0",
+      "baseline_hash": "1bdb40cc24ae45dd7a6706196db1058a101a1e7aaaebb9b4157401f2e6458627",
       "as_of_date": "1939.8.14.12"
     },
     "tno_1962": {
       "path": "tno_1962.json",
-      "baseline_hash": "341a183adbadb30ed71c8a19b9c1bd076b8ee39bdf49d8aff8362d1cf46935a5",
+      "baseline_hash": "c68a25347f5197bb00ca25cdd28329fe3fbded8fe1ec5f1f04aa635c42d41547",
       "as_of_date": "1962-01-01"
     }
   },

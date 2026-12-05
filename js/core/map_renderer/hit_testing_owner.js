@@ -1,5 +1,4 @@
 import { SCENARIO_PRESENTATION_FEATURES, scenarioHasPresentationFeature } from "../scenario/presentation_hint_helpers.js";
-import { resolveTopVisibleRiverCandidate } from "../river_paint/visibility.js";
 import { isRegionalMarineHitOnLand } from "../renderer/regional_backdrop.js";
 import {
   collectSpatialGridCandidates,
@@ -23,10 +22,8 @@ function requirePorts(deps, names) {
 
 export function createHitTestingOwner({ state: runtimeState, deps }) {
   const {
-    getRiverPaintRuntime,
     isLakeInteractionEnabled,
     getSpatialBucketKey,
-    hasVisibleRiverPartitions,
     isPoliticalIdRasterSelected,
     getPoliticalIdRasterRuntimeOwner,
     readSearchParam,
@@ -67,15 +64,10 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     getRenderPhaseIdle,
     getHitCanvasViewportOverscanPx,
     getPoliticalFeaturePathEntry,
-    orderPoliticalShellUnderlayFirst,
     shouldExcludePoliticalInteractionFeature,
-    shouldExcludePoliticalVisualFeature,
-    getStablePoliticalDrawRank,
   } = requirePorts(deps, [
-    "getRiverPaintRuntime",
     "isLakeInteractionEnabled",
     "getSpatialBucketKey",
-    "hasVisibleRiverPartitions",
     "isPoliticalIdRasterSelected",
     "getPoliticalIdRasterRuntimeOwner",
     "readSearchParam",
@@ -116,10 +108,7 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     "getRenderPhaseIdle",
     "getHitCanvasViewportOverscanPx",
     "getPoliticalFeaturePathEntry",
-    "orderPoliticalShellUnderlayFirst",
     "shouldExcludePoliticalInteractionFeature",
-    "shouldExcludePoliticalVisualFeature",
-    "getStablePoliticalDrawRank",
   ]);
 
   function resolveHitMode() {
@@ -275,16 +264,13 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
       });
       return false;
     }
-    const riverVisible = hasVisibleRiverPartitions();
-    const visibleSpatialItems = riverVisible
-      ? orderPoliticalShellUnderlayFirst(visibleSpatialItemsResult.items)
-      : visibleSpatialItemsResult.items;
+    const visibleSpatialItems = visibleSpatialItemsResult.items;
     let drawnItemCount = 0;
     visibleSpatialItems.forEach((item) => {
       if (!item?.feature) return;
       const excluded = shouldExcludePoliticalInteractionFeature(item.feature, item.id);
       const key = excluded ? 0 : (runtimeState.idToKey.get(item.id) || 0);
-      if (!riverVisible && (!key || excluded)) return;
+      if (!key) return;
       fillHitFeature(item.feature, item.id, key);
       drawnItemCount += 1;
     });
@@ -469,13 +455,8 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     const projectedX = (Number(sx) - Number(t.x || 0)) / k;
     const projectedY = (Number(sy) - Number(t.y || 0)) / k;
     if (![projectedX, projectedY].every(Number.isFinite)) return createHitResult();
-    const riverVisible = hasVisibleRiverPartitions();
-    const candidates = (riverVisible
-      ? collectRiverVisualCandidates(projectedX, projectedY, 0)
-      : collectGridCandidates(projectedX, projectedY, 0))
-      .sort((left, right) => riverVisible
-        ? getStablePoliticalDrawRank(left.item) - getStablePoliticalDrawRank(right.item)
-        : (left?.item?.drawOrder ?? 0) - (right?.item?.drawOrder ?? 0));
+    const candidates = collectGridCandidates(projectedX, projectedY, 0)
+      .sort((left, right) => (left?.item?.drawOrder ?? 0) - (right?.item?.drawOrder ?? 0));
     const dpr = Number.isFinite(Number(runtimeState.dpr)) && Number(runtimeState.dpr) > 0
       ? Number(runtimeState.dpr)
       : 1;
@@ -501,7 +482,7 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
         if (!item?.feature) return;
         const excluded = shouldExcludePoliticalInteractionFeature(item.feature, item.id);
         const key = excluded ? 0 : (runtimeState.idToKey.get(item.id) || 0);
-        if (!riverVisible && (!key || excluded)) return;
+        if (!key) return;
         fillHitFeature(item.feature, item.id, key);
         drawnItemCount += 1;
       });
@@ -770,40 +751,12 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     }
   }
 
-  function collectRiverVisualCandidates(px, py, radiusProj = 0) {
-    return collectSpatialGridCandidates({
-      grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta,
-      px, py, radiusProj, getSpatialBucketKey,
-      shouldIncludeItem: item => !shouldExcludePoliticalVisualFeature(item.feature, item.id),
-    });
-  }
-
-  function getVisibleRiverLandHit(event, pointer, { enableSnap, snapPx, eventType }) {
-    const choose = radius => resolveTopVisibleRiverCandidate(
-      collectRiverVisualCandidates(pointer.px, pointer.py, radius), pointer.lonLat,
-      { getDrawRank: getStablePoliticalDrawRank, geoContains: globalThis.d3?.geoContains });
-    let chosen = choose(0), viaSnap = false;
-    if (!chosen && enableSnap) {
-      const radius = (Number.isFinite(Number(snapPx)) ? Math.max(0, Number(snapPx)) : HIT_SNAP_RADIUS_PX) / pointer.zoomK;
-      if (radius > 0) { chosen = choose(radius); viaSnap = !!chosen; }
-    }
-    if (!chosen || shouldExcludePoliticalInteractionFeature(chosen.item.feature, chosen.item.id)) return createHitResult();
-    if (!viaSnap && eventType !== "compat" && eventType !== "hover" && resolveHitMode() !== "spatial") {
-      const canvasHit = getValidatedCanvasHit(event, new Set([chosen.item.id]), {
-        forceBuild: eventType === "click" || eventType === "dblclick",
-      });
-      if (canvasHit.id === chosen.item.id) return canvasHit;
-    }
-    return toHitResult(chosen, { viaSnap, strict: !viaSnap, zoomK: pointer.zoomK, targetType: "land" });
-  }
-
   function getLandHitFromPointer(
     event,
     pointer,
     { enableSnap = true, snapPx = HIT_SNAP_RADIUS_PX, eventType = "unknown", candidateCollector = null } = {}
   ) {
     if (!runtimeState.landData || !runtimeState.spatialItems?.length) return createHitResult();
-    if (hasVisibleRiverPartitions()) return getVisibleRiverLandHit(event, pointer, { enableSnap, snapPx, eventType });
     const hitMode = resolveHitMode();
     if (hitMode === "canvas" && eventType !== "compat") {
       const hitFromCanvas = getValidatedCanvasHit(event, null, {
@@ -1078,7 +1031,7 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
       resolvedHit,
       candidateCollector,
     });
-    return getRiverPaintRuntime(runtimeState).refineHit(resolvedHit, pointer.lonLat);
+    return resolvedHit;
   }
 
   return {
@@ -1106,8 +1059,6 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     shouldPreferWaterHit,
     collectInteractionHitMetricDetails,
     recordInteractionHitMetrics,
-    collectRiverVisualCandidates,
-    getVisibleRiverLandHit,
     getLandHitFromPointer,
     getWaterHitFromPointer,
     getSpecialHitFromPointer,

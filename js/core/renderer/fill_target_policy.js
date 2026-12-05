@@ -1,5 +1,4 @@
 import { t } from "../i18n.js";
-import { getRiverPartitionIndex } from "../river_paint/partition_model.js";
 import { getMapDataBoundary } from "../map_data_boundary.js";
 import { createQuickFillHierarchyResolver, normalizeQuickFillScope } from "../quick_fill_hierarchy.js";
 
@@ -51,7 +50,6 @@ export function createFillTargetPolicy(runtimeState, {
   function isBatchFillDoubleClickBaseEligible(hit, feature) {
     if (!hit?.id || !feature) return false;
     if (runtimeState.currentTool !== "fill") return false;
-    if (runtimeState.riverPaint?.editMode) return false;
     if (runtimeState.interactionGranularity !== "subdivision") return false;
     if (runtimeState.brushModeEnabled) return false;
     if (runtimeState.specialZoneEditor?.active) return false;
@@ -64,10 +62,7 @@ export function createFillTargetPolicy(runtimeState, {
 
   function unprotectedIds(ids) {
     if (!runtimeState.onlyUnpainted) return ids;
-    const river = runtimeState.riverPaint;
-    const parents = getRiverPartitionIndex(river?.pack)?.parents;
-    return ids.filter(id => !Object.hasOwn(runtimeState.visualOverrides || {}, id)
-      && !parents?.get(id)?.cells.some(cell => Object.hasOwn(river.overrides, cell.id)));
+    return ids.filter(id => !Object.hasOwn(runtimeState.visualOverrides || {}, id));
   }
 
   function usesVisibleColorFallback(id) {

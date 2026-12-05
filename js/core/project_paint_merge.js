@@ -8,11 +8,9 @@ import {
 import { planProjectFeatureMigration } from "./project_feature_migration.js";
 import { getScenarioReleasableCountries } from "./releasable_manager.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
-import { getActiveRiverPack, getRiverPartitionIndex } from "./river_paint/partition_model.js";
 import { loadFeatureMergeLineage, loadFeatureMigrationMap, migrateScenarioPaintEntries } from "./sovereignty_manager.js";
 import { state as runtimeState } from "./state.js";
 import { patchLegendState } from "./state/actions/legend_actions.js";
-import { restoreRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
 import { commitChange } from "./state/changes.js";
 import { callRuntimeHook } from "./state/index.js";
 
@@ -54,7 +52,7 @@ function planCountries(source, current, patch, report) {
   }));
   const paintColors = project => [
     ...Object.values(project.visualOverrides || {}), ...Object.values(project.waterRegionOverrides || {}),
-    ...Object.values(project.riverPaint?.overrides || {}), ...Object.keys(project.legendLabels || {}),
+    ...Object.keys(project.legendLabels || {}),
     ...Object.values(project.sovereignBaseColors || {}),
   ];
   const used = new Set(paintColors(current).map(paintColor));
@@ -100,9 +98,9 @@ function planCountries(source, current, patch, report) {
 export function planProjectPaintMerge(source, current, {
   mode = "fill-blanks", colorPolicy = "current-base", sourceReference = {}, fileName = "",
 } = {}) {
-  const patch = { visualOverrides: {}, riverPaintOverrides: {}, waterRegionOverrides: {}, projectCountries: [],
+  const patch = { visualOverrides: {}, waterRegionOverrides: {}, projectCountries: [],
     legendLabels: {}, countryNameOverrides: {} };
-  const report = { writtenCount: 0, skippedCount: 0, migratedCount: 0, invalidColors: [], unmatchedIds: [],
+  const report = { writtenCount: 0, skippedCount: source.ignoredPaintEntries || 0, migratedCount: 0, invalidColors: [], unmatchedIds: [],
     unmatchedGroups: [], missingColors: [], countryChanges: [], colorChanges: [] };
   const { countries, destinations } = planCountries(source, current, patch, report);
   const srcCountries = { ...sourceReference.countries, ...Object.fromEntries(countries.map(entry => [entry.tag, entry])) };
@@ -133,8 +131,8 @@ export function planProjectPaintMerge(source, current, {
     return replacement;
   }
   const unmatched = new Map();
-  function discard(id, color, parent = id) {
-    unmatched.set(id, { color, srcTag: sourceTag(color, sourceOwners?.[parent]) });
+  function discard(id, color) {
+    unmatched.set(id, { color, srcTag: sourceTag(color, sourceOwners?.[id]) });
   }
   function normalizeEntries(field, entries) {
     const valid = new Map();
@@ -148,10 +146,10 @@ export function planProjectPaintMerge(source, current, {
     }
     return valid;
   }
-  function write(table, id, color, previous, { occupied = previous, originals = [id], targetId = id, clearCells = [] } = {}) {
-    if (mode === "fill-blanks" && occupied) { report.skippedCount++; return; }
+  function write(table, id, color, previous, originals = [id]) {
+    if (mode === "fill-blanks" && previous) { report.skippedCount++; return; }
     const sourceTags = new Set(originals.map(original => sourceTag(color, sourceOwners?.[original])));
-    const replacements = new Set([...sourceTags].map(tag => resolveColor(color, tag, targetId)));
+    const replacements = new Set([...sourceTags].map(tag => resolveColor(color, tag, id)));
     if (replacements.size > 1) {
       originals.forEach(discardLand);
       return;
@@ -160,49 +158,13 @@ export function planProjectPaintMerge(source, current, {
     if (!legendDestinations.has(color)) legendDestinations.set(color, new Set());
     legendDestinations.get(color).add(next);
     if (normalizeHexColor(previous) !== next) table[id] = next;
-    else if (!clearCells.length) { report.skippedCount++; return; }
-    for (const cell of clearCells) patch.riverPaintOverrides[cell.id] = null;
+    else { report.skippedCount++; return; }
     report.writtenCount++;
   }
   const land = normalizeEntries("visualOverrides", source.visualOverrides);
-  const river = normalizeEntries("riverPaint", source.riverPaint?.overrides);
   const validFeatureIds = getCurrentScenarioValidFeatureIds(current);
-  const pack = getActiveRiverPack(current.riverPaint, current.activeScenarioId, current.scenarioBaselineHash || "");
-  const targetRiver = getRiverPartitionIndex(pack);
-  const srcPack = source.riverPaint?.pack;
-  const samePack = pack && srcPack && source.scenario?.id === current.activeScenarioId && pack.sceneId === srcPack.sceneId
-    && pack.packId === srcPack.packId && pack.source.baselineHash === srcPack.source.baselineHash
-    && source.scenario.baselineHash === current.scenarioBaselineHash;
-  const downgraded = new Map();
-  if (river.size) {
-    const srcRiver = getRiverPartitionIndex(srcPack);
-    for (const id of river.keys()) {
-      if (!srcRiver?.cells.has(id)) discard(id, river.get(id));
-    }
-    for (const { parentId, cells } of srcRiver?.parents.values() || []) {
-      const painted = cells.filter(cell => river.has(cell.id));
-      if (!painted.length) continue;
-      if (samePack) {
-        for (const { id } of painted) {
-          if (!validFeatureIds.has(parentId) || targetRiver.cells.get(id)?.parentId !== parentId) {
-            discard(id, river.get(id), parentId);
-            continue;
-          }
-          const previous = current.riverPaint.overrides[id];
-          write(patch.riverPaintOverrides, id, river.get(id), previous, {
-            occupied: previous || current.visualOverrides?.[parentId], originals: [parentId], targetId: parentId,
-          });
-        }
-      } else if (painted.length === cells.length && painted.every(cell => river.get(cell.id) === river.get(painted[0].id))) {
-        land.set(parentId, river.get(painted[0].id));
-        downgraded.set(parentId, painted.map(cell => cell.id));
-      } else {
-        for (const { id } of painted) discard(id, river.get(id), parentId);
-      }
-    }
-  }
   function discardLand(id) {
-    for (const saved of downgraded.get(id) || [id]) discard(saved, land.get(id), id);
+    discard(id, land.get(id));
   }
   const entries = Object.fromEntries(land);
   const manifest = current.activeScenarioManifest;
@@ -230,13 +192,10 @@ export function planProjectPaintMerge(source, current, {
   for (const [id, color] of Object.entries(migrated.visualOverrides)) {
     const originals = [...new Set(migrated.originsOf(id).flatMap(originalsOf))];
     for (const original of originals) {
-      if (downgraded.has(original)) downgraded.get(original).forEach(cell => moved.add(cell));
-      else if (original !== id) moved.add(original);
+      if (original !== id) moved.add(original);
     }
     const previous = current.visualOverrides?.[id];
-    const paintedCells = targetRiver?.parents.get(id)?.cells.filter(cell => current.riverPaint.overrides[cell.id]) || [];
-    const clearCells = mode === "overwrite" ? paintedCells.filter(cell => !(samePack && river.has(cell.id))) : [];
-    write(patch.visualOverrides, id, color, previous, { occupied: previous || paintedCells.length, originals, clearCells });
+    write(patch.visualOverrides, id, color, previous, originals);
   }
   for (const [id, color] of normalizeEntries("waterRegionOverrides", source.waterRegionOverrides)) {
     if (!current.waterRegionsById?.has(id)) { discard(id, color); continue; }
@@ -278,14 +237,13 @@ export function applyProjectPaintMerge(state, { patch, fileName }) {
   if (state !== runtimeState) throw new TypeError("Project merge history requires the active document");
   const tags = patch.projectCountries.map(country => country.tag);
   const scope = {
-    featureIds: Object.keys(patch.visualOverrides), riverCellIds: Object.keys(patch.riverPaintOverrides),
+    featureIds: Object.keys(patch.visualOverrides),
     waterRegionIds: Object.keys(patch.waterRegionOverrides), ownerCodes: tags, projectCountries: tags,
     countryNameOverrides: true, legend: true,
   };
-  if (!scope.featureIds.length && !scope.riverCellIds.length && !scope.waterRegionIds.length
+  if (!scope.featureIds.length && !scope.waterRegionIds.length
     && !tags.length && !Object.keys(patch.legendLabels).length) return false;
   const before = captureHistoryState(scope);
-  restoreRiverPaintOverridesState(state, patch.riverPaintOverrides);
   state.visualOverrides = { ...state.visualOverrides, ...patch.visualOverrides };
   state.waterRegionOverrides = { ...state.waterRegionOverrides, ...patch.waterRegionOverrides };
   for (const country of patch.projectCountries) registerProjectCountryState(state, country);

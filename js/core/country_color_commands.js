@@ -1,5 +1,4 @@
 import { getProjectCountryBaseColors } from "./project_countries.js";
-import { clearAllRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
 import { normalizeHexColor } from "./color_hex_utils.js";
 import { applyColorReplacement, withCountryColorReplacement } from "./replace_color_command.js";
 // Shared map logic helpers (Phase 13)
@@ -47,8 +46,7 @@ function resetCountryColors() {
     ...Object.keys(runtimeState.countryPalette || {}),
   ]));
   const featureIds = Object.keys(runtimeState.visualOverrides || {});
-  const riverCellIds = Object.keys(runtimeState.riverPaint?.overrides || {});
-  const scope = { featureIds, riverCellIds, ownerCodes };
+  const scope = { featureIds, ownerCodes };
   const before = captureHistoryState(scope);
   const projectColors = getProjectCountryBaseColors(runtimeState);
   if (Object.keys(projectColors).length) runtimeState.countryPalette = { ...runtimeState.countryPalette };
@@ -70,7 +68,6 @@ function resetCountryColors() {
   });
   runtimeState.colors = {};
   runtimeState.visualOverrides = {};
-  clearAllRiverPaintOverridesState(runtimeState);
 
   refreshColorState({ renderNow: true });
   pushHistoryEntry({

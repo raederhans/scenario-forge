@@ -1,5 +1,4 @@
 import { restoreScenarioFields, validateScenarioSnapshot } from "./scenario_snapshot.js";
-import { normalizeRiverPaintState } from "../../river_paint/partition_model.js";
 import { applyFeaturePaintState } from "../color_state.js";
 import { createReadonlyReferenceAssignments } from "../../map_data_boundary.js";
 import { getParentMergedParents } from "../../renderer/parent_merged_presentation.js";
@@ -187,7 +186,6 @@ export const SCENARIO_ACTIVATION_STATE_KEYS = Object.freeze([
   "politicalAlliances",
   "projectCities",
   "cityNameOverrides",
-  "riverPaint",
   "scenarioGeneratedColorTags",
   "scenarioFixedOwnerColors",
   "sovereignBaseColors",
@@ -407,7 +405,6 @@ export function captureScenarioActivationState(target) {
 export function commitScenarioActivationState(target, patch) {
   assertStateTarget(target);
   validateCompletePatch(patch);
-  const riverPaint = normalizeRiverPaintState(structuredClone(patch.riverPaint));
   target.activeScenarioId = patch.activeScenarioId;
   target.scenarioBorderMode = patch.scenarioBorderMode;
   target.activeScenarioManifest = patch.activeScenarioManifest;
@@ -463,7 +460,6 @@ export function commitScenarioActivationState(target, patch) {
     createReadonlyReferenceAssignments(patch.sovereigntyByFeatureId);
   target.sovereigntyInitialized = patch.sovereigntyInitialized;
   target.visualOverrides = { ...(patch.visualOverrides || {}) };
-  target.riverPaint = riverPaint;
   target.capitalOverrides = patch.capitalOverrides;
   target.politicalOverrides = patch.politicalOverrides;
   target.politicalAlliances = patch.politicalAlliances;
@@ -518,7 +514,7 @@ function restoreScenarioActivationBeforeColorDirtyStateFromValidated(
     "scenarioBaselineCoresByFeatureId", "scenarioShellOverlayRevision", "countryNames",
     "sovereigntyByFeatureId", "sovereigntyInitialized", "capitalOverrides",
     "politicalOverrides", "politicalAlliances", "projectCities", "cityNameOverrides",
-    "riverPaint", "visualOverrides", "sovereignBaseColors",
+    "visualOverrides", "sovereignBaseColors",
   ]);
 }
 
@@ -577,5 +573,4 @@ export function restoreProjectImportFields(target, patch) {
   if (Object.hasOwn(patch, "sovereigntyByFeatureId")) target.sovereigntyByFeatureId = patch.sovereigntyByFeatureId;
   if (Object.hasOwn(patch, "sovereigntyInitialized")) target.sovereigntyInitialized = patch.sovereigntyInitialized;
   if (Object.hasOwn(patch, "visualOverrides")) target.visualOverrides = patch.visualOverrides;
-  if (Object.hasOwn(patch, "riverPaint")) target.riverPaint = patch.riverPaint;
 }

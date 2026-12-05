@@ -9826,8 +9826,8 @@ select.app-select-native:disabled {
 }
 
 .app-select-button,
-body.editor-workspace :is(.app-select-button, #riverPaintSearchInput.app-select-button).app-select-button,
-body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.app-select-button, #riverPaintSearchInput.app-select-button).app-select-button {
+body.editor-workspace :is(.app-select-button, #leftSidebar .app-select-button).app-select-button,
+body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.app-select-button, #leftSidebar .app-select-button).app-select-button {
   font-weight: var(--type-control-weight);
 }
 

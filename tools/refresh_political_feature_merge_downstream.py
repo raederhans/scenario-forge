@@ -4,9 +4,8 @@ After tools/apply_political_feature_merges.py, this rebuilds what the README's
 "Afterwards" list names, limited to the plan's scenarios:
 
 1. political ID rasters of the scoped raster scenarios (needs a dev server);
-2. Modern World river-paint packs, only when modern_world is in scope;
-3. ``scenario.baselineHash`` of the scoped landing sample projects;
-4. landing hero maps and the landing map stage, when a scoped scenario is drawn
+2. ``scenario.baselineHash`` of the scoped landing sample projects;
+3. landing hero maps and the landing map stage, when a scoped scenario is drawn
    there. CI compares these bytes on Linux, so pass ``--landing-python`` with
    the WSL interpreter (e.g. ``"wsl --cd . ~/sfvenv/bin/python"``).
 """
@@ -55,8 +54,6 @@ def steps(scenarios: tuple[str, ...], base_url: str, landing_python: list[str]) 
         for extend in ([], ["--extend", "true"]):
             planned.append((f"political ID raster {scenario} {' '.join(extend)}".strip(),
                             ["node", "tools/build_political_id_raster_assets.mjs", "--base-url", base_url, "--scenario", scenario, *extend]))
-    if "modern_world" in scenarios:
-        planned.append(("Modern World river-paint packs", [sys.executable, "tools/repin_river_partition_packs.py"]))
     planned.append(("landing sample baselines", None))
     if set(scenarios) & set(LANDING_HERO_SCENARIOS):
         planned.append(("landing hero maps", [*landing_python, "tools/build_landing_europe_1936_showcase.py"]))

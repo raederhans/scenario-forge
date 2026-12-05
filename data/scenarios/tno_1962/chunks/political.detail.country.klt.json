@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "features": [
     {
-      "id": 9809,
+      "id": 9767,
       "type": "Feature",
       "properties": {
         "id": "PAK-1108__SPLIT_KLT__SPLIT_BALUCHISTAN_STATES",
@@ -584,7 +584,7 @@
       }
     },
     {
-      "id": 9810,
+      "id": 9768,
       "type": "Feature",
       "properties": {
         "id": "PAK-1108__SPLIT_KLT__SPLIT_REST",

@@ -20,8 +20,8 @@ function fixture() {
   landIndex: new Map(["P", "N", "Q"].map(id => [id, { id }])) };
   const resolveBorderIdentity = createBorderIdentityResolver({
     sovereignBaseColors: { AA: "#aaaaaa", BB: "#bbbbbb", CC: "#cccccc" },
-    getReferenceOwner: (id, f) => state.sovereigntyByFeatureId[f?.properties?.__riverParentId || id],
-    getOverrideColor: (id, f) => state.riverPaint?.overrides[id] || state.visualOverrides[f?.properties?.__riverParentId || id],
+    getReferenceOwner: id => state.sovereigntyByFeatureId[id],
+    getOverrideColor: id => state.visualOverrides[id],
   });
   const options = { resolveBorderIdentity, getSuppressedCodes: () => new Set() };
   const visibility = createCapitalVisibility({ state, ...options });

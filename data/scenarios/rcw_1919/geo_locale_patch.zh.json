@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-11-22T00:00:00Z",
+  "geo": {
+    "id::CN_CITY_17275852B62742745762805__SPLIT_NORTH": {
+      "en": "Haerbin · North bank",
+      "zh": "哈尔滨 · 北岸"
+    },
+    "id::CN_CITY_17275852B62742745762805__SPLIT_SOUTH": {
+      "en": "Haerbin · South bank",
+      "zh": "哈尔滨 · 南岸"
+    },
+    "id::PL_POW_1261__SPLIT_NORTH": {
+      "en": "Kraków · North bank",
+      "zh": "克拉科夫 · 北岸"
+    },
+    "id::PL_POW_1261__SPLIT_SOUTH": {
+      "en": "Kraków · South bank",
+      "zh": "克拉科夫 · 南岸"
+    },
+    "id::RU_CITY_VOLGOGRAD__SPLIT_EAST": {
+      "en": "Volgograd · East bank",
+      "zh": "伏尔加格勒 · 东岸"
+    },
+    "id::RU_CITY_VOLGOGRAD__SPLIT_WEST": {
+      "en": "Volgograd · West bank",
+      "zh": "伏尔加格勒 · 西岸"
+    },
+    "id::RU_RAY_50074027B12201890066789__SPLIT_NORTH": {
+      "en": "Samara · North bank",
+      "zh": "萨马拉 · 北岸"
+    },
+    "id::RU_RAY_50074027B12201890066789__SPLIT_SOUTH": {
+      "en": "Samara · South bank",
+      "zh": "萨马拉 · 南岸"
+    },
+    "id::RU_RAY_50074027B16590534350990__SPLIT_EAST": {
+      "en": "городской округ Иркутск · East bank",
+      "zh": "伊尔库茨克 · 东岸"
+    },
+    "id::RU_RAY_50074027B16590534350990__SPLIT_WEST": {
+      "en": "городской округ Иркутск · West bank",
+      "zh": "伊尔库茨克 · 西岸"
+    },
+    "id::RU_RAY_50074027B18253095483754__SPLIT_EAST": {
+      "en": "Novosibirsk · East bank",
+      "zh": "新西伯利亚 · 东岸"
+    },
+    "id::RU_RAY_50074027B18253095483754__SPLIT_WEST": {
+      "en": "Novosibirsk · West bank",
+      "zh": "新西伯利亚 · 西岸"
+    },
+    "id::RU_RAY_50074027B32234523409019__SPLIT_EAST": {
+      "en": "городской округ Оренбург · East bank",
+      "zh": "奥伦堡 · 东岸"
+    },
+    "id::RU_RAY_50074027B32234523409019__SPLIT_WEST": {
+      "en": "городской округ Оренбург · West bank",
+      "zh": "奥伦堡 · 西岸"
+    },
+    "id::RU_RAY_50074027B41842513634160__SPLIT_EAST": {
+      "en": "Perm · East bank",
+      "zh": "烫发 · 东岸"
+    },
+    "id::RU_RAY_50074027B41842513634160__SPLIT_WEST": {
+      "en": "Perm · West bank",
+      "zh": "烫发 · 西岸"
+    },
+    "id::RU_RAY_50074027B44365109797977__SPLIT_EAST": {
+      "en": "Nizhny Novgorod · East bank",
+      "zh": "下诺夫哥罗德 · 东岸"
+    },
+    "id::RU_RAY_50074027B44365109797977__SPLIT_WEST": {
+      "en": "Nizhny Novgorod · West bank",
+      "zh": "下诺夫哥罗德 · 西岸"
+    },
+    "id::RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_EAST": {
+      "en": "Omskii · East bank",
+      "zh": "Omskii · 东岸"
+    },
+    "id::RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_WEST": {
+      "en": "Omskii · West bank",
+      "zh": "Omskii · 西岸"
+    },
+    "id::RU_RAY_50074027B54461280140401__SPLIT_EAST": {
+      "en": "Khabarovsk · East bank",
+      "zh": "哈巴罗夫斯克 · 东岸"
+    },
+    "id::RU_RAY_50074027B54461280140401__SPLIT_WEST": {
+      "en": "Khabarovsk · West bank",
+      "zh": "哈巴罗夫斯克 · 西岸"
+    },
+    "id::RU_RAY_50074027B57358126207690__SPLIT_EAST": {
+      "en": "Yaroslavl · East bank",
+      "zh": "雅罗斯拉夫尔 · 东岸"
+    },
+    "id::RU_RAY_50074027B57358126207690__SPLIT_WEST": {
+      "en": "Yaroslavl · West bank",
+      "zh": "雅罗斯拉夫尔 · 西岸"
+    },
+    "id::RU_RAY_50074027B59422198546785__SPLIT_NORTH": {
+      "en": "городской округ Барнаул · North bank",
+      "zh": "巴尔瑙尔 · 北岸"
+    },
+    "id::RU_RAY_50074027B59422198546785__SPLIT_SOUTH": {
+      "en": "городской округ Барнаул · South bank",
+      "zh": "巴尔瑙尔 · 南岸"
+    },
+    "id::RU_RAY_50074027B71829249339229__SPLIT_EAST": {
+      "en": "Astrakhan · East bank",
+      "zh": "阿斯特拉罕 · 东岸"
+    },
+    "id::RU_RAY_50074027B71829249339229__SPLIT_WEST": {
+      "en": "Astrakhan · West bank",
+      "zh": "阿斯特拉罕 · 西岸"
+    },
+    "id::RU_RAY_50074027B94286516956529__SPLIT_NORTH": {
+      "en": "городской округ Рязань · North bank",
+      "zh": "梁赞 · 北岸"
+    },
+    "id::RU_RAY_50074027B94286516956529__SPLIT_SOUTH": {
+      "en": "городской округ Рязань · South bank",
+      "zh": "梁赞 · 南岸"
+    }
+  },
+  "language": "zh",
+  "scenario_id": "rcw_1919",
+  "version": 1
+}

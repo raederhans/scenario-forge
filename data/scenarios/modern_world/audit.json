@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 0,
-    "feature_count": 12668,
+    "feature_count": 12712,
     "water_count": 0
   },
   "diagnostics": {
@@ -645,13 +645,13 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "08f6a71e46164d8190c6c60e44bf9e1b6843c027efbf5634205ef08e82361bec",
+  "snapshot_fingerprint": "c02c99d8fe82e6a313a5fe85746396fc97d011d5510b2571789d3e5b6ab89bcb",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "e85d3a8648a5a2a0121759b5abddf51607603340bc24b819e640bc5a50f4d276",
+    "build_snapshot_sha256": "02677538ba97797c204aa7c4f5fe35dfa97933d2ecd234ab44e2af3cbc3e309b",
     "canonical_runtime_topology_sha256": "e4a9046db2c70895427a9d190cba67bfe4e7dd7a853eefaaaefb2b083ff3208f",
     "reviewed_island_source_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
-    "runtime_topology_sha256": "de4197d9ed9714a541e63e77438490eb85db852b1a2bf85209f0c4770e335631",
+    "runtime_topology_sha256": "f852c60d3fe1a3c78107075b964f8c62b1af8e6f48e6752145ef310d46a216f2",
     "unquantized_country_source_sha256": "8dcc3f2137b3e25c323eba84baf2cc24495c9bb61eb0f10c727fbd3b7786870a"
   },
   "summary": {
@@ -663,19 +663,19 @@
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 12668,
+    "feature_count": 12712,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
     "owner_count": 259,
     "quality_counts": {
-      "direct_country_copy": 11088,
+      "direct_country_copy": 11132,
       "manual_reviewed": 1580
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "canonical_baseline": 11088,
+      "canonical_baseline": 11132,
       "manual_rule": 1580
     },
     "synthetic_count": 0,

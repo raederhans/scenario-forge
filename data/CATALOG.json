@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1392,
+    "entries": 1386,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -48,7 +48,6 @@
       "quick_fill_china_reference": 1,
       "quick_fill_prefecture_crosswalk": 1,
       "releasable_catalog": 1,
-      "river_partitions": 6,
       "runtime_asset_registry": 1,
       "runtime_political_topology": 1,
       "scenario_annotation_pack": 4,
@@ -80,11 +79,11 @@
     "by_format": {
       "geojson": 157,
       "javascript": 2,
-      "json": 1061,
+      "json": 1055,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1390,
+      "json": 1384,
       "module": 2
     }
   },
@@ -985,84 +984,6 @@
       "schemaRef": "schema://json/object/v1",
       "hashRef": "",
       "owner": "runtime_asset_registry.assets.releasable_catalog",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_pilot",
-      "url": "data/river_partitions/modern_world_pilot.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_pilot",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_wave2",
-      "url": "data/river_partitions/modern_world_wave2.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_wave2",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_wave3",
-      "url": "data/river_partitions/modern_world_wave3.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_wave3",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_wave5",
-      "url": "data/river_partitions/modern_world_wave5.transport.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_wave5",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_wave6",
-      "url": "data/river_partitions/modern_world_wave6.transport.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_wave6",
-      "cachePolicy": "default",
-      "sourceId": "",
-      "readMode": "json",
-      "aliases": []
-    },
-    {
-      "key": "river_partitions:modern_world_wave7",
-      "url": "data/river_partitions/modern_world_wave7.transport.json",
-      "role": "river_partitions",
-      "format": "json",
-      "schemaRef": "schema://json/object/v1",
-      "hashRef": "",
-      "owner": "runtime_asset_registry.assets.river_partitions:modern_world_wave7",
       "cachePolicy": "default",
       "sourceId": "",
       "readMode": "json",

@@ -1546,7 +1546,7 @@
       }
     },
     {
-      "id": 13375,
+      "id": 13334,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B90555869339870__SPLIT_LATVIAN",
@@ -1751,7 +1751,7 @@
       }
     },
     {
-      "id": 13380,
+      "id": 13339,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B88274438285408__SPLIT_ABRENE",
@@ -1944,7 +1944,7 @@
       }
     },
     {
-      "id": 13382,
+      "id": 13341,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B19741518738580__SPLIT_KACENI",
@@ -2081,7 +2081,7 @@
       }
     },
     {
-      "id": 14239,
+      "id": 14198,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_LATGALE",
@@ -2204,7 +2204,7 @@
       }
     },
     {
-      "id": 14240,
+      "id": 14199,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_ZEMGALE",
@@ -2283,7 +2283,7 @@
       }
     },
     {
-      "id": 14241,
+      "id": 14200,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_ZILUPE",
@@ -2430,7 +2430,7 @@
       }
     },
     {
-      "id": 14242,
+      "id": 14201,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_SKRUDALIENA",
@@ -2489,7 +2489,7 @@
       }
     },
     {
-      "id": 14243,
+      "id": 14202,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_DAUGAVPILS",
@@ -2660,7 +2660,7 @@
       }
     },
     {
-      "id": 14244,
+      "id": 14203,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_JEKABPILS",
@@ -2777,7 +2777,7 @@
       }
     },
     {
-      "id": 14245,
+      "id": 14204,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_BALVI",
@@ -2844,7 +2844,7 @@
       }
     },
     {
-      "id": 14246,
+      "id": 14205,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_REZEKNE",
@@ -2957,7 +2957,7 @@
       }
     },
     {
-      "id": 14247,
+      "id": 14206,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_REZEKNE_5789",
@@ -3120,7 +3120,7 @@
       }
     },
     {
-      "id": 14248,
+      "id": 14207,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_TILZA",
@@ -3295,7 +3295,7 @@
       }
     },
     {
-      "id": 14249,
+      "id": 14208,
       "type": "Feature",
       "properties": {
         "id": "LV005__SPLIT_KRASLAVA",

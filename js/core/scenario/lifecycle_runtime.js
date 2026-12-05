@@ -2,8 +2,6 @@ import { baseCityNameOverrides } from "../capital_overrides.js";
 import { isRegionalScenario } from "./scenario_region.js";
 import { serializeProjectCountries, unregisterProjectCountryState } from "../project_countries.js";
 import { callRuntimeHook } from "../state/index.js";
-import { getRiverPaintRuntime } from "../river_paint/runtime.js";
-import { setRiverPaintState } from "../state/actions/river_paint_actions.js";
 import { normalizePaintMode } from "../map_editing_policy.js";
 import { normalizeQuickFillScope } from "../quick_fill_hierarchy.js";
 import {
@@ -157,8 +155,6 @@ function createScenarioLifecycleRuntime({
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];
     runtimeState.cityNameOverrides = baseCityNameOverrides(runtimeState.cityNameOverrides);
-    getRiverPaintRuntime(runtimeState).cancel();
-    setRiverPaintState(runtimeState, null);
     for (const { tag } of serializeProjectCountries(runtimeState)) unregisterProjectCountryState(runtimeState, tag);
     runtimeState.sovereignBaseColors = { ...(runtimeState.scenarioFixedOwnerColors || {}) };
 
@@ -291,8 +287,6 @@ function createScenarioLifecycleRuntime({
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];
     runtimeState.cityNameOverrides = baseCityNameOverrides(runtimeState.cityNameOverrides);
-    getRiverPaintRuntime(runtimeState).cancel();
-    setRiverPaintState(runtimeState, null);
     const defaults = syncResolvedDefaultCountryPalette({ overwriteCountryPalette: false });
     runtimeState.sovereignBaseColors = { ...(defaults || runtimeState.resolvedDefaultCountryPalette || defaultCountryPalette) };
 

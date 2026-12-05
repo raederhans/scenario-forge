@@ -24,9 +24,6 @@ export function createPoliticalPassOrchestratorOwner({
   const isExportRendering = typeof getters.isExportRendering === "function"
     ? getters.isExportRendering
     : () => false;
-  const hasInlinePoliticalPartitions = typeof getters.hasInlinePoliticalPartitions === "function"
-    ? getters.hasInlinePoliticalPartitions
-    : () => false;
   const isPoliticalIdRasterSelected = typeof getters.isPoliticalIdRasterSelected === "function"
     ? getters.isPoliticalIdRasterSelected
     : () => false;
@@ -120,7 +117,7 @@ export function createPoliticalPassOrchestratorOwner({
   function resolveRecoveryQuality(backgroundSummary) {
     return String(backgroundSummary?.recoveryQuality || resolvePoliticalRecoveryQualityEffect());
   }
-  function drawBasePoliticalPass(k, withNativeTarget = null, nativeReentry = false) {
+  function drawPoliticalPass(k, withNativeTarget = null, nativeReentry = false) {
     if (!nativeReentry) counters.passes++;
     const identity = resolvePoliticalPassIdentity(k);
     recordPoliticalRasterWorkerSnapshot();
@@ -135,9 +132,8 @@ export function createPoliticalPassOrchestratorOwner({
       publishPoliticalPassDiagnostics({ identity, viewport });
     }
     const exportRendering = isExportRendering();
-    const inlinePoliticalPartitions = hasInlinePoliticalPartitions();
-    const idRasterSelected = !exportRendering && !inlinePoliticalPartitions && isPoliticalIdRasterSelected();
-    const consumedBitmapResult = exportRendering || inlinePoliticalPartitions || idRasterSelected
+    const idRasterSelected = !exportRendering && isPoliticalIdRasterSelected();
+    const consumedBitmapResult = exportRendering || idRasterSelected
       ? null
       : consumePoliticalRasterWorkerBitmapResult(identity.workerIdentity);
     if (
@@ -159,10 +155,10 @@ export function createPoliticalPassOrchestratorOwner({
       if (validRasterMetrics(metrics)) return commitRaster(metrics, identity, viewport, true);
       if (!nativeReentry) counters.nativeFallbackPasses++;
     }
-    if (withNativeTarget) return withNativeTarget(() => drawBasePoliticalPass(k, null, true));
+    if (withNativeTarget) return withNativeTarget(() => drawPoliticalPass(k, null, true));
     counters.nativeBackgroundPasses++;
     // Export draws into a separate target; it must not relabel the visible editor frame.
-    if (!exportRendering) { lastBackend = "vector"; lastReason = primaryRaster ? "raster-unavailable" : inlinePoliticalPartitions ? "river-partitions" : "native-policy"; }
+    if (!exportRendering) { lastBackend = "vector"; lastReason = primaryRaster ? "raster-unavailable" : "native-policy"; }
     const backgroundStartedAt = nowMs();
     const backgroundSummary = drawPoliticalBackgroundFills({ identity, viewport });
     const backgroundStats = backgroundSummary || {};
@@ -186,16 +182,15 @@ export function createPoliticalPassOrchestratorOwner({
       if (validRasterMetrics(metrics)) return commitRaster(metrics, identity, viewport, false);
     }
 
-    const packetState = !idRasterSelected && !exportRendering && !inlinePoliticalPartitions && isPoliticalRasterWorkerBitmapEnabled()
+    const packetState = !idRasterSelected && !exportRendering && isPoliticalRasterWorkerBitmapEnabled()
       ? buildPoliticalRasterWorkerPacketEffect({ identity, viewport })
       : { packet: null, packetBuildMs: 0, reason: "bitmap-flag-disabled" };
-    if (!idRasterSelected && !exportRendering && !inlinePoliticalPartitions) requestPoliticalRasterWorkerPassEffect({ identity, viewport, packetState });
+    if (!idRasterSelected && !exportRendering) requestPoliticalRasterWorkerPassEffect({ identity, viewport, packetState });
     if (!idRasterSelected) recordPoliticalRasterWorkerSnapshot();
 
     const pendingPoliticalColorEdit = hasPendingPoliticalColorEdit();
     const progressiveRecoveryCoarseSkipCandidate = (
-      !inlinePoliticalPartitions
-      && !!backgroundSummary?.progressive
+      !!backgroundSummary?.progressive
       && !backgroundSummary?.deferredFullCacheReady
       && String(backgroundSummary?.coarseUnderlay || "") === "admin0"
       && !pendingPoliticalColorEdit
@@ -254,18 +249,9 @@ export function createPoliticalPassOrchestratorOwner({
     });
   }
 
-  function drawPartitions(k, result) {
-    if (result && !hasInlinePoliticalPartitions()) effects.drawPoliticalPartitions?.(k);
-    return result;
-  }
-  function drawPoliticalPass(k) {
-    return drawPartitions(k, drawBasePoliticalPass(k));
-  }
   // Direct producers allocate no pass target; native fallback enters it and re-resolves identity/viewport.
   function drawPoliticalPassWithNativeTarget(k, withNativeTarget) {
-    let entered = false;
-    const result = drawBasePoliticalPass(k, draw => withNativeTarget(() => { entered = true; return drawPartitions(k, draw()); }));
-    return entered ? result : drawPartitions(k, result);
+    return drawPoliticalPass(k, withNativeTarget);
   }
 
   return Object.freeze({ drawPoliticalPass, drawPoliticalPassWithNativeTarget,

@@ -537,14 +537,6 @@
         "min_zoom": 3.0,
         "max_zoom": 99.0,
         "chunk_ids": [
-          "political.detail.country.ger.part.4"
-        ]
-      },
-      {
-        "lod": "detail",
-        "min_zoom": 3.0,
-        "max_zoom": 99.0,
-        "chunk_ids": [
           "political.detail.country.gha"
         ]
       },

@@ -5,14 +5,14 @@ import { state } from "./state.js";
 const paintKinds = new Set([
   "fill-feature-color", "fill-country-color", "fill-country-batch", "fill-parent-group", "brush-fill",
   "dev-batch-fill", "dev-fill-country", "dev-fill-parent-group", "dev-fill-owner-scope", "dev-fill-selection",
-  "fill-water-region-color", "inspector-water-region-color", "batch-water-region-color", "river-cell-fill",
+  "fill-water-region-color", "inspector-water-region-color", "batch-water-region-color",
   "feature-apply-color", "hierarchy-apply-color", "preset-apply-color", "palette-library-apply-color",
   "scenario-country-visual-fill", "scenario-core-apply-visual", "scenario-hierarchy-apply-visual", "scenario-preset-apply-visual",
 ]);
 const eraseKinds = new Set([
   "erase-feature-color", "erase-country-color", "brush-erase", "feature-clear-color",
   "dev-batch-fill-erase", "dev-fill-country-erase", "dev-fill-parent-group-erase", "dev-fill-owner-scope-erase", "dev-fill-selection-erase",
-  "erase-water-region-color", "clear-water-region-color", "clear-batch-water-region-color", "river-cell-erase",
+  "erase-water-region-color", "clear-water-region-color", "clear-batch-water-region-color",
   "scenario-country-visual-clear", "scenario-core-clear-visual",
 ]);
 
@@ -132,7 +132,7 @@ export function getHistoryActionLabel(direction, entry) {
   let action;
   if (paintKinds.has(kind) || eraseKinds.has(kind)) {
     let count = 0;
-    for (const field of ["visualOverrides", "waterRegionOverrides", "riverPaintOverrides"]) {
+    for (const field of ["visualOverrides", "waterRegionOverrides"]) {
       const before = entry.before[field] || {};
       const after = entry.after[field] || {};
       for (const id of new Set([...Object.keys(before), ...Object.keys(after)])) {

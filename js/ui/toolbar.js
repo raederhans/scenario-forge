@@ -1,9 +1,5 @@
 import { bindHistoryPanel } from "./history_panel.js";
 import { normalizeBorderColor } from "./toolbar/appearance_border_owner.js";
-import { createRiverPaintControls } from "./river_paint_controls.js";
-import { createRiverCellPicker } from "./river_cell_picker.js";
-import { getEditedRiverParentIds } from "../core/river_paint/partition_model.js";
-import { clearAllRiverPaintOverridesState } from "../core/state/actions/river_paint_actions.js";
 import { getProjectCountryBaseColors } from "../core/project_countries.js";
 import { normalizePaintMode } from "../core/map_editing_policy.js";
 // Toolbar UI (Phase 13)
@@ -16,8 +12,6 @@ import {
 import {
   autoFillMap,
   getZoomPercent,
-  focusRiverPaintParentById,
-  applyRiverPaintCellById,
   invalidateOceanBackgroundVisualState,
   invalidateOceanCoastalAccentVisualState,
   invalidateOceanVisualState,
@@ -37,7 +31,6 @@ import {
   ensurePaintContoursReady,
   ensureBathymetryReadyForExport,
   ensureCountryLabelsReadyForExport,
-  setMapData,
 } from "../core/map_renderer/public.js";
 import { captureHistoryState, getLatestHistoryEntry, pushHistoryEntry, redoHistory, undoHistory } from "../core/history_manager.js";
 import { findNearCountryColor, getCountryColorHintText } from "../core/near_country_color_hint.js";
@@ -191,7 +184,7 @@ function populatePaletteSourceOptions(select) {
 
 
 export function confirmAutoFill(state, showDialog) {
-  const count = Object.keys(state.visualOverrides || {}).length + Object.keys(state.riverPaint?.overrides || {}).length;
+  const count = Object.keys(state.visualOverrides || {}).length;
   if (!count && !Object.keys(state.sovereignBaseColors || {}).length) return true;
   return showDialog({
     title: t("Auto-fill map", "ui"),
@@ -1207,36 +1200,6 @@ function initToolbar({ render } = {}) {
     refreshWorkspaceStatus();
     callRuntimeHook(runtimeState, "renderPresetTreeFn");
   };
-  const riverCellPicker = createRiverCellPicker({
-    state: runtimeState,
-    panel: document.getElementById("riverCellPicker"),
-    select: document.getElementById("riverCellSelect"),
-    preview: document.getElementById("riverCellPreview"),
-    applyButton: document.getElementById("riverCellApplyBtn"),
-    title: document.getElementById("riverCellPickerTitle"),
-    closeButton: document.getElementById("riverCellCloseBtn"),
-    caption: document.getElementById("riverCellPreviewCaption"),
-    applyCell: applyRiverPaintCellById,
-    announce: message => showToast(message),
-  });
-  const riverPaintControls = createRiverPaintControls({
-    state: runtimeState,
-    button: document.getElementById("riverPaintToggleBtn"),
-    statusNode: document.getElementById("riverPaintStatus"),
-    navigationPanel: document.getElementById("riverPaintNavigation"),
-    searchInput: document.getElementById("riverPaintSearchInput"),
-    riverSelect: document.getElementById("riverPaintRiverSelect"),
-    resultsNode: document.getElementById("riverPaintLocationResults"),
-    locationButton: document.getElementById("riverPaintLocationGoBtn"),
-    locationSelect: document.getElementById("riverPaintLocationSelect"),
-    focusParent: focusRiverPaintParentById,
-    onLocation: riverCellPicker.open,
-    onSync: riverCellPicker.sync,
-    rebuildGeometry: () => setMapData({ refitProjection: false, resetZoom: false }),
-    render: () => { if (typeof render === "function") render(); },
-    markDirty,
-    announce: (message) => showToast(message),
-  });
   const refreshPaintModeUi = () => {
     runtimeState.paintMode = normalizePaintMode(runtimeState.paintMode);
     runtimeState.ui.politicalEditingExpanded = false;
@@ -1244,7 +1207,6 @@ function initToolbar({ render } = {}) {
       paintModeVisualBtn.classList.add("is-active");
       paintModeVisualBtn.setAttribute("aria-pressed", "true");
     }
-    riverPaintControls.sync();
     refreshPaintControlsLayout();
     refreshActiveSovereignLabel();
     refreshWorkspaceStatus();
@@ -1488,7 +1450,6 @@ function initToolbar({ render } = {}) {
     }
     setToolCursorClass();
     toolGuidance.sync();
-    riverCellPicker.syncToolLabel();
     updateDirtyIndicator();
   }
   registerRuntimeHook(state, "updateToolUIFn", updateToolUI);
@@ -2024,10 +1985,7 @@ function initToolbar({ render } = {}) {
         tone: "warning",
       });
       if (!confirmed) return;
-      const featureIds = [...new Set([
-        ...Object.keys(runtimeState.visualOverrides || {}),
-        ...getEditedRiverParentIds(runtimeState.riverPaint),
-      ])];
+      const featureIds = Object.keys(runtimeState.visualOverrides || {});
       const ownerCodes = Array.from(new Set([
         ...Object.keys(runtimeState.sovereignBaseColors || {}),
       ]));
@@ -2037,7 +1995,6 @@ function initToolbar({ render } = {}) {
       });
       runtimeState.colors = {};
       runtimeState.visualOverrides = {};
-      clearAllRiverPaintOverridesState(runtimeState);
       runtimeState.sovereignBaseColors = getProjectCountryBaseColors(runtimeState);
       refreshColorState({ renderNow: true });
       refreshActiveSovereignLabel();

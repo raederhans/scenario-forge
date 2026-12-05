@@ -18,7 +18,7 @@ const globalMembers = plans.filter(plan => !plan.scenarios).flatMap(plan => plan
 const globalAssets = [
   "europe_topology.na_v2.json", "europe_topology.runtime_political_v1.json", "hierarchy.json", "locales.json",
   "geo_aliases.json", "country_feature_policies.json", "quick_fill", "world_cities.geojson", "europe_urban.geojson",
-  "releasables/hoi4_vanilla.internal.phase1.catalog.json", "river_partitions",
+  "releasables/hoi4_vanilla.internal.phase1.catalog.json",
 ];
 const scenarioAssets = id => [
   ...(id === "tno_1962" ? ["releasables/tno_1962.internal.phase1.catalog.json"] : []),

@@ -1525,7 +1525,7 @@
       }
     },
     {
-      "id": 9039,
+      "id": 8997,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3243__SPLIT_REST",
@@ -1714,7 +1714,7 @@
       }
     },
     {
-      "id": 9549,
+      "id": 9507,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_BASRA",
@@ -1905,7 +1905,7 @@
       }
     },
     {
-      "id": 9550,
+      "id": 9508,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_CHIBAYISH",
@@ -2064,7 +2064,7 @@
       }
     },
     {
-      "id": 9551,
+      "id": 9509,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_NORTH_BASRA",
@@ -2111,7 +2111,7 @@
       }
     },
     {
-      "id": 9552,
+      "id": 9510,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_QASR_IBN_DARAHIM",
@@ -2258,7 +2258,7 @@
       }
     },
     {
-      "id": 9553,
+      "id": 9511,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_SHAFI",
@@ -2397,7 +2397,7 @@
       }
     },
     {
-      "id": 9554,
+      "id": 9512,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3222__SPLIT_AL_ZUBAIR",
@@ -2540,7 +2540,7 @@
       }
     },
     {
-      "id": 9555,
+      "id": 9513,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_AL_SALMAN",
@@ -2837,7 +2837,7 @@
       }
     },
     {
-      "id": 9556,
+      "id": 9514,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_AL_ZUBAIR",
@@ -3050,7 +3050,7 @@
       }
     },
     {
-      "id": 9557,
+      "id": 9515,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_BATHA",
@@ -3321,7 +3321,7 @@
       }
     },
     {
-      "id": 9558,
+      "id": 9516,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_DHI_QAR",
@@ -3484,7 +3484,7 @@
       }
     },
     {
-      "id": 9559,
+      "id": 9517,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_IRAQ_NEUTRAL_ZONE",
@@ -3647,7 +3647,7 @@
       }
     },
     {
-      "id": 9560,
+      "id": 9518,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_NASRIYAH",
@@ -3970,7 +3970,7 @@
       }
     },
     {
-      "id": 9561,
+      "id": 9519,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_NORTHEAST_NEUTRAL_ZONE",
@@ -4041,7 +4041,7 @@
       }
     },
     {
-      "id": 9562,
+      "id": 9520,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_SOUTH_DHI_QAR",
@@ -4200,7 +4200,7 @@
       }
     },
     {
-      "id": 9563,
+      "id": 9521,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3223__SPLIT_AL_HAJARA",

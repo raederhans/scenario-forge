@@ -7,14 +7,13 @@ import {
 // Leave room for the source, adjusted image, SVG working copy, and scenario layers.
 export const EXPORT_RENDER_BUDGET_BYTES = 640 * 1024 * 1024;
 
-export function estimateExportRenderBytes({ width, height, pixelRatio, passNames = [], physicalIntensity = false, bathymetryCoverage = false, riverInternalContours = false } = {}) {
+export function estimateExportRenderBytes({ width, height, pixelRatio, passNames = [], physicalIntensity = false, bathymetryCoverage = false } = {}) {
   const logicalWidth = Math.max(1, Number(width) || 1);
   const logicalHeight = Math.max(1, Number(height) || 1);
   const ratio = Math.max(1, Number(pixelRatio) || 1);
   const targetPixels = Math.round(logicalWidth * ratio) * Math.round(logicalHeight * ratio);
   let passPixels = 0;
   let physicalPixels = 0;
-  let riverContourPixels = 0;
   let backgroundWidth = 0;
   let backgroundHeight = 0;
   for (const passName of new Set(passNames)) {
@@ -24,7 +23,6 @@ export function estimateExportRenderBytes({ width, height, pixelRatio, passNames
     const passWidth = Math.floor((logicalWidth + 2 * Math.ceil(logicalWidth * overscan)) * ratio);
     const passHeight = Math.floor((logicalHeight + 2 * Math.ceil(logicalHeight * overscan)) * ratio);
     passPixels += passWidth * passHeight;
-    if (passName === "borders") riverContourPixels = passWidth * passHeight;
     if (passName === "background") [backgroundWidth, backgroundHeight] = [passWidth, passHeight];
     if (passName === "physicalBase" || passName === "contextBase") physicalPixels = Math.max(physicalPixels, passWidth * passHeight);
   }
@@ -38,9 +36,8 @@ export function estimateExportRenderBytes({ width, height, pixelRatio, passNames
   const bathymetryScratchBytes = bathymetryCoverage && passNames.includes("background")
     ? (backgroundWidth * backgroundHeight
       + Math.min(4096, backgroundWidth) * Math.min(4096, backgroundHeight)) * 4 : 0;
-  const riverContourScratchBytes = riverInternalContours ? riverContourPixels * 4 : 0;
   // Include the bounded population presentation surface and image data during export.
   const populationScratchBytes = passNames.includes("populationHeatmap")
     ? Math.min(2_000_000, Math.floor(targetPixels * (1 + 2 * RENDER_PASS_OVERSCAN_RATIO_PER_SIDE) ** 2)) * 12 : 0;
-  return (passPixels + scenarioPixels + 3 * targetPixels) * 4 + physicalScratchBytes + bathymetryScratchBytes + riverContourScratchBytes + populationScratchBytes;
+  return (passPixels + scenarioPixels + 3 * targetPixels) * 4 + physicalScratchBytes + bathymetryScratchBytes + populationScratchBytes;
 }

@@ -1,4 +1,3 @@
-import { createDefaultRiverPaintState } from "../js/core/river_paint/partition_model.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SCENARIO_ACTIVATION_STATE_KEYS as ACTIVATION_KEYS } from "../js/core/state/actions/scenario_activation_actions.js";
@@ -6,7 +5,7 @@ import { SCENARIO_PRESENTATION_STATE_KEYS as PRESENTATION_KEYS } from "../js/cor
 
 function createAuthorityPatch(keys) {
   return Object.fromEntries(
-    keys.map((key) => [key, key === "riverPaint" ? createDefaultRiverPaintState() : { version: `after:${key}` }]),
+    keys.map((key) => [key, { version: `after:${key}` }]),
   );
 }
 

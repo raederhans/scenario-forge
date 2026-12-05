@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 332,
-    "feature_count": 14795,
+    "feature_count": 14836,
     "water_count": 0
   },
   "controller_changes": [],
@@ -977,19 +977,6 @@
       "critical": true,
       "feature_id": "AT127",
       "feature_name": "Wiener Umland/Südteil",
-      "from_tag": "AUS",
-      "notes": "Anschluss: Austria and attached states are merged into Germany by 1939.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_germany_annexes_austria",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "GER"
-    },
-    {
-      "country_code": "AT",
-      "critical": true,
-      "feature_id": "AT130",
-      "feature_name": "Wien",
       "from_tag": "AUS",
       "notes": "Anschluss: Austria and attached states are merged into Germany by 1939.",
       "quality": "manual_reviewed",
@@ -3096,19 +3083,6 @@
       "critical": false,
       "feature_id": "CN_CITY_17275852B14406992988019",
       "feature_name": "Leiboxian",
-      "from_tag": "CHI",
-      "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_sichuan_chongqing_owner_chi",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
-      "feature_id": "CN_CITY_17275852B1441354643708",
-      "feature_name": "Luzhou",
       "from_tag": "CHI",
       "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
       "quality": "manual_reviewed",
@@ -8892,19 +8866,6 @@
     {
       "country_code": "CN",
       "critical": false,
-      "feature_id": "CN_CITY_17275852B47086513907411",
-      "feature_name": "Zhaoqing",
-      "from_tag": "CHI",
-      "notes": "Hainan and Guangdong baseline moved back under Nationalist Chinese ownership.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_china_hainan_reintegration",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
       "feature_id": "CN_CITY_17275852B47090429207793",
       "feature_name": "Gulinxian",
       "from_tag": "CHI",
@@ -11284,19 +11245,6 @@
     {
       "country_code": "CN",
       "critical": false,
-      "feature_id": "CN_CITY_17275852B61145215456285",
-      "feature_name": "Congqing",
-      "from_tag": "CHI",
-      "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_sichuan_chongqing_owner_chi",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
       "feature_id": "CN_CITY_17275852B61211668117026",
       "feature_name": "Wushengxian",
       "from_tag": "CHI",
@@ -11579,19 +11527,6 @@
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "GMA"
-    },
-    {
-      "country_code": "CN",
-      "critical": true,
-      "feature_id": "CN_CITY_17275852B62742745762805",
-      "feature_name": "Haerbin",
-      "from_tag": "CHI",
-      "notes": "Manchukuo using northeastern China groupings plus the eastern Inner Mongolian and Jehol/Rehe frontier that belonged to MAN in HOI4 1936.",
-      "quality": "manual_reviewed",
-      "rule_id": "manchukuo",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "MAN"
     },
     {
       "country_code": "CN",
@@ -15366,19 +15301,6 @@
     {
       "country_code": "CN",
       "critical": false,
-      "feature_id": "CN_CITY_17275852B84087342889910",
-      "feature_name": "Wanxian",
-      "from_tag": "CHI",
-      "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_sichuan_chongqing_owner_chi",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
       "feature_id": "CN_CITY_17275852B84131046176015",
       "feature_name": "Guangraoxian",
       "from_tag": "CHI",
@@ -15388,19 +15310,6 @@
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
-      "feature_id": "CN_CITY_17275852B84192730453130",
-      "feature_name": "Lanzhou",
-      "from_tag": "CHI",
-      "notes": "Project extension: Gansu Ma clique split from the coarse XSM block in 1939.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_gansu_ma_clique",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "GMA"
     },
     {
       "country_code": "CN",
@@ -15557,19 +15466,6 @@
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "GXC"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
-      "feature_id": "CN_CITY_17275852B84765963113471",
-      "feature_name": "Yibinxian",
-      "from_tag": "CHI",
-      "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_sichuan_chongqing_owner_chi",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
     },
     {
       "country_code": "CN",
@@ -16802,19 +16698,6 @@
       "notes": "Sichuan and Chongqing are folded back into Nationalist Chinese legal ownership for the wartime 1939 setup.",
       "quality": "manual_reviewed",
       "rule_id": "1939_sichuan_chongqing_owner_chi",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "CHI"
-    },
-    {
-      "country_code": "CN",
-      "critical": false,
-      "feature_id": "CN_CITY_17275852B90337226463204",
-      "feature_name": "Foshan",
-      "from_tag": "CHI",
-      "notes": "Hainan and Guangdong baseline moved back under Nationalist Chinese ownership.",
-      "quality": "manual_reviewed",
-      "rule_id": "1939_china_hainan_reintegration",
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "CHI"
@@ -27963,19 +27846,6 @@
     {
       "country_code": "PL",
       "critical": true,
-      "feature_id": "PL_POW_0264",
-      "feature_name": "Wrocław",
-      "from_tag": "POL",
-      "notes": "German 1936 eastern frontier including East Prussia and western territories now inside Poland.",
-      "quality": "manual_reviewed",
-      "rule_id": "germany_frontier_1936",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "GER"
-    },
-    {
-      "country_code": "PL",
-      "critical": true,
       "feature_id": "PL_POW_0801",
       "feature_name": "gorzowski",
       "from_tag": "POL",
@@ -36166,19 +36036,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B71829249339229",
-      "feature_name": "Astrakhan",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B5102078213757",
       "feature_name": "Krasnoyarsky District",
       "from_tag": "",
@@ -37401,19 +37258,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B61241799946425",
-      "feature_name": "Volgograd",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B12225471433206",
       "feature_name": "Volzhsky",
       "from_tag": "",
@@ -37702,19 +37546,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B35912731621053",
       "feature_name": "Oktyabrsk",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B12201890066789",
-      "feature_name": "Samara",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -39286,19 +39117,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B94286516956529",
-      "feature_name": "городской округ Рязань",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B99684401090815",
       "feature_name": "Tengushevsky District",
       "from_tag": "",
@@ -39392,19 +39210,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B3057027535626",
       "feature_name": "Teykovo",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B44365109797977",
-      "feature_name": "Nizhny Novgorod",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -39691,19 +39496,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B42733914964900",
       "feature_name": "Oktyabrsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B54461280140401",
-      "feature_name": "Khabarovsk",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -40312,19 +40104,6 @@
     },
     {
       "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B16590534350990",
-      "feature_name": "городской округ Иркутск",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
       "critical": false,
       "feature_id": "RU_RAY_50074027B69216573561209",
       "feature_name": "Piy-Khemsky Kozhuun",
@@ -40484,19 +40263,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B76424633116960",
       "feature_name": "Ileksky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B32234523409019",
-      "feature_name": "городской округ Оренбург",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -40744,19 +40510,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B40536112899816",
       "feature_name": "городской округ Похвистнев",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B59422198546785",
-      "feature_name": "городской округ Барнаул",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -41600,34 +41353,8 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B18253095483754",
-      "feature_name": "Novosibirsk",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B29341937409288",
       "feature_name": "Ob",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B53792659884597",
-      "feature_name": "городской округ Омск",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -42681,19 +42408,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B71700898288903",
       "feature_name": "Uninsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B41842513634160",
-      "feature_name": "Perm",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -44059,19 +43773,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B70214193667243",
       "feature_name": "Ilyinsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B57358126207690",
-      "feature_name": "Yaroslavl",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -56351,19 +56052,6 @@
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "ENG"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_CITY_VOLGOGRAD",
-      "feature_name": "Volgograd",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
     },
     {
       "country_code": "RU",
@@ -103874,10 +103562,10 @@
     "CHI": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 693,
+      "controller_feature_count": 699,
       "display_name": "China",
       "entry_kind": "",
-      "feature_count": 693,
+      "feature_count": 699,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -104283,10 +103971,10 @@
     "FRA": {
       "base_iso2": "FR",
       "continent_label": "Europe",
-      "controller_feature_count": 347,
+      "controller_feature_count": 351,
       "display_name": "France",
       "entry_kind": "",
-      "feature_count": 347,
+      "feature_count": 351,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -104316,10 +104004,10 @@
     "GER": {
       "base_iso2": "DE",
       "continent_label": "Europe",
-      "controller_feature_count": 753,
+      "controller_feature_count": 761,
       "display_name": "Germany",
       "entry_kind": "",
-      "feature_count": 753,
+      "feature_count": 761,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -104383,10 +104071,10 @@
     "GMA": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 83,
+      "controller_feature_count": 84,
       "display_name": "Gansu Ma Clique",
       "entry_kind": "",
-      "feature_count": 83,
+      "feature_count": 84,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
         "extended"
@@ -105241,10 +104929,10 @@
     "MAN": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 237,
+      "controller_feature_count": 238,
       "display_name": "Manchukuo",
       "entry_kind": "",
-      "feature_count": 237,
+      "feature_count": 238,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -105802,10 +105490,10 @@
     "POL": {
       "base_iso2": "PL",
       "continent_label": "Europe",
-      "controller_feature_count": 332,
+      "controller_feature_count": 333,
       "display_name": "Poland",
       "entry_kind": "",
-      "feature_count": 332,
+      "feature_count": 333,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -106418,10 +106106,10 @@
     "SOV": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 3305,
+      "controller_feature_count": 3319,
       "display_name": "Soviet Union",
       "entry_kind": "",
-      "feature_count": 3305,
+      "feature_count": 3319,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -106433,7 +106121,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 4659
+        "manual_reviewed": 4645
       },
       "rule_sources": [
         "soviet_union"
@@ -106582,10 +106270,10 @@
     "SWI": {
       "base_iso2": "CH",
       "continent_label": "Europe",
-      "controller_feature_count": 26,
+      "controller_feature_count": 27,
       "display_name": "Switzerland",
       "entry_kind": "",
-      "feature_count": 26,
+      "feature_count": 27,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -106845,10 +106533,10 @@
     "USA": {
       "base_iso2": "US",
       "continent_label": "North America",
-      "controller_feature_count": 828,
+      "controller_feature_count": 830,
       "display_name": "America",
       "entry_kind": "",
-      "feature_count": 828,
+      "feature_count": 830,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -108084,41 +107772,41 @@
   "reverse_coverage_gap_count": 0,
   "scenario_id": "hoi4_1939",
   "scenario_rule_blockers": [],
-  "snapshot_fingerprint": "70db43f783ff785dc6168148e4dfcc7229beeae72815d8eee89ed0b2ee281fea",
+  "snapshot_fingerprint": "35793a0544bfedf70108e25723b52f3c17a5509cb4a9e4352a3f1573c34d282d",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "91976fdcad48c968d8130b4390d981a8afcd5799cbfb776be17c44c89d64722e",
-    "detail_chunk_manifest_sha256": "9017579e2b55dd6456e478a0308798a9273c30eae1012769f2c2e7caee9d5baf",
-    "runtime_bootstrap_topology_sha256": "c0400f191db5e4b9cd706a1212add8209e1ee8e7eec41c4482c5dd160465cd3c",
-    "runtime_topology_sha256": "9ff6743894a24b34f22d166dc5f9a6bb1d09ded3521cf3d3736a0ce201f51f5f"
+    "build_snapshot_sha256": "a0b17d67f47501777620ccc0f0a51a92d46054f5d6b849050b4b49ac4f887413",
+    "detail_chunk_manifest_sha256": "cd2bd24b6a9166e7a0ee7b21c5b98c51f566ebd1e0bcbdcc491ab670d4158988",
+    "runtime_bootstrap_topology_sha256": "ae4fe56ae8315a03acce9c7e036ce3f9a6ee429bdaf3e8969d7e3158106ce6c6",
+    "runtime_topology_sha256": "f9ff21afe254a3f78c2a5072e2797c427620fb748747b4eb717b3cd97ef1007e"
   },
   "summary": {
     "approximate_count": 457,
     "belarus_hybrid_feature_count": 35,
     "blocker_count": 0,
-    "changed_feature_count": 7904,
+    "changed_feature_count": 7880,
     "controller_count": 328,
     "controller_rule_count": 0,
     "critical_region_check_count": 13,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 4,
-    "feature_count": 14795,
+    "feature_count": 14836,
     "geometry_blocker_count": 0,
-    "manual_reviewed_feature_count": 7473,
+    "manual_reviewed_feature_count": 7449,
     "manual_reviewed_region_count": 13,
     "owner_controller_split_feature_count": 0,
     "owner_count": 328,
     "quality_counts": {
       "approx_existing_geometry": 431,
       "direct_country_copy": 5744,
-      "manual_reviewed": 7473
+      "manual_reviewed": 7449
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
       "direct_active_owner": 5744,
       "fallback_current_code": 5,
       "fallback_mapped_tag": 17,
-      "manual_rule": 7882
+      "manual_rule": 7858
     },
     "strategic_resource_point_count": 704,
     "strategic_states_anchored": 914,

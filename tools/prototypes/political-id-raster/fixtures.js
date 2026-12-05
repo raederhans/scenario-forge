@@ -89,7 +89,6 @@ export async function loadPoliticalFixture(scenarioId, { width = 720, height = 4
       && text(feature?.properties?.atl_join_mode) === "boolean_weld",
     isScenarioAtlantropaVisible: () => state.showScenarioAtlantropa !== false,
     isBaseGeographyScenarioFeature: (feature) => feature?.properties?.render_as_base_geography === true,
-    isStablePaintOrderEnabled: () => false,
   });
   const geometryOwner = createPoliticalCollectionOwner({ state, helpers: { getFeatureId, getFeatureCountryCodeNormalized: getCountryCode } });
   const political = topojson.feature(topology, topology.objects.political).features;
@@ -157,8 +156,7 @@ export async function loadPoliticalFixture(scenarioId, { width = 720, height = 4
     source: "manifest.runtime_topology_url political + deduplicated scenario_atlantropa land/shoal/relief",
     manifestUrl: String(manifestUrl), loads, counts, width, height, dpr, strokeWidth: 0.75 * dpr,
     projection: { factory: "geoEqualEarth", scale: projection.scale(), translate: projection.translate(), precision: projection.precision(), clipExtent: projection.clipExtent() },
-    paintOrder: "Stable topology feature array, followed by ATL land/shoal/relief; no runtime index sorting or river partition ranks.",
-    stablePaintOrderDefault: "Production stable ranks activate with visible river partitions; this fixture has no partitions.",
+    paintOrder: "Stable topology feature array followed by ATL land/shoal/relief.",
     colorPolicy: "paint boundary owners/country palette; production ATL sea, salt_flat, shoal_pattern overrides; opaque fills only",
     limitations: ["No app startup, chunk promotion, shell replacement, or fragment camouflage integration.",
       "No rivers, water-layer overlays, relief textures, shoal patterns, borders, or full overlay integration.",

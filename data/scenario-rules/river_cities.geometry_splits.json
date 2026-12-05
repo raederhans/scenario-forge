@@ -1,0 +1,1665 @@
+{
+  "version": 1,
+  "scenarios": [
+    "blank_base",
+    "modern_world",
+    "hoi4_1936",
+    "hoi4_1939",
+    "tno_1962",
+    "rcw_1919"
+  ],
+  "area_tolerance_degrees2": 1e-09,
+  "entries": [
+    {
+      "id": "vienna_at130",
+      "feature_ids": [
+        "AT130"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "vienna_at130"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Vienna (2400000): 415 km², minor bank 130 km²."
+    },
+    {
+      "id": "geneva_ch013",
+      "feature_ids": [
+        "CH013"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "geneva_ch013"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Geneva (1240000): 263 km², minor bank 88 km²."
+    },
+    {
+      "id": "luzhou_cn_city_17275852b1441354643708",
+      "feature_ids": [
+        "CN_CITY_17275852B1441354643708"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "luzhou_cn_city_17275852b1441354643708"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Luzhou (1537000): 173 km², minor bank 65 km²."
+    },
+    {
+      "id": "yichang_cn_city_17275852b17052950603257",
+      "feature_ids": [
+        "CN_CITY_17275852B17052950603257"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "yichang_cn_city_17275852b17052950603257"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Yichang (1350150): 178 km², minor bank 62 km²."
+    },
+    {
+      "id": "nanjing_cn_city_17275852b45149819427590",
+      "feature_ids": [
+        "CN_CITY_17275852B45149819427590"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "nanjing_cn_city_17275852b45149819427590"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Nanjing (9314685): 961 km², minor bank 299 km²."
+    },
+    {
+      "id": "zhaoqing_cn_city_17275852b47086513907411",
+      "feature_ids": [
+        "CN_CITY_17275852B47086513907411"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "zhaoqing_cn_city_17275852b47086513907411"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Zhaoqing (1553109): 277 km², minor bank 83 km²."
+    },
+    {
+      "id": "wuhan_cn_city_17275852b52250123531455",
+      "feature_ids": [
+        "CN_CITY_17275852B52250123531455"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "wuhan_cn_city_17275852b52250123531455"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Wuhan (10392693): 4846 km², minor bank 2219 km²."
+    },
+    {
+      "id": "chongqing_cn_city_17275852b61145215456285",
+      "feature_ids": [
+        "CN_CITY_17275852B61145215456285"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "chongqing_cn_city_17275852b61145215456285"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Chongqing (7457599): 959 km², minor bank 292 km²."
+    },
+    {
+      "id": "harbin_cn_city_17275852b62742745762805",
+      "feature_ids": [
+        "CN_CITY_17275852B62742745762805"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "harbin_cn_city_17275852b62742745762805"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Harbin (5242897): 1494 km², minor bank 298 km²."
+    },
+    {
+      "id": "wanzhou_cn_city_17275852b84087342889910",
+      "feature_ids": [
+        "CN_CITY_17275852B84087342889910"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "wanzhou_cn_city_17275852b84087342889910"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Wanzhou (1680000): 3360 km², minor bank 1679 km²."
+    },
+    {
+      "id": "lanzhou_cn_city_17275852b84192730453130",
+      "feature_ids": [
+        "CN_CITY_17275852B84192730453130"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "lanzhou_cn_city_17275852b84192730453130"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Lanzhou (3000000): 2082 km², minor bank 927 km²."
+    },
+    {
+      "id": "yibin_cn_city_17275852b84765963113471",
+      "feature_ids": [
+        "CN_CITY_17275852B84765963113471"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "yibin_cn_city_17275852b84765963113471"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Yibin (902000): 3070 km², minor bank 546 km²."
+    },
+    {
+      "id": "foshan_cn_city_17275852b90337226463204",
+      "feature_ids": [
+        "CN_CITY_17275852B90337226463204"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "foshan_cn_city_17275852b90337226463204"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Foshan (9042509): 104 km², minor bank 32 km²."
+    },
+    {
+      "id": "bremen_de501",
+      "feature_ids": [
+        "DE501"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "bremen_de501"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Bremen (724909): 332 km², minor bank 93 km²."
+    },
+    {
+      "id": "frankfurt_de712",
+      "feature_ids": [
+        "DE712"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "frankfurt_de712"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Frankfurt (2895000): 272 km², minor bank 97 km²."
+    },
+    {
+      "id": "duisburg_dea12",
+      "feature_ids": [
+        "DEA12"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "duisburg_dea12"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Duisburg (1276757): 204 km², minor bank 69 km²."
+    },
+    {
+      "id": "bonn_dea22",
+      "feature_ids": [
+        "DEA22"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "bonn_dea22"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Bonn (680543): 141 km², minor bank 38 km²."
+    },
+    {
+      "id": "cologne_dea23",
+      "feature_ids": [
+        "DEA23"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "cologne_dea23"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Cologne (1004000): 422 km², minor bank 195 km²."
+    },
+    {
+      "id": "dresden_ded21",
+      "feature_ids": [
+        "DED21"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "dresden_ded21"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Dresden (617515): 317 km², minor bank 130 km²."
+    },
+    {
+      "id": "toulouse_fr_arr_31003",
+      "feature_ids": [
+        "FR_ARR_31003"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "toulouse_fr_arr_31003"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Toulouse (847000): 2580 km², minor bank 664 km²."
+    },
+    {
+      "id": "lyon_fr_arr_69001",
+      "feature_ids": [
+        "FR_ARR_69001"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "lyon_fr_arr_69001"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Lyon (1423000): 1551 km², minor bank 453 km²."
+    },
+    {
+      "id": "paris_fr_arr_75001",
+      "feature_ids": [
+        "FR_ARR_75001"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "RIVE_GAUCHE",
+          "name_en": "Rive Gauche",
+          "name_zh": "左岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "paris_fr_arr_75001"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "RIVE_DROITE",
+        "name_en": "Rive Droite",
+        "name_zh": "右岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Paris (9904000): 100 km², minor bank 50 km²."
+    },
+    {
+      "id": "rouen_fr_arr_76003",
+      "feature_ids": [
+        "FR_ARR_76003"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "rouen_fr_arr_76003"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Rouen (532559): 1950 km², minor bank 334 km²."
+    },
+    {
+      "id": "budapest_hu110",
+      "feature_ids": [
+        "HU110"
+      ],
+      "scenarios": [
+        "modern_world"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "budapest_hu110"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Budapest (1741041): 494 km², minor bank 137 km²."
+    },
+    {
+      "id": "wrocaw_pl_pow_0264",
+      "feature_ids": [
+        "PL_POW_0264"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "wrocaw_pl_pow_0264"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Wrocław (672545): 297 km², minor bank 113 km²."
+    },
+    {
+      "id": "krakow_pl_pow_1261",
+      "feature_ids": [
+        "PL_POW_1261"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "krakow_pl_pow_1261"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Kraków (804237): 332 km², minor bank 141 km²."
+    },
+    {
+      "id": "volgograd_ru_city_volgograd",
+      "feature_ids": [
+        "RU_CITY_VOLGOGRAD"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "volgograd_ru_city_volgograd"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Volgograd (1013533): 866 km², minor bank 149 km²."
+    },
+    {
+      "id": "samara_ru_ray_50074027b12201890066789",
+      "feature_ids": [
+        "RU_RAY_50074027B12201890066789"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "samara_ru_ray_50074027b12201890066789"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Samara (1163399): 554 km², minor bank 165 km²."
+    },
+    {
+      "id": "irkutsk_ru_ray_50074027b16590534350990",
+      "feature_ids": [
+        "RU_RAY_50074027B16590534350990"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "irkutsk_ru_ray_50074027b16590534350990"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Irkutsk (623869): 252 km², minor bank 109 km²."
+    },
+    {
+      "id": "novosibirsk_ru_ray_50074027b18253095483754",
+      "feature_ids": [
+        "RU_RAY_50074027B18253095483754"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "novosibirsk_ru_ray_50074027b18253095483754"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Novosibirsk (1612833): 503 km², minor bank 204 km²."
+    },
+    {
+      "id": "orenburg_ru_ray_50074027b32234523409019",
+      "feature_ids": [
+        "RU_RAY_50074027B32234523409019"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "orenburg_ru_ray_50074027b32234523409019"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Orenburg (564773): 942 km², minor bank 561 km²."
+    },
+    {
+      "id": "perm_ru_ray_50074027b41842513634160",
+      "feature_ids": [
+        "RU_RAY_50074027B41842513634160"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "perm_ru_ray_50074027b41842513634160"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Perm (997000): 816 km², minor bank 271 km²."
+    },
+    {
+      "id": "nizhny_novgorod_ru_ray_50074027b44365109797977",
+      "feature_ids": [
+        "RU_RAY_50074027B44365109797977"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "nizhny_novgorod_ru_ray_50074027b44365109797977"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Nizhny Novgorod (1278000): 457 km², minor bank 174 km²."
+    },
+    {
+      "id": "ufa_ru_ray_50074027b44870327389428",
+      "feature_ids": [
+        "RU_RAY_50074027B44870327389428"
+      ],
+      "scenarios": [
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "ufa_ru_ray_50074027b44870327389428"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Ufa (1120547): 716 km², minor bank 145 km²."
+    },
+    {
+      "id": "omsk_ru_ray_50074027b53792659884597",
+      "feature_ids": [
+        "RU_RAY_50074027B53792659884597"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "omsk_ru_ray_50074027b53792659884597"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Omsk (1172070): 576 km², minor bank 113 km²."
+    },
+    {
+      "id": "omsk_ru_ray_50074027b53792659884597_rcw_akmola_region_omskii",
+      "feature_ids": [
+        "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii"
+      ],
+      "scenarios": [
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "omsk_ru_ray_50074027b53792659884597_rcw_akmola_region_omskii"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Omsk (1172070): 570 km², minor bank 115 km²."
+    },
+    {
+      "id": "rostov_on_don_ru_ray_50074027b53939252162264",
+      "feature_ids": [
+        "RU_RAY_50074027B53939252162264"
+      ],
+      "scenarios": [
+        "modern_world"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "rostov_on_don_ru_ray_50074027b53939252162264"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Rostov-on-Don (1130305): 360 km², minor bank 54 km²."
+    },
+    {
+      "id": "khabarovsk_ru_ray_50074027b54461280140401",
+      "feature_ids": [
+        "RU_RAY_50074027B54461280140401"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "khabarovsk_ru_ray_50074027b54461280140401"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Khabarovsk (618150): 402 km², minor bank 85 km²."
+    },
+    {
+      "id": "yaroslavl_ru_ray_50074027b57358126207690",
+      "feature_ids": [
+        "RU_RAY_50074027B57358126207690"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "yaroslavl_ru_ray_50074027b57358126207690"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Yaroslavl (608722): 216 km², minor bank 51 km²."
+    },
+    {
+      "id": "barnaul_ru_ray_50074027b59422198546785",
+      "feature_ids": [
+        "RU_RAY_50074027B59422198546785"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "barnaul_ru_ray_50074027b59422198546785"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Barnaul (632372): 974 km², minor bank 165 km²."
+    },
+    {
+      "id": "volgograd_ru_ray_50074027b61241799946425",
+      "feature_ids": [
+        "RU_RAY_50074027B61241799946425"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "volgograd_ru_ray_50074027b61241799946425"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Volgograd (1013533): 847 km², minor bank 156 km²."
+    },
+    {
+      "id": "ulyanovsk_ru_ray_50074027b67860704242461",
+      "feature_ids": [
+        "RU_RAY_50074027B67860704242461"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "EAST",
+          "name_en": "East bank",
+          "name_zh": "东岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "ulyanovsk_ru_ray_50074027b67860704242461"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "WEST",
+        "name_en": "West bank",
+        "name_zh": "西岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Ulyanovsk (640680): 641 km², minor bank 161 km²."
+    },
+    {
+      "id": "astrakhan_ru_ray_50074027b71829249339229",
+      "feature_ids": [
+        "RU_RAY_50074027B71829249339229"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "WEST",
+          "name_en": "West bank",
+          "name_zh": "西岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "astrakhan_ru_ray_50074027b71829249339229"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "EAST",
+        "name_en": "East bank",
+        "name_zh": "东岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Astrakhan (533925): 224 km², minor bank 57 km²."
+    },
+    {
+      "id": "ryazan_ru_ray_50074027b94286516956529",
+      "feature_ids": [
+        "RU_RAY_50074027B94286516956529"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "rcw_1919"
+      ],
+      "parts": [
+        {
+          "suffix": "NORTH",
+          "name_en": "North bank",
+          "name_zh": "北岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "ryazan_ru_ray_50074027b94286516956529"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "SOUTH",
+        "name_en": "South bank",
+        "name_zh": "南岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Ryazan (538962): 209 km², minor bank 35 km²."
+    },
+    {
+      "id": "saint_paul_us_zn_27_013",
+      "feature_ids": [
+        "US_ZN_27_013"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "saint_paul_us_zn_27_013"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "Saint Paul (734854): 5378 km², minor bank 1556 km²."
+    },
+    {
+      "id": "st_louis_us_zn_29_012",
+      "feature_ids": [
+        "US_ZN_29_012"
+      ],
+      "scenarios": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "parts": [
+        {
+          "suffix": "SOUTH",
+          "name_en": "South bank",
+          "name_zh": "南岸",
+          "polygon_source": {
+            "path": "river_cities.sources.geojson",
+            "property": "unit",
+            "values": [
+              "st_louis_us_zn_29_012"
+            ]
+          }
+        }
+      ],
+      "remainder": {
+        "suffix": "NORTH",
+        "name_en": "North bank",
+        "name_zh": "北岸"
+      },
+      "sources": [
+        "Rendered river line (data/europe_topology.json objects.rivers)"
+      ],
+      "notes": "St. Louis (2199000): 170 km², minor bank 31 km²."
+    }
+  ]
+}

@@ -1,6 +1,4 @@
 import { clearProjectCountrySelection } from "./project_countries.js";
-import { collectRiverCellIdsForParents, getRiverPartitionIndex } from "./river_paint/partition_model.js";
-import { restoreRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
 import { patchLegendState } from "./state/actions/legend_actions.js";
 import { coalesceQuickFillGesture } from "./history_quick_fill_gesture.js";
 import { state as runtimeState } from "./state.js";
@@ -73,7 +71,6 @@ function flushHistoryRender(reason = "history-apply") {
 
 function captureHistoryState({
   featureIds = [],
-  riverCellIds = [],
   waterRegionIds = [],
   specialRegionIds = [],
   ownerCodes = [],
@@ -104,8 +101,6 @@ function captureHistoryState({
     snapshot.visualOverrides = captureEntries(runtimeState.visualOverrides || {}, ids);
   }
 
-  const riverIds = uniqueKeys([...riverCellIds, ...collectRiverCellIdsForParents(runtimeState.riverPaint, ids)]);
-  if (riverIds.length) snapshot.riverPaintOverrides = captureEntries(runtimeState.riverPaint?.overrides || {}, riverIds);
 
   if (waterIds.length) {
     snapshot.waterRegionOverrides = captureEntries(runtimeState.waterRegionOverrides || {}, waterIds);
@@ -259,12 +254,11 @@ function getFeatureColorHistoryIds(entry) {
   for (const snapshot of [entry?.before, entry?.after]) {
     if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) return null;
     for (const [key, values] of Object.entries(snapshot)) {
-      if (key !== "visualOverrides" && key !== "riverPaintOverrides") return null;
+      if (key !== "visualOverrides") return null;
       if (!values || typeof values !== "object" || Array.isArray(values)) return null;
       for (const id of Object.keys(values)) {
-        const parent = key === "riverPaintOverrides" ? getRiverPartitionIndex(runtimeState.riverPaint?.pack)?.cells.get(id)?.parentId : id;
-        if (!parent) return null;
-        ids.add(parent);
+        if (!id) return null;
+        ids.add(id);
       }
     }
   }
@@ -342,7 +336,6 @@ function applyHistorySnapshot(snapshot) {
   runtimeState.sovereignBaseColors = runtimeState.sovereignBaseColors || {};
   runtimeState.countryPalette = runtimeState.countryPalette || {};
 
-  restoreRiverPaintOverridesState(runtimeState, snapshot.riverPaintOverrides);
   applyEntries(runtimeState.visualOverrides, snapshot.visualOverrides);
   applyEntries(runtimeState.waterRegionOverrides, snapshot.waterRegionOverrides);
   if (snapshot.projectCountries) {

@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { state, registerRuntimeHook } from "../js/core/state.js";
 
-import { collectPresentOwnerTags } from "../js/core/legend_manager.js";
 import { refreshColorState } from "../js/core/map_renderer/public.js";
 import { getPoliticalIdentity } from "../js/core/political_overrides.js";
 import { resetCountryPolitical, setCountryAlliance, setCountryIdeology } from "../js/core/political_override_commands.js";
@@ -39,16 +38,4 @@ test("an explicit alliance override takes priority over the scenario alliance", 
   assert.equal(state.colors.land, "#db9d92");
   assert.ok(resetCountryPolitical("AA", "alliance"));
   assert.equal(state.colors.land, "#1f4e9c");
-});
-
-test("river cells in full land inherit the parent baseline and count repainted cells separately", async () => {
-  const { makeFixture } = await import("./helpers/river_paint_fixture.mjs");
-  const { state: map, cells, parent } = await makeFixture();
-  map.landDataFull = { features: [parent] };
-  map.landData = { features: [] };
-  map.landIndex = new Map();
-  map.scenarioBaselineOwnersByFeatureId = { P: "AA" };
-  map.sovereignBaseColors = { AA: "#112233", BB: "#445566" };
-  map.riverPaint = { ...map.riverPaint, overrides: { [cells[1].id]: "#445566" } };
-  assert.deepEqual(collectPresentOwnerTags(map), new Set(["AA", "BB"]));
 });

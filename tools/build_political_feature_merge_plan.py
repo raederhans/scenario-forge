@@ -35,7 +35,6 @@ DATA = ROOT / "data"
 OWNERSHIP_SCENARIOS = ("hoi4_1936", "hoi4_1939", "modern_world", "tno_1962")
 ALL_SCENARIOS = ("blank_base", *OWNERSHIP_SCENARIOS)
 STRATEGIC_SCENARIOS = ("hoi4_1936", "hoi4_1939")
-RIVER_PARTITIONS = DATA / "river_partitions"
 CHINA_CROSSWALK = DATA / "quick_fill/china_prefecture_crosswalk.v1.json"
 ADJACENCY_SCENARIO = "tno_1962"
 # Properties a merged feature takes from its plan; every other property must agree across members
@@ -578,25 +577,6 @@ def shared_id_list_memberships(scenarios: tuple[str, ...] | None = None,
     return memberships
 
 
-def river_paint_feature_ids(scenarios: tuple[str, ...] | None = None) -> set[str]:
-    """Parents and contour supports of reviewed river-paint packs.
-
-    Their geometry fingerprints are part of each approved pack identity, so
-    merging them would invalidate reviewed river cells. A scoped plan only
-    rewrites its own scenarios, so packs of other scenarios stay intact.
-    """
-    ids: set[str] = set()
-    for path in sorted(RIVER_PARTITIONS.glob("*.json")):
-        if path.name.endswith(".transport.json"):
-            continue
-        pack = read_json(path)
-        if scenarios is not None and pack.get("sceneId") not in scenarios:
-            continue
-        for key in ("parents", "support"):
-            ids.update(str(row["parentId"]) for row in pack.get(key) or [])
-    return ids
-
-
 def scoped_adjacency(scenarios: tuple[str, ...]) -> tuple[dict[str, set[str]], dict[str, str]]:
     """Neighbors in every scoped scenario, so a group is contiguous wherever it is applied."""
     adjacency, source_names = load_adjacency(scenario_topology(scenarios[0]))
@@ -661,7 +641,7 @@ def build_plan(candidates_path: Path, scenarios: tuple[str, ...] | None = None, 
     scoped_leaves, scoped_final = scoped_lineage(scenarios) if scenarios is not None else ({}, {})
     inherit_leaf_assignments(scoped_leaves, memberships, tables["china_prefecture"])
     tables["shared_id_lists"] = shared_id_list_memberships(scenarios, scoped_leaves)
-    protected = set(candidates.get("protected_feature_ids") or []) | river_paint_feature_ids(scenarios) | fragment_camouflage_feature_ids()
+    protected = set(candidates.get("protected_feature_ids") or []) | fragment_camouflage_feature_ids()
     protected |= invalid_geometry_ids({member for candidate in candidates["candidates"] for member in candidate["member_ids"]},
                                       rewritten_topologies(scenarios))
     groups, splits = [], []
@@ -708,8 +688,7 @@ def build_plan(candidates_path: Path, scenarios: tuple[str, ...] | None = None, 
         **({} if scenarios is None else {"scenarios": list(scenarios)}),
         "constraints": ["owners", "cores", "strategic_value_buckets", "hierarchy_groups", "quick_fill_groups",
                         "china_crosswalk_prefecture", "precision_tier", "member_properties", "valid_member_geometry",
-                        "fragment_camouflage_unchanged", "shared_id_lists_whole",
-                        "river_paint_parcels_unchanged", "contiguous"],
+                        "fragment_camouflage_unchanged", "shared_id_lists_whole", "contiguous"],
         "ownership_scenarios": scoped(OWNERSHIP_SCENARIOS, scenarios),
         "strategic_scenarios": scoped(STRATEGIC_SCENARIOS, scenarios),
         "counts": {"candidates": len(candidates["candidates"]), "groups": len(groups),

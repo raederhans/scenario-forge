@@ -18,7 +18,6 @@ const RECORD_FIELDS = [
 
 function inspectProject(payload, maxNodes) {
   const records = new Set(RECORD_FIELDS.map(key => payload[key]));
-  records.add(payload.riverPaint?.overrides);
   let count = 0;
   function visit(value, depth) {
     if (++count > maxNodes || depth > 64) throw sharedProjectError("too-large");

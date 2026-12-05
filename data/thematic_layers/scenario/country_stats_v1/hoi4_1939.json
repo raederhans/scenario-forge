@@ -3,7 +3,7 @@
   "layer_id": "scenario_country_stats_v1",
   "data_version": "scenario-country-stats-v1",
   "scenario_id": "hoi4_1939",
-  "baseline_hash": "3c3f592ec12c121fa3697dfb6393cfe5a9180064a24849ff3cc203ec6989bff0",
+  "baseline_hash": "1bdb40cc24ae45dd7a6706196db1058a101a1e7aaaebb9b4157401f2e6458627",
   "as_of_date": "1939.8.14.12",
   "metrics": {
     "scenario_population": {
@@ -72,7 +72,7 @@
       "scenario_core_share": 0.0
     },
     "ABD": {
-      "scenario_population": 166574,
+      "scenario_population": 166573,
       "scenario_land_area_km2": 59236.6,
       "scenario_population_density": 2.81,
       "scenario_factories_total": 0.0,
@@ -100,7 +100,7 @@
       "scenario_core_share": 0.0
     },
     "ADN": {
-      "scenario_population": 124261,
+      "scenario_population": 124260,
       "scenario_land_area_km2": 525.1,
       "scenario_population_density": 236.62,
       "scenario_factories_total": 0.0,
@@ -310,13 +310,13 @@
       "scenario_core_share": 100.0
     },
     "ARM": {
-      "scenario_population": 738732,
+      "scenario_population": 749850,
       "scenario_land_area_km2": 28338.2,
-      "scenario_population_density": 26.07,
+      "scenario_population_density": 26.46,
       "scenario_factories_total": 1.67,
       "scenario_civilian_factories": 1.66,
       "scenario_military_factories": 0.01,
-      "scenario_factories_per_million": 2.26,
+      "scenario_factories_per_million": 2.23,
       "scenario_military_factory_share": 0.61,
       "scenario_steel": 0.13,
       "scenario_oil": 0.03,
@@ -352,9 +352,9 @@
       "scenario_core_share": 0.0
     },
     "AZR": {
-      "scenario_population": 3740458,
+      "scenario_population": 3780484,
       "scenario_land_area_km2": 85037.6,
-      "scenario_population_density": 43.99,
+      "scenario_population_density": 44.46,
       "scenario_factories_total": 2.45,
       "scenario_civilian_factories": 2.41,
       "scenario_military_factories": 0.04,
@@ -366,7 +366,7 @@
       "scenario_core_share": 100.0
     },
     "BAH": {
-      "scenario_population": 139619,
+      "scenario_population": 139618,
       "scenario_land_area_km2": 590.0,
       "scenario_population_density": 236.63,
       "scenario_factories_total": 0.0,
@@ -380,7 +380,7 @@
       "scenario_core_share": 100.0
     },
     "BAS": {
-      "scenario_population": 256782,
+      "scenario_population": 256781,
       "scenario_land_area_km2": 30186.8,
       "scenario_population_density": 8.51,
       "scenario_factories_total": 0.0,
@@ -437,8 +437,8 @@
     },
     "BEL": {
       "scenario_population": 8129000,
-      "scenario_land_area_km2": 30466.6,
-      "scenario_population_density": 266.82,
+      "scenario_land_area_km2": 30466.9,
+      "scenario_population_density": 266.81,
       "scenario_factories_total": 17.0,
       "scenario_civilian_factories": 11.0,
       "scenario_military_factories": 6.0,
@@ -450,7 +450,7 @@
       "scenario_core_share": 100.0
     },
     "BGU": {
-      "scenario_population": 340873,
+      "scenario_population": 340872,
       "scenario_land_area_km2": 212177.6,
       "scenario_population_density": 1.61,
       "scenario_factories_total": 0.0,
@@ -478,7 +478,7 @@
       "scenario_core_share": 100.0
     },
     "BHO": {
-      "scenario_population": 67456,
+      "scenario_population": 67455,
       "scenario_land_area_km2": 22375.6,
       "scenario_population_density": 3.01,
       "scenario_factories_total": 0.0,
@@ -520,13 +520,13 @@
       "scenario_core_share": 100.0
     },
     "BLR": {
-      "scenario_population": 4828375,
-      "scenario_land_area_km2": 132327.1,
-      "scenario_population_density": 36.49,
+      "scenario_population": 4855296,
+      "scenario_land_area_km2": 132332.1,
+      "scenario_population_density": 36.69,
       "scenario_factories_total": 3.22,
       "scenario_civilian_factories": 3.2,
       "scenario_military_factories": 0.02,
-      "scenario_factories_per_million": 0.67,
+      "scenario_factories_per_million": 0.66,
       "scenario_military_factory_share": 0.76,
       "scenario_steel": 0.6,
       "scenario_oil": 0.15,
@@ -548,17 +548,17 @@
       "scenario_core_share": 100.0
     },
     "BOM": {
-      "scenario_population": 7807424,
+      "scenario_population": 7813871,
       "scenario_land_area_km2": 53862.2,
-      "scenario_population_density": 144.95,
+      "scenario_population_density": 145.07,
       "scenario_factories_total": 10.66,
-      "scenario_civilian_factories": 4.85,
-      "scenario_military_factories": 5.81,
-      "scenario_factories_per_million": 1.37,
-      "scenario_military_factory_share": 54.53,
+      "scenario_civilian_factories": 4.86,
+      "scenario_military_factories": 5.8,
+      "scenario_factories_per_million": 1.36,
+      "scenario_military_factory_share": 54.43,
       "scenario_steel": 10.22,
-      "scenario_oil": 1.5,
-      "scenario_resources_total": 23.95,
+      "scenario_oil": 1.51,
+      "scenario_resources_total": 23.88,
       "scenario_core_share": 100.0
     },
     "BOR": {
@@ -632,13 +632,13 @@
       "scenario_core_share": 100.0
     },
     "BSH": {
-      "scenario_population": 2919780,
-      "scenario_land_area_km2": 142208.3,
-      "scenario_population_density": 20.53,
+      "scenario_population": 2936504,
+      "scenario_land_area_km2": 142208.2,
+      "scenario_population_density": 20.65,
       "scenario_factories_total": 0.95,
       "scenario_civilian_factories": 0.93,
       "scenario_military_factories": 0.02,
-      "scenario_factories_per_million": 0.33,
+      "scenario_factories_per_million": 0.32,
       "scenario_military_factory_share": 1.61,
       "scenario_steel": 22.21,
       "scenario_oil": 3.4,
@@ -674,9 +674,9 @@
       "scenario_core_share": 100.0
     },
     "BYA": {
-      "scenario_population": 440953,
-      "scenario_land_area_km2": 331978.9,
-      "scenario_population_density": 1.33,
+      "scenario_population": 444737,
+      "scenario_land_area_km2": 331979.0,
+      "scenario_population_density": 1.34,
       "scenario_factories_total": 0.06,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.05,
@@ -814,9 +814,9 @@
       "scenario_core_share": 100.0
     },
     "CHE": {
-      "scenario_population": 625614,
-      "scenario_land_area_km2": 19224.9,
-      "scenario_population_density": 32.54,
+      "scenario_population": 633449,
+      "scenario_land_area_km2": 19221.9,
+      "scenario_population_density": 32.95,
       "scenario_factories_total": 0.03,
       "scenario_civilian_factories": 0.02,
       "scenario_military_factories": 0.01,
@@ -828,17 +828,17 @@
       "scenario_core_share": 97.32
     },
     "CHI": {
-      "scenario_population": 230112134,
+      "scenario_population": 230139191,
       "scenario_land_area_km2": 1600812.5,
-      "scenario_population_density": 143.75,
-      "scenario_factories_total": 34.38,
-      "scenario_civilian_factories": 22.84,
-      "scenario_military_factories": 11.54,
+      "scenario_population_density": 143.76,
+      "scenario_factories_total": 34.4,
+      "scenario_civilian_factories": 22.85,
+      "scenario_military_factories": 11.55,
       "scenario_factories_per_million": 0.15,
-      "scenario_military_factory_share": 33.56,
+      "scenario_military_factory_share": 33.58,
       "scenario_steel": 45.11,
       "scenario_oil": 3.0,
-      "scenario_resources_total": 109.88,
+      "scenario_resources_total": 109.89,
       "scenario_core_share": 100.0
     },
     "CHL": {
@@ -954,9 +954,9 @@
       "scenario_core_share": 0.0
     },
     "CRM": {
-      "scenario_population": 562570,
+      "scenario_population": 566906,
       "scenario_land_area_km2": 14867.3,
-      "scenario_population_density": 37.84,
+      "scenario_population_density": 38.13,
       "scenario_factories_total": 0.02,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,
@@ -982,13 +982,13 @@
       "scenario_core_share": 100.0
     },
     "CVS": {
-      "scenario_population": 841907,
+      "scenario_population": 828024,
       "scenario_land_area_km2": 17969.0,
-      "scenario_population_density": 46.85,
+      "scenario_population_density": 46.08,
       "scenario_factories_total": 0.11,
       "scenario_civilian_factories": 0.11,
       "scenario_military_factories": 0.0,
-      "scenario_factories_per_million": 0.13,
+      "scenario_factories_per_million": 0.14,
       "scenario_military_factory_share": 3.75,
       "scenario_steel": 1.72,
       "scenario_oil": 0.02,
@@ -1010,9 +1010,9 @@
       "scenario_core_share": 100.0
     },
     "DAG": {
-      "scenario_population": 1382052,
+      "scenario_population": 1395064,
       "scenario_land_area_km2": 49570.9,
-      "scenario_population_density": 27.88,
+      "scenario_population_density": 28.14,
       "scenario_factories_total": 0.05,
       "scenario_civilian_factories": 0.04,
       "scenario_military_factories": 0.01,
@@ -1108,7 +1108,7 @@
       "scenario_core_share": 100.0
     },
     "DUB": {
-      "scenario_population": 190665,
+      "scenario_population": 190664,
       "scenario_land_area_km2": 3682.5,
       "scenario_population_density": 51.78,
       "scenario_factories_total": 0.0,
@@ -1164,8 +1164,8 @@
       "scenario_core_share": 100.0
     },
     "ENG": {
-      "scenario_population": 50504299,
-      "scenario_land_area_km2": 234345.6,
+      "scenario_population": 50504353,
+      "scenario_land_area_km2": 234346.5,
       "scenario_population_density": 215.51,
       "scenario_factories_total": 53.96,
       "scenario_civilian_factories": 35.96,
@@ -1192,7 +1192,7 @@
       "scenario_core_share": 0.0
     },
     "EST": {
-      "scenario_population": 1148270,
+      "scenario_population": 1148393,
       "scenario_land_area_km2": 44556.0,
       "scenario_population_density": 25.77,
       "scenario_factories_total": 6.01,
@@ -1220,8 +1220,8 @@
       "scenario_core_share": 100.0
     },
     "FIN": {
-      "scenario_population": 4008608,
-      "scenario_land_area_km2": 348551.7,
+      "scenario_population": 4010073,
+      "scenario_land_area_km2": 348552.7,
       "scenario_population_density": 11.5,
       "scenario_factories_total": 10.35,
       "scenario_civilian_factories": 7.05,
@@ -1262,7 +1262,7 @@
       "scenario_core_share": 100.0
     },
     "FRA": {
-      "scenario_population": 56125745,
+      "scenario_population": 56125739,
       "scenario_land_area_km2": 744661.3,
       "scenario_population_density": 75.37,
       "scenario_factories_total": 48.98,
@@ -1290,7 +1290,7 @@
       "scenario_core_share": 100.0
     },
     "FUJ": {
-      "scenario_population": 16932,
+      "scenario_population": 16931,
       "scenario_land_area_km2": 1645.5,
       "scenario_population_density": 10.29,
       "scenario_factories_total": 0.0,
@@ -1360,37 +1360,37 @@
       "scenario_core_share": 0.0
     },
     "GEO": {
-      "scenario_population": 2963095,
-      "scenario_land_area_km2": 69391.3,
-      "scenario_population_density": 42.7,
+      "scenario_population": 2977582,
+      "scenario_land_area_km2": 69398.2,
+      "scenario_population_density": 42.91,
       "scenario_factories_total": 2.69,
       "scenario_civilian_factories": 2.68,
       "scenario_military_factories": 0.01,
-      "scenario_factories_per_million": 0.91,
+      "scenario_factories_per_million": 0.9,
       "scenario_military_factory_share": 0.49,
       "scenario_steel": 0.31,
       "scenario_oil": 0.08,
-      "scenario_resources_total": 7.74,
+      "scenario_resources_total": 7.75,
       "scenario_core_share": 100.0
     },
     "GER": {
-      "scenario_population": 75282743,
-      "scenario_land_area_km2": 579696.6,
+      "scenario_population": 75282314,
+      "scenario_land_area_km2": 579688.0,
       "scenario_population_density": 129.87,
-      "scenario_factories_total": 132.54,
-      "scenario_civilian_factories": 70.65,
-      "scenario_military_factories": 61.9,
+      "scenario_factories_total": 132.55,
+      "scenario_civilian_factories": 70.64,
+      "scenario_military_factories": 61.91,
       "scenario_factories_per_million": 1.76,
-      "scenario_military_factory_share": 46.7,
-      "scenario_steel": 196.82,
-      "scenario_oil": 4.5,
-      "scenario_resources_total": 458.98,
+      "scenario_military_factory_share": 46.71,
+      "scenario_steel": 196.88,
+      "scenario_oil": 4.49,
+      "scenario_resources_total": 459.22,
       "scenario_core_share": 99.8
     },
     "GGY": {
-      "scenario_population": 19790,
+      "scenario_population": 19785,
       "scenario_land_area_km2": 47.8,
-      "scenario_population_density": 413.92,
+      "scenario_population_density": 413.82,
       "scenario_factories_total": 0.01,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,
@@ -1612,7 +1612,7 @@
       "scenario_core_share": 0.0
     },
     "HKG": {
-      "scenario_population": 1271438,
+      "scenario_population": 1271437,
       "scenario_land_area_km2": 532.5,
       "scenario_population_density": 2387.72,
       "scenario_factories_total": 0.0,
@@ -1696,7 +1696,7 @@
       "scenario_core_share": 0.0
     },
     "HUN": {
-      "scenario_population": 10521071,
+      "scenario_population": 10521072,
       "scenario_land_area_km2": 120141.7,
       "scenario_population_density": 87.57,
       "scenario_factories_total": 20.2,
@@ -1878,7 +1878,7 @@
       "scenario_core_share": 100.0
     },
     "IOM": {
-      "scenario_population": 54268,
+      "scenario_population": 54267,
       "scenario_land_area_km2": 549.9,
       "scenario_population_density": 98.68,
       "scenario_factories_total": 0.0,
@@ -1976,7 +1976,7 @@
       "scenario_core_share": 100.0
     },
     "JAM": {
-      "scenario_population": 1196187,
+      "scenario_population": 1196186,
       "scenario_land_area_km2": 10853.5,
       "scenario_population_density": 110.21,
       "scenario_factories_total": 0.0,
@@ -1990,8 +1990,8 @@
       "scenario_core_share": 100.0
     },
     "JAP": {
-      "scenario_population": 71923682,
-      "scenario_land_area_km2": 381367.5,
+      "scenario_population": 71923724,
+      "scenario_land_area_km2": 381371.5,
       "scenario_population_density": 188.59,
       "scenario_factories_total": 45.25,
       "scenario_civilian_factories": 28.25,
@@ -2032,14 +2032,14 @@
       "scenario_core_share": 0.0
     },
     "JCC": {
-      "scenario_population": 18239419,
+      "scenario_population": 18206262,
       "scenario_land_area_km2": 127902.9,
-      "scenario_population_density": 142.6,
-      "scenario_factories_total": 5.04,
+      "scenario_population_density": 142.34,
+      "scenario_factories_total": 5.02,
       "scenario_civilian_factories": 2.77,
-      "scenario_military_factories": 2.27,
+      "scenario_military_factories": 2.26,
       "scenario_factories_per_million": 0.28,
-      "scenario_military_factory_share": 45.03,
+      "scenario_military_factory_share": 44.93,
       "scenario_steel": 0.75,
       "scenario_oil": 0.0,
       "scenario_resources_total": 1.33,
@@ -2074,9 +2074,9 @@
       "scenario_core_share": 100.0
     },
     "JEY": {
-      "scenario_population": 31060,
+      "scenario_population": 31053,
       "scenario_land_area_km2": 121.4,
-      "scenario_population_density": 255.83,
+      "scenario_population_density": 255.77,
       "scenario_factories_total": 0.02,
       "scenario_civilian_factories": 0.02,
       "scenario_military_factories": 0.0,
@@ -2130,7 +2130,7 @@
       "scenario_core_share": 0.0
     },
     "JSC": {
-      "scenario_population": 22788264,
+      "scenario_population": 22788265,
       "scenario_land_area_km2": 119534.5,
       "scenario_population_density": 190.64,
       "scenario_factories_total": 3.41,
@@ -2144,14 +2144,14 @@
       "scenario_core_share": 0.0
     },
     "KAL": {
-      "scenario_population": 122878,
-      "scenario_land_area_km2": 74751.0,
-      "scenario_population_density": 1.64,
+      "scenario_population": 124217,
+      "scenario_land_area_km2": 74751.4,
+      "scenario_population_density": 1.66,
       "scenario_factories_total": 0.06,
       "scenario_civilian_factories": 0.02,
       "scenario_military_factories": 0.04,
-      "scenario_factories_per_million": 0.47,
-      "scenario_military_factory_share": 63.24,
+      "scenario_factories_per_million": 0.46,
+      "scenario_military_factory_share": 63.22,
       "scenario_steel": 0.34,
       "scenario_oil": 0.12,
       "scenario_resources_total": 0.85,
@@ -2172,9 +2172,9 @@
       "scenario_core_share": 100.0
     },
     "KAZ": {
-      "scenario_population": 7478833,
-      "scenario_land_area_km2": 2670521.1,
-      "scenario_population_density": 2.8,
+      "scenario_population": 7555148,
+      "scenario_land_area_km2": 2670530.7,
+      "scenario_population_density": 2.83,
       "scenario_factories_total": 5.94,
       "scenario_civilian_factories": 5.51,
       "scenario_military_factories": 0.43,
@@ -2186,9 +2186,9 @@
       "scenario_core_share": 100.0
     },
     "KBA": {
-      "scenario_population": 132507,
+      "scenario_population": 135860,
       "scenario_land_area_km2": 12522.6,
-      "scenario_population_density": 10.58,
+      "scenario_population_density": 10.85,
       "scenario_factories_total": 0.01,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,
@@ -2256,9 +2256,9 @@
       "scenario_core_share": 0.0
     },
     "KKP": {
-      "scenario_population": 296391,
+      "scenario_population": 303604,
       "scenario_land_area_km2": 162489.8,
-      "scenario_population_density": 1.82,
+      "scenario_population_density": 1.87,
       "scenario_factories_total": 0.03,
       "scenario_civilian_factories": 0.02,
       "scenario_military_factories": 0.01,
@@ -2284,9 +2284,9 @@
       "scenario_core_share": 100.0
     },
     "KOM": {
-      "scenario_population": 205289,
+      "scenario_population": 208470,
       "scenario_land_area_km2": 415137.1,
-      "scenario_population_density": 0.49,
+      "scenario_population_density": 0.5,
       "scenario_factories_total": 0.01,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,
@@ -2299,7 +2299,7 @@
     },
     "KOR": {
       "scenario_population": 22646372,
-      "scenario_land_area_km2": 219010.4,
+      "scenario_land_area_km2": 219011.2,
       "scenario_population_density": 103.4,
       "scenario_factories_total": 2.75,
       "scenario_civilian_factories": 1.75,
@@ -2326,13 +2326,13 @@
       "scenario_core_share": 100.0
     },
     "KRF": {
-      "scenario_population": 42036,
-      "scenario_land_area_km2": 33739.7,
-      "scenario_population_density": 1.25,
+      "scenario_population": 43319,
+      "scenario_land_area_km2": 33743.5,
+      "scenario_population_density": 1.28,
       "scenario_factories_total": 0.12,
       "scenario_civilian_factories": 0.12,
       "scenario_military_factories": 0.0,
-      "scenario_factories_per_million": 2.95,
+      "scenario_factories_per_million": 2.86,
       "scenario_military_factory_share": 0.95,
       "scenario_steel": 0.15,
       "scenario_oil": 0.04,
@@ -2340,14 +2340,14 @@
       "scenario_core_share": 100.0
     },
     "KRL": {
-      "scenario_population": 213638,
-      "scenario_land_area_km2": 132603.9,
-      "scenario_population_density": 1.61,
+      "scenario_population": 215883,
+      "scenario_land_area_km2": 132605.2,
+      "scenario_population_density": 1.63,
       "scenario_factories_total": 0.08,
       "scenario_civilian_factories": 0.08,
       "scenario_military_factories": 0.0,
       "scenario_factories_per_million": 0.37,
-      "scenario_military_factory_share": 2.24,
+      "scenario_military_factory_share": 2.2,
       "scenario_steel": 2.32,
       "scenario_oil": 0.15,
       "scenario_resources_total": 4.62,
@@ -2438,9 +2438,9 @@
       "scenario_core_share": 100.0
     },
     "KYR": {
-      "scenario_population": 2347422,
+      "scenario_population": 2372610,
       "scenario_land_area_km2": 190501.7,
-      "scenario_population_density": 12.32,
+      "scenario_population_density": 12.45,
       "scenario_factories_total": 0.52,
       "scenario_civilian_factories": 0.5,
       "scenario_military_factories": 0.02,
@@ -2466,7 +2466,7 @@
       "scenario_core_share": 0.0
     },
     "LAT": {
-      "scenario_population": 1981042,
+      "scenario_population": 1981088,
       "scenario_land_area_km2": 65963.1,
       "scenario_population_density": 30.03,
       "scenario_factories_total": 10.0,
@@ -2607,8 +2607,8 @@
     },
     "LUX": {
       "scenario_population": 294748,
-      "scenario_land_area_km2": 2481.0,
-      "scenario_population_density": 118.8,
+      "scenario_land_area_km2": 2490.4,
+      "scenario_population_density": 118.35,
       "scenario_factories_total": 4.0,
       "scenario_civilian_factories": 3.0,
       "scenario_military_factories": 1.0,
@@ -2649,7 +2649,7 @@
     },
     "MAN": {
       "scenario_population": 33283050,
-      "scenario_land_area_km2": 1270690.4,
+      "scenario_land_area_km2": 1270694.0,
       "scenario_population_density": 26.19,
       "scenario_factories_total": 4.7,
       "scenario_civilian_factories": 1.9,
@@ -2803,7 +2803,7 @@
     },
     "MON": {
       "scenario_population": 772003,
-      "scenario_land_area_km2": 1549422.0,
+      "scenario_land_area_km2": 1549422.2,
       "scenario_population_density": 0.5,
       "scenario_factories_total": 4.0,
       "scenario_civilian_factories": 3.0,
@@ -2830,23 +2830,23 @@
       "scenario_core_share": 100.0
     },
     "MRD": {
-      "scenario_population": 1033151,
+      "scenario_population": 1037176,
       "scenario_land_area_km2": 25851.4,
-      "scenario_population_density": 39.97,
+      "scenario_population_density": 40.12,
       "scenario_factories_total": 0.13,
       "scenario_civilian_factories": 0.03,
       "scenario_military_factories": 0.09,
       "scenario_factories_per_million": 0.12,
-      "scenario_military_factory_share": 72.44,
+      "scenario_military_factory_share": 72.64,
       "scenario_steel": 0.86,
       "scenario_oil": 0.03,
       "scenario_resources_total": 1.38,
       "scenario_core_share": 99.73
     },
     "MRE": {
-      "scenario_population": 709929,
+      "scenario_population": 711693,
       "scenario_land_area_km2": 22541.0,
-      "scenario_population_density": 31.5,
+      "scenario_population_density": 31.57,
       "scenario_factories_total": 0.11,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.1,
@@ -3068,9 +3068,9 @@
       "scenario_core_share": 100.0
     },
     "NOS": {
-      "scenario_population": 195019,
-      "scenario_land_area_km2": 8116.4,
-      "scenario_population_density": 24.03,
+      "scenario_population": 197726,
+      "scenario_land_area_km2": 8112.5,
+      "scenario_population_density": 24.37,
       "scenario_factories_total": 0.01,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,
@@ -3082,7 +3082,7 @@
       "scenario_core_share": 97.83
     },
     "NRH": {
-      "scenario_population": 2486016,
+      "scenario_population": 2486006,
       "scenario_land_area_km2": 747436.2,
       "scenario_population_density": 3.33,
       "scenario_factories_total": 0.0,
@@ -3138,7 +3138,7 @@
       "scenario_core_share": 0.0
     },
     "NYS": {
-      "scenario_population": 2252362,
+      "scenario_population": 2252352,
       "scenario_land_area_km2": 95727.3,
       "scenario_population_density": 23.53,
       "scenario_factories_total": 0.0,
@@ -3306,17 +3306,17 @@
       "scenario_core_share": 0.0
     },
     "POL": {
-      "scenario_population": 32299545,
-      "scenario_land_area_km2": 386214.4,
-      "scenario_population_density": 83.63,
-      "scenario_factories_total": 30.05,
-      "scenario_civilian_factories": 19.82,
-      "scenario_military_factories": 10.23,
+      "scenario_population": 32293179,
+      "scenario_land_area_km2": 386214.5,
+      "scenario_population_density": 83.61,
+      "scenario_factories_total": 30.03,
+      "scenario_civilian_factories": 19.81,
+      "scenario_military_factories": 10.22,
       "scenario_factories_per_million": 0.93,
-      "scenario_military_factory_share": 34.04,
-      "scenario_steel": 30.02,
+      "scenario_military_factory_share": 34.03,
+      "scenario_steel": 29.96,
       "scenario_oil": 3.0,
-      "scenario_resources_total": 77.21,
+      "scenario_resources_total": 77.04,
       "scenario_core_share": 99.98
     },
     "POR": {
@@ -3376,7 +3376,7 @@
       "scenario_core_share": 100.0
     },
     "QAT": {
-      "scenario_population": 173273,
+      "scenario_population": 173272,
       "scenario_land_area_km2": 11131.9,
       "scenario_population_density": 15.57,
       "scenario_factories_total": 0.0,
@@ -3488,11 +3488,11 @@
       "scenario_core_share": 100.0
     },
     "RGC": {
-      "scenario_population": 43186937,
+      "scenario_population": 43193035,
       "scenario_land_area_km2": 220316.1,
-      "scenario_population_density": 196.02,
+      "scenario_population_density": 196.05,
       "scenario_factories_total": 8.55,
-      "scenario_civilian_factories": 5.27,
+      "scenario_civilian_factories": 5.28,
       "scenario_military_factories": 3.28,
       "scenario_factories_per_million": 0.2,
       "scenario_military_factory_share": 38.33,
@@ -3502,7 +3502,7 @@
       "scenario_core_share": 0.0
     },
     "RHO": {
-      "scenario_population": 1898445,
+      "scenario_population": 1898437,
       "scenario_land_area_km2": 388879.4,
       "scenario_population_density": 4.88,
       "scenario_factories_total": 0.0,
@@ -3530,9 +3530,9 @@
       "scenario_core_share": 100.0
     },
     "ROM": {
-      "scenario_population": 18103949,
+      "scenario_population": 18101486,
       "scenario_land_area_km2": 297655.4,
-      "scenario_population_density": 60.82,
+      "scenario_population_density": 60.81,
       "scenario_factories_total": 18.34,
       "scenario_civilian_factories": 11.33,
       "scenario_military_factories": 7.0,
@@ -3540,7 +3540,7 @@
       "scenario_military_factory_share": 38.18,
       "scenario_steel": 3.01,
       "scenario_oil": 44.0,
-      "scenario_resources_total": 56.03,
+      "scenario_resources_total": 56.02,
       "scenario_core_share": 100.0
     },
     "ROS": {
@@ -3656,7 +3656,7 @@
       "scenario_core_share": 100.0
     },
     "SHJ": {
-      "scenario_population": 112823,
+      "scenario_population": 112822,
       "scenario_land_area_km2": 2689.2,
       "scenario_population_density": 41.95,
       "scenario_factories_total": 0.0,
@@ -3782,7 +3782,7 @@
       "scenario_core_share": 100.0
     },
     "SLO": {
-      "scenario_population": 2211737,
+      "scenario_population": 2211736,
       "scenario_land_area_km2": 34234.7,
       "scenario_population_density": 64.61,
       "scenario_factories_total": 6.61,
@@ -3852,9 +3852,9 @@
       "scenario_core_share": 0.0
     },
     "SOV": {
-      "scenario_population": 89108432,
-      "scenario_land_area_km2": 12059109.1,
-      "scenario_population_density": 7.39,
+      "scenario_population": 88511143,
+      "scenario_land_area_km2": 12059148.9,
+      "scenario_population_density": 7.34,
       "scenario_factories_total": 64.87,
       "scenario_civilian_factories": 28.3,
       "scenario_military_factories": 36.57,
@@ -3880,7 +3880,7 @@
       "scenario_core_share": 100.0
     },
     "SPR": {
-      "scenario_population": 25720966,
+      "scenario_population": 25720972,
       "scenario_land_area_km2": 498877.0,
       "scenario_population_density": 51.56,
       "scenario_factories_total": 22.98,
@@ -4118,13 +4118,13 @@
       "scenario_core_share": 100.0
     },
     "TAJ": {
-      "scenario_population": 2913639,
+      "scenario_population": 2951747,
       "scenario_land_area_km2": 141723.1,
-      "scenario_population_density": 20.56,
+      "scenario_population_density": 20.83,
       "scenario_factories_total": 0.72,
       "scenario_civilian_factories": 0.69,
       "scenario_military_factories": 0.03,
-      "scenario_factories_per_million": 0.25,
+      "scenario_factories_per_million": 0.24,
       "scenario_military_factory_share": 4.84,
       "scenario_steel": 2.84,
       "scenario_oil": 0.16,
@@ -4132,7 +4132,7 @@
       "scenario_core_share": 100.0
     },
     "TAN": {
-      "scenario_population": 85829,
+      "scenario_population": 85834,
       "scenario_land_area_km2": 169027.8,
       "scenario_population_density": 0.51,
       "scenario_factories_total": 2.0,
@@ -4146,9 +4146,9 @@
       "scenario_core_share": 99.35
     },
     "TAT": {
-      "scenario_population": 3479042,
+      "scenario_population": 3494305,
       "scenario_land_area_km2": 64012.7,
-      "scenario_population_density": 54.35,
+      "scenario_population_density": 54.59,
       "scenario_factories_total": 2.23,
       "scenario_civilian_factories": 0.26,
       "scenario_military_factories": 1.97,
@@ -4244,13 +4244,13 @@
       "scenario_core_share": 100.0
     },
     "TMS": {
-      "scenario_population": 1998485,
+      "scenario_population": 2024004,
       "scenario_land_area_km2": 467634.4,
-      "scenario_population_density": 4.27,
+      "scenario_population_density": 4.33,
       "scenario_factories_total": 2.44,
       "scenario_civilian_factories": 2.41,
       "scenario_military_factories": 0.02,
-      "scenario_factories_per_million": 1.22,
+      "scenario_factories_per_million": 1.2,
       "scenario_military_factory_share": 0.96,
       "scenario_steel": 2.11,
       "scenario_oil": 49.9,
@@ -4300,7 +4300,7 @@
       "scenario_core_share": 0.0
     },
     "TRI": {
-      "scenario_population": 480306,
+      "scenario_population": 480305,
       "scenario_land_area_km2": 5113.4,
       "scenario_population_density": 93.93,
       "scenario_factories_total": 0.0,
@@ -4384,9 +4384,9 @@
       "scenario_core_share": 100.0
     },
     "UDM": {
-      "scenario_population": 779870,
-      "scenario_land_area_km2": 41785.2,
-      "scenario_population_density": 18.66,
+      "scenario_population": 785919,
+      "scenario_land_area_km2": 41785.1,
+      "scenario_population_density": 18.81,
       "scenario_factories_total": 0.02,
       "scenario_civilian_factories": 0.02,
       "scenario_military_factories": 0.01,
@@ -4412,9 +4412,9 @@
       "scenario_core_share": 100.0
     },
     "UKR": {
-      "scenario_population": 25455881,
-      "scenario_land_area_km2": 440046.9,
-      "scenario_population_density": 57.85,
+      "scenario_population": 25586043,
+      "scenario_land_area_km2": 440049.4,
+      "scenario_population_density": 58.14,
       "scenario_factories_total": 20.16,
       "scenario_civilian_factories": 13.07,
       "scenario_military_factories": 7.09,
@@ -4454,13 +4454,13 @@
       "scenario_core_share": 100.0
     },
     "UZB": {
-      "scenario_population": 8700066,
+      "scenario_population": 8826654,
       "scenario_land_area_km2": 280416.4,
-      "scenario_population_density": 31.03,
+      "scenario_population_density": 31.48,
       "scenario_factories_total": 2.87,
       "scenario_civilian_factories": 2.75,
       "scenario_military_factories": 0.12,
-      "scenario_factories_per_million": 0.33,
+      "scenario_factories_per_million": 0.32,
       "scenario_military_factory_share": 4.04,
       "scenario_steel": 2.07,
       "scenario_oil": 0.32,
@@ -4538,9 +4538,9 @@
       "scenario_core_share": 100.0
     },
     "YAK": {
-      "scenario_population": 470047,
-      "scenario_land_area_km2": 3048747.1,
-      "scenario_population_density": 0.15,
+      "scenario_population": 473803,
+      "scenario_land_area_km2": 3048750.1,
+      "scenario_population_density": 0.16,
       "scenario_factories_total": 0.01,
       "scenario_civilian_factories": 0.01,
       "scenario_military_factories": 0.0,

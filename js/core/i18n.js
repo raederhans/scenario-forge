@@ -354,7 +354,7 @@ function getTooltipCountryContext(feature) {
   }
   const featureId = getTooltipFeatureId(feature);
   const scenarioBaselineCode = runtimeState.activeScenarioId
-    ? normalizeTooltipCountryCode(runtimeState.scenarioBaselineOwnersByFeatureId?.[feature?.properties?.__riverParentId || featureId] || "")
+    ? normalizeTooltipCountryCode(runtimeState.scenarioBaselineOwnersByFeatureId?.[featureId] || "")
     : "";
   const reference = scenarioBaselineCode || getTooltipFeatureCountryCode(feature, { useIdFallback: true });
   const countryCode = callRuntimeHook(runtimeState, "resolveBorderIdentityFn", featureId, feature) || reference;

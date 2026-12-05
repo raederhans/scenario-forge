@@ -4,7 +4,6 @@ import { markDirty } from "./dirty_state.js";
 import { state } from "./state.js";
 import { callRuntimeHook } from "./state/index.js";
 import { migrateLegendColorState } from "./state/actions/legend_actions.js";
-import { restoreRiverPaintOverridesState } from "./state/actions/river_paint_actions.js";
 import { t } from "./i18n.js";
 import { getLocalizedScenarioCountryName } from "./scenario/scenario_country_display.js";
 
@@ -15,7 +14,6 @@ function matchingIds(overrides, color) {
 export function replacementScope(target, oldColor) {
   return {
     featureIds: matchingIds(target.visualOverrides, oldColor),
-    riverCellIds: matchingIds(target.riverPaint?.overrides, oldColor),
     legend: !!(target.legendLabels?.[oldColor] || target.legendColorOrder?.includes(oldColor)),
   };
 }
@@ -42,9 +40,6 @@ export function withCountryColorReplacement(target, country, oldColor, newColor,
 
 export function applyColorReplacement(target, scope, oldColor, newColor) {
   for (const id of scope.featureIds) target.visualOverrides[id] = newColor;
-  if (scope.riverCellIds.length) {
-    restoreRiverPaintOverridesState(target, Object.fromEntries(scope.riverCellIds.map(id => [id, newColor])));
-  }
   if (scope.legend) migrateLegendColorState(target, oldColor, newColor);
 }
 
@@ -53,7 +48,7 @@ export function replaceFeatureColor(oldHex, newHex) {
   const color = normalizeHexColor(newHex);
   if (!oldColor || !color || oldColor === color) return;
   const scope = replacementScope(state, oldColor);
-  if (!scope.featureIds.length && !scope.riverCellIds.length && !scope.legend) return;
+  if (!scope.featureIds.length && !scope.legend) return;
   const before = captureHistoryState(scope);
   applyColorReplacement(state, scope, oldColor, color);
   callRuntimeHook(state, "refreshColorStateFn", { renderNow: true });

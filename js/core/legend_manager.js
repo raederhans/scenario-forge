@@ -1,7 +1,6 @@
 import { getCountryNameOverride } from "./country_name_overrides.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
-import { createRiverPaintRuntime, getRiverPaintRuntime } from "./river_paint/runtime.js";
 import { getScenarioCountryTags } from "./state/actions/scenario_activation_actions.js";
 // Legend manager (Phase 13)
 
@@ -176,8 +175,7 @@ function getFeatureContinentId(feature, appState, ownerCode = "") {
 
 function getFeatureOwner(feature, appState) {
   const { reference: boundary } = getMapDataBoundary(appState);
-  const parentId = feature?.properties?.__riverParentId;
-  const reference = (parentId && boundary.getBaseGroupCode(parentId)) || boundary.getBaseGroupCode(feature);
+  const reference = boundary.getBaseGroupCode(feature);
   if (reference || appState.mapSemanticMode === "blank") return reference;
   return normalizeCode(
     feature?.properties?.ISO_A3
@@ -293,50 +291,44 @@ function addStat(stats, key, ownerCode, area, feature, continentId, displayColor
 const presentOwnerCache = new WeakMap();
 
 function createLandOwnerResolver(appState) {
-  const river = getRiverPaintRuntime(appState);
   const tags = getScenarioCountryTags(appState.scenarioCountriesByTag);
-  const getOverrideColor = (id, feature) => feature?.properties?.__riverParentId
-    ? appState.riverPaint?.overrides?.[id] || appState.visualOverrides?.[feature.properties.__riverParentId]
-    : appState.visualOverrides?.[id];
+  const getOverrideColor = id => appState.visualOverrides?.[id];
   const resolveOwner = createBorderIdentityResolver({
     sovereignBaseColors: appState.sovereignBaseColors,
     getCountryTags: () => tags,
-    getReferenceOwner: (id, feature) => getFeatureOwner(river.getParentFeature(feature) || feature, appState),
+    getReferenceOwner: (id, feature) => getFeatureOwner(feature, appState),
     getOverrideColor,
   });
-  return { river, resolveOwner, getOverrideColor };
+  return { resolveOwner, getOverrideColor };
 }
 
 export function collectPresentOwnerTags(appState) {
   const full = appState.landDataFull?.features;
   const features = full?.length ? full : appState.landData?.features;
   const key = [appState.activeScenarioId, features, appState.landData?.features, appState.colorRevision, appState.scenarioBaselineOwnersByFeatureId,
-    appState.scenarioCountriesByTag, appState.riverPaint, appState.sovereignBaseColors];
+    appState.scenarioCountriesByTag, appState.sovereignBaseColors];
   const cached = presentOwnerCache.get(appState);
   if (cached && key.every((value, index) => value === cached.key[index])) return cached.owners;
 
   const owners = new Set();
-  const { river, resolveOwner } = createLandOwnerResolver(appState);
-  const fullRiver = full?.length && full !== appState.landData?.features
-    ? cached?.fullRiver || createRiverPaintRuntime(appState)
-    : null;
-  for (const feature of fullRiver ? fullRiver.surfaces(full) : river.surfaces()) {
+  const { resolveOwner } = createLandOwnerResolver(appState);
+  for (const feature of features || []) {
     const owner = resolveOwner(getFeatureId(feature), feature);
     if (owner && !owner.startsWith("color:")) owners.add(owner);
   }
-  presentOwnerCache.set(appState, { key, owners, fullRiver });
+  presentOwnerCache.set(appState, { key, owners });
   return owners;
 }
 
 export function collectOwnerStats(appState, config, { onOwner, measureArea = getFeatureArea } = {}) {
   const stats = new Map();
   if (!appState) return [];
-  const { river, resolveOwner, getOverrideColor } = createLandOwnerResolver(appState);
-  river.surfaces().forEach((feature) => {
+  const { resolveOwner, getOverrideColor } = createLandOwnerResolver(appState);
+  (appState.landData?.features || []).forEach((feature) => {
     const id = getFeatureId(feature);
     const ownerCode = resolveOwner(id, feature);
     if (!ownerCode) return;
-    if (onOwner) onOwner(ownerCode, getFeatureOwner(river.getParentFeature(feature) || feature, appState));
+    if (onOwner) onOwner(ownerCode, getFeatureOwner(feature, appState));
     const continentId = getFeatureContinentId(feature, appState, ownerCode);
     if (config.mode === "continent-area" && config.continent !== "all" && continentId !== config.continent) return;
     const area = measureArea(feature);
@@ -344,7 +336,7 @@ export function collectOwnerStats(appState, config, { onOwner, measureArea = get
       ? getRealmRootCode(appState, ownerCode)
       : ownerCode;
     const displayColor = (config.mode === "realm-area" && getOwnerBaseColor(appState, statKey))
-      || normalizeColor(getOverrideColor(id, feature) || appState.colors?.[feature?.properties?.__riverParentId || id])
+      || normalizeColor(getOverrideColor(id) || appState.colors?.[id])
       || getOwnerBaseColor(appState, ownerCode);
     addStat(stats, statKey, ownerCode, area, feature, continentId, displayColor);
   });

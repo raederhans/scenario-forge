@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
-    "chunk_count": 257,
-    "feature_count": 10884,
+    "chunk_count": 256,
+    "feature_count": 10926,
     "water_count": 285
   },
   "controller_changes": [
@@ -22453,6 +22453,8 @@
         "AT112__SPLIT_SOPRON",
         "AT113__SPLIT_BURGENLAND",
         "AT113__SPLIT_SZOMBATHELY",
+        "AT130__SPLIT_EAST",
+        "AT130__SPLIT_WEST",
         "AT211__SPLIT_EBRIACH",
         "AT211__SPLIT_KLAGENFURT_LAND",
         "AT211__SPLIT_VOLKERMARKT",
@@ -22643,14 +22645,38 @@
         "CA_MRG_fca877bc83a4",
         "CA_MRG_fccdff3ab06c",
         "CA_MRG_fdd421e1a6fe",
+        "CH013__SPLIT_EAST",
+        "CH013__SPLIT_WEST",
         "CH070__SPLIT_CAMPIONE",
         "CH070__SPLIT_REST",
+        "CN_CITY_17275852B1441354643708__SPLIT_NORTH",
+        "CN_CITY_17275852B1441354643708__SPLIT_SOUTH",
+        "CN_CITY_17275852B17052950603257__SPLIT_EAST",
+        "CN_CITY_17275852B17052950603257__SPLIT_WEST",
+        "CN_CITY_17275852B45149819427590__SPLIT_NORTH",
+        "CN_CITY_17275852B45149819427590__SPLIT_SOUTH",
+        "CN_CITY_17275852B47086513907411__SPLIT_NORTH",
+        "CN_CITY_17275852B47086513907411__SPLIT_SOUTH",
+        "CN_CITY_17275852B52250123531455__SPLIT_EAST",
+        "CN_CITY_17275852B52250123531455__SPLIT_WEST",
+        "CN_CITY_17275852B61145215456285__SPLIT_NORTH",
+        "CN_CITY_17275852B61145215456285__SPLIT_SOUTH",
+        "CN_CITY_17275852B62742745762805__SPLIT_NORTH",
+        "CN_CITY_17275852B62742745762805__SPLIT_SOUTH",
         "CN_CITY_17275852B83272093468807__SPLIT_KWANTUNG",
         "CN_CITY_17275852B83272093468807__SPLIT_REST",
+        "CN_CITY_17275852B84087342889910__SPLIT_EAST",
+        "CN_CITY_17275852B84087342889910__SPLIT_WEST",
+        "CN_CITY_17275852B84192730453130__SPLIT_EAST",
+        "CN_CITY_17275852B84192730453130__SPLIT_WEST",
+        "CN_CITY_17275852B84765963113471__SPLIT_NORTH",
+        "CN_CITY_17275852B84765963113471__SPLIT_SOUTH",
         "CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN",
         "CN_CITY_17275852B86000242921086__SPLIT_REST",
         "CN_CITY_17275852B89468905887192__SPLIT_GUANGZHOUWAN",
         "CN_CITY_17275852B89468905887192__SPLIT_REST",
+        "CN_CITY_17275852B90337226463204__SPLIT_NORTH",
+        "CN_CITY_17275852B90337226463204__SPLIT_SOUTH",
         "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN",
         "CN_CITY_17275852B90470795224142__SPLIT_REST",
         "CN_MRG_005ada82e050",
@@ -22827,6 +22853,18 @@
         "DE138__SPLIT_REST",
         "DE300__SPLIT_EAST",
         "DE300__SPLIT_WEST",
+        "DE501__SPLIT_NORTH",
+        "DE501__SPLIT_SOUTH",
+        "DE712__SPLIT_NORTH",
+        "DE712__SPLIT_SOUTH",
+        "DEA12__SPLIT_EAST",
+        "DEA12__SPLIT_WEST",
+        "DEA22__SPLIT_EAST",
+        "DEA22__SPLIT_WEST",
+        "DEA23__SPLIT_EAST",
+        "DEA23__SPLIT_WEST",
+        "DED21__SPLIT_EAST",
+        "DED21__SPLIT_WEST",
         "DEF01__SPLIT_PADBORG",
         "DEF01__SPLIT_REST",
         "DEF02__SPLIT_REST",
@@ -23036,6 +23074,8 @@
         "FI1D7__SPLIT_VUOTSO",
         "FR_ARR_06002__SPLIT_REST__SPLIT_NICE",
         "FR_ARR_06002__SPLIT_REST__SPLIT_TENDE",
+        "FR_ARR_31003__SPLIT_EAST",
+        "FR_ARR_31003__SPLIT_WEST",
         "FR_ARR_57003__SPLIT_MANDEREN",
         "FR_ARR_57003__SPLIT_REST",
         "FR_ARR_57005__SPLIT_ALSACE",
@@ -23069,6 +23109,12 @@
         "FR_ARR_67005__SPLIT_STRASBOURG",
         "FR_ARR_68002__SPLIT_COLMAR",
         "FR_ARR_68002__SPLIT_KINTZHEIM",
+        "FR_ARR_69001__SPLIT_EAST",
+        "FR_ARR_69001__SPLIT_WEST",
+        "FR_ARR_75001__SPLIT_RIVE_DROITE",
+        "FR_ARR_75001__SPLIT_RIVE_GAUCHE",
+        "FR_ARR_76003__SPLIT_NORTH",
+        "FR_ARR_76003__SPLIT_SOUTH",
         "FR_MRG_0a0901a977d5",
         "FR_MRG_0d1fb06c5ad5",
         "FR_MRG_294761d79cca",
@@ -23823,12 +23869,16 @@
         "PL_MRG_fb2ce823eb38",
         "PL_MRG_fe2842d4d685",
         "PL_MRG_fe627fbb2f9c",
+        "PL_POW_0264__SPLIT_EAST",
+        "PL_POW_0264__SPLIT_WEST",
         "PL_POW_0601__SPLIT_EAST_OKUNINKA",
         "PL_POW_0601__SPLIT_JANOWKA",
         "PL_POW_0601__SPLIT_KOROLOWKA",
         "PL_POW_0601__SPLIT_OKUNINKA",
         "PL_POW_0601__SPLIT_WEST_CHELM",
         "PL_POW_0601__SPLIT_WLODAWA",
+        "PL_POW_1261__SPLIT_NORTH",
+        "PL_POW_1261__SPLIT_SOUTH",
         "PL_POW_1465__SPLIT_LEFT",
         "PL_POW_1465__SPLIT_PRAGA",
         "PL_POW_2001__SPLIT_MONKI",
@@ -23946,6 +23996,8 @@
         "RU_CITY_MOSCOW__SPLIT_SOUTHWEST",
         "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
         "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI",
+        "RU_CITY_VOLGOGRAD__SPLIT_EAST",
+        "RU_CITY_VOLGOGRAD__SPLIT_WEST",
         "RU_MRG_03fe31da4ec4",
         "RU_MRG_04653bd2eb88",
         "RU_MRG_047db3618f7e",
@@ -24507,21 +24559,49 @@
         "RU_MRG_fec102300fdc",
         "RU_MRG_ff5cc5b501e4",
         "RU_RAY_50074027B10379539839705__tno1962_1",
+        "RU_RAY_50074027B12201890066789__SPLIT_NORTH",
+        "RU_RAY_50074027B12201890066789__SPLIT_SOUTH",
+        "RU_RAY_50074027B16590534350990__SPLIT_EAST",
+        "RU_RAY_50074027B16590534350990__SPLIT_WEST",
+        "RU_RAY_50074027B18253095483754__SPLIT_EAST",
+        "RU_RAY_50074027B18253095483754__SPLIT_WEST",
         "RU_RAY_50074027B19741518738580__SPLIT_KACENI",
         "RU_RAY_50074027B19741518738580__SPLIT_REST",
+        "RU_RAY_50074027B32234523409019__SPLIT_EAST",
+        "RU_RAY_50074027B32234523409019__SPLIT_WEST",
         "RU_RAY_50074027B39999494546000__SPLIT_REST",
         "RU_RAY_50074027B39999494546000__SPLIT_SOVIET",
+        "RU_RAY_50074027B41842513634160__SPLIT_EAST",
+        "RU_RAY_50074027B41842513634160__SPLIT_WEST",
+        "RU_RAY_50074027B44365109797977__SPLIT_EAST",
+        "RU_RAY_50074027B44365109797977__SPLIT_WEST",
+        "RU_RAY_50074027B44870327389428__SPLIT_EAST",
+        "RU_RAY_50074027B44870327389428__SPLIT_WEST",
         "RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE",
         "RU_RAY_50074027B5223158268211__SPLIT_REST",
+        "RU_RAY_50074027B53792659884597__SPLIT_EAST",
+        "RU_RAY_50074027B53792659884597__SPLIT_WEST",
+        "RU_RAY_50074027B54461280140401__SPLIT_EAST",
+        "RU_RAY_50074027B54461280140401__SPLIT_WEST",
         "RU_RAY_50074027B55571784565288__SPLIT_REST",
         "RU_RAY_50074027B55571784565288__SPLIT_SALLA",
+        "RU_RAY_50074027B57358126207690__SPLIT_EAST",
+        "RU_RAY_50074027B57358126207690__SPLIT_WEST",
+        "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
+        "RU_RAY_50074027B59422198546785__SPLIT_SOUTH",
         "RU_RAY_50074027B66849950652275__tno1962_1",
         "RU_RAY_50074027B6686274683844__tno1962_1",
         "RU_RAY_50074027B6686274683844__tno1962_2",
+        "RU_RAY_50074027B67860704242461__SPLIT_EAST",
+        "RU_RAY_50074027B67860704242461__SPLIT_WEST",
+        "RU_RAY_50074027B71829249339229__SPLIT_EAST",
+        "RU_RAY_50074027B71829249339229__SPLIT_WEST",
         "RU_RAY_50074027B88274438285408__SPLIT_ABRENE",
         "RU_RAY_50074027B88274438285408__SPLIT_REST",
         "RU_RAY_50074027B90555869339870__SPLIT_LATVIAN",
         "RU_RAY_50074027B90555869339870__SPLIT_PETSERI",
+        "RU_RAY_50074027B94286516956529__SPLIT_NORTH",
+        "RU_RAY_50074027B94286516956529__SPLIT_SOUTH",
         "RU_RAY_50074027B99227036451137__SPLIT_JAANILINN",
         "RU_RAY_50074027B99227036451137__SPLIT_REST",
         "SAU-848__SPLIT_BIR_IBN_HIRMAS",
@@ -24910,7 +24990,11 @@
         "US_MRG_f288cf4fe69b",
         "US_MRG_f34d06f162f6",
         "US_MRG_f694e67d7337",
-        "US_MRG_fa26f33714d2"
+        "US_MRG_fa26f33714d2",
+        "US_ZN_27_013__SPLIT_NORTH",
+        "US_ZN_27_013__SPLIT_SOUTH",
+        "US_ZN_29_012__SPLIT_NORTH",
+        "US_ZN_29_012__SPLIT_SOUTH"
       ]
     },
     "regional_owner_layer_tags": {
@@ -114631,10 +114715,10 @@
     "CHI": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 647,
+      "controller_feature_count": 650,
       "display_name": "Republic of China",
       "entry_kind": "scenario_subject",
-      "feature_count": 647,
+      "feature_count": 650,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -114649,7 +114733,7 @@
       "provenance_iso2": "CN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 764
+        "manual_reviewed": 770
       },
       "rule_sources": [
         "japan_nanjing_china_client_1962"
@@ -115151,10 +115235,10 @@
     "FRA": {
       "base_iso2": "FR",
       "continent_label": "Europe",
-      "controller_feature_count": 225,
+      "controller_feature_count": 229,
       "display_name": "France",
       "entry_kind": "",
-      "feature_count": 225,
+      "feature_count": 229,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -115167,7 +115251,7 @@
       "provenance_iso2": "FR",
       "quality": "approx_existing_geometry",
       "quality_breakdown": {
-        "approx_existing_geometry": 282
+        "approx_existing_geometry": 290
       },
       "rule_sources": [
         "french_colonies"
@@ -115320,10 +115404,10 @@
     "GER": {
       "base_iso2": "DE",
       "continent_label": "Europe",
-      "controller_feature_count": 641,
+      "controller_feature_count": 649,
       "display_name": "Germany",
       "entry_kind": "",
-      "feature_count": 641,
+      "feature_count": 649,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -115336,7 +115420,7 @@
       "provenance_iso2": "DE",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 1144
+        "manual_reviewed": 1160
       },
       "rule_sources": [
         "germany_frontier_1936",
@@ -115357,10 +115441,10 @@
     "GMA": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 104,
+      "controller_feature_count": 105,
       "display_name": "Northwest Pacification Government",
       "entry_kind": "scenario_subject",
-      "feature_count": 104,
+      "feature_count": 105,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -115375,7 +115459,7 @@
       "provenance_iso2": "CN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 104
+        "manual_reviewed": 106
       },
       "rule_sources": [
         "japan_gansu_ma_client_1962"
@@ -115392,10 +115476,10 @@
     "GNG": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 107,
+      "controller_feature_count": 109,
       "display_name": "Guangdong State",
       "entry_kind": "scenario_subject",
-      "feature_count": 107,
+      "feature_count": 109,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -115410,7 +115494,7 @@
       "provenance_iso2": "CN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 113
+        "manual_reviewed": 117
       },
       "rule_sources": [
         "japan_guangdong_client_1962"
@@ -115427,10 +115511,10 @@
     "GOR": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 11,
+      "controller_feature_count": 12,
       "display_name": "13th Panzer Army - Gorky",
       "entry_kind": "scenario_country",
-      "feature_count": 11,
+      "feature_count": 12,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -115443,7 +115527,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 57
+        "manual_reviewed": 59
       },
       "rule_sources": [
         "tno_1962_gor_manual_override"
@@ -115921,10 +116005,10 @@
     "IRK": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 18,
+      "controller_feature_count": 19,
       "display_name": "Far Eastern Presidium",
       "entry_kind": "scenario_country",
-      "feature_count": 18,
+      "feature_count": 19,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -115937,7 +116021,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 21
+        "manual_reviewed": 23
       },
       "rule_sources": [
         "tno_1962_irk_manual_override"
@@ -116556,10 +116640,10 @@
     "MAN": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 287,
+      "controller_feature_count": 289,
       "display_name": "Manchukuo",
       "entry_kind": "scenario_subject",
-      "feature_count": 287,
+      "feature_count": 289,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -116574,7 +116658,7 @@
       "provenance_iso2": "CN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 341
+        "manual_reviewed": 345
       },
       "rule_sources": [
         "japan_manchukuo_protectorate_1962"
@@ -117053,10 +117137,10 @@
     "NOV": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 33,
+      "controller_feature_count": 35,
       "display_name": "Novosibirsk",
       "entry_kind": "scenario_country",
-      "feature_count": 33,
+      "feature_count": 35,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -117069,7 +117153,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 169
+        "manual_reviewed": 173
       },
       "rule_sources": [
         "tno_1962_russia_nov"
@@ -117148,10 +117232,10 @@
     "OMS": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 18,
+      "controller_feature_count": 19,
       "display_name": "Omsk",
       "entry_kind": "scenario_country",
-      "feature_count": 18,
+      "feature_count": 19,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -117164,7 +117248,7 @@
       "provenance_iso2": "RU",
       "quality": "approx_existing_geometry",
       "quality_breakdown": {
-        "approx_existing_geometry": 63
+        "approx_existing_geometry": 65
       },
       "rule_sources": [
         "tno_1962_russia_oms"
@@ -117245,10 +117329,10 @@
     "ORN": {
       "base_iso2": "ORN",
       "continent_label": "Europe",
-      "controller_feature_count": 13,
+      "controller_feature_count": 14,
       "display_name": "Orenburg",
       "entry_kind": "scenario_country",
-      "feature_count": 13,
+      "feature_count": 14,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -117261,7 +117345,7 @@
       "provenance_iso2": "ORN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 18
+        "manual_reviewed": 20
       },
       "rule_sources": [
         "dev_manual_tag_create"
@@ -117639,10 +117723,10 @@
     "PRM": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 9,
+      "controller_feature_count": 10,
       "display_name": "Perm",
       "entry_kind": "scenario_country",
-      "feature_count": 9,
+      "feature_count": 10,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -117655,7 +117739,7 @@
       "provenance_iso2": "RU",
       "quality": "approx_existing_geometry",
       "quality_breakdown": {
-        "approx_existing_geometry": 3
+        "approx_existing_geometry": 5
       },
       "rule_sources": [
         "tno_1962_russia_prm"
@@ -117868,10 +117952,10 @@
     "RGC": {
       "base_iso2": "CN",
       "continent_label": "Asia",
-      "controller_feature_count": 135,
+      "controller_feature_count": 139,
       "display_name": "Sichuan Clique",
       "entry_kind": "scenario_subject",
-      "feature_count": 135,
+      "feature_count": 139,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -117886,7 +117970,7 @@
       "provenance_iso2": "CN",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 177
+        "manual_reviewed": 185
       },
       "rule_sources": [
         "japan_reformed_china_client_1962"
@@ -117903,10 +117987,10 @@
     "RKK": {
       "base_iso2": "GE",
       "continent_label": "Asia",
-      "controller_feature_count": 173,
+      "controller_feature_count": 174,
       "display_name": "Reichskommissariat Kaukasien",
       "entry_kind": "scenario_country",
-      "feature_count": 173,
+      "feature_count": 174,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -117921,7 +118005,7 @@
       "provenance_iso2": "GE",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 416
+        "manual_reviewed": 418
       },
       "rule_sources": [
         "tno_baseline_rkk"
@@ -117938,10 +118022,10 @@
     "RKM": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 150,
+      "controller_feature_count": 153,
       "display_name": "Reichskommissariat Moskowien",
       "entry_kind": "scenario_country",
-      "feature_count": 150,
+      "feature_count": 153,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -117956,7 +118040,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 979
+        "manual_reviewed": 985
       },
       "rule_sources": [
         "tno_baseline_rkm"
@@ -118078,10 +118162,10 @@
     "RKP": {
       "base_iso2": "PL",
       "continent_label": "Europe",
-      "controller_feature_count": 95,
+      "controller_feature_count": 96,
       "display_name": "General Government of Poland",
       "entry_kind": "scenario_country",
-      "feature_count": 95,
+      "feature_count": 96,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -118096,7 +118180,7 @@
       "provenance_iso2": "PL",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 235
+        "manual_reviewed": 237
       },
       "rule_sources": [
         "tno_baseline_rkp"
@@ -118280,10 +118364,10 @@
     "SAM": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 22,
+      "controller_feature_count": 24,
       "display_name": "Russian Liberation Army",
       "entry_kind": "scenario_country",
-      "feature_count": 22,
+      "feature_count": 24,
       "hidden_from_country_list": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -118296,7 +118380,7 @@
       "provenance_iso2": "RU",
       "quality": "approx_existing_geometry",
       "quality_breakdown": {
-        "approx_existing_geometry": 92,
+        "approx_existing_geometry": 96,
         "manual_reviewed": 1
       },
       "rule_sources": [
@@ -118714,10 +118798,10 @@
     "SWI": {
       "base_iso2": "CH",
       "continent_label": "Europe",
-      "controller_feature_count": 36,
+      "controller_feature_count": 37,
       "display_name": "Switzerland",
       "entry_kind": "",
-      "feature_count": 36,
+      "feature_count": 37,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -118730,7 +118814,7 @@
       "provenance_iso2": "CH",
       "quality": "approx_existing_geometry",
       "quality_breakdown": {
-        "approx_existing_geometry": 37
+        "approx_existing_geometry": 39
       },
       "rule_sources": [
         "swiss_liechtenstein"
@@ -119211,10 +119295,10 @@
     "USA": {
       "base_iso2": "US",
       "continent_label": "North America",
-      "controller_feature_count": 860,
+      "controller_feature_count": 862,
       "display_name": "America",
       "entry_kind": "",
-      "feature_count": 860,
+      "feature_count": 862,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -119227,7 +119311,7 @@
       "provenance_iso2": "US",
       "quality": "direct_country_copy",
       "quality_breakdown": {
-        "direct_country_copy": 1007
+        "direct_country_copy": 1011
       },
       "rule_sources": [],
       "scenario_only": false,
@@ -119471,10 +119555,10 @@
     "VYT": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 18,
+      "controller_feature_count": 19,
       "display_name": "Vyatka",
       "entry_kind": "scenario_country",
-      "feature_count": 18,
+      "feature_count": 19,
       "hidden_from_country_list": false,
       "historical_fidelity": "tno_baseline",
       "historical_fidelity_summary": [
@@ -119487,7 +119571,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 77
+        "manual_reviewed": 79
       },
       "rule_sources": [
         "tno_1962_russia_vyt"
@@ -119870,16 +119954,16 @@
   "reverse_coverage_gap_count": 0,
   "scenario_id": "tno_1962",
   "scenario_rule_blockers": [],
-  "snapshot_fingerprint": "78067c2452a2f867500d96a0189a9a03df2fb4ae94c1c737be2758c8da25afd6",
+  "snapshot_fingerprint": "1a222e3518f2bedccacc58ada6111098d5757870247747c81486ef7735e6b407",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "06260bfd7ae4b5220ca97081a1b95dccdab891cc31663ad1aa1f276fb7e98911",
-    "detail_chunk_manifest_sha256": "4c80427e0fe71f0ec3413e49aa3dea069b0ab24b05e1f1bb88d8e0d56b66924a",
+    "build_snapshot_sha256": "ddc8ac043a9037da1740ebdd39231c78576bcc165d39d119ce4acab11b7bcf89",
+    "detail_chunk_manifest_sha256": "fd2299a6fe3f92119bf1962cdc9ec7fba83e8929b716245e77101cb4e8aa83f8",
     "runtime_bootstrap_topology_sha256": "33e4b7192259353622e8eabdb297be668661a88b76cf50deb163e5339377a461",
-    "runtime_topology_sha256": "df45e5f831424084189b51834a483311767295ac26bdd7a6db0203ff69fc1e51"
+    "runtime_topology_sha256": "76ffd08cad614d668a01661a8445867a6b9e8645c612a53665a1e23655c9fbb8"
   },
   "summary": {
-    "approximate_count": 1060,
+    "approximate_count": 1078,
     "belarus_hybrid_feature_count": 0,
     "blocker_count": 0,
     "changed_feature_count": 2032,
@@ -119892,27 +119976,27 @@
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 10884,
+    "feature_count": 10926,
     "geometry_blocker_count": 0,
-    "manual_reviewed_feature_count": 11318,
+    "manual_reviewed_feature_count": 11380,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 606,
     "owner_count": 227,
     "quality_counts": {
-      "approx_existing_geometry": 1120,
-      "direct_country_copy": 2907,
-      "manual_reviewed": 11318
+      "approx_existing_geometry": 1138,
+      "direct_country_copy": 2911,
+      "manual_reviewed": 11380
     },
     "scenario_atlantropa_feature_count": 727,
     "scenario_rule_blocker_count": 0,
     "scenario_runtime_topology_object_count": 7,
     "source_counts": {
       "controller_rule": 0,
-      "direct_active_owner": 5210,
+      "direct_active_owner": 5240,
       "fallback_mapped_tag": 3,
-      "manual_rule": 7402,
+      "manual_rule": 7446,
       "scenario_generated": 445,
-      "tno_reichskommissariat_baseline": 2285
+      "tno_reichskommissariat_baseline": 2295
     },
     "synthetic_count": 492,
     "synthetic_owner_feature_count": 492,

@@ -69,7 +69,7 @@
           "zh": "Osiedle Kosmonautow"
         },
         "city_id": "CITY::gn::12047617",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Osiedle Kosmonautow",
@@ -83,7 +83,7 @@
           "zh": "Kozanow"
         },
         "city_id": "CITY::gn::12047636",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Kozanow",
@@ -97,7 +97,7 @@
           "zh": "Rejon placu Swietego Macieja"
         },
         "city_id": "CITY::gn::12047644",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Rejon placu Swietego Macieja",
@@ -111,7 +111,7 @@
           "zh": "Rozanka-Polanka"
         },
         "city_id": "CITY::gn::12047651",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Rozanka-Polanka",
@@ -139,7 +139,7 @@
           "zh": "Srodmiescie"
         },
         "city_id": "CITY::gn::13562332",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Srodmiescie",
@@ -895,7 +895,7 @@
           "zh": "Grzegorzki"
         },
         "city_id": "CITY::gn::3098171",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Grzegorzki",
@@ -1245,7 +1245,7 @@
           "zh": "Bienczyce"
         },
         "city_id": "CITY::gn::775984",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Bienczyce",
@@ -1273,7 +1273,7 @@
           "zh": "Gadow-Popowice Poludniowe"
         },
         "city_id": "CITY::gn::8425959",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Gadow-Popowice Poludniowe",
@@ -1287,7 +1287,7 @@
           "zh": "Pilczyce-Kozanow-Popowice Polnocne"
         },
         "city_id": "CITY::gn::8425966",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Pilczyce-Kozanow-Popowice Polnocne",
@@ -1301,7 +1301,7 @@
           "zh": "Osiedle Powstancow Slaskich"
         },
         "city_id": "CITY::gn::8425974",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Osiedle Powstancow Slaskich",
@@ -1315,7 +1315,7 @@
           "zh": "Przedmiescie Olawskie"
         },
         "city_id": "CITY::gn::8425975",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Przedmiescie Olawskie",
@@ -1329,7 +1329,7 @@
           "zh": "Karlowice-Rozanka"
         },
         "city_id": "CITY::gn::8425978",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Karlowice-Rozanka",
@@ -1343,7 +1343,7 @@
           "zh": "Biskupin-Sepolno-Dabie-Bartoszowice"
         },
         "city_id": "CITY::gn::8425987",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Biskupin-Sepolno-Dabie-Bartoszowice",
@@ -1357,7 +1357,7 @@
           "zh": "Olbin"
         },
         "city_id": "CITY::gn::8425989",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_EAST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Olbin",
@@ -2085,7 +2085,7 @@
           "zh": "弗罗茨瓦夫"
         },
         "city_id": "CITY::ne::1159139051",
-        "host_feature_id": "PL_POW_0264",
+        "host_feature_id": "PL_POW_0264__SPLIT_WEST",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Breslau",
@@ -3009,7 +3009,7 @@
           "zh": "克拉科夫"
         },
         "city_id": "CITY::ne::1159149709",
-        "host_feature_id": "PL_POW_1261",
+        "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
         "resolution": "scenario_city_override",
         "scenario_name": {
           "en": "Krakau",
@@ -4231,7 +4231,7 @@
     },
     "CHI": {
       "country_code": "CN",
-      "host_feature_id": "CN_CITY_17275852B45149819427590",
+      "host_feature_id": "CN_CITY_17275852B45149819427590__SPLIT_SOUTH",
       "urban_match_id": "",
       "lon": 118.77778,
       "lat": 32.06167,
@@ -4699,7 +4699,7 @@
       "confidence": "high",
       "country_code": "FR",
       "display_name": "France",
-      "host_feature_id": "FR_ARR_75001",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE",
       "lat": 48.85341,
       "lon": 2.3488,
       "lookup_iso2": "FR",
@@ -4860,7 +4860,7 @@
       "confidence": "medium",
       "country_code": "CN",
       "display_name": "Northwest Pacification Government",
-      "host_feature_id": "CN_CITY_17275852B84192730453130",
+      "host_feature_id": "CN_CITY_17275852B84192730453130__SPLIT_EAST",
       "lat": 36.05701,
       "lon": 103.83987,
       "lookup_iso2": "CN",
@@ -5454,7 +5454,7 @@
     },
     "IRK": {
       "country_code": "RU",
-      "host_feature_id": "RU_RAY_50074027B16590534350990",
+      "host_feature_id": "RU_RAY_50074027B16590534350990__SPLIT_EAST",
       "urban_match_id": "",
       "lon": 104.29076,
       "lat": 52.29566,
@@ -6413,7 +6413,7 @@
       "city_id": "CITY::ne::1159150713",
       "city_name": "Novosibirsk",
       "country_code": "RU",
-      "host_feature_id": "RU_RAY_50074027B18253095483754",
+      "host_feature_id": "RU_RAY_50074027B18253095483754__SPLIT_EAST",
       "lat": 55.02259,
       "lon": 82.93175,
       "population": 1612833,
@@ -6632,7 +6632,7 @@
       "city_id": "CITY::ne::1159149579",
       "city_name": "Omsk",
       "country_code": "RU",
-      "host_feature_id": "RU_RAY_50074027B53792659884597",
+      "host_feature_id": "RU_RAY_50074027B53792659884597__SPLIT_EAST",
       "lat": 54.99244,
       "lon": 73.36859,
       "population": 1172070,
@@ -6664,7 +6664,7 @@
     },
     "ORN": {
       "country_code": "RU",
-      "host_feature_id": "RU_RAY_50074027B32234523409019",
+      "host_feature_id": "RU_RAY_50074027B32234523409019__SPLIT_EAST",
       "urban_match_id": "",
       "lon": 55.09883,
       "lat": 51.76712,
@@ -6934,7 +6934,7 @@
     },
     "PRM": {
       "country_code": "RU",
-      "host_feature_id": "RU_RAY_50074027B41842513634160",
+      "host_feature_id": "RU_RAY_50074027B41842513634160__SPLIT_EAST",
       "urban_match_id": "",
       "lon": 56.25017,
       "lat": 58.01046,
@@ -7202,7 +7202,7 @@
     },
     "RKP": {
       "country_code": "PL",
-      "host_feature_id": "PL_POW_1261",
+      "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
       "urban_match_id": "UA_00F4BF70D3F2",
       "lon": 19.93658,
       "lat": 50.06143,
@@ -7304,7 +7304,7 @@
       "confidence": "medium",
       "country_code": "RU",
       "display_name": "Russian Liberation Army",
-      "host_feature_id": "RU_RAY_50074027B12201890066789",
+      "host_feature_id": "RU_RAY_50074027B12201890066789__SPLIT_SOUTH",
       "lat": 53.20767,
       "lon": 50.13553,
       "lookup_iso2": "RU",
@@ -9333,7 +9333,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047617",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::12047623": {
       "aliases": [
@@ -9345,7 +9346,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047623",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::12047628": {
       "aliases": [
@@ -9357,7 +9359,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047628",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::12047636": {
       "aliases": [
@@ -9369,7 +9372,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047636",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::12047644": {
       "aliases": [
@@ -9381,7 +9385,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047644",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::12047651": {
       "aliases": [
@@ -9393,7 +9398,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::12047651",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::12047925": {
       "display_name": {
@@ -9926,7 +9932,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::13562332",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::13562335": {
       "aliases": [
@@ -9938,7 +9945,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::13562335",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::13580041": {
       "aliases": [
@@ -10502,7 +10510,7 @@
         "zh": "下瓦尔托夫斯克"
       },
       "stable_key": "id::CITY::gn::1497543",
-      "host_feature_id": "RU_RAY_50074027B29329231814048"
+      "host_feature_id": "RU_RAY_50074027B52838111466804"
     },
     "CITY::gn::1497795": {
       "display_name": {
@@ -11341,7 +11349,7 @@
         "zh": "伯力第二城"
       },
       "stable_key": "id::CITY::gn::2056752",
-      "host_feature_id": "RU_RAY_50074027B54461280140401"
+      "host_feature_id": "RU_RAY_50074027B54461280140401__SPLIT_EAST"
     },
     "CITY::gn::2118647": {
       "display_name": {
@@ -20363,7 +20371,8 @@
         "en": "Zaltbommel",
         "zh": "扎尔特博默尔"
       },
-      "stable_key": "id::CITY::gn::2744102"
+      "stable_key": "id::CITY::gn::2744102",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2744114": {
       "display_name": {
@@ -20419,7 +20428,8 @@
         "en": "Wijchen",
         "zh": "韦亨"
       },
-      "stable_key": "id::CITY::gn::2744514"
+      "stable_key": "id::CITY::gn::2744514",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2744549": {
       "display_name": {
@@ -20937,7 +20947,8 @@
         "en": "Nimwegen",
         "zh": "奈梅亨"
       },
-      "stable_key": "id::CITY::gn::2750053"
+      "stable_key": "id::CITY::gn::2750053",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2750065": {
       "display_name": {
@@ -21049,7 +21060,8 @@
         "en": "Lindenholt",
         "zh": "林登霍尔特"
       },
-      "stable_key": "id::CITY::gn::2751582"
+      "stable_key": "id::CITY::gn::2751582",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2751651": {
       "display_name": {
@@ -21343,7 +21355,8 @@
         "en": "Groesbeek",
         "zh": "赫鲁斯贝克"
       },
-      "stable_key": "id::CITY::gn::2755272"
+      "stable_key": "id::CITY::gn::2755272",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2755420": {
       "display_name": {
@@ -21707,7 +21720,8 @@
         "en": "Beuningen",
         "zh": "贝宁根"
       },
-      "stable_key": "id::CITY::gn::2759016"
+      "stable_key": "id::CITY::gn::2759016",
+      "host_feature_id": "NL_MRG_99b7c61b066f"
     },
     "CITY::gn::2759040": {
       "display_name": {
@@ -25640,7 +25654,8 @@
         "en": "Annemasse",
         "zh": "安纳马斯"
       },
-      "stable_key": "id::CITY::gn::3037538"
+      "stable_key": "id::CITY::gn::3037538",
+      "host_feature_id": "FR_ARR_74003"
     },
     "CITY::gn::3037540": {
       "display_name": {
@@ -25762,7 +25777,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::3098171",
-      "tier": "regional"
+      "tier": "regional",
+      "host_feature_id": "PL_POW_1261__SPLIT_NORTH"
     },
     "CITY::gn::3100946": {
       "aliases": [
@@ -31266,7 +31282,7 @@
         "zh": "东查塔努加"
       },
       "stable_key": "id::CITY::gn::4619947",
-      "host_feature_id": "US_ZN_47_008__R"
+      "host_feature_id": "US_ZN_37_001__R"
     },
     "CITY::gn::4623560": {
       "display_name": {
@@ -31875,7 +31891,7 @@
         "zh": "阿森斯"
       },
       "stable_key": "id::CITY::gn::4830668",
-      "host_feature_id": "US_ZN_01_005__R"
+      "host_feature_id": "US_ZN_01_006__R"
     },
     "CITY::gn::4839745": {
       "display_name": {
@@ -32299,7 +32315,7 @@
         "zh": "阿诺卡"
       },
       "stable_key": "id::CITY::gn::5016450",
-      "host_feature_id": "US_ZN_27_013"
+      "host_feature_id": "US_ZN_27_013__SPLIT_NORTH"
     },
     "CITY::gn::5016884": {
       "display_name": {
@@ -32347,7 +32363,7 @@
         "zh": "黑斯廷斯"
       },
       "stable_key": "id::CITY::gn::5029500",
-      "host_feature_id": "US_ZN_27_013"
+      "host_feature_id": "US_ZN_27_013__SPLIT_SOUTH"
     },
     "CITY::gn::5040647": {
       "display_name": {
@@ -32379,7 +32395,7 @@
         "zh": "斯蒂尔沃特"
       },
       "stable_key": "id::CITY::gn::5048814",
-      "host_feature_id": "US_ZN_27_013"
+      "host_feature_id": "US_ZN_27_013__SPLIT_NORTH"
     },
     "CITY::gn::505230": {
       "display_name": {
@@ -33178,7 +33194,7 @@
         "en": "Lyskovo",
         "zh": "雷斯科沃"
       },
-      "host_feature_id": "RU_RAY_50074027B99457892446306",
+      "host_feature_id": "RU_RAY_50074027B22241988675108",
       "stable_key": "id::CITY::gn::532715"
     },
     "CITY::gn::5336899": {
@@ -36218,7 +36234,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::775984",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_1261__SPLIT_NORTH"
     },
     "CITY::gn::776029": {
       "aliases": [
@@ -36906,7 +36923,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425958",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425959": {
       "aliases": [
@@ -36918,7 +36936,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425959",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425966": {
       "aliases": [
@@ -36930,7 +36949,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425966",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425969": {
       "aliases": [
@@ -36942,7 +36962,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425969",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425970": {
       "aliases": [
@@ -36954,7 +36975,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425970",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425972": {
       "aliases": [
@@ -36966,7 +36988,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425972",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425974": {
       "aliases": [
@@ -36978,7 +37001,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425974",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425975": {
       "aliases": [
@@ -36990,7 +37014,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425975",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425978": {
       "aliases": [
@@ -37002,7 +37027,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425978",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::8425982": {
       "aliases": [
@@ -37014,7 +37040,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425982",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::8425986": {
       "aliases": [
@@ -37026,7 +37053,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425986",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::gn::8425987": {
       "aliases": [
@@ -37038,7 +37066,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425987",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::8425988": {
       "aliases": [
@@ -37050,7 +37079,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425988",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::8425989": {
       "aliases": [
@@ -37062,7 +37092,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8425989",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_0264__SPLIT_EAST"
     },
     "CITY::gn::8426032": {
       "aliases": [
@@ -37158,7 +37189,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8426082",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_3211"
     },
     "CITY::gn::8426094": {
       "aliases": [
@@ -37170,7 +37202,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::gn::8426094",
-      "tier": "minor"
+      "tier": "minor",
+      "host_feature_id": "PL_POW_3211"
     },
     "CITY::gn::843404": {
       "display_name": {
@@ -38787,7 +38820,7 @@
         "zh": "莱克维尔"
       },
       "stable_key": "id::CITY::ne::1159132453",
-      "host_feature_id": "US_ZN_27_013"
+      "host_feature_id": "US_ZN_27_013__SPLIT_SOUTH"
     },
     "CITY::ne::1159132503": {
       "display_name": {
@@ -40970,7 +41003,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::ne::1159139051",
-      "tier": "regional"
+      "tier": "regional",
+      "host_feature_id": "PL_POW_0264__SPLIT_WEST"
     },
     "CITY::ne::1159139055": {
       "aliases": [
@@ -40983,7 +41017,8 @@
       },
       "hidden": false,
       "stable_key": "id::CITY::ne::1159139055",
-      "tier": "regional"
+      "tier": "regional",
+      "host_feature_id": "PL_POW_3211"
     },
     "CITY::ne::1159139065": {
       "aliases": [
@@ -43167,7 +43202,7 @@
         "en": "Orsk",
         "zh": "奥尔斯克"
       },
-      "host_feature_id": "RU_RAY_50074027B36993675567197",
+      "host_feature_id": "RU_RAY_50074027B44863367100393",
       "stable_key": "id::CITY::ne::1159146559"
     },
     "CITY::ne::1159146569": {
@@ -44923,7 +44958,7 @@
         "en": "Brjansk",
         "zh": "布良斯克"
       },
-      "host_feature_id": "RU_RAY_50074027B25563950651561",
+      "host_feature_id": "RU_MRG_deee7ff279fc",
       "stable_key": "id::CITY::ne::1159149531"
     },
     "CITY::ne::1159149535": {
@@ -44949,7 +44984,7 @@
         "en": "Jaroslawl",
         "zh": "雅罗斯拉夫尔"
       },
-      "host_feature_id": "RU_RAY_50074027B57358126207690",
+      "host_feature_id": "RU_RAY_50074027B57358126207690__SPLIT_WEST",
       "stable_key": "id::CITY::ne::1159149543"
     },
     "CITY::ne::1159149549": {
@@ -45012,7 +45047,7 @@
         "en": "Orenburg",
         "zh": "奥伦堡"
       },
-      "host_feature_id": "RU_RAY_50074027B32234523409019",
+      "host_feature_id": "RU_RAY_50074027B32234523409019__SPLIT_EAST",
       "stable_key": "id::CITY::ne::1159149571"
     },
     "CITY::ne::1159149575": {
@@ -45026,7 +45061,7 @@
     },
     "CITY::ne::1159149579": {
       "city_id": "CITY::ne::1159149579",
-      "host_feature_id": "RU_RAY_50074027B53792659884597"
+      "host_feature_id": "RU_RAY_50074027B53792659884597__SPLIT_EAST"
     },
     "CITY::ne::1159149581": {
       "city_id": "CITY::ne::1159149581",
@@ -45110,7 +45145,7 @@
         "zh": "伯力"
       },
       "stable_key": "id::CITY::ne::1159149653",
-      "host_feature_id": "RU_RAY_50074027B54461280140401"
+      "host_feature_id": "RU_RAY_50074027B54461280140401__SPLIT_EAST"
     },
     "CITY::ne::1159149657": {
       "display_name": {
@@ -45144,7 +45179,7 @@
         "zh": "克拉考"
       },
       "hidden": false,
-      "host_feature_id": "PL_POW_1261",
+      "host_feature_id": "PL_POW_1261__SPLIT_NORTH",
       "stable_key": "id::CITY::ne::1159149709",
       "tier": "major"
     },
@@ -45860,7 +45895,7 @@
         "en": "Paulusburg",
         "zh": "保卢斯堡"
       },
-      "host_feature_id": "RU_CITY_VOLGOGRAD",
+      "host_feature_id": "RU_CITY_VOLGOGRAD__SPLIT_WEST",
       "stable_key": "id::CITY::ne::1159150697"
     },
     "CITY::ne::1159150701": {
@@ -45874,7 +45909,7 @@
     },
     "CITY::ne::1159150703": {
       "city_id": "CITY::ne::1159150703",
-      "host_feature_id": "RU_RAY_50074027B12201890066789"
+      "host_feature_id": "RU_RAY_50074027B12201890066789__SPLIT_SOUTH"
     },
     "CITY::ne::1159150705": {
       "city_id": "CITY::ne::1159150705",
@@ -45891,7 +45926,7 @@
     },
     "CITY::ne::1159150713": {
       "city_id": "CITY::ne::1159150713",
-      "host_feature_id": "RU_RAY_50074027B18253095483754"
+      "host_feature_id": "RU_RAY_50074027B18253095483754__SPLIT_EAST"
     },
     "CITY::ne::1159150715": {
       "city_id": "CITY::ne::1159150715",
@@ -45916,7 +45951,7 @@
         "en": "Irkutsk",
         "zh": "伊尔库茨克"
       },
-      "host_feature_id": "RU_RAY_50074027B16590534350990",
+      "host_feature_id": "RU_RAY_50074027B16590534350990__SPLIT_EAST",
       "stable_key": "id::CITY::ne::1159150731"
     },
     "CITY::ne::1159150733": {
@@ -45977,7 +46012,7 @@
         "en": "Perm",
         "zh": "彼尔姆"
       },
-      "host_feature_id": "RU_RAY_50074027B41842513634160",
+      "host_feature_id": "RU_RAY_50074027B41842513634160__SPLIT_EAST",
       "stable_key": "id::CITY::ne::1159150775"
     },
     "CITY::ne::1159150781": {
@@ -46723,7 +46758,7 @@
     },
     "CITY::ne::1159151321": {
       "city_id": "CITY::ne::1159151321",
-      "host_feature_id": "CN_CITY_17275852B84192730453130",
+      "host_feature_id": "CN_CITY_17275852B84192730453130__SPLIT_EAST",
       "stable_key": "id::CITY::ne::1159151321",
       "display_name": {
         "en": "Lanzhou",
@@ -46793,7 +46828,7 @@
         "en": "Nanjing",
         "zh": "南京"
       },
-      "host_feature_id": "CN_CITY_17275852B45149819427590",
+      "host_feature_id": "CN_CITY_17275852B45149819427590__SPLIT_SOUTH",
       "stable_key": "id::CITY::ne::1159151385"
     },
     "CITY::ne::1159151393": {
@@ -47108,7 +47143,7 @@
     },
     "CITY::ne::1159151613": {
       "city_id": "CITY::ne::1159151613",
-      "host_feature_id": "FR_ARR_75001"
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
     },
     "CITY::ne::1159151615": {
       "city_id": "CITY::ne::1159151615",
@@ -48408,7 +48443,7 @@
     "CITY::gn::2807240": {
       "city_id": "CITY::gn::2807240",
       "stable_key": "id::CITY::gn::2807240",
-      "host_feature_id": "DE_MRG_2783e6e8c42b"
+      "host_feature_id": "DEB23"
     },
     "CITY::gn::2807363": {
       "city_id": "CITY::gn::2807363",
@@ -48688,7 +48723,7 @@
     "CITY::gn::2820693": {
       "city_id": "CITY::gn::2820693",
       "stable_key": "id::CITY::gn::2820693",
-      "host_feature_id": "DE_MRG_f070f3674dfa"
+      "host_feature_id": "DE138__SPLIT_REST"
     },
     "CITY::gn::2820860": {
       "city_id": "CITY::gn::2820860",
@@ -48718,7 +48753,7 @@
     "CITY::gn::2824461": {
       "city_id": "CITY::gn::2824461",
       "stable_key": "id::CITY::gn::2824461",
-      "host_feature_id": "DE_MRG_9f7a3fcacc08"
+      "host_feature_id": "DE_MRG_49bfd3282189"
     },
     "CITY::gn::2824655": {
       "city_id": "CITY::gn::2824655",
@@ -48733,7 +48768,7 @@
     "CITY::gn::2825422": {
       "city_id": "CITY::gn::2825422",
       "stable_key": "id::CITY::gn::2825422",
-      "host_feature_id": "DE_MRG_9f7a3fcacc08"
+      "host_feature_id": "DE_MRG_49bfd3282189"
     },
     "CITY::gn::2828050": {
       "city_id": "CITY::gn::2828050",
@@ -48803,7 +48838,7 @@
     "CITY::gn::2831852": {
       "city_id": "CITY::gn::2831852",
       "stable_key": "id::CITY::gn::2831852",
-      "host_feature_id": "DE_MRG_f39dea3fad08"
+      "host_feature_id": "DEB23"
     },
     "CITY::gn::2831872": {
       "city_id": "CITY::gn::2831872",
@@ -48818,7 +48853,7 @@
     "CITY::gn::2832232": {
       "city_id": "CITY::gn::2832232",
       "stable_key": "id::CITY::gn::2832232",
-      "host_feature_id": "DE_MRG_71c87ea87bb8"
+      "host_feature_id": "DE_MRG_f070f3674dfa"
     },
     "CITY::gn::2832495": {
       "city_id": "CITY::gn::2832495",
@@ -49003,7 +49038,7 @@
     "CITY::gn::2846523": {
       "city_id": "CITY::gn::2846523",
       "stable_key": "id::CITY::gn::2846523",
-      "host_feature_id": "DE_MRG_7165d0e64b22"
+      "host_feature_id": "DE_MRG_a9c190d720fe"
     },
     "CITY::gn::2846843": {
       "city_id": "CITY::gn::2846843",
@@ -49043,7 +49078,7 @@
     "CITY::gn::2848335": {
       "city_id": "CITY::gn::2848335",
       "stable_key": "id::CITY::gn::2848335",
-      "host_feature_id": "DE_MRG_f39dea3fad08"
+      "host_feature_id": "DEB23"
     },
     "CITY::gn::2848762": {
       "city_id": "CITY::gn::2848762",
@@ -49088,7 +49123,7 @@
     "CITY::gn::2852577": {
       "city_id": "CITY::gn::2852577",
       "stable_key": "id::CITY::gn::2852577",
-      "host_feature_id": "DE_MRG_262d5b07c5d7"
+      "host_feature_id": "DE_MRG_7165d0e64b22"
     },
     "CITY::gn::2853209": {
       "city_id": "CITY::gn::2853209",
@@ -49333,7 +49368,7 @@
     "CITY::gn::2867613": {
       "city_id": "CITY::gn::2867613",
       "stable_key": "id::CITY::gn::2867613",
-      "host_feature_id": "DE_MRG_b3d2cb60c548"
+      "host_feature_id": "DE_MRG_e2376e215153"
     },
     "CITY::gn::2867838": {
       "city_id": "CITY::gn::2867838",
@@ -49383,7 +49418,7 @@
     "CITY::gn::2871039": {
       "city_id": "CITY::gn::2871039",
       "stable_key": "id::CITY::gn::2871039",
-      "host_feature_id": "DE_MRG_262d5b07c5d7"
+      "host_feature_id": "DE_MRG_7165d0e64b22"
     },
     "CITY::gn::2871284": {
       "city_id": "CITY::gn::2871284",
@@ -50003,7 +50038,7 @@
     "CITY::gn::2911271": {
       "city_id": "CITY::gn::2911271",
       "stable_key": "id::CITY::gn::2911271",
-      "host_feature_id": "DE_MRG_7165d0e64b22"
+      "host_feature_id": "DE_MRG_a9c190d720fe"
     },
     "CITY::gn::2911384": {
       "city_id": "CITY::gn::2911384",
@@ -50393,7 +50428,7 @@
     "CITY::gn::2937317": {
       "city_id": "CITY::gn::2937317",
       "stable_key": "id::CITY::gn::2937317",
-      "host_feature_id": "DE_MRG_9f7a3fcacc08"
+      "host_feature_id": "DE_MRG_49bfd3282189"
     },
     "CITY::gn::2937591": {
       "city_id": "CITY::gn::2937591",
@@ -50408,7 +50443,7 @@
     "CITY::gn::2938323": {
       "city_id": "CITY::gn::2938323",
       "stable_key": "id::CITY::gn::2938323",
-      "host_feature_id": "DE_MRG_9f7a3fcacc08"
+      "host_feature_id": "DE_MRG_49bfd3282189"
     },
     "CITY::gn::2938389": {
       "city_id": "CITY::gn::2938389",
@@ -50673,7 +50708,7 @@
     "CITY::gn::2952252": {
       "city_id": "CITY::gn::2952252",
       "stable_key": "id::CITY::gn::2952252",
-      "host_feature_id": "DE_MRG_9f7a3fcacc08"
+      "host_feature_id": "DE_MRG_49bfd3282189"
     },
     "CITY::gn::2953089": {
       "city_id": "CITY::gn::2953089",
@@ -50723,7 +50758,7 @@
     "CITY::gn::2953379": {
       "city_id": "CITY::gn::2953379",
       "stable_key": "id::CITY::gn::2953379",
-      "host_feature_id": "DE_MRG_7165d0e64b22"
+      "host_feature_id": "DE_MRG_a9c190d720fe"
     },
     "CITY::gn::2953386": {
       "city_id": "CITY::gn::2953386",
@@ -50733,7 +50768,7 @@
     "CITY::gn::2953391": {
       "city_id": "CITY::gn::2953391",
       "stable_key": "id::CITY::gn::2953391",
-      "host_feature_id": "DE_MRG_f39dea3fad08"
+      "host_feature_id": "DEB23"
     },
     "CITY::gn::2953395": {
       "city_id": "CITY::gn::2953395",
@@ -50963,7 +50998,7 @@
     "CITY::gn::3083111": {
       "city_id": "CITY::gn::3083111",
       "stable_key": "id::CITY::gn::3083111",
-      "host_feature_id": "PL_MRG_05f1ad6eedaa"
+      "host_feature_id": "PL_MRG_6143971238b3"
     },
     "CITY::gn::3083426": {
       "city_id": "CITY::gn::3083426",
@@ -50983,7 +51018,7 @@
     "CITY::gn::3084074": {
       "city_id": "CITY::gn::3084074",
       "stable_key": "id::CITY::gn::3084074",
-      "host_feature_id": "PL_MRG_ce21dcd4a2c0__SPLIT_GRUZIADZ"
+      "host_feature_id": "PL_MRG_ce21dcd4a2c0__SPLIT_NORTH_KUYAVIA"
     },
     "CITY::gn::3084084": {
       "city_id": "CITY::gn::3084084",
@@ -51123,7 +51158,7 @@
     "CITY::gn::3090146": {
       "city_id": "CITY::gn::3090146",
       "stable_key": "id::CITY::gn::3090146",
-      "host_feature_id": "PL_MRG_05f1ad6eedaa"
+      "host_feature_id": "PL_MRG_6143971238b3"
     },
     "CITY::gn::3090205": {
       "city_id": "CITY::gn::3090205",
@@ -51183,7 +51218,7 @@
     "CITY::gn::3093457": {
       "city_id": "CITY::gn::3093457",
       "stable_key": "id::CITY::gn::3093457",
-      "host_feature_id": "PL_MRG_05f1ad6eedaa"
+      "host_feature_id": "PL_MRG_6143971238b3"
     },
     "CITY::gn::3093692": {
       "city_id": "CITY::gn::3093692",
@@ -51298,7 +51333,7 @@
     "CITY::gn::3098619": {
       "city_id": "CITY::gn::3098619",
       "stable_key": "id::CITY::gn::3098619",
-      "host_feature_id": "PL_MRG_fe627fbb2f9c"
+      "host_feature_id": "PL_MRG_d43cd846ec6f"
     },
     "CITY::gn::3098625": {
       "city_id": "CITY::gn::3098625",
@@ -51348,12 +51383,12 @@
     "CITY::gn::3101076": {
       "city_id": "CITY::gn::3101076",
       "stable_key": "id::CITY::gn::3101076",
-      "host_feature_id": "PL_MRG_8119670edfb9__SPLIT_REST"
+      "host_feature_id": "PL_POW_2417"
     },
     "CITY::gn::3101547": {
       "city_id": "CITY::gn::3101547",
       "stable_key": "id::CITY::gn::3101547",
-      "host_feature_id": "PL_MRG_05f1ad6eedaa"
+      "host_feature_id": "PL_MRG_6143971238b3"
     },
     "CITY::gn::3101613": {
       "city_id": "CITY::gn::3101613",
@@ -52073,7 +52108,7 @@
     "CITY::gn::512053": {
       "city_id": "CITY::gn::512053",
       "stable_key": "id::CITY::gn::512053",
-      "host_feature_id": "RU_MRG_d3f284416aa5"
+      "host_feature_id": "RU_MRG_9a1edb58046a"
     },
     "CITY::gn::513378": {
       "city_id": "CITY::gn::513378",
@@ -52208,7 +52243,7 @@
     "CITY::gn::522594": {
       "city_id": "CITY::gn::522594",
       "stable_key": "id::CITY::gn::522594",
-      "host_feature_id": "RU_MRG_60a416f16ad5"
+      "host_feature_id": "RU_MRG_194bb325d1de"
     },
     "CITY::gn::523405": {
       "city_id": "CITY::gn::523405",
@@ -52323,7 +52358,7 @@
     "CITY::gn::534838": {
       "city_id": "CITY::gn::534838",
       "stable_key": "id::CITY::gn::534838",
-      "host_feature_id": "RU_MRG_352ca37aab63"
+      "host_feature_id": "RU_MRG_962b67068c91"
     },
     "CITY::gn::535243": {
       "city_id": "CITY::gn::535243",
@@ -52823,7 +52858,7 @@
     "CITY::gn::570563": {
       "city_id": "CITY::gn::570563",
       "stable_key": "id::CITY::gn::570563",
-      "host_feature_id": "RU_MRG_d3f284416aa5"
+      "host_feature_id": "RU_MRG_9a1edb58046a"
     },
     "CITY::gn::571306": {
       "city_id": "CITY::gn::571306",
@@ -52843,7 +52878,7 @@
     "CITY::gn::575457": {
       "city_id": "CITY::gn::575457",
       "stable_key": "id::CITY::gn::575457",
-      "host_feature_id": "RU_MRG_9a1edb58046a"
+      "host_feature_id": "RU_RAY_50074027B65302111599244"
     },
     "CITY::gn::575560": {
       "city_id": "CITY::gn::575560",
@@ -52853,7 +52888,7 @@
     "CITY::gn::575948": {
       "city_id": "CITY::gn::575948",
       "stable_key": "id::CITY::gn::575948",
-      "host_feature_id": "RU_MRG_352ca37aab63"
+      "host_feature_id": "RU_MRG_962b67068c91"
     },
     "CITY::gn::576279": {
       "city_id": "CITY::gn::576279",
@@ -53278,7 +53313,7 @@
     "CITY::gn::763556": {
       "city_id": "CITY::gn::763556",
       "stable_key": "id::CITY::gn::763556",
-      "host_feature_id": "PL_MRG_328be0e18e73"
+      "host_feature_id": "PL_MRG_81a04ac05a78"
     },
     "CITY::gn::763829": {
       "city_id": "CITY::gn::763829",
@@ -53408,7 +53443,7 @@
     "CITY::gn::772339": {
       "city_id": "CITY::gn::772339",
       "stable_key": "id::CITY::gn::772339",
-      "host_feature_id": "PL_MRG_328be0e18e73"
+      "host_feature_id": "PL_MRG_c5cfb391c06f__SPLIT_LUKOW"
     },
     "CITY::gn::773357": {
       "city_id": "CITY::gn::773357",
@@ -53823,7 +53858,7 @@
     "CITY::ne::1159124677": {
       "city_id": "CITY::ne::1159124677",
       "stable_key": "id::CITY::ne::1159124677",
-      "host_feature_id": "US_ZN_01_005__R"
+      "host_feature_id": "US_ZN_01_006__R"
     },
     "CITY::ne::1159124909": {
       "city_id": "CITY::ne::1159124909",
@@ -55083,7 +55118,7 @@
     "CITY::ne::1159132965": {
       "city_id": "CITY::ne::1159132965",
       "stable_key": "id::CITY::ne::1159132965",
-      "host_feature_id": "US_ZN_29_005__R"
+      "host_feature_id": "US_ZN_29_004__R"
     },
     "CITY::ne::1159132969": {
       "city_id": "CITY::ne::1159132969",
@@ -56478,7 +56513,7 @@
     "CITY::ne::1159137853": {
       "city_id": "CITY::ne::1159137853",
       "stable_key": "id::CITY::ne::1159137853",
-      "host_feature_id": "RU_MRG_070e676051d2"
+      "host_feature_id": "RU_MRG_69fe24997bd8"
     },
     "CITY::ne::1159137859": {
       "city_id": "CITY::ne::1159137859",
@@ -56678,7 +56713,7 @@
     "CITY::ne::1159139069": {
       "city_id": "CITY::ne::1159139069",
       "stable_key": "id::CITY::ne::1159139069",
-      "host_feature_id": "PL_MRG_ce21dcd4a2c0__SPLIT_KISIELICE"
+      "host_feature_id": "PL_POW_0406"
     },
     "CITY::ne::1159139105": {
       "city_id": "CITY::ne::1159139105",
@@ -57418,7 +57453,7 @@
     "CITY::ne::1159146575": {
       "city_id": "CITY::ne::1159146575",
       "stable_key": "id::CITY::ne::1159146575",
-      "host_feature_id": "RU_MRG_af4de1ed4f9c"
+      "host_feature_id": "RU_MRG_877b0d1f2d9d"
     },
     "CITY::ne::1159146577": {
       "city_id": "CITY::ne::1159146577",
@@ -58068,12 +58103,12 @@
     "CITY::ne::1159148105": {
       "city_id": "CITY::ne::1159148105",
       "stable_key": "id::CITY::ne::1159148105",
-      "host_feature_id": "RU_MRG_60a416f16ad5"
+      "host_feature_id": "RU_MRG_194bb325d1de"
     },
     "CITY::ne::1159148111": {
       "city_id": "CITY::ne::1159148111",
       "stable_key": "id::CITY::ne::1159148111",
-      "host_feature_id": "RU_MRG_b202c10408ff"
+      "host_feature_id": "RU_MRG_841bc7215ac5"
     },
     "CITY::ne::1159148113": {
       "city_id": "CITY::ne::1159148113",
@@ -58178,7 +58213,7 @@
     "CITY::ne::1159149197": {
       "city_id": "CITY::ne::1159149197",
       "stable_key": "id::CITY::ne::1159149197",
-      "host_feature_id": "US_ZN_27_013"
+      "host_feature_id": "US_ZN_27_013__SPLIT_SOUTH"
     },
     "CITY::ne::1159149199": {
       "city_id": "CITY::ne::1159149199",
@@ -58368,7 +58403,7 @@
     "CITY::ne::1159149611": {
       "city_id": "CITY::ne::1159149611",
       "stable_key": "id::CITY::ne::1159149611",
-      "host_feature_id": "RU_RAY_50074027B52636391168845"
+      "host_feature_id": "RU_RAY_50074027B89196470968911"
     },
     "CITY::ne::1159149613": {
       "city_id": "CITY::ne::1159149613",
@@ -58533,7 +58568,7 @@
     "CITY::ne::1159150711": {
       "city_id": "CITY::ne::1159150711",
       "stable_key": "id::CITY::ne::1159150711",
-      "host_feature_id": "RU_RAY_50074027B59422198546785"
+      "host_feature_id": "RU_RAY_50074027B59422198546785__SPLIT_SOUTH"
     },
     "CITY::ne::1159150729": {
       "city_id": "CITY::ne::1159150729",
@@ -60233,7 +60268,7 @@
     "CITY::gn::2972811": {
       "city_id": "CITY::gn::2972811",
       "stable_key": "id::CITY::gn::2972811",
-      "host_feature_id": "FR_ARR_57007__SPLIT_THIONVILLE"
+      "host_feature_id": "FR_ARR_57009__SPLIT_HAYANGE"
     },
     "CITY::gn::2975233": {
       "city_id": "CITY::gn::2975233",
@@ -60298,7 +60333,7 @@
     "CITY::gn::3013701": {
       "city_id": "CITY::gn::3013701",
       "stable_key": "id::CITY::gn::3013701",
-      "host_feature_id": "FR_ARR_57007__SPLIT_THIONVILLE"
+      "host_feature_id": "FR_ARR_57009__SPLIT_HAYANGE"
     },
     "CITY::gn::3017805": {
       "city_id": "CITY::gn::3017805",
@@ -61723,7 +61758,7 @@
     "CITY::gn::625818": {
       "city_id": "CITY::gn::625818",
       "stable_key": "id::CITY::gn::625818",
-      "host_feature_id": "BY_INT_BREST__SPLIT_PINSK"
+      "host_feature_id": "BY_INT_BREST__SPLIT_NORTH_PINSK"
     },
     "CITY::gn::627800": {
       "city_id": "CITY::gn::627800",
@@ -63353,7 +63388,7 @@
     "CITY::ne::1159145111": {
       "city_id": "CITY::ne::1159145111",
       "stable_key": "id::CITY::ne::1159145111",
-      "host_feature_id": "BY_INT_BREST__SPLIT_PINSK"
+      "host_feature_id": "BY_INT_BREST__SPLIT_NORTH_PINSK"
     },
     "CITY::ne::1159145133": {
       "city_id": "CITY::ne::1159145133",
@@ -63639,6 +63674,1331 @@
       "city_id": "CITY::ne::1159151287",
       "stable_key": "id::CITY::ne::1159151287",
       "host_feature_id": "PAK-1114__SPLIT_REST"
+    },
+    "CITY::gn::11594317": {
+      "city_id": "CITY::gn::11594317",
+      "stable_key": "id::CITY::gn::11594317",
+      "host_feature_id": "DE501__SPLIT_NORTH"
+    },
+    "CITY::gn::11903636": {
+      "city_id": "CITY::gn::11903636",
+      "stable_key": "id::CITY::gn::11903636",
+      "host_feature_id": "AT130__SPLIT_EAST"
+    },
+    "CITY::gn::12196319": {
+      "city_id": "CITY::gn::12196319",
+      "stable_key": "id::CITY::gn::12196319",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214069": {
+      "city_id": "CITY::gn::12214069",
+      "stable_key": "id::CITY::gn::12214069",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214070": {
+      "city_id": "CITY::gn::12214070",
+      "stable_key": "id::CITY::gn::12214070",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214071": {
+      "city_id": "CITY::gn::12214071",
+      "stable_key": "id::CITY::gn::12214071",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214072": {
+      "city_id": "CITY::gn::12214072",
+      "stable_key": "id::CITY::gn::12214072",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214073": {
+      "city_id": "CITY::gn::12214073",
+      "stable_key": "id::CITY::gn::12214073",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214080": {
+      "city_id": "CITY::gn::12214080",
+      "stable_key": "id::CITY::gn::12214080",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12214081": {
+      "city_id": "CITY::gn::12214081",
+      "stable_key": "id::CITY::gn::12214081",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::12306362": {
+      "city_id": "CITY::gn::12306362",
+      "stable_key": "id::CITY::gn::12306362",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::12358576": {
+      "city_id": "CITY::gn::12358576",
+      "stable_key": "id::CITY::gn::12358576",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::12493241": {
+      "city_id": "CITY::gn::12493241",
+      "stable_key": "id::CITY::gn::12493241",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::12808653": {
+      "city_id": "CITY::gn::12808653",
+      "stable_key": "id::CITY::gn::12808653",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808654": {
+      "city_id": "CITY::gn::12808654",
+      "stable_key": "id::CITY::gn::12808654",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808655": {
+      "city_id": "CITY::gn::12808655",
+      "stable_key": "id::CITY::gn::12808655",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808656": {
+      "city_id": "CITY::gn::12808656",
+      "stable_key": "id::CITY::gn::12808656",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808657": {
+      "city_id": "CITY::gn::12808657",
+      "stable_key": "id::CITY::gn::12808657",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808658": {
+      "city_id": "CITY::gn::12808658",
+      "stable_key": "id::CITY::gn::12808658",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808659": {
+      "city_id": "CITY::gn::12808659",
+      "stable_key": "id::CITY::gn::12808659",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808660": {
+      "city_id": "CITY::gn::12808660",
+      "stable_key": "id::CITY::gn::12808660",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808661": {
+      "city_id": "CITY::gn::12808661",
+      "stable_key": "id::CITY::gn::12808661",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808662": {
+      "city_id": "CITY::gn::12808662",
+      "stable_key": "id::CITY::gn::12808662",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_DROITE"
+    },
+    "CITY::gn::12808663": {
+      "city_id": "CITY::gn::12808663",
+      "stable_key": "id::CITY::gn::12808663",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::12808673": {
+      "city_id": "CITY::gn::12808673",
+      "stable_key": "id::CITY::gn::12808673",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::12808674": {
+      "city_id": "CITY::gn::12808674",
+      "stable_key": "id::CITY::gn::12808674",
+      "host_feature_id": "FR_ARR_94003"
+    },
+    "CITY::gn::12808675": {
+      "city_id": "CITY::gn::12808675",
+      "stable_key": "id::CITY::gn::12808675",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::12808676": {
+      "city_id": "CITY::gn::12808676",
+      "stable_key": "id::CITY::gn::12808676",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::12808677": {
+      "city_id": "CITY::gn::12808677",
+      "stable_key": "id::CITY::gn::12808677",
+      "host_feature_id": "FR_ARR_75001__SPLIT_RIVE_GAUCHE"
+    },
+    "CITY::gn::1785827": {
+      "city_id": "CITY::gn::1785827",
+      "stable_key": "id::CITY::gn::1785827",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::1788272": {
+      "city_id": "CITY::gn::1788272",
+      "stable_key": "id::CITY::gn::1788272",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::1788590": {
+      "city_id": "CITY::gn::1788590",
+      "stable_key": "id::CITY::gn::1788590",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::1789546": {
+      "city_id": "CITY::gn::1789546",
+      "stable_key": "id::CITY::gn::1789546",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::1790100": {
+      "city_id": "CITY::gn::1790100",
+      "stable_key": "id::CITY::gn::1790100",
+      "host_feature_id": "CN_CITY_17275852B45149819427590__SPLIT_SOUTH"
+    },
+    "CITY::gn::1790497": {
+      "city_id": "CITY::gn::1790497",
+      "stable_key": "id::CITY::gn::1790497",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::1791036": {
+      "city_id": "CITY::gn::1791036",
+      "stable_key": "id::CITY::gn::1791036",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::1791119": {
+      "city_id": "CITY::gn::1791119",
+      "stable_key": "id::CITY::gn::1791119",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::1794947": {
+      "city_id": "CITY::gn::1794947",
+      "stable_key": "id::CITY::gn::1794947",
+      "host_feature_id": "CN_CITY_17275852B90337226463204__SPLIT_SOUTH"
+    },
+    "CITY::gn::1796427": {
+      "city_id": "CITY::gn::1796427",
+      "stable_key": "id::CITY::gn::1796427",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::1811140": {
+      "city_id": "CITY::gn::1811140",
+      "stable_key": "id::CITY::gn::1811140",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::1815249": {
+      "city_id": "CITY::gn::1815249",
+      "stable_key": "id::CITY::gn::1815249",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::1816176": {
+      "city_id": "CITY::gn::1816176",
+      "stable_key": "id::CITY::gn::1816176",
+      "host_feature_id": "CN_CITY_17275852B52250123531455__SPLIT_WEST"
+    },
+    "CITY::gn::1816790": {
+      "city_id": "CITY::gn::1816790",
+      "stable_key": "id::CITY::gn::1816790",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::1816824": {
+      "city_id": "CITY::gn::1816824",
+      "stable_key": "id::CITY::gn::1816824",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::1817294": {
+      "city_id": "CITY::gn::1817294",
+      "stable_key": "id::CITY::gn::1817294",
+      "host_feature_id": "CN_CITY_17275852B84765963113471__SPLIT_NORTH"
+    },
+    "CITY::gn::1817310": {
+      "city_id": "CITY::gn::1817310",
+      "stable_key": "id::CITY::gn::1817310",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::1904050": {
+      "city_id": "CITY::gn::1904050",
+      "stable_key": "id::CITY::gn::1904050",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::1909733": {
+      "city_id": "CITY::gn::1909733",
+      "stable_key": "id::CITY::gn::1909733",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_SOUTH"
+    },
+    "CITY::gn::1914267": {
+      "city_id": "CITY::gn::1914267",
+      "stable_key": "id::CITY::gn::1914267",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::1942248": {
+      "city_id": "CITY::gn::1942248",
+      "stable_key": "id::CITY::gn::1942248",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::2600996": {
+      "city_id": "CITY::gn::2600996",
+      "stable_key": "id::CITY::gn::2600996",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2658154": {
+      "city_id": "CITY::gn::2658154",
+      "stable_key": "id::CITY::gn::2658154",
+      "host_feature_id": "CH013__SPLIT_WEST"
+    },
+    "CITY::gn::2659296": {
+      "city_id": "CITY::gn::2659296",
+      "stable_key": "id::CITY::gn::2659296",
+      "host_feature_id": "CH013__SPLIT_EAST"
+    },
+    "CITY::gn::2659667": {
+      "city_id": "CITY::gn::2659667",
+      "stable_key": "id::CITY::gn::2659667",
+      "host_feature_id": "CH013__SPLIT_WEST"
+    },
+    "CITY::gn::2661265": {
+      "city_id": "CITY::gn::2661265",
+      "stable_key": "id::CITY::gn::2661265",
+      "host_feature_id": "CH013__SPLIT_EAST"
+    },
+    "CITY::gn::2765028": {
+      "city_id": "CITY::gn::2765028",
+      "stable_key": "id::CITY::gn::2765028",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2769359": {
+      "city_id": "CITY::gn::2769359",
+      "stable_key": "id::CITY::gn::2769359",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2771706": {
+      "city_id": "CITY::gn::2771706",
+      "stable_key": "id::CITY::gn::2771706",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2775260": {
+      "city_id": "CITY::gn::2775260",
+      "stable_key": "id::CITY::gn::2775260",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2775371": {
+      "city_id": "CITY::gn::2775371",
+      "stable_key": "id::CITY::gn::2775371",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2776421": {
+      "city_id": "CITY::gn::2776421",
+      "stable_key": "id::CITY::gn::2776421",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2776488": {
+      "city_id": "CITY::gn::2776488",
+      "stable_key": "id::CITY::gn::2776488",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2779139": {
+      "city_id": "CITY::gn::2779139",
+      "stable_key": "id::CITY::gn::2779139",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2779469": {
+      "city_id": "CITY::gn::2779469",
+      "stable_key": "id::CITY::gn::2779469",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2779912": {
+      "city_id": "CITY::gn::2779912",
+      "stable_key": "id::CITY::gn::2779912",
+      "host_feature_id": "AT130__SPLIT_EAST"
+    },
+    "CITY::gn::2782315": {
+      "city_id": "CITY::gn::2782315",
+      "stable_key": "id::CITY::gn::2782315",
+      "host_feature_id": "AT130__SPLIT_EAST"
+    },
+    "CITY::gn::2817783": {
+      "city_id": "CITY::gn::2817783",
+      "stable_key": "id::CITY::gn::2817783",
+      "host_feature_id": "DE501__SPLIT_NORTH"
+    },
+    "CITY::gn::2847631": {
+      "city_id": "CITY::gn::2847631",
+      "stable_key": "id::CITY::gn::2847631",
+      "host_feature_id": "DEA12__SPLIT_WEST"
+    },
+    "CITY::gn::2852566": {
+      "city_id": "CITY::gn::2852566",
+      "stable_key": "id::CITY::gn::2852566",
+      "host_feature_id": "DEA23__SPLIT_EAST"
+    },
+    "CITY::gn::2857807": {
+      "city_id": "CITY::gn::2857807",
+      "stable_key": "id::CITY::gn::2857807",
+      "host_feature_id": "DE_MRG_dad579df8df6"
+    },
+    "CITY::gn::2862375": {
+      "city_id": "CITY::gn::2862375",
+      "stable_key": "id::CITY::gn::2862375",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::2872347": {
+      "city_id": "CITY::gn::2872347",
+      "stable_key": "id::CITY::gn::2872347",
+      "host_feature_id": "DEA12__SPLIT_EAST"
+    },
+    "CITY::gn::2875846": {
+      "city_id": "CITY::gn::2875846",
+      "stable_key": "id::CITY::gn::2875846",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::gn::2876683": {
+      "city_id": "CITY::gn::2876683",
+      "stable_key": "id::CITY::gn::2876683",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::gn::2877709": {
+      "city_id": "CITY::gn::2877709",
+      "stable_key": "id::CITY::gn::2877709",
+      "host_feature_id": "DE_MRG_31e7d8731feb"
+    },
+    "CITY::gn::2878396": {
+      "city_id": "CITY::gn::2878396",
+      "stable_key": "id::CITY::gn::2878396",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::gn::2885734": {
+      "city_id": "CITY::gn::2885734",
+      "stable_key": "id::CITY::gn::2885734",
+      "host_feature_id": "DE_MRG_29a5db20c272"
+    },
+    "CITY::gn::2887366": {
+      "city_id": "CITY::gn::2887366",
+      "stable_key": "id::CITY::gn::2887366",
+      "host_feature_id": "DED21__SPLIT_EAST"
+    },
+    "CITY::gn::2897732": {
+      "city_id": "CITY::gn::2897732",
+      "stable_key": "id::CITY::gn::2897732",
+      "host_feature_id": "DEA23__SPLIT_EAST"
+    },
+    "CITY::gn::2903237": {
+      "city_id": "CITY::gn::2903237",
+      "stable_key": "id::CITY::gn::2903237",
+      "host_feature_id": "DEA12__SPLIT_EAST"
+    },
+    "CITY::gn::2919039": {
+      "city_id": "CITY::gn::2919039",
+      "stable_key": "id::CITY::gn::2919039",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::gn::2929134": {
+      "city_id": "CITY::gn::2929134",
+      "stable_key": "id::CITY::gn::2929134",
+      "host_feature_id": "DE_MRG_dad579df8df6"
+    },
+    "CITY::gn::2937790": {
+      "city_id": "CITY::gn::2937790",
+      "stable_key": "id::CITY::gn::2937790",
+      "host_feature_id": "DEA23__SPLIT_EAST"
+    },
+    "CITY::gn::2948000": {
+      "city_id": "CITY::gn::2948000",
+      "stable_key": "id::CITY::gn::2948000",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::gn::2968054": {
+      "city_id": "CITY::gn::2968054",
+      "stable_key": "id::CITY::gn::2968054",
+      "host_feature_id": "FR_ARR_94002"
+    },
+    "CITY::gn::2968254": {
+      "city_id": "CITY::gn::2968254",
+      "stable_key": "id::CITY::gn::2968254",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::2969284": {
+      "city_id": "CITY::gn::2969284",
+      "stable_key": "id::CITY::gn::2969284",
+      "host_feature_id": "FR_ARR_38003"
+    },
+    "CITY::gn::2970072": {
+      "city_id": "CITY::gn::2970072",
+      "stable_key": "id::CITY::gn::2970072",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::2970456": {
+      "city_id": "CITY::gn::2970456",
+      "stable_key": "id::CITY::gn::2970456",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::2972237": {
+      "city_id": "CITY::gn::2972237",
+      "stable_key": "id::CITY::gn::2972237",
+      "host_feature_id": "FR_ARR_31003__SPLIT_WEST"
+    },
+    "CITY::gn::2973317": {
+      "city_id": "CITY::gn::2973317",
+      "stable_key": "id::CITY::gn::2973317",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::2973675": {
+      "city_id": "CITY::gn::2973675",
+      "stable_key": "id::CITY::gn::2973675",
+      "host_feature_id": "FR_ARR_92002"
+    },
+    "CITY::gn::2974153": {
+      "city_id": "CITY::gn::2974153",
+      "stable_key": "id::CITY::gn::2974153",
+      "host_feature_id": "FR_ARR_76003__SPLIT_SOUTH"
+    },
+    "CITY::gn::2977356": {
+      "city_id": "CITY::gn::2977356",
+      "stable_key": "id::CITY::gn::2977356",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::2978621": {
+      "city_id": "CITY::gn::2978621",
+      "stable_key": "id::CITY::gn::2978621",
+      "host_feature_id": "FR_ARR_94002"
+    },
+    "CITY::gn::2979985": {
+      "city_id": "CITY::gn::2979985",
+      "stable_key": "id::CITY::gn::2979985",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::2980097": {
+      "city_id": "CITY::gn::2980097",
+      "stable_key": "id::CITY::gn::2980097",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::2980236": {
+      "city_id": "CITY::gn::2980236",
+      "stable_key": "id::CITY::gn::2980236",
+      "host_feature_id": "FR_ARR_76003__SPLIT_SOUTH"
+    },
+    "CITY::gn::2980586": {
+      "city_id": "CITY::gn::2980586",
+      "stable_key": "id::CITY::gn::2980586",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::2983536": {
+      "city_id": "CITY::gn::2983536",
+      "stable_key": "id::CITY::gn::2983536",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::2986933": {
+      "city_id": "CITY::gn::2986933",
+      "stable_key": "id::CITY::gn::2986933",
+      "host_feature_id": "FR_ARR_31003__SPLIT_WEST"
+    },
+    "CITY::gn::2988998": {
+      "city_id": "CITY::gn::2988998",
+      "stable_key": "id::CITY::gn::2988998",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::2992003": {
+      "city_id": "CITY::gn::2992003",
+      "stable_key": "id::CITY::gn::2992003",
+      "host_feature_id": "FR_ARR_76003__SPLIT_NORTH"
+    },
+    "CITY::gn::2994048": {
+      "city_id": "CITY::gn::2994048",
+      "stable_key": "id::CITY::gn::2994048",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::3002880": {
+      "city_id": "CITY::gn::3002880",
+      "stable_key": "id::CITY::gn::3002880",
+      "host_feature_id": "FR_ARR_76003__SPLIT_SOUTH"
+    },
+    "CITY::gn::3003737": {
+      "city_id": "CITY::gn::3003737",
+      "stable_key": "id::CITY::gn::3003737",
+      "host_feature_id": "FR_ARR_94003"
+    },
+    "CITY::gn::3003952": {
+      "city_id": "CITY::gn::3003952",
+      "stable_key": "id::CITY::gn::3003952",
+      "host_feature_id": "FR_ARR_76003__SPLIT_SOUTH"
+    },
+    "CITY::gn::3015902": {
+      "city_id": "CITY::gn::3015902",
+      "stable_key": "id::CITY::gn::3015902",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::3020307": {
+      "city_id": "CITY::gn::3020307",
+      "stable_key": "id::CITY::gn::3020307",
+      "host_feature_id": "FR_ARR_76003__SPLIT_SOUTH"
+    },
+    "CITY::gn::3020392": {
+      "city_id": "CITY::gn::3020392",
+      "stable_key": "id::CITY::gn::3020392",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::3021662": {
+      "city_id": "CITY::gn::3021662",
+      "stable_key": "id::CITY::gn::3021662",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::3022151": {
+      "city_id": "CITY::gn::3022151",
+      "stable_key": "id::CITY::gn::3022151",
+      "host_feature_id": "FR_ARR_31003__SPLIT_WEST"
+    },
+    "CITY::gn::3024223": {
+      "city_id": "CITY::gn::3024223",
+      "stable_key": "id::CITY::gn::3024223",
+      "host_feature_id": "FR_ARR_31003__SPLIT_WEST"
+    },
+    "CITY::gn::3028779": {
+      "city_id": "CITY::gn::3028779",
+      "stable_key": "id::CITY::gn::3028779",
+      "host_feature_id": "FR_ARR_76003__SPLIT_NORTH"
+    },
+    "CITY::gn::3029096": {
+      "city_id": "CITY::gn::3029096",
+      "stable_key": "id::CITY::gn::3029096",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::3029931": {
+      "city_id": "CITY::gn::3029931",
+      "stable_key": "id::CITY::gn::3029931",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::3032469": {
+      "city_id": "CITY::gn::3032469",
+      "stable_key": "id::CITY::gn::3032469",
+      "host_feature_id": "FR_ARR_31003__SPLIT_WEST"
+    },
+    "CITY::gn::3035204": {
+      "city_id": "CITY::gn::3035204",
+      "stable_key": "id::CITY::gn::3035204",
+      "host_feature_id": "FR_ARR_31003__SPLIT_EAST"
+    },
+    "CITY::gn::6472198": {
+      "city_id": "CITY::gn::6472198",
+      "stable_key": "id::CITY::gn::6472198",
+      "host_feature_id": "DEA22__SPLIT_WEST"
+    },
+    "CITY::gn::6543968": {
+      "city_id": "CITY::gn::6543968",
+      "stable_key": "id::CITY::gn::6543968",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6543969": {
+      "city_id": "CITY::gn::6543969",
+      "stable_key": "id::CITY::gn::6543969",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6543970": {
+      "city_id": "CITY::gn::6543970",
+      "stable_key": "id::CITY::gn::6543970",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6543971": {
+      "city_id": "CITY::gn::6543971",
+      "stable_key": "id::CITY::gn::6543971",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6543972": {
+      "city_id": "CITY::gn::6543972",
+      "stable_key": "id::CITY::gn::6543972",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6543973": {
+      "city_id": "CITY::gn::6543973",
+      "stable_key": "id::CITY::gn::6543973",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::6543974": {
+      "city_id": "CITY::gn::6543974",
+      "stable_key": "id::CITY::gn::6543974",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::gn::6543975": {
+      "city_id": "CITY::gn::6543975",
+      "stable_key": "id::CITY::gn::6543975",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::6691072": {
+      "city_id": "CITY::gn::6691072",
+      "stable_key": "id::CITY::gn::6691072",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::6691073": {
+      "city_id": "CITY::gn::6691073",
+      "stable_key": "id::CITY::gn::6691073",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::6691076": {
+      "city_id": "CITY::gn::6691076",
+      "stable_key": "id::CITY::gn::6691076",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::6691078": {
+      "city_id": "CITY::gn::6691078",
+      "stable_key": "id::CITY::gn::6691078",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::6691640": {
+      "city_id": "CITY::gn::6691640",
+      "stable_key": "id::CITY::gn::6691640",
+      "host_feature_id": "CH013__SPLIT_EAST"
+    },
+    "CITY::gn::6949674": {
+      "city_id": "CITY::gn::6949674",
+      "stable_key": "id::CITY::gn::6949674",
+      "host_feature_id": "FR_ARR_69001__SPLIT_WEST"
+    },
+    "CITY::gn::7118093": {
+      "city_id": "CITY::gn::7118093",
+      "stable_key": "id::CITY::gn::7118093",
+      "host_feature_id": "DE712__SPLIT_NORTH"
+    },
+    "CITY::gn::7290401": {
+      "city_id": "CITY::gn::7290401",
+      "stable_key": "id::CITY::gn::7290401",
+      "host_feature_id": "DE712__SPLIT_SOUTH"
+    },
+    "CITY::gn::7627288": {
+      "city_id": "CITY::gn::7627288",
+      "stable_key": "id::CITY::gn::7627288",
+      "host_feature_id": "DED21__SPLIT_EAST"
+    },
+    "CITY::gn::8063098": {
+      "city_id": "CITY::gn::8063098",
+      "stable_key": "id::CITY::gn::8063098",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::8403605": {
+      "city_id": "CITY::gn::8403605",
+      "stable_key": "id::CITY::gn::8403605",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403607": {
+      "city_id": "CITY::gn::8403607",
+      "stable_key": "id::CITY::gn::8403607",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403609": {
+      "city_id": "CITY::gn::8403609",
+      "stable_key": "id::CITY::gn::8403609",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403610": {
+      "city_id": "CITY::gn::8403610",
+      "stable_key": "id::CITY::gn::8403610",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403611": {
+      "city_id": "CITY::gn::8403611",
+      "stable_key": "id::CITY::gn::8403611",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403612": {
+      "city_id": "CITY::gn::8403612",
+      "stable_key": "id::CITY::gn::8403612",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403613": {
+      "city_id": "CITY::gn::8403613",
+      "stable_key": "id::CITY::gn::8403613",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403614": {
+      "city_id": "CITY::gn::8403614",
+      "stable_key": "id::CITY::gn::8403614",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403615": {
+      "city_id": "CITY::gn::8403615",
+      "stable_key": "id::CITY::gn::8403615",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403616": {
+      "city_id": "CITY::gn::8403616",
+      "stable_key": "id::CITY::gn::8403616",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403617": {
+      "city_id": "CITY::gn::8403617",
+      "stable_key": "id::CITY::gn::8403617",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403618": {
+      "city_id": "CITY::gn::8403618",
+      "stable_key": "id::CITY::gn::8403618",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::8403619": {
+      "city_id": "CITY::gn::8403619",
+      "stable_key": "id::CITY::gn::8403619",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403620": {
+      "city_id": "CITY::gn::8403620",
+      "stable_key": "id::CITY::gn::8403620",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403846": {
+      "city_id": "CITY::gn::8403846",
+      "stable_key": "id::CITY::gn::8403846",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403867": {
+      "city_id": "CITY::gn::8403867",
+      "stable_key": "id::CITY::gn::8403867",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::8403868": {
+      "city_id": "CITY::gn::8403868",
+      "stable_key": "id::CITY::gn::8403868",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::8403872": {
+      "city_id": "CITY::gn::8403872",
+      "stable_key": "id::CITY::gn::8403872",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_EAST"
+    },
+    "CITY::gn::8403877": {
+      "city_id": "CITY::gn::8403877",
+      "stable_key": "id::CITY::gn::8403877",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403881": {
+      "city_id": "CITY::gn::8403881",
+      "stable_key": "id::CITY::gn::8403881",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403882": {
+      "city_id": "CITY::gn::8403882",
+      "stable_key": "id::CITY::gn::8403882",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8403883": {
+      "city_id": "CITY::gn::8403883",
+      "stable_key": "id::CITY::gn::8403883",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::gn::8416930": {
+      "city_id": "CITY::gn::8416930",
+      "stable_key": "id::CITY::gn::8416930",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::8417103": {
+      "city_id": "CITY::gn::8417103",
+      "stable_key": "id::CITY::gn::8417103",
+      "host_feature_id": "CN_CITY_17275852B97051310016142"
+    },
+    "CITY::gn::8417106": {
+      "city_id": "CITY::gn::8417106",
+      "stable_key": "id::CITY::gn::8417106",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::8417108": {
+      "city_id": "CITY::gn::8417108",
+      "stable_key": "id::CITY::gn::8417108",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_NORTH"
+    },
+    "CITY::gn::8593855": {
+      "city_id": "CITY::gn::8593855",
+      "stable_key": "id::CITY::gn::8593855",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::8593856": {
+      "city_id": "CITY::gn::8593856",
+      "stable_key": "id::CITY::gn::8593856",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::8593861": {
+      "city_id": "CITY::gn::8593861",
+      "stable_key": "id::CITY::gn::8593861",
+      "host_feature_id": "DEA23__SPLIT_EAST"
+    },
+    "CITY::gn::8593863": {
+      "city_id": "CITY::gn::8593863",
+      "stable_key": "id::CITY::gn::8593863",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::gn::8593865": {
+      "city_id": "CITY::gn::8593865",
+      "stable_key": "id::CITY::gn::8593865",
+      "host_feature_id": "DEA23__SPLIT_EAST"
+    },
+    "CITY::ne::1159130001": {
+      "city_id": "CITY::ne::1159130001",
+      "stable_key": "id::CITY::ne::1159130001",
+      "host_feature_id": "DEA12__SPLIT_EAST"
+    },
+    "CITY::ne::1159139749": {
+      "city_id": "CITY::ne::1159139749",
+      "stable_key": "id::CITY::ne::1159139749",
+      "host_feature_id": "CN_CITY_17275852B47086513907411__SPLIT_NORTH"
+    },
+    "CITY::ne::1159140541": {
+      "city_id": "CITY::ne::1159140541",
+      "stable_key": "id::CITY::ne::1159140541",
+      "host_feature_id": "DEA22__SPLIT_WEST"
+    },
+    "CITY::ne::1159142025": {
+      "city_id": "CITY::ne::1159142025",
+      "stable_key": "id::CITY::ne::1159142025",
+      "host_feature_id": "FR_ARR_76003__SPLIT_NORTH"
+    },
+    "CITY::ne::1159146887": {
+      "city_id": "CITY::ne::1159146887",
+      "stable_key": "id::CITY::ne::1159146887",
+      "host_feature_id": "CN_CITY_17275852B84087342889910__SPLIT_WEST"
+    },
+    "CITY::ne::1159146951": {
+      "city_id": "CITY::ne::1159146951",
+      "stable_key": "id::CITY::ne::1159146951",
+      "host_feature_id": "DE501__SPLIT_NORTH"
+    },
+    "CITY::ne::1159146995": {
+      "city_id": "CITY::ne::1159146995",
+      "stable_key": "id::CITY::ne::1159146995",
+      "host_feature_id": "CN_CITY_17275852B17052950603257__SPLIT_EAST"
+    },
+    "CITY::ne::1159147025": {
+      "city_id": "CITY::ne::1159147025",
+      "stable_key": "id::CITY::ne::1159147025",
+      "host_feature_id": "CN_CITY_17275852B1441354643708__SPLIT_NORTH"
+    },
+    "CITY::ne::1159147027": {
+      "city_id": "CITY::ne::1159147027",
+      "stable_key": "id::CITY::ne::1159147027",
+      "host_feature_id": "CN_CITY_17275852B66715265231630"
+    },
+    "CITY::ne::1159147223": {
+      "city_id": "CITY::ne::1159147223",
+      "stable_key": "id::CITY::ne::1159147223",
+      "host_feature_id": "FR_ARR_31003__SPLIT_EAST"
+    },
+    "CITY::ne::1159148451": {
+      "city_id": "CITY::ne::1159148451",
+      "stable_key": "id::CITY::ne::1159148451",
+      "host_feature_id": "DEA23__SPLIT_WEST"
+    },
+    "CITY::ne::1159149553": {
+      "city_id": "CITY::ne::1159149553",
+      "stable_key": "id::CITY::ne::1159149553",
+      "host_feature_id": "RU_RAY_50074027B94286516956529__SPLIT_SOUTH"
+    },
+    "CITY::ne::1159149569": {
+      "city_id": "CITY::ne::1159149569",
+      "stable_key": "id::CITY::ne::1159149569",
+      "host_feature_id": "RU_RAY_50074027B71829249339229__SPLIT_EAST"
+    },
+    "CITY::ne::1159149577": {
+      "city_id": "CITY::ne::1159149577",
+      "stable_key": "id::CITY::ne::1159149577",
+      "host_feature_id": "RU_RAY_50074027B67860704242461__SPLIT_WEST"
+    },
+    "CITY::ne::1159149871": {
+      "city_id": "CITY::ne::1159149871",
+      "stable_key": "id::CITY::ne::1159149871",
+      "host_feature_id": "DED21__SPLIT_WEST"
+    },
+    "CITY::ne::1159150695": {
+      "city_id": "CITY::ne::1159150695",
+      "stable_key": "id::CITY::ne::1159150695",
+      "host_feature_id": "RU_RAY_50074027B44365109797977__SPLIT_EAST"
+    },
+    "CITY::ne::1159150699": {
+      "city_id": "CITY::ne::1159150699",
+      "stable_key": "id::CITY::ne::1159150699",
+      "host_feature_id": "RU_RAY_50074027B44870327389428__SPLIT_EAST"
+    },
+    "CITY::ne::1159150845": {
+      "city_id": "CITY::ne::1159150845",
+      "stable_key": "id::CITY::ne::1159150845",
+      "host_feature_id": "FR_ARR_69001__SPLIT_EAST"
+    },
+    "CITY::ne::1159151231": {
+      "city_id": "CITY::ne::1159151231",
+      "stable_key": "id::CITY::ne::1159151231",
+      "host_feature_id": "US_ZN_29_012__SPLIT_SOUTH"
+    },
+    "CITY::ne::1159151327": {
+      "city_id": "CITY::ne::1159151327",
+      "stable_key": "id::CITY::ne::1159151327",
+      "host_feature_id": "CN_CITY_17275852B61145215456285__SPLIT_SOUTH"
+    },
+    "CITY::ne::1159151351": {
+      "city_id": "CITY::ne::1159151351",
+      "stable_key": "id::CITY::ne::1159151351",
+      "host_feature_id": "DE712__SPLIT_NORTH"
+    },
+    "CITY::ne::1159151367": {
+      "city_id": "CITY::ne::1159151367",
+      "stable_key": "id::CITY::ne::1159151367",
+      "host_feature_id": "CN_CITY_17275852B52250123531455__SPLIT_WEST"
+    },
+    "CITY::ne::1159151397": {
+      "city_id": "CITY::ne::1159151397",
+      "stable_key": "id::CITY::ne::1159151397",
+      "host_feature_id": "CN_CITY_17275852B62742745762805__SPLIT_SOUTH"
+    },
+    "CITY::ne::1159151505": {
+      "city_id": "CITY::ne::1159151505",
+      "stable_key": "id::CITY::ne::1159151505",
+      "host_feature_id": "CH013__SPLIT_EAST"
+    },
+    "CITY::ne::1159151563": {
+      "city_id": "CITY::ne::1159151563",
+      "stable_key": "id::CITY::ne::1159151563",
+      "host_feature_id": "AT130__SPLIT_WEST"
+    },
+    "CITY::gn::2773913": {
+      "city_id": "CITY::gn::2773913",
+      "stable_key": "id::CITY::gn::2773913",
+      "host_feature_id": "AT123"
+    },
+    "CITY::gn::6642286": {
+      "city_id": "CITY::gn::6642286",
+      "stable_key": "id::CITY::gn::6642286",
+      "host_feature_id": "CN_CITY_17275852B68532057450373"
+    },
+    "CITY::gn::1790894": {
+      "city_id": "CITY::gn::1790894",
+      "stable_key": "id::CITY::gn::1790894",
+      "host_feature_id": "CN_MRG_9305fada0549"
+    },
+    "CITY::gn::1805798": {
+      "city_id": "CITY::gn::1805798",
+      "stable_key": "id::CITY::gn::1805798",
+      "host_feature_id": "CN_CITY_17275852B67293994279376"
+    },
+    "CITY::ne::1159139667": {
+      "city_id": "CITY::ne::1159139667",
+      "stable_key": "id::CITY::ne::1159139667",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1913126": {
+      "city_id": "CITY::gn::1913126",
+      "stable_key": "id::CITY::gn::1913126",
+      "host_feature_id": "CN_CITY_17275852B37976290279083"
+    },
+    "CITY::gn::1802177": {
+      "city_id": "CITY::gn::1802177",
+      "stable_key": "id::CITY::gn::1802177",
+      "host_feature_id": "CN_CITY_17275852B19079798784363"
+    },
+    "CITY::gn::1813032": {
+      "city_id": "CITY::gn::1813032",
+      "stable_key": "id::CITY::gn::1813032",
+      "host_feature_id": "CN_CITY_17275852B67293994279376"
+    },
+    "CITY::gn::1786145": {
+      "city_id": "CITY::gn::1786145",
+      "stable_key": "id::CITY::gn::1786145",
+      "host_feature_id": "CN_CITY_17275852B67293994279376"
+    },
+    "CITY::gn::1783802": {
+      "city_id": "CITY::gn::1783802",
+      "stable_key": "id::CITY::gn::1783802",
+      "host_feature_id": "CN_CITY_17275852B4573551783963"
+    },
+    "CITY::gn::8399042": {
+      "city_id": "CITY::gn::8399042",
+      "stable_key": "id::CITY::gn::8399042",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::12358614": {
+      "city_id": "CITY::gn::12358614",
+      "stable_key": "id::CITY::gn::12358614",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1783771": {
+      "city_id": "CITY::gn::1783771",
+      "stable_key": "id::CITY::gn::1783771",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1810101": {
+      "city_id": "CITY::gn::1810101",
+      "stable_key": "id::CITY::gn::1810101",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1795140": {
+      "city_id": "CITY::gn::1795140",
+      "stable_key": "id::CITY::gn::1795140",
+      "host_feature_id": "CN_CITY_17275852B67293994279376"
+    },
+    "CITY::gn::8399040": {
+      "city_id": "CITY::gn::8399040",
+      "stable_key": "id::CITY::gn::8399040",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::8399041": {
+      "city_id": "CITY::gn::8399041",
+      "stable_key": "id::CITY::gn::8399041",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::8399043": {
+      "city_id": "CITY::gn::8399043",
+      "stable_key": "id::CITY::gn::8399043",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1904163": {
+      "city_id": "CITY::gn::1904163",
+      "stable_key": "id::CITY::gn::1904163",
+      "host_feature_id": "CN_CITY_17275852B67293994279376"
+    },
+    "CITY::gn::8399478": {
+      "city_id": "CITY::gn::8399478",
+      "stable_key": "id::CITY::gn::8399478",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1784199": {
+      "city_id": "CITY::gn::1784199",
+      "stable_key": "id::CITY::gn::1784199",
+      "host_feature_id": "CN_CITY_17275852B41039470029518"
+    },
+    "CITY::gn::6310890": {
+      "city_id": "CITY::gn::6310890",
+      "stable_key": "id::CITY::gn::6310890",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::8399036": {
+      "city_id": "CITY::gn::8399036",
+      "stable_key": "id::CITY::gn::8399036",
+      "host_feature_id": "CN_CITY_17275852B70395773762989"
+    },
+    "CITY::gn::1783666": {
+      "city_id": "CITY::gn::1783666",
+      "stable_key": "id::CITY::gn::1783666",
+      "host_feature_id": "CN_CITY_17275852B45590172348287"
+    },
+    "CITY::ne::1159122475": {
+      "city_id": "CITY::ne::1159122475",
+      "stable_key": "id::CITY::ne::1159122475",
+      "host_feature_id": "CZ_ADM2_57006924B67004616478789"
+    },
+    "CITY::gn::3077244": {
+      "city_id": "CITY::gn::3077244",
+      "stable_key": "id::CITY::gn::3077244",
+      "host_feature_id": "CZ_ADM2_57006924B5960993849333"
+    },
+    "CITY::gn::3078837": {
+      "city_id": "CITY::gn::3078837",
+      "stable_key": "id::CITY::gn::3078837",
+      "host_feature_id": "CZ_ADM2_57006924B86980162402648"
+    },
+    "CITY::gn::3072929": {
+      "city_id": "CITY::gn::3072929",
+      "stable_key": "id::CITY::gn::3072929",
+      "host_feature_id": "CZ_MRG_ea0c37760bf3"
+    },
+    "CITY::gn::3069844": {
+      "city_id": "CITY::gn::3069844",
+      "stable_key": "id::CITY::gn::3069844",
+      "host_feature_id": "CZ_MRG_ea0c37760bf3"
+    },
+    "CITY::ne::1159140607": {
+      "city_id": "CITY::ne::1159140607",
+      "stable_key": "id::CITY::ne::1159140607",
+      "host_feature_id": "DE_MRG_1df83dc7f94e"
+    },
+    "CITY::gn::2821164": {
+      "city_id": "CITY::gn::2821164",
+      "stable_key": "id::CITY::gn::2821164",
+      "host_feature_id": "DEB25"
+    },
+    "CITY::gn::2834498": {
+      "city_id": "CITY::gn::2834498",
+      "stable_key": "id::CITY::gn::2834498",
+      "host_feature_id": "DE265"
+    },
+    "CITY::gn::2872155": {
+      "city_id": "CITY::gn::2872155",
+      "stable_key": "id::CITY::gn::2872155",
+      "host_feature_id": "DED43"
+    },
+    "CITY::gn::2890158": {
+      "city_id": "CITY::gn::2890158",
+      "stable_key": "id::CITY::gn::2890158",
+      "host_feature_id": "DE265"
+    },
+    "CITY::gn::2891834": {
+      "city_id": "CITY::gn::2891834",
+      "stable_key": "id::CITY::gn::2891834",
+      "host_feature_id": "DE238"
+    },
+    "CITY::gn::2892786": {
+      "city_id": "CITY::gn::2892786",
+      "stable_key": "id::CITY::gn::2892786",
+      "host_feature_id": "DE26C"
+    },
+    "CITY::gn::2846939": {
+      "city_id": "CITY::gn::2846939",
+      "stable_key": "id::CITY::gn::2846939",
+      "host_feature_id": "DED43"
+    },
+    "CITY::gn::2930509": {
+      "city_id": "CITY::gn::2930509",
+      "stable_key": "id::CITY::gn::2930509",
+      "host_feature_id": "DEA34"
+    },
+    "CITY::gn::2849548": {
+      "city_id": "CITY::gn::2849548",
+      "stable_key": "id::CITY::gn::2849548",
+      "host_feature_id": "DEA34"
+    },
+    "CITY::gn::2915196": {
+      "city_id": "CITY::gn::2915196",
+      "stable_key": "id::CITY::gn::2915196",
+      "host_feature_id": "DE_MRG_dad579df8df6"
+    },
+    "CITY::gn::2876147": {
+      "city_id": "CITY::gn::2876147",
+      "stable_key": "id::CITY::gn::2876147",
+      "host_feature_id": "DE26C"
+    },
+    "CITY::ne::1159142017": {
+      "city_id": "CITY::ne::1159142017",
+      "stable_key": "id::CITY::ne::1159142017",
+      "host_feature_id": "FR_ARR_41003"
+    },
+    "CITY::ne::1159129807": {
+      "city_id": "CITY::ne::1159129807",
+      "stable_key": "id::CITY::ne::1159129807",
+      "host_feature_id": "FR_ARR_69002"
+    },
+    "CITY::ne::1159142039": {
+      "city_id": "CITY::ne::1159142039",
+      "stable_key": "id::CITY::ne::1159142039",
+      "host_feature_id": "FR_ARR_89002"
+    },
+    "CITY::gn::2975758": {
+      "city_id": "CITY::gn::2975758",
+      "stable_key": "id::CITY::gn::2975758",
+      "host_feature_id": "FR_ARR_49002"
+    },
+    "CITY::gn::3033391": {
+      "city_id": "CITY::gn::3033391",
+      "stable_key": "id::CITY::gn::3033391",
+      "host_feature_id": "FR_ARR_47003"
+    },
+    "CITY::gn::3023924": {
+      "city_id": "CITY::gn::3023924",
+      "stable_key": "id::CITY::gn::3023924",
+      "host_feature_id": "FR_ARR_95003"
+    },
+    "CITY::gn::3013097": {
+      "city_id": "CITY::gn::3013097",
+      "stable_key": "id::CITY::gn::3013097",
+      "host_feature_id": "FR_ARR_95001"
+    },
+    "CITY::gn::3026033": {
+      "city_id": "CITY::gn::3026033",
+      "stable_key": "id::CITY::gn::3026033",
+      "host_feature_id": "FR_ARR_95001"
+    },
+    "CITY::gn::3020832": {
+      "city_id": "CITY::gn::3020832",
+      "stable_key": "id::CITY::gn::3020832",
+      "host_feature_id": "FR_ARR_77002"
+    },
+    "CITY::gn::2967245": {
+      "city_id": "CITY::gn::2967245",
+      "stable_key": "id::CITY::gn::2967245",
+      "host_feature_id": "FR_ARR_77002"
+    },
+    "CITY::gn::3032824": {
+      "city_id": "CITY::gn::3032824",
+      "stable_key": "id::CITY::gn::3032824",
+      "host_feature_id": "FR_ARR_95001"
+    },
+    "CITY::gn::2969109": {
+      "city_id": "CITY::gn::2969109",
+      "stable_key": "id::CITY::gn::2969109",
+      "host_feature_id": "FR_ARR_77002"
+    },
+    "CITY::gn::2969766": {
+      "city_id": "CITY::gn::2969766",
+      "stable_key": "id::CITY::gn::2969766",
+      "host_feature_id": "FR_ARR_27003"
+    },
+    "CITY::gn::3029748": {
+      "city_id": "CITY::gn::3029748",
+      "stable_key": "id::CITY::gn::3029748",
+      "host_feature_id": "FR_ARR_77002"
+    },
+    "CITY::gn::2992536": {
+      "city_id": "CITY::gn::2992536",
+      "stable_key": "id::CITY::gn::2992536",
+      "host_feature_id": "FR_ARR_77002"
+    },
+    "CITY::gn::2989611": {
+      "city_id": "CITY::gn::2989611",
+      "stable_key": "id::CITY::gn::2989611",
+      "host_feature_id": "FR_ARR_41003"
+    },
+    "CITY::gn::3021852": {
+      "city_id": "CITY::gn::3021852",
+      "stable_key": "id::CITY::gn::3021852",
+      "host_feature_id": "FR_ARR_77004"
+    },
+    "CITY::gn::2997336": {
+      "city_id": "CITY::gn::2997336",
+      "stable_key": "id::CITY::gn::2997336",
+      "host_feature_id": "FR_ARR_27003"
+    },
+    "CITY::gn::3012162": {
+      "city_id": "CITY::gn::3012162",
+      "stable_key": "id::CITY::gn::3012162",
+      "host_feature_id": "FR_ARR_95003"
+    },
+    "CITY::gn::2980935": {
+      "city_id": "CITY::gn::2980935",
+      "stable_key": "id::CITY::gn::2980935",
+      "host_feature_id": "FR_ARR_37001"
+    },
+    "CITY::gn::2992671": {
+      "city_id": "CITY::gn::2992671",
+      "stable_key": "id::CITY::gn::2992671",
+      "host_feature_id": "FR_ARR_89003"
+    },
+    "CITY::gn::3016097": {
+      "city_id": "CITY::gn::3016097",
+      "stable_key": "id::CITY::gn::3016097",
+      "host_feature_id": "FR_ARR_18001"
+    },
+    "CITY::gn::2992650": {
+      "city_id": "CITY::gn::2992650",
+      "stable_key": "id::CITY::gn::2992650",
+      "host_feature_id": "FR_ARR_95001"
+    },
+    "CITY::gn::3053281": {
+      "city_id": "CITY::gn::3053281",
+      "stable_key": "id::CITY::gn::3053281",
+      "host_feature_id": "HU212"
+    },
+    "CITY::gn::3044681": {
+      "city_id": "CITY::gn::3044681",
+      "stable_key": "id::CITY::gn::3044681",
+      "host_feature_id": "HU212"
+    },
+    "CITY::gn::3054646": {
+      "city_id": "CITY::gn::3054646",
+      "stable_key": "id::CITY::gn::3054646",
+      "host_feature_id": "HU212"
+    },
+    "CITY::gn::3096372": {
+      "city_id": "CITY::gn::3096372",
+      "stable_key": "id::CITY::gn::3096372",
+      "host_feature_id": "PL_POW_1611"
+    },
+    "CITY::gn::3084241": {
+      "city_id": "CITY::gn::3084241",
+      "stable_key": "id::CITY::gn::3084241",
+      "host_feature_id": "PL_POW_0808"
+    },
+    "CITY::gn::3085172": {
+      "city_id": "CITY::gn::3085172",
+      "stable_key": "id::CITY::gn::3085172",
+      "host_feature_id": "PL_POW_0403"
+    },
+    "CITY::ne::1159114919": {
+      "city_id": "CITY::ne::1159114919",
+      "stable_key": "id::CITY::ne::1159114919",
+      "host_feature_id": "RO225"
+    },
+    "CITY::gn::707099": {
+      "city_id": "CITY::gn::707099",
+      "stable_key": "id::CITY::gn::707099",
+      "host_feature_id": "UA_RAY_74538382B41206945038645"
     }
   },
   "generated_at": "2026-03-17T04:10:44.164493+00:00",
