@@ -1,7 +1,9 @@
 import { isExternalDataUrl, resolveDataUrl } from "./data_base_url.js";
 
 const BASE_PATH = "data/country_profiles/v1/";
-export const COUNTRY_PROFILE_SCENARIOS = Object.freeze(["tno_1962"]);
+// 剧本 → 图片目录。
+const IMAGE_FOLDERS = Object.freeze({ tno_1962: "tno_1962", hoi4_1936: "hoi4", hoi4_1939: "hoi4" });
+export const COUNTRY_PROFILE_SCENARIOS = Object.freeze(Object.keys(IMAGE_FOLDERS));
 
 const requests = new Map();
 const documents = new Map();
@@ -33,7 +35,7 @@ export function getLoadedCountryProfiles(scenarioId) {
 }
 
 export function getCountryProfileImagePath(scenarioId, imageId) {
-  return imageId ? `${BASE_PATH}${scenarioId}/${imageId}.webp` : "";
+  return imageId ? `${BASE_PATH}${IMAGE_FOLDERS[scenarioId]}/${imageId}.webp` : "";
 }
 
 export function setDataImageSource(image, path) {

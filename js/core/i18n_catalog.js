@@ -362,9 +362,17 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "GDP",
     "en": "GDP"
   },
+  "Deputy Leader": {
+    "zh": "副手",
+    "en": "Deputy Leader"
+  },
   "Head of Government": {
     "zh": "政府首脑",
     "en": "Head of Government"
+  },
+  "Head of State": {
+    "zh": "国家元首",
+    "en": "Head of State"
   },
   "High Command": {
     "zh": "最高统帅部",
