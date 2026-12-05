@@ -48,7 +48,7 @@ export function createScenarioInspectorController({
   getCountryState,
   storeVisualOpen,
   selectInspectorCountry,
-  getScenarioSubjectKindLabel,
+  formatSubjectRelation,
   getResolvedCountryColor,
   getScenarioSubjectChildrenForParent,
   getReleasableChildrenForParent,
@@ -92,7 +92,7 @@ export function createScenarioInspectorController({
     const meta = document.createElement("div");
     meta.className = "country-select-meta";
     const subjectLabel = !parentReturn && countryState.scenarioSubject
-      ? getScenarioSubjectKindLabel(countryState) : "";
+      ? formatSubjectRelation(countryState) : "";
     meta.textContent = subjectLabel ? `(${countryState.code}) · ${subjectLabel}` : `(${countryState.code})`;
     copy.appendChild(title);
     copy.appendChild(meta);
