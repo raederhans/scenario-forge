@@ -35,6 +35,7 @@ import { loadBathymetryImageBitmap } from "./renderer/bathymetry_texture_source.
 import { createOceanSurfacePattern } from "./renderer/ocean_surface_pattern.js";
 import { resolveWaterRegionOverride } from "./renderer/water_region_color.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
+import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision } from "./effective_country_membership.js";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "./renderer/cached_surface_coverage.js";
 import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
@@ -852,8 +853,8 @@ const getSelectionOverlayOwner = lazyOwner(() => createSelectionOverlayOwner({
   getTopojson: () => globalThis.topojson,
   getFeatureId,
   getEntityFeatureId,
-  getCountryFeatureIds: getFeatureIdsForOwner,
-  getCountryOutlineFeatureIds: (code) => getFeatureIdsForOwner(code, { includeShells: true }),
+  getCountryMembership: code => getEffectiveCountryMembership(runtimeState, code, { resolveBorderIdentity }),
+  getCountryMembershipRevision: () => getEffectiveCountryMembershipRevision(runtimeState),
   getDevGroup: () => rendererSurfaceHost.getDevSelectionGroup(),
   getInspectorGroup: () => rendererSurfaceHost.getInspectorHighlightGroup(),
   getPath: () => rendererSurfaceHost.getPathSvg(),

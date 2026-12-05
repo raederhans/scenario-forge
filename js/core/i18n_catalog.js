@@ -7051,6 +7051,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "当前数据未覆盖",
     "en": "No coverage in current data"
   },
+  "No current territory": {
+    "zh": "当前无领土",
+    "en": "No current territory"
+  },
   "No data yet.": {
     "zh": "暂无数据。",
     "en": "No data yet."
