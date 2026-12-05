@@ -379,6 +379,28 @@ export function getHierarchyGroupsForCode(code) {
   return getGeographicHierarchyGroups(runtimeState, code);
 }
 
+export function registerInspectorGroupResolver(getCountryState) {
+  registerRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", (code, featureId, groupId) => {
+    const countryState = getCountryState(code);
+    if (!countryState) return null;
+    const systems = countryState.groupSystems;
+    const systemId = runtimeState.ui.inspectorGroupSystemByCode?.[code] || systems[0]?.id;
+    const group = groupId
+      ? systems.flatMap(system => system.groups).find(group => group.id === groupId)
+      : findCountryGroupForFeature(systems, systemId, featureId);
+    if (!group) return null;
+    const resolveIdentity = runtimeState.resolveBorderIdentityFn;
+    const children = group.children.filter(id => {
+      const feature = runtimeState.landIndex.get(id);
+      const referenceOwner = runtimeState.activeScenarioId || runtimeState.mapSemanticMode === "blank"
+        ? getFeatureOwnerCode(feature || id) : getSharedFeatureCountryCode(feature);
+      return referenceOwner === code && resolveIdentity(id, feature) === code;
+    });
+    if (!children.length || (featureId && !children.includes(featureId))) return null;
+    return { id: group.id, label: getGroupDisplayLabel(group, runtimeState.currentLanguage, getDirectGeoLabel), children };
+  });
+}
+
 function applyVisualOverridesToFeatureIds(
   targetIds = [],
   color,
@@ -480,7 +502,7 @@ function clearVisualOverridesForFeatureIds(
   };
 }
 
-function applyHierarchyGroupWithMode(
+export function applyHierarchyGroupWithMode(
   group,
   {
     color,
@@ -1122,7 +1144,8 @@ function initSidebar({ render } = {}) {
   const renamedPlacesCache = { features: null, hasAny: false };
   const countryInspectorController = createCountryInspectorController({
     focusGeoBounds,
-    resolveInspectorGroup: (code, id) => callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", code, id),
+    resolveInspectorGroup: (code, id) => callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", code, id,
+      runtimeState.inspectorSelectionLevel === "group" ? runtimeState.inspectorSelectionGroupId : undefined),
     stepUpInspectorSelection: () => callRuntimeHook(runtimeState, "stepUpInspectorSelectionFn"),
     getInspectorFeatureLabel: (id) => getGeoFeatureDisplayLabel(runtimeState.landIndex.get(id)),
     hasScenarioRenamedPlaces: () => {
@@ -1255,18 +1278,7 @@ function initSidebar({ render } = {}) {
   };
 
   const getCountryState = (code) => latestCountryStatesByCode.get(code);
-  registerRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", (code, featureId) => {
-    const countryState = getCountryState(code);
-    if (!countryState) return null;
-    const systems = countryState.groupSystems;
-    const systemId = runtimeState.ui.inspectorGroupSystemByCode?.[code] || systems[0]?.id;
-    const group = findCountryGroupForFeature(systems, systemId, featureId);
-    return group ? {
-      id: group.id,
-      label: getGroupDisplayLabel(group, runtimeState.currentLanguage, getDirectGeoLabel),
-      children: group.children,
-    } : null;
-  });
+  registerInspectorGroupResolver(getCountryState);
 
   const appendActionSection = (
     container,
