@@ -1,0 +1,600 @@
+{
+  "MLD": {
+    "archetype": "protectorate_traditional",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年，哈桑·努拉丁二世在马累登基。首相穆罕默德·法里德·迪迪在新苏丹朝中继续执政，议事会沿用 1932 年成文宪法建立的议政制度。依照 1887 年的保护协定，苏丹管理岛内事务，对外关系经英国驻锡兰当局办理。",
+        "en": "Hassan Nooraddeen II took the throne in Malé in 1935. Muhammad Fareed Didi stayed on as prime minister, and the Majlis continued to sit under the constitutional arrangements introduced in 1932. Under the 1887 protectorate agreement the sultan governed the islands while external relations passed through the British authorities in Ceylon."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "新苏丹即位后，按马累的任官议事权、各环礁征收实物和组织船运的能力所作的政治力量估计。",
+          "en": "Estimated influence after the accession, based on appointments and deliberations in Malé and control of dues and shipping in the atolls."
+        },
+        "items": [
+          ["neutrality", "monarchism", 34, "Sultan Hassan Nooraddeen II and the Huraa court", "哈桑·努拉丁二世与胡拉王廷"],
+          ["neutrality", "authoritarian_conservatism", 28, "Prime Minister Fareed Didi and the ministerial households", "法里德·迪迪首相与执掌部务的家族"],
+          ["neutrality", "traditional_authority", 17, "Atoll chiefs and island headmen", "环礁长官与岛长"],
+          ["neutrality", "traditional_authority", 12, "Malé merchants in the dried tuna trade", "马累经营鱼干贸易的商户"],
+          ["neutrality", "traditional_authority", 9, "Chief qadi and island religious teachers", "首席卡迪与各岛经师"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "partial"],
+        "press": ["official", "partial"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "general"],
+        "education": ["church_private", "general"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "basic",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1937 年修订宪法后，哈桑·努拉丁二世仍在位，法里德·迪迪首相主持部务。各岛把熏干的鲣鱼运到马累，商船再销往科伦坡，回航时带来大米和布匹。王廷的税收和岛民的口粮，都要靠这条通往锡兰的航线。",
+        "en": "Under the constitution revised in 1937, Hassan Nooraddeen II remains on the throne and Prime Minister Fareed Didi runs the government. Islanders bring cured skipjack to Malé for shipment to Colombo, and ships return with rice and cloth. Both the court's revenues and the islanders' food supply depend on this route to Ceylon."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "按苏丹在位数年后内阁办理日常政务、马累商户掌握对锡兰贸易及环礁长官执行命令的政治力量估计。",
+          "en": "Estimated influence after several years of the reign, weighing the ministry's day-to-day authority, the Malé merchants’ trade with Ceylon and the atoll chiefs’ local powers."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 32, "Fareed Didi's ministry and its officials in Malé", "法里德·迪迪内阁与马累官员"],
+          ["neutrality", "monarchism", 30, "Hassan Nooraddeen II and the palace households", "哈桑·努拉丁二世与宫廷家族"],
+          ["neutrality", "traditional_authority", 17, "Atoll chiefs and island headmen", "环礁长官与岛长"],
+          ["neutrality", "traditional_authority", 13, "Merchants supplying the Colombo fish market", "向科伦坡供应鱼干的商户"],
+          ["neutrality", "traditional_authority", 8, "Qadis and religious teachers", "卡迪与经师"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "partial"],
+        "press": ["official", "partial"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "general"],
+        "education": ["church_private", "general"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "basic",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：1936 年剧本列 democratic。成文宪法和议事会限制了苏丹的部分权力，首相与大臣却仍出自马累少数家族，故以王廷为执政力量。1939 年内阁与王廷仍共同执政，估计份额侧重日常部务。",
+      "议事会兼有选任与非选任成员，显贵代表档近似反映其构成。卡迪兼理教法审判；教育取岛上家庭和经师教授迪维希文、诵读《古兰经》的传统。缺乏全国识字统计。",
+      "农业栏仅衡量岛上的椰园和粮食种植，主要商品来自海上渔业。币制栏取本地银币与输入的卢比并用。",
+      "两期均由苏丹、法里德·迪迪首相掌政。哈桑·法里德·迪迪所列三项部务缺少逐项任命日期，暂保留。王室卫队与地方船只尚不足以据此指认三个独立军种的首长。"
+    ]
+  },
+  "NEP": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1934 年大地震过去近两年，加德满都谷地仍在重建。朱达·舒姆谢尔·拉纳以世袭首相身份掌管国库和军队，决定赈贷与工程用款。特里布万国王留在纳拉扬希蒂宫，政府任命循拉纳家族的长幼与支系安排。",
+        "en": "Nearly two years after the earthquake of 1934, reconstruction continues in the Kathmandu Valley. Hereditary prime minister Juddha Shumsher Rana controls the treasury and the army and directs spending on relief loans and reconstruction. King Tribhuvan remains at Narayanhiti Palace while senior appointments follow rank and lineage within the Rana family."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "拉纳世袭首相制下的政治力量估计，按首相支配的任命权、将领掌兵权及地方地租收入划分。",
+          "en": "Estimated influence under the hereditary Rana premiership, weighing appointments, military commands and income from land grants."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 45, "Juddha Shumsher's household and the Rana secretariat", "朱达·舒姆谢尔家门与拉纳首相署"],
+          ["neutrality", "military_dictatorship", 23, "Senior Rana commanders in the succession roll", "列入继承顺位的拉纳高级将领"],
+          ["neutrality", "traditional_authority", 15, "Birta grantees and district revenue intermediaries", "比尔塔封地持有人与地方包税人"],
+          ["neutrality", "monarchism", 10, "King Tribhuvan and the Shah court", "特里布万国王与沙阿王廷"],
+          ["neutrality", "traditional_authority", 7, "Court Brahmins and religious endowments", "宫廷婆罗门与宗教地产管理人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["official", "general"],
+        "assembly": ["banned", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["gendarmerie", "partial"],
+        "immigration": ["closed", "partial"],
+        "education": ["restricted", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["none", "general"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["military_rule", "general"],
+        "industry_control": ["light", "partial"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "比拉德讷格尔的黄麻厂已开始加工特莱平原的黄麻，1937 年开业的尼泊尔银行为商人办理存款和信贷。朱达·舒姆谢尔仍掌握军政大权。坦卡·普拉萨德·阿查里雅等人于 1936 年秘密成立尼泊尔人民委员会，主张结束拉纳家族的世袭统治。",
+        "en": "The Biratnagar jute mill is processing fibre from the Tarai, and Nepal Bank, opened in 1937, takes deposits and extends credit to merchants. Juddha Shumsher retains control of the army and government. Tanka Prasad Acharya and his associates founded the clandestine Nepal Praja Parishad in 1936 to end hereditary Rana rule."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "朱达执政中期的政治力量估计，计入特莱工商业和加德满都地下反拉纳组织的有限影响。",
+          "en": "Estimated influence under Juddha, including the limited weight of emerging Tarai industry and the clandestine opposition in Kathmandu."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 43, "Juddha Shumsher and the prime minister's secretariat", "朱达·舒姆谢尔与首相署"],
+          ["neutrality", "military_dictatorship", 22, "Rana generals led by Padma Shumsher", "以帕德马·舒姆谢尔为首的拉纳将领"],
+          ["neutrality", "traditional_authority", 14, "Birta landlords and district revenue officials", "比尔塔地主与地方税吏"],
+          ["neutrality", "monarchism", 10, "Tribhuvan and the Shah palace circle", "特里布万与沙阿宫廷人士"],
+          ["neutrality", "traditional_authority", 6, "Court Brahmins and temple trustees", "宫廷婆罗门与寺产管理人"],
+          ["democratic", "conservatism", 3, "Biratnagar mill promoters and Tarai merchants", "比拉德讷格尔办厂人士与特莱商人"],
+          ["democratic", "liberalism", 2, "Nepal Praja Parishad (underground)", "尼泊尔人民委员会（地下）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["official", "general"],
+        "assembly": ["banned", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["gendarmerie", "partial"],
+        "immigration": ["closed", "partial"],
+        "education": ["restricted", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["none", "general"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["military_rule", "general"],
+        "industry_control": ["state_holding", "partial"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "拉纳家将首相、军衔和继承顺位联系在一起。首相署和高级将领分别按政令与军队指挥权计份额。沙阿王廷的影响来自君主的正统地位。",
+      "比尔塔是由王权授予的免税或享有征收权的地产，另有国有地和寺产。奴隶制已于 1920 年代废除，徭役栏记录其后仍有征用人夫、运输劳役的做法。",
+      "1939 年工商业份额取首家银行和黄麻厂带来的局部变化。山区运输仍靠驮畜和人力，全国工业设备继续取手工作坊。",
+      "两期第一席为掌政的朱达，第二席展示国王特里布万。按现表，1936 年外交由凯萨尔经办，1939 年外交、财政与内务均列巴哈杜尔；家族内部各职交接月份待考。陆军列帕德马，两期均无本国海、空军司令可列。"
+    ]
+  },
+  "SIA": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 3 月，拉玛七世退位，年幼的阿南塔·玛希敦在瑞士继承王位，曼谷由摄政代行王权。帕凤首相维系人民党军人和文官的合作，比里·帕侬荣主持内政。国民议会一半议员由各府间接选出，另一半由委任产生。",
+        "en": "Rama VII abdicated in March 1935. The young Ananda Mahidol succeeded him while living in Switzerland, leaving regents to exercise royal authority in Bangkok. Prime Minister Phahon holds the military and civilian wings of the People’s Party together, with Pridi Banomyong at Interior and an Assembly divided equally between indirectly elected and appointed members."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1933 年国民议会间接选举只产生半数议席。按人民党内各派、摄政机关和民选议员影响内阁的能力所作的政治力量估计。",
+          "en": "Estimated influence on the cabinet of the People's Party factions, the regency and provincial deputies. The 1933 indirect election filled half the Assembly."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 30, "People’s Party senior officers around Phraya Phahon", "人民党内以帕凤为首的资深军官"],
+          ["democratic", "social_liberalism", 23, "Pridi Banomyong and the civilian wing of the People’s Party", "比里·帕侬荣与人民党文官派"],
+          ["neutrality", "military_dictatorship", 19, "Defence Minister Phibun and the younger army officers", "国防部长披汶与少壮陆军军官"],
+          ["neutrality", "monarchism", 14, "Regents and constitutional royalists", "摄政与拥护立宪王室的人士"],
+          ["democratic", "liberalism", 14, "Independents among the elected provincial deputies", "各府民选议员中的独立人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["universal", "partial"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["military_rule", "general"]
+      },
+      "development": {
+        "army_quality": "factions",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "military_regime",
+      "summary": {
+        "zh": "披汶在 1938 年 12 月接替帕凤出任总理，比里在新内阁掌财政。1939 年 6 月 24 日，政府颁布第一号文化训令，宣布对内对外改称泰国。军方在内阁居首，去年 11 月直选产生的议员仍与委任议员同席。",
+        "en": "Phibun succeeded Phahon as prime minister in December 1938, with Pridi taking the finance portfolio. On 24 June 1939 the government issued its first cultural mandate, prescribing Thailand as the country's name at home and abroad. Officers dominate the cabinet, while deputies directly elected last November still sit alongside appointed members."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1938 年 11 月大选中候选人以个人身份竞选民选半数议席。按披汶组阁后军方、文官与议员的政治力量估计。",
+          "en": "Estimated political influence under Phibun. Candidates stood as individuals in the November 1938 election for the elective half of the Assembly."
+        },
+        "items": [
+          ["fascism", "statism_militarism", 41, "Phibun and the nationalist army wing of the People’s Party", "披汶与人民党内的陆军民族主义派"],
+          ["democratic", "social_liberalism", 21, "Pridi and civilian constitutional reformers", "比里与主张宪政改革的文官"],
+          ["democratic", "liberalism", 16, "Independently elected provincial representatives", "各府独立民选议员"],
+          ["neutrality", "authoritarian_conservatism", 13, "Senior officers associated with former premier Phahon", "与前总理帕凤关系密切的资深军官"],
+          ["neutrality", "monarchism", 9, "Regency council and royalist officials", "摄政委员会与保王派官员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"],
+        "franchise": ["universal", "partial"],
+        "press": ["propaganda", "partial"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"],
+        "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["military_rule", "strict"],
+        "minorities": ["assimilation", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "人民党是 1932 年政变的军人和文官联盟。1933 年的间接选举与 1938 年的直接选举均有独立候选人，但没有可供换算的全国政党票数，议会另有等额委任席。普选档指男女均可参加民选部分。",
+      "1939 年军国主义份额只计披汶一派。比里仍在内阁，独立议员可就预算投票，摄政也继续代行王权。宣传档取国家广播与文化训令，私人报业仍在。",
+      "初等教育已有义务教育法，入学机会随城乡而异。设备按曼谷碾米、修造和公共事业所用动力判断；稻作区多用水牛。",
+      "两期第一席为总理，第二席为阿南塔国王。1939 年 8 月按现表由披汶兼外交和内政，比里掌财政。航空一栏在 1936 年对应陆军航空部门，1937 年独立成军后才对应空军。"
+    ]
+  },
+  "LIB": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "费尔南多波强征劳工丑闻迫使金总统在 1930 年辞职，继任的埃德温·巴克利仍须应付内地酋长对征工的申诉和海外债权人的催款。哈贝尔的凡士通种植园已经出胶，蒙罗维亚政府既需要这笔贸易，也必须从海关收入中偿付 1926 年贷款。",
+        "en": "President King resigned in 1930 over the recruitment of forced labour for Fernando Po. His successor Edwin Barclay still faces grievances over labour requisitions in the hinterland and demands from foreign creditors. Rubber is flowing from Firestone's Harbel plantation, while the government in Monrovia must service its 1926 loan from customs receipts."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "真辉格党长期控制提名与公职、选举局限于少数有资格男子之下的政治力量估计，兼计内地征税与特许经营权。",
+          "en": "Estimated political influence under True Whig control of nominations and offices and a restricted male electorate, including hinterland tax collection and concession interests."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 44, "President Barclay and the True Whig officeholders", "巴克利总统与真辉格党在任官员"],
+          ["democratic", "conservatism", 17, "Coastal merchant and landholding families", "沿海商人及有产家族"],
+          ["neutrality", "traditional_authority", 17, "Hinterland paramount chiefs and clan chiefs", "内地大酋长与氏族首领"],
+          ["neutrality", "authoritarian_conservatism", 12, "Firestone concession and foreign loan representatives", "凡士通特许公司与外债代表"],
+          ["neutrality", "authoritarian_conservatism", 6, "Liberian Frontier Force officers", "利比里亚边防军军官"],
+          ["neutrality", "traditional_authority", 4, "Mission churches and school boards", "教会传教团与学校董事会"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"],
+        "franchise": ["census", "strict"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "education": ["church_private", "general"],
+        "health": ["charity", "general"],
+        "penal": ["prisons", "partial"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "partial"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "巴克利在 1939 年总统选举中连任，真辉格党的提名实际上已决定结果。哈贝尔的橡胶从港口运往海外，海关和种植园是财政谈判的焦点。内地居民向政府缴纳茅屋税，多数人却没有票选总统的资格。",
+        "en": "Barclay secured another term in the 1939 presidential election, the outcome effectively settled by the True Whig nomination. Rubber leaves Harbel for overseas markets, and customs receipts and the plantations loom large in fiscal negotiations. Hinterland households pay hut tax, yet most of their members have no vote in the presidential contest."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1939 年总统选举缺少竞争。按巴克利连任后执政集团的任官权、橡胶特许经营与内地征收权所作的政治力量估计。",
+          "en": "Estimated influence after the uncompetitive 1939 presidential election, based on patronage under Barclay, rubber concessions and revenue collection in the interior."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 48, "Barclay administration and the True Whig nomination committees", "巴克利政府与真辉格党提名机构"],
+          ["neutrality", "traditional_authority", 16, "Paramount chiefs acting through district commissioners", "与区专员交涉的内地大酋长"],
+          ["democratic", "conservatism", 14, "Coastal merchants and property-owning voters", "沿海商人与有产选民"],
+          ["neutrality", "authoritarian_conservatism", 13, "Firestone management and loan representatives", "凡士通管理层与贷款代表"],
+          ["neutrality", "authoritarian_conservatism", 6, "Liberian Frontier Force officers", "利比里亚边防军军官"],
+          ["neutrality", "traditional_authority", 3, "Mission congregations and educators", "教会团体与教会教育界"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"],
+        "franchise": ["census", "strict"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "education": ["church_private", "general"],
+        "health": ["charity", "general"],
+        "penal": ["prisons", "partial"],
+        "women": ["working", "general"],
+        "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "partial"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "partial"],
+        "forced_labour": ["corvee", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期都列 democratic。共和国保有总统、两院和选举，真辉格党却把持提名与官职，选民限于少数有产男性。按其实际掌政方式列保守威权主义，并显式指定该党。",
+      "边防军是总统向内地征税、维持秩序的工具，其军官未另行组阁。凡士通与贷方的份额指在财政和用工谈判中的影响。",
+      "土地栏按内地村社和氏族的土地使用权判断；沿海另有私有地产，哈贝尔橡胶园持长期租约。劳役栏取地方征用人夫的残余，向费尔南多波输出劳工的旧制已被追查。货币栏按流通的英属西非镑与英镑区的联系近似归类。",
+      "两期第二席均取副总统小詹姆斯·斯基弗林·史密斯，外交由格赖姆斯主管。财政和内务沿用任期表。边防军存在，但缺少足以落实到书签日的司令任命材料；海、空军首长空栏保留。"
+    ]
+  },
+  "AFA": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "意大利从厄立特里亚入侵埃塞俄比亚后，阿瓦什河下游的奥萨仍由穆代托王朝统治。苏丹穆罕默德·亚约要靠阿法尔氏族长老召集随从，也要同往来绍阿高地和塔朱拉湾的商队首领商定通路。对河岸耕户和迁徙牧民来说，集市、水井和旱季牧场都牵涉到氏族之间的约定。",
+        "en": "Since the Italian invasion of Ethiopia from Eritrea, the Mudaito dynasty has retained control of Aussa on the lower Awash. Sultan Mahammad Yayyo relies on Afar elders to muster followers and on caravan leaders to negotiate passage between the Shewa highlands and the Gulf of Tadjoura. For riverbank cultivators and mobile herders alike, access to markets, wells and dry-season grazing depends on agreements between clans."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "穆代托苏丹统治下的政治力量估计，按王族裁决、氏族动员、商队经营和宗教调解的影响划分。",
+          "en": "Estimated political forces under the Mudaito sultan, divided by dynastic arbitration, clan mobilisation, caravan trade and religious mediation."
+        },
+        "items": [
+          ["neutrality", "monarchism", 36, "Mahammad Yayyo and the Mudaito ruling household", "穆罕默德·亚约与穆代托王族"],
+          ["neutrality", "traditional_authority", 28, "Afar lineage elders and pastoral clan assemblies", "阿法尔宗族长老与牧民氏族会议"],
+          ["neutrality", "traditional_authority", 14, "Riverine headmen of the lower Awash settlements", "阿瓦什河下游农耕聚落首领"],
+          ["neutrality", "traditional_authority", 13, "Caravan organisers and livestock traders", "驼队领队与牲畜商人"],
+          ["neutrality", "traditional_authority", 9, "Muslim judges and religious mediators", "穆斯林法官与宗教调解人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "general"],
+        "education": ["church_private", "partial"],
+        "health": ["none", "general"],
+        "penal": ["customary", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["none", "general"],
+        "pensions": ["none", "general"],
+        "child_labour": ["legal", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "industry_control": ["laissez_faire", "general"],
+        "land": ["communal", "general"],
+        "training": ["drill", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "pre_industrial",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "奥萨处在埃塞俄比亚宗主权声索范围内，地方裁判、牧场使用与武装召集仍由苏丹和氏族处理。此处按本地传统君主制判断。土地栏主要指牧地和水源的氏族权利，河谷灌溉田另有王族和家庭使用权。",
+      "教育栏近似表示经师授课。司法栏取阿法尔习惯法，婚姻、继承也受伊斯兰法影响；全国识字和卫生水平缺乏可量化的统计。",
+      "1936 年领袖沿用穆罕默德·亚约。任期表中的哈马迪·亚约在第二席按副手解释，兼列的外交和治安职责及苏丹理财，均难核实为分立部职。武装随从由王族和氏族召集，未见独立军种首长的可靠姓名。"
+    ]
+  },
+  "ETH": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 10 月意军从厄立特里亚和意属索马里侵入埃塞俄比亚，11 月占领北方的默克莱。12 月，伊姆鲁公爵的部队在塔卡泽河一带反攻，海尔·塞拉西则在德西设立大本营。皇帝从各省征集粮秣和兵员，军队大多仍随本省领主出征。",
+        "en": "Italy invaded from Eritrea and Italian Somaliland in October 1935 and took Mekelle in the north in November. In December Ras Imru's forces counterattacked around the Tekeze River, while Haile Selassie maintained his headquarters at Dessie. The emperor calls on the provinces for food and men, most of whom go to war under their own provincial lords."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1931 年宪法和战时征召制度下的政治力量估计，按皇帝任命权、各省供兵权及教会土地与威望划分。",
+          "en": "Estimated influence under the 1931 constitution and wartime levies, based on imperial appointments, provincial forces and the lands and standing of the Church."
+        },
+        "items": [
+          ["neutrality", "monarchism", 37, "Haile Selassie, the imperial court and the Guard", "海尔·塞拉西、皇廷与帝国卫队"],
+          ["neutrality", "traditional_authority", 26, "Provincial armies of Ras Kassa, Ras Seyoum and Ras Imru", "卡萨、塞尤姆和伊姆鲁诸公爵的省军"],
+          ["neutrality", "traditional_authority", 15, "Gult revenue holders and district notables", "享有古尔特征赋权者与地方显贵"],
+          ["neutrality", "clerical_authoritarianism", 13, "Ethiopian Orthodox bishops, monasteries and clergy", "埃塞俄比亚正教会主教、修院与教士"],
+          ["neutrality", "conservative_nationalism", 9, "Central ministries and foreign-educated reformers", "中央各部与留学归国的改革官员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["notables", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["traditional", "general"],
+        "minorities": ["assimilation", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "child_labour": ["legal", "general"],
+        "forced_labour": ["slavery", "partial"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["army_autonomy", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "contested"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1936",
+        "current": ["Asfaw Wossen", "阿斯法·沃森"],
+        "suggested": ["Haile Selassie I", "海尔·塞拉西一世（兼掌政府）"],
+        "basis": "1931 年宪制下皇帝任免部长，战时仍亲掌政府。阿斯法·沃森是皇太子，领有沃洛省职务。此栏按政府首脑展示，将皇太子列为政府首脑有误。"
+      }
+    ],
+    "notes": ["1931 年宪法设置上下两院，上院由皇帝任命，下院在过渡期由地方贵族和首领推举。议席无法衡量各省实际可调遣的兵力，故采用估计。", "土地栏近似表示贵族、教会及受封者享有的征赋权，北部另有按亲族继承的土地权利。帝国限制奴隶交易、释放部分奴隶后，国内仍有家内奴役。货币栏依据银塔勒的广泛使用。", "霍莱塔军校和受外国教官训练的卫队代表少数正规部队，主体仍为地方征召兵。行政发展取战时的边地失守与中央征发受阻。", "赫鲁伊主管外交，穆卢格塔是战争大臣兼北线统帅之一，罗宾逊主持规模很小的航空队。当时埃塞俄比亚是内陆国，未设海军。财政栏的确切职衔仍待考，治安栏的阿贝贝·阿雷盖按首都警务负责人理解。"]
+  }
+}

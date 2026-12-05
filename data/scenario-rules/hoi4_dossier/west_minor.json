@@ -1,0 +1,873 @@
+{
+  "AUS": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1934 年二月内战后，维也纳的工人俱乐部被查封，社会民主党转入地下。舒施尼格凭五月宪法执政，副总理施塔海姆贝格则兼掌祖国阵线和家乡卫队；两人都要守住奥地利的独立，却各有一班听命于自己的干部。",
+        "en": "After the fighting of February 1934, the workers’ clubs of Vienna were closed and the Social Democrats went underground. Schuschnigg governed under the May Constitution, while Vice-Chancellor Starhemberg headed both the Fatherland Front and the Heimwehr. Both men sought to preserve Austrian independence, but each had his own following."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1934 年五月宪法下的政治力量估计，分列祖国阵线内的总理派与家乡卫队，并计入遭取缔的反对党。",
+          "en": "Estimated political influence under the May Constitution of 1934, distinguishing the chancellor’s camp from the Heimwehr within the Fatherland Front and including outlawed opponents."
+        },
+        "items": [
+          ["neutrality", "clerical_authoritarianism", 37, "Fatherland Front (chancellery and former Christian Social cadres)", "祖国阵线（总理派与原基督教社会党干部）"],
+          ["fascism", "fascism", 16, "Starhemberg’s Heimwehr", "施塔海姆贝格的家乡卫队"],
+          ["democratic", "social_democracy", 21, "Revolutionary Socialists and underground free trade unions", "革命社会主义者与地下自由工会"],
+          ["fascism", "national_socialism", 15, "Austrian National Socialists (illegal)", "奥地利纳粹党（非法）"],
+          ["neutrality", "monarchism", 7, "Habsburg legitimists and restoration societies", "哈布斯堡正统派与复辟团体"],
+          ["communism", "marxism_leninism", 4, "Communist Party of Austria (underground)", "奥地利共产党（地下）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["tolerant_establishment", "strict"],
+        "policing": ["political_police", "strict"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "strict"],
+        "unions": ["corporatist", "strict"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"],
+        "arms_limits": ["treaty_bound", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "advanced",
+        "literacy": "tertiary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "舒施尼格任总理，施塔海姆贝格当时仍是祖国阵线领袖。按实际施政列总理派为执政力量，家乡卫队的组织影响另计。",
+      "1934 年宪法下的联邦议会以各咨询机构的代表组成，原有普选国民议会已停止运作。圣日耳曼条约尚约束兵役，空军却已公开活动。",
+      "任期表以总理为首位，第二席显示联邦总统米克拉斯。奥地利没有独立海军。"
+    ]
+  },
+  "BEL": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "范泽兰把天主教徒、工党和自由党都拉进了内阁。1935 年春比利时法郎贬值后，安特卫普港的出口商松了一口气；政府又设银行委员会，让存款银行接受监督。",
+        "en": "Van Zeeland brought Catholics, Labour and Liberals into his cabinet. Devaluation in the spring of 1935 gave Antwerp’s exporters some relief, and the government set up a Banking Commission to supervise deposit banks."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1932 年 11 月 27 日众议院选举，以当选议席占全部 187 席的比例计算。",
+          "en": "Seats won in the Chamber election of 27 November 1932, as a share of all 187 seats."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 42.25, "Catholic Union of Belgium", "比利时天主教联盟"],
+          ["democratic", "social_democracy", 39.04, "Belgian Labour Party", "比利时工党"],
+          ["democratic", "liberalism", 12.83, "Liberal Party", "自由党"],
+          ["democratic", "regionalism", 4.28, "Flemish nationalist lists (Front Party and allies)", "弗拉芒民族派名单（阵线党及盟友）"],
+          ["communism", "marxism_leninism", 1.6, "Communist Party of Belgium", "比利时共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "4 月 2 日大选后，皮埃洛由天主教与自由党两派组阁，工党退出执政，德格雷勒的雷克斯党在众议院只剩四席。利奥波德三世坚持独立外交，列日以北新开通的阿尔贝运河也成了国防计划中的一道屏障。",
+        "en": "After the election of 2 April, Pierlot formed a Catholic–Liberal cabinet without Labour, and Degrelle’s Rexists were reduced to four deputies. Leopold III maintained Belgium’s independent foreign policy, and the newly opened Albert Canal north of Liège doubled as a line of defence."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1939 年 4 月 2 日众议院选举，各名单所得议席占 202 席的比例。",
+          "en": "Seats won by each list in the Chamber election of 2 April 1939, out of 202."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 36.14, "Catholic Bloc (Flemish and Francophone wings)", "天主教集团（弗拉芒与法语两翼）"],
+          ["democratic", "social_democracy", 31.68, "Belgian Labour Party", "比利时工党"],
+          ["democratic", "liberalism", 16.34, "Liberal Party", "自由党"],
+          ["fascism", "ultranationalism", 8.42, "Flemish National Union (VNV)", "弗拉芒民族联盟"],
+          ["communism", "marxism_leninism", 4.46, "Communist Party of Belgium", "比利时共产党"],
+          ["fascism", "rexism", 1.98, "Rex", "雷克斯党"],
+          ["democratic", "regionalism", 0.98, "Other constituency lists", "其他选区名单"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["forty", "partial"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "partial"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "天主教各组织依当届选举名称合并。1932 年的弗拉芒议席按当时参选名单归类，1933 年才成立的弗拉芒民族联盟单列于 1939 年。",
+      "本土男子投票兼具普选与强制性质。妇女已能参加市镇选举，只有少数战争遗属等可投国会选票。1936 年罢工后，四十小时周先在矿山等行业推行。",
+      "殖民身份和劳役项指比属刚果。本土以宪法保障宗教自由，各教派仍接受公共经费。两期书签均早于 1939 年秋重建海军部队。"
+    ]
+  },
+  "HOL": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "科莱恩靠天主教、正统新教和自由派各党的议员维持内阁，面对失业仍坚持盾币的黄金平价。财政大臣奥德压缩开支，失业者则被派往围垦、修路等以工代赈项目。",
+        "en": "Colijn’s cabinet depended on Catholic, orthodox Protestant and liberal deputies. Despite mass unemployment he held the guilder to its gold parity. Finance Minister Oud cut spending while relief schemes put the unemployed to work on reclamation and roads."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933 年 4 月 26 日第二院大选，份额为当选席数占 100 席的比例。",
+          "en": "Seats won in the Second Chamber election of 26 April 1933, out of 100."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 28, "Roman Catholic State Party (RKSP)", "罗马天主教国家党"],
+          ["democratic", "social_democracy", 22, "Social Democratic Workers’ Party (SDAP)", "社会民主工党"],
+          ["democratic", "christian_democracy", 14, "Anti-Revolutionary Party (ARP)", "反革命党"],
+          ["democratic", "conservatism", 10, "Christian Historical Union (CHU)", "基督教历史联盟"],
+          ["democratic", "liberalism", 7, "Liberal State Party (Freedom League)", "自由国家党（自由联盟）"],
+          ["democratic", "social_liberalism", 6, "Free-thinking Democratic League (VDB)", "自由思想民主联盟"],
+          ["communism", "marxism_leninism", 4, "Communist Party of Holland", "荷兰共产党"],
+          ["democratic", "conservatism", 9, "Minor confessional and protest lists, including the Reformed Political Party", "宗派小党及抗议名单（含改革宗政治党）"]
+        ],
+        "ruling": 2
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["partial", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "partial"],
+        "monetary": ["gold_standard", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "科莱恩最后一届内阁在第二院遭到否决。8 月 10 日，威廉明娜女王任命德海尔组阁，社会民主工党首度入阁，阿尔巴尔达掌国防，范登滕佩尔掌社会事务。",
+        "en": "Colijn’s last cabinet lost its test in the Second Chamber. On 10 August Queen Wilhelmina appointed De Geer to head a cabinet that included Social Democratic Labour ministers for the first time. Albarda took Defence and Van den Tempel took Social Affairs."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1937 年 5 月 26 日第二院大选，份额为当选席数占 100 席的比例。自由派两党合计 10 席。",
+          "en": "Seats won in the Second Chamber election of 26 May 1937, out of 100. The two liberal lists held ten seats between them."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 31, "Roman Catholic State Party (RKSP)", "罗马天主教国家党"],
+          ["democratic", "social_democracy", 23, "Social Democratic Workers’ Party (SDAP)", "社会民主工党"],
+          ["democratic", "christian_democracy", 17, "Anti-Revolutionary Party (ARP)", "反革命党"],
+          ["democratic", "liberalism", 10, "Free-thinking Democratic League (6) and Liberal State Party (4)", "自由思想民主联盟（6 席）与自由国家党（4 席）"],
+          ["democratic", "conservatism", 8, "Christian Historical Union (CHU)", "基督教历史联盟"],
+          ["fascism", "fascism", 4, "National Socialist Movement (NSB)", "民族社会主义运动"],
+          ["communism", "marxism_leninism", 3, "Communist Party of the Netherlands", "荷兰共产党"],
+          ["democratic", "christian_democracy", 4, "Reformed Political Party and Christian Democratic Union (two seats each)", "改革宗政治党与基督教民主联盟（各 2 席）"]
+        ],
+        "ruling": 4
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["refused", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["native_code", "strict"],
+        "homosexuality": ["partial", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "navy_chief",
+        "bookmark": "hoi4_1939",
+        "current": "Johannes Theodorus Furstner",
+        "suggested": "Johan Theodorus Furstner（约翰·特奥多鲁斯·菲尔斯特纳）",
+        "basis": "时任海军参谋长、后任伦敦流亡政府海军大臣的 Furstner 名为 Johan Theodorus，现表把 Johan 展开成了 Johannes。"
+      }
+    ],
+    "notes": [
+      "两次最大党都是罗马天主教国家党。1936 年首相科莱恩属反革命党，1939 年首相德海尔属基督教历史联盟，分别点名其所属党。",
+      "1933 年小名单含性质相异的抗议党，以其中席数较多的宗派保守派归类。1937 年分别合列自由派和两个较小的新教政党。",
+      "1911 年刑法第 248bis 条对同性关系另设较高的同意年龄。殖民身份指荷属东印度按欧洲人、外来东方人及土著区分的法律身份。",
+      "荷兰在 1936 年 9 月放弃黄金平价。1938 年底难民入境进一步收紧，仍有获准入境的儿童和个案例外。"
+    ]
+  },
+  "LIE": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "弗朗茨一世在位，霍普的进步公民党政府依靠议会多数执政。元旦这一天，基督教社会人民党与祖国服务团合并成立祖国联盟，准备以一张名单挑战执政党。",
+        "en": "Franz I was prince, and Josef Hoop’s Progressive Citizens’ government held a majority in the Landtag. On New Year’s Day the Christian-Social People’s Party and the Homeland Service united as the Patriotic Union to challenge the government on a common ticket."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1932 年议会大选，以 15 席计。两党取得全部席位，院外组织按零席显示。",
+          "en": "Seats in the 15-member Landtag elected in 1932. Two parties took every seat. Extra-parliamentary forces are shown with zero seats."
+        },
+        "items": [
+          ["democratic", "conservatism", 73.33, "Progressive Citizens’ Party (FBP)", "进步公民党"],
+          ["democratic", "christian_democracy", 26.67, "Christian-Social People’s Party (now part of the Patriotic Union)", "基督教社会人民党（现并入祖国联盟）"],
+          ["neutrality", "monarchism", 0, "Princely House of Liechtenstein", "列支敦士登亲王家族"],
+          ["democratic", "social_democracy", 0, "Liechtenstein Workers’ Association", "列支敦士登工人协会"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "strict"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["gold_standard", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "3 月 24 日，列支敦士登德意志民族运动企图推动并入德国，当地警察和反对合并的居民阻止了行动。霍普的进步公民党与祖国联盟提出共同名单，十五个议席按八比七分配，没有举行投票。5 月，民众在瓦杜兹向弗朗茨·约瑟夫二世宣誓效忠。",
+        "en": "On 24 March local police and opponents of annexation stopped the German National Movement’s attempt to bring about union with Germany. Hoop’s Progressives and the Patriotic Union divided the fifteen Landtag seats eight to seven on an unopposed ticket. In May the population paid homage to Franz Joseph II in Vaduz."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1939 年两党协议名单未经投票当选后的政治力量估计，计入亲王与院外的亲德运动。",
+          "en": "Estimated political influence after the two governing parties returned an agreed slate without a ballot in 1939, including the prince and the extra-parliamentary pro-German movement."
+        },
+        "items": [
+          ["democratic", "conservatism", 41, "Progressive Citizens’ Party (Hoop)", "进步公民党（霍普派）"],
+          ["democratic", "christian_democracy", 32, "Patriotic Union (deputy premier Alois Vogt)", "祖国联盟（副首相阿洛伊斯·福格特）"],
+          ["neutrality", "monarchism", 22, "Franz Joseph II and the princely household", "弗朗茨·约瑟夫二世及宫廷"],
+          ["fascism", "national_socialism", 5, "German National Movement in Liechtenstein (VDBL)", "列支敦士登德意志民族运动"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["manhood", "partial"],
+        "press": ["free", "partial"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "strict"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均标为 neutrality。1921 年宪法下亲王有实权，但霍普依靠进步公民党执政，1938 年起与祖国联盟联合执政，两期均指定霍普所属的议会保守党。",
+      "1936 年沿用 1932 年两党所得的 11 席与 4 席。宫廷和工人协会列零席，仅表示它们没有独立党团。1939 年份额反映协议选举后的实际影响，不能用来还原八比七的议席。",
+      "1868 年已裁撤常备军，1921 年宪法仍保留紧急时的国民防卫义务，军队发展项据此借用征召兵档。日常治安由警察负责。货币按通行的瑞士法郎。"
+    ]
+  },
+  "LUX": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "贝希的右翼党内阁既要照顾北部小农，也要保住南部钢厂的出口。比利时在 1935 年将法郎贬值约 28%，卢森堡在杜蓬主持财政时只贬了约 10%，两种原先等值的法郎在同一个经济联盟里有了不同身价。",
+        "en": "Bech’s Right Party cabinet had to answer both to northern smallholders and to the export steelworks of the south. When Belgium devalued by about 28 per cent in 1935, Luxembourg, with Dupong at Finance, devalued by only about 10 per cent. The two francs that had circulated at par in the economic union were now worth different amounts."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1934 年 6 月 3 日众议院分区改选。以该轮改选后的全院议席比例为口径，按政治家族合并取约数，计入当选后资格遭否决的共产党议席。",
+          "en": "Approximate shares of Chamber seats after the partial election of 3 June 1934, grouping related lists and counting the Communist mandate as elected, before its invalidation."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 46, "Party of the Right", "右翼党"],
+          ["democratic", "social_democracy", 27, "Luxembourg Workers’ Party", "卢森堡工人党"],
+          ["democratic", "liberalism", 15, "Radical Liberal Party and allied liberal deputies", "激进自由党及自由派盟友"],
+          ["communism", "marxism_leninism", 2, "Communist Party of Luxembourg (Zénon Bernard’s mandate)", "卢森堡共产党（泽农·贝尔纳当选席）"],
+          ["democratic", "regionalism", 10, "Independent and constituency lists", "独立派与地方名单"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["treaty_bound", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "杜蓬同工人党组阁后，工会出身的皮埃尔·克里耶掌管劳工事务，贝希继续负责外交。大公国今年庆祝独立百年，纪念 1839 年《伦敦条约》划定今日的国界。夏洛特女大公出席各地庆典时，隔着摩泽尔河就是德国。",
+        "en": "In Dupong’s coalition with the Workers’ Party, trade unionist Pierre Krier held the labour portfolio and Bech retained Foreign Affairs. The Grand Duchy was celebrating a century of independence, dating its present borders to the Treaty of London in 1839. Grand Duchess Charlotte attended the festivities with Germany just across the Moselle."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1937 年 6 月 6 日众议院分区改选。按改选后全院议席比例，将小名单合列并取约数。",
+          "en": "Approximate shares of all Chamber seats following the partial election of 6 June 1937, grouping the smaller lists."
+        },
+        "items": [
+          ["democratic", "political_catholicism", 45, "Party of the Right (Dupong)", "右翼党（杜蓬派）"],
+          ["democratic", "social_democracy", 33, "Luxembourg Workers’ Party (Krier)", "卢森堡工人党（克里耶派）"],
+          ["democratic", "liberalism", 10, "Radical Liberal Party", "激进自由党"],
+          ["democratic", "regionalism", 12, "Independent, local and other minor lists", "独立派、地方及其他小名单"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["compulsory", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "strict"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["treaty_bound", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "众议院当时分区轮换改选。两期按改选后全院力量分布给出约数，1934 年把泽农·贝尔纳算作当选，议会随后拒绝确认其资格。地方名单归属和具体席数仍待用分区点票表复核。",
+      "1937 年改选同日举行的公投否决了俗称“封口法”的法案，公投票数未计入政党份额。杜蓬内阁中工人党掌劳工事务，右翼党保有首相职位。",
+      "钢铁工业集中在南部矿区。军队质量按领取薪饷的志愿兵连定档，体量很小，国内治安另有宪兵。"
+    ]
+  },
+  "MCO": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "路易二世任命的国务大臣莫里斯·布尤-拉丰主持政府。蒙特卡洛海滨浴场公司同时经营赌场、旅馆和剧院，游客减少时，亲王财政的特许收入和本地家庭的饭碗一起受影响。",
+        "en": "Louis II’s minister of state, Maurice Bouilloux-Lafont, ran the government. Monte Carlo’s Société des Bains de Mer operated the casino, hotels and theatre. A poor tourist season cut both concession receipts for the prince’s treasury and earnings for local households."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "由亲王任命政府、国务大臣经法国认可的体制下的政治力量估计，按行政任命、特许经营及地方代表权衡量。",
+          "en": "Estimated political influence under a princely executive with a French-approved minister of state, weighing appointments, concession rights and local representation."
+        },
+        "items": [
+          ["neutrality", "monarchism", 43, "Louis II and the princely household", "路易二世与亲王宫廷"],
+          ["neutrality", "authoritarian_conservatism", 23, "Minister of State Bouilloux-Lafont and French seconded officials", "国务大臣布尤-拉丰与法国借调官员"],
+          ["democratic", "conservatism", 19, "Société des Bains de Mer concession interests", "蒙特卡洛海滨浴场公司特许经营集团"],
+          ["democratic", "liberalism", 10, "Monégasque constitutionalists and municipal notables", "摩纳哥立宪派与市政代表"],
+          ["democratic", "social_democracy", 5, "Casino, hotel and service workers", "赌场、旅馆及服务业工人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "strict"],
+        "monetary": ["gold_standard", "general"],
+        "income_tax": ["none", "strict"],
+        "industry_control": ["light", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "埃米尔·罗布洛自 1937 年起任国务大臣。法国既负责公国的对外防卫，又依 1918 年条约要求亲王在外交上与巴黎协商。蒙特卡洛连续第二年停办大奖赛，旅馆与赌场仍要靠能自由过境的客人维持生意。",
+        "en": "Émile Roblot had been minister of state since 1937. France provided external defence, and the treaty of 1918 bound the prince to consult Paris on foreign policy. Monte Carlo went a second year without its Grand Prix, while hotels and the casino still depended on visitors being able to cross the borders."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "罗布洛任国务大臣、欧洲危机加重法国影响之下的政治力量估计，包括亲王政府、特许公司及本地居民团体。",
+          "en": "Estimated political influence under Roblot as the European crisis increased French leverage, including the princely government, concession company and local constituencies."
+        },
+        "items": [
+          ["neutrality", "monarchism", 40, "Louis II and the princely household", "路易二世与亲王宫廷"],
+          ["neutrality", "authoritarian_conservatism", 29, "Minister of State Roblot and the French administrative connection", "国务大臣罗布洛及与法国行政当局联系的官员"],
+          ["democratic", "conservatism", 17, "Société des Bains de Mer concession interests", "蒙特卡洛海滨浴场公司特许经营集团"],
+          ["democratic", "liberalism", 9, "Monégasque constitutionalists and municipal notables", "摩纳哥立宪派与市政代表"],
+          ["democratic", "social_democracy", 5, "Casino, hotel and service workers", "赌场、旅馆及服务业工人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["ten", "partial"],
+        "unemployment": ["poor_relief", "general"],
+        "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "strict"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["none", "strict"],
+        "industry_control": ["light", "general"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1911 年宪法设国民议会，亲王任免国务大臣，内阁不由议会多数组成。团体按其对施政、人事和财政的实际影响估计，服务业工人的份额不对应一个正式工党。",
+      "国防依靠法国，军队质量只评驻宫的职业卡宾枪卫队；海军和空军职位留空。工业项只计本地作坊和工厂，研究项计入海洋博物馆的研究设施。",
+      "当时未征个人所得税，特许经营、关税分成与国营事业是财政来源。货币跟随法国法郎，1936 年秋法国贬值。"
+    ]
+  },
+  "SWI": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "在去年 10 月的国民院选举中，社会民主党取得最多议席，却仍未能进入七人联邦委员会。自由民主党人阿尔伯特·迈耶元旦轮任联邦主席，继续掌财政；瑞士法郎依然维持黄金平价，出口商正为此承受压力。",
+        "en": "The Social Democrats took the most National Council seats in October but still had no place on the seven-member Federal Council. Radical councillor Albert Meyer assumed the rotating federal presidency on New Year’s Day while retaining Finance. Switzerland kept the franc at gold parity despite pressure on its exporters."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935 年 10 月 27 日国民院选举，以各名单当选席数占全部 187 席的比例计算。",
+          "en": "Seats won in the National Council election of 27 October 1935, out of 187."
+        },
+        "items": [
+          ["democratic", "social_democracy", 26.74, "Social Democratic Party of Switzerland", "瑞士社会民主党"],
+          ["democratic", "radicalism", 25.67, "Free Democratic Party (Radicals)", "自由民主党（激进派）"],
+          ["democratic", "political_catholicism", 22.46, "Swiss Conservative People’s Party (Catholic Conservatives)", "瑞士保守人民党（天主教保守派）"],
+          ["democratic", "agrarianism", 11.23, "Party of Farmers, Traders and Independents", "农民、商人和独立人士党"],
+          ["democratic", "social_liberalism", 3.74, "Gottlieb Duttweiler’s independent lists", "戈特利布·杜特韦勒的独立派名单"],
+          ["fascism", "ultranationalism", 0.53, "National Front", "国民阵线"],
+          ["democratic", "regionalism", 9.63, "Other lists, including Liberals and cantonal parties", "其他名单（含自由党与各州政党）"]
+        ],
+        "ruling": 1
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["partial", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["none", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["gold_standard", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "strict"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "advanced",
+        "agriculture": "early_machines",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "天主教保守派的菲利普·埃特本年轮任联邦主席。5 月在苏黎世湖畔开幕的全国博览会把各州的语言和生活搬上同一个展场，呼应埃特倡导的“精神国防”。8 月中旬，民兵仍由平时指挥机关统辖，联邦议会尚未选举战时将军。",
+        "en": "Catholic Conservative Philipp Etter held the rotating presidency. The National Exhibition that opened on Lake Zurich in May brought the languages and daily life of the cantons into one exhibition, echoing Etter’s call for spiritual national defence. In mid-August the militia remained under its peacetime command and the Federal Assembly had yet to elect a wartime general."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "截至 1939 年 8 月 14 日，最近一次国民院选举仍是 1935 年 10 月 27 日。份额按该届选出的 187 席计算。",
+          "en": "On 14 August 1939 the most recent National Council election was still that of 27 October 1935. Shares are of the 187 seats returned then."
+        },
+        "items": [
+          ["democratic", "social_democracy", 26.74, "Social Democratic Party of Switzerland", "瑞士社会民主党"],
+          ["democratic", "radicalism", 25.67, "Free Democratic Party (Radicals)", "自由民主党（激进派）"],
+          ["democratic", "political_catholicism", 22.46, "Swiss Conservative People’s Party (Catholic Conservatives)", "瑞士保守人民党（天主教保守派）"],
+          ["democratic", "agrarianism", 11.23, "Party of Farmers, Traders and Independents", "农民、商人和独立人士党"],
+          ["democratic", "social_liberalism", 3.74, "Duttweiler’s independents (now the Alliance of Independents)", "杜特韦勒的独立派（现为独立人士联盟）"],
+          ["fascism", "ultranationalism", 0.53, "National Front", "国民阵线"],
+          ["democratic", "regionalism", 9.63, "Other lists, including Liberals and cantonal parties", "其他名单（含自由党与各州政党）"]
+        ],
+        "ruling": 2
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["refused", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "general"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["partial", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["none", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "strict"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "industrial",
+        "industrial_equipment": "advanced",
+        "agriculture": "early_machines",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "联邦委员会集体执政，联邦主席逐年轮任。两期的最大党社会民主党当时都没有联邦委员，故按当年主席分别点名自由民主党和天主教保守派。1939 年的国民院改选在 10 月，晚于书签日。",
+      "独立派在 1935 年以杜特韦勒的名单参选，次年才正式组织为独立人士联盟。其他小名单合并计算，含自由党、地方组织和左翼小党。",
+      "国民院选举限男性。公立学校、教会地位、养老救济和刑法实施有州际差别，当时尚无联邦统一养老保险；同性关系按各州旧法分歧列为部分入罪。",
+      "1936 年 9 月法郎贬值。1937 年金属与机械行业劳资组织签订劳动和平协议；1938 年后，边境对没有特别入境许可的难民明显收紧。"
+    ]
+  }
+}

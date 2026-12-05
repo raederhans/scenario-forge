@@ -1,0 +1,373 @@
+{
+  "CUB": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年三月的大罢工被军队镇压，陆军首长富尔亨西奥·巴蒂斯塔由此压倒了反对派。去年十二月门迭塔辞职，临时总统巴尔内特负责主持定于一月十日举行的大选，妇女将首次参加全国投票。",
+        "en": "The army broke the general strike in March 1935, leaving its chief, Fulgencio Batista, in a position to dictate terms to the opposition. Mendieta resigned in December. Provisional president José Agripino Barnet is overseeing the election set for 10 January, the first national poll in which Cuban women can vote."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "三月罢工失败后、1936 年一月大选投票前，军方监护下的政治力量估计", "en": "Estimated political strength under army tutelage after the March strike and before the January 1936 election"},
+        "ruling": 0,
+        "items": [
+          ["neutrality", "military_dictatorship", 43, "Batista and the Columbia barracks command", "巴蒂斯塔与哥伦比亚兵营军官集团"],
+          ["democratic", "liberalism", 19, "Liberal Party and provincial electoral machines", "自由党及各省选举组织"],
+          ["democratic", "conservatism", 13, "Nationalist Union of Carlos Mendieta", "卡洛斯·门迭塔的民族主义联盟"],
+          ["democratic", "radicalism", 14, "Cuban Revolutionary Party (Auténticos) of Ramón Grau", "拉蒙·格劳的古巴革命党（真正党）"],
+          ["democratic", "national_liberation", 6, "Joven Cuba and the surviving Guiterista groups", "青年古巴及吉特拉斯派余部"],
+          ["communism", "marxism_leninism", 5, "Communist Party of Cuba and underground labour organisers", "古巴共产党及地下工运组织者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["universal", "partial"], "press": ["censored", "general"],
+        "assembly": ["licensed", "strict"], "religion": ["laicite", "general"], "policing": ["gendarmerie", "strict"],
+        "health": ["free_care", "partial"], "education": ["compulsory_primary", "partial"], "penal": ["martial", "general"],
+        "women": ["suffrage", "general"], "minorities": ["equal_in_law", "partial"], "immigration": ["selective", "general"],
+        "unions": ["restricted", "strict"], "wages": ["sectoral", "partial"], "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "partial"], "pensions": ["contributory", "partial"], "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"], "industry_control": ["cartels", "general"], "land": ["estates", "general"],
+        "income_tax": ["indirect", "general"], "training": ["basic", "general"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "拉雷多·布鲁仍任总统，巴蒂斯塔仍掌陆军。共产党在 1938 年取得合法地位，拉萨罗·培尼亚今年一月出任新成立的古巴工人联合会总书记。制宪会议选举临近，军方也需要争取有组织的工人选票。",
+        "en": "Federico Laredo Brú holds the presidency and Batista still commands the army. The Communists gained legal recognition in 1938, and in January Lázaro Peña became secretary-general of the new Confederation of Cuban Workers. With elections to a constituent assembly approaching, the army chief has reason to court organised labour."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1938 年国会改选后、制宪会议选举前，按军方任免影响、议会党团与新工联的组织力估计", "en": "Estimated political strength after the 1938 congressional elections and before the constituent poll, weighing army patronage, parliamentary blocs and organised labour"},
+        "ruling": 0,
+        "items": [
+          ["neutrality", "military_dictatorship", 34, "Batista's officer corps and civilian clients", "巴蒂斯塔麾下军官及文官盟友"],
+          ["democratic", "radicalism", 23, "Grau's Cuban Revolutionary Party (Auténticos)", "格劳的古巴革命党（真正党）"],
+          ["democratic", "liberalism", 17, "Liberal Party electoral organisations", "自由党选举组织"],
+          ["democratic", "conservatism", 11, "Mendieta's Nationalist Union", "门迭塔的民族主义联盟"],
+          ["communism", "marxism_leninism", 11, "Communists and their allies in the Confederation of Cuban Workers", "共产党人与古巴工人联合会内的盟友"],
+          ["democratic", "conservatism", 4, "ABC movement of Joaquín Martínez Sáenz", "华金·马丁内斯·萨恩斯的 ABC 运动"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["universal", "general"], "press": ["free", "partial"],
+        "assembly": ["free", "partial"], "religion": ["laicite", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["free_care", "partial"], "education": ["compulsory_primary", "partial"], "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"], "minorities": ["equal_in_law", "partial"], "refugees": ["vetted", "strict"],
+        "unions": ["free", "partial"], "wages": ["sectoral", "general"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"], "pensions": ["contributory", "partial"], "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"], "industry_control": ["cartels", "general"], "land": ["estates", "general"],
+        "income_tax": ["indirect", "general"], "training": ["basic", "general"], "civil_military": ["army_autonomy", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均标为民主派。人员表已经分别列出掌兵的巴蒂斯塔和在任总统巴尔内特、拉雷多·布鲁。执政栏取掌握军队与组阁否决权的巴蒂斯塔集团。1936 年十二月，总统戈麦斯因反对为军办乡村学校筹款的糖税而遭弹劾，副总统布鲁继任。",
+      "1936 年元旦只有临时总统，一月十日才投票。到 1939 年合法党团的活动空间已扩大，但 1938 年国会改选无法衡量军方及此前被排除的反对派，故两期均按实际影响估计。",
+      "糖业的行业管制取生产配额、糖厂和蔗农的分配办法。大糖厂有发电设备和铁路，砍蔗仍靠手工。比索与美元等值流通，货币栏近似表示随美元变动。养老金取部分行业的退休基金。",
+      "1939 年五月的新入境条件使许多旧登陆证失效。圣路易斯号抵达哈瓦那后，绝大多数乘客未获准上岸，难民一栏据此取严格审查。"
+    ]
+  },
+  "DOM": {
+    "archetype": "military_regime",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "特鲁希略在 1934 年没有对手的选举中连任总统。军官的升迁和地方官员的饭碗都系于他一人，多米尼加党的党证成了公职人员随身携带的证件。糖业仍依赖外国糖厂和海地来的季节工，海关收入则须优先偿付外债。",
+        "en": "Trujillo won a second presidential term unopposed in 1934. Officers and local officials depend on his favour for their careers, and public employees carry Dominican Party cards. The sugar harvest still relies on foreign-owned mills and seasonal labour from Haiti, while customs receipts are pledged to foreign creditors."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1934 年无对手连任后，特鲁希略个人统治下的政治力量估计", "en": "Estimated political strength under Trujillo's personal rule following his unopposed re-election in 1934"},
+        "items": [
+          ["fascism", "ultranationalism", 48, "Dominican Party and Trujillo's presidential entourage", "多米尼加党与特鲁希略总统亲信"],
+          ["neutrality", "military_dictatorship", 27, "National Army commanders and provincial garrisons", "国民军指挥官与驻省部队"],
+          ["neutrality", "authoritarian_conservatism", 13, "Sugar estate and commercial interests", "糖业庄园主与商界"],
+          ["democratic", "political_catholicism", 7, "Catholic hierarchy and parish networks", "天主教主教团与地方堂区"],
+          ["democratic", "liberalism", 5, "Exiled opposition and surviving followers of Horacio Vásquez", "流亡反对派与奥拉西奥·巴斯克斯旧部"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["censored", "strict"],
+        "assembly": ["banned", "general"], "religion": ["secular", "partial"], "policing": ["terror", "general"],
+        "immigration": ["selective", "partial"], "education": ["compulsory_primary", "partial"], "health": ["charity", "partial"],
+        "penal": ["political_justice", "strict"], "women": ["working", "partial"], "minorities": ["assimilation", "partial"],
+        "unions": ["restricted", "strict"], "wages": ["none", "general"], "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"], "income_tax": ["indirect", "general"], "monetary": ["managed", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "general"], "training": ["basic", "general"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "哈辛托·佩伊纳多在 1938 年接任总统，军队和多米尼加党仍听命于特鲁希略。1937 年十月军队在西北边境屠杀海地人和海地裔居民，两国次年议定赔偿；边境两侧的家庭至今难以重聚。",
+        "en": "Jacinto Peynado took office as president in 1938, but the army and the Dominican Party still answer to Trujillo. In October 1937 the army massacred Haitians and residents of Haitian descent along the northwestern frontier. The two governments agreed on an indemnity the following year, while families remain divided by the border."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1938 年佩伊纳多作为唯一候选人当选后，特鲁希略继续掌兵掌党局面下的政治力量估计", "en": "Estimated political strength after Peynado's unopposed election in 1938, with Trujillo retaining the party and army commands"},
+        "items": [
+          ["fascism", "ultranationalism", 52, "Trujillo's Dominican Party and family circle", "特鲁希略的多米尼加党与家族亲信"],
+          ["neutrality", "military_dictatorship", 25, "National Army officer corps and frontier commands", "国民军军官团与边防指挥官"],
+          ["neutrality", "authoritarian_conservatism", 8, "President Peynado and civilian officeholders", "佩伊纳多总统与文官班底"],
+          ["neutrality", "authoritarian_conservatism", 8, "Sugar estate and export interests", "糖业庄园主与出口商"],
+          ["democratic", "political_catholicism", 4, "Catholic hierarchy", "天主教主教团"],
+          ["democratic", "liberalism", 3, "Dominican Revolutionary Party in Cuban exile", "在古巴流亡的多米尼加革命党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"], "franchise": ["single_list", "strict"], "press": ["propaganda", "strict"],
+        "assembly": ["banned", "strict"], "religion": ["secular", "partial"], "policing": ["terror", "strict"],
+        "immigration": ["settler", "partial"], "refugees": ["vetted", "partial"], "education": ["compulsory_primary", "partial"],
+        "health": ["charity", "partial"], "penal": ["political_justice", "strict"], "women": ["working", "partial"],
+        "minorities": ["persecution", "strict"], "unions": ["restricted", "strict"], "wages": ["none", "general"],
+        "unemployment": ["public_works", "partial"], "pensions": ["officials", "partial"], "income_tax": ["indirect", "general"],
+        "monetary": ["managed", "general"], "industry_control": ["cartels", "partial"], "land": ["estates", "general"],
+        "training": ["basic", "general"], "civil_military": ["military_rule", "strict"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "steam", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1936", "current": "Jacinto Peynado", "suggested": "Rafael Leónidas Trujillo（拉斐尔·莱奥尼达斯·特鲁希略，兼总统）", "basis": "该栏在本国显示国家元首。佩伊纳多在 1934 至 1938 年任副总统，1938 年八月十六日才接替特鲁希略担任总统。"}
+    ],
+    "notes": [
+      "执政党的极端民族主义取其领袖崇拜和对国族血统的强调。军官自有任命链，种植园主倚赖政府保障用工，分别估算。1939 年一月在哈瓦那成立的多米尼加革命党只能在境外公开活动。",
+      "1938 年在埃维昂会议上，政府宣布愿意接收欧洲难民，并设想以农业移民垦殖。1939 年八月仍处筹办阶段，索苏阿安置点尚未开办。对海地裔边民的迫害另列。",
+      "多米尼加当时流通美元，1937 年起另铸等值的本国硬币。糖厂设备代表少数出口企业，中部锡瓦奥仍多种植烟草和粮食的小农。",
+      "埃克托尔·特鲁希略在现表中兼列陆海军首长。他任陆军最高指挥及战争与海军国务秘书的明确记录较晚，尚缺能确定两个书签陆军主官和海上部队指挥官的任命记录。"
+    ]
+  },
+  "HAI": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "美国海军陆战队已在 1934 年八月撤走，海地卫队由本国军官接掌。樊尚总统借 1935 年公民投票延长任期，新宪法又扩大了他对议会的权力。太子港收回了国家银行，但海关税款如何用于还债，仍有美国财政代表过问。",
+        "en": "The US Marines left in August 1934 and Haitian officers now command the Garde. President Sténio Vincent secured a longer term through a plebiscite in 1935, and a new constitution strengthened his hand over the legislature. Port-au-Prince has acquired the national bank, although an American fiscal representative still oversees customs revenue pledged to debt service."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1935 年延任公投与修宪后，樊尚总统府、卫队和地方政治力量的影响估计", "en": "Estimated political strength of the presidency, the Garde and civilian networks after the 1935 plebiscite and constitutional revision"},
+        "ruling": 0,
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 36, "Vincent's presidential bloc and loyal legislators", "樊尚总统派与亲政府议员"],
+          ["neutrality", "military_dictatorship", 23, "Garde d'Haïti officer corps", "海地卫队军官团"],
+          ["democratic", "conservatism", 18, "Port merchants and established political families", "港口商人与传统政治家族"],
+          ["democratic", "national_liberation", 12, "Constitutionalist and nationalist opposition to Vincent", "反对樊尚扩权的立宪派与民族主义者"],
+          ["democratic", "political_catholicism", 8, "Catholic clergy and teaching orders", "天主教神职人员与教育修会"],
+          ["communism", "marxism_leninism", 3, "Jacques Roumain's underground Haitian Communist Party", "雅克·鲁曼的地下海地共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["manhood", "partial"], "press": ["censored", "general"],
+        "assembly": ["licensed", "general"], "religion": ["tolerant_establishment", "partial"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "general"], "women": ["working", "partial"], "health": ["free_care", "partial"],
+        "education": ["church_private", "partial"], "unions": ["restricted", "general"], "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"], "unemployment": ["poor_relief", "partial"], "pensions": ["officials", "partial"],
+        "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"], "income_tax": ["indirect", "strict"],
+        "industry_control": ["light", "partial"], "land": ["smallholders", "general"], "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "illiterate", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1937 年边境屠杀把幸存者赶回海地，樊尚政府在次年接受了多米尼加的赔偿协议，国内反对派追问赔款能有多少到达受害家庭手中。卫队司令卡利克斯特已于 1938 年去职，总统府对军官的控制随之加强。",
+        "en": "Survivors of the 1937 border massacre fled into Haiti. Vincent's government accepted an indemnity agreement with the Dominican Republic in 1938, and opponents questioned how much would reach the victims' families. Garde commander Démosthènes Calixte left office in 1938, strengthening the presidency's hold on the officer corps."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "边境赔偿交涉与 1938 年卫队换帅后，樊尚任内的政治力量估计", "en": "Estimated political strength under Vincent following the border settlement and the 1938 change in command of the Garde"},
+        "ruling": 0,
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 41, "Vincent's cabinet, prefects and legislative allies", "樊尚内阁、地方行政官与议会盟友"],
+          ["neutrality", "military_dictatorship", 19, "Serving commanders of the Garde d'Haïti", "海地卫队现役指挥官"],
+          ["democratic", "conservatism", 16, "Coffee exporters and urban notables", "咖啡出口商与城市名流"],
+          ["democratic", "national_liberation", 14, "Nationalist critics of the border settlement", "反对边境赔偿协议的民族主义者"],
+          ["democratic", "political_catholicism", 7, "Catholic clergy and teaching orders", "天主教神职人员与教育修会"],
+          ["communism", "marxism_leninism", 3, "Roumain's circle in exile and the clandestine left", "流亡的鲁曼及国内地下左翼"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["manhood", "partial"], "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"], "religion": ["tolerant_establishment", "partial"], "policing": ["gendarmerie", "strict"],
+        "penal": ["political_justice", "general"], "women": ["working", "partial"], "health": ["free_care", "partial"],
+        "education": ["church_private", "partial"], "unions": ["restricted", "general"], "wages": ["none", "general"],
+        "workhours": ["unlimited", "general"], "unemployment": ["public_works", "partial"], "pensions": ["officials", "partial"],
+        "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"], "income_tax": ["indirect", "strict"],
+        "industry_control": ["light", "partial"], "land": ["smallholders", "general"], "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "makeshift", "literacy": "illiterate", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均标为民主派。樊尚原由国民议会选出，1935 年借公投延任，又取得解散议会等权力。执政项取依靠行政官和卫队的总统集团，一党独大近似表示该集团对职位的垄断。",
+      "卫队同时承担乡间警务和国防。1936 年的职业化取其常备性质；卡利克斯特去职及随后的军官整肃使 1939 年改取政治干预。天主教会依政教协定获经费并经营学校，乡村学校和诊所的覆盖仍很有限。",
+      "小农把咖啡卖给出口商，兼种自食作物。古德按五比一固定兑换美元，政府取得银行所有权后仍受外债协定约束。1939 年的以工代赈限于道路等工程。",
+      "副手栏按内阁要员理解，1936 年莱斯科兼列内政，1939 年拉洛兼列外交。1937 年以后卫队已有海岸巡逻力量，独立海军首长任命缺乏依据。两个书签均未确认有独立航空兵首长。"
+    ]
+  },
+  "MEX": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年六月，前总统卡列斯公开批评罢工，卡德纳斯随即重组内阁，撤换了一批卡列斯派部长。卡列斯十二月回国，在州长和革命军老将中仍有故旧。总统则以分地、向村社提供信贷和支持工人组织来建立自己的政治基础。",
+        "en": "When former president Plutarco Elías Calles denounced the strikes of June 1935, Cárdenas reshuffled the cabinet and removed several of his allies. Calles returned to Mexico in December and still has friends among state governors and revolutionary generals. Cárdenas is building support through land grants, credit for ejidos and backing for organised labour."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1934 年国民革命党压倒性胜选后，按 1935 年内阁改组、各州军政人脉和工农动员估计政治力量", "en": "Estimated political strength after the PNR's overwhelming 1934 victory, based on the 1935 cabinet reshuffle, state and army patronage, and labour and peasant mobilisation"},
+        "ruling": 0,
+        "items": [
+          ["democratic", "radicalism", 32, "Cárdenas wing of the National Revolutionary Party (PNR)", "国民革命党卡德纳斯派"],
+          ["neutrality", "conservative_nationalism", 22, "Callista officeholders and former presidents' networks", "卡列斯派官员与前总统旧部"],
+          ["neutrality", "warlordism", 13, "Regional military bosses, including Saturnino Cedillo", "萨图尔尼诺·塞迪略等地方军政首领"],
+          ["democratic", "social_democracy", 13, "Labour confederations and the National Committee for Proletarian Defence", "各工会联合会与全国无产阶级自卫委员会"],
+          ["democratic", "agrarianism", 12, "Peasant leagues and ejido petitioners", "农民联盟与申请村社土地的农户"],
+          ["democratic", "political_catholicism", 6, "Catholic civic organisations and opponents of socialist schooling", "天主教公民团体与反社会主义教育派"],
+          ["communism", "marxism_leninism", 2, "Mexican Communist Party", "墨西哥共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["manhood", "general"], "press": ["free", "partial"],
+        "assembly": ["free", "partial"], "religion": ["church_struggle", "general"], "policing": ["civil_police", "partial"],
+        "immigration": ["selective", "general"], "health": ["free_care", "partial"], "education": ["state_universal", "partial"],
+        "women": ["working", "general"], "minorities": ["assimilation", "partial"], "homosexuality": ["legal", "general"],
+        "unions": ["free", "partial"], "wages": ["sectoral", "partial"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"], "pensions": ["officials", "general"], "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"], "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"], "land": ["estates", "general"], "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "partial"]
+      },
+      "development": {
+        "army_quality": "factions", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "卡德纳斯在 1938 年三月征收外资石油公司的资产，油井和炼厂如今由墨西哥石油公司经营，赔偿问题仍悬而未决。改组后的墨西哥革命党把工人、农民、军人和民众团体分别编入四个部门。六月，客轮“西奈亚”号把一批西班牙共和派流亡者送抵韦拉克鲁斯。",
+        "en": "Cárdenas expropriated foreign oil companies' assets in March 1938. Pemex now operates the wells and refineries while compensation remains in dispute. The reorganised Party of the Mexican Revolution enrols labour, peasants, the military and popular organisations in four sectors, and in June the Sinaia landed Spanish Republican exiles at Veracruz."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1937 年联邦议会选举后，按 1938 年执政党四部门改组和 1939 年候选人结盟估计政治力量", "en": "Estimated political strength since the 1937 federal legislative election, based on the four sectors formed in 1938 and the emerging presidential succession blocs of 1939"},
+        "ruling": 0,
+        "items": [
+          ["democratic", "radicalism", 29, "PRM presidency, governors and popular-sector organisers", "墨西哥革命党的总统派、州长与民众部组织者"],
+          ["democratic", "social_democracy", 20, "Confederation of Mexican Workers (CTM) in the PRM labour sector", "墨西哥革命党工人部的墨西哥工人联合会"],
+          ["democratic", "agrarianism", 19, "National Peasant Confederation (CNC) in the PRM peasant sector", "墨西哥革命党农民部的全国农民联合会"],
+          ["neutrality", "conservative_nationalism", 14, "PRM military sector and officers backing Ávila Camacho", "墨西哥革命党军人部与支持阿维拉·卡马乔的军官"],
+          ["democratic", "conservatism", 10, "Juan Andreu Almazán's opposition coalition", "胡安·安德鲁·阿尔马桑的反对派联盟"],
+          ["neutrality", "clerical_authoritarianism", 6, "National Synarchist Union", "全国共治主义联盟"],
+          ["communism", "marxism_leninism", 2, "Mexican Communist Party", "墨西哥共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"], "franchise": ["manhood", "general"], "press": ["free", "partial"],
+        "assembly": ["free", "partial"], "religion": ["laicite", "general"], "policing": ["civil_police", "partial"],
+        "immigration": ["selective", "general"], "refugees": ["asylum", "general"], "health": ["free_care", "partial"],
+        "education": ["state_universal", "partial"], "women": ["working", "general"], "minorities": ["assimilation", "partial"],
+        "homosexuality": ["legal", "general"], "unions": ["corporatist", "general"], "wages": ["sectoral", "general"],
+        "workhours": ["eight", "partial"], "unemployment": ["public_works", "general"], "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "partial"], "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "partial"], "industry_control": ["state_holding", "general"], "land": ["communal", "partial"],
+        "training": ["schooling", "general"], "civil_military": ["party_control", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1936", "current": "Emilio Portes Gil", "suggested": "Silvano Barba González（西尔瓦诺·巴尔瓦·冈萨雷斯，内政部长）", "basis": "墨西哥总统兼掌行政，第二席显示副手。波特斯·希尔此时任国民革命党主席。若两期统一按主持国内政务的内政部长列人，1935 年六月改组后为巴尔瓦·冈萨雷斯，1939 年八月为加西亚·特列斯，与现表内政栏相符。"}
+    ],
+    "notes": [
+      "剧本政体疑误：两期均标为中立。卡德纳斯借一党独大的总统制推进村社分地和劳工立法；细分目录缺少革命民族主义，执政派按纲领取共和激进主义。政府产生方式另在党制栏表述。1934 年的总统票与 1937 年的议席都无法区分执政党内部派别。",
+      "1936 年元旦卡列斯仍在国内，墨西哥工人联合会尚未在二月成立。1939 年以工联、农联和军人部各自能动员的力量分列，总统派的份额只计其余行政和民众组织。全国行动党要到九月才成立。",
+      "村社土地（ejido）可以由各户耕作，也有拉古纳棉区这样集体经营的村社，1939 年土地栏取共同持有地权。石油和铁路已由国家接管，纺织、啤酒、钢铁等企业仍有私人资本。地区最低工资由各地委员会依联邦劳动法制定。",
+      "1934 年宪法第三条要求实行社会主义教育，偏远地区仍缺教师。妇女已在部分州参与选举，两期联邦选举仍限男性。1939 年研究能力计入国立理工学院及石油业技术部门，识字率按全国人口判断。"
+    ]
+  },
+  "PAN": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "阿莫迪奥·阿里亚斯在 1932 年大选后执政。巴拿马城的商人抱怨运河区内的美国商店抢走生意，政府正同华盛顿商议修改 1903 年条约，要求限制这些商店的营业对象并提高运河年金。新办的巴拿马大学已在去年十月开课。",
+        "en": "Harmodio Arias has held office since the 1932 election. Merchants in Panama City resent the competition from US commissaries in the Canal Zone. His government is negotiating revisions to the 1903 treaty that would limit whom the stores can serve and raise the canal annuity. The new University of Panama opened its doors last October."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "以最近的 1932 年全国总统选举胜负为起点，估计两大阵营与其他组织到 1936 年元旦的政治影响；原始票数待核", "en": "Estimated influence of the two main camps and other organisations by January 1936, anchored to the outcome of the 1932 national presidential election. Vote totals are unverified"},
+        "items": [
+          ["democratic", "liberalism", 41, "Harmodio Arias Madrid's Doctrinaire Liberals and provincial allies", "阿莫迪奥·阿里亚斯·马德里的教义自由党及各省盟友"],
+          ["democratic", "liberalism", 28, "Francisco Arias Paredes and the Liberal Renewal Party", "弗朗西斯科·阿里亚斯·帕雷德斯与革新自由党"],
+          ["neutrality", "conservative_nationalism", 17, "Nationalists from Acción Comunal", "出身于社群行动组织的民族主义者"],
+          ["democratic", "social_democracy", 10, "Tenants' and workers' organisations in the terminal cities", "运河两端城市的租户与工人组织"],
+          ["democratic", "social_liberalism", 4, "National Feminist Party of Clara González", "克拉拉·冈萨雷斯的全国妇女党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["manhood", "general"], "press": ["free", "partial"],
+        "assembly": ["free", "partial"], "religion": ["secular", "general"], "policing": ["civil_police", "general"],
+        "immigration": ["ethnic", "general"], "education": ["compulsory_primary", "partial"], "health": ["free_care", "partial"],
+        "penal": ["prisons", "general"], "women": ["working", "general"], "minorities": ["racial_laws", "partial"],
+        "unions": ["restricted", "partial"], "workhours": ["eight", "partial"], "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"], "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"], "industry_control": ["light", "partial"], "land": ["smallholders", "partial"],
+        "training": ["drill", "partial"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "胡安·德莫斯特内斯·阿罗塞梅纳在有争议的 1936 年计票后就任总统。美国参议院今年七月批准了修订运河关系的条约，双方也已交换批准书，巴拿马终于摆脱了原条约所赋予美国的广泛干预权。运河区依旧由美国治理，巴拿马工人跨区上班仍面对两套薪级。",
+        "en": "Juan Demóstenes Arosemena took office after the disputed count of 1936. The US Senate approved the revised canal treaty this July and ratifications have been exchanged, ending Washington's broad right of intervention under the old arrangements. The United States still governs the Zone, where Panamanians crossing to work encounter separate payrolls."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "1936 年总统选举的计票和认证均有争议，按当选阵营的执政资源、反对派组织及地方动员能力估计 1939 年政治力量", "en": "Estimated political strength in 1939 from government patronage and opposition and local organisation, given the disputed counting and certification of the 1936 presidential vote"},
+        "items": [
+          ["democratic", "liberalism", 34, "National Liberal governing coalition of President Arosemena", "阿罗塞梅纳总统的民族自由党执政联盟"],
+          ["democratic", "liberalism", 25, "Domingo Díaz Arosemena's opposition Liberals", "多明戈·迪亚斯·阿罗塞梅纳的反对派自由党人"],
+          ["neutrality", "conservative_nationalism", 20, "National Revolutionary Party and Arnulfo Arias's nationalists", "民族革命党与阿努尔福·阿里亚斯的民族主义者"],
+          ["democratic", "social_democracy", 9, "Socialist Party of Demetrio Porras", "德梅特里奥·波拉斯的社会党"],
+          ["democratic", "conservatism", 8, "Provincial notables and landowners outside the main party machines", "主要党团以外的省内名流与地主"],
+          ["democratic", "regionalism", 4, "Guna chiefs and community congresses of San Blas", "圣布拉斯的古纳首领与社区议事会"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["manhood", "general"], "press": ["free", "partial"],
+        "assembly": ["free", "partial"], "religion": ["secular", "general"], "policing": ["civil_police", "general"],
+        "immigration": ["ethnic", "general"], "education": ["compulsory_primary", "partial"], "health": ["free_care", "partial"],
+        "penal": ["prisons", "general"], "women": ["working", "general"], "minorities": ["autonomy", "partial"],
+        "unions": ["restricted", "partial"], "workhours": ["eight", "partial"], "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "partial"], "forced_labour": ["abolished", "general"], "monetary": ["managed", "general"],
+        "income_tax": ["indirect", "general"], "industry_control": ["light", "partial"], "land": ["smallholders", "partial"],
+        "training": ["drill", "partial"], "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "handicraft", "industrial_equipment": "hand_tools", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年元旦最近的一次全国选举是 1932 年大选。两位阿里亚斯分属不同阵营，阿莫迪奥获胜。现有材料未能核实得票或议席比例，因此保留为政治力量估计。民族主义组织按其独立动员的部分单列，妇女团体和组织过罢租的租户也有选票以外的影响。",
+      "1936 年执政派与迪亚斯派对计票和胜者认定发生冲突。1939 年按现有政治力量估算，总统的自由党班底与同盟中的阿努尔福·阿里亚斯派分列，各省名流只计党团之外的部分。",
+      "运河区的船闸、驻军、医院和金银两种工资名册均由美国管理。发展水平取共和国辖境内的企业、学校和医疗服务；军队素质项取职业化的国家警察，当时共和国没有常备陆军，也没有独立海空军首长。副手栏按国民议会选出的总统继任人（designado）理解。",
+      "巴波亚硬币与美元等值，纸钞使用美元，货币栏表示随美元变动。1938 年设立圣布拉斯特区，1939 年的有限自治专指古纳聚居区。针对西印度群岛黑人和亚洲移民的入境限制仍在。"
+    ]
+  }
+}

@@ -1,0 +1,768 @@
+{
+  "FUJ": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "哈马德·本·阿卜杜拉从富查伊拉堡治理阿曼湾沿岸的沙尔基因人。自他在 1901 年宣布脱离沙迦以来，谁有权代表这段海岸对外交涉一直未定，英国仍未把他列为停战诸酋长之一。",
+        "en": "Hamad bin Abdullah governs the Sharqiyin on the Gulf of Oman from Fujairah Fort. Ever since he declared independence from Sharjah in 1901, the right to speak for this stretch of coast has been disputed. Britain has yet to recognise him as one of the Trucial sheikhs."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "沙尔基家族统治下的政治力量估计，按酋长能够召集的随从、村社对水土的支配及海岸运输分摊。", "en": "Estimated influence under Al Sharqi rule, based on the sheikh’s following, village control of land and water, and coastal shipping."},
+        "items": [
+          ["neutrality", "traditional_authority", 42, "Hamad bin Abdullah and his household retainers", "哈马德·本·阿卜杜拉及其家臣"],
+          ["neutrality", "traditional_authority", 27, "Sharqiyin headmen of the coastal villages", "沿海村落的沙尔基因部族长老"],
+          ["neutrality", "traditional_authority", 20, "Date growers and water-right holders in the Wadi Ham settlements", "哈姆河谷聚落的椰枣园主与水权持有人"],
+          ["neutrality", "traditional_authority", 11, "Fishing-boat owners and coastal traders", "渔船船主与沿海商人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "general"],
+        "education": ["church_private", "general"],
+        "penal": ["customary", "partial"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "partial"],
+        "monetary": ["silver_or_none", "general"],
+        "land": ["smallholders", "partial"],
+        "training": ["none", "general"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "pre_industrial",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "穆罕默德·本·哈马德已经接替兄长赛义夫，继承父辈留给沙尔基家族的堡垒和村社盟约。英国为开辟航空线于 1936 年承认了南邻卡尔巴的酋长，富查伊拉却仍未取得同样的条约地位。",
+        "en": "Mohammed bin Hamad has succeeded his brother Saif, inheriting the family fort and his father’s alliances with village headmen. Britain recognised the sheikh of neighbouring Kalba in 1936 to secure facilities for its air route. Fujairah still has no such treaty standing."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "穆罕默德继位初期的政治力量估计，地方长老对新酋长的承认及山地通道的控制占较大比重。", "en": "Estimated influence early in Mohammed’s reign, giving weight to the headmen whose assent he needs and the settlements controlling the inland approaches."},
+        "items": [
+          ["neutrality", "traditional_authority", 37, "Mohammed bin Hamad and the Al Sharqi household", "穆罕默德·本·哈马德与沙尔基家族"],
+          ["neutrality", "traditional_authority", 30, "Sharqiyin elders in the coastal settlements", "沿海聚落的沙尔基因长老"],
+          ["neutrality", "traditional_authority", 21, "Wadi Ham village headmen and holders of irrigation rights", "哈姆河谷村长与灌溉水权持有人"],
+          ["neutrality", "traditional_authority", 12, "Boat owners and merchants trading along the Batinah coast", "船主与往来巴提奈海岸的商人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "general"],
+        "education": ["church_private", "general"],
+        "penal": ["customary", "partial"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "partial"],
+        "monetary": ["silver_or_none", "general"],
+        "land": ["smallholders", "partial"],
+        "training": ["none", "general"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "pre_industrial",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两期均按沙尔基家族能够实际征集人手和调解争端的范围估算。沙迦的权利主张与英国的外交影响写入形势，未列作本地执政力量。两次继承的年份沿用本地任期表，交接日未能精确到日。",
+      "土地栏取靠水渠灌溉的家庭枣园。山间牧地另有部族共有权，早期奴役的范围也难以逐村估算。",
+      "两期酋长分别依任期表取哈马德与穆罕默德。酋长亲理事务，未找到可独立列名的内阁部长或陆海空军首长。"
+    ]
+  },
+  "IRQ": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "亚辛·哈希米自 1935 年 3 月担任首相，他的弟弟塔哈执掌陆军参谋部。幼发拉底河中游的部族曾帮助亚辛上台，同年又因征兵和什叶派代表权问题起事，政府派兵镇压。基尔库克的石油已经通过管线运往海法和的黎波里。",
+        "en": "Yasin al-Hashimi has been prime minister since March 1935, and his brother Taha heads the army staff. Mid-Euphrates tribes helped bring Yasin to office, then rose over conscription and Shi‘i representation and faced the army that same year. Pipelines now carry Kirkuk crude to Haifa and Tripoli."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "哈希姆内阁控制间接选举下的政治力量估计，计入组阁人脉、军权、地方动员和条约赋予英国的影响。", "en": "Estimated influence under a cabinet that managed indirect elections, including ministerial patronage, army commands, provincial followings and British treaty influence."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 31, "Yasin al-Hashimi, Rashid Ali and their parliamentary clients", "亚辛·哈希米、拉希德·阿里及其议会支持者"],
+          ["neutrality", "monarchism", 15, "King Ghazi and the Hashemite court", "加齐国王与哈希姆王室"],
+          ["neutrality", "conservative_nationalism", 16, "Army staff and field commanders", "陆军参谋部与野战部队指挥官"],
+          ["neutrality", "traditional_authority", 17, "Mid-Euphrates tribal sheikhs and Shi‘i religious notables", "幼发拉底河中游部族酋长与什叶派宗教显贵"],
+          ["neutrality", "traditional_authority", 7, "Kurdish landowners and tribal leaders in the north", "北部库尔德地主与部族首领"],
+          ["neutrality", "colonial_administration", 9, "British embassy and treaty-base authorities", "英国使馆及条约基地当局"],
+          ["democratic", "social_liberalism", 4, "Al-Ahali reform circle", "《人民报》改革派"],
+          ["communism", "marxism_leninism", 1, "Iraqi Communist Party underground", "地下伊拉克共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["political_justice", "partial"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["unrestricted", "general"],
+        "refugees": ["vetted", "partial"],
+        "workhours": ["unlimited", "general"],
+        "child_labour": ["legal", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1939 年 4 月加齐国王死于车祸，年仅三岁的费萨尔二世继位，由阿卜杜勒·伊拉摄政。首相努里·赛义德主张维系英伊同盟，但自 1936 年贝克尔·西德基发动政变以来，巴格达能否换阁已经取决于军官们的态度。",
+        "en": "King Ghazi died in a car crash in April 1939. Three-year-old Faisal II succeeded him, with Abd al-Ilah as regent. Prime Minister Nuri al-Said favours the British alliance, but since Bakr Sidqi’s coup in 1936 the survival of a Baghdad cabinet has depended on the officers."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "摄政与努里内阁治下的政治力量估计，按对 1939 年议会、驻军与地方的影响分配。", "en": "Estimated political influence under the regent and Nuri’s cabinet, based on leverage in the 1939 parliament, the garrisons and the provinces."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 29, "Nuri al-Said and his cabinet and parliamentary following", "努里·赛义德及其内阁与议会班底"],
+          ["neutrality", "conservative_nationalism", 23, "Arab nationalist officers around Salah al-Din al-Sabbagh", "萨拉赫丁·萨巴格周围的阿拉伯民族主义军官"],
+          ["neutrality", "monarchism", 15, "Regent Abd al-Ilah and the royal household", "摄政阿卜杜勒·伊拉与王室"],
+          ["neutrality", "traditional_authority", 13, "Shi‘i tribal landowners and shrine-city notables", "什叶派部族地主与圣城显贵"],
+          ["neutrality", "colonial_administration", 10, "British embassy and RAF establishments at Habbaniya and Shaibah", "英国使馆及哈巴尼亚、沙伊拜空军基地"],
+          ["neutrality", "traditional_authority", 6, "Kurdish provincial notables and tribal chiefs", "库尔德地方显贵与部族首领"],
+          ["democratic", "social_liberalism", 3, "Former Al-Ahali collaborators around Kamil al-Chadirji", "卡米勒·贾迪尔吉周围的原《人民报》人士"],
+          ["communism", "marxism_leninism", 1, "Clandestine Iraqi Communist Party cells", "伊拉克共产党地下小组"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "partial"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "partial"],
+        "policing": ["gendarmerie", "general"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["political_justice", "partial"],
+        "women": ["traditional", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["none", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "workhours": ["eight", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "refugees": ["vetted", "partial"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1939",
+        "current": ["Abd al-Ilah", "阿卜杜勒·伊拉"],
+        "suggested": "费萨尔二世（Faisal II），由阿卜杜勒·伊拉（Abd al-Ilah）摄政",
+        "basis": "首相已列在 leader，本栏显示国家元首。1939 年 4 月费萨尔二世继位，舅父阿卜杜勒·伊拉代行王权，宜同时标明君主和摄政身份。"
+      }
+    ],
+    "notes": [
+      "1935 年和 1939 年都举行了众议院选举。内阁能左右两级选举的候选人与结果，故按政权内部及地方的实权估算。英国的份额指使馆和军事基地对巴格达的影响。",
+      "1939 年军官项突出民族主义军官在组阁中的影响。归入保守民族主义的军官对英国、摄政及阿拉伯统一各有主张。",
+      "工业档包括基尔库克油田、输油管线及铁路修造厂。八小时制和童工限制按 1936 年劳动法覆盖的企业估算，农业佃户仍主要受地主与部族习惯约束。",
+      "1936 年参谋总长取塔哈，空军取穆罕默德·阿里·贾瓦德。1939 年分别取侯赛因·法齐和马哈茂德·萨勒曼。1937 年后已有小型河防海军，1939 年书签的本地首长人选待考。"
+    ]
+  },
+  "OMA": {
+    "archetype": "protectorate_traditional",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "赛义德·本·泰穆尔于 1932 年从父亲手中接过苏丹之位，靠马斯喀特的海关收入偿还积债。依 1920 年《锡卜协议》，内地伊玛目的部众可以到沿海通商，苏丹的税吏和马斯喀特步兵却不能随商队进入内地征税。",
+        "en": "Said bin Taimur succeeded his father in 1932 and is using Muscat’s customs receipts to pay down its debts. Under the 1920 Agreement of Sib, the imam’s people can trade on the coast, while the sultan’s tax collectors and Muscat Infantry cannot follow their caravans inland to levy dues."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "苏丹统辖的港口、巴提奈海岸与佐法尔的政治力量估计，按财政、贸易、地方调解及英国顾问的影响分配。", "en": "Estimated influence in the sultan’s ports, the Batinah coast and Dhofar, based on revenue, commerce, local arbitration and British advice."},
+        "items": [
+          ["neutrality", "monarchism", 36, "Said bin Taimur and the Al Bu Said household", "赛义德·本·泰穆尔与布赛义德王室"],
+          ["neutrality", "authoritarian_conservatism", 18, "Muscat officials around Sayyid Shihab bin Faisal", "希哈卜·本·费萨尔及马斯喀特官员"],
+          ["neutrality", "traditional_authority", 18, "Merchants and customs intermediaries of Muscat and Matrah", "马斯喀特与马特拉的商人及关税中介"],
+          ["neutrality", "traditional_authority", 15, "Batinah headmen and Dhofari notables", "巴提奈部族长老与佐法尔显贵"],
+          ["neutrality", "colonial_administration", 13, "British Political Agency and officers seconded to the Muscat Infantry", "英国驻马斯喀特政治代办处与借调至步兵队的军官"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "赛义德苏丹在 1937 年签出了石油勘探特许权，次年赴华盛顿会见罗斯福。马斯喀特可以收取特许款，但公司若想勘探内陆，仍须面对《锡卜协议》以来自行治理的伊玛目及各部族。",
+        "en": "Sultan Said granted an oil concession in 1937 and met Roosevelt in Washington the following year. Muscat can collect concession payments, but exploration inland still depends on dealing with the imam and the tribes that have governed themselves under the Agreement of Sib."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "石油特许权签订后苏丹辖区的政治力量估计，按宫廷支配收入、沿海行政与地方交涉能力分配。", "en": "Estimated influence in the sultanate after the oil concession, based on control of revenue, coastal administration and the ability to negotiate locally."},
+        "items": [
+          ["neutrality", "monarchism", 42, "Said bin Taimur and his palace establishment", "赛义德·本·泰穆尔与苏丹宫廷"],
+          ["neutrality", "authoritarian_conservatism", 17, "Shihab bin Faisal and the Muscat administration", "希哈卜·本·费萨尔及马斯喀特行政官员"],
+          ["neutrality", "traditional_authority", 15, "Muscat and Matrah merchant houses", "马斯喀特与马特拉的商号家族"],
+          ["neutrality", "traditional_authority", 14, "Batinah village headmen and Dhofari intermediaries", "巴提奈村社长老与佐法尔地方中间人"],
+          ["neutrality", "colonial_administration", 12, "British Political Agency and seconded service officers", "英国政治代办处与借调军官"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "women": ["traditional", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "英国在财政和军事上有顾问与军官，苏丹也能以自己的名义签约。原型取受保护的传统政权，表示这种依赖关系。内地另有 IMO 档案，未把伊玛目的部族算进苏丹的力量份额。",
+      "货币栏合并港口通行的印度卢比与各地使用的玛丽亚·特蕾西亚银元。医疗包括在马特拉等地行医的传教医院。石油特许款已成为收入，商业采油尚未开始。",
+      "希哈卜是马斯喀特的代理人，尤其在苏丹外出时主持事务。陆军栏按马斯喀特步兵队指挥官取人。王家船只与英军航空设施均未构成苏丹辖下独立的海、空军司令部。"
+    ]
+  },
+  "SAU": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "阿卜杜勒阿齐兹已于 1934 年同也门伊玛目订立《塔伊夫条约》，结束了西南边境的战争。朝觐收入仍牵动国库，财政大臣阿卜杜拉·苏莱曼还在等待东部石油特许权兑现，获准勘探的美国公司刚在达曼一带开始钻井。",
+        "en": "Abdulaziz ended the war on the southwestern frontier by signing the Treaty of Taif with the imam of Yemen in 1934. The treasury still depends on the pilgrimage. Finance Minister Abdullah bin Suleiman is waiting for the eastern concession to pay off, as the American concessionaire has only just begun drilling around Dammam."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "王朝统一内志和汉志后的政治力量估计，按觐见决策、教法裁判、地方征集和朝觐收入分配。", "en": "Estimated influence after the union of Najd and the Hejaz, based on access to the king, religious jurisdiction, tribal levies and pilgrimage receipts."},
+        "items": [
+          ["neutrality", "monarchism", 37, "Abdulaziz, Crown Prince Saud and the Riyadh household", "阿卜杜勒阿齐兹、王储沙特与利雅得王廷"],
+          ["neutrality", "clerical_authoritarianism", 22, "Al al-Sheikh religious establishment and Najdi judges", "谢赫家族宗教学者与内志教法官"],
+          ["neutrality", "traditional_authority", 19, "Tribal sheikhs supplying the king’s levies", "为国王征集部众的部族酋长"],
+          ["neutrality", "authoritarian_conservatism", 13, "Faisal’s Hejazi administration and the Consultative Council", "费萨尔主持的汉志行政机关与协商会议"],
+          ["neutrality", "traditional_authority", 9, "Jeddah merchants and Meccan pilgrimage-service families", "吉达商人与麦加经营朝觐接待的家族"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938 年达曼七号井打出商业油流，1939 年 5 月首批油轮货物从拉斯坦努拉装船。阿卜杜勒阿齐兹亲临装船仪式。石油款开始流入财政大臣苏莱曼掌管的国库，吉达的海关和麦加的朝觐税费仍是眼下的支柱。",
+        "en": "Dammam No. 7 struck oil in commercial quantities in 1938. In May 1939 Abdulaziz attended the loading of the first tanker cargo at Ras Tanura. Oil payments are reaching Suleiman’s treasury, which still relies heavily on customs at Jeddah and fees from the Meccan pilgrimage."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "首批原油装船时的政治力量估计，按国王对特许款的支配、财政机关、宗教与地方网络的影响分配。", "en": "Estimated political influence at the first oil shipments, weighing the king’s control of concession receipts, the treasury, the religious establishment and provincial networks."},
+        "items": [
+          ["neutrality", "monarchism", 40, "Abdulaziz and the Riyadh court", "阿卜杜勒阿齐兹与利雅得王廷"],
+          ["neutrality", "clerical_authoritarianism", 19, "Najdi ulama and the Al al-Sheikh family", "内志宗教学者与谢赫家族"],
+          ["neutrality", "traditional_authority", 15, "Tribal sheikhs and levy commanders loyal to Riyadh", "效忠利雅得的部族酋长与部众首领"],
+          ["neutrality", "authoritarian_conservatism", 12, "Faisal and the Hejazi Council of Deputies", "费萨尔与汉志代理人会议"],
+          ["neutrality", "authoritarian_conservatism", 8, "Abdullah bin Suleiman’s treasury and concession officials", "阿卜杜拉·苏莱曼及经管石油特许权的财政官员"],
+          ["neutrality", "traditional_authority", 6, "Jeddah importers and pilgrimage intermediaries", "吉达进口商与朝觐中介家族"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "general"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["communal", "partial"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "subsistence",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "王储沙特在任期表中作为副手列名。其弟费萨尔主持汉志行政并掌外交。1939 年把经管特许款的财政官员从国王亲随中单列，以反映新收入的归属。",
+      "教法庭依罕百里学派办案，部族调解在乡间仍起作用。土地栏指牧场的部族使用权，绿洲枣园另有私人业主。慈善与公共卫生以两圣地、朝觐沿途的检疫和诊疗较为集中。",
+      "1939 年工业档提高一档，指东部油田的钻井、输送及装船设备。内地生产仍以手工为主。",
+      "军职按陆军组织取人。早期航空队伍规模小、人员多次更替，未能确定两书签各自的独立空军首长，海军首长也无确切在任者。"
+    ]
+  },
+  "YEM": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "伊玛目叶海亚在萨那统治高地，靠任命省长和令部族首领送子弟到萨那为质来约束地方。1934 年《塔伊夫条约》结束对沙特的战争，也门保住了红海港口荷台达，放弃了对阿西尔等北方争议地区的要求。如今意大利从对岸的厄立特里亚向埃塞俄比亚开战，红海航路上军运频繁。",
+        "en": "Imam Yahya rules from Sanaa through appointed governors and by holding the sons of tribal leaders as hostages. The 1934 Treaty of Taif ended the Saudi war, leaving Yemen the Red Sea port of Hodeida in exchange for relinquishing claims to Asir and other disputed northern lands. Italy’s invasion of Ethiopia from Eritrea has brought military traffic to the opposite shore."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "叶海亚伊玛目统治下的政治力量估计，依王室任官、宰德派教法权威、部族兵源与沿海税收分配。", "en": "Estimated influence under Imam Yahya, based on royal appointments, Zaydi jurisprudence, tribal levies and coastal revenue."},
+        "items": [
+          ["neutrality", "monarchism", 36, "Imam Yahya, his sons and the Sanaa household", "叶海亚伊玛目、诸王子与萨那宫廷"],
+          ["neutrality", "clerical_authoritarianism", 21, "Zaydi scholars, judges and sayyid families", "宰德派经师、教法官与赛义德家族"],
+          ["neutrality", "traditional_authority", 23, "Hashid and Bakil highland sheikhs", "哈希德、巴基勒两大高地部族联盟的酋长"],
+          ["neutrality", "authoritarian_conservatism", 12, "Imamic governors and officers of the regular army", "伊玛目委任的省长与常备军军官"],
+          ["neutrality", "traditional_authority", 8, "Shafi‘i notables and merchants of Taiz and the Tihama", "塔伊兹与帖哈麦沿海平原的沙斐仪派显贵和商人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "press": ["official", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "general"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "partial"],
+        "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "partial"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "叶海亚仍在萨那亲裁国政，王储艾哈迈德以塔伊兹为据点经营南部。伊玛目已在 1937 年续订与意大利的友好条约，又派学生去巴格达学习军事。军校训练增加了一条仕进之路，高地酋长能带来多少部众依旧左右着王家的实力。",
+        "en": "Yahya still decides affairs in Sanaa, while Crown Prince Ahmad has his base in the southern town of Taiz. The imam renewed the treaty of friendship with Italy in 1937 and has also sent cadets to Baghdad. Military schooling offers a new route to office, though the crown still depends on the men the highland sheikhs can muster."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "王储领治南部、军官开始赴外受训时的政治力量估计，按王室分权、部族动员、教法及关税收入衡量。", "en": "Estimated influence with the heir based in the south and cadets training abroad, weighing delegated royal power, tribal recruitment, religious authority and customs receipts."},
+        "items": [
+          ["neutrality", "monarchism", 33, "Imam Yahya and the Sanaa palace administration", "叶海亚伊玛目与萨那宫廷官员"],
+          ["neutrality", "monarchism", 12, "Crown Prince Ahmad’s household at Taiz", "王储艾哈迈德在塔伊兹的班底"],
+          ["neutrality", "traditional_authority", 19, "Hashid and Bakil tribal sheikhs", "哈希德与巴基勒的部族酋长"],
+          ["neutrality", "clerical_authoritarianism", 18, "Zaydi jurists and leading sayyid lineages", "宰德派法学家与赛义德望族"],
+          ["neutrality", "authoritarian_conservatism", 10, "Provincial governors and regular officers outside the princely households", "王子亲随之外的省长与常备军军官"],
+          ["neutrality", "traditional_authority", 8, "Shafi‘i market-town notables and Hodeida merchants", "沙斐仪派市镇显贵与荷台达商人"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["none", "general"],
+        "press": ["official", "general"],
+        "religion": ["state_church", "strict"],
+        "policing": ["customary", "general"],
+        "health": ["charity", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["harsh", "general"],
+        "women": ["restricted", "general"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["none", "general"],
+        "forced_labour": ["slavery", "general"],
+        "monetary": ["silver_or_none", "general"],
+        "income_tax": ["indirect", "partial"],
+        "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["drill", "general"],
+        "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "makeshift",
+        "literacy": "illiterate",
+        "public_health": "makeshift",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "范围取萨那王国。英国管治的亚丁及其保护地不计入份额。北部高地教法与部族势力较强，南部沙斐仪派地区和红海商埠多由王室任命的官员治理。",
+      "1939 年单列王储在塔伊兹的随从，宫廷其余份额仍归伊玛目。常备军能受操练，大规模出兵仍依靠部族征召。",
+      "农地栏按山地梯田的家庭经营估算，亦有宗教地产与租佃。货币栏包括本地银币和通行红海贸易的外国银元。",
+      "政府日常事务按任期表取阿卜杜拉·阿姆里，艾哈迈德兼领军务。未查实两期有独立海军或空军首长。"
+    ]
+  },
+  "PER": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "礼萨沙阿在 1935 年要求各国以「伊朗」称呼本国，当年夏天军队在马什哈德的戈哈尔沙德清真寺镇压了反对服饰改革的人群。12 月，马哈茂德·贾姆接替福鲁吉组阁。政府继续用茶糖税修建纵贯铁路，南部油田和阿巴丹炼油厂仍由英伊石油公司经营。",
+        "en": "Reza Shah asked foreign governments to use the name Iran in 1935, and that summer troops suppressed protesters against dress reform at the Goharshad Mosque in Mashhad. Mahmoud Jam replaced Foroughi as premier in December. Tea and sugar duties fund the Trans-Iranian Railway, while the Anglo-Iranian Oil Company runs the southern oilfields and the Abadan refinery."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "礼萨沙阿控制议员遴选下的政治力量估计，按宫廷任免、军权、地产、宗教和市集网络衡量。", "en": "Estimated influence under Reza Shah’s management of parliamentary elections, weighing palace appointments, army commands, land, religious standing and bazaar networks."},
+        "items": [
+          ["neutrality", "monarchism", 39, "Reza Shah and the Pahlavi court", "礼萨沙阿与巴列维宫廷"],
+          ["neutrality", "conservative_nationalism", 20, "Army command and provincial garrison officers", "陆军统帅部与各省驻军军官"],
+          ["neutrality", "authoritarian_conservatism", 15, "Jam’s cabinet and Davar’s economic administration", "贾姆内阁与达瓦尔主持的经济官署"],
+          ["neutrality", "traditional_authority", 12, "Landowning notables represented in the Majles", "在国民议会占有席位的地主显贵"],
+          ["neutrality", "clerical_authoritarianism", 9, "Shi‘i ulama and their seminary networks", "什叶派宗教学者与经学院"],
+          ["neutrality", "traditional_authority", 4, "Bazaar merchants and guild elders", "巴扎商人与行会长老"],
+          ["communism", "marxism_leninism", 1, "Taqi Arani’s Marxist intellectual circle", "塔基·阿拉尼周围的马克思主义知识分子"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["political_police", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["traditional", "partial"],
+        "minorities": ["assimilation", "general"],
+        "unions": ["banned", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["state_holding", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "health": ["charity", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "rudimentary",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "纵贯铁路已在 1938 年 8 月全线贯通，列车可以从里海穿过德黑兰开到波斯湾。1939 年 3 月王储穆罕默德·礼萨在开罗迎娶埃及公主法丝亚。贾姆仍任首相，议会通过铁路和国营工厂的经费，候选人的遴选则由宫廷和省长把关。",
+        "en": "Completion of the Trans-Iranian Railway in August 1938 connected the Caspian to the Persian Gulf through Tehran. In March 1939 Crown Prince Mohammad Reza married Princess Fawzia of Egypt in Cairo. Jam remains premier and the Majles votes funds for railways and state factories, its candidates vetted by the palace and provincial governors."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "纵贯铁路通车、五十三人案审结后的政治力量估计，按沙阿控制人事、军队及国家经济机关的程度衡量。", "en": "Estimated political influence after completion of the railway and the trial of the Fifty-Three, weighing the shah’s appointments, the army and the state economic administration."},
+        "items": [
+          ["neutrality", "monarchism", 44, "Reza Shah, the royal household and crown estate officials", "礼萨沙阿、王室与王产管理官员"],
+          ["neutrality", "conservative_nationalism", 21, "General Staff and army garrisons", "总参谋部与各地驻军"],
+          ["neutrality", "authoritarian_conservatism", 16, "Jam’s cabinet and state enterprise managers", "贾姆内阁与国营企业负责人"],
+          ["neutrality", "traditional_authority", 9, "Provincial landowners and their Majles deputies", "地方地主及其在国民议会的代表"],
+          ["neutrality", "clerical_authoritarianism", 6, "Shi‘i seminaries and clerical households", "什叶派经学院与教士家族"],
+          ["neutrality", "traditional_authority", 3, "Bazaar merchants and guild elders", "巴扎商人与行会长老"],
+          ["communism", "marxism_leninism", 1, "Imprisoned Marxists of the Fifty-Three and their contacts", "五十三人案中被监禁的马克思主义者及其联络者"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["manhood", "partial"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "general"],
+        "religion": ["state_church", "general"],
+        "policing": ["political_police", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["political_justice", "general"],
+        "women": ["working", "partial"],
+        "minorities": ["assimilation", "general"],
+        "unions": ["banned", "general"],
+        "wages": ["none", "general"],
+        "workhours": ["unlimited", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["state_holding", "strict"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "health": ["charity", "partial"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "basic",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两期国民议会都经选举产生，候选人须经当局筛选，议席难以衡量反对力量。1936 年按阿拉尼的知识分子圈子估算，1939 年只能计入五十三人案受审者的残余联系。",
+      "国教按宪法保留的十二伊玛目派地位填写。国家同时削减教法庭权限，并在 1936 年 1 月 8 日公开推行妇女揭面纱政策。元旦栏仍取此前情形，1939 年妇女进入师范、医护等职业的机会已经增多。",
+      "设备档计入阿巴丹炼油设施与城市纺织厂，未用其装备推算乡村生产。军队按征兵制估算，军官升迁与指挥大权由沙阿控制。",
+      "两期首相均为贾姆。财政按达瓦尔、巴德尔的先后任期，陆军取总参谋长扎尔加米，海军取巴扬多尔，航空栏按纳赫贾万与霍斯拉瓦尼的交接取人。"
+    ]
+  },
+  "AFG": {
+    "archetype": "traditional_monarchy",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "查希尔沙阿在 1933 年父王纳迪尔遇刺后即位，叔父哈希姆汗主持内阁，另一位叔父沙阿·马哈茂德掌兵。喀布尔已经加入国际联盟，扎布利参与创办的阿富汗国民银行则用商人资本为棉花和卡拉库尔羊皮的贸易筹资。",
+        "en": "Since Zahir Shah succeeded his assassinated father Nadir in 1933, his uncle Hashim Khan has run the cabinet and another uncle, Shah Mahmud, has controlled the army. Afghanistan has joined the League of Nations, while the Afghan National Bank, co-founded by Zabuli, finances the cotton and karakul pelt trades with merchant capital."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "穆萨希班家族执掌内阁下的政治力量估计，按王族任命、驻军、部族协商及商人与教士的地方影响衡量。", "en": "Estimated influence under the Musahiban family cabinet, based on dynastic appointments, garrison commands, tribal bargaining and the local standing of traders and clerics."},
+        "items": [
+          ["neutrality", "monarchism", 34, "Prime Minister Hashim Khan and the Musahiban ruling household", "首相哈希姆汗与穆萨希班执政家族"],
+          ["neutrality", "authoritarian_conservatism", 18, "Shah Mahmud Khan and the regular army command", "沙阿·马哈茂德汗与常备军将领"],
+          ["neutrality", "traditional_authority", 21, "Tribal elders and local jirgas of the eastern and southern provinces", "东部、南部诸省部族长老与支尔格会议"],
+          ["neutrality", "clerical_authoritarianism", 13, "Sunni ulama, qazis and religious households", "逊尼派经师、教法官与宗教家族"],
+          ["neutrality", "traditional_authority", 9, "Landowners and market-town notables in the northern provinces", "北部诸省地主与市镇显贵"],
+          ["neutrality", "authoritarian_conservatism", 5, "Abdul Majid Zabuli and the Bank-i Milli merchant shareholders", "阿卜杜勒·马吉德·扎布利与国民银行商人股东"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "partial"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["political_justice", "partial"],
+        "women": ["restricted", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "partial"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "哈希姆汗仍替年轻的查希尔沙阿主持内阁。1937 年阿富汗与伊朗、伊拉克、土耳其缔结《萨阿达巴德条约》，承诺尊重边界、互不干涉。扎布利在国内推动棉花加工和贸易特许，喀布尔能借银行调动的资金增加了，各省征税和征兵仍要与地方头人商议。",
+        "en": "Hashim Khan still governs for the young Zahir Shah. In the 1937 Saadabad Pact, Afghanistan, Iran, Iraq and Turkey pledged to respect their frontiers and refrain from interference. Zabuli is promoting cotton processing and trade concessions at home, giving Kabul access to more capital through the banks even as tax collection and recruitment still require bargains with local elders."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "哈希姆汗内阁推动特许贸易与实业时的政治力量估计，兼计王族军政网络、地方征集与银行信贷。", "en": "Estimated influence under Hashim Khan’s programme of trading concessions and industrial investment, weighing dynastic officeholding, provincial recruitment and bank credit."},
+        "items": [
+          ["neutrality", "monarchism", 36, "Hashim Khan’s cabinet and the royal household of Zahir Shah", "哈希姆汗内阁与查希尔沙阿的王室"],
+          ["neutrality", "authoritarian_conservatism", 18, "Shah Mahmud Khan and the War Ministry’s officer corps", "沙阿·马哈茂德汗与陆军部军官团"],
+          ["neutrality", "traditional_authority", 18, "Eastern and southern tribal elders and local jirgas", "东部、南部的部族长老与地方支尔格会议"],
+          ["neutrality", "clerical_authoritarianism", 11, "Sunni ulema and provincial religious judges", "逊尼派经师与各省教法官"],
+          ["neutrality", "traditional_authority", 8, "Northern landed and market-town notables", "北方地主与市镇显贵"],
+          ["neutrality", "authoritarian_conservatism", 9, "Zabuli’s economic officials and Bank-i Milli concession holders", "扎布利周围的经济官员与国民银行特许经营商"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "general"],
+        "franchise": ["notables", "partial"],
+        "press": ["censored", "general"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["state_church", "general"],
+        "policing": ["customary", "partial"],
+        "health": ["charity", "partial"],
+        "education": ["compulsory_primary", "nominal"],
+        "penal": ["political_justice", "partial"],
+        "women": ["restricted", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["customary", "general"],
+        "workhours": ["unlimited", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["officials", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "partial"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "partial"],
+        "land": ["smallholders", "partial"],
+        "training": ["basic", "partial"],
+        "civil_military": ["civilian_control", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "handicraft",
+        "industrial_equipment": "hand_tools",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "illiterate",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1931 年宪制下有国民议会和地方代表，内阁由国王任命。份额按首相家族、军方与地方各自掌握的人手和资源估算。支尔格指地方协商会议，长老项只计其在王室行政机关以外的影响。",
+      "国民银行由商人资本起家，享有进出口特许，1939 年的产业管制档据此上调。喀布尔已有医学院和学校，1931 年宪法也规定初等教育义务，偏远乡村师资有限。",
+      "军政分工沿用在任表，首相哈希姆汗已在 leader 栏，第二人物栏显示国家元首查希尔沙阿。军务归沙阿·马哈茂德，航空栏取穆罕默德·伊赫桑汗。阿富汗为内陆国，两期均无海军首长。",
+      "经济部长栏按财政职务保留亚夫塔利，扎布利主持实业与贸易另见政治力量。内政人事沿任期表取莫曼德与奥斯曼，表中的年末交接日只宜视为约数。"
+    ]
+  }
+}

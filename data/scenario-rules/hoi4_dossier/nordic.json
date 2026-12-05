@@ -1,0 +1,1252 @@
+{
+  "DEN": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "斯陶宁以「斯陶宁或混乱」为口号赢得1935年10月的人民院选举，社会民主党同激进自由党继续执政。对日德兰半岛的农户来说，大萧条仍是切身的账目问题，政府一面力保对英培根和黄油销路，一面用外汇许可证分配进口额度。",
+        "en": "Stauning won the October 1935 Folketing election on the slogan “Stauning or chaos” and renewed his coalition with the Social Liberals. On Jutland farms the depression still showed in the accounts. The government defended British markets for bacon and butter while rationing the foreign exchange available to importers."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年10月人民院选举，按丹麦本土148席计算，法罗群岛单独选出的1席不计。",
+          "en": "October 1935 Folketing election, shares of the 148 seats elected in Denmark proper, excluding the separate Faroese seat."
+        },
+        "items": [
+          ["democratic", "social_democracy", 45.95, "Social Democratic Party (Socialdemokratiet)", "社会民主党"],
+          ["democratic", "liberalism", 18.92, "Venstre (Liberal Party)", "自由党（左翼党）"],
+          ["democratic", "conservatism", 17.57, "Conservative People’s Party", "保守人民党"],
+          ["democratic", "social_liberalism", 9.46, "Danish Social Liberal Party (Radikale Venstre)", "激进自由党"],
+          ["democratic", "agrarianism", 3.38, "Free People’s Party", "自由人民党（农民派）"],
+          ["democratic", "liberalism", 2.7, "Justice Party", "正义党"],
+          ["communism", "marxism_leninism", 1.35, "Communist Party of Denmark", "丹麦共产党"],
+          ["democratic", "regionalism", 0.67, "Schleswig Party (German minority)", "石勒苏益格党（德语少数族群）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "斯陶宁的两党内阁在4月选举后仍掌握人民院多数。5月的修宪公投虽以赞成票居多，却没有达到全体选民45%的门槛，废除两院制的方案落空。同月31日，丹麦与德国签订互不侵犯条约。",
+        "en": "Stauning’s coalition kept its Folketing majority in April. In May, most of those voting backed a new constitution, but the yes vote fell short of the required 45 per cent of the entire electorate and the two chambers survived. On 31 May Denmark signed a non-aggression pact with Germany."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1939年4月人民院选举，按丹麦本土148席计算，法罗群岛单独选出的1席不计。",
+          "en": "April 1939 Folketing election, shares of the 148 mainland seats, excluding the separate Faroese seat."
+        },
+        "items": [
+          ["democratic", "social_democracy", 43.24, "Social Democratic Party (Socialdemokratiet)", "社会民主党"],
+          ["democratic", "liberalism", 20.27, "Venstre (Liberal Party)", "自由党（左翼党）"],
+          ["democratic", "conservatism", 17.57, "Conservative People’s Party", "保守人民党"],
+          ["democratic", "social_liberalism", 9.46, "Danish Social Liberal Party (Radikale Venstre)", "激进自由党"],
+          ["democratic", "agrarianism", 4.73, "Farmers’ Party and Justice Party", "农民党与正义党"],
+          ["communism", "marxism_leninism", 2.03, "Communist Party of Denmark", "丹麦共产党"],
+          ["fascism", "national_socialism", 2.03, "National Socialist Workers’ Party of Denmark", "丹麦民族社会主义工人党"],
+          ["democratic", "regionalism", 0.67, "Schleswig Party (German minority)", "石勒苏益格党（德语少数族群）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1936",
+        "current": "Bertel Dahlgaard",
+        "suggested": "Karl Kristian Steincke（卡尔·克里斯蒂安·斯泰因克）",
+        "basis": "按主管警务的司法大臣取人。斯泰因克自1935年11月起掌司法部，达尔高任内政大臣，主管地方行政。"
+      },
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1939",
+        "current": "Bertel Dahlgaard",
+        "suggested": "Karl Kristian Steincke（卡尔·克里斯蒂安·斯泰因克）",
+        "basis": "按主管警务的司法大臣取人。斯泰因克自1935年11月起掌司法部，达尔高任内政大臣，主管地方行政。"
+      }
+    ],
+    "notes": [
+      "两次选举均取本土席次，为保留1939年纳粹党及德语少数族群各自的议席，将农民党4席与主张土地价值税的正义党3席合列。",
+      "殖民政策取格陵兰的专门行政、贸易和司法制度。冰岛依据1918年《联合法》与丹麦共戴一王，另有自己的议会。",
+      "同工业主和工会协商的工资与工时主要覆盖有集体合同的行业。1933年社会改革整合了疾病基金、养老救济及失业保障，三者的领取条件仍有区别。",
+      "刑法自1933年起不再普遍处罚成年人的自愿同性性行为，但同性爱的同意年龄较高。航空指挥按陆军航空队取人，海军航空兵另有建制。"
+    ]
+  },
+  "EST": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "佩茨以总理身份代行国家元首职权，莱多内将军统率军队。1935年12月，警方在塔林逮捕了一批筹划推翻政府的自由战士同盟成员；议会仍未复会，政府继续以法令施政。",
+        "en": "Päts exercises the powers of State Elder as prime minister, with General Laidoner in command of the armed forces. In December 1935 police in Tallinn arrested members of the Veterans’ League plotting to overthrow the government. Parliament remains in recess and Päts governs by decree."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "1934年紧急状态延续、党派活动暂停下的政治力量估计，区分政府组织、武装力量和被取缔各派。",
+          "en": "Estimated political influence under the continuing emergency of 1934 and suspension of party activity, distinguishing government organisers, armed institutions and suppressed movements."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 40, "Päts government and the Patriotic League (Isamaaliit)", "佩茨政府与祖国联盟"],
+          ["neutrality", "conservative_nationalism", 23, "Laidoner’s officer corps and Defence League leadership", "莱多内麾下军官团与防卫联盟领导层"],
+          ["fascism", "ultranationalism", 13, "League of Veterans of the War of Independence (Vaps)", "独立战争老兵同盟（自由战士同盟）"],
+          ["democratic", "liberalism", 10, "Tõnisson and the former National Centre Party", "特尼松与原民族中央党人士"],
+          ["democratic", "social_democracy", 8, "Socialist Workers’ Party circles and trade unionists", "社会主义工人党旧部与工会人士"],
+          ["democratic", "agrarianism", 6, "Opposition farmers and settlers’ associations", "反对派农民与垦殖者团体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["national_front", "general"],
+        "franchise": ["none", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "nominal"],
+        "minorities": ["autonomy", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938年新宪法施行后，两院组成的新议会开会，佩茨就任总统，恩帕卢出任总理。反对派人士能以个人身份进入下院，政党仍不能自由组织。1939年6月7日，外长塞尔特在柏林签订德爱互不侵犯条约。",
+        "en": "A new bicameral parliament took its seats under the 1938 constitution, with Päts as president and Eenpalu as prime minister. Opposition candidates could enter the lower house as individuals, while parties remained barred from organising freely. On 7 June 1939 Foreign Minister Selter signed the German–Estonian non-aggression pact in Berlin."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "佩茨总统制、执政阵线控制1938年议会选举下的政治力量估计，计入独立参选的反对派。",
+          "en": "Estimated political influence under Päts’s presidency after the government front dominated the restricted 1938 election, including opposition deputies who stood as individuals."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 52, "National Front for the Implementation of the Constitution and Patriotic League organisers", "实施宪法民族阵线与祖国联盟干部"],
+          ["neutrality", "conservative_nationalism", 21, "Armed forces and Defence League leadership", "军队与防卫联盟领导层"],
+          ["democratic", "liberalism", 10, "Tõnisson and parliamentary constitutionalists", "特尼松与议会宪政派"],
+          ["democratic", "agrarianism", 7, "Independent agrarian deputies and rural organisers", "独立农民派议员与乡村组织者"],
+          ["democratic", "social_democracy", 6, "Labour opposition around former Socialist Workers’ Party members", "原社会主义工人党成员周围的劳工反对派"],
+          ["fascism", "ultranationalism", 4, "Former Veterans’ League networks", "原自由战士同盟人脉"]
+        ]
+      },
+      "policies": {
+        "party_system": ["national_front", "general"],
+        "franchise": ["universal", "partial"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["autonomy", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["corporatist", "partial"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1936",
+        "current": "Kaarel Eenpalu",
+        "suggested": "Konstantin Päts（康斯坦丁·佩茨，兼）",
+        "basis": "元旦佩茨的法定职称为代行国家元首职权的总理。恩帕卢当时是副总理兼内政部长，1938年新宪制实施后才正式出任总理。"
+      }
+    ],
+    "notes": [
+      "1936年按议会选举停办填无选举。1938年下院选民男女均可投票，部分选区仅一人获提名，上院另有间接选出及任命的议席。",
+      "自由战士同盟的比例包含解散后的支持网络。1938年的特赦释放了一批政治犯，老兵组织并未因此恢复到政变前的地位。",
+      "1925年文化自治法曾让德意志人和犹太人分别建立文化自治机构。佩茨时期同时推行姓名爱沙尼亚化，自治按部分落实处理。",
+      "工业以纺织、木材和东北部油页岩为重。学校、油页岩化工和塔尔图大学使本地专业训练的水平高于单看工厂规模所得的判断。"
+    ]
+  },
+  "FIN": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "基维迈基的民族进步党在200席议会中仅占11席，内阁靠其他党派容忍才得以维持。1935年12月，他在议会宣布将芬兰的外交方针转向同斯堪的纳维亚邻国合作，总统斯温胡武德支持这条中立路线。",
+        "en": "Kivimäki’s National Progressives hold only eleven of Parliament’s 200 seats. His cabinet survives because other parties tolerate it. In December 1935 he announced in Parliament that Finland would seek closer cooperation with its Scandinavian neighbours, a course of neutrality supported by President Svinhufvud."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933年7月芬兰议会选举，各党当选席次占全院200席的比例。",
+          "en": "July 1933 Finnish parliamentary election, seats won as a share of all 200 seats."
+        },
+        "items": [
+          ["democratic", "social_democracy", 39, "Social Democratic Party of Finland", "芬兰社会民主党"],
+          ["democratic", "agrarianism", 26.5, "Agrarian League (Maalaisliitto)", "农民联盟"],
+          ["democratic", "regionalism", 10.5, "Swedish People’s Party of Finland", "芬兰瑞典族人民党"],
+          ["democratic", "conservatism", 9, "National Coalition Party", "民族联合党"],
+          ["fascism", "ultranationalism", 7, "Patriotic People’s Movement (IKL)", "爱国人民运动"],
+          ["democratic", "social_liberalism", 5.5, "National Progressive Party (Edistys)", "民族进步党"],
+          ["democratic", "agrarianism", 2.5, "Small Farmers’ Party and People’s Party", "小农党与人民党"]
+        ],
+        "ruling": 5
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["universal", "strict"],
+        "press": ["free", "partial"],
+        "assembly": ["free", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["autonomy", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "7月大选过后，卡扬德仍主持由社会民主党、农民联盟和民族进步党合作的内阁，财长坦纳所在的社会民主党获85席。卡累利阿地峡上，志愿者正利用夏季修筑反坦克障碍，补强面向苏联边境的防线。",
+        "en": "After the July election Cajander still heads the coalition of Social Democrats, Agrarians and National Progressives. Finance Minister Tanner’s Social Democrats won 85 seats. On the Karelian Isthmus, volunteers are spending the summer building anti-tank obstacles to strengthen the defences facing the Soviet frontier."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1939年7月芬兰议会选举，各党当选席次占全院200席的比例。",
+          "en": "July 1939 Finnish parliamentary election, seats won as a share of all 200 seats."
+        },
+        "items": [
+          ["democratic", "social_democracy", 42.5, "Social Democratic Party of Finland", "芬兰社会民主党"],
+          ["democratic", "agrarianism", 28, "Agrarian League (Maalaisliitto)", "农民联盟"],
+          ["democratic", "conservatism", 12.5, "National Coalition Party", "民族联合党"],
+          ["democratic", "regionalism", 9, "Swedish People’s Party of Finland", "芬兰瑞典族人民党"],
+          ["fascism", "ultranationalism", 4, "Patriotic People’s Movement (IKL)", "爱国人民运动"],
+          ["democratic", "social_liberalism", 3, "National Progressive Party (Edistys)", "民族进步党"],
+          ["democratic", "agrarianism", 1, "Small Farmers and Rural People’s Party", "小农与农村人民党"]
+        ],
+        "ruling": 5
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["universal", "strict"],
+        "press": ["free", "partial"],
+        "assembly": ["free", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["autonomy", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "剧本政体疑误：两期均标为中立。1936年总理基维迈基、1939年总理卡扬德同属议会中的民族进步党，故两期均指定该党执政。社会民主党两次席位最多，1939年也是联合内阁成员。",
+      "1933年民族联合党和爱国人民运动结成选举联盟，按各自当选议员拆分。小农党与人民党合计5席；到1939年其后继组织已合并。",
+      "宪法保障芬兰语与瑞典语的地位，奥兰群岛有法定自治权。普选和议会竞争持续存在，反共立法则限制了部分报刊、集会和左翼组织。",
+      "1937年《国民年金法》实施后开始建立缴费记录，1939年按制度起步处理。林场和小农户对出口锯木厂、纸浆厂供应原料，工业用电并不代表全国农村已经机械化。",
+      "陆军栏按平时国防军司令厄斯特曼取人。曼纳海姆此时任国防委员会主席，1939年8月的战时总司令职务尚未启动。"
+    ]
+  },
+  "ICE": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "赫尔曼·约纳松的进步党同社会民主党联合执政，乡村选区使进步党能以少于独立党的选票主持内阁。政府把鳕鱼干的出口销售集中起来：雷克雅未克的拖网船主和渔工都要看南欧买家的订单过活。",
+        "en": "Hermann Jónasson’s Progressives govern with the Social Democrats. Rural constituencies gave the Progressives enough seats to lead a cabinet despite polling well behind the Independence Party. The government has centralised the saltfish export trade, on which Reykjavík trawler owners and crews depend for orders from southern Europe."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1934年冰岛议会选举，按49个当选议席计算，小党及其他议员合列。",
+          "en": "1934 Althing election, shares of all 49 seats, grouping minor and other representatives."
+        },
+        "items": [
+          ["democratic", "conservatism", 40.82, "Independence Party (Sjálfstæðisflokkurinn)", "独立党"],
+          ["democratic", "agrarianism", 30.61, "Progressive Party (Framsóknarflokkurinn)", "进步党"],
+          ["democratic", "social_democracy", 20.41, "Social Democratic Party (Alþýðuflokkurinn)", "社会民主党"],
+          ["democratic", "agrarianism", 8.16, "Farmers’ Party and other representatives outside the three main parties", "农民党及三大党以外的其他议员"]
+        ],
+        "ruling": 1
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["none", "strict"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "西班牙内战打乱了冰岛长期依赖的鳕鱼干贸易，外汇短缺使渔船的燃油、渔具进口都成了内阁事务。1939年4月克朗贬值，独立党加入约纳松主持的国民政府，同进步党和社会民主党一起承担调整汇价的政治代价。",
+        "en": "The Spanish Civil War disrupted Iceland’s established saltfish trade. Scarce foreign exchange made even imports of fuel and fishing gear a cabinet concern. The króna was devalued in April 1939 as the Independence Party joined Jónasson’s national government, sharing responsibility for the adjustment with the Progressives and Social Democrats."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1937年6月冰岛议会选举，按49个当选议席计算，保留参选时党名。",
+          "en": "June 1937 Althing election, shares of the 49 seats, using the party affiliations at the election."
+        },
+        "items": [
+          ["democratic", "agrarianism", 38.78, "Progressive Party (Framsóknarflokkurinn)", "进步党"],
+          ["democratic", "conservatism", 34.69, "Independence Party (Sjálfstæðisflokkurinn)", "独立党"],
+          ["democratic", "social_democracy", 16.33, "Social Democratic Party (Alþýðuflokkurinn)", "社会民主党"],
+          ["communism", "marxism_leninism", 6.12, "Communist Party of Iceland", "冰岛共产党"],
+          ["democratic", "agrarianism", 4.08, "Farmers’ Party (Bændaflokkurinn)", "农民党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["none", "strict"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"]
+      },
+      "development": {
+        "army_quality": "levies",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developed",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年书签独立党是最大党。进步党与社会民主党合计掌握过半席次，由进步党领袖组阁。1937年改选后进步党居席次之首；1939年国民政府的三个组成党分别列出。",
+      "1938年共产党与社会民主党左翼合组统一社会党。1939年栏的共产党席次仍按1937年选票上的党名计算。",
+      "冰岛是与丹麦共戴一王的主权王国，外交代表事务依《联合法》主要委托丹麦办理。外事栏按本地部长分工，未设的陆海空三军首长留空。",
+      "发展词表没有“无常备军”一档，陆军质量取临时征集作为近似。治安由警察维持，海岸警卫队另负渔业巡护，并无可与大陆陆军相比的征兵和训练制度。",
+      "社会保险和劳工协约先覆盖城镇及有组织的行业。生产设备按电气化的鱼粉加工等部门估计，偏远农牧场仍仰赖畜力。"
+    ]
+  },
+  "IRE": {
+    "archetype": "dominion",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "德瓦莱拉已取消议员对英王的效忠宣誓，驻都柏林的总督也几乎不再主持公开仪式。扣留土地年金引起的英爱关税战仍在继续；1935年的煤牛协定让爱尔兰能向英国多卖些牛，作为交换，自英国购煤。",
+        "en": "De Valera has abolished the parliamentary oath of allegiance, and the Governor-General in Dublin now makes few public appearances. The tariff dispute over withheld land annuities continues. Under the 1935 coal–cattle pact Ireland agreed to buy British coal in return for greater access to Britain for its cattle."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933年1月爱尔兰自由邦众议院选举，以153个议席计算，保留参选时党名。",
+          "en": "January 1933 Irish Free State general election, shares of the 153 Dáil seats under the names used at that election."
+        },
+        "items": [
+          ["democratic", "radicalism", 50.33, "Fianna Fáil (The Republican Party)", "共和党（Fianna Fáil）"],
+          ["democratic", "conservatism", 31.37, "Cumann na nGaedheal", "盖尔人协会党"],
+          ["democratic", "agrarianism", 7.19, "National Centre Party", "全国中央党"],
+          ["democratic", "social_democracy", 5.23, "Labour Party", "工党"],
+          ["democratic", "regionalism", 5.88, "Independents, including university representatives", "独立议员（含大学选区代表）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["free", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "parliamentary",
+      "summary": {
+        "zh": "1937年宪法生效后，德瓦莱拉以政府总理身份执政，道格拉斯·海德任爱尔兰总统。去年英爱协定结束了关税战，英军也已撤出科夫、贝雷黑文和斯威利湖三个条约港；能否让这些锚地置身欧洲战争之外，如今要由都柏林决定。",
+        "en": "Under the constitution in force since 1937, de Valera is Taoiseach and Douglas Hyde is President of Ireland. Last year’s agreements with Britain ended the tariff dispute and brought the withdrawal of British forces from the Treaty Ports at Cobh, Berehaven and Lough Swilly. Dublin now decides whether those anchorages can be used in a European war."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1938年6月爱尔兰众议院选举，各党当选席次占全院138席的比例。",
+          "en": "June 1938 Irish general election, seats returned as a share of the 138 Dáil seats."
+        },
+        "items": [
+          ["democratic", "radicalism", 55.8, "Fianna Fáil (The Republican Party)", "共和党（Fianna Fáil）"],
+          ["democratic", "conservatism", 32.61, "Fine Gael (United Ireland Party)", "统一党"],
+          ["democratic", "social_democracy", 6.52, "Labour Party", "工党"],
+          ["democratic", "regionalism", 5.07, "Independent deputies", "独立议员"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["secular", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["church_private", "general"],
+        "penal": ["political_justice", "partial"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年仍是爱尔兰自由邦，1939年依新宪法称Éire或Ireland。英王在对外事务中保留法定职能，国家内部治理按议会共和国填写。第二人物栏在本国显示副手，奥凯利由执行委员会副主席转为副总理。",
+      "1933年9月盖尔人协会党、全国中央党与蓝衫军组织合建统一党。1936年书签按最近一次选举分别列前两党。独立议员政见各异，地方代表仅用来概括其选区基础。",
+      "共和党取共和激进主义，指反对效忠宣誓和争取宪制自主的传统。1937年宪法确认天主教会的特殊地位，也承认其他教派，政府并未设立国教。",
+      "审查主要针对出版物和电影。1939年6月《危害国家罪法》给政府取缔组织的权力，随即被用于爱尔兰共和军。海岸巡守体制在8月书签后才因战争扩编，渔业巡逻船不计作独立海军。"
+    ]
+  },
+  "LAT": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "乌尔马尼斯与陆军部长巴洛迪斯发动1934年五月政变后，议会一直没有复会，连总理自己的农民联盟也已解散。克维埃西斯仍任总统；商人和农民要向政府陈情，越来越要通过政府新设的工商会和农业会。",
+        "en": "Since the May 1934 coup by Ulmanis and his war minister Balodis, the Saeima has not met and even the premier’s own Farmers’ Union has been dissolved. Kviesis remains president. Merchants and farmers increasingly deal with the government through its new chambers of commerce and agriculture."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "议会停会、政党解散后乌尔马尼斯政府下的政治力量估计，按旧党网络、军警及被压制的反对派区分。",
+          "en": "Estimated influence under Ulmanis after parliament was suspended and parties dissolved, including former party networks, armed institutions and suppressed opponents."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 38, "Ulmanis cabinet and former Farmers’ Union organisers", "乌尔马尼斯内阁与原农民联盟干部"],
+          ["neutrality", "conservative_nationalism", 23, "Balodis’s officers and the Aizsargi Home Guard", "巴洛迪斯麾下军官与国民卫队"],
+          ["democratic", "agrarianism", 12, "Farm cooperatives and agricultural chamber delegates", "农业合作社与农业会代表"],
+          ["democratic", "social_democracy", 12, "Former Latvian Social Democratic Workers’ Party and labour organisers", "原拉脱维亚社会民主工人党与工运人士"],
+          ["democratic", "political_catholicism", 7, "Latgalian Catholic clergy and rural associations", "拉特加莱天主教士与乡村社团"],
+          ["fascism", "ultranationalism", 5, "Thunder Cross (Pērkonkrusts), underground", "地下雷霆十字运动"],
+          ["communism", "marxism_leninism", 3, "Clandestine Communist Party of Latvia", "地下拉脱维亚共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "nominal"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "strict"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "总统兼总理乌尔马尼斯通过各行业商会组织经济，国家信贷银行收购企业，里加的国营VEF工厂生产收音机和袖珍照相机。1939年6月7日，外长蒙特斯在柏林同德国签订互不侵犯条约；拉脱维亚对东面邻国苏联也负有互不侵犯义务。",
+        "en": "Ulmanis, now both president and premier, directs the economy through occupational chambers. The state credit bank buys up firms, and the state VEF works in Riga turns out radios and miniature cameras. On 7 June 1939 Foreign Minister Munters signed a non-aggression pact with Germany in Berlin, alongside Latvia’s existing non-aggression undertaking with its eastern neighbour, the Soviet Union."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "乌尔马尼斯兼任总统和总理、以职业团体替代议会代表的体制下的政治力量估计。",
+          "en": "Estimated political influence under Ulmanis’s joint presidency and premiership, with occupational chambers in place of parliamentary representation."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 47, "Ulmanis, the cabinet and appointed chamber officials", "乌尔马尼斯、内阁与官派行业会干部"],
+          ["neutrality", "conservative_nationalism", 22, "Balodis, army officers and Aizsargi commanders", "巴洛迪斯、军官团与国民卫队指挥官"],
+          ["democratic", "agrarianism", 11, "Farm cooperatives and dairy producers’ organisations", "农业合作社与乳品生产者组织"],
+          ["democratic", "social_democracy", 8, "Social Democratic and trade union opposition", "社会民主党人与工会反对派"],
+          ["democratic", "political_catholicism", 6, "Latgalian Catholic networks", "拉特加莱天主教社团"],
+          ["fascism", "ultranationalism", 3, "Banned Thunder Cross cells", "被取缔的雷霆十字运动小组"],
+          ["communism", "marxism_leninism", 3, "Clandestine Communist Party of Latvia", "地下拉脱维亚共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "strict"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "nominal"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["corporatist", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "strict"],
+        "industry_control": ["state_holding", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["rearming", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1939",
+        "current": "Kornēlijs Veitmanis",
+        "suggested": "Kornēlijs Veidnieks（科尔内利斯·韦德涅克斯）",
+        "basis": "是同一位内政部长。Veitmanis是其旧姓，1939年内阁任上的通用姓名为Veidnieks。"
+      }
+    ],
+    "notes": [
+      "1936年元旦克维埃西斯仍任国家元首；同年4月乌尔马尼斯接过总统职权。第二人物栏按本国的副总理取斯库耶尼耶克斯和巴洛迪斯。",
+      "两期的农民联盟干部指进入政府的旧党人士；单列的合作社代表反映乡村生产者与当局议价的力量。乌尔马尼斯从未建立取代各党的正式执政党。",
+      "拉特加莱的天主教社群、路德宗和东正教并存，宗教分类取无法定国教。少数族群学校逐步受拉脱维亚语教育政策约束。",
+      "货币栏按实际外汇管制填写。1936年元旦拉特尚守原金平价，当年秋季贬值后改与英镑挂钩。"
+    ]
+  },
+  "LIT": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "斯梅托纳任总统，他的连襟图贝利斯主持内阁，国会自1927年解散以来一直没有改选。1935年夏，苏瓦尔基亚农户因农产品价格低落拒绝向城镇供货，封路、逮捕和警民冲突使考纳斯政府不得不直面乡村的不满。",
+        "en": "Smetona holds the presidency and his brother-in-law Tūbelis heads the cabinet, with no new Seimas elected since the dissolution of 1927. In the summer of 1935 farmers in Suvalkija withheld produce from town markets over low prices. Roadblocks, arrests and clashes with police brought rural discontent to the government’s door."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "斯梅托纳依靠民族主义者联盟施政、国会长期停选下的政治力量估计，计入教会、军队与农民抗议网络。",
+          "en": "Estimated political influence under Smetona and the Nationalist Union during the long suspension of parliamentary elections, including the church, army and rural protest networks."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 37, "Lithuanian Nationalist Union (Tautininkai) and presidential officials", "立陶宛民族主义者联盟与总统府官员"],
+          ["neutrality", "conservative_nationalism", 19, "Army command and Riflemen’s Union leadership", "军队指挥层与步枪手联盟领导层"],
+          ["democratic", "christian_democracy", 17, "Christian Democrats and Catholic Action associations", "基督教民主党与天主教进行会社团"],
+          ["democratic", "agrarianism", 12, "Peasant Popular Union and agrarian opposition", "农民民众联盟与农村反对派"],
+          ["democratic", "regionalism", 7, "Klaipėda Territory autonomists and German lists", "克莱佩达自治区自治派与德语选举名单"],
+          ["fascism", "ultranationalism", 5, "Voldemaras’s supporters and former Iron Wolf organisers", "伏尔德马拉斯派与原铁狼团干部"],
+          ["democratic", "social_democracy", 3, "Lithuanian Social Democratic circles", "立陶宛社会民主党人士"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["martial", "general"],
+        "women": ["suffrage", "nominal"],
+        "minorities": ["autonomy", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "steam",
+        "agriculture": "traditional",
+        "research": "basic",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "德国3月以最后通牒迫使立陶宛交出克莱佩达，立陶宛由此失去了货物进出波罗的海的主要港口。切尔纽斯将军接替米罗纳斯组阁，吸收了基督教民主派和农民派人士。政府仍驻考纳斯，立陶宛声索的维尔纽斯仍由波兰管辖。",
+        "en": "Germany’s March ultimatum forced Lithuania to cede Klaipėda and cost it sovereignty over its main Baltic port. General Černius succeeded Mironas and brought Christian Democrat and agrarian figures into his cabinet. The government still sits in Kaunas, while Vilnius, claimed as Lithuania’s capital, remains under Polish administration."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "丧失克莱佩达后切尔纽斯扩组内阁、政党竞争仍受限制下的政治力量估计。",
+          "en": "Estimated influence after the loss of Klaipėda and the broadening of the cabinet under Černius, with party competition still restricted."
+        },
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 34, "Smetona’s presidency and Lithuanian Nationalist Union", "斯梅托纳总统府与立陶宛民族主义者联盟"],
+          ["neutrality", "conservative_nationalism", 25, "Černius, the army command and Riflemen’s Union officers", "切尔纽斯、军队指挥层与步枪手联盟军官"],
+          ["democratic", "christian_democracy", 18, "Christian Democratic ministers and Catholic associations", "基督教民主派部长与天主教社团"],
+          ["democratic", "agrarianism", 13, "Peasant Popular Union circles and cooperatives", "农民民众联盟人士与农业合作社"],
+          ["fascism", "ultranationalism", 5, "Voldemarininkai (followers of Voldemaras)", "伏尔德马拉斯派"],
+          ["democratic", "social_democracy", 3, "Social Democratic labour organisers", "社会民主派工运人士"],
+          ["communism", "marxism_leninism", 2, "Underground Communist Party of Lithuania", "地下立陶宛共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "general"],
+        "franchise": ["universal", "partial"],
+        "press": ["censored", "strict"],
+        "assembly": ["licensed", "general"],
+        "religion": ["secular", "general"],
+        "policing": ["political_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "general"],
+        "penal": ["political_justice", "general"],
+        "women": ["suffrage", "partial"],
+        "minorities": ["equal_in_law", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "general"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["officials", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["exchange_control", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"],
+        "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "early",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936年元旦反对党已遭压制，正式解散命令下于该年2月。6月国会选举由当局控制的地方议会提名候选人，男女公民可以投票。1939年内阁接纳旧党人士时，反对党没有恢复公开竞选。",
+      "1936年少数族群自治主要指拥有本地议会的克莱佩达地区，其德语名单包括自治派及亲德民族主义者。1939年3月割地后，这部分选民已在国境之外。",
+      "天主教会经营学校和社团，有政教协定保障地位，未设国教。农业以土改后的小农和合作社为主，出口需依靠Pienocentras等乳品组织。",
+      "海军栏按训练舰兼主力舰“斯梅托纳总统”号及其指挥系统取人；克莱佩达割让后舰只移驻什文托伊。1939年海军职务交接的具体月份仍待核实。"
+    ]
+  },
+  "NOR": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "尼高斯沃尔1935年3月组成少数工党内阁，同农民党议定危机妥协：工党推动救济失业的公共工程，农民党换得农产品价格支持。工会联合会与雇主联合会同年订立第一份基本协定，为劳资谈判和处理争议定下程序。",
+        "en": "Nygaardsvold formed a minority Labour cabinet in March 1935. Under a crisis agreement with the Farmers’ Party he could press ahead with public works for the unemployed in return for farm price support. That year the trade union and employers’ confederations also signed their first Basic Agreement on bargaining and the handling of disputes."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933年挪威议会选举，按全院150席计算。保守党与其余小名单的席次合并列示。",
+          "en": "1933 Storting election, shares of the 150 seats. The Conservatives and remaining small lists are grouped."
+        },
+        "items": [
+          ["democratic", "democratic_socialism", 46, "Norwegian Labour Party (Arbeiderpartiet)", "挪威工党"],
+          ["democratic", "conservatism", 22, "Conservatives, Free-minded and other minor lists", "保守党、自由思想派及其他小名单"],
+          ["democratic", "liberalism", 16, "Liberal Party (Venstre)", "自由党"],
+          ["democratic", "agrarianism", 15.33, "Farmers’ Party (Bondepartiet)", "农民党"],
+          ["democratic", "christian_democracy", 0.67, "Christian People’s Party", "基督教人民党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "partial"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["state", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1936年改选后，尼高斯沃尔的工党占150席中的70席，仍须在议会争取外援。1939年春，挪威同瑞典、芬兰一道谢绝德国提出的互不侵犯条约；商船队仍在各国港口间航行，政府希望中立能保住这条生计。",
+        "en": "Labour holds 70 of the Storting’s 150 seats after the 1936 election, so Nygaardsvold still needs votes from outside his party. In spring 1939 Norway, Sweden and Finland declined Germany’s offer of non-aggression pacts. Norwegian merchantmen continue to call at foreign ports, a livelihood the government hopes neutrality will protect."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1936年挪威议会选举，以150个议席计算，联合名单当选者按所属政党归列。",
+          "en": "1936 Storting election, shares of all 150 seats, assigning members elected on joint lists to their parties."
+        },
+        "items": [
+          ["democratic", "democratic_socialism", 46.67, "Norwegian Labour Party (Arbeiderpartiet)", "挪威工党"],
+          ["democratic", "conservatism", 24, "Conservative Party (Høyre)", "保守党"],
+          ["democratic", "liberalism", 15.33, "Liberal Party (Venstre)", "自由党"],
+          ["democratic", "agrarianism", 12, "Farmers’ Party (Bondepartiet)", "农民党"],
+          ["democratic", "christian_democracy", 1.33, "Christian People’s Party", "基督教人民党"],
+          ["democratic", "radicalism", 0.67, "Society Party (Samfundspartiet)", "社会党（Samfundspartiet）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "general"],
+        "homosexuality": ["criminal", "partial"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["state", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["rearming", "partial"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "old_guard",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "modern",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1939",
+        "current": "Trygve Lie",
+        "suggested": "Terje Wold（泰耶·沃尔德）",
+        "basis": "司法大臣掌警务。沃尔德于1939年7月1日接任司法大臣，赖伊在同次改组中转掌贸易部。"
+      }
+    ],
+    "notes": [
+      "1933年保守派和小名单合列，细分类型取组内最大的保守党；1936年单列靠地方支持当选的社会党。工党从革命社会主义逐步转向议会改革，按民主社会主义填写。",
+      "1936年元旦可领取的老年补助仍取决于地方安排。其后全国性老年给付实施，1938年失业保险立法又把若干类雇员纳入强制保险。",
+      "少数族群政策取北部学校和土地行政中针对萨米人、克文人的挪威化措施。同性性行为按刑法第213条对男性的规定填写，起诉有条件。",
+      "水力发电支持铝、铁合金与电化学工业，商船吨位也很可观。陆军训练日数和军费则长期偏低；空军栏按陆军航空勤务取人，海军航空勤务有自己的指挥系统。"
+    ]
+  },
+  "SWE": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "汉松的社会民主党在第二院未过半，靠1933年同农民联盟议定的危机协议维持施政。国家拨款修路、安排失业者开工，同时扶持农产品价格；工人聚居的工业城镇和靠卖奶维生的乡村由此在预算上有了共同利益。",
+        "en": "Hansson’s Social Democrats lack a majority in the Second Chamber and govern with the help of their 1933 crisis agreement with the Farmers’ League. State money pays for road works and jobs for the unemployed as well as support for farm prices. Industrial towns and dairy districts thus have a common stake in the budget."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1932年9月瑞典议会第二院选举，按230个议席计算，自由派两党和共产党两派按参选时身份分列。",
+          "en": "September 1932 election to the Riksdag’s Second Chamber, shares of 230 seats, distinguishing the two liberal parties and two communist factions as they stood."
+        },
+        "items": [
+          ["democratic", "social_democracy", 45.22, "Swedish Social Democratic Workers’ Party", "瑞典社会民主工人党"],
+          ["democratic", "conservatism", 25.22, "General Electoral League (the Right)", "全国选民联盟（右翼党）"],
+          ["democratic", "agrarianism", 15.65, "Farmers’ League (Bondeförbundet)", "农民联盟"],
+          ["democratic", "liberalism", 8.69, "Free-minded People’s Party", "自由思想人民党"],
+          ["democratic", "liberalism", 1.74, "Liberal Party of Sweden", "瑞典自由党"],
+          ["communism", "left_socialism", 2.61, "Communist Party of Sweden, Kilbom faction", "瑞典共产党基尔布姆派"],
+          ["communism", "marxism_leninism", 0.87, "Communist Party of Sweden, Sillén faction", "瑞典共产党西伦派"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "general"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "secondary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "汉松自1936年秋与农民联盟合组内阁。1938年12月，劳资双方在萨尔特舍巴登签约，订下处理劳资冲突的程序；而在波罗的海一侧，瑞芬共同加强奥兰群岛防务的计划因苏联反对已在今年春末搁置。",
+        "en": "Hansson has governed in coalition with the Farmers’ League since autumn 1936. In December 1938 labour and employer representatives signed the Saltsjöbaden Agreement on procedures for industrial disputes. Across the Baltic, Soviet objections forced Sweden and Finland to shelve their plan for the defence of the Åland Islands late this spring."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1936年9月瑞典议会第二院选举，各党当选席次占全院230席的比例。",
+          "en": "September 1936 election to the Riksdag’s Second Chamber, seats returned as a share of the chamber’s 230 seats."
+        },
+        "items": [
+          ["democratic", "social_democracy", 48.7, "Swedish Social Democratic Workers’ Party", "瑞典社会民主工人党"],
+          ["democratic", "conservatism", 19.13, "General Electoral League (the Right)", "全国选民联盟（右翼党）"],
+          ["democratic", "agrarianism", 15.65, "Farmers’ League (Bondeförbundet)", "农民联盟"],
+          ["democratic", "social_liberalism", 11.74, "People’s Party (Folkpartiet)", "人民党"],
+          ["communism", "left_socialism", 2.61, "Socialist Party (Socialistiska partiet)", "社会党"],
+          ["communism", "marxism_leninism", 2.17, "Communist Party of Sweden", "瑞典共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "strict"],
+        "wages": ["collective", "strict"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["rearming", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "industrial",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "secondary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两期的最近一次全国直选均为第二院选举。第一院由省级和部分市级议会间接选出，不与第二院合并计数。1934年两支自由派合组人民党，1932年基尔布姆派的后续组织则以社会党之名参加1936年选举。",
+      "农民联盟1933年在议会就危机政策同社会民主党交易，1936年秋才正式进入联合政府。工资主要由劳资团体协商，萨尔特舍巴登协定规范了谈判及争议处理。",
+      "妇女已取得全国选举权，仍有少数选民受贫困救济和监护规则限制。少数族群政策综合北方芬兰语社群的瑞典语学校教育和对萨米人的分隔管理。",
+      "工业设备按轴承、车辆等出口制造业判断。国防按1936年国防决议后扩充装备和航空力量的进度区分两个书签。"
+    ]
+  }
+}

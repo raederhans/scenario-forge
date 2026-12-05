@@ -1,0 +1,393 @@
+{
+  "ARG": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "胡斯托总统靠协和联盟掌握中央政府，激进公民联盟在 1935 年结束抵制选举，布宜诺斯艾利斯省的投票舞弊随即成了两派争执的焦点。德拉托雷在参议院追查向英国出口牛肉的冷藏商，去年七月，他的同僚恩索·博达韦雷在议场遭枪杀。新成立的中央银行已接手货币发行和准备金管理。",
+        "en": "President Justo governs through the Concordancia, and the Radical Civic Union’s return to the polls in 1935 brought it into conflict with the government over electoral fraud in Buenos Aires province. Last July Enzo Bordabehere was shot dead in the Senate during Lisandro de la Torre’s inquiry into the meatpackers exporting beef to Britain. The new Central Bank has taken over the note issue and the management of reserves."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "协和联盟干预省级选务体制下的政治力量估计，兼顾执政联盟的省政府、重返选举的激进派和议会外组织。", "en": "Estimated political influence under provincial electoral manipulation, including the governing coalition’s provincial machines, the returning Radicals and forces outside Congress."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 37, "Concordancia (National Democrats, Anti-Personalist Radicals and Independent Socialists)", "协和联盟（民族民主党、反个人主义激进派与独立社会党）"],
+          ["democratic", "radicalism", 29, "Radical Civic Union (Alvear)", "激进公民联盟（阿尔韦亚尔派）"],
+          ["neutrality", "conservative_nationalism", 13, "Army officer corps close to Justo", "支持胡斯托的陆军军官团"],
+          ["democratic", "social_democracy", 10, "Socialist Party and affiliated trade unionists", "社会党与亲社会党的工会人士"],
+          ["democratic", "social_liberalism", 7, "Progressive Democratic Party (Lisandro de la Torre)", "进步民主党（利桑德罗·德拉托雷）"],
+          ["communism", "marxism_leninism", 4, "Communist Party and its industrial unions", "共产党及其工业工会"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["manhood", "partial"],
+        "press": ["free", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "partial"],
+        "immigration": ["selective", "general"], "education": ["compulsory_primary", "general"],
+        "women": ["working", "general"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "partial"], "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"], "income_tax": ["progressive", "partial"],
+        "industry_control": ["state_holding", "partial"], "land": ["estates", "general"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "modern", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "奥尔蒂斯凭 1937 年那场舞弊严重的总统选举上台，如今却要求地方长官保障投票自由。这使他与副总统卡斯蒂略所倚重的保守派省级首领发生冲突，阿尔韦亚尔的激进公民联盟则在国会争取多数。外汇仍由当局分配，英国市场继续左右潘帕斯牧场的牛肉销路。",
+        "en": "Ortiz owes the presidency to the fraud-ridden election of 1937, yet he is now pressing provincial authorities to protect the ballot. That puts him at odds with the conservative provincial bosses behind Vice-President Castillo, while Alvear’s Radicals contest control of Congress. The authorities still allocate foreign exchange, and the market for beef from the Pampas still depends on Britain."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "舞弊选举后奥尔蒂斯政府下的政治力量估计，分别计入总统在协和联盟内的支持者、保守派省长和独立参选的激进公民联盟。", "en": "Estimated influence after the disputed presidential election, distinguishing Ortiz’s supporters within the Concordancia, the conservative governors and the opposition UCR."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 23, "Concordancia presidential wing (Ortiz and the Anti-Personalist Radicals)", "协和联盟总统派（奥尔蒂斯与反个人主义激进派）"],
+          ["neutrality", "authoritarian_conservatism", 22, "National Democrats and conservative provincial machines (Castillo)", "民族民主党与保守派省级组织（卡斯蒂略）"],
+          ["democratic", "radicalism", 32, "Radical Civic Union (Alvear)", "激进公民联盟（阿尔韦亚尔派）"],
+          ["neutrality", "conservative_nationalism", 10, "Army officer networks around former president Justo", "前总统胡斯托的陆军军官网络"],
+          ["democratic", "social_democracy", 8, "Socialist Party and allied trade unionists", "社会党与盟友工会人士"],
+          ["communism", "marxism_leninism", 3, "Communist Party and its industrial unions", "共产党及其工业工会"],
+          ["democratic", "social_liberalism", 2, "Progressive Democratic Party", "进步民主党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["manhood", "partial"],
+        "press": ["free", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["political_police", "partial"],
+        "immigration": ["selective", "general"], "refugees": ["vetted", "strict"],
+        "education": ["compulsory_primary", "general"], "women": ["working", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "partial"],
+        "workhours": ["eight", "partial"], "pensions": ["contributory", "partial"],
+        "monetary": ["exchange_control", "general"], "income_tax": ["progressive", "partial"],
+        "industry_control": ["state_holding", "partial"], "land": ["estates", "general"],
+        "training": ["schooling", "general"], "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "assembly_lines", "agriculture": "early_machines",
+        "research": "modern", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年将支持胡斯托的三党合列。1939 年协和联盟内的选务改革之争已经影响施政，故拆为总统派和保守派。奥尔蒂斯本人出身反个人主义激进派，两支执政力量合计仍大于在野的激进公民联盟。",
+      "成年男子选举权取全国公民的法律资格。省级舞弊和国民领地居民缺少全国代表使贯彻程度受限；圣胡安省较早赋予妇女的选举权也未推广到全国。",
+      "国家控股取国营石油公司 YPF 的分量。潘帕斯已有机械收割和脱粒，布宜诺斯艾利斯已有汽车装配线，后者代表大厂的设备上限。1938 年外交部第 11 号密令要求领事拒发部分流亡者签证，犹太难民尤其受阻。",
+      "第二人物栏按副总统取小罗卡、卡斯蒂略。两期陆海军栏沿用军政部长口径；航空人员按陆军航空系统理解。"
+    ]
+  },
+  "BRA": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年十一月，纳塔尔、累西腓和里约热内卢相继发生军营起义，均被效忠瓦加斯的部队镇压。国会同意实施紧急措施，警察借搜捕民族解放联盟成员之机打击更广泛的左翼组织。1934 年宪法仍然有效，圣保罗州长阿尔曼多·德萨莱斯等州政领袖仍是总统必须争取的盟友。",
+        "en": "In November 1935 troops loyal to Vargas put down barracks revolts in Natal, Recife and Rio de Janeiro. Congress authorised emergency measures, and the police used the hunt for members of the National Liberation Alliance to target the wider left. The 1934 Constitution remains in force, and Vargas still needs allies among state leaders such as São Paulo’s governor Armando de Sales."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "国会选举总统、起义后实行紧急措施体制下的政治力量估计，综合各州议会集团、军警与群众组织的动员能力。", "en": "Estimated influence under a president elected by the Constituent Assembly and emergency measures after the revolts, weighing state blocs, the armed services and mass organisations."},
+        "items": [
+          ["democratic", "liberalism", 30, "Vargas’s constitutional coalition and allied state delegations", "支持瓦加斯宪政政府的各州议员集团"],
+          ["neutrality", "conservative_nationalism", 22, "Army high command and officers of the 1930 Revolution", "陆军上层与参加 1930 年革命的军官"],
+          ["democratic", "regionalism", 18, "São Paulo Constitutionalists (Armando de Sales Oliveira)", "圣保罗宪政党（阿尔曼多·德萨莱斯·奥利韦拉）"],
+          ["neutrality", "authoritarian_conservatism", 12, "Old Republican machines and plantation interests", "旧共和派地方组织与种植园主"],
+          ["fascism", "integralism", 12, "Brazilian Integralist Action (Plínio Salgado)", "巴西整合主义行动（普利尼奥·萨尔加多）"],
+          ["communism", "marxism_leninism", 6, "Communist Party and underground National Liberation Alliance networks", "巴西共产党与转入地下的民族解放联盟组织"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["census", "general"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "general"],
+        "religion": ["laicite", "general"], "policing": ["political_police", "general"],
+        "immigration": ["quota", "general"], "education": ["compulsory_primary", "partial"],
+        "women": ["suffrage", "general"], "homosexuality": ["legal", "general"],
+        "unions": ["corporatist", "partial"], "wages": ["none", "general"], "workhours": ["eight", "partial"],
+        "pensions": ["contributory", "partial"], "child_labour": ["restricted", "partial"],
+        "monetary": ["exchange_control", "general"], "land": ["price_support", "general"],
+        "industry_control": ["cartels", "partial"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "authoritarian_conservative",
+      "summary": {
+        "zh": "瓦加斯在 1937 年十一月关闭国会，随后解散全国政党，由联邦任命的干预官治理各州。整合主义者在 1938 年五月袭击瓜纳巴拉宫失败，昔日在街头列队的绿衫军也已被取缔。外长阿拉尼亚今年访美商谈信贷与贸易，德国仍是巴西以清算方式交易的重要伙伴。",
+        "en": "Vargas closed Congress in November 1937 and then dissolved the parties, governing the states through federal appointees. The Integralists’ May 1938 attack on the Guanabara Palace failed, and the green-shirt movement that once paraded openly has been suppressed. Foreign Minister Aranha visited the United States this year for credit and trade talks, while Germany remains an important clearing-trade partner."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "新国家无党统治下的政治力量估计，按总统的任命权、军队指挥权、地方经济组织与地下反对派划分。", "en": "Estimated forces under the non-party Estado Novo, weighted by presidential appointments, military command, regional economic interests and clandestine opposition."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 43, "Vargas presidency, federal bureaucracy and state interventors", "瓦加斯总统府、联邦官僚与各州干预官"],
+          ["neutrality", "conservative_nationalism", 25, "Army command (Dutra and Góis Monteiro)", "陆军统帅集团（杜特拉与戈伊斯·蒙泰罗）"],
+          ["neutrality", "traditional_authority", 12, "Coffee planters and regional landed elites", "咖啡园主与地方大地主"],
+          ["democratic", "liberalism", 9, "Former Constitutionalists and liberal opponents in the states", "原宪政党人与各州自由派反对者"],
+          ["neutrality", "authoritarian_conservatism", 6, "Labour Ministry’s recognised union officials", "劳动部认可的工会干部"],
+          ["fascism", "integralism", 3, "Underground Integralist networks", "地下整合主义组织"],
+          ["communism", "marxism_leninism", 2, "Clandestine Brazilian Communist Party", "地下的巴西共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["no_parties", "strict"], "franchise": ["none", "strict"],
+        "press": ["propaganda", "general"], "assembly": ["banned", "general"],
+        "religion": ["laicite", "general"], "policing": ["political_police", "strict"],
+        "immigration": ["quota", "general"], "refugees": ["vetted", "strict"],
+        "education": ["compulsory_primary", "partial"], "penal": ["political_justice", "general"],
+        "women": ["suffrage", "nominal"], "minorities": ["assimilation", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["corporatist", "general"],
+        "wages": ["national", "nominal"], "workhours": ["eight", "partial"], "pensions": ["contributory", "partial"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["cartels", "general"],
+        "land": ["price_support", "general"], "training": ["schooling", "general"],
+        "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "basic", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [
+      {"post": "army_chief", "bookmark": "hoi4_1939", "current": "Eurico Gaspar Dutra", "suggested": "Pedro Aurélio de Góis Monteiro（佩德罗·奥雷利奥·德戈伊斯·蒙泰罗）", "basis": "若本栏取陆军参谋长，戈伊斯·蒙泰罗于 1937 年出任该职，杜特拉同期任陆军部长。两人共同支撑新国家政权，所掌职务不同。"}
+    ],
+    "notes": [
+      "1936 年执政项指制宪议会选出瓦加斯后仍支撑内阁的各州集团，自由主义标记取其宪政议会一面。1934 年各州党派的议席难以衡量 1935 年十一月以后获得紧急权力的军警，故估计当时实际影响。",
+      "1934 年宪法承认女性选举权，但两性选民均须识字。1937 年以后全国投票停顿。新国家没有执政党，1939 年宣传机关仍为国家宣传局（DNP）。",
+      "土地政策取政府收购、销毁过剩咖啡以支撑价格。1939 年最低工资已有立法和地区委员会，具体工资表要到 1940 年才施行。国家整合的工会、养老金和八小时制主要覆盖城市职业。",
+      "研究水平参照奥斯瓦尔多·克鲁斯研究所和布坦坦研究所；农村医疗和学校覆盖明显较低。副手栏按众议院议长安德拉达及司法部长坎波斯的实际地位理解，两人都不是民选副总统。航空尚分属陆海军，戈梅斯一栏只宜代表陆军航空。"
+    ]
+  },
+  "CHL": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "亚历山德里第二次出任总统后，把整顿财政交给了古斯塔沃·罗斯。硝石出口已有专门机构统销，矿区就业却难以恢复到萧条前的水平。1935 年妇女首次参加市政选举，选总统和国会议员仍是识字男性公民的权利。",
+        "en": "In his second presidency Alessandri has entrusted the public finances to Gustavo Ross. Nitrate exports now pass through a common sales agency, but employment in the mining districts has yet to recover its pre-depression level. Women first voted in municipal elections in 1935, while elections for president and Congress remain open only to literate male citizens."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1932 年 10 月全国总统选举，按五位候选人的有效得票比例取整数；1935 年举行的是市政选举。", "en": "National presidential election of October 1932, by candidate’s share of valid votes rounded to whole percentages. The 1935 elections were municipal."},
+        "items": [
+          ["democratic", "liberalism", 55, "Arturo Alessandri’s Liberal and Radical supporters", "阿图罗·亚历山德里的自由派与激进党支持者"],
+          ["democratic", "democratic_socialism", 18, "Marmaduke Grove’s socialist supporters", "马尔马杜克·格罗夫的社会主义者"],
+          ["democratic", "conservatism", 14, "Conservative Party (Héctor Rodríguez de la Sotta)", "保守党（埃克托尔·罗德里格斯·德拉索塔）"],
+          ["democratic", "liberalism", 12, "Enrique Zañartu Prieto’s Liberal Democratic supporters", "支持恩里克·萨尼亚尔图·普列托的自由民主派"],
+          ["communism", "marxism_leninism", 1, "Communist Party (Elías Lafertte)", "共产党（埃利亚斯·拉费尔特）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["census", "general"],
+        "press": ["free", "partial"], "assembly": ["licensed", "partial"],
+        "religion": ["laicite", "general"], "policing": ["gendarmerie", "general"],
+        "health": ["sickness_insurance", "partial"], "education": ["compulsory_primary", "partial"],
+        "women": ["suffrage", "partial"], "minorities": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"], "unions": ["restricted", "general"],
+        "wages": ["sectoral", "partial"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "partial"], "pensions": ["contributory", "partial"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["cartels", "general"],
+        "land": ["estates", "general"], "training": ["schooling", "general"], "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "激进党人佩德罗·阿吉雷·塞尔达以人民阵线候选人身份险胜罗斯，去年十二月接过总统绶带。1939 年一月奇廉大地震摧毁中南部许多城镇，四月国会立法设立重建机构和生产促进公司（CORFO）。政府筹划的不只是灾区住房，还有工厂和电力供应。",
+        "en": "Radical Pedro Aguirre Cerda narrowly defeated Ross as the Popular Front candidate and took office last December. The Chillán earthquake devastated towns across south-central Chile in January 1939. In April Congress created a reconstruction agency and the Production Development Corporation (CORFO), bringing factories and power supply onto the government’s agenda alongside housing for the disaster zone."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1938 年 10 月全国总统选举，阿吉雷·塞尔达得 222,720 票，罗斯得 218,609 票。以两人合计的 441,329 票计，两阵营各占 50.47% 和 49.53%。人民阵线内部按各党的议会和工会力量估分。", "en": "October 1938 presidential election, normalised to the 222,720 votes for Aguirre Cerda and 218,609 for Ross. The two camps account for 50.47% and 49.53%. The split within the Popular Front is estimated from its parties’ parliamentary and union strength."},
+        "items": [
+          ["democratic", "radicalism", 30.47, "Popular Front: Radical Party and smaller electoral allies (Aguirre Cerda)", "人民阵线：激进党与小党盟友（阿吉雷·塞尔达）"],
+          ["democratic", "democratic_socialism", 14, "Popular Front: Socialist Party (Marmaduke Grove)", "人民阵线：社会党（马尔马杜克·格罗夫）"],
+          ["communism", "marxism_leninism", 6, "Popular Front: Communist Party (Carlos Contreras Labarca)", "人民阵线：共产党（卡洛斯·孔特雷拉斯·拉瓦尔卡）"],
+          ["democratic", "conservatism", 49.53, "Liberal and Conservative coalition for Gustavo Ross", "支持古斯塔沃·罗斯的自由党与保守党联盟"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"], "franchise": ["census", "general"],
+        "press": ["free", "general"], "assembly": ["free", "partial"],
+        "religion": ["laicite", "general"], "policing": ["gendarmerie", "general"],
+        "refugees": ["asylum", "partial"], "health": ["sickness_insurance", "partial"],
+        "education": ["compulsory_primary", "partial"], "women": ["suffrage", "partial"],
+        "minorities": ["assimilation", "partial"], "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"], "wages": ["sectoral", "general"], "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"], "pensions": ["contributory", "partial"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["state_holding", "partial"],
+        "land": ["estates", "general"], "training": ["schooling", "general"], "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "modern", "literacy": "primary", "public_health": "developing", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1932 年按候选人归类，格罗夫的得票早于智利社会党正式建党。亚历山德里当选时获得激进党支持，到 1936 年政府施政已更依靠右翼。原型取竞争性议会和政党制度，行政权属总统。",
+      "1938 年总统选票不分盟内党籍。表中激进党一项也包括较小盟友的选票，不能单独读作激进党实得票率。罗斯阵营作为共同提名的一列，大于拆开后的任何一个执政党派；人民阵线合计才是胜方。",
+      "女性在两个书签均只有地方选举权。工人强制保险覆盖城市受薪职业较多，庄园佃工更难行使结社权。1939 年对西班牙共和派的庇护已在安排中，载有难民的温尼伯号在八月书签时仍航行在海上。",
+      "第二人物按内政部长兼总统缺位时的代行职务者理解。陆、海、空三栏按既有军种指挥人员口径保留。"
+    ]
+  },
+  "URG": {
+    "archetype": "authoritarian_conservative",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "特拉在 1933 年解散议会和全国行政委员会后，依靠红党内的拥护者与白党埃雷拉派执政。1934 年宪法把参议院的三十席在两大党之间平分，反政变的巴特列派和独立民族派拒绝参加新体制。去年一月反对派起兵失败，十二月政府又同苏联断交。",
+        "en": "After dissolving Parliament and the National Council of Administration in 1933, Terra governs with his Colorado supporters and Herrera’s wing of the National Party. The 1934 Constitution divides the Senate’s thirty seats equally between the two leading parties, and the anti-coup Batllistas and Independent Nationalists have boycotted the new order. An opposition rising failed last January, and in December the government broke relations with the Soviet Union."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "特拉政变后两大党内反对派抵制全国选举体制下的政治力量估计，兼计埃雷拉派的议席和议会外反对派。", "en": "Estimated forces under Terra after anti-coup wings of both major parties boycotted the national elections, taking account of Herrerista seats and extra-parliamentary opposition."},
+        "items": [
+          ["neutrality", "authoritarian_conservatism", 35, "Colorado Party: Terra’s presidential faction", "红党特拉派"],
+          ["neutrality", "conservative_nationalism", 23, "National Party: Herreristas", "白党埃雷拉派"],
+          ["democratic", "social_liberalism", 19, "Opposition Colorados: Batllistas", "红党内反对派：巴特列派"],
+          ["democratic", "liberalism", 10, "Independent Nationalists opposed to Herrera", "反对埃雷拉的独立民族派"],
+          ["neutrality", "authoritarian_conservatism", 7, "Police and officers backing the March coup", "支持三月政变的警察与军官"],
+          ["democratic", "democratic_socialism", 4, "Socialist Party (Emilio Frugoni)", "社会党（埃米利奥·弗鲁戈尼）"],
+          ["communism", "marxism_leninism", 2, "Communist Party of Uruguay", "乌拉圭共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["universal", "partial"],
+        "press": ["censored", "general"], "assembly": ["licensed", "general"],
+        "religion": ["laicite", "strict"], "policing": ["civil_police", "general"],
+        "health": ["free_care", "partial"], "education": ["compulsory_primary", "general"],
+        "women": ["suffrage", "partial"], "homosexuality": ["legal", "general"],
+        "unions": ["restricted", "general"], "workhours": ["eight", "general"],
+        "pensions": ["contributory", "general"], "child_labour": ["restricted", "general"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["estates", "general"], "training": ["basic", "general"], "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developed", "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "archetype": "parliamentary",
+      "summary": {
+        "zh": "1938 年三月，妇女首次在全国大选中投票，红党的阿尔弗雷多·巴尔多米尔击败同党对手布兰科·阿塞韦多，六月从连襟特拉手中接过总统职位。反对派要求修改宪法，结束红白两党平分参议院的安排；埃雷拉派仍握有十五席。",
+        "en": "Women voted in a national election for the first time in March 1938. Colorado candidate Alfredo Baldomir defeated his party rival Blanco Acevedo and in June succeeded his brother-in-law Terra as president. The opposition wants constitutional reform to end the division of the Senate between Colorados and Blancos, where Herrera’s wing still holds fifteen seats."
+      },
+      "parties": {
+        "basis": {"kind": "election", "zh": "1938 年全国大选参议院议席比例，以民选的 30 席为分母。依 1934 年宪法，两大党各得 15 席；零席项列出在众议院或议会外活动的力量。", "en": "Share of the 30 elected Senate seats in the national election of 1938. Under the 1934 Constitution the two leading parties received 15 seats each. Zero-seat entries identify forces active in the lower house or outside Parliament."},
+        "items": [
+          ["democratic", "liberalism", 50, "Colorado Party (governing lists, President Baldomir)", "红党执政阵营（总统巴尔多米尔）"],
+          ["neutrality", "conservative_nationalism", 50, "National Party (Herrera’s lists)", "白党（埃雷拉派名单）"],
+          ["democratic", "social_liberalism", 0, "Batllista Colorados maintaining the boycott", "继续抵制选举的红党巴特列派"],
+          ["democratic", "liberalism", 0, "Independent Nationalists maintaining the boycott", "继续抵制选举的独立民族派"],
+          ["democratic", "democratic_socialism", 0, "Socialist Party", "社会党"],
+          ["communism", "marxism_leninism", 0, "Communist Party of Uruguay", "乌拉圭共产党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["multiparty", "partial"], "franchise": ["universal", "general"],
+        "press": ["free", "partial"], "assembly": ["free", "partial"],
+        "religion": ["laicite", "strict"], "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"], "health": ["free_care", "partial"],
+        "education": ["compulsory_primary", "general"], "women": ["suffrage", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["free", "partial"],
+        "wages": ["sectoral", "partial"], "workhours": ["eight", "general"],
+        "pensions": ["contributory", "general"], "child_labour": ["restricted", "general"],
+        "monetary": ["exchange_control", "general"], "industry_control": ["state_holding", "general"],
+        "land": ["estates", "general"], "civil_military": ["civilian_control", "partial"]
+      },
+      "development": {
+        "army_quality": "professional", "industrial_base": "early", "industrial_equipment": "electrified", "agriculture": "traditional",
+        "research": "basic", "literacy": "primary", "public_health": "developed", "administration": "functional"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "1936 年用估计值保留遭排斥的两党派系。1938 年大选有竞逐总统职位的不同名单，1939 年改以可核算的参议院席位为口径，副总统主持会议而不另占一席。红白两党的 50% 是宪制分配的结果，不代表两党全国得票相等。",
+      "1932 年法律已赋予妇女选举权，首次全国投票在 1938 年。政教分离、世俗公立小学和八小时工作日早于特拉政变；大牧场及家庭劳动的工时很难按城市标准执行。",
+      "国家控股包括电力企业 UTE 和燃料、酒精及水泥企业 ANCAP。公共医疗取公立医院及 1934 年成立的公共卫生部，蒙得维的亚以外的服务较薄。",
+      "副手按副总统核对，分别为纳瓦罗和查洛内。陆海军栏在同一书签列同一人，按国防部长统辖两军理解；现有资料不足以另定舰队和军用航空的一线指挥人选。"
+    ]
+  },
+  "PAR": {
+    "archetype": "presidential_republic_latin",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "1935 年 6 月 14 日查科战线停火后，欧塞维奥·阿亚拉的自由党政府一面在布宜诺斯艾利斯谈判，一面让大批士兵复员返乡。埃斯蒂加里维亚将军因前线胜利享有威望，拉斐尔·弗朗哥上校在退伍军人中也有自己的追随者。战后土地和抚恤仍无着落，边界也未最后划定。",
+        "en": "Since the Chaco ceasefire of 14 June 1935, Eusebio Ayala’s Liberal government has been negotiating in Buenos Aires while demobilising large numbers of soldiers. General Estigarribia enjoys the prestige of victory, but Colonel Rafael Franco has a following of his own among the veterans. Land and support for returning soldiers remain unsettled, as does the frontier."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "自由党长期执政、1932 年总统选举无对手体制下的政治力量估计，另计停火后仍能动员官兵的两个军人集团。", "en": "Estimated influence under prolonged Liberal rule after the uncontested 1932 presidential election, distinguishing the two military groupings still able to mobilise men after the ceasefire."},
+        "items": [
+          ["democratic", "liberalism", 33, "Liberal Party government of Eusebio Ayala", "欧塞维奥·阿亚拉的自由党政府"],
+          ["neutrality", "conservative_nationalism", 24, "Chaco field command around José Félix Estigarribia", "何塞·费利克斯·埃斯蒂加里维亚及查科前线指挥官"],
+          ["neutrality", "military_dictatorship", 19, "Nationalist officers and veterans around Rafael Franco", "拥护拉斐尔·弗朗哥的民族主义军官与退伍军人"],
+          ["democratic", "conservatism", 15, "Colorado Party (National Republican Association)", "红党（全国共和协会）"],
+          ["neutrality", "traditional_authority", 6, "Rural landowners and local patrons outside the party leaderships", "党内领导层以外的乡村地主与地方头面人物"],
+          ["communism", "marxism_leninism", 3, "Paraguayan Communist Party and militant workers’ groups", "巴拉圭共产党与激进工人团体"]
+        ]
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "partial"],
+        "health": ["charity", "partial"], "education": ["compulsory_primary", "partial"],
+        "immigration": ["settler", "partial"], "women": ["working", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "general"],
+        "wages": ["none", "general"], "workhours": ["unlimited", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "industry_control": ["light", "partial"],
+        "income_tax": ["indirect", "general"], "land": ["estates", "general"],
+        "training": ["basic", "general"], "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "levies", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "subsistence",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "deficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938 年七月，巴拉圭与玻利维亚在布宜诺斯艾利斯签署和约，巴拉圭保住了查科争议地区的大部分。自由党支持的埃斯蒂加里维亚是今年四月总统选举的唯一候选人。8 月 14 日仍由临时总统费利克斯·派瓦执政，交接定在次日。",
+        "en": "The July 1938 peace treaty signed in Buenos Aires left Paraguay with most of the disputed Chaco. Estigarribia stood unopposed in April’s presidential election with Liberal backing. On 14 August provisional president Félix Paiva is still in office, with the handover set for the following day."
+      },
+      "parties": {
+        "basis": {"kind": "estimate", "zh": "派瓦临时政府与无竞争总统选举下的政治力量估计，区分仍掌内阁的自由党人、候任总统的军官集团与流亡反对派。", "en": "Estimated forces under Paiva’s provisional government after an uncontested election, distinguishing the Liberals still in office, the president-elect’s officers and the opposition in exile."},
+        "items": [
+          ["democratic", "liberalism", 28, "Liberal civilian government of Félix Paiva", "费利克斯·派瓦的自由党文官政府"],
+          ["neutrality", "conservative_nationalism", 34, "President-elect Estigarribia and his military supporters", "候任总统埃斯蒂加里维亚与支持他的军官"],
+          ["democratic", "conservatism", 18, "Colorado Party (National Republican Association)", "红党（全国共和协会）"],
+          ["neutrality", "military_dictatorship", 12, "Exiled Febreristas and veterans loyal to Rafael Franco", "流亡的二月派及效忠拉斐尔·弗朗哥的退伍军人"],
+          ["neutrality", "traditional_authority", 6, "Rural estate owners outside the party leaderships", "各党领导层以外的乡村大地主"],
+          ["communism", "marxism_leninism", 2, "Underground Paraguayan Communist Party", "地下的巴拉圭共产党"]
+        ],
+        "ruling": 0
+      },
+      "policies": {
+        "party_system": ["dominant_party", "general"], "franchise": ["manhood", "partial"],
+        "press": ["censored", "partial"], "assembly": ["licensed", "general"],
+        "religion": ["tolerant_establishment", "general"], "policing": ["gendarmerie", "partial"],
+        "health": ["free_care", "nominal"], "education": ["compulsory_primary", "partial"],
+        "immigration": ["settler", "partial"], "women": ["working", "general"],
+        "homosexuality": ["legal", "general"], "unions": ["restricted", "general"],
+        "workhours": ["eight", "partial"], "pensions": ["officials", "partial"],
+        "child_labour": ["restricted", "nominal"], "income_tax": ["indirect", "general"],
+        "industry_control": ["light", "partial"], "land": ["estates", "general"],
+        "training": ["schooling", "partial"], "civil_military": ["army_autonomy", "general"]
+      },
+      "development": {
+        "army_quality": "politicised", "industrial_base": "handicraft", "industrial_equipment": "steam", "agriculture": "subsistence",
+        "research": "basic", "literacy": "basic", "public_health": "rudimentary", "administration": "contested"
+      }
+    },
+    "people_review": [
+      {"post": "head_of_government", "bookmark": "hoi4_1939", "current": "Higinio Morínigo", "suggested": null, "basis": "与 1936 年同按法定副总统取人。派瓦的临时政府没有在任副总统，莫里尼戈的职务是内政部长；新一届副总统路易斯·阿尔韦托·里亚特要到 8 月 15 日才就职。"}
+    ],
+    "notes": [
+      "剧本政体疑误：1939 年标为共产主义执政。拉斐尔·弗朗哥的二月革命政府已于 1937 年八月倒台。书签当天仍是派瓦的自由党政府；埃斯蒂加里维亚虽在军中势力最大，尚未宣誓就任，因此显式指定自由党。",
+      "1936 年元旦尚未发生二月革命，弗朗哥的支持者按军官和退伍军人集团列出。二月派后来兼有劳工、民族主义者和军人，将其归为军人派只表示领导与组织来源。",
+      "1936 年军队等级取战时大批动员的兵员构成，作战经验已远超通常的新征兵。1939 年取军官左右政权更替的程度。亚松森兵工厂和河运修造厂能修造军用装备，内地居民的生产仍多靠手工。",
+      "1936 年稍晚才设立公共卫生部，故 1939 年记入公费卫生服务，贯彻程度仍低。查科有门诺派移民农垦区，但大庄园及林业公司占地广阔，战后分地未扭转土地集中。",
+      "1936 年副总统为卡萨尔·里贝罗。博萨诺主要掌海军兵工和修造体系，现有依据不足以确认他在元旦也指挥陆军航空；1939 年德尔加多在陆海军两栏按军政部长理解。"
+    ]
+  }
+}

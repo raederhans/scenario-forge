@@ -214,6 +214,7 @@
           "zh": "1936年4月26日、5月3日法国众议院选举，按当选议席归并党系，取整至约数。",
           "en": "Approximate shares of seats won in the French Chamber elections of 26 April and 3 May 1936, grouped by political family and rounded to whole percentages."
         },
+        "ruling": 0,
         "items": [
           ["democratic", "radicalism", 18, "Radical and Radical-Socialist Party", "共和激进与激进社会党"],
           ["democratic", "democratic_socialism", 24, "French Section of the Workers’ International (SFIO)", "工人国际法国支部"],
@@ -443,6 +444,7 @@
           "zh": "1933年11月19日西班牙议会大选（12月3日第二轮），按当选席位归并党系，比例取整。",
           "en": "Rounded shares of Cortes seats won in the Spanish general election of 19 November 1933, including the runoff on 3 December, grouped by political family."
         },
+        "ruling": 0,
         "items": [
           ["democratic", "liberalism", 16, "Independents and smaller lists, including centre republicans", "独立议员及小党名单（含中间派共和人士）"],
           ["democratic", "political_catholicism", 24, "Spanish Confederation of Autonomous Rightist Groups (CEDA)", "西班牙自治右翼联盟"],
