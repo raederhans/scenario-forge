@@ -1,3 +1,4 @@
+import { getScenarioSubjectKindLabel } from "./country_dossier_terms.js";
 import { initSelectionPanel } from "./selection_panel.js";
 import { ensureHgoIdentitySettings as ensureHgoIdentityRuntimeState } from "./sidebar/hgo_identity_state.js";
 import { createStrategicPanelView } from "./sidebar/strategic_panel_view.js";
@@ -798,31 +799,9 @@ function initSidebar({ render } = {}) {
     return `${labels.slice(0, -1).join(", ")} ${t("and", "ui")} ${labels[labels.length - 1]}`;
   };
 
-  const getScenarioSubjectKindLabel = (countryState) => {
-    const normalizedKind = String(countryState?.subjectKind || countryState?.subject_kind || "").trim().toLowerCase();
-    if (!normalizedKind) return "";
-    const labels = {
-      raj: t("Raj", "ui"),
-      dominion: t("Dominion", "ui"),
-      mandate: t("Mandate", "ui"),
-      protectorate: t("Protectorate", "ui"),
-      client_state: t("Client State", "ui"),
-      condominium: t("Condominium", "ui"),
-      colony: t("Colony", "ui"),
-      commonwealth: t("Commonwealth", "ui"),
-      colonial_government: t("Colonial Government", "ui"),
-      colonial_federation: t("Colonial Federation", "ui"),
-      autonomous_region: t("Autonomous Region", "ui"),
-      constituent_country: t("Constituent Country", "ui"),
-      federal_subject: t("Federal Subject", "ui"),
-      federal_member_state: t("Federal Member State", "ui"),
-      special_territory: t("Special Territory", "ui"),
-      province: t("Province", "ui"),
-      separatist_region: t("Separatist Region", "ui"),
-      de_facto_state: t("De Facto State", "ui"),
-      civil_war_faction: t("Civil War Faction", "ui"),
-    };
-    return labels[normalizedKind] || normalizedKind.replace(/_/g, " ");
+  const formatSubjectRelation = (countryState) => {
+    const conjunction = (countryState.subjectKind || countryState.subject_kind) === "condominium";
+    return getScenarioSubjectKindLabel(countryState, formatReleasableParentLabel(countryState, { conjunction }));
   };
 
   const buildCountryRowMetaText = (countryState, { showRelationMeta = false } = {}) => {
@@ -835,14 +814,7 @@ function initSidebar({ render } = {}) {
           : t("Releasable", "ui")
       );
     } else if (countryState?.scenarioSubject && showRelationMeta) {
-      const isCondominium = String(countryState?.subjectKind || countryState?.subject_kind || "").trim().toLowerCase() === "condominium";
-      const parentLabel = formatReleasableParentLabel(countryState, { conjunction: isCondominium });
-      const subjectLabel = getScenarioSubjectKindLabel(countryState);
-      metaBits.push(
-        parentLabel
-          ? `${subjectLabel || t("Subject", "ui")} ${t("of", "ui")} ${parentLabel}`
-          : (subjectLabel || t("Subject", "ui"))
-      );
+      metaBits.push(formatSubjectRelation(countryState));
     }
     return metaBits.join(" · ");
   };
@@ -1504,7 +1476,7 @@ function initSidebar({ render } = {}) {
     getCountryState,
     storeVisualOpen,
     selectInspectorCountry,
-    getScenarioSubjectKindLabel,
+    formatSubjectRelation,
     getResolvedCountryColor,
     getScenarioSubjectChildrenForParent,
     getReleasableChildrenForParent,

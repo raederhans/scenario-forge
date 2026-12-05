@@ -133,6 +133,10 @@
   padding: 0 22px 24px;
 }
 
+.cd-opening-date {
+  margin-bottom: -6px;
+}
+
 .cd-panel {
   min-width: 0;
   padding: 14px;

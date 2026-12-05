@@ -1,3 +1,4 @@
+import { getDossierHeader } from "../country_dossier_terms.js";
 import { ensureHgoIdentitySettings } from "./hgo_identity_state.js";
 import { getCountryNameOverride, setCountryNameOverride } from "../../core/country_name_overrides.js";
 import { isProjectCountry } from "../../core/project_countries.js";
@@ -928,13 +929,15 @@ export function createCountryInspectorController({
       : cities.find((feature) => feature.properties.__city_capital_tags?.includes(code));
   };
 
-  const openSelectedCountryDossier = async (countryState, { scenarioId, doc, profile }, flagUrl) => {
+  const openSelectedCountryDossier = async (code, dossier, flagUrl) => {
+    const { scenarioId, doc, profile } = dossier;
+    const projectBinding = runtimeState.projectFileBinding;
     const { openCountryDossier } = await import("../country_dossier.js");
-    const code = countryState.code;
+    const countryState = getLatestCountryStatesByCode().get(code);
     // 下载期间用户可能已换了国家或剧本。
-    if (runtimeState.activeScenarioId !== scenarioId || runtimeState.selectedInspectorCountryCode !== code) return;
+    if (!countryState || runtimeState.activeScenarioId !== scenarioId || runtimeState.projectFileBinding !== projectBinding
+      || runtimeState.selectedInspectorCountryCode !== code) return;
     const zh = runtimeState.currentLanguage === "zh";
-    const political = getPoliticalIdentity(runtimeState, code);
     const capital = getScenarioCapital(code);
     const color = globalThis.d3.hcl(getDisplayCountryColor(countryState));
     // 国家色用在深色底上，过暗的颜色要提亮才看得出版图。
@@ -943,14 +946,8 @@ export function createCountryInspectorController({
       scenarioId, doc, profile, zh, flagUrl,
       name: getCountryInspectorDisplayName(countryState, getCountryHgoIdentity(countryState)),
       color: color.formatHex(),
-      facts: [
-        political.alliance && getAllianceOption(runtimeState, political.alliance).label,
-        political.ideologySource === "override"
-          ? getIdeologyOption(political.ideology, zh).label
-          : doc.ideologies[profile.ideology]?.name[zh ? "zh" : "en"],
-        capital && `${t("Capital", "ui")} ${cityLabel(capital)}`,
-        new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of)),
-      ],
+      ...getDossierHeader(runtimeState, code, capital && cityLabel(capital)),
+      reopen: () => openSelectedCountryDossier(code, dossier, flagUrl),
       getTerritory: () => {
         const entries = [...(runtimeState.landIndex || [])].filter(([, feature]) => feature?.geometry);
         const owned = entries.filter(([id, feature]) =>
@@ -966,7 +963,7 @@ export function createCountryInspectorController({
     if (party) {
       const line = document.createElement("span");
       line.className = "country-dossier-card-party";
-      line.textContent = party.name[language];
+      line.textContent = t("Opening ruling party · {name}", "ui", { name: party.name[language] });
       copy.appendChild(line);
     }
     const more = document.createElement("span");
@@ -1023,7 +1020,7 @@ export function createCountryInspectorController({
     if (dossier) {
       header.type = "button";
       header.classList.add("country-dossier-card");
-      header.addEventListener("click", () => openSelectedCountryDossier(countryState, dossier, flagUrl));
+      header.addEventListener("click", () => openSelectedCountryDossier(countryState.code, dossier, flagUrl));
     }
     const showDetails = isCountryInspectorDetailsVisible();
     if (showDetails && identity) {
