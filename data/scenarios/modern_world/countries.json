@@ -1338,7 +1338,7 @@
       "continent_label": "Europe",
       "display_name": "Austria",
       "entry_kind": "",
-      "feature_count": 35,
+      "feature_count": 36,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2539,7 +2539,7 @@
       "continent_label": "Europe",
       "display_name": "Switzerland",
       "entry_kind": "",
-      "feature_count": 26,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2716,7 +2716,7 @@
       "continent_label": "Asia",
       "display_name": "China",
       "entry_kind": "",
-      "feature_count": 2162,
+      "feature_count": 2173,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3038,7 +3038,7 @@
       "continent_label": "Europe",
       "display_name": "Germany",
       "entry_kind": "",
-      "feature_count": 346,
+      "feature_count": 352,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3645,7 +3645,7 @@
       "continent_label": "Europe",
       "display_name": "France",
       "entry_kind": "",
-      "feature_count": 281,
+      "feature_count": 285,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4532,7 +4532,7 @@
       "continent_label": "Europe",
       "display_name": "Hungary",
       "entry_kind": "",
-      "feature_count": 20,
+      "feature_count": 21,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7373,7 +7373,7 @@
       "continent_label": "Europe",
       "display_name": "Poland",
       "entry_kind": "",
-      "feature_count": 251,
+      "feature_count": 253,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7884,7 +7884,7 @@
       "continent_label": "Europe",
       "display_name": "Russia",
       "entry_kind": "",
-      "feature_count": 2733,
+      "feature_count": 2749,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9587,7 +9587,7 @@
       "continent_label": "North America",
       "display_name": "United States of America",
       "entry_kind": "",
-      "feature_count": 828,
+      "feature_count": 830,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [

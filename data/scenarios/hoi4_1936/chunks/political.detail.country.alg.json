@@ -1573,7 +1573,7 @@
       }
     },
     {
-      "id": 13482,
+      "id": 13441,
       "type": "Feature",
       "properties": {
         "id": "DZA-2189__SPLIT_PLAYA_SALT_FLAT_18",
@@ -1978,7 +1978,7 @@
       }
     },
     {
-      "id": 13483,
+      "id": 13442,
       "type": "Feature",
       "properties": {
         "id": "DZA-2189__SPLIT_REST",
@@ -2595,7 +2595,7 @@
       }
     },
     {
-      "id": 13484,
+      "id": 13443,
       "type": "Feature",
       "properties": {
         "id": "DZA-2190__SPLIT_PLAYA_CHOTT_ECH_CHERGUI",
@@ -2778,7 +2778,7 @@
       }
     },
     {
-      "id": 13485,
+      "id": 13444,
       "type": "Feature",
       "properties": {
         "id": "DZA-2190__SPLIT_REST",
@@ -3087,7 +3087,7 @@
       }
     },
     {
-      "id": 13486,
+      "id": 13445,
       "type": "Feature",
       "properties": {
         "id": "DZA-2191__SPLIT_PLAYA_CHOTT_MELRHIR",
@@ -3298,7 +3298,7 @@
       }
     },
     {
-      "id": 13487,
+      "id": 13446,
       "type": "Feature",
       "properties": {
         "id": "DZA-2191__SPLIT_PLAYA_CHOTT_EL_GHARSA",
@@ -3369,7 +3369,7 @@
       }
     },
     {
-      "id": 13488,
+      "id": 13447,
       "type": "Feature",
       "properties": {
         "id": "DZA-2191__SPLIT_REST",
@@ -3806,7 +3806,7 @@
       }
     },
     {
-      "id": 14471,
+      "id": 14430,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_IN_AMENAS",
@@ -4347,7 +4347,7 @@
       }
     },
     {
-      "id": 14472,
+      "id": 14431,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_EAST_AIN_SALAH",
@@ -4430,7 +4430,7 @@
       }
     },
     {
-      "id": 14473,
+      "id": 14432,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_CENTRAL_IN_AMENAS",
@@ -4797,7 +4797,7 @@
       }
     },
     {
-      "id": 14474,
+      "id": 14433,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_SOUTH_AIN_SALAH",
@@ -4950,7 +4950,7 @@
       }
     },
     {
-      "id": 14475,
+      "id": 14434,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_SOUTH_IN_DAMENAS",
@@ -5097,7 +5097,7 @@
       }
     },
     {
-      "id": 14476,
+      "id": 14435,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_OUTER_IN_DAMENAS",
@@ -5188,7 +5188,7 @@
       }
     },
     {
-      "id": 14477,
+      "id": 14436,
       "type": "Feature",
       "properties": {
         "id": "DZA-2188__SPLIT_EAST_IN_DAMENAS",
@@ -5389,7 +5389,7 @@
       }
     },
     {
-      "id": 14503,
+      "id": 14462,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_TINDOUF",
@@ -5612,7 +5612,7 @@
       }
     },
     {
-      "id": 14504,
+      "id": 14463,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_OUM_EL_ASSEL",
@@ -5751,7 +5751,7 @@
       }
     },
     {
-      "id": 14505,
+      "id": 14464,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_WEST_TINDOUF",
@@ -5946,7 +5946,7 @@
       }
     },
     {
-      "id": 14506,
+      "id": 14465,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_SOUTH_TINDOUF",
@@ -6121,7 +6121,7 @@
       }
     },
     {
-      "id": 14507,
+      "id": 14466,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_WEST_ERG_CHECH",
@@ -6334,7 +6334,7 @@
       }
     },
     {
-      "id": 14508,
+      "id": 14467,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_SOUTHWEST_TINDOUF",
@@ -6565,7 +6565,7 @@
       }
     },
     {
-      "id": 14509,
+      "id": 14468,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_NORTH_ERG_CHECH",
@@ -6784,7 +6784,7 @@
       }
     },
     {
-      "id": 14510,
+      "id": 14469,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_SOUTH_CENTRAL_TINDOUF",
@@ -6977,7 +6977,7 @@
       }
     },
     {
-      "id": 14511,
+      "id": 14470,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_NORTH_CENTRAL_TINDOUF",
@@ -7072,7 +7072,7 @@
       }
     },
     {
-      "id": 14512,
+      "id": 14471,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_OUTER_TINDOUF",
@@ -7163,7 +7163,7 @@
       }
     },
     {
-      "id": 14513,
+      "id": 14472,
       "type": "Feature",
       "properties": {
         "id": "DZA-2150__SPLIT_EAST_TINDOUF",
@@ -7562,7 +7562,7 @@
       }
     },
     {
-      "id": 14525,
+      "id": 14484,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_BENI_OUNIF",
@@ -7789,7 +7789,7 @@
       }
     },
     {
-      "id": 14526,
+      "id": 14485,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_TINDOUF",
@@ -7856,7 +7856,7 @@
       }
     },
     {
-      "id": 14527,
+      "id": 14486,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_OUM_EL_ASSEL",
@@ -8135,7 +8135,7 @@
       }
     },
     {
-      "id": 14528,
+      "id": 14487,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_EASTERN_OUM_EL_ASSEL",
@@ -8298,7 +8298,7 @@
       }
     },
     {
-      "id": 14529,
+      "id": 14488,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_EAST_ADRAR",
@@ -8409,7 +8409,7 @@
       }
     },
     {
-      "id": 14530,
+      "id": 14489,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_DJENIENE_BOUREZG",
@@ -8530,7 +8530,7 @@
       }
     },
     {
-      "id": 14531,
+      "id": 14490,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_NORTH_BENI_OUNIF",
@@ -8725,7 +8725,7 @@
       }
     },
     {
-      "id": 14532,
+      "id": 14491,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_WEST_BENI_OUNIF",
@@ -8942,7 +8942,7 @@
       }
     },
     {
-      "id": 14533,
+      "id": 14492,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_NORTH_ADRAR",
@@ -9213,7 +9213,7 @@
       }
     },
     {
-      "id": 14534,
+      "id": 14493,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_SOUTH_AIN_SEFRA",
@@ -9332,7 +9332,7 @@
       }
     },
     {
-      "id": 14535,
+      "id": 14494,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_EAST_TINDOUF",
@@ -9499,7 +9499,7 @@
       }
     },
     {
-      "id": 14536,
+      "id": 14495,
       "type": "Feature",
       "properties": {
         "id": "DZA-2148__SPLIT_AIN_SEFRA",

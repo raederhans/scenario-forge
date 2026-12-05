@@ -85,6 +85,14 @@
       "en": "Güssing",
       "zh": "居辛"
     },
+    "id::AT130__SPLIT_EAST": {
+      "en": "Wien · East bank",
+      "zh": "维也纳 · 东岸"
+    },
+    "id::AT130__SPLIT_WEST": {
+      "en": "Wien · West bank",
+      "zh": "维也纳 · 西岸"
+    },
     "id::AT211__SPLIT_EBRIACH": {
       "en": "Ebriach",
       "zh": "埃布里亚赫"
@@ -585,6 +593,14 @@
       "en": "Shchuchyn",
       "zh": "舒钦"
     },
+    "id::CH013__SPLIT_EAST": {
+      "en": "Genève · East bank",
+      "zh": "日内瓦 · 东岸"
+    },
+    "id::CH013__SPLIT_WEST": {
+      "en": "Genève · West bank",
+      "zh": "日内瓦 · 西岸"
+    },
     "id::CH057__SPLIT_BUSINGEN": {
       "en": "Büsingen am Hochrhein",
       "zh": "上莱茵河畔比辛根"
@@ -601,6 +617,62 @@
       "en": "Ticino",
       "zh": "提契诺州"
     },
+    "id::CN_CITY_17275852B1441354643708__SPLIT_NORTH": {
+      "en": "Luzhou · North bank",
+      "zh": "泸州 · 北岸"
+    },
+    "id::CN_CITY_17275852B1441354643708__SPLIT_SOUTH": {
+      "en": "Luzhou · South bank",
+      "zh": "泸州 · 南岸"
+    },
+    "id::CN_CITY_17275852B17052950603257__SPLIT_EAST": {
+      "en": "Yichang · East bank",
+      "zh": "宜昌 · 东岸"
+    },
+    "id::CN_CITY_17275852B17052950603257__SPLIT_WEST": {
+      "en": "Yichang · West bank",
+      "zh": "宜昌 · 西岸"
+    },
+    "id::CN_CITY_17275852B45149819427590__SPLIT_NORTH": {
+      "en": "Nanjing · North bank",
+      "zh": "南京 · 北岸"
+    },
+    "id::CN_CITY_17275852B45149819427590__SPLIT_SOUTH": {
+      "en": "Nanjing · South bank",
+      "zh": "南京 · 南岸"
+    },
+    "id::CN_CITY_17275852B47086513907411__SPLIT_NORTH": {
+      "en": "Zhaoqing · North bank",
+      "zh": "肇庆 · 北岸"
+    },
+    "id::CN_CITY_17275852B47086513907411__SPLIT_SOUTH": {
+      "en": "Zhaoqing · South bank",
+      "zh": "肇庆 · 南岸"
+    },
+    "id::CN_CITY_17275852B52250123531455__SPLIT_EAST": {
+      "en": "Wuhan · East bank",
+      "zh": "武汉 · 东岸"
+    },
+    "id::CN_CITY_17275852B52250123531455__SPLIT_WEST": {
+      "en": "Wuhan · West bank",
+      "zh": "武汉 · 西岸"
+    },
+    "id::CN_CITY_17275852B61145215456285__SPLIT_NORTH": {
+      "en": "Congqing · North bank",
+      "zh": "重庆 · 北岸"
+    },
+    "id::CN_CITY_17275852B61145215456285__SPLIT_SOUTH": {
+      "en": "Congqing · South bank",
+      "zh": "重庆 · 南岸"
+    },
+    "id::CN_CITY_17275852B62742745762805__SPLIT_NORTH": {
+      "en": "Haerbin · North bank",
+      "zh": "哈尔滨 · 北岸"
+    },
+    "id::CN_CITY_17275852B62742745762805__SPLIT_SOUTH": {
+      "en": "Haerbin · South bank",
+      "zh": "哈尔滨 · 南岸"
+    },
     "id::CN_CITY_17275852B83272093468807__SPLIT_KWANTUNG": {
       "en": "Dalian · Kwantung",
       "zh": "大连 · 关东州"
@@ -608,6 +680,30 @@
     "id::CN_CITY_17275852B83272093468807__SPLIT_REST": {
       "en": "Dalian · Remainder",
       "zh": "大连 · 余部"
+    },
+    "id::CN_CITY_17275852B84087342889910__SPLIT_EAST": {
+      "en": "Wanxian · East bank",
+      "zh": "Wanxian · 东岸"
+    },
+    "id::CN_CITY_17275852B84087342889910__SPLIT_WEST": {
+      "en": "Wanxian · West bank",
+      "zh": "Wanxian · 西岸"
+    },
+    "id::CN_CITY_17275852B84192730453130__SPLIT_EAST": {
+      "en": "Lanzhou · East bank",
+      "zh": "兰州 · 东岸"
+    },
+    "id::CN_CITY_17275852B84192730453130__SPLIT_WEST": {
+      "en": "Lanzhou · West bank",
+      "zh": "兰州 · 西岸"
+    },
+    "id::CN_CITY_17275852B84765963113471__SPLIT_NORTH": {
+      "en": "Yibinxian · North bank",
+      "zh": "宜宾县 · 北岸"
+    },
+    "id::CN_CITY_17275852B84765963113471__SPLIT_SOUTH": {
+      "en": "Yibinxian · South bank",
+      "zh": "宜宾县 · 南岸"
     },
     "id::CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN": {
       "en": "Zhanjianghsi · Guangzhouwan",
@@ -624,6 +720,14 @@
     "id::CN_CITY_17275852B89468905887192__SPLIT_REST": {
       "en": "Suixixian · Remainder",
       "zh": "Suixixian · 余部"
+    },
+    "id::CN_CITY_17275852B90337226463204__SPLIT_NORTH": {
+      "en": "Foshan · North bank",
+      "zh": "佛山 · 北岸"
+    },
+    "id::CN_CITY_17275852B90337226463204__SPLIT_SOUTH": {
+      "en": "Foshan · South bank",
+      "zh": "佛山 · 南岸"
     },
     "id::CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN": {
       "en": "Wuchuan · Guangzhouwan",
@@ -704,6 +808,54 @@
     "id::DE300__SPLIT_WEST": {
       "en": "Berlin · West Berlin",
       "zh": "柏林 · 西柏林"
+    },
+    "id::DE501__SPLIT_NORTH": {
+      "en": "Bremen, Kreisfreie Stadt · North bank",
+      "zh": "不莱梅, 克莱斯自由城 · 北岸"
+    },
+    "id::DE501__SPLIT_SOUTH": {
+      "en": "Bremen, Kreisfreie Stadt · South bank",
+      "zh": "不莱梅, 克莱斯自由城 · 南岸"
+    },
+    "id::DE712__SPLIT_NORTH": {
+      "en": "Frankfurt am Main, Kreisfreie Stadt · North bank",
+      "zh": "美因河畔法兰克福（独立城市） · 北岸"
+    },
+    "id::DE712__SPLIT_SOUTH": {
+      "en": "Frankfurt am Main, Kreisfreie Stadt · South bank",
+      "zh": "美因河畔法兰克福（独立城市） · 南岸"
+    },
+    "id::DEA12__SPLIT_EAST": {
+      "en": "Duisburg, Kreisfreie Stadt · East bank",
+      "zh": "杜伊斯堡, 克莱斯自由城 · 东岸"
+    },
+    "id::DEA12__SPLIT_WEST": {
+      "en": "Duisburg, Kreisfreie Stadt · West bank",
+      "zh": "杜伊斯堡, 克莱斯自由城 · 西岸"
+    },
+    "id::DEA22__SPLIT_EAST": {
+      "en": "Bonn, Kreisfreie Stadt · East bank",
+      "zh": "波恩, 自由城 · 东岸"
+    },
+    "id::DEA22__SPLIT_WEST": {
+      "en": "Bonn, Kreisfreie Stadt · West bank",
+      "zh": "波恩, 自由城 · 西岸"
+    },
+    "id::DEA23__SPLIT_EAST": {
+      "en": "Köln, Kreisfreie Stadt · East bank",
+      "zh": "科隆，独立城市 · 东岸"
+    },
+    "id::DEA23__SPLIT_WEST": {
+      "en": "Köln, Kreisfreie Stadt · West bank",
+      "zh": "科隆，独立城市 · 西岸"
+    },
+    "id::DED21__SPLIT_EAST": {
+      "en": "Dresden, Kreisfreie Stadt · East bank",
+      "zh": "德累斯顿, 自由城 · 东岸"
+    },
+    "id::DED21__SPLIT_WEST": {
+      "en": "Dresden, Kreisfreie Stadt · West bank",
+      "zh": "德累斯顿, 自由城 · 西岸"
     },
     "id::DEF07__SPLIT_HUSUM": {
       "en": "Husum",
@@ -1093,6 +1245,14 @@
       "en": "Tende, La Brigue and the upper valleys",
       "zh": "坦德、拉布里格与上游河谷"
     },
+    "id::FR_ARR_31003__SPLIT_EAST": {
+      "en": "Toulouse · East bank",
+      "zh": "图卢兹 · 东岸"
+    },
+    "id::FR_ARR_31003__SPLIT_WEST": {
+      "en": "Toulouse · West bank",
+      "zh": "图卢兹 · 西岸"
+    },
     "id::FR_ARR_57005__SPLIT_ALSACE": {
       "en": "Alsace",
       "zh": "阿尔萨斯"
@@ -1224,6 +1384,30 @@
     "id::FR_ARR_68002__SPLIT_KINTZHEIM": {
       "en": "Kintzheim",
       "zh": "金茨海姆"
+    },
+    "id::FR_ARR_69001__SPLIT_EAST": {
+      "en": "Lyon · East bank",
+      "zh": "里昂 · 东岸"
+    },
+    "id::FR_ARR_69001__SPLIT_WEST": {
+      "en": "Lyon · West bank",
+      "zh": "里昂 · 西岸"
+    },
+    "id::FR_ARR_75001__SPLIT_RIVE_DROITE": {
+      "en": "Paris · Rive Droite",
+      "zh": "巴黎 · 右岸"
+    },
+    "id::FR_ARR_75001__SPLIT_RIVE_GAUCHE": {
+      "en": "Paris · Rive Gauche",
+      "zh": "巴黎 · 左岸"
+    },
+    "id::FR_ARR_76003__SPLIT_NORTH": {
+      "en": "Rouen · North bank",
+      "zh": "鲁昂 · 北岸"
+    },
+    "id::FR_ARR_76003__SPLIT_SOUTH": {
+      "en": "Rouen · South bank",
+      "zh": "鲁昂 · 南岸"
     },
     "id::GB_NUTS1_UKN__SPLIT_ARMAGH": {
       "en": "Armagh",
@@ -3109,6 +3293,14 @@
       "en": "North Kuyavia",
       "zh": "北库亚维"
     },
+    "id::PL_POW_0264__SPLIT_EAST": {
+      "en": "Wrocław · East bank",
+      "zh": "弗罗茨瓦夫 · 东岸"
+    },
+    "id::PL_POW_0264__SPLIT_WEST": {
+      "en": "Wrocław · West bank",
+      "zh": "弗罗茨瓦夫 · 西岸"
+    },
     "id::PL_POW_0601__SPLIT_EAST_OKUNINKA": {
       "en": "Terespol",
       "zh": "泰雷斯波尔"
@@ -3132,6 +3324,14 @@
     "id::PL_POW_0601__SPLIT_WLODAWA": {
       "en": "Wlodawa",
       "zh": "弗沃达瓦"
+    },
+    "id::PL_POW_1261__SPLIT_NORTH": {
+      "en": "Kraków · North bank",
+      "zh": "克拉科夫 · 北岸"
+    },
+    "id::PL_POW_1261__SPLIT_SOUTH": {
+      "en": "Kraków · South bank",
+      "zh": "克拉科夫 · 南岸"
     },
     "id::PL_POW_1465__SPLIT_LEFT": {
       "en": "Warsaw · Left bank",
@@ -3601,6 +3801,14 @@
       "en": "Terijoki and Kuokkala coast",
       "zh": "泰里约基与库奥卡拉沿岸"
     },
+    "id::RU_CITY_VOLGOGRAD__SPLIT_EAST": {
+      "en": "Volgograd · East bank",
+      "zh": "伏尔加格勒 · 东岸"
+    },
+    "id::RU_CITY_VOLGOGRAD__SPLIT_WEST": {
+      "en": "Volgograd · West bank",
+      "zh": "伏尔加格勒 · 西岸"
+    },
     "id::RU_MRG_eefc121c2bf0__SPLIT_KARAFUTO": {
       "en": "Sakhalin · Central · South of 50°N",
       "zh": "萨哈林州·中部 · 北纬50°以南"
@@ -3608,6 +3816,30 @@
     "id::RU_MRG_eefc121c2bf0__SPLIT_REST": {
       "en": "Sakhalin · Central · North of 50°N",
       "zh": "萨哈林州·中部 · 北纬50°以北"
+    },
+    "id::RU_RAY_50074027B12201890066789__SPLIT_NORTH": {
+      "en": "Samara · North bank",
+      "zh": "萨马拉 · 北岸"
+    },
+    "id::RU_RAY_50074027B12201890066789__SPLIT_SOUTH": {
+      "en": "Samara · South bank",
+      "zh": "萨马拉 · 南岸"
+    },
+    "id::RU_RAY_50074027B16590534350990__SPLIT_EAST": {
+      "en": "городской округ Иркутск · East bank",
+      "zh": "伊尔库茨克 · 东岸"
+    },
+    "id::RU_RAY_50074027B16590534350990__SPLIT_WEST": {
+      "en": "городской округ Иркутск · West bank",
+      "zh": "伊尔库茨克 · 西岸"
+    },
+    "id::RU_RAY_50074027B18253095483754__SPLIT_EAST": {
+      "en": "Novosibirsk · East bank",
+      "zh": "新西伯利亚 · 东岸"
+    },
+    "id::RU_RAY_50074027B18253095483754__SPLIT_WEST": {
+      "en": "Novosibirsk · West bank",
+      "zh": "新西伯利亚 · 西岸"
     },
     "id::RU_RAY_50074027B19741518738580__SPLIT_KACENI": {
       "en": "Kacēni (Kachanovo)",
@@ -3617,6 +3849,14 @@
       "en": "Palkinsky District",
       "zh": "帕尔金斯基区"
     },
+    "id::RU_RAY_50074027B32234523409019__SPLIT_EAST": {
+      "en": "городской округ Оренбург · East bank",
+      "zh": "奥伦堡 · 东岸"
+    },
+    "id::RU_RAY_50074027B32234523409019__SPLIT_WEST": {
+      "en": "городской округ Оренбург · West bank",
+      "zh": "奥伦堡 · 西岸"
+    },
     "id::RU_RAY_50074027B39999494546000__SPLIT_REST": {
       "en": "Suojärvi",
       "zh": "苏奥亚尔维"
@@ -3624,6 +3864,22 @@
     "id::RU_RAY_50074027B39999494546000__SPLIT_SOVIET": {
       "en": "Porosozero area",
       "zh": "波罗索泽罗一带"
+    },
+    "id::RU_RAY_50074027B41842513634160__SPLIT_EAST": {
+      "en": "Perm · East bank",
+      "zh": "烫发 · 东岸"
+    },
+    "id::RU_RAY_50074027B41842513634160__SPLIT_WEST": {
+      "en": "Perm · West bank",
+      "zh": "烫发 · 西岸"
+    },
+    "id::RU_RAY_50074027B44365109797977__SPLIT_EAST": {
+      "en": "Nizhny Novgorod · East bank",
+      "zh": "下诺夫哥罗德 · 东岸"
+    },
+    "id::RU_RAY_50074027B44365109797977__SPLIT_WEST": {
+      "en": "Nizhny Novgorod · West bank",
+      "zh": "下诺夫哥罗德 · 西岸"
     },
     "id::RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE": {
       "en": "Narvataguse (Slantsy part)",
@@ -3633,6 +3889,22 @@
       "en": "Slantsevsky District",
       "zh": "斯兰齐区"
     },
+    "id::RU_RAY_50074027B53792659884597__SPLIT_EAST": {
+      "en": "городской округ Омск · East bank",
+      "zh": "鄂木斯克 · 东岸"
+    },
+    "id::RU_RAY_50074027B53792659884597__SPLIT_WEST": {
+      "en": "городской округ Омск · West bank",
+      "zh": "鄂木斯克 · 西岸"
+    },
+    "id::RU_RAY_50074027B54461280140401__SPLIT_EAST": {
+      "en": "Khabarovsk · East bank",
+      "zh": "哈巴罗夫斯克 · 东岸"
+    },
+    "id::RU_RAY_50074027B54461280140401__SPLIT_WEST": {
+      "en": "Khabarovsk · West bank",
+      "zh": "哈巴罗夫斯克 · 西岸"
+    },
     "id::RU_RAY_50074027B55571784565288__SPLIT_REST": {
       "en": "Kandalaksha District",
       "zh": "坎达拉克沙区"
@@ -3640,6 +3912,46 @@
     "id::RU_RAY_50074027B55571784565288__SPLIT_SALLA": {
       "en": "Old Salla (Kuolajärvi)",
       "zh": "旧萨拉（库奥拉耶尔维）"
+    },
+    "id::RU_RAY_50074027B57358126207690__SPLIT_EAST": {
+      "en": "Yaroslavl · East bank",
+      "zh": "雅罗斯拉夫尔 · 东岸"
+    },
+    "id::RU_RAY_50074027B57358126207690__SPLIT_WEST": {
+      "en": "Yaroslavl · West bank",
+      "zh": "雅罗斯拉夫尔 · 西岸"
+    },
+    "id::RU_RAY_50074027B59422198546785__SPLIT_NORTH": {
+      "en": "городской округ Барнаул · North bank",
+      "zh": "巴尔瑙尔 · 北岸"
+    },
+    "id::RU_RAY_50074027B59422198546785__SPLIT_SOUTH": {
+      "en": "городской округ Барнаул · South bank",
+      "zh": "巴尔瑙尔 · 南岸"
+    },
+    "id::RU_RAY_50074027B61241799946425__SPLIT_EAST": {
+      "en": "Volgograd · East bank",
+      "zh": "Volgograd · 东岸"
+    },
+    "id::RU_RAY_50074027B61241799946425__SPLIT_WEST": {
+      "en": "Volgograd · West bank",
+      "zh": "Volgograd · 西岸"
+    },
+    "id::RU_RAY_50074027B67860704242461__SPLIT_EAST": {
+      "en": "городской округ Ульяновск · East bank",
+      "zh": "乌里扬诺夫斯克 · 东岸"
+    },
+    "id::RU_RAY_50074027B67860704242461__SPLIT_WEST": {
+      "en": "городской округ Ульяновск · West bank",
+      "zh": "乌里扬诺夫斯克 · 西岸"
+    },
+    "id::RU_RAY_50074027B71829249339229__SPLIT_EAST": {
+      "en": "Astrakhan · East bank",
+      "zh": "阿斯特拉罕 · 东岸"
+    },
+    "id::RU_RAY_50074027B71829249339229__SPLIT_WEST": {
+      "en": "Astrakhan · West bank",
+      "zh": "阿斯特拉罕 · 西岸"
     },
     "id::RU_RAY_50074027B88274438285408__SPLIT_ABRENE": {
       "en": "Abrene (Pytalovo)",
@@ -3656,6 +3968,14 @@
     "id::RU_RAY_50074027B90555869339870__SPLIT_PETSERI": {
       "en": "Petseri (Pechory)",
       "zh": "佩采里（佩乔雷）"
+    },
+    "id::RU_RAY_50074027B94286516956529__SPLIT_NORTH": {
+      "en": "городской округ Рязань · North bank",
+      "zh": "梁赞 · 北岸"
+    },
+    "id::RU_RAY_50074027B94286516956529__SPLIT_SOUTH": {
+      "en": "городской округ Рязань · South bank",
+      "zh": "梁赞 · 南岸"
     },
     "id::RU_RAY_50074027B99227036451137__SPLIT_JAANILINN": {
       "en": "Jaanilinn (Ivangorod) and the Narva right bank",
@@ -4420,6 +4740,22 @@
     "id::UA_SHELL_FB_204__SPLIT_OVIDIOPOL": {
       "en": "Ovidiopol shore",
       "zh": "奥维季奥波尔岸"
+    },
+    "id::US_ZN_27_013__SPLIT_NORTH": {
+      "en": "Ramsey County · North bank",
+      "zh": "拉姆齐县 · 北岸"
+    },
+    "id::US_ZN_27_013__SPLIT_SOUTH": {
+      "en": "Ramsey County · South bank",
+      "zh": "拉姆齐县 · 南岸"
+    },
+    "id::US_ZN_29_012__SPLIT_NORTH": {
+      "en": "St. Louis · North bank",
+      "zh": "圣路易斯 · 北岸"
+    },
+    "id::US_ZN_29_012__SPLIT_SOUTH": {
+      "en": "St. Louis · South bank",
+      "zh": "圣路易斯 · 南岸"
     }
   },
   "language": "zh",

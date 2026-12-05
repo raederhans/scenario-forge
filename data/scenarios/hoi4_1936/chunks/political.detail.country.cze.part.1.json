@@ -129219,7 +129219,7 @@
       }
     },
     {
-      "id": 13286,
+      "id": 13245,
       "type": "Feature",
       "properties": {
         "id": "CZ_ADM2_57006924B91865699855455__SPLIT_ZAOLZIE",
@@ -130048,7 +130048,7 @@
       }
     },
     {
-      "id": 13287,
+      "id": 13246,
       "type": "Feature",
       "properties": {
         "id": "CZ_ADM2_57006924B91865699855455__SPLIT_REST",
@@ -131561,7 +131561,7 @@
       }
     },
     {
-      "id": 13310,
+      "id": 13269,
       "type": "Feature",
       "properties": {
         "id": "CZ_ADM2_57006924B62007249383837__SPLIT_STERNBERG",
@@ -133120,7 +133120,7 @@
       }
     },
     {
-      "id": 13311,
+      "id": 13270,
       "type": "Feature",
       "properties": {
         "id": "CZ_ADM2_57006924B62007249383837__SPLIT_REST",
@@ -134631,7 +134631,7 @@
       }
     },
     {
-      "id": 13320,
+      "id": 13279,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B690835779632__SPLIT_PETRZALKA",
@@ -135024,7 +135024,7 @@
       }
     },
     {
-      "id": 13322,
+      "id": 13281,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B51237059400968__SPLIT_DEVIN",
@@ -135325,7 +135325,7 @@
       }
     },
     {
-      "id": 13323,
+      "id": 13282,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B51237059400968__SPLIT_REST",
@@ -135868,7 +135868,7 @@
       }
     },
     {
-      "id": 13324,
+      "id": 13283,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B62094256812316__SPLIT_HU",
@@ -136753,7 +136753,7 @@
       }
     },
     {
-      "id": 13325,
+      "id": 13284,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B62094256812316__SPLIT_REST",
@@ -137952,7 +137952,7 @@
       }
     },
     {
-      "id": 13326,
+      "id": 13285,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B94951233476884__SPLIT_HU",
@@ -139623,7 +139623,7 @@
       }
     },
     {
-      "id": 13327,
+      "id": 13286,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B94951233476884__SPLIT_REST",
@@ -140666,7 +140666,7 @@
       }
     },
     {
-      "id": 13328,
+      "id": 13287,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B66923754975257__SPLIT_HU",
@@ -141785,7 +141785,7 @@
       }
     },
     {
-      "id": 13329,
+      "id": 13288,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B66923754975257__SPLIT_REST",
@@ -143622,7 +143622,7 @@
       }
     },
     {
-      "id": 13330,
+      "id": 13289,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B65708067786299__SPLIT_SK",
@@ -145039,7 +145039,7 @@
       }
     },
     {
-      "id": 13331,
+      "id": 13290,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B65708067786299__SPLIT_REST",
@@ -146302,7 +146302,7 @@
       }
     },
     {
-      "id": 13332,
+      "id": 13291,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B14569056094647__SPLIT_HU",
@@ -146889,7 +146889,7 @@
       }
     },
     {
-      "id": 13333,
+      "id": 13292,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B14569056094647__SPLIT_REST",
@@ -147692,7 +147692,7 @@
       }
     },
     {
-      "id": 13364,
+      "id": 13323,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B97606993013938__SPLIT_HU",
@@ -148575,7 +148575,7 @@
       }
     },
     {
-      "id": 13365,
+      "id": 13324,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B97606993013938__SPLIT_REST",
@@ -148878,7 +148878,7 @@
       }
     },
     {
-      "id": 13386,
+      "id": 13345,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B94927774956455__SPLIT_JAVORINA",
@@ -150545,7 +150545,7 @@
       }
     },
     {
-      "id": 13387,
+      "id": 13346,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B94927774956455__SPLIT_REST",
@@ -154896,7 +154896,7 @@
       }
     },
     {
-      "id": 13388,
+      "id": 13347,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B83569782265262__SPLIT_ORAVA",
@@ -156051,7 +156051,7 @@
       }
     },
     {
-      "id": 13389,
+      "id": 13348,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B83569782265262__SPLIT_REST",
@@ -158142,7 +158142,7 @@
       }
     },
     {
-      "id": 14223,
+      "id": 14182,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B4918056975771__SPLIT_SOUTH_NYITRA",
@@ -158425,7 +158425,7 @@
       }
     },
     {
-      "id": 14224,
+      "id": 14183,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B4918056975771__SPLIT_SAFA",
@@ -158692,7 +158692,7 @@
       }
     },
     {
-      "id": 14225,
+      "id": 14184,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B4918056975771__SPLIT_GALANTA",
@@ -159135,7 +159135,7 @@
       }
     },
     {
-      "id": 14226,
+      "id": 14185,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B4918056975771__SPLIT_WESTERN_SLOVAKIA",
@@ -159970,7 +159970,7 @@
       }
     },
     {
-      "id": 14227,
+      "id": 14186,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B15407569919112__SPLIT_PODHAJSKA",
@@ -160949,7 +160949,7 @@
       }
     },
     {
-      "id": 14228,
+      "id": 14187,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B15407569919112__SPLIT_SURANY",
@@ -161404,7 +161404,7 @@
       }
     },
     {
-      "id": 14229,
+      "id": 14188,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B15407569919112__SPLIT_LEVICE",

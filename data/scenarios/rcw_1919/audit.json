@@ -1,13 +1,11 @@
 {
-  "version": 1,
-  "scenario_id": "rcw_1919",
-  "generated_at": "2026-11-22T00:00:00Z",
-  "summary": {
-    "feature_count": 5696,
-    "owner_count": 64,
-    "shell_feature_count": 2118
+  "artifact_counts": {
+    "chunk_count": 0,
+    "feature_count": 5711,
+    "water_count": 1
   },
-  "snapshot_fingerprint": "472aa4c20527f58b4e622eb925b61e5dcdc3bee4c06183852ea490ca207a3fdc",
+  "capital_coordinate_offsets": {},
+  "dropped_shell_count": 1587,
   "dropped_shell_ids": [
     "RU_ARCTIC_FB_009",
     "RU_ARCTIC_FB_016",
@@ -1597,15 +1595,13 @@
     "CZ_SHELL_FB_094",
     "CZ_SHELL_FB_095"
   ],
-  "dropped_shell_count": 1587,
-  "unresolved_capitals": {
-    "AFSR": {
-      "city": "Taganrog",
-      "reason": "outside_owned_land"
-    }
-  },
+  "generated_at": "2026-11-22T00:00:00Z",
   "geometry_splits": {
     "children_by_parent": {
+      "BY_RAY_67162791B18102707107362": [
+        "BY_RAY_67162791B18102707107362__RCW_Kovno_governorate_Novoaleksandrovskii",
+        "BY_RAY_67162791B18102707107362__RCW_Vilna_governorate_Disnenskii"
+      ],
       "EE001": [
         "EE001__RCW_Estonia_governorate_Revelskii",
         "EE001__RCW_Estonia_governorate_Veisenshteinskii"
@@ -1630,6 +1626,32 @@
         "EE009__RCW_Estonia_governorate_Vezenbergskii",
         "EE009__RCW_Livonia_governorate_Fellinskii",
         "EE009__RCW_Livonia_governorate_Pernovskii"
+      ],
+      "KAZ-3195__SPLIT_REST": [
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Transcaspian_region_Mangyshlakskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Ural_region_Gurevskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Ural_region_Temirskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B29473032189270__Turgay_region_Irgizskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B29473032189270__Ural_region_Temirskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B3029562563142__Ural_region_Lbishchenskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B3029562563142__Ural_region_Uralskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B30451835729317__Syr_Darya_region_Kazalinskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B30451835729317__Turgay_region_Irgizskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Lbishchenskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Temirskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Uralskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Irgizskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Kustanaiskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Turgaiskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B45366613377645",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B5390352263066",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Aktiubinskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Irgizskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Turgay_region_Aktiubinskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Turgay_region_Irgizskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Ural_region_Temirskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B9195242261928__Turgay_region_Aktiubinskii",
+        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B9195242261928__Ural_region_Uralskii"
       ],
       "KAZ-3196": [
         "KAZ-3196__RCW_KAZ_9891525B13144525550794__Turgay_region_Kustanaiskii",
@@ -1665,6 +1687,22 @@
         "KAZ-3196__RCW_KAZ_9891525B78781143088389",
         "KAZ-3196__RCW_KAZ_9891525B88932935012165__Akmola_region_Petropavlovskii",
         "KAZ-3196__RCW_KAZ_9891525B88932935012165__Turgay_region_Kustanaiskii"
+      ],
+      "KAZ-3197__SPLIT_REST": [
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B16415280148457",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B20568160586477__Syr_Darya_region_Kazalinskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B20568160586477__Turgay_region_Irgizskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B2172576540475",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B29819169613225__Syr_Darya_region_Kazalinskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B29819169613225__Syr_Darya_region_Perovskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Syr_Darya_region_Chimkentskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Syr_Darya_region_Perovskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Turgay_region_Turgaiskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Syr_Darya_region_Kazalinskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Syr_Darya_region_Perovskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Turgay_region_Turgaiskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B84924581617307__Syr_Darya_region_Chimkentskii",
+        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B84924581617307__Syr_Darya_region_Perovskii"
       ],
       "KAZ-3198": [
         "KAZ-3198__RCW_KAZ_9891525B14689860230406__REMAINDER",
@@ -2032,6 +2070,21 @@
         "LT022__RCW_LTU_59024439B87524117887750__Kovno_governorate_Kovenskii",
         "LT022__RCW_LTU_59024439B87524117887750__Kovno_governorate_Vilkomirskii"
       ],
+      "LT023__SPLIT_REST": [
+        "LT023__SPLIT_REST__RCW_LTU_59024439B12012014009383",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B19575014620111",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B22174077231415",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B31614015316933",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B52033520810825",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B64747782270187",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B67749462373001",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__Kovno_governorate_Rossienskii",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__REMAINDER",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__Kovno_governorate_Rossienskii",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__REMAINDER",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B8378901628021",
+        "LT023__SPLIT_REST__RCW_REMAINDER"
+      ],
       "LT024": [
         "LT024__RCW_LTU_59024439B1937174061262",
         "LT024__RCW_LTU_59024439B24230260131185",
@@ -2061,6 +2114,16 @@
         "LT026__RCW_LTU_59024439B75279860604324",
         "LT026__RCW_LTU_59024439B88062668757499"
       ],
+      "LT027__SPLIT_REST": [
+        "LT027__SPLIT_REST__RCW_LTU_59024439B12012014009383",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B31614015316933",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__Kovno_governorate_Kovenskii",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__Kovno_governorate_Rossienskii",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__REMAINDER",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B67749462373001",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B72227806621488",
+        "LT027__SPLIT_REST__RCW_REMAINDER"
+      ],
       "LT028": [
         "LT028__RCW_LTU_59024439B22174077231415",
         "LT028__RCW_LTU_59024439B40887948430993__Kovno_governorate_Shavelskii",
@@ -2069,6 +2132,16 @@
         "LT028__RCW_LTU_59024439B42840419903399__Kovno_governorate_Telshevskii",
         "LT028__RCW_LTU_59024439B8378901628021__Kovno_governorate_Rossienskii",
         "LT028__RCW_LTU_59024439B8378901628021__Kovno_governorate_Telshevskii"
+      ],
+      "LT029__SPLIT_REST": [
+        "LT029__SPLIT_REST__RCW_LTU_59024439B32203198726618",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Kovno_governorate_Novoaleksandrovskii",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Kovno_governorate_Vilkomirskii",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Vilna_governorate_Sventsianskii",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B54033796332928",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B55752354541696",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B57491286310760__Kovno_governorate_Vilkomirskii",
+        "LT029__SPLIT_REST__RCW_LTU_59024439B57491286310760__Vilna_governorate_Vilenskii"
       ],
       "LV003": [
         "LV003__RCW_Kurland_governorate_Gazenpotskii",
@@ -2102,6 +2175,189 @@
         "LV009__RCW_Livonia_governorate_Vendenskii",
         "LV009__RCW_Vitebsk_governorate_Dvinskii",
         "LV009__RCW_Vitebsk_governorate_Rezhitskii"
+      ],
+      "RU_MRG_8ec2184da20a": [
+        "RU_MRG_8ec2184da20a__RCW_Arkhangelsk_governorate_Kolskii",
+        "RU_MRG_8ec2184da20a__RCW_REMAINDER"
+      ],
+      "RU_MRG_d4338b65c7be": [
+        "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Olonetskii",
+        "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Petrozavodskii"
+      ],
+      "RU_RAY_50074027B11464632928939": [
+        "RU_RAY_50074027B11464632928939__RCW_KAZ_9891525B12497549856029",
+        "RU_RAY_50074027B11464632928939__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B13808999174668": [
+        "RU_RAY_50074027B13808999174668__RCW_Arkhangelsk_governorate_Mezenskii",
+        "RU_RAY_50074027B13808999174668__RCW_Arkhangelsk_governorate_Pechorskii"
+      ],
+      "RU_RAY_50074027B15397659710293": [
+        "RU_RAY_50074027B15397659710293__RCW_Orenburg_governorate_Orskii",
+        "RU_RAY_50074027B15397659710293__RCW_Turgay_region_Aktiubinskii"
+      ],
+      "RU_RAY_50074027B16928982325503": [
+        "RU_RAY_50074027B16928982325503__RCW_Orenburg_governorate_Orskii",
+        "RU_RAY_50074027B16928982325503__RCW_Turgay_region_Kustanaiskii"
+      ],
+      "RU_RAY_50074027B18455261144282": [
+        "RU_RAY_50074027B18455261144282__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B18455261144282__RCW_Oulu_governorate_Kemi",
+        "RU_RAY_50074027B18455261144282__RCW_Oulu_governorate_Oulu",
+        "RU_RAY_50074027B18455261144282__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B19345825479949": [
+        "RU_RAY_50074027B19345825479949__RCW_Olonets_governorate_Petrozavodskii",
+        "RU_RAY_50074027B19345825479949__RCW_Olonets_governorate_Povenetskii"
+      ],
+      "RU_RAY_50074027B21050205315965": [
+        "RU_RAY_50074027B21050205315965__RCW_Arkhangelsk_governorate_Pechorskii",
+        "RU_RAY_50074027B21050205315965__RCW_Vologda_governorate_Ust_Sysolskii"
+      ],
+      "RU_RAY_50074027B24150612748554": [
+        "RU_RAY_50074027B24150612748554__RCW_KAZ_9891525B48409861981673",
+        "RU_RAY_50074027B24150612748554__RCW_REMAINDER__Samara_governorate_Buzulukskii",
+        "RU_RAY_50074027B24150612748554__RCW_REMAINDER__Ural_region_Uralskii"
+      ],
+      "RU_RAY_50074027B24281986961151": [
+        "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kolskii",
+        "RU_RAY_50074027B24281986961151__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B29183274260449": [
+        "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B29183274260449__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B3033714852105": [
+        "RU_RAY_50074027B3033714852105__RCW_KAZ_9891525B75364407860375",
+        "RU_RAY_50074027B3033714852105__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B34634777465880": [
+        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Kholmogorskii",
+        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Pinezhskii",
+        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Shenkurskii"
+      ],
+      "RU_RAY_50074027B34758270921269": [
+        "RU_RAY_50074027B34758270921269__RCW_Novgorod_governorate_Tikhvinskii",
+        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Lodeinopolskii",
+        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Olonetskii",
+        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Petrozavodskii"
+      ],
+      "RU_RAY_50074027B35606429719645": [
+        "RU_RAY_50074027B35606429719645__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B35606429719645__RCW_Olonets_governorate_Povenetskii",
+        "RU_RAY_50074027B35606429719645__RCW_Oulu_governorate_Kajaani"
+      ],
+      "RU_RAY_50074027B39999494546000__SPLIT_SOVIET": [
+        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Kuopio_governorate_Ilomants",
+        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Olonetskii",
+        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Petrozavodskii",
+        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Povenetskii",
+        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Vyborg_governorate_Salmis"
+      ],
+      "RU_RAY_50074027B40927192458411": [
+        "RU_RAY_50074027B40927192458411__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B40927192458411__RCW_Olonets_governorate_Povenetskii"
+      ],
+      "RU_RAY_50074027B41643930675404": [
+        "RU_RAY_50074027B41643930675404__RCW_Arkhangelsk_governorate_Kholmogorskii",
+        "RU_RAY_50074027B41643930675404__RCW_Arkhangelsk_governorate_Onezhskii"
+      ],
+      "RU_RAY_50074027B45493241507504": [
+        "RU_RAY_50074027B45493241507504__RCW_Novgorod_governorate_Kirillovskii",
+        "RU_RAY_50074027B45493241507504__RCW_Olonets_governorate_Kargopolskii",
+        "RU_RAY_50074027B45493241507504__RCW_Olonets_governorate_Vytegorskii"
+      ],
+      "RU_RAY_50074027B49390035135032": [
+        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Petrozavodskii",
+        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Povenetskii",
+        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Pudozhskii"
+      ],
+      "RU_RAY_50074027B51176471238152": [
+        "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Onezhskii",
+        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii",
+        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Pudozhskii"
+      ],
+      "RU_RAY_50074027B53792659884597": [
+        "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii",
+        "RU_RAY_50074027B53792659884597__RCW_Tobolsk_governorate_Tiukalinskii"
+      ],
+      "RU_RAY_50074027B55571784565288__SPLIT_REST": [
+        "RU_RAY_50074027B55571784565288__SPLIT_REST__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B55571784565288__SPLIT_REST__RCW_Arkhangelsk_governorate_Kolskii"
+      ],
+      "RU_RAY_50074027B5563807985387": [
+        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Kholmogorskii",
+        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Pinezhskii"
+      ],
+      "RU_RAY_50074027B55874149600418": [
+        "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Irgizskii",
+        "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Kustanaiskii"
+      ],
+      "RU_RAY_50074027B60606739466906": [
+        "RU_RAY_50074027B60606739466906__RCW_Novgorod_governorate_Belozerskii",
+        "RU_RAY_50074027B60606739466906__RCW_Olonets_governorate_Lodeinopolskii",
+        "RU_RAY_50074027B60606739466906__RCW_Olonets_governorate_Vytegorskii"
+      ],
+      "RU_RAY_50074027B66648864289993": [
+        "RU_RAY_50074027B66648864289993__RCW_KAZ_9891525B90796593834175",
+        "RU_RAY_50074027B66648864289993__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B66770935409727": [
+        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Kholmogorskii",
+        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Onezhskii",
+        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Shenkurskii",
+        "RU_RAY_50074027B66770935409727__RCW_Olonets_governorate_Kargopolskii",
+        "RU_RAY_50074027B66770935409727__RCW_Olonets_governorate_Pudozhskii"
+      ],
+      "RU_RAY_50074027B6686274683844": [
+        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Onezhskii",
+        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Pinezhskii",
+        "RU_RAY_50074027B6686274683844__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B69838123012622": [
+        "RU_RAY_50074027B69838123012622__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B69838123012622__RCW_Kuopio_governorate_Ilomants",
+        "RU_RAY_50074027B69838123012622__RCW_Olonets_governorate_Povenetskii"
+      ],
+      "RU_RAY_50074027B81486764830115": [
+        "RU_RAY_50074027B81486764830115__RCW_Olonets_governorate_Petrozavodskii",
+        "RU_RAY_50074027B81486764830115__RCW_Olonets_governorate_Povenetskii"
+      ],
+      "RU_RAY_50074027B86150609365879": [
+        "RU_RAY_50074027B86150609365879__RCW_Turgay_region_Aktiubinskii",
+        "RU_RAY_50074027B86150609365879__RCW_Turgay_region_Kustanaiskii"
+      ],
+      "RU_RAY_50074027B87140445206542": [
+        "RU_RAY_50074027B87140445206542__RCW_Arkhangelsk_governorate_Kemskii",
+        "RU_RAY_50074027B87140445206542__RCW_Olonets_governorate_Povenetskii"
+      ],
+      "RU_RAY_50074027B88418643135218": [
+        "RU_RAY_50074027B88418643135218__RCW_Arkhangelsk_governorate_Mezenskii",
+        "RU_RAY_50074027B88418643135218__RCW_Arkhangelsk_governorate_Pinezhskii"
+      ],
+      "RU_RAY_50074027B9218213171589": [
+        "RU_RAY_50074027B9218213171589__RCW_Arkhangelsk_governorate_Kolskii",
+        "RU_RAY_50074027B9218213171589__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B94330276236622": [
+        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Mezenskii",
+        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Pinezhskii",
+        "RU_RAY_50074027B94330276236622__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B94648571764089": [
+        "RU_RAY_50074027B94648571764089__RCW_Arkhangelsk_governorate_Pechorskii",
+        "RU_RAY_50074027B94648571764089__RCW_Vologda_governorate_Ust_Sysolskii"
+      ],
+      "RU_RAY_50074027B96103137717036": [
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Mezenskii",
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii",
+        "RU_RAY_50074027B96103137717036__RCW_REMAINDER"
       ],
       "TJK-366": [
         "TJK-366__RCW_TJK_16282066B11451591144202__Bukhara_Bukhara",
@@ -2306,6 +2562,23 @@
         "UZB-355__RCW_UZB_79887680B98987238414073",
         "UZB-355__RCW_UZB_79887680B99792663535597"
       ],
+      "UZB-356__SPLIT_REST": [
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B22143596455299",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B3643857389786",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B51354655878923__Khiva_Khiva",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B51354655878923__Syr_Darya_region_Amudarinskii_Otdel",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B61567760278746",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8081809775743__Syr_Darya_region_Amudarinskii_Otdel",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8081809775743__Syr_Darya_region_Kazalinskii",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B80838990154601__Khiva_Khiva",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B80838990154601__Transcaspian_region_Mangyshlakskii",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Khiva_Khiva",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Syr_Darya_region_Amudarinskii_Otdel",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Syr_Darya_region_Kazalinskii",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Transcaspian_region_Mangyshlakskii",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B9862753118700__Khiva_Khiva",
+        "UZB-356__SPLIT_REST__RCW_UZB_79887680B9862753118700__Syr_Darya_region_Amudarinskii_Otdel"
+      ],
       "UZB-357": [
         "UZB-357__RCW_UZB_79887680B28423618609803__Bukhara_Bukhara",
         "UZB-357__RCW_UZB_79887680B28423618609803__Samarkand_region_Dzhizakskii",
@@ -2474,1034 +2747,15 @@
         "UZB-372__RCW_UZB_79887680B90536772878840",
         "UZB-372__RCW_UZB_79887680B93724335665185",
         "UZB-372__RCW_UZB_79887680B98166747305726"
-      ],
-      "BY_RAY_67162791B18102707107362": [
-        "BY_RAY_67162791B18102707107362__RCW_Kovno_governorate_Novoaleksandrovskii",
-        "BY_RAY_67162791B18102707107362__RCW_Vilna_governorate_Disnenskii"
-      ],
-      "RU_RAY_50074027B3033714852105": [
-        "RU_RAY_50074027B3033714852105__RCW_KAZ_9891525B75364407860375",
-        "RU_RAY_50074027B3033714852105__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B86150609365879": [
-        "RU_RAY_50074027B86150609365879__RCW_Turgay_region_Aktiubinskii",
-        "RU_RAY_50074027B86150609365879__RCW_Turgay_region_Kustanaiskii"
-      ],
-      "RU_RAY_50074027B15397659710293": [
-        "RU_RAY_50074027B15397659710293__RCW_Orenburg_governorate_Orskii",
-        "RU_RAY_50074027B15397659710293__RCW_Turgay_region_Aktiubinskii"
-      ],
-      "RU_RAY_50074027B24150612748554": [
-        "RU_RAY_50074027B24150612748554__RCW_KAZ_9891525B48409861981673",
-        "RU_RAY_50074027B24150612748554__RCW_REMAINDER__Samara_governorate_Buzulukskii",
-        "RU_RAY_50074027B24150612748554__RCW_REMAINDER__Ural_region_Uralskii"
-      ],
-      "RU_RAY_50074027B66648864289993": [
-        "RU_RAY_50074027B66648864289993__RCW_KAZ_9891525B90796593834175",
-        "RU_RAY_50074027B66648864289993__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B16928982325503": [
-        "RU_RAY_50074027B16928982325503__RCW_Orenburg_governorate_Orskii",
-        "RU_RAY_50074027B16928982325503__RCW_Turgay_region_Kustanaiskii"
-      ],
-      "RU_RAY_50074027B55874149600418": [
-        "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Irgizskii",
-        "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Kustanaiskii"
-      ],
-      "RU_RAY_50074027B11464632928939": [
-        "RU_RAY_50074027B11464632928939__RCW_KAZ_9891525B12497549856029",
-        "RU_RAY_50074027B11464632928939__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B53792659884597": [
-        "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii",
-        "RU_RAY_50074027B53792659884597__RCW_Tobolsk_governorate_Tiukalinskii"
-      ],
-      "RU_RAY_50074027B94648571764089": [
-        "RU_RAY_50074027B94648571764089__RCW_Arkhangelsk_governorate_Pechorskii",
-        "RU_RAY_50074027B94648571764089__RCW_Vologda_governorate_Ust_Sysolskii"
-      ],
-      "RU_RAY_50074027B13808999174668": [
-        "RU_RAY_50074027B13808999174668__RCW_Arkhangelsk_governorate_Mezenskii",
-        "RU_RAY_50074027B13808999174668__RCW_Arkhangelsk_governorate_Pechorskii"
-      ],
-      "RU_RAY_50074027B96103137717036": [
-        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Mezenskii",
-        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii",
-        "RU_RAY_50074027B96103137717036__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B21050205315965": [
-        "RU_RAY_50074027B21050205315965__RCW_Arkhangelsk_governorate_Pechorskii",
-        "RU_RAY_50074027B21050205315965__RCW_Vologda_governorate_Ust_Sysolskii"
-      ],
-      "RU_RAY_50074027B41643930675404": [
-        "RU_RAY_50074027B41643930675404__RCW_Arkhangelsk_governorate_Kholmogorskii",
-        "RU_RAY_50074027B41643930675404__RCW_Arkhangelsk_governorate_Onezhskii"
-      ],
-      "RU_RAY_50074027B29183274260449": [
-        "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B29183274260449__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B34634777465880": [
-        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Kholmogorskii",
-        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Pinezhskii",
-        "RU_RAY_50074027B34634777465880__RCW_Arkhangelsk_governorate_Shenkurskii"
-      ],
-      "RU_RAY_50074027B5563807985387": [
-        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Kholmogorskii",
-        "RU_RAY_50074027B5563807985387__RCW_Arkhangelsk_governorate_Pinezhskii"
-      ],
-      "RU_RAY_50074027B45493241507504": [
-        "RU_RAY_50074027B45493241507504__RCW_Novgorod_governorate_Kirillovskii",
-        "RU_RAY_50074027B45493241507504__RCW_Olonets_governorate_Kargopolskii",
-        "RU_RAY_50074027B45493241507504__RCW_Olonets_governorate_Vytegorskii"
-      ],
-      "RU_RAY_50074027B66770935409727": [
-        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Kholmogorskii",
-        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Onezhskii",
-        "RU_RAY_50074027B66770935409727__RCW_Arkhangelsk_governorate_Shenkurskii",
-        "RU_RAY_50074027B66770935409727__RCW_Olonets_governorate_Kargopolskii",
-        "RU_RAY_50074027B66770935409727__RCW_Olonets_governorate_Pudozhskii"
-      ],
-      "RU_RAY_50074027B9218213171589": [
-        "RU_RAY_50074027B9218213171589__RCW_Arkhangelsk_governorate_Kolskii",
-        "RU_RAY_50074027B9218213171589__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B34758270921269": [
-        "RU_RAY_50074027B34758270921269__RCW_Novgorod_governorate_Tikhvinskii",
-        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Lodeinopolskii",
-        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Olonetskii",
-        "RU_RAY_50074027B34758270921269__RCW_Olonets_governorate_Petrozavodskii"
-      ],
-      "RU_MRG_d4338b65c7be": [
-        "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Olonetskii",
-        "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Petrozavodskii"
-      ],
-      "RU_RAY_50074027B19345825479949": [
-        "RU_RAY_50074027B19345825479949__RCW_Olonets_governorate_Petrozavodskii",
-        "RU_RAY_50074027B19345825479949__RCW_Olonets_governorate_Povenetskii"
-      ],
-      "RU_RAY_50074027B81486764830115": [
-        "RU_RAY_50074027B81486764830115__RCW_Olonets_governorate_Petrozavodskii",
-        "RU_RAY_50074027B81486764830115__RCW_Olonets_governorate_Povenetskii"
-      ],
-      "RU_RAY_50074027B69838123012622": [
-        "RU_RAY_50074027B69838123012622__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B69838123012622__RCW_Kuopio_governorate_Ilomants",
-        "RU_RAY_50074027B69838123012622__RCW_Olonets_governorate_Povenetskii"
-      ],
-      "RU_RAY_50074027B35606429719645": [
-        "RU_RAY_50074027B35606429719645__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B35606429719645__RCW_Olonets_governorate_Povenetskii",
-        "RU_RAY_50074027B35606429719645__RCW_Oulu_governorate_Kajaani"
-      ],
-      "RU_RAY_50074027B60606739466906": [
-        "RU_RAY_50074027B60606739466906__RCW_Novgorod_governorate_Belozerskii",
-        "RU_RAY_50074027B60606739466906__RCW_Olonets_governorate_Lodeinopolskii",
-        "RU_RAY_50074027B60606739466906__RCW_Olonets_governorate_Vytegorskii"
-      ],
-      "RU_RAY_50074027B49390035135032": [
-        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Petrozavodskii",
-        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Povenetskii",
-        "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Pudozhskii"
-      ],
-      "RU_RAY_50074027B51176471238152": [
-        "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Onezhskii",
-        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii",
-        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Pudozhskii"
-      ],
-      "RU_RAY_50074027B24281986961151": [
-        "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kolskii",
-        "RU_RAY_50074027B24281986961151__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B87140445206542": [
-        "RU_RAY_50074027B87140445206542__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B87140445206542__RCW_Olonets_governorate_Povenetskii"
-      ],
-      "RU_RAY_50074027B40927192458411": [
-        "RU_RAY_50074027B40927192458411__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B40927192458411__RCW_Olonets_governorate_Povenetskii"
-      ],
-      "RU_MRG_8ec2184da20a": [
-        "RU_MRG_8ec2184da20a__RCW_Arkhangelsk_governorate_Kolskii",
-        "RU_MRG_8ec2184da20a__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B18455261144282": [
-        "RU_RAY_50074027B18455261144282__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B18455261144282__RCW_Oulu_governorate_Kemi",
-        "RU_RAY_50074027B18455261144282__RCW_Oulu_governorate_Oulu",
-        "RU_RAY_50074027B18455261144282__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B88418643135218": [
-        "RU_RAY_50074027B88418643135218__RCW_Arkhangelsk_governorate_Mezenskii",
-        "RU_RAY_50074027B88418643135218__RCW_Arkhangelsk_governorate_Pinezhskii"
-      ],
-      "RU_RAY_50074027B94330276236622": [
-        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Mezenskii",
-        "RU_RAY_50074027B94330276236622__RCW_Arkhangelsk_governorate_Pinezhskii",
-        "RU_RAY_50074027B94330276236622__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B6686274683844": [
-        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Onezhskii",
-        "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Pinezhskii",
-        "RU_RAY_50074027B6686274683844__RCW_REMAINDER"
-      ],
-      "LT023__SPLIT_REST": [
-        "LT023__SPLIT_REST__RCW_LTU_59024439B12012014009383",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B19575014620111",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B22174077231415",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B31614015316933",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B52033520810825",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B64747782270187",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B67749462373001",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__Kovno_governorate_Rossienskii",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__REMAINDER",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__Kovno_governorate_Rossienskii",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__REMAINDER",
-        "LT023__SPLIT_REST__RCW_LTU_59024439B8378901628021",
-        "LT023__SPLIT_REST__RCW_REMAINDER"
-      ],
-      "LT027__SPLIT_REST": [
-        "LT027__SPLIT_REST__RCW_LTU_59024439B12012014009383",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B31614015316933",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__Kovno_governorate_Kovenskii",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__Kovno_governorate_Rossienskii",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__REMAINDER",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B67749462373001",
-        "LT027__SPLIT_REST__RCW_LTU_59024439B72227806621488",
-        "LT027__SPLIT_REST__RCW_REMAINDER"
-      ],
-      "RU_RAY_50074027B55571784565288__SPLIT_REST": [
-        "RU_RAY_50074027B55571784565288__SPLIT_REST__RCW_Arkhangelsk_governorate_Kemskii",
-        "RU_RAY_50074027B55571784565288__SPLIT_REST__RCW_Arkhangelsk_governorate_Kolskii"
-      ],
-      "RU_RAY_50074027B39999494546000__SPLIT_SOVIET": [
-        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Kuopio_governorate_Ilomants",
-        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Olonetskii",
-        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Petrozavodskii",
-        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Povenetskii",
-        "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Vyborg_governorate_Salmis"
-      ],
-      "LT029__SPLIT_REST": [
-        "LT029__SPLIT_REST__RCW_LTU_59024439B32203198726618",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Kovno_governorate_Novoaleksandrovskii",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Kovno_governorate_Vilkomirskii",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B52548165622067__Vilna_governorate_Sventsianskii",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B54033796332928",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B55752354541696",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B57491286310760__Kovno_governorate_Vilkomirskii",
-        "LT029__SPLIT_REST__RCW_LTU_59024439B57491286310760__Vilna_governorate_Vilenskii"
-      ],
-      "KAZ-3195__SPLIT_REST": [
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Transcaspian_region_Mangyshlakskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Ural_region_Gurevskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B11861912196309__Ural_region_Temirskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B29473032189270__Turgay_region_Irgizskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B29473032189270__Ural_region_Temirskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B3029562563142__Ural_region_Lbishchenskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B3029562563142__Ural_region_Uralskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B30451835729317__Syr_Darya_region_Kazalinskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B30451835729317__Turgay_region_Irgizskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Lbishchenskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Temirskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B37446052654763__Ural_region_Uralskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Irgizskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Kustanaiskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B40089471305572__Turgay_region_Turgaiskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B45366613377645",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B5390352263066",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Aktiubinskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Irgizskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Turgay_region_Aktiubinskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Turgay_region_Irgizskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B77019336651831__Ural_region_Temirskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B9195242261928__Turgay_region_Aktiubinskii",
-        "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B9195242261928__Ural_region_Uralskii"
-      ],
-      "KAZ-3197__SPLIT_REST": [
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B16415280148457",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B20568160586477__Syr_Darya_region_Kazalinskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B20568160586477__Turgay_region_Irgizskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B2172576540475",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B29819169613225__Syr_Darya_region_Kazalinskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B29819169613225__Syr_Darya_region_Perovskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Syr_Darya_region_Chimkentskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Syr_Darya_region_Perovskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B74676052305742__Turgay_region_Turgaiskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Syr_Darya_region_Kazalinskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Syr_Darya_region_Perovskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B78511175106534__Turgay_region_Turgaiskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B84924581617307__Syr_Darya_region_Chimkentskii",
-        "KAZ-3197__SPLIT_REST__RCW_KAZ_9891525B84924581617307__Syr_Darya_region_Perovskii"
-      ],
-      "UZB-356__SPLIT_REST": [
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B22143596455299",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B3643857389786",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B51354655878923__Khiva_Khiva",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B51354655878923__Syr_Darya_region_Amudarinskii_Otdel",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B61567760278746",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8081809775743__Syr_Darya_region_Amudarinskii_Otdel",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8081809775743__Syr_Darya_region_Kazalinskii",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B80838990154601__Khiva_Khiva",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B80838990154601__Transcaspian_region_Mangyshlakskii",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Khiva_Khiva",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Syr_Darya_region_Amudarinskii_Otdel",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Syr_Darya_region_Kazalinskii",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B8314614924968__Transcaspian_region_Mangyshlakskii",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B9862753118700__Khiva_Khiva",
-        "UZB-356__SPLIT_REST__RCW_UZB_79887680B9862753118700__Syr_Darya_region_Amudarinskii_Otdel"
       ]
     },
-    "residual_km2_by_parent": {
-      "EE001": 0.0,
-      "EE004": 0.0,
-      "EE008": 2.7077821681703754e-10,
-      "EE009": 0.0,
-      "KAZ-3196": 0.0,
-      "KAZ-3198": 0.0,
-      "KAZ-3201": 0.0,
-      "KAZ-3202": 0.0,
-      "KAZ-3203": 0.0,
-      "KAZ-3204": 0.0,
-      "KAZ-3205": 0.0,
-      "KAZ-3206": 0.0,
-      "KAZ-3207": 0.0,
-      "KAZ-3236": 0.0,
-      "KAZ-3251": 0.0,
-      "KAZ-3252": 0.0,
-      "KGZ-1116": 0.0,
-      "KGZ-1117": 0.0,
-      "KGZ-1118": 0.0,
-      "KGZ-1119": 0.0,
-      "KGZ-1120": 0.0,
-      "KGZ-1121": 0.0,
-      "KGZ-1122": 0.0,
-      "LT022": 0.0,
-      "LT024": 0.0,
-      "LT025": 0.0,
-      "LT026": 0.0,
-      "LT028": 0.0,
-      "LV003": 0.0,
-      "LV007": 8.28239332586328e-11,
-      "LV008": 2.925043557713471e-10,
-      "LV009": 0.0,
-      "TJK-366": 0.0,
-      "TJK-367": 0.0,
-      "TJK-368": 0.0,
-      "TJK-369": 0.0,
-      "TKM-351": 0.0,
-      "TKM-352": 0.0,
-      "TKM-353": 0.0,
-      "TKM-359": 0.0,
-      "TKM-360": 1.5746357407825227e-10,
-      "UZB-354": 1.1828197756913027e-09,
-      "UZB-355": 0.0,
-      "UZB-357": 0.0,
-      "UZB-358": 0.0,
-      "UZB-361": 0.0,
-      "UZB-362": 0.0,
-      "UZB-363": 0.0,
-      "UZB-364": 0.0,
-      "UZB-365": 0.0,
-      "UZB-370": 0.0,
-      "UZB-371": 0.0,
-      "UZB-372": 0.0,
-      "BY_RAY_67162791B18102707107362": 1.393678619368956e-11,
-      "RU_RAY_50074027B3033714852105": 0.0,
-      "RU_RAY_50074027B86150609365879": 2.313130971469708e-11,
-      "RU_RAY_50074027B15397659710293": 2.549588094822662e-10,
-      "RU_RAY_50074027B24150612748554": 1.917831428460577e-11,
-      "RU_RAY_50074027B66648864289993": 1.8755621513343035e-11,
-      "RU_RAY_50074027B16928982325503": 1.2146972109007792e-11,
-      "RU_RAY_50074027B55874149600418": 1.5157348304001977e-11,
-      "RU_RAY_50074027B11464632928939": 0.0,
-      "RU_RAY_50074027B53792659884597": 9.173103222110887e-12,
-      "RU_RAY_50074027B94648571764089": 1.5002823366836763e-11,
-      "RU_RAY_50074027B13808999174668": 1.0206765987952338e-10,
-      "RU_RAY_50074027B96103137717036": 0.0,
-      "RU_RAY_50074027B21050205315965": 1.2140917486019912e-11,
-      "RU_RAY_50074027B41643930675404": 1.0214076221100321e-11,
-      "RU_RAY_50074027B29183274260449": 1.2066885315097518e-11,
-      "RU_RAY_50074027B34634777465880": 3.3705314819886174e-11,
-      "RU_RAY_50074027B5563807985387": 1.0347144521131568e-10,
-      "RU_RAY_50074027B45493241507504": 0.0,
-      "RU_RAY_50074027B66770935409727": 0.0,
-      "RU_RAY_50074027B9218213171589": 3.0861146772577884e-11,
-      "RU_RAY_50074027B34758270921269": 1.382072491807602e-11,
-      "RU_MRG_d4338b65c7be": 0.0,
-      "RU_RAY_50074027B19345825479949": 1.2389763355351822e-11,
-      "RU_RAY_50074027B81486764830115": 3.8744330213189536e-11,
-      "RU_RAY_50074027B69838123012622": 0.0,
-      "RU_RAY_50074027B35606429719645": 2.6213151657974998e-11,
-      "RU_RAY_50074027B60606739466906": 5.4498176546713225e-11,
-      "RU_RAY_50074027B49390035135032": 2.927396912151428e-11,
-      "RU_RAY_50074027B51176471238152": 0.0,
-      "RU_RAY_50074027B24281986961151": 0.0,
-      "RU_RAY_50074027B87140445206542": 8.769520059534767e-12,
-      "RU_RAY_50074027B40927192458411": 7.775676532772308e-11,
-      "RU_MRG_8ec2184da20a": 1.1661571180417033e-10,
-      "RU_RAY_50074027B18455261144282": 6.319897099741604e-10,
-      "RU_RAY_50074027B88418643135218": 1.2948330866244025e-10,
-      "RU_RAY_50074027B94330276236622": 1.1177817289589865e-10,
-      "RU_RAY_50074027B6686274683844": 0.0,
-      "LT023__SPLIT_REST": 0.0,
-      "LT027__SPLIT_REST": 0.0,
-      "RU_RAY_50074027B55571784565288__SPLIT_REST": 8.911611140867415e-11,
-      "RU_RAY_50074027B39999494546000__SPLIT_SOVIET": 2.155042290113789e-11,
-      "LT029__SPLIT_REST": 0.0,
-      "KAZ-3195__SPLIT_REST": 0.0,
-      "KAZ-3197__SPLIT_REST": 1.5586168065829864e-09,
-      "UZB-356__SPLIT_REST": 0.0,
-      "RU_RAY_50074027B61241799946425": 0.0
-    },
-    "residual_measure": "Upper bound on symmetric difference in km² (12400 km²/deg²)",
-    "zero_intersection_inheritance": {
-      "EE004__RCW_REMAINDER": {
-        "parent_id": "EE004",
-        "owner": "EST",
-        "area_km2": 1115.1961480679092
-      },
-      "KAZ-3198__RCW_KAZ_9891525B14689860230406__REMAINDER": {
-        "parent_id": "KAZ-3198",
-        "owner": "URAL",
-        "area_km2": 6014.838295291724
-      },
-      "KAZ-3198__RCW_KAZ_9891525B35609562121842__REMAINDER": {
-        "parent_id": "KAZ-3198",
-        "owner": "URAL",
-        "area_km2": 2220.101034916949
-      },
-      "KAZ-3198__RCW_KAZ_9891525B40189279728767__REMAINDER": {
-        "parent_id": "KAZ-3198",
-        "owner": "URAL",
-        "area_km2": 283.4605407058923
-      },
-      "KAZ-3198__RCW_KAZ_9891525B53075937326736__REMAINDER": {
-        "parent_id": "KAZ-3198",
-        "owner": "URAL",
-        "area_km2": 1735.2330629200753
-      },
-      "KAZ-3198__RCW_KAZ_9891525B83767949590461__REMAINDER": {
-        "parent_id": "KAZ-3198",
-        "owner": "URAL",
-        "area_km2": 1655.4816286025286
-      },
-      "KAZ-3236__RCW_KAZ_9891525B2667021511617__REMAINDER": {
-        "parent_id": "KAZ-3236",
-        "owner": "TUC",
-        "area_km2": 8757.691366880568
-      },
-      "KAZ-3236__RCW_KAZ_9891525B61118581798100__REMAINDER": {
-        "parent_id": "KAZ-3236",
-        "owner": "TUC",
-        "area_km2": 5316.530110765969
-      },
-      "KGZ-1118__RCW_KGZ_92254566B65067062849500__REMAINDER": {
-        "parent_id": "KGZ-1118",
-        "owner": "TSAR",
-        "area_km2": 708.5108921474099
-      },
-      "TJK-366__RCW_TJK_16282066B11451591144202__REMAINDER": {
-        "parent_id": "TJK-366",
-        "owner": "FRGN",
-        "area_km2": 792.0972056286186
-      },
-      "TJK-366__RCW_TJK_16282066B70033230103640__REMAINDER": {
-        "parent_id": "TJK-366",
-        "owner": "FRGN",
-        "area_km2": 752.1772141521213
-      },
-      "TJK-366__RCW_TJK_16282066B75905457590964__REMAINDER": {
-        "parent_id": "TJK-366",
-        "owner": "FRGN",
-        "area_km2": 1284.1033974189606
-      },
-      "TJK-366__RCW_TJK_16282066B84799714594258__REMAINDER": {
-        "parent_id": "TJK-366",
-        "owner": "FRGN",
-        "area_km2": 492.3754589783198
-      },
-      "TJK-367__RCW_TJK_16282066B29350614893000__REMAINDER": {
-        "parent_id": "TJK-367",
-        "owner": "BKH",
-        "area_km2": 325.06591897047474
-      },
-      "TJK-367__RCW_TJK_16282066B30218976566428__REMAINDER": {
-        "parent_id": "TJK-367",
-        "owner": "BKH",
-        "area_km2": 177.97513280495548
-      },
-      "TJK-367__RCW_TJK_16282066B93255092957093__REMAINDER": {
-        "parent_id": "TJK-367",
-        "owner": "BKH",
-        "area_km2": 353.23261534860956
-      },
-      "TKM-351__RCW_REMAINDER": {
-        "parent_id": "TKM-351",
-        "owner": "TUC",
-        "area_km2": 51.221237198209764
-      },
-      "TKM-351__RCW_TKM_10190150B33098588070062__REMAINDER": {
-        "parent_id": "TKM-351",
-        "owner": "TUC",
-        "area_km2": 690.3797687701522
-      },
-      "TKM-352__RCW_TKM_10190150B40000077655635__REMAINDER": {
-        "parent_id": "TKM-352",
-        "owner": "TSAR",
-        "area_km2": 524.6490770587236
-      },
-      "TKM-352__RCW_TKM_10190150B73322470423680__REMAINDER": {
-        "parent_id": "TKM-352",
-        "owner": "TSAR",
-        "area_km2": 533.623901390971
-      },
-      "TKM-352__RCW_TKM_10190150B850620817547__REMAINDER": {
-        "parent_id": "TKM-352",
-        "owner": "TSAR",
-        "area_km2": 3186.5473801721882
-      },
-      "TKM-352__RCW_TKM_10190150B96789976776616__REMAINDER": {
-        "parent_id": "TKM-352",
-        "owner": "TSAR",
-        "area_km2": 1579.2673769207267
-      },
-      "TKM-359__RCW_TKM_10190150B64529450546528__REMAINDER": {
-        "parent_id": "TKM-359",
-        "owner": "TSAR",
-        "area_km2": 549.3856501075744
-      },
-      "UZB-362__RCW_UZB_79887680B61721126470320__REMAINDER": {
-        "parent_id": "UZB-362",
-        "owner": "BKH",
-        "area_km2": 224.13767530320908
-      },
-      "RU_RAY_50074027B24281986961151__RCW_REMAINDER": {
-        "parent_id": "RU_RAY_50074027B24281986961151",
-        "owner": "MILL",
-        "area_km2": 385.5426471623427
-      },
-      "RU_RAY_50074027B94330276236622__RCW_REMAINDER": {
-        "parent_id": "RU_RAY_50074027B94330276236622",
-        "owner": "MILL",
-        "area_km2": 55.065778547467794
-      },
-      "RU_RAY_50074027B6686274683844__RCW_REMAINDER": {
-        "parent_id": "RU_RAY_50074027B6686274683844",
-        "owner": "MILL",
-        "area_km2": 13440.733744371988
-      },
-      "LT023__SPLIT_REST__RCW_LTU_59024439B64747782270187": {
-        "parent_id": "LT023__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 0.009322982456621248
-      },
-      "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__REMAINDER": {
-        "parent_id": "LT023__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 0.007617538232726045
-      },
-      "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__REMAINDER": {
-        "parent_id": "LT023__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 0.017841172364128754
-      },
-      "LT023__SPLIT_REST__RCW_REMAINDER": {
-        "parent_id": "LT023__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 18.774786056886377
-      },
-      "LT027__SPLIT_REST__RCW_LTU_59024439B31614015316933": {
-        "parent_id": "LT027__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 0.37331665403074027
-      },
-      "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__REMAINDER": {
-        "parent_id": "LT027__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 195.391294062447
-      },
-      "LT027__SPLIT_REST__RCW_LTU_59024439B72227806621488": {
-        "parent_id": "LT027__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 5.727372727505789
-      },
-      "LT027__SPLIT_REST__RCW_REMAINDER": {
-        "parent_id": "LT027__SPLIT_REST",
-        "owner": "LIT",
-        "area_km2": 11.165789326690453
-      }
-    },
-    "largest_strip_intersections": [
-      {
-        "province": "Akmola region",
-        "adjacent_province": "Semipalatinsk region",
-        "adm2": "KAZ/9891525B92074395824295",
-        "name": "Shetskiy",
-        "area_km2": 27510.397,
-        "half_perimeter_km": 552.196,
-        "effective_width_km": 49.82
-      },
-      {
-        "province": "Semirechye region",
-        "adjacent_province": "Semipalatinsk region",
-        "adm2": "KAZ/9891525B20116602637665",
-        "name": "Ayagozskiy",
-        "area_km2": 18750.282,
-        "half_perimeter_km": 444.12,
-        "effective_width_km": 42.219
-      },
-      {
-        "province": "Turgay region",
-        "adjacent_province": "Ural region",
-        "adm2": "KAZ/9891525B77019336651831",
-        "name": "Mugalzharskiy",
-        "area_km2": 10546.0,
-        "half_perimeter_km": 416.557,
-        "effective_width_km": 25.317
-      },
-      {
-        "province": "Transcaspian region",
-        "adjacent_province": "Khiva",
-        "adm2": "TKM/10190150B74382957458545",
-        "name": "Gubadag",
-        "area_km2": 8209.898,
-        "half_perimeter_km": 300.101,
-        "effective_width_km": 27.357
-      },
-      {
-        "province": "Semipalatinsk region",
-        "adjacent_province": "Semirechye region",
-        "adm2": "KAZ/9891525B86925875973875",
-        "name": "Balkhashskiy",
-        "area_km2": 7106.792,
-        "half_perimeter_km": 352.649,
-        "effective_width_km": 20.153
-      },
-      {
-        "province": "Transcaspian region",
-        "adjacent_province": "Syr-Darya region",
-        "adm2": "UZB/79887680B8314614924968",
-        "name": "Muynak",
-        "area_km2": 4989.788,
-        "half_perimeter_km": 256.243,
-        "effective_width_km": 19.473
-      },
-      {
-        "province": "Khiva",
-        "adjacent_province": "Transcaspian region",
-        "adm2": "TKM/10190150B20893258254384",
-        "name": "Akdepe",
-        "area_km2": 4300.568,
-        "half_perimeter_km": 208.318,
-        "effective_width_km": 20.644
-      },
-      {
-        "province": "Akmola region",
-        "adjacent_province": "Semipalatinsk region",
-        "adm2": "KAZ/9891525B65214582738908",
-        "name": "Irtyshskiy",
-        "area_km2": 3810.731,
-        "half_perimeter_km": 255.208,
-        "effective_width_km": 14.932
-      },
-      {
-        "province": "Akmola region",
-        "adjacent_province": "Turgay region",
-        "adm2": "KAZ/9891525B26543365108500",
-        "name": "Arkalyk",
-        "area_km2": 3707.218,
-        "half_perimeter_km": 215.55,
-        "effective_width_km": 17.199
-      },
-      {
-        "province": "Syr-Darya region",
-        "adjacent_province": "Akmola region",
-        "adm2": "KAZ/9891525B78336617309794",
-        "name": "Ulytauskiy",
-        "area_km2": 3514.621,
-        "half_perimeter_km": 269.642,
-        "effective_width_km": 13.034
-      },
-      {
-        "province": "Turgay region",
-        "adjacent_province": "Ural region",
-        "adm2": "KAZ/9891525B9195242261928",
-        "name": "Khobdinskiy",
-        "area_km2": 3083.983,
-        "half_perimeter_km": 229.089,
-        "effective_width_km": 13.462
-      },
-      {
-        "province": "Turgay region",
-        "adjacent_province": "Akmola region",
-        "adm2": "KAZ/9891525B7918129248045",
-        "name": "Zharkainskiy",
-        "area_km2": 2557.052,
-        "half_perimeter_km": 201.182,
-        "effective_width_km": 12.71
-      },
-      {
-        "province": "Syr-Darya region",
-        "adjacent_province": "Fergana region",
-        "adm2": "KGZ/92254566B64502136331534",
-        "name": "Chatkal",
-        "area_km2": 1625.53,
-        "half_perimeter_km": 175.259,
-        "effective_width_km": 9.275
-      },
-      {
-        "province": "Khiva",
-        "adjacent_province": "Transcaspian region",
-        "adm2": "UZB/79887680B80838990154601",
-        "name": "Kungrad",
-        "area_km2": 1585.259,
-        "half_perimeter_km": 130.463,
-        "effective_width_km": 12.151
-      },
-      {
-        "province": "Bukhara",
-        "adjacent_province": "Syr-Darya region",
-        "adm2": "UZB/79887680B37906364425566",
-        "name": "Tamdi",
-        "area_km2": 1581.562,
-        "half_perimeter_km": 132.891,
-        "effective_width_km": 11.901
-      },
-      {
-        "province": "Samarkand region",
-        "adjacent_province": "Bukhara",
-        "adm2": "UZB/79887680B60529301489463",
-        "name": "Nurabad",
-        "area_km2": 1449.261,
-        "half_perimeter_km": 138.395,
-        "effective_width_km": 10.472
-      },
-      {
-        "province": "Syr-Darya region",
-        "adjacent_province": "Turgay region",
-        "adm2": "KAZ/9891525B30451835729317",
-        "name": "Irgizskiy",
-        "area_km2": 1097.715,
-        "half_perimeter_km": 115.018,
-        "effective_width_km": 9.544
-      },
-      {
-        "province": "Semipalatinsk region",
-        "adjacent_province": "Semirechye region",
-        "adm2": "KAZ/9891525B31721358968315",
-        "name": "Karatal`skiy",
-        "area_km2": 990.991,
-        "half_perimeter_km": 117.838,
-        "effective_width_km": 8.41
-      },
-      {
-        "province": "Transcaspian region",
-        "adjacent_province": "Khiva",
-        "adm2": "TKM/10190150B43921321162948",
-        "name": "Saparmyrat Turkmenbasy",
-        "area_km2": 777.537,
-        "half_perimeter_km": 110.595,
-        "effective_width_km": 7.03
-      },
-      {
-        "province": "Samarkand region",
-        "adjacent_province": "Bukhara",
-        "adm2": "UZB/79887680B42303592957509",
-        "name": "Kattakurgan",
-        "area_km2": 756.185,
-        "half_perimeter_km": 105.863,
-        "effective_width_km": 7.143
-      }
-    ],
-    "strip_measure": "Secondary ADM2/province intersections before merging, ranked by area; area >= 1 km², half-perimeter >= 10 km, half-perimeter²/area >= 10. Effective width = twice area / perimeter.",
-    "subtracted_city_overlap_km2": {
-      "RU_RAY_50074027B61241799946425": 791.0876807001727,
-      "RU_RAY_50074027B29183274260449": 266.27207834306546
-    },
-    "merged_small_piece_count": 5563,
-    "shared_arc_shortfalls": [
-      {
-        "features": [
-          "CN_CITY_17275852B28125474199098",
-          "MNG-3208"
-        ],
-        "before_km": 6.039183755885399,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B28778137217024",
-          "KGZ-1117__RCW_KGZ_92254566B94070763969745"
-        ],
-        "before_km": 19.01613113859652,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B30377041544199",
-          "MNG-3319__SPLIT_REST"
-        ],
-        "before_km": 0.00010366920581841576,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B30377041544199",
-          "MNG-3320__SPLIT_REST"
-        ],
-        "before_km": 26.644645633593125,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B33058780855929",
-          "MNG-3208"
-        ],
-        "before_km": 7.750188944208114,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B37724859432078",
-          "MNG-3208"
-        ],
-        "before_km": 9.437338262692478,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B37724859432078",
-          "RU_RAY_50074027B11056050899621"
-        ],
-        "before_km": 0.5264678493174706,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B50829513875986",
-          "MNG-3319__SPLIT_REST"
-        ],
-        "before_km": 9.925532935641641,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B51760047756920",
-          "MNG-3320__SPLIT_REST"
-        ],
-        "before_km": 2.232740195027843,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B68969533729005",
-          "RCW_FILL_Semirechye_region_Kopalskii"
-        ],
-        "before_km": 2.0224509200965266,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B82946568901730",
-          "RCW_FILL_Amur_region_Amurskaia"
-        ],
-        "before_km": 3.7146260346449194,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B8889121757377",
-          "MNG-3320__SPLIT_REST"
-        ],
-        "before_km": 3.793869097671912,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B94643602360979",
-          "MNG-3208"
-        ],
-        "before_km": 6.200648020193617,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B9631287381162",
-          "RU_RAY_50074027B11056050899621"
-        ],
-        "before_km": 0.7004314671819993,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3196__RCW_KAZ_9891525B27039214711297__Orenburg_governorate_Verkhneuralskii",
-          "RU_RAY_50074027B21488641063420"
-        ],
-        "before_km": 2.3758265995556185,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3196__RCW_KAZ_9891525B29142320833271__Orenburg_governorate_Orskii",
-          "RU_RAY_50074027B42894474720971"
-        ],
-        "before_km": 0.049694882839206866,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3196__RCW_KAZ_9891525B29142320833271__Turgay_region_Kustanaiskii",
-          "RU_RAY_50074027B42894474720971"
-        ],
-        "before_km": 1.586358198352124,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3201__RCW_KAZ_9891525B6552459074784__Ural_region_Uralskii",
-          "RU_RAY_50074027B20858489153060"
-        ],
-        "before_km": 2.4968298983894543,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3205__RCW_KAZ_9891525B65214582738908__Akmola_region_Omskii",
-          "RU_RAY_50074027B73257379170390"
-        ],
-        "before_km": 4.131141052048482,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3205__RCW_KAZ_9891525B65214582738908__Semipalatinsk_region_Pavlodarskii",
-          "RU_RAY_50074027B73257379170390"
-        ],
-        "before_km": 0.6524793051766451,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "KAZ-3206__RCW_KAZ_9891525B63367051987895__Tomsk_governorate_Zmeinogorskii",
-          "RU_RAY_50074027B92925758050684"
-        ],
-        "before_km": 8.132621521789453,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "LT024__RCW_LTU_59024439B26680693475402",
-          "PL_POW_2012"
-        ],
-        "before_km": 3.693273351800937,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "LT024__RCW_LTU_59024439B94579919059328",
-          "RU_RAY_50074027B43921475786516"
-        ],
-        "before_km": 6.554670682969341,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B90298108562486",
-          "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B45366613377645"
-        ],
-        "before_km": 1.3858945517290944,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B90298108562486",
-          "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Aktiubinskii"
-        ],
-        "before_km": 0.9674893123248086,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Irgizskii",
-          "RCW_FILL_Turgay_region_Irgizskii"
-        ],
-        "before_km": 1.946132497129945,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B52585131638206",
-          "RCW_FILL_Amur_region_Amurskaia"
-        ],
-        "before_km": 2.6536553118665087,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B13114681801765",
-          "RCW_FILL_Amur_region_Amurskaia"
-        ],
-        "before_km": 1.6405619423076054,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii",
-          "RU_RAY_50074027B78297177563949"
-        ],
-        "before_km": 0.054438010767067994,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-          "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Arkhangelskaia"
-        ],
-        "before_km": 14.661665171102925,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
-          "RU_CITY_ARKHANGELSK"
-        ],
-        "before_km": 0.1681094019344208,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kolskii",
-          "RU_MRG_83744c263574"
-        ],
-        "before_km": 10.515911363832597,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "RU_MRG_8ec2184da20a__RCW_Arkhangelsk_governorate_Kolskii",
-          "RU_ARCTIC_FB_302"
-        ],
-        "before_km": 0.2401719321175383,
-        "after_km": 0
-      },
-      {
-        "features": [
-          "CN_CITY_17275852B14447575237215__SPLIT_REST",
-          "CN_CITY_17275852B82973388541806__SPLIT_REST"
-        ],
-        "before_km": 28.50007435081353,
-        "after_km": 28.50007435081353
-      }
-    ],
     "inserted_vertices_by_neighbor": {
+      "BY_HIST_POL_VITEBSK_WEST": 2,
+      "BY_INT_VITEBSK": 3,
+      "BY_RAY_67162791B41761210959552": 2,
       "CN_CITY_17275852B11647586732977": 1,
       "CN_CITY_17275852B1331930628057": 14,
+      "CN_CITY_17275852B14447575237215__SPLIT_REST": 2,
       "CN_CITY_17275852B1462759834152": 2,
       "CN_CITY_17275852B17496009208379": 3,
       "CN_CITY_17275852B20720560043260": 6,
@@ -3516,6 +2770,7 @@
       "CN_CITY_17275852B40864949822732": 5,
       "CN_CITY_17275852B41724533604601": 2,
       "CN_CITY_17275852B43936626539686": 1,
+      "CN_CITY_17275852B47937532060975__SPLIT_REST": 1,
       "CN_CITY_17275852B50829513875986": 1,
       "CN_CITY_17275852B51178591084361": 2,
       "CN_CITY_17275852B51760047756920": 1,
@@ -3558,123 +2813,37 @@
       "CN_CITY_17275852B99352197075157": 10,
       "EE00A": 4,
       "FI1D3": 2,
+      "FI1D7__SPLIT_VUOTSO": 1,
       "FI1D8": 11,
       "FI1D9": 2,
       "IRN-3213": 19,
+      "IRN-3245__SPLIT_REST": 27,
       "IRN-3246": 12,
       "KAZ-4829": 5,
       "KAZ-4830": 8,
       "KGZ-1115": 10,
+      "LT011__SPLIT_REST": 51,
+      "LT011__SPLIT_WILNO": 6,
+      "LT021__SPLIT_REST": 28,
+      "LT023__SPLIT_MEMEL": 153,
+      "LT027__SPLIT_POGEGEN": 53,
+      "LT029__SPLIT_POLISH": 3,
+      "LV005__SPLIT_DAUGAVPILS": 4,
+      "LV005__SPLIT_JEKABPILS": 2,
+      "LV005__SPLIT_REZEKNE": 5,
+      "LV005__SPLIT_SKRUDALIENA": 2,
+      "LV005__SPLIT_TILZA": 1,
+      "LV005__SPLIT_ZEMGALE": 6,
       "LV006": 1,
       "MNG-3208": 27,
+      "MNG-3319__SPLIT_REST": 8,
+      "MNG-3320__SPLIT_REST": 7,
       "PL_POW_0406": 1,
       "PL_POW_2012": 5,
+      "PL_POW_2210__SPLIT_REST": 1,
       "PL_POW_2801": 1,
+      "PL_POW_2817__SPLIT_MAZURIA": 1,
       "PL_POW_2819": 3,
-      "TJK-5491": 1,
-      "UZB-4828": 10,
-      "BY_HIST_POL_VITEBSK_WEST": 2,
-      "BY_RAY_67162791B41761210959552": 2,
-      "BY_INT_VITEBSK": 3,
-      "RU_RAY_50074027B5102078213757": 6,
-      "RU_RAY_50074027B49435645657248": 10,
-      "RU_RAY_50074027B20858489153060": 9,
-      "RU_RAY_50074027B85852796728949": 4,
-      "RU_RAY_50074027B68317438478241": 4,
-      "RU_RAY_50074027B44154738908147": 11,
-      "RU_RAY_50074027B68742604318629": 3,
-      "RU_RAY_50074027B35283992627642": 3,
-      "RU_RAY_50074027B85690776295658": 4,
-      "RU_MRG_d1f63e4e9c78": 2,
-      "RU_RAY_50074027B66676359272188": 4,
-      "RU_RAY_50074027B18775873271761": 4,
-      "RU_RAY_50074027B15782484108203": 12,
-      "RU_RAY_50074027B43921475786516": 13,
-      "RU_RAY_50074027B10994626105324": 1,
-      "RU_MRG_742985642ff9": 13,
-      "RU_RAY_50074027B27880509956465": 11,
-      "RU_RAY_50074027B31742107079052": 7,
-      "RU_RAY_50074027B4169206169632": 1,
-      "RU_RAY_50074027B93803510078780": 3,
-      "RU_RAY_50074027B78200612798540": 1,
-      "RU_RAY_50074027B14538200684789": 6,
-      "RU_RAY_50074027B93509676978918": 2,
-      "RU_RAY_50074027B42733914964900": 3,
-      "RU_RAY_50074027B11056050899621": 7,
-      "RU_RAY_50074027B36737161681879": 20,
-      "RU_RAY_50074027B92064145614684": 5,
-      "RU_MRG_8c032ccba409": 4,
-      "RU_RAY_50074027B10943489160103": 2,
-      "RU_RAY_50074027B92925758050684": 14,
-      "RU_RAY_50074027B55370730174848": 6,
-      "RU_RAY_50074027B95632257634540": 4,
-      "RU_MRG_bb708c825b11": 5,
-      "RU_RAY_50074027B75775802654148": 9,
-      "RU_RAY_50074027B90298108562486": 9,
-      "RU_RAY_50074027B62555187301125": 8,
-      "RU_RAY_50074027B80784778261580": 23,
-      "RU_RAY_50074027B76424633116960": 9,
-      "RU_MRG_69b237a8444a": 3,
-      "RU_MRG_06b69386dedf": 3,
-      "RU_RAY_50074027B36993675567197": 2,
-      "RU_RAY_50074027B42894474720971": 2,
-      "RU_RAY_50074027B84484580118953": 8,
-      "RU_RAY_50074027B11628373622146": 4,
-      "RU_RAY_50074027B21488641063420": 22,
-      "RU_RAY_50074027B80768671311936": 4,
-      "RU_RAY_50074027B66258945082472": 6,
-      "RU_RAY_50074027B65250804095519": 7,
-      "RU_RAY_50074027B15396054994341": 18,
-      "RU_RAY_50074027B73257379170390": 7,
-      "RU_RAY_50074027B52585131638206": 3,
-      "RU_RAY_50074027B6450887110855": 5,
-      "RU_RAY_50074027B13114681801765": 12,
-      "RU_RAY_50074027B41938053987638": 14,
-      "RU_RAY_50074027B42091681257278": 6,
-      "RU_RAY_50074027B51076398001550": 3,
-      "RU_MRG_156fc7a0f469": 22,
-      "RU_RAY_50074027B57630745445526": 5,
-      "RU_RAY_50074027B30404242802447": 4,
-      "RU_RAY_50074027B77540490569541": 1,
-      "RU_MRG_8298b9d45571": 8,
-      "RU_RAY_50074027B34363353646392": 6,
-      "RU_RAY_50074027B30455457019741": 7,
-      "RU_RAY_50074027B54335415117985": 6,
-      "RU_RAY_50074027B15471708498057": 3,
-      "RU_RAY_50074027B94217277778008": 8,
-      "RU_RAY_50074027B42915894018382": 4,
-      "RU_RAY_50074027B91552985574667": 7,
-      "RU_MRG_1696ac5066c8": 5,
-      "RU_RAY_50074027B92092388399011": 2,
-      "RU_RAY_50074027B78981709111612": 1,
-      "RU_RAY_50074027B56678877765671": 4,
-      "RU_RAY_50074027B83221615215133": 4,
-      "RU_RAY_50074027B27094742199405": 8,
-      "RU_RAY_50074027B56233113775442": 14,
-      "RU_RAY_50074027B78297177563949": 5,
-      "RU_RAY_50074027B5291843877359": 12,
-      "RU_RAY_50074027B26247941998925": 1,
-      "RU_RAY_50074027B66121314478788": 13,
-      "RU_RAY_50074027B39041476138502": 3,
-      "RU_RAY_50074027B51159964054862": 2,
-      "RU_RAY_50074027B55270503343274": 7,
-      "RU_RAY_50074027B76651352765412": 7,
-      "RU_MRG_432dec4fa2d3": 10,
-      "RU_RAY_50074027B78184598260115": 3,
-      "RU_RAY_50074027B1834792813283": 6,
-      "RU_RAY_50074027B20500956922329": 6,
-      "RU_RAY_50074027B47892582969199": 23,
-      "RU_MRG_83744c263574": 4,
-      "RU_RAY_50074027B74918708224942": 2,
-      "RU_RAY_50074027B44344912803329": 1,
-      "RU_RAY_50074027B84839917007639": 3,
-      "RU_RAY_50074027B32928249448726": 1,
-      "RU_RAY_50074027B41291210718921": 3,
-      "RU_RAY_50074027B19660495817530": 10,
-      "RU_RAY_50074027B57840246477228": 13,
-      "RU_RAY_50074027B76249175703521": 8,
-      "RU_CITY_VOLGOGRAD": 75,
-      "RU_CITY_ARKHANGELSK": 57,
       "RU_ARCTIC_FB_007": 1,
       "RU_ARCTIC_FB_008": 3,
       "RU_ARCTIC_FB_013": 1,
@@ -3697,9 +2866,13 @@
       "RU_ARCTIC_FB_115": 1,
       "RU_ARCTIC_FB_117": 4,
       "RU_ARCTIC_FB_152": 4,
+      "RU_ARCTIC_FB_1553": 1,
       "RU_ARCTIC_FB_174": 1,
+      "RU_ARCTIC_FB_1831": 1,
       "RU_ARCTIC_FB_213": 1,
       "RU_ARCTIC_FB_220": 4,
+      "RU_ARCTIC_FB_2306": 1,
+      "RU_ARCTIC_FB_2314": 1,
       "RU_ARCTIC_FB_243": 5,
       "RU_ARCTIC_FB_253": 1,
       "RU_ARCTIC_FB_297": 1,
@@ -3707,17 +2880,11 @@
       "RU_ARCTIC_FB_319": 1,
       "RU_ARCTIC_FB_325": 2,
       "RU_ARCTIC_FB_332": 1,
+      "RU_ARCTIC_FB_3361": 2,
       "RU_ARCTIC_FB_343": 1,
       "RU_ARCTIC_FB_353": 2,
       "RU_ARCTIC_FB_358": 4,
       "RU_ARCTIC_FB_387": 1,
-      "RU_ARCTIC_FB_535": 27,
-      "RU_ARCTIC_FB_716": 2,
-      "RU_ARCTIC_FB_1553": 1,
-      "RU_ARCTIC_FB_1831": 1,
-      "RU_ARCTIC_FB_2306": 1,
-      "RU_ARCTIC_FB_2314": 1,
-      "RU_ARCTIC_FB_3361": 2,
       "RU_ARCTIC_FB_4188": 3,
       "RU_ARCTIC_FB_4191": 2,
       "RU_ARCTIC_FB_4275": 3,
@@ -3741,110 +2908,884 @@
       "RU_ARCTIC_FB_5178": 2,
       "RU_ARCTIC_FB_5187": 4,
       "RU_ARCTIC_FB_5262": 3,
+      "RU_ARCTIC_FB_535": 27,
       "RU_ARCTIC_FB_5409": 1,
       "RU_ARCTIC_FB_5430": 1,
       "RU_ARCTIC_FB_6595": 1,
       "RU_ARCTIC_FB_6605": 1,
       "RU_ARCTIC_FB_6617": 3,
       "RU_ARCTIC_FB_6783": 1,
+      "RU_ARCTIC_FB_716": 2,
       "RU_ARCTIC_FB_8119": 1,
-      "PL_POW_2210__SPLIT_REST": 1,
-      "LT011__SPLIT_WILNO": 6,
-      "LT011__SPLIT_REST": 51,
-      "LT023__SPLIT_MEMEL": 153,
-      "LT027__SPLIT_POGEGEN": 53,
-      "LT021__SPLIT_REST": 28,
-      "RU_RAY_50074027B55571784565288__SPLIT_SALLA": 2,
-      "RU_RAY_50074027B39999494546000__SPLIT_REST": 5,
-      "LT029__SPLIT_POLISH": 3,
-      "RU_RAY_50074027B90555869339870__SPLIT_PETSERI": 5,
-      "CN_CITY_17275852B14447575237215__SPLIT_REST": 2,
-      "CN_CITY_17275852B47937532060975__SPLIT_REST": 1,
-      "IRN-3245__SPLIT_REST": 27,
-      "MNG-3319__SPLIT_REST": 8,
-      "MNG-3320__SPLIT_REST": 7,
+      "RU_CITY_ARKHANGELSK": 57,
+      "RU_CITY_VOLGOGRAD": 75,
+      "RU_MRG_06b69386dedf": 3,
+      "RU_MRG_156fc7a0f469": 22,
+      "RU_MRG_1696ac5066c8": 5,
+      "RU_MRG_432dec4fa2d3": 10,
+      "RU_MRG_69b237a8444a": 3,
+      "RU_MRG_742985642ff9": 13,
+      "RU_MRG_8298b9d45571": 8,
+      "RU_MRG_83744c263574": 4,
+      "RU_MRG_8c032ccba409": 4,
+      "RU_MRG_bb708c825b11": 5,
       "RU_MRG_cb7ab64b43b7__SPLIT_REST": 3,
+      "RU_MRG_d1f63e4e9c78": 2,
+      "RU_RAY_50074027B10943489160103": 2,
+      "RU_RAY_50074027B10994626105324": 1,
+      "RU_RAY_50074027B11056050899621": 7,
+      "RU_RAY_50074027B11628373622146": 4,
+      "RU_RAY_50074027B13114681801765": 12,
+      "RU_RAY_50074027B14538200684789": 6,
+      "RU_RAY_50074027B15396054994341": 18,
+      "RU_RAY_50074027B15471708498057": 3,
+      "RU_RAY_50074027B15782484108203": 12,
+      "RU_RAY_50074027B1834792813283": 6,
+      "RU_RAY_50074027B18775873271761": 4,
+      "RU_RAY_50074027B19660495817530": 10,
+      "RU_RAY_50074027B20500956922329": 6,
+      "RU_RAY_50074027B20858489153060": 9,
+      "RU_RAY_50074027B21488641063420": 22,
+      "RU_RAY_50074027B26247941998925": 1,
+      "RU_RAY_50074027B27094742199405": 8,
+      "RU_RAY_50074027B27880509956465": 11,
+      "RU_RAY_50074027B30404242802447": 4,
+      "RU_RAY_50074027B30455457019741": 7,
+      "RU_RAY_50074027B31742107079052": 7,
+      "RU_RAY_50074027B32928249448726": 1,
+      "RU_RAY_50074027B34363353646392": 6,
+      "RU_RAY_50074027B35283992627642": 3,
+      "RU_RAY_50074027B36737161681879": 20,
+      "RU_RAY_50074027B36993675567197": 2,
+      "RU_RAY_50074027B39041476138502": 3,
+      "RU_RAY_50074027B39999494546000__SPLIT_REST": 5,
+      "RU_RAY_50074027B41291210718921": 3,
+      "RU_RAY_50074027B4169206169632": 1,
+      "RU_RAY_50074027B41938053987638": 14,
+      "RU_RAY_50074027B42091681257278": 6,
+      "RU_RAY_50074027B42733914964900": 3,
+      "RU_RAY_50074027B42894474720971": 2,
+      "RU_RAY_50074027B42915894018382": 4,
+      "RU_RAY_50074027B43921475786516": 13,
+      "RU_RAY_50074027B44154738908147": 11,
+      "RU_RAY_50074027B44344912803329": 1,
+      "RU_RAY_50074027B47892582969199": 23,
+      "RU_RAY_50074027B49435645657248": 10,
+      "RU_RAY_50074027B5102078213757": 6,
+      "RU_RAY_50074027B51076398001550": 3,
+      "RU_RAY_50074027B51159964054862": 2,
+      "RU_RAY_50074027B52585131638206": 3,
+      "RU_RAY_50074027B5291843877359": 12,
+      "RU_RAY_50074027B54335415117985": 6,
+      "RU_RAY_50074027B55270503343274": 7,
+      "RU_RAY_50074027B55370730174848": 6,
+      "RU_RAY_50074027B55571784565288__SPLIT_SALLA": 2,
+      "RU_RAY_50074027B56233113775442": 14,
+      "RU_RAY_50074027B56678877765671": 4,
+      "RU_RAY_50074027B57630745445526": 5,
+      "RU_RAY_50074027B57840246477228": 13,
+      "RU_RAY_50074027B62555187301125": 8,
+      "RU_RAY_50074027B6450887110855": 5,
+      "RU_RAY_50074027B65250804095519": 7,
+      "RU_RAY_50074027B66121314478788": 13,
+      "RU_RAY_50074027B66258945082472": 6,
+      "RU_RAY_50074027B66676359272188": 4,
+      "RU_RAY_50074027B68317438478241": 4,
+      "RU_RAY_50074027B68742604318629": 3,
+      "RU_RAY_50074027B73257379170390": 7,
+      "RU_RAY_50074027B74918708224942": 2,
+      "RU_RAY_50074027B75775802654148": 9,
+      "RU_RAY_50074027B76249175703521": 8,
+      "RU_RAY_50074027B76424633116960": 9,
+      "RU_RAY_50074027B76651352765412": 7,
+      "RU_RAY_50074027B77540490569541": 1,
+      "RU_RAY_50074027B78184598260115": 3,
+      "RU_RAY_50074027B78200612798540": 1,
+      "RU_RAY_50074027B78297177563949": 5,
+      "RU_RAY_50074027B78981709111612": 1,
+      "RU_RAY_50074027B80768671311936": 4,
+      "RU_RAY_50074027B80784778261580": 23,
+      "RU_RAY_50074027B83221615215133": 4,
+      "RU_RAY_50074027B84484580118953": 8,
+      "RU_RAY_50074027B84839917007639": 3,
+      "RU_RAY_50074027B85690776295658": 4,
+      "RU_RAY_50074027B85852796728949": 4,
       "RU_RAY_50074027B88958089507858__SPLIT_REST": 4,
+      "RU_RAY_50074027B90298108562486": 9,
+      "RU_RAY_50074027B90555869339870__SPLIT_PETSERI": 5,
+      "RU_RAY_50074027B91552985574667": 7,
+      "RU_RAY_50074027B92064145614684": 5,
+      "RU_RAY_50074027B92092388399011": 2,
+      "RU_RAY_50074027B92925758050684": 14,
+      "RU_RAY_50074027B93509676978918": 2,
+      "RU_RAY_50074027B93803510078780": 3,
+      "RU_RAY_50074027B94217277778008": 8,
+      "RU_RAY_50074027B95632257634540": 4,
       "RU_RAY_50074027B97827439207559__SPLIT_REST": 1,
-      "PL_POW_2817__SPLIT_MAZURIA": 1,
-      "LV005__SPLIT_ZEMGALE": 6,
-      "LV005__SPLIT_SKRUDALIENA": 2,
-      "LV005__SPLIT_DAUGAVPILS": 4,
-      "LV005__SPLIT_JEKABPILS": 2,
-      "LV005__SPLIT_REZEKNE": 5,
-      "LV005__SPLIT_TILZA": 1,
-      "FI1D7__SPLIT_VUOTSO": 1
+      "TJK-5491": 1,
+      "UZB-4828": 10
     },
-    "max_neighbor_symmetric_difference_upper_bound_km2": 8.419455996104552e-11
-  },
-  "masks": {
-    "ncem_vedeno": {
-      "split_parents": [],
-      "triggered_split": false,
-      "minority_area_fraction": 0.28978961709365747,
-      "hit_count": 11
+    "largest_strip_intersections": [
+      {
+        "adjacent_province": "Semipalatinsk region",
+        "adm2": "KAZ/9891525B92074395824295",
+        "area_km2": 27510.397,
+        "effective_width_km": 49.82,
+        "half_perimeter_km": 552.196,
+        "name": "Shetskiy",
+        "province": "Akmola region"
+      },
+      {
+        "adjacent_province": "Semipalatinsk region",
+        "adm2": "KAZ/9891525B20116602637665",
+        "area_km2": 18750.282,
+        "effective_width_km": 42.219,
+        "half_perimeter_km": 444.12,
+        "name": "Ayagozskiy",
+        "province": "Semirechye region"
+      },
+      {
+        "adjacent_province": "Ural region",
+        "adm2": "KAZ/9891525B77019336651831",
+        "area_km2": 10546.0,
+        "effective_width_km": 25.317,
+        "half_perimeter_km": 416.557,
+        "name": "Mugalzharskiy",
+        "province": "Turgay region"
+      },
+      {
+        "adjacent_province": "Khiva",
+        "adm2": "TKM/10190150B74382957458545",
+        "area_km2": 8209.898,
+        "effective_width_km": 27.357,
+        "half_perimeter_km": 300.101,
+        "name": "Gubadag",
+        "province": "Transcaspian region"
+      },
+      {
+        "adjacent_province": "Semirechye region",
+        "adm2": "KAZ/9891525B86925875973875",
+        "area_km2": 7106.792,
+        "effective_width_km": 20.153,
+        "half_perimeter_km": 352.649,
+        "name": "Balkhashskiy",
+        "province": "Semipalatinsk region"
+      },
+      {
+        "adjacent_province": "Syr-Darya region",
+        "adm2": "UZB/79887680B8314614924968",
+        "area_km2": 4989.788,
+        "effective_width_km": 19.473,
+        "half_perimeter_km": 256.243,
+        "name": "Muynak",
+        "province": "Transcaspian region"
+      },
+      {
+        "adjacent_province": "Transcaspian region",
+        "adm2": "TKM/10190150B20893258254384",
+        "area_km2": 4300.568,
+        "effective_width_km": 20.644,
+        "half_perimeter_km": 208.318,
+        "name": "Akdepe",
+        "province": "Khiva"
+      },
+      {
+        "adjacent_province": "Semipalatinsk region",
+        "adm2": "KAZ/9891525B65214582738908",
+        "area_km2": 3810.731,
+        "effective_width_km": 14.932,
+        "half_perimeter_km": 255.208,
+        "name": "Irtyshskiy",
+        "province": "Akmola region"
+      },
+      {
+        "adjacent_province": "Turgay region",
+        "adm2": "KAZ/9891525B26543365108500",
+        "area_km2": 3707.218,
+        "effective_width_km": 17.199,
+        "half_perimeter_km": 215.55,
+        "name": "Arkalyk",
+        "province": "Akmola region"
+      },
+      {
+        "adjacent_province": "Akmola region",
+        "adm2": "KAZ/9891525B78336617309794",
+        "area_km2": 3514.621,
+        "effective_width_km": 13.034,
+        "half_perimeter_km": 269.642,
+        "name": "Ulytauskiy",
+        "province": "Syr-Darya region"
+      },
+      {
+        "adjacent_province": "Ural region",
+        "adm2": "KAZ/9891525B9195242261928",
+        "area_km2": 3083.983,
+        "effective_width_km": 13.462,
+        "half_perimeter_km": 229.089,
+        "name": "Khobdinskiy",
+        "province": "Turgay region"
+      },
+      {
+        "adjacent_province": "Akmola region",
+        "adm2": "KAZ/9891525B7918129248045",
+        "area_km2": 2557.052,
+        "effective_width_km": 12.71,
+        "half_perimeter_km": 201.182,
+        "name": "Zharkainskiy",
+        "province": "Turgay region"
+      },
+      {
+        "adjacent_province": "Fergana region",
+        "adm2": "KGZ/92254566B64502136331534",
+        "area_km2": 1625.53,
+        "effective_width_km": 9.275,
+        "half_perimeter_km": 175.259,
+        "name": "Chatkal",
+        "province": "Syr-Darya region"
+      },
+      {
+        "adjacent_province": "Transcaspian region",
+        "adm2": "UZB/79887680B80838990154601",
+        "area_km2": 1585.259,
+        "effective_width_km": 12.151,
+        "half_perimeter_km": 130.463,
+        "name": "Kungrad",
+        "province": "Khiva"
+      },
+      {
+        "adjacent_province": "Syr-Darya region",
+        "adm2": "UZB/79887680B37906364425566",
+        "area_km2": 1581.562,
+        "effective_width_km": 11.901,
+        "half_perimeter_km": 132.891,
+        "name": "Tamdi",
+        "province": "Bukhara"
+      },
+      {
+        "adjacent_province": "Bukhara",
+        "adm2": "UZB/79887680B60529301489463",
+        "area_km2": 1449.261,
+        "effective_width_km": 10.472,
+        "half_perimeter_km": 138.395,
+        "name": "Nurabad",
+        "province": "Samarkand region"
+      },
+      {
+        "adjacent_province": "Turgay region",
+        "adm2": "KAZ/9891525B30451835729317",
+        "area_km2": 1097.715,
+        "effective_width_km": 9.544,
+        "half_perimeter_km": 115.018,
+        "name": "Irgizskiy",
+        "province": "Syr-Darya region"
+      },
+      {
+        "adjacent_province": "Semirechye region",
+        "adm2": "KAZ/9891525B31721358968315",
+        "area_km2": 990.991,
+        "effective_width_km": 8.41,
+        "half_perimeter_km": 117.838,
+        "name": "Karatal`skiy",
+        "province": "Semipalatinsk region"
+      },
+      {
+        "adjacent_province": "Khiva",
+        "adm2": "TKM/10190150B43921321162948",
+        "area_km2": 777.537,
+        "effective_width_km": 7.03,
+        "half_perimeter_km": 110.595,
+        "name": "Saparmyrat Turkmenbasy",
+        "province": "Transcaspian region"
+      },
+      {
+        "adjacent_province": "Bukhara",
+        "adm2": "UZB/79887680B42303592957509",
+        "area_km2": 756.185,
+        "effective_width_km": 7.143,
+        "half_perimeter_km": 105.863,
+        "name": "Kattakurgan",
+        "province": "Samarkand region"
+      }
+    ],
+    "max_neighbor_symmetric_difference_upper_bound_km2": 8.419455996104552e-11,
+    "merged_small_piece_count": 5563,
+    "residual_km2_by_parent": {
+      "BY_RAY_67162791B18102707107362": 1.393678619368956e-11,
+      "EE001": 0.0,
+      "EE004": 0.0,
+      "EE008": 2.7077821681703754e-10,
+      "EE009": 0.0,
+      "KAZ-3195__SPLIT_REST": 0.0,
+      "KAZ-3196": 0.0,
+      "KAZ-3197__SPLIT_REST": 1.5586168065829864e-09,
+      "KAZ-3198": 0.0,
+      "KAZ-3201": 0.0,
+      "KAZ-3202": 0.0,
+      "KAZ-3203": 0.0,
+      "KAZ-3204": 0.0,
+      "KAZ-3205": 0.0,
+      "KAZ-3206": 0.0,
+      "KAZ-3207": 0.0,
+      "KAZ-3236": 0.0,
+      "KAZ-3251": 0.0,
+      "KAZ-3252": 0.0,
+      "KGZ-1116": 0.0,
+      "KGZ-1117": 0.0,
+      "KGZ-1118": 0.0,
+      "KGZ-1119": 0.0,
+      "KGZ-1120": 0.0,
+      "KGZ-1121": 0.0,
+      "KGZ-1122": 0.0,
+      "LT022": 0.0,
+      "LT023__SPLIT_REST": 0.0,
+      "LT024": 0.0,
+      "LT025": 0.0,
+      "LT026": 0.0,
+      "LT027__SPLIT_REST": 0.0,
+      "LT028": 0.0,
+      "LT029__SPLIT_REST": 0.0,
+      "LV003": 0.0,
+      "LV007": 8.28239332586328e-11,
+      "LV008": 2.925043557713471e-10,
+      "LV009": 0.0,
+      "RU_MRG_8ec2184da20a": 1.1661571180417033e-10,
+      "RU_MRG_d4338b65c7be": 0.0,
+      "RU_RAY_50074027B11464632928939": 0.0,
+      "RU_RAY_50074027B13808999174668": 1.0206765987952338e-10,
+      "RU_RAY_50074027B15397659710293": 2.549588094822662e-10,
+      "RU_RAY_50074027B16928982325503": 1.2146972109007792e-11,
+      "RU_RAY_50074027B18455261144282": 6.319897099741604e-10,
+      "RU_RAY_50074027B19345825479949": 1.2389763355351822e-11,
+      "RU_RAY_50074027B21050205315965": 1.2140917486019912e-11,
+      "RU_RAY_50074027B24150612748554": 1.917831428460577e-11,
+      "RU_RAY_50074027B24281986961151": 0.0,
+      "RU_RAY_50074027B29183274260449": 1.2066885315097518e-11,
+      "RU_RAY_50074027B3033714852105": 0.0,
+      "RU_RAY_50074027B34634777465880": 3.3705314819886174e-11,
+      "RU_RAY_50074027B34758270921269": 1.382072491807602e-11,
+      "RU_RAY_50074027B35606429719645": 2.6213151657974998e-11,
+      "RU_RAY_50074027B39999494546000__SPLIT_SOVIET": 2.155042290113789e-11,
+      "RU_RAY_50074027B40927192458411": 7.775676532772308e-11,
+      "RU_RAY_50074027B41643930675404": 1.0214076221100321e-11,
+      "RU_RAY_50074027B45493241507504": 0.0,
+      "RU_RAY_50074027B49390035135032": 2.927396912151428e-11,
+      "RU_RAY_50074027B51176471238152": 0.0,
+      "RU_RAY_50074027B53792659884597": 9.173103222110887e-12,
+      "RU_RAY_50074027B55571784565288__SPLIT_REST": 8.911611140867415e-11,
+      "RU_RAY_50074027B5563807985387": 1.0347144521131568e-10,
+      "RU_RAY_50074027B55874149600418": 1.5157348304001977e-11,
+      "RU_RAY_50074027B60606739466906": 5.4498176546713225e-11,
+      "RU_RAY_50074027B61241799946425": 0.0,
+      "RU_RAY_50074027B66648864289993": 1.8755621513343035e-11,
+      "RU_RAY_50074027B66770935409727": 0.0,
+      "RU_RAY_50074027B6686274683844": 0.0,
+      "RU_RAY_50074027B69838123012622": 0.0,
+      "RU_RAY_50074027B81486764830115": 3.8744330213189536e-11,
+      "RU_RAY_50074027B86150609365879": 2.313130971469708e-11,
+      "RU_RAY_50074027B87140445206542": 8.769520059534767e-12,
+      "RU_RAY_50074027B88418643135218": 1.2948330866244025e-10,
+      "RU_RAY_50074027B9218213171589": 3.0861146772577884e-11,
+      "RU_RAY_50074027B94330276236622": 1.1177817289589865e-10,
+      "RU_RAY_50074027B94648571764089": 1.5002823366836763e-11,
+      "RU_RAY_50074027B96103137717036": 0.0,
+      "TJK-366": 0.0,
+      "TJK-367": 0.0,
+      "TJK-368": 0.0,
+      "TJK-369": 0.0,
+      "TKM-351": 0.0,
+      "TKM-352": 0.0,
+      "TKM-353": 0.0,
+      "TKM-359": 0.0,
+      "TKM-360": 1.5746357407825227e-10,
+      "UZB-354": 1.1828197756913027e-09,
+      "UZB-355": 0.0,
+      "UZB-356__SPLIT_REST": 0.0,
+      "UZB-357": 0.0,
+      "UZB-358": 0.0,
+      "UZB-361": 0.0,
+      "UZB-362": 0.0,
+      "UZB-363": 0.0,
+      "UZB-364": 0.0,
+      "UZB-365": 0.0,
+      "UZB-370": 0.0,
+      "UZB-371": 0.0,
+      "UZB-372": 0.0
     },
-    "ralt_kulunda": {
-      "split_parents": [],
-      "triggered_split": false,
-      "minority_area_fraction": 0.1599125629516513,
-      "hit_count": 14
+    "residual_measure": "Upper bound on symmetric difference in km² (12400 km²/deg²)",
+    "shared_arc_shortfalls": [
+      {
+        "after_km": 0,
+        "before_km": 6.039183755885399,
+        "features": [
+          "CN_CITY_17275852B28125474199098",
+          "MNG-3208"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 19.01613113859652,
+        "features": [
+          "CN_CITY_17275852B28778137217024",
+          "KGZ-1117__RCW_KGZ_92254566B94070763969745"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.00010366920581841576,
+        "features": [
+          "CN_CITY_17275852B30377041544199",
+          "MNG-3319__SPLIT_REST"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 26.644645633593125,
+        "features": [
+          "CN_CITY_17275852B30377041544199",
+          "MNG-3320__SPLIT_REST"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 7.750188944208114,
+        "features": [
+          "CN_CITY_17275852B33058780855929",
+          "MNG-3208"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 9.437338262692478,
+        "features": [
+          "CN_CITY_17275852B37724859432078",
+          "MNG-3208"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.5264678493174706,
+        "features": [
+          "CN_CITY_17275852B37724859432078",
+          "RU_RAY_50074027B11056050899621"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 9.925532935641641,
+        "features": [
+          "CN_CITY_17275852B50829513875986",
+          "MNG-3319__SPLIT_REST"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 2.232740195027843,
+        "features": [
+          "CN_CITY_17275852B51760047756920",
+          "MNG-3320__SPLIT_REST"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 2.0224509200965266,
+        "features": [
+          "CN_CITY_17275852B68969533729005",
+          "RCW_FILL_Semirechye_region_Kopalskii"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 3.7146260346449194,
+        "features": [
+          "CN_CITY_17275852B82946568901730",
+          "RCW_FILL_Amur_region_Amurskaia"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 3.793869097671912,
+        "features": [
+          "CN_CITY_17275852B8889121757377",
+          "MNG-3320__SPLIT_REST"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 6.200648020193617,
+        "features": [
+          "CN_CITY_17275852B94643602360979",
+          "MNG-3208"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.7004314671819993,
+        "features": [
+          "CN_CITY_17275852B9631287381162",
+          "RU_RAY_50074027B11056050899621"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 2.3758265995556185,
+        "features": [
+          "KAZ-3196__RCW_KAZ_9891525B27039214711297__Orenburg_governorate_Verkhneuralskii",
+          "RU_RAY_50074027B21488641063420"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.049694882839206866,
+        "features": [
+          "KAZ-3196__RCW_KAZ_9891525B29142320833271__Orenburg_governorate_Orskii",
+          "RU_RAY_50074027B42894474720971"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 1.586358198352124,
+        "features": [
+          "KAZ-3196__RCW_KAZ_9891525B29142320833271__Turgay_region_Kustanaiskii",
+          "RU_RAY_50074027B42894474720971"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 2.4968298983894543,
+        "features": [
+          "KAZ-3201__RCW_KAZ_9891525B6552459074784__Ural_region_Uralskii",
+          "RU_RAY_50074027B20858489153060"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 4.131141052048482,
+        "features": [
+          "KAZ-3205__RCW_KAZ_9891525B65214582738908__Akmola_region_Omskii",
+          "RU_RAY_50074027B73257379170390"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.6524793051766451,
+        "features": [
+          "KAZ-3205__RCW_KAZ_9891525B65214582738908__Semipalatinsk_region_Pavlodarskii",
+          "RU_RAY_50074027B73257379170390"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 8.132621521789453,
+        "features": [
+          "KAZ-3206__RCW_KAZ_9891525B63367051987895__Tomsk_governorate_Zmeinogorskii",
+          "RU_RAY_50074027B92925758050684"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 3.693273351800937,
+        "features": [
+          "LT024__RCW_LTU_59024439B26680693475402",
+          "PL_POW_2012"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 6.554670682969341,
+        "features": [
+          "LT024__RCW_LTU_59024439B94579919059328",
+          "RU_RAY_50074027B43921475786516"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 1.3858945517290944,
+        "features": [
+          "RU_RAY_50074027B90298108562486",
+          "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B45366613377645"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.9674893123248086,
+        "features": [
+          "RU_RAY_50074027B90298108562486",
+          "KAZ-3195__SPLIT_REST__RCW_KAZ_9891525B75364407860375__Turgay_region_Aktiubinskii"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 1.946132497129945,
+        "features": [
+          "RU_RAY_50074027B55874149600418__RCW_Turgay_region_Irgizskii",
+          "RCW_FILL_Turgay_region_Irgizskii"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 2.6536553118665087,
+        "features": [
+          "RU_RAY_50074027B52585131638206",
+          "RCW_FILL_Amur_region_Amurskaia"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 1.6405619423076054,
+        "features": [
+          "RU_RAY_50074027B13114681801765",
+          "RCW_FILL_Amur_region_Amurskaia"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.054438010767067994,
+        "features": [
+          "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii",
+          "RU_RAY_50074027B78297177563949"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 14.661665171102925,
+        "features": [
+          "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+          "RU_RAY_50074027B6686274683844__RCW_Arkhangelsk_governorate_Arkhangelskaia"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.1681094019344208,
+        "features": [
+          "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
+          "RU_CITY_ARKHANGELSK"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 10.515911363832597,
+        "features": [
+          "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kolskii",
+          "RU_MRG_83744c263574"
+        ]
+      },
+      {
+        "after_km": 0,
+        "before_km": 0.2401719321175383,
+        "features": [
+          "RU_MRG_8ec2184da20a__RCW_Arkhangelsk_governorate_Kolskii",
+          "RU_ARCTIC_FB_302"
+        ]
+      },
+      {
+        "after_km": 28.50007435081353,
+        "before_km": 28.50007435081353,
+        "features": [
+          "CN_CITY_17275852B14447575237215__SPLIT_REST",
+          "CN_CITY_17275852B82973388541806__SPLIT_REST"
+        ]
+      }
+    ],
+    "strip_measure": "Secondary ADM2/province intersections before merging, ranked by area; area >= 1 km², half-perimeter >= 10 km, half-perimeter²/area >= 10. Effective width = twice area / perimeter.",
+    "subtracted_city_overlap_km2": {
+      "RU_RAY_50074027B29183274260449": 266.27207834306546,
+      "RU_RAY_50074027B61241799946425": 791.0876807001727
     },
-    "rtas_taseevo": {
-      "split_parents": [],
-      "triggered_split": false,
-      "minority_area_fraction": 0.4315276784568358,
-      "hit_count": 1
-    },
-    "frgn_east": {
-      "split_parents": [],
-      "triggered_split": false,
-      "minority_area_fraction": 0.11389574151978228,
-      "hit_count": 10
-    },
-    "gln_gilan": {
-      "split_parents": [],
-      "triggered_split": false,
-      "minority_area_fraction": 0.12404672425278708,
-      "hit_count": 1
-    },
-    "cerr_harbin": {
-      "split_parents": [],
-      "triggered_split": false,
-      "hit_count": 3
-    },
-    "btum_batum": {
-      "split_parents": [],
-      "triggered_split": false,
-      "hit_count": 1
-    },
-    "ncem_vedeno_pt": {
-      "split_parents": [],
-      "triggered_split": false,
-      "hit_count": 1
+    "zero_intersection_inheritance": {
+      "EE004__RCW_REMAINDER": {
+        "area_km2": 1115.1961480679092,
+        "owner": "EST",
+        "parent_id": "EE004"
+      },
+      "KAZ-3198__RCW_KAZ_9891525B14689860230406__REMAINDER": {
+        "area_km2": 6014.838295291724,
+        "owner": "URAL",
+        "parent_id": "KAZ-3198"
+      },
+      "KAZ-3198__RCW_KAZ_9891525B35609562121842__REMAINDER": {
+        "area_km2": 2220.101034916949,
+        "owner": "URAL",
+        "parent_id": "KAZ-3198"
+      },
+      "KAZ-3198__RCW_KAZ_9891525B40189279728767__REMAINDER": {
+        "area_km2": 283.4605407058923,
+        "owner": "URAL",
+        "parent_id": "KAZ-3198"
+      },
+      "KAZ-3198__RCW_KAZ_9891525B53075937326736__REMAINDER": {
+        "area_km2": 1735.2330629200753,
+        "owner": "URAL",
+        "parent_id": "KAZ-3198"
+      },
+      "KAZ-3198__RCW_KAZ_9891525B83767949590461__REMAINDER": {
+        "area_km2": 1655.4816286025286,
+        "owner": "URAL",
+        "parent_id": "KAZ-3198"
+      },
+      "KAZ-3236__RCW_KAZ_9891525B2667021511617__REMAINDER": {
+        "area_km2": 8757.691366880568,
+        "owner": "TUC",
+        "parent_id": "KAZ-3236"
+      },
+      "KAZ-3236__RCW_KAZ_9891525B61118581798100__REMAINDER": {
+        "area_km2": 5316.530110765969,
+        "owner": "TUC",
+        "parent_id": "KAZ-3236"
+      },
+      "KGZ-1118__RCW_KGZ_92254566B65067062849500__REMAINDER": {
+        "area_km2": 708.5108921474099,
+        "owner": "TSAR",
+        "parent_id": "KGZ-1118"
+      },
+      "LT023__SPLIT_REST__RCW_LTU_59024439B64747782270187": {
+        "area_km2": 0.009322982456621248,
+        "owner": "LIT",
+        "parent_id": "LT023__SPLIT_REST"
+      },
+      "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__REMAINDER": {
+        "area_km2": 0.007617538232726045,
+        "owner": "LIT",
+        "parent_id": "LT023__SPLIT_REST"
+      },
+      "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__REMAINDER": {
+        "area_km2": 0.017841172364128754,
+        "owner": "LIT",
+        "parent_id": "LT023__SPLIT_REST"
+      },
+      "LT023__SPLIT_REST__RCW_REMAINDER": {
+        "area_km2": 18.774786056886377,
+        "owner": "LIT",
+        "parent_id": "LT023__SPLIT_REST"
+      },
+      "LT027__SPLIT_REST__RCW_LTU_59024439B31614015316933": {
+        "area_km2": 0.37331665403074027,
+        "owner": "LIT",
+        "parent_id": "LT027__SPLIT_REST"
+      },
+      "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__REMAINDER": {
+        "area_km2": 195.391294062447,
+        "owner": "LIT",
+        "parent_id": "LT027__SPLIT_REST"
+      },
+      "LT027__SPLIT_REST__RCW_LTU_59024439B72227806621488": {
+        "area_km2": 5.727372727505789,
+        "owner": "LIT",
+        "parent_id": "LT027__SPLIT_REST"
+      },
+      "LT027__SPLIT_REST__RCW_REMAINDER": {
+        "area_km2": 11.165789326690453,
+        "owner": "LIT",
+        "parent_id": "LT027__SPLIT_REST"
+      },
+      "RU_RAY_50074027B24281986961151__RCW_REMAINDER": {
+        "area_km2": 385.5426471623427,
+        "owner": "MILL",
+        "parent_id": "RU_RAY_50074027B24281986961151"
+      },
+      "RU_RAY_50074027B6686274683844__RCW_REMAINDER": {
+        "area_km2": 13440.733744371988,
+        "owner": "MILL",
+        "parent_id": "RU_RAY_50074027B6686274683844"
+      },
+      "RU_RAY_50074027B94330276236622__RCW_REMAINDER": {
+        "area_km2": 55.065778547467794,
+        "owner": "MILL",
+        "parent_id": "RU_RAY_50074027B94330276236622"
+      },
+      "TJK-366__RCW_TJK_16282066B11451591144202__REMAINDER": {
+        "area_km2": 792.0972056286186,
+        "owner": "FRGN",
+        "parent_id": "TJK-366"
+      },
+      "TJK-366__RCW_TJK_16282066B70033230103640__REMAINDER": {
+        "area_km2": 752.1772141521213,
+        "owner": "FRGN",
+        "parent_id": "TJK-366"
+      },
+      "TJK-366__RCW_TJK_16282066B75905457590964__REMAINDER": {
+        "area_km2": 1284.1033974189606,
+        "owner": "FRGN",
+        "parent_id": "TJK-366"
+      },
+      "TJK-366__RCW_TJK_16282066B84799714594258__REMAINDER": {
+        "area_km2": 492.3754589783198,
+        "owner": "FRGN",
+        "parent_id": "TJK-366"
+      },
+      "TJK-367__RCW_TJK_16282066B29350614893000__REMAINDER": {
+        "area_km2": 325.06591897047474,
+        "owner": "BKH",
+        "parent_id": "TJK-367"
+      },
+      "TJK-367__RCW_TJK_16282066B30218976566428__REMAINDER": {
+        "area_km2": 177.97513280495548,
+        "owner": "BKH",
+        "parent_id": "TJK-367"
+      },
+      "TJK-367__RCW_TJK_16282066B93255092957093__REMAINDER": {
+        "area_km2": 353.23261534860956,
+        "owner": "BKH",
+        "parent_id": "TJK-367"
+      },
+      "TKM-351__RCW_REMAINDER": {
+        "area_km2": 51.221237198209764,
+        "owner": "TUC",
+        "parent_id": "TKM-351"
+      },
+      "TKM-351__RCW_TKM_10190150B33098588070062__REMAINDER": {
+        "area_km2": 690.3797687701522,
+        "owner": "TUC",
+        "parent_id": "TKM-351"
+      },
+      "TKM-352__RCW_TKM_10190150B40000077655635__REMAINDER": {
+        "area_km2": 524.6490770587236,
+        "owner": "TSAR",
+        "parent_id": "TKM-352"
+      },
+      "TKM-352__RCW_TKM_10190150B73322470423680__REMAINDER": {
+        "area_km2": 533.623901390971,
+        "owner": "TSAR",
+        "parent_id": "TKM-352"
+      },
+      "TKM-352__RCW_TKM_10190150B850620817547__REMAINDER": {
+        "area_km2": 3186.5473801721882,
+        "owner": "TSAR",
+        "parent_id": "TKM-352"
+      },
+      "TKM-352__RCW_TKM_10190150B96789976776616__REMAINDER": {
+        "area_km2": 1579.2673769207267,
+        "owner": "TSAR",
+        "parent_id": "TKM-352"
+      },
+      "TKM-359__RCW_TKM_10190150B64529450546528__REMAINDER": {
+        "area_km2": 549.3856501075744,
+        "owner": "TSAR",
+        "parent_id": "TKM-359"
+      },
+      "UZB-362__RCW_UZB_79887680B61721126470320__REMAINDER": {
+        "area_km2": 224.13767530320908,
+        "owner": "BKH",
+        "parent_id": "UZB-362"
+      }
     }
   },
   "land_holes": [
     {
       "area_km2": 6213.568930765858,
-      "location": [
-        63.38033737480234,
-        45.957077279272795
-      ],
       "districts": [
         "Syr-Darya region/Kazalinskii"
       ],
       "feature_ids": [
         "RCW_FILL_Syr_Darya_region_Kazalinskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        63.38033737480234,
+        45.957077279272795
+      ]
     },
     {
       "area_km2": 616.3573749920276,
-      "location": [
-        80.5255195409097,
-        43.85758078480784
-      ],
       "districts": [
         "Semirechye region/Dzharkentskii",
         "Semirechye region/Vernenskii"
@@ -3853,14 +3794,14 @@
         "RCW_FILL_Semirechye_region_Dzharkentskii",
         "RCW_FILL_Semirechye_region_Vernenskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        80.5255195409097,
+        43.85758078480784
+      ]
     },
     {
       "area_km2": 423.96774852097604,
-      "location": [
-        80.1716165792688,
-        42.625135550355495
-      ],
       "districts": [
         "Semirechye region/Przhevalskii",
         "Semirechye region/Vernenskii"
@@ -3869,14 +3810,14 @@
         "RCW_FILL_Semirechye_region_Przhevalskii",
         "RCW_FILL_Semirechye_region_Vernenskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        80.1716165792688,
+        42.625135550355495
+      ]
     },
     {
       "area_km2": 276.51085434186933,
-      "location": [
-        83.48586117440124,
-        47.07929677796777
-      ],
       "districts": [
         "Semipalatinsk region/Zaisanskii",
         "Semirechye region/Lepsinskii"
@@ -3885,28 +3826,28 @@
         "RCW_FILL_Semipalatinsk_region_Zaisanskii",
         "RCW_FILL_Semirechye_region_Lepsinskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        83.48586117440124,
+        47.07929677796777
+      ]
     },
     {
       "area_km2": 185.41828493646415,
-      "location": [
-        130.85032850328503,
-        47.894272887228865
-      ],
       "districts": [
         "Amur region/Amurskaia"
       ],
       "feature_ids": [
         "RCW_FILL_Amur_region_Amurskaia"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        130.85032850328503,
+        47.894272887228865
+      ]
     },
     {
       "area_km2": 172.82257384828944,
-      "location": [
-        61.35636650484152,
-        50.807877571775705
-      ],
       "districts": [
         "Turgay region/Irgizskii",
         "Turgay region/Kustanaiskii"
@@ -3915,14 +3856,14 @@
         "RCW_FILL_Turgay_region_Irgizskii",
         "RCW_FILL_Turgay_region_Kustanaiskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        61.35636650484152,
+        50.807877571775705
+      ]
     },
     {
       "area_km2": 156.8194869166107,
-      "location": [
-        78.88563363697178,
-        52.165303168031684
-      ],
       "districts": [
         "Semipalatinsk region/Pavlodarskii",
         "Semipalatinsk region/Semipalatinskii"
@@ -3931,84 +3872,84 @@
         "RCW_FILL_Semipalatinsk_region_Pavlodarskii",
         "RCW_FILL_Semipalatinsk_region_Semipalatinskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        78.88563363697178,
+        52.165303168031684
+      ]
     },
     {
       "area_km2": 131.69966753232657,
-      "location": [
-        85.59910268706213,
-        47.55752024570246
-      ],
       "districts": [
         "Semipalatinsk region/Zaisanskii"
       ],
       "feature_ids": [
         "RCW_FILL_Semipalatinsk_region_Zaisanskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        85.59910268706213,
+        47.55752024570246
+      ]
     },
     {
       "area_km2": 128.70509617195327,
+      "districts": [
+        "Amur region/Amurskaia"
+      ],
+      "feature_ids": [
+        "RCW_FILL_Amur_region_Amurskaia"
+      ],
+      "filled": true,
       "location": [
         124.44099581964825,
         53.22273347953113
-      ],
-      "districts": [
-        "Amur region/Amurskaia"
-      ],
-      "feature_ids": [
-        "RCW_FILL_Amur_region_Amurskaia"
-      ],
-      "filled": true
+      ]
     },
     {
       "area_km2": 124.21580699510261,
-      "location": [
-        123.11454543116865,
-        53.50016286562865
-      ],
       "districts": [
         "Amur region/Amurskaia"
       ],
       "feature_ids": [
         "RCW_FILL_Amur_region_Amurskaia"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        123.11454543116865,
+        53.50016286562865
+      ]
     },
     {
       "area_km2": 119.6211606274975,
-      "location": [
-        79.8761118045963,
-        44.89734796147961
-      ],
       "districts": [
         "Semirechye region/Kopalskii"
       ],
       "feature_ids": [
         "RCW_FILL_Semirechye_region_Kopalskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        79.8761118045963,
+        44.89734796147961
+      ]
     },
     {
       "area_km2": 112.63455026760865,
-      "location": [
-        74.79707700302811,
-        38.1839931104311
-      ],
       "districts": [
         "Fergana region/Oshskii"
       ],
       "feature_ids": [
         "RCW_FILL_Fergana_region_Oshskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        74.79707700302811,
+        38.1839931104311
+      ]
     },
     {
       "area_km2": 111.99310547011272,
-      "location": [
-        121.62473065260826,
-        53.35348452434525
-      ],
       "districts": [
         "Amur region/Amurskaia",
         "Transbaikal region/Nerchinskii-Zavodskii"
@@ -4017,26 +3958,101 @@
         "RCW_FILL_Amur_region_Amurskaia",
         "RCW_FILL_Transbaikal_region_Nerchinskii_Zavodskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        121.62473065260826,
+        53.35348452434525
+      ]
     },
     {
       "area_km2": 103.45234215709304,
-      "location": [
-        78.92943929439295,
-        41.62702849428493
-      ],
       "districts": [
         "Semirechye region/Przhevalskii"
       ],
       "feature_ids": [
         "RCW_FILL_Semirechye_region_Przhevalskii"
       ],
-      "filled": true
+      "filled": true,
+      "location": [
+        78.92943929439295,
+        41.62702849428493
+      ]
     }
   ],
+  "masks": {
+    "btum_batum": {
+      "hit_count": 1,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "cerr_harbin": {
+      "hit_count": 3,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "frgn_east": {
+      "hit_count": 10,
+      "minority_area_fraction": 0.11389574151978228,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "gln_gilan": {
+      "hit_count": 1,
+      "minority_area_fraction": 0.12404672425278708,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "ncem_vedeno": {
+      "hit_count": 11,
+      "minority_area_fraction": 0.28978961709365747,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "ncem_vedeno_pt": {
+      "hit_count": 1,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "ralt_kulunda": {
+      "hit_count": 14,
+      "minority_area_fraction": 0.1599125629516513,
+      "split_parents": [],
+      "triggered_split": false
+    },
+    "rtas_taseevo": {
+      "hit_count": 1,
+      "minority_area_fraction": 0.4315276784568358,
+      "split_parents": [],
+      "triggered_split": false
+    }
+  },
+  "owner_bucket_mismatch_count": 0,
+  "profile": "lightweight_base",
+  "reverse_coverage_gap_count": 0,
+  "scenario_id": "rcw_1919",
+  "snapshot_fingerprint": "fedd32473dd2fc8b3e65b2f83c4794111bf238a24471f4f2ff6817b5f10bcda9",
+  "source": {
+    "base_scenario": "hoi4_1936",
+    "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
+    "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
+    "build_snapshot_sha256": "25388aa8b012b04427a3a75efca16fef556835276dcee13f6a38e51354ea7834",
+    "runtime_topology_sha256": "40df4362c62eedc14a4026f2a5c0aed035f38cd9e8a39ade7f71c69d19ebc781"
+  },
+  "summary": {
+    "controller_count": 64,
+    "feature_count": 5711,
+    "owner_count": 64,
+    "shell_feature_count": 2118
+  },
   "unmatched_city_names": {
     "Anadyr": [],
     "Batumi": []
   },
-  "capital_coordinate_offsets": {}
+  "unresolved_capitals": {
+    "AFSR": {
+      "city": "Taganrog",
+      "reason": "outside_owned_land"
+    }
+  },
+  "version": 1
 }

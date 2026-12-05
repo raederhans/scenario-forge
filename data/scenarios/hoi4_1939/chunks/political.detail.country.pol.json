@@ -12492,6 +12492,10 @@
             ],
             [
               19.819998199981995,
+              50.02210676273186
+            ],
+            [
+              19.819998199981995,
               50.06146707767077
             ],
             [
@@ -14781,183 +14785,6 @@
             [
               20.072000720007196,
               49.21090628206282
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "id": "PL_POW_1261",
-      "type": "Feature",
-      "properties": {
-        "id": "PL_POW_1261",
-        "name": "Kraków",
-        "cntr_code": "PL",
-        "admin1_group": "",
-        "legacy_name": "",
-        "anchor_county_name": "",
-        "detail_tier": "",
-        "__source": "detail"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              20.036000360003612,
-              50.10312719827199
-            ],
-            [
-              19.963999639996416,
-              50.10312719827199
-            ],
-            [
-              19.927999279992804,
-              50.12048558185582
-            ],
-            [
-              19.927999279992804,
-              50.111806390063904
-            ],
-            [
-              19.89199891998922,
-              50.12742893528936
-            ],
-            [
-              19.89199891998922,
-              50.12048558185582
-            ],
-            [
-              19.855998559985608,
-              50.10312719827199
-            ],
-            [
-              19.855998559985608,
-              50.09444800648005
-            ],
-            [
-              19.819998199981995,
-              50.08576881468814
-            ],
-            [
-              19.78399783997841,
-              50.06146707767077
-            ],
-            [
-              19.819998199981995,
-              50.06146707767077
-            ],
-            [
-              19.819998199981995,
-              50.02154279542795
-            ],
-            [
-              19.78399783997841,
-              50.02154279542795
-            ],
-            [
-              19.78399783997841,
-              49.99724105841058
-            ],
-            [
-              19.855998559985608,
-              49.99724105841058
-            ],
-            [
-              19.855998559985608,
-              49.97293932139321
-            ],
-            [
-              19.89199891998922,
-              49.979882674826754
-            ],
-            [
-              19.927999279992804,
-              49.979882674826754
-            ],
-            [
-              19.963999639996416,
-              49.9642601296013
-            ],
-            [
-              20.0,
-              49.97293932139321
-            ],
-            [
-              20.036000360003612,
-              49.98856186661867
-            ],
-            [
-              20.0,
-              49.99724105841058
-            ],
-            [
-              20.072000720007196,
-              50.012863603636035
-            ],
-            [
-              20.072000720007196,
-              50.0371653406534
-            ],
-            [
-              20.14400144001442,
-              50.0371653406534
-            ],
-            [
-              20.180001800018005,
-              50.045844532445315
-            ],
-            [
-              20.216002160021617,
-              50.045844532445315
-            ],
-            [
-              20.216002160021617,
-              50.05452372423723
-            ],
-            [
-              20.180001800018005,
-              50.07014626946268
-            ],
-            [
-              20.180001800018005,
-              50.10312719827199
-            ],
-            [
-              20.216002160021617,
-              50.111806390063904
-            ],
-            [
-              20.216002160021617,
-              50.12048558185582
-            ],
-            [
-              20.180001800018005,
-              50.12048558185582
-            ],
-            [
-              20.14400144001442,
-              50.10312719827199
-            ],
-            [
-              20.14400144001442,
-              50.12048558185582
-            ],
-            [
-              20.10800108001081,
-              50.12048558185582
-            ],
-            [
-              20.072000720007196,
-              50.111806390063904
-            ],
-            [
-              20.036000360003612,
-              50.111806390063904
-            ],
-            [
-              20.036000360003612,
-              50.10312719827199
             ]
           ]
         ]
@@ -53580,7 +53407,7 @@
       }
     },
     {
-      "id": 13225,
+      "id": 13184,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_DANZIG",
@@ -53691,7 +53518,7 @@
       }
     },
     {
-      "id": 13275,
+      "id": 13234,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_727dd6268093__SPLIT_REST__SPLIT_REST",
@@ -55414,7 +55241,7 @@
       }
     },
     {
-      "id": 13282,
+      "id": 13241,
       "type": "Feature",
       "properties": {
         "id": "LT011__SPLIT_WILNO",
@@ -62047,7 +61874,7 @@
       }
     },
     {
-      "id": 13288,
+      "id": 13247,
       "type": "Feature",
       "properties": {
         "id": "CZ_ADM2_57006924B91865699855455__SPLIT_ZAOLZIE",
@@ -62876,7 +62703,7 @@
       }
     },
     {
-      "id": 13294,
+      "id": 13253,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_1465__SPLIT_PRAGA",
@@ -63531,7 +63358,7 @@
       }
     },
     {
-      "id": 13295,
+      "id": 13254,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_1465__SPLIT_LEFT",
@@ -64380,7 +64207,7 @@
       }
     },
     {
-      "id": 13336,
+      "id": 13295,
       "type": "Feature",
       "properties": {
         "id": "LT021__SPLIT_POLISH",
@@ -66222,7 +66049,7 @@
       }
     },
     {
-      "id": 13338,
+      "id": 13297,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_2807__SPLIT_LUBAWA",
@@ -66455,7 +66282,7 @@
       }
     },
     {
-      "id": 13340,
+      "id": 13299,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_2405__SPLIT_POLISH",
@@ -66814,7 +66641,7 @@
       }
     },
     {
-      "id": 13342,
+      "id": 13301,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_2478__SPLIT_POLISH",
@@ -67139,7 +66966,7 @@
       }
     },
     {
-      "id": 13345,
+      "id": 13304,
       "type": "Feature",
       "properties": {
         "id": "UA_RAY_74538382B20694939957091__SPLIT_GALICIA",
@@ -68090,7 +67917,7 @@
       }
     },
     {
-      "id": 13347,
+      "id": 13306,
       "type": "Feature",
       "properties": {
         "id": "UA_RAY_74538382B36952464312213__SPLIT_GALICIA",
@@ -69177,7 +69004,7 @@
       }
     },
     {
-      "id": 13372,
+      "id": 13331,
       "type": "Feature",
       "properties": {
         "id": "LT029__SPLIT_POLISH",
@@ -69442,7 +69269,7 @@
       }
     },
     {
-      "id": 13388,
+      "id": 13347,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B94927774956455__SPLIT_JAVORINA",
@@ -71109,7 +70936,7 @@
       }
     },
     {
-      "id": 13390,
+      "id": 13349,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B83569782265262__SPLIT_ORAVA",
@@ -72264,7 +72091,7 @@
       }
     },
     {
-      "id": 14023,
+      "id": 13982,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_KARTUZY",
@@ -72489,7 +72316,7 @@
       }
     },
     {
-      "id": 14024,
+      "id": 13983,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_GNIEW",
@@ -72598,7 +72425,7 @@
       }
     },
     {
-      "id": 14025,
+      "id": 13984,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_SUSZ",
@@ -72679,7 +72506,7 @@
       }
     },
     {
-      "id": 14026,
+      "id": 13985,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_SOUTH_KARTUZY",
@@ -72854,7 +72681,7 @@
       }
     },
     {
-      "id": 14027,
+      "id": 13986,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_NORTH_KUYAVIA",
@@ -73057,7 +72884,7 @@
       }
     },
     {
-      "id": 14028,
+      "id": 13987,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_POMORZE_GDANSKIE",
@@ -73230,7 +73057,7 @@
       }
     },
     {
-      "id": 14029,
+      "id": 13988,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c93ffd9ad4b7__SPLIT_KISIELICE",
@@ -73405,7 +73232,7 @@
       }
     },
     {
-      "id": 14030,
+      "id": 13989,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c93ffd9ad4b7__SPLIT_NORTH_KUYAVIA",
@@ -73702,7 +73529,7 @@
       }
     },
     {
-      "id": 14031,
+      "id": 13990,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c93ffd9ad4b7__SPLIT_GRUZIADZ",
@@ -74091,7 +73918,7 @@
       }
     },
     {
-      "id": 14036,
+      "id": 13995,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_OSZMIANA",
@@ -74460,7 +74287,7 @@
       }
     },
     {
-      "id": 14037,
+      "id": 13996,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_ZELWA",
@@ -74551,7 +74378,7 @@
       }
     },
     {
-      "id": 14038,
+      "id": 13997,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_SLONIM",
@@ -74750,7 +74577,7 @@
       }
     },
     {
-      "id": 14039,
+      "id": 13998,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_VAVERKA",
@@ -74991,7 +74818,7 @@
       }
     },
     {
-      "id": 14040,
+      "id": 13999,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_BYAROZAWKA",
@@ -75126,7 +74953,7 @@
       }
     },
     {
-      "id": 14041,
+      "id": 14000,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_BOROVIKI",
@@ -75221,7 +75048,7 @@
       }
     },
     {
-      "id": 14042,
+      "id": 14001,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_MANCHIKI",
@@ -75324,7 +75151,7 @@
       }
     },
     {
-      "id": 14043,
+      "id": 14002,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_PIESKI",
@@ -75427,7 +75254,7 @@
       }
     },
     {
-      "id": 14044,
+      "id": 14003,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_KURILOVICHI",
@@ -75548,7 +75375,7 @@
       }
     },
     {
-      "id": 14045,
+      "id": 14004,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_GONCHARY",
@@ -75747,7 +75574,7 @@
       }
     },
     {
-      "id": 14046,
+      "id": 14005,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_TSATSKI",
@@ -75834,7 +75661,7 @@
       }
     },
     {
-      "id": 14047,
+      "id": 14006,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_PORASLI",
@@ -75947,7 +75774,7 @@
       }
     },
     {
-      "id": 14048,
+      "id": 14007,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_NORTH_KAMENETS",
@@ -76066,7 +75893,7 @@
       }
     },
     {
-      "id": 14049,
+      "id": 14008,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_WEST_PIESKI",
@@ -76227,7 +76054,7 @@
       }
     },
     {
-      "id": 14050,
+      "id": 14009,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_CENTRAL_INDURA",
@@ -76326,7 +76153,7 @@
       }
     },
     {
-      "id": 14051,
+      "id": 14010,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_SOUTH_INDURA",
@@ -76535,7 +76362,7 @@
       }
     },
     {
-      "id": 14052,
+      "id": 14011,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_WEST_BOROVIKI",
@@ -76686,7 +76513,7 @@
       }
     },
     {
-      "id": 14053,
+      "id": 14012,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_GRODNO__SPLIT_BAKSHTY",
@@ -77035,7 +76862,7 @@
       }
     },
     {
-      "id": 14054,
+      "id": 14013,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_GRODNO",
@@ -77142,7 +76969,7 @@
       }
     },
     {
-      "id": 14055,
+      "id": 14014,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_SZTABIN",
@@ -77213,7 +77040,7 @@
       }
     },
     {
-      "id": 14056,
+      "id": 14015,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_NORTH_MONKI",
@@ -77276,7 +77103,7 @@
       }
     },
     {
-      "id": 14057,
+      "id": 14016,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_SOUTH_KOROBCHITSY",
@@ -77367,7 +77194,7 @@
       }
     },
     {
-      "id": 14058,
+      "id": 14017,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_CENTRAL_KOROBCHITSY",
@@ -77442,7 +77269,7 @@
       }
     },
     {
-      "id": 14059,
+      "id": 14018,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B13547290723272__SPLIT_INDURA",
@@ -77593,7 +77420,7 @@
       }
     },
     {
-      "id": 14060,
+      "id": 14019,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B18933715013959__SPLIT_STAKAI",
@@ -77660,7 +77487,7 @@
       }
     },
     {
-      "id": 14061,
+      "id": 14020,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B18933715013959__SPLIT_BYENYAKONI",
@@ -77727,7 +77554,7 @@
       }
     },
     {
-      "id": 14062,
+      "id": 14021,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B18933715013959__SPLIT_HALSHANY",
@@ -77830,7 +77657,7 @@
       }
     },
     {
-      "id": 14063,
+      "id": 14022,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B66420794580046__SPLIT_PIESKI",
@@ -77951,7 +77778,7 @@
       }
     },
     {
-      "id": 14064,
+      "id": 14023,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B66420794580046__SPLIT_MASTY",
@@ -78076,7 +77903,7 @@
       }
     },
     {
-      "id": 14065,
+      "id": 14024,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B66420794580046__SPLIT_EAST_ASTRYNA",
@@ -78221,7 +78048,7 @@
       }
     },
     {
-      "id": 14066,
+      "id": 14025,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_2001__SPLIT_MONKI",
@@ -78432,7 +78259,7 @@
       }
     },
     {
-      "id": 14067,
+      "id": 14026,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_2001__SPLIT_SZELIGI",
@@ -78681,7 +78508,7 @@
       }
     },
     {
-      "id": 14250,
+      "id": 14209,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_POLESIE",
@@ -79076,7 +78903,7 @@
       }
     },
     {
-      "id": 14251,
+      "id": 14210,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_NOWOGRODEK",
@@ -79301,7 +79128,7 @@
       }
     },
     {
-      "id": 14252,
+      "id": 14211,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_NORTH_PINSK",
@@ -79648,7 +79475,7 @@
       }
     },
     {
-      "id": 14253,
+      "id": 14212,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_LUSINO",
@@ -79703,7 +79530,7 @@
       }
     },
     {
-      "id": 14254,
+      "id": 14213,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_MALKOVICHI",
@@ -79766,7 +79593,7 @@
       }
     },
     {
-      "id": 14255,
+      "id": 14214,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_KHOTYNICHI",
@@ -79861,7 +79688,7 @@
       }
     },
     {
-      "id": 14256,
+      "id": 14215,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_VYGONOSCHI",
@@ -79972,7 +79799,7 @@
       }
     },
     {
-      "id": 14257,
+      "id": 14216,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_KAMENETS",
@@ -80095,7 +79922,7 @@
       }
     },
     {
-      "id": 14258,
+      "id": 14217,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_OGORODNIKI",
@@ -80200,7 +80027,7 @@
       }
     },
     {
-      "id": 14259,
+      "id": 14218,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_DOBROMYSL",
@@ -80371,7 +80198,7 @@
       }
     },
     {
-      "id": 14260,
+      "id": 14219,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_MEDNO",
@@ -80512,7 +80339,7 @@
       }
     },
     {
-      "id": 14261,
+      "id": 14220,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_DYMNA",
@@ -80609,7 +80436,7 @@
       }
     },
     {
-      "id": 14262,
+      "id": 14221,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_DUBICHNO",
@@ -80716,7 +80543,7 @@
       }
     },
     {
-      "id": 14263,
+      "id": 14222,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_CHERNYANY",
@@ -80813,7 +80640,7 @@
       }
     },
     {
-      "id": 14264,
+      "id": 14223,
       "type": "Feature",
       "properties": {
         "id": "BY_INT_BREST__SPLIT_PINSK",
@@ -81126,7 +80953,7 @@
       }
     },
     {
-      "id": 14265,
+      "id": 14224,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_KAMENETS",
@@ -81189,7 +81016,7 @@
       }
     },
     {
-      "id": 14266,
+      "id": 14225,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_MUCHAVEC",
@@ -81284,7 +81111,7 @@
       }
     },
     {
-      "id": 14267,
+      "id": 14226,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_MEDNO",
@@ -81391,7 +81218,7 @@
       }
     },
     {
-      "id": 14268,
+      "id": 14227,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_DYMNA",
@@ -81462,7 +81289,7 @@
       }
     },
     {
-      "id": 14269,
+      "id": 14228,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_DUBICHNO",
@@ -81533,7 +81360,7 @@
       }
     },
     {
-      "id": 14270,
+      "id": 14229,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_NORTH_VOLCHIN",
@@ -81608,7 +81435,7 @@
       }
     },
     {
-      "id": 14271,
+      "id": 14230,
       "type": "Feature",
       "properties": {
         "id": "BY_RAY_67162791B59963656038120__SPLIT_OGORODNIKI",
@@ -81749,7 +81576,7 @@
       }
     },
     {
-      "id": 14272,
+      "id": 14231,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_BIALYSTOK",
@@ -82090,7 +81917,7 @@
       }
     },
     {
-      "id": 14273,
+      "id": 14232,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_EAST_BIALYSTOK",
@@ -82205,7 +82032,7 @@
       }
     },
     {
-      "id": 14274,
+      "id": 14233,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_PLATNICA",
@@ -82380,7 +82207,7 @@
       }
     },
     {
-      "id": 14275,
+      "id": 14234,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_NAGORKI",
@@ -82503,7 +82330,7 @@
       }
     },
     {
-      "id": 14276,
+      "id": 14235,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_WLODKI",
@@ -82586,7 +82413,7 @@
       }
     },
     {
-      "id": 14277,
+      "id": 14236,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_POPKI",
@@ -82913,7 +82740,7 @@
       }
     },
     {
-      "id": 14278,
+      "id": 14237,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_MSCIWUJE",
@@ -82976,7 +82803,7 @@
       }
     },
     {
-      "id": 14279,
+      "id": 14238,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_44c900e7cbdd__SPLIT_GONIADZ",
@@ -83387,7 +83214,7 @@
       }
     },
     {
-      "id": 14280,
+      "id": 14239,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c5cfb391c06f__SPLIT_LUBLIN",
@@ -83596,7 +83423,7 @@
       }
     },
     {
-      "id": 14281,
+      "id": 14240,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c5cfb391c06f__SPLIT_WEST_CHELM",
@@ -83757,7 +83584,7 @@
       }
     },
     {
-      "id": 14282,
+      "id": 14241,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c5cfb391c06f__SPLIT_JANOWKA",
@@ -83930,7 +83757,7 @@
       }
     },
     {
-      "id": 14283,
+      "id": 14242,
       "type": "Feature",
       "properties": {
         "id": "PL_MRG_c5cfb391c06f__SPLIT_LUKOW",
@@ -84433,7 +84260,7 @@
       }
     },
     {
-      "id": 14284,
+      "id": 14243,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_WEST_CHELM",
@@ -84548,7 +84375,7 @@
       }
     },
     {
-      "id": 14285,
+      "id": 14244,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_WLODAWA",
@@ -84705,7 +84532,7 @@
       }
     },
     {
-      "id": 14286,
+      "id": 14245,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_KOROLOWKA",
@@ -84788,7 +84615,7 @@
       }
     },
     {
-      "id": 14287,
+      "id": 14246,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_JANOWKA",
@@ -85043,7 +84870,7 @@
       }
     },
     {
-      "id": 14288,
+      "id": 14247,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_EAST_OKUNINKA",
@@ -85230,7 +85057,7 @@
       }
     },
     {
-      "id": 14289,
+      "id": 14248,
       "type": "Feature",
       "properties": {
         "id": "PL_POW_0601__SPLIT_OKUNINKA",
@@ -85385,6 +85212,288 @@
                 23.312033120331222,
                 51.65670252902528
               ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 14802,
+      "type": "Feature",
+      "properties": {
+        "id": "PL_POW_1261__SPLIT_SOUTH",
+        "name": "Kraków · South bank",
+        "cntr_code": "PL",
+        "admin1_group": "",
+        "legacy_name": "",
+        "anchor_county_name": "",
+        "detail_tier": "",
+        "__source": "detail",
+        "aliases": [
+          "Kraków",
+          "克拉科夫"
+        ],
+        "name_en": "Kraków · South bank",
+        "name_zh": "克拉科夫 · 南岸"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.819998199981995,
+              50.02210676273186
+            ],
+            [
+              19.819998199981995,
+              50.02154279542795
+            ],
+            [
+              19.78399783997841,
+              50.02154279542795
+            ],
+            [
+              19.78399783997841,
+              49.99724105841058
+            ],
+            [
+              19.855998559985608,
+              49.99724105841058
+            ],
+            [
+              19.855998559985608,
+              49.97293932139321
+            ],
+            [
+              19.89199891998922,
+              49.979882674826754
+            ],
+            [
+              19.927999279992804,
+              49.979882674826754
+            ],
+            [
+              19.963999639996416,
+              49.9642601296013
+            ],
+            [
+              20.0,
+              49.97293932139321
+            ],
+            [
+              20.036000360003612,
+              49.98856186661867
+            ],
+            [
+              20.0,
+              49.99724105841058
+            ],
+            [
+              20.072000720007196,
+              50.012863603636035
+            ],
+            [
+              20.072000720007196,
+              50.0371653406534
+            ],
+            [
+              20.14400144001442,
+              50.0371653406534
+            ],
+            [
+              20.180001800018005,
+              50.045844532445315
+            ],
+            [
+              20.16677070489786,
+              50.04265469733941
+            ],
+            [
+              20.108010801080127,
+              50.05682232223219
+            ],
+            [
+              20.108010801080127,
+              50.03946063606358
+            ],
+            [
+              20.036003600360033,
+              50.05682232223219
+            ],
+            [
+              19.927992799279934,
+              50.05682232223219
+            ],
+            [
+              19.8919891989199,
+              50.03946063606358
+            ],
+            [
+              19.85598559855987,
+              50.03946063606358
+            ],
+            [
+              19.819998199981995,
+              50.02210676273186
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 14803,
+      "type": "Feature",
+      "properties": {
+        "id": "PL_POW_1261__SPLIT_NORTH",
+        "name": "Kraków · North bank",
+        "cntr_code": "PL",
+        "admin1_group": "",
+        "legacy_name": "",
+        "anchor_county_name": "",
+        "detail_tier": "",
+        "__source": "detail",
+        "aliases": [
+          "Kraków",
+          "克拉科夫"
+        ],
+        "name_en": "Kraków · North bank",
+        "name_zh": "克拉科夫 · 北岸"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.180001800018005,
+              50.045844532445315
+            ],
+            [
+              20.216002160021617,
+              50.045844532445315
+            ],
+            [
+              20.216002160021617,
+              50.05452372423723
+            ],
+            [
+              20.180001800018005,
+              50.07014626946268
+            ],
+            [
+              20.180001800018005,
+              50.10312719827199
+            ],
+            [
+              20.216002160021617,
+              50.111806390063904
+            ],
+            [
+              20.216002160021617,
+              50.12048558185582
+            ],
+            [
+              20.180001800018005,
+              50.12048558185582
+            ],
+            [
+              20.14400144001442,
+              50.10312719827199
+            ],
+            [
+              20.14400144001442,
+              50.12048558185582
+            ],
+            [
+              20.10800108001081,
+              50.12048558185582
+            ],
+            [
+              20.072000720007196,
+              50.111806390063904
+            ],
+            [
+              20.036000360003612,
+              50.111806390063904
+            ],
+            [
+              20.036000360003612,
+              50.10312719827199
+            ],
+            [
+              19.963999639996416,
+              50.10312719827199
+            ],
+            [
+              19.927999279992804,
+              50.12048558185582
+            ],
+            [
+              19.927999279992804,
+              50.111806390063904
+            ],
+            [
+              19.89199891998922,
+              50.12742893528936
+            ],
+            [
+              19.89199891998922,
+              50.12048558185582
+            ],
+            [
+              19.855998559985608,
+              50.10312719827199
+            ],
+            [
+              19.855998559985608,
+              50.09444800648005
+            ],
+            [
+              19.819998199981995,
+              50.08576881468814
+            ],
+            [
+              19.78399783997841,
+              50.06146707767077
+            ],
+            [
+              19.819998199981995,
+              50.06146707767077
+            ],
+            [
+              19.819998199981995,
+              50.02210676273186
+            ],
+            [
+              19.85598559855987,
+              50.03946063606358
+            ],
+            [
+              19.8919891989199,
+              50.03946063606358
+            ],
+            [
+              19.927992799279934,
+              50.05682232223219
+            ],
+            [
+              20.036003600360033,
+              50.05682232223219
+            ],
+            [
+              20.108010801080127,
+              50.03946063606358
+            ],
+            [
+              20.108010801080127,
+              50.05682232223219
+            ],
+            [
+              20.16677070489786,
+              50.04265469733941
+            ],
+            [
+              20.180001800018005,
+              50.045844532445315
             ]
           ]
         ]

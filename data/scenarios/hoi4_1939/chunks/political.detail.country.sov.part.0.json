@@ -33790,6 +33790,85 @@
       }
     },
     {
+      "id": "RU_RAY_50074027B95764525225523",
+      "type": "Feature",
+      "properties": {
+        "id": "RU_RAY_50074027B95764525225523",
+        "name": "Elektrostal",
+        "cntr_code": "RU",
+        "admin1_group": "",
+        "legacy_name": "",
+        "anchor_county_name": "",
+        "detail_tier": "",
+        "__source": "detail"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                38.48258482584828,
+                55.75154521645216
+              ],
+              [
+                38.529385293852954,
+                55.7584885698857
+              ],
+              [
+                38.46818468184682,
+                55.82271458914589
+              ],
+              [
+                38.428584285842874,
+                55.80362036720366
+              ],
+              [
+                38.37458374583747,
+                55.76716776167761
+              ],
+              [
+                38.46098460984609,
+                55.74807353973539
+              ],
+              [
+                38.47538475384755,
+                55.74980937809379
+              ],
+              [
+                38.471784717847186,
+                55.74980937809379
+              ],
+              [
+                38.48258482584828,
+                55.75154521645216
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                38.46458464584646,
+                55.82271458914589
+              ],
+              [
+                38.46458464584646,
+                55.82445042750426
+              ],
+              [
+                38.45738457384576,
+                55.81924291242912
+              ],
+              [
+                38.46458464584646,
+                55.82271458914589
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
       "id": "RU_RAY_50074027B80046840644847",
       "type": "Feature",
       "properties": {
@@ -101706,6 +101785,59 @@
       }
     },
     {
+      "id": "RU_ARCTIC_FB_1049",
+      "type": "Feature",
+      "properties": {
+        "id": "RU_ARCTIC_FB_1049",
+        "name": "Russia Shell Fallback 1049",
+        "cntr_code": "RU",
+        "admin1_group": "",
+        "legacy_name": "",
+        "anchor_county_name": "",
+        "detail_tier": "",
+        "__source": "detail"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.41418414184142,
+              50.25935265052651
+            ],
+            [
+              38.41418414184142,
+              50.29233357933579
+            ],
+            [
+              38.504185041850434,
+              50.29233357933579
+            ],
+            [
+              38.504185041850434,
+              50.30622028620287
+            ],
+            [
+              38.504185041850434,
+              50.307956124561244
+            ],
+            [
+              38.403384033840354,
+              50.29233357933579
+            ],
+            [
+              38.39258392583926,
+              50.29580525605256
+            ],
+            [
+              38.41418414184142,
+              50.25935265052651
+            ]
+          ]
+        ]
+      }
+    },
+    {
       "id": "RU_ARCTIC_FB_1052",
       "type": "Feature",
       "properties": {
@@ -101794,6 +101926,47 @@
             [
               38.25938259382593,
               59.6294081090811
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "RU_ARCTIC_FB_1056",
+      "type": "Feature",
+      "properties": {
+        "id": "RU_ARCTIC_FB_1056",
+        "name": "Russia Shell Fallback 1056",
+        "cntr_code": "RU",
+        "admin1_group": "",
+        "legacy_name": "",
+        "anchor_county_name": "",
+        "detail_tier": "",
+        "__source": "detail"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.43938439384394,
+              56.22369324993251
+            ],
+            [
+              38.45738457384576,
+              56.211542381423826
+            ],
+            [
+              38.41418414184142,
+              56.24973082530825
+            ],
+            [
+              38.43218432184324,
+              56.22542908829088
+            ],
+            [
+              38.43938439384394,
+              56.22369324993251
             ]
           ]
         ]
@@ -115757,7 +115930,7 @@
       }
     },
     {
-      "id": 13280,
+      "id": 13239,
       "type": "Feature",
       "properties": {
         "id": "MDA-1652__SPLIT_LEFT",
@@ -116392,7 +116565,7 @@
       }
     },
     {
-      "id": 13296,
+      "id": 13255,
       "type": "Feature",
       "properties": {
         "id": "RU_CITY_MOSCOW__SPLIT_SOUTHWEST",
@@ -118935,7 +119108,7 @@
       }
     },
     {
-      "id": 13297,
+      "id": 13256,
       "type": "Feature",
       "properties": {
         "id": "RU_CITY_MOSCOW__SPLIT_CITY",
@@ -121908,7 +122081,7 @@
       }
     },
     {
-      "id": 13349,
+      "id": 13308,
       "type": "Feature",
       "properties": {
         "id": "MDA-1650__SPLIT_LEFT",
@@ -122915,7 +123088,7 @@
       }
     },
     {
-      "id": 13365,
+      "id": 13324,
       "type": "Feature",
       "properties": {
         "id": "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
@@ -123976,7 +124149,7 @@
       }
     },
     {
-      "id": 13369,
+      "id": 13328,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B55571784565288__SPLIT_REST",
@@ -124621,7 +124794,7 @@
       }
     },
     {
-      "id": 13377,
+      "id": 13336,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B5223158268211__SPLIT_REST",
@@ -125004,7 +125177,7 @@
       }
     },
     {
-      "id": 13379,
+      "id": 13338,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B99227036451137__SPLIT_REST",
@@ -125405,7 +125578,7 @@
       }
     },
     {
-      "id": 13381,
+      "id": 13340,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B88274438285408__SPLIT_REST",
@@ -125598,7 +125771,7 @@
       }
     },
     {
-      "id": 13383,
+      "id": 13342,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B19741518738580__SPLIT_REST",
@@ -125809,7 +125982,7 @@
       }
     },
     {
-      "id": 13622,
+      "id": 13581,
       "type": "Feature",
       "properties": {
         "id": "RU_MRG_06348d287b63__SPLIT_RYBINSK_RESERVOIR",
@@ -126458,7 +126631,7 @@
       }
     },
     {
-      "id": 13623,
+      "id": 13582,
       "type": "Feature",
       "properties": {
         "id": "RU_MRG_06348d287b63__SPLIT_REST",
@@ -127603,7 +127776,7 @@
       }
     },
     {
-      "id": 13673,
+      "id": 13632,
       "type": "Feature",
       "properties": {
         "id": "RU_MRG_c4615cedcd6d__SPLIT_RYBINSK_RESERVOIR",
@@ -127936,7 +128109,7 @@
       }
     },
     {
-      "id": 13674,
+      "id": 13633,
       "type": "Feature",
       "properties": {
         "id": "RU_MRG_c4615cedcd6d__SPLIT_REST",
@@ -128671,7 +128844,7 @@
       }
     },
     {
-      "id": 13675,
+      "id": 13634,
       "type": "Feature",
       "properties": {
         "id": "RU_MRG_cb7ab64b43b7__SPLIT_RYBINSK_RESERVOIR",
@@ -128747,7 +128920,7 @@
       }
     },
     {
-      "id": 13720,
+      "id": 13679,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B42465403886102__SPLIT_RYBINSK_RESERVOIR",
@@ -128842,7 +129015,7 @@
       }
     },
     {
-      "id": 13721,
+      "id": 13680,
       "type": "Feature",
       "properties": {
         "id": "RU_RAY_50074027B42465403886102__SPLIT_REST",

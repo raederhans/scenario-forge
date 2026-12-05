@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 0,
-    "feature_count": 13550,
+    "feature_count": 13592,
     "water_count": 0
   },
   "diagnostics": {
@@ -18,10 +18,10 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "3fbe2fce1b6f7cf095ac5e2e9e2876b48698833179c5bb85b3458aee9ba6feaa",
+  "snapshot_fingerprint": "7355ae21a80cf1a7f6918ae782da853e41d537e5a4014a1c55c488ed675c6f6b",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "bf8feb1110b1851212f494df36872e34bec79d914f6ef7ff1ea1ddffd8ea4374",
+    "build_snapshot_sha256": "0a8228cff52d04270780a7292706e9b43ba8a8c313bd132f3fcb6cd3edb7089d",
     "ownerless_restoration_sources": [
       {
         "path": "data/ne_10m_admin_1_states_provinces.shp",
@@ -58,29 +58,29 @@
     ],
     "ownerless_topology_source": "data/scenarios/modern_world/runtime_topology.topo.json",
     "ownerless_topology_source_sha256": "917320332f37571d2fa1cca21881e0b5fc2cc9ede4966abe914a1e9259eabf1e",
-    "runtime_topology_sha256": "d4cde5eebbc48438b4b3d4147e5c1f2c54137703818e6f90038ced76afd81926"
+    "runtime_topology_sha256": "57cd8097d5d0a4d8d54c773f3271a6a7ca0126582e1c428ac58d3e5f854dc1e1"
   },
   "summary": {
     "approximate_count": 0,
     "blocker_count": 0,
-    "changed_feature_count": 13550,
+    "changed_feature_count": 13592,
     "controller_count": 0,
     "controller_rule_count": 0,
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 13550,
+    "feature_count": 13592,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
     "owner_count": 0,
     "quality_counts": {
-      "ownerless_editable_topology": 13550
+      "ownerless_editable_topology": 13592
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "ownerless_editable_topology": 13550
+      "ownerless_editable_topology": 13592
     },
     "synthetic_count": 0,
     "synthetic_owner_feature_count": 0,

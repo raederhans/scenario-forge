@@ -424,6 +424,20 @@
       ],
       "owner": "GER"
     },
+    "AT130__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "AT130__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
     "AT211__SPLIT_EBRIACH": {
       "controller": "GER",
       "cores": [
@@ -3713,6 +3727,20 @@
       ],
       "owner": "GCO"
     },
+    "CH013__SPLIT_EAST": {
+      "controller": "SWI",
+      "cores": [
+        "SWI"
+      ],
+      "owner": "SWI"
+    },
+    "CH013__SPLIT_WEST": {
+      "controller": "SWI",
+      "cores": [
+        "SWI"
+      ],
+      "owner": "SWI"
+    },
     "CH070__SPLIT_CAMPIONE": {
       "controller": "SWI",
       "cores": [
@@ -3881,12 +3909,40 @@
       ],
       "owner": "CHI"
     },
+    "CN_CITY_17275852B1441354643708__SPLIT_NORTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
+    "CN_CITY_17275852B1441354643708__SPLIT_SOUTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
     "CN_CITY_17275852B16521843045020": {
       "controller": "GXC",
       "cores": [
         "GXC"
       ],
       "owner": "GXC"
+    },
+    "CN_CITY_17275852B17052950603257__SPLIT_EAST": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "CN_CITY_17275852B17052950603257__SPLIT_WEST": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
     },
     "CN_CITY_17275852B17138311811008": {
       "controller": "XIK",
@@ -4056,6 +4112,34 @@
       ],
       "owner": "XIK"
     },
+    "CN_CITY_17275852B45149819427590__SPLIT_NORTH": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "CN_CITY_17275852B45149819427590__SPLIT_SOUTH": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "CN_CITY_17275852B47086513907411__SPLIT_NORTH": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "CN_CITY_17275852B47086513907411__SPLIT_SOUTH": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
     "CN_CITY_17275852B47707436055731": {
       "controller": "XIK",
       "cores": [
@@ -4105,6 +4189,20 @@
       ],
       "owner": "XIK"
     },
+    "CN_CITY_17275852B52250123531455__SPLIT_EAST": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "CN_CITY_17275852B52250123531455__SPLIT_WEST": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
     "CN_CITY_17275852B55184179127017": {
       "controller": "XIK",
       "cores": [
@@ -4118,6 +4216,20 @@
         "XIK"
       ],
       "owner": "XIK"
+    },
+    "CN_CITY_17275852B61145215456285__SPLIT_NORTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
+    "CN_CITY_17275852B61145215456285__SPLIT_SOUTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
     },
     "CN_CITY_17275852B61252282595237": {
       "controller": "XIK",
@@ -4146,6 +4258,20 @@
         "GUZ"
       ],
       "owner": "GUZ"
+    },
+    "CN_CITY_17275852B62742745762805__SPLIT_NORTH": {
+      "controller": "MAN",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "MAN"
+    },
+    "CN_CITY_17275852B62742745762805__SPLIT_SOUTH": {
+      "controller": "MAN",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "MAN"
     },
     "CN_CITY_17275852B63005050969974": {
       "controller": "XIK",
@@ -4287,6 +4413,48 @@
       ],
       "owner": "JAP"
     },
+    "CN_CITY_17275852B84087342889910__SPLIT_EAST": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
+    "CN_CITY_17275852B84087342889910__SPLIT_WEST": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
+    "CN_CITY_17275852B84192730453130__SPLIT_EAST": {
+      "controller": "GMA",
+      "cores": [
+        "GMA"
+      ],
+      "owner": "GMA"
+    },
+    "CN_CITY_17275852B84192730453130__SPLIT_WEST": {
+      "controller": "GMA",
+      "cores": [
+        "GMA"
+      ],
+      "owner": "GMA"
+    },
+    "CN_CITY_17275852B84765963113471__SPLIT_NORTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
+    "CN_CITY_17275852B84765963113471__SPLIT_SOUTH": {
+      "controller": "RGC",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "RGC"
+    },
     "CN_CITY_17275852B85360434089813": {
       "controller": "XIK",
       "cores": [
@@ -4356,6 +4524,20 @@
         "XIK"
       ],
       "owner": "XIK"
+    },
+    "CN_CITY_17275852B90337226463204__SPLIT_NORTH": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "CN_CITY_17275852B90337226463204__SPLIT_SOUTH": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
     },
     "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN": {
       "controller": "GXC",
@@ -5871,6 +6053,90 @@
       "owner": "GER"
     },
     "DE300__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE501__SPLIT_NORTH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE501__SPLIT_SOUTH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE712__SPLIT_NORTH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE712__SPLIT_SOUTH": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA12__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA12__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA22__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA22__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA23__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DEA23__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DED21__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DED21__SPLIT_WEST": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -7435,6 +7701,20 @@
       ],
       "owner": "ITA"
     },
+    "FR_ARR_31003__SPLIT_EAST": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_31003__SPLIT_WEST": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
     "FR_ARR_57003__SPLIT_MANDEREN": {
       "controller": "GER",
       "cores": [
@@ -7665,6 +7945,48 @@
         "GER"
       ],
       "owner": "GER"
+    },
+    "FR_ARR_69001__SPLIT_EAST": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_69001__SPLIT_WEST": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_75001__SPLIT_RIVE_DROITE": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_75001__SPLIT_RIVE_GAUCHE": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_76003__SPLIT_NORTH": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
+    },
+    "FR_ARR_76003__SPLIT_SOUTH": {
+      "controller": "FRA",
+      "cores": [
+        "FRA"
+      ],
+      "owner": "FRA"
     },
     "FR_MRG_0a0901a977d5": {
       "controller": "FRA",
@@ -14273,6 +14595,20 @@
       ],
       "owner": "GER"
     },
+    "PL_POW_0264__SPLIT_EAST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "PL_POW_0264__SPLIT_WEST": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
     "PL_POW_0601__SPLIT_EAST_OKUNINKA": {
       "controller": "RKP",
       "cores": [
@@ -14358,6 +14694,20 @@
       "owner": "RKP"
     },
     "PL_POW_0663": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_1261__SPLIT_NORTH": {
+      "controller": "RKP",
+      "cores": [
+        "RKP"
+      ],
+      "owner": "RKP"
+    },
+    "PL_POW_1261__SPLIT_SOUTH": {
       "controller": "RKP",
       "cores": [
         "RKP"
@@ -15217,7 +15567,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_CITY_VOLGOGRAD": {
+    "RU_CITY_VOLGOGRAD__SPLIT_EAST": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_CITY_VOLGOGRAD__SPLIT_WEST": {
       "controller": "RKM",
       "cores": [
         "RKM"
@@ -17436,6 +17793,20 @@
       ],
       "owner": "OE01"
     },
+    "RU_RAY_50074027B12201890066789__SPLIT_NORTH": {
+      "controller": "SAM",
+      "cores": [
+        "SAM"
+      ],
+      "owner": "SAM"
+    },
+    "RU_RAY_50074027B12201890066789__SPLIT_SOUTH": {
+      "controller": "SAM",
+      "cores": [
+        "SAM"
+      ],
+      "owner": "SAM"
+    },
     "RU_RAY_50074027B12942583135720": {
       "controller": "RKU",
       "cores": [
@@ -17562,6 +17933,20 @@
       ],
       "owner": "BOP"
     },
+    "RU_RAY_50074027B16590534350990__SPLIT_EAST": {
+      "controller": "IRK",
+      "cores": [
+        "IRK"
+      ],
+      "owner": "IRK"
+    },
+    "RU_RAY_50074027B16590534350990__SPLIT_WEST": {
+      "controller": "IRK",
+      "cores": [
+        "IRK"
+      ],
+      "owner": "IRK"
+    },
     "RU_RAY_50074027B16848587825379": {
       "controller": "YAK",
       "cores": [
@@ -17610,6 +17995,20 @@
         "NRL"
       ],
       "owner": "NRL"
+    },
+    "RU_RAY_50074027B18253095483754__SPLIT_EAST": {
+      "controller": "NOV",
+      "cores": [
+        "NOV"
+      ],
+      "owner": "NOV"
+    },
+    "RU_RAY_50074027B18253095483754__SPLIT_WEST": {
+      "controller": "NOV",
+      "cores": [
+        "NOV"
+      ],
+      "owner": "NOV"
     },
     "RU_RAY_50074027B18276413342266": {
       "controller": "OMO",
@@ -18064,7 +18463,14 @@
       ],
       "owner": "RKK"
     },
-    "RU_RAY_50074027B32234523409019": {
+    "RU_RAY_50074027B32234523409019__SPLIT_EAST": {
+      "controller": "ORN",
+      "cores": [
+        "OUR"
+      ],
+      "owner": "ORN"
+    },
+    "RU_RAY_50074027B32234523409019__SPLIT_WEST": {
       "controller": "ORN",
       "cores": [
         "OUR"
@@ -18343,7 +18749,14 @@
       ],
       "owner": "WRS"
     },
-    "RU_RAY_50074027B41842513634160": {
+    "RU_RAY_50074027B41842513634160__SPLIT_EAST": {
+      "controller": "PRM",
+      "cores": [
+        "PRM"
+      ],
+      "owner": "PRM"
+    },
+    "RU_RAY_50074027B41842513634160__SPLIT_WEST": {
       "controller": "PRM",
       "cores": [
         "PRM"
@@ -18398,7 +18811,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_RAY_50074027B44365109797977": {
+    "RU_RAY_50074027B44365109797977__SPLIT_EAST": {
+      "controller": "GOR",
+      "cores": [
+        "GOR"
+      ],
+      "owner": "GOR"
+    },
+    "RU_RAY_50074027B44365109797977__SPLIT_WEST": {
       "controller": "GOR",
       "cores": [
         "GOR"
@@ -18460,6 +18880,20 @@
         "SVR"
       ],
       "owner": "ORS"
+    },
+    "RU_RAY_50074027B44870327389428__SPLIT_EAST": {
+      "controller": "VYT",
+      "cores": [
+        "VYT"
+      ],
+      "owner": "VYT"
+    },
+    "RU_RAY_50074027B44870327389428__SPLIT_WEST": {
+      "controller": "VYT",
+      "cores": [
+        "VYT"
+      ],
+      "owner": "VYT"
     },
     "RU_RAY_50074027B45070384031046": {
       "controller": "YAK",
@@ -18657,6 +19091,20 @@
       ],
       "owner": "RKK"
     },
+    "RU_RAY_50074027B53792659884597__SPLIT_EAST": {
+      "controller": "OMS",
+      "cores": [
+        "OMS"
+      ],
+      "owner": "OMS"
+    },
+    "RU_RAY_50074027B53792659884597__SPLIT_WEST": {
+      "controller": "OMS",
+      "cores": [
+        "OMS"
+      ],
+      "owner": "OMS"
+    },
     "RU_RAY_50074027B53939252162264": {
       "controller": "RKK",
       "cores": [
@@ -18677,6 +19125,20 @@
         "NRL"
       ],
       "owner": "NRL"
+    },
+    "RU_RAY_50074027B54461280140401__SPLIT_EAST": {
+      "controller": "MAN",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "MAN"
+    },
+    "RU_RAY_50074027B54461280140401__SPLIT_WEST": {
+      "controller": "MAN",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "MAN"
     },
     "RU_RAY_50074027B54524544237793": {
       "controller": "FAV",
@@ -18811,7 +19273,14 @@
       ],
       "owner": "TAT"
     },
-    "RU_RAY_50074027B57358126207690": {
+    "RU_RAY_50074027B57358126207690__SPLIT_EAST": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_RAY_50074027B57358126207690__SPLIT_WEST": {
       "controller": "RKM",
       "cores": [
         "RKM"
@@ -18943,6 +19412,20 @@
         "KOM"
       ],
       "owner": "KOM"
+    },
+    "RU_RAY_50074027B59422198546785__SPLIT_NORTH": {
+      "controller": "NOV",
+      "cores": [
+        "NOV"
+      ],
+      "owner": "NOV"
+    },
+    "RU_RAY_50074027B59422198546785__SPLIT_SOUTH": {
+      "controller": "NOV",
+      "cores": [
+        "NOV"
+      ],
+      "owner": "NOV"
     },
     "RU_RAY_50074027B59423174958471": {
       "controller": "NRL",
@@ -19217,7 +19700,14 @@
       ],
       "owner": "KRS"
     },
-    "RU_RAY_50074027B67860704242461": {
+    "RU_RAY_50074027B67860704242461__SPLIT_EAST": {
+      "controller": "SAM",
+      "cores": [
+        "SAM"
+      ],
+      "owner": "SAM"
+    },
+    "RU_RAY_50074027B67860704242461__SPLIT_WEST": {
       "controller": "SAM",
       "cores": [
         "SAM"
@@ -19301,7 +19791,14 @@
       ],
       "owner": "TOM"
     },
-    "RU_RAY_50074027B71829249339229": {
+    "RU_RAY_50074027B71829249339229__SPLIT_EAST": {
+      "controller": "RKK",
+      "cores": [
+        "RKK"
+      ],
+      "owner": "RKK"
+    },
+    "RU_RAY_50074027B71829249339229__SPLIT_WEST": {
       "controller": "RKK",
       "cores": [
         "RKK"
@@ -19889,7 +20386,14 @@
       ],
       "owner": "OMO"
     },
-    "RU_RAY_50074027B94286516956529": {
+    "RU_RAY_50074027B94286516956529__SPLIT_NORTH": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_RAY_50074027B94286516956529__SPLIT_SOUTH": {
       "controller": "RKM",
       "cores": [
         "RKM"
@@ -25796,6 +26300,34 @@
       "owner": "USA"
     },
     "US_MRG_fa26f33714d2": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_27_013__SPLIT_NORTH": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_27_013__SPLIT_SOUTH": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_29_012__SPLIT_NORTH": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_29_012__SPLIT_SOUTH": {
       "controller": "USA",
       "cores": [
         "USA"

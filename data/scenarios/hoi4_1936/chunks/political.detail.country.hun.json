@@ -2072,7 +2072,7 @@
       }
     },
     {
-      "id": 13290,
+      "id": 13249,
       "type": "Feature",
       "properties": {
         "id": "HU110__SPLIT_BUDA",
@@ -2255,7 +2255,7 @@
       }
     },
     {
-      "id": 13291,
+      "id": 13250,
       "type": "Feature",
       "properties": {
         "id": "HU110__SPLIT_PEST",
@@ -2468,7 +2468,7 @@
       }
     },
     {
-      "id": 13321,
+      "id": 13280,
       "type": "Feature",
       "properties": {
         "id": "SK_ADM2_56367889B690835779632__SPLIT_REST",
@@ -2923,7 +2923,7 @@
       }
     },
     {
-      "id": 14191,
+      "id": 14150,
       "type": "Feature",
       "properties": {
         "id": "HU221__SPLIT_SOPRON",
@@ -2986,7 +2986,7 @@
       }
     },
     {
-      "id": 14192,
+      "id": 14151,
       "type": "Feature",
       "properties": {
         "id": "HU221__SPLIT_ABDA",
@@ -3073,7 +3073,7 @@
       }
     },
     {
-      "id": 14193,
+      "id": 14152,
       "type": "Feature",
       "properties": {
         "id": "HU221__SPLIT_VAMOSSZABADI",
@@ -3188,7 +3188,7 @@
       }
     },
     {
-      "id": 14194,
+      "id": 14153,
       "type": "Feature",
       "properties": {
         "id": "HU221__SPLIT_TET",
@@ -3311,7 +3311,7 @@
       }
     },
     {
-      "id": 14195,
+      "id": 14154,
       "type": "Feature",
       "properties": {
         "id": "HU221__SPLIT_FERTOD",
@@ -3494,7 +3494,7 @@
       }
     },
     {
-      "id": 14196,
+      "id": 14155,
       "type": "Feature",
       "properties": {
         "id": "HU222__SPLIT_SZOMBATHELY",
@@ -3593,7 +3593,7 @@
       }
     },
     {
-      "id": 14197,
+      "id": 14156,
       "type": "Feature",
       "properties": {
         "id": "HU222__SPLIT_ZALALOVO",
@@ -3684,7 +3684,7 @@
       }
     },
     {
-      "id": 14198,
+      "id": 14157,
       "type": "Feature",
       "properties": {
         "id": "HU222__SPLIT_KAM",
@@ -3803,7 +3803,7 @@
       }
     },
     {
-      "id": 14199,
+      "id": 14158,
       "type": "Feature",
       "properties": {
         "id": "HU222__SPLIT_VASVAR",
@@ -3938,7 +3938,7 @@
       }
     },
     {
-      "id": 14200,
+      "id": 14159,
       "type": "Feature",
       "properties": {
         "id": "HU331__SPLIT_BACS_KISKUN",
@@ -4065,7 +4065,7 @@
       }
     },
     {
-      "id": 14201,
+      "id": 14160,
       "type": "Feature",
       "properties": {
         "id": "HU331__SPLIT_BAJA",
@@ -4192,7 +4192,7 @@
       }
     },
     {
-      "id": 14202,
+      "id": 14161,
       "type": "Feature",
       "properties": {
         "id": "HU331__SPLIT_REM",
@@ -4331,7 +4331,7 @@
       }
     },
     {
-      "id": 14203,
+      "id": 14162,
       "type": "Feature",
       "properties": {
         "id": "HU331__SPLIT_KECSKEMET",
@@ -4466,7 +4466,7 @@
       }
     },
     {
-      "id": 14230,
+      "id": 14189,
       "type": "Feature",
       "properties": {
         "id": "HU311__SPLIT_CIGAND",
@@ -4647,7 +4647,7 @@
       }
     },
     {
-      "id": 14231,
+      "id": 14190,
       "type": "Feature",
       "properties": {
         "id": "HU311__SPLIT_HRAN",
@@ -4790,7 +4790,7 @@
       }
     },
     {
-      "id": 14232,
+      "id": 14191,
       "type": "Feature",
       "properties": {
         "id": "HU311__SPLIT_MISKOLC",
@@ -4945,7 +4945,7 @@
       }
     },
     {
-      "id": 14233,
+      "id": 14192,
       "type": "Feature",
       "properties": {
         "id": "HU311__SPLIT_MEZOKOVESD",
@@ -5224,7 +5224,7 @@
       }
     },
     {
-      "id": 14234,
+      "id": 14193,
       "type": "Feature",
       "properties": {
         "id": "HU323__SPLIT_NYIREGYHAZA",
@@ -5361,7 +5361,7 @@
       }
     },
     {
-      "id": 14235,
+      "id": 14194,
       "type": "Feature",
       "properties": {
         "id": "HU323__SPLIT_CIGAND",
@@ -5500,7 +5500,7 @@
       }
     },
     {
-      "id": 14236,
+      "id": 14195,
       "type": "Feature",
       "properties": {
         "id": "HU323__SPLIT_SZATMARCSEKE",

@@ -2836,7 +2836,7 @@
       }
     },
     {
-      "id": 13399,
+      "id": 13358,
       "type": "Feature",
       "properties": {
         "id": "EGY-1556__SPLIT_REST",
@@ -3395,7 +3395,7 @@
       }
     },
     {
-      "id": 13495,
+      "id": 13454,
       "type": "Feature",
       "properties": {
         "id": "EGY-1548__SPLIT_LAKE_NASSER",
@@ -4714,7 +4714,7 @@
       }
     },
     {
-      "id": 13496,
+      "id": 13455,
       "type": "Feature",
       "properties": {
         "id": "EGY-1548__SPLIT_REST",
@@ -6293,7 +6293,7 @@
       }
     },
     {
-      "id": 14359,
+      "id": 14318,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_NORTH_SINAI",
@@ -6434,7 +6434,7 @@
       }
     },
     {
-      "id": 14360,
+      "id": 14319,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_HASNA",
@@ -6497,7 +6497,7 @@
       }
     },
     {
-      "id": 14361,
+      "id": 14320,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_ZARANIK",
@@ -6588,7 +6588,7 @@
       }
     },
     {
-      "id": 14362,
+      "id": 14321,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_RAFAH",
@@ -6659,7 +6659,7 @@
       }
     },
     {
-      "id": 14363,
+      "id": 14322,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_BIR_AL_ABED",
@@ -6818,7 +6818,7 @@
       }
     },
     {
-      "id": 14364,
+      "id": 14323,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_EAST_BIR_AL_ABED",
@@ -6959,7 +6959,7 @@
       }
     },
     {
-      "id": 14365,
+      "id": 14324,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_WEST_RAFAH",
@@ -7010,7 +7010,7 @@
       }
     },
     {
-      "id": 14366,
+      "id": 14325,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_SOUTH_ARISH",
@@ -7119,7 +7119,7 @@
       }
     },
     {
-      "id": 14367,
+      "id": 14326,
       "type": "Feature",
       "properties": {
         "id": "EGY-1558__SPLIT_NEKHEL",
@@ -7276,7 +7276,7 @@
       }
     },
     {
-      "id": 14389,
+      "id": 14348,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_MARSA_MATRUH",
@@ -7547,7 +7547,7 @@
       }
     },
     {
-      "id": 14390,
+      "id": 14349,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_SIDI_BARRANI",
@@ -7818,7 +7818,7 @@
       }
     },
     {
-      "id": 14391,
+      "id": 14350,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_CARA",
@@ -7989,7 +7989,7 @@
       }
     },
     {
-      "id": 14392,
+      "id": 14351,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_NORTH_CARA",
@@ -8132,7 +8132,7 @@
       }
     },
     {
-      "id": 14393,
+      "id": 14352,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_WEST_SIWA",
@@ -8219,7 +8219,7 @@
       }
     },
     {
-      "id": 14394,
+      "id": 14353,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_EL_SALLOUM",
@@ -8290,7 +8290,7 @@
       }
     },
     {
-      "id": 14395,
+      "id": 14354,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_SOUTH_EL_SALLOUM",
@@ -8361,7 +8361,7 @@
       }
     },
     {
-      "id": 14396,
+      "id": 14355,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_SOUTH_QATTARA",
@@ -8672,7 +8672,7 @@
       }
     },
     {
-      "id": 14397,
+      "id": 14356,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_QATTARA_CANAL_SITE",
@@ -8739,7 +8739,7 @@
       }
     },
     {
-      "id": 14398,
+      "id": 14357,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_EAST_QATTARA",
@@ -8950,7 +8950,7 @@
       }
     },
     {
-      "id": 14399,
+      "id": 14358,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_BORG_EL_ARAB",
@@ -9029,7 +9029,7 @@
       }
     },
     {
-      "id": 14400,
+      "id": 14359,
       "type": "Feature",
       "properties": {
         "id": "EGY-1540__SPLIT_SIWA_OASIS",
