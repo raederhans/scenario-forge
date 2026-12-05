@@ -386,6 +386,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "按政体类型推定：{name}",
     "en": "Inferred from regime type: {name}"
   },
+  "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders.": {
+    "zh": "未逐项编写的政策按政体类型推定：{name}，以虚线框标出",
+    "en": "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders."
+  },
   "Labour": {
     "zh": "劳工",
     "en": "Labour"

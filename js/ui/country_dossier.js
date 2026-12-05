@@ -145,7 +145,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     let start = 0;
     sorted.forEach((party) => {
       const ideology = getDossierPartyIdeology(party.ideology, doc.ideologies[party.ideology], zh);
-      const active = party.subtype ? party === rulingParty : party.ideology === profile.ideology;
+      const active = party === rulingParty;
       if (party.share) svg.appendChild(createArc(start, party.share / total, ideology.color, active));
       start += party.share / total;
       const row = el("li", active ? "is-ruling" : "");
@@ -221,10 +221,13 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     return node;
   };
 
+  const source = profile.policies_source;
+  const inferred = source?.kind === "manual" ? source.inferred : undefined;
   const policy = (category, filled = false) => {
     const [position, effectiveness] = profile.policies[category];
     const { name, options } = doc.policies[category];
     const card = el("div", "cd-policy");
+    if (inferred?.includes(category)) card.classList.add("is-inferred");
     const copy = el("span", "cd-policy-copy");
     const steps = el("span", "cd-steps");
     options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
@@ -253,9 +256,12 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     node.firstChild.appendChild(el("span", "cd-note", tr(doc.enforcement
       ? "Marks show the option's position; the label shows how far it is enforced."
       : "Marks show the option's position; percentages show enforcement.")));
-    if (profile.policies_source?.kind === "archetype") {
-      const name = text(doc.archetypes[profile.policies_source.archetype].name);
-      node.firstChild.appendChild(el("small", "cd-note cd-note-line", t("Inferred from regime type: {name}", "ui", { name })));
+    if (source?.kind === "archetype" || inferred?.length) {
+      const name = text(doc.archetypes[source.archetype].name);
+      const note = inferred?.length
+        ? "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders."
+        : "Inferred from regime type: {name}";
+      node.firstChild.appendChild(el("small", "cd-note cd-note-line", t(note, "ui", { name })));
     }
     const columns = el("div", "cd-policy-columns");
     POLICY_COLUMNS.forEach((groups) => {

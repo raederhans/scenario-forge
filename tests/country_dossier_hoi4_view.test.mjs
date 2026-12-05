@@ -44,7 +44,7 @@ test("HOI4 弹层显示开局简介、政党依据及细分类型、政策贯彻
   }, {
     summary: name("新议会刚刚开幕。", "Parliament has just opened."),
     parties: [
-      { ideology: "democratic", subtype: "liberalism", share: 39.06, name: name("执政党", "Government") },
+      { ideology: "fascism", ruling: true, share: 39.06, name: name("执政党", "Government") },
       { ideology: "democratic", subtype: "liberalism", share: 60.94, name: name("反对党", "Opposition") },
       { ideology: "democratic", subtype: "liberalism", share: 0, name: name("小党", "Minor party") },
     ],
@@ -55,13 +55,32 @@ test("HOI4 弹层显示开局简介、政党依据及细分类型、政策贯彻
   const parties = doc.querySelector(".cd-parties");
   assert.equal(parties.querySelector(".cd-note").textContent, "按下院席位计算。");
   assert.equal(parties.querySelector(".cd-donut").querySelectorAll("circle").length, 2);
-  assert.equal(parties.querySelector(".is-ruling").querySelector("small").textContent, "自由主义 · 执政");
+  assert.equal(parties.querySelector(".is-ruling").querySelector("em").textContent, "39.1%");
+  assert.equal(parties.querySelector(".is-ruling").querySelector("small").textContent, "法西斯 · 执政");
+  assert.equal(parties.querySelectorAll("li")[0].querySelector("small").textContent, "自由主义");
   assert.deepEqual(parties.querySelectorAll("li").map(row => row.querySelector("em").textContent || ""), ["60.9%", "39.1%", ""]);
   assert.equal(parties.querySelectorAll(".is-ruling").length, 1);
   assert.equal(doc.querySelector(".cd-policy").querySelector("em").textContent, "严格执行");
   const notes = doc.querySelectorAll(".cd-note").map(node => node.textContent);
   assert.ok(notes.includes("档位标记表示所处位置，文字表示贯彻程度。"));
   assert.ok(notes.includes("按政体类型推定：议会民主制"));
+});
+
+test("混合来源档案仅标记由原型补齐的政策卡", (context) => {
+  const doc = render(context, "hoi4_1939", {
+    archetypes: { parliamentary: { name: name("议会民主制", "Parliamentary Democracy") } },
+    policy_groups: { development: [], political: ["press", "assembly"], social: [], labour: [], economy: [], military: [] },
+    policies: {
+      press: { name: name("新闻出版", "Press"), options: [{ name: name("新闻自由", "Free press") }] },
+      assembly: { name: name("集会", "Assembly"), options: [{ name: name("自由集会", "Free assembly") }] },
+    },
+  }, {
+    policies: { press: [0], assembly: [0] },
+    policies_source: { kind: "manual", archetype: "parliamentary", inferred: ["assembly"] },
+  });
+  assert.deepEqual(doc.querySelectorAll(".cd-policy").map(card => [card.title, card.classList.contains("is-inferred")]),
+    [["新闻自由", false], ["自由集会", true]]);
+  assert.ok(doc.querySelectorAll(".cd-note").some(node => node.textContent === "未逐项编写的政策按政体类型推定：议会民主制，以虚线框标出"));
 });
 
 test("TNO 弹层保留数值执行度和百分比说明", (context) => {

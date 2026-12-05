@@ -312,11 +312,8 @@ class Hoi4Profiles(ProfileBuilder):
             raise ValueError(f"{tag}/{self.scenario}/archetype: {key}")
         defaults, enforcement = resolve_archetype(self.archetypes, key)
         policies = self.laws(tag)
-        source = {"kind": "archetype", "archetype": key}
         for field, values in (("archetype", defaults), ("policies", bookmark.get("policies", {})),
                               ("development", bookmark.get("development", {}))):
-            if field != "archetype" and values:
-                source = {"kind": "manual"}
             for category, value in values.items():
                 location = f"{tag}/{self.scenario}/{field}.{category}"
                 if category in LAWS:
@@ -336,12 +333,20 @@ class Hoi4Profiles(ProfileBuilder):
                     raise ValueError(f"{location}: unknown enforcement {level}")
                 index = self.option_ids[category].index(option)
                 policies[category] = [index] if development else [index, level]
+        written = bookmark.get("policies", {}).keys() | bookmark.get("development", {}).keys()
+        if not written:
+            return policies, {"kind": "archetype", "archetype": key}
+        source = {"kind": "manual"}
+        if inferred := [category for category in defaults if category not in written]:
+            source.update(archetype=key, inferred=inferred)
         return policies, source
 
     def manual_parties(self, tag: str, data: dict) -> list[dict]:
         parties, shares = [], Counter()
         location = f"{tag}/{self.scenario}/parties.items"
-        for ideology, subtype, share, en, zh in data["items"]:
+        for index, (ideology, subtype, share, en, zh) in enumerate(data["items"]):
+            if type(share) not in (int, float) or not 0 <= share <= 100:
+                raise ValueError(f"{location}[{index}].share: expected a number from 0 to 100, got {share!r}")
             if subtype not in self.party_subtypes or self.party_subtypes[subtype]["ideology"] != ideology:
                 raise ValueError(f"{location}.subtype: {subtype} ({ideology})")
             parties.append({"ideology": self.ideology(ideology), "subtype": subtype, "share": share, "name": bilingual(zh, en)})
@@ -350,6 +355,15 @@ class Hoi4Profiles(ProfileBuilder):
         if not 99 <= total <= 101:
             raise ValueError(f"{location}.share: total {total}")
         ruling = self.ruling(tag)
+        if "ruling" in data:
+            index = data["ruling"]
+            if type(index) is not int or not 0 <= index < len(parties):
+                raise ValueError(f"{tag}/{self.scenario}/parties.ruling: invalid index {index!r}")
+            parties[index]["ruling"] = True
+        else:
+            candidates = (party for party in parties if party["ideology"] == ruling)
+            if winner := max(candidates, key=lambda party: party["share"], default=None):
+                winner["ruling"] = True
         if shares[ruling] < max(shares.values()):
             print(f"警告 {location}: {max(shares, key=shares.get)} 份额最高，剧本执政意识形态为 {ruling}")
         return parties

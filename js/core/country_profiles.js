@@ -46,5 +46,5 @@ export function setDataImageSource(image, path) {
 
 export function getRulingParty(profile) {
   const parties = profile?.parties || [];
-  return parties.find((party) => party.ideology === profile.ideology) || null;
+  return parties.find((party) => party.ruling === true) || parties.find((party) => party.ideology === profile.ideology) || null;
 }

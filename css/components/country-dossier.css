@@ -390,6 +390,12 @@
   margin: 0;
 }
 
+.cd-policy.is-inferred {
+  border-style: dashed;
+  border-color: var(--cd-muted);
+  opacity: 0.88;
+}
+
 .cd-policy em {
   color: #d8cfb8;
   font-size: 13px;

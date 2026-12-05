@@ -36,10 +36,12 @@ def test_bookmark_overrides_country_and_inherits_policies(builder):
 
     bookmark.update(policies={"press": "official"}, development={"literacy": "tertiary"})
     manual, source = builder.opening_policies("SPR", country, bookmark)
-    assert source == {"kind": "manual"}
+    assert source == {"kind": "manual", "archetype": "last", "inferred": ["assembly", "wages"]}
     assert manual["press"] == [builder.option_ids["press"].index("official"), "partial"]
     assert manual["literacy"] == [builder.option_ids["literacy"].index("tertiary")]
     assert manual["assembly"] == policies["assembly"]
+    bookmark["policies"].update(assembly="free", wages="none")
+    assert builder.opening_policies("SPR", country, bookmark)[1] == {"kind": "manual"}
 
 
 @pytest.mark.parametrize(("tag", "expected"), [
@@ -100,6 +102,29 @@ def test_invalid_manual_policy(builder, category, value, error):
 def test_invalid_manual_party(builder, subtype, share, error):
     with pytest.raises(ValueError, match=rf"GER/hoi4_1939/parties\.items\.{error}"):
         builder.manual_parties("GER", {"items": [["democratic", subtype, share, "Party", "政党"]]})
+
+
+@pytest.mark.parametrize("share", [-1, 101, float("inf"), float("-inf"), float("nan"), True, "5"])
+def test_invalid_individual_share(builder, share):
+    items = [["democratic", "conservatism", 100, "First", "甲"], ["democratic", "liberalism", share, "Second", "乙"]]
+    with pytest.raises(ValueError, match=r"ENG/hoi4_1939/parties\.items\[1\]\.share"):
+        builder.manual_parties("ENG", {"items": items})
+
+
+@pytest.mark.parametrize("index", [-1, 1, 0.5, False, None])
+def test_invalid_ruling_index(builder, index):
+    with pytest.raises(ValueError, match=r"ENG/hoi4_1939/parties\.ruling"):
+        builder.manual_parties("ENG", {"items": [["democratic", "conservatism", 100, "Party", "党"]], "ruling": index})
+
+
+def test_manual_ruling_party(builder):
+    builder.game.ideologies["fascism"] = [80, 60, 40]
+    data = {"items": [["fascism", "falangism", 60, "First", "甲"], ["democratic", "liberalism", 0, "Second", "乙"],
+                      ["democratic", "conservatism", 40, "Third", "丙"]]}
+    parties = builder.manual_parties("ENG", data)
+    assert [p["name"]["en"] for p in parties if p.get("ruling")] == ["Third"]
+    parties = builder.manual_parties("ENG", {**data, "ruling": 0})
+    assert [p["name"]["en"] for p in parties if p.get("ruling")] == ["First"]
 
 
 def test_dossier_tags_and_duplicates(tmp_path):

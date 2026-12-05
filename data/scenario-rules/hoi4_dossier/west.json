@@ -508,6 +508,7 @@
           "zh": "内战结束后佛朗哥一党统治下的政治力量估计，按军队、统一党、保守派与受镇压反对派的相对影响分摊。",
           "en": "Estimated political forces under Franco’s postwar one-party rule, apportioned among the army, the unified party, conservative networks and the suppressed opposition."
         },
+        "ruling": 0,
         "items": [
           ["fascism", "falangism", 34, "FET y de las JONS (party apparatus under Franco)", "西班牙传统主义长枪党和国家工团主义进攻委员会（佛朗哥掌控的统一党机关）"],
           ["neutrality", "military_dictatorship", 33, "Nationalist military commanders", "国民军将领集团"],
