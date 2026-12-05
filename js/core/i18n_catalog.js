@@ -410,6 +410,94 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "国家精神",
     "en": "National Spirits"
   },
+  "Current government · {name}": {
+    "zh": "当前政体 · {name}",
+    "en": "Current government · {name}"
+  },
+  "Alliance · {name}": {
+    "zh": "阵营 · {name}",
+    "en": "Alliance · {name}"
+  },
+  "Opening situation, {date}": {
+    "zh": "{date} 开局资料",
+    "en": "Opening situation, {date}"
+  },
+  "Opening political forces; the current government is now {name}": {
+    "zh": "开局时的政治力量；当前政体已改为 {name}",
+    "en": "Opening political forces; the current government is now {name}"
+  },
+  "Opening ruling party · {name}": {
+    "zh": "开局执政党 · {name}",
+    "en": "Opening ruling party · {name}"
+  },
+  "Opening population and industry": {
+    "zh": "开局人口与工业",
+    "en": "Opening population and industry"
+  },
+  "{subject} of {parent}": {
+    "zh": "{parent}的{subject}",
+    "en": "{subject} of {parent}"
+  },
+  "Philippine Commonwealth": {
+    "zh": "自治邦",
+    "en": "Commonwealth"
+  },
+  "Princely State": {
+    "zh": "土邦",
+    "en": "Princely State"
+  },
+  "Administrative Region": {
+    "zh": "行政区",
+    "en": "Administrative Region"
+  },
+  "Autonomous Republic": {
+    "zh": "自治共和国",
+    "en": "Autonomous Republic"
+  },
+  "Subject territory": {
+    "zh": "领地",
+    "en": "Territory"
+  },
+  "Military Administration": {
+    "zh": "军政区",
+    "en": "Military Administration"
+  },
+  "Union Republic": {
+    "zh": "加盟共和国",
+    "en": "Union Republic"
+  },
+  "Tusi": {
+    "zh": "土司",
+    "en": "Tusi"
+  },
+  "Puppet": {
+    "zh": "傀儡政权",
+    "en": "Puppet"
+  },
+  "Crown Dependency": {
+    "zh": "王室属地",
+    "en": "Crown Dependency"
+  },
+  "Federation": {
+    "zh": "联邦成员",
+    "en": "Federation"
+  },
+  "Autonomous Oblast": {
+    "zh": "自治州",
+    "en": "Autonomous Oblast"
+  },
+  "Sovereign Ally": {
+    "zh": "主权盟国",
+    "en": "Sovereign Ally"
+  },
+  "International Zone": {
+    "zh": "国际共管区",
+    "en": "International Zone"
+  },
+  "Releasable State": {
+    "zh": "可释放国家",
+    "en": "Releasable State"
+  },
   "Party Support": {
     "zh": "政党支持率",
     "en": "Party Support"
@@ -1021,7 +1109,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Automatic country name"
   },
   "Autonomous Region": {
-    "zh": "自治区域",
+    "zh": "自治区",
     "en": "Autonomous Region"
   },
   "Autosave": {
@@ -2132,7 +2220,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Click to inspect a region or country. Press F to switch to fill before painting."
   },
   "Client State": {
-    "zh": "客户状态",
+    "zh": "附庸国",
     "en": "Client State"
   },
   "Clipboard API unavailable. The preview text is selected for manual copy.": {
@@ -2384,7 +2472,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Concentric rings"
   },
   "Condominium": {
-    "zh": "公寓",
+    "zh": "共管地",
     "en": "Condominium"
   },
   "Confirm Clear": {
@@ -3464,7 +3552,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Does not fit or is obscured in this view"
   },
   "Dominion": {
-    "zh": "统治",
+    "zh": "自治领",
     "en": "Dominion"
   },
   "Don't open": {
@@ -6237,7 +6325,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Manager types"
   },
   "Mandate": {
-    "zh": "授权",
+    "zh": "委任统治地",
     "en": "Mandate"
   },
   "Manifest and audit stay read-only here so control tuning and source truth do not get mixed.": {
@@ -8662,7 +8750,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Rainforest Emphasis"
   },
   "Raj": {
-    "zh": "拉吉",
+    "zh": "英属印度",
     "en": "Raj"
   },
   "Raster acceleration (experimental)": {
@@ -11997,7 +12085,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Unable to save the project file. Check the destination and write permission."
   },
   "Unaligned": {
-    "zh": "不结盟",
+    "zh": "未结盟",
     "en": "Unaligned"
   },
   "Unassigned": {

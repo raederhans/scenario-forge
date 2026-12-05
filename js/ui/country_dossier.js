@@ -1,3 +1,7 @@
+import { state } from "../core/state.js";
+import { subscribeChanges } from "../core/state/changes.js";
+import { on, off, STATE_BUS_EVENTS } from "../core/state/index.js";
+import { getDossierPartyIdeology } from "./country_dossier_terms.js";
 import { getCountryProfileImagePath, setDataImageSource } from "../core/country_profiles.js";
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { t } from "../core/i18n.js";
@@ -80,7 +84,7 @@ function createArc(start, share, color, active) {
   return circle;
 }
 
-function createDossierView({ scenarioId, doc, profile, zh }) {
+function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
   const text = (value) => value?.[zh ? "zh" : "en"] || "";
   const tr = (key) => t(key, "ui");
 
@@ -124,6 +128,10 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
 
   const parties = () => {
     const node = panel("Party Support", "cd-parties");
+    if (currentIdeology && profile.ideology && currentIdeology.id !== profile.ideology.replace(/_[123]$/, "")) {
+      node.firstChild.appendChild(el("span", "cd-note",
+        t("Opening political forces; the current government is now {name}", "ui", { name: currentIdeology.label })));
+    }
     const body = el("div", "cd-parties-body");
     const chart = el("div", "cd-donut");
     const svg = document.createElementNS(SVG_NS, "svg");
@@ -134,7 +142,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
     const total = sorted.reduce((sum, party) => sum + party.share, 0);
     let start = 0;
     sorted.forEach((party) => {
-      const ideology = doc.ideologies[party.ideology];
+      const ideology = getDossierPartyIdeology(party.ideology, doc.ideologies[party.ideology], zh);
       const active = party.ideology === profile.ideology;
       if (party.share) svg.appendChild(createArc(start, party.share / total, ideology.color, active));
       start += party.share / total;
@@ -142,8 +150,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
       const mark = el("b");
       mark.style.background = ideology.color;
       const copy = el("span", "", text(party.name));
-      const ideologyName = text(ideology.name) === text(party.name) ? "" : text(ideology.name);
-      copy.appendChild(el("small", "", [ideologyName, active && tr("In power")].filter(Boolean).join(" · ")));
+      copy.appendChild(el("small", "", [ideology.label, active && tr("In power")].filter(Boolean).join(" · ")));
       row.append(mark, copy, el("em", "", party.share ? `${Number(party.share.toFixed(1))}%` : ""));
       list.appendChild(row);
     });
@@ -154,7 +161,7 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
   };
 
   const economy = () => {
-    const node = panel("Economy", "cd-economy");
+    const node = panel("Opening population and industry", "cd-economy");
     const {
       type, subtype, gdp, gdp_estimated: estimated,
       civilian_factories: civilian, military_factories: military,
@@ -260,7 +267,8 @@ function createDossierView({ scenarioId, doc, profile, zh }) {
   if (profile.parties) top.appendChild(parties());
   if (profile.economy || profile.population) top.appendChild(economy());
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
-  body.appendChild(top);
+  const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
+  body.append(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })), top);
   const staff = [["Cabinet", profile.cabinet], ["Armed Forces", profile.military]].filter(([, members]) => members);
   if (staff.length) {
     const stacked = staff.length === 1 || staff.some(([, members]) => members.length > 4);
@@ -340,7 +348,7 @@ function drawTerritory(canvas, { features, owned, color }) {
   drawLand(owned, color);
 }
 
-export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, getTerritory }) {
+export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory }) {
   activeDossier?.close();
   const styled = loadStyles();
   const previouslyFocused = captureFocusOrigin(document);
@@ -356,7 +364,7 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
   const title = el("h2", "", name);
   title.id = "countryDossierTitle";
   const chips = el("div", "cd-facts");
-  facts.filter(Boolean).forEach((fact) => chips.appendChild(el("span", "", fact)));
+  facts.forEach((fact) => chips.appendChild(el("span", "", fact)));
   copy.append(title, chips);
   header.appendChild(map);
   if (flagUrl) {
@@ -370,13 +378,36 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
   closeButton.setAttribute("aria-label", t("Close", "ui"));
   setUiIcon(closeButton, "close");
   header.append(copy, closeButton);
-  dialog.append(header, createDossierView({ scenarioId, doc, profile, zh }));
+  dialog.append(header, createDossierView({ scenarioId, doc, profile, zh, currentIdeology }));
   overlay.appendChild(dialog);
   document.body.appendChild(overlay);
 
+  const projectBinding = state.projectFileBinding;
+  const unsubscribe = subscribeChanges(({ reason }) => {
+    if (reason === "history-clear" && state.projectFileBinding !== projectBinding) close();
+  });
+  const refreshContext = () => {
+    if (state.activeScenarioId !== scenarioId) close();
+    else if ((state.currentLanguage === "zh") !== zh) {
+      close();
+      reopen();
+    }
+  };
+  on(STATE_BUS_EVENTS.RENDER_COUNTRY_LIST, refreshContext);
+  const drawMap = () => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color });
+  let resizeTimer;
+  const resize = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawMap, 150);
+  };
+  globalThis.addEventListener("resize", resize);
   const close = () => {
     if (activeDossier?.dialog !== dialog) return;
     activeDossier = null;
+    unsubscribe();
+    off(STATE_BUS_EVENTS.RENDER_COUNTRY_LIST, refreshContext);
+    globalThis.removeEventListener("resize", resize);
+    clearTimeout(resizeTimer);
     document.removeEventListener("keydown", handleKeydown, true);
     overlay.remove();
     // 弹层打开期间检查器可能重绘过身份卡。
@@ -400,6 +431,6 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
   globalThis.requestAnimationFrame(() => {
     if (getActiveModal() === dialog) focusSurface(dialog);
     // 先让档案出现，再画版图；画布尺寸来自样式表。
-    styled.then(() => setTimeout(() => dialog.isConnected && drawTerritory(map, { ...getTerritory(), color }), 30));
+    styled.then(() => setTimeout(drawMap, 30));
   });
 }
