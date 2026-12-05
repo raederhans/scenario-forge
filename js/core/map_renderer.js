@@ -35,7 +35,7 @@ import { loadBathymetryImageBitmap } from "./renderer/bathymetry_texture_source.
 import { createOceanSurfacePattern } from "./renderer/ocean_surface_pattern.js";
 import { resolveWaterRegionOverride } from "./renderer/water_region_color.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
-import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision } from "./effective_country_membership.js";
+import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision, getSelectableCountry } from "./effective_country_membership.js";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "./renderer/cached_surface_coverage.js";
 import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
@@ -12070,16 +12070,9 @@ function clearInspectorLandSelection() {
 
 export function syncInspectorCountryToLandSelection(feature, featureId, hit = null, event = null) {
   if (event?.detail >= 2) return false;
-  const identity = resolveBorderIdentity(featureId, feature);
+  const identity = getSelectableCountry(resolveBorderIdentity(featureId, feature), feature);
   if (identity?.startsWith("color:")) return clearInspectorLandSelection();
-  const ownerCode = canonicalCountryCode(identity);
-  const featureCode = canonicalCountryCode(
-    ownerCode
-      || hit?.countryCode
-      || getFeatureCountryCodeNormalized(feature)
-      || getFeatureInteractionCountryCodeNormalized(feature, featureId)
-  );
-  const nextCode = ownerCode || featureCode;
+  const nextCode = identity || canonicalCountryCode(hit?.countryCode || getFeatureInteractionCountryCodeNormalized(feature, featureId));
   if (!nextCode) return false;
 
   const previousCode = canonicalCountryCode(runtimeState.selectedInspectorCountryCode);
@@ -12128,7 +12121,8 @@ function refreshInspectorDrillMembership() {
 
   if (level === "feature") {
     const id = runtimeState.inspectorSelectionFeatureId;
-    if (resolveBorderIdentity(id, runtimeState.landIndex.get(id)) === countryCode) return;
+    const feature = runtimeState.landIndex.get(id);
+    if (getSelectableCountry(resolveBorderIdentity(id, feature), feature) === countryCode) return;
   }
   const group = level === "group" && callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn",
     countryCode, null, runtimeState.inspectorSelectionGroupId);

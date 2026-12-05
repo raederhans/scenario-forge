@@ -3,6 +3,8 @@ import test from "node:test";
 import { getCountryLocateIds } from "../js/core/country_override_reset_command.js";
 import { getEffectiveCountryMembership } from "../js/core/effective_country_membership.js";
 import { getMapDataBoundary } from "../js/core/map_data_boundary.js";
+import { createPaletteLibraryOperation } from "../js/core/palette_library_operation.js";
+import { createPaletteLibraryStateAccess } from "../js/core/palette_library_state_access.js";
 import { registerColorAsProjectCountry } from "../js/core/project_country_commands.js";
 import { createBorderIdentityResolver } from "../js/core/renderer/border_identity.js";
 import { state as appState } from "../js/core/state.js";
@@ -51,6 +53,25 @@ test("paint transfers territory, including a distant island after the receiving 
   assert.deepEqual(getEffectiveCountryMembership(state, "AAA").memberIds, ["island"]);
 });
 
+for (const activeScenarioId of ["blank_base", ""]) {
+  test(`geographic selection follows paint in ${activeScenarioId || "no scenario"}`, () => {
+    const state = scenario();
+    Object.assign(state, {
+      activeScenarioId, mapSemanticMode: activeScenarioId ? "blank" : "political",
+      scenarioBaselineOwnersByFeatureId: {}, countryToFeatureIds: new Map([["GB", ["coast", "island"]]]),
+      landIndex: new Map(["coast", "island"].map(id => [id, feature(id, { country_code: "UK" })])),
+    });
+    assert.deepEqual(getEffectiveCountryMembership(state, "GB"), {
+      memberIds: ["coast", "island"], outlineIds: ["coast", "island"],
+    });
+    state.visualOverrides.island = "#0000bb";
+    assert.deepEqual(getEffectiveCountryMembership(state, "GB"), { memberIds: ["coast"], outlineIds: ["coast"] });
+    state.visualOverrides.coast = "#123456";
+    assert.deepEqual(getEffectiveCountryMembership(state, "GB"), { memberIds: [], outlineIds: [] });
+    assert.deepEqual(getEffectiveCountryMembership(state, "color:#123456").memberIds, ["coast"]);
+  });
+}
+
 test("outlines include reference and geometry-only shells and exclude Antarctic sectors", () => {
   const state = scenario();
   const baseline = "AAA_FB_001", hinted = "shell", automatic = "AAA_FB_003";
@@ -94,6 +115,24 @@ test("registration selects the project's painted territory before its first rend
   assert.deepEqual(highlight, { memberIds: ["island"], outlineIds: ["island"] });
   assert.deepEqual(getCountryLocateIds(appState, "P01"), ["island"]);
   assert.deepEqual(appState.historyPast.map(entry => entry.kind), ["register-project-country"]);
+});
+
+test("project recoloring counts unloaded painted parcels while locate only includes loaded geometry", () => {
+  Object.assign(appState, {
+    activeScenarioId: "scenario", scenarioCountriesByTag: { P01: { project_country: true, display_name: "Islands" } },
+    sovereignBaseColors: { P01: "#123456" }, visualOverrides: { coast: "#123456", island: "#123456" },
+    scenarioBaselineOwnersByFeatureId: { coast: "AAA", island: "AAA" },
+    landIndex: new Map([["coast", feature("coast")]]), refreshColorStateFn() {},
+  });
+  const operation = createPaletteLibraryOperation({
+    state: appState, ...createPaletteLibraryStateAccess(appState), captureHistoryState() {}, pushHistoryEntry() {},
+    refreshResolvedColorsForFeatures() {}, refreshColorState() {}, markDirty() {}, selectPaintColor() {},
+  });
+  const result = operation.applyColor("#654321", { countryCode: "P01" });
+  assert.equal(result.status, "applied");
+  assert.equal(result.featureCount, 2);
+  assert.deepEqual(appState.visualOverrides, { coast: "#654321", island: "#654321" });
+  assert.deepEqual(getCountryLocateIds(appState, "P01"), ["coast"]);
 });
 
 test("the inspector keeps an empty country selected and distinguishes unloaded territory", ctx => {

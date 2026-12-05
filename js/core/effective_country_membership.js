@@ -1,8 +1,14 @@
-import { getFeatureId } from "./feature_identity.js";
+import { normalizeCountryCodeAlias } from "./country_code_aliases.js";
+import { getCountryCode, getFeatureId } from "./feature_identity.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
 import { getObjectIdentityToken } from "./renderer/object_identity.js";
 import { getScenarioCountryTags } from "./state/actions/scenario_activation_actions.js";
+
+export function getSelectableCountry(identity, feature) {
+  if (identity?.startsWith("color:")) return identity;
+  return normalizeCountryCodeAlias(identity) || normalizeCountryCodeAlias(getCountryCode(feature));
+}
 
 export function getEffectiveCountryMembershipRevision(state) {
   return [
@@ -46,7 +52,7 @@ export function getEffectiveCountryMembership(state, code, { resolveBorderIdenti
     });
   }
   const { byId, shells } = getGeometryIndex(state);
-  const candidates = new Set(state.activeScenarioId
+  const candidates = new Set(state.activeScenarioId && state.mapSemanticMode !== "blank"
     ? reference.getScenarioGroupFeatureIds(code) : reference.getGeographicCountryFeatureIds(code));
   for (const id of Object.keys(state.visualOverrides || {})) {
     if (reference.hasScenarioFeature(id) || state.landIndex?.has(id) || byId?.has(id)
@@ -57,7 +63,8 @@ export function getEffectiveCountryMembership(state, code, { resolveBorderIdenti
   const memberIds = [], outlineIds = [];
   for (const id of candidates) {
     const feature = byId?.get(id) || state.landIndex?.get(id);
-    if (feature?.properties?.detail_tier === "antarctic_sector" || resolveBorderIdentity(id, feature) !== code) continue;
+    if (feature?.properties?.detail_tier === "antarctic_sector"
+      || getSelectableCountry(resolveBorderIdentity(id, feature), feature) !== code) continue;
     outlineIds.push(id);
     if (!isShell(id, feature)) memberIds.push(id);
   }

@@ -1,4 +1,4 @@
-import { applyColorReplacement, withCountryColorReplacement } from "./replace_color_command.js";
+import { applyColorReplacement, replacementScope, withCountryColorReplacement } from "./replace_color_command.js";
 import { normalizeHexColor } from "./palette_manager.js";
 import { getLegendPaintColors } from "./legend_state_normalizers.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
@@ -6,7 +6,7 @@ import { migrateLegendColorState } from "./state/actions/legend_actions.js";
 import { createPaletteOwnerResolver } from "./palette_country_targets.js";
 import { isProjectCountry } from "./project_countries.js";
 import { recolorProjectCountry } from "./project_country_commands.js";
-import { getCountryLocateIds } from "./country_override_reset_command.js";
+import { getRiverPartitionIndex } from "./river_paint/partition_model.js";
 
 // The composition root supplies history, refresh, and synchronous paint selection.
 // Recent-color feedback and the final render follow the applied result.
@@ -56,10 +56,18 @@ export function createPaletteLibraryOperation({
     const target = explicitCountry ? { type: "owner", ownerCode: explicitCountry } : getApplyTarget();
     if (!target) return { status: "no-target" };
     if (target.type === "owner" && isProjectCountry(state, target.ownerCode)) {
+      const scope = explicitCountry && replacementScope(state, state.sovereignBaseColors[explicitCountry]);
       if (!recolorProjectCountry(target.ownerCode, color)) return { status: "no-target" };
       selectPaintColor(color);
-      return { status: "applied", color, target, ...(explicitCountry
-        ? { featureCount: getCountryLocateIds(state, explicitCountry).length, preservedCount: 0 } : {}) };
+      const result = { status: "applied", color, target };
+      if (!scope) return result;
+      const parcels = new Set(scope.featureIds);
+      const cells = getRiverPartitionIndex(state.riverPaint?.pack)?.cells;
+      for (const id of scope.riverCellIds) {
+        const parent = cells?.get(id)?.parentId;
+        if (parent) parcels.add(parent);
+      }
+      return { ...result, featureCount: parcels.size, preservedCount: 0 };
     }
     const countryIds = explicitCountry ? getCountryFeatureIds(explicitCountry) : [];
     if (explicitCountry && !countryIds.length) return { status: "no-target" };

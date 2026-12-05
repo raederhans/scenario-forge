@@ -7,6 +7,7 @@ import { resolveDataUrl } from "../core/data_base_url.js";
 import { commitFeaturePaint } from "../core/feature_paint_commands.js";
 import { initEditorWorkspace } from "./editor_workspace.js";
 import { getMapDataBoundary } from "../core/map_data_boundary.js";
+import { getSelectableCountry } from "../core/effective_country_membership.js";
 import { findCountryGroupForFeature, getGroupDisplayLabel, getHierarchyGroupsForCode as getGeographicHierarchyGroups } from "../core/country_group_provider.js";
 // Sidebar UI (Phase 13)
 import {
@@ -390,11 +391,14 @@ export function registerInspectorGroupResolver(getCountryState) {
       : findCountryGroupForFeature(systems, systemId, featureId);
     if (!group) return null;
     const resolveIdentity = runtimeState.resolveBorderIdentityFn;
+    const geographicGroups = !runtimeState.activeScenarioId || runtimeState.mapSemanticMode === "blank";
     const children = group.children.filter(id => {
       const feature = runtimeState.landIndex.get(id);
-      const referenceOwner = runtimeState.activeScenarioId || runtimeState.mapSemanticMode === "blank"
-        ? getFeatureOwnerCode(feature || id) : getSharedFeatureCountryCode(feature);
-      return referenceOwner === code && resolveIdentity(id, feature) === code;
+      if (geographicGroups && runtimeState.visualOverrides?.[id]) {
+        const origin = getSharedFeatureCountryCode(feature);
+        if (origin && origin !== code) return false;
+      }
+      return getSelectableCountry(resolveIdentity(id, feature), feature) === code;
     });
     if (!children.length || (featureId && !children.includes(featureId))) return null;
     return { id: group.id, label: getGroupDisplayLabel(group, runtimeState.currentLanguage, getDirectGeoLabel), children };

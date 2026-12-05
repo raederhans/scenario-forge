@@ -102,6 +102,19 @@ test("acquired land stays a single parcel and undoing the transfer returns selec
   assertSelection("country", "AA", []);
 });
 
+test("blank maps drill through geography and unrelated paint keeps the selected parcel", () => {
+  setup("geographic", "blank");
+  state.scenarioBaselineOwnersByFeatureId = {};
+  clickLand("g1");
+  clickLand("g1");
+  assertSelection("group", "AA", members);
+  clickLand("g1");
+  paint(["g2"]);
+  assertSelection("feature", "AA", ["g1"]);
+  paint(["g1"]);
+  assertSelection("country", "AA", []);
+});
+
 test("the group fill button paints all reference children after a drill query clips the group", ctx => {
   const { add, doc } = harness(ctx);
   const countries = setup("scenario_districts");
