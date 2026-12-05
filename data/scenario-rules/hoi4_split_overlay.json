@@ -4316,8 +4316,8 @@
         "hoi4_1939"
       ],
       "tag": "SUM",
-      "name_en": "Sumatra Debug Region",
-      "name_zh": "苏门答腊调试大区",
+      "name_en": "Sumatra",
+      "name_zh": "苏门答腊",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#e6ad87",
@@ -4346,8 +4346,8 @@
         "hoi4_1939"
       ],
       "tag": "BOR",
-      "name_en": "Dutch Borneo Debug Region",
-      "name_zh": "荷属婆罗洲调试大区",
+      "name_en": "Dutch Borneo",
+      "name_zh": "荷属婆罗洲",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#f9bd95",
@@ -4371,8 +4371,8 @@
         "hoi4_1939"
       ],
       "tag": "CEL",
-      "name_en": "Celebes Debug Region",
-      "name_zh": "西里伯斯调试大区",
+      "name_en": "Celebes",
+      "name_zh": "西里伯斯",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#c28d60",
@@ -4397,8 +4397,8 @@
         "hoi4_1939"
       ],
       "tag": "LSI",
-      "name_en": "Lesser Sunda Debug Region",
-      "name_zh": "小巽他调试大区",
+      "name_en": "Lesser Sunda Islands",
+      "name_zh": "小巽他群岛",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#f1b078",
@@ -4420,8 +4420,8 @@
         "hoi4_1939"
       ],
       "tag": "MLK",
-      "name_en": "Moluccas Debug Region",
-      "name_zh": "马鲁古调试大区",
+      "name_en": "Moluccas",
+      "name_zh": "马鲁古",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#d69569",
@@ -4442,8 +4442,8 @@
         "hoi4_1939"
       ],
       "tag": "WNG",
-      "name_en": "Dutch New Guinea Debug Region",
-      "name_zh": "荷属新几内亚调试大区",
+      "name_en": "Dutch New Guinea",
+      "name_zh": "荷属新几内亚",
       "parent_owner_tag": "INS",
       "subject_kind": "administrative_region",
       "color_hex": "#d49f75",
@@ -7293,8 +7293,8 @@
         "hoi4_1936"
       ],
       "tag": "HTY",
-      "name_en": "Alexandretta Autonomous Sanjak Debug Region",
-      "name_zh": "亚历山大勒塔自治专区调试分区",
+      "name_en": "Alexandretta Autonomous Sanjak",
+      "name_zh": "亚历山大勒塔自治专区",
       "parent_owner_tag": "FRA",
       "subject_kind": "autonomous_region",
       "select": {
@@ -7375,8 +7375,8 @@
         "hoi4_1936"
       ],
       "tag": "WDN",
-      "name_en": "Western Aden Protectorate Debug Region",
-      "name_zh": "西亚丁保护地调试分区",
+      "name_en": "Western Aden Protectorate",
+      "name_zh": "西亚丁保护地",
       "parent_owner_tag": "ENG",
       "subject_kind": "protectorate",
       "select": {
@@ -7397,8 +7397,8 @@
         "hoi4_1939"
       ],
       "tag": "WDN",
-      "name_en": "Western Aden Protectorate Debug Region",
-      "name_zh": "西亚丁保护地调试分区",
+      "name_en": "Western Aden Protectorate",
+      "name_zh": "西亚丁保护地",
       "parent_owner_tag": "ENG",
       "subject_kind": "protectorate",
       "select": {
@@ -7419,8 +7419,8 @@
         "hoi4_1936"
       ],
       "tag": "EDN",
-      "name_en": "Eastern Aden Protectorate Debug Region",
-      "name_zh": "东亚丁保护地调试分区",
+      "name_en": "Eastern Aden Protectorate",
+      "name_zh": "东亚丁保护地",
       "parent_owner_tag": "ENG",
       "subject_kind": "protectorate",
       "select": {
@@ -7440,8 +7440,8 @@
         "hoi4_1939"
       ],
       "tag": "EDN",
-      "name_en": "Eastern Aden Protectorate Debug Region",
-      "name_zh": "东亚丁保护地调试分区",
+      "name_en": "Eastern Aden Protectorate",
+      "name_zh": "东亚丁保护地",
       "parent_owner_tag": "ENG",
       "subject_kind": "protectorate",
       "select": {
@@ -7551,8 +7551,8 @@
         "hoi4_1936"
       ],
       "tag": "LOL",
-      "name_en": "Liangshan Yi Clan Debug Region",
-      "name_zh": "凉山彝族家支调试分区",
+      "name_en": "Liangshan Yi Clans",
+      "name_zh": "凉山彝族家支",
       "parent_owner_tag": "CHU",
       "subject_kind": "autonomous_region",
       "select": {
@@ -7595,8 +7595,8 @@
         "hoi4_1939"
       ],
       "tag": "LOL",
-      "name_en": "Liangshan Yi Clan Debug Region",
-      "name_zh": "凉山彝族家支调试分区",
+      "name_en": "Liangshan Yi Clans",
+      "name_zh": "凉山彝族家支",
       "parent_owner_tag": "SIC",
       "subject_kind": "autonomous_region",
       "select": {
@@ -7640,8 +7640,8 @@
         "hoi4_1939"
       ],
       "tag": "JRG",
-      "name_en": "Gyalrong Four Chiefdoms Debug Region",
-      "name_zh": "嘉绒四土调试分区",
+      "name_en": "Gyalrong Four Chiefdoms",
+      "name_zh": "嘉绒四土",
       "parent_owner_tag": "CHI",
       "subject_kind": "tusi",
       "select": {
@@ -9010,8 +9010,8 @@
         "hoi4_1939"
       ],
       "tag": "TRH",
-      "name_en": "Hor Chiefdoms Debug Region",
-      "name_zh": "霍尔诸部调试区",
+      "name_en": "Hor Chiefdoms",
+      "name_zh": "霍尔诸部",
       "parent_owner_tag": "SIC",
       "subject_kind": "tusi",
       "color_hex": "#607aa4",
@@ -9106,8 +9106,8 @@
         "hoi4_1939"
       ],
       "tag": "GLG",
-      "name_en": "Golok Tribes Debug Region",
-      "name_zh": "果洛诸部调试区",
+      "name_en": "Golok Tribes",
+      "name_zh": "果洛诸部",
       "parent_owner_tag": "QMA",
       "subject_kind": "autonomous_region",
       "color_hex": "#82894b",
@@ -9134,8 +9134,8 @@
         "hoi4_1939"
       ],
       "tag": "YSH",
-      "name_en": "Yushu Tribes Debug Region",
-      "name_zh": "玉树诸部调试区",
+      "name_en": "Yushu Tribes",
+      "name_zh": "玉树诸部",
       "parent_owner_tag": "QMA",
       "subject_kind": "autonomous_region",
       "color_hex": "#a1a969",
@@ -9185,8 +9185,8 @@
         "hoi4_1939"
       ],
       "tag": "ABY",
-      "name_en": "Abyan States Debug Region",
-      "name_zh": "阿比扬诸邦调试区",
+      "name_en": "Abyan States",
+      "name_zh": "阿比扬诸邦",
       "parent_owner_tag": "WDN",
       "subject_kind": "protectorate",
       "color_hex": "#ce7185",
@@ -9208,8 +9208,8 @@
         "hoi4_1939"
       ],
       "tag": "SHW",
-      "name_en": "Shabwah States Debug Region",
-      "name_zh": "沙卜瓦诸邦调试区",
+      "name_en": "Shabwah States",
+      "name_zh": "沙卜瓦诸邦",
       "parent_owner_tag": "WDN",
       "subject_kind": "protectorate",
       "color_hex": "#a84161",
@@ -9231,8 +9231,8 @@
         "hoi4_1939"
       ],
       "tag": "HDM",
-      "name_en": "Hadramawt States Debug Region",
-      "name_zh": "哈德拉毛诸邦调试区",
+      "name_en": "Hadramawt States",
+      "name_zh": "哈德拉毛诸邦",
       "parent_owner_tag": "EDN",
       "subject_kind": "protectorate",
       "color_hex": "#d88b9d",
@@ -9648,8 +9648,8 @@
         "hoi4_1936"
       ],
       "tag": "ATA",
-      "name_en": "Unclaimed Antarctic Debug Region",
-      "name_zh": "南极未主张调试区",
+      "name_en": "Unclaimed Antarctic Territory",
+      "name_zh": "南极未主张地区",
       "color_hex": "#b9c2cc",
       "select": {
         "feature_ids": [
@@ -9670,8 +9670,8 @@
         "hoi4_1939"
       ],
       "tag": "ATA",
-      "name_en": "Unclaimed Antarctic Debug Region",
-      "name_zh": "南极未主张调试区",
+      "name_en": "Unclaimed Antarctic Territory",
+      "name_zh": "南极未主张地区",
       "color_hex": "#b9c2cc",
       "select": {
         "feature_ids": [

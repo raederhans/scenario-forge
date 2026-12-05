@@ -11,8 +11,8 @@
       "zh": "阿布扎比酋长国"
     },
     "ABY": {
-      "en": "Abyan States Debug Region",
-      "zh": "阿比扬诸邦调试区"
+      "en": "Abyan States",
+      "zh": "阿比扬诸邦"
     },
     "ADN": {
       "en": "Aden Colony",
@@ -87,8 +87,8 @@
       "zh": "澳大利亚联邦"
     },
     "ATA": {
-      "en": "Unclaimed Antarctic Debug Region",
-      "zh": "南极未主张调试区"
+      "en": "Unclaimed Antarctic Territory",
+      "zh": "南极未主张地区"
     },
     "AUS": {
       "en": "Federal State of Austria",
@@ -155,8 +155,8 @@
       "zh": "波希米亚和摩拉维亚保护国"
     },
     "BOR": {
-      "en": "Dutch Borneo Debug Region",
-      "zh": "荷属婆罗洲调试大区"
+      "en": "Dutch Borneo",
+      "zh": "荷属婆罗洲"
     },
     "BOT": {
       "en": "Bechuanaland Protectorate",
@@ -219,8 +219,8 @@
       "zh": "川军邓锡侯部"
     },
     "CEL": {
-      "en": "Celebes Debug Region",
-      "zh": "西里伯斯调试大区"
+      "en": "Celebes",
+      "zh": "西里伯斯"
     },
     "CEY": {
       "en": "British Ceylon",
@@ -347,8 +347,8 @@
       "zh": "厄瓜多尔共和国"
     },
     "EDN": {
-      "en": "Eastern Aden Protectorate Debug Region",
-      "zh": "东亚丁保护地调试分区"
+      "en": "Eastern Aden Protectorate",
+      "zh": "东亚丁保护地"
     },
     "EGY": {
       "en": "Kingdom of Egypt",
@@ -439,8 +439,8 @@
       "zh": "黄金海岸殖民地"
     },
     "GLG": {
-      "en": "Golok Tribes Debug Region",
-      "zh": "果洛诸部调试区"
+      "en": "Golok Tribes",
+      "zh": "果洛诸部"
     },
     "GMA": {
       "en": "Hexi Ma Clique",
@@ -499,8 +499,8 @@
       "zh": "冀察政务委员会"
     },
     "HDM": {
-      "en": "Hadramawt States Debug Region",
-      "zh": "哈德拉毛诸邦调试区"
+      "en": "Hadramawt States",
+      "zh": "哈德拉毛诸邦"
     },
     "HKG": {
       "en": "Hong Kong",
@@ -531,8 +531,8 @@
       "zh": "塞拉利昂保护地"
     },
     "HTY": {
-      "en": "Alexandretta Autonomous Sanjak Debug Region",
-      "zh": "亚历山大勒塔自治专区调试分区"
+      "en": "Alexandretta Autonomous Sanjak",
+      "zh": "亚历山大勒塔自治专区"
     },
     "HUN": {
       "en": "Kingdom of Hungary",
@@ -655,8 +655,8 @@
       "zh": "外约旦酋长国"
     },
     "JRG": {
-      "en": "Gyalrong Four Chiefdoms Debug Region",
-      "zh": "嘉绒四土调试分区"
+      "en": "Gyalrong Four Chiefdoms",
+      "zh": "嘉绒四土"
     },
     "JSC": {
       "en": "Japanese-Occupied South China",
@@ -787,12 +787,12 @@
       "zh": "立陶宛共和国"
     },
     "LOL": {
-      "en": "Liangshan Yi Clan Debug Region",
-      "zh": "凉山彝族家支调试分区"
+      "en": "Liangshan Yi Clans",
+      "zh": "凉山彝族家支"
     },
     "LSI": {
-      "en": "Lesser Sunda Debug Region",
-      "zh": "小巽他调试大区"
+      "en": "Lesser Sunda Islands",
+      "zh": "小巽他群岛"
     },
     "LSP": {
       "en": "Lusambo Province",
@@ -843,8 +843,8 @@
       "zh": "马尔代夫苏丹国"
     },
     "MLK": {
-      "en": "Moluccas Debug Region",
-      "zh": "马鲁古调试大区"
+      "en": "Moluccas",
+      "zh": "马鲁古"
     },
     "MLN": {
       "en": "Menglian Pacification Commission",
@@ -1119,8 +1119,8 @@
       "zh": "萨基亚哈姆拉"
     },
     "SHW": {
-      "en": "Shabwah States Debug Region",
-      "zh": "沙卜瓦诸邦调试区"
+      "en": "Shabwah States",
+      "zh": "沙卜瓦诸邦"
     },
     "SHX": {
       "en": "Shanxi Clique",
@@ -1215,8 +1215,8 @@
       "zh": "英埃苏丹"
     },
     "SUM": {
-      "en": "Sumatra Debug Region",
-      "zh": "苏门答腊调试大区"
+      "en": "Sumatra",
+      "zh": "苏门答腊"
     },
     "SUR": {
       "en": "Suriname",
@@ -1295,8 +1295,8 @@
       "zh": "特里普拉"
     },
     "TRH": {
-      "en": "Hor Chiefdoms Debug Region",
-      "zh": "霍尔诸部调试区"
+      "en": "Hor Chiefdoms",
+      "zh": "霍尔诸部"
     },
     "TRI": {
       "en": "Trinidad and Tobago",
@@ -1359,12 +1359,12 @@
       "zh": "法属印度支那联邦"
     },
     "WDN": {
-      "en": "Western Aden Protectorate Debug Region",
-      "zh": "西亚丁保护地调试分区"
+      "en": "Western Aden Protectorate",
+      "zh": "西亚丁保护地"
     },
     "WNG": {
-      "en": "Dutch New Guinea Debug Region",
-      "zh": "荷属新几内亚调试大区"
+      "en": "Dutch New Guinea",
+      "zh": "荷属新几内亚"
     },
     "WTO": {
       "en": "British Togoland",
@@ -1387,8 +1387,8 @@
       "zh": "日惹苏丹国"
     },
     "YSH": {
-      "en": "Yushu Tribes Debug Region",
-      "zh": "玉树诸部调试区"
+      "en": "Yushu Tribes",
+      "zh": "玉树诸部"
     },
     "YT": {
       "en": "Colony of Mayotte",

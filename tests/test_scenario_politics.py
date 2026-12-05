@@ -24,8 +24,8 @@ class PoliticsTests(unittest.TestCase):
 
     def test_nested_else(self):
         for condition, expected in (
-            ('has_dlc = "A"', "neutrality"),
-            ('nOt = { has_dlc = "A" }', "fascism"),
+            ('has_dlc = "A"', "fascism"),
+            ('nOt = { has_dlc = "A" }', "neutrality"),
         ):
             with self.subTest(condition=condition):
                 politics, _, audit = self.evaluate('IF = { LIMIT = { ' + condition + ' } set_politics = { ruling_party = fascism } ELSE = { set_politics = { ruling_party = neutrality } } }')
@@ -49,6 +49,16 @@ class PoliticsTests(unittest.TestCase):
         self.assertEqual(result["alliances"]["allies"]["member_count"], 3)
         self.assertEqual(audit["alliance_members"]["allies"], ["RAJ", "SIA", "SUB"])
         self.assertEqual(audit["unmatched_members"], [])
+
+    def test_hoi4_profiles_follow_scenario_politics(self):
+        data = Path(__file__).resolve().parents[1] / "data"
+        for scenario in ("hoi4_1936", "hoi4_1939"):
+            countries = json.loads((data / "scenarios" / scenario / "countries.json").read_bytes())["countries"]
+            profiles = json.loads((data / "country_profiles/v1" / f"{scenario}.json").read_bytes())["countries"]
+            for tag, profile in profiles.items():
+                with self.subTest(scenario=scenario, tag=tag):
+                    self.assertEqual(profile["ideology"], countries[tag]["ruling_ideology"])
+                    self.assertIn(profile["parties_source"], ("own", "parent", "default", "manual"))
 
     def test_tno_ideologies_match_country_profiles(self):
         data = Path(__file__).resolve().parents[1] / "data"

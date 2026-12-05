@@ -1,0 +1,583 @@
+{
+  "ENG": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "鲍德温在1935年11月的大选中保住了国民政府的多数，艾德礼领导的工党则从上届惨败中收复了许多选区。12月，霍尔与赖伐尔拟议的埃塞俄比亚分割方案曝光，霍尔辞去外交大臣职务，艾登接掌外交部。",
+        "en": "The November 1935 election preserved Baldwin’s National Government majority, while Attlee’s Labour Party recovered many seats lost in 1931. In December the disclosure of Hoare and Laval’s plan to partition Ethiopia cost Hoare his post as Foreign Secretary. Anthony Eden took his place."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年11月14日英国下议院大选，各党当选席数占615席的比例。",
+          "en": "Seats won in the UK general election of 14 November 1935, as a share of all 615 Commons seats."
+        },
+        "items": [
+          ["democratic", "conservatism", 62.93, "Conservative and Unionist Party", "保守与统一党"],
+          ["democratic", "social_democracy", 25.04, "Labour Party", "工党"],
+          ["democratic", "liberalism", 5.37, "Liberal National Party", "自由国民党"],
+          ["democratic", "liberalism", 3.41, "Liberal Party", "自由党"],
+          ["democratic", "social_democracy", 1.3, "National Labour Organisation", "国民工党组织"],
+          ["democratic", "democratic_socialism", 0.65, "Independent Labour Party", "独立工党"],
+          ["communism", "marxism_leninism", 0.16, "Communist Party of Great Britain", "大不列颠共产党"],
+          ["democratic", "regionalism", 1.14, "Other members, including independents and Irish nationalists", "其余议员（含独立人士与爱尔兰民族主义者）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["segregation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["sectoral", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "partial"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "strict"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "张伯伦已在3月向波兰作出安全保证，5月通过的《军事训练法》要求首批适龄青年服役六个月。8月12日，德拉克斯海军上将率英国军事代表团在莫斯科与法国、苏联代表商谈三国军事合作。",
+        "en": "Chamberlain gave Poland a security guarantee in March. The Military Training Act passed in May required the first cohort of young men to serve for six months. On 12 August Admiral Drax led the British delegation into talks in Moscow with French and Soviet representatives on military cooperation."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1935年11月14日英国下议院大选，各党当选席数占615席的比例。",
+          "en": "Seats won in the UK general election of 14 November 1935, as a share of all 615 Commons seats."
+        },
+        "items": [
+          ["democratic", "conservatism", 62.93, "Conservative and Unionist Party", "保守与统一党"],
+          ["democratic", "social_democracy", 25.04, "Labour Party", "工党"],
+          ["democratic", "liberalism", 5.37, "Liberal National Party", "自由国民党"],
+          ["democratic", "liberalism", 3.41, "Liberal Party", "自由党"],
+          ["democratic", "social_democracy", 1.3, "National Labour Organisation", "国民工党组织"],
+          ["democratic", "democratic_socialism", 0.65, "Independent Labour Party", "独立工党"],
+          ["communism", "marxism_leninism", 0.16, "Communist Party of Great Britain", "大不列颠共产党"],
+          ["democratic", "regionalism", 1.14, "Other members, including independents and Irish nationalists", "其余议员（含独立人士与爱尔兰民族主义者）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "general"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["tolerant_establishment", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["equal_in_law", "partial"],
+        "colonial_status": ["segregation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["restricted", "partial"],
+        "wages": ["sectoral", "general"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "general"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "partial"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "partial"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "保守党、自由国民党和国民工党同属国民政府，按各自当选席数分列。两次书签之间没有下议院大选，补选和议员转党不改变这里的选举结果。余项含选区性力量及独立议员，地方自治主义仅代表其中的爱尔兰民族主义议员。",
+      "普选反映男女同在21岁取得投票权。大学选区及营业场所资格仍允许部分选民复数投票。1927年《劳资争议与工会法》限制同情性罢工，合法工会仍可谈判工资。",
+      "疾病保险主要覆盖缴费雇员。工时按工厂惯例及受管行业近似。殖民等级与劳役取部分属地情况。1939年难民入境仍需审查，儿童运输计划为有担保的儿童开了专门通道。",
+      "两个书签的首相分别为鲍德温、张伯伦。第二栏展示君主，分别为乔治五世、乔治六世。各部大臣及陆海空三军参谋长均与书签相符。"
+    ]
+  },
+  "FRA": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "赖伐尔兼任部长会议主席和外交部长。为维持法郎金平价，政府在1935年用法令削减公务员薪金和公共支出。到12月，他与英国外交大臣霍尔拟定的埃塞俄比亚分割方案曝光，又在众议院受到质询。",
+        "en": "Laval holds both the premiership and the foreign affairs portfolio. His government cut public salaries and expenditure by decree in 1935 to defend the franc’s gold parity. In December the Chamber challenged him over the leaked plan he and Britain’s Foreign Secretary Hoare had drawn up to partition Ethiopia."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1932年5月1日、8日法国众议院选举，按当选议席归并党系，取整至约数。",
+          "en": "Approximate shares of seats won in the French Chamber elections of 1 and 8 May 1932, grouped by political family and rounded to whole percentages."
+        },
+        "items": [
+          ["democratic", "conservatism", 42, "Centre and right republicans and independents (including the Democratic Alliance and Republican Federation)", "中间派、右翼共和派与独立派（含民主联盟、共和联盟）"],
+          ["democratic", "radicalism", 26, "Radical and Radical-Socialist Party", "共和激进与激进社会党"],
+          ["democratic", "democratic_socialism", 22, "French Section of the Workers’ International (SFIO)", "工人国际法国支部"],
+          ["democratic", "social_liberalism", 8, "Republican Socialists and other independent left republicans", "共和社会党人与其他独立左翼共和派"],
+          ["communism", "marxism_leninism", 2, "French Communist Party (PCF)", "法国共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["laicite", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "general"],
+        "refugees": ["vetted", "partial"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["gold_standard", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["smallholders", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["naval_treaty", "strict"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "tertiary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "达拉第仍是部长会议主席，布鲁姆任内确立的每周四十小时工时在雷诺的法令下已有了加班豁免，军需工厂得以延长生产时间。法国担保波兰的安全，杜芒克将军率领的法国代表团已于8月12日在莫斯科与英国、苏联军方开始会谈。",
+        "en": "Daladier remains premier. Reynaud’s decrees have loosened the forty-hour week introduced under Blum, allowing armaments factories to work overtime. France stands by its commitment to Poland, and General Doumenc’s delegation opened military talks with Britain and the Soviet Union in Moscow on 12 August."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1936年4月26日、5月3日法国众议院选举，按当选议席归并党系，取整至约数。",
+          "en": "Approximate shares of seats won in the French Chamber elections of 26 April and 3 May 1936, grouped by political family and rounded to whole percentages."
+        },
+        "items": [
+          ["democratic", "radicalism", 18, "Radical and Radical-Socialist Party", "共和激进与激进社会党"],
+          ["democratic", "democratic_socialism", 24, "French Section of the Workers’ International (SFIO)", "工人国际法国支部"],
+          ["communism", "marxism_leninism", 12, "French Communist Party (PCF)", "法国共产党"],
+          ["democratic", "social_democracy", 8, "Socialist Republican Union and other smaller left groups", "社会主义共和联盟与其他左翼小党"],
+          ["democratic", "conservatism", 38, "Centre and right republicans and independents (including the Democratic Alliance and Republican Federation)", "中间派、右翼共和派与独立派（含民主联盟、共和联盟）"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["manhood", "strict"],
+        "press": ["free", "general"],
+        "assembly": ["free", "partial"],
+        "religion": ["laicite", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["vetted", "general"],
+        "health": ["sickness_insurance", "general"],
+        "education": ["compulsory_primary", "strict"],
+        "penal": ["prisons", "general"],
+        "women": ["working", "strict"],
+        "minorities": ["assimilation", "partial"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["collective", "general"],
+        "workhours": ["forty", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "general"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["colonial", "general"],
+        "monetary": ["managed", "general"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["state_holding", "partial"],
+        "land": ["price_support", "partial"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "general"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "assembly_lines",
+        "agriculture": "early_machines",
+        "research": "advanced",
+        "literacy": "tertiary",
+        "public_health": "developed",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [],
+    "notes": [
+      "两轮选举中存在跨党退选和地方联盟，按当选时的党系作整数近似。中右翼合项包括民主联盟的自由保守派、共和联盟及独立议员。各组席位不等于对某届内阁的信任票。",
+      "1936年元旦的赖伐尔是独立政治人物，其内阁有赫里欧等激进党人和中右翼共和派参加。1939年达拉第出自激进党。议席最多的工人国际法国支部已在政府之外。",
+      "法国本土妇女尚无全国选举权。政教分离按本土多数地区记，阿尔萨斯与摩泽尔保留协约制度。殖民地的臣民身份、土著法令与征用劳役另列。",
+      "1939年的产业控股反映国家掌握铁路运营公司多数股权及部分军工国有化。谷物统购与价格支持以小麦为主。西班牙难民大批越境后，法国在南部设营集中安置、拘留其中一部分人。",
+      "第二栏在两期均为共和国总统勒布伦。甘末林按陆军最高指挥层列入。航空部长与空军总参谋长是两个职位，1936年元旦皮若的具体任职界线缺乏独立任命材料可核。"
+    ]
+  },
+  "USA": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "罗斯福在1935年签署《全国劳资关系法》，工人组织工会和集体谈判从此有了联邦法律保障。工程振兴署已开始雇用失业者修路、建校。8月通过的《社会保障法》也定下联邦老年保险的框架，工资税尚未开征。",
+        "en": "Roosevelt signed the National Labor Relations Act in 1935, giving workers federal protection for organizing unions and bargaining collectively. The Works Progress Administration is hiring unemployed people to build roads and schools. The Social Security Act passed in August established federal old-age insurance, though payroll tax collection has yet to begin."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1934年美国中期选举，按联邦众议院全部435个有表决权席位的当选结果计算。",
+          "en": "Seats won in the US House of Representatives at the 1934 midterms, as a share of all 435 voting seats."
+        },
+        "items": [
+          ["democratic", "social_liberalism", 74.02, "Democratic Party", "民主党"],
+          ["democratic", "conservatism", 23.68, "Republican Party", "共和党"],
+          ["democratic", "social_liberalism", 1.61, "Wisconsin Progressive Party", "威斯康星进步党"],
+          ["democratic", "agrarianism", 0.69, "Minnesota Farmer–Labor Party", "明尼苏达农工党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "partial"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["laicite", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["quota", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["secondary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["sectoral", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["public_works", "general"],
+        "pensions": ["contributory", "nominal"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "strict"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "advanced",
+        "agriculture": "tractors",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "1938年中期选举后，民主党仍控制国会两院，但共和党与南方民主党人的合作已让罗斯福更难通过新的支出法案。8月10日，总统签署《社会保障法》修正案，将配偶、子女和遗属纳入保障，并将首批月度老年给付提前至1940年。",
+        "en": "Democrats still control both houses after the 1938 midterms, but cooperation between Republicans and southern Democrats has made it harder for Roosevelt to win new spending authority. On 10 August he signed Social Security amendments extending benefits to dependants and survivors and moving the first monthly old-age payments forward to 1940."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1938年美国中期选举，按联邦众议院全部435个有表决权席位的当选结果计算。",
+          "en": "Seats won in the US House of Representatives at the 1938 midterms, as a share of all 435 voting seats."
+        },
+        "items": [
+          ["democratic", "social_liberalism", 60.23, "Democratic Party", "民主党"],
+          ["democratic", "conservatism", 38.85, "Republican Party", "共和党"],
+          ["democratic", "social_liberalism", 0.46, "Wisconsin Progressive Party", "威斯康星进步党"],
+          ["democratic", "agrarianism", 0.23, "Minnesota Farmer–Labor Party", "明尼苏达农工党"],
+          ["democratic", "social_democracy", 0.23, "American Labor Party", "美国劳工党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "strict"],
+        "franchise": ["universal", "partial"],
+        "press": ["free", "general"],
+        "assembly": ["free", "general"],
+        "religion": ["laicite", "general"],
+        "policing": ["civil_police", "general"],
+        "immigration": ["quota", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "partial"],
+        "education": ["secondary", "general"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "general"],
+        "minorities": ["racial_laws", "strict"],
+        "colonial_status": ["assimilation", "partial"],
+        "homosexuality": ["criminal", "general"],
+        "unions": ["free", "general"],
+        "wages": ["national", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["insurance", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "general"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["managed", "strict"],
+        "income_tax": ["progressive", "general"],
+        "industry_control": ["light", "general"],
+        "land": ["price_support", "general"],
+        "training": ["schooling", "general"],
+        "civil_military": ["civilian_control", "strict"],
+        "arms_limits": ["naval_treaty", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "professional",
+        "industrial_base": "powerhouse",
+        "industrial_equipment": "advanced",
+        "agriculture": "tractors",
+        "research": "leading",
+        "literacy": "tertiary",
+        "public_health": "advanced",
+        "administration": "efficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1936",
+        "current": "Harold L. Ickes",
+        "suggested": "Homer S. Cummings（霍默·卡明斯）",
+        "basis": "按国内执法职能应列司法部长。卡明斯于1933年3月就任，联邦调查局隶属司法部。伊克斯当时的内政部主管公地、资源与印第安事务。"
+      },
+      {
+        "post": "security_minister",
+        "bookmark": "hoi4_1939",
+        "current": "Harold L. Ickes",
+        "suggested": "Frank Murphy（弗兰克·墨菲）",
+        "basis": "1939年1月墨菲接替卡明斯任司法部长，负责联邦司法部和调查局。伊克斯仍掌内政部。"
+      },
+      {
+        "post": "army_chief",
+        "bookmark": "hoi4_1939",
+        "current": "Malin Craig",
+        "suggested": "George C. Marshall (acting)（乔治·马歇尔，代理）",
+        "basis": "克雷格尚保有陆军参谋长职衔，但已开始退休前休假。马歇尔自1939年7月1日起代理，9月1日正式接任。若按实际履职者列名，8月14日应标代理。"
+      }
+    ],
+    "notes": [
+      "联邦实行总统制。原型表中 parliamentary 的大多数政策适用于美国，故借用此原型。第二人物栏按副总统核对，两期均为加纳。",
+      "1934年的众议院席数依次为322、103、7、3。1938年为262、169、2、1、1。民主党的细分类型以罗斯福执政联盟为准，同一党名也包括反对部分新政的南方保守派。",
+      "南方多州以人头税、识字测试和白人初选限制黑人公民投票，种族立法项同时反映吉姆·克劳隔离制度。海外领地法律地位各异，菲律宾于1935年成立自治邦，波多黎各居民已获美国公民身份。",
+      "1936年工资、工时档位仅代表部分州和行业。到1939年8月，《公平劳动标准法》已为适用行业规定每小时25美分的联邦底薪，每周超过44小时须付加班费。农业和家务劳动等仍获豁免。工时取最接近的日制档。",
+      "养老保险在1937年开始征收工资税，1939年8月主要仍处于缴费阶段。各州已开始发放失业保险金，以工代赈也仍在运行。强迫劳动项保留刑罚劳动例外。"
+    ]
+  },
+  "SPR": {
+    "archetype": "parliamentary",
+    "hoi4_1936": {
+      "summary": {
+        "zh": "黑市轮盘赌丑闻重创勒鲁斯的激进共和党后，总统阿尔卡拉-萨莫拉在1935年12月把组阁权交给中间派的波特拉。波特拉于12月30日改组内阁，在上次大选中赢得最多议席的自治右翼联盟仍被排除在政府之外。",
+        "en": "After the Straperlo gambling scandal discredited Lerroux’s Radical Republicans, President Alcalá-Zamora turned to the centrist Portela to form a government in December 1935. Portela reshuffled his cabinet on 30 December. The CEDA, which had won the most seats at the last election, remained outside it."
+      },
+      "parties": {
+        "basis": {
+          "kind": "election",
+          "zh": "1933年11月19日西班牙议会大选（12月3日第二轮），按当选席位归并党系，比例取整。",
+          "en": "Rounded shares of Cortes seats won in the Spanish general election of 19 November 1933, including the runoff on 3 December, grouped by political family."
+        },
+        "items": [
+          ["democratic", "liberalism", 16, "Independents and smaller lists, including centre republicans", "独立议员及小党名单（含中间派共和人士）"],
+          ["democratic", "political_catholicism", 24, "Spanish Confederation of Autonomous Rightist Groups (CEDA)", "西班牙自治右翼联盟"],
+          ["democratic", "liberalism", 22, "Radical Republican Party (PRR)", "激进共和党"],
+          ["democratic", "democratic_socialism", 12, "Spanish Socialist Workers’ Party (PSOE)", "西班牙工人社会党"],
+          ["democratic", "agrarianism", 6, "Agrarian deputies", "农民派议员"],
+          ["democratic", "regionalism", 8, "Catalan League and Basque Nationalist Party", "加泰罗尼亚联盟与巴斯克民族主义党"],
+          ["neutrality", "monarchism", 8, "Traditionalist Communion and Spanish Renovation", "传统主义共融与西班牙革新党"],
+          ["democratic", "regionalism", 4, "Republican Left of Catalonia and its allies", "加泰罗尼亚共和左翼及其盟友"]
+        ]
+      },
+      "policies": {
+        "party_system": ["multiparty", "general"],
+        "franchise": ["universal", "general"],
+        "press": ["censored", "partial"],
+        "assembly": ["licensed", "partial"],
+        "religion": ["laicite", "general"],
+        "policing": ["gendarmerie", "general"],
+        "immigration": ["selective", "partial"],
+        "refugees": ["vetted", "partial"],
+        "health": ["charity", "general"],
+        "education": ["compulsory_primary", "partial"],
+        "penal": ["prisons", "general"],
+        "women": ["suffrage", "strict"],
+        "minorities": ["autonomy", "partial"],
+        "colonial_status": ["native_code", "partial"],
+        "homosexuality": ["legal", "general"],
+        "unions": ["free", "partial"],
+        "wages": ["collective", "partial"],
+        "workhours": ["eight", "general"],
+        "unemployment": ["public_works", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["abolished", "partial"],
+        "monetary": ["exchange_control", "general"],
+        "income_tax": ["progressive", "partial"],
+        "industry_control": ["light", "general"],
+        "land": ["estates", "general"],
+        "training": ["schooling", "partial"],
+        "civil_military": ["army_autonomy", "partial"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["ratified", "general"]
+      },
+      "development": {
+        "army_quality": "factions",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "modern",
+        "literacy": "primary",
+        "public_health": "developing",
+        "administration": "functional"
+      }
+    },
+    "hoi4_1939": {
+      "summary": {
+        "zh": "佛朗哥在4月1日宣布内战结束。粮食自5月起实行配给，战败一方的军民仍在监狱和劳工队中接受审查。8月9日重组的内阁为陆、海、空三军各设一部，塞拉诺·苏涅尔留掌内政，贝格贝德尔接替霍尔达纳主持外交。",
+        "en": "Franco proclaimed the Civil War over on 1 April. Food rationing began in May, while defeated Republicans, soldiers and civilians alike, still faced screening in prisons and labour battalions. The cabinet formed on 9 August gave each armed service its own ministry, retained Serrano Suñer at the Interior and replaced Jordana with Beigbeder at Foreign Affairs."
+      },
+      "parties": {
+        "basis": {
+          "kind": "estimate",
+          "zh": "内战结束后佛朗哥一党统治下的政治力量估计，按军队、统一党、保守派与受镇压反对派的相对影响分摊。",
+          "en": "Estimated political forces under Franco’s postwar one-party rule, apportioned among the army, the unified party, conservative networks and the suppressed opposition."
+        },
+        "ruling": 0,
+        "items": [
+          ["fascism", "falangism", 34, "FET y de las JONS (party apparatus under Franco)", "西班牙传统主义长枪党和国家工团主义进攻委员会（佛朗哥掌控的统一党机关）"],
+          ["neutrality", "military_dictatorship", 33, "Nationalist military commanders", "国民军将领集团"],
+          ["neutrality", "clerical_authoritarianism", 12, "Catholic conservative networks", "天主教保守派团体"],
+          ["neutrality", "monarchism", 10, "Carlist and Alfonsist monarchists", "卡洛斯派与阿方索派君主主义者"],
+          ["democratic", "democratic_socialism", 5, "Republicans and Socialists in exile or underground", "流亡或转入地下的共和派与社会党人"],
+          ["communism", "anarchism", 3, "National Confederation of Labour (CNT) and anarchist networks", "全国劳工联盟与无政府主义者"],
+          ["communism", "marxism_leninism", 3, "Communist Party of Spain (PCE), in exile and underground", "流亡与地下的西班牙共产党"]
+        ]
+      },
+      "policies": {
+        "party_system": ["one_party", "strict"],
+        "franchise": ["none", "strict"],
+        "press": ["propaganda", "strict"],
+        "assembly": ["banned", "strict"],
+        "religion": ["state_church", "general"],
+        "policing": ["political_police", "strict"],
+        "immigration": ["selective", "strict"],
+        "refugees": ["vetted", "strict"],
+        "health": ["charity", "general"],
+        "education": ["church_private", "general"],
+        "penal": ["martial", "strict"],
+        "women": ["traditional", "strict"],
+        "minorities": ["assimilation", "strict"],
+        "colonial_status": ["native_code", "general"],
+        "homosexuality": ["partial", "partial"],
+        "unions": ["corporatist", "partial"],
+        "wages": ["state_scale", "partial"],
+        "workhours": ["eight", "partial"],
+        "unemployment": ["poor_relief", "partial"],
+        "pensions": ["contributory", "partial"],
+        "child_labour": ["restricted", "partial"],
+        "forced_labour": ["camp_labour", "strict"],
+        "monetary": ["exchange_control", "strict"],
+        "income_tax": ["indirect", "general"],
+        "industry_control": ["cartels", "general"],
+        "land": ["estates", "general"],
+        "training": ["basic", "general"],
+        "civil_military": ["military_rule", "strict"],
+        "arms_limits": ["unrestricted", "general"],
+        "laws_of_war": ["atrocities", "general"]
+      },
+      "development": {
+        "army_quality": "politicised",
+        "industrial_base": "industrial",
+        "industrial_equipment": "electrified",
+        "agriculture": "traditional",
+        "research": "outdated",
+        "literacy": "primary",
+        "public_health": "rudimentary",
+        "administration": "deficient"
+      }
+    },
+    "people_review": [
+      {
+        "post": "head_of_government",
+        "bookmark": "hoi4_1939",
+        "current": null,
+        "suggested": "Francisco Franco（弗朗西斯科·佛朗哥，兼国家元首）",
+        "basis": "本国这一栏展示国家元首。霍尔达纳的记录止于8月8日。他曾任副政府主席。8月的新政府仍由佛朗哥兼任国家元首和政府主席，应记录兼任关系。"
+      }
+    ],
+    "notes": [
+      "1933年选举时妇女首次在全国议会选举投票。独立议员和小党合项横跨左右，细分标签仅代表其中的中间共和派。波特拉依靠总统任命组阁，不能把1933年激进共和党的席位算作他的个人党席。",
+      "1934年10月起义后曾实行非常管制，报刊、集会与工会权利只获部分保障。1936年元旦加泰罗尼亚自治仍受暂停法约束。地区自治档位按共和国宪制及其实际执行程度并记。",
+      "西班牙两期均有海外属地。土著法典档近似表示西属几内亚等地欧洲人和受监护土著居民的不同法律地位。1936年的农业档突出南部大地产，全国另有大量北部小农。",
+      "两期共用共和国原型。1939年逐类改列独裁政权的制度。统一党在1937年吞并长枪党与卡洛斯派组织，估计按主要权力来源分摊，军官、旧王党和教会网络与统一党重叠的人只分配一次。",
+      "1938年《劳动宪章》已确立国家统合工会的方向，1939年8月组织仍在建设中。有关同性行为的部分入罪指军纪与公共道德条款。普通刑法中没有单独针对成年人私下同性行为的普遍罪名。",
+      "两期军职随当时机构设置核对。1936年海军栏取海军部长阿萨罗拉。1939年8月重组后，三军栏分别取陆军部长巴雷拉、海军部长萨尔瓦多·莫雷诺与空军部长亚圭。"
+    ]
+  }
+}

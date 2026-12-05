@@ -346,12 +346,12 @@ for tag, en, zh, groups, kind, color in [
     add(tag.lower() + "_territory", B, tag, en, zh, HG(*("PG_" + g for g in groups)), parent="AST", kind=kind,
         color=color, notes="Modern province proxies; highland boundaries require later geometry splits.")
 for tag, en, zh, groups, color in [
-    ("SUM", "Sumatra Debug Region", "苏门答腊调试大区", ("Aceh", "North_Sumatra", "West_Sumatra", "Riau", "Riau_Islands", "Jambi", "Bengkulu", "South_Sumatra", "Bangka_Belitung_Islands", "Lampung"), "#b86d4c"),
-    ("BOR", "Dutch Borneo Debug Region", "荷属婆罗洲调试大区", ("West_Kalimantan", "Central_Kalimantan", "South_Kalimantan", "East_Kalimantan", "North_Kalimantan"), "#cb8e6b"),
-    ("CEL", "Celebes Debug Region", "西里伯斯调试大区", ("North_Sulawesi", "Gorontalo", "Central_Sulawesi", "West_Sulawesi", "South_Sulawesi", "Southeast_Sulawesi"), "#994d47"),
-    ("LSI", "Lesser Sunda Debug Region", "小巽他调试大区", ("Bali", "West_Nusa_Tenggara", "East_Nusa_Tenggara"), "#d49b8a"),
-    ("MLK", "Moluccas Debug Region", "马鲁古调试大区", ("Maluku", "North_Maluku"), "#a15555"),
-    ("WNG", "Dutch New Guinea Debug Region", "荷属新几内亚调试大区", ("Papua", "West_Papua"), "#c27a64")]:
+    ("SUM", "Sumatra", "苏门答腊", ("Aceh", "North_Sumatra", "West_Sumatra", "Riau", "Riau_Islands", "Jambi", "Bengkulu", "South_Sumatra", "Bangka_Belitung_Islands", "Lampung"), "#b86d4c"),
+    ("BOR", "Dutch Borneo", "荷属婆罗洲", ("West_Kalimantan", "Central_Kalimantan", "South_Kalimantan", "East_Kalimantan", "North_Kalimantan"), "#cb8e6b"),
+    ("CEL", "Celebes", "西里伯斯", ("North_Sulawesi", "Gorontalo", "Central_Sulawesi", "West_Sulawesi", "South_Sulawesi", "Southeast_Sulawesi"), "#994d47"),
+    ("LSI", "Lesser Sunda Islands", "小巽他群岛", ("Bali", "West_Nusa_Tenggara", "East_Nusa_Tenggara"), "#d49b8a"),
+    ("MLK", "Moluccas", "马鲁古", ("Maluku", "North_Maluku"), "#a15555"),
+    ("WNG", "Dutch New Guinea", "荷属新几内亚", ("Papua", "West_Papua"), "#c27a64")]:
     add(tag.lower() + "_region", B, tag, en, zh, HG(*("ID_" + g for g in groups)), parent="INS",
         kind="administrative_region", color=color, cores=["INS"])
 for tag, en, zh, cc, color in [("ERI", "Eritrea Governorate", "厄立特里亚总督区", "ER", "#6eaa83"),
@@ -665,15 +665,15 @@ add("alawite_government", B, "ALW", "Autonomous Government of Latakia", "拉塔�
     FI("SYR-134", "SYR-135"), parent="FRA", kind="autonomous_region", only=["SYR"])
 add("jabal_druze", B, "JEB", "Autonomous Government of Jabal Druze", "德鲁兹山自治政府",
     FI("SYR-143"), parent="FRA", kind="autonomous_region", only=["SYR"])
-add("alexandretta_1936", Y36, "HTY", "Alexandretta Autonomous Sanjak Debug Region", "亚历山大勒塔自治专区调试分区",
+add("alexandretta_1936", Y36, "HTY", "Alexandretta Autonomous Sanjak", "亚历山大勒塔自治专区",
     FI("TR631"), parent="FRA", kind="autonomous_region", only=["SYR"])
 add("jazira_administration_1939", Y39, "JAZ", "Upper Jazira Administration", "上杰济拉行政区",
     FI("SYR-141"), parent="FRA", kind="administrative_region", only=["SYR"])
 add("transjordan_mandate", B, "JOR", "Emirate of Transjordan", "外约旦酋长国", CC("JO"),
     parent="ENG", kind="mandate", only=["JOR"], cores="keep")
-add("aden_western_states", B, "WDN", "Western Aden Protectorate Debug Region", "西亚丁保护地调试分区",
+add("aden_western_states", B, "WDN", "Western Aden Protectorate", "西亚丁保护地",
     FI("YEM-157", "YEM-3511", "YEM-336"), parent="ENG", kind="protectorate", only=["YEM"])
-add("aden_eastern_states", B, "EDN", "Eastern Aden Protectorate Debug Region", "东亚丁保护地调试分区",
+add("aden_eastern_states", B, "EDN", "Eastern Aden Protectorate", "东亚丁保护地",
     FI("YEM-3497", "YEM-332"), parent="ENG", kind="protectorate", only=["YEM"])
 
 add("sichuan_faction_metadata_1936", Y36, "CHU", "Sichuan Administration - Liu Xiang Faction", "四川军政区（刘湘系）",
@@ -685,12 +685,12 @@ for scenarios, en, zh in [(Y36, "Xikang Provincial Preparatory Committee", "西�
 add("yunnan_metadata", B, "YUN", "Yunnan Provincial Government - Long Yun", "云南省政府（龙云）",
     {"owners": ["YUN"]}, parent="CHI", kind="military_administration", cores="keep")
 for scenarios, parent, owners in [(Y36, "CHU", ["CHU"]), (Y39, "SIC", ["CHI", "SIC"])]:
-    add("liangshan_clans_" + scenarios[0], scenarios, "LOL", "Liangshan Yi Clan Debug Region", "凉山彝族家支调试分区",
+    add("liangshan_clans_" + scenarios[0], scenarios, "LOL", "Liangshan Yi Clans", "凉山彝族家支",
         FI(*CN("23024603415445 52132557540167 17138311811008")), parent=parent,
         kind="autonomous_region", only=owners, cores="keep")
     add("muli_chiefdom_" + scenarios[0], scenarios, "MUL", "Muli Chiefdom", "木里土司",
         FI(*CN("80219081988604")), parent=parent, kind="tusi", only=["SIC"], cores="keep")
-add("gyalrong_four_1939", Y39, "JRG", "Gyalrong Four Chiefdoms Debug Region", "嘉绒四土调试分区",
+add("gyalrong_four_1939", Y39, "JRG", "Gyalrong Four Chiefdoms", "嘉绒四土",
     FI(*CN("24790182027849")), parent="CHI", kind="tusi", only=["CHI"], cores="keep")
 
 DZ_SOUTH = FI(*["DZA-" + number for number in
@@ -793,12 +793,12 @@ E.append({"id": "china_enclaves_1939", "scenarios": Y39,
 
 for tag, en, zh, parent, kind, numbers, color in [
     ("DEE", "Derge Chiefdom", "德格土司", "SIC", "tusi", "74822957782790", "#405a89"),
-    ("TRH", "Hor Chiefdoms Debug Region", "霍尔诸部调试区", "SIC", "tusi", "41775887521063 11052099771689 35412891437316", "#607aa4"),
+    ("TRH", "Hor Chiefdoms", "霍尔诸部", "SIC", "tusi", "41775887521063 11052099771689 35412891437316", "#607aa4"),
     ("CIH", "Cheli Pacification Commission", "车里宣慰司", "YUN", "tusi", "39835801597087 3387618125304 56639900099930", "#445183"),
     ("MLN", "Menglian Pacification Commission", "孟连宣抚司", "YUN", "tusi", "37558107040134", "#6976a5"),
     ("GEM", "Gengma Pacification Commission", "耿马宣抚司", "YUN", "tusi", "8449177634457", "#71638f"),
-    ("GLG", "Golok Tribes Debug Region", "果洛诸部调试区", "QMA", "autonomous_region", "82919928587081 66695118162266 1787117911325 28481452848090 2182407224263 52151949988531", "#82894b"),
-    ("YSH", "Yushu Tribes Debug Region", "玉树诸部调试区", "QMA", "autonomous_region", "66736115774382 19636254999944 27939254726366 13951895453383 24277287807877 94078824919955", "#a1a969"),
+    ("GLG", "Golok Tribes", "果洛诸部", "QMA", "autonomous_region", "82919928587081 66695118162266 1787117911325 28481452848090 2182407224263 52151949988531", "#82894b"),
+    ("YSH", "Yushu Tribes", "玉树诸部", "QMA", "autonomous_region", "66736115774382 19636254999944 27939254726366 13951895453383 24277287807877 94078824919955", "#a1a969"),
 ]:
     add("batch7_" + tag.lower(), B, tag, en, zh, FI(*CN(numbers)), parent=parent, kind=kind,
         only=[parent], cores="keep", color=color,
@@ -807,9 +807,9 @@ for tag, en, zh, parent, kind, numbers, color in [
                if tag == "GLG" else "The marked seat is a reviewed administrative/debug anchor."))
 for tag, en, zh, parent, fid, color in [
     ("LHJ", "Lahij and Western States", "拉赫季及西部诸邦", "WDN", "YEM-157", "#bd536a"),
-    ("ABY", "Abyan States Debug Region", "阿比扬诸邦调试区", "WDN", "YEM-3511", "#ce7185"),
-    ("SHW", "Shabwah States Debug Region", "沙卜瓦诸邦调试区", "WDN", "YEM-336", "#a84161"),
-    ("HDM", "Hadramawt States Debug Region", "哈德拉毛诸邦调试区", "EDN", "YEM-3497", "#d88b9d"),
+    ("ABY", "Abyan States", "阿比扬诸邦", "WDN", "YEM-3511", "#ce7185"),
+    ("SHW", "Shabwah States", "沙卜瓦诸邦", "WDN", "YEM-336", "#a84161"),
+    ("HDM", "Hadramawt States", "哈德拉毛诸邦", "EDN", "YEM-3497", "#d88b9d"),
     ("MHA", "Mahra Sultanate", "马赫拉苏丹国", "EDN", "YEM-332", "#b7617c"),
 ]:
     add("batch7_" + tag.lower(), B, tag, en, zh, FI(fid), parent=parent, kind="protectorate",
@@ -846,7 +846,7 @@ add("batch7_adelie", B, "MAD", None, None, FI("AQ_ADELIE"), only=["ENG"], cores=
 add("batch7_qml", Y39, "QML", "Queen Maud Land", "毛德皇后地", FI("AQ_QML"), parent="NOR", kind="territory",
     only=["ENG"], cores="keep", color="#b57779", notes="Norwegian claim from 14 January 1939; no permanent capital.")
 for scenarios, ids in [(Y36, ["AQ_QML", "AQ_MARIE_BYRD", "AQ_PEN_WEST"]), (Y39, ["AQ_MARIE_BYRD", "AQ_PEN_WEST"])]:
-    add("batch7_ata_" + scenarios[0], scenarios, "ATA", "Unclaimed Antarctic Debug Region", "南极未主张调试区",
+    add("batch7_ata_" + scenarios[0], scenarios, "ATA", "Unclaimed Antarctic Territory", "南极未主张地区",
         FI(*ids), only=["ENG"], cores="keep", color="#b9c2cc", notes="Neutral debug grouping; no parent or permanent capital.")
 add("batch7_falkland_dependencies", B, "FLK", None, None,
     FI("AQ_PEN_EAST", "AQ_PEN_OVERLAP_CORE", "AQ_PEN_OVERLAP_EAST", "AQ_PEN_OVERLAP_WEST"),

@@ -2,7 +2,7 @@ import { state } from "../core/state.js";
 import { subscribeChanges } from "../core/state/changes.js";
 import { on, off, STATE_BUS_EVENTS } from "../core/state/index.js";
 import { getDossierPartyIdeology } from "./country_dossier_terms.js";
-import { getCountryProfileImagePath, setDataImageSource } from "../core/country_profiles.js";
+import { getCountryProfileImagePath, getRulingParty, setDataImageSource } from "../core/country_profiles.js";
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { t } from "../core/i18n.js";
 import { setUiIcon } from "./components/ui_icons.js";
@@ -132,6 +132,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
       node.firstChild.appendChild(el("span", "cd-note",
         t("Opening political forces; the current government is now {name}", "ui", { name: currentIdeology.label })));
     }
+    if (profile.parties_basis) node.firstChild.appendChild(el("small", "cd-note cd-note-line", text(profile.parties_basis.text)));
     const body = el("div", "cd-parties-body");
     const chart = el("div", "cd-donut");
     const svg = document.createElementNS(SVG_NS, "svg");
@@ -140,17 +141,19 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     const list = el("ul");
     const sorted = [...profile.parties].sort((a, b) => b.share - a.share);
     const total = sorted.reduce((sum, party) => sum + party.share, 0);
+    const rulingParty = getRulingParty(profile);
     let start = 0;
     sorted.forEach((party) => {
       const ideology = getDossierPartyIdeology(party.ideology, doc.ideologies[party.ideology], zh);
-      const active = party.ideology === profile.ideology;
+      const active = party === rulingParty;
       if (party.share) svg.appendChild(createArc(start, party.share / total, ideology.color, active));
       start += party.share / total;
       const row = el("li", active ? "is-ruling" : "");
       const mark = el("b");
       mark.style.background = ideology.color;
       const copy = el("span", "", text(party.name));
-      copy.appendChild(el("small", "", [ideology.label, active && tr("In power")].filter(Boolean).join(" · ")));
+      const label = party.subtype ? text(doc.party_subtypes[party.subtype].name) : ideology.label;
+      copy.appendChild(el("small", "", [label, active && tr("In power")].filter(Boolean).join(" · ")));
       row.append(mark, copy, el("em", "", party.share ? `${Number(party.share.toFixed(1))}%` : ""));
       list.appendChild(row);
     });
@@ -218,16 +221,22 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     return node;
   };
 
+  const source = profile.policies_source;
+  const inferred = source?.kind === "manual" ? source.inferred : undefined;
   const policy = (category, filled = false) => {
     const [position, effectiveness] = profile.policies[category];
     const { name, options } = doc.policies[category];
     const card = el("div", "cd-policy");
+    if (inferred?.includes(category)) card.classList.add("is-inferred");
     const copy = el("span", "cd-policy-copy");
     const steps = el("span", "cd-steps");
     options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
     copy.append(el("small", "", text(name)), text(options[position].name), steps);
     card.append(icon(options[position].icon), copy);
-    if (effectiveness !== undefined && !filled) card.appendChild(el("em", "", `${effectiveness}%`));
+    if (effectiveness !== undefined && !filled) {
+      const label = typeof effectiveness === "string" ? text(doc.enforcement[effectiveness]) : `${effectiveness}%`;
+      card.appendChild(el("em", "", label));
+    }
     card.title = options.map((option) => text(option.name)).join(" / ");
     return card;
   };
@@ -244,7 +253,16 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
 
   const policies = () => {
     const node = panel("Policies");
-    node.firstChild.appendChild(el("span", "cd-note", tr("Marks show the option's position; percentages show enforcement.")));
+    node.firstChild.appendChild(el("span", "cd-note", tr(doc.enforcement
+      ? "Marks show the option's position; the label shows how far it is enforced."
+      : "Marks show the option's position; percentages show enforcement.")));
+    if (source?.kind === "archetype" || inferred?.length) {
+      const name = text(doc.archetypes[source.archetype].name);
+      const note = inferred?.length
+        ? "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders."
+        : "Inferred from regime type: {name}";
+      node.firstChild.appendChild(el("small", "cd-note cd-note-line", t(note, "ui", { name })));
+    }
     const columns = el("div", "cd-policy-columns");
     POLICY_COLUMNS.forEach((groups) => {
       const column = el("div");
@@ -268,7 +286,9 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
   if (profile.economy || profile.population) top.appendChild(economy());
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
   const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
-  body.append(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })), top);
+  body.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
+  if (profile.summary) body.appendChild(el("p", "cd-opening-summary", text(profile.summary)));
+  body.appendChild(top);
   const staff = [["Cabinet", profile.cabinet], ["Armed Forces", profile.military]].filter(([, members]) => members);
   if (staff.length) {
     const stacked = staff.length === 1 || staff.some(([, members]) => members.length > 4);
@@ -278,7 +298,10 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
   }
   if (profile.spirits) body.appendChild(spirits());
   if (doc.policy_groups.laws) body.append(policyRow("Policies", "laws", false));
-  else if (profile.policies) body.append(policyRow("National Development", "development", true), policies());
+  else if (profile.policies) {
+    if (!doc.enforcement || adopted("development").length) body.appendChild(policyRow("National Development", "development", true));
+    body.appendChild(policies());
+  }
   return body;
 }
 

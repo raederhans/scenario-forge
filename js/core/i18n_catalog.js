@@ -382,6 +382,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "执政",
     "en": "In power"
   },
+  "Inferred from regime type: {name}": {
+    "zh": "按政体类型推定：{name}",
+    "en": "Inferred from regime type: {name}"
+  },
+  "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders.": {
+    "zh": "未逐项编写的政策按政体类型推定：{name}，以虚线框标出",
+    "en": "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders."
+  },
   "Labour": {
     "zh": "劳工",
     "en": "Labour"
@@ -389,6 +397,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Marks show the option's position; percentages show enforcement.": {
     "zh": "短线为所处档位，百分比为执行度",
     "en": "Marks show the option's position; percentages show enforcement."
+  },
+  "Marks show the option's position; the label shows how far it is enforced.": {
+    "zh": "档位标记表示所处位置，文字表示贯彻程度。",
+    "en": "Marks show the option's position; the label shows how far it is enforced."
   },
   "Military Policy": {
     "zh": "军事",

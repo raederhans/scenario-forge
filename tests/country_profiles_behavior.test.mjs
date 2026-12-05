@@ -7,6 +7,12 @@ import { COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getRulingParty }
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const bilingual = (name) => !!name?.zh && !!name?.en;
 
+test("1939 年西班牙保留剧本政体，开局执政党取手写指定的统一党", () => {
+  const profile = readJson("data/country_profiles/v1/hoi4_1939.json").countries.SPR;
+  assert.equal(profile.ideology, "neutrality");
+  assert.match(getRulingParty(profile).name.en, /^FET y de las JONS/);
+});
+
 for (const scenarioId of COUNTRY_PROFILE_SCENARIOS) {
   const doc = readJson(`data/country_profiles/v1/${scenarioId}.json`);
   const countries = readJson(`data/scenarios/${scenarioId}/countries.json`).countries;

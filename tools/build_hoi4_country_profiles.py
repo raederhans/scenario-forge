@@ -1,7 +1,6 @@
 """Build the country dossiers of the HOI4 1936 and 1939 scenarios from local game files.
 
 Usage: python tools/build_hoi4_country_profiles.py
-People come from data/scenario-rules/hoi4_people/, everything else from the game and its mods.
 Both scenarios share the images in data/country_profiles/v1/hoi4/.
 """
 from __future__ import annotations
@@ -26,6 +25,7 @@ SKIP = {"ATA", "EDN", "WDN"}
 WORLD_ABLAZE = WORKSHOP / "2149567872"
 WORLD_ABLAZE_ZH = WORKSHOP / "1700440588"
 HGO_FLAGS = ROOT / "historic geographic overhaul/gfx/flags"
+RULES = ROOT / "data/scenario-rules"
 # Portraits are found by name, first in the game itself, then in mods set ever further from 1936.
 PORTRAIT_ROOTS = [GAME] + [WORKSHOP / mod for mod in (
     "2149567872", "3607150697", "2828712151", "2789362885", "3070639276", "1521695605", "3780154583", "2815832636", "2438003901")]
@@ -46,20 +46,89 @@ LAWS = {
     "economy": "undisturbed_isolation isolation civilian_economy low_economic_mobilisation "
                "partial_economic_mobilisation war_economy tot_economic_mobilisation",
     "trade_laws": "free_trade export_focus limited_exports closed_economy",
-    "ministry_of_culture": "women_at_home women_in_the_workplace women_in_the_workforce women_in_the_army women_in_the_frontlines",
 }
 LAWS = {category: ideas.split() for category, ideas in LAWS.items()}
-LAW_NAMES = {
-    "ministry_of_culture": {"zh": "妇女地位", "en": "Role of Women"}, "women_at_home": {"zh": "女性居家", "en": "Women at Home"},
-    "women_in_the_workplace": {"zh": "女性就业", "en": "Women in the Workplace"},
-    "women_in_the_workforce": {"zh": "女性投入生产", "en": "Women in the Workforce"},
-}
-DEFAULT_LAWS = ("volunteer_only", "civilian_economy", "export_focus", "women_at_home")
+DEFAULT_LAWS = ("volunteer_only", "civilian_economy", "export_focus")
 # National variants of a law stand at the level of the common law they replace.
 LAW_VARIANTS = {
     "ETH_chitet_law": "all_adults_serve", "ETH_chitet_law_peace_time": "all_adults_serve", "SWI_citizen_militia_1": "extensive_conscription",
     "autarkic_economy": "closed_economy", "SPR_collectivized_society": "war_economy",
 }
+
+COLONIAL_POWERS = {
+    "ENG": "colony_british", "FRA": "colony_french", "POR": "colony_portuguese", "BEL": "colony_belgian",
+    "JAP": "colony_japanese", "HOL": "colony", "ITA": "colony", "SPR": "colony", "DEN": "colony", "USA": "colony",
+}
+COLONIAL_KINDS = set("colony colonial_government protectorate mandate concession federation condominium raj "
+                     "crown_dependency territory administrative_region military_administration autonomous_region".split())
+DOMINION_PARENTS = {"USA", "CAN", "NZL", "AST", "AUS", "SAF"}
+TRADITIONAL_PROTECTORATES = set("ABD ABY AJM BAH BEI BHU CAM DUB HDM JOH KED KEL KRN KUW LAO LHJ MAL MHA MOR "
+                                "PLS QAT RAK SHA SHJ SHW SKM SRW SWZ TGA TRU TUN UAQ ZAN".split())
+TRADITIONAL_MONARCHIES = set("AFA AFG BHU ETH FUJ NEP OMA SAU TIB YEM".split())
+WARLORDS = set("GMA GXC HBC HNN KHM LUQ MEN QMA SHX SIK XSM YUE YUN".split())
+CHINESE_PARENTS = WARLORDS | {"CHI", "PRC"}
+SOVEREIGN_ARCHETYPES = {"democratic": "parliamentary", "neutrality": "authoritarian_conservative",
+                        "fascism": "fascist", "communism": "soviet"}
+
+
+def infer_archetype(tag: str, countries: dict) -> str:
+    country = countries[tag]
+    parent, kind = country.get("parent_owner_tag"), country.get("subject_kind")
+    if parent:
+        if kind == "dominion" or (kind in ("territory", "commonwealth") and parent in DOMINION_PARENTS and tag != "PCZ"):
+            return "dominion"
+        if kind in ("princely_state", "tusi") or kind == "protectorate" and tag in TRADITIONAL_PROTECTORATES:
+            return "protectorate_traditional"
+        chain = [parent]
+        while ancestor := countries[chain[-1]].get("parent_owner_tag"):
+            chain.append(ancestor)
+        root = chain[-1]
+        if kind == "military_administration" and root == "CHI":
+            return "warlord"
+        if kind == "autonomous_region" and (parent == "OMA" or not CHINESE_PARENTS.isdisjoint(chain)):
+            return "protectorate_traditional"
+        if root == "SOV" and kind in ("autonomous_republic", "union_republic", "autonomous_oblast"):
+            return "soviet_republic"
+        if kind in COLONIAL_KINDS and root in COLONIAL_POWERS:
+            return COLONIAL_POWERS[root]
+        return "puppet_regime"
+    ideology = country["ruling_ideology"]
+    if ideology == "neutrality":
+        if tag in WARLORDS:
+            return "warlord"
+        if tag in TRADITIONAL_MONARCHIES:
+            return "traditional_monarchy"
+    if ideology == "democratic" and (country["subregion_id"] in ("subregion_south_america", "subregion_central_america")
+                                     or tag in ("MEX", "CUB", "DOM", "HAI")):
+        return "presidential_republic_latin"
+    return SOVEREIGN_ARCHETYPES[ideology]
+
+
+def load_dossiers(folder: Path, scenario: str, countries: dict) -> dict:
+    dossiers, sources = {}, {}
+    for path in sorted(folder.glob("*.json")):
+        entries = json.loads(read(path))
+        entries.pop("comment", None)
+        for tag, entry in entries.items():
+            if tag in sources:
+                raise ValueError(f"{tag}/{scenario}/tag: duplicate in {sources[tag]} and {path.name}")
+            sources[tag] = path.name
+            if tag not in countries:
+                if scenario in entry or not SCENARIOS.keys() & entry.keys():
+                    raise ValueError(f"{tag}/{scenario}/tag: absent from scenario ({path.name})")
+                continue
+            dossiers[tag] = entry
+    return dossiers
+
+
+def resolve_archetype(archetypes: dict, key: str) -> tuple[dict, str]:
+    entry = archetypes[key]
+    inherited, default = resolve_archetype(archetypes, entry["base"]) if "base" in entry else ({}, None)
+    return inherited | entry.get("policies", {}), entry.get("enforcement", default)
+
+
+def bilingual(zh, en):
+    return {"zh": zh, "en": en}
 
 
 def words(text: str) -> list[str]:
@@ -103,24 +172,42 @@ class Portraits:
 
 
 class Hoi4Profiles(ProfileBuilder):
-    def __init__(self, scenario: str, game: GameFiles, ablaze: GameFiles, assets: Assets, portraits: Portraits):
+    def __init__(self, scenario: str, game: GameFiles, ablaze: GameFiles, tno: GameFiles, assets: Assets, portraits: Portraits):
         self.scenario, self.game, self.ablaze, self.assets, self.portraits = scenario, game, ablaze, assets, portraits
         self.cutoff, self.as_of = SCENARIOS[scenario]
         self.countries = json.loads(read(ROOT / f"data/scenarios/{scenario}/countries.json"))["countries"]
         self.stats = json.loads(read(ROOT / f"data/thematic_layers/scenario/country_stats_v1/{scenario}.json"))["countries"]
-        self.rules = json.loads(read(ROOT / "data/scenario-rules/hoi4.country_profiles.json"))
+        self.rules = json.loads(read(RULES / "hoi4.country_profiles.json"))
         for field, values in self.rules[scenario].items():
             self.rules[field].update(values)
         self.people = {}
         for path in sorted((ROOT / "data/scenario-rules/hoi4_people").glob("*.json")):
             self.people.update(json.loads(read(path)))
         self.ideologies, self.subtypes, self.spirits, self.policies = {}, {}, {}, {}
+        self.dossiers = load_dossiers(RULES / "hoi4_dossier", scenario, self.countries)
+        self.catalog = json.loads(read(RULES / "hoi4.policies.json"))
+        self.archetypes = json.loads(read(RULES / "hoi4.policy_archetypes.json"))["archetypes"]
+        subtypes = json.loads(read(RULES / "hoi4.party_subtypes.json"))["subtypes"]
+        self.party_subtypes = {key: {"ideology": ideology, "name": bilingual(zh, en)}
+                               for key, (ideology, zh, en) in subtypes.items()}
+        self.option_ids = {}
+        for key, category in self.catalog["categories"].items():
+            if category.get("game_law"):
+                options = [{"name": game.text.get(idea), "icon": assets.icon(self.idea_icon(idea, game))}
+                           for idea in LAWS[key]]
+            else:
+                self.option_ids[key] = [option[0] for option in category["options"]]
+                options = [{"name": bilingual(zh, en), "icon": assets.icon(self.idea_icon(f"tno_{icon}", tno))}
+                           for _, zh, en, icon in category["options"]]
+            self.policies[key] = {"name": bilingual(*category["name"]), "options": options}
 
     def holder(self, tag: str, post: str) -> tuple[str, str] | None:
         terms = self.people.get(tag, {}).get(post, [])
         if terms and isinstance(terms[0], str):
             return tuple(terms)
-        return next(((en, zh) for until, en, zh in terms if not until or until > self.as_of), None)
+        # 人名留空的任期表示这段时间该职位还不存在或空缺。
+        current = next(((en, zh) for until, en, zh in terms if not until or until > self.as_of), None)
+        return current if current and current[0] else None
 
     def own_holder(self, tag: str, post: str) -> bool:
         """Skip the suzerain's ministers, a person holding more posts, and a deputy already listed as minister."""
@@ -156,8 +243,7 @@ class Hoi4Profiles(ProfileBuilder):
         return {"name": {"en": holder[0], "zh": holder[1]}, **self.portrait(tag, holder[0], size)}
 
     def ruling(self, tag: str) -> str:
-        row = self.countries[tag]
-        return row.get("ruling_ideology") or (self.ruling(row["parent_owner_tag"]) if row.get("parent_owner_tag") else "neutrality")
+        return self.countries[tag]["ruling_ideology"]
 
     def opening_ideas(self, game: GameFiles, tag: str) -> list[str]:
         ideas: dict[str, None] = {}
@@ -176,10 +262,10 @@ class Hoi4Profiles(ProfileBuilder):
             yield tag
             tag = self.countries.get(tag, {}).get("parent_owner_tag")
 
-    def party_list(self, tag: str, ruling: str) -> list[dict]:
+    def party_list(self, tag: str, ruling: str) -> tuple[list[dict], str]:
         if tag in self.rules["parties"]:
             return [{"ideology": self.ideology(ideology), "share": share, "name": {"en": en, "zh": zh}}
-                    for ideology, share, en, zh in self.rules["parties"][tag]]
+                    for ideology, share, en, zh in self.rules["parties"][tag]], "manual"
         game, text = self.game, self.game.text
         source = next((item for item in self.lineage(tag) if "set_popularities" in game.histories.get(item, "")), None)
         shares, renamed = {ruling: 0 if source else 100}, {}
@@ -204,18 +290,7 @@ class Hoi4Profiles(ProfileBuilder):
                 name = dict(zip(("en", "zh"), self.holder(tag, "party")))
             if float(share) > 0 or ideology == ruling:
                 parties.append({"ideology": self.ideology(ideology), "share": float(share), "name": name})
-        return parties
-
-    def law(self, category: str, idea: str) -> list[int]:
-        options = LAWS[category]
-        if category not in self.policies:
-            game = self.ablaze if category == "ministry_of_culture" else self.game
-            self.policies[category] = {
-                "name": LAW_NAMES.get(category) or game.text.get(category),
-                "options": [{"name": LAW_NAMES.get(option) or game.text.get(option),
-                             "icon": self.assets.icon(self.idea_icon(option, game))} for option in options],
-            }
-        return [options.index(idea)]
+        return parties, "own" if own else "parent" if source else "default"
 
     def laws(self, tag: str) -> dict:
         chosen = {}
@@ -228,7 +303,70 @@ class Hoi4Profiles(ProfileBuilder):
                 break
         for category, idea in zip(LAWS, DEFAULT_LAWS):
             chosen.setdefault(category, idea)
-        return {category: self.law(category, chosen[category]) for category in LAWS}
+        return {category: [options.index(chosen[category])] for category, options in LAWS.items()}
+
+    def opening_policies(self, tag: str, entry: dict, bookmark: dict) -> tuple[dict, dict]:
+        key = bookmark.get("archetype") or entry.get("archetype") or self.rules["archetypes"].get(tag)
+        key = key or infer_archetype(tag, self.countries)
+        if key not in self.archetypes:
+            raise ValueError(f"{tag}/{self.scenario}/archetype: {key}")
+        defaults, enforcement = resolve_archetype(self.archetypes, key)
+        policies = self.laws(tag)
+        for field, values in (("archetype", defaults), ("policies", bookmark.get("policies", {})),
+                              ("development", bookmark.get("development", {}))):
+            for category, value in values.items():
+                location = f"{tag}/{self.scenario}/{field}.{category}"
+                if category in LAWS:
+                    raise ValueError(f"{location}: game_law")
+                development = category in self.catalog["groups"]["development"]
+                if category not in self.option_ids or field != "archetype" and development != (field == "development"):
+                    raise ValueError(f"{location}: unknown or misplaced category")
+                if isinstance(value, list):
+                    if len(value) != 2:
+                        raise ValueError(f"{location}: expected [option, enforcement]")
+                    option, level = value
+                else:
+                    option, level = value, enforcement
+                if option not in self.option_ids[category]:
+                    raise ValueError(f"{location}: unknown option {option}")
+                if level not in self.catalog["enforcement"]:
+                    raise ValueError(f"{location}: unknown enforcement {level}")
+                index = self.option_ids[category].index(option)
+                policies[category] = [index] if development else [index, level]
+        written = bookmark.get("policies", {}).keys() | bookmark.get("development", {}).keys()
+        if not written:
+            return policies, {"kind": "archetype", "archetype": key}
+        source = {"kind": "manual"}
+        if inferred := [category for category in defaults if category not in written]:
+            source.update(archetype=key, inferred=inferred)
+        return policies, source
+
+    def manual_parties(self, tag: str, data: dict) -> list[dict]:
+        parties, shares = [], Counter()
+        location = f"{tag}/{self.scenario}/parties.items"
+        for index, (ideology, subtype, share, en, zh) in enumerate(data["items"]):
+            if type(share) not in (int, float) or not 0 <= share <= 100:
+                raise ValueError(f"{location}[{index}].share: expected a number from 0 to 100, got {share!r}")
+            if subtype not in self.party_subtypes or self.party_subtypes[subtype]["ideology"] != ideology:
+                raise ValueError(f"{location}.subtype: {subtype} ({ideology})")
+            parties.append({"ideology": self.ideology(ideology), "subtype": subtype, "share": share, "name": bilingual(zh, en)})
+            shares[ideology] += share
+        total = sum(shares.values())
+        if not 99 <= total <= 101:
+            raise ValueError(f"{location}.share: total {total}")
+        ruling = self.ruling(tag)
+        if "ruling" in data:
+            index = data["ruling"]
+            if type(index) is not int or not 0 <= index < len(parties):
+                raise ValueError(f"{tag}/{self.scenario}/parties.ruling: invalid index {index!r}")
+            parties[index]["ruling"] = True
+        else:
+            candidates = (party for party in parties if party["ideology"] == ruling)
+            if winner := max(candidates, key=lambda party: party["share"], default=None):
+                winner["ruling"] = True
+        if shares[ruling] < max(shares.values()):
+            print(f"警告 {location}: {max(shares, key=shares.get)} 份额最高，剧本执政意识形态为 {ruling}")
+        return parties
 
     def national_spirits(self, tag: str) -> list[str]:
         result = []
@@ -275,7 +413,17 @@ class Hoi4Profiles(ProfileBuilder):
         governor = next(item for item in self.lineage(tag) if item in self.people)
         profile["leader"] = self.appointee(governor, "leader", "large")
         profile["leader"]["title"] = dict(zip(("en", "zh"), self.holder(governor, "title")))
-        profile["parties"] = self.party_list(tag, ruling)
+        entry = self.dossiers.get(tag, {})
+        bookmark = entry.get(self.scenario, {})
+        if "summary" in bookmark:
+            profile["summary"] = bookmark["summary"]
+        if "parties" in bookmark:
+            profile["parties"] = self.manual_parties(tag, bookmark["parties"])
+            profile["parties_source"] = "manual"
+            basis = bookmark["parties"]["basis"]
+            profile["parties_basis"] = {"kind": basis["kind"], "text": bilingual(basis["zh"], basis["en"])}
+        else:
+            profile["parties"], profile["parties_source"] = self.party_list(tag, ruling)
         for field, posts in (("cabinet", CABINET), ("military", MILITARY)):
             people = [{"post": self.second_post(tag) if post == "head_of_government" else post, **self.appointee(tag, post, "small")}
                       for post in posts if self.own_holder(tag, post)]
@@ -283,7 +431,7 @@ class Hoi4Profiles(ProfileBuilder):
                 profile[field] = people
         if spirits := self.national_spirits(tag):
             profile["spirits"] = spirits
-        profile["policies"] = self.laws(tag)
+        profile["policies"], profile["policies_source"] = self.opening_policies(tag, entry, bookmark)
         profile["economy"] = self.economy(tag)
         if population := self.stats.get(tag, {}).get("scenario_population"):
             profile["population"] = population
@@ -295,7 +443,10 @@ class Hoi4Profiles(ProfileBuilder):
             "schema_version": 1, "scenario_id": self.scenario, "as_of": self.as_of,
             "icon_sheet": {"columns": ICON_COLUMNS, "size": ICON_SIZE},
             "ideologies": self.ideologies, "subtypes": {}, "spirits": self.spirits,
-            "policy_groups": {"laws": list(LAWS)}, "policies": self.policies, "countries": profiles,
+            "party_subtypes": self.party_subtypes,
+            "archetypes": {key: {"name": bilingual(*value["name"])} for key, value in self.archetypes.items()},
+            "enforcement": {key: bilingual(*name) for key, name in self.catalog["enforcement"].items()},
+            "policy_groups": self.catalog["groups"], "policies": self.policies, "countries": profiles,
         }
 
 
@@ -305,8 +456,10 @@ def main():
     for tag in NAMESAKES:
         game.histories.pop(tag, None)
         ablaze.histories.pop(tag, None)
-    assets, portraits = Assets(IMAGES), Portraits()
-    payloads = {scenario: Hoi4Profiles(scenario, game, ablaze, assets, portraits).build() for scenario in SCENARIOS}
+    assets, portraits, tno = Assets(IMAGES), Portraits(), GameFiles()
+    haven_texture = tno.sprites["GFX_idea_tno_refugees_give_me_your_poor"]
+    tno.images.setdefault(haven_texture.lower(), WORKSHOP / "3583339918" / haven_texture)
+    payloads = {scenario: Hoi4Profiles(scenario, game, ablaze, tno, assets, portraits).build() for scenario in SCENARIOS}
     texts = {}
     for scenario, payload in payloads.items():
         payload["icon_sheet"]["count"] = len(assets.icons)

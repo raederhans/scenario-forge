@@ -99,8 +99,8 @@ test("档案保留开局党派数据，随语言刷新，切换项目或剧本�
   });
   open();
   const ruling = doc.querySelector(".is-ruling");
-  assert.equal(ruling.querySelector("small").textContent, "民主 · 执政");
-  assert.equal(ruling.querySelector("em").textContent, "97%");
+  assert.equal(ruling.querySelector("small").textContent, "保守主义 · 执政");
+  assert.equal(ruling.querySelector("em").textContent, "62.9%");
   assert.equal(doc.querySelector(".cd-note").textContent, "开局时的政治力量；当前政体已改为 法西斯");
   assert.equal(doc.querySelector(".cd-opening-date").textContent, "1936年1月1日 开局资料");
   win.fire("resize");

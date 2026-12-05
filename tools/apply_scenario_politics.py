@@ -23,12 +23,20 @@ from tools.check_scenario_contracts import _compose_snapshot_payload
 SCENARIOS = ("hoi4_1936", "hoi4_1939", "tno_1962")
 GAME_ROOT = Path("C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV")
 TNO_ROOT = Path("C:/Program Files (x86)/Steam/steamapps/workshop/content/394360/2438003901")
-# Scenario-only tags that have neither a game history file nor a parent to inherit from.
+# Overrides for countries without an opening government in game history.
 # Chinese cliques follow the vanilla warlords (SHX/GXC/YUN/XSM are all neutrality);
 # San Marino was governed by the Sammarinese Fascist Party from 1923 to 1943.
 _CHINESE_CLIQUES = ("GMA", "HBC", "HNN", "LUQ", "QMA", "YUE")
 _HOI4_OVERRIDES = {
     **{tag: {"ruling_ideology": "neutrality"} for tag in _CHINESE_CLIQUES},
+    # Soviet union republics (including Kazakhstan's earlier autonomous republic).
+    **{tag: {"ruling_ideology": "communism"} for tag in ("ARM", "AZR", "BLR", "GEO", "KAZ", "UKR")},
+    # The co-principality of Andorra, Fujairah's sheikhdom and the two ruling European princes.
+    **{tag: {"ruling_ideology": "neutrality"} for tag in ("AND", "FUJ", "LIE", "MCO")},
+    # Laos follows French Indochina and Cambodia; the Federated Malay States follow Johor and Kedah.
+    **{tag: {"ruling_ideology": "democratic"} for tag in ("LAO", "MAL")},
+    # The Tangier International Zone had a multinational administration.
+    "TGR": {"ruling_ideology": "neutrality"},
     "SMN": {"ruling_ideology": "fascism"},
 }
 # Countries TNO does not have at game start take the stance of the country their profile is based on
@@ -83,6 +91,7 @@ def prepare(scenario_id: str) -> tuple[dict, dict]:
     new, report = annotate_countries(
         old, read_histories(source / "history/countries"), manifest["bookmark_date"],
         MANUAL_OVERRIDES.get(scenario_id),
+        dlc_enabled=scenario_id != "tno_1962",
         game_tag_aliases=GAME_TAG_ALIASES.get(scenario_id),
     )
     if scenario_id == "tno_1962":

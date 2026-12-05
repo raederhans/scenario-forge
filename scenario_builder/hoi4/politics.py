@@ -11,6 +11,7 @@ import re
 
 
 ALLIANCE_NAMES = {
+    "usa_commonwealth": ("American Commonwealth", "美联邦"),
     "allies": ("Allies", "同盟国"),
     "axis": ("Axis", "轴心国"),
     "comintern": ("Comintern", "共产国际"),
@@ -83,13 +84,13 @@ def _date(value: str) -> tuple:
     return parts + (0,) * (4 - len(parts))
 
 
-def _dlc_condition(entries: list) -> bool | None:
+def _dlc_condition(entries: list, dlc_enabled: bool) -> bool | None:
     values = []
     for key, value in entries:
         if key.lower() == "has_dlc" and isinstance(value, str):
-            values.append(False)
+            values.append(dlc_enabled)
         elif key.lower() == "not" and isinstance(value, list):
-            nested = _dlc_condition(value)
+            nested = _dlc_condition(value, dlc_enabled)
             if nested is None:
                 return None
             values.append(not nested)
@@ -98,7 +99,7 @@ def _dlc_condition(entries: list) -> bool | None:
     return all(values)
 
 
-def evaluate_histories(histories: dict[str, str], cutoff: str) -> tuple[dict, dict, dict]:
+def evaluate_histories(histories: dict[str, str], cutoff: str, *, dlc_enabled: bool = True) -> tuple[dict, dict, dict]:
     politics = {tag: {"ruling_ideology": "", "alliance": ""} for tag in histories}
     alliances = {}
     memberships = []
@@ -111,7 +112,7 @@ def evaluate_histories(histories: dict[str, str], cutoff: str) -> tuple[dict, di
                 alternative = next((v for k, v in value if k.lower() == "else"), None)
                 if alternative is None and index + 1 < len(entries) and entries[index + 1][0].lower() == "else":
                     alternative = entries[index + 1][1]
-                condition = _dlc_condition(limit) if isinstance(limit, list) else None
+                condition = _dlc_condition(limit, dlc_enabled) if isinstance(limit, list) else None
                 if condition is None:
                     audit["unresolved_if_count"] += 1
                 elif condition:
@@ -161,10 +162,10 @@ def evaluate_histories(histories: dict[str, str], cutoff: str) -> tuple[dict, di
     return politics, alliances, audit
 
 
-def annotate_countries(payload: dict, histories: dict[str, str], cutoff: str, overrides: dict | None = None, *, game_tag_aliases: dict | None = None) -> tuple[dict, dict]:
+def annotate_countries(payload: dict, histories: dict[str, str], cutoff: str, overrides: dict | None = None, *, dlc_enabled: bool = True, game_tag_aliases: dict | None = None) -> tuple[dict, dict]:
     result = deepcopy(payload)
     countries = result["countries"]
-    politics, alliances, audit = evaluate_histories(histories, cutoff)
+    politics, alliances, audit = evaluate_histories(histories, cutoff, dlc_enabled=dlc_enabled)
     aliases = game_tag_aliases or {}
     project_tags = {game: project for project, game in aliases.items() if project in countries}
     for alliance in alliances.values():
