@@ -20,9 +20,13 @@ import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
 import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
 import {
-  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getLoadedCountryProfiles, getRulingParty,
-  loadCountryProfiles, setDataImageSource,
+  COUNTRY_PROFILE_SCENARIOS, getCountryPolicyOverride, getCountryProfileImagePath, getEffectivePolicies,
+  getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
+import {
+  resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel,
+} from "../../core/country_profile_override_commands.js";
+import { estimateCountryFigures } from "../../core/country_profile_estimates.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
 import { setUiIcon } from "../components/ui_icons.js";
 import { formatModernPlaceName } from "../../core/renderer/modern_place_name.js";
@@ -949,6 +953,18 @@ export function createCountryInspectorController({
       color: color.formatHex(),
       ...getDossierHeader(runtimeState, code, capital && cityLabel(capital)),
       reopen: () => openSelectedCountryDossier(code, dossier, flagUrl),
+      editor: {
+        getPolicies: () => getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc),
+        isAdjusted: (category) => getCountryPolicyOverride(runtimeState, code, category) !== undefined,
+        hasAdjustments: () => Object.hasOwn(runtimeState.countryProfileOverrides || {}, code),
+        step: (category, delta) => {
+          const position = getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc)[category]?.[0];
+          if (Number.isInteger(position)) setCountryPolicyLevel(code, category, position + delta);
+        },
+        reset: (category) => resetCountryPolicyLevel(code, category),
+        resetAll: () => resetCountryPolicyLevels(code),
+      },
+      estimateFigures: () => estimateCountryFigures(runtimeState, { scenarioId, doc, code }),
       getTerritory: () => {
         const entries = [...(runtimeState.landIndex || [])].filter(([, feature]) => feature?.geometry);
         const owned = entries.filter(([id, feature]) =>
