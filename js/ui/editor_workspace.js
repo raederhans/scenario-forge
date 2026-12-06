@@ -533,18 +533,26 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   }
   // 边界页每个小节标题带一个眼睛开关。有显示开关的（上级单元边界）直接代理它；
   // 其余几类只有不透明度，关掉时记下原值再归零，打开时恢复，仍走滑块自己的 input 处理。
+  // 国家边界另有「显示政治边界」总开关（gate）：可见要求它勾选且不透明度大于 0，
+  // 隐藏只取消勾选（保留不透明度），显示时勾上，不透明度为 0 再恢复。
   const borderSectionToggles = [
     ["lblInternalBorders", "Internal Borders", { range: "internalBorderOpacity" }],
-    ["lblEmpireBorders", "Country Borders", { range: "empireBorderOpacity" }],
+    ["lblEmpireBorders", "Country Borders", { range: "empireBorderOpacity", gate: "politicalBorderToggle" }],
     ["lblCoastlines", "Coastlines", { range: "coastlineOpacity" }],
     ["lblParentBorders", "Parent Unit Borders", { checkbox: "parentBordersVisible" }],
   ].map(([summaryId, label, source]) => {
     const summary = get(summaryId);
     const control = get(source.range || source.checkbox);
-    if (!summary || !control) return null;
+    const gate = source.gate ? get(source.gate) : null;
+    if (!summary || !control || (source.gate && !gate)) return null;
     const toggle = make("button", "editor-layer-visibility border-section-visibility");
     toggle.type = "button";
-    const isOn = () => (source.range ? Number(control.value) > 0 : control.checked);
+    const isOn = () => (!gate || gate.checked) && (source.range ? Number(control.value) > 0 : control.checked);
+    const setGate = (checked) => {
+      if (!gate || gate.checked === checked) return;
+      gate.checked = checked;
+      gate.dispatchEvent(new Event("change", { bubbles: true }));
+    };
     toggle.addEventListener("click", (event) => {
       // 按钮在 <summary> 里：不让这次点击顺带展开或收起小节。
       event.preventDefault();
@@ -552,8 +560,16 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       if (source.checkbox) {
         control.checked = !control.checked;
         control.dispatchEvent(new Event("change", { bubbles: true }));
+      } else if (gate && isOn()) {
+        setGate(false);
       } else {
-        if (isOn()) {
+        const showing = !isOn();
+        setGate(true);
+        if (showing && Number(control.value) > 0) {
+          refreshBorderSectionToggles();
+          return;
+        }
+        if (!showing) {
           control.dataset.restoreValue = control.value;
           control.value = "0";
         } else {
