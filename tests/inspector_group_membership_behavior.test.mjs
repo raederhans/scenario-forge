@@ -129,7 +129,13 @@ test("the group fill button paints all reference children after a drill query cl
       button.addEventListener("click", onClick);
       return button;
     },
-    applyGroup: group => applyHierarchyGroupWithMode(group, { color: red }),
+    // 行内画笔：涂色仍作用于分组的全部参考地块。
+    renderGroupRow(group, label) {
+      const button = doc.createElement("button");
+      button.textContent = label;
+      button.addEventListener("click", () => applyHierarchyGroupWithMode(group, { color: red }));
+      return button;
+    },
   });
   panel.querySelectorAll("button").find(button => button.textContent === "G").click();
   assert.deepEqual(state.visualOverrides, { g1: red, g2: red, g3: red });

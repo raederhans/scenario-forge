@@ -7763,6 +7763,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "仅显示覆盖",
     "en": "Overrides Only"
   },
+  "Overlord": {
+    "zh": "宗主国",
+    "en": "Overlord"
+  },
   "Overwrite painted parcels": {
     "zh": "覆盖已涂色的地块",
     "en": "Overwrite painted parcels"
@@ -7870,6 +7874,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Paint water regions to create an override list.": {
     "zh": "绘制水域以创建覆盖列表。",
     "en": "Paint water regions to create an override list."
+  },
+  "Paint with current color": {
+    "zh": "用当前颜色涂色",
+    "en": "Paint with current color"
   },
   "Paint with country colors": {
     "zh": "用国家底色填图",

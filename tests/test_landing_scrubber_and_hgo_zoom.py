@@ -76,6 +76,15 @@ class MapStageAssetTest(unittest.TestCase):
             ownerless = [atom["o"] for atom in payload["atoms"] if atom["o"][state_index] is None]
             self.assertEqual(ownerless, [], f"pieces without an owner in {state['id']}")
 
+    def test_borders_are_joined_lines_not_loose_segments(self) -> None:
+        # Unmerged, every shared edge is its own two-point segment and the generator
+        # drops the short ones, so borders render dashed.
+        payload = read_json(ASSETS / "history-scrubber.json")
+        for state, border in zip(payload["states"], payload["borders"]):
+            pieces = border.split("M")[1:]
+            two_point = sum(1 for piece in pieces if piece.count("L") == 1)
+            self.assertLess(two_point, len(pieces) * 0.2, f"{state['id']} borders are mostly loose segments")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1613,17 +1613,23 @@ export function createCountryInspectorController({
     if (!locateButton) {
       locateButton = document.createElement("button");
       locateButton.type = "button";
-      locateButton.className = "sidebar-action-secondary mt-2";
+      locateButton.className = "sidebar-action-secondary";
       locateButton.dataset.i18n = "Locate on Map";
       locateButton.addEventListener("click", () => {
         const ids = updateCountryLocateState(runtimeState.selectedInspectorCountryCode);
         const features = ids.map(id => runtimeState.landIndex.get(id));
         if (features.length) focusLandFeatures(features, focusGeoBounds);
       });
-      countryInspectorSelected.appendChild(locateButton);
+      // 与「恢复本国原色」并排放在国名分组里；没有这一行时退回表单末尾。
+      const quickActions = countryInspectorSelected.querySelector("#countryQuickActions");
       territoryHint = document.createElement("p");
       territoryHint.className = "inspector-form-hint";
-      countryInspectorSelected.appendChild(territoryHint);
+      if (quickActions) {
+        quickActions.prepend(locateButton);
+        quickActions.after(territoryHint);
+      } else {
+        countryInspectorSelected.append(locateButton, territoryHint);
+      }
     }
     locateButton.textContent = t("Locate on Map", "ui");
     updateCountryLocateState(code);

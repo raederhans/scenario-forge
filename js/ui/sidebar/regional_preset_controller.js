@@ -13,6 +13,9 @@ export function createRegionalPresetController(runtimeState, {
   render,
   appendActionSection,
   setScenarioVisualAdjustmentsOpen,
+  createInspectorItemRow,
+  inspectFeatureIds,
+  formatParcelCount,
 }) {
   function getStoredPresetReference(presetLookupCode, presetIndex) {
     const preset = runtimeState.presetsState?.[presetLookupCode]?.[presetIndex];
@@ -317,28 +320,30 @@ export function createRegionalPresetController(runtimeState, {
         defaultOpen: false,
         rememberKey: "territories-presets:regional-presets",
       });
+    // 点行在地图上查看预设范围；涂色走右侧画笔（剧本基线已应用的预设只能查看）。
     for (const { preset, presetIndex } of entries) {
       const normalizedName = normalizePresetName(preset?.name);
       const baselineDisabled = !!normalizedName && disabledNames.includes(normalizedName);
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "list-row inspector-item-btn";
-      button.textContent = preset.name;
-      button.disabled = baselineDisabled;
+      const featureIds = getStoredPresetReference(presetLookupCode, presetIndex)?.preset.ids || [];
+      const row = createInspectorItemRow({
+        label: preset.name,
+        meta: featureIds.length ? formatParcelCount(featureIds.length) : "",
+        onInspect: () => inspectFeatureIds(featureIds, preset.name),
+        onPaint: baselineDisabled ? null : () => {
+          const options = { color: String(runtimeState.selectedColor || ""), render };
+          if (visual) {
+            options.visualHistoryKind = "scenario-preset-apply-visual";
+            options.visualDirtyReason = "scenario-preset-apply-visual";
+          }
+          applyPresetWithMode(presetLookupCode, presetIndex, options);
+          if (visual) setScenarioVisualAdjustmentsOpen(true);
+        },
+      });
       if (baselineDisabled) {
-        button.title = String(countryState.disabledRegionalPresetReason
+        row.title = String(countryState.disabledRegionalPresetReason
           || t("Already applied in scenario baseline", "ui")).trim();
       }
-      button.addEventListener("click", () => {
-        const options = { color: String(runtimeState.selectedColor || ""), render };
-        if (visual) {
-          options.visualHistoryKind = "scenario-preset-apply-visual";
-          options.visualDirtyReason = "scenario-preset-apply-visual";
-        }
-        applyPresetWithMode(presetLookupCode, presetIndex, options);
-        if (visual) setScenarioVisualAdjustmentsOpen(true);
-      });
-      section.appendChild(button);
+      section.appendChild(row);
     }
   }
 
