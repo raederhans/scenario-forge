@@ -83,6 +83,7 @@ function captureHistoryState({
   cityNameOverrides = false,
   capitalOverrides = false,
   politicalOverrides = false,
+  countryProfileOverrides = false,
   projectCities = false,
   strategicOverlay = false,
   intensityFieldChannels = [],
@@ -125,6 +126,7 @@ function captureHistoryState({
   if (countryNameOverrides) snapshot.countryNameOverrides = cloneStructuredValue(runtimeState.countryNameOverrides || {});
   if (cityNameOverrides) snapshot.cityNameOverrides = cloneStructuredValue(runtimeState.cityNameOverrides || {});
   if (capitalOverrides) snapshot.capitalOverrides = cloneStructuredValue(runtimeState.capitalOverrides || {});
+  if (countryProfileOverrides) snapshot.countryProfileOverrides = runtimeState.countryProfileOverrides;
   if (politicalOverrides) {
     snapshot.politicalOverrides = runtimeState.politicalOverrides;
     snapshot.politicalAlliances = runtimeState.politicalAlliances;
@@ -313,7 +315,7 @@ function refreshUiAfterHistory(direction, entry) {
         "tool",
         "appearance",
         "activeSovereign",
-        ...(!entry || entry.before?.projectCountries || entry.before?.countryNameOverrides || entry.before?.politicalOverrides || entry.before?.capitalOverrides || entry.before?.projectCities ? ["inspector"] : []),
+        ...(!entry || entry.before?.projectCountries || entry.before?.countryNameOverrides || entry.before?.politicalOverrides || entry.before?.countryProfileOverrides || entry.before?.capitalOverrides || entry.before?.projectCities ? ["inspector"] : []),
         "countryList",
         "waterRegionList",
         "specialRegionList",
@@ -353,6 +355,7 @@ function applyHistorySnapshot(snapshot) {
   if (snapshot.countryNameOverrides) runtimeState.countryNameOverrides = cloneStructuredValue(snapshot.countryNameOverrides);
   if (snapshot.cityNameOverrides) runtimeState.cityNameOverrides = cloneStructuredValue(snapshot.cityNameOverrides);
   if (snapshot.capitalOverrides) runtimeState.capitalOverrides = cloneStructuredValue(snapshot.capitalOverrides);
+  if (snapshot.countryProfileOverrides) runtimeState.countryProfileOverrides = snapshot.countryProfileOverrides;
   if (snapshot.politicalOverrides) {
     runtimeState.politicalOverrides = snapshot.politicalOverrides;
     runtimeState.politicalAlliances = snapshot.politicalAlliances;

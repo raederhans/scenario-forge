@@ -63,6 +63,7 @@ export function createDefaultColorState() {
     countryNameOverrides: {},
     cityNameOverrides: {},
     capitalOverrides: {},
+    countryProfileOverrides: {},
     politicalOverrides: {},
     politicalAlliances: {},
     projectCities: [],

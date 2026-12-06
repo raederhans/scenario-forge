@@ -486,6 +486,7 @@ function createScenarioApplyPipeline({
       sovereigntyInitialized: false,
       visualOverrides: {},
       capitalOverrides: {},
+      countryProfileOverrides: {},
       politicalOverrides: {},
       politicalAlliances: {},
       projectCities: [],

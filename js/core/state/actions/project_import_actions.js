@@ -15,6 +15,7 @@ export function captureProjectImportState(target) {
     cityNameOverrides: target.cityNameOverrides,
     countryPalette: target.countryPalette,
     capitalOverrides: target.capitalOverrides,
+    countryProfileOverrides: target.countryProfileOverrides,
     politicalOverrides: target.politicalOverrides,
     politicalAlliances: target.politicalAlliances,
     projectCities: target.projectCities,
@@ -103,6 +104,7 @@ export function applyProjectImportPatch(target, patch) {
   if (Object.hasOwn(patch, "cityNameOverrides")) target.cityNameOverrides = patch.cityNameOverrides;
   if (Object.hasOwn(patch, "countryPalette")) target.countryPalette = patch.countryPalette;
   if (Object.hasOwn(patch, "capitalOverrides")) target.capitalOverrides = patch.capitalOverrides;
+  if (Object.hasOwn(patch, "countryProfileOverrides")) target.countryProfileOverrides = patch.countryProfileOverrides;
   if (Object.hasOwn(patch, "politicalOverrides")) target.politicalOverrides = patch.politicalOverrides;
   if (Object.hasOwn(patch, "politicalAlliances")) target.politicalAlliances = patch.politicalAlliances;
   if (Object.hasOwn(patch, "projectCities")) target.projectCities = patch.projectCities;

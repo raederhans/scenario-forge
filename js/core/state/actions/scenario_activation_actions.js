@@ -182,6 +182,7 @@ export const SCENARIO_ACTIVATION_STATE_KEYS = Object.freeze([
   "sovereigntyInitialized",
   "visualOverrides",
   "capitalOverrides",
+  "countryProfileOverrides",
   "politicalOverrides",
   "politicalAlliances",
   "projectCities",
@@ -461,6 +462,7 @@ export function commitScenarioActivationState(target, patch) {
   target.sovereigntyInitialized = patch.sovereigntyInitialized;
   target.visualOverrides = { ...(patch.visualOverrides || {}) };
   target.capitalOverrides = patch.capitalOverrides;
+  target.countryProfileOverrides = patch.countryProfileOverrides;
   target.politicalOverrides = patch.politicalOverrides;
   target.politicalAlliances = patch.politicalAlliances;
   target.projectCities = patch.projectCities;
@@ -513,7 +515,7 @@ function restoreScenarioActivationBeforeColorDirtyStateFromValidated(
     "scenarioBaselineOwnersByFeatureId", "scenarioAutoShellOwnerByFeatureId",
     "scenarioBaselineCoresByFeatureId", "scenarioShellOverlayRevision", "countryNames",
     "sovereigntyByFeatureId", "sovereigntyInitialized", "capitalOverrides",
-    "politicalOverrides", "politicalAlliances", "projectCities", "cityNameOverrides",
+    "countryProfileOverrides", "politicalOverrides", "politicalAlliances", "projectCities", "cityNameOverrides",
     "visualOverrides", "sovereignBaseColors",
   ]);
 }
