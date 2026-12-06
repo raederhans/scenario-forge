@@ -23,6 +23,10 @@ IMAGES = "hoi4"
 SCENARIOS = {"hoi4_1936": ("1936.1.1", "1936-01-01"), "hoi4_1939": ("1939.8.14", "1939-08-14")}
 SKIP = {"ATA", "EDN", "WDN"}
 WORLD_ABLAZE = WORKSHOP / "2149567872"
+GDP_RULES = ROOT / "data/scenario-rules/hoi4.gdp_per_capita.json"
+# 剧本条目的 base_iso2 不指向本国经济体时手工指定；Maddison 战前只有苏联、捷克斯洛伐克、南斯拉夫整体序列。
+SOVIET_TAGS = ("SOV", "UKR", "BLR", "CRM", "KAZ", "KYR", "KKP", "TAJ", "TMS", "TSC", "UZB")
+GDP_ISO3_OVERRIDES = {"AST": "AUS", "SAF": "ZAF", "MUR": "MUS", "CZE": "CSK", "YUG": "YUG", **{tag: "SUN" for tag in SOVIET_TAGS}}
 WORLD_ABLAZE_ZH = WORKSHOP / "1700440588"
 HGO_FLAGS = ROOT / "historic geographic overhaul/gfx/flags"
 RULES = ROOT / "data/scenario-rules"
@@ -437,8 +441,26 @@ class Hoi4Profiles(ProfileBuilder):
             profile["population"] = population
         return profile
 
+    def add_gdp(self, profiles: dict):
+        """按 Maddison 人均 GDP × 剧本人口近似 GDP，再用美国名义 GDP 校准成当年美元（十亿）。"""
+        rules = json.loads(GDP_RULES.read_bytes())
+        year = self.as_of[:4]
+        table = rules["years"][year]
+
+        def per_capita(tag: str):
+            iso3 = GDP_ISO3_OVERRIDES.get(tag) or rules["iso2_to_iso3"].get(self.countries[tag].get("base_iso2", ""))
+            return table["countries"].get(iso3) or table["regions"].get(rules["region_of"].get(iso3, ""))
+
+        factor = rules["us_nominal_gdp_billion"][year] / (per_capita("USA") * profiles["USA"]["population"])
+        for tag, profile in profiles.items():
+            value = per_capita(tag)
+            if profile.get("population") and value:
+                profile["economy"]["gdp"] = float(f"{value * profile['population'] * factor:.3g}")
+                profile["economy"]["gdp_estimated"] = True
+
     def build(self) -> dict:
         profiles = {tag: self.profile(tag) for tag in sorted(self.countries) if tag not in SKIP}
+        self.add_gdp(profiles)
         return {
             "schema_version": 1, "scenario_id": self.scenario, "as_of": self.as_of,
             "icon_sheet": {"columns": ICON_COLUMNS, "size": ICON_SIZE},

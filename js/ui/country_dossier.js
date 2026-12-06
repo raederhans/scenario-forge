@@ -6,6 +6,7 @@ import { getCountryProfileImagePath, getRulingParty, setDataImageSource } from "
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { t } from "../core/i18n.js";
 import { setUiIcon } from "./components/ui_icons.js";
+import { keyboardChord } from "./command_palette.js";
 import {
   applyDialogContract,
   captureFocusOrigin,
@@ -84,9 +85,21 @@ function createArc(start, share, color, active) {
   return circle;
 }
 
-function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
+function formatFactories(value) {
+  return String(Math.round(value));
+}
+
+const FIGURE_FORMATS = {
+  population: (value, zh) => formatPopulation(Math.round(value), zh),
+  gdp: (value, zh) => formatGdp(value, zh),
+  civilian_factories: (value) => [formatFactories(value), ""],
+  military_factories: (value) => [formatFactories(value), ""],
+};
+
+function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor = null }) {
   const text = (value) => value?.[zh ? "zh" : "en"] || "";
   const tr = (key) => t(key, "ui");
+  const currentPolicies = () => editor?.getPolicies() || profile.policies;
 
   const icon = (index, className = "cd-icon") => {
     const node = el("span", className);
@@ -163,12 +176,17 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     return node;
   };
 
-  const economy = () => {
-    const node = panel("Opening population and industry", "cd-economy");
-    const {
-      type, subtype, gdp, gdp_estimated: estimated,
-      civilian_factories: civilian, military_factories: military,
-    } = profile.economy || {};
+  // estimate 为 null 时显示开局值；领土变动后显示估算值，并附开局值对照。
+  const economy = (estimate = null) => {
+    const changed = !!estimate?.changed;
+    const node = panel(changed ? "Population and industry after territorial changes" : "Opening population and industry",
+      "cd-economy");
+    if (changed) {
+      node.classList.add("is-estimated");
+      node.firstChild.appendChild(el("small", "cd-note cd-note-line",
+        tr("Estimated from territorial changes: transferred land keeps its former owner's per-capita level.")));
+    }
+    const { type, subtype, gdp_estimated: gdpEstimated } = profile.economy || {};
     const item = (label, value, unit = "") => {
       const box = el("div");
       box.append(el("small", "", tr(label)), value);
@@ -180,16 +198,28 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
       const box = item("Economic System", text(type));
       if (subtype) box.appendChild(el("small", "", text(subtype)));
     }
-    if (gdp) {
-      const [value, unit] = formatGdp(gdp, zh);
-      item("GDP", el("strong", "", `${estimated ? "≈ " : ""}${value}`), unit);
-    }
-    if (civilian !== undefined) item("Civilian Factories", el("strong", "", String(civilian)));
-    if (military !== undefined) item("Military Factories", el("strong", "", String(military)));
-    if (profile.population) {
-      const [value, unit] = formatPopulation(profile.population, zh);
-      item("Population", el("strong", "", value), unit);
-    }
+    const opening = {
+      gdp: profile.economy?.gdp, civilian_factories: profile.economy?.civilian_factories,
+      military_factories: profile.economy?.military_factories, population: profile.population,
+    };
+    const figure = (key, label) => {
+      const base = opening[key];
+      const current = changed ? estimate.figures[key] : base;
+      if (current === null || current === undefined) return;
+      if (!changed && !current && !key.endsWith("factories")) return;
+      const [value, unit] = FIGURE_FORMATS[key](current, zh);
+      const approximate = changed || (key === "gdp" && gdpEstimated);
+      const box = item(label, el("strong", "", `${approximate ? "≈ " : ""}${value}`), unit);
+      if (!changed) return;
+      const notes = [];
+      if (typeof base === "number") notes.push(t("Opening {value}", "ui", { value: FIGURE_FORMATS[key](base, zh).join(" ").trim() }));
+      if (estimate.partial.includes(key)) notes.push(tr("partly estimated"));
+      if (notes.length) box.appendChild(el("small", "cd-figure-note", notes.join(" · ")));
+    };
+    figure("gdp", "GDP");
+    figure("civilian_factories", "Civilian Factories");
+    figure("military_factories", "Military Factories");
+    figure("population", "Population");
     return node;
   };
 
@@ -223,28 +253,77 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
 
   const source = profile.policies_source;
   const inferred = source?.kind === "manual" ? source.inferred : undefined;
+  const button = (className, iconText, label, action) => {
+    const node = el("button", className, iconText);
+    node.type = "button";
+    node.dataset.action = action;
+    node.setAttribute("aria-label", label);
+    node.title = label;
+    return node;
+  };
+
+  // 档位调整按钮：一次移动一档；国家发展连续点亮，政策只亮当前位置。
+  const controls = (category, position, optionCount) => {
+    const categoryName = text(doc.policies[category].name);
+    const wrap = el("span", "cd-adjust");
+    const previous = button("cd-step", "‹", t("Previous level: {name}", "ui", { name: categoryName }), "previous");
+    const next = button("cd-step", "›", t("Next level: {name}", "ui", { name: categoryName }), "next");
+    previous.disabled = position <= 0;
+    next.disabled = position >= optionCount - 1;
+    previous.addEventListener("click", () => editor.step(category, -1));
+    next.addEventListener("click", () => editor.step(category, 1));
+    wrap.append(previous, next);
+    if (editor.isAdjusted(category)) {
+      const reset = button("cd-step cd-reset", "↺", t("Restore opening level: {name}", "ui", { name: categoryName }), "reset");
+      reset.addEventListener("click", () => editor.reset(category));
+      wrap.appendChild(reset);
+    }
+    return wrap;
+  };
+
+  const policyCards = new Map();
+
   const policy = (category, filled = false) => {
-    const [position, effectiveness] = profile.policies[category];
+    const [position, effectiveness] = currentPolicies()[category];
     const { name, options } = doc.policies[category];
     const card = el("div", "cd-policy");
+    card.dataset.category = category;
     if (inferred?.includes(category)) card.classList.add("is-inferred");
+    const adjusted = !!editor?.isAdjusted(category);
+    if (adjusted) card.classList.add("is-adjusted");
     const copy = el("span", "cd-policy-copy");
     const steps = el("span", "cd-steps");
     options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
-    copy.append(el("small", "", text(name)), text(options[position].name), steps);
+    const label = el("small", "", text(name));
+    if (adjusted) label.appendChild(el("b", "cd-adjusted-mark", tr("Adjusted")));
+    copy.append(label, text(options[position].name), steps);
     card.append(icon(options[position].icon), copy);
     if (effectiveness !== undefined && !filled) {
-      const label = typeof effectiveness === "string" ? text(doc.enforcement[effectiveness]) : `${effectiveness}%`;
-      card.appendChild(el("em", "", label));
+      const enforcement = typeof effectiveness === "string" ? text(doc.enforcement[effectiveness]) : `${effectiveness}%`;
+      card.appendChild(el("em", "", enforcement));
     }
+    if (editor && options.length > 1) card.appendChild(controls(category, position, options.length));
     card.title = options.map((option) => text(option.name)).join(" / ");
+    policyCards.set(category, { card, filled });
     return card;
   };
 
   const adopted = (group) => doc.policy_groups[group].filter((category) => profile.policies[category]);
 
+  const resetAllButtons = [];
+  // 放在标题旁而不是标题里，标题的可访问名称保持干净。
+  const resetAll = (header) => {
+    if (!editor) return;
+    const node = button("cd-reset-all", tr("Restore all opening levels"), tr("Restore all opening levels"), "reset-all");
+    node.hidden = !editor.hasAdjustments();
+    node.addEventListener("click", () => editor.resetAll());
+    header.after(node);
+    resetAllButtons.push(node);
+  };
+
   const policyRow = (title, group, filled) => {
     const node = panel(title);
+    resetAll(node.firstChild);
     const grid = el("div", "cd-development");
     adopted(group).forEach((category) => grid.appendChild(policy(category, filled)));
     node.appendChild(grid);
@@ -253,9 +332,13 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
 
   const policies = () => {
     const node = panel("Policies");
+    resetAll(node.firstChild);
+    // 现代剧本只有档位，没有执行度。
+    const hasPercent = Object.values(profile.policies || {}).some((levels) => typeof levels?.[1] === "number");
     node.firstChild.appendChild(el("span", "cd-note", tr(doc.enforcement
       ? "Marks show the option's position; the label shows how far it is enforced."
-      : "Marks show the option's position; percentages show enforcement.")));
+      : hasPercent ? "Marks show the option's position; percentages show enforcement."
+        : "Marks show the option's position.")));
     if (source?.kind === "archetype" || inferred?.length) {
       const name = text(doc.archetypes[source.archetype].name);
       const note = inferred?.length
@@ -283,7 +366,17 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
   const top = el("div", "cd-top");
   top.appendChild(leader());
   if (profile.parties) top.appendChild(parties());
-  if (profile.economy || profile.population) top.appendChild(economy());
+  // 开局没有经济数据的国家先放一个隐藏占位，获得有数据的领土后在同一位置换成经济栏。
+  const economySlot = (estimate = null) => {
+    const shown = profile.economy || profile.population
+      || (estimate?.changed && Object.values(estimate.figures).some((value) => typeof value === "number"));
+    if (shown) return economy(estimate);
+    const placeholder = el("section", "cd-economy");
+    placeholder.hidden = true;
+    return placeholder;
+  };
+  let economyPanel = economySlot();
+  top.appendChild(economyPanel);
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
   const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
   body.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
@@ -302,7 +395,32 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology }) {
     if (!doc.enforcement || adopted("development").length) body.appendChild(policyRow("National Development", "development", true));
     body.appendChild(policies());
   }
-  return body;
+
+  // 就地替换政策卡，保留分组展开状态、滚动位置和按钮焦点。
+  const refreshPolicies = () => {
+    const focused = globalThis.document?.activeElement;
+    for (const [category, { card, filled }] of [...policyCards]) {
+      if (!card.isConnected) continue;
+      const action = card.contains?.(focused) ? focused.dataset?.action : "";
+      const next = policy(category, filled);
+      card.replaceWith(next);
+      if (action) {
+        const target = next.querySelector(`[data-action="${action}"]`);
+        (target && !target.disabled ? target : next.querySelector("button:not([disabled])"))?.focus();
+      }
+    }
+    const adjusted = !!editor?.hasAdjustments();
+    resetAllButtons.forEach((node) => { node.hidden = !adjusted; });
+  };
+
+  const setEstimate = (estimate) => {
+    if (!economyPanel?.isConnected) return;
+    const next = economySlot(estimate);
+    economyPanel.replaceWith(next);
+    economyPanel = next;
+  };
+
+  return { body, refreshPolicies, setEstimate };
 }
 
 const getRings = ({ type, coordinates }) => (type === "Polygon" ? coordinates : coordinates.flat());
@@ -371,7 +489,10 @@ function drawTerritory(canvas, { features, owned, color }) {
   drawLand(owned, color);
 }
 
-export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory }) {
+export function openCountryDossier({
+  scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory,
+  editor = null, estimateFigures = null,
+}) {
   activeDossier?.close();
   const styled = loadStyles();
   const previouslyFocused = captureFocusOrigin(document);
@@ -401,13 +522,36 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
   closeButton.setAttribute("aria-label", t("Close", "ui"));
   setUiIcon(closeButton, "close");
   header.append(copy, closeButton);
-  dialog.append(header, createDossierView({ scenarioId, doc, profile, zh, currentIdeology }));
+  const view = createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor });
+  dialog.append(header, view.body);
   overlay.appendChild(dialog);
   document.body.appendChild(overlay);
 
   const projectBinding = state.projectFileBinding;
-  const unsubscribe = subscribeChanges(({ reason }) => {
-    if (reason === "history-clear" && state.projectFileBinding !== projectBinding) close();
+  // 估算是异步的：只采用本弹窗最近一次请求的结果。
+  let estimateRequest = 0;
+  const refreshEstimate = () => {
+    if (!estimateFigures) return;
+    const request = ++estimateRequest;
+    Promise.resolve(estimateFigures()).then((estimate) => {
+      if (request === estimateRequest && activeDossier?.dialog === dialog) view.setEstimate(estimate);
+    }).catch((error) => console.warn("[country-dossier] Territory estimate failed.", error));
+  };
+  let refreshQueued = false;
+  const unsubscribe = subscribeChanges(({ reason, domains }) => {
+    if (reason === "history-clear" && state.projectFileBinding !== projectBinding) {
+      close();
+      return;
+    }
+    if (!domains?.includes("inspector") || refreshQueued) return;
+    // 同一轮里的多次变更合并到下一帧处理。
+    refreshQueued = true;
+    globalThis.requestAnimationFrame(() => {
+      refreshQueued = false;
+      if (activeDossier?.dialog !== dialog) return;
+      view.refreshPolicies();
+      refreshEstimate();
+    });
   });
   const refreshContext = () => {
     if (state.activeScenarioId !== scenarioId) close();
@@ -443,9 +587,18 @@ export function openCountryDossier({ scenarioId, doc, profile, zh, name, color, 
       close();
       return;
     }
+    // 全局快捷键在弹层打开时整体让出；档案能调档，撤销与重做在这里接上。
+    const chord = editor ? keyboardChord(event) : "";
+    if (chord === "Mod+Z" || chord === "Mod+Shift+Z" || chord === "Mod+Y") {
+      event.preventDefault();
+      if (chord === "Mod+Z") editor.undo();
+      else editor.redo();
+      return;
+    }
     trapSurfaceTab(event, dialog);
   }
   activeDossier = { dialog, close };
+  refreshEstimate();
   document.addEventListener("keydown", handleKeydown, true);
   closeButton.addEventListener("click", close);
   overlay.addEventListener("click", (event) => {

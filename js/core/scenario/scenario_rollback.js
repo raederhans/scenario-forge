@@ -120,6 +120,7 @@ const ROLLBACK_REQUIRED_KEYS = Object.freeze([
   "sovereigntyInitialized",
   "visualOverrides",
   "capitalOverrides",
+  "countryProfileOverrides",
   "politicalOverrides",
   "politicalAlliances",
   "projectCities",
@@ -233,7 +234,7 @@ function cloneScenarioRollbackCaptureValues(snapshot, cloneValue) {
   return Object.fromEntries(
     Object.entries(snapshot.values).map(([key, value]) => [
       key,
-      key === "politicalOverrides" || key === "politicalAlliances" ? value : cloneValue(value),
+      key === "countryProfileOverrides" || key === "politicalOverrides" || key === "politicalAlliances" ? value : cloneValue(value),
     ]),
   );
 }
@@ -410,6 +411,7 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       sovereigntyInitialized: !!snapshot.sovereigntyInitialized,
       visualOverrides: cloneScenarioStateValue(snapshot.visualOverrides),
       capitalOverrides: cloneScenarioStateValue(snapshot.capitalOverrides),
+      countryProfileOverrides: snapshot.countryProfileOverrides,
       politicalOverrides: snapshot.politicalOverrides,
       politicalAlliances: snapshot.politicalAlliances,
       projectCities: cloneScenarioStateValue(snapshot.projectCities),

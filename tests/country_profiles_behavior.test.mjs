@@ -18,12 +18,14 @@ for (const scenarioId of COUNTRY_PROFILE_SCENARIOS) {
   const countries = readJson(`data/scenarios/${scenarioId}/countries.json`).countries;
 
   test(`${scenarioId}: every country with territory has a leader and a ruling party`, () => {
-    const nonPolitical = ["AQ", "ATA", "ATL"];
+    const nonPolitical = ["AQ", "ATA", "ATL", "HM"];
     for (const [tag, country] of Object.entries(countries)) {
       if (!country.feature_count || nonPolitical.includes(tag)) continue;
       const profile = doc.countries[tag];
       assert.ok(profile, tag);
       assert.ok(bilingual(profile.leader.name), tag);
+      // 现代剧本里君主国、军政府、自治地区和近期换届未定的国家不列政党；列了就必须认得出执政方。
+      if (scenarioId === "modern_world" && !profile.parties?.length) continue;
       assert.ok(bilingual(getRulingParty(profile)?.name), tag);
     }
   });

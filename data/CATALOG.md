@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1386
+- entries: 1391
 
 ## Counts by role
 
@@ -16,7 +16,8 @@
 | city_overrides | 1 |
 | context_layer | 8 |
 | country_feature_policies | 1 |
-| country_profiles | 3 |
+| country_profile_weights | 4 |
+| country_profiles | 4 |
 | defense_line_presets | 1 |
 | detail_topology_na_v1 | 1 |
 | detail_topology_na_v2 | 1 |
@@ -91,8 +92,13 @@
 | manifest_output:city_lights/modern_source_descriptor.json | data/city_lights/modern_source_descriptor.json | modern_city_lights_source_descriptor | json | json | schema://city_lights/source_descriptor/v1 | data/manifest.json::outputs::city_lights/modern_source_descriptor.json::sha256 | default | source_authority.city_lights_modern_descriptor |  |
 | country_feature_policies | data/country_feature_policies.json | country_feature_policies | json | json | schema://json/object/v1 | data/manifest.json::outputs::country_feature_policies.json::sha256 | default | data/country_feature_policies.json |  |
 | country_profiles_hoi4_1936 | data/country_profiles/v1/hoi4_1936.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_hoi4_1936 |  |
+| country_profile_weights_hoi4_1936 | data/country_profiles/v1/hoi4_1936.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_hoi4_1936 |  |
 | country_profiles_hoi4_1939 | data/country_profiles/v1/hoi4_1939.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_hoi4_1939 |  |
+| country_profile_weights_hoi4_1939 | data/country_profiles/v1/hoi4_1939.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_hoi4_1939 |  |
+| country_profiles_modern_world | data/country_profiles/v1/modern_world.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_modern_world |  |
+| country_profile_weights_modern_world | data/country_profiles/v1/modern_world.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_modern_world |  |
 | country_profiles_tno_1962 | data/country_profiles/v1/tno_1962.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_tno_1962 |  |
+| country_profile_weights_tno_1962 | data/country_profiles/v1/tno_1962.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_tno_1962 |  |
 | context_layer:physical | data/europe_physical.geojson | context_layer | geojson | json | schema://geojson/feature_collection/v1 |  | default | runtime_asset_registry.assets.context_layer:physical |  |
 | manifest_output:europe_topology.json | data/europe_topology.json | primary_topology | topojson | json | schema://topology/political_bundle_v1 | data/manifest.json::outputs::europe_topology.json::sha256 | default | init_map_data.primary_topology_bundle |  |
 | manifest_output:europe_topology.na_v1.json | data/europe_topology.na_v1.json | detail_topology_na_v1 | topojson | json | schema://topology/detail_political_bundle_v1 | data/manifest.json::outputs::europe_topology.na_v1.json::sha256 | default | init_map_data.detail_topology |  |

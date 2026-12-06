@@ -1,6 +1,7 @@
 import { clamp } from "./value_normalization.js";
 import { normalizeOperationLabelSize } from "./renderer/operation_graphic_geometry.js";
 import { normalizeProjectCountriesPayload, serializeProjectCountries } from "./project_countries.js";
+import { normalizeCountryProfileOverrides } from "./country_profiles.js";
 import { normalizePoliticalOverrides, normalizePoliticalAlliances } from "./political_overrides.js";
 import { normalizeCapitalOverrides, normalizeProjectCities } from "./capital_overrides.js";
 import { buildDefaultFileStem } from "./file_name_policy.js";
@@ -579,6 +580,7 @@ class FileManager {
       cityNameOverrides: appState.cityNameOverrides || {},
       ...(appState.activeScenarioId ? { projectCountries: serializeProjectCountries(appState) } : {}),
       capitalOverrides: appState.capitalOverrides || {},
+      countryProfileOverrides: appState.countryProfileOverrides || {},
       politicalOverrides: appState.politicalOverrides || {},
       politicalAlliances: appState.politicalAlliances || {},
       projectCities: appState.projectCities || [],
@@ -794,6 +796,7 @@ class FileManager {
     data.countryNameOverrides ??= {};
     data.cityNameOverrides ??= {};
     data.projectCountries = normalizeProjectCountriesPayload(data.projectCountries);
+    data.countryProfileOverrides = normalizeCountryProfileOverrides(data.countryProfileOverrides);
     data.politicalOverrides = normalizePoliticalOverrides(data.politicalOverrides);
     data.politicalAlliances = normalizePoliticalAlliances(data.politicalAlliances);
     data.capitalOverrides = normalizeCapitalOverrides(data.capitalOverrides);

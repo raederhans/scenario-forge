@@ -143,3 +143,15 @@ def test_blank_term_marks_post_not_yet_created(builder, as_of, expected):
     builder.as_of = as_of
     builder.people = {"TAN": {"air_chief": [["1937-01-01", "", ""], ["", "Kidispei Choodu", "基季斯佩·乔杜"]]}}
     assert builder.holder("TAN", "air_chief") == expected
+
+
+@pytest.mark.parametrize(("scenario", "us_gdp"), [("hoi4_1936", 84.9), ("hoi4_1939", 92.2)])
+def test_gdp_estimates_are_calibrated_to_us_nominal_gdp(scenario, us_gdp):
+    path = Path(__file__).resolve().parents[1] / "data/country_profiles/v1" / f"{scenario}.json"
+    countries = json.loads(path.read_text(encoding="utf-8"))["countries"]
+    assert countries["USA"]["economy"]["gdp"] == us_gdp
+    with_population = [tag for tag, profile in countries.items() if profile.get("population")]
+    with_gdp = [tag for tag in with_population if countries[tag]["economy"].get("gdp")]
+    assert len(with_gdp) / len(with_population) > 0.9
+    assert all(countries[tag]["economy"]["gdp_estimated"] is True for tag in with_gdp)
+    assert countries["GER"]["economy"]["gdp"] > countries["ITA"]["economy"]["gdp"]

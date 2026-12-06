@@ -151,6 +151,7 @@ function createScenarioLifecycleRuntime({
     runtimeState.parentBordersVisible = false;
     runtimeState.visualOverrides = {};
     runtimeState.capitalOverrides = {};
+    runtimeState.countryProfileOverrides = {};
     runtimeState.politicalOverrides = {};
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];
@@ -283,6 +284,7 @@ function createScenarioLifecycleRuntime({
     runtimeState.sovereigntyInitialized = false;
     runtimeState.visualOverrides = {};
     runtimeState.capitalOverrides = {};
+    runtimeState.countryProfileOverrides = {};
     runtimeState.politicalOverrides = {};
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];

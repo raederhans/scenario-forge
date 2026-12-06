@@ -2,7 +2,9 @@ import { isExternalDataUrl, resolveDataUrl } from "./data_base_url.js";
 
 const BASE_PATH = "data/country_profiles/v1/";
 // 剧本 → 图片目录。
-const IMAGE_FOLDERS = Object.freeze({ tno_1962: "tno_1962", hoi4_1936: "hoi4", hoi4_1939: "hoi4" });
+const IMAGE_FOLDERS = Object.freeze({
+  tno_1962: "tno_1962", hoi4_1936: "hoi4", hoi4_1939: "hoi4", modern_world: "modern_world",
+});
 export const COUNTRY_PROFILE_SCENARIOS = Object.freeze(Object.keys(IMAGE_FOLDERS));
 
 const requests = new Map();
@@ -32,6 +34,51 @@ export function loadCountryProfiles(scenarioId) {
 
 export function getLoadedCountryProfiles(scenarioId) {
   return documents.get(scenarioId) || null;
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isProfileKey(key) {
+  return typeof key === "string" && /^[A-Za-z0-9_-]+$/.test(key)
+    && key !== "__proto__" && key !== "constructor" && key !== "prototype";
+}
+
+export function normalizeCountryProfileOverrides(raw) {
+  const result = {};
+  if (!isRecord(raw)) return result;
+  for (const [tag, entry] of Object.entries(raw)) {
+    if (!isProfileKey(tag) || !isRecord(entry) || !isRecord(entry.policies)) continue;
+    const policies = {};
+    for (const [category, position] of Object.entries(entry.policies)) {
+      if (isProfileKey(category) && Number.isInteger(position) && position >= 0) policies[category] = position;
+    }
+    if (Object.keys(policies).length) result[tag] = { policies };
+  }
+  return result;
+}
+
+function countryPolicyOverrides(overrides, tag) {
+  return overrides && Object.hasOwn(overrides, tag) ? overrides[tag].policies : undefined;
+}
+
+export function getCountryPolicyOverride(state, tag, category) {
+  const policies = countryPolicyOverrides(state.countryProfileOverrides, tag);
+  return policies && Object.hasOwn(policies, category) ? policies[category] : undefined;
+}
+
+export function getEffectivePolicies(profile, overrides, tag, doc) {
+  const policies = { ...profile?.policies };
+  const positions = countryPolicyOverrides(overrides, tag);
+  for (const [category, levels] of Object.entries(policies)) {
+    const position = positions?.[category];
+    policies[category] = [...levels];
+    if (Number.isInteger(position) && position >= 0 && (!doc || position < doc.policies?.[category]?.options?.length)) {
+      policies[category][0] = position;
+    }
+  }
+  return policies;
 }
 
 export function getCountryProfileImagePath(scenarioId, imageId) {

@@ -12,7 +12,7 @@ const PAINT_FIELDS = [
 const RECORD_FIELDS = [
   ...PAINT_FIELDS,
   "waterRegionOverrides", "specialZones", "parentBorderEnabledByCountry", "legendLabels",
-  "countryNameOverrides", "cityNameOverrides", "capitalOverrides", "politicalOverrides",
+  "countryNameOverrides", "cityNameOverrides", "capitalOverrides", "countryProfileOverrides", "politicalOverrides",
   "politicalAlliances", "releasableBoundaryVariantByTag",
 ];
 

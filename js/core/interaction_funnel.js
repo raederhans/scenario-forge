@@ -318,6 +318,7 @@ export function stageImportedProjectPatch(data, preparedImport) {
   draft.customPresets =
     data.customPresets && typeof data.customPresets === "object" ? data.customPresets : {};
   draft.capitalOverrides = data.capitalOverrides;
+  draft.countryProfileOverrides = data.countryProfileOverrides;
   draft.politicalOverrides = data.politicalOverrides;
   draft.politicalAlliances = data.politicalAlliances;
   draft.projectCities = data.projectCities;

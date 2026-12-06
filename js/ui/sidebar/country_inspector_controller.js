@@ -20,9 +20,13 @@ import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
 import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
 import {
-  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getLoadedCountryProfiles, getRulingParty,
-  loadCountryProfiles, setDataImageSource,
+  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectivePolicies,
+  getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
+import {
+  redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
+} from "../../core/country_profile_override_commands.js";
+import { estimateCountryFigures } from "../../core/country_profile_estimates.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
 import { setUiIcon } from "../components/ui_icons.js";
 import { formatModernPlaceName } from "../../core/renderer/modern_place_name.js";
@@ -943,12 +947,30 @@ export function createCountryInspectorController({
     const color = globalThis.d3.hcl(getDisplayCountryColor(countryState));
     // 国家色用在深色底上，过暗的颜色要提亮才看得出版图。
     color.l = Math.max(color.l, 50);
+    const currentPolicies = () => getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc);
+    const openingPolicies = getEffectivePolicies(profile, {}, code, doc);
     openCountryDossier({
       scenarioId, doc, profile, zh, flagUrl,
       name: getCountryInspectorDisplayName(countryState, getCountryHgoIdentity(countryState)),
       color: color.formatHex(),
       ...getDossierHeader(runtimeState, code, capital && cityLabel(capital)),
       reopen: () => openSelectedCountryDossier(code, dossier, flagUrl),
+      // 标记按有效档位与开局档位的差异判断；导入的越界或等于开局的覆盖不算调整。
+      editor: {
+        getPolicies: currentPolicies,
+        isAdjusted: (category) => currentPolicies()[category]?.[0] !== openingPolicies[category]?.[0],
+        hasAdjustments: () => Object.entries(currentPolicies())
+          .some(([category, value]) => value?.[0] !== openingPolicies[category]?.[0]),
+        step: (category, delta) => {
+          const position = currentPolicies()[category]?.[0];
+          if (Number.isInteger(position)) setCountryPolicyLevel(code, category, position + delta);
+        },
+        reset: (category) => resetCountryPolicyLevel(code, category),
+        resetAll: () => resetCountryPolicyLevels(code),
+        undo: () => undoCountryPolicyChange(),
+        redo: () => redoCountryPolicyChange(),
+      },
+      estimateFigures: () => estimateCountryFigures(runtimeState, { scenarioId, doc, code }),
       getTerritory: () => {
         const entries = [...(runtimeState.landIndex || [])].filter(([, feature]) => feature?.geometry);
         const owned = entries.filter(([id, feature]) =>

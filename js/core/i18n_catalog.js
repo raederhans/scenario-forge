@@ -394,6 +394,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "劳工",
     "en": "Labour"
   },
+  "Marks show the option's position.": {
+    "zh": "短线为所处档位",
+    "en": "Marks show the option's position."
+  },
   "Marks show the option's position; percentages show enforcement.": {
     "zh": "短线为所处档位，百分比为执行度",
     "en": "Marks show the option's position; percentages show enforcement."
@@ -445,6 +449,42 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Opening population and industry": {
     "zh": "开局人口与工业",
     "en": "Opening population and industry"
+  },
+  "Population and industry after territorial changes": {
+    "zh": "领土变动后的人口与工业",
+    "en": "Population and industry after territorial changes"
+  },
+  "Estimated from territorial changes: transferred land keeps its former owner's per-capita level.": {
+    "zh": "按领土变动估算：转手的地块按原主国的人均水平计入。",
+    "en": "Estimated from territorial changes: transferred land keeps its former owner's per-capita level."
+  },
+  "Opening {value}": {
+    "zh": "开局 {value}",
+    "en": "Opening {value}"
+  },
+  "partly estimated": {
+    "zh": "部分估算",
+    "en": "partly estimated"
+  },
+  "Previous level: {name}": {
+    "zh": "上一档：{name}",
+    "en": "Previous level: {name}"
+  },
+  "Next level: {name}": {
+    "zh": "下一档：{name}",
+    "en": "Next level: {name}"
+  },
+  "Restore opening level: {name}": {
+    "zh": "还原开局档位：{name}",
+    "en": "Restore opening level: {name}"
+  },
+  "Adjusted": {
+    "zh": "已调整",
+    "en": "Adjusted"
+  },
+  "Restore all opening levels": {
+    "zh": "全部还原为开局档位",
+    "en": "Restore all opening levels"
   },
   "{subject} of {parent}": {
     "zh": "{parent}的{subject}",
