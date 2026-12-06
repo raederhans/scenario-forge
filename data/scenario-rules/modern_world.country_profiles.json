@@ -1,0 +1,5353 @@
+{
+  "notes": "规则按 2026-01-01 任职。地区政权只使用本地职务。统计补值为 2024 年末人口或年度人口估计、名义产出近似值（美元）。台湾据户籍人口及主计总处国民所得，朝鲜据韩国银行估算；古巴（2020）与格陵兰（2023）取世界银行最近一年。法国与芬兰全国序列已包含的单列地区，在全国总量中扣除后再分摊。对没有开局人物细分路线的 TFR 党团，按所属大类选取代表性子类。",
+  "uninhabited": [
+    "AQ",
+    "HM"
+  ],
+  "tags": {
+    "ABK": "KKP",
+    "ACE": null,
+    "AD": null,
+    "ADJ": null,
+    "AE": "UAE",
+    "AF": "TAL",
+    "AJK": null,
+    "AL": "ALB",
+    "AM": "ARM",
+    "AMB": "AMB",
+    "AO": "ANG",
+    "AQ": null,
+    "AR": "ARG",
+    "ARK": null,
+    "AT": "AUS",
+    "AU": "AST",
+    "AX": null,
+    "AZ": "AZR",
+    "BA": "BOS",
+    "BAL": null,
+    "BAR": null,
+    "BAS": null,
+    "BD": "BAN",
+    "BE": "BEL",
+    "BF": "VOL",
+    "BG": "BUL",
+    "BGV": null,
+    "BH": null,
+    "BI": "BRD",
+    "BJ": "DAH",
+    "BN": "BRU",
+    "BO": "BOL",
+    "BR": "BRA",
+    "BS": null,
+    "BT": "BHU",
+    "BTR": null,
+    "BUR": "OCC",
+    "BW": "BOT",
+    "BY": "BLR",
+    "BZ": "BLZ",
+    "CA": "CAN",
+    "CAB": null,
+    "CAT": "CAT",
+    "CD": "COG",
+    "CEC": "CHE",
+    "CF": "CAR",
+    "CG": "RCG",
+    "CH": "SWI",
+    "CHR": null,
+    "CI": "IVO",
+    "CL": "CHL",
+    "CM": "CMR",
+    "CN": "PRC",
+    "CO": "COL",
+    "COR": "COR",
+    "CR": "COS",
+    "CU": "CUB",
+    "CV": "CAB",
+    "CY": "CYP",
+    "CZ": "CZE",
+    "DAG": null,
+    "DE": "GER",
+    "DJ": "DJI",
+    "DK": "DEN",
+    "DO": "DOM",
+    "DZ": "ALG",
+    "EC": "ECU",
+    "EE": "EST",
+    "EG": "EGY",
+    "EH": "WES",
+    "ER": "ERI",
+    "ES": "SPR",
+    "ET": "ETH",
+    "EUS": "BSQ",
+    "FI": "FIN",
+    "FK": null,
+    "FLA": "FL2",
+    "FO": null,
+    "FR": "FRA",
+    "GA": "GAB",
+    "GAG": null,
+    "GB": "ENG",
+    "GBT": null,
+    "GE": "GEO",
+    "GF": null,
+    "GG": null,
+    "GH": "GHA",
+    "GL": null,
+    "GM": "GAM",
+    "GN": "GNA",
+    "GP": null,
+    "GQ": "EQG",
+    "GR": "GRE",
+    "GS": null,
+    "GT": "GUA",
+    "GW": "GNB",
+    "GY": "GYA",
+    "HK": "HKN",
+    "HM": null,
+    "HN": "HON",
+    "HOU": "HOU",
+    "HR": "CRO",
+    "HT": "HAI",
+    "HU": "HUN",
+    "ID": "INS",
+    "IE": "IRE",
+    "IL": "ISR",
+    "IM": null,
+    "IN": "RAJ",
+    "ING": null,
+    "IO": null,
+    "IQ": "IRQ",
+    "IR": "PER",
+    "IS": "ICE",
+    "IT": "ITA",
+    "JE": null,
+    "JM": "JAM",
+    "JNK": null,
+    "JO": "JOR",
+    "JP": "JAP",
+    "JUB": null,
+    "KE": "KEN",
+    "KG": "KYR",
+    "KH": "CAM",
+    "KIO": "KLA",
+    "KM": "COM",
+    "KOK": "MND",
+    "KP": "PRK",
+    "KR": "KOR",
+    "KRG": "KUR",
+    "KW": "KUW",
+    "KZ": "KAZ",
+    "LA": "LAO",
+    "LB": "LEB",
+    "LDK": null,
+    "LI": null,
+    "LK": "SRL",
+    "LNA": "HRL",
+    "LR": "LIB",
+    "LS": "LES",
+    "LT": "LIT",
+    "LU": "LUX",
+    "LV": "LAT",
+    "LY": "LBA",
+    "M23": "M23",
+    "MA": "MOR",
+    "MC": null,
+    "MD": "MOL",
+    "ME": "MNT",
+    "MG": "MAD",
+    "MK": "MAC",
+    "ML": "MLI",
+    "MM": "BRM",
+    "MN": "MON",
+    "MO": "MCU",
+    "MQ": null,
+    "MR": "MRT",
+    "MT": null,
+    "MU": "MAU",
+    "MV": null,
+    "MW": "MLW",
+    "MX": "MEX",
+    "MY": "MAL",
+    "MZ": "MZB",
+    "NA": "NMB",
+    "NAG": null,
+    "NCY": null,
+    "NE": "NGR",
+    "NES": null,
+    "NG": "NGA",
+    "NI": "NIC",
+    "NIR": "NIR",
+    "NL": "HOL",
+    "NO": "NOR",
+    "NP": "NEP",
+    "NUN": null,
+    "NZ": "NZL",
+    "OM": "OMA",
+    "PA": "PAN",
+    "PE": "PRU",
+    "PG": "PNG",
+    "PH": "PHI",
+    "PK": "PAK",
+    "PL": "POL",
+    "PM": null,
+    "PMR": "TRA",
+    "PNT": null,
+    "PR": "PUE",
+    "PS": "PAL",
+    "PT": "POR",
+    "PY": "PAR",
+    "QA": "QAT",
+    "QUE": "QUE",
+    "RE": null,
+    "RO": "ROM",
+    "RS": "SER",
+    "RSF": "RSF",
+    "RU": "SOV",
+    "RW": "RWA",
+    "SA": "SAU",
+    "SAK": "SEY",
+    "SC": null,
+    "SCO": "SCO",
+    "SD": "SUD",
+    "SDF": "ROJ",
+    "SE": "SWE",
+    "SG": "SIG",
+    "SH": null,
+    "SHB": "SHB",
+    "SI": "SLV",
+    "SK": "SLO",
+    "SL": "SIE",
+    "SM": null,
+    "SML": "SML",
+    "SN": "SEN",
+    "SO": "SOM",
+    "SOS": "YAM",
+    "SR": "SUR",
+    "SRP": "SRP",
+    "SS": "SSD",
+    "ST": null,
+    "STC": "AAS",
+    "STY": null,
+    "SV": "ELS",
+    "SWD": "CRC",
+    "SY": "SYR",
+    "SZ": "SWZ",
+    "TAT": "SOL",
+    "TD": "CHA",
+    "TF": null,
+    "TG": "TOG",
+    "TH": "SIA",
+    "TIG": "TDF",
+    "TJ": "TAJ",
+    "TL": null,
+    "TM": "TMS",
+    "TN": "TUN",
+    "TR": "TUR",
+    "TT": "TRI",
+    "TUV": "TAN",
+    "TW": "CHI",
+    "TZ": "TZN",
+    "UA": "UKR",
+    "UG": "UGA",
+    "US": "USA",
+    "UY": "URG",
+    "UZ": "UZB",
+    "VA": "HLS",
+    "VE": "VEN",
+    "VN": "VIN",
+    "WAS": "WAT",
+    "WLS": "WLS",
+    "XK": "KOS",
+    "YE": "YEM",
+    "YT": null,
+    "ZA": "SAF",
+    "ZAN": null,
+    "ZM": "ZAM",
+    "ZW": "ZIM"
+  },
+  "statistics_2024": {
+    "TW": {
+      "population": 23400220,
+      "gdp_usd": 797900000000
+    },
+    "AX": {
+      "population": 30654,
+      "gdp_usd": 1700000000
+    },
+    "FK": {
+      "population": 3800,
+      "gdp_usd": 330000000
+    },
+    "GF": {
+      "population": 295385,
+      "gdp_usd": 5500000000
+    },
+    "GP": {
+      "population": 380648,
+      "gdp_usd": 11100000000
+    },
+    "MQ": {
+      "population": 349925,
+      "gdp_usd": 10900000000
+    },
+    "RE": {
+      "population": 885700,
+      "gdp_usd": 25500000000
+    },
+    "YT": {
+      "population": 321000,
+      "gdp_usd": 3500000000
+    },
+    "PM": {
+      "population": 5819,
+      "gdp_usd": 300000000
+    },
+    "GG": {
+      "population": 64800,
+      "gdp_usd": 4900000000
+    },
+    "JE": {
+      "population": 104540,
+      "gdp_usd": 8700000000
+    },
+    "SH": {
+      "population": 4400,
+      "gdp_usd": 50000000
+    },
+    "VA": {
+      "population": 882
+    },
+    "KP": {
+      "gdp_usd": 32500000000
+    },
+    "CU": {
+      "gdp_usd": 107352000000
+    },
+    "GL": {
+      "gdp_usd": 3326543974
+    }
+  },
+  "included_territories": {
+    "FR": [
+      "GF",
+      "GP",
+      "MQ",
+      "RE",
+      "YT"
+    ],
+    "FI": [
+      "AX"
+    ]
+  },
+  "countries": {
+    "ABK": {
+      "leader": {
+        "name": {"en": "Badra Gunba", "zh": "巴德拉·贡巴"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Badra Gunba (independent)", "zh": "贡巴（独立候选人）"},
+          "subtype": "hybrid_regime",
+          "share": 54.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Adgur Ardzinba (Abkhaz People's Movement)", "zh": "阿尔津巴（阿布哈兹人民运动）"},
+          "subtype": "classical_conservatism",
+          "share": 41.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential runoff, selected candidates, parties or alliances.", "zh": "2025 年总统决选得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Vladimir Delba", "zh": "弗拉基米尔·杰尔巴"}
+        }
+      },
+      "notes": "KKP 对应阿布哈兹，ABK 在本版模组为伊拉克萨德尔运动。"
+    },
+    "ACE": {
+      "leader": {
+        "name": {"en": "Muzakir Manaf", "zh": "穆扎基尔·马纳夫"}
+      },
+      "ideology": "democratic"
+    },
+    "AD": {
+      "leader": {
+        "name": {"en": "Xavier Espot Zamora", "zh": "哈维尔·埃斯波特·萨莫拉"}
+      },
+      "flag": "hgo:ADR",
+      "parties": [
+        {
+          "name": {"en": "Democrats for Andorra", "zh": "安道尔民主党"},
+          "subtype": "classical_conservatism",
+          "share": 32.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Concord", "zh": "和谐党"},
+          "subtype": "centrist_pluralism",
+          "share": 21.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2023 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Emmanuel Macron and Josep-Lluís Serrano Pentinat", "zh": "埃马纽埃尔·马克龙、若塞普-柳伊斯·塞拉诺·彭蒂纳特"}
+        }
+      }
+    },
+    "ADJ": {
+      "leader": {
+        "name": {"en": "Government of Adjara", "zh": "阿扎尔自治共和国政府"}
+      },
+      "ideology": "democratic"
+    },
+    "AE": {
+      "leader": {
+        "name": {"en": "Mohamed bin Zayed Al Nahyan", "zh": "穆罕默德·本·扎耶德·阿勒纳哈扬"},
+        "portrait": "gfx/leaders/UAE/UAE_Mohamed bin_Zayed_Al_Nahyan.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mohammed bin Rashid Al Maktoum", "zh": "穆罕默德·本·拉希德·阿勒马克图姆"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "AF": {
+      "leader": {
+        "name": {"en": "Hibatullah Akhundzada", "zh": "海巴图拉·阿洪扎达"},
+        "portrait": "gfx/leaders/TAL/Hibatullah Akhundzada.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mohammad Hassan Akhund", "zh": "穆罕默德·哈桑·阿洪德"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Amir Khan Muttaqi", "zh": "阿米尔·汗·穆塔基"},
+          "portrait": "gfx/interface/ideas/TAL/advisors/TAL_amir_khan_muttaqi.png"
+        },
+        "security_minister": {
+          "name": {"en": "Sirajuddin Haqqani", "zh": "西拉杰丁·哈卡尼"},
+          "portrait": "gfx/leaders/TAL/TAL_Sirajuddin_Haqqani.png"
+        }
+      }
+    },
+    "AJK": {
+      "leader": {
+        "name": {"en": "Faisal Mumtaz Rathore", "zh": "费萨尔·穆姆塔兹·拉托尔"}
+      },
+      "ideology": "democratic"
+    },
+    "AL": {
+      "leader": {
+        "name": {"en": "Edi Rama", "zh": "埃迪·拉马"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Bajram Begaj", "zh": "巴伊拉姆·贝加伊"},
+          "portrait": "gfx/leaders/ALB/ALB_Bajram_Begaj.png"
+        }
+      }
+    },
+    "AM": {
+      "leader": {
+        "name": {"en": "Nikol Pashinyan", "zh": "尼科尔·帕希尼扬"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Vahagn Khachaturyan", "zh": "瓦哈根·哈恰图良"}
+        }
+      }
+    },
+    "AMB": {
+      "leader": {
+        "name": {"en": "Ambazonian separatist administrations", "zh": "安巴佐尼亚各分离派当局"}
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "AO": {
+      "leader": {
+        "name": {"en": "João Lourenço", "zh": "若昂·洛伦索"},
+        "portrait": "gfx/leaders/ANG/ANG_joao_lourenco.png"
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Esperança da Costa", "zh": "埃斯佩兰萨·达科斯塔"}
+        }
+      }
+    },
+    "AR": {
+      "leader": {
+        "name": {"en": "Javier Milei", "zh": "哈维尔·米莱"},
+        "portrait": "gfx/leaders/ARG/Javier_Milei.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Victoria Villarruel", "zh": "维多利亚·比利亚鲁埃尔"}
+        },
+        "economy_minister": {
+          "name": {"en": "Luis Caputo", "zh": "路易斯·卡普托"}
+        }
+      },
+      "summary": {"en": "Javier Milei's government is focused on bringing down inflation and restraining public spending. La Libertad Avanza still needs other congressional blocs to advance tax and labour reforms.", "zh": "米莱政府以压低通胀和控制财政支出为重心。自由前进在国会仍需争取其他党团支持，才能推进税制与劳动改革。"},
+      "parties": [
+        {
+          "name": {"en": "La Libertad Avanza", "zh": "自由前进"},
+          "subtype": "right_libertarianism",
+          "share": 55.65,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Union for the Homeland", "zh": "祖国联盟"},
+          "subtype": "social_democracy",
+          "share": 44.35
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential runoff, selected parties or electoral alliances.", "zh": "2023 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "ARK": {
+      "leader": {
+        "name": {"en": "Twan Mrat Naing", "zh": "通米亚乃"}
+      },
+      "ideology": "neutrality",
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Nyo Twan Awng", "zh": "纽通昂"}
+        }
+      }
+    },
+    "AT": {
+      "leader": {
+        "name": {"en": "Christian Stocker", "zh": "克里斯蒂安·施托克尔"},
+        "title": {"en": "Federal Chancellor", "zh": "联邦总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Alexander Van der Bellen", "zh": "亚历山大·范德贝伦"},
+          "portrait": "gfx/leaders/AUS/AUS_alexander_van_der_bellen.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Austrian People's Party", "zh": "奥地利人民党"},
+          "subtype": "christian_conservatism",
+          "share": 26.3,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Freedom Party", "zh": "自由党"},
+          "subtype": "right_populism",
+          "share": 28.8
+        },
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主党"},
+          "subtype": "social_democracy",
+          "share": 21.1
+        },
+        {
+          "name": {"en": "NEOS", "zh": "新奥地利党"},
+          "subtype": "classical_liberalism",
+          "share": 9.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "AU": {
+      "leader": {
+        "name": {"en": "Anthony Albanese", "zh": "安东尼·阿尔巴尼斯"},
+        "portrait": "gfx/leaders/AST/Anthony_Albanese.png",
+        "title": {"en": "Prime Minister", "zh": "总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        },
+        "deputy": {
+          "name": {"en": "Richard Marles", "zh": "理查德·马尔斯"}
+        },
+        "economy_minister": {
+          "name": {"en": "Jim Chalmers", "zh": "吉姆·查默斯"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Penny Wong", "zh": "黄英贤"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "David Johnston", "zh": "戴维·约翰斯顿"}
+        },
+        "army_chief": {
+          "name": {"en": "Simon Stuart", "zh": "西蒙·斯图尔特"}
+        },
+        "navy_chief": {
+          "name": {"en": "Mark Hammond", "zh": "马克·哈蒙德"}
+        },
+        "air_chief": {
+          "name": {"en": "Stephen Chappell", "zh": "斯蒂芬·查佩尔"}
+        }
+      },
+      "summary": {"en": "Anthony Albanese returned to office with a Labor government. Housing supply and living costs dominate domestic debate, while mineral exports tie the economy closely to Asian demand.", "zh": "阿尔巴尼斯在连任后继续由工党组阁。住房供给和生活成本主导国内辩论，矿产出口则使经济与亚洲需求紧密相连。"},
+      "parties": [
+        {
+          "name": {"en": "Australian Labor Party", "zh": "澳大利亚工党"},
+          "subtype": "social_democracy",
+          "share": 34.56,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Liberal–National Coalition", "zh": "自由党－国家党联盟"},
+          "subtype": "classical_conservatism",
+          "share": 31.82
+        },
+        {
+          "name": {"en": "Australian Greens", "zh": "澳大利亚绿党"},
+          "subtype": "green_politics",
+          "share": 12.25
+        },
+        {
+          "name": {"en": "One Nation", "zh": "单一民族党"},
+          "subtype": "right_populism",
+          "share": 6.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "AX": {
+      "leader": {
+        "name": {"en": "Katrin Sjögren", "zh": "卡特琳·舍格伦"}
+      },
+      "ideology": "democratic"
+    },
+    "AZ": {
+      "leader": {
+        "name": {"en": "Ilham Aliyev", "zh": "伊利哈姆·阿利耶夫"},
+        "portrait": "gfx/leaders/AZR/AZR_ilham_aliyev.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Ali Asadov", "zh": "阿里·阿萨多夫"}
+        },
+        "deputy": {
+          "name": {"en": "Mehriban Aliyeva", "zh": "梅赫里班·阿利耶娃"}
+        }
+      }
+    },
+    "BA": {
+      "leader": {
+        "name": {"en": "Borjana Krišto", "zh": "博里亚娜·克里什托"}
+      },
+      "parties": [
+        {
+          "name": {"en": "HDZ BiH-led coalition", "zh": "克罗地亚民主共同体联盟"},
+          "subtype": "christian_conservatism",
+          "share": 8.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Party of Democratic Action", "zh": "民主行动党"},
+          "subtype": "classical_conservatism",
+          "share": 17.2
+        },
+        {
+          "name": {"en": "Alliance of Independent Social Democrats", "zh": "独立社会民主人士联盟"},
+          "subtype": "social_democracy",
+          "share": 16.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2022 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "BAL": {
+      "leader": {
+        "name": {"en": "Sarfraz Bugti", "zh": "萨尔弗拉兹·布格蒂"}
+      },
+      "ideology": "democratic"
+    },
+    "BAR": {
+      "leader": {
+        "name": {"en": "Abdulraof Macacua", "zh": "阿卜杜拉乌夫·马卡夸"}
+      },
+      "ideology": "neutrality"
+    },
+    "BAS": {
+      "leader": {
+        "name": {"en": "Radiy Khabirov", "zh": "拉季·哈比罗夫"}
+      },
+      "flag": "BSK_bashkiria",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "BD": {
+      "leader": {
+        "name": {"en": "Muhammad Yunus", "zh": "穆罕默德·尤努斯"},
+        "portrait": "gfx/leaders/BAN/BAN_Muhammad_Yunus.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Mohammed Shahabuddin", "zh": "穆罕默德·谢哈布丁"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "BE": {
+      "leader": {
+        "name": {"en": "Bart De Wever", "zh": "巴特·德韦弗"},
+        "portrait": "gfx/leaders/BEL/bart_de_Wever.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Philippe", "zh": "菲利普"},
+          "portrait": "gfx/leaders/BEL/Philippe.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Maxime Prévot", "zh": "马克西姆·普雷沃"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "New Flemish Alliance", "zh": "新弗拉芒联盟"},
+          "subtype": "national_conservativism_con",
+          "share": 16.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Flemish Interest", "zh": "弗拉芒利益党"},
+          "subtype": "right_populism",
+          "share": 13.8
+        },
+        {
+          "name": {"en": "Reformist Movement", "zh": "革新运动"},
+          "subtype": "classical_liberalism",
+          "share": 10.3
+        },
+        {
+          "name": {"en": "Socialist Party", "zh": "社会党"},
+          "subtype": "social_democracy",
+          "share": 8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "BF": {
+      "leader": {
+        "name": {"en": "Ibrahim Traoré", "zh": "易卜拉欣·特拉奥雷"},
+        "portrait": "gfx/leaders/VOL/Ibrahim Traore.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Rimtalba Jean Emmanuel Ouédraogo", "zh": "里姆塔尔巴·让·埃马纽埃尔·韦德拉奥果"}
+        }
+      }
+    },
+    "BG": {
+      "leader": {
+        "name": {"en": "Rosen Zhelyazkov", "zh": "罗森·热利亚兹科夫"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Rumen Radev", "zh": "鲁门·拉德夫"},
+          "portrait": "gfx/leaders/BUL/Rumen Radev.png"
+        }
+      }
+    },
+    "BGV": {
+      "leader": {
+        "name": {"en": "Ishmael Toroama", "zh": "伊什梅尔·托罗阿马"}
+      },
+      "flag": "hgo:BGV",
+      "ideology": "democratic"
+    },
+    "BH": {
+      "leader": {
+        "name": {"en": "Hamad bin Isa Al Khalifa", "zh": "哈马德·本·伊萨·阿勒哈利法"},
+        "portrait": "gfx/leaders/QAT/Hamad bin Isa Al Khalifa.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Salman bin Hamad Al Khalifa", "zh": "萨勒曼·本·哈马德·阿勒哈利法"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "BI": {
+      "leader": {
+        "name": {"en": "Évariste Ndayishimiye", "zh": "埃瓦里斯特·恩达伊施米耶"},
+        "portrait": "gfx/leaders/BRD/BRD_evariste_ndayishimye.png"
+      }
+    },
+    "BJ": {
+      "leader": {
+        "name": {"en": "Patrice Talon", "zh": "帕特里斯·塔隆"},
+        "portrait": "gfx/leaders/DAH/DAH_patrice_talon.png"
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "BN": {
+      "leader": {
+        "name": {"en": "Hassanal Bolkiah", "zh": "哈桑纳尔·博尔基亚"},
+        "portrait": "gfx/leaders/BRU/Hassanal Bolkiah 1.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "BO": {
+      "leader": {
+        "name": {"en": "Rodrigo Paz Pereira", "zh": "罗德里戈·帕斯·佩雷拉"},
+        "portrait": "gfx/leaders/BOL/BOL_Rodrigo_Paz.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Christian Democratic Party", "zh": "基督教民主党"},
+          "subtype": "christian_democracy",
+          "share": 54.96,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Free Alliance", "zh": "自由联盟"},
+          "subtype": "classical_conservatism",
+          "share": 45.04
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential runoff, selected parties or electoral alliances.", "zh": "2025 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Edmand Lara", "zh": "埃德曼德·拉拉"}
+        }
+      }
+    },
+    "BR": {
+      "leader": {
+        "name": {"en": "Luiz Inácio Lula da Silva", "zh": "路易斯·伊纳西奥·卢拉·达席尔瓦"},
+        "portrait": "gfx/leaders/BRA/BRA_Lula_da_Silva.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Geraldo Alckmin", "zh": "热拉尔多·阿尔克明"}
+        },
+        "economy_minister": {
+          "name": {"en": "Fernando Haddad", "zh": "费尔南多·阿达"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Mauro Vieira", "zh": "毛罗·维埃拉"}
+        }
+      },
+      "summary": {"en": "Luiz Inácio Lula da Silva must assemble support bill by bill in a fragmented Congress. After the Belém climate conference, Brazil still faces difficult choices over forest protection and energy development.", "zh": "卢拉政府在党派分散的国会中逐案争取支持。贝伦气候大会之后，亚马孙森林保护与能源开发仍是巴西的政策难题。"},
+      "parties": [
+        {
+          "name": {"en": "Workers' Party", "zh": "劳工党"},
+          "subtype": "social_democracy",
+          "share": 50.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Liberal Party", "zh": "自由党"},
+          "subtype": "right_populism",
+          "share": 49.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential runoff, selected parties or electoral alliances.", "zh": "2022 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "military": {
+        "army_chief": {
+          "name": {"en": "Tomás Miguel Miné Ribeiro Paiva", "zh": "托马斯·米格尔·米内·里贝罗·派瓦"}
+        },
+        "air_chief": {
+          "name": {"en": "Marcelo Kanitz Damasceno", "zh": "马塞洛·卡尼茨·达马塞诺"}
+        }
+      }
+    },
+    "BS": {
+      "leader": {
+        "name": {"en": "Philip Davis", "zh": "菲利普·戴维斯"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Progressive Liberal Party", "zh": "进步自由党"},
+          "subtype": "centrist_pluralism",
+          "share": 52.6,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Free National Movement", "zh": "自由民族运动"},
+          "subtype": "classical_conservatism",
+          "share": 36.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 parliamentary election vote, selected parties or electoral alliances.", "zh": "2021 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "base:BAH_democratic",
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        }
+      }
+    },
+    "BT": {
+      "leader": {
+        "name": {"en": "Tshering Tobgay", "zh": "策林·托杰"}
+      },
+      "parties": [
+        {
+          "name": {"en": "People's Democratic Party", "zh": "人民民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 54.98,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Bhutan Tendrel Party", "zh": "不丹团结党"},
+          "subtype": "centrist",
+          "share": 45.02
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Jigme Khesar Namgyel Wangchuck", "zh": "吉格梅·凯萨尔·纳姆耶尔·旺楚克"}
+        }
+      }
+    },
+    "BTR": {
+      "leader": {
+        "name": {"en": "Hagrama Mohilary", "zh": "哈格拉马·莫希拉里"}
+      },
+      "ideology": "democratic"
+    },
+    "BUR": {
+      "leader": {
+        "name": {"en": "Alexey Tsydenov", "zh": "阿列克谢·齐杰诺夫"}
+      },
+      "flag": "OCC_free_buryatia",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "BW": {
+      "leader": {
+        "name": {"en": "Duma Boko", "zh": "杜马·博科"},
+        "portrait": "gfx/leaders/BOT/BOT_duma_boko.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Umbrella for Democratic Change", "zh": "争取民主变革联盟"},
+          "subtype": "social_democracy",
+          "share": 37.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Botswana Democratic Party", "zh": "博茨瓦纳民主党"},
+          "subtype": "classical_conservatism",
+          "share": 30.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "BY": {
+      "leader": {
+        "name": {"en": "Alexander Lukashenko", "zh": "亚历山大·卢卡申科"},
+        "portrait": "gfx/leaders/SOV/Alexander Lukashenko.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Alexander Turchin", "zh": "亚历山大·图尔钦"}
+        }
+      }
+    },
+    "BZ": {
+      "leader": {
+        "name": {"en": "Johnny Briceño", "zh": "约翰尼·布里塞尼奥"},
+        "portrait": "gfx/leaders/BLZ/Johnny_Briceno.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "People's United Party", "zh": "人民统一党"},
+          "subtype": "social_democracy",
+          "share": 68,
+          "ruling": true
+        },
+        {
+          "name": {"en": "United Democratic Party", "zh": "统一民主党"},
+          "subtype": "classical_conservatism",
+          "share": 20.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        }
+      }
+    },
+    "CA": {
+      "leader": {
+        "name": {"en": "Mark Carney", "zh": "马克·卡尼"},
+        "portrait": "gfx/leaders/CAN/CAN_mark_carney.png",
+        "title": {"en": "Prime Minister", "zh": "总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Anita Anand", "zh": "阿妮塔·阿南德"}
+        },
+        "economy_minister": {
+          "name": {"en": "François-Philippe Champagne", "zh": "弗朗索瓦-菲利普·商鹏飞"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Jennie Carignan", "zh": "珍妮·卡里尼昂"}
+        }
+      },
+      "summary": {"en": "Mark Carney leads a Liberal minority government following the federal election. Ottawa is responding to US tariffs and trying to dismantle barriers to trade between provinces.", "zh": "卡尼领导的自由党在联邦大选后组建少数政府。如何应对美国关税并减少省际贸易壁垒，成为渥太华的经济议题。"},
+      "parties": [
+        {
+          "name": {"en": "Liberal Party", "zh": "自由党"},
+          "subtype": "centrist_pluralism",
+          "share": 43.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Conservative Party", "zh": "保守党"},
+          "subtype": "classical_conservatism",
+          "share": 41.3
+        },
+        {
+          "name": {"en": "Bloc Québécois", "zh": "魁人政团"},
+          "subtype": "social_democracy",
+          "share": 6.3
+        },
+        {
+          "name": {"en": "New Democratic Party", "zh": "新民主党"},
+          "subtype": "social_democracy",
+          "share": 6.3
+        },
+        {
+          "name": {"en": "Green Party", "zh": "绿党"},
+          "subtype": "green_politics",
+          "share": 1.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "CAB": {
+      "leader": {
+        "name": {"en": "Cabinda Provincial Government", "zh": "卡宾达省政府"}
+      },
+      "ideology": "neutrality"
+    },
+    "CAT": {
+      "leader": {
+        "name": {"en": "Salvador Illa", "zh": "萨尔瓦多·伊利亚"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Socialists' Party of Catalonia", "zh": "加泰罗尼亚社会主义者党"},
+          "subtype": "social_democracy",
+          "share": 28,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Together for Catalonia", "zh": "一起为了加泰罗尼亚"},
+          "subtype": "classical_conservatism",
+          "share": 21.6
+        },
+        {
+          "name": {"en": "Republican Left of Catalonia", "zh": "加泰罗尼亚共和左翼"},
+          "subtype": "social_democracy",
+          "share": 13.7
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 regional parliamentary vote, selected parties or electoral alliances.", "zh": "2024 年地区议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "base:CAT"
+    },
+    "CD": {
+      "leader": {
+        "name": {"en": "Félix Tshisekedi", "zh": "费利克斯·齐塞克迪"},
+        "portrait": "gfx/leaders/COG/COG_felix_tshisekedi.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Judith Suminwa Tuluka", "zh": "朱迪丝·苏明瓦·图卢卡"}
+        }
+      }
+    },
+    "CEC": {
+      "leader": {
+        "name": {"en": "Ramzan Kadyrov", "zh": "拉姆赞·卡德罗夫"},
+        "portrait": "gfx/leaders/SOV/Ramzan_Kadyrov.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "CF": {
+      "leader": {
+        "name": {"en": "Faustin-Archange Touadéra", "zh": "福斯坦-阿尔尚热·图瓦德拉"},
+        "portrait": "gfx/leaders/CAR/CAR_faustin_archange_touadera.png"
+      }
+    },
+    "CG": {
+      "leader": {
+        "name": {"en": "Denis Sassou Nguesso", "zh": "德尼·萨苏-恩格索"},
+        "portrait": "gfx/leaders/RCG/RCG_denis_sassou_nguesso.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Anatole Collinet Makosso", "zh": "阿纳托尔·科利内·马科索"}
+        }
+      }
+    },
+    "CH": {
+      "leader": {
+        "name": {"en": "Federal Council", "zh": "瑞士联邦委员会"},
+        "portrait": "gfx/leaders/SWI/Federal Council.png",
+        "title": {"en": "Collective executive, chaired in 2026 by Guy Parmelin", "zh": "联邦集体行政机关，2026 年轮值主席为居伊·帕尔默兰"}
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "CHR": {
+      "leader": {
+        "name": {"en": "Chinland Council", "zh": "钦邦委员会"}
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "CI": {
+      "leader": {
+        "name": {"en": "Alassane Ouattara", "zh": "阿拉萨内·瓦塔拉"},
+        "portrait": "gfx/leaders/IVO/IVO_alassane_ouattara.png"
+      }
+    },
+    "CL": {
+      "leader": {
+        "name": {"en": "Gabriel Boric", "zh": "加夫列尔·博里奇"},
+        "portrait": "gfx/leaders/CHL/CHL_gabriel_boric.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Apruebo Dignidad", "zh": "赞成尊严"},
+          "subtype": "left_populism",
+          "share": 55.87,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Christian Social Front", "zh": "基督教社会阵线"},
+          "subtype": "classical_conservatism",
+          "share": 44.13
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 presidential runoff, selected parties or electoral alliances.", "zh": "2021 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "CM": {
+      "leader": {
+        "name": {"en": "Paul Biya", "zh": "保罗·比亚"},
+        "portrait": "gfx/leaders/CMR/CMR_paul_biya.png"
+      }
+    },
+    "CN": {
+      "leader": {
+        "name": {"en": "Xi Jinping", "zh": "习近平"},
+        "portrait": "gfx/leaders/PRC/PRC_xi_jinping1.png",
+        "title": {"en": "General Secretary and President", "zh": "中共中央总书记、国家主席"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Li Qiang", "zh": "李强"},
+          "portrait": "gfx/interface/ideas/PRC/advisors/PRC_Li_Qiang.png"
+        },
+        "deputy": {
+          "name": {"en": "Han Zheng", "zh": "韩正"},
+          "portrait": "gfx/leaders/PRC/PRC_Han_Zheng.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Wang Yi", "zh": "王毅"},
+          "portrait": "gfx/leaders/PRC/Wang_Yi.png"
+        },
+        "economy_minister": {
+          "name": {"en": "Lan Fo'an", "zh": "蓝佛安"}
+        },
+        "security_minister": {
+          "name": {"en": "Wang Xiaohong", "zh": "王小洪"},
+          "portrait": "gfx/interface/ideas/PRC/advisors/PRC_wang_xiaohong.png"
+        }
+      },
+      "summary": {"en": "Xi Jinping directs national policy and Li Qiang heads the State Council. As a new five-year planning cycle begins, a property downturn and weak domestic demand coexist with expanding advanced manufacturing.", "zh": "习近平主持中央决策，李强负责国务院工作。进入“十五五”开局之年，房地产调整和内需不足与先进制造业扩张并存。"},
+      "ruling_subtype": "xi_jinping_thought"
+    },
+    "CO": {
+      "leader": {
+        "name": {"en": "Gustavo Petro", "zh": "古斯塔沃·佩特罗"},
+        "portrait": "gfx/leaders/COL/COL_Gustavo_Petro.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Historic Pact", "zh": "历史公约"},
+          "subtype": "left_populism",
+          "share": 50.44,
+          "ruling": true
+        },
+        {
+          "name": {"en": "League of Anti-Corruption Governors", "zh": "反腐败执政者联盟"},
+          "subtype": "right_populism",
+          "share": 47.31
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential runoff, selected parties or electoral alliances.", "zh": "2022 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Francia Márquez", "zh": "弗朗西亚·马尔克斯"}
+        }
+      }
+    },
+    "COR": {
+      "leader": {
+        "name": {"en": "Gilles Simeoni", "zh": "吉尔·西梅奥尼"},
+        "portrait": "gfx/leaders/FRA/COR_gilles_simeoni.png"
+      }
+    },
+    "CR": {
+      "leader": {
+        "name": {"en": "Rodrigo Chaves Robles", "zh": "罗德里戈·查韦斯·罗夫莱斯"},
+        "portrait": "gfx/leaders/COS/COS_Rodrigo_Chaves_Robles.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Social Democratic Progress Party", "zh": "社会民主进步党"},
+          "subtype": "centrist",
+          "share": 52.84,
+          "ruling": true
+        },
+        {
+          "name": {"en": "National Liberation Party", "zh": "民族解放党"},
+          "subtype": "social_democracy",
+          "share": 47.16
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential runoff, selected parties or electoral alliances.", "zh": "2022 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "foreign_minister": {
+          "name": {"en": "Arnoldo André Tinoco", "zh": "阿诺尔多·安德烈·蒂诺科"}
+        }
+      }
+    },
+    "CU": {
+      "leader": {
+        "name": {"en": "Miguel Díaz-Canel", "zh": "米格尔·迪亚斯-卡内尔"},
+        "portrait": "gfx/leaders/CUB/CUB_Miguel_Diaz.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Manuel Marrero Cruz", "zh": "曼努埃尔·马雷罗·克鲁斯"}
+        }
+      }
+    },
+    "CV": {
+      "leader": {
+        "name": {"en": "Ulisses Correia e Silva", "zh": "乌利塞斯·科雷亚·席尔瓦"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Movement for Democracy", "zh": "争取民主运动"},
+          "subtype": "classical_liberalism",
+          "share": 50.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "African Party for the Independence of Cabo Verde", "zh": "佛得角非洲独立党"},
+          "subtype": "social_democracy",
+          "share": 39.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2021 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "José Maria Neves", "zh": "若泽·马里亚·内韦斯"}
+        }
+      }
+    },
+    "CY": {
+      "leader": {
+        "name": {"en": "Nikos Christodoulides", "zh": "尼科斯·赫里斯托祖利季斯"},
+        "portrait": "gfx/leaders/CYP/CYP_nikos_christodoulides.png"
+      },
+      "parties": [],
+      "ideology": "democratic",
+      "cabinet": {
+        "foreign_minister": {
+          "name": {"en": "Constantinos Kombos", "zh": "康斯坦丁诺斯·孔博斯"}
+        }
+      }
+    },
+    "CZ": {
+      "leader": {
+        "name": {"en": "Andrej Babiš", "zh": "安德烈·巴比什"},
+        "portrait": "gfx/leaders/CZE/Andrej_Babis.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Petr Pavel", "zh": "彼得·帕维尔"},
+          "portrait": "gfx/leaders/CZE/Petr_Pavel.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "ANO 2011", "zh": "不满公民行动"},
+          "subtype": "right_populism",
+          "share": 34.5,
+          "ruling": true
+        },
+        {
+          "name": {"en": "SPOLU", "zh": "一起联盟"},
+          "subtype": "classical_conservatism",
+          "share": 23.4
+        },
+        {
+          "name": {"en": "Mayors and Independents", "zh": "市长与独立人士"},
+          "subtype": "centrist",
+          "share": 11.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "DAG": {
+      "leader": {
+        "name": {"en": "Sergey Melikov", "zh": "谢尔盖·梅利科夫"}
+      },
+      "flag": "hgo:DAG",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "DE": {
+      "leader": {
+        "name": {"en": "Friedrich Merz", "zh": "弗里德里希·默茨"},
+        "portrait": "gfx/texticons/HoG/GER/GER_friedrich_merz.png",
+        "title": {"en": "Federal Chancellor", "zh": "联邦总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Frank-Walter Steinmeier", "zh": "弗兰克-瓦尔特·施泰因迈尔"},
+          "portrait": "gfx/leaders/GER/GER_frank_walter_steinmeier.png"
+        },
+        "deputy": {
+          "name": {"en": "Lars Klingbeil", "zh": "拉尔斯·克林拜尔"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Johann Wadephul", "zh": "约翰·瓦德富尔"}
+        },
+        "economy_minister": {
+          "name": {"en": "Katherina Reiche", "zh": "卡特琳娜·赖歇"}
+        },
+        "security_minister": {
+          "name": {"en": "Alexander Dobrindt", "zh": "亚历山大·多布林特"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Carsten Breuer", "zh": "卡斯滕·布罗伊尔"},
+          "portrait": "gfx/leaders/GER/generals/Carsten Breuer.png"
+        }
+      },
+      "summary": {"en": "Friedrich Merz governs with a coalition of CDU/CSU and the Social Democrats. Infrastructure and defence investment is expanding as carmakers and machinery exporters face weaker demand.", "zh": "默茨依靠联盟党与社民党的联合政府执政。政府扩大基础设施与国防投资，汽车和机械制造商仍面对出口压力。"},
+      "parties": [
+        {
+          "name": {"en": "CDU/CSU", "zh": "联盟党"},
+          "subtype": "christian_conservatism",
+          "share": 28.5,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Alternative for Germany", "zh": "德国选择党"},
+          "subtype": "right_populism",
+          "share": 20.8
+        },
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主党"},
+          "subtype": "social_democracy",
+          "share": 16.4
+        },
+        {
+          "name": {"en": "Alliance 90/The Greens", "zh": "联盟90/绿党"},
+          "subtype": "green_politics",
+          "share": 11.6
+        },
+        {
+          "name": {"en": "The Left", "zh": "左翼党"},
+          "subtype": "reformist_socialism",
+          "share": 8.8
+        },
+        {
+          "name": {"en": "Sahra Wagenknecht Alliance", "zh": "莎拉·瓦根克内希特联盟"},
+          "subtype": "left_populism",
+          "share": 4.98
+        },
+        {
+          "name": {"en": "Free Democratic Party", "zh": "自由民主党"},
+          "subtype": "classical_liberalism",
+          "share": 4.33
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "DJ": {
+      "leader": {
+        "name": {"en": "Ismaïl Omar Guelleh", "zh": "伊斯梅尔·奥马尔·盖莱"},
+        "portrait": "gfx/leaders/DJI/DJI_ismail_omar_guelleh.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Abdoulkader Kamil Mohamed", "zh": "阿卜杜勒卡德尔·卡米勒·穆罕默德"}
+        }
+      }
+    },
+    "DK": {
+      "leader": {
+        "name": {"en": "Mette Frederiksen", "zh": "梅特·弗雷泽里克森"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Frederik X", "zh": "腓特烈十世"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Lars Løkke Rasmussen", "zh": "拉尔斯·勒克·拉斯穆森"}
+        }
+      }
+    },
+    "DO": {
+      "leader": {
+        "name": {"en": "Luis Abinader", "zh": "路易斯·阿比纳德尔"},
+        "portrait": "gfx/leaders/DOM/DOM_Luis_Abinader.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Modern Revolutionary Party", "zh": "现代革命党"},
+          "subtype": "social_democracy",
+          "share": 57.44,
+          "ruling": true
+        },
+        {
+          "name": {"en": "People's Force", "zh": "人民力量党"},
+          "subtype": "centrist_pluralism",
+          "share": 28.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "DZ": {
+      "leader": {
+        "name": {"en": "Abdelmadjid Tebboune", "zh": "阿卜杜勒马吉德·特本"},
+        "portrait": "gfx/leaders/ALG/Abdelmadjid_Tebboune.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Sifi Ghrieb", "zh": "西菲·格里布"}
+        }
+      }
+    },
+    "EC": {
+      "leader": {
+        "name": {"en": "Daniel Noboa", "zh": "丹尼尔·诺沃亚"},
+        "portrait": "gfx/leaders/ECU/ECU_daniel_noboa.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "National Democratic Action", "zh": "国家民主行动"},
+          "subtype": "classical_liberalism",
+          "share": 55.63,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Citizen Revolution coalition", "zh": "公民革命联盟"},
+          "subtype": "left_populism",
+          "share": 44.37
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential runoff, selected parties or electoral alliances.", "zh": "2025 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "EE": {
+      "leader": {
+        "name": {"en": "Kristen Michal", "zh": "克里斯滕·米哈尔"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Alar Karis", "zh": "阿拉尔·卡里斯"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Reform Party", "zh": "改革党"},
+          "subtype": "classical_liberalism",
+          "share": 31.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Conservative People's Party", "zh": "保守人民党"},
+          "subtype": "right_populism",
+          "share": 16.1
+        },
+        {
+          "name": {"en": "Centre Party", "zh": "中间党"},
+          "subtype": "centrist",
+          "share": 15.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2023 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "EG": {
+      "leader": {
+        "name": {"en": "Abdel Fattah el-Sisi", "zh": "阿卜杜勒-法塔赫·塞西"},
+        "portrait": "gfx/leaders/EGY/Abdel Fattah as Sisi.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mostafa Madbouly", "zh": "穆斯塔法·马德布利"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "EH": {
+      "leader": {
+        "name": {"en": "Brahim Ghali", "zh": "卜拉欣·加利"},
+        "portrait": "gfx/leaders/MOR/Brahim Ghali.png"
+      }
+    },
+    "ER": {
+      "leader": {
+        "name": {"en": "Isaias Afwerki", "zh": "伊萨亚斯·阿费沃基"},
+        "portrait": "gfx/leaders/ERI/ERI_isaias_afwerki.png"
+      }
+    },
+    "ES": {
+      "leader": {
+        "name": {"en": "Pedro Sánchez", "zh": "佩德罗·桑切斯"},
+        "portrait": "gfx/leaders/SPR/Pedro_Sanchez.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Felipe VI", "zh": "费利佩六世"},
+          "portrait": "gfx/leaders/SPR/Felipe_VI.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "José Manuel Albares", "zh": "何塞·曼努埃尔·阿尔瓦雷斯"}
+        }
+      }
+    },
+    "ET": {
+      "leader": {
+        "name": {"en": "Abiy Ahmed", "zh": "阿比·艾哈迈德"},
+        "portrait": "gfx/leaders/ETH/ETH_abiy_ahmed.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Taye Atske Selassie", "zh": "塔耶·阿茨克·塞拉西"}
+        }
+      }
+    },
+    "EUS": {
+      "leader": {
+        "name": {"en": "Imanol Pradales", "zh": "伊马诺尔·普拉达莱斯"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Basque Nationalist Party", "zh": "巴斯克民族主义党"},
+          "subtype": "christian_democracy",
+          "share": 35.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "EH Bildu", "zh": "巴斯克地区联合"},
+          "subtype": "left_populism",
+          "share": 32.5
+        },
+        {
+          "name": {"en": "Socialist Party of the Basque Country", "zh": "巴斯克社会主义党"},
+          "subtype": "social_democracy",
+          "share": 14.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 regional parliamentary vote, selected candidates, parties or alliances.", "zh": "2024 年地区议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "FI": {
+      "leader": {
+        "name": {"en": "Petteri Orpo", "zh": "彼得里·奥尔波"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Alexander Stubb", "zh": "亚历山大·斯图布"},
+          "portrait": "gfx/leaders/FIN/FIN_Alexander_Stubb.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Elina Valtonen", "zh": "埃利娜·瓦尔托宁"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "National Coalition Party", "zh": "民族联合党"},
+          "subtype": "classical_conservatism",
+          "share": 20.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Finns Party", "zh": "芬兰人党"},
+          "subtype": "right_populism",
+          "share": 20.1
+        },
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主党"},
+          "subtype": "social_democracy",
+          "share": 19.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "FK": {
+      "leader": {
+        "name": {"en": "Executive Council of the Falkland Islands", "zh": "福克兰群岛行政委员会"}
+      },
+      "flag": "hgo:FAL_ENG",
+      "ideology": "democratic"
+    },
+    "FLA": {
+      "leader": {
+        "name": {"en": "Matthias Diependaele", "zh": "马蒂亚斯·迪彭达勒"},
+        "title": {"en": "Minister-President of Flanders", "zh": "佛兰德大区首席大臣"}
+      },
+      "parties": [
+        {
+          "name": {"en": "New Flemish Alliance", "zh": "新弗拉芒联盟"},
+          "subtype": "national_conservativism_con",
+          "share": 23.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Flemish Interest", "zh": "弗拉芒利益党"},
+          "subtype": "right_populism",
+          "share": 22.7
+        },
+        {
+          "name": {"en": "Vooruit", "zh": "前进党"},
+          "subtype": "social_democracy",
+          "share": 13.8
+        },
+        {
+          "name": {"en": "Christian Democratic and Flemish", "zh": "基督教民主和弗拉芒党"},
+          "subtype": "christian_democracy",
+          "share": 13
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 regional parliamentary vote, selected parties or electoral alliances.", "zh": "2024 年地区议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "notes": "FL2 的佛兰德旗与地区身份一致；FLA 是佛罗里达。"
+    },
+    "FO": {
+      "leader": {
+        "name": {"en": "Aksel V. Johannesen", "zh": "阿克塞尔·约翰内森"}
+      },
+      "flag": "hgo:FAR",
+      "parties": [
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主党"},
+          "subtype": "social_democracy",
+          "share": 26.6,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Union Party", "zh": "联盟党"},
+          "subtype": "classical_conservatism",
+          "share": 20.0
+        },
+        {
+          "name": {"en": "People's Party", "zh": "人民党"},
+          "subtype": "classical_conservatism",
+          "share": 18.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2022 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "FR": {
+      "leader": {
+        "name": {"en": "Emmanuel Macron", "zh": "埃马纽埃尔·马克龙"},
+        "portrait": "gfx/leaders/FRA/FRA_emmanuel_macron.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Sébastien Lecornu", "zh": "塞巴斯蒂安·勒科尔尼"},
+          "portrait": "gfx/interface/ideas/FRA/advisors/Intel/Sebastien_Lecornu.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Jean-Noël Barrot", "zh": "让-诺埃尔·巴罗"},
+          "portrait": "gfx/interface/ideas/FRA/advisors/EU and Foreign Affairs/Jean_Noel_Barrot.png"
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Fabien Mandon", "zh": "法比安·芒东"}
+        }
+      },
+      "summary": {"en": "Emmanuel Macron enters the latter part of his presidency without a stable majority in the National Assembly. Sébastien Lecornu needs opposition support or abstentions to get budgets through.", "zh": "马克龙的总统任期进入后半段，国民议会没有稳定多数。勒科尔尼政府必须在预算表决中争取反对派支持或弃权。"},
+      "parties": [
+        {
+          "name": {"en": "La République En Marche (now Renaissance)", "zh": "共和国前进党（今复兴党）"},
+          "subtype": "centrist",
+          "share": 58.55,
+          "ruling": true
+        },
+        {
+          "name": {"en": "National Rally", "zh": "国民联盟"},
+          "subtype": "right_populism",
+          "share": 41.45
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential runoff, selected parties or electoral alliances.", "zh": "2022 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "GA": {
+      "leader": {
+        "name": {"en": "Brice Oligui Nguema", "zh": "布里斯·奥利吉·恩圭马"},
+        "portrait": "gfx/leaders/GAB/GAB_Brice_Oligui_Nguema.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "GAG": {
+      "leader": {
+        "name": {"en": "Executive Committee of Gagauzia", "zh": "加告兹自治地区执行委员会"}
+      },
+      "ideology": "democratic"
+    },
+    "GB": {
+      "leader": {
+        "name": {"en": "Keir Starmer", "zh": "基尔·斯塔默"},
+        "portrait": "gfx/texticons/HoG/ENG/ENG_kier_starmer_por.png",
+        "title": {"en": "Prime Minister", "zh": "首相"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        },
+        "deputy": {
+          "name": {"en": "David Lammy", "zh": "戴维·拉米"},
+          "portrait": "gfx/interface/ideas/ENG/advisors/For/ENG_david_lammy.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Yvette Cooper", "zh": "伊薇特·库珀"},
+          "portrait": "gfx/interface/ideas/ENG/advisors/Sec/ENG_yvette_cooper.png"
+        },
+        "economy_minister": {
+          "name": {"en": "Rachel Reeves", "zh": "蕾切尔·里夫斯"},
+          "portrait": "gfx/interface/ideas/ENG/advisors/Eco/ENG_rachel_reeves.png"
+        },
+        "security_minister": {
+          "name": {"en": "Shabana Mahmood", "zh": "沙巴娜·马哈茂德"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Richard Knighton", "zh": "理查德·奈顿"}
+        },
+        "army_chief": {
+          "name": {"en": "Roly Walker", "zh": "罗利·沃克"}
+        }
+      },
+      "summary": {"en": "Labour's Commons majority gives Keir Starmer room to pursue his NHS and housing agenda. Devolution gives Scotland, Wales and Northern Ireland substantial discretion over these services.", "zh": "工党凭借下院多数推进公共医疗和住房建设议程。苏格兰、威尔士和北爱尔兰的权力下放，使这些政策在各地的实施方式有所不同。"},
+      "parties": [
+        {
+          "name": {"en": "Labour Party", "zh": "工党"},
+          "subtype": "social_democracy",
+          "share": 33.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Conservative Party", "zh": "保守党"},
+          "subtype": "classical_conservatism",
+          "share": 23.7
+        },
+        {
+          "name": {"en": "Reform UK", "zh": "英国改革党"},
+          "subtype": "right_populism",
+          "share": 14.3
+        },
+        {
+          "name": {"en": "Liberal Democrats", "zh": "自由民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 12.2
+        },
+        {
+          "name": {"en": "Green parties", "zh": "绿党"},
+          "subtype": "green_politics",
+          "share": 6.7
+        },
+        {
+          "name": {"en": "Scottish National Party", "zh": "苏格兰民族党"},
+          "subtype": "social_democracy",
+          "share": 2.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "GBT": {
+      "leader": {
+        "name": {"en": "Government of Gilgit-Baltistan", "zh": "吉尔吉特-巴尔蒂斯坦政府"}
+      },
+      "ideology": "neutrality"
+    },
+    "GE": {
+      "leader": {
+        "name": {"en": "Irakli Kobakhidze", "zh": "伊拉克利·科巴希泽"},
+        "portrait": "gfx/leaders/GEO/GEO_irakli_kobakhidze.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Mikheil Kavelashvili", "zh": "米哈伊尔·卡韦拉什维利"}
+        }
+      }
+    },
+    "GF": {
+      "leader": {
+        "name": {"en": "Gabriel Serville", "zh": "加布里埃尔·塞维尔"}
+      },
+      "flag": "FRA",
+      "ideology": "democratic"
+    },
+    "GG": {
+      "leader": {
+        "name": {"en": "Lindsay de Sausmarez", "zh": "林赛·德索斯马雷"}
+      },
+      "ideology": "democratic"
+    },
+    "GH": {
+      "leader": {
+        "name": {"en": "John Dramani Mahama", "zh": "约翰·德拉马尼·马哈马"},
+        "portrait": "gfx/leaders/GHA/GHA_john_mahama.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "National Democratic Congress", "zh": "全国民主大会党"},
+          "subtype": "social_democracy",
+          "share": 56.55,
+          "ruling": true
+        },
+        {
+          "name": {"en": "New Patriotic Party", "zh": "新爱国党"},
+          "subtype": "classical_conservatism",
+          "share": 41.61
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Jane Naana Opoku-Agyemang", "zh": "简·娜娜·奥波库-阿杰芒"}
+        }
+      }
+    },
+    "GL": {
+      "leader": {
+        "name": {"en": "Jens-Frederik Nielsen", "zh": "延斯-弗雷德里克·尼尔森"}
+      },
+      "flag": "base:GRN_democratic",
+      "parties": [
+        {
+          "name": {"en": "Demokraatit", "zh": "民主党"},
+          "subtype": "classical_liberalism",
+          "share": 29.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Naleraq", "zh": "指南针党"},
+          "subtype": "centrist",
+          "share": 24.5
+        },
+        {
+          "name": {"en": "Inuit Ataqatigiit", "zh": "因纽特共同体"},
+          "subtype": "social_democracy",
+          "share": 21.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2025 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "GM": {
+      "leader": {
+        "name": {"en": "Adama Barrow", "zh": "阿达马·巴罗"},
+        "portrait": "gfx/leaders/GAM/Adama_Barrow.png"
+      }
+    },
+    "GN": {
+      "leader": {
+        "name": {"en": "Mamady Doumbouya", "zh": "马马迪·敦布亚"},
+        "portrait": "gfx/leaders/GNA/Mamady Doumbouya.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Amadou Oury Bah", "zh": "阿马杜·乌里·巴"}
+        }
+      }
+    },
+    "GP": {
+      "leader": {
+        "name": {"en": "Ary Chalus", "zh": "阿里·沙吕斯"}
+      },
+      "flag": "FRA",
+      "ideology": "democratic"
+    },
+    "GQ": {
+      "leader": {
+        "name": {"en": "Teodoro Obiang Nguema Mbasogo", "zh": "特奥多罗·奥比昂·恩圭马·姆巴索戈"},
+        "portrait": "gfx/leaders/EQG/EQG_teodoro_obiang_nguema_mbasogo.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Manuel Osa Nsue Nsua", "zh": "曼努埃尔·奥萨·恩苏埃·恩苏阿"}
+        }
+      }
+    },
+    "GR": {
+      "leader": {
+        "name": {"en": "Kyriakos Mitsotakis", "zh": "基里亚科斯·米佐塔基斯"},
+        "portrait": "gfx/leaders/GRE/Kyriakos_Mitsotakis.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Konstantinos Tasoulas", "zh": "康斯坦丁诺斯·塔苏拉斯"}
+        }
+      }
+    },
+    "GS": {
+      "leader": {
+        "name": {"en": "Government of South Georgia and the South Sandwich Islands", "zh": "南乔治亚和南桑威奇群岛政府"}
+      },
+      "ideology": "democratic"
+    },
+    "GT": {
+      "leader": {
+        "name": {"en": "Bernardo Arévalo", "zh": "贝尔纳多·阿雷瓦洛"},
+        "portrait": "gfx/leaders/GUA/Bernardo_Averalo.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Seed Movement ticket", "zh": "种子运动候选组合"},
+          "subtype": "progressivism",
+          "share": 60.91,
+          "ruling": true
+        },
+        {
+          "name": {"en": "National Unity of Hope", "zh": "全国希望联盟"},
+          "subtype": "social_democracy",
+          "share": 39.09
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential runoff, selected parties or electoral alliances.", "zh": "2023 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "GW": {
+      "leader": {
+        "name": {"en": "Horta N'Tam", "zh": "奥尔塔·恩塔姆"}
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "GY": {
+      "leader": {
+        "name": {"en": "Irfaan Ali", "zh": "伊尔凡·阿里"},
+        "portrait": "gfx/leaders/GYA/GYA_irfaan_ali.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "People's Progressive Party/Civic", "zh": "人民进步党－公民"},
+          "subtype": "social_democracy",
+          "share": 58.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "We Invest in Nationhood", "zh": "投资国家党"},
+          "subtype": "centrist",
+          "share": 23.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2025 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "HK": {
+      "leader": {
+        "name": {"en": "John Lee Ka-chiu", "zh": "李家超"},
+        "title": {"en": "Chief Executive", "zh": "行政长官"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Eric Chan Kwok-ki", "zh": "陈国基"}
+        },
+        "economy_minister": {
+          "name": {"en": "Paul Chan Mo-po", "zh": "陈茂波"}
+        },
+        "security_minister": {
+          "name": {"en": "Chris Tang Ping-keung", "zh": "邓炳强"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "HN": {
+      "leader": {
+        "name": {"en": "Xiomara Castro", "zh": "希奥玛拉·卡斯特罗"},
+        "portrait": "gfx/leaders/HON/Xiomara_Castro.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Liberty and Refoundation", "zh": "自由与重建党"},
+          "subtype": "left_populism",
+          "share": 51.12,
+          "ruling": true
+        },
+        {
+          "name": {"en": "National Party", "zh": "国民党"},
+          "subtype": "classical_conservatism",
+          "share": 36.93
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 presidential vote, selected parties or electoral alliances.", "zh": "2021 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "HOU": {
+      "leader": {
+        "name": {"en": "Abdul-Malik al-Houthi", "zh": "阿卜杜勒-马利克·胡塞"},
+        "portrait": "gfx/leaders/HOU/Abdul-Malik al-Houthi.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Mahdi al-Mashat", "zh": "迈赫迪·马沙特"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "HR": {
+      "leader": {
+        "name": {"en": "Andrej Plenković", "zh": "安德烈·普连科维奇"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Zoran Milanović", "zh": "佐兰·米拉诺维奇"},
+          "portrait": "gfx/leaders/CRO/CRO_zoran_milanovic.png"
+        }
+      }
+    },
+    "HT": {
+      "leader": {
+        "name": {"en": "Transitional Presidential Council", "zh": "海地过渡总统委员会"}
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Alix Didier Fils-Aimé", "zh": "阿利克斯·迪迪埃·菲斯-艾梅"}
+        }
+      }
+    },
+    "HU": {
+      "leader": {
+        "name": {"en": "Viktor Orbán", "zh": "欧尔班·维克托"},
+        "portrait": "gfx/leaders/HUN/Viktor Orbán.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Tamás Sulyok", "zh": "舒尤克·陶马什"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Péter Szijjártó", "zh": "西雅尔多·彼得"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Fidesz–KDNP", "zh": "青年民主主义者联盟－基民党"},
+          "subtype": "national_conservativism_con",
+          "share": 54.1,
+          "ruling": true
+        },
+        {
+          "name": {"en": "United for Hungary", "zh": "匈牙利团结联盟"},
+          "subtype": "centrist",
+          "share": 34.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 lower-house party-list vote, selected candidates, parties or alliances.", "zh": "2022 年下院政党名单票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "ID": {
+      "leader": {
+        "name": {"en": "Prabowo Subianto", "zh": "普拉博沃·苏比安托"},
+        "portrait": "gfx/leaders/INS/Prabowo_Subianto.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Gibran Rakabuming Raka", "zh": "吉布兰·拉卡布明·拉卡"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Sugiono", "zh": "苏吉约诺"}
+        }
+      },
+      "summary": {"en": "Prabowo Subianto governs through a broad coalition and has made free nutritious meals a flagship programme. Investment in nickel processing and uneven development across the archipelago shape fiscal and industrial policy.", "zh": "普拉博沃政府以大联盟为基础，把免费营养餐列为旗舰项目。镍矿加工投资与群岛各地发展不均，共同影响财政和产业政策。"},
+      "parties": [
+        {
+          "name": {"en": "Gerindra-led coalition", "zh": "大印尼行动党牵头联盟"},
+          "subtype": "national_conservativism_con",
+          "share": 58.59,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Coalition of Change", "zh": "变革联盟"},
+          "subtype": "islamic_democrat",
+          "share": 24.95
+        },
+        {
+          "name": {"en": "PDI-P-led coalition", "zh": "斗争民主党牵头联盟"},
+          "subtype": "social_democracy",
+          "share": 16.47
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Agus Subiyanto", "zh": "阿古斯·苏比延托"}
+        },
+        "army_chief": {
+          "name": {"en": "Maruli Simanjuntak", "zh": "马鲁利·西曼俊塔克"}
+        },
+        "navy_chief": {
+          "name": {"en": "Muhammad Ali", "zh": "穆罕默德·阿里"}
+        },
+        "air_chief": {
+          "name": {"en": "Mohamad Tonny Harjono", "zh": "穆罕默德·托尼·哈尔约诺"}
+        }
+      }
+    },
+    "IE": {
+      "leader": {
+        "name": {"en": "Micheál Martin", "zh": "米歇尔·马丁"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Catherine Connolly", "zh": "凯瑟琳·康诺利"}
+        },
+        "deputy": {
+          "name": {"en": "Simon Harris", "zh": "西蒙·哈里斯"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Fianna Fáil", "zh": "共和党"},
+          "subtype": "centrist",
+          "share": 21.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Sinn Féin", "zh": "新芬党"},
+          "subtype": "left_populism",
+          "share": 19
+        },
+        {
+          "name": {"en": "Fine Gael", "zh": "统一党"},
+          "subtype": "classical_conservatism",
+          "share": 20.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "IL": {
+      "leader": {
+        "name": {"en": "Benjamin Netanyahu", "zh": "本雅明·内塔尼亚胡"},
+        "portrait": "gfx/leaders/ISR/ISR_benjamin_netanyahu.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Isaac Herzog", "zh": "伊萨克·赫尔佐格"},
+          "portrait": "gfx/leaders/ISR/Isaac Herzog.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Gideon Sa'ar", "zh": "吉德翁·萨尔"}
+        },
+        "economy_minister": {
+          "name": {"en": "Bezalel Smotrich", "zh": "贝扎莱尔·斯莫特里赫"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Eyal Zamir", "zh": "埃亚勒·扎米尔"}
+        }
+      }
+    },
+    "IM": {
+      "leader": {
+        "name": {"en": "Alfred Cannan", "zh": "阿尔弗雷德·坎南"}
+      },
+      "flag": "hgo:MNX",
+      "ideology": "democratic"
+    },
+    "IN": {
+      "leader": {
+        "name": {"en": "Narendra Modi", "zh": "纳伦德拉·莫迪"},
+        "portrait": "gfx/leaders/RAJ/RAJ_Modi.png",
+        "title": {"en": "Prime Minister", "zh": "总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Droupadi Murmu", "zh": "德劳帕迪·穆尔穆"},
+          "portrait": "gfx/leaders/RAJ/Droupadi Murmu.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Subrahmanyam Jaishankar", "zh": "苏杰生"}
+        },
+        "economy_minister": {
+          "name": {"en": "Nirmala Sitharaman", "zh": "尼尔马拉·西塔拉曼"},
+          "portrait": "gfx/interface/ideas/RAJ/nirmala_sitharaman.png"
+        },
+        "security_minister": {
+          "name": {"en": "Amit Shah", "zh": "阿米特·沙阿"},
+          "portrait": "gfx/interface/ideas/RAJ/amit_shah.png"
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Anil Chauhan", "zh": "阿尼尔·乔汉"}
+        },
+        "army_chief": {
+          "name": {"en": "Upendra Dwivedi", "zh": "乌彭德拉·德维维迪"},
+          "portrait": "gfx/leaders/RAJ/Upendra Dwivedi.png"
+        },
+        "air_chief": {
+          "name": {"en": "Amar Preet Singh", "zh": "阿马尔·普里特·辛格"},
+          "portrait": "gfx/leaders/RAJ/Amar Preet Singh.png"
+        },
+        "navy_chief": {
+          "name": {"en": "Dinesh K. Tripathi", "zh": "迪内什·特里帕蒂"}
+        }
+      },
+      "summary": {"en": "Narendra Modi relies on National Democratic Alliance partners for his third-term Lok Sabha majority. Expanding manufacturing employment and improving infrastructure are shared challenges for the union and state governments.", "zh": "莫迪在第三个任期依靠全国民主联盟伙伴维持人民院多数。扩大制造业就业和改善基础设施是中央与各邦共同面对的任务。"},
+      "parties": [
+        {
+          "name": {"en": "Bharatiya Janata Party", "zh": "印度人民党"},
+          "subtype": "national_conservativism_con",
+          "share": 36.56,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Indian National Congress", "zh": "印度国民大会党"},
+          "subtype": "centrist_pluralism",
+          "share": 21.19
+        },
+        {
+          "name": {"en": "Samajwadi Party", "zh": "社会主义党"},
+          "subtype": "social_democracy",
+          "share": 4.58
+        },
+        {
+          "name": {"en": "All India Trinamool Congress", "zh": "全印草根大会党"},
+          "subtype": "centrist_pluralism",
+          "share": 4.38
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "ING": {
+      "leader": {
+        "name": {"en": "Mahmud-Ali Kalimatov", "zh": "马哈茂德-阿里·卡利马托夫"}
+      },
+      "flag": "hgo:ING",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "IO": {
+      "leader": {
+        "name": {"en": "British Indian Ocean Territory Administration", "zh": "英属印度洋领地管理局"}
+      },
+      "ideology": "neutrality"
+    },
+    "IQ": {
+      "leader": {
+        "name": {"en": "Mohammed Shia' al-Sudani", "zh": "穆罕默德·希亚·苏达尼"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Abdul Latif Rashid", "zh": "阿卜杜勒·拉蒂夫·拉希德"},
+          "portrait": "gfx/leaders/IRQ/Abdul Latif Rashid.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Fuad Hussein", "zh": "福阿德·侯赛因"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Reconstruction and Development Coalition", "zh": "重建与发展联盟"},
+          "subtype": "centrist",
+          "share": 15.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "State of Law Coalition", "zh": "法治国家联盟"},
+          "subtype": "classical_conservatism",
+          "share": 8.0
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2025 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "IR": {
+      "leader": {
+        "name": {"en": "Ali Khamenei", "zh": "阿里·哈梅内伊"},
+        "portrait": "gfx/leaders/PER/PER_ali_hosseini_khamenei.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Masoud Pezeshkian", "zh": "马苏德·佩泽希齐扬"},
+          "portrait": "gfx/texticons/HoG/PER/PER_Masoud_Pezeshkian.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Abbas Araghchi", "zh": "阿巴斯·阿拉格齐"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Pezeshkian reformist ticket", "zh": "佩泽希齐扬改革派"},
+          "subtype": "centrist_pluralism",
+          "share": 53.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Jalili conservative ticket", "zh": "贾利利保守派"},
+          "subtype": "classical_conservatism",
+          "share": 44.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential runoff for the elected executive. The Supreme Leader holds a separate office.", "zh": "2024 年民选总统决选得票。最高领袖另任。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Abdolrahim Mousavi", "zh": "阿卜杜勒拉希姆·穆萨维"},
+          "portrait": "gfx/leaders/PER/Abdolrahim_Mousavi.dds"
+        }
+      },
+      "ideology": "neutrality"
+    },
+    "IS": {
+      "leader": {
+        "name": {"en": "Kristrún Frostadóttir", "zh": "克里斯特伦·弗罗斯塔多蒂尔"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Halla Tómasdóttir", "zh": "哈拉·托马斯多蒂尔"},
+          "portrait": "gfx/leaders/ICE/Halla Tomasdottir.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Social Democratic Alliance", "zh": "社会民主联盟"},
+          "subtype": "social_democracy",
+          "share": 20.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Independence Party", "zh": "独立党"},
+          "subtype": "classical_conservatism",
+          "share": 19.4
+        },
+        {
+          "name": {"en": "Liberal Reform Party", "zh": "改革党"},
+          "subtype": "classical_liberalism",
+          "share": 15.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "IT": {
+      "leader": {
+        "name": {"en": "Giorgia Meloni", "zh": "焦尔吉娅·梅洛尼"},
+        "portrait": "gfx/leaders/ITA/Giorgia Meloni.png",
+        "title": {"en": "Prime Minister", "zh": "总理"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Sergio Mattarella", "zh": "塞尔焦·马塔雷拉"},
+          "portrait": "gfx/leaders/ITA/ITA_sergio_mattarella.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Antonio Tajani", "zh": "安东尼奥·塔亚尼"}
+        },
+        "economy_minister": {
+          "name": {"en": "Giancarlo Giorgetti", "zh": "詹卡洛·焦尔杰蒂"}
+        },
+        "security_minister": {
+          "name": {"en": "Matteo Piantedosi", "zh": "马泰奥·皮安泰多西"}
+        }
+      },
+      "summary": {"en": "Giorgia Meloni's right-wing coalition governs with a parliamentary majority. High public debt limits its room to manoeuvre as it works to deliver EU recovery projects on schedule.", "zh": "梅洛尼领导的右翼联盟在议会执政。政府需要在高额公共债务约束下按期落实欧盟复苏基金项目。"},
+      "parties": [
+        {
+          "name": {"en": "Brothers of Italy", "zh": "意大利兄弟党"},
+          "subtype": "national_conservativism_con",
+          "share": 26,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Party", "zh": "民主党"},
+          "subtype": "social_democracy",
+          "share": 19.1
+        },
+        {
+          "name": {"en": "Five Star Movement", "zh": "五星运动"},
+          "subtype": "left_populism",
+          "share": 15.4
+        },
+        {
+          "name": {"en": "League", "zh": "联盟党"},
+          "subtype": "right_populism",
+          "share": 8.8
+        },
+        {
+          "name": {"en": "Forza Italia", "zh": "意大利力量党"},
+          "subtype": "classical_conservatism",
+          "share": 8.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Luciano Portolano", "zh": "卢恰诺·波尔托拉诺"}
+        },
+        "army_chief": {
+          "name": {"en": "Carmine Masiello", "zh": "卡尔米内·马谢洛"}
+        }
+      }
+    },
+    "JE": {
+      "leader": {
+        "name": {"en": "Lyndon Farnham", "zh": "林登·法纳姆"}
+      },
+      "ideology": "democratic"
+    },
+    "JM": {
+      "leader": {
+        "name": {"en": "Andrew Holness", "zh": "安德鲁·霍尔尼斯"},
+        "portrait": "gfx/leaders/JAM/JAM_andrew_holness.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        }
+      }
+    },
+    "JNK": {
+      "leader": {
+        "name": {"en": "Omar Abdullah", "zh": "奥马尔·阿卜杜拉"}
+      },
+      "ideology": "democratic"
+    },
+    "JO": {
+      "leader": {
+        "name": {"en": "Abdullah II", "zh": "阿卜杜拉二世"},
+        "portrait": "gfx/leaders/JOR/Abdullah II.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Jafar Hassan", "zh": "贾法尔·哈桑"}
+        }
+      }
+    },
+    "JP": {
+      "leader": {
+        "name": {"en": "Sanae Takaichi", "zh": "高市早苗"},
+        "portrait": "gfx/texticons/HoG/JAP/JAP_sanae_takaichi.png",
+        "title": {"en": "Prime Minister", "zh": "内阁总理大臣"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Naruhito", "zh": "德仁"},
+          "portrait": "gfx/leaders/JAP/JAP_naruhito.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Toshimitsu Motegi", "zh": "茂木敏充"}
+        },
+        "economy_minister": {
+          "name": {"en": "Satsuki Katayama", "zh": "片山皋月"}
+        }
+      },
+      "summary": {"en": "Sanae Takaichi leads a Liberal Democratic government in partnership with Nippon Ishin. Imported energy costs, real wages and an ageing population shape the budget debate.", "zh": "高市早苗领导自民党政府，与日本维新会合作。进口能源价格、实际工资和人口老龄化影响预算取舍。"},
+      "parties": [
+        {
+          "name": {"en": "Liberal Democratic Party", "zh": "自由民主党"},
+          "subtype": "classical_conservatism",
+          "share": 26.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Constitutional Democratic Party", "zh": "立宪民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 21.2
+        },
+        {
+          "name": {"en": "Democratic Party for the People", "zh": "国民民主党"},
+          "subtype": "centrist",
+          "share": 11.3
+        },
+        {
+          "name": {"en": "Komeito", "zh": "公明党"},
+          "subtype": "centrist",
+          "share": 10.9
+        },
+        {
+          "name": {"en": "Nippon Ishin no Kai", "zh": "日本维新会"},
+          "subtype": "classical_liberalism",
+          "share": 9.4
+        },
+        {
+          "name": {"en": "Reiwa Shinsengumi", "zh": "令和新选组"},
+          "subtype": "left_populism",
+          "share": 7
+        },
+        {
+          "name": {"en": "Japanese Communist Party", "zh": "日本共产党"},
+          "subtype": "marxism_leninism",
+          "share": 6.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 lower-house party-list vote, selected parties or electoral alliances.", "zh": "2024 年众议院比例代表票，列主要政党。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Hiroaki Uchikura", "zh": "内仓浩昭"},
+          "portrait": "gfx/interface/ideas/JAP/ministers/JAP_hiroaki_uchikura.png"
+        }
+      }
+    },
+    "JUB": {
+      "leader": {
+        "name": {"en": "Ahmed Mohamed Islam", "zh": "艾哈迈德·穆罕默德·伊斯兰"}
+      },
+      "flag": "hgo:JUB",
+      "ideology": "democratic"
+    },
+    "KE": {
+      "leader": {
+        "name": {"en": "William Ruto", "zh": "威廉·鲁托"},
+        "portrait": "gfx/leaders/KEN/KEN_william_ruto.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Kenya Kwanza", "zh": "肯尼亚优先"},
+          "subtype": "classical_conservatism",
+          "share": 50.49,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Azimio la Umoja", "zh": "团结宣言联盟"},
+          "subtype": "social_democracy",
+          "share": 48.85
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential vote, selected parties or electoral alliances.", "zh": "2022 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Kithure Kindiki", "zh": "基图雷·金迪基"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Musalia Mudavadi", "zh": "穆萨利娅·穆达瓦迪"}
+        }
+      }
+    },
+    "KG": {
+      "leader": {
+        "name": {"en": "Sadyr Japarov", "zh": "萨德尔·扎帕罗夫"},
+        "portrait": "gfx/leaders/KYR/Sadyr Japarov.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Sadyr Japarov (independent)", "zh": "扎帕罗夫（独立候选人）"},
+          "subtype": "auth_populism",
+          "share": 79.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Adakhan Madumarov (United Kyrgyzstan)", "zh": "马杜马罗夫（统一吉尔吉斯斯坦党）"},
+          "subtype": "centrist",
+          "share": 6.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 presidential vote, selected candidates, parties or alliances.", "zh": "2021 年总统选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Adylbek Kasymaliev", "zh": "阿德尔别克·卡瑟马利耶夫"}
+        }
+      }
+    },
+    "KH": {
+      "leader": {
+        "name": {"en": "Hun Manet", "zh": "洪玛奈"},
+        "portrait": "gfx/leaders/CAM/CAM_hun_manet.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Norodom Sihamoni", "zh": "诺罗敦·西哈莫尼"},
+          "portrait": "gfx/leaders/CAM/CAM_norodom_sihamoni.png"
+        }
+      }
+    },
+    "KIO": {
+      "leader": {
+        "name": {"en": "N'Ban La", "zh": "恩班腊"},
+        "portrait": "gfx/leaders/KLA/NBan_La.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "KM": {
+      "leader": {
+        "name": {"en": "Azali Assoumani", "zh": "阿扎利·阿苏马尼"},
+        "portrait": "gfx/leaders/COM/Azali_Assoumani.dds"
+      },
+      "parties": [
+        {
+          "name": {"en": "Convention for the Renewal of the Comoros", "zh": "科摩罗复兴公约党"},
+          "subtype": "hybrid_regime",
+          "share": 57.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Salim Issa Abdallah", "zh": "萨利姆·伊萨·阿卜杜拉"},
+          "subtype": "centrist_pluralism",
+          "share": 11.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected candidates, parties or alliances.", "zh": "2024 年总统选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "KOK": {
+      "leader": {
+        "name": {"en": "Peng Daxun", "zh": "彭德仁"},
+        "portrait": "gfx/leaders/MND/Peng_Daxun.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "KP": {
+      "leader": {
+        "name": {"en": "Kim Jong Un", "zh": "金正恩"},
+        "portrait": "gfx/leaders/PRK/PRK_kim_jong_un.png"
+      }
+    },
+    "KR": {
+      "leader": {
+        "name": {"en": "Lee Jae-myung", "zh": "李在明"},
+        "portrait": "gfx/leaders/KOR/Lee_Jae-myung.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Kim Min-seok", "zh": "金民锡"},
+          "portrait": "gfx/leaders/KOR/KOR_kim_min_seok.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Cho Hyun", "zh": "赵显"},
+          "portrait": "gfx/interface/ideas/KOR/ministers/KOR_cho_hyun.png"
+        }
+      },
+      "summary": {"en": "Lee Jae-myung won the early election following the presidential impeachment. Semiconductor exports underpin growth as Seoul tries to deter attacks while lowering tensions across the peninsula.", "zh": "李在明在总统弹劾后的提前选举中获胜。半导体出口关系经济增长，对朝威慑与半岛降温并列于安全议程。"},
+      "parties": [
+        {
+          "name": {"en": "Democratic Party of Korea", "zh": "共同民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 49.42,
+          "ruling": true
+        },
+        {
+          "name": {"en": "People Power Party", "zh": "国民力量"},
+          "subtype": "classical_conservatism",
+          "share": 41.15
+        },
+        {
+          "name": {"en": "Reform Party", "zh": "改革新党"},
+          "subtype": "classical_liberalism",
+          "share": 8.34
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential vote, selected parties or electoral alliances.", "zh": "2025 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "KRG": {
+      "leader": {
+        "name": {"en": "Masrour Barzani", "zh": "马斯鲁尔·巴尔扎尼"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Nechirvan Barzani", "zh": "内奇尔万·巴尔扎尼"}
+        }
+      }
+    },
+    "KW": {
+      "leader": {
+        "name": {"en": "Mishal Al-Ahmad Al-Jaber Al-Sabah", "zh": "米沙勒·艾哈迈德·贾比尔·萨巴赫"}
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Ahmad Abdullah Al-Ahmad Al-Sabah", "zh": "艾哈迈德·阿卜杜拉·艾哈迈德·萨巴赫"}
+        }
+      }
+    },
+    "KZ": {
+      "leader": {
+        "name": {"en": "Kassym-Jomart Tokayev", "zh": "卡瑟姆若马尔特·托卡耶夫"},
+        "portrait": "gfx/leaders/KAZ/KAZ_kassym_jomart_tokayev.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Amanat", "zh": "阿玛纳特党"},
+          "subtype": "hybrid_regime",
+          "share": 53.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Auyl", "zh": "村民党"},
+          "subtype": "social_democracy",
+          "share": 10.9
+        },
+        {
+          "name": {"en": "Respublica", "zh": "共和国党"},
+          "subtype": "classical_liberalism",
+          "share": 8.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 lower-house party-list vote, selected candidates, parties or alliances.", "zh": "2023 年下院政党名单票，列主要候选人、政党或联盟。"}
+      },
+      "notes": "2022 年祖国之光党改名为阿玛纳特党。",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Olzhas Bektenov", "zh": "奥尔扎斯·别克捷诺夫"}
+        }
+      }
+    },
+    "LA": {
+      "leader": {
+        "name": {"en": "Thongloun Sisoulith", "zh": "通伦·西苏里"},
+        "portrait": "gfx/leaders/LAO/LAO_thongloun_sisoulith.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Sonexay Siphandone", "zh": "宋赛·西潘敦"},
+          "portrait": "gfx/leaders/LAO/LAO_sonexay_siphandone.png"
+        }
+      }
+    },
+    "LB": {
+      "leader": {
+        "name": {"en": "Nawaf Salam", "zh": "纳瓦夫·萨拉姆"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Joseph Aoun", "zh": "约瑟夫·奥恩"},
+          "portrait": "gfx/leaders/LEB/Joseph_Aoun.png"
+        }
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "LDK": {
+      "leader": {
+        "name": {"en": "Kavinder Gupta", "zh": "卡温德·古普塔"}
+      },
+      "ideology": "neutrality"
+    },
+    "LI": {
+      "leader": {
+        "name": {"en": "Brigitte Haas", "zh": "布丽吉特·哈斯"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Patriotic Union", "zh": "爱国联盟"},
+          "subtype": "classical_conservatism",
+          "share": 38.3,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Progressive Citizens' Party", "zh": "进步公民党"},
+          "subtype": "classical_conservatism",
+          "share": 27.5
+        },
+        {
+          "name": {"en": "Democrats for Liechtenstein", "zh": "列支敦士登民主党"},
+          "subtype": "right_populism",
+          "share": 23.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2025 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Hans-Adam II", "zh": "汉斯-亚当二世"}
+        }
+      }
+    },
+    "LK": {
+      "leader": {
+        "name": {"en": "Anura Kumara Dissanayake", "zh": "阿努拉·库马拉·迪萨纳亚克"},
+        "portrait": "gfx/leaders/SRL/SRL_anura_kumara_dissanayake.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Harini Amarasuriya", "zh": "哈里妮·阿马拉苏里亚"},
+          "portrait": "gfx/leaders/SRL/Harini Amarasuriya.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "National People's Power", "zh": "国家人民力量"},
+          "subtype": "reformist_socialism",
+          "share": 61.56,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Samagi Jana Balawegaya", "zh": "统一人民力量"},
+          "subtype": "social_democracy",
+          "share": 17.66
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "LNA": {
+      "leader": {
+        "name": {"en": "Khalifa Haftar", "zh": "哈利法·哈夫塔尔"},
+        "portrait": "gfx/leaders/LBA/Khalifa Haftar.dds",
+        "title": {"en": "Commander of the Libyan National Army", "zh": "利比亚国民军总司令"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Saddam Haftar", "zh": "萨达姆·哈夫塔尔"},
+          "portrait": "gfx/leaders/LBA/LBA_saddam_haftar.png"
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "LR": {
+      "leader": {
+        "name": {"en": "Joseph Boakai", "zh": "约瑟夫·博阿凯"},
+        "portrait": "gfx/leaders/LIB/Joseph Boakai.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Unity Party", "zh": "团结党"},
+          "subtype": "centrist",
+          "share": 50.64,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Coalition for Democratic Change", "zh": "民主变革联盟"},
+          "subtype": "classical_conservatism",
+          "share": 49.36
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential runoff, selected parties or electoral alliances.", "zh": "2023 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Jeremiah Koung", "zh": "杰里迈亚·库昂"}
+        }
+      }
+    },
+    "LS": {
+      "leader": {
+        "name": {"en": "Sam Matekane", "zh": "萨姆·马特凯恩"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Revolution for Prosperity", "zh": "繁荣革命党"},
+          "subtype": "centrist",
+          "share": 38.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Congress", "zh": "民主大会党"},
+          "subtype": "social_democracy",
+          "share": 25.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Letsie III", "zh": "莱齐耶三世"},
+          "portrait": "gfx/leaders/LES/LES_letsie_iii.png"
+        }
+      }
+    },
+    "LT": {
+      "leader": {
+        "name": {"en": "Inga Ruginienė", "zh": "因加·鲁吉涅内"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Gitanas Nausėda", "zh": "吉塔纳斯·瑙塞达"},
+          "portrait": "gfx/leaders/LIT/LIT_gitanas_nauseda.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主党"},
+          "subtype": "social_democracy",
+          "share": 19.3,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Homeland Union", "zh": "祖国联盟"},
+          "subtype": "classical_conservatism",
+          "share": 18
+        },
+        {
+          "name": {"en": "Nemunas Dawn", "zh": "尼穆纳斯黎明党"},
+          "subtype": "right_populism",
+          "share": 15
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 lower-house party-list vote, selected parties or electoral alliances.", "zh": "2024 年下院政党名单票，列主要政党或竞选联盟。"}
+      }
+    },
+    "LU": {
+      "leader": {
+        "name": {"en": "Luc Frieden", "zh": "吕克·弗里登"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Guillaume", "zh": "纪尧姆"},
+          "portrait": "gfx/leaders/LUX/Guillaume.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Christian Social People's Party", "zh": "基督教社会人民党"},
+          "subtype": "christian_democracy",
+          "share": 29.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Socialist Workers' Party", "zh": "社会主义工人党"},
+          "subtype": "social_democracy",
+          "share": 18.9
+        },
+        {
+          "name": {"en": "Democratic Party", "zh": "民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 18.7
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "LV": {
+      "leader": {
+        "name": {"en": "Evika Siliņa", "zh": "埃维卡·西利尼娅"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Edgars Rinkēvičs", "zh": "埃德加斯·林克维奇斯"}
+        }
+      }
+    },
+    "LY": {
+      "leader": {
+        "name": {"en": "Abdul Hamid Dbeibeh", "zh": "阿卜杜勒-哈米德·德拜巴"},
+        "portrait": "gfx/leaders/LBA/LBA_abdul_hamid_dbeibeh.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "M23": {
+      "leader": {
+        "name": {"en": "Corneille Nangaa", "zh": "科尔内耶·南加"},
+        "title": {"en": "AFC Coordinator", "zh": "刚果河联盟协调员"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Sultani Makenga", "zh": "苏丹尼·马肯加"},
+          "portrait": "gfx/leaders/COG/Sultani Makenga.png"
+        }
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Bertrand Bisimwa", "zh": "贝特朗·比西姆瓦"},
+          "portrait": "gfx/leaders/COG/Bertrand Bisimwa.png"
+        }
+      }
+    },
+    "MA": {
+      "leader": {
+        "name": {"en": "Mohammed VI", "zh": "穆罕默德六世"},
+        "portrait": "gfx/leaders/MOR/Mohammed_VI.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Aziz Akhannouch", "zh": "阿齐兹·阿赫努什"},
+          "portrait": "gfx/leaders/MOR/MOR_aziz_akhannouch.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "National Rally of Independents", "zh": "全国独立人士联盟"},
+          "subtype": "classical_liberalism",
+          "share": 24.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Authenticity and Modernity Party", "zh": "真实性与现代党"},
+          "subtype": "centrist",
+          "share": 19.5
+        },
+        {
+          "name": {"en": "Istiqlal Party", "zh": "独立党"},
+          "subtype": "classical_conservatism",
+          "share": 16.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2021 年议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "MC": {
+      "leader": {
+        "name": {"en": "Albert II", "zh": "阿尔贝二世"},
+        "portrait": "gfx/texticons/HoG/Micronations/MNC_albert_ii.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "flag": "hgo:MCO",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Christophe Mirmand", "zh": "克里斯托夫·米尔芒"}
+        }
+      }
+    },
+    "MD": {
+      "leader": {
+        "name": {"en": "Alexandru Munteanu", "zh": "亚历山德鲁·蒙泰亚努"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Maia Sandu", "zh": "玛雅·桑杜"},
+          "portrait": "gfx/leaders/MOL/Maia_Sandu.dds"
+        },
+        "foreign_minister": {
+          "name": {"en": "Mihai Popșoi", "zh": "米哈伊·波普绍伊"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Party of Action and Solidarity", "zh": "行动和团结党"},
+          "subtype": "centrist_pluralism",
+          "share": 50.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Patriotic Electoral Bloc", "zh": "爱国选举联盟"},
+          "subtype": "left_populism",
+          "share": 24.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "ME": {
+      "leader": {
+        "name": {"en": "Milojko Spajić", "zh": "米洛伊科·斯帕伊奇"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Jakov Milatović", "zh": "雅科夫·米拉托维奇"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Europe Now!", "zh": "现在就欧洲！"},
+          "subtype": "centrist",
+          "share": 25.5,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Together!", "zh": "共同联盟"},
+          "subtype": "social_democracy",
+          "share": 23.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "MG": {
+      "leader": {
+        "name": {"en": "Michael Randrianirina", "zh": "迈克尔·兰德里亚尼里纳"},
+        "portrait": "gfx/leaders/MAD/MAD_michael_randrianirina.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "MK": {
+      "leader": {
+        "name": {"en": "Hristijan Mickoski", "zh": "赫里斯蒂扬·米茨科斯基"},
+        "portrait": "gfx/leaders/MAC/Hristijan_Mickoski.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Gordana Siljanovska-Davkova", "zh": "戈尔达娜·西利亚诺夫斯卡-达夫科娃"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Your Macedonia coalition", "zh": "为了你的马其顿联盟"},
+          "subtype": "national_conservativism_con",
+          "share": 43.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "European Future coalition", "zh": "欧洲未来联盟"},
+          "subtype": "social_democracy",
+          "share": 15.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "ML": {
+      "leader": {
+        "name": {"en": "Assimi Goïta", "zh": "阿西米·戈伊塔"},
+        "portrait": "gfx/leaders/MLI/Assimi_Goita.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Abdoulaye Maïga", "zh": "阿卜杜拉耶·马伊加"},
+          "portrait": "gfx/leaders/MLI/Abdoulaye Maiga.png"
+        }
+      }
+    },
+    "MM": {
+      "leader": {
+        "name": {"en": "Min Aung Hlaing", "zh": "敏昂莱"},
+        "portrait": "gfx/leaders/BRM/Min_Aung_Hlaing.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "MN": {
+      "leader": {
+        "name": {"en": "Gombojavyn Zandanshatar", "zh": "贡布扎布·赞丹沙塔尔"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Mongolian People's Party", "zh": "蒙古人民党"},
+          "subtype": "social_democracy",
+          "share": 35.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Party", "zh": "民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 30.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2024 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Ukhnaagiin Khürelsükh", "zh": "乌赫那·呼日勒苏赫"},
+          "portrait": "gfx/leaders/MON/MON_Ukhnaagiin_Khurelsukh.png"
+        }
+      }
+    },
+    "MO": {
+      "leader": {
+        "name": {"en": "Sam Hou Fai", "zh": "岑浩辉"},
+        "title": {"en": "Chief Executive", "zh": "行政长官"}
+      },
+      "cabinet": {
+        "economy_minister": {
+          "name": {"en": "Tai Kin Ip", "zh": "戴建业"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "MQ": {
+      "leader": {
+        "name": {"en": "Serge Letchimy", "zh": "塞尔日·莱奇米"}
+      },
+      "flag": "FRA",
+      "ideology": "democratic"
+    },
+    "MR": {
+      "leader": {
+        "name": {"en": "Mohamed Ould Ghazouani", "zh": "穆罕默德·乌尔德·加兹瓦尼"},
+        "portrait": "gfx/leaders/MRT/Mohamed Ould Ghazouani.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "El Insaf", "zh": "公平党"},
+          "subtype": "hybrid_regime",
+          "share": 56.1,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Biram Dah Abeid (independent)", "zh": "比拉姆·达赫·阿贝德（独立候选人）"},
+          "subtype": "left_populism",
+          "share": 22.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected candidates, parties or alliances.", "zh": "2024 年总统选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mokhtar Ould Djay", "zh": "穆赫塔尔·乌尔德·杰伊"}
+        }
+      }
+    },
+    "MT": {
+      "leader": {
+        "name": {"en": "Robert Abela", "zh": "罗伯特·阿贝拉"}
+      },
+      "flag": "base:MLT_democratic",
+      "parties": [
+        {
+          "name": {"en": "Labour Party", "zh": "工党"},
+          "subtype": "social_democracy",
+          "share": 55.1,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Nationalist Party", "zh": "国民党"},
+          "subtype": "christian_democracy",
+          "share": 41.7
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2022 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Myriam Spiteri Debono", "zh": "米丽娅姆·斯皮泰里·德博诺"}
+        }
+      }
+    },
+    "MU": {
+      "leader": {
+        "name": {"en": "Navin Ramgoolam", "zh": "纳温·拉姆古兰"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Alliance of Change", "zh": "变革联盟"},
+          "subtype": "social_democracy",
+          "share": 62.6,
+          "ruling": true
+        },
+        {
+          "name": {"en": "People's Alliance", "zh": "人民联盟"},
+          "subtype": "centrist",
+          "share": 27.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Dharam Gokhool", "zh": "达拉姆·戈库尔"}
+        }
+      }
+    },
+    "MV": {
+      "leader": {
+        "name": {"en": "Mohamed Muizzu", "zh": "穆罕默德·穆伊兹"}
+      },
+      "parties": [
+        {
+          "name": {"en": "People's National Congress", "zh": "人民全国大会"},
+          "subtype": "classical_conservatism",
+          "share": 54.04,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Maldivian Democratic Party", "zh": "马尔代夫民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 45.96
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential runoff, selected parties or electoral alliances.", "zh": "2023 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "base:MLD_democratic"
+    },
+    "MW": {
+      "leader": {
+        "name": {"en": "Peter Mutharika", "zh": "彼得·穆塔里卡"},
+        "portrait": "gfx/leaders/MLW/MLW_peter_mutharika.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Democratic Progressive Party", "zh": "民主进步党"},
+          "subtype": "classical_conservatism",
+          "share": 56.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Malawi Congress Party", "zh": "马拉维大会党"},
+          "subtype": "classical_conservatism",
+          "share": 33
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential vote, selected parties or electoral alliances.", "zh": "2025 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "MX": {
+      "leader": {
+        "name": {"en": "Claudia Sheinbaum", "zh": "克劳迪娅·辛鲍姆"},
+        "portrait": "gfx/leaders/MEX/Claudia Sheinbaum.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "foreign_minister": {
+          "name": {"en": "Juan Ramón de la Fuente", "zh": "胡安·拉蒙·德拉富恩特"}
+        },
+        "security_minister": {
+          "name": {"en": "Omar García Harfuch", "zh": "奥马尔·加西亚·阿尔富奇"}
+        }
+      },
+      "summary": {"en": "Claudia Sheinbaum relies on Morena and its congressional allies to advance reforms. Manufacturing exports to the United States, cross-border trade rules and local security shape federal policy.", "zh": "辛鲍姆依靠莫雷纳及盟友的国会席位推行改革。面向美国的制造业出口、跨境贸易规则与地方治安牵动联邦政策。"},
+      "parties": [
+        {
+          "name": {"en": "Morena-led coalition", "zh": "莫雷纳牵头联盟"},
+          "subtype": "left_populism",
+          "share": 59.76,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Strength and Heart for Mexico", "zh": "墨西哥力量与心联盟"},
+          "subtype": "classical_conservatism",
+          "share": 27.45
+        },
+        {
+          "name": {"en": "Citizens' Movement", "zh": "公民运动"},
+          "subtype": "social_democracy",
+          "share": 10.32
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "MY": {
+      "leader": {
+        "name": {"en": "Anwar Ibrahim", "zh": "安瓦尔·易卜拉欣"},
+        "portrait": "gfx/leaders/MAL/MAL_anwar_ibrahim.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Sultan Ibrahim", "zh": "易卜拉欣·伊斯干达"},
+          "portrait": "gfx/leaders/MAL/MAL_sultan_ibrahim.png"
+        },
+        "deputy": {
+          "name": {"en": "Ahmad Zahid Hamidi", "zh": "艾哈迈德·扎希德·哈米迪"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Pakatan Harapan and allies", "zh": "希望联盟及盟友"},
+          "subtype": "centrist_pluralism",
+          "share": 37.5,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Perikatan Nasional", "zh": "国民联盟"},
+          "subtype": "classical_conservatism",
+          "share": 30.1
+        },
+        {
+          "name": {"en": "Barisan Nasional", "zh": "国民阵线"},
+          "subtype": "classical_conservatism",
+          "share": 22.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "MZ": {
+      "leader": {
+        "name": {"en": "Daniel Chapo", "zh": "丹尼尔·查波"},
+        "portrait": "gfx/leaders/MZB/MZB_daniel_chapo.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Frelimo", "zh": "莫桑比克解放阵线"},
+          "subtype": "social_democracy",
+          "share": 65.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Mondlane (PODEMOS-backed)", "zh": "蒙德拉内（争取莫桑比克发展乐观党支持）"},
+          "subtype": "left_populism",
+          "share": 24.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected candidates, parties or alliances.", "zh": "2024 年总统选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "NA": {
+      "leader": {
+        "name": {"en": "Netumbo Nandi-Ndaitwah", "zh": "内通博·南迪-恩代特瓦"},
+        "portrait": "gfx/leaders/NMB/NMB_netumbo_nandi_ndaitwah.png"
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Lucia Witbooi", "zh": "卢西娅·维特博伊"}
+        },
+        "head_of_government": {
+          "name": {"en": "Elijah Ngurare", "zh": "伊莱贾·恩古拉雷"}
+        }
+      }
+    },
+    "NAG": {
+      "leader": {
+        "name": {"en": "Neiphiu Rio", "zh": "内菲乌·里奥"}
+      },
+      "ideology": "democratic"
+    },
+    "NCY": {
+      "leader": {
+        "name": {"en": "Tufan Erhürman", "zh": "图凡·埃尔许尔曼"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Ünal Üstel", "zh": "于纳尔·于斯泰尔"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Republican Turkish Party", "zh": "共和土耳其党"},
+          "subtype": "social_democracy",
+          "share": 62.76,
+          "ruling": true
+        },
+        {
+          "name": {"en": "National Unity Party", "zh": "民族团结党"},
+          "subtype": "classical_conservatism",
+          "share": 35.81
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential vote, selected parties or electoral alliances.", "zh": "2025 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "hgo:NOC"
+    },
+    "NE": {
+      "leader": {
+        "name": {"en": "Abdourahamane Tchiani", "zh": "阿卜杜拉赫曼·奇亚尼"},
+        "portrait": "gfx/leaders/NGR/Abdourahamane Tchiani.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "NES": {
+      "leader": {
+        "name": {"en": "Abdikhadir Ahmed Aw-Ali", "zh": "阿卜迪卡迪尔·艾哈迈德·奥-阿里"}
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "NG": {
+      "leader": {
+        "name": {"en": "Bola Tinubu", "zh": "博拉·蒂努布"},
+        "portrait": "gfx/leaders/NGA/Bola Tinubu.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "All Progressives Congress", "zh": "全体进步大会党"},
+          "subtype": "classical_conservatism",
+          "share": 36.61,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Peoples Democratic Party", "zh": "人民民主党"},
+          "subtype": "centrist",
+          "share": 29.07
+        },
+        {
+          "name": {"en": "Labour Party", "zh": "工党"},
+          "subtype": "social_democracy",
+          "share": 25.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential vote, selected parties or electoral alliances.", "zh": "2023 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Kashim Shettima", "zh": "卡希姆·谢蒂马"}
+        }
+      }
+    },
+    "NI": {
+      "leader": {
+        "name": {"en": "Daniel Ortega and Rosario Murillo", "zh": "丹尼尔·奥尔特加、罗萨里奥·穆里略"}
+      }
+    },
+    "NIR": {
+      "leader": {
+        "name": {"en": "Michelle O'Neill and Emma Little-Pengelly", "zh": "米歇尔·奥尼尔、埃玛·利特尔-彭格利"}
+      },
+      "flag": "ENG",
+      "parties": [
+        {
+          "name": {"en": "Sinn Féin", "zh": "新芬党"},
+          "subtype": "left_populism",
+          "share": 29.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Unionist Party", "zh": "民主统一党"},
+          "subtype": "classical_conservatism",
+          "share": 21.3
+        },
+        {
+          "name": {"en": "Alliance Party", "zh": "联盟党"},
+          "subtype": "centrist_pluralism",
+          "share": 13.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 regional parliamentary vote, selected candidates, parties or alliances.", "zh": "2022 年地区议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "NL": {
+      "leader": {
+        "name": {"en": "Dick Schoof", "zh": "迪克·斯霍夫"},
+        "portrait": "gfx/leaders/HOL/Dick_Schoof.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Willem-Alexander", "zh": "威廉-亚历山大"},
+          "portrait": "gfx/leaders/HOL/Willem_Alexander.png"
+        }
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "NO": {
+      "leader": {
+        "name": {"en": "Jonas Gahr Støre", "zh": "约纳斯·加尔·斯特勒"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Harald V", "zh": "哈拉尔五世"},
+          "portrait": "gfx/leaders/NOR/Harald_V.png"
+        },
+        "economy_minister": {
+          "name": {"en": "Jens Stoltenberg", "zh": "延斯·斯托尔滕贝格"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Labour Party", "zh": "工党"},
+          "subtype": "social_democracy",
+          "share": 28,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Progress Party", "zh": "进步党"},
+          "subtype": "right_populism",
+          "share": 23.8
+        },
+        {
+          "name": {"en": "Conservative Party", "zh": "保守党"},
+          "subtype": "classical_conservatism",
+          "share": 14.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "NP": {
+      "leader": {
+        "name": {"en": "Sushila Karki", "zh": "苏希拉·卡尔基"}
+      },
+      "parties": [],
+      "ideology": "democratic",
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Ram Chandra Poudel", "zh": "拉姆·钱德拉·鲍德尔"},
+          "portrait": "gfx/leaders/NEP/NEP_Ram_Chandra_Poudel.png"
+        }
+      }
+    },
+    "NUN": {
+      "leader": {
+        "name": {"en": "John Main", "zh": "约翰·梅因"}
+      },
+      "flag": "hgo:NUN",
+      "ideology": "democratic"
+    },
+    "NZ": {
+      "leader": {
+        "name": {"en": "Christopher Luxon", "zh": "克里斯托弗·拉克森"},
+        "portrait": "gfx/leaders/NZL/Christopher_Luxon.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "National Party", "zh": "国家党"},
+          "subtype": "classical_conservatism",
+          "share": 38.06,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Labour Party", "zh": "工党"},
+          "subtype": "social_democracy",
+          "share": 26.91
+        },
+        {
+          "name": {"en": "Green Party", "zh": "绿党"},
+          "subtype": "green_politics",
+          "share": 11.6
+        },
+        {
+          "name": {"en": "ACT New Zealand", "zh": "行动党"},
+          "subtype": "right_libertarianism",
+          "share": 8.64
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "OM": {
+      "leader": {
+        "name": {"en": "Haitham bin Tariq", "zh": "海赛姆·本·塔里克"},
+        "portrait": "gfx/leaders/OMA/OMA_Haitham_bin_Tariq.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "PA": {
+      "leader": {
+        "name": {"en": "José Raúl Mulino", "zh": "何塞·劳尔·穆利诺"},
+        "portrait": "gfx/leaders/PAN/GFX_portrait_PAN_Jose_Raul_Mulino.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Realizing Goals", "zh": "实现目标党"},
+          "subtype": "right_centrist",
+          "share": 34.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Another Way Movement", "zh": "另一条路运动"},
+          "subtype": "centrist",
+          "share": 24.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "PE": {
+      "leader": {
+        "name": {"en": "José Jerí", "zh": "何塞·赫里"},
+        "portrait": "gfx/leaders/PRU/PRU_jose_jeri.png"
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "PG": {
+      "leader": {
+        "name": {"en": "James Marape", "zh": "詹姆斯·马拉佩"},
+        "portrait": "gfx/leaders/PNG/James_Marape.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Pangu Party", "zh": "巴布亚和新几内亚联盟党"},
+          "subtype": "centrist",
+          "share": 36.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "People's National Congress", "zh": "人民全国代表大会党"},
+          "subtype": "classical_conservatism",
+          "share": 14.0
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary seat share, selected candidates, parties or alliances.", "zh": "2022 年议会席位占比，列主要候选人、政党或联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Charles III", "zh": "查尔斯三世"},
+          "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
+        }
+      }
+    },
+    "PH": {
+      "leader": {
+        "name": {"en": "Ferdinand Marcos Jr.", "zh": "费迪南德·马科斯（小马科斯）"},
+        "portrait": "gfx/leaders/PHI/Bongbong_Marcos.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Partido Federal ng Pilipinas", "zh": "菲律宾联邦党"},
+          "subtype": "classical_conservatism",
+          "share": 58.77,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Robredo–Pangilinan ticket", "zh": "罗布雷多－彭吉利南组合"},
+          "subtype": "centrist_pluralism",
+          "share": 27.94
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential vote, selected parties or electoral alliances.", "zh": "2022 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Sara Duterte", "zh": "萨拉·杜特尔特"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Theresa Lazaro", "zh": "特雷莎·拉萨罗"}
+        }
+      }
+    },
+    "PK": {
+      "leader": {
+        "name": {"en": "Shehbaz Sharif", "zh": "夏巴兹·谢里夫"},
+        "portrait": "gfx/leaders/PAK/Shehbaz Sharif.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Asif Ali Zardari", "zh": "阿西夫·阿里·扎尔达里"},
+          "portrait": "gfx/leaders/PAK/Asif Ali Zardari.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Pakistan Muslim League (N)", "zh": "巴基斯坦穆斯林联盟（谢里夫派）"},
+          "subtype": "classical_conservatism",
+          "share": 23.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Pakistan Peoples Party Parliamentarians", "zh": "巴基斯坦人民党议员派"},
+          "subtype": "social_democracy",
+          "share": 13.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected candidates, parties or alliances.", "zh": "2024 年议会选举得票，列主要候选人、政党或联盟。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Asim Munir", "zh": "阿西姆·穆尼尔"}
+        }
+      }
+    },
+    "PL": {
+      "leader": {
+        "name": {"en": "Donald Tusk", "zh": "唐纳德·图斯克"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Karol Nawrocki", "zh": "卡罗尔·纳夫罗茨基"},
+          "portrait": "gfx/leaders/PLD/Karol_Nawrocki.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Radosław Sikorski", "zh": "拉多斯瓦夫·西科尔斯基"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Civic Coalition", "zh": "公民联盟"},
+          "subtype": "centrist",
+          "share": 30.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Law and Justice", "zh": "法律与公正党"},
+          "subtype": "classical_conservatism",
+          "share": 35.38
+        },
+        {
+          "name": {"en": "Third Way", "zh": "第三条道路"},
+          "subtype": "centrist",
+          "share": 14.4
+        },
+        {
+          "name": {"en": "New Left", "zh": "新左翼"},
+          "subtype": "social_democracy",
+          "share": 8.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "PM": {
+      "leader": {
+        "name": {"en": "Bernard Briand", "zh": "贝尔纳·布里昂"}
+      },
+      "flag": "hgo:SPM",
+      "ideology": "democratic"
+    },
+    "PMR": {
+      "leader": {
+        "name": {"en": "Vadim Krasnoselsky", "zh": "瓦季姆·克拉斯诺谢利斯基"},
+        "portrait": "gfx/leaders/TRA/Vadim_Krasnoselsky_1.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Alexander Rosenberg", "zh": "亚历山大·罗森贝格"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Vadim Krasnoselsky (independent)", "zh": "克拉斯诺谢利斯基（独立候选人）"},
+          "subtype": "hybrid_regime",
+          "share": 79.4,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Sergey Pynzar (independent)", "zh": "平扎尔（独立候选人）"},
+          "subtype": "centrist",
+          "share": 11.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 presidential vote, selected candidates, parties or alliances.", "zh": "2021 年总统选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "PNT": {
+      "leader": {
+        "name": {"en": "Said Abdullahi Deni", "zh": "赛义德·阿卜杜拉希·德尼"}
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "flag": "hgo:PUN"
+    },
+    "PR": {
+      "leader": {
+        "name": {"en": "Jenniffer González-Colón", "zh": "珍妮弗·冈萨雷斯-科隆"}
+      },
+      "parties": [
+        {
+          "name": {"en": "New Progressive Party", "zh": "新进步党"},
+          "subtype": "classical_conservatism",
+          "share": 39.5,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Puerto Rican Independence Party", "zh": "波多黎各独立党"},
+          "subtype": "progressivism",
+          "share": 32.8
+        },
+        {
+          "name": {"en": "Popular Democratic Party", "zh": "人民民主党"},
+          "subtype": "centrist",
+          "share": 21.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 gubernatorial vote, selected candidates, parties or alliances.", "zh": "2024 年总督选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "PS": {
+      "leader": {
+        "name": {"en": "Mahmoud Abbas", "zh": "马哈茂德·阿巴斯"},
+        "portrait": "gfx/leaders/PAL/PAL_mahmoud_abbas.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mohammad Mustafa", "zh": "穆罕默德·穆斯塔法"}
+        }
+      }
+    },
+    "PT": {
+      "leader": {
+        "name": {"en": "Luís Montenegro", "zh": "路易斯·蒙特内格罗"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Marcelo Rebelo de Sousa", "zh": "马塞洛·雷贝洛·德索萨"},
+          "portrait": "gfx/leaders/POR/POR_marcelo_rebelo_de_sousa.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Paulo Rangel", "zh": "保罗·兰热尔"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Democratic Alliance", "zh": "民主联盟"},
+          "subtype": "right_centrist",
+          "share": 32.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Chega", "zh": "够了党"},
+          "subtype": "right_populism",
+          "share": 22.8
+        },
+        {
+          "name": {"en": "Socialist Party", "zh": "社会党"},
+          "subtype": "social_democracy",
+          "share": 22.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "PY": {
+      "leader": {
+        "name": {"en": "Santiago Peña", "zh": "圣地亚哥·佩尼亚"},
+        "portrait": "gfx/leaders/PAR/PAR_santiago_pena.png"
+      }
+    },
+    "QA": {
+      "leader": {
+        "name": {"en": "Tamim bin Hamad Al Thani", "zh": "塔米姆·本·哈马德·阿勒萨尼"},
+        "portrait": "gfx/leaders/QAT/QAT_tamim_bin_amad_al_thani.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mohammed bin Abdulrahman Al Thani", "zh": "穆罕默德·本·阿卜杜勒拉赫曼·阿勒萨尼"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "QUE": {
+      "leader": {
+        "name": {"en": "François Legault", "zh": "弗朗索瓦·勒戈"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Coalition Avenir Québec", "zh": "魁北克未来联盟"},
+          "subtype": "national_conservativism_con",
+          "share": 41.0,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Quebec Liberal Party", "zh": "魁北克自由党"},
+          "subtype": "centrist_pluralism",
+          "share": 14.4
+        },
+        {
+          "name": {"en": "Québec solidaire", "zh": "团结魁北克"},
+          "subtype": "reformist_socialism",
+          "share": 15.4
+        },
+        {
+          "name": {"en": "Parti Québécois", "zh": "魁北克人党"},
+          "subtype": "social_democracy",
+          "share": 14.6
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 regional parliamentary vote, selected candidates, parties or alliances.", "zh": "2022 年地区议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "RE": {
+      "leader": {
+        "name": {"en": "Huguette Bello", "zh": "于盖特·贝洛"}
+      },
+      "flag": "hgo:REU",
+      "ideology": "democratic"
+    },
+    "RO": {
+      "leader": {
+        "name": {"en": "Ilie Bolojan", "zh": "伊利耶·博洛让"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Nicușor Dan", "zh": "尼库绍尔·达恩"},
+          "portrait": "gfx/leaders/ROM/Nicușor_Dan.png"
+        }
+      }
+    },
+    "RS": {
+      "leader": {
+        "name": {"en": "Aleksandar Vučić", "zh": "亚历山大·武契奇"},
+        "portrait": "gfx/leaders/SER/Aleksandar_Vucic.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Đuro Macut", "zh": "久罗·马楚特"}
+        }
+      }
+    },
+    "RSF": {
+      "leader": {
+        "name": {"en": "Mohamed Hamdan Dagalo", "zh": "穆罕默德·哈姆丹·达加洛"},
+        "portrait": "gfx/leaders/RSF/Mohamed Hamdan Dagalo.png",
+        "title": {"en": "Chairman of the Presidential Council", "zh": "总统委员会主席"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mohamed Hassan al-Taishi", "zh": "穆罕默德·哈桑·泰希"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "RU": {
+      "leader": {
+        "name": {"en": "Vladimir Putin", "zh": "弗拉基米尔·普京"},
+        "portrait": "gfx/leaders/SOV/SOV_vladimir_putin.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mikhail Mishustin", "zh": "米哈伊尔·米舒斯京"},
+          "portrait": "gfx/leaders/SOV/SOV_Mikhail_Mishustin.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Sergey Lavrov", "zh": "谢尔盖·拉夫罗夫"},
+          "portrait": "gfx/interface/ideas/SOV/advisors/Sergey_Lavrov.dds"
+        },
+        "economy_minister": {
+          "name": {"en": "Anton Siluanov", "zh": "安东·西卢安诺夫"}
+        },
+        "security_minister": {
+          "name": {"en": "Vladimir Kolokoltsev", "zh": "弗拉基米尔·科洛科利采夫"},
+          "portrait": "gfx/interface/ideas/SOV/advisors/Vladimir_Kolokoltsev.dds"
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Valery Gerasimov", "zh": "瓦列里·格拉西莫夫"},
+          "portrait": "gfx/leaders/SOV/generals/Valery_Gerasimov.dds"
+        }
+      },
+      "summary": {"en": "Vladimir Putin's government has committed a large share of the budget and industrial capacity to its war in Ukraine. Energy exports, sanctions and labour shortages continue to shape revenue and civilian production.", "zh": "普京政府把大量预算和工业产能投入对乌战争。能源出口、外部制裁与劳动力短缺持续影响财政收入和民用产业。"},
+      "parties": [
+        {
+          "name": {"en": "United Russia", "zh": "统一俄罗斯党"},
+          "subtype": "putinism",
+          "share": 49.82,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Communist Party of the Russian Federation", "zh": "俄罗斯联邦共产党"},
+          "subtype": "marxism_leninism",
+          "share": 18.93
+        },
+        {
+          "name": {"en": "Liberal Democratic Party of Russia", "zh": "俄罗斯自由民主党"},
+          "subtype": "right_populism",
+          "share": 7.55
+        },
+        {
+          "name": {"en": "A Just Russia – For Truth", "zh": "公正俄罗斯－为了真理"},
+          "subtype": "social_democracy",
+          "share": 7.46
+        },
+        {
+          "name": {"en": "New People", "zh": "新人党"},
+          "subtype": "classical_liberalism",
+          "share": 5.32
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 lower-house party-list vote, selected candidates, parties or alliances.", "zh": "2021 年下院政党名单票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "RW": {
+      "leader": {
+        "name": {"en": "Paul Kagame", "zh": "保罗·卡加梅"},
+        "portrait": "gfx/leaders/RWA/RWA_paul_kagame.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Justin Nsengiyumva", "zh": "贾斯廷·恩森吉尤姆瓦"}
+        }
+      }
+    },
+    "SA": {
+      "leader": {
+        "name": {"en": "Mohammed bin Salman", "zh": "穆罕默德·本·萨勒曼"},
+        "portrait": "gfx/leaders/SAU/Mohammed bin Salman.png",
+        "title": {"en": "Crown Prince and Prime Minister", "zh": "王储兼首相"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Salman bin Abdulaziz", "zh": "萨勒曼·本·阿卜杜勒阿齐兹"},
+          "portrait": "gfx/leaders/SAU/Salman bin Abdulaziz Al Saud.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Faisal bin Farhan", "zh": "费萨尔·本·法尔汉"}
+        },
+        "economy_minister": {
+          "name": {"en": "Mohammed Al-Jadaan", "zh": "穆罕默德·贾丹"}
+        }
+      },
+      "summary": {"en": "Crown Prince Mohammed bin Salman directs the government as prime minister. Oil revenue finances tourism, sports and industrial projects, leaving their pace exposed to crude prices.", "zh": "王储穆罕默德·本·萨勒曼以首相身份主持政府。王国用石油收入支持旅游、体育和工业项目，项目进度也受到油价制约。"},
+      "parties": [],
+      "ideology": "neutrality",
+      "military": {
+        "high_command": {
+          "name": {"en": "Fayyadh al-Ruwaili", "zh": "法耶兹·鲁韦利"},
+          "portrait": "gfx/leaders/SAU/Fayyadh_Al_Ruwaili.png"
+        }
+      }
+    },
+    "SAK": {
+      "leader": {
+        "name": {"en": "Aysen Nikolayev", "zh": "艾森·尼古拉耶夫"},
+        "portrait": "gfx/leaders/Post_Russia/Aysen_Nikolayev.png"
+      },
+      "flag": "SEY_free_yakutia",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "SC": {
+      "leader": {
+        "name": {"en": "Patrick Herminie", "zh": "帕特里克·埃尔米尼"}
+      },
+      "parties": [
+        {
+          "name": {"en": "United Seychelles", "zh": "塞舌尔联合党"},
+          "subtype": "social_democracy",
+          "share": 52.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Linyon Demokratik Seselwa", "zh": "塞舌尔民主联盟"},
+          "subtype": "classical_liberalism",
+          "share": 47.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 presidential runoff, selected parties or electoral alliances.", "zh": "2025 年总统决选得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SCO": {
+      "leader": {
+        "name": {"en": "John Swinney", "zh": "约翰·斯温尼"},
+        "portrait": "gfx/leaders/SCO/John_Swinney.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Scottish National Party", "zh": "苏格兰民族党"},
+          "subtype": "social_democracy",
+          "share": 40.3,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Scottish Conservatives", "zh": "苏格兰保守党"},
+          "subtype": "classical_conservatism",
+          "share": 23.5
+        },
+        {
+          "name": {"en": "Scottish Labour", "zh": "苏格兰工党"},
+          "subtype": "social_democracy",
+          "share": 17.9
+        },
+        {
+          "name": {"en": "Scottish Greens", "zh": "苏格兰绿党"},
+          "subtype": "green_politics",
+          "share": 8.1
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 regional parliamentary vote, selected candidates, parties or alliances.", "zh": "2021 年地区议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "SD": {
+      "leader": {
+        "name": {"en": "Abdel Fattah al-Burhan", "zh": "阿卜杜勒·法塔赫·布尔汉"},
+        "portrait": "gfx/leaders/SUD/Abdel_Fattah al-Burhan.dds"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Kamil Idris", "zh": "卡米勒·伊德里斯"}
+        }
+      }
+    },
+    "SDF": {
+      "leader": {
+        "name": {"en": "Hussein Osman and Evîn Siwêd", "zh": "侯赛因·奥斯曼、埃温·西韦德"},
+        "title": {"en": "Executive Council Co-chairs", "zh": "行政委员会共同主席"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Mazloum Abdi", "zh": "马兹卢姆·阿卜迪"},
+          "portrait": "gfx/leaders/ROJ/Mazloum_Abdi.png"
+        }
+      },
+      "notes": "主卡为自治行政当局执行委员会共同主席，叙利亚民主力量司令另列军职。"
+    },
+    "SE": {
+      "leader": {
+        "name": {"en": "Ulf Kristersson", "zh": "乌尔夫·克里斯特松"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Carl XVI Gustaf", "zh": "卡尔十六世·古斯塔夫"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Moderate Party", "zh": "温和联合党"},
+          "subtype": "classical_conservatism",
+          "share": 19.1,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Social Democratic Party", "zh": "社会民主工人党"},
+          "subtype": "social_democracy",
+          "share": 30.3
+        },
+        {
+          "name": {"en": "Sweden Democrats", "zh": "瑞典民主党"},
+          "subtype": "right_populism",
+          "share": 20.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SG": {
+      "leader": {
+        "name": {"en": "Lawrence Wong", "zh": "黄循财"},
+        "portrait": "gfx/leaders/SIG/SIG_lawrence_wong.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Tharman Shanmugaratnam", "zh": "尚达曼"},
+          "portrait": "gfx/leaders/SIG/Tharman_Shanmugaratnam.png"
+        },
+        "deputy": {
+          "name": {"en": "Gan Kim Yong", "zh": "颜金勇"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Vivian Balakrishnan", "zh": "维文"}
+        }
+      }
+    },
+    "SH": {
+      "leader": {
+        "name": {"en": "Nigel Phillips", "zh": "奈杰尔·菲利普斯"}
+      },
+      "flag": "hgo:STH_ENG",
+      "ideology": "democratic"
+    },
+    "SHB": {
+      "leader": {
+        "name": {"en": "Ahmad Umar", "zh": "艾哈迈德·奥马尔"},
+        "portrait": "gfx/leaders/SHB/Ahmad Umar.dds"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "SI": {
+      "leader": {
+        "name": {"en": "Robert Golob", "zh": "罗伯特·戈洛布"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Nataša Pirc Musar", "zh": "娜塔莎·皮尔茨·穆萨尔"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Freedom Movement", "zh": "自由运动党"},
+          "subtype": "centrist_pluralism",
+          "share": 34.45,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Slovenian Democratic Party", "zh": "斯洛文尼亚民主党"},
+          "subtype": "classical_conservatism",
+          "share": 23.5
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SK": {
+      "leader": {
+        "name": {"en": "Robert Fico", "zh": "罗伯特·菲佐"},
+        "portrait": "gfx/leaders/SLO/Robert Fico.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Peter Pellegrini", "zh": "彼得·佩列格里尼"},
+          "portrait": "gfx/leaders/SLO/Peter_Pellegrini.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Direction–Social Democracy", "zh": "方向－社会民主党"},
+          "subtype": "left_populism",
+          "share": 22.94,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Progressive Slovakia", "zh": "进步斯洛伐克"},
+          "subtype": "centrist_pluralism",
+          "share": 17.96
+        },
+        {
+          "name": {"en": "Voice–Social Democracy", "zh": "声音－社会民主党"},
+          "subtype": "social_democracy",
+          "share": 14.7
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SL": {
+      "leader": {
+        "name": {"en": "Julius Maada Bio", "zh": "朱利叶斯·马达·比奥"},
+        "portrait": "gfx/leaders/SIE/SIE_julius_maada_bio.png"
+      }
+    },
+    "SM": {
+      "leader": {
+        "name": {"en": "Congress of State", "zh": "圣马力诺国务会议"}
+      },
+      "flag": "hgo:SMR",
+      "ideology": "democratic"
+    },
+    "SML": {
+      "leader": {
+        "name": {"en": "Abdirahman Mohamed Abdullahi", "zh": "阿卜迪拉赫曼·穆罕默德·阿卜杜拉希"},
+        "portrait": "gfx/leaders/SML/SML_adirahman_mohamed_abdullahi.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Waddani", "zh": "民族党"},
+          "subtype": "social_democracy",
+          "share": 63.9,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Kulmiye", "zh": "团结党"},
+          "subtype": "classical_conservatism",
+          "share": 34.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SN": {
+      "leader": {
+        "name": {"en": "Bassirou Diomaye Faye", "zh": "巴西鲁·迪奥马耶·法耶"},
+        "portrait": "gfx/leaders/NGA/Bassirou_Diomaye_Faye.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Ousmane Sonko", "zh": "奥斯曼·松科"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Diomaye President coalition", "zh": "迪奥马耶总统联盟"},
+          "subtype": "left_populism",
+          "share": 54.28,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Benno Bokk Yakaar", "zh": "团结希望联盟"},
+          "subtype": "centrist",
+          "share": 35.79
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SO": {
+      "leader": {
+        "name": {"en": "Hassan Sheikh Mohamud", "zh": "哈桑·谢赫·马哈茂德"},
+        "portrait": "gfx/leaders/SOM/SOM_Hassan_Sheikh_Mohamud.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Hamza Abdi Barre", "zh": "哈姆扎·阿卜迪·巴雷"}
+        }
+      },
+      "parties": [],
+      "ideology": "democratic"
+    },
+    "SOS": {
+      "leader": {
+        "name": {"en": "Alan Gagloev", "zh": "阿兰·加格洛耶夫"},
+        "portrait": "gfx/leaders/YAM/Alan_Gagloev.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Nykhaz", "zh": "人民会议党"},
+          "subtype": "centrist",
+          "share": 56.1,
+          "ruling": true
+        },
+        {
+          "name": {"en": "United Ossetia", "zh": "统一奥塞梯党"},
+          "subtype": "classical_conservatism",
+          "share": 40.0
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 presidential runoff, selected candidates, parties or alliances.", "zh": "2022 年总统决选得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "SR": {
+      "leader": {
+        "name": {"en": "Jennifer Geerlings-Simons", "zh": "珍妮弗·赫尔林斯-西蒙斯"},
+        "portrait": "gfx/leaders/SUR/SUR_jennifer_geerlings_simons.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "National Democratic Party", "zh": "全国民主党"},
+          "subtype": "social_democracy",
+          "share": 34.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Progressive Reform Party", "zh": "进步改革党"},
+          "subtype": "centrist",
+          "share": 33.2
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "SRP": {
+      "leader": {
+        "name": {"en": "Government of Republika Srpska", "zh": "塞族共和国政府"}
+      }
+    },
+    "SS": {
+      "leader": {
+        "name": {"en": "Salva Kiir Mayardit", "zh": "萨尔瓦·基尔·马亚尔迪特"},
+        "portrait": "gfx/leaders/SSD/SSD_salva_kiir_mayardit.png"
+      }
+    },
+    "ST": {
+      "leader": {
+        "name": {"en": "Américo Ramos", "zh": "阿梅里科·拉莫斯"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Independent Democratic Action", "zh": "独立民主行动党"},
+          "subtype": "centrist",
+          "share": 46.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "MLSTP–PSD", "zh": "圣多美和普林西比解放运动－社会民主党"},
+          "subtype": "social_democracy",
+          "share": 25.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2022 parliamentary election vote, selected parties or electoral alliances.", "zh": "2022 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "hgo:SAO",
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Carlos Vila Nova", "zh": "卡洛斯·维拉·诺瓦"}
+        }
+      }
+    },
+    "STC": {
+      "leader": {
+        "name": {"en": "Aidarus al-Zoubaidi", "zh": "艾达鲁斯·祖拜迪"},
+        "portrait": "gfx/leaders/AAS/Aidarus_al-Zoubaidi.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "notes": "AAS 的开局角色为祖拜迪；STC 在模组内指美国南卡罗来纳。"
+    },
+    "STY": {
+      "leader": {
+        "name": {"en": "Arno Kompatscher", "zh": "阿诺·孔帕彻"}
+      },
+      "ideology": "democratic"
+    },
+    "SV": {
+      "leader": {
+        "name": {"en": "Nayib Bukele", "zh": "纳伊布·布克尔"},
+        "portrait": "gfx/leaders/ELS/ELS_Nayib_Bukele.png"
+      }
+    },
+    "SWD": {
+      "leader": {
+        "name": {"en": "Hikmat al-Hijri", "zh": "希克马特·希杰里"},
+        "portrait": "gfx/leaders/CRC/Hikmat Al-Hijri.dds"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "SY": {
+      "leader": {
+        "name": {"en": "Ahmed al-Sharaa", "zh": "艾哈迈德·沙拉"},
+        "portrait": "gfx/leaders/HTS/Abu Mohammad al-Julani.png",
+        "title": {"en": "Transitional President", "zh": "过渡总统"}
+      },
+      "cabinet": {
+        "foreign_minister": {
+          "name": {"en": "Asaad al-Shaibani", "zh": "阿萨德·谢巴尼"}
+        },
+        "security_minister": {
+          "name": {"en": "Anas Khattab", "zh": "阿纳斯·哈塔卜"}
+        }
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "flag": "FSA",
+      "military": {
+        "high_command": {
+          "name": {"en": "Ali Noureddine al-Naasan", "zh": "阿里·努尔丁·纳桑"}
+        }
+      },
+      "notes": "三颗红星的新国旗取 FSA 旗；主卡取沙拉本人使用旧名时的头像。"
+    },
+    "SZ": {
+      "leader": {
+        "name": {"en": "Mswati III", "zh": "姆斯瓦蒂三世"},
+        "portrait": "gfx/leaders/SWZ/SWZ_mswati_iii.png"
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Russell Dlamini", "zh": "拉塞尔·德拉米尼"}
+        }
+      }
+    },
+    "TAT": {
+      "leader": {
+        "name": {"en": "Rustam Minnikhanov", "zh": "鲁斯塔姆·明尼哈诺夫"},
+        "portrait": "gfx/leaders/Post_Russia/Rustam_Minnikhanov.png"
+      },
+      "flag": "SOL",
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "TD": {
+      "leader": {
+        "name": {"en": "Mahamat Idriss Déby Itno", "zh": "穆罕默德·伊德里斯·代比·伊特诺"},
+        "portrait": "gfx/leaders/CHA/Mahamat_deby_civ.png"
+      }
+    },
+    "TF": {
+      "leader": {
+        "name": {"en": "Administration of the French Southern and Antarctic Lands", "zh": "法属南部和南极领地管理局"}
+      },
+      "flag": "FRA",
+      "ideology": "democratic"
+    },
+    "TG": {
+      "leader": {
+        "name": {"en": "Faure Gnassingbé", "zh": "福雷·纳辛贝"},
+        "portrait": "gfx/leaders/TOG/Faure Gnassingbe.png"
+      }
+    },
+    "TH": {
+      "leader": {
+        "name": {"en": "Anutin Charnvirakul", "zh": "阿努廷·参威拉军"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Maha Vajiralongkorn", "zh": "玛哈·哇集拉隆功"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Bhumjaithai Party", "zh": "泰自豪党"},
+          "subtype": "classical_conservatism",
+          "share": 3,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Move Forward Party (now People's Party)", "zh": "前进党（今人民党）"},
+          "subtype": "progressivism",
+          "share": 38
+        },
+        {
+          "name": {"en": "Pheu Thai Party", "zh": "为泰党"},
+          "subtype": "left_populism",
+          "share": 28.9
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 lower-house party-list vote, selected parties or electoral alliances.", "zh": "2023 年下院政党名单票，列主要政党或竞选联盟。"}
+      }
+    },
+    "TIG": {
+      "leader": {
+        "name": {"en": "Tadesse Werede", "zh": "塔德塞·韦雷德"}
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "TJ": {
+      "leader": {
+        "name": {"en": "Emomali Rahmon", "zh": "埃莫马利·拉赫蒙"},
+        "portrait": "gfx/leaders/TAJ/Emomali_Rahmon.dds"
+      }
+    },
+    "TL": {
+      "leader": {
+        "name": {"en": "Xanana Gusmão", "zh": "夏纳纳·古斯芒"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "José Ramos-Horta", "zh": "若泽·拉莫斯-奥尔塔"},
+          "portrait": "gfx/leaders/ETI/Jose Ramos-Horta.png"
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "National Congress for Timorese Reconstruction", "zh": "东帝汶重建全国大会党"},
+          "subtype": "centrist",
+          "share": 41.6,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Fretilin", "zh": "东帝汶独立革命阵线"},
+          "subtype": "social_democracy",
+          "share": 25.8
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 parliamentary election vote, selected parties or electoral alliances.", "zh": "2023 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "flag": "hgo:ETM"
+    },
+    "TM": {
+      "leader": {
+        "name": {"en": "Serdar Berdimuhamedow", "zh": "谢尔达尔·别尔德穆哈梅多夫"},
+        "portrait": "gfx/leaders/TMS/serdar_berdimuhamedow.png"
+      }
+    },
+    "TN": {
+      "leader": {
+        "name": {"en": "Kais Saied", "zh": "凯斯·赛义德"},
+        "portrait": "gfx/leaders/TUN/Kais_Saied_Tunisia.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Kais Saied (independent)", "zh": "赛义德（独立候选人）"},
+          "subtype": "hybrid_regime",
+          "share": 90.7,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Ayachi Zammel (independent)", "zh": "扎迈勒（独立候选人）"},
+          "subtype": "centrist_pluralism",
+          "share": 7.4
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected candidates, parties or alliances.", "zh": "2024 年总统选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "TR": {
+      "leader": {
+        "name": {"en": "Recep Tayyip Erdoğan", "zh": "雷杰普·塔伊普·埃尔多安"},
+        "portrait": "gfx/leaders/TUR/Recep Tayyip Erdogan.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Cevdet Yılmaz", "zh": "杰夫代特·耶尔马兹"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Hakan Fidan", "zh": "哈坎·菲丹"}
+        },
+        "economy_minister": {
+          "name": {"en": "Mehmet Şimşek", "zh": "穆罕默德·希姆谢克"}
+        }
+      },
+      "summary": {"en": "Recep Tayyip Erdoğan continues to direct policy from the presidency. Bringing down inflation, rebuilding earthquake-hit provinces and managing ties with Syria's new authorities occupy Ankara.", "zh": "埃尔多安继续以总统身份主导国家决策。抑制通胀、震后重建以及与叙利亚新当局的关系占据安卡拉的议程。"},
+      "parties": [
+        {
+          "name": {"en": "Justice and Development Party", "zh": "正义与发展党"},
+          "subtype": "islamic_democrat",
+          "share": 52.18,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Republican People's Party", "zh": "共和人民党"},
+          "subtype": "social_democracy",
+          "share": 47.82
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2023 presidential runoff, selected parties or electoral alliances.", "zh": "2023 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Selçuk Bayraktaroğlu", "zh": "塞尔丘克·拜拉克塔罗卢"},
+          "portrait": "gfx/leaders/TUR/Selcuk Bayraktaroglu.png"
+        }
+      }
+    },
+    "TT": {
+      "leader": {
+        "name": {"en": "Kamla Persad-Bissessar", "zh": "卡姆拉·珀萨德-比塞萨尔"}
+      },
+      "parties": [
+        {
+          "name": {"en": "United National Congress", "zh": "联合民族大会"},
+          "subtype": "social_democracy",
+          "share": 54.6,
+          "ruling": true
+        },
+        {
+          "name": {"en": "People's National Movement", "zh": "人民民族运动"},
+          "subtype": "centrist",
+          "share": 42.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Christine Kangaloo", "zh": "克里斯蒂娜·坎加卢"}
+        }
+      }
+    },
+    "TUV": {
+      "leader": {
+        "name": {"en": "Vladislav Khovalyg", "zh": "弗拉季斯拉夫·霍瓦雷格"}
+      },
+      "parties": [],
+      "ideology": "neutrality",
+      "notes": "TAN 是俄罗斯图瓦共和国；TUV 是太平洋岛国图瓦卢。"
+    },
+    "TW": {
+      "leader": {
+        "name": {"en": "Lai Ching-te", "zh": "赖清德"},
+        "portrait": "gfx/leaders/CHI/CHI_lai_ching_te.png"
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Hsiao Bi-khim", "zh": "萧美琴"}
+        },
+        "head_of_government": {
+          "name": {"en": "Cho Jung-tai", "zh": "卓荣泰"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Lin Chia-lung", "zh": "林佳龙"}
+        }
+      },
+      "parties": [
+        {
+          "name": {"en": "Democratic Progressive Party", "zh": "民主进步党"},
+          "subtype": "centrist_pluralism",
+          "share": 40.05,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Kuomintang", "zh": "中国国民党"},
+          "subtype": "classical_conservatism",
+          "share": 33.49
+        },
+        {
+          "name": {"en": "Taiwan People's Party", "zh": "台湾民众党"},
+          "subtype": "centrist",
+          "share": 26.46
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Mei Chia-shu", "zh": "梅家树"}
+        }
+      }
+    },
+    "TZ": {
+      "leader": {
+        "name": {"en": "Samia Suluhu Hassan", "zh": "萨米娅·苏卢胡·哈桑"},
+        "portrait": "gfx/leaders/TZN/TZN_samia_suluhu_hassan.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Mwigulu Nchemba", "zh": "姆维古卢·恩琴巴"}
+        }
+      }
+    },
+    "UA": {
+      "leader": {
+        "name": {"en": "Volodymyr Zelenskyy", "zh": "弗拉基米尔·泽连斯基"},
+        "portrait": "gfx/leaders/UKR/UKR_volodymyr_zelenskyy1.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Yulia Svyrydenko", "zh": "尤利娅·斯维里坚科"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Andrii Sybiha", "zh": "安德里·瑟比加"}
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Oleksandr Syrskyi", "zh": "亚历山大·瑟尔斯基"},
+          "portrait": "gfx/leaders/UKR/generals/Oleksandr Syrskyi.dds"
+        }
+      }
+    },
+    "UG": {
+      "leader": {
+        "name": {"en": "Yoweri Museveni", "zh": "约韦里·穆塞韦尼"},
+        "portrait": "gfx/leaders/UGA/UGA_yoweri_museveni.png"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Robinah Nabbanja", "zh": "罗比娜·纳班贾"}
+        },
+        "deputy": {
+          "name": {"en": "Jessica Alupo", "zh": "杰西卡·阿卢波"}
+        }
+      }
+    },
+    "US": {
+      "leader": {
+        "name": {"en": "Donald Trump", "zh": "唐纳德·特朗普"},
+        "portrait": "gfx/leaders/USA/USA_donald_trump.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "JD Vance", "zh": "J.D.万斯"},
+          "portrait": "gfx/interface/ideas/USA/advisors/USC_jd_vance.png"
+        },
+        "foreign_minister": {
+          "name": {"en": "Marco Rubio", "zh": "马尔科·鲁比奥"},
+          "portrait": "gfx/leaders/USA/USC_marco_rubio.png"
+        },
+        "economy_minister": {
+          "name": {"en": "Scott Bessent", "zh": "斯科特·贝森特"}
+        },
+        "security_minister": {
+          "name": {"en": "Kristi Noem", "zh": "克里斯蒂·诺姆"},
+          "portrait": "gfx/interface/ideas/USA/advisors/USC_kristi_noem.png"
+        }
+      },
+      "military": {
+        "high_command": {
+          "name": {"en": "Dan Caine", "zh": "丹·凯恩"}
+        },
+        "army_chief": {
+          "name": {"en": "Randy George", "zh": "兰迪·乔治"}
+        },
+        "navy_chief": {
+          "name": {"en": "Daryl Caudle", "zh": "达里尔·考德尔"}
+        },
+        "air_chief": {
+          "name": {"en": "Kenneth Wilsbach", "zh": "肯尼思·威尔斯巴赫"}
+        }
+      },
+      "summary": {"en": "In his second term Donald Trump has made tariffs and border enforcement priorities. Republicans hold both chambers of Congress, with little room to spare in the House.", "zh": "特朗普在第二个任期把关税和边境执法列为优先事项。共和党在国会两院均占多数，众议院席位优势很小。"},
+      "parties": [
+        {
+          "name": {"en": "Republican Party", "zh": "共和党"},
+          "subtype": "right_populism",
+          "share": 49.8,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Party", "zh": "民主党"},
+          "subtype": "centrist_pluralism",
+          "share": 48.3
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential vote, selected parties or electoral alliances.", "zh": "2024 年总统选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "UY": {
+      "leader": {
+        "name": {"en": "Yamandú Orsi", "zh": "亚曼杜·奥尔西"},
+        "portrait": "gfx/leaders/URG/URG_Yamandu_Orsi.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "Broad Front", "zh": "广泛阵线"},
+          "subtype": "social_democracy",
+          "share": 49.84,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Republican Coalition", "zh": "共和联盟"},
+          "subtype": "classical_conservatism",
+          "share": 45.87
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 presidential runoff, selected parties or electoral alliances.", "zh": "2024 年总统决选得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Carolina Cosse", "zh": "卡罗利娜·科塞"}
+        }
+      }
+    },
+    "UZ": {
+      "leader": {
+        "name": {"en": "Shavkat Mirziyoyev", "zh": "沙夫卡特·米尔济约耶夫"},
+        "portrait": "gfx/leaders/UZB/Shavkat_Mirziyoyev.dds"
+      },
+      "cabinet": {
+        "head_of_government": {
+          "name": {"en": "Abdulla Aripov", "zh": "阿卜杜拉·阿里波夫"}
+        }
+      }
+    },
+    "VA": {
+      "leader": {
+        "name": {"en": "Leo XIV", "zh": "利奥十四世"},
+        "portrait": "gfx/texticons/HoG/Micronations/VAT_Robert_Prevost.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "VE": {
+      "leader": {
+        "name": {"en": "Nicolás Maduro", "zh": "尼古拉斯·马杜罗"},
+        "portrait": "gfx/leaders/VEN/VEN_nicolas_maduro.png"
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Delcy Rodríguez", "zh": "德尔茜·罗德里格斯"}
+        }
+      }
+    },
+    "VN": {
+      "leader": {
+        "name": {"en": "Tô Lâm", "zh": "苏林"},
+        "portrait": "gfx/leaders/VIN/VIN_to_lam.png"
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Lương Cường", "zh": "梁强"},
+          "portrait": "gfx/leaders/VIN/VIN_luong_cuong.png"
+        },
+        "head_of_government": {
+          "name": {"en": "Phạm Minh Chính", "zh": "范明政"},
+          "portrait": "gfx/leaders/VIN/VIN_pham_minh_chinh.png"
+        }
+      },
+      "flag": "VIN_communist"
+    },
+    "WAS": {
+      "leader": {
+        "name": {"en": "Bao Youxiang", "zh": "鲍有祥"},
+        "portrait": "gfx/leaders/WAT/Bao_Youxiang.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "WLS": {
+      "leader": {
+        "name": {"en": "Eluned Morgan", "zh": "埃莉内德·摩根"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Welsh Labour", "zh": "威尔士工党"},
+          "subtype": "social_democracy",
+          "share": 36.2,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Welsh Conservatives", "zh": "威尔士保守党"},
+          "subtype": "classical_conservatism",
+          "share": 25.1
+        },
+        {
+          "name": {"en": "Plaid Cymru", "zh": "威尔士党"},
+          "subtype": "social_democracy",
+          "share": 20.7
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 regional parliamentary vote, selected candidates, parties or alliances.", "zh": "2021 年地区议会选举得票，列主要候选人、政党或联盟。"}
+      }
+    },
+    "XK": {
+      "leader": {
+        "name": {"en": "Albin Kurti", "zh": "阿尔宾·库尔蒂"}
+      },
+      "parties": [
+        {
+          "name": {"en": "Vetëvendosje", "zh": "自决运动"},
+          "subtype": "left_populism",
+          "share": 49,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Party of Kosovo", "zh": "科索沃民主党"},
+          "subtype": "classical_conservatism",
+          "share": 21
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2025 parliamentary election vote, selected parties or electoral alliances.", "zh": "2025 年议会选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "head_of_state": {
+          "name": {"en": "Vjosa Osmani", "zh": "维约萨·奥斯马尼"}
+        }
+      }
+    },
+    "YE": {
+      "leader": {
+        "name": {"en": "Rashad al-Alimi", "zh": "拉沙德·阿里米"},
+        "portrait": "gfx/leaders/YEM/YEM_Rashad_Muhammad_al-Alimi.png"
+      },
+      "parties": [],
+      "ideology": "neutrality"
+    },
+    "YT": {
+      "leader": {
+        "name": {"en": "Departmental Council of Mayotte", "zh": "马约特省议会"}
+      },
+      "flag": "FRA",
+      "ideology": "democratic"
+    },
+    "ZA": {
+      "leader": {
+        "name": {"en": "Cyril Ramaphosa", "zh": "西里尔·拉马福萨"},
+        "portrait": "gfx/leaders/SAF/SAF_cyril_ramaphosa.png",
+        "title": {"en": "President", "zh": "总统"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Paul Mashatile", "zh": "保罗·马沙蒂莱"}
+        },
+        "foreign_minister": {
+          "name": {"en": "Ronald Lamola", "zh": "罗纳德·拉莫拉"}
+        },
+        "economy_minister": {
+          "name": {"en": "Enoch Godongwana", "zh": "伊诺克·戈东瓜纳"}
+        },
+        "security_minister": {
+          "name": {"en": "Firoz Cachalia", "zh": "菲罗兹·卡查利亚"}
+        }
+      },
+      "summary": {"en": "After losing its outright parliamentary majority, the ANC formed a government of national unity with the Democratic Alliance and other parties. Cyril Ramaphosa must build agreement inside it on budgets, electricity supply and employment.", "zh": "非国大在失去议会绝对多数后，与民主联盟等政党组成民族团结政府。拉马福萨需要在这一联盟内部就预算、电力供应和就业政策达成共识。"},
+      "parties": [
+        {
+          "name": {"en": "African National Congress", "zh": "非洲人国民大会"},
+          "subtype": "social_democracy",
+          "share": 40.18,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Democratic Alliance", "zh": "民主联盟"},
+          "subtype": "classical_liberalism",
+          "share": 21.81
+        },
+        {
+          "name": {"en": "uMkhonto weSizwe", "zh": "民族之矛党"},
+          "subtype": "left_populism",
+          "share": 14.58
+        },
+        {
+          "name": {"en": "Economic Freedom Fighters", "zh": "经济自由斗士"},
+          "subtype": "reformist_socialism",
+          "share": 9.52
+        },
+        {
+          "name": {"en": "Inkatha Freedom Party", "zh": "因卡塔自由党"},
+          "subtype": "classical_conservatism",
+          "share": 3.85
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2024 parliamentary election vote, selected parties or electoral alliances.", "zh": "2024 年议会选举得票，列主要政党或竞选联盟。"}
+      }
+    },
+    "ZAN": {
+      "leader": {
+        "name": {"en": "Hussein Mwinyi", "zh": "侯赛因·姆维尼"}
+      },
+      "ideology": "neutrality"
+    },
+    "ZM": {
+      "leader": {
+        "name": {"en": "Hakainde Hichilema", "zh": "哈凯恩德·希奇莱马"},
+        "portrait": "gfx/leaders/ZAM/ZAM_hakainde_hichilema.png"
+      },
+      "parties": [
+        {
+          "name": {"en": "United Party for National Development", "zh": "国家发展联合党"},
+          "subtype": "centrist_pluralism",
+          "share": 59.02,
+          "ruling": true
+        },
+        {
+          "name": {"en": "Patriotic Front", "zh": "爱国阵线"},
+          "subtype": "social_democracy",
+          "share": 38.71
+        }
+      ],
+      "parties_basis": {
+        "kind": "election",
+        "text": {"en": "2021 presidential vote, selected parties or electoral alliances.", "zh": "2021 年总统选举得票，列主要政党或竞选联盟。"}
+      },
+      "cabinet": {
+        "deputy": {
+          "name": {"en": "Mutale Nalumango", "zh": "穆塔莱·纳卢曼戈"}
+        }
+      }
+    },
+    "ZW": {
+      "leader": {
+        "name": {"en": "Emmerson Mnangagwa", "zh": "埃默森·姆南加古瓦"},
+        "portrait": "gfx/leaders/ZIM/ZIM_emmerson_mnangagwa.png"
+      }
+    }
+  }
+}
