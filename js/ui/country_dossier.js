@@ -6,6 +6,7 @@ import { getCountryProfileImagePath, getRulingParty, setDataImageSource } from "
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { t } from "../core/i18n.js";
 import { setUiIcon } from "./components/ui_icons.js";
+import { keyboardChord } from "./command_palette.js";
 import {
   applyDialogContract,
   captureFocusOrigin,
@@ -310,12 +311,13 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   const adopted = (group) => doc.policy_groups[group].filter((category) => profile.policies[category]);
 
   const resetAllButtons = [];
+  // 放在标题旁而不是标题里，标题的可访问名称保持干净。
   const resetAll = (header) => {
     if (!editor) return;
     const node = button("cd-reset-all", tr("Restore all opening levels"), tr("Restore all opening levels"), "reset-all");
     node.hidden = !editor.hasAdjustments();
     node.addEventListener("click", () => editor.resetAll());
-    header.appendChild(node);
+    header.after(node);
     resetAllButtons.push(node);
   };
 
@@ -571,6 +573,14 @@ export function openCountryDossier({
     if (event.key === "Escape") {
       event.preventDefault();
       close();
+      return;
+    }
+    // 全局快捷键在弹层打开时整体让出；档案能调档，撤销与重做在这里接上。
+    const chord = editor ? keyboardChord(event) : "";
+    if (chord === "Mod+Z" || chord === "Mod+Shift+Z" || chord === "Mod+Y") {
+      event.preventDefault();
+      if (chord === "Mod+Z") editor.undo();
+      else editor.redo();
       return;
     }
     trapSurfaceTab(event, dialog);

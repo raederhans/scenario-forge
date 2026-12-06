@@ -10,7 +10,7 @@ import { listCountryCities, pickLargestCity } from "../../core/capital_overrides
 import { getAllianceOption, getIdeologyOption, getPoliticalIdentity, listAllianceOptions, listIdeologyOptions, MAX_CUSTOM_ALLIANCES, normalizeCustomAlliance } from "../../core/political_overrides.js";
 import { createCustomAlliance, deleteCustomAlliance, resetCountryPolitical, setCountryAlliance, setCountryIdeology } from "../../core/political_override_commands.js";
 import { cancelMapPointPick, getEffectiveCityCollection, startMapPointPick } from "../../core/map_renderer/public.js";
-import { captureHistoryState, pushHistoryEntry } from "../../core/history_manager.js";
+import { captureHistoryState, pushHistoryEntry, redoHistory, undoHistory } from "../../core/history_manager.js";
 import { commitChange } from "../../core/state/changes.js";
 import { callRuntimeHook, on, STATE_BUS_EVENTS } from "../../core/state/index.js";
 import { getCountryLocateIds, getCountryMemberIds, getCountryOverrideIds, resetCountryOverrides } from "../../core/country_override_reset_command.js";
@@ -963,6 +963,8 @@ export function createCountryInspectorController({
         },
         reset: (category) => resetCountryPolicyLevel(code, category),
         resetAll: () => resetCountryPolicyLevels(code),
+        undo: () => undoHistory(),
+        redo: () => redoHistory(),
       },
       estimateFigures: () => estimateCountryFigures(runtimeState, { scenarioId, doc, code }),
       getTerritory: () => {

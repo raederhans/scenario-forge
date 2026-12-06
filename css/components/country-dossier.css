@@ -144,6 +144,7 @@
 }
 
 .cd-panel {
+  position: relative;
   min-width: 0;
   padding: 14px;
   background: linear-gradient(rgb(35 44 47 / 91%), rgb(23 29 31 / 93%));
@@ -486,10 +487,13 @@
   margin-left: 6px;
   color: var(--cd-brass);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .cd-reset-all {
-  margin-left: auto;
+  position: absolute;
+  top: 12px;
+  right: 12px;
   padding: 2px 8px;
   color: var(--cd-brass);
   font: inherit;
