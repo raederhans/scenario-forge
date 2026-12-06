@@ -1,0 +1,596 @@
+{
+  "fr_regions": {
+    "FR_Alsace": {
+      "name_en": "Alsace",
+      "name_zh": "阿尔萨斯",
+      "departments": [
+        "67",
+        "68"
+      ]
+    },
+    "FR_Lorraine": {
+      "name_en": "Lorraine",
+      "name_zh": "洛林",
+      "departments": [
+        "54",
+        "55",
+        "57",
+        "88"
+      ]
+    },
+    "FR_Champagne_Ardenne": {
+      "name_en": "Champagne-Ardenne",
+      "name_zh": "香槟-阿登",
+      "departments": [
+        "08",
+        "10",
+        "51",
+        "52"
+      ]
+    },
+    "FR_Nord_Pas_de_Calais": {
+      "name_en": "Nord-Pas-de-Calais",
+      "name_zh": "北部-加来海峡",
+      "departments": [
+        "59",
+        "62"
+      ]
+    },
+    "FR_Picardie": {
+      "name_en": "Picardie",
+      "name_zh": "皮卡第",
+      "departments": [
+        "02",
+        "60",
+        "80"
+      ]
+    },
+    "FR_Bourgogne": {
+      "name_en": "Bourgogne",
+      "name_zh": "勃艮第",
+      "departments": [
+        "21",
+        "58",
+        "71",
+        "89"
+      ]
+    },
+    "FR_Franche_Comte": {
+      "name_en": "Franche-Comté",
+      "name_zh": "弗朗什-孔泰",
+      "departments": [
+        "25",
+        "39",
+        "70",
+        "90"
+      ]
+    },
+    "FR_Aquitaine": {
+      "name_en": "Aquitaine",
+      "name_zh": "阿基坦",
+      "departments": [
+        "24",
+        "33",
+        "40",
+        "47",
+        "64"
+      ]
+    },
+    "FR_Limousin": {
+      "name_en": "Limousin",
+      "name_zh": "利穆赞",
+      "departments": [
+        "19",
+        "23",
+        "87"
+      ]
+    },
+    "FR_Poitou_Charentes": {
+      "name_en": "Poitou-Charentes",
+      "name_zh": "普瓦图-夏朗德",
+      "departments": [
+        "16",
+        "17",
+        "79",
+        "86"
+      ]
+    },
+    "FR_Languedoc_Roussillon": {
+      "name_en": "Languedoc-Roussillon",
+      "name_zh": "朗格多克-鲁西永",
+      "departments": [
+        "11",
+        "30",
+        "34",
+        "48",
+        "66"
+      ]
+    },
+    "FR_Midi_Pyrenees": {
+      "name_en": "Midi-Pyrénées",
+      "name_zh": "南部-比利牛斯",
+      "departments": [
+        "09",
+        "12",
+        "31",
+        "32",
+        "46",
+        "65",
+        "81",
+        "82"
+      ]
+    },
+    "FR_Auvergne": {
+      "name_en": "Auvergne",
+      "name_zh": "奥弗涅",
+      "departments": [
+        "03",
+        "15",
+        "43",
+        "63"
+      ]
+    },
+    "FR_Rhone_Alpes": {
+      "name_en": "Rhône-Alpes",
+      "name_zh": "罗讷-阿尔卑斯",
+      "departments": [
+        "01",
+        "07",
+        "26",
+        "38",
+        "42",
+        "69",
+        "73",
+        "74"
+      ]
+    }
+  },
+  "de_nuts2": {
+    "DE21": {
+      "name_en": "Oberbayern",
+      "name_zh": "上巴伐利亚"
+    },
+    "DE22": {
+      "name_en": "Niederbayern",
+      "name_zh": "下巴伐利亚"
+    },
+    "DE23": {
+      "name_en": "Oberpfalz",
+      "name_zh": "上普法尔茨"
+    },
+    "DE24": {
+      "name_en": "Oberfranken",
+      "name_zh": "上弗兰肯"
+    },
+    "DE25": {
+      "name_en": "Mittelfranken",
+      "name_zh": "中弗兰肯"
+    },
+    "DE26": {
+      "name_en": "Unterfranken",
+      "name_zh": "下弗兰肯"
+    },
+    "DE27": {
+      "name_en": "Schwaben",
+      "name_zh": "施瓦本"
+    },
+    "DE11": {
+      "name_en": "Stuttgart",
+      "name_zh": "斯图加特"
+    },
+    "DE12": {
+      "name_en": "Karlsruhe",
+      "name_zh": "卡尔斯鲁厄"
+    },
+    "DE13": {
+      "name_en": "Freiburg",
+      "name_zh": "弗赖堡"
+    },
+    "DE14": {
+      "name_en": "Tübingen",
+      "name_zh": "蒂宾根"
+    },
+    "DEA1": {
+      "name_en": "Düsseldorf",
+      "name_zh": "杜塞尔多夫"
+    },
+    "DEA2": {
+      "name_en": "Köln",
+      "name_zh": "科隆"
+    },
+    "DEA3": {
+      "name_en": "Münster",
+      "name_zh": "明斯特"
+    },
+    "DEA4": {
+      "name_en": "Detmold",
+      "name_zh": "代特莫尔德"
+    },
+    "DEA5": {
+      "name_en": "Arnsberg",
+      "name_zh": "阿恩斯贝格"
+    },
+    "DE91": {
+      "name_en": "Braunschweig",
+      "name_zh": "不伦瑞克"
+    },
+    "DE92": {
+      "name_en": "Hannover",
+      "name_zh": "汉诺威"
+    },
+    "DE93": {
+      "name_en": "Lüneburg",
+      "name_zh": "吕讷堡"
+    },
+    "DE94": {
+      "name_en": "Weser-Ems",
+      "name_zh": "威悉-埃姆斯"
+    },
+    "DED2": {
+      "name_en": "Dresden",
+      "name_zh": "德累斯顿"
+    },
+    "DED4": {
+      "name_en": "Chemnitz",
+      "name_zh": "开姆尼茨"
+    },
+    "DED5": {
+      "name_en": "Leipzig",
+      "name_zh": "莱比锡"
+    },
+    "DEB1": {
+      "name_en": "Koblenz",
+      "name_zh": "科布伦茨"
+    },
+    "DEB2": {
+      "name_en": "Trier",
+      "name_zh": "特里尔"
+    },
+    "DEB3": {
+      "name_en": "Rheinhessen-Pfalz",
+      "name_zh": "莱茵黑森-普法尔茨"
+    }
+  },
+  "de_area_source": "按现代剧本合并谱系递归还原 NUTS3，在 data/europe_topology.runtime_political_v1.political.geojson 中取对应原始面，投影 EPSG:6933 后按 NUTS2 合计面积（平方公里）。跨区块归面积最大区，黑森州保留整州。",
+  "de_cross_nuts2": {
+    "DE_MRG_22c9cf77ef75": {
+      "district": "DE14",
+      "area_km2": {
+        "DE11": 2475.72,
+        "DE14": 2510.52
+      }
+    },
+    "DE_MRG_2ae474a7f489": {
+      "district": "DE_Hessen",
+      "area_km2": {
+        "DE71": 4818.78,
+        "DE72": 4054.51
+      }
+    },
+    "DE_MRG_4000ef7b1fc9": {
+      "district": "DE_Hessen",
+      "area_km2": {
+        "DE72": 1488.03,
+        "DE73": 3930.92
+      }
+    },
+    "DE_MRG_4fd11cacb00e": {
+      "district": "DEB1",
+      "area_km2": {
+        "DEB1": 1810.83,
+        "DEB3": 1147.73
+      }
+    },
+    "DE_MRG_7165d0e64b22": {
+      "district": "DE92",
+      "area_km2": {
+        "DE91": 3308.04,
+        "DE92": 3355.93
+      }
+    },
+    "DE_MRG_756edd2ccd0e": {
+      "district": "DEA1",
+      "area_km2": {
+        "DEA1": 173.97,
+        "DEA3": 81.96
+      }
+    },
+    "DE_MRG_7e21e0275cb4": {
+      "district": "DEA2",
+      "area_km2": {
+        "DEA1": 162.96,
+        "DEA2": 1305.38
+      }
+    },
+    "DE_MRG_88b2cc10d998": {
+      "district": "DE25",
+      "area_km2": {
+        "DE24": 631.62,
+        "DE25": 892.58
+      }
+    },
+    "DE_MRG_91d5581f4558": {
+      "district": "DEB1",
+      "area_km2": {
+        "DEB1": 2188.57,
+        "DEB2": 2103.12,
+        "DEB3": 2027.85
+      }
+    },
+    "DE_MRG_976ddeb64a7e": {
+      "district": "DE12",
+      "area_km2": {
+        "DE12": 2301.21,
+        "DE13": 784.52
+      }
+    },
+    "DE_MRG_9f7a3fcacc08": {
+      "district": "DE92",
+      "area_km2": {
+        "DE92": 3392.24,
+        "DE93": 3354.24,
+        "DE94": 37.32
+      }
+    },
+    "DE_MRG_a9c190d720fe": {
+      "district": "DEA4",
+      "area_km2": {
+        "DEA3": 3202.87,
+        "DEA4": 3395.55,
+        "DEA5": 2500.07
+      }
+    },
+    "DE_MRG_ad30df0f83f2": {
+      "district": "DE91",
+      "area_km2": {
+        "DE91": 2181.28,
+        "DE93": 1438.98
+      }
+    },
+    "DE_MRG_f34d2e45905c": {
+      "district": "DE11",
+      "area_km2": {
+        "DE11": 6590.84,
+        "DE12": 1146.27
+      }
+    }
+  },
+  "occupied_area_source": "以开局 owner 为 RU 的地理 UA 最终地块，对 data/ne_10m_admin_1_states_provinces.shp 中按 iso_3166_2 选取的乌克兰行政区参考面计算 EPSG:6933 最大相交面积。feature_ids 包含仅供复核的外壳。",
+  "occupied_area_notes": {
+    "UA_SHELL_FB_251": "与尼古拉耶夫的相交面积占 85.75%，六区展示中归邻近的赫尔松。",
+    "UA_PRIMARY_GAP_1": "最大相交面为赫尔松，占地块面积 35.29%。",
+    "UA_RAY_74538382B52948461958272": "巴拉克拉瓦地块与克里米亚、塞瓦斯托波尔参考面分别重叠 42.94%、2.15%，按市辖区地名归塞瓦斯托波尔。",
+    "UA_RAY_74538382B18343308961646": "加加林区与参考面无正面积相交，按市辖区地名及最近参考面归塞瓦斯托波尔。",
+    "UA_SHELL_FB_505/516/522/549/562": "与参考面无正面积相交，最近面均为卢甘斯克。"
+  },
+  "occupied_districts": {
+    "RU_Crimea": {
+      "name_en": "Republic of Crimea",
+      "name_zh": "克里米亚共和国",
+      "iso_3166_2": "UA-43",
+      "feature_ids": [
+        "UA_RAY_74538382B10810755627981",
+        "UA_RAY_74538382B12626856106214",
+        "UA_RAY_74538382B17328028725822",
+        "UA_RAY_74538382B24072865224387",
+        "UA_RAY_74538382B31597126471541",
+        "UA_RAY_74538382B47758211773177",
+        "UA_RAY_74538382B62014959099240",
+        "UA_RAY_74538382B73102854459711",
+        "UA_RAY_74538382B78065593112494",
+        "UA_RAY_74538382B80563569865238",
+        "UA_RAY_74538382B84040377374615",
+        "UA_RAY_74538382B84610439401970",
+        "UA_RAY_74538382B85800934600856",
+        "UA_RAY_74538382B91806639169097"
+      ]
+    },
+    "RU_Sevastopol": {
+      "name_en": "Sevastopol",
+      "name_zh": "塞瓦斯托波尔",
+      "iso_3166_2": "UA-40",
+      "feature_ids": [
+        "UA_RAY_74538382B18343308961646",
+        "UA_RAY_74538382B30799636343123",
+        "UA_RAY_74538382B3276437105714",
+        "UA_RAY_74538382B52948461958272"
+      ]
+    },
+    "RU_Donetsk": {
+      "name_en": "Donetsk",
+      "name_zh": "顿涅茨克",
+      "iso_3166_2": "UA-14",
+      "feature_ids": [
+        "UA_MRG_837595aeea03",
+        "UA_MRG_8e995a06a742",
+        "UA_RAY_74538382B13057195168049",
+        "UA_RAY_74538382B13823475744665",
+        "UA_RAY_74538382B38253727574875",
+        "UA_RAY_74538382B42239251891056",
+        "UA_RAY_74538382B53420808029005",
+        "UA_RAY_74538382B54113761495064",
+        "UA_RAY_74538382B55698458190122",
+        "UA_RAY_74538382B60964237816069",
+        "UA_RAY_74538382B811800225931",
+        "UA_RAY_74538382B91909296876216",
+        "UA_SHELL_FB_456",
+        "UA_SHELL_FB_457",
+        "UA_SHELL_FB_459",
+        "UA_SHELL_FB_469",
+        "UA_SHELL_FB_470",
+        "UA_SHELL_FB_476",
+        "UA_SHELL_FB_477",
+        "UA_SHELL_FB_479",
+        "UA_SHELL_FB_483",
+        "UA_SHELL_FB_487",
+        "UA_SHELL_FB_488",
+        "UA_SHELL_FB_489",
+        "UA_SHELL_FB_490",
+        "UA_SHELL_FB_493",
+        "UA_SHELL_FB_500"
+      ]
+    },
+    "RU_Luhansk": {
+      "name_en": "Luhansk",
+      "name_zh": "卢甘斯克",
+      "iso_3166_2": "UA-09",
+      "feature_ids": [
+        "UA_MRG_30161412737f",
+        "UA_MRG_456d7658c3df",
+        "UA_RAY_74538382B24236776375789",
+        "UA_RAY_74538382B36709578446445",
+        "UA_RAY_74538382B45881397075814",
+        "UA_RAY_74538382B52931084418443",
+        "UA_RAY_74538382B55408999642819",
+        "UA_RAY_74538382B59316427092609",
+        "UA_RAY_74538382B61551312903365",
+        "UA_RAY_74538382B63146168478131",
+        "UA_RAY_74538382B68112456325611",
+        "UA_RAY_74538382B72863696789776",
+        "UA_RAY_74538382B83226976460707",
+        "UA_RAY_74538382B87091028068119",
+        "UA_RAY_74538382B91393089585676",
+        "UA_SHELL_FB_485",
+        "UA_SHELL_FB_486",
+        "UA_SHELL_FB_491",
+        "UA_SHELL_FB_492",
+        "UA_SHELL_FB_494",
+        "UA_SHELL_FB_495",
+        "UA_SHELL_FB_496",
+        "UA_SHELL_FB_497",
+        "UA_SHELL_FB_498",
+        "UA_SHELL_FB_499",
+        "UA_SHELL_FB_501",
+        "UA_SHELL_FB_502",
+        "UA_SHELL_FB_503",
+        "UA_SHELL_FB_504",
+        "UA_SHELL_FB_505",
+        "UA_SHELL_FB_506",
+        "UA_SHELL_FB_507",
+        "UA_SHELL_FB_508",
+        "UA_SHELL_FB_509",
+        "UA_SHELL_FB_510",
+        "UA_SHELL_FB_511",
+        "UA_SHELL_FB_512",
+        "UA_SHELL_FB_513",
+        "UA_SHELL_FB_514",
+        "UA_SHELL_FB_515",
+        "UA_SHELL_FB_516",
+        "UA_SHELL_FB_517",
+        "UA_SHELL_FB_518",
+        "UA_SHELL_FB_519",
+        "UA_SHELL_FB_520",
+        "UA_SHELL_FB_521",
+        "UA_SHELL_FB_522",
+        "UA_SHELL_FB_549",
+        "UA_SHELL_FB_562"
+      ]
+    },
+    "RU_Zaporizhzhia": {
+      "name_en": "Zaporizhzhia",
+      "name_zh": "扎波罗热",
+      "iso_3166_2": "UA-23",
+      "feature_ids": [
+        "UA_MRG_1a8aac8d6778",
+        "UA_MRG_570a8d4dd729",
+        "UA_MRG_87ad72dae9b5",
+        "UA_MRG_de7101fe7980",
+        "UA_RAY_74538382B3314448443504",
+        "UA_RAY_74538382B42406222783177",
+        "UA_RAY_74538382B57790499946350",
+        "UA_RAY_74538382B95492559683598",
+        "UA_SHELL_FB_371",
+        "UA_SHELL_FB_381",
+        "UA_SHELL_FB_383",
+        "UA_SHELL_FB_385",
+        "UA_SHELL_FB_391",
+        "UA_SHELL_FB_394",
+        "UA_SHELL_FB_396",
+        "UA_SHELL_FB_397",
+        "UA_SHELL_FB_400",
+        "UA_SHELL_FB_401",
+        "UA_SHELL_FB_408",
+        "UA_SHELL_FB_409",
+        "UA_SHELL_FB_413",
+        "UA_SHELL_FB_418",
+        "UA_SHELL_FB_422",
+        "UA_SHELL_FB_425",
+        "UA_SHELL_FB_432",
+        "UA_SHELL_FB_437",
+        "UA_SHELL_FB_444",
+        "UA_SHELL_FB_445",
+        "UA_SHELL_FB_446",
+        "UA_SHELL_FB_450",
+        "UA_SHELL_FB_455",
+        "UA_SHELL_FB_539",
+        "UA_SHELL_FB_542"
+      ]
+    },
+    "RU_Kherson": {
+      "name_en": "Kherson",
+      "name_zh": "赫尔松",
+      "iso_3166_2": "UA-65",
+      "feature_ids": [
+        "UA_PRIMARY_GAP_1",
+        "UA_RAY_74538382B21297633796285",
+        "UA_RAY_74538382B32095344223749",
+        "UA_RAY_74538382B33781793273381",
+        "UA_RAY_74538382B36897928857836",
+        "UA_RAY_74538382B42205538030067",
+        "UA_RAY_74538382B43795583594371",
+        "UA_RAY_74538382B61089393980714",
+        "UA_RAY_74538382B62779126534418",
+        "UA_RAY_74538382B65177906747126",
+        "UA_RAY_74538382B83290488809947",
+        "UA_RAY_74538382B87705908812983",
+        "UA_RAY_74538382B88832969225176",
+        "UA_RAY_74538382B92774727366654",
+        "UA_SHELL_FB_251",
+        "UA_SHELL_FB_258",
+        "UA_SHELL_FB_275",
+        "UA_SHELL_FB_285",
+        "UA_SHELL_FB_300",
+        "UA_SHELL_FB_305",
+        "UA_SHELL_FB_311",
+        "UA_SHELL_FB_320",
+        "UA_SHELL_FB_324",
+        "UA_SHELL_FB_338",
+        "UA_SHELL_FB_340",
+        "UA_SHELL_FB_356",
+        "UA_SHELL_FB_360",
+        "UA_SHELL_FB_362",
+        "UA_SHELL_FB_365",
+        "UA_SHELL_FB_373",
+        "UA_SHELL_FB_375",
+        "UA_SHELL_FB_379",
+        "UA_SHELL_FB_387",
+        "UA_SHELL_FB_536",
+        "UA_SHELL_FB_540",
+        "UA_SHELL_FB_541",
+        "UA_SHELL_FB_543",
+        "UA_SHELL_FB_558",
+        "UA_SHELL_FB_559",
+        "UA_SHELL_FB_571",
+        "UA_SHELL_FB_582",
+        "UA_SHELL_FB_593",
+        "UA_SHELL_FB_604"
+      ]
+    }
+  },
+  "existing_names_zh": {
+    "RU_Saint_Petersburg": "圣彼得堡",
+    "UA_Mykolaiv": "尼古拉耶夫州",
+    "UA_Kharkiv": "哈尔科夫州",
+    "UA_Poltava": "波尔塔瓦州",
+    "UA_Sumy": "苏梅州",
+    "UA_Cherkasy": "切尔卡瑟州",
+    "UA_Vinnytsia": "文尼察州",
+    "UA_Chernihiv": "切尔尼戈夫州",
+    "UA_Chernivtsi": "切尔诺夫策州",
+    "UA_Kyiv": "基辅州",
+    "UA_Khmelnytskyi": "赫梅利尼茨基州",
+    "UA_Zhytomyr": "日托米尔州",
+    "UA_Rivne": "罗夫诺州",
+    "UA_Ternopil": "捷尔诺波尔州"
+  }
+}
