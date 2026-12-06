@@ -87,7 +87,7 @@ def main():
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(str(path))
         else:
-            path.write_text(text, encoding="utf-8")
+            path.write_text(text, encoding="utf-8", newline="\n")
             print(f"{path.relative_to(ROOT)}: {len(payload['population'])} 个地块，{len(text) // 1024} KB")
     if stale:
         raise SystemExit("权重文件过期，请重跑 tools/build_country_profile_weights.py：\n" + "\n".join(stale))
