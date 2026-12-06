@@ -63,8 +63,8 @@ def main():
         if row["pop"]:
             population[code][int(row["year"])] = float(row["pop"])
     wb = json.loads(args.wb_countries.read_bytes())[1]
-    iso2_to_iso3 = {item["iso2Code"]: item["id"] for item in wb if item["region"]["value"] != "Aggregates"}
-    wb_region = {item["id"]: item["region"]["value"] for item in wb}
+    iso2_to_iso3 = {item["iso2Code"]: item["id"] for item in wb if item["region"]["value"].strip() != "Aggregates"}
+    wb_region = {item["id"]: item["region"]["value"].strip() for item in wb}
 
     output = {
         "source": {

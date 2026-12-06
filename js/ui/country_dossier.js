@@ -363,8 +363,17 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   const top = el("div", "cd-top");
   top.appendChild(leader());
   if (profile.parties) top.appendChild(parties());
-  let economyPanel = profile.economy || profile.population ? economy() : null;
-  if (economyPanel) top.appendChild(economyPanel);
+  // 开局没有经济数据的国家先放一个隐藏占位，获得有数据的领土后在同一位置换成经济栏。
+  const economySlot = (estimate = null) => {
+    const shown = profile.economy || profile.population
+      || (estimate?.changed && Object.values(estimate.figures).some((value) => typeof value === "number"));
+    if (shown) return economy(estimate);
+    const placeholder = el("section", "cd-economy");
+    placeholder.hidden = true;
+    return placeholder;
+  };
+  let economyPanel = economySlot();
+  top.appendChild(economyPanel);
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
   const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
   body.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
@@ -403,7 +412,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
 
   const setEstimate = (estimate) => {
     if (!economyPanel?.isConnected) return;
-    const next = economy(estimate);
+    const next = economySlot(estimate);
     economyPanel.replaceWith(next);
     economyPanel = next;
   };

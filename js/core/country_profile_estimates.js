@@ -1,10 +1,10 @@
 import { resolveDataUrl } from "./data_base_url.js";
-import { getSelectableCountry } from "./effective_country_membership.js";
+import { getSelectableCountry, isShellFragment } from "./effective_country_membership.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 
 // 领土变动后的人口、GDP、工厂近似值。地块按权重分走开局所属国的数值，所以转手的地块
 // 带走原主国的人均水平；当前值 = 开局值 − 转出份额 + 转入份额。
-// 权重是剧本口径：HOI4/TNO 取游戏州人口与工厂拆到地块，现代剧本取 2020 人口分布。
+// 权重是剧本口径：HOI4/TNO 取游戏州人口与民用、军用工厂拆到地块，现代剧本取 2020 人口分布。
 export const ESTIMATED_FIGURES = Object.freeze(["population", "gdp", "civilian_factories", "military_factories"]);
 const WEIGHT_PATH = "data/country_profiles/v1/";
 
@@ -78,7 +78,13 @@ export function estimateTerritoryFigures({ profiles, code, gained, lost, getOpen
   return { figures, partial, changed };
 }
 
-// 只有涂过色的地块才可能换手；外壳碎块、南极扇区按地图口径本来就不计入国家成员。
+// 外壳碎块、南极扇区按地图口径不算国家成员，转移清单和份额分母都排除它们。
+const countsAsMember = (state, id) => {
+  const feature = state.landIndex?.get(id);
+  return feature?.properties?.detail_tier !== "antarctic_sector" && !isShellFragment(id, feature);
+};
+
+// 只有涂过色的地块才可能换手。
 export function collectTerritoryTransfers(state, code) {
   const { reference } = getMapDataBoundary(state);
   const resolve = state.resolveBorderIdentityFn;
@@ -86,8 +92,8 @@ export function collectTerritoryTransfers(state, code) {
   const lost = [];
   if (typeof resolve !== "function") return { gained, lost };
   for (const id of Object.keys(state.visualOverrides || {})) {
+    if (!countsAsMember(state, id)) continue;
     const feature = state.landIndex?.get(id);
-    if (feature?.properties?.detail_tier === "antarctic_sector") continue;
     const opening = reference.getScenarioGroupCode(id);
     const current = getSelectableCountry(resolve(id, feature), feature);
     if (opening === current) continue;
@@ -115,11 +121,12 @@ export function loadTerritoryWeights(scenarioId) {
   return weightRequests.get(scenarioId);
 }
 
-// 人口与 GDP 随人口分布；工厂随工厂分布，剧本没有工厂数据时退回人口。
+// 人口与 GDP 随人口分布；民用、军用工厂各按自己的分布，剧本没有工厂数据时退回人口。
+const FACTORY_KEYS = new Set(["civilian_factories", "military_factories"]);
+
 export function createWeightReader(weights) {
   const population = weights?.population || {};
-  const industry = weights?.industry || null;
-  return (id, key) => (key.endsWith("factories") && industry ? industry[id] : population[id]) || 0;
+  return (id, key) => ((FACTORY_KEYS.has(key) && weights?.[key]) || population)[id] || 0;
 }
 
 export async function estimateCountryFigures(state, { scenarioId, doc, code }) {
@@ -133,7 +140,7 @@ export async function estimateCountryFigures(state, { scenarioId, doc, code }) {
     gained,
     lost,
     getOpeningOwner: (id) => reference.getScenarioGroupCode(id),
-    getOpeningMembers: (owner) => reference.getScenarioGroupFeatureIds(owner),
+    getOpeningMembers: (owner) => [...reference.getScenarioGroupFeatureIds(owner)].filter((id) => countsAsMember(state, id)),
     getWeight: createWeightReader(weights),
   });
 }

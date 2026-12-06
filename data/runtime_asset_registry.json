@@ -46,6 +46,26 @@
       "role": "country_profiles",
       "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
     },
+    "country_profile_weights_hoi4_1936": {
+      "url": "data/country_profiles/v1/hoi4_1936.weights.json",
+      "role": "country_profile_weights",
+      "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+    },
+    "country_profile_weights_hoi4_1939": {
+      "url": "data/country_profiles/v1/hoi4_1939.weights.json",
+      "role": "country_profile_weights",
+      "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+    },
+    "country_profile_weights_modern_world": {
+      "url": "data/country_profiles/v1/modern_world.weights.json",
+      "role": "country_profile_weights",
+      "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+    },
+    "country_profile_weights_tno_1962": {
+      "url": "data/country_profiles/v1/tno_1962.weights.json",
+      "role": "country_profile_weights",
+      "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+    },
     "country_feature_policies": {
       "url": "data/country_feature_policies.json",
       "role": "country_feature_policies",

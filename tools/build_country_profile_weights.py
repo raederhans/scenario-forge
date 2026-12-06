@@ -1,6 +1,6 @@
 """生成国家档案按领土重算用的逐地块权重。
 
-剧本口径：HOI4 与 TNO 用游戏的州人口和工厂，按 2020 人口分布（缺数据时按面积、再按地块数）拆到地块；
+剧本口径：HOI4 与 TNO 用游戏的州人口和民用、军用工厂，按 2020 人口分布（缺数据时按面积、再按地块数）拆到地块；
 现代剧本直接用 2020 人口分布。前端只用这些权重求「地块占开局所属国的份额」，总量仍取档案里的数值。
 """
 import argparse
@@ -24,11 +24,14 @@ def usable(value) -> float:
     return value if isinstance(value, (int, float)) and value > 0 else 0.0
 
 
+FACTORY_KEYS = ("civilian_factories", "military_factories")
+
+
 def split_buckets(strategic: dict, ghsl: dict) -> tuple[dict, dict]:
     members = defaultdict(list)
     for fid, bucket in strategic["bucket_by_feature"].items():
         members[bucket].append(fid)
-    population, industry = {}, {}
+    population, factories = {}, {key: {} for key in FACTORY_KEYS}
     for bucket_id, fids in members.items():
         bucket = strategic["buckets"][bucket_id]
         rows = [ghsl.get(fid, {}) for fid in fids]
@@ -41,8 +44,9 @@ def split_buckets(strategic: dict, ghsl: dict) -> tuple[dict, dict]:
         for fid, weight in zip(fids, weights):
             share = weight / total
             population[fid] = bucket["manpower"] * share
-            industry[fid] = bucket["factories_total"] * share
-    return population, industry
+            for key in FACTORY_KEYS:
+                factories[key][fid] = bucket[key] * share
+    return population, factories
 
 
 def compact(values: dict, digits: int) -> dict:
@@ -60,11 +64,12 @@ def build(scenario: str, geometry_version: str) -> dict:
         payload["population"] = compact({fid: usable(row.get("population")) for fid, row in features.items()}, 0)
         return payload
     strategic = read(DATA / "scenarios" / scenario / "strategic_values.by_feature.json")
-    population, industry = split_buckets(strategic, features)
+    population, factories = split_buckets(strategic, features)
     payload["basis"] = "scenario_state_manpower_and_factories"
     payload["population"] = compact(population, 0)
-    if any(industry.values()):
-        payload["industry"] = compact(industry, 3)
+    for key, values in factories.items():
+        if any(values.values()):
+            payload[key] = compact(values, 3)
     return payload
 
 

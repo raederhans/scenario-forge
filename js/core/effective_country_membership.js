@@ -20,7 +20,8 @@ export function getEffectiveCountryMembershipRevision(state) {
   ];
 }
 
-function isShell(id, feature) {
+// 外壳碎块画轮廓但不算国家成员，地块统计与领土估算共用这条判定。
+export function isShellFragment(id, feature) {
   const props = feature?.properties;
   return id.toUpperCase().includes("_FB_") || /shell fallback/i.test(props?.name)
     || props?.scenario_helper_kind === "shell_fallback";
@@ -33,7 +34,7 @@ function getGeometryIndex(state) {
   const byId = features ? new Map(features.map(feature => [getFeatureId(feature), feature])) : state.landIndex;
   const shells = [];
   for (const [id, feature] of byId || []) {
-    if (isShell(id, feature)) shells.push(id);
+    if (isShellFragment(id, feature)) shells.push(id);
   }
   const index = { byId, shells };
   if (features) geometryIndexes.set(features, index);
@@ -66,7 +67,7 @@ export function getEffectiveCountryMembership(state, code, { resolveBorderIdenti
     if (feature?.properties?.detail_tier === "antarctic_sector"
       || getSelectableCountry(resolveBorderIdentity(id, feature), feature) !== code) continue;
     outlineIds.push(id);
-    if (!isShell(id, feature)) memberIds.push(id);
+    if (!isShellFragment(id, feature)) memberIds.push(id);
   }
   return { memberIds, outlineIds };
 }

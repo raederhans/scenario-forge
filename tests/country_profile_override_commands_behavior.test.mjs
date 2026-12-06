@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { state } from "../js/core/state.js";
 import { subscribeChanges } from "../js/core/state/changes.js";
-import { redoHistory, undoHistory } from "../js/core/history_manager.js";
+import { captureHistoryState, pushHistoryEntry, redoHistory, undoHistory } from "../js/core/history_manager.js";
 import { getCountryPolicyOverride, getEffectivePolicies, loadCountryProfiles } from "../js/core/country_profiles.js";
-import { resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel } from "../js/core/country_profile_override_commands.js";
+import {
+  redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
+} from "../js/core/country_profile_override_commands.js";
 
 test("档位编辑可撤销重做，单项与整国还原仅影响指定范围", async (t) => {
   const doc = {
@@ -64,4 +66,19 @@ test("档位编辑可撤销重做，单项与整国还原仅影响指定范围",
   assert.deepEqual(getEffectivePolicies(doc.countries.AA, { AA: { policies: { industry: 3, unknown: 0 } } }, "AA", doc),
     original.countries.AA.policies);
   assert.deepEqual(doc, original);
+
+  // 档案弹层里的撤销只处理档位条目，栈顶是别的编辑时保持不动。
+  assert.ok(setCountryPolicyLevel("AA", "tax", 1));
+  const colorScope = { featureIds: ["x1"] };
+  const before2 = captureHistoryState(colorScope);
+  state.visualOverrides = { x1: "#123456" };
+  pushHistoryEntry({ kind: "paint", before: before2, after: captureHistoryState(colorScope) });
+  assert.equal(undoCountryPolicyChange(), false);
+  assert.deepEqual(state.visualOverrides, { x1: "#123456" });
+  assert.ok(undoHistory());
+  assert.ok(undoCountryPolicyChange());
+  assert.deepEqual(state.countryProfileOverrides, {});
+  assert.equal(redoCountryPolicyChange(), true);
+  assert.equal(getCountryPolicyOverride(state, "AA", "tax"), 1);
+  assert.equal(redoCountryPolicyChange(), false);
 });

@@ -1,6 +1,6 @@
 import { getCountryPolicyOverride, getLoadedCountryProfiles } from "./country_profiles.js";
 import { markDirty } from "./dirty_state.js";
-import { captureHistoryState, pushHistoryEntry } from "./history_manager.js";
+import { captureHistoryState, pushHistoryEntry, redoHistory, undoHistory } from "./history_manager.js";
 import { state } from "./state.js";
 import { commitChange } from "./state/changes.js";
 
@@ -40,4 +40,15 @@ export function resetCountryPolicyLevel(tag, category) {
 export function resetCountryPolicyLevels(tag) {
   if (!Object.hasOwn(state.countryProfileOverrides, tag)) return false;
   return commitPolicies("reset-country-policy-levels", tag, {});
+}
+
+const POLICY_HISTORY_KINDS = new Set(["set-country-policy-level", "reset-country-policy-level", "reset-country-policy-levels"]);
+
+// 档案弹层里的撤销只走档位条目；栈顶是涂色、改名等其他编辑时不动，避免弹层内容与地图脱节。
+export function undoCountryPolicyChange() {
+  return POLICY_HISTORY_KINDS.has(state.historyPast?.at(-1)?.kind) && undoHistory();
+}
+
+export function redoCountryPolicyChange() {
+  return POLICY_HISTORY_KINDS.has(state.historyFuture?.at(-1)?.kind) && redoHistory();
 }

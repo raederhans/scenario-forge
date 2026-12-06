@@ -13,7 +13,8 @@ const profiles = {
 const opening = { a1: "AAA", a2: "AAA", b1: "BBB", b2: "BBB", c1: "CCC", x1: "XXX" };
 const weights = {
   population: { a1: 1, a2: 3, c1: 5, x1: 9 },
-  industry: { a1: 1, a2: 1 },
+  civilian_factories: { a1: 1, a2: 1 },
+  military_factories: { a2: 1 },
 };
 
 const round = (figures) => Object.fromEntries(Object.entries(figures)
@@ -42,8 +43,8 @@ test("unchanged territory keeps the opening figures", () => {
 test("a ceded parcel carries its weighted share of the original owner's figures", () => {
   const loser = estimate("AAA", { lost: ["a1"] });
   assert.equal(loser.changed, true);
-  // 人口、GDP 按人口权重 1/4，工厂按工厂权重 1/2。
-  assert.deepEqual(loser.figures, { population: 75, gdp: 15, civilian_factories: 1.5, military_factories: 0.5 });
+  // 人口、GDP 按人口权重 1/4；民用工厂按民用权重 1/2；a1 没有军工，军厂不动。
+  assert.deepEqual(loser.figures, { population: 75, gdp: 15, civilian_factories: 1.5, military_factories: 1 });
 
   const gainer = estimate("CCC", { gained: ["a1"] });
   assert.equal(gainer.figures.population, 75);
@@ -72,4 +73,27 @@ test("only painted parcels whose map identity changed count as transfers", () =>
   };
   assert.deepEqual(collectTerritoryTransfers(state, "AAA"), { gained: [], lost: ["a1"] });
   assert.deepEqual(collectTerritoryTransfers(state, "CCC"), { gained: ["a1"], lost: ["c1"] });
+});
+
+test("shell fragments neither transfer nor dilute the owner's shares", () => {
+  const state = {
+    activeScenarioId: "demo",
+    scenarioBaselineOwnersByFeatureId: { a1: "AAA", a2: "AAA", AAA_FB_1: "AAA" },
+    visualOverrides: { a1: "#111111", a2: "#111111", AAA_FB_1: "#111111" },
+    landIndex: new Map(),
+    resolveBorderIdentityFn: () => "CCC",
+  };
+  const { gained, lost } = collectTerritoryTransfers(state, "AAA");
+  assert.deepEqual(lost, ["a1", "a2"]);
+  const result = estimateTerritoryFigures({
+    profiles,
+    code: "AAA",
+    gained,
+    lost,
+    getOpeningOwner: (id) => state.scenarioBaselineOwnersByFeatureId[id],
+    // 外壳在分母之外：转出全部成员地块后余额为零。
+    getOpeningMembers: () => ["a1", "a2"],
+    getWeight: createWeightReader({ population: { a1: 1, a2: 3, AAA_FB_1: 10 } }),
+  });
+  assert.deepEqual(round(result.figures), { population: 0, gdp: 0, civilian_factories: 0, military_factories: 0 });
 });

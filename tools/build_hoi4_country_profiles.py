@@ -24,8 +24,9 @@ SCENARIOS = {"hoi4_1936": ("1936.1.1", "1936-01-01"), "hoi4_1939": ("1939.8.14",
 SKIP = {"ATA", "EDN", "WDN"}
 WORLD_ABLAZE = WORKSHOP / "2149567872"
 GDP_RULES = ROOT / "data/scenario-rules/hoi4.gdp_per_capita.json"
-# 剧本条目的 base_iso2 不指向本国经济体时手工指定。
-GDP_ISO3_OVERRIDES = {"AST": "AUS"}
+# 剧本条目的 base_iso2 不指向本国经济体时手工指定；Maddison 战前只有苏联、捷克斯洛伐克、南斯拉夫整体序列。
+SOVIET_TAGS = ("SOV", "UKR", "BLR", "CRM", "KAZ", "KYR", "KKP", "TAJ", "TMS", "TSC", "UZB")
+GDP_ISO3_OVERRIDES = {"AST": "AUS", "SAF": "ZAF", "MUR": "MUS", "CZE": "CSK", "YUG": "YUG", **{tag: "SUN" for tag in SOVIET_TAGS}}
 WORLD_ABLAZE_ZH = WORKSHOP / "1700440588"
 HGO_FLAGS = ROOT / "historic geographic overhaul/gfx/flags"
 RULES = ROOT / "data/scenario-rules"

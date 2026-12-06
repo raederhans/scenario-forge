@@ -10,7 +10,7 @@ import { listCountryCities, pickLargestCity } from "../../core/capital_overrides
 import { getAllianceOption, getIdeologyOption, getPoliticalIdentity, listAllianceOptions, listIdeologyOptions, MAX_CUSTOM_ALLIANCES, normalizeCustomAlliance } from "../../core/political_overrides.js";
 import { createCustomAlliance, deleteCustomAlliance, resetCountryPolitical, setCountryAlliance, setCountryIdeology } from "../../core/political_override_commands.js";
 import { cancelMapPointPick, getEffectiveCityCollection, startMapPointPick } from "../../core/map_renderer/public.js";
-import { captureHistoryState, pushHistoryEntry, redoHistory, undoHistory } from "../../core/history_manager.js";
+import { captureHistoryState, pushHistoryEntry } from "../../core/history_manager.js";
 import { commitChange } from "../../core/state/changes.js";
 import { callRuntimeHook, on, STATE_BUS_EVENTS } from "../../core/state/index.js";
 import { getCountryLocateIds, getCountryMemberIds, getCountryOverrideIds, resetCountryOverrides } from "../../core/country_override_reset_command.js";
@@ -20,11 +20,11 @@ import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
 import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
 import {
-  COUNTRY_PROFILE_SCENARIOS, getCountryPolicyOverride, getCountryProfileImagePath, getEffectivePolicies,
+  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectivePolicies,
   getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
 import {
-  resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel,
+  redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
 } from "../../core/country_profile_override_commands.js";
 import { estimateCountryFigures } from "../../core/country_profile_estimates.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
@@ -947,24 +947,28 @@ export function createCountryInspectorController({
     const color = globalThis.d3.hcl(getDisplayCountryColor(countryState));
     // 国家色用在深色底上，过暗的颜色要提亮才看得出版图。
     color.l = Math.max(color.l, 50);
+    const currentPolicies = () => getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc);
+    const openingPolicies = getEffectivePolicies(profile, {}, code, doc);
     openCountryDossier({
       scenarioId, doc, profile, zh, flagUrl,
       name: getCountryInspectorDisplayName(countryState, getCountryHgoIdentity(countryState)),
       color: color.formatHex(),
       ...getDossierHeader(runtimeState, code, capital && cityLabel(capital)),
       reopen: () => openSelectedCountryDossier(code, dossier, flagUrl),
+      // 标记按有效档位与开局档位的差异判断；导入的越界或等于开局的覆盖不算调整。
       editor: {
-        getPolicies: () => getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc),
-        isAdjusted: (category) => getCountryPolicyOverride(runtimeState, code, category) !== undefined,
-        hasAdjustments: () => Object.hasOwn(runtimeState.countryProfileOverrides || {}, code),
+        getPolicies: currentPolicies,
+        isAdjusted: (category) => currentPolicies()[category]?.[0] !== openingPolicies[category]?.[0],
+        hasAdjustments: () => Object.entries(currentPolicies())
+          .some(([category, value]) => value?.[0] !== openingPolicies[category]?.[0]),
         step: (category, delta) => {
-          const position = getEffectivePolicies(profile, runtimeState.countryProfileOverrides, code, doc)[category]?.[0];
+          const position = currentPolicies()[category]?.[0];
           if (Number.isInteger(position)) setCountryPolicyLevel(code, category, position + delta);
         },
         reset: (category) => resetCountryPolicyLevel(code, category),
         resetAll: () => resetCountryPolicyLevels(code),
-        undo: () => undoHistory(),
-        redo: () => redoHistory(),
+        undo: () => undoCountryPolicyChange(),
+        redo: () => redoCountryPolicyChange(),
       },
       estimateFigures: () => estimateCountryFigures(runtimeState, { scenarioId, doc, code }),
       getTerritory: () => {
