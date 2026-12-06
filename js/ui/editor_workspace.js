@@ -387,6 +387,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   const visibilityControls = {
     physical: () => get("togglePhysical"), urban: () => get("toggleUrban"), citypoints: () => get("toggleCityPoints"),
     rivers: () => get("toggleRivers"), daynight: () => get("dayNightEnabled"), transport: () => get("transportAppearanceMasterToggle"),
+    "country-names": () => get("toggleCountryLabels"),
     "special-zones": () => documentRef.querySelector("[data-special-zone-overlay-toggle]"),
   };
   const refreshLayerVisibility = () => {
@@ -417,13 +418,14 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   search.dataset.i18nAriaLabel = "Search layers";
   layerHost.append(search);
   const extras = {
+    "country-names": ["Country names", "appearancePanelCountryNames"],
     "special-zones": ["Special Zones", "specialZonePopover"],
     legend: ["Legend", "legendProjectSection"],
     annotations: ["Frontlines & Annotations", "frontlineProjectSection"],
     reference: ["Reference map", "dockReferencePopover"],
   };
   for (const [heading, keys] of [
-    ["Political & borders", ["borders", "special-zones"]],
+    ["Political & borders", ["borders", "country-names", "special-zones"]],
     ["Geography", ["ocean", "physical", "rivers"]],
     ["Settlements & transport", ["urban", "citypoints", "transport"]],
     ["Data & annotations", ["thematic", "annotations", "legend"]],
@@ -529,6 +531,63 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
     }, true);
     layerGroups.push({ group, entries });
   }
+  // 边界页每个小节标题带一个眼睛开关。有显示开关的（上级单元边界）直接代理它；
+  // 其余几类只有不透明度，关掉时记下原值再归零，打开时恢复，仍走滑块自己的 input 处理。
+  const borderSectionToggles = [
+    ["lblInternalBorders", "Internal Borders", { range: "internalBorderOpacity" }],
+    ["lblEmpireBorders", "Country Borders", { range: "empireBorderOpacity" }],
+    ["lblCoastlines", "Coastlines", { range: "coastlineOpacity" }],
+    ["lblParentBorders", "Parent Unit Borders", { checkbox: "parentBordersVisible" }],
+  ].map(([summaryId, label, source]) => {
+    const summary = get(summaryId);
+    const control = get(source.range || source.checkbox);
+    if (!summary || !control) return null;
+    const toggle = make("button", "editor-layer-visibility border-section-visibility");
+    toggle.type = "button";
+    const isOn = () => (source.range ? Number(control.value) > 0 : control.checked);
+    toggle.addEventListener("click", (event) => {
+      // 按钮在 <summary> 里：不让这次点击顺带展开或收起小节。
+      event.preventDefault();
+      event.stopPropagation();
+      if (source.checkbox) {
+        control.checked = !control.checked;
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      } else {
+        if (isOn()) {
+          control.dataset.restoreValue = control.value;
+          control.value = "0";
+        } else {
+          control.value = Number(control.dataset.restoreValue) > 0 ? control.dataset.restoreValue : control.defaultValue || "100";
+        }
+        control.dispatchEvent(new Event("input", { bubbles: true }));
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      refreshBorderSectionToggles();
+    });
+    // 标题文字放进 .sidebar-section-title：切换语言时 i18n 只改这个 span，不会把眼睛按钮一起清掉。
+    const title = make("span", "sidebar-section-title border-section-title");
+    title.append(...summary.childNodes);
+    summary.append(title, toggle);
+    return { toggle, label, isOn };
+  }).filter(Boolean);
+  const refreshBorderSectionToggles = () => {
+    for (const { toggle, label, isOn } of borderSectionToggles) {
+      const on = isOn();
+      setAttribute(toggle, "aria-pressed", on);
+      setAttribute(toggle, "aria-label", t(on ? "Hide {name}" : "Show {name}", "ui").replace("{name}", t(label, "ui")));
+      setUiIcon(toggle, on ? "eye" : "eye-off", { doc: documentRef });
+      toggle.closest("details")?.classList.toggle("is-layer-off", !on);
+    }
+  };
+  // 预设和项目加载直接改滑块值、不派发事件，但会刷新旁边的百分比文字；跟着那段文字同步。
+  for (const id of ["internalBorderOpacityValue", "empireBorderOpacityValue", "coastlineOpacityValue"]) {
+    const value = get(id);
+    if (value) new MutationObserver(refreshBorderSectionToggles).observe(value, { childList: true, characterData: true, subtree: true });
+  }
+  documentRef.addEventListener("input", refreshBorderSectionToggles, true);
+  documentRef.addEventListener("change", refreshBorderSectionToggles, true);
+  refreshBorderSectionToggles();
+
   const empty = make("p", "editor-empty-hint", "No matching layers", "editorLayersEmpty");
   layerHost.append(empty);
   const filterLayers = () => {

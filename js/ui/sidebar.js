@@ -45,6 +45,7 @@ import {
   selectUnitCounterById,
   setDebugMode,
   setInspectorFeatureHighlight,
+  selectInspectorGroup,
   startOperationGraphicDraw,
   startOperationalLineDraw,
   startUnitCounterPlacement,
@@ -82,7 +83,8 @@ import { createScenarioTerritoryController } from "./sidebar/scenario_territory_
 import { createScenarioInspectorController, renderCountryGroupButtons } from "./sidebar/scenario_inspector_controller.js";
 import { createRegionalPresetController } from "./sidebar/regional_preset_controller.js";
 import { createCountryInspectorController } from "./sidebar/country_inspector_controller.js";
-import { createRegionSearchController } from "./sidebar/region_search_controller.js";
+import { createRegionSearchController, focusLandFeatures } from "./sidebar/region_search_controller.js";
+import { createUiIcon } from "./components/ui_icons.js";
 import { isRenamedPlace, listRenamedPlacesInFeatures } from "../core/renderer/modern_place_name.js";
 import { createStrategicOverlayController } from "./sidebar/strategic_overlay_controller.js";
 import { createWaterSpecialRegionController } from "./sidebar/water_special_region_controller.js";
@@ -1133,6 +1135,78 @@ function initSidebar({ render } = {}) {
     return button;
   };
 
+  // 层级分组与区域预设的列表行：点行查看（地图高亮并定位），右侧画笔用当前颜色涂色。
+  const createInspectorItemRow = ({ label, meta = "", active = false, onInspect, onPaint }) => {
+    const row = document.createElement("div");
+    row.className = `list-row inspector-item-row${active ? " is-active" : ""}`;
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "inspector-item-row-main";
+    if (active) main.setAttribute("aria-current", "true");
+    const title = document.createElement("span");
+    title.className = "inspector-item-row-label";
+    title.textContent = label;
+    main.appendChild(title);
+    if (meta) {
+      const metaNode = document.createElement("span");
+      metaNode.className = "inspector-item-row-meta";
+      metaNode.textContent = meta;
+      main.appendChild(metaNode);
+    }
+    main.addEventListener("click", onInspect);
+    row.appendChild(main);
+    if (onPaint) {
+      const paint = document.createElement("button");
+      paint.type = "button";
+      paint.className = "inspector-item-row-paint";
+      paint.title = t("Paint with current color", "ui");
+      paint.setAttribute("aria-label", `${t("Paint with current color", "ui")}: ${label}`);
+      paint.appendChild(createUiIcon("paint"));
+      paint.addEventListener("click", onPaint);
+      row.appendChild(paint);
+    }
+    return row;
+  };
+
+  const focusFeatureIds = (featureIds) => {
+    const features = featureIds.map((id) => runtimeState.landIndex.get(id)).filter((feature) => feature?.geometry);
+    if (features.length) focusLandFeatures(features, focusGeoBounds);
+  };
+
+  // 分组按当前实际归属解析（与地图下钻同一个解析器），被占走的地块不计入。
+  const resolveOwnedHierarchyGroup = (countryCode, group) =>
+    callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", countryCode, null, group?.id);
+
+  const inspectHierarchyGroup = (countryCode, group) => {
+    const resolved = resolveOwnedHierarchyGroup(countryCode, group);
+    if (!resolved || !selectInspectorGroup(countryCode, resolved)) {
+      showToast(t("No current territory", "ui"), { tone: "info", duration: 2400 });
+      return;
+    }
+    focusFeatureIds(resolved.children);
+  };
+
+  const inspectFeatureIds = (featureIds, label) => {
+    const { matchedIds } = filterToVisibleFeatureIds(featureIds);
+    setInspectorFeatureHighlight(matchedIds, { groupMode: true, label });
+    focusFeatureIds(matchedIds);
+  };
+
+  const formatParcelCount = (count) => t("{count} parcels", "ui").replace("{count}", String(count));
+
+  const createHierarchyGroupRow = (countryCode, group, label, onPaint) => {
+    const owned = resolveOwnedHierarchyGroup(countryCode, group);
+    return createInspectorItemRow({
+      label,
+      meta: owned ? formatParcelCount(owned.children.length) : "",
+      active: runtimeState.inspectorSelectionLevel === "group"
+        && runtimeState.selectedInspectorCountryCode === countryCode
+        && runtimeState.inspectorSelectionGroupId === group.id,
+      onInspect: () => inspectHierarchyGroup(countryCode, group),
+      onPaint,
+    });
+  };
+
   const regionSearchController = createRegionSearchController({
     documentRef: document,
     state,
@@ -1348,6 +1422,9 @@ function initSidebar({ render } = {}) {
     render,
     appendActionSection,
     setScenarioVisualAdjustmentsOpen,
+    createInspectorItemRow,
+    inspectFeatureIds,
+    formatParcelCount,
   });
 
   const {
@@ -1472,7 +1549,8 @@ function initSidebar({ render } = {}) {
       selectedSystemId: runtimeState.ui?.inspectorGroupSystemByCode?.[countryState.code],
       selectSystem: (id) => storeInspectorGroupSystem(countryState.code, id),
       createInspectorActionButton,
-      applyGroup: (group) => applyHierarchyGroup(group, runtimeState.selectedColor, render),
+      renderGroupRow: (group, label) => createHierarchyGroupRow(countryState.code, group, label,
+        () => applyHierarchyGroup(group, runtimeState.selectedColor, render)),
       createEmptyNote,
     });
 
@@ -1498,6 +1576,7 @@ function initSidebar({ render } = {}) {
     getReleasableChildrenForParent,
     appendActionSection,
     createInspectorActionButton,
+    createHierarchyGroupRow,
     applyHierarchyGroupWithMode,
     render,
     createEmptyNote,

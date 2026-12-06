@@ -11984,6 +11984,16 @@ function applyInspectorDrillSelection({ level, countryCode, group, featureId }) 
   }
 }
 
+// 检查器分组列表点选：与地图下钻选中分组同一条路径（面包屑、高亮、今名对照随之更新）。
+export function selectInspectorGroup(countryCode, group) {
+  const code = canonicalCountryCode(countryCode);
+  if (!code || !group?.id || !Array.isArray(group.children) || !group.children.length) return false;
+  applyInspectorDrillSelection({ level: "group", countryCode: code, group });
+  scheduleSidebarRefresh({ ownerCodes: [code], refreshPresetTree: true });
+  requestInteractionRender("inspector-select-group");
+  return true;
+}
+
 function refreshInspectorDrillMembership() {
   const { inspectorSelectionLevel: level, selectedInspectorCountryCode: countryCode } = runtimeState;
   if (level !== "group" && level !== "feature") return;

@@ -4,7 +4,7 @@ import { getGroupDisplayLabel } from "../../core/country_group_provider.js";
 
 export function renderCountryGroupButtons(container, countryState, {
   t, language, translateGeo, selectedSystemId, selectSystem,
-  createInspectorActionButton, applyGroup, createEmptyNote,
+  createInspectorActionButton, renderGroupRow, createEmptyNote,
 }) {
   const systems = countryState.groupSystems;
   const selected = systems.find((system) => system.id === selectedSystemId) || systems[0];
@@ -25,7 +25,7 @@ export function renderCountryGroupButtons(container, countryState, {
         container.replaceChildren();
         renderCountryGroupButtons(container, countryState, {
           t, language, translateGeo, selectedSystemId: system.id, selectSystem,
-          createInspectorActionButton, applyGroup, createEmptyNote,
+          createInspectorActionButton, renderGroupRow, createEmptyNote,
         });
       });
       button.className = `frontline-segmented-choice${selected.id === system.id ? " is-active" : ""}`;
@@ -35,9 +35,9 @@ export function renderCountryGroupButtons(container, countryState, {
     container.appendChild(toggle);
   }
   const groups = selected?.groups || [];
-  groups.forEach((group) => container.appendChild(createInspectorActionButton(
-    getGroupDisplayLabel(group, language, translateGeo), () => applyGroup(group)
-  )));
+  groups.forEach((group) => container.appendChild(
+    renderGroupRow(group, getGroupDisplayLabel(group, language, translateGeo))
+  ));
   if (!groups.length) container.appendChild(createEmptyNote(t("No hierarchy groups", "ui")));
 }
 
@@ -54,6 +54,7 @@ export function createScenarioInspectorController({
   getReleasableChildrenForParent,
   appendActionSection,
   createInspectorActionButton,
+  createHierarchyGroupRow,
   applyHierarchyGroupWithMode,
   render,
   createEmptyNote,
@@ -86,9 +87,7 @@ export function createScenarioInspectorController({
     copy.className = "scenario-action-card-copy";
     const title = document.createElement("div");
     title.className = "country-row-title";
-    title.textContent = parentReturn
-      ? `${t("Return to", "ui")} ${countryState.displayName}`
-      : countryState.displayName;
+    title.textContent = countryState.displayName;
     const meta = document.createElement("div");
     meta.className = "country-select-meta";
     const subjectLabel = !parentReturn && countryState.scenarioSubject
@@ -112,14 +111,33 @@ export function createScenarioInspectorController({
     children.forEach((childState) => appendScenarioCountryCard(container, childState));
   };
 
+  const resolveParentState = (countryState) => {
+    if (!countryState?.scenarioSubject) return null;
+    const parentCode = normalizeCountryCode(
+      countryState?.parentOwnerTag
+      || (Array.isArray(countryState?.parentOwnerTags) ? countryState.parentOwnerTags[0] : "")
+    );
+    return parentCode ? getCountryState(parentCode) : null;
+  };
+
+  // 宗主国、附属政府、可释放国家同属「相关政府」：宗主国不再单独悬在本国城市下面。
   const renderScenarioRelatedCountryGroups = (container, countryState) => {
+    const parentState = resolveParentState(countryState);
     const subjectChildren = getScenarioSubjectChildrenForParent(countryState?.code);
     const releasableChildren = getReleasableChildrenForParent(countryState?.code);
-    if (!subjectChildren.length && !releasableChildren.length) return;
+    if (!parentState && !subjectChildren.length && !releasableChildren.length) return;
 
     const section = appendActionSection(container, t("Related Governments", "ui"), {
       bodyClassName: "inspector-action-list-natural",
     });
+
+    if (parentState) {
+      const label = document.createElement("div");
+      label.className = "inspector-mini-label";
+      label.textContent = t("Overlord", "ui");
+      section.appendChild(label);
+      appendScenarioCountryCard(section, parentState, { parentReturn: true });
+    }
 
     if (subjectChildren.length) {
       const label = document.createElement("div");
@@ -138,16 +156,19 @@ export function createScenarioInspectorController({
     }
   };
 
-  const renderScenarioParentReturnAction = (container, countryState) => {
-    const parentCode = normalizeCountryCode(
-      countryState?.parentOwnerTag
-      || (Array.isArray(countryState?.parentOwnerTags) ? countryState.parentOwnerTags[0] : "")
-    );
-    if (!parentCode) return;
-    const parentState = getCountryState(parentCode);
-    if (!parentState) return;
-
-    appendScenarioCountryCard(container, parentState, { parentReturn: true });
+  const createPairedActions = (parent, actions) => {
+    const row = document.createElement("div");
+    row.className = "inspector-form-actions";
+    for (const [label, onClick] of actions) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "sidebar-action-secondary";
+      button.textContent = label;
+      button.addEventListener("click", onClick);
+      row.appendChild(button);
+    }
+    parent.appendChild(row);
+    return [...row.children];
   };
 
   const renderScenarioVisualAdjustments = (container, countryState) => {
@@ -179,11 +200,14 @@ export function createScenarioInspectorController({
       return;
     }
 
+    // 「颜色」折叠区只放颜色同步与涂满/清除；层级分组、区域预设和领土是与它并列的分区。
+    details.appendChild(body);
+    container.appendChild(details);
     const entry = resolveTerritoryEntry(countryState.code);
     const appendTerritorySection = () => {
       if (!entry) return;
       const territoryIds = resolveTerritoryFeatureIds(entry);
-      const coreSection = appendActionSection(body, t("Territory", "ui"));
+      const coreSection = appendActionSection(container, t("Territory", "ui"));
       const selectedVariant = getSelectedBoundaryVariant(entry);
       if (selectedVariant) {
         const select = document.createElement("select");
@@ -224,7 +248,7 @@ export function createScenarioInspectorController({
         companionInputs.push(input);
       }
 
-      const applyVisualBtn = createInspectorActionButton(
+      const [applyVisualBtn, clearVisualBtn] = createPairedActions(coreSection, [[
         t("Apply territory", "ui"),
         () => {
           applyScenarioReleasableCoreTerritory(countryState, {
@@ -232,16 +256,8 @@ export function createScenarioInspectorController({
             companionActionIds: companionInputs.filter((input) => input.checked && !input.disabled).map((input) => input.value),
           });
           setScenarioVisualAdjustmentsOpen(true);
-        }
-      );
-      applyVisualBtn.disabled = !territoryIds.length;
-      coreSection.appendChild(applyVisualBtn);
-      const hint = document.createElement("p");
-      hint.className = "scenario-action-hint";
-      hint.textContent = t("Paints with this country's current color; can be undone.", "ui");
-      coreSection.appendChild(hint);
-
-      const clearVisualBtn = createInspectorActionButton(
+        },
+      ], [
         t("Clear Territory Visual Overrides", "ui"),
         () => {
           const requestedFeatureIds = resolveTerritoryFeatureIds(entry);
@@ -268,10 +284,14 @@ export function createScenarioInspectorController({
             });
           }
           setScenarioVisualAdjustmentsOpen(true);
-        }
-      );
+        },
+      ]]);
+      applyVisualBtn.disabled = !territoryIds.length;
       clearVisualBtn.disabled = !territoryIds.length;
-      coreSection.appendChild(clearVisualBtn);
+      const hint = document.createElement("p");
+      hint.className = "scenario-action-hint";
+      hint.textContent = t("Paints with this country's current color; can be undone.", "ui");
+      coreSection.appendChild(hint);
 
       if (!territoryIds.length) {
         coreSection.appendChild(createEmptyNote(t("No core territory defined", "ui")));
@@ -283,7 +303,7 @@ export function createScenarioInspectorController({
     } else {
       const countrySection = body;
 
-      countrySection.appendChild(createInspectorActionButton(
+      createPairedActions(countrySection, [[
         t("Paint Reference Regions With Country Color", "ui"),
         () => {
           const result = applyVisualColorToOwnedRegions(countryState);
@@ -304,10 +324,8 @@ export function createScenarioInspectorController({
             });
           }
           setScenarioVisualAdjustmentsOpen(true);
-        }
-      ));
-
-      countrySection.appendChild(createInspectorActionButton(
+        },
+      ], [
         t("Clear Reference Region Color Edits", "ui"),
         () => {
           const result = clearCountryVisualOverrides(countryState);
@@ -328,11 +346,11 @@ export function createScenarioInspectorController({
             });
           }
           setScenarioVisualAdjustmentsOpen(true);
-        }
-      ));
+        },
+      ]]);
 
       if (countryState.hierarchyGroups.length > 0) {
-        const groupSection = appendActionSection(body, t("Hierarchy Groups", "ui"));
+        const groupSection = appendActionSection(container, t("Hierarchy Groups", "ui"));
         renderCountryGroupButtons(groupSection, countryState, {
           t,
           language: getView().language,
@@ -341,7 +359,7 @@ export function createScenarioInspectorController({
           selectSystem: (id) => selectGroupSystem(countryState.code, id),
           createInspectorActionButton,
           createEmptyNote,
-          applyGroup: (group) => {
+          renderGroupRow: (group, label) => createHierarchyGroupRow(countryState.code, group, label, () => {
             applyHierarchyGroupWithMode(group, {
               mode: "visual",
               color: getView().selectedColor,
@@ -350,16 +368,13 @@ export function createScenarioInspectorController({
               visualDirtyReason: "scenario-hierarchy-apply-visual",
             });
             setScenarioVisualAdjustmentsOpen(true);
-          },
+          }),
         });
       }
 
-      renderRegionalPresets(body, countryState, { mode: "visual" });
+      renderRegionalPresets(container, countryState, { mode: "visual" });
       appendTerritorySection();
     }
-
-    details.appendChild(body);
-    container.appendChild(details);
   };
 
   const renderScenarioActionsPanel = (container, countryState) => {
@@ -370,7 +385,6 @@ export function createScenarioInspectorController({
       return;
     }
 
-    if (countryState.scenarioSubject) renderScenarioParentReturnAction(container, countryState);
     renderScenarioRelatedCountryGroups(container, countryState);
     renderScenarioVisualAdjustments(container, countryState);
   };

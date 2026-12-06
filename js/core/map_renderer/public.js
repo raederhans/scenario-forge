@@ -85,6 +85,7 @@ export {
   refreshResolvedColorsForFeatures,
   scheduleDynamicBorderRecompute,
   setInspectorFeatureHighlight,
+  selectInspectorGroup,
 
   // Render products and diagnostics.
   getBathymetryPresetStyleDefaults,

@@ -123,13 +123,13 @@
 .editor-workspace .preset-delete-action { width: auto; background: transparent; box-shadow: none; color: var(--text-secondary); }
 .editor-workspace .preset-delete-action:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
 .scenario-guide-step-action { margin-top: 8px; width: auto; }
-.editor-properties-header { position: sticky; top: 0; z-index: calc(var(--z-map-overlay) - 8); display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 64px; box-sizing: border-box; background: var(--surface-panel); padding: 12px 16px; border-bottom: 0; }
+.editor-properties-header { position: sticky; top: 0; z-index: calc(var(--z-map-overlay) - 8); flex-shrink: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 64px; box-sizing: border-box; background: var(--surface-panel); padding: 12px 16px; border-bottom: 0; }
 .editor-workspace .editor-properties-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; }
 .editor-workspace .editor-properties-heading .editor-properties-title { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .editor-workspace .editor-properties-heading .editor-nav-button { flex: 0 0 auto; width: auto; }
 .editor-properties-title { font-size: var(--type-page-title); line-height: var(--type-page-title-leading); margin: 0; font-weight: var(--type-page-title-weight); color: var(--type-page-title-color); letter-spacing: 0; }
 .editor-properties-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
-.editor-properties-body { padding: 16px; }
+.editor-properties-body { flex-shrink: 0; padding: 16px; }
 .editor-group-heading { font-size: var(--type-eyebrow); font-weight: var(--type-eyebrow-weight); color: var(--type-eyebrow-color); margin: 12px 0 4px; letter-spacing: 0; text-transform: none; line-height: var(--type-eyebrow-leading); }
 .editor-layer-list { display: flex; flex-direction: column; gap: 3px; }
 .editor-workspace #leftSidebar .editor-layer-list > button { width: 100%; text-align: left; min-height: var(--control-md); font-size: var(--fs-sm); letter-spacing: 0; padding: 8px 12px; border-radius: var(--radius-sm); border: 0; justify-content: flex-start; }
@@ -828,3 +828,103 @@
   color: var(--type-body-color);
   white-space: nowrap;
 }
+
+/* ── 图层设置 › 边界 ──────────────────────────────────────────────
+   小节之间只用分隔线，不再叠 20px 间距；标题行右侧是眼睛开关，再右是展开箭头。 */
+.editor-property-panel #appearancePanelBorders .appearance-subsection-stack { gap: 0; }
+.editor-property-panel #appearancePanelBorders .appearance-mini-section > summary { justify-content: flex-start; gap: 8px; }
+.editor-property-panel #appearancePanelBorders .appearance-mini-section > summary::after { margin-left: 0; }
+.editor-property-panel .border-section-title {
+  flex: 1 1 auto; min-width: 0;
+  font: inherit; color: inherit; letter-spacing: inherit; text-wrap: nowrap;
+}
+.editor-property-panel .border-section-visibility {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 var(--control-sm);
+  width: var(--control-sm); height: var(--control-sm); min-height: var(--control-sm); margin-block: -6px; padding: 0; border: 0;
+  border-radius: 8px; background: transparent; color: var(--ink-500); box-shadow: none; cursor: pointer;
+}
+.editor-property-panel .border-section-visibility:hover { background: var(--surface-sunken); color: var(--ink-900, currentColor); }
+.editor-property-panel .appearance-mini-section.is-layer-off > summary .border-section-title { color: var(--ink-500); }
+
+/* ── 图层设置 › 国家名称 ── 与边界页同一套字段节奏。 */
+#appearancePanelCountryNames { border: 0; background: none; padding: 0; }
+.editor-property-panel #appearancePanelCountryNames > .section-header { display: none; }
+#appearancePanelCountryNames .border-control-body { display: flex; flex-direction: column; gap: 10px; }
+#appearancePanelCountryNames .border-control-body > div { display: flex; flex-direction: column; gap: 4px; }
+
+/* ── 底栏 › 双击快速填色弹层 ──────────────────────────────────────
+   标题（label 档）→ 层级下拉 → 说明与快捷键（meta 档）。弹层根节点给 body 字号，
+   下拉框的 font: inherit 不再继承 16px。 */
+.dock-quick-fill-popover { gap: 8px; font-size: var(--type-body); }
+.dock-quick-fill-popover > .dock-popover-title {
+  order: 0; margin: 0;
+  font-size: var(--type-label); font-weight: 600; line-height: var(--type-label-leading); color: var(--ink-900);
+}
+.dock-quick-fill-popover > .quick-fill-level-select {
+  order: 1; margin-top: 0; min-height: var(--control-compact); padding: 6px 9px;
+  font-size: var(--type-body); line-height: 1.3;
+}
+.dock-quick-fill-popover > .dock-popover-copy { order: 2; gap: 2px; }
+.dock-quick-fill-popover .dock-popover-hint {
+  font-size: var(--type-meta); line-height: var(--type-meta-leading, 1.45); color: var(--type-meta-color);
+}
+.dock-quick-fill-popover .dock-popover-shortcuts { color: var(--ink-400, var(--type-meta-color)); }
+
+/* ── 检查器 · 国家页分区 ──────────────────────────────────────────
+   表单之后的「相关政府／颜色／层级分组／区域预设／领土」与表单内的「本国城市」用同一套：
+   上方一条分隔线、标题 label 档加粗、分区之间不再叠额外外边距。 */
+.editor-property-panel #presetTree { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
+.editor-property-panel #presetTree > :is(.inspector-action-section, .scenario-visual-adjustments) {
+  margin: 0; padding: 4px 0 12px; border: 0; border-top: 1px solid var(--line-1); border-radius: 0; background: none;
+}
+.editor-property-panel :is(
+  #presetTree > .inspector-action-section > .section-header-block,
+  #presetTree > .scenario-visual-adjustments > summary,
+  .inspector-country-form > .inspector-form-disclosure > summary
+) {
+  margin: 0; padding: 8px 0; font-size: var(--type-label); font-weight: 600; line-height: var(--type-label-leading);
+  letter-spacing: 0; text-transform: none; color: var(--ink-900);
+}
+.editor-property-panel #presetTree > .inspector-action-section > .section-header-block { display: flex; align-items: center; min-height: 40px; }
+.editor-property-panel #presetTree .inspector-mini-label {
+  margin: 6px 0 2px; padding: 0; letter-spacing: 0;
+  font-size: var(--type-eyebrow); font-weight: 600; line-height: var(--type-eyebrow-leading); color: var(--type-eyebrow-color);
+}
+.editor-property-panel #presetTree .inspector-action-list-natural .scenario-action-card + .inspector-mini-label { margin-top: 10px; }
+.editor-property-panel #presetTree .scenario-visual-adjustments-body { padding: 0; }
+#countryQuickActions:empty { display: none; }
+
+/* ── 检查器 · 层级分组与区域预设的列表行 ──────────────────────────
+   点行 = 在地图上查看（高亮并定位）；右侧画笔 = 用当前颜色涂色。
+   地块数放在行尾，与「本国城市」「相关政府」的行同一字号节奏。 */
+.editor-property-panel #presetTree .inspector-form-actions { margin: 2px 0 4px; }
+.editor-property-panel #presetTree .inspector-form-actions + .scenario-action-hint { margin: 0 0 4px; }
+.editor-property-panel #presetTree .country-group-system-toggle { margin: 2px 0 6px; }
+.inspector-item-row {
+  display: flex; align-items: center; gap: 4px; width: 100%; box-sizing: border-box;
+  min-height: 36px; padding: 0; border-bottom: 1px solid var(--line-1); background: none;
+}
+.inspector-item-row-main {
+  display: flex; align-items: baseline; gap: 8px; flex: 1 1 auto; min-width: 0; min-height: 36px;
+  padding: 6px 4px 6px 10px; border: 0; border-radius: var(--radius-sm); background: none; box-shadow: none;
+  font: inherit; text-align: left; color: var(--ink-900); cursor: pointer;
+}
+.inspector-item-row-main:hover { background: var(--surface-sunken); }
+.inspector-item-row-main:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.inspector-item-row-label {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--type-body); line-height: 1.4;
+}
+.inspector-item-row-meta {
+  flex: 0 0 auto; font-size: var(--type-meta); line-height: 1.4; color: var(--ink-400, var(--type-meta-color));
+  font-variant-numeric: tabular-nums;
+}
+.inspector-item-row-paint {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 30px; height: 30px; min-height: 30px; padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: none; box-shadow: none; color: var(--ink-400, var(--ink-500)); cursor: pointer;
+}
+.inspector-item-row-paint:hover { background: var(--accent-soft, var(--surface-sunken)); color: var(--accent); }
+.inspector-item-row-paint:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.inspector-item-row.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+.inspector-item-row.is-active .inspector-item-row-label { font-weight: 600; }

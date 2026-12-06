@@ -338,29 +338,37 @@
                       </details>
                     </div>
                   </details>
+                </div>
+              </section>
+
+              <!-- 国名单独成栏：编辑器工作区把它挂到「政治与边界」下，和边界并列。 -->
+              <section
+                id="appearancePanelCountryNames"
+                class="card-flat appearance-subsection"
+                aria-labelledby="lblCountryNamesPanel"
+              >
+                <h2 id="lblCountryNamesPanel" class="section-header" data-i18n="Country names">Country names</h2>
+                <div class="border-control-body">
                   <label class="toggle-label">
                     <input id="toggleCountryLabels" type="checkbox" class="checkbox-input" checked />
                     <span data-i18n="Show country names">Show country names</span>
                   </label>
-                  <details class="appearance-mini-section">
-                    <summary class="section-header" data-i18n="Country names">Country names</summary>
-                    <div class="mt-3">
-                      <label id="blankFeatureLabelsToggleRow" class="toggle-label mt-3 hidden">
-                        <input id="toggleBlankFeatureLabels" type="checkbox" class="checkbox-input" />
-                        <span id="lblBlankFeatureLabels" data-i18n="Parcel Names">Parcel Names</span>
-                      </label>
-                    </div>
-                    <div class="border-control-body mt-3">
-                      <label class="range-label" for="countryLabelSizeScale" data-i18n="Country name size">Country name size</label>
-                      <input id="countryLabelSizeScale" type="range" min="0.6" max="1.6" step="0.05" value="1" class="range-input" />
-                      <label class="toggle-label">
-                        <input id="countryLabelUppercase" type="checkbox" class="checkbox-input" checked />
-                        <span data-i18n="Uppercase English country names">Uppercase English country names</span>
-                      </label>
-                      <label class="range-label" for="countryLabelOpacity" data-i18n="Country name opacity">Country name opacity</label>
-                      <input id="countryLabelOpacity" type="range" min="0.3" max="1" step="0.05" value="1" class="range-input" />
-                    </div>
-                  </details>
+                  <label id="blankFeatureLabelsToggleRow" class="toggle-label hidden">
+                    <input id="toggleBlankFeatureLabels" type="checkbox" class="checkbox-input" />
+                    <span id="lblBlankFeatureLabels" data-i18n="Parcel Names">Parcel Names</span>
+                  </label>
+                  <label class="toggle-label">
+                    <input id="countryLabelUppercase" type="checkbox" class="checkbox-input" checked />
+                    <span data-i18n="Uppercase English country names">Uppercase English country names</span>
+                  </label>
+                  <div>
+                    <label class="range-label" for="countryLabelSizeScale" data-i18n="Country name size">Country name size</label>
+                    <input id="countryLabelSizeScale" type="range" min="0.6" max="1.6" step="0.05" value="1" class="range-input" />
+                  </div>
+                  <div>
+                    <label class="range-label" for="countryLabelOpacity" data-i18n="Country name opacity">Country name opacity</label>
+                    <input id="countryLabelOpacity" type="range" min="0.3" max="1" step="0.05" value="1" class="range-input" />
+                  </div>
                 </div>
               </section>
 
@@ -2323,14 +2331,11 @@
                     </button>
                 </div>
                 <div id="dockQuickFillRow" class="dock-utility-popover dock-quick-fill-popover hidden" role="dialog" aria-label="Quick Fill">
+                    <!-- 范围只用下拉框选（由 quick_fill_level_controls 追加在末尾，CSS 排到标题下）；它已含「默认上级」与「当前剧本国家」。 -->
+                    <div class="dock-popover-title" data-i18n="Double-Click Quick Fill">Double-Click Quick Fill</div>
                     <div class="dock-popover-copy">
-                      <div class="dock-popover-title" data-i18n="Double-Click Quick Fill">Double-Click Quick Fill</div>
-                      <div class="dock-popover-hint" data-i18n="Shift + double-click: country. Space + double-click: parent. G: next level.">Shift + double-click: country. Space + double-click: parent. G: next level.</div>
                       <div id="dockQuickFillHint" class="dock-popover-hint" data-i18n="Single-click: one subdivision | Double-click: parent">Single-click: one subdivision | Double-click: parent</div>
-                    </div>
-                    <div class="mode-toggle-row dock-paint-toggle-row" role="group" data-i18n-aria-label="Double-click quick fill scope">
-                      <button id="quickFillParentBtn" type="button" class="mode-toggle-btn" data-i18n="By Parent">By Parent</button>
-                      <button id="quickFillCountryBtn" type="button" class="mode-toggle-btn" data-i18n="By Country">By Country</button>
+                      <div class="dock-popover-hint dock-popover-shortcuts" data-i18n="Shift + double-click: country. Space + double-click: parent. G: next level.">Shift + double-click: country. Space + double-click: parent. G: next level.</div>
                     </div>
                 </div>
                 </div>
@@ -2640,6 +2645,13 @@
                     <p class="inspector-form-hint"><span data-i18n="Automatic country name">Automatic country name</span> · <span id="countryLabelStatus"></span></p>
                     <button id="convertCountryLabel" type="button" class="sidebar-action-secondary" data-i18n="Convert to editable text" hidden>Convert to editable text</button>
                     <div id="countryTerritoryStats" class="country-select-meta"></div>
+                    <!-- 定位与还原颜色跟着国名这一组，不再落在城市折叠区之后。「在地图上定位」由国家检查器追加到这里。 -->
+                    <div id="countryQuickActions" class="inspector-form-actions">
+                      <button id="resetCountryOverrides" type="button" class="sidebar-action-secondary" disabled>
+                        <span data-i18n="Restore original country color">Restore original country color</span>
+                        <span data-reset-count>(0)</span>
+                      </button>
+                    </div>
                   </div>
                   <div id="countryPoliticalFields" class="inspector-form-group" hidden>
                     <label class="inspector-form-field"><span class="inspector-form-label" data-i18n="Alliance">Alliance</span><select id="countryAlliance" class="select-input"></select></label>
@@ -2692,10 +2704,6 @@
                       </div>
                     </div>
                   </details>
-                  <button id="resetCountryOverrides" type="button" class="sidebar-action-secondary" disabled>
-                    <span data-i18n="Restore original country color">Restore original country color</span>
-                    <span data-reset-count>(0)</span>
-                  </button>
                   <div id="countryInspectorColorRow" class="inspector-color-row mt-3 hidden">
                     <div class="inspector-color-row-main mt-2">
                       <button
