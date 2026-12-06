@@ -55,6 +55,7 @@ SHORT_NAMES = {
 # TNO's "Germany" is the Greater German Reich; Modern World keeps its plain name.
 STATE_SHORT_NAMES = {"1962": {"Germany": ("Greater German Reich", "大日耳曼国")}}
 PREFIXES = ("Kingdom of ", "Republic of ", "Principality of ", "Grand Duchy of ", "Tsardom of ", "Hellenic ")
+GEO_LOCALES = REPO_ROOT / "data" / "i18n" / "locales_baseline.json"
 RAIL_CATALOG = REPO_ROOT / "data" / "transport_layers" / "global_rail" / "catalog.json"
 RAIL_REGIONAL_MIN_DEGREES = 0.12
 RAIL_CHUNKS = 12  # compound paths, main lines first; the page draws them in order
@@ -62,23 +63,18 @@ CITY_LIMIT = 46
 # Aggregate tiers the editor hides where detailed districts exist (INTERACTIVE_AGGREGATE_TIER_FILTERS).
 AGGREGATE_TIERS = {"GB": ("nuts1_basic",), "GR": ("adm1_basic",)}
 OWNER_SNAP_DEGREES = 0.5  # nearest-feature fallback when topologies disagree on a coastline
+SAME_PARCEL_TOLERANCE = 0.02  # symmetric-difference share under which a state's parcel counts as the base one
+OVERLAY_GRID = 1e-6  # degrees; base parcels and cuts share this grid so neighbours keep identical edges
 CITY_MIN_DISTANCE_PX = 34.0
 GAP_MAX_AREA = 0.05  # square degrees; larger holes are lakes unless thinner than GAP_MAX_WIDTH
 GAP_MAX_WIDTH = 0.02
 BORDER_PROBE_DEGREES = 1e-5
 SHELL_FOLLOW_MAX_AREA = 0.2  # square degrees
-NEIGHBOUR_DEGREES = 0.05
 COAST_BAND_DEGREES = 0.002
-# Stage palette (OKLCH): game hues, lifted so dark colours read on the dark sea.
+# Stage palette: the editor's own country colours. Only near-black colours are
+# lifted (OKLCH lightness, same hue and chroma) so they still read on the dark sea.
 FALLBACK_COLOUR = "#3a4a45"
-MIN_LIGHTNESS, MAX_LIGHTNESS = 0.5, 0.86
-GREY_CHROMA = 0.015  # below this a colour is a deliberate grey and stays one
-CHROMA_LIFT, MAX_CHROMA = 1.2, 0.17
-# Overlord -> its own lightness; subjects take distinct steps around it.
-SPHERES = {"GER": 0.47}
-SPHERE_LIGHTNESS = (0.55, 0.62, 0.69, 0.76)
-SPHERE_MIN_STEP = 0.07
-SPHERE_MIN_CHROMA = 0.035
+MIN_LIGHTNESS = 0.36
 # (state id, family, manifest). The first three drive the history scrubber.
 STATES = (
     ("1936", "HOI4", hero.HERO_SCENARIOS[1].manifest_path),
@@ -91,13 +87,9 @@ STATES = (
 def load_state(manifest_path):
     paths = hero.scenario_paths(manifest_path)
     countries = hero.read_json(paths["countries"])["countries"]
+    # Owners exactly as the editor paints them: a Generalbezirk keeps its own
+    # owner instead of being folded into its Reichskommissariat.
     owners = hero.read_json(paths["owners"])["owners"]
-    # The stage shows a sphere's members, not their internal districts: a
-    # subject of a subject (a Generalbezirk) is drawn as its Reichskommissariat.
-    def stage_owner(tag):
-        parent = countries.get(tag, {}).get("parent_owner_tag")
-        return parent if countries.get(parent, {}).get("parent_owner_tag") in SPHERES else tag
-    owners = {feature_id: stage_owner(tag) for feature_id, tag in owners.items()}
     return paths, countries, owners
 
 
@@ -137,44 +129,47 @@ def oklch_to_hex(lightness: float, chroma: float, hue: float) -> str:
         chroma *= 0.96
 
 
-def stage_colour(color: str, lightness: float | None = None, min_chroma: float = 0.0) -> str:
-    """A game colour lifted for the dark stage: same hue, lightness and chroma kept in range."""
-    source_lightness, chroma, hue = hex_to_oklch(color)
-    if chroma >= GREY_CHROMA:
-        chroma = min(max(chroma * CHROMA_LIFT, min_chroma), MAX_CHROMA)
-    lightness = lightness if lightness is not None else min(max(source_lightness, MIN_LIGHTNESS), MAX_LIGHTNESS)
-    return oklch_to_hex(lightness, chroma, hue)
+def stage_colour(color: str) -> str:
+    """The editor colour, with near-black colours lifted just enough to read on the dark stage."""
+    lightness, chroma, hue = hex_to_oklch(color)
+    return color.lower() if lightness >= MIN_LIGHTNESS else oklch_to_hex(MIN_LIGHTNESS, chroma, hue)
 
 
-def stage_palette(countries: dict, neighbours: dict) -> dict:
-    """Every tag's stage colour in one state.
-
-    A sphere (an overlord and its subjects) keeps each member's own hue, but
-    the game draws them as near-identical greys; members get lightness steps
-    so that no two neighbours share one.
-    """
+def stage_palette(countries: dict) -> dict:
+    """Every tag's stage colour in one state: the same colours the editor paints."""
     palette = defaultdict(lambda: stage_colour(FALLBACK_COLOUR))
     for tag, country in countries.items():
         palette[tag] = stage_colour(hero.clamp_hex(country.get("color_hex"), FALLBACK_COLOUR))
-    for overlord, overlord_lightness in SPHERES.items():
-        if overlord not in countries:
-            continue
-        palette[overlord] = stage_colour(hero.clamp_hex(countries[overlord].get("color_hex"), FALLBACK_COLOUR), overlord_lightness)
-        assigned = {overlord: overlord_lightness}
-        subjects = [tag for tag, country in countries.items() if country.get("parent_owner_tag") == overlord]
-        # Most-connected first, so the crowded middle gets the widest steps.
-        for tag in sorted(subjects, key=lambda tag: (-len(neighbours.get(tag, ())), tag)):
-            near = [assigned[other] for other in neighbours.get(tag, ()) if other in assigned]
-            # A step that already reads as different is enough; then stay close to the overlord.
-            assigned[tag] = max(SPHERE_LIGHTNESS, key=lambda level: (min([SPHERE_MIN_STEP, *(abs(level - other) for other in near)]), -abs(level - overlord_lightness)))
-            palette[tag] = stage_colour(hero.clamp_hex(countries[tag].get("color_hex"), FALLBACK_COLOUR), assigned[tag], SPHERE_MIN_CHROMA)
     return palette
+
+
+def areal(geometry):
+    """Only the polygons, valid on the overlay grid: fixed-grid overlays reject the
+    stray lines make_valid can leave and parts that overlap once snapped."""
+    parts = [part for part in hero.polygon_parts(geometry) if not part.is_empty]
+    polygons = parts[0] if len(parts) == 1 else MultiPolygon(parts)
+    if not parts:
+        return polygons
+    snapped = shapely.set_precision(shapely.make_valid(polygons), OVERLAY_GRID)
+    return MultiPolygon(hero.polygon_parts(snapped)) if snapped.geom_type == "GeometryCollection" else snapped
+
+
+_GEO_ZH: dict | None = None
+
+
+def geo_zh(name: str) -> str | None:
+    """The editor's Chinese name for a country, for countries.json entries without display_name_zh."""
+    global _GEO_ZH
+    if _GEO_ZH is None:
+        geo = hero.read_json(GEO_LOCALES).get("geo") or {}
+        _GEO_ZH = {key: value.get("zh") for key, value in geo.items() if isinstance(value, dict) and value.get("zh")}
+    return _GEO_ZH.get(name)
 
 
 def short_names(country: dict, tag: str, state: str) -> tuple[str, str]:
     full_name = country.get("display_name") or tag
     names = {**SHORT_NAMES, **STATE_SHORT_NAMES.get(state, {})}
-    name_en, name_zh = names.get(full_name, (full_name, country.get("display_name_zh") or full_name))
+    name_en, name_zh = names.get(full_name, (full_name, country.get("display_name_zh") or geo_zh(full_name) or full_name))
     for prefix in PREFIXES:
         if name_en.startswith(prefix):
             name_en = name_en[len(prefix):]
@@ -404,17 +399,6 @@ def resolve_overlaps(features: list[tuple[str, object]]) -> list[tuple[str, obje
     return resolved
 
 
-def owner_neighbours(owner_shapes: dict) -> dict:
-    tags = [tag for tag in owner_shapes if tag]
-    tree = STRtree([owner_shapes[tag] for tag in tags])
-    neighbours = defaultdict(set)
-    for tag in tags:
-        for index in tree.query(owner_shapes[tag].buffer(NEIGHBOUR_DEGREES), predicate="intersects"):
-            if tags[int(index)] != tag:
-                neighbours[tag].add(tags[int(index)])
-    return neighbours
-
-
 def atlantropa_layers(canvas, clip, tno_state) -> tuple[dict, dict]:
     """TNO's Atlantropa: shoals keep their own look, land takes its owner's colour (as in the editor).
 
@@ -465,7 +449,10 @@ def build(output: Path = OUTPUT) -> dict:
         geometry = hero.renderable_geometry(shape(feature["geometry"]))
         if geometry.is_empty or not geometry.intersects(clip):
             continue
-        (underlays if is_shell_fallback(properties) else base_features).append((properties.get("id"), geometry.intersection(clip)))
+        geometry = shapely.set_precision(geometry.intersection(clip), OVERLAY_GRID)
+        if geometry.is_empty:
+            continue
+        (underlays if is_shell_fallback(properties) else base_features).append((properties.get("id"), geometry))
     # Same paint order as the editor: shell fallbacks underneath, detail on top.
     underlay_ids = {feature_id for feature_id, _geometry in underlays}
     base_features = resolve_overlaps(underlays + base_features)
@@ -474,9 +461,10 @@ def build(output: Path = OUTPUT) -> dict:
         """Owner by feature ID, else the owner of this state's feature under a representative point.
 
         TNO replaces Mediterranean islands with Atlantropa land, so its owned
-        Atlantropa land joins the candidate features.
+        Atlantropa land joins the candidate features. Also returns cut(), which
+        splits a base feature along this state's own country borders.
         """
-        geometries, tags = [], []
+        geometries, tags, by_id = [], [], {}
         candidates = list(hero.topology_features(paths["runtime_topology"], "political"))
         if "atlantropa_topology" in paths:
             candidates += [
@@ -486,10 +474,11 @@ def build(output: Path = OUTPUT) -> dict:
         for feature in candidates:
             feature_id = (feature.get("properties") or {}).get("id")
             if feature_id in owners and feature.get("geometry"):
-                geometry = hero.renderable_geometry(shape(feature["geometry"]))
+                geometry = areal(hero.renderable_geometry(shape(feature["geometry"])))
                 if not geometry.is_empty and geometry.intersects(clip):
                     geometries.append(geometry)
                     tags.append(owners[feature_id])
+                    by_id[feature_id] = geometry
         tree = STRtree(geometries)
 
         def lookup(feature_id, geometry):
@@ -505,14 +494,55 @@ def build(output: Path = OUTPUT) -> dict:
                 return tags[int(index)]
             return None
 
-        return lookup
+        def split(feature_id, geometry):
+            """(owner, piece) pairs: the whole feature when this state has the same parcel,
+            else the feature split by this state's own parcels. Scenarios refine parcels on
+            their own (TNO re-derives its borders), so a base parcel can straddle a border.
+            Overlays run on a fixed grid (snap rounding), which cannot fail to node."""
+            geometry = areal(geometry)
+            same = by_id.get(feature_id)
+            if same is not None and geometry.symmetric_difference(same, grid_size=OVERLAY_GRID).area <= SAME_PARCEL_TOLERANCE * geometry.area:
+                return [(owners[feature_id], geometry)]
+            grouped = defaultdict(list)
+            for index in tree.query(geometry, predicate="intersects"):
+                piece = areal(geometry.intersection(geometries[int(index)], grid_size=OVERLAY_GRID))
+                if piece.area > geometry.area * 1e-4:
+                    grouped[tags[int(index)]].append(piece)
+            if not grouped:
+                return [(lookup(feature_id, geometry), geometry)]
+            if len(grouped) == 1:
+                return [(next(iter(grouped)), geometry)]
+            pieces = [(tag, areal(shapely.union_all(parts, grid_size=OVERLAY_GRID))) for tag, parts in grouped.items()]
+            # Where this state has no land (its coast differs), the rest keeps the ID/point owner.
+            covered = shapely.union_all([piece for _tag, piece in pieces], grid_size=OVERLAY_GRID)
+            rest = areal(geometry.difference(covered, grid_size=OVERLAY_GRID))
+            if not rest.is_empty and rest.area > geometry.area * 1e-3:
+                pieces.append((lookup(feature_id, rest), rest))
+            return pieces
 
-    lookups = [owner_lookup(paths, owners) for paths, _countries, owners in states]
+        def cut(feature_id, geometry):
+            try:
+                return split(feature_id, geometry)
+            except GEOSException:
+                # A parcel the overlay cannot node keeps its ID/point owner whole.
+                return [(lookup(feature_id, geometry), geometry)]
+
+        return lookup, cut
+
+    owner_sources = [owner_lookup(paths, owners) for paths, _countries, owners in states]
+    lookups = [lookup for lookup, _cut in owner_sources]
     atoms = defaultdict(list)
-    detail = [(feature_id, geometry) for feature_id, geometry in base_features if feature_id not in underlay_ids]
-    detail_keys = [tuple(lookup(feature_id, geometry) for lookup in lookups) for feature_id, geometry in detail]
-    for key, (_feature_id, geometry) in zip(detail_keys, detail):
-        atoms[key].append(geometry)
+    detail, detail_keys = [], []
+    for feature_id, geometry in base_features:
+        if feature_id in underlay_ids:
+            continue
+        parts = [((), geometry)]
+        for _lookup, cut in owner_sources:
+            parts = [(key + (tag,), piece) for key, part in parts for tag, piece in cut(feature_id, part)]
+        for key, piece in parts:
+            detail.append((feature_id, piece))
+            detail_keys.append(key)
+            atoms[key].append(piece)
     # What detail leaves of a shell fills the gaps between datasets, and the shell's
     # own owner can be wrong there (Ukraine's shells are Soviet in 1936, under Polish
     # Galicia), so a small piece follows the detail it borders most. Large shells
@@ -552,7 +582,7 @@ def build(output: Path = OUTPUT) -> dict:
                 by_owner[tag].append(geometry)
         owner_shapes = {tag: hero.canonicalize_hero_geometry(unary_union(parts)) for tag, parts in by_owner.items()}
         owner_shapes_by_state.append(owner_shapes)
-        palettes.append(stage_palette(states[year_index][1], owner_neighbours(owner_shapes)))
+        palettes.append(stage_palette(states[year_index][1]))
 
     atom_records = []
     for key, merged in zip(keys, merged_list):
@@ -582,6 +612,9 @@ def build(output: Path = OUTPUT) -> dict:
     for year_index, owner_shapes in enumerate(owner_shapes_by_state):
         coast_band = (coast_1962 if year_index == 2 else coast).buffer(COAST_BAND_DEGREES)
         boundary = unary_union([geometry.boundary for geometry in owner_shapes.values()]).difference(coast_band).intersection(clip)
+        # unary_union returns every shared edge as its own two-point segment; join them
+        # into continuous lines first, or MIN_LINE_PX drops the short ones and borders dash.
+        boundary = shapely.line_merge(boundary) if boundary.geom_type == "MultiLineString" else boundary
         borders.append(" ".join(project_lines(boundary, canvas)))
 
         year_labels = []
