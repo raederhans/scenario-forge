@@ -1,0 +1,3133 @@
+{
+  "version": 1,
+  "scenario_id": "modern_world",
+  "generated_at": "",
+  "tags": {
+    "FR": {
+      "tag": "FR",
+      "districts": {
+        "FR_Alsace": {
+          "district_id": "FR_Alsace",
+          "name_en": "Alsace",
+          "name_zh": "阿尔萨斯",
+          "feature_ids": [
+            "FR_ARR_67002",
+            "FR_ARR_67003",
+            "FR_ARR_67004",
+            "FR_ARR_67005",
+            "FR_ARR_67008",
+            "FR_ARR_68001",
+            "FR_ARR_68002",
+            "FR_ARR_68004",
+            "FR_ARR_68006"
+          ]
+        },
+        "FR_Aquitaine": {
+          "district_id": "FR_Aquitaine",
+          "name_en": "Aquitaine",
+          "name_zh": "阿基坦",
+          "feature_ids": [
+            "FR_ARR_24002",
+            "FR_ARR_24004",
+            "FR_ARR_33002",
+            "FR_ARR_33003",
+            "FR_ARR_33006",
+            "FR_ARR_47001",
+            "FR_ARR_47002",
+            "FR_ARR_47003",
+            "FR_ARR_47004",
+            "FR_ARR_64001",
+            "FR_ARR_64002",
+            "FR_ARR_64003",
+            "FR_MRG_591a9d51c535",
+            "FR_MRG_5b351c0f453a",
+            "FR_MRG_8e9054e07aa6"
+          ]
+        },
+        "FR_Auvergne": {
+          "district_id": "FR_Auvergne",
+          "name_en": "Auvergne",
+          "name_zh": "奥弗涅",
+          "feature_ids": [
+            "FR_ARR_03003",
+            "FR_ARR_15003",
+            "FR_ARR_43001",
+            "FR_ARR_43002",
+            "FR_ARR_43003",
+            "FR_ARR_63002",
+            "FR_MRG_c20888c67931",
+            "FR_MRG_e9f7d6aaa46e",
+            "FR_MRG_edac1467130b",
+            "FR_MRG_fe4c24f6c0af"
+          ]
+        },
+        "FR_Bourgogne": {
+          "district_id": "FR_Bourgogne",
+          "name_en": "Bourgogne",
+          "name_zh": "勃艮第",
+          "feature_ids": [
+            "FR_ARR_21001",
+            "FR_ARR_21002",
+            "FR_ARR_21003",
+            "FR_ARR_58001",
+            "FR_ARR_58002",
+            "FR_ARR_58003",
+            "FR_ARR_58004",
+            "FR_ARR_71003",
+            "FR_ARR_71004",
+            "FR_ARR_71005",
+            "FR_ARR_89001",
+            "FR_ARR_89002",
+            "FR_ARR_89003",
+            "FR_MRG_8cd54e74f796"
+          ]
+        },
+        "FR_Bretagne": {
+          "district_id": "FR_Bretagne",
+          "name_en": "Bretagne Region",
+          "name_zh": "布列塔尼大区",
+          "feature_ids": [
+            "FR_ARR_22001",
+            "FR_ARR_22003",
+            "FR_ARR_29001",
+            "FR_ARR_35001",
+            "FR_ARR_35002",
+            "FR_ARR_35003",
+            "FR_ARR_35004",
+            "FR_ARR_56001",
+            "FR_ARR_56002",
+            "FR_ARR_56003",
+            "FR_MRG_5b1fca32ff2c",
+            "FR_MRG_6d703ee3f8dc"
+          ]
+        },
+        "FR_Centre_Val_de_Loire": {
+          "district_id": "FR_Centre_Val_de_Loire",
+          "name_en": "Centre-Val de Loire Region",
+          "name_zh": "中央-卢瓦尔河谷大区",
+          "feature_ids": [
+            "FR_ARR_18001",
+            "FR_ARR_18002",
+            "FR_ARR_18003",
+            "FR_ARR_28001",
+            "FR_ARR_28002",
+            "FR_ARR_28003",
+            "FR_ARR_28004",
+            "FR_ARR_36001",
+            "FR_ARR_36002",
+            "FR_ARR_36003",
+            "FR_ARR_36004",
+            "FR_ARR_37001",
+            "FR_ARR_37002",
+            "FR_ARR_37003",
+            "FR_ARR_41001",
+            "FR_ARR_41002",
+            "FR_ARR_41003",
+            "FR_ARR_45001",
+            "FR_ARR_45002",
+            "FR_ARR_45003"
+          ]
+        },
+        "FR_Champagne_Ardenne": {
+          "district_id": "FR_Champagne_Ardenne",
+          "name_en": "Champagne-Ardenne",
+          "name_zh": "香槟-阿登",
+          "feature_ids": [
+            "FR_ARR_08001",
+            "FR_ARR_08002",
+            "FR_ARR_08003",
+            "FR_ARR_08004",
+            "FR_ARR_10001",
+            "FR_ARR_10002",
+            "FR_ARR_10003",
+            "FR_ARR_51001",
+            "FR_ARR_51002",
+            "FR_ARR_51003",
+            "FR_ARR_51004",
+            "FR_ARR_52001",
+            "FR_ARR_52002",
+            "FR_ARR_52003"
+          ]
+        },
+        "FR_Franche_Comte": {
+          "district_id": "FR_Franche_Comte",
+          "name_en": "Franche-Comté",
+          "name_zh": "弗朗什-孔泰",
+          "feature_ids": [
+            "FR_ARR_25001",
+            "FR_ARR_25002",
+            "FR_ARR_25003",
+            "FR_ARR_39001",
+            "FR_ARR_39002",
+            "FR_ARR_39003",
+            "FR_ARR_70001",
+            "FR_ARR_70002",
+            "FR_ARR_90001"
+          ]
+        },
+        "FR_Ile_de_France": {
+          "district_id": "FR_Ile_de_France",
+          "name_en": "Ile-de-France Region",
+          "name_zh": "法兰西岛大区",
+          "feature_ids": [
+            "FR_ARR_75001__SPLIT_RIVE_DROITE",
+            "FR_ARR_75001__SPLIT_RIVE_GAUCHE",
+            "FR_ARR_77001",
+            "FR_ARR_77002",
+            "FR_ARR_77003",
+            "FR_ARR_77004",
+            "FR_ARR_77005",
+            "FR_ARR_78001",
+            "FR_ARR_78002",
+            "FR_ARR_78003",
+            "FR_ARR_78004",
+            "FR_ARR_91001",
+            "FR_ARR_91002",
+            "FR_ARR_91003",
+            "FR_ARR_92001",
+            "FR_ARR_92002",
+            "FR_ARR_92003",
+            "FR_ARR_93001",
+            "FR_ARR_93002",
+            "FR_ARR_93003",
+            "FR_ARR_94001",
+            "FR_ARR_94002",
+            "FR_ARR_94003",
+            "FR_ARR_95001",
+            "FR_ARR_95002",
+            "FR_ARR_95003"
+          ]
+        },
+        "FR_Languedoc_Roussillon": {
+          "district_id": "FR_Languedoc_Roussillon",
+          "name_en": "Languedoc-Roussillon",
+          "name_zh": "朗格多克-鲁西永",
+          "feature_ids": [
+            "FR_ARR_11003",
+            "FR_ARR_30002",
+            "FR_ARR_34001",
+            "FR_ARR_34002",
+            "FR_ARR_34003",
+            "FR_ARR_48001",
+            "FR_ARR_48002",
+            "FR_ARR_66001",
+            "FR_ARR_66002",
+            "FR_ARR_66003",
+            "FR_MRG_b062e98b7497",
+            "FR_MRG_c84e32333c8a"
+          ]
+        },
+        "FR_Limousin": {
+          "district_id": "FR_Limousin",
+          "name_en": "Limousin",
+          "name_zh": "利穆赞",
+          "feature_ids": [
+            "FR_ARR_87001",
+            "FR_ARR_87002",
+            "FR_ARR_87003",
+            "FR_MRG_71a8637a4772",
+            "FR_MRG_c20845af3938"
+          ]
+        },
+        "FR_Lorraine": {
+          "district_id": "FR_Lorraine",
+          "name_en": "Lorraine",
+          "name_zh": "洛林",
+          "feature_ids": [
+            "FR_ARR_54001",
+            "FR_ARR_54002",
+            "FR_ARR_54003",
+            "FR_ARR_54004",
+            "FR_ARR_55001",
+            "FR_ARR_55002",
+            "FR_ARR_55003",
+            "FR_ARR_57003",
+            "FR_ARR_57005",
+            "FR_ARR_57006",
+            "FR_ARR_57007",
+            "FR_ARR_57009",
+            "FR_ARR_88001",
+            "FR_ARR_88002",
+            "FR_ARR_88003"
+          ]
+        },
+        "FR_Midi_Pyrenees": {
+          "district_id": "FR_Midi_Pyrenees",
+          "name_en": "Midi-Pyrénées",
+          "name_zh": "南部-比利牛斯",
+          "feature_ids": [
+            "FR_ARR_09001",
+            "FR_ARR_09002",
+            "FR_ARR_09003",
+            "FR_ARR_12001",
+            "FR_ARR_12002",
+            "FR_ARR_12003",
+            "FR_ARR_31001",
+            "FR_ARR_31002",
+            "FR_ARR_31003__SPLIT_EAST",
+            "FR_ARR_31003__SPLIT_WEST",
+            "FR_ARR_46001",
+            "FR_ARR_46002",
+            "FR_ARR_46003",
+            "FR_ARR_65001",
+            "FR_ARR_65002",
+            "FR_ARR_65003",
+            "FR_MRG_0d1fb06c5ad5",
+            "FR_MRG_d292a0ff7a4c",
+            "FR_MRG_fcb0087ac12e"
+          ]
+        },
+        "FR_Nord_Pas_de_Calais": {
+          "district_id": "FR_Nord_Pas_de_Calais",
+          "name_en": "Nord-Pas-de-Calais",
+          "name_zh": "北部-加来海峡",
+          "feature_ids": [
+            "FR_ARR_59001",
+            "FR_ARR_59002",
+            "FR_ARR_59003",
+            "FR_ARR_59004",
+            "FR_ARR_59005",
+            "FR_ARR_59006",
+            "FR_ARR_62001",
+            "FR_ARR_62002",
+            "FR_ARR_62004",
+            "FR_ARR_62007",
+            "FR_MRG_7c681aa2032e"
+          ]
+        },
+        "FR_Normandie": {
+          "district_id": "FR_Normandie",
+          "name_en": "Normandie Region",
+          "name_zh": "诺曼底大区",
+          "feature_ids": [
+            "FR_ARR_14001",
+            "FR_ARR_14002",
+            "FR_ARR_14003",
+            "FR_ARR_14004",
+            "FR_ARR_27001",
+            "FR_ARR_27002",
+            "FR_ARR_27003",
+            "FR_ARR_50001",
+            "FR_ARR_50002",
+            "FR_ARR_76001",
+            "FR_ARR_76002",
+            "FR_ARR_76003__SPLIT_NORTH",
+            "FR_ARR_76003__SPLIT_SOUTH",
+            "FR_MRG_a3ac3f104566",
+            "FR_MRG_ef55d0091c1e"
+          ]
+        },
+        "FR_Pays_de_la_Loire": {
+          "district_id": "FR_Pays_de_la_Loire",
+          "name_en": "Pays de la Loire Region",
+          "name_zh": "卢瓦尔河地区大区",
+          "feature_ids": [
+            "FR_ARR_44002",
+            "FR_ARR_44003",
+            "FR_ARR_44005",
+            "FR_ARR_49001",
+            "FR_ARR_49002",
+            "FR_ARR_49003",
+            "FR_ARR_49004",
+            "FR_ARR_53001",
+            "FR_ARR_53002",
+            "FR_ARR_53003",
+            "FR_ARR_72001",
+            "FR_ARR_72002",
+            "FR_ARR_72003",
+            "FR_ARR_85001",
+            "FR_ARR_85002",
+            "FR_ARR_85003"
+          ]
+        },
+        "FR_Picardie": {
+          "district_id": "FR_Picardie",
+          "name_en": "Picardie",
+          "name_zh": "皮卡第",
+          "feature_ids": [
+            "FR_ARR_02001",
+            "FR_ARR_02002",
+            "FR_ARR_02003",
+            "FR_ARR_02004",
+            "FR_ARR_02005",
+            "FR_ARR_60001",
+            "FR_ARR_60002",
+            "FR_ARR_60003",
+            "FR_ARR_60004",
+            "FR_ARR_80001",
+            "FR_ARR_80002",
+            "FR_ARR_80003",
+            "FR_ARR_80004"
+          ]
+        },
+        "FR_Poitou_Charentes": {
+          "district_id": "FR_Poitou_Charentes",
+          "name_en": "Poitou-Charentes",
+          "name_zh": "普瓦图-夏朗德",
+          "feature_ids": [
+            "FR_ARR_16001",
+            "FR_ARR_16002",
+            "FR_ARR_16003",
+            "FR_ARR_17001",
+            "FR_ARR_17003",
+            "FR_ARR_79001",
+            "FR_ARR_79002",
+            "FR_ARR_79003",
+            "FR_ARR_86002",
+            "FR_MRG_294761d79cca",
+            "FR_MRG_a48d5d8654a9"
+          ]
+        },
+        "FR_Provence_Alpes_Cote_d_Azur": {
+          "district_id": "FR_Provence_Alpes_Cote_d_Azur",
+          "name_en": "Provence-Alpes-Cote d'Azur Region",
+          "name_zh": "普罗旺斯-阿尔卑斯-蓝色海岸大区",
+          "feature_ids": [
+            "FR_ARR_04001",
+            "FR_ARR_04002",
+            "FR_ARR_04003",
+            "FR_ARR_04004",
+            "FR_ARR_05001",
+            "FR_ARR_05002",
+            "FR_ARR_06001",
+            "FR_ARR_06002",
+            "FR_ARR_13001",
+            "FR_ARR_13003",
+            "FR_ARR_83002",
+            "FR_MRG_8a5ec14e81e7",
+            "FR_MRG_af825dbec142",
+            "FR_MRG_d4fcb61264f5"
+          ]
+        },
+        "FR_Rhone_Alpes": {
+          "district_id": "FR_Rhone_Alpes",
+          "name_en": "Rhône-Alpes",
+          "name_zh": "罗讷-阿尔卑斯",
+          "feature_ids": [
+            "FR_ARR_01001",
+            "FR_ARR_01002",
+            "FR_ARR_01003",
+            "FR_ARR_01004",
+            "FR_ARR_07001",
+            "FR_ARR_07002",
+            "FR_ARR_07003",
+            "FR_ARR_26002",
+            "FR_ARR_38001",
+            "FR_ARR_38002",
+            "FR_ARR_38003",
+            "FR_ARR_42001",
+            "FR_ARR_42002",
+            "FR_ARR_42003",
+            "FR_ARR_69001__SPLIT_EAST",
+            "FR_ARR_69001__SPLIT_WEST",
+            "FR_ARR_69002",
+            "FR_ARR_73001",
+            "FR_ARR_73002",
+            "FR_ARR_73003",
+            "FR_ARR_74001",
+            "FR_ARR_74002",
+            "FR_ARR_74003",
+            "FR_ARR_74004",
+            "FR_MRG_0a0901a977d5"
+          ]
+        }
+      }
+    },
+    "DE": {
+      "tag": "DE",
+      "districts": {
+        "DE11": {
+          "district_id": "DE11",
+          "name_en": "Stuttgart",
+          "name_zh": "斯图加特",
+          "feature_ids": [
+            "DE111",
+            "DE11B",
+            "DE_MRG_f34d2e45905c"
+          ]
+        },
+        "DE12": {
+          "district_id": "DE12",
+          "name_en": "Karlsruhe",
+          "name_zh": "卡尔斯鲁厄",
+          "feature_ids": [
+            "DE121",
+            "DE122",
+            "DE123",
+            "DE124",
+            "DE125",
+            "DE126",
+            "DE128",
+            "DE_MRG_976ddeb64a7e"
+          ]
+        },
+        "DE13": {
+          "district_id": "DE13",
+          "name_en": "Freiburg",
+          "name_zh": "弗赖堡",
+          "feature_ids": [
+            "DE131",
+            "DE132",
+            "DE133",
+            "DE134",
+            "DE136",
+            "DE137",
+            "DE138",
+            "DE139",
+            "DE13A"
+          ]
+        },
+        "DE14": {
+          "district_id": "DE14",
+          "name_en": "Tübingen",
+          "name_zh": "蒂宾根",
+          "feature_ids": [
+            "DE144",
+            "DE145",
+            "DE146",
+            "DE147",
+            "DE148",
+            "DE149",
+            "DE_MRG_22c9cf77ef75"
+          ]
+        },
+        "DE21": {
+          "district_id": "DE21",
+          "name_en": "Oberbayern",
+          "name_zh": "上巴伐利亚",
+          "feature_ids": [
+            "DE211",
+            "DE212",
+            "DE213",
+            "DE214",
+            "DE215",
+            "DE216",
+            "DE219",
+            "DE21D",
+            "DE21F",
+            "DE21I",
+            "DE21J",
+            "DE21K",
+            "DE21M",
+            "DE_MRG_3fb6d34d5cec",
+            "DE_MRG_bd0cf439de30",
+            "DE_MRG_bf419442ff08",
+            "DE_MRG_ec3ed49e067c"
+          ]
+        },
+        "DE22": {
+          "district_id": "DE22",
+          "name_en": "Niederbayern",
+          "name_zh": "下巴伐利亚",
+          "feature_ids": [
+            "DE222",
+            "DE223",
+            "DE224",
+            "DE225",
+            "DE226",
+            "DE228",
+            "DE229",
+            "DE22A",
+            "DE22B",
+            "DE_MRG_d4ab7c811a60"
+          ]
+        },
+        "DE23": {
+          "district_id": "DE23",
+          "name_en": "Oberpfalz",
+          "name_zh": "上普法尔茨",
+          "feature_ids": [
+            "DE232",
+            "DE233",
+            "DE235",
+            "DE236",
+            "DE237",
+            "DE238",
+            "DE239",
+            "DE23A",
+            "DE_MRG_73019c3017aa"
+          ]
+        },
+        "DE24": {
+          "district_id": "DE24",
+          "name_en": "Oberfranken",
+          "name_zh": "上弗兰肯",
+          "feature_ids": [
+            "DE243",
+            "DE244",
+            "DE247",
+            "DE249",
+            "DE24A",
+            "DE24D",
+            "DE_MRG_22b5c35ff0db",
+            "DE_MRG_348581c848f8"
+          ]
+        },
+        "DE25": {
+          "district_id": "DE25",
+          "name_en": "Mittelfranken",
+          "name_zh": "中弗兰肯",
+          "feature_ids": [
+            "DE251",
+            "DE252",
+            "DE253",
+            "DE254",
+            "DE255",
+            "DE256",
+            "DE259",
+            "DE25A",
+            "DE_MRG_08a36bff89a0",
+            "DE_MRG_88b2cc10d998"
+          ]
+        },
+        "DE26": {
+          "district_id": "DE26",
+          "name_en": "Unterfranken",
+          "name_zh": "下弗兰肯",
+          "feature_ids": [
+            "DE261",
+            "DE263",
+            "DE264",
+            "DE265",
+            "DE266",
+            "DE267",
+            "DE269",
+            "DE26A",
+            "DE26C",
+            "DE_MRG_d7270b2f4f53"
+          ]
+        },
+        "DE27": {
+          "district_id": "DE27",
+          "name_en": "Schwaben",
+          "name_zh": "施瓦本",
+          "feature_ids": [
+            "DE271",
+            "DE272",
+            "DE273",
+            "DE274",
+            "DE275",
+            "DE276",
+            "DE277",
+            "DE278",
+            "DE279",
+            "DE27A",
+            "DE27B",
+            "DE27C",
+            "DE27D",
+            "DE27E"
+          ]
+        },
+        "DE91": {
+          "district_id": "DE91",
+          "name_en": "Braunschweig",
+          "name_zh": "不伦瑞克",
+          "feature_ids": [
+            "DE_MRG_ad30df0f83f2",
+            "DE_MRG_b3d2cb60c548"
+          ]
+        },
+        "DE92": {
+          "district_id": "DE92",
+          "name_en": "Hannover",
+          "name_zh": "汉诺威",
+          "feature_ids": [
+            "DE929",
+            "DE_MRG_7165d0e64b22",
+            "DE_MRG_9f7a3fcacc08"
+          ]
+        },
+        "DE93": {
+          "district_id": "DE93",
+          "name_en": "Lüneburg",
+          "name_zh": "吕讷堡",
+          "feature_ids": [
+            "DE933",
+            "DE934",
+            "DE935",
+            "DE936",
+            "DE_MRG_6939ec6a71b5",
+            "DE_MRG_698a45847033"
+          ]
+        },
+        "DE94": {
+          "district_id": "DE94",
+          "name_en": "Weser-Ems",
+          "name_zh": "威悉-埃姆斯",
+          "feature_ids": [
+            "DE949",
+            "DE94B",
+            "DE94C",
+            "DE_MRG_49bfd3282189"
+          ]
+        },
+        "DEA1": {
+          "district_id": "DEA1",
+          "name_en": "Düsseldorf",
+          "name_zh": "杜塞尔多夫",
+          "feature_ids": [
+            "DEA11",
+            "DEA12__SPLIT_EAST",
+            "DEA12__SPLIT_WEST",
+            "DEA13",
+            "DEA14",
+            "DEA15",
+            "DEA1A",
+            "DEA1B",
+            "DEA1C",
+            "DEA1D",
+            "DEA1E",
+            "DEA1F",
+            "DE_MRG_756edd2ccd0e"
+          ]
+        },
+        "DEA2": {
+          "district_id": "DEA2",
+          "name_en": "Köln",
+          "name_zh": "科隆",
+          "feature_ids": [
+            "DEA22__SPLIT_EAST",
+            "DEA22__SPLIT_WEST",
+            "DEA23__SPLIT_EAST",
+            "DEA23__SPLIT_WEST",
+            "DEA24",
+            "DEA26",
+            "DEA27",
+            "DEA28",
+            "DEA29",
+            "DEA2C",
+            "DEA2D",
+            "DE_MRG_7e21e0275cb4"
+          ]
+        },
+        "DEA3": {
+          "district_id": "DEA3",
+          "name_en": "Münster",
+          "name_zh": "明斯特",
+          "feature_ids": [
+            "DEA32",
+            "DEA33",
+            "DEA34",
+            "DEA37"
+          ]
+        },
+        "DEA4": {
+          "district_id": "DEA4",
+          "name_en": "Detmold",
+          "name_zh": "代特莫尔德",
+          "feature_ids": [
+            "DEA41",
+            "DE_MRG_262d5b07c5d7",
+            "DE_MRG_a9c190d720fe"
+          ]
+        },
+        "DEA5": {
+          "district_id": "DEA5",
+          "name_en": "Arnsberg",
+          "name_zh": "阿恩斯贝格",
+          "feature_ids": [
+            "DEA51",
+            "DEA52",
+            "DE_MRG_330d1045d5ff"
+          ]
+        },
+        "DEB1": {
+          "district_id": "DEB1",
+          "name_en": "Koblenz",
+          "name_zh": "科布伦茨",
+          "feature_ids": [
+            "DEB11",
+            "DEB12",
+            "DEB13",
+            "DEB17",
+            "DEB18",
+            "DEB1D",
+            "DE_MRG_4fd11cacb00e",
+            "DE_MRG_91d5581f4558"
+          ]
+        },
+        "DEB2": {
+          "district_id": "DEB2",
+          "name_en": "Trier",
+          "name_zh": "特里尔",
+          "feature_ids": [
+            "DEB21",
+            "DEB23",
+            "DEB25"
+          ]
+        },
+        "DEB3": {
+          "district_id": "DEB3",
+          "name_en": "Rheinhessen-Pfalz",
+          "name_zh": "莱茵黑森-普法尔茨",
+          "feature_ids": [
+            "DEB31",
+            "DEB33",
+            "DEB34",
+            "DEB35",
+            "DEB37",
+            "DEB38",
+            "DEB39",
+            "DEB3A",
+            "DEB3E",
+            "DEB3H",
+            "DEB3I",
+            "DEB3K",
+            "DE_MRG_f85082030596"
+          ]
+        },
+        "DED2": {
+          "district_id": "DED2",
+          "name_en": "Dresden",
+          "name_zh": "德累斯顿",
+          "feature_ids": [
+            "DED21__SPLIT_EAST",
+            "DED21__SPLIT_WEST",
+            "DED2C",
+            "DED2D",
+            "DED2E",
+            "DED2F"
+          ]
+        },
+        "DED4": {
+          "district_id": "DED4",
+          "name_en": "Chemnitz",
+          "name_zh": "开姆尼茨",
+          "feature_ids": [
+            "DED41",
+            "DED42",
+            "DED43",
+            "DED44",
+            "DED45"
+          ]
+        },
+        "DED5": {
+          "district_id": "DED5",
+          "name_en": "Leipzig",
+          "name_zh": "莱比锡",
+          "feature_ids": [
+            "DED51",
+            "DED52",
+            "DED53"
+          ]
+        },
+        "DE_Berlin": {
+          "district_id": "DE_Berlin",
+          "name_en": "Berlin",
+          "name_zh": "柏林",
+          "feature_ids": [
+            "DE300__SPLIT_EAST",
+            "DE300__SPLIT_WEST"
+          ]
+        },
+        "DE_Brandenburg": {
+          "district_id": "DE_Brandenburg",
+          "name_en": "Brandenburg",
+          "name_zh": "勃兰登堡州",
+          "feature_ids": [
+            "DE402",
+            "DE403",
+            "DE404",
+            "DE405",
+            "DE407",
+            "DE409",
+            "DE40B",
+            "DE40C",
+            "DE40F",
+            "DE40G",
+            "DE40I",
+            "DE_MRG_171e39a343f9",
+            "DE_MRG_54666399e0ac",
+            "DE_MRG_a235cf36d16c"
+          ]
+        },
+        "DE_Bremen": {
+          "district_id": "DE_Bremen",
+          "name_en": "Bremen",
+          "name_zh": "不来梅",
+          "feature_ids": [
+            "DE501__SPLIT_NORTH",
+            "DE501__SPLIT_SOUTH",
+            "DE502"
+          ]
+        },
+        "DE_Hamburg": {
+          "district_id": "DE_Hamburg",
+          "name_en": "Hamburg",
+          "name_zh": "汉堡",
+          "feature_ids": [
+            "DE600"
+          ]
+        },
+        "DE_Hessen": {
+          "district_id": "DE_Hessen",
+          "name_en": "Hessen",
+          "name_zh": "黑森州",
+          "feature_ids": [
+            "DE712__SPLIT_NORTH",
+            "DE712__SPLIT_SOUTH",
+            "DE714",
+            "DE715",
+            "DE717",
+            "DE71D",
+            "DE731",
+            "DE736",
+            "DE_MRG_2ae474a7f489",
+            "DE_MRG_4000ef7b1fc9",
+            "DE_MRG_e2376e215153"
+          ]
+        },
+        "DE_Mecklenburg_Vorpommern": {
+          "district_id": "DE_Mecklenburg_Vorpommern",
+          "name_en": "Mecklenburg-Vorpommern",
+          "name_zh": "梅克伦堡-前波美拉尼亚州",
+          "feature_ids": [
+            "DE803",
+            "DE804",
+            "DE80K",
+            "DE80M",
+            "DE80N",
+            "DE80O",
+            "DE_MRG_ce73c32b1090"
+          ]
+        },
+        "DE_Saarland": {
+          "district_id": "DE_Saarland",
+          "name_en": "Saarland",
+          "name_zh": "萨尔州",
+          "feature_ids": [
+            "DEC01",
+            "DEC02",
+            "DEC04",
+            "DEC05",
+            "DE_MRG_0fbf2afc9b39"
+          ]
+        },
+        "DE_Sachsen_Anhalt": {
+          "district_id": "DE_Sachsen_Anhalt",
+          "name_en": "Sachsen-Anhalt",
+          "name_zh": "萨克森-安哈尔特州",
+          "feature_ids": [
+            "DEE01",
+            "DEE02",
+            "DEE03",
+            "DEE04",
+            "DEE05",
+            "DEE06",
+            "DEE07",
+            "DEE08",
+            "DEE09",
+            "DEE0A",
+            "DEE0B",
+            "DEE0C",
+            "DEE0D",
+            "DEE0E"
+          ]
+        },
+        "DE_Schleswig_Holstein": {
+          "district_id": "DE_Schleswig_Holstein",
+          "name_en": "Schleswig-Holstein",
+          "name_zh": "石勒苏益格-荷尔斯泰因州",
+          "feature_ids": [
+            "DEF01",
+            "DEF02",
+            "DEF03",
+            "DEF04",
+            "DEF06",
+            "DEF07",
+            "DEF08",
+            "DEF09",
+            "DEF0A",
+            "DEF0C",
+            "DEF0D",
+            "DEF0E",
+            "DEF0F",
+            "DE_MRG_d67a0e4a728d"
+          ]
+        },
+        "DE_Th_ringen": {
+          "district_id": "DE_Th_ringen",
+          "name_en": "Thüringen",
+          "name_zh": "图林根州",
+          "feature_ids": [
+            "DEG0M",
+            "DE_MRG_20201cf9567d",
+            "DE_MRG_5f2116b1dec1"
+          ]
+        }
+      }
+    },
+    "RU": {
+      "tag": "RU",
+      "districts": {
+        "RU_Altai_Republic": {
+          "district_id": "RU_Altai_Republic",
+          "name_en": "Altai Republic",
+          "name_zh": "阿尔泰共和国",
+          "feature_ids": [
+            "RU_MRG_15896b05bf16",
+            "RU_MRG_51e20b70b273",
+            "RU_MRG_6ef7b6b55892",
+            "RU_MRG_7973a5d85acb",
+            "RU_MRG_8c032ccba409",
+            "RU_MRG_ae16dca1a1ab",
+            "RU_MRG_bb039ce19fe3",
+            "RU_MRG_bb708c825b11",
+            "RU_MRG_d08f911f009a",
+            "RU_RAY_50074027B10943489160103",
+            "RU_RAY_50074027B11056050899621",
+            "RU_RAY_50074027B14040427045082",
+            "RU_RAY_50074027B25917769136183",
+            "RU_RAY_50074027B36701865492404",
+            "RU_RAY_50074027B36737161681879",
+            "RU_RAY_50074027B48281585258812",
+            "RU_RAY_50074027B55370730174848",
+            "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
+            "RU_RAY_50074027B59422198546785__SPLIT_SOUTH",
+            "RU_RAY_50074027B65962797819795",
+            "RU_RAY_50074027B68599046641011",
+            "RU_RAY_50074027B81632682072915",
+            "RU_RAY_50074027B92064145614684",
+            "RU_RAY_50074027B92925758050684",
+            "RU_RAY_50074027B93515874590251",
+            "RU_RAY_50074027B95632257634540"
+          ]
+        },
+        "RU_Amur": {
+          "district_id": "RU_Amur",
+          "name_en": "Amur",
+          "name_zh": "阿穆尔州",
+          "feature_ids": [
+            "RU_MRG_b255df743ce5",
+            "RU_MRG_f59762cc8677",
+            "RU_RAY_50074027B13114681801765",
+            "RU_RAY_50074027B18749905524628",
+            "RU_RAY_50074027B3624981658238",
+            "RU_RAY_50074027B46082532996443",
+            "RU_RAY_50074027B49850892466546",
+            "RU_RAY_50074027B52585131638206",
+            "RU_RAY_50074027B55786266429174",
+            "RU_RAY_50074027B59835640460134",
+            "RU_RAY_50074027B81556625456237",
+            "RU_RAY_50074027B8567553383469",
+            "RU_RAY_50074027B86870758219567",
+            "RU_RAY_50074027B88724749460683",
+            "RU_RAY_50074027B90244452662579",
+            "RU_RAY_50074027B91760241420643"
+          ]
+        },
+        "RU_Arkhangelsk": {
+          "district_id": "RU_Arkhangelsk",
+          "name_en": "Arkhangelsk",
+          "name_zh": "阿尔汉格尔斯克州",
+          "feature_ids": [
+            "RU_CITY_ARKHANGELSK",
+            "RU_MRG_922c55593d31",
+            "RU_RAY_50074027B19660495817530",
+            "RU_RAY_50074027B26247941998925",
+            "RU_RAY_50074027B29183274260449",
+            "RU_RAY_50074027B32782787425978",
+            "RU_RAY_50074027B34634777465880",
+            "RU_RAY_50074027B39041476138502",
+            "RU_RAY_50074027B41643930675404",
+            "RU_RAY_50074027B45493241507504",
+            "RU_RAY_50074027B51159964054862",
+            "RU_RAY_50074027B51176471238152",
+            "RU_RAY_50074027B5291843877359",
+            "RU_RAY_50074027B5563807985387",
+            "RU_RAY_50074027B57840246477228",
+            "RU_RAY_50074027B65009722286705",
+            "RU_RAY_50074027B66121314478788",
+            "RU_RAY_50074027B66770935409727",
+            "RU_RAY_50074027B6686274683844",
+            "RU_RAY_50074027B68127795941955",
+            "RU_RAY_50074027B71591309638211",
+            "RU_RAY_50074027B84622469833682",
+            "RU_RAY_50074027B87884382763880",
+            "RU_RAY_50074027B88418643135218",
+            "RU_RAY_50074027B93416420904070",
+            "RU_RAY_50074027B94330276236622"
+          ]
+        },
+        "RU_Astrakhan": {
+          "district_id": "RU_Astrakhan",
+          "name_en": "Astrakhan",
+          "name_zh": "阿斯特拉罕州",
+          "feature_ids": [
+            "RU_MRG_bb517d694577",
+            "RU_RAY_50074027B15799201455367",
+            "RU_RAY_50074027B22498534109926",
+            "RU_RAY_50074027B28279959544204",
+            "RU_RAY_50074027B5102078213757",
+            "RU_RAY_50074027B5810919802918",
+            "RU_RAY_50074027B68317438478241",
+            "RU_RAY_50074027B71829249339229__SPLIT_EAST",
+            "RU_RAY_50074027B71829249339229__SPLIT_WEST",
+            "RU_RAY_50074027B72027623217592",
+            "RU_RAY_50074027B81882539182238",
+            "RU_RAY_50074027B85852796728949"
+          ]
+        },
+        "RU_Belgorod": {
+          "district_id": "RU_Belgorod",
+          "name_en": "Belgorod",
+          "name_zh": "别尔哥罗德州",
+          "feature_ids": [
+            "RU_MRG_2bd67c323af3",
+            "RU_MRG_9da29e5f850c",
+            "RU_RAY_50074027B19621694008878",
+            "RU_RAY_50074027B23655919603928",
+            "RU_RAY_50074027B23731895824617",
+            "RU_RAY_50074027B26881426661864",
+            "RU_RAY_50074027B43601558875101",
+            "RU_RAY_50074027B55014623372781",
+            "RU_RAY_50074027B59167521890578",
+            "RU_RAY_50074027B62612106128387",
+            "RU_RAY_50074027B73978553723393",
+            "RU_RAY_50074027B78718194323542",
+            "RU_RAY_50074027B79024776170444",
+            "RU_RAY_50074027B86997164394113"
+          ]
+        },
+        "RU_Bryansk": {
+          "district_id": "RU_Bryansk",
+          "name_en": "Bryansk",
+          "name_zh": "布良斯克州",
+          "feature_ids": [
+            "RU_MRG_5c904ad92372",
+            "RU_MRG_baef030e052d",
+            "RU_MRG_c9d03fafaebf",
+            "RU_RAY_50074027B12942583135720",
+            "RU_RAY_50074027B16069237925080",
+            "RU_RAY_50074027B31853797856912",
+            "RU_RAY_50074027B40310096212326",
+            "RU_RAY_50074027B42449829895110",
+            "RU_RAY_50074027B43413058399728",
+            "RU_RAY_50074027B46415378872622",
+            "RU_RAY_50074027B50737742198919",
+            "RU_RAY_50074027B65236051616648",
+            "RU_RAY_50074027B66126711442497",
+            "RU_RAY_50074027B9105763704567",
+            "RU_RAY_50074027B91265302364221",
+            "RU_RAY_50074027B96444957835233",
+            "RU_RAY_50074027B98073914217058",
+            "RU_RAY_50074027B9814729903160",
+            "RU_RAY_50074027B98725284766499"
+          ]
+        },
+        "RU_Chelyabinsk": {
+          "district_id": "RU_Chelyabinsk",
+          "name_en": "Chelyabinsk",
+          "name_zh": "车里雅宾斯克州",
+          "feature_ids": [
+            "RU_MRG_28ed62d99777",
+            "RU_MRG_2fc2deb2d01b",
+            "RU_MRG_6deffab1860c",
+            "RU_MRG_c2644f4a34d5",
+            "RU_RAY_50074027B11628373622146",
+            "RU_RAY_50074027B16256502753972",
+            "RU_RAY_50074027B21488641063420",
+            "RU_RAY_50074027B22575347101555",
+            "RU_RAY_50074027B31703371864859",
+            "RU_RAY_50074027B32469529603999",
+            "RU_RAY_50074027B32599021943629",
+            "RU_RAY_50074027B40271227634983",
+            "RU_RAY_50074027B65250804095519",
+            "RU_RAY_50074027B66258945082472",
+            "RU_RAY_50074027B80768671311936",
+            "RU_RAY_50074027B84484580118953",
+            "RU_RAY_50074027B86083656262946"
+          ]
+        },
+        "RU_Chukotka_Autonomous_Okrug": {
+          "district_id": "RU_Chukotka_Autonomous_Okrug",
+          "name_en": "Chukotka Autonomous Okrug",
+          "name_zh": "楚科奇自治区",
+          "feature_ids": [
+            "RU_RAY_50074027B50212076410442",
+            "RU_RAY_50074027B679557218720",
+            "RU_RAY_50074027B74375992228315",
+            "RU_RAY_50074027B8751485821395"
+          ]
+        },
+        "RU_Chuvash_Republic": {
+          "district_id": "RU_Chuvash_Republic",
+          "name_en": "Chuvash Republic",
+          "name_zh": "楚瓦什共和国",
+          "feature_ids": [
+            "RU_MRG_110b1d987f63",
+            "RU_MRG_369dfe090b12",
+            "RU_MRG_c5b150b1920d",
+            "RU_RAY_50074027B16961904381699",
+            "RU_RAY_50074027B20716795967188",
+            "RU_RAY_50074027B41946531355256",
+            "RU_RAY_50074027B45893078100577",
+            "RU_RAY_50074027B5573235052647",
+            "RU_RAY_50074027B57067541625780",
+            "RU_RAY_50074027B65458030094261",
+            "RU_RAY_50074027B91746933948416"
+          ]
+        },
+        "RU_Crimea": {
+          "district_id": "RU_Crimea",
+          "name_en": "Republic of Crimea",
+          "name_zh": "克里米亚共和国",
+          "feature_ids": [
+            "UA_RAY_74538382B10810755627981",
+            "UA_RAY_74538382B12626856106214",
+            "UA_RAY_74538382B17328028725822",
+            "UA_RAY_74538382B24072865224387",
+            "UA_RAY_74538382B31597126471541",
+            "UA_RAY_74538382B47758211773177",
+            "UA_RAY_74538382B62014959099240",
+            "UA_RAY_74538382B73102854459711",
+            "UA_RAY_74538382B78065593112494",
+            "UA_RAY_74538382B80563569865238",
+            "UA_RAY_74538382B84040377374615",
+            "UA_RAY_74538382B84610439401970",
+            "UA_RAY_74538382B85800934600856",
+            "UA_RAY_74538382B91806639169097"
+          ]
+        },
+        "RU_Donetsk": {
+          "district_id": "RU_Donetsk",
+          "name_en": "Donetsk",
+          "name_zh": "顿涅茨克",
+          "feature_ids": [
+            "UA_MRG_837595aeea03",
+            "UA_MRG_8e995a06a742",
+            "UA_RAY_74538382B13057195168049",
+            "UA_RAY_74538382B13823475744665",
+            "UA_RAY_74538382B38253727574875",
+            "UA_RAY_74538382B42239251891056",
+            "UA_RAY_74538382B53420808029005",
+            "UA_RAY_74538382B54113761495064",
+            "UA_RAY_74538382B55698458190122",
+            "UA_RAY_74538382B60964237816069",
+            "UA_RAY_74538382B811800225931",
+            "UA_RAY_74538382B91909296876216"
+          ]
+        },
+        "RU_Irkutsk": {
+          "district_id": "RU_Irkutsk",
+          "name_en": "Irkutsk",
+          "name_zh": "伊尔库茨克州",
+          "feature_ids": [
+            "RU_MRG_1105fd659924",
+            "RU_MRG_4faa8695fd7f",
+            "RU_MRG_76bad646959e",
+            "RU_MRG_89b539cd826a",
+            "RU_MRG_aa1c4ed50e09",
+            "RU_MRG_e3d6057202ff",
+            "RU_RAY_50074027B13440984713855",
+            "RU_RAY_50074027B16590534350990__SPLIT_EAST",
+            "RU_RAY_50074027B16590534350990__SPLIT_WEST",
+            "RU_RAY_50074027B27046027245969",
+            "RU_RAY_50074027B27198107294682",
+            "RU_RAY_50074027B33581045729564",
+            "RU_RAY_50074027B41432383086059",
+            "RU_RAY_50074027B42772585169334",
+            "RU_RAY_50074027B52636391168845",
+            "RU_RAY_50074027B5428684796200",
+            "RU_RAY_50074027B56311400642429",
+            "RU_RAY_50074027B5650924989435",
+            "RU_RAY_50074027B61732353469918",
+            "RU_RAY_50074027B62361238296524",
+            "RU_RAY_50074027B64035112017093",
+            "RU_RAY_50074027B64879952129543",
+            "RU_RAY_50074027B64994254262493",
+            "RU_RAY_50074027B65704335571669",
+            "RU_RAY_50074027B89196470968911",
+            "RU_RAY_50074027B9240580019103",
+            "RU_RAY_50074027B96751570188026"
+          ]
+        },
+        "RU_Ivanovo": {
+          "district_id": "RU_Ivanovo",
+          "name_en": "Ivanovo",
+          "name_zh": "伊万诺沃州",
+          "feature_ids": [
+            "RU_MRG_1899c681a78b",
+            "RU_MRG_51795d8e155a",
+            "RU_MRG_d16079cf7de5",
+            "RU_RAY_50074027B19325401389824",
+            "RU_RAY_50074027B23123118816327",
+            "RU_RAY_50074027B3057027535626",
+            "RU_RAY_50074027B55061952513406",
+            "RU_RAY_50074027B69214251360695",
+            "RU_RAY_50074027B70214193667243",
+            "RU_RAY_50074027B81093411628760",
+            "RU_RAY_50074027B91908607754232"
+          ]
+        },
+        "RU_Jewish": {
+          "district_id": "RU_Jewish",
+          "name_en": "Jewish",
+          "name_zh": "犹太自治州",
+          "feature_ids": [
+            "RU_MRG_c84f2ed9c6ef",
+            "RU_RAY_50074027B42733914964900",
+            "RU_RAY_50074027B57903229029345",
+            "RU_RAY_50074027B77893052282022"
+          ]
+        },
+        "RU_Kabardino_Balkaria": {
+          "district_id": "RU_Kabardino_Balkaria",
+          "name_en": "Kabardino-Balkaria",
+          "name_zh": "卡巴尔达-巴尔卡尔共和国",
+          "feature_ids": [
+            "RU_MRG_70ca945d5d45",
+            "RU_RAY_50074027B20695979575241",
+            "RU_RAY_50074027B96475461506325"
+          ]
+        },
+        "RU_Kaliningrad": {
+          "district_id": "RU_Kaliningrad",
+          "name_en": "Kaliningrad",
+          "name_zh": "加里宁格勒州",
+          "feature_ids": [
+            "RU_MRG_742985642ff9",
+            "RU_RAY_50074027B10994626105324",
+            "RU_RAY_50074027B14538200684789",
+            "RU_RAY_50074027B15782484108203",
+            "RU_RAY_50074027B18775873271761",
+            "RU_RAY_50074027B25644225360356",
+            "RU_RAY_50074027B27880509956465",
+            "RU_RAY_50074027B31742107079052",
+            "RU_RAY_50074027B4169206169632",
+            "RU_RAY_50074027B43921475786516",
+            "RU_RAY_50074027B66676359272188",
+            "RU_RAY_50074027B78200612798540",
+            "RU_RAY_50074027B85308151104910",
+            "RU_RAY_50074027B93509676978918",
+            "RU_RAY_50074027B93803510078780"
+          ]
+        },
+        "RU_Kaluga": {
+          "district_id": "RU_Kaluga",
+          "name_en": "Kaluga",
+          "name_zh": "卡卢加州",
+          "feature_ids": [
+            "RU_MRG_079ddfe21b85",
+            "RU_MRG_2c009ae35ebf",
+            "RU_MRG_485b363c8192",
+            "RU_MRG_6762e141964a",
+            "RU_MRG_95a6beb46293",
+            "RU_RAY_50074027B27503140764450",
+            "RU_RAY_50074027B70457965645531",
+            "RU_RAY_50074027B80046840644847"
+          ]
+        },
+        "RU_Kamchatka_Krai": {
+          "district_id": "RU_Kamchatka_Krai",
+          "name_en": "Kamchatka Krai",
+          "name_zh": "堪察加边疆区",
+          "feature_ids": [
+            "RU_MRG_18dd0a266ccd",
+            "RU_RAY_50074027B12038472396790",
+            "RU_RAY_50074027B13065478587985",
+            "RU_RAY_50074027B19177714198501",
+            "RU_RAY_50074027B42112936923183",
+            "RU_RAY_50074027B46545737215195",
+            "RU_RAY_50074027B68901726590521",
+            "RU_RAY_50074027B69870482204976",
+            "RU_RAY_50074027B70283628073032",
+            "RU_RAY_50074027B87755515311585",
+            "RU_RAY_50074027B8978578155052",
+            "RU_RAY_50074027B9338747963556",
+            "RU_RAY_50074027B95321834439264"
+          ]
+        },
+        "RU_Karachay_Cherkess_Republic": {
+          "district_id": "RU_Karachay_Cherkess_Republic",
+          "name_en": "Karachay-Cherkess Republic",
+          "name_zh": "卡拉恰伊—切尔克斯共和国",
+          "feature_ids": [
+            "RU_MRG_921c056c37c9",
+            "RU_MRG_9d9bddbd62f8",
+            "RU_RAY_50074027B20844544643532",
+            "RU_RAY_50074027B3197612964648",
+            "RU_RAY_50074027B32007532119787",
+            "RU_RAY_50074027B52077601912311",
+            "RU_RAY_50074027B62060220581137",
+            "RU_RAY_50074027B97915743109256"
+          ]
+        },
+        "RU_Karelia": {
+          "district_id": "RU_Karelia",
+          "name_en": "Karelia",
+          "name_zh": "卡累利阿共和国",
+          "feature_ids": [
+            "RU_MRG_d4338b65c7be",
+            "RU_RAY_50074027B18326506534636",
+            "RU_RAY_50074027B1834792813283",
+            "RU_RAY_50074027B18455261144282",
+            "RU_RAY_50074027B19345825479949",
+            "RU_RAY_50074027B28012955245015",
+            "RU_RAY_50074027B35606429719645",
+            "RU_RAY_50074027B39999494546000",
+            "RU_RAY_50074027B40927192458411",
+            "RU_RAY_50074027B49390035135032",
+            "RU_RAY_50074027B665779401805",
+            "RU_RAY_50074027B69838123012622",
+            "RU_RAY_50074027B74918708224942",
+            "RU_RAY_50074027B78184598260115",
+            "RU_RAY_50074027B81486764830115",
+            "RU_RAY_50074027B87140445206542"
+          ]
+        },
+        "RU_Kemerovo": {
+          "district_id": "RU_Kemerovo",
+          "name_en": "Kemerovo",
+          "name_zh": "克麦罗沃州",
+          "feature_ids": [
+            "RU_MRG_04ecf80cba32",
+            "RU_MRG_04f6e9aa1398",
+            "RU_MRG_44ea1332b6c4",
+            "RU_MRG_688a52c8f42a",
+            "RU_RAY_50074027B1492213945391",
+            "RU_RAY_50074027B15875512450628",
+            "RU_RAY_50074027B18065649680617",
+            "RU_RAY_50074027B38623141020563",
+            "RU_RAY_50074027B38959530986524",
+            "RU_RAY_50074027B51538172041047",
+            "RU_RAY_50074027B54038498434692",
+            "RU_RAY_50074027B68857930512633",
+            "RU_RAY_50074027B99284789446769"
+          ]
+        },
+        "RU_Khabarovsk_Krai": {
+          "district_id": "RU_Khabarovsk_Krai",
+          "name_en": "Khabarovsk Krai",
+          "name_zh": "哈巴罗夫斯克边疆区",
+          "feature_ids": [
+            "RU_MRG_1ff20bc12a63",
+            "RU_MRG_bba373fa6104",
+            "RU_MRG_bec756719bb4",
+            "RU_RAY_50074027B10407770782637",
+            "RU_RAY_50074027B12241106743918",
+            "RU_RAY_50074027B19185058252844",
+            "RU_RAY_50074027B30359858923795",
+            "RU_RAY_50074027B38279427309518",
+            "RU_RAY_50074027B39972680453550",
+            "RU_RAY_50074027B46260605120744",
+            "RU_RAY_50074027B47678701169486",
+            "RU_RAY_50074027B54461280140401__SPLIT_EAST",
+            "RU_RAY_50074027B54461280140401__SPLIT_WEST",
+            "RU_RAY_50074027B65484756117313",
+            "RU_RAY_50074027B6589051982906",
+            "RU_RAY_50074027B69125687542481",
+            "RU_RAY_50074027B95387741431040"
+          ]
+        },
+        "RU_Khanty_Mansi_Autonomous_Okrug": {
+          "district_id": "RU_Khanty_Mansi_Autonomous_Okrug",
+          "name_en": "Khanty-Mansi Autonomous Okrug",
+          "name_zh": "汉特—曼西自治区",
+          "feature_ids": [
+            "RU_RAY_50074027B10637268431448",
+            "RU_RAY_50074027B18123411923849",
+            "RU_RAY_50074027B21335467742043",
+            "RU_RAY_50074027B23799547406598",
+            "RU_RAY_50074027B28906813018549",
+            "RU_RAY_50074027B28971786615675",
+            "RU_RAY_50074027B29329231814048",
+            "RU_RAY_50074027B31496942337081",
+            "RU_RAY_50074027B44152060141244",
+            "RU_RAY_50074027B52838111466804",
+            "RU_RAY_50074027B54524544237793",
+            "RU_RAY_50074027B57809326542315",
+            "RU_RAY_50074027B58285687326194",
+            "RU_RAY_50074027B5850936607294",
+            "RU_RAY_50074027B61219657375498",
+            "RU_RAY_50074027B71461018269487",
+            "RU_RAY_50074027B72993481609927",
+            "RU_RAY_50074027B75983799969403",
+            "RU_RAY_50074027B79985122577956",
+            "RU_RAY_50074027B86003485610467",
+            "RU_RAY_50074027B92092388399011",
+            "RU_RAY_50074027B95202300265125"
+          ]
+        },
+        "RU_Kherson": {
+          "district_id": "RU_Kherson",
+          "name_en": "Kherson",
+          "name_zh": "赫尔松",
+          "feature_ids": [
+            "UA_PRIMARY_GAP_1",
+            "UA_RAY_74538382B21297633796285",
+            "UA_RAY_74538382B32095344223749",
+            "UA_RAY_74538382B33781793273381",
+            "UA_RAY_74538382B36897928857836",
+            "UA_RAY_74538382B42205538030067",
+            "UA_RAY_74538382B43795583594371",
+            "UA_RAY_74538382B61089393980714",
+            "UA_RAY_74538382B62779126534418",
+            "UA_RAY_74538382B65177906747126",
+            "UA_RAY_74538382B83290488809947",
+            "UA_RAY_74538382B87705908812983",
+            "UA_RAY_74538382B88832969225176",
+            "UA_RAY_74538382B92774727366654"
+          ]
+        },
+        "RU_Kirov": {
+          "district_id": "RU_Kirov",
+          "name_en": "Kirov",
+          "name_zh": "基洛夫州",
+          "feature_ids": [
+            "RU_MRG_0acb872c94fa",
+            "RU_MRG_510edc918f57",
+            "RU_MRG_745a97b6a49a",
+            "RU_MRG_7571fc5476e8",
+            "RU_MRG_a38511dedc83",
+            "RU_MRG_ab56c6057a73",
+            "RU_MRG_c2999ea662d8",
+            "RU_MRG_cfcedc0d18e0",
+            "RU_MRG_f20be3848fae",
+            "RU_RAY_50074027B18567860996080",
+            "RU_RAY_50074027B2525901146145",
+            "RU_RAY_50074027B36238165021619",
+            "RU_RAY_50074027B45287477613353",
+            "RU_RAY_50074027B56747088904047",
+            "RU_RAY_50074027B62021010666251",
+            "RU_RAY_50074027B71700898288903",
+            "RU_RAY_50074027B72378683266120",
+            "RU_RAY_50074027B77142948304680",
+            "RU_RAY_50074027B78945113117211",
+            "RU_RAY_50074027B83821761201565",
+            "RU_RAY_50074027B86343631049790",
+            "RU_RAY_50074027B90828447565971",
+            "RU_RAY_50074027B93805213208185",
+            "RU_RAY_50074027B97431177425360"
+          ]
+        },
+        "RU_Komi_Republic": {
+          "district_id": "RU_Komi_Republic",
+          "name_en": "Komi Republic",
+          "name_zh": "科米共和国",
+          "feature_ids": [
+            "RU_MRG_46e24f51467f",
+            "RU_RAY_50074027B13026656101644",
+            "RU_RAY_50074027B13808999174668",
+            "RU_RAY_50074027B21050205315965",
+            "RU_RAY_50074027B26939350351836",
+            "RU_RAY_50074027B27094742199405",
+            "RU_RAY_50074027B31965156004487",
+            "RU_RAY_50074027B35821970089241",
+            "RU_RAY_50074027B41291210718921",
+            "RU_RAY_50074027B52153292155727",
+            "RU_RAY_50074027B56678877765671",
+            "RU_RAY_50074027B69393547238212",
+            "RU_RAY_50074027B71551288540526",
+            "RU_RAY_50074027B76249175703521",
+            "RU_RAY_50074027B78297177563949",
+            "RU_RAY_50074027B78981709111612",
+            "RU_RAY_50074027B82590027772677",
+            "RU_RAY_50074027B83221615215133",
+            "RU_RAY_50074027B94648571764089"
+          ]
+        },
+        "RU_Kostroma": {
+          "district_id": "RU_Kostroma",
+          "name_en": "Kostroma",
+          "name_zh": "科斯特罗马州",
+          "feature_ids": [
+            "RU_MRG_1b7e5a79de61",
+            "RU_MRG_3e1534e482c3",
+            "RU_MRG_4bf0c35acefc",
+            "RU_MRG_c619f16f4823",
+            "RU_MRG_dbab80239a77",
+            "RU_MRG_dde1d8a90afe",
+            "RU_MRG_f2dfc1043432",
+            "RU_MRG_f38117719e76",
+            "RU_RAY_50074027B10833307399195",
+            "RU_RAY_50074027B37288894870067",
+            "RU_RAY_50074027B42720608112791",
+            "RU_RAY_50074027B43842218944359",
+            "RU_RAY_50074027B51121921202406",
+            "RU_RAY_50074027B73776930226055",
+            "RU_RAY_50074027B83580242970033"
+          ]
+        },
+        "RU_Krasnodar_Krai": {
+          "district_id": "RU_Krasnodar_Krai",
+          "name_en": "Krasnodar Krai",
+          "name_zh": "克拉斯诺达尔边疆区",
+          "feature_ids": [
+            "RU_MRG_2edaa5bd48b5",
+            "RU_MRG_58d4c6830377",
+            "RU_MRG_5c3efb845998",
+            "RU_MRG_89e9a5117cef",
+            "RU_MRG_b4ec88d0da2f",
+            "RU_MRG_f74231f65cbd",
+            "RU_RAY_50074027B26124924351250",
+            "RU_RAY_50074027B2873749547467",
+            "RU_RAY_50074027B34294407516985",
+            "RU_RAY_50074027B42300326185831",
+            "RU_RAY_50074027B44051704696433",
+            "RU_RAY_50074027B89252490479976",
+            "RU_RAY_50074027B94982078467016"
+          ]
+        },
+        "RU_Krasnoyarsk_Krai": {
+          "district_id": "RU_Krasnoyarsk_Krai",
+          "name_en": "Krasnoyarsk Krai",
+          "name_zh": "克拉斯诺亚尔斯克边疆区",
+          "feature_ids": [
+            "RU_MRG_3bd4e545064b",
+            "RU_MRG_89888850a4dc",
+            "RU_MRG_8e0791d514f6",
+            "RU_MRG_abf0de7d54dd",
+            "RU_MRG_b01e724ae967",
+            "RU_MRG_b31c7670b4a5",
+            "RU_MRG_d3e6d3f9aa41",
+            "RU_MRG_d6355d5ae5b0",
+            "RU_MRG_e16562b59fcc",
+            "RU_RAY_50074027B15872482411826",
+            "RU_RAY_50074027B23914902368646",
+            "RU_RAY_50074027B27229100203359",
+            "RU_RAY_50074027B27944222822029",
+            "RU_RAY_50074027B28435030643524",
+            "RU_RAY_50074027B40112285502062",
+            "RU_RAY_50074027B42769338425370",
+            "RU_RAY_50074027B57393083089327",
+            "RU_RAY_50074027B57867069546875",
+            "RU_RAY_50074027B5869388987158",
+            "RU_RAY_50074027B59423174958471",
+            "RU_RAY_50074027B64298708996780",
+            "RU_RAY_50074027B66849950652275",
+            "RU_RAY_50074027B69764357402848",
+            "RU_RAY_50074027B71368048698898",
+            "RU_RAY_50074027B84010004825464",
+            "RU_RAY_50074027B86573453113564",
+            "RU_RAY_50074027B87665702460834",
+            "RU_RAY_50074027B9623133340795"
+          ]
+        },
+        "RU_Kurgan": {
+          "district_id": "RU_Kurgan",
+          "name_en": "Kurgan",
+          "name_zh": "库尔干州",
+          "feature_ids": [
+            "RU_MRG_31d0b1ed0a54",
+            "RU_MRG_8298b9d45571",
+            "RU_MRG_ac92b6d1a485",
+            "RU_MRG_b89f51557e79",
+            "RU_RAY_50074027B15471708498057",
+            "RU_RAY_50074027B30404242802447",
+            "RU_RAY_50074027B30455457019741",
+            "RU_RAY_50074027B34363353646392",
+            "RU_RAY_50074027B54335415117985"
+          ]
+        },
+        "RU_Kursk": {
+          "district_id": "RU_Kursk",
+          "name_en": "Kursk",
+          "name_zh": "库尔斯克州",
+          "feature_ids": [
+            "RU_MRG_4abc7fa30f33",
+            "RU_MRG_c7d8e9415a6f",
+            "RU_MRG_e06894a19a28",
+            "RU_RAY_50074027B17337160846160",
+            "RU_RAY_50074027B19694965074272",
+            "RU_RAY_50074027B60449717020872",
+            "RU_RAY_50074027B64075323117418",
+            "RU_RAY_50074027B82795249676876",
+            "RU_RAY_50074027B87044205310914",
+            "RU_RAY_50074027B90926067565803",
+            "RU_RAY_50074027B91680290875095",
+            "RU_RAY_50074027B98963269942164"
+          ]
+        },
+        "RU_Leningrad": {
+          "district_id": "RU_Leningrad",
+          "name_en": "Leningrad",
+          "name_zh": "列宁格勒州",
+          "feature_ids": [
+            "RU_MRG_176371b655b8",
+            "RU_MRG_432dec4fa2d3",
+            "RU_RAY_50074027B11673707761487",
+            "RU_RAY_50074027B12162041502673",
+            "RU_RAY_50074027B13545966526097",
+            "RU_RAY_50074027B20331318716688",
+            "RU_RAY_50074027B24339360174637",
+            "RU_RAY_50074027B34758270921269",
+            "RU_RAY_50074027B49278461872326",
+            "RU_RAY_50074027B5223158268211",
+            "RU_RAY_50074027B5631740772865",
+            "RU_RAY_50074027B56817088939843",
+            "RU_RAY_50074027B59818225076566",
+            "RU_RAY_50074027B64055482679717",
+            "RU_RAY_50074027B99227036451137"
+          ]
+        },
+        "RU_Lipetsk": {
+          "district_id": "RU_Lipetsk",
+          "name_en": "Lipetsk",
+          "name_zh": "利佩茨克州",
+          "feature_ids": [
+            "RU_MRG_6cf2ac643f4e",
+            "RU_MRG_a1cbe886988c",
+            "RU_MRG_effbafca6513",
+            "RU_MRG_f3a22ca5f91f",
+            "RU_RAY_50074027B4109205398278",
+            "RU_RAY_50074027B55232682824043",
+            "RU_RAY_50074027B5612057998042",
+            "RU_RAY_50074027B67711550367692",
+            "RU_RAY_50074027B73956111205177",
+            "RU_RAY_50074027B86327538271047",
+            "RU_RAY_50074027B93750651156452",
+            "RU_RAY_50074027B96946895822668",
+            "RU_RAY_50074027B97646617766813"
+          ]
+        },
+        "RU_Luhansk": {
+          "district_id": "RU_Luhansk",
+          "name_en": "Luhansk",
+          "name_zh": "卢甘斯克",
+          "feature_ids": [
+            "UA_MRG_30161412737f",
+            "UA_MRG_456d7658c3df",
+            "UA_RAY_74538382B24236776375789",
+            "UA_RAY_74538382B36709578446445",
+            "UA_RAY_74538382B45881397075814",
+            "UA_RAY_74538382B52931084418443",
+            "UA_RAY_74538382B55408999642819",
+            "UA_RAY_74538382B59316427092609",
+            "UA_RAY_74538382B61551312903365",
+            "UA_RAY_74538382B63146168478131",
+            "UA_RAY_74538382B68112456325611",
+            "UA_RAY_74538382B72863696789776",
+            "UA_RAY_74538382B83226976460707",
+            "UA_RAY_74538382B87091028068119",
+            "UA_RAY_74538382B91393089585676"
+          ]
+        },
+        "RU_Magadan": {
+          "district_id": "RU_Magadan",
+          "name_en": "Magadan",
+          "name_zh": "马加丹州",
+          "feature_ids": [
+            "RU_RAY_50074027B28144113624552",
+            "RU_RAY_50074027B33340525070478",
+            "RU_RAY_50074027B57985783040710",
+            "RU_RAY_50074027B66038221919497",
+            "RU_RAY_50074027B77123826131271",
+            "RU_RAY_50074027B8247596248333",
+            "RU_RAY_50074027B85754260597476",
+            "RU_RAY_50074027B87273501478717",
+            "RU_RAY_50074027B91375405563028"
+          ]
+        },
+        "RU_Mari_El_Republic": {
+          "district_id": "RU_Mari_El_Republic",
+          "name_en": "Mari El Republic",
+          "name_zh": "马里埃尔共和国",
+          "feature_ids": [
+            "RU_MRG_31329d232b87",
+            "RU_MRG_4ae18a3b873c",
+            "RU_RAY_50074027B11385532042564",
+            "RU_RAY_50074027B13097997893227",
+            "RU_RAY_50074027B31803957515687",
+            "RU_RAY_50074027B54726203316693",
+            "RU_RAY_50074027B71432315029933",
+            "RU_RAY_50074027B85030315682895",
+            "RU_RAY_50074027B96655496117027"
+          ]
+        },
+        "RU_Moscow": {
+          "district_id": "RU_Moscow",
+          "name_en": "Moscow",
+          "name_zh": "莫斯科州",
+          "feature_ids": [
+            "RU_CITY_MOSCOW__SPLIT_CITY",
+            "RU_CITY_MOSCOW__SPLIT_SOUTHWEST",
+            "RU_MRG_2c45c936fe0d",
+            "RU_MRG_4684548dd1e8",
+            "RU_MRG_5abc4d494d63",
+            "RU_MRG_5db0530dc999",
+            "RU_MRG_5e3ca5f22611",
+            "RU_MRG_778d6b9a6bcb",
+            "RU_MRG_a2baa07b60af",
+            "RU_MRG_a9d2f764d518",
+            "RU_RAY_50074027B16419878353574",
+            "RU_RAY_50074027B18420557368957",
+            "RU_RAY_50074027B19530680502078",
+            "RU_RAY_50074027B23372442110557",
+            "RU_RAY_50074027B25224023728003",
+            "RU_RAY_50074027B31438457510607",
+            "RU_RAY_50074027B3207695915667",
+            "RU_RAY_50074027B32318639490132",
+            "RU_RAY_50074027B45865503319449",
+            "RU_RAY_50074027B46163167376002",
+            "RU_RAY_50074027B53464762306954",
+            "RU_RAY_50074027B53551011789267",
+            "RU_RAY_50074027B54727716550524",
+            "RU_RAY_50074027B61649362479384",
+            "RU_RAY_50074027B73865200932973",
+            "RU_RAY_50074027B77401404468401",
+            "RU_RAY_50074027B79210559310420",
+            "RU_RAY_50074027B8291962289284",
+            "RU_RAY_50074027B86215702387170",
+            "RU_RAY_50074027B88319864093041",
+            "RU_RAY_50074027B89113278802627",
+            "RU_RAY_50074027B95764525225523",
+            "RU_RAY_50074027B96351262112158",
+            "RU_RAY_50074027B98084620101308"
+          ]
+        },
+        "RU_Murmansk": {
+          "district_id": "RU_Murmansk",
+          "name_en": "Murmansk",
+          "name_zh": "摩尔曼斯克州",
+          "feature_ids": [
+            "RU_MRG_83744c263574",
+            "RU_MRG_8ec2184da20a",
+            "RU_RAY_50074027B24281986961151",
+            "RU_RAY_50074027B32928249448726",
+            "RU_RAY_50074027B34626679799477",
+            "RU_RAY_50074027B44344912803329",
+            "RU_RAY_50074027B47892582969199",
+            "RU_RAY_50074027B55571784565288",
+            "RU_RAY_50074027B59329255842991",
+            "RU_RAY_50074027B76144209526439",
+            "RU_RAY_50074027B84839917007639",
+            "RU_RAY_50074027B9218213171589"
+          ]
+        },
+        "RU_Nenets_Autonomous_Okrug": {
+          "district_id": "RU_Nenets_Autonomous_Okrug",
+          "name_en": "Nenets Autonomous Okrug",
+          "name_zh": "涅涅茨自治区",
+          "feature_ids": [
+            "RU_RAY_50074027B62563831900502",
+            "RU_RAY_50074027B96103137717036"
+          ]
+        },
+        "RU_Nizhny_Novgorod": {
+          "district_id": "RU_Nizhny_Novgorod",
+          "name_en": "Nizhny Novgorod",
+          "name_zh": "下诺夫哥罗德州",
+          "feature_ids": [
+            "RU_MRG_3486106432ea",
+            "RU_MRG_3c1ff2d8d28d",
+            "RU_MRG_3e0fb7d7044d",
+            "RU_MRG_50416d3e791e",
+            "RU_MRG_65703efd9a03",
+            "RU_MRG_852ed1368c51",
+            "RU_MRG_a689e895d9b5",
+            "RU_MRG_bf81dbf98241",
+            "RU_MRG_f01ba8f5e4fe",
+            "RU_RAY_50074027B22241988675108",
+            "RU_RAY_50074027B44365109797977__SPLIT_EAST",
+            "RU_RAY_50074027B44365109797977__SPLIT_WEST",
+            "RU_RAY_50074027B6888827238248",
+            "RU_RAY_50074027B92070848873743",
+            "RU_RAY_50074027B99457892446306"
+          ]
+        },
+        "RU_Novgorod": {
+          "district_id": "RU_Novgorod",
+          "name_en": "Novgorod",
+          "name_zh": "诺夫哥罗德州",
+          "feature_ids": [
+            "RU_MRG_727dc7a15097",
+            "RU_MRG_c68b90a156ce",
+            "RU_MRG_c8dbd29fef21",
+            "RU_MRG_f2117a458f1b",
+            "RU_RAY_50074027B288807250684",
+            "RU_RAY_50074027B41990649279119",
+            "RU_RAY_50074027B58076034090645",
+            "RU_RAY_50074027B64101804823838",
+            "RU_RAY_50074027B64455240716412",
+            "RU_RAY_50074027B64963077612696",
+            "RU_RAY_50074027B71157437388348",
+            "RU_RAY_50074027B87627181065564",
+            "RU_RAY_50074027B99894122533642"
+          ]
+        },
+        "RU_Novosibirsk": {
+          "district_id": "RU_Novosibirsk",
+          "name_en": "Novosibirsk",
+          "name_zh": "新西伯利亚州",
+          "feature_ids": [
+            "RU_MRG_5cb2fb3991d9",
+            "RU_MRG_69fe24997bd8",
+            "RU_MRG_a0da05ed6a33",
+            "RU_MRG_adcc83649ef9",
+            "RU_MRG_dd9e0f5e82c6",
+            "RU_MRG_ef463885ab7b",
+            "RU_MRG_fc918738b546",
+            "RU_RAY_50074027B16932918285671",
+            "RU_RAY_50074027B18253095483754__SPLIT_EAST",
+            "RU_RAY_50074027B18253095483754__SPLIT_WEST",
+            "RU_RAY_50074027B19808785107388",
+            "RU_RAY_50074027B22451429500005",
+            "RU_RAY_50074027B29341937409288",
+            "RU_RAY_50074027B38208689781366",
+            "RU_RAY_50074027B57630745445526",
+            "RU_RAY_50074027B825124419295"
+          ]
+        },
+        "RU_Omsk": {
+          "district_id": "RU_Omsk",
+          "name_en": "Omsk",
+          "name_zh": "鄂木斯克州",
+          "feature_ids": [
+            "RU_MRG_0b40de60501a",
+            "RU_MRG_156fc7a0f469",
+            "RU_MRG_317bc293c6ec",
+            "RU_MRG_af4de1ed4f9c",
+            "RU_MRG_d12c5659178e",
+            "RU_RAY_50074027B11464632928939",
+            "RU_RAY_50074027B15396054994341",
+            "RU_RAY_50074027B41938053987638",
+            "RU_RAY_50074027B42091681257278",
+            "RU_RAY_50074027B42915894018382",
+            "RU_RAY_50074027B51076398001550",
+            "RU_RAY_50074027B53792659884597__SPLIT_EAST",
+            "RU_RAY_50074027B53792659884597__SPLIT_WEST",
+            "RU_RAY_50074027B73257379170390",
+            "RU_RAY_50074027B77540490569541"
+          ]
+        },
+        "RU_Orenburg": {
+          "district_id": "RU_Orenburg",
+          "name_en": "Orenburg",
+          "name_zh": "奥伦堡州",
+          "feature_ids": [
+            "RU_MRG_06b69386dedf",
+            "RU_MRG_382557a61d2d",
+            "RU_MRG_69b237a8444a",
+            "RU_MRG_83d38d63f890",
+            "RU_MRG_d1f63e4e9c78",
+            "RU_RAY_50074027B15397659710293",
+            "RU_RAY_50074027B16928982325503",
+            "RU_RAY_50074027B24150612748554",
+            "RU_RAY_50074027B3033714852105",
+            "RU_RAY_50074027B32234523409019__SPLIT_EAST",
+            "RU_RAY_50074027B32234523409019__SPLIT_WEST",
+            "RU_RAY_50074027B36993675567197",
+            "RU_RAY_50074027B42894474720971",
+            "RU_RAY_50074027B44863367100393",
+            "RU_RAY_50074027B55874149600418",
+            "RU_RAY_50074027B56261269840227",
+            "RU_RAY_50074027B61183763679661",
+            "RU_RAY_50074027B62555187301125",
+            "RU_RAY_50074027B6645852757704",
+            "RU_RAY_50074027B66648864289993",
+            "RU_RAY_50074027B68145102947423",
+            "RU_RAY_50074027B75775802654148",
+            "RU_RAY_50074027B76424633116960",
+            "RU_RAY_50074027B78384695872642",
+            "RU_RAY_50074027B80784778261580",
+            "RU_RAY_50074027B86150609365879",
+            "RU_RAY_50074027B90298108562486"
+          ]
+        },
+        "RU_Oryol": {
+          "district_id": "RU_Oryol",
+          "name_en": "Oryol",
+          "name_zh": "奥廖尔州",
+          "feature_ids": [
+            "RU_MRG_950f55876992",
+            "RU_MRG_9ab22494f2aa",
+            "RU_MRG_e4b148e58ff8",
+            "RU_RAY_50074027B24648015441",
+            "RU_RAY_50074027B38735593525636",
+            "RU_RAY_50074027B49841574383841",
+            "RU_RAY_50074027B84921708867300",
+            "RU_RAY_50074027B97835853534706"
+          ]
+        },
+        "RU_Penza": {
+          "district_id": "RU_Penza",
+          "name_en": "Penza",
+          "name_zh": "奔萨州",
+          "feature_ids": [
+            "RU_MRG_0f627d599c4c",
+            "RU_MRG_35ed79720d5f",
+            "RU_MRG_a0748506a658",
+            "RU_MRG_b4edb4dabc68",
+            "RU_MRG_de2381594c4b",
+            "RU_RAY_50074027B24654117261804",
+            "RU_RAY_50074027B26800252676575",
+            "RU_RAY_50074027B44710609549187",
+            "RU_RAY_50074027B59373964913994",
+            "RU_RAY_50074027B88070495991427"
+          ]
+        },
+        "RU_Perm_Krai": {
+          "district_id": "RU_Perm_Krai",
+          "name_en": "Perm Krai",
+          "name_zh": "彼尔姆边疆区",
+          "feature_ids": [
+            "RU_MRG_333dbd033786",
+            "RU_MRG_4d7b251116c1",
+            "RU_MRG_5eefe2103e77",
+            "RU_MRG_780f218076e4",
+            "RU_MRG_9ce979430f48",
+            "RU_MRG_a1f39ea34970",
+            "RU_MRG_d7a2203edffa",
+            "RU_MRG_da6565876fb2",
+            "RU_RAY_50074027B14882106865056",
+            "RU_RAY_50074027B28797922672810",
+            "RU_RAY_50074027B41552033877459",
+            "RU_RAY_50074027B41842513634160__SPLIT_EAST",
+            "RU_RAY_50074027B41842513634160__SPLIT_WEST",
+            "RU_RAY_50074027B44716960384813",
+            "RU_RAY_50074027B60091493242386",
+            "RU_RAY_50074027B67988371503022",
+            "RU_RAY_50074027B90499708128895",
+            "RU_RAY_50074027B91023662606674",
+            "RU_RAY_50074027B96019567685522",
+            "RU_RAY_50074027B96116656879068"
+          ]
+        },
+        "RU_Primorsky_Krai": {
+          "district_id": "RU_Primorsky_Krai",
+          "name_en": "Primorsky Krai",
+          "name_zh": "滨海边疆区",
+          "feature_ids": [
+            "RU_MRG_72d63d543d3d",
+            "RU_MRG_9822ceedcb81",
+            "RU_MRG_d85f19b13cb8",
+            "RU_RAY_50074027B10504727773087",
+            "RU_RAY_50074027B15761543307374",
+            "RU_RAY_50074027B22004389566857",
+            "RU_RAY_50074027B25459948908783",
+            "RU_RAY_50074027B33126296618922",
+            "RU_RAY_50074027B34733261690727",
+            "RU_RAY_50074027B37999402407739",
+            "RU_RAY_50074027B41108131456102",
+            "RU_RAY_50074027B46643568009996",
+            "RU_RAY_50074027B52464361757597",
+            "RU_RAY_50074027B58297077135629",
+            "RU_RAY_50074027B71338417410099",
+            "RU_RAY_50074027B74690038503000",
+            "RU_RAY_50074027B88266732999715"
+          ]
+        },
+        "RU_Pskov": {
+          "district_id": "RU_Pskov",
+          "name_en": "Pskov",
+          "name_zh": "普斯科夫州",
+          "feature_ids": [
+            "RU_MRG_1439e9157b19",
+            "RU_MRG_91492abc09f9",
+            "RU_MRG_929562691caa",
+            "RU_MRG_eb026ab8b311",
+            "RU_RAY_50074027B19741518738580",
+            "RU_RAY_50074027B3638705238012",
+            "RU_RAY_50074027B37881642500609",
+            "RU_RAY_50074027B4006940257071",
+            "RU_RAY_50074027B464999176845",
+            "RU_RAY_50074027B49826229755475",
+            "RU_RAY_50074027B68450782776786",
+            "RU_RAY_50074027B86147871749672",
+            "RU_RAY_50074027B86681375933080",
+            "RU_RAY_50074027B88274438285408",
+            "RU_RAY_50074027B90555869339870",
+            "RU_RAY_50074027B91439993213773",
+            "RU_RAY_50074027B93378157948323"
+          ]
+        },
+        "RU_Republic_of_Adygea": {
+          "district_id": "RU_Republic_of_Adygea",
+          "name_en": "Republic of Adygea",
+          "name_zh": "阿迪格共和国",
+          "feature_ids": [
+            "RU_MRG_00a23726c8ae",
+            "RU_RAY_50074027B21866089065403",
+            "RU_RAY_50074027B38144108822096",
+            "RU_RAY_50074027B8362971409233"
+          ]
+        },
+        "RU_Republic_of_Kalmykia": {
+          "district_id": "RU_Republic_of_Kalmykia",
+          "name_en": "Republic of Kalmykia",
+          "name_zh": "卡尔梅克共和国",
+          "feature_ids": [
+            "RU_MRG_835f9c9ea520",
+            "RU_MRG_90d3823663be",
+            "RU_MRG_a2ce0ba9fa04",
+            "RU_MRG_f2fb33f5c192",
+            "RU_RAY_50074027B16130547537538",
+            "RU_RAY_50074027B17781956857402",
+            "RU_RAY_50074027B39333917624056",
+            "RU_RAY_50074027B44442883085225",
+            "RU_RAY_50074027B55774221715414"
+          ]
+        },
+        "RU_Republic_of_Khakassia": {
+          "district_id": "RU_Republic_of_Khakassia",
+          "name_en": "Republic of Khakassia",
+          "name_zh": "哈卡斯共和国",
+          "feature_ids": [
+            "RU_MRG_5ec0d20cf55a",
+            "RU_MRG_8d9e296327d0",
+            "RU_RAY_50074027B43513809805544"
+          ]
+        },
+        "RU_Republic_of_Mordovia": {
+          "district_id": "RU_Republic_of_Mordovia",
+          "name_en": "Republic of Mordovia",
+          "name_zh": "莫尔多瓦共和国",
+          "feature_ids": [
+            "RU_MRG_7bf142323f8c",
+            "RU_MRG_84bdbe9fa86f",
+            "RU_MRG_c6cd3e111170",
+            "RU_RAY_50074027B50431075138194",
+            "RU_RAY_50074027B5463501652966",
+            "RU_RAY_50074027B61439072113324",
+            "RU_RAY_50074027B66682375731534",
+            "RU_RAY_50074027B82305080344018",
+            "RU_RAY_50074027B99684401090815"
+          ]
+        },
+        "RU_Republic_of_North_Ossetia_Alania": {
+          "district_id": "RU_Republic_of_North_Ossetia_Alania",
+          "name_en": "Republic of North Ossetia-Alania",
+          "name_zh": "北奥塞梯—阿兰共和国",
+          "feature_ids": [
+            "RU_MRG_3e81642c622c",
+            "RU_RAY_50074027B2409044975158",
+            "RU_RAY_50074027B27316284331880",
+            "RU_RAY_50074027B45872163346699",
+            "RU_RAY_50074027B67233354681594",
+            "RU_RAY_50074027B82899893742051",
+            "RU_RAY_50074027B91264381594576",
+            "RU_RAY_50074027B94077825089324"
+          ]
+        },
+        "RU_Rostov": {
+          "district_id": "RU_Rostov",
+          "name_en": "Rostov",
+          "name_zh": "罗斯托夫州",
+          "feature_ids": [
+            "RU_MRG_08a6acdf9d7d",
+            "RU_MRG_10b3308f3d85",
+            "RU_MRG_2411b96a17b5",
+            "RU_MRG_5e3df418364e",
+            "RU_MRG_a50ee1ad434b",
+            "RU_RAY_50074027B10199346430351",
+            "RU_RAY_50074027B13034578172477",
+            "RU_RAY_50074027B19608634361445",
+            "RU_RAY_50074027B21430544456221",
+            "RU_RAY_50074027B22819891790259",
+            "RU_RAY_50074027B24471111608761",
+            "RU_RAY_50074027B30333853270950",
+            "RU_RAY_50074027B32606930376124",
+            "RU_RAY_50074027B33024478162838",
+            "RU_RAY_50074027B33448065960180",
+            "RU_RAY_50074027B34419784992527",
+            "RU_RAY_50074027B36318854676634",
+            "RU_RAY_50074027B38321108376859",
+            "RU_RAY_50074027B40672414055189",
+            "RU_RAY_50074027B40979258556268",
+            "RU_RAY_50074027B48200335175308",
+            "RU_RAY_50074027B48970806712504",
+            "RU_RAY_50074027B53231036069281",
+            "RU_RAY_50074027B53245825740087",
+            "RU_RAY_50074027B53939252162264__SPLIT_NORTH",
+            "RU_RAY_50074027B53939252162264__SPLIT_SOUTH",
+            "RU_RAY_50074027B54706574675580",
+            "RU_RAY_50074027B5636373346867",
+            "RU_RAY_50074027B577743545764",
+            "RU_RAY_50074027B58613203253678",
+            "RU_RAY_50074027B65693066006745",
+            "RU_RAY_50074027B74235850605725",
+            "RU_RAY_50074027B75402656675224",
+            "RU_RAY_50074027B75950164154064",
+            "RU_RAY_50074027B82541686322498",
+            "RU_RAY_50074027B83204669366012",
+            "RU_RAY_50074027B86355118616383",
+            "RU_RAY_50074027B88311001056531",
+            "RU_RAY_50074027B96632027100715",
+            "RU_RAY_50074027B98786634162425",
+            "RU_RAY_50074027B99437248655047"
+          ]
+        },
+        "RU_Ryazan": {
+          "district_id": "RU_Ryazan",
+          "name_en": "Ryazan",
+          "name_zh": "梁赞州",
+          "feature_ids": [
+            "RU_MRG_11973af373a7",
+            "RU_MRG_2f34bd34ccbe",
+            "RU_MRG_67b5845986a1",
+            "RU_MRG_abfbb8914f4f",
+            "RU_RAY_50074027B10987362136317",
+            "RU_RAY_50074027B1573255498527",
+            "RU_RAY_50074027B54399908520525",
+            "RU_RAY_50074027B62337632468938",
+            "RU_RAY_50074027B85998410999634",
+            "RU_RAY_50074027B94286516956529__SPLIT_NORTH",
+            "RU_RAY_50074027B94286516956529__SPLIT_SOUTH"
+          ]
+        },
+        "RU_Saint_Petersburg": {
+          "district_id": "RU_Saint_Petersburg",
+          "name_en": "Saint Petersburg",
+          "name_zh": "圣彼得堡",
+          "feature_ids": [
+            "RU_CITY_SAINT_PETERSBURG"
+          ]
+        },
+        "RU_Sakhalin": {
+          "district_id": "RU_Sakhalin",
+          "name_en": "Sakhalin",
+          "name_zh": "萨哈林州",
+          "feature_ids": [
+            "RU_MRG_1a060b8af0ae",
+            "RU_MRG_6d75fce89eb2",
+            "RU_MRG_eefc121c2bf0",
+            "RU_RAY_50074027B16974547320790",
+            "RU_RAY_50074027B75924608914452",
+            "RU_RAY_50074027B80044850298489",
+            "RU_RAY_50074027B94588175534962"
+          ]
+        },
+        "RU_Samara": {
+          "district_id": "RU_Samara",
+          "name_en": "Samara",
+          "name_zh": "萨马拉州",
+          "feature_ids": [
+            "RU_MRG_354d159a9201",
+            "RU_MRG_542ed7051d21",
+            "RU_MRG_9e9e8514e2cd",
+            "RU_MRG_c34e3c08e3b0",
+            "RU_RAY_50074027B12201890066789__SPLIT_NORTH",
+            "RU_RAY_50074027B12201890066789__SPLIT_SOUTH",
+            "RU_RAY_50074027B18920333631541",
+            "RU_RAY_50074027B20925327326281",
+            "RU_RAY_50074027B27498645809538",
+            "RU_RAY_50074027B35912731621053",
+            "RU_RAY_50074027B40536112899816",
+            "RU_RAY_50074027B44960058886802",
+            "RU_RAY_50074027B51169643005911",
+            "RU_RAY_50074027B58494309327601",
+            "RU_RAY_50074027B69042014993745",
+            "RU_RAY_50074027B71601382884380",
+            "RU_RAY_50074027B72026568542942",
+            "RU_RAY_50074027B75697889650200",
+            "RU_RAY_50074027B81019147084957",
+            "RU_RAY_50074027B84391084656620"
+          ]
+        },
+        "RU_Saratov": {
+          "district_id": "RU_Saratov",
+          "name_en": "Saratov",
+          "name_zh": "萨拉托夫州",
+          "feature_ids": [
+            "RU_MRG_3ec7b40d49ee",
+            "RU_MRG_593a91bdd3f1",
+            "RU_MRG_5d951c7394a6",
+            "RU_MRG_a79f92e2d2cb",
+            "RU_MRG_ad216f601dda",
+            "RU_MRG_ffcfcee321ef",
+            "RU_MRG_ffd24a81e81e",
+            "RU_RAY_50074027B12014197778868",
+            "RU_RAY_50074027B20858489153060",
+            "RU_RAY_50074027B23214282298262",
+            "RU_RAY_50074027B3226583010199",
+            "RU_RAY_50074027B34939639698741",
+            "RU_RAY_50074027B35283992627642",
+            "RU_RAY_50074027B39162719281988",
+            "RU_RAY_50074027B39404018386654",
+            "RU_RAY_50074027B43084003717333",
+            "RU_RAY_50074027B49435645657248",
+            "RU_RAY_50074027B62011091195870",
+            "RU_RAY_50074027B65758721423350",
+            "RU_RAY_50074027B67118840363468",
+            "RU_RAY_50074027B68349842384732",
+            "RU_RAY_50074027B75699624456558",
+            "RU_RAY_50074027B85690776295658",
+            "RU_RAY_50074027B95256084907759",
+            "RU_RAY_50074027B97557760790791"
+          ]
+        },
+        "RU_Sevastopol": {
+          "district_id": "RU_Sevastopol",
+          "name_en": "Sevastopol",
+          "name_zh": "塞瓦斯托波尔",
+          "feature_ids": [
+            "UA_RAY_74538382B18343308961646",
+            "UA_RAY_74538382B30799636343123",
+            "UA_RAY_74538382B3276437105714",
+            "UA_RAY_74538382B52948461958272"
+          ]
+        },
+        "RU_Smolensk": {
+          "district_id": "RU_Smolensk",
+          "name_en": "Smolensk",
+          "name_zh": "斯摩棱斯克州",
+          "feature_ids": [
+            "RU_MRG_0ba8cfa0a4de",
+            "RU_MRG_32589a877c37",
+            "RU_MRG_fdec8f924718",
+            "RU_RAY_50074027B11359862812061",
+            "RU_RAY_50074027B1576720764455",
+            "RU_RAY_50074027B15861675069153",
+            "RU_RAY_50074027B18113841305478",
+            "RU_RAY_50074027B18690673383913",
+            "RU_RAY_50074027B30033426196700",
+            "RU_RAY_50074027B47797242403348",
+            "RU_RAY_50074027B48378771916611",
+            "RU_RAY_50074027B54625123209820",
+            "RU_RAY_50074027B61282999994048",
+            "RU_RAY_50074027B63773787473749",
+            "RU_RAY_50074027B64424707524567",
+            "RU_RAY_50074027B69883291623230",
+            "RU_RAY_50074027B71673481054993",
+            "RU_RAY_50074027B77582248025356",
+            "RU_RAY_50074027B81144067595181",
+            "RU_RAY_50074027B93522804484377",
+            "RU_RAY_50074027B94464987655513"
+          ]
+        },
+        "RU_Stavropol_Krai": {
+          "district_id": "RU_Stavropol_Krai",
+          "name_en": "Stavropol Krai",
+          "name_zh": "斯塔夫罗波尔边疆区",
+          "feature_ids": [
+            "RU_MRG_551eb13ac0b0",
+            "RU_MRG_88df92bd6ae6",
+            "RU_MRG_9e4203eedd50",
+            "RU_MRG_a47028982d36",
+            "RU_MRG_c95553bedc56",
+            "RU_MRG_d79a5c8b8671",
+            "RU_RAY_50074027B20253526605231",
+            "RU_RAY_50074027B36547207144508",
+            "RU_RAY_50074027B36619237345993",
+            "RU_RAY_50074027B40609596354067",
+            "RU_RAY_50074027B66614003636713",
+            "RU_RAY_50074027B7036495667103",
+            "RU_RAY_50074027B83273775031724",
+            "RU_RAY_50074027B92028031785312",
+            "RU_RAY_50074027B99649740896004"
+          ]
+        },
+        "RU_Sverdlovsk": {
+          "district_id": "RU_Sverdlovsk",
+          "name_en": "Sverdlovsk",
+          "name_zh": "斯维尔德洛夫斯克州",
+          "feature_ids": [
+            "RU_MRG_092626482afc",
+            "RU_MRG_0a979d718e91",
+            "RU_MRG_2ba0ef54920c",
+            "RU_MRG_7a7536733086",
+            "RU_MRG_a27d346b2a79",
+            "RU_MRG_a78f8c3b44c8",
+            "RU_MRG_dafefaea8cbc",
+            "RU_MRG_e0018e0b7dbf",
+            "RU_MRG_efde66add412",
+            "RU_RAY_50074027B13867451681945",
+            "RU_RAY_50074027B16195915824724",
+            "RU_RAY_50074027B28606060123578",
+            "RU_RAY_50074027B37019235113150",
+            "RU_RAY_50074027B44738927608854",
+            "RU_RAY_50074027B45586328769605",
+            "RU_RAY_50074027B46854326262553",
+            "RU_RAY_50074027B58618273203869",
+            "RU_RAY_50074027B63812451412712",
+            "RU_RAY_50074027B76835864360350"
+          ]
+        },
+        "RU_Tambov": {
+          "district_id": "RU_Tambov",
+          "name_en": "Tambov",
+          "name_zh": "坦波夫州",
+          "feature_ids": [
+            "RU_MRG_043001ab389c",
+            "RU_MRG_960210b5e244",
+            "RU_MRG_e000b09a9ea3",
+            "RU_RAY_50074027B20588169296379",
+            "RU_RAY_50074027B29201063867222",
+            "RU_RAY_50074027B62731170282825",
+            "RU_RAY_50074027B72955231273807",
+            "RU_RAY_50074027B81132289602019"
+          ]
+        },
+        "RU_Tomsk": {
+          "district_id": "RU_Tomsk",
+          "name_en": "Tomsk",
+          "name_zh": "托木斯克州",
+          "feature_ids": [
+            "RU_MRG_2d5847dc88a8",
+            "RU_MRG_90625b1cb0c6",
+            "RU_MRG_96d5d41fcae2",
+            "RU_MRG_e0f71466c8b6",
+            "RU_MRG_fb47a253989c",
+            "RU_RAY_50074027B17928586927608",
+            "RU_RAY_50074027B18760987875066",
+            "RU_RAY_50074027B33454891885145",
+            "RU_RAY_50074027B48772613269862",
+            "RU_RAY_50074027B55969640981213",
+            "RU_RAY_50074027B64441434364002"
+          ]
+        },
+        "RU_Tula": {
+          "district_id": "RU_Tula",
+          "name_en": "Tula",
+          "name_zh": "图拉州",
+          "feature_ids": [
+            "RU_MRG_a199578d1136",
+            "RU_MRG_a8aa677324f3",
+            "RU_MRG_ba36a0312590",
+            "RU_RAY_50074027B43424705439755",
+            "RU_RAY_50074027B55766532929568",
+            "RU_RAY_50074027B6183649278140",
+            "RU_RAY_50074027B70316841618042",
+            "RU_RAY_50074027B80661595039357",
+            "RU_RAY_50074027B82170692527887",
+            "RU_RAY_50074027B87454276613950",
+            "RU_RAY_50074027B97565558072550"
+          ]
+        },
+        "RU_Tver": {
+          "district_id": "RU_Tver",
+          "name_en": "Tver",
+          "name_zh": "特维尔州",
+          "feature_ids": [
+            "RU_MRG_116375bf43a4",
+            "RU_MRG_1311353c74fa",
+            "RU_MRG_80022d4e2d91",
+            "RU_MRG_a6b0abcdeaa3",
+            "RU_MRG_bde2b7226764",
+            "RU_MRG_eda127323429",
+            "RU_MRG_f4a93d25d960",
+            "RU_RAY_50074027B18879924091572",
+            "RU_RAY_50074027B23250289134297",
+            "RU_RAY_50074027B24884281398381",
+            "RU_RAY_50074027B3048202191929",
+            "RU_RAY_50074027B34532862724666",
+            "RU_RAY_50074027B34567864414207",
+            "RU_RAY_50074027B40605874483535",
+            "RU_RAY_50074027B40993243777694",
+            "RU_RAY_50074027B42465403886102",
+            "RU_RAY_50074027B50111125626076",
+            "RU_RAY_50074027B51076628931359",
+            "RU_RAY_50074027B51726500082089",
+            "RU_RAY_50074027B62444978689922",
+            "RU_RAY_50074027B77320350284147",
+            "RU_RAY_50074027B8557161294330",
+            "RU_RAY_50074027B88217560441212",
+            "RU_RAY_50074027B91802635760870",
+            "RU_RAY_50074027B93829822833305",
+            "RU_RAY_50074027B93968807426390"
+          ]
+        },
+        "RU_Tyumen": {
+          "district_id": "RU_Tyumen",
+          "name_en": "Tyumen",
+          "name_zh": "秋明州",
+          "feature_ids": [
+            "RU_MRG_1696ac5066c8",
+            "RU_MRG_24eed519d802",
+            "RU_MRG_8ab72609576c",
+            "RU_MRG_de92c1c928a3",
+            "RU_MRG_ebcccf5b1925",
+            "RU_MRG_fbfe41176ed3",
+            "RU_RAY_50074027B21560944858055",
+            "RU_RAY_50074027B55944525718876",
+            "RU_RAY_50074027B91552985574667",
+            "RU_RAY_50074027B94217277778008"
+          ]
+        },
+        "RU_Udmurt_Republic": {
+          "district_id": "RU_Udmurt_Republic",
+          "name_en": "Udmurt Republic",
+          "name_zh": "乌德穆尔特共和国",
+          "feature_ids": [
+            "RU_MRG_17e4b5e02ee0",
+            "RU_MRG_26381cddc895",
+            "RU_MRG_8a04555b8e14",
+            "RU_MRG_ea4870a8e882",
+            "RU_RAY_50074027B50420734283306",
+            "RU_RAY_50074027B76149607922366",
+            "RU_RAY_50074027B80440750211527",
+            "RU_RAY_50074027B81526650445851",
+            "RU_RAY_50074027B89428969466265"
+          ]
+        },
+        "RU_Ulyanovsk": {
+          "district_id": "RU_Ulyanovsk",
+          "name_en": "Ulyanovsk",
+          "name_zh": "乌里扬诺夫斯克州",
+          "feature_ids": [
+            "RU_MRG_0d8fd8e60da3",
+            "RU_MRG_1cab462b85a7",
+            "RU_MRG_384b6ae65f4e",
+            "RU_MRG_5a4cd4b44b6d",
+            "RU_RAY_50074027B23939913802573",
+            "RU_RAY_50074027B3936819954606",
+            "RU_RAY_50074027B48616413135567",
+            "RU_RAY_50074027B61660763245932",
+            "RU_RAY_50074027B64412298842231",
+            "RU_RAY_50074027B67860704242461__SPLIT_EAST",
+            "RU_RAY_50074027B67860704242461__SPLIT_WEST",
+            "RU_RAY_50074027B68460090008050",
+            "RU_RAY_50074027B97493150269350"
+          ]
+        },
+        "RU_Vladimir": {
+          "district_id": "RU_Vladimir",
+          "name_en": "Vladimir",
+          "name_zh": "弗拉基米尔州",
+          "feature_ids": [
+            "RU_MRG_2b1beade3bbf",
+            "RU_MRG_7495d314c766",
+            "RU_MRG_bc039a5db22c",
+            "RU_MRG_d8734f51fbf8",
+            "RU_MRG_e212c64d0aec",
+            "RU_RAY_50074027B2543339656282",
+            "RU_RAY_50074027B29424671559681",
+            "RU_RAY_50074027B90093816910352"
+          ]
+        },
+        "RU_Volgograd": {
+          "district_id": "RU_Volgograd",
+          "name_en": "Volgograd",
+          "name_zh": "伏尔加格勒州",
+          "feature_ids": [
+            "RU_CITY_VOLGOGRAD__SPLIT_EAST",
+            "RU_CITY_VOLGOGRAD__SPLIT_WEST",
+            "RU_MRG_2936ccfbe6fc",
+            "RU_MRG_331cee07a9f5",
+            "RU_MRG_d665fd9ba683",
+            "RU_MRG_fdf63a493917",
+            "RU_RAY_50074027B12225471433206",
+            "RU_RAY_50074027B15993714165206",
+            "RU_RAY_50074027B30801426940346",
+            "RU_RAY_50074027B34579677769219",
+            "RU_RAY_50074027B3691210145247",
+            "RU_RAY_50074027B37574948551047",
+            "RU_RAY_50074027B44154738908147",
+            "RU_RAY_50074027B4882309977182",
+            "RU_RAY_50074027B52521252875752",
+            "RU_RAY_50074027B54184638100605",
+            "RU_RAY_50074027B55465693339267",
+            "RU_RAY_50074027B5850420655248",
+            "RU_RAY_50074027B60097792769672",
+            "RU_RAY_50074027B60205066083435",
+            "RU_RAY_50074027B6068395788556",
+            "RU_RAY_50074027B6123322766775",
+            "RU_RAY_50074027B61241799946425__SPLIT_EAST",
+            "RU_RAY_50074027B61241799946425__SPLIT_WEST",
+            "RU_RAY_50074027B66955592022274",
+            "RU_RAY_50074027B68742604318629",
+            "RU_RAY_50074027B884948676219",
+            "RU_RAY_50074027B88958089507858",
+            "RU_RAY_50074027B94816741297533",
+            "RU_RAY_50074027B97827439207559"
+          ]
+        },
+        "RU_Vologda": {
+          "district_id": "RU_Vologda",
+          "name_en": "Vologda",
+          "name_zh": "沃洛格达州",
+          "feature_ids": [
+            "RU_MRG_06348d287b63",
+            "RU_MRG_71b514987d9d",
+            "RU_MRG_aedb5f9ed3b1",
+            "RU_MRG_bd33afbb026e",
+            "RU_MRG_c0a0f661e63e",
+            "RU_MRG_cb7ab64b43b7",
+            "RU_MRG_db0276985b26",
+            "RU_MRG_e0a377c11b7b",
+            "RU_RAY_50074027B20500956922329",
+            "RU_RAY_50074027B44706978372394",
+            "RU_RAY_50074027B55270503343274",
+            "RU_RAY_50074027B60606739466906",
+            "RU_RAY_50074027B62324973885793",
+            "RU_RAY_50074027B70163705293593",
+            "RU_RAY_50074027B72539224473791",
+            "RU_RAY_50074027B76651352765412"
+          ]
+        },
+        "RU_Voronezh": {
+          "district_id": "RU_Voronezh",
+          "name_en": "Voronezh",
+          "name_zh": "沃罗涅日州",
+          "feature_ids": [
+            "RU_MRG_056bdf91219f",
+            "RU_MRG_2de6131ad709",
+            "RU_MRG_3e5809cc6fb4",
+            "RU_MRG_725bf9a02991",
+            "RU_MRG_c7216eb52fc0",
+            "RU_RAY_50074027B21233041988666",
+            "RU_RAY_50074027B24977094270558",
+            "RU_RAY_50074027B26116812937865",
+            "RU_RAY_50074027B36141655472455",
+            "RU_RAY_50074027B42768647793562",
+            "RU_RAY_50074027B44140984881832",
+            "RU_RAY_50074027B65302111599244",
+            "RU_RAY_50074027B66604107182111",
+            "RU_RAY_50074027B73384356253915",
+            "RU_RAY_50074027B77063582616712",
+            "RU_RAY_50074027B87706467004865",
+            "RU_RAY_50074027B98916186680858",
+            "RU_RAY_50074027B99360860809249"
+          ]
+        },
+        "RU_Yamalo_Nenets_Autonomous_Okrug": {
+          "district_id": "RU_Yamalo_Nenets_Autonomous_Okrug",
+          "name_en": "Yamalo-Nenets Autonomous Okrug",
+          "name_zh": "亚马尔—涅涅茨自治区",
+          "feature_ids": [
+            "RU_RAY_50074027B10379539839705",
+            "RU_RAY_50074027B1644674550414",
+            "RU_RAY_50074027B17917543280875",
+            "RU_RAY_50074027B2325947694706",
+            "RU_RAY_50074027B23262720042196",
+            "RU_RAY_50074027B30219941944137",
+            "RU_RAY_50074027B30864735873510",
+            "RU_RAY_50074027B34738491600615",
+            "RU_RAY_50074027B39292814865227",
+            "RU_RAY_50074027B56233113775442",
+            "RU_RAY_50074027B57421544908828",
+            "RU_RAY_50074027B62501748698742",
+            "RU_RAY_50074027B63935727212307"
+          ]
+        },
+        "RU_Yaroslavl": {
+          "district_id": "RU_Yaroslavl",
+          "name_en": "Yaroslavl",
+          "name_zh": "雅罗斯拉夫尔州",
+          "feature_ids": [
+            "RU_MRG_465e54ee3c98",
+            "RU_MRG_7fd8b4f87f37",
+            "RU_MRG_c4615cedcd6d",
+            "RU_RAY_50074027B38387906709835",
+            "RU_RAY_50074027B39997532554417",
+            "RU_RAY_50074027B42067007010763",
+            "RU_RAY_50074027B50723374068736",
+            "RU_RAY_50074027B57358126207690__SPLIT_EAST",
+            "RU_RAY_50074027B57358126207690__SPLIT_WEST",
+            "RU_RAY_50074027B65544968176864",
+            "RU_RAY_50074027B69119196585413",
+            "RU_RAY_50074027B69329543674217",
+            "RU_RAY_50074027B80385124466315",
+            "RU_RAY_50074027B8395031141899",
+            "RU_RAY_50074027B91001506415746"
+          ]
+        },
+        "RU_Zabaykalsky_Krai": {
+          "district_id": "RU_Zabaykalsky_Krai",
+          "name_en": "Zabaykalsky Krai",
+          "name_zh": "外贝加尔边疆区",
+          "feature_ids": [
+            "RU_MRG_1eaf8a737333",
+            "RU_MRG_2abe6bddb595",
+            "RU_MRG_44b128054175",
+            "RU_MRG_59f6abe0ef5a",
+            "RU_MRG_6d68a0fd3c3c",
+            "RU_MRG_74f6e105c88c",
+            "RU_RAY_50074027B10681845453352",
+            "RU_RAY_50074027B1949274339631",
+            "RU_RAY_50074027B23946396037184",
+            "RU_RAY_50074027B26230494769673",
+            "RU_RAY_50074027B29861544165905",
+            "RU_RAY_50074027B30395625379090",
+            "RU_RAY_50074027B38917737008193",
+            "RU_RAY_50074027B38981942782180",
+            "RU_RAY_50074027B52095363621144",
+            "RU_RAY_50074027B6450887110855",
+            "RU_RAY_50074027B64669214156055",
+            "RU_RAY_50074027B66856367478499",
+            "RU_RAY_50074027B75343755211502",
+            "RU_RAY_50074027B79971887964789",
+            "RU_RAY_50074027B8579713719118",
+            "RU_RAY_50074027B86196657571295",
+            "RU_RAY_50074027B90632265551754"
+          ]
+        },
+        "RU_Zaporizhzhia": {
+          "district_id": "RU_Zaporizhzhia",
+          "name_en": "Zaporizhzhia",
+          "name_zh": "扎波罗热",
+          "feature_ids": [
+            "UA_MRG_1a8aac8d6778",
+            "UA_MRG_570a8d4dd729",
+            "UA_MRG_87ad72dae9b5",
+            "UA_MRG_de7101fe7980",
+            "UA_RAY_74538382B3314448443504",
+            "UA_RAY_74538382B42406222783177",
+            "UA_RAY_74538382B57790499946350",
+            "UA_RAY_74538382B95492559683598"
+          ]
+        }
+      }
+    },
+    "UA": {
+      "tag": "UA",
+      "districts": {
+        "UA_Cherkasy": {
+          "district_id": "UA_Cherkasy",
+          "name_en": "Cherkasy",
+          "name_zh": "切尔卡瑟州",
+          "feature_ids": [
+            "UA_MRG_1d698b91bc32",
+            "UA_MRG_4a445701c4c6",
+            "UA_MRG_4f13a104316f",
+            "UA_MRG_b54ca702a003",
+            "UA_MRG_fbcb4404788c",
+            "UA_RAY_74538382B11218379347521",
+            "UA_RAY_74538382B17175920641899",
+            "UA_RAY_74538382B23530210512837",
+            "UA_RAY_74538382B27817216475835",
+            "UA_RAY_74538382B28718545705075",
+            "UA_RAY_74538382B32197013600938",
+            "UA_RAY_74538382B62388892645700",
+            "UA_RAY_74538382B83638043560631",
+            "UA_RAY_74538382B91941622572963"
+          ]
+        },
+        "UA_Chernihiv": {
+          "district_id": "UA_Chernihiv",
+          "name_en": "Chernihiv",
+          "name_zh": "切尔尼戈夫州",
+          "feature_ids": [
+            "UA_MRG_4224fabffe3b",
+            "UA_MRG_7db72d35cf6c",
+            "UA_MRG_bde664b68d7f",
+            "UA_MRG_c8f134fbd5da",
+            "UA_MRG_f49493422ebe",
+            "UA_RAY_74538382B13559545331448",
+            "UA_RAY_74538382B14499181024319",
+            "UA_RAY_74538382B2732576684893",
+            "UA_RAY_74538382B3760492540112",
+            "UA_RAY_74538382B44220139144156",
+            "UA_RAY_74538382B46710488362187",
+            "UA_RAY_74538382B51921119694159",
+            "UA_RAY_74538382B66083941235299",
+            "UA_RAY_74538382B73193392833506",
+            "UA_RAY_74538382B77165188287872",
+            "UA_RAY_74538382B79592812488535",
+            "UA_RAY_74538382B98672866452807"
+          ]
+        },
+        "UA_Chernivtsi": {
+          "district_id": "UA_Chernivtsi",
+          "name_en": "Chernivtsi",
+          "name_zh": "切尔诺夫策州",
+          "feature_ids": [
+            "UA_RAY_74538382B19402975726216",
+            "UA_RAY_74538382B31362091857930",
+            "UA_RAY_74538382B32943992723151",
+            "UA_RAY_74538382B46813680897661",
+            "UA_RAY_74538382B50216081867244",
+            "UA_RAY_74538382B59394362470608",
+            "UA_RAY_74538382B66987741978303",
+            "UA_RAY_74538382B84300639272242",
+            "UA_RAY_74538382B90476934992990",
+            "UA_RAY_74538382B92550814183987",
+            "UA_RAY_74538382B95854535176158"
+          ]
+        },
+        "UA_Dnipropetrovsk": {
+          "district_id": "UA_Dnipropetrovsk",
+          "name_en": "Dnipropetrovsk",
+          "name_zh": "第聂伯罗彼得罗夫斯克州",
+          "feature_ids": [
+            "UA_MRG_9cc4d817d067",
+            "UA_MRG_b75cd2d6110f",
+            "UA_MRG_c5aa2c8a6048",
+            "UA_RAY_74538382B1179884845086",
+            "UA_RAY_74538382B21914315222818",
+            "UA_RAY_74538382B23045356862491",
+            "UA_RAY_74538382B23313109833663",
+            "UA_RAY_74538382B42847215196778",
+            "UA_RAY_74538382B48774443336138",
+            "UA_RAY_74538382B55212312657182",
+            "UA_RAY_74538382B5599119898653",
+            "UA_RAY_74538382B71954626153569",
+            "UA_RAY_74538382B85307919179669",
+            "UA_RAY_74538382B8704633300515",
+            "UA_RAY_74538382B92549368661816",
+            "UA_RAY_74538382B927387955127",
+            "UA_RAY_74538382B92973355473211"
+          ]
+        },
+        "UA_Donetsk": {
+          "district_id": "UA_Donetsk",
+          "name_en": "Donetsk",
+          "name_zh": "顿涅茨克州",
+          "feature_ids": [
+            "UA_RAY_74538382B17839198127311",
+            "UA_RAY_74538382B60058274039512",
+            "UA_RAY_74538382B99908513430661"
+          ]
+        },
+        "UA_Ivano_Frankivsk": {
+          "district_id": "UA_Ivano_Frankivsk",
+          "name_en": "Ivano-Frankivsk",
+          "name_zh": "伊万诺-弗兰科夫斯克州",
+          "feature_ids": [
+            "UA_MRG_35715f97812f",
+            "UA_MRG_72c94a3ccd70",
+            "UA_RAY_74538382B19184608500024",
+            "UA_RAY_74538382B20694939957091",
+            "UA_RAY_74538382B20988283989287",
+            "UA_RAY_74538382B30474831618663",
+            "UA_RAY_74538382B36952464312213",
+            "UA_RAY_74538382B41206945038645",
+            "UA_RAY_74538382B63824501838973",
+            "UA_RAY_74538382B65631972109498",
+            "UA_RAY_74538382B89403854124425"
+          ]
+        },
+        "UA_Kharkiv": {
+          "district_id": "UA_Kharkiv",
+          "name_en": "Kharkiv",
+          "name_zh": "哈尔科夫州",
+          "feature_ids": [
+            "UA_MRG_167b1c61b320",
+            "UA_MRG_1e19f7d437d0",
+            "UA_MRG_26d00b8ec232",
+            "UA_MRG_70858b70843b",
+            "UA_MRG_97cb7eda9f1d",
+            "UA_MRG_c2b5f29d91e8",
+            "UA_RAY_74538382B150351319009",
+            "UA_RAY_74538382B35146860339147",
+            "UA_RAY_74538382B35301744305605",
+            "UA_RAY_74538382B36501884751905",
+            "UA_RAY_74538382B40204431292765",
+            "UA_RAY_74538382B51195623672150",
+            "UA_RAY_74538382B52051409545176",
+            "UA_RAY_74538382B56857399435570",
+            "UA_RAY_74538382B58806562521535",
+            "UA_RAY_74538382B6869191817667",
+            "UA_RAY_74538382B7822777781560"
+          ]
+        },
+        "UA_Kherson": {
+          "district_id": "UA_Kherson",
+          "name_en": "Kherson",
+          "name_zh": "赫尔松州",
+          "feature_ids": [
+            "UA_RAY_74538382B19608093506995",
+            "UA_RAY_74538382B44474254323889",
+            "UA_RAY_74538382B60808123109786",
+            "UA_RAY_74538382B72369548204787",
+            "UA_RAY_74538382B85739457006484"
+          ]
+        },
+        "UA_Khmelnytskyi": {
+          "district_id": "UA_Khmelnytskyi",
+          "name_en": "Khmelnytskyi",
+          "name_zh": "赫梅利尼茨基州",
+          "feature_ids": [
+            "UA_MRG_5041b17a3e61",
+            "UA_MRG_57c49cfe4029",
+            "UA_MRG_6e5a94ff967b",
+            "UA_MRG_71f8199a8d07",
+            "UA_RAY_74538382B30351514928450",
+            "UA_RAY_74538382B35313257426644",
+            "UA_RAY_74538382B37791268598116",
+            "UA_RAY_74538382B6752863603231",
+            "UA_RAY_74538382B69155666487417",
+            "UA_RAY_74538382B71334227440013",
+            "UA_RAY_74538382B80427643782366",
+            "UA_RAY_74538382B91689640579793",
+            "UA_RAY_74538382B9177697938380",
+            "UA_RAY_74538382B9733134987595"
+          ]
+        },
+        "UA_Kirovohrad": {
+          "district_id": "UA_Kirovohrad",
+          "name_en": "Kirovohrad",
+          "name_zh": "基洛沃格勒州",
+          "feature_ids": [
+            "UA_MRG_2d1c37bdd071",
+            "UA_MRG_51ee3e4d0063",
+            "UA_MRG_797d35ccfd2e",
+            "UA_MRG_ba89d2e82c09",
+            "UA_MRG_d727a8cfaa69",
+            "UA_MRG_e3c0520ffdd5",
+            "UA_RAY_74538382B33094259068281",
+            "UA_RAY_74538382B332128375794",
+            "UA_RAY_74538382B37223682167383",
+            "UA_RAY_74538382B37973254287789",
+            "UA_RAY_74538382B67308569242211",
+            "UA_RAY_74538382B79975421345437",
+            "UA_RAY_74538382B8481477190191",
+            "UA_RAY_74538382B97447105405204",
+            "UA_RAY_74538382B99860915109561"
+          ]
+        },
+        "UA_Kyiv": {
+          "district_id": "UA_Kyiv",
+          "name_en": "Kyiv",
+          "name_zh": "基辅州",
+          "feature_ids": [
+            "UA_MRG_228c317a869c",
+            "UA_MRG_6b24f46af3f8",
+            "UA_MRG_76175923bdd1",
+            "UA_MRG_8f0f1aca728a",
+            "UA_MRG_a96bf83a0ff4",
+            "UA_RAY_74538382B10593574397068",
+            "UA_RAY_74538382B16214498015051",
+            "UA_RAY_74538382B17419757649625",
+            "UA_RAY_74538382B23081700474846",
+            "UA_RAY_74538382B40749537195929",
+            "UA_RAY_74538382B4751802602524",
+            "UA_RAY_74538382B47612746607547",
+            "UA_RAY_74538382B56048434461160",
+            "UA_RAY_74538382B60890943260132",
+            "UA_RAY_74538382B60921908613861",
+            "UA_RAY_74538382B7147656565480",
+            "UA_RAY_74538382B73944053970257",
+            "UA_RAY_74538382B88503218872177",
+            "UA_RAY_74538382B9928068726640"
+          ]
+        },
+        "UA_Lviv": {
+          "district_id": "UA_Lviv",
+          "name_en": "Lviv",
+          "name_zh": "利沃夫州",
+          "feature_ids": [
+            "UA_MRG_ab85624a51f5",
+            "UA_MRG_d4f151f823ef",
+            "UA_RAY_74538382B10043952621964",
+            "UA_RAY_74538382B27410242056643",
+            "UA_RAY_74538382B29269701893700",
+            "UA_RAY_74538382B46794704390703",
+            "UA_RAY_74538382B46853229377150",
+            "UA_RAY_74538382B48347776111848",
+            "UA_RAY_74538382B49623999622134",
+            "UA_RAY_74538382B50426750850815",
+            "UA_RAY_74538382B52096657726601",
+            "UA_RAY_74538382B56277130334747",
+            "UA_RAY_74538382B78037249212092",
+            "UA_RAY_74538382B79038092338263",
+            "UA_RAY_74538382B85427402456891",
+            "UA_RAY_74538382B88125912704040",
+            "UA_RAY_74538382B97249439308301"
+          ]
+        },
+        "UA_Mykolaiv": {
+          "district_id": "UA_Mykolaiv",
+          "name_en": "Mykolaiv",
+          "name_zh": "尼古拉耶夫州",
+          "feature_ids": [
+            "UA_MRG_01673e94c186",
+            "UA_MRG_73aa15b32010",
+            "UA_MRG_873c83173170",
+            "UA_MRG_b417c43a40cb",
+            "UA_RAY_74538382B1113173119948",
+            "UA_RAY_74538382B15723930579981",
+            "UA_RAY_74538382B16168555985033",
+            "UA_RAY_74538382B2161330582129",
+            "UA_RAY_74538382B23953232699474",
+            "UA_RAY_74538382B28831490249541",
+            "UA_RAY_74538382B72550121130033",
+            "UA_RAY_74538382B94391556881320",
+            "UA_RAY_74538382B97324557643268"
+          ]
+        },
+        "UA_Odessa": {
+          "district_id": "UA_Odessa",
+          "name_en": "Odessa",
+          "name_zh": "敖德萨州",
+          "feature_ids": [
+            "UA_MRG_08e978d66245",
+            "UA_MRG_2b67cdceafd7",
+            "UA_RAY_74538382B21863106612225",
+            "UA_RAY_74538382B26202854770966",
+            "UA_RAY_74538382B34306237745090",
+            "UA_RAY_74538382B34887074672752",
+            "UA_RAY_74538382B42144983760497",
+            "UA_RAY_74538382B4443211725898",
+            "UA_RAY_74538382B44725547103458",
+            "UA_RAY_74538382B4607226007855",
+            "UA_RAY_74538382B46561623007945",
+            "UA_RAY_74538382B54958880930265",
+            "UA_RAY_74538382B72647920433352",
+            "UA_RAY_74538382B73630411968214",
+            "UA_RAY_74538382B85654458417277",
+            "UA_RAY_74538382B86026417899488",
+            "UA_RAY_74538382B90572707310825",
+            "UA_RAY_74538382B92147387256537",
+            "UA_RAY_74538382B95291552499633",
+            "UA_RAY_74538382B97286599584108",
+            "UA_RAY_74538382B97641778556925",
+            "UA_RAY_74538382B97836372307066",
+            "UA_RAY_74538382B99156650022607"
+          ]
+        },
+        "UA_Poltava": {
+          "district_id": "UA_Poltava",
+          "name_en": "Poltava",
+          "name_zh": "波尔塔瓦州",
+          "feature_ids": [
+            "UA_MRG_1e5ce8367e34",
+            "UA_MRG_39b244f210a7",
+            "UA_MRG_5e1a623ff8e3",
+            "UA_MRG_6057d7f77511",
+            "UA_MRG_7e91c55da78e",
+            "UA_MRG_95a5c2e0f114",
+            "UA_MRG_c74c01b39f8e",
+            "UA_RAY_74538382B15303326410198",
+            "UA_RAY_74538382B15383579018603",
+            "UA_RAY_74538382B39784518508744",
+            "UA_RAY_74538382B63843280303146",
+            "UA_RAY_74538382B89155529549277",
+            "UA_RAY_74538382B92678915216320"
+          ]
+        },
+        "UA_Rivne": {
+          "district_id": "UA_Rivne",
+          "name_en": "Rivne",
+          "name_zh": "罗夫诺州",
+          "feature_ids": [
+            "UA_MRG_8c4b9e4808b7",
+            "UA_MRG_93291f71dff3",
+            "UA_RAY_74538382B1361262622940",
+            "UA_RAY_74538382B17610954663111",
+            "UA_RAY_74538382B17645619358290",
+            "UA_RAY_74538382B36980255523800",
+            "UA_RAY_74538382B44501351674000",
+            "UA_RAY_74538382B47818615416103",
+            "UA_RAY_74538382B57022409328323",
+            "UA_RAY_74538382B57991939893011",
+            "UA_RAY_74538382B81176113996215",
+            "UA_RAY_74538382B86462977342473",
+            "UA_RAY_74538382B92334683682599"
+          ]
+        },
+        "UA_Sumy": {
+          "district_id": "UA_Sumy",
+          "name_en": "Sumy",
+          "name_zh": "苏梅州",
+          "feature_ids": [
+            "UA_MRG_07e4f868c3fb",
+            "UA_MRG_91f1c11e596f",
+            "UA_MRG_98ce0c6febb4",
+            "UA_RAY_74538382B16544098233158",
+            "UA_RAY_74538382B23907235979788",
+            "UA_RAY_74538382B29845079622826",
+            "UA_RAY_74538382B34689599554445",
+            "UA_RAY_74538382B36929178896395",
+            "UA_RAY_74538382B37171380171685",
+            "UA_RAY_74538382B45068545633774",
+            "UA_RAY_74538382B53011721841283",
+            "UA_RAY_74538382B72285239783987",
+            "UA_RAY_74538382B88368635206807",
+            "UA_RAY_74538382B98557569749448"
+          ]
+        },
+        "UA_Ternopil": {
+          "district_id": "UA_Ternopil",
+          "name_en": "Ternopil",
+          "name_zh": "捷尔诺波尔州",
+          "feature_ids": [
+            "UA_MRG_0d6137080058",
+            "UA_MRG_9c6077315d06",
+            "UA_RAY_74538382B11484774081003",
+            "UA_RAY_74538382B1294553244801",
+            "UA_RAY_74538382B23242546961479",
+            "UA_RAY_74538382B3075345491126",
+            "UA_RAY_74538382B3900479393084",
+            "UA_RAY_74538382B43402639614828",
+            "UA_RAY_74538382B47122589681539",
+            "UA_RAY_74538382B70043309892570",
+            "UA_RAY_74538382B74407255776409",
+            "UA_RAY_74538382B80134977422421",
+            "UA_RAY_74538382B88282912225835",
+            "UA_RAY_74538382B95195670192940"
+          ]
+        },
+        "UA_Vinnytsia": {
+          "district_id": "UA_Vinnytsia",
+          "name_en": "Vinnytsia",
+          "name_zh": "文尼察州",
+          "feature_ids": [
+            "UA_MRG_8e1ed09f0e12",
+            "UA_MRG_ae35953e4a30",
+            "UA_MRG_b0fab68c785d",
+            "UA_MRG_b828b24bbda1",
+            "UA_MRG_ce31c0ac496b",
+            "UA_MRG_de7e916ec1cb",
+            "UA_MRG_ec2bf97653b5",
+            "UA_MRG_fd8e40834959",
+            "UA_RAY_74538382B19464931464269",
+            "UA_RAY_74538382B24000649598641",
+            "UA_RAY_74538382B32839428556025",
+            "UA_RAY_74538382B34820599431847",
+            "UA_RAY_74538382B49727252906057",
+            "UA_RAY_74538382B56756126132930",
+            "UA_RAY_74538382B68255145682197",
+            "UA_RAY_74538382B89307192182420"
+          ]
+        },
+        "UA_Volyn": {
+          "district_id": "UA_Volyn",
+          "name_en": "Volyn",
+          "name_zh": "沃伦州",
+          "feature_ids": [
+            "UA_MRG_76b1b94d5856",
+            "UA_MRG_ff6ac32ac4e3",
+            "UA_RAY_74538382B10219511542041",
+            "UA_RAY_74538382B19676868566368",
+            "UA_RAY_74538382B46392233077619",
+            "UA_RAY_74538382B51634820959847",
+            "UA_RAY_74538382B51989583187875",
+            "UA_RAY_74538382B5714887404176",
+            "UA_RAY_74538382B64329946545346",
+            "UA_RAY_74538382B72123275564902",
+            "UA_RAY_74538382B72519912366476",
+            "UA_RAY_74538382B9478118461291"
+          ]
+        },
+        "UA_Zakarpattia": {
+          "district_id": "UA_Zakarpattia",
+          "name_en": "Zakarpattia",
+          "name_zh": "外喀尔巴阡州",
+          "feature_ids": [
+            "UA_MRG_049fbd166854",
+            "UA_RAY_74538382B15580280288408",
+            "UA_RAY_74538382B22557738225705",
+            "UA_RAY_74538382B28282753236246",
+            "UA_RAY_74538382B40204965193592",
+            "UA_RAY_74538382B49148069101278",
+            "UA_RAY_74538382B51879903679765",
+            "UA_RAY_74538382B62918888567345",
+            "UA_RAY_74538382B77535249747568",
+            "UA_RAY_74538382B83702656309397",
+            "UA_RAY_74538382B96313823976943"
+          ]
+        },
+        "UA_Zaporizhzhia": {
+          "district_id": "UA_Zaporizhzhia",
+          "name_en": "Zaporizhzhia",
+          "name_zh": "扎波罗热州",
+          "feature_ids": [
+            "UA_MRG_9e7d5f1ce841",
+            "UA_RAY_74538382B20048272724198",
+            "UA_RAY_74538382B86672078093677"
+          ]
+        },
+        "UA_Zhytomyr": {
+          "district_id": "UA_Zhytomyr",
+          "name_en": "Zhytomyr",
+          "name_zh": "日托米尔州",
+          "feature_ids": [
+            "UA_MRG_364aab8578b7",
+            "UA_MRG_44d0fd9d6e14",
+            "UA_MRG_7f067ceac5cb",
+            "UA_MRG_9fc8b136c3a6",
+            "UA_MRG_d6223fcd4bc5",
+            "UA_MRG_dbee0923a48b",
+            "UA_MRG_e0dcc6adce13",
+            "UA_RAY_74538382B52142389762962",
+            "UA_RAY_74538382B57692221763967",
+            "UA_RAY_74538382B68825553908118",
+            "UA_RAY_74538382B7363516927626"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@
   "countries_url": "data/scenarios/modern_world/countries.json",
   "default_country": "US",
   "display_name": "Modern World",
+  "district_groups_url": "data/scenarios/modern_world/district_groups.manual.json",
   "featured_tags": [
     "US",
     "CN",
