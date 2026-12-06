@@ -394,6 +394,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "劳工",
     "en": "Labour"
   },
+  "Marks show the option's position.": {
+    "zh": "短线为所处档位",
+    "en": "Marks show the option's position."
+  },
   "Marks show the option's position; percentages show enforcement.": {
     "zh": "短线为所处档位，百分比为执行度",
     "en": "Marks show the option's position; percentages show enforcement."

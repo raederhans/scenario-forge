@@ -333,9 +333,12 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   const policies = () => {
     const node = panel("Policies");
     resetAll(node.firstChild);
+    // 现代剧本只有档位，没有执行度。
+    const hasPercent = Object.values(profile.policies || {}).some((levels) => typeof levels?.[1] === "number");
     node.firstChild.appendChild(el("span", "cd-note", tr(doc.enforcement
       ? "Marks show the option's position; the label shows how far it is enforced."
-      : "Marks show the option's position; percentages show enforcement.")));
+      : hasPercent ? "Marks show the option's position; percentages show enforcement."
+        : "Marks show the option's position.")));
     if (source?.kind === "archetype" || inferred?.length) {
       const name = text(doc.archetypes[source.archetype].name);
       const note = inferred?.length
