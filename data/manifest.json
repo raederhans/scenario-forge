@@ -633,8 +633,8 @@
       "artifact_class": "manual",
       "owner": "data/runtime_asset_registry.json",
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "size_bytes": 389401,
-      "sha256": "d729f04b57ed760d5897466d6e4171befdc4eb095e8b0bbb17510c1f6179f0b4"
+      "size_bytes": 390769,
+      "sha256": "2b8110a678f566648c9e4cb82d43ae4b4bd87c7b757fc1bb9b82a5c342208ab9"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7841,10 +7841,35 @@
         "role": "country_profiles",
         "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
       },
+      "country_profiles_modern_world": {
+        "url": "data/country_profiles/v1/modern_world.json",
+        "role": "country_profiles",
+        "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+      },
       "country_profiles_tno_1962": {
         "url": "data/country_profiles/v1/tno_1962.json",
         "role": "country_profiles",
         "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+      },
+      "country_profile_weights_hoi4_1936": {
+        "url": "data/country_profiles/v1/hoi4_1936.weights.json",
+        "role": "country_profile_weights",
+        "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+      },
+      "country_profile_weights_hoi4_1939": {
+        "url": "data/country_profiles/v1/hoi4_1939.weights.json",
+        "role": "country_profile_weights",
+        "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+      },
+      "country_profile_weights_modern_world": {
+        "url": "data/country_profiles/v1/modern_world.weights.json",
+        "role": "country_profile_weights",
+        "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
+      },
+      "country_profile_weights_tno_1962": {
+        "url": "data/country_profiles/v1/tno_1962.weights.json",
+        "role": "country_profile_weights",
+        "description": "Per-parcel population and factory weights for re-estimating dossier figures after territorial changes."
       },
       "country_feature_policies": {
         "url": "data/country_feature_policies.json",

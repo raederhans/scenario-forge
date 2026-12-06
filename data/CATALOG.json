@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1390,
+    "entries": 1391,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -13,7 +13,7 @@
       "context_layer": 8,
       "country_feature_policies": 1,
       "country_profile_weights": 4,
-      "country_profiles": 3,
+      "country_profiles": 4,
       "defense_line_presets": 1,
       "detail_topology_na_v1": 1,
       "detail_topology_na_v2": 1,
@@ -80,11 +80,11 @@
     "by_format": {
       "geojson": 157,
       "javascript": 2,
-      "json": 1059,
+      "json": 1060,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1388,
+      "json": 1389,
       "module": 2
     }
   },
@@ -220,6 +220,19 @@
       "schemaRef": "schema://json/object/v1",
       "hashRef": "",
       "owner": "runtime_asset_registry.assets.country_profile_weights_hoi4_1939",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "country_profiles_modern_world",
+      "url": "data/country_profiles/v1/modern_world.json",
+      "role": "country_profiles",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.country_profiles_modern_world",
       "cachePolicy": "default",
       "sourceId": "",
       "readMode": "json",

@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1390
+- entries: 1391
 
 ## Counts by role
 
@@ -17,7 +17,7 @@
 | context_layer | 8 |
 | country_feature_policies | 1 |
 | country_profile_weights | 4 |
-| country_profiles | 3 |
+| country_profiles | 4 |
 | defense_line_presets | 1 |
 | detail_topology_na_v1 | 1 |
 | detail_topology_na_v2 | 1 |
@@ -95,6 +95,7 @@
 | country_profile_weights_hoi4_1936 | data/country_profiles/v1/hoi4_1936.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_hoi4_1936 |  |
 | country_profiles_hoi4_1939 | data/country_profiles/v1/hoi4_1939.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_hoi4_1939 |  |
 | country_profile_weights_hoi4_1939 | data/country_profiles/v1/hoi4_1939.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_hoi4_1939 |  |
+| country_profiles_modern_world | data/country_profiles/v1/modern_world.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_modern_world |  |
 | country_profile_weights_modern_world | data/country_profiles/v1/modern_world.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_modern_world |  |
 | country_profiles_tno_1962 | data/country_profiles/v1/tno_1962.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_tno_1962 |  |
 | country_profile_weights_tno_1962 | data/country_profiles/v1/tno_1962.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_tno_1962 |  |
