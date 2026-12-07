@@ -196,9 +196,9 @@ export function createTransportPackSourceGateReport(packId, manifest = null) {
     reasons.push("main_map_consumer_keys_mismatch");
   }
   expectedKeys.forEach((key) => {
-    const previewPath = manifest.paths?.preview?.[key];
-    const fullPath = manifest.paths?.full?.[key];
-    if (!previewPath || !fullPath) reasons.push(`path_missing:${key}`);
+    // Pages 发布只带 preview 文件并删掉 manifest 里的 full 路径；加载端缺 full 时回退 preview，
+    // 所以门禁只要求 preview 路径存在，否则线上所有国家包都会被拒。
+    if (!manifest.paths?.preview?.[key]) reasons.push(`path_missing:${key}`);
   });
   if (expectedKeys.includes("road_labels") && manifest.sidecars?.road_labels?.required !== true) {
     reasons.push("sidecar_missing:road_labels");

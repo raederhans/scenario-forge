@@ -2800,7 +2800,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Copy zone members"
   },
   "Core": {
-    "zh": "核",
+    "zh": "核心",
     "en": "Core"
   },
   "Core Sharpness (Modern only)": {
@@ -5405,7 +5405,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Internal official"
   },
   "International": {
-    "zh": "国际的",
+    "zh": "国际",
     "en": "International"
   },
   "International hub": {
@@ -7215,6 +7215,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "未选择概览图层",
     "en": "No overview family selected"
   },
+  "Overview families selected: {count}": {
+    "zh": "已选 {count} 类",
+    "en": "Overview families selected: {count}"
+  },
   "No owned regions were recolored.": {
     "zh": "没有已拥有区域被重新着色。",
     "en": "No owned regions were recolored."
@@ -8482,7 +8486,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Previous page"
   },
   "Primary": {
-    "zh": "基本的",
+    "zh": "主要",
     "en": "Primary"
   },
   "Primary Action": {
@@ -10066,7 +10070,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search..."
   },
   "Secondary": {
-    "zh": "中学",
+    "zh": "次要",
     "en": "Secondary"
   },
   "Secondary City Retention": {
