@@ -489,7 +489,7 @@ export function buildTransportMasterDiagnostic(state = {}, { translate } = {}) {
   } else if (masterEnabled) {
     summary = joinStatusParts(
       translateUi(translate, "Enabled"),
-      `${selectedFamilies.length} ${translateUi(translate, "overview families selected")}`,
+      translateUi(translate, "Overview families selected: {count}").replace("{count}", selectedFamilies.length),
     );
     severity = STATUS_SEVERITY.ACTIVE;
   }

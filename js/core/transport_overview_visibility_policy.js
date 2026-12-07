@@ -9,6 +9,8 @@ const TRANSPORT_LINE_CLASS_BY_FAMILY = Object.freeze({
   road: Object.freeze(["motorway", "trunk", "primary", "secondary"]),
 });
 
+const lineClassCache = { rail: new WeakMap(), road: new WeakMap() };
+
 function normalizeFamilyId(familyId) {
   return String(familyId || "").trim().toLowerCase();
 }
@@ -41,10 +43,41 @@ export function shouldIncludeTransportOverviewPointFeature(feature, strategy = {
   return getTransportOverviewPointImportanceRank(feature) >= Math.max(1, Math.round(Number(strategy.thresholdRank || 1)));
 }
 
+export function resolveTransportLineClassFromProperties(familyId, properties) {
+  if (!properties || ("status" in properties && properties.status !== "active")) return "";
+  if (familyId === "road") {
+    const roadClass = String(properties.road_class || "").replace(/_link$/, "");
+    return TRANSPORT_LINE_CLASS_BY_FAMILY.road.includes(roadClass) ? roadClass : "";
+  }
+  if (familyId !== "rail") return "";
+  if ("line_class" in properties) {
+    if (properties.line_class === "high_speed") return "mainline";
+    if (properties.line_class === "trunk") return "regional";
+    return "secondary";
+  }
+  if ("network_class" in properties) return properties.strategic_network === "S" ? "mainline" : "regional";
+  if ("railway" in properties) return properties.railway === "rail" ? "regional" : "secondary";
+  if ("rail_category" in properties) {
+    return /(?:^|,)\s*110[0124]\s*(?:,|$)/.test(properties.rail_category) ? "regional" : "secondary";
+  }
+  return "regional";
+}
+
 export function getTransportOverviewLineFeatureClass(familyId, feature) {
-  const normalizedFamilyId = normalizeFamilyId(familyId);
-  const lineClass = String(feature?.properties?.class || "").trim().toLowerCase();
-  return TRANSPORT_LINE_CLASS_BY_FAMILY[normalizedFamilyId]?.includes(lineClass) ? lineClass : "";
+  const family = normalizeFamilyId(familyId);
+  const properties = feature?.properties;
+  if (!properties || (family !== "rail" && family !== "road")) return "";
+  if ("status" in properties && properties.status !== "active") return "";
+  if (properties.class) {
+    const lineClass = String(properties.class).trim().toLowerCase();
+    if (TRANSPORT_LINE_CLASS_BY_FAMILY[family].includes(lineClass)) return lineClass;
+  }
+  const cache = lineClassCache[family];
+  const cached = cache.get(properties);
+  if (cached !== undefined) return cached;
+  const inferred = resolveTransportLineClassFromProperties(family, properties);
+  cache.set(properties, inferred);
+  return inferred;
 }
 
 export function getTransportOverviewLineRevealRank(familyId, feature, lineClass = "") {
