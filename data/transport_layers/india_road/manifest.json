@@ -128,5 +128,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 state carrier."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 1114307,
+      "sha256": "266fdf82a26897f78415ebdfdc8ae54db1f860b5b8b144a39f37007e33b209eb",
+      "feature_count": 4000
+    }
   }
 }

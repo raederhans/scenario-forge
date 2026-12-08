@@ -28,16 +28,12 @@ function renderHarness() {
   return { owner, strokes };
 }
 
-test("era railways draw level batches with screen widths and halos while modern rail is hidden", () => {
-  const { owner, strokes } = renderHarness();
-  owner.drawRailwaysLayer(2);
-  assert.equal(strokes.length, 10);
-  const scale = Math.sqrt(2) / 1.4;
-  [0.7, 1, 1.35, 1.75, 2.2].forEach((width, index) => {
-    const [halo, main] = strokes.slice(index * 2, index * 2 + 2);
-    assert.equal(main, width * scale / 2);
-    assert.equal(halo, (width * scale + 1.2) / 2);
-  });
+test("era railways progressively reveal levels without a casing", () => {
+  for (const [k, expected] of [[1, [.55,.55,.55]], [2, [.8,.8,.8,.8]], [6, [1.1,1.1,1.1,.75,.75,.75]]]) {
+    const { owner, strokes } = renderHarness();
+    owner.drawRailwaysLayer(k);
+    assert.deepEqual(strokes, expected.map(width => width/k));
+  }
 });
 
 function loadingHarness(loader) {

@@ -66,7 +66,7 @@ for (const country of ["china", "france", "germany", "india", "japan", "russia",
       const path = `../data/transport_layers/${country}_${family}/${layer}.preview.topo.json`;
       const topology = JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
       const scope = resolveLinkedTransportOverviewScopeAndThreshold(family, 0.62);
-      const strategy = resolveTransportOverviewLineStrategy(family, scope);
+      const strategy = resolveTransportOverviewLineStrategy(family, scope, { scale: 8 });
       const geometries = Object.values(topology.objects).flatMap(object => object.geometries);
       const visible = geometries.filter(feature => getIncludedTransportOverviewLineClass(family, feature, strategy));
       assert.ok(visible.length > 0);

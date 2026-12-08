@@ -110,5 +110,28 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 carrier clipped to Great Britain for this rail pack."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1030487,
+      "sha256": "ccc881c9ac38c39f3802cc0cc52f2ea8962511e23d1aa074d75bee52ac0d6c72",
+      "feature_count": 3180
+    },
+    "rail_stations_major": {
+      "size_bytes": 153569,
+      "sha256": "f8bd2a41dfa853a58cd35a79b19f70e2b770471eab5dc35527d1fc32ccb773e0",
+      "feature_count": 600,
+      "interchange_indices": [
+        61,
+        141,
+        310,
+        311,
+        527,
+        546,
+        557,
+        579,
+        596
+      ]
+    }
   }
 }

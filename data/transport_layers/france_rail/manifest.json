@@ -104,5 +104,25 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 metropolitan carrier clipped to Europe."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1198630,
+      "sha256": "04b7fd832a1090e6624cb35040683b07a5a16bd4f056b0a8cda241e3390ad6dd",
+      "feature_count": 787
+    },
+    "rail_stations_major": {
+      "size_bytes": 638773,
+      "sha256": "c3e42c8db3e88b23f41904d2c0aa501caef4f0663aa97e4c42d9a420fc5a152a",
+      "feature_count": 3279,
+      "interchange_indices": [
+        158,
+        1056,
+        1163,
+        1780,
+        3019,
+        3113
+      ]
+    }
   }
 }

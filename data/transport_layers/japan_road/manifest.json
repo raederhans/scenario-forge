@@ -113,5 +113,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 prefecture carrier."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 4492978,
+      "sha256": "2650e0672eab5426fb247c3e4e027a80ecfa567c3d7c976440ae4d59eaba1c71",
+      "feature_count": 4794
+    }
   }
 }

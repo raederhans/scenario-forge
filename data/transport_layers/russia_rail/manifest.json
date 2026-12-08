@@ -152,5 +152,21 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 federal subject carrier."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1224709,
+      "sha256": "b67e4310df9e14addfd7f158a27bd461f3d1cfc4d1bdc362b66145186f20c0bb",
+      "feature_count": 4000
+    },
+    "rail_stations_major": {
+      "size_bytes": 108079,
+      "sha256": "111df52260dc10da46e23cabab5b2860a3d18c14e3aebbfd6f2ff0a6614c3e4e",
+      "feature_count": 400,
+      "interchange_indices": [
+        129,
+        283
+      ]
+    }
   }
 }

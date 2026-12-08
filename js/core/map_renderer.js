@@ -274,6 +274,7 @@ import { createPhysicalContourVisibleSetOwner } from "./renderer/physical_contou
 import { createScenarioReliefOverlayRenderOwner } from "./renderer/scenario_relief_overlay_render_owner.js";
 import { createCityLightsRenderOwner } from "./renderer/city_lights_render_owner.js";
 import { createCityLightsAssetProvider } from "./renderer/city_lights_asset_provider.js";
+import { createTransportCountryAutoLoader } from "./transport_country_auto_loader.js";
 import { createTransportOverviewRenderOwner } from "./renderer/transport_overview_render_owner.js";
 import { createBorderMeshOwner } from "./renderer/border_mesh_owner.js";
 import {
@@ -1161,6 +1162,7 @@ const getRenderPhaseLifecycleOwner = lazyOwner(() => createRenderPhaseLifecycleO
     },
     setRenderPhaseValue: (phase) => {
       setRenderPhaseValueState(runtimeState, phase);
+      if (phase === RENDER_PHASE_IDLE) getTransportCountryAutoLoader().update();
       // A gesture frame may have committed a moved depth image whose newly
       // exposed edge is empty; the pass is clean at the final camera, so only
       // an explicit invalidation makes the idle render shade it exactly.
@@ -1878,6 +1880,14 @@ const getDayNightRuntimeOwner = lazyOwner(() => createDayNightRuntimeOwner({
     setDayNightStyleConfig: (config) => setDayNightStyleConfigState(runtimeState, config),
     setPendingDayNightRefresh: (nextPending) => setPendingDayNightRefreshState(runtimeState, nextPending),
     updateToolbarInputs: refreshPhysicalIntensityUi,
+  },
+}));
+
+const getTransportCountryAutoLoader = lazyOwner(() => createTransportCountryAutoLoader(runtimeState, {
+  onRemove: ({ family, packId }) => getFacilityInteractionRuntime().setVisibleFacilityHoverEntries(family, [], { append: true, packId }),
+  onChange: () => {
+    invalidateRenderPasses(["contextMarkers", "labels"], "transport-country-packs");
+    requestRendererRender("transport-country-packs");
   },
 }));
 
@@ -4565,6 +4575,7 @@ function getFirstVisiblePoliticalFrameBlockReason(reason) {
 function markFirstVisibleFramePainted(reason = "visible-frame") {
   const wasPainted = !!runtimeState.firstVisibleFramePainted;
   getVisibleFrameDiagnosticsOwner().markFirstVisibleFramePainted(reason);
+  if (!wasPainted && runtimeState.firstVisibleFramePainted) getTransportCountryAutoLoader().update();
   if (!wasPainted && runtimeState.firstVisibleFramePainted && doesOceanStyleRequireBathymetry()) {
     syncBathymetryTextureScenario().ensure();
   }
@@ -10266,6 +10277,9 @@ function drawContextMarkersPass(k, options = undefined) {
   getTransportOverviewRenderOwner().resetLabelCandidates();
   invalidateRenderPasses("labels", "transport-label-candidates");
   getContextPassOrchestratorOwner().drawContextMarkersPass(k, options);
+  if (runtimeState.showTransport && !options?.interactive && !exportRenderInProgress) {
+    requestRuntimeHookAfterPaint(runtimeState, "updateTransportAppearanceUIFn");
+  }
   drawScenarioProjectMarkers(rendererSurfaceHost.getContext(), getScenarioProjectMarkerEntries(), k);
 }
 
@@ -10982,6 +10996,7 @@ function reconcileRenderFrameResources() {
 }
 
 function drawCanvas() {
+  getTransportCountryAutoLoader().update();
   // Render signatures resolve the effective water list several times per frame;
   // within one synchronous frame its inputs cannot change, so reuse it there.
   const outerFrameWater = frameEffectiveWater;
@@ -12810,8 +12825,8 @@ function updateZoomTranslateExtent() {
   return getViewportCommandOwner().updateZoomTranslateExtent();
 }
 
-function getViewportGeoBounds() {
-  return getViewportReadModelOwner().getViewportGeoBounds();
+function getViewportGeoBounds(options) {
+  return getViewportReadModelOwner().getViewportGeoBounds(options);
 }
 
 function captureRenderSnapshot() {

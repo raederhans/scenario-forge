@@ -130,5 +130,45 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 prefecture carrier."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1252378,
+      "sha256": "344a5e45f7c8e80908e98454aee695193b971a39ff66b349cd756ebede2094bb",
+      "feature_count": 1105
+    },
+    "rail_stations_major": {
+      "size_bytes": 25307,
+      "sha256": "d471e55724b05b1886ac261a00de36af47685d38f6f5a12962e80b295e1365c2",
+      "feature_count": 47,
+      "interchange_indices": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15,
+        16,
+        20,
+        24,
+        26,
+        27,
+        29,
+        30,
+        32,
+        33,
+        36,
+        39,
+        43,
+        44,
+        46
+      ]
+    }
   }
 }

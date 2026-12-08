@@ -31,27 +31,29 @@ for (const [familyId, path, modernCount, reducedCount] of [
     const familyConfig = { importanceThreshold: "secondary", scope: familyId === "rail" ? "mainline_plus_regional" : "motorway_trunk" };
     for (const zoomScale of [1, 2, 5]) {
       const count = profile => getTransportFamilyFilteredCount({ familyId, familyConfig, collections, zoomScale, profile });
-      assert.equal(count("modern"), modernCount);
-      assert.equal(count("historical"), zoomScale === 5 ? modernCount : reducedCount);
+      const motorway = features.filter(f => f.properties.class === "motorway").length;
+      const modern = familyId === "rail" ? (zoomScale === 1 ? reducedCount : modernCount)
+        : (zoomScale === 1 ? 0 : zoomScale === 2 ? motorway : modernCount);
+      assert.equal(count("modern"), modern);
+      assert.equal(count("historical"), zoomScale === 5 ? (familyId === "rail" ? modernCount : motorway) : reducedCount);
     }
   });
 }
 
 test("historical rail and road classes, opacity and road labels follow the scale tier", () => {
   for (const scale of [1, 2, 5]) {
-    for (const [family, classes, opacity] of [
-      ["rail", ["mainline", "regional", "secondary"], 0.75],
-      ["road", ["motorway", "trunk", "primary", "secondary"], 0.4],
+    for (const [family, classes] of [
+      ["rail", ["mainline", "regional", "secondary"]],
+      ["road", ["motorway", "trunk", "primary", "secondary"]],
     ]) {
       const config = { labelsEnabled: true };
-      const modern = resolveTransportOverviewLineStrategy(family, config, { scale });
       const historical = resolveTransportOverviewLineStrategy(family, config, { scale, profile: "historical" });
       const included = classes.filter(lineClass => getIncludedTransportOverviewLineClass(family, { properties: { class: lineClass } }, historical));
-      assert.deepEqual(included, scale === 5 ? classes.slice(0, 2) : (family === "rail" ? ["mainline"] : []));
-      assert.equal(historical.opacityMultiplier, modern.opacityMultiplier * opacity);
+      assert.deepEqual(included, scale === 5 ? classes.slice(0, family === "rail" ? 2 : 1) : (family === "rail" ? ["mainline"] : []));
+      if (family === "rail") assert.equal(historical.styles.mainline.opacity, scale === 1 ? .48 : scale === 2 ? .62 : .75);
       if (family === "road") {
         assert.equal(historical.labelsEnabled, false);
-        assert.equal(historical.profileWidthMultiplier, 0.75);
+        if (scale === 5) assert.deepEqual([historical.styles.motorway.width, historical.styles.motorway.opacity], [.65, .35]);
       }
     }
   }
@@ -78,7 +80,7 @@ test("era rail replaces modern rail and stations only once its data has arrived"
     activeScenarioId: "hoi4_1936", showTransport: true, showRail: true, showEraRailways: true,
     scenarioBundleCacheById: { hoi4_1936: { manifest: { era_railways_url: "era.geojson" } } },
     railwaysData: railways, railStationsMajorData: stations,
-    transportCountryOverlayState: { family: "rail", status: "ready", collectionsByLayer: { railways, rail_stations_major: stations } },
+    transportCountryOverlayState: { packsById: { germany_rail: { packId: "germany_rail", family: "rail", target: true, inView: true, status: "ready", collectionsByLayer: { railways, rail_stations_major: stations } } } },
   };
   const drawn = [];
   const metrics = {};
@@ -86,7 +88,7 @@ test("era rail replaces modern rail and stations only once its data has arrived"
   const context = new Proxy({}, { get: (target, key) => (key in target ? target[key] : () => ({ width: 0 })) });
   const owner = createTransportOverviewRenderOwner({ state, helpers: {
     getContext: () => context, getPathCanvas: () => feature => drawn.push(feature),
-    getProjection: () => coordinates => coordinates,
+    getProjection: () => ([x, y]) => [x * 100, y * 100],
     getFeatureCollectionFeatureCount: data => data?.features?.length || 0,
     collectContextMetric: (name, ms, metric) => { metrics[name] = metric; },
     clamp: (value, min, max) => Math.min(max, Math.max(min, value)), nowMs: () => 0,
@@ -98,17 +100,17 @@ test("era rail replaces modern rail and stations only once its data has arrived"
   assert.ok(drawn.length > 0, "era data missing: modern rail must stay on the map");
   assert.ok(metrics.drawRailwaysLayer.visibleFeatureCount > 0);
   drawn.length = 0;
-  const eraLine = line({ kind: "railway" });
+  const eraLine = line({ kind: "railway", level: 3 });
   state.scenarioEraRailwaysData = { features: [eraLine] };
   owner.drawRailwaysLayer(1);
-  assert.deepEqual(drawn, [eraLine]);
+  assert.deepEqual(drawn.map(f => f.geometry), [eraLine.geometry]);
   assert.equal(metrics.drawRailwaysLayer.visibleFeatureCount, 0);
-  assert.equal(buildTransportFamilySummaryText({ familyId: "rail", masterEnabled: true, familyEnabled: true, state, metrics }), "Replaced by era railways");
+  assert.equal(buildTransportFamilySummaryText({ familyId: "rail", masterEnabled: true, familyEnabled: true, state, metrics }), "1 railway");
 });
 
 test("historical summary counts global and applied country features in the rendered view", () => {
-  const state = { activeScenarioId: "hoi4_1939", transportCountryOverlayState: { overlaysByFamily: { port: { status: "ready" } } } };
-  const metrics = { contextBreakdown: { drawPortsLayer: { visibleFeatureCount: 2 }, drawCountryPortsLayer: { visibleFeatureCount: 3 } } };
+  const state = { activeScenarioId: "hoi4_1939", transportCountryOverlayState: { packsById: { germany_port: { packId: "germany_port", family: "port", target: true, inView: true, status: "ready" } } } };
+  const metrics = { contextBreakdown: { drawPortsLayer: { visibleFeatureCount: 2 }, "drawPortsLayer:germany_port": { visibleFeatureCount: 3 } } };
   const summary = () => buildTransportFamilySummaryText({ familyId: "port", state, masterEnabled: true, familyEnabled: true, metrics });
   assert.equal(summary(), "5 ports");
   state.transportCountryOverlayState = {};

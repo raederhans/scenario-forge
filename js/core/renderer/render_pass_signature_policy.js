@@ -1,3 +1,4 @@
+import { getDrawnTransportPacks } from "../transport_overview_visibility_policy.js";
 import { getPoliticalDisplayModeSignature } from "../political_display_mode.js";
 import { getThematicWgiSignature } from "../thematic/thematic_wgi_view_model.js";
 import { getPopulationSignature } from "../thematic/population_spatial_view_model.js";
@@ -112,21 +113,16 @@ export function createRenderPassSignaturePolicy(runtimeState, {
   function getTransportPresentationSignatureParts() {
     const dataParts = [];
     if (runtimeState.showTransport) {
-      const overlayState = runtimeState.transportCountryOverlayState;
-      for (const [family, visible, field, layer] of [
-        ["road", runtimeState.showRoad, "roadsData", "roads"],
-        ["rail", runtimeState.showRail, "railwaysData", "railways"],
-        ["airport", runtimeState.showAirports, "airportsData", "airports"],
-        ["port", runtimeState.showPorts, "portsData", "ports"],
+      for (const [family, visible, field] of [
+        ["road", runtimeState.showRoad, "roadsData"],
+        ["rail", runtimeState.showRail, "railwaysData"],
+        ["airport", runtimeState.showAirports, "airportsData"],
+        ["port", runtimeState.showPorts, "portsData"],
       ]) {
         if (!visible) continue;
-        const familyOverlay = overlayState?.overlaysByFamily?.[family];
-        const overlay = familyOverlay?.status === "ready" ? familyOverlay
-          : overlayState?.status === "ready" && overlayState.family === family ? overlayState : null;
-        dataParts.push(getObjectIdentityToken(runtimeState[field]),
-          getObjectIdentityToken(overlay?.collectionsByLayer?.[layer]));
-        if (family === "rail") dataParts.push(getObjectIdentityToken(runtimeState.railStationsMajorData),
-          getObjectIdentityToken(overlay?.collectionsByLayer?.rail_stations_major));
+        const packIds = getDrawnTransportPacks(runtimeState, family).map(pack => pack.packId).sort();
+        dataParts.push(getObjectIdentityToken(runtimeState[field]), `${family}:${packIds.join(",")}`);
+        if (family === "rail") dataParts.push(getObjectIdentityToken(runtimeState.railStationsMajorData));
       }
     }
     return [

@@ -98,5 +98,12 @@
       "projection_profile": "geoConicEqualArea",
       "basemap_profile": "Natural Earth admin1 state-level carrier with Alaska/Hawaii inset frames."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 2979766,
+      "sha256": "43b5784d544796c8ab699b64e01201df0cc52fd222014b20e26cbdc9a52637c3",
+      "feature_count": 9361
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { TRANSPORT_SCENARIO_PROFILES } from "./transport_scenario_profile.js";
+import { TRANSPORT_COLORS, TRANSPORT_DISPLAY, resolveTransportOverviewScaleTier } from "./transport_scenario_profile.js";
 import {
   MAIN_MAP_CONSUMER_KEYS_BY_FAMILY,
   getTargetMainMapPackMeta,
@@ -32,7 +32,7 @@ const BASE_TRANSPORT_OVERVIEW_DEFAULTS = Object.freeze({
   airport: Object.freeze({
     opacity: 0.82,
     visualStrength: 0.62,
-    primaryColor: "#1d4ed8",
+    primaryColor: TRANSPORT_COLORS.airport,
     labelsEnabled: true,
     labelDensity: "sparse",
     labelMode: "adaptive",
@@ -44,7 +44,7 @@ const BASE_TRANSPORT_OVERVIEW_DEFAULTS = Object.freeze({
   port: Object.freeze({
     opacity: 0.78,
     visualStrength: 0.58,
-    primaryColor: "#b45309",
+    primaryColor: TRANSPORT_COLORS.port,
     labelsEnabled: true,
     labelDensity: "sparse",
     labelMode: "adaptive",
@@ -56,7 +56,7 @@ const BASE_TRANSPORT_OVERVIEW_DEFAULTS = Object.freeze({
   rail: Object.freeze({
     opacity: 0.8,
     visualStrength: 0.72,
-    primaryColor: "#0f172a",
+    primaryColor: TRANSPORT_COLORS.rail,
     labelsEnabled: false,
     labelDensity: "sparse",
     labelMode: "name",
@@ -68,7 +68,7 @@ const BASE_TRANSPORT_OVERVIEW_DEFAULTS = Object.freeze({
   road: Object.freeze({
     opacity: 0.84,
     visualStrength: 0.76,
-    primaryColor: "#374151",
+    primaryColor: TRANSPORT_COLORS.road,
     labelsEnabled: false,
     labelDensity: "sparse",
     labelMode: "ref",
@@ -277,6 +277,7 @@ export function resolveLinkedTransportOverviewScopeAndThreshold(familyId, covera
       if (reach >= 0.58) return { scope: "mainline_plus_regional", importanceThreshold: "secondary" };
       return { scope: "mainline_only", importanceThreshold: "primary" };
     case "road":
+      if (reach >= 0.82) return { scope: "all", importanceThreshold: "all" };
       if (reach >= 0.58) return { scope: "motorway_trunk", importanceThreshold: "secondary" };
       return { scope: "motorway_only", importanceThreshold: "primary" };
     default:
@@ -284,12 +285,7 @@ export function resolveLinkedTransportOverviewScopeAndThreshold(familyId, covera
   }
 }
 
-export function resolveTransportOverviewScaleTier(scale = 1) {
-  const normalizedScale = Math.max(0.1, Number(scale) || 1);
-  if (normalizedScale < 1.65) return "world";
-  if (normalizedScale < 4.1) return "regional";
-  return "local";
-}
+export { resolveTransportOverviewScaleTier };
 
 export function getTransportOverviewImportanceThresholdRank(value) {
   const normalized = String(value || "").trim().toLowerCase();
@@ -315,7 +311,7 @@ export function getTransportOverviewScopeThresholdRank(familyId, scope) {
     return normalizedScope === "mainline_only" ? 1 : 2;
   }
   if (normalizedFamilyId === "road") {
-    return normalizedScope === "motorway_only" ? 1 : 2;
+    return normalizedScope === "motorway_only" ? 1 : normalizedScope === "all" ? 3 : 2;
   }
   return 1;
 }
@@ -334,83 +330,29 @@ export function getTransportOverviewLineClassScopeRank(familyId, lineClass) {
   return 1;
 }
 
-function resolveTransportOverviewPointWorldFloor(familyId, visualMode) {
-  if (visualMode === "coverage") return 2;
-  if (familyId === "port") return 2;
-  return 3;
-}
-
-export function resolveTransportOverviewPointStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution", profile = "modern" } = {}) {
-  const normalizedMode = normalizeTransportOverviewVisualMode(visualMode);
+export function resolveTransportOverviewPointStrategy(familyId, config = {}, { scale = 1, profile = "modern" } = {}) {
   const scaleTier = resolveTransportOverviewScaleTier(scale);
-  const baseThresholdRank = Math.max(
-    getTransportOverviewImportanceThresholdRank(familyConfig.importanceThreshold),
-    getTransportOverviewScopeThresholdRank(familyId, familyConfig.scope)
-  );
-  let thresholdRank = baseThresholdRank;
-  let radiusMultiplier = normalizedMode === "coverage" ? 1.16 : 1;
-  let strokeMultiplier = normalizedMode === "network" ? 0.95 : 1;
-  let opacityMultiplier = normalizedMode === "coverage" ? 0.82 : (normalizedMode === "network" ? 0.9 : 1);
-  let labelsEnabled = !!familyConfig.labelsEnabled;
-  if (scaleTier === "world") {
-    thresholdRank = Math.max(baseThresholdRank, resolveTransportOverviewPointWorldFloor(familyId, normalizedMode));
-    radiusMultiplier *= normalizedMode === "coverage" ? 1.14 : 0.92;
-    opacityMultiplier *= normalizedMode === "coverage" ? 0.78 : 0.7;
-    labelsEnabled = false;
-  } else if (scaleTier === "regional") {
-    thresholdRank = Math.max(baseThresholdRank, 2);
-    radiusMultiplier *= normalizedMode === "coverage" ? 1.08 : 0.98;
-    opacityMultiplier *= normalizedMode === "network" ? 0.92 : 0.84;
-    labelsEnabled = !!familyConfig.labelsEnabled && normalizedMode !== "coverage";
-  }
+  const display = TRANSPORT_DISPLAY[profile][scaleTier];
+  const point = display[familyId];
   return {
-    scaleTier,
-    thresholdRank,
-    requiredRank: TRANSPORT_SCENARIO_PROFILES[profile].facilityRank,
-    radiusMultiplier,
-    strokeMultiplier,
-    opacityMultiplier,
-    labelsEnabled,
+    scaleTier, ...point,
+    thresholdRank: Math.max(point.rank, getTransportOverviewImportanceThresholdRank(config.importanceThreshold),
+      getTransportOverviewScopeThresholdRank(familyId, config.scope)),
+    requiredRank: profile === "historical" ? 3 : null,
+    labelsEnabled: !!config.labelsEnabled && display.pointLabels > 0 && !(profile === "historical" && familyId === "airport"),
   };
 }
 
-function getTransportOverviewLineRevealRankThreshold(familyId, value) {
-  const normalized = String(value || "").trim().toLowerCase();
-  if (familyId === "rail") {
-    return normalized === "primary" ? 1 : normalized === "secondary" ? 2 : 3;
-  }
-  return normalized === "primary" ? 1 : normalized === "secondary" ? 2 : 3;
-}
-
-export function resolveTransportOverviewLineStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution", profile = "modern" } = {}) {
-  const normalizedMode = normalizeTransportOverviewVisualMode(visualMode);
+export function resolveTransportOverviewLineStrategy(familyId, config = {}, { scale = 1, profile = "modern" } = {}) {
   const scaleTier = resolveTransportOverviewScaleTier(scale);
-  const baseMinimumScopeRank = getTransportOverviewScopeThresholdRank(familyId, familyConfig.scope);
-  const baseMaximumRevealRank = getTransportOverviewLineRevealRankThreshold(familyId, familyConfig.importanceThreshold);
-  let minimumScopeRank = baseMinimumScopeRank;
-  let maximumRevealRank = baseMaximumRevealRank;
-  let widthMultiplier = normalizedMode === "network" ? 1.18 : 1;
-  let opacityMultiplier = normalizedMode === "coverage" ? 0.92 : 1;
-  let labelsEnabled = !!familyConfig.labelsEnabled;
-  if (scaleTier === "world") {
-    widthMultiplier *= normalizedMode === "network" ? 1.18 : (normalizedMode === "coverage" ? 1.2 : 1.12);
-    opacityMultiplier *= normalizedMode === "network" ? 1.06 : (normalizedMode === "coverage" ? 0.94 : 1.02);
-    labelsEnabled = false;
-  } else if (scaleTier === "regional") {
-    widthMultiplier *= normalizedMode === "network" ? 1.1 : 1.04;
-    opacityMultiplier *= normalizedMode === "coverage" ? 0.96 : 1.02;
-    labelsEnabled = !!familyConfig.labelsEnabled && normalizedMode !== "coverage";
-  }
-  const rules = TRANSPORT_SCENARIO_PROFILES[profile][familyId];
+  const display = TRANSPORT_DISPLAY[profile][scaleTier];
+  const styles = display[familyId];
   return {
-    scaleTier,
-    allowedClasses: rules?.[scaleTier],
-    profileWidthMultiplier: rules?.width ?? 1,
-    minimumScopeRank,
-    maximumRevealRank,
-    widthMultiplier,
-    opacityMultiplier: opacityMultiplier * (rules?.opacity ?? 1),
-    labelsEnabled: labelsEnabled && rules?.labels !== false,
+    profile, scaleTier, display, styles,
+    allowedClasses: Object.keys(styles).filter(key => scale >= styles[key].start),
+    minimumScopeRank: getTransportOverviewScopeThresholdRank(familyId, config.scope),
+    maximumRevealRank: config.importanceThreshold === "primary" ? 1 : config.importanceThreshold === "secondary" ? 2 : 3,
+    labelsEnabled: !!config.labelsEnabled && display.lineLabels > 0,
   };
 }
 

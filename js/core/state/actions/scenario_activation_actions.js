@@ -1,3 +1,5 @@
+import { resolveTransportScenarioProfile } from "../../transport_scenario_profile.js";
+import { commitUiVisibilityState } from "./ui_visibility_actions.js";
 import { restoreScenarioFields, validateScenarioSnapshot } from "./scenario_snapshot.js";
 import { applyFeaturePaintState } from "../color_state.js";
 import { createReadonlyReferenceAssignments } from "../../map_data_boundary.js";
@@ -406,6 +408,9 @@ export function captureScenarioActivationState(target) {
 export function commitScenarioActivationState(target, patch) {
   assertStateTarget(target);
   validateCompletePatch(patch);
+  if (target.activeScenarioId !== patch.activeScenarioId && resolveTransportScenarioProfile(patch.activeScenarioId) === "historical") {
+    commitUiVisibilityState(target, { showRoad: false, showAirports: false });
+  }
   target.activeScenarioId = patch.activeScenarioId;
   target.scenarioBorderMode = patch.scenarioBorderMode;
   target.activeScenarioManifest = patch.activeScenarioManifest;

@@ -152,5 +152,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 federal subject carrier."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 1154217,
+      "sha256": "28983bc3d391a69376d0a5a1b2abc43b356e3b0f9acd1c09745a1be14d27a24a",
+      "feature_count": 4000
+    }
   }
 }

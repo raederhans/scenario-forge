@@ -1,45 +1,4 @@
-export function buildTransportLineViewportIndex(features, getBounds) {
-  const cellSize = 128;
-  const cells = new Map();
-  const bounds = features.map(getBounds);
-  let minCellX = Infinity;
-  let minCellY = Infinity;
-  let maxCellX = -Infinity;
-  let maxCellY = -Infinity;
-  bounds.forEach(([[minX, minY], [maxX, maxY]], index) => {
-    const left = Math.floor(minX / cellSize);
-    const right = Math.floor(maxX / cellSize);
-    const top = Math.floor(minY / cellSize);
-    const bottom = Math.floor(maxY / cellSize);
-    minCellX = Math.min(minCellX, left);
-    maxCellX = Math.max(maxCellX, right);
-    minCellY = Math.min(minCellY, top);
-    maxCellY = Math.max(maxCellY, bottom);
-    for (let x = left; x <= right; x += 1) {
-      for (let y = top; y <= bottom; y += 1) {
-        const key = `${x},${y}`;
-        if (!cells.has(key)) cells.set(key, []);
-        cells.get(key).push(index);
-      }
-    }
-  });
-  return {
-    query({ minX, minY, maxX, maxY }) {
-      const visited = new Set();
-      for (let x = Math.max(minCellX, Math.floor(minX / cellSize)); x <= Math.min(maxCellX, Math.floor(maxX / cellSize)); x += 1) {
-        for (let y = Math.max(minCellY, Math.floor(minY / cellSize)); y <= Math.min(maxCellY, Math.floor(maxY / cellSize)); y += 1) {
-          for (const index of cells.get(`${x},${y}`) || []) visited.add(index);
-        }
-      }
-      const indices = [...visited].filter((index) => {
-        const [[left, top], [right, bottom]] = bounds[index];
-        return left <= maxX && right >= minX && top <= maxY && bottom >= minY;
-      }).sort((left, right) => left - right);
-      return { features: indices.map((index) => features[index]), visitedFeatureCount: visited.size };
-    },
-  };
-}
-
+import { TRANSPORT_STROKES } from "../transport_scenario_profile.js";
 export function getTransportLineLabelGridSize(labelDensity) {
   switch (String(labelDensity || "").trim().toLowerCase()) {
     case "dense":
@@ -51,12 +10,6 @@ export function getTransportLineLabelGridSize(labelDensity) {
   }
 }
 
-export function resolveTransportOverviewLineCoordinateWidth(screenWidthPx, k, floorPx = 0.75) {
-  const safeZoom = Math.max(0.0001, Number(k || 1));
-  const normalizedScreenWidth = Math.max(Number(floorPx) || 0, Number(screenWidthPx) || 0);
-  return normalizedScreenWidth / safeZoom;
-}
-
 export function resolveTransportOverviewLineDash(dashPx, k) {
   if (!Array.isArray(dashPx) || !dashPx.length) return [];
   const safeZoom = Math.max(0.0001, Number(k || 1));
@@ -65,27 +18,12 @@ export function resolveTransportOverviewLineDash(dashPx, k) {
     .filter((value) => value > 0);
 }
 
-export function buildTransportOverviewLineStrokeSpecs(style, {
-  baseOpacity,
-  strategy,
-  k,
-  widthFloorPx = 0.75,
-} = {}) {
-  const opacity = Number(baseOpacity || 0) * Number(style?.opacity || 0) * Number(strategy?.opacityMultiplier || 0);
-  return [
-    {
-      strokeStyle: style?.casingStroke,
-      lineWidth: resolveTransportOverviewLineCoordinateWidth(Number(style?.casingWidth || 0) * Number(strategy?.widthMultiplier || 0), k, widthFloorPx + 0.7),
-      opacity: opacity * 0.82,
-      dash: [],
-    },
-    {
-      strokeStyle: style?.innerStroke,
-      lineWidth: resolveTransportOverviewLineCoordinateWidth(Number(style?.innerWidth || 0) * Number(strategy?.widthMultiplier || 0), k, widthFloorPx),
-      opacity,
-      dash: resolveTransportOverviewLineDash(style?.dashPx, k),
-    },
-  ];
+export function buildTransportOverviewLineStrokeSpecs({ family, lineClass, width, opacity, color }, { strategy, k }) {
+  const inner = { strokeStyle: color, lineWidth: width / k, opacity,
+    dash: resolveTransportOverviewLineDash(TRANSPORT_STROKES[family], k) };
+  if (strategy.profile !== "modern" || strategy.scaleTier !== "local" || !["mainline", "motorway"].includes(lineClass)) return [inner];
+  return [{ strokeStyle: TRANSPORT_STROKES.casing, lineWidth: (width + TRANSPORT_STROKES.casingWidth) / k,
+    opacity: Math.min(TRANSPORT_STROKES.casingOpacity, opacity), dash: inner.dash }, inner];
 }
 
 export function projectTransportLineGeometry(geometry, projectPoint) {

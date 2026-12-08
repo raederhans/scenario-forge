@@ -1,3 +1,4 @@
+import { commitUiVisibilityState } from "../state/actions/ui_visibility_actions.js";
 import { countryNames, defaultCountryPalette, state as runtimeState } from "../state.js";
 import { normalizeMapSemanticMode } from "../state.js";
 import { callRuntimeHook, readRegisteredRuntimeHookSource } from "../state/index.js";
@@ -280,6 +281,8 @@ function captureScenarioPresentationSnapshot(cloneValue) {
   );
   return {
     ...presentationValues,
+    showRoad: runtimeState.showRoad,
+    showAirports: runtimeState.showAirports,
     scenarioUiState: {
       politicalEditingExpanded: !!ui?.politicalEditingExpanded,
       scenarioVisualAdjustmentsOpen:
@@ -677,6 +680,7 @@ export function restoreScenarioApplyRollbackSnapshot(
     runtimeState,
     rollbackStatePatch.presentation,
   );
+  commitUiVisibilityState(runtimeState, { showRoad: snapshot.showRoad, showAirports: snapshot.showAirports });
   restoreScenarioPaletteState(runtimeState, rollbackStatePatch.palette);
   syncResolvedDefaultCountryPalette({ overwriteCountryPalette: false });
   markScenarioRollbackSceneSnapshotRestored(previousScenarioId);

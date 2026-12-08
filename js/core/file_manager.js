@@ -41,7 +41,6 @@ import {
 import { t } from "./i18n.js";
 import { callRuntimeHook } from "./state/index.js";
 import { migrateImportedProjectData } from "./sovereignty_manager.js";
-import { getTargetMainMapPackMeta } from "./transport_pack_resolver.js";
 import {
   getTransportOverviewLayerVisibilityFields as getTransportOverviewVisibilityFields,
 } from "./state/appearance_preset_state.js";
@@ -166,44 +165,10 @@ function normalizeTransportOverviewLayerVisibility(layerVisibility) {
   );
 }
 
-function normalizeTransportCountryOverlayProjectState(value) {
-  const source = value && typeof value === "object" ? value : {};
-  const activePackIdByFamily = {};
-  // 项目文件保存的是“已经 Apply 到主地图”的国家 transport 包身份。
-  // 这里统一按 family 收口，顺手把旧的单 pack 形态折叠进新结构，避免导入后丢掉已应用覆盖层。
-  const sourcePackIdsByFamily = source.activePackIdByFamily && typeof source.activePackIdByFamily === "object"
-    ? source.activePackIdByFamily
-    : {};
-  Object.entries(sourcePackIdsByFamily).forEach(([familyId, packId]) => {
-    const meta = getTargetMainMapPackMeta(packId);
-    const normalizedFamilyId = String(familyId || "").trim().toLowerCase();
-    if (meta && meta.family === normalizedFamilyId) {
-      activePackIdByFamily[meta.family] = meta.packId;
-    }
-  });
-  if (source.overlaysByFamily && typeof source.overlaysByFamily === "object") {
-    Object.entries(source.overlaysByFamily).forEach(([familyId, overlay]) => {
-      const meta = getTargetMainMapPackMeta(overlay?.activePackId);
-      const normalizedFamilyId = String(familyId || "").trim().toLowerCase();
-      if (meta && meta.family === normalizedFamilyId) {
-        activePackIdByFamily[meta.family] = meta.packId;
-      }
-    });
-  }
-  const meta = getTargetMainMapPackMeta(source.activePackId);
-  if (meta && (!source.family || meta.family === String(source.family || "").trim().toLowerCase())) {
-    activePackIdByFamily[meta.family] = meta.packId;
-  }
-  const entries = Object.entries(activePackIdByFamily);
-  if (!entries.length) {
-    return { activePackId: "", family: "", activePackIdByFamily: {} };
-  }
-  const [firstFamily, firstPackId] = entries[0];
-  return {
-    activePackId: firstPackId,
-    family: firstFamily,
-    activePackIdByFamily,
-  };
+function getProjectTransportOverview(config) {
+  const overview = normalizeTransportOverviewStyleConfig(config);
+  delete overview.activePackIdByFamily;
+  return overview;
 }
 
 function normalizeProjectHexColor(value) {
@@ -602,7 +567,7 @@ class FileManager {
         population: normalizePopulationStyle(appState.styleConfig?.population),
         urban: normalizeUrbanStyleConfig(appState.styleConfig?.urban),
         physical: normalizePhysicalStyleConfig(appState.styleConfig?.physical),
-        transportOverview: normalizeTransportOverviewStyleConfig(appState.styleConfig?.transportOverview),
+        transportOverview: getProjectTransportOverview(appState.styleConfig?.transportOverview),
         rivers: normalizeRiversStyleConfig(appState.styleConfig?.rivers),
         texture: normalizeTextureStyleConfig(appState.styleConfig?.texture),
         dayNight: normalizeDayNightStyleConfig(appState.styleConfig?.dayNight),
@@ -610,7 +575,6 @@ class FileManager {
       transportWorkbenchPointDeltas: normalizeTransportWorkbenchPointDeltas(appState.transportWorkbenchPointDeltas),
       transportWorkbenchUi: normalizeTransportWorkbenchUiState(appState.transportWorkbenchUi),
       // workbench 当前选中的 pack 只是预览态；项目文件只持久化真正已经 Apply 到主图的 overlay 身份。
-      transportCountryOverlayState: normalizeTransportCountryOverlayProjectState(appState.transportCountryOverlayState),
       exportWorkbenchUi: normalizeExportWorkbenchUiState(appState.exportWorkbenchUi),
       scenario: appState.activeScenarioId
         ? {
@@ -839,7 +803,7 @@ class FileManager {
     );
     delete data.physicalIntensityField;
     data.appearancePresets = normalizeAppearancePresetsState(data.appearancePresets);
-    data.styleConfig.transportOverview = normalizeTransportOverviewStyleConfig(data.styleConfig.transportOverview);
+    data.styleConfig.transportOverview = getProjectTransportOverview(data.styleConfig.transportOverview);
     data.styleConfig.rivers = normalizeRiversStyleConfig(data.styleConfig.rivers);
     if (data.styleConfig.specialZones && typeof data.styleConfig.specialZones === "object") {
       console.info("[project-import] Legacy styleConfig.specialZones ignored; specialZoneLayers is the canonical model.");
@@ -851,7 +815,7 @@ class FileManager {
     data.transportWorkbenchPointDeltas = normalizeTransportWorkbenchPointDeltas(data.transportWorkbenchPointDeltas);
     // 导入后只恢复主图已应用 overlay 的 family->pack 映射；
     // 具体 collection 仍由运行时按 manifest/source gate 重新加载。
-    data.transportCountryOverlayState = normalizeTransportCountryOverlayProjectState(data.transportCountryOverlayState);
+    delete data.transportCountryOverlayState;
     data.exportWorkbenchUi = normalizeExportWorkbenchUiState(data.exportWorkbenchUi);
     data.manualSpecialZones = { type: "FeatureCollection", features: [] };
     data.annotationView = normalizeAnnotationView(data.annotationView);

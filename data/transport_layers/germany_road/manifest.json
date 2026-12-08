@@ -98,5 +98,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 Länder carrier."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 5374519,
+      "sha256": "2fa5a0ee76402198b85184242b57dc723ee8de4c9051125ff27ca2b1ebc29499",
+      "feature_count": 22167
+    }
   }
 }

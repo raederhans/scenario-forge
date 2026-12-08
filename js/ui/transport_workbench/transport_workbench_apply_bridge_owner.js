@@ -17,10 +17,6 @@ import {
   getTransportWorkbenchPackMeta,
 } from "../../core/transport_pack_resolver.js";
 import {
-  applyTransportCountryOverlayState,
-  loadTransportCountryOverlayState,
-} from "../../core/transport_country_overlay.js";
-import {
   TRANSPORT_CAPABILITY_APPLY_COMPATIBILITY,
   getTransportCapabilityApplyCompatibility,
   getTransportCapabilityDefaultOverviewConfig,
@@ -160,8 +156,6 @@ export function createTransportWorkbenchApplyBridgeOwner(runtimeState, {
     const activePackId = context?.activePackId || getTransportWorkbenchActivePackId(runtimeState, familyId);
     const gateReport = await refreshPackGateReport(activePackId);
     if (!gateReport?.passed) return false;
-    // apply 顺序固定为：source gate -> patch -> overlay state -> overview state -> data preload -> UI/render。
-    // overlay 要先写入 runtimeState，后面的 appearance UI 和主图渲染才能看到同一份 family/pack 真相。
     const patch = resolveTransportOverviewPatchFromWorkbench(
       familyId,
       {
@@ -175,8 +169,6 @@ export function createTransportWorkbenchApplyBridgeOwner(runtimeState, {
       },
     );
     if (!patch) return false;
-    const overlayState = await loadTransportCountryOverlayState(patch.activePackId || activePackId);
-    applyTransportCountryOverlayState(runtimeState, overlayState);
     applyTransportWorkbenchOverviewState(runtimeState, {
       ...patch,
       familyId,

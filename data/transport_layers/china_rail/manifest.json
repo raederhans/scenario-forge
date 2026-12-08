@@ -278,5 +278,20 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 provincial carrier."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1135896,
+      "sha256": "c868326f4de1b13764814d1ac192c096a5ec76779012f808c5f8e344b6eff944",
+      "feature_count": 4000
+    },
+    "rail_stations_major": {
+      "size_bytes": 99197,
+      "sha256": "dde2b70f5b66c2f9cfeda0a72ef845b39f82ce7a18aa6b159af0973f309fd112",
+      "feature_count": 400,
+      "interchange_indices": [
+        150
+      ]
+    }
   }
 }

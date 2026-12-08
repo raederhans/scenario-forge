@@ -104,5 +104,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 local authority carrier clipped to UK main geography."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 9851376,
+      "sha256": "179804b6ed5780884d8b9788b25483e4fa14aee1c150c66ee4ba0eb37bc23271",
+      "feature_count": 37769
+    }
   }
 }

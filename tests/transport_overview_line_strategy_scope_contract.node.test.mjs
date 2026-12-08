@@ -18,7 +18,7 @@ function assertClose(actual, expected, message = "") {
 test("regional rail scope includes secondary and regional lines", () => {
   const strategy = resolveTransportOverviewLineStrategy("rail", {
     scope: "mainline_plus_regional", importanceThreshold: "secondary",
-  }, { scale: 5 });
+  }, { scale: 8.3 });
   const included = ["secondary", "regional"].filter((lineClass) => shouldIncludeTransportOverviewLineFeature(
     "rail", { properties: { class: lineClass, reveal_rank: 2 } }, strategy,
   ));

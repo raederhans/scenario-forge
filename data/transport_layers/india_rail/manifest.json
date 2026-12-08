@@ -128,5 +128,22 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 state carrier."
     }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 1195375,
+      "sha256": "fde5b701e3145c8544bd803f987e907831ba76db0b05b4a905c16e86ec68635f",
+      "feature_count": 4000
+    },
+    "rail_stations_major": {
+      "size_bytes": 101330,
+      "sha256": "2ddc6afe1f14c3eb78f301d914ccf39a9ab5d20df8cc2e1eac5eeeb72c5eede2",
+      "feature_count": 400,
+      "interchange_indices": [
+        42,
+        44,
+        45
+      ]
+    }
   }
 }

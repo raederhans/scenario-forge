@@ -278,5 +278,12 @@
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 provincial carrier."
     }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 1072076,
+      "sha256": "a509f1367a28995d3baafb76fe2754dd449bcced0d29b3d8d292ed859cf39e95",
+      "feature_count": 4000
+    }
   }
 }

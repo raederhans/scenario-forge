@@ -1,3 +1,4 @@
+import { commitUiVisibilityState } from "../state/actions/ui_visibility_actions.js";
 import { baseCityNameOverrides } from "../capital_overrides.js";
 import { isRegionalScenario } from "./scenario_region.js";
 // Scenario apply pipeline.
@@ -257,6 +258,7 @@ function createScenarioApplyPipeline({
     const presentationSnapshot =
       captureScenarioPresentationState(runtimeState);
     return {
+      transportVisibility: { showRoad: runtimeState.showRoad, showAirports: runtimeState.showAirports },
       readiness: captureScenarioReadinessState(runtimeState),
       activation: captureScenarioActivationState(runtimeState),
       presentation: clonePresentationValues
@@ -275,6 +277,7 @@ function createScenarioApplyPipeline({
   }
 
   function restoreDefaultScenarioActivationTransactionState(snapshot) {
+    commitUiVisibilityState(runtimeState, snapshot.transportVisibility);
     restoreScenarioReadinessState(runtimeState, snapshot.readiness);
     restoreScenarioActivationState(runtimeState, snapshot.activation);
     restoreScenarioPresentationState(runtimeState, snapshot.presentation);
