@@ -138,8 +138,8 @@
       "feature_count": 495
     },
     "rail_stations_major": {
-      "size_bytes": 25307,
-      "sha256": "d471e55724b05b1886ac261a00de36af47685d38f6f5a12962e80b295e1365c2",
+      "size_bytes": 24316,
+      "sha256": "c68ec2e334bfcfac0130f5a1aa58ece0e32af269d64e17bfbc00e8e1e6db55b9",
       "feature_count": 47,
       "interchange_indices": [
         0,

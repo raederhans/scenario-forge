@@ -15,6 +15,9 @@ data/palette-maps/*.json text eol=lf
 data/palettes/*.json text eol=lf
 data/hgo_catalogs/hgo_identity_aliases.json text eol=lf
 data/thematic_layers/**/*.json text eol=lf
+# 交通包清单记录预览文件的字节数与 sha256。
+data/transport_layers/**/*.json text eol=lf
+data/transport_layers/**/*.geojson text eol=lf
 data/scenarios/index.json text eol=lf
 data/scenarios/**/*.json text eol=lf
 data/scenarios/**/*.geojson text eol=lf

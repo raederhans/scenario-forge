@@ -193,3 +193,13 @@ test("era backbone keeps hub connectors and admits thinned supply nodes from reg
     verifySpacing(view.points,gap);
   }
 });
+
+test("a long route crossing the view is charged only for its on-screen length", () => {
+  // 横跨 340° 经度的干线在 k=30 时整条投影远超一屏的线墨预算，但屏幕上只露出一屏宽。
+  const line = { type: "Feature", properties: { class: "mainline" },
+    geometry: { type: "LineString", coordinates: Array.from({ length: 69 }, (_, i) => [-170 + i * 5, 0]) } };
+  const view = transportView({ railwaysData: { type: "FeatureCollection", features: [line] },
+    roadsData: { type: "FeatureCollection", features: [] } });
+  view.setView([0, 0], 30);
+  assert.deepEqual([...view.drawLines("rail")], [line]);
+});

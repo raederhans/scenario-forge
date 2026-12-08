@@ -248,10 +248,17 @@ function lineViewport(features, padding) {
     cache = { generation, bounds: new WeakMap(), paths: new WeakMap() };
     lineIndexes.set(features, cache);
   }
-  return { paths: cache.paths, contains(feature) {
+  const boundsOf = (feature) => {
     let bounds = cache.bounds.get(feature);
     if (!bounds) { bounds = pathCanvas.bounds(feature); cache.bounds.set(feature, bounds); }
+    return bounds;
+  };
+  return { paths: cache.paths, contains(feature) {
+    const bounds = boundsOf(feature);
     return bounds[0][0] <= right && bounds[1][0] >= left && bounds[0][1] <= bottom && bounds[1][1] >= top;
+  }, inside(feature) {
+    const bounds = boundsOf(feature);
+    return bounds[0][0] >= left && bounds[1][0] <= right && bounds[0][1] >= top && bounds[1][1] <= bottom;
   }};
 }
 
@@ -875,7 +882,11 @@ function drawLineFamily(family, k, interactive, era = false) {
   const casingWidth = family === "rail" && strategy.scaleTier !== "world" ? TRANSPORT_STROKES.railCasingWidth
     : family === "road" && profile === "modern" && strategy.scaleTier === "local" ? TRANSPORT_STROKES.casingWidth : 0;
   const padding = (maxWidth + casingWidth) / (2*k);
-  const measureLabel = strategy.labelsEnabled ? viewportLabelMeasure(k) : null;
+  // 线墨预算只算视口内的长度；完全在视口内的线直接用缓存的投影长度，跨边的线才裁剪测量。
+  const measureVisible = viewportLabelMeasure(k);
+  const measureLabel = strategy.labelsEnabled ? measureVisible : null;
+  const visibleLengthOf = (feature, viewport) => !measureVisible || viewport.inside?.(feature) !== false
+    ? projectedLength(feature, k) : measureVisible(feature);
   for (const source of sources) {
     source.count = 0;
     if (!source.data || !maxWidth) continue;
@@ -912,7 +923,7 @@ function drawLineFamily(family, k, interactive, era = false) {
         candidates.push(group);
       }
       group.features.push(feature);
-      group.visibleLength += projectedLength(feature, k);
+      group.visibleLength += visibleLengthOf(feature, source.viewport);
     }
   }
   candidates.sort((a,b) => b.level - a.level || b.style.width - a.style.width || b.length - a.length);

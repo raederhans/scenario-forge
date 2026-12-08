@@ -144,6 +144,14 @@ function labels() {
   return getVisibleMapLabels();
 }
 
+function visibleRoadFeatureCount(packId) {
+  const metrics = state.renderPerfMetrics;
+  const roads = metrics?.drawRoadsLayer;
+  const pack = metrics?.[`drawRoadsLayer:${packId}`];
+  const drawnInLatestRoadPass = pack?.sequence > roads?.sequence;
+  return drawnInLatestRoadPass ? pack.visibleFeatureCount : 0;
+}
+
 // "raster" when political regions are drawn from GPU ID tiles, otherwise "vector".
 function politicalBackend() {
   const raster = getPoliticalIdRasterDiagnostics();
@@ -183,6 +191,7 @@ export function installAppTestApi(target = globalThis) {
     isDirty,
     selection,
     labels,
+    visibleRoadFeatureCount,
     placedLabels: getPlacedMapLabels,
     politicalBackend,
     internals,
