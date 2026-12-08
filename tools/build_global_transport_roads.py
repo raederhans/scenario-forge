@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tools.build_transport_line_previews import GLOBAL_MIN_KM, PREVIEW_RULE, write_preview
 from map_builder.transport_workbench_contracts import finalize_transport_manifest
 from map_builder.overture_transport_common import (
     OVERTURE_RELEASE,
@@ -34,15 +35,11 @@ OUTPUT_DIR = ROOT / 'data' / 'transport_layers' / 'global_road'
 RECIPE_PATH = OUTPUT_DIR / 'source_recipe.manual.json'
 
 ROAD_CLASSES = ('motorway', 'trunk')
-PREVIEW_ROAD_CLASSES = ('motorway', 'trunk')
 FULL_MIN_LENGTH_M = {
     'motorway': 0.0,
     'trunk': 3_000.0,
 }
-PREVIEW_MIN_LENGTH_M = {
-    'motorway': 8_000.0,
-    'trunk': 22_000.0,
-}
+PREVIEW_MIN_LENGTH_M = {cls: km * 1000 for cls, km in GLOBAL_MIN_KM['roads'].items()}
 SIMPLIFY_METERS = {
     'motorway': 120.0,
     'trunk': 150.0,
@@ -262,18 +259,6 @@ def write_chunk_parquet(gdf: gpd.GeoDataFrame, path: Path) -> None:
     gdf.to_parquet(path, index=False)
 
 
-def build_preview_roads(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    if gdf.empty:
-        return empty_roads_frame()
-    preview_lengths = gdf['class'].map(PREVIEW_MIN_LENGTH_M).fillna(0.0).astype(float)
-    preview = gdf.loc[
-        gdf['class'].isin(PREVIEW_ROAD_CLASSES)
-        & (gdf['length_m'] >= preview_lengths)
-        & (gdf['reveal_rank'] <= 2)
-    ].copy()
-    return preview[ROAD_COLUMNS].copy()
-
-
 def build_full_roads(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     if gdf.empty:
         return empty_roads_frame()
@@ -449,15 +434,11 @@ def main() -> None:
         result = build_roads_streaming(Path(temp_dir), args.max_features, shard_spec=shard_spec)
         road_chunks = result['road_chunks']
 
-        log_progress('starting preview backbone assembly')
-        preview_roads = materialize_roads_from_chunks(road_chunks, build_preview_roads)
-        write_json(paths['roads_preview'], topojson_from_gdf(preview_roads, 'roads'), compact=True)
-        log_progress('finished preview backbone assembly')
-
         log_progress('starting full backbone assembly')
         roads = materialize_roads_from_chunks(road_chunks, build_full_roads)
         write_json(paths['roads_full'], topojson_from_gdf(roads, 'roads'), compact=True)
         log_progress('finished full backbone assembly')
+        preview_stats = write_preview(paths['roads_full'], paths['roads_preview'], 'roads', GLOBAL_MIN_KM['roads'])
 
         preview_road_labels = empty_road_labels_frame()
         road_labels = empty_road_labels_frame()
@@ -490,11 +471,13 @@ def main() -> None:
         'source_policy': 'overture_only_checked_in_v1',
         'raw_segment_count': int(result['raw_segment_count']),
         'filtered_segment_count': int(result['filtered_segment_count']),
-        'preview_feature_count': int(len(preview_roads)),
+        'preview_feature_count': preview_stats['chain_count'],
         'label_candidate_count': int(len(road_labels)),
         'preview_label_candidate_count': int(len(preview_road_labels)),
         'class_counts': result['class_counts'],
         'preview_thresholds_m': PREVIEW_MIN_LENGTH_M,
+        'preview_rule': PREVIEW_RULE,
+        'preview_chains': preview_stats,
         'output_size_bytes': {
             'roads_preview': paths['roads_preview'].stat().st_size,
             'roads_full': paths['roads_full'].stat().st_size,
@@ -543,7 +526,7 @@ def main() -> None:
         },
         'feature_counts': {
             'preview': {
-                'roads': int(len(preview_roads)),
+                'roads': preview_stats['chain_count'],
             },
             'full': {
                 'roads': int(len(roads)),

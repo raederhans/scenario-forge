@@ -1566,7 +1566,7 @@
   "uk_rail": {
     "iso2": "GB",
     "family": "rail",
-    "completeness": "complete",
+    "completeness": "sparse",
     "coverage_bbox": [
       -5.845873,
       50.121143,

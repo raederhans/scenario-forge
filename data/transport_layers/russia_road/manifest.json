@@ -84,7 +84,7 @@
   "recipe_version": "russia_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 912,
       "road_labels": 28
     },
     "full": {
@@ -135,7 +135,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4000,
+          "roads": 912,
           "road_labels": 28
         },
         "full": {
@@ -155,9 +155,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 1154217,
-      "sha256": "28983bc3d391a69376d0a5a1b2abc43b356e3b0f9acd1c09745a1be14d27a24a",
-      "feature_count": 4000
+      "size_bytes": 395291,
+      "sha256": "5d7c7ccdf3e4e8002ace377caf6e2ec252b5f3ad85b7f958d2031f98dc5ca337",
+      "feature_count": 912
     }
   }
 }

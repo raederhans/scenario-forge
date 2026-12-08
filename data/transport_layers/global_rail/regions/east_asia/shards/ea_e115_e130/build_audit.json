@@ -7,7 +7,7 @@
   "source_policy": "overture_only_checked_in_v1",
   "raw_line_count": 111754,
   "filtered_line_count": 3591,
-  "preview_line_count": 726,
+  "preview_line_count": 780,
   "major_station_count": 0,
   "line_class_counts": {
     "mainline": 111,
@@ -18,39 +18,12 @@
     "east_asia": 3591
   },
   "preview_thresholds_m": {
-    "japan": {
-      "mainline": 25000.0,
-      "regional": 28000.0,
-      "secondary": 70000.0
-    },
-    "europe": {
-      "mainline": 35000.0,
-      "regional": 35000.0,
-      "secondary": 90000.0
-    },
-    "russia": {
-      "mainline": 42000.0,
-      "regional": 52000.0,
-      "secondary": 120000.0
-    },
-    "east_asia": {
-      "mainline": 35000.0,
-      "regional": 40000.0,
-      "secondary": 100000.0
-    },
-    "north_america": {
-      "mainline": 45000.0,
-      "regional": 55000.0,
-      "secondary": 130000.0
-    },
-    "low_priority": {
-      "mainline": 150000.0,
-      "regional": 220000.0,
-      "secondary": 320000.0
-    }
+    "mainline": 0,
+    "regional": 32000,
+    "secondary": 90000
   },
   "output_size_bytes": {
-    "railways_preview": 420317,
+    "railways_preview": 448605,
     "railways_full": 1328725,
     "stations_preview": 54,
     "stations_full": 54
@@ -82,5 +55,11 @@
     "Focus regions are Europe, Russia, East Asia, Japan, and North America; other regions keep a coarser line-only baseline with stricter early filtering and longer reveal thresholds.",
     "Region scope: east_asia (95.0..150.0 lon, 20.0..55.0 lat).",
     "Shard scope: ea_e115_e130 (115.0..130.0 lon within region window)."
-  ]
+  ],
+  "preview_chains": {
+    "endpoint_interior_contacts": 301,
+    "chain_count": 707,
+    "single_edge_chains": 333
+  },
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length."
 }

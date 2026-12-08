@@ -19,7 +19,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 968
+      "roads": 125
     },
     "full": {
       "roads": 21216
@@ -59,7 +59,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 968
+          "roads": 125
         },
         "full": {
           "roads": 21216
@@ -88,4 +88,3 @@
     }
   }
 }
-

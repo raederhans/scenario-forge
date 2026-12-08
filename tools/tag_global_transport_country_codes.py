@@ -19,7 +19,7 @@ LAYERS = ROOT / "data/transport_layers"
 COUNTRIES = {"china": "CN", "france": "FR", "germany": "DE", "india": "IN",
              "japan": "JP", "russia": "RU", "uk": "GB", "usa": "US"}
 SPARSE = {"china_road", "france_road", "india_road", "russia_road",
-          "china_rail", "india_rail", "russia_rail"}
+          "china_rail", "india_rail", "russia_rail", "uk_rail"}
 
 
 def read_json(path):
@@ -153,9 +153,23 @@ def write_corridor_tables(packs):
             layer.update(table)
             path.write_bytes(json.dumps(topo, ensure_ascii=False, separators=(",", ":")).encode())
         manifest_path = Path(job["manifest"])
+        manifest = read_json(manifest_path)
+        key = job["key"]
+        count = len(layer["geometries"])
+        manifest["feature_counts"]["preview"][key] = count
+        manifest["variants"]["default"]["feature_counts"]["preview"][key] = count
+        audit_path = ROOT / manifest["paths"]["build_audit"]
+        audit = read_json(audit_path)
+        if "feature_counts" in audit:
+            audit["feature_counts"]["preview"][key] = count
+        else:
+            audit["preview_line_count" if key == "railways" else "preview_feature_count"] = count
+        if "output_size_bytes" in audit:
+            audit["output_size_bytes"][key + "_preview"] = path.stat().st_size
+        if audit != read_json(audit_path):
+            write_json(audit_path, audit)
         if manifest_path.parent.name in packs:
             payload = path.read_bytes()
-            manifest = read_json(manifest_path)
             metadata = {"size_bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
                         "feature_count": len(layer["geometries"])}
             artifacts = manifest.setdefault("preview_artifacts", {})
@@ -167,8 +181,8 @@ def write_corridor_tables(packs):
                     "feature_count": len(json.loads(stations)["features"]),
                     "interchange_indices": built["interchanges"],
                 }
-            if manifest != read_json(manifest_path):
-                write_json(manifest_path, manifest)
+        if manifest != read_json(manifest_path):
+            write_json(manifest_path, manifest)
 
 
 def main():
@@ -196,10 +210,6 @@ def main():
             totals["bytes_before"] += len(raw)
             totals["bytes_after"] += path.stat().st_size
             totals["features_after"] += count
-            if manifest["feature_counts"]["preview"][key] != count:
-                manifest["feature_counts"]["preview"][key] = count
-                manifest["variants"]["default"]["feature_counts"]["preview"][key] = count
-                write_json(manifest_path, manifest)
             entry["feature_counts"]["preview"][key] = count
         if catalog != read_json(catalog_path):
             write_json(catalog_path, catalog)

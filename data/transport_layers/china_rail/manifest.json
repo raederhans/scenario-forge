@@ -210,7 +210,7 @@
   "recipe_version": "china_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 4000,
+      "railways": 19,
       "rail_stations_major": 400
     },
     "full": {
@@ -261,7 +261,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 4000,
+          "railways": 19,
           "rail_stations_major": 400
         },
         "full": {
@@ -281,17 +281,15 @@
   },
   "preview_artifacts": {
     "railways": {
-      "size_bytes": 1135896,
-      "sha256": "c868326f4de1b13764814d1ac192c096a5ec76779012f808c5f8e344b6eff944",
-      "feature_count": 4000
+      "size_bytes": 9956,
+      "sha256": "769dbb866e1fbdffe9083d8501b379666b9fa5c9e0180d8aaa16f2dd1bbaf7a0",
+      "feature_count": 19
     },
     "rail_stations_major": {
       "size_bytes": 99197,
       "sha256": "dde2b70f5b66c2f9cfeda0a72ef845b39f82ce7a18aa6b159af0973f309fd112",
       "feature_count": 400,
-      "interchange_indices": [
-        150
-      ]
+      "interchange_indices": []
     }
   }
 }

@@ -15,7 +15,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 22167,
+      "roads": 822,
       "road_labels": 160
     },
     "full": {
@@ -28,5 +28,17 @@
     "AX_Strassenachse": 359077
   },
   "matched_count": 71102,
-  "filter_rule": "widmung 1301/1303 -> motorway/primary federal road context"
+  "filter_rule": "widmung 1301/1303 -> motorway/primary federal road context",
+  "preview_chains": {
+    "endpoint_interior_contacts": 40,
+    "chain_count": 822,
+    "single_edge_chains": 1
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
+  },
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length."
 }

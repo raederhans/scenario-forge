@@ -60,7 +60,7 @@
   "recipe_version": "india_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 4000,
+      "railways": 1182,
       "rail_stations_major": 400
     },
     "full": {
@@ -111,7 +111,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 4000,
+          "railways": 1182,
           "rail_stations_major": 400
         },
         "full": {
@@ -131,18 +131,23 @@
   },
   "preview_artifacts": {
     "railways": {
-      "size_bytes": 1195375,
-      "sha256": "fde5b701e3145c8544bd803f987e907831ba76db0b05b4a905c16e86ec68635f",
-      "feature_count": 4000
+      "size_bytes": 494521,
+      "sha256": "66e4793e7830880c47a9891832deed4a445ecc86b355705533d353a6fc13afdb",
+      "feature_count": 1182
     },
     "rail_stations_major": {
       "size_bytes": 101330,
       "sha256": "2ddc6afe1f14c3eb78f301d914ccf39a9ab5d20df8cc2e1eac5eeeb72c5eede2",
       "feature_count": 400,
       "interchange_indices": [
-        42,
-        44,
-        45
+        38,
+        72,
+        152,
+        180,
+        270,
+        301,
+        307,
+        369
       ]
     }
   }

@@ -195,7 +195,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 4000,
+      "railways": 19,
       "rail_stations_major": 400
     },
     "full": {
@@ -333,7 +333,17 @@
     "railways": 50000,
     "rail_stations_major": 2500
   },
-  "preview_rule": "Geofabrik free GeoPackage rail classes capped at 4000; station sidecar capped at 400 preview points.",
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
   "scope_rule": "Subregion GeoPackages clipped to transport_carrier:china.",
-  "filter_rule": "OSM fclass railway whitelist and transport fclass railway_station sidecar."
+  "filter_rule": "OSM fclass railway whitelist and transport fclass railway_station sidecar.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 8891,
+    "chain_count": 19,
+    "single_edge_chains": 1
+  },
+  "preview_thresholds_m": {
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
+  }
 }

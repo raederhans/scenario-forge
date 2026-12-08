@@ -30,7 +30,7 @@
   "recipe_version": "usa_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 9361,
+      "roads": 2807,
       "road_labels": 518
     },
     "full": {
@@ -80,7 +80,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 9361,
+          "roads": 2807,
           "road_labels": 518
         },
         "full": {
@@ -101,9 +101,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 2979766,
-      "sha256": "43b5784d544796c8ab699b64e01201df0cc52fd222014b20e26cbdc9a52637c3",
-      "feature_count": 9361
+      "size_bytes": 1529568,
+      "sha256": "4fdaf39c53552c47f8aa7b3da7a207524824bc39551e21de4e82b9ca7e431fc8",
+      "feature_count": 2807
     }
   }
 }

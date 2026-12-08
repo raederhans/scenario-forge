@@ -36,7 +36,7 @@
   "recipe_version": "france_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 787,
+      "railways": 293,
       "rail_stations_major": 3279
     },
     "full": {
@@ -86,7 +86,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 787,
+          "railways": 293,
           "rail_stations_major": 3279
         },
         "full": {
@@ -107,21 +107,48 @@
   },
   "preview_artifacts": {
     "railways": {
-      "size_bytes": 1198630,
-      "sha256": "04b7fd832a1090e6624cb35040683b07a5a16bd4f056b0a8cda241e3390ad6dd",
-      "feature_count": 787
+      "size_bytes": 196953,
+      "sha256": "4a44f87825470752f93482b8f3bbc496c98014ffe7b80bcb676c029cd5405169",
+      "feature_count": 293
     },
     "rail_stations_major": {
       "size_bytes": 638773,
       "sha256": "c3e42c8db3e88b23f41904d2c0aa501caef4f0663aa97e4c42d9a420fc5a152a",
       "feature_count": 3279,
       "interchange_indices": [
-        158,
+        38,
+        140,
+        146,
+        219,
+        326,
+        522,
+        554,
+        604,
+        650,
+        752,
+        787,
+        851,
+        1043,
+        1052,
         1056,
-        1163,
-        1780,
-        3019,
-        3113
+        1129,
+        1246,
+        1297,
+        1479,
+        1510,
+        1708,
+        1715,
+        1745,
+        1939,
+        1999,
+        2172,
+        2214,
+        2235,
+        2516,
+        2558,
+        2643,
+        3205,
+        3225
       ]
     }
   }

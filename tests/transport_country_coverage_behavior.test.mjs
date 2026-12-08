@@ -22,7 +22,7 @@ test("coverage matches the main map packs and their declared bounds", () => {
     assert.deepEqual(catalog[packId].coverage_bbox, load(`${packId}/manifest.json`).clip_bbox);
   }
   const complete = (family) => [...getCompleteCoverageIsoSetForFamily(catalog, family)].sort();
-  assert.deepEqual(complete("rail"), ["DE", "FR", "GB", "JP", "US"]);
+  assert.deepEqual(complete("rail"), ["DE", "FR", "JP", "US"]);
   assert.deepEqual(complete("road"), ["DE", "GB", "JP", "US"]);
   for (const family of ["airport", "port"]) {
     assert.deepEqual(complete(family), ["CN", "DE", "FR", "GB", "IN", "RU", "US"]);

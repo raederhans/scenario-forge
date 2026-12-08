@@ -15,7 +15,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 9361,
+      "roads": 2807,
       "road_labels": 518
     },
     "full": {
@@ -27,5 +27,16 @@
     "tiger_primary_roads": 17522
   },
   "matched_count": 17522,
-  "preview_rule": "TIGER RTTYP Interstate and U.S. routes first; full pack keeps all primary-road rows."
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 1470,
+    "chain_count": 2807,
+    "single_edge_chains": 652
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
+  }
 }

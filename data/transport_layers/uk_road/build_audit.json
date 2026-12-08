@@ -21,7 +21,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 37769,
+      "roads": 286,
       "road_labels": 708
     },
     "full": {
@@ -37,5 +37,17 @@
   "source_region_counts": {
     "GB": 116405,
     "NI": 189
-  }
+  },
+  "preview_chains": {
+    "endpoint_interior_contacts": 531,
+    "chain_count": 286,
+    "single_edge_chains": 0
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
+  },
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length."
 }

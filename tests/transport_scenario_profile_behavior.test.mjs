@@ -21,8 +21,8 @@ test("only the four historical scenarios select the historical profile", () => {
 });
 
 for (const [familyId, path, modernCount, reducedCount] of [
-  ["rail", "global_rail/regions/europe/shards/eu_e010_e025/railways.preview.topo.json", 1484, 33],
-  ["road", "global_road/shards/e010_e012/roads.preview.topo.json", 968, 0],
+  ["rail", "global_rail/regions/europe/shards/eu_e010_e025/railways.preview.topo.json", 1045, 30],
+  ["road", "global_road/shards/e010_e012/roads.preview.topo.json", 125, 0],
 ]) {
   test(`${familyId} preview counts follow the scenario and scale`, async () => {
     const topology = await readLayer(path);
@@ -50,7 +50,7 @@ test("historical rail and road classes, opacity and road labels follow the scale
       const historical = resolveTransportOverviewLineStrategy(family, config, { scale, profile: "historical" });
       const included = classes.filter(lineClass => getIncludedTransportOverviewLineClass(family, { properties: { class: lineClass } }, historical));
       assert.deepEqual(included, scale === 5 ? classes.slice(0, family === "rail" ? 2 : 1) : (family === "rail" ? ["mainline"] : []));
-      if (family === "rail") assert.equal(historical.styles.mainline.opacity, scale === 1 ? .48 : scale === 2 ? .62 : .75);
+      if (family === "rail") assert.equal(historical.styles.mainline.opacity, scale === 1 ? .48 : scale === 2 ? .86 : .92);
       if (family === "road") {
         assert.equal(historical.labelsEnabled, false);
         if (scale === 5) assert.deepEqual([historical.styles.motorway.width, historical.styles.motorway.opacity], [.65, .35]);

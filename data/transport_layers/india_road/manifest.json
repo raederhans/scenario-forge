@@ -60,7 +60,7 @@
   "recipe_version": "india_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 473,
       "road_labels": 84
     },
     "full": {
@@ -111,7 +111,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4000,
+          "roads": 473,
           "road_labels": 84
         },
         "full": {
@@ -131,9 +131,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 1114307,
-      "sha256": "266fdf82a26897f78415ebdfdc8ae54db1f860b5b8b144a39f37007e33b209eb",
-      "feature_count": 4000
+      "size_bytes": 205603,
+      "sha256": "43d3efe3ac400d08dc48880501a4bf93e39bbf7feb3052b2d2e02a3bc08e6546",
+      "feature_count": 473
     }
   }
 }

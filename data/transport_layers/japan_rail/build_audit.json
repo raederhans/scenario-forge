@@ -4,7 +4,7 @@
   "raw_official_line_count": 21769,
   "raw_official_station_feature_count": 10140,
   "normalized_line_count": 21769,
-  "preview_line_count": 1105,
+  "preview_line_count": 495,
   "major_station_count": 47,
   "line_class_counts": {
     "high_speed": 262,
@@ -22,10 +22,9 @@
   "official_stations_member": ".runtime/source-cache/transport/japan/rail/N02-24_GML/UTF-8/N02-24_Station.geojson",
   "official_stations_encoding": "utf-8",
   "preview_thresholds_m": {
-    "high_speed": 0.0,
-    "trunk": 6000.0,
-    "branch": 12000.0,
-    "service": 18000.0
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
   },
   "source_signature": {
     "mlit_n02_2024_lines": {
@@ -58,5 +57,11 @@
     "Line classes use explicit repo-versioned overrides before falling back to official N02 rail-type defaults.",
     "Major stations are emitted only from repo-versioned major_station_overrides.json so the first pack never guesses importance silently.",
     "OSM lifecycle patch presence is recorded in the audit, but the first builder does not auto-merge that patch without an explicit local recipe step."
-  ]
+  ],
+  "preview_chains": {
+    "endpoint_interior_contacts": 96,
+    "chain_count": 495,
+    "single_edge_chains": 3
+  },
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length."
 }

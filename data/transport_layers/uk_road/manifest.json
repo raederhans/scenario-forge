@@ -36,7 +36,7 @@
   "recipe_version": "uk_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 37769,
+      "roads": 286,
       "road_labels": 708
     },
     "full": {
@@ -86,7 +86,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 37769,
+          "roads": 286,
           "road_labels": 708
         },
         "full": {
@@ -107,9 +107,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 9851376,
-      "sha256": "179804b6ed5780884d8b9788b25483e4fa14aee1c150c66ee4ba0eb37bc23271",
-      "feature_count": 37769
+      "size_bytes": 128455,
+      "sha256": "36d12c24b1987e74fe9c3afefb687b75b9d920be77c77d4a1f677cd89d43d08c",
+      "feature_count": 286
     }
   }
 }

@@ -84,7 +84,7 @@
   "recipe_version": "russia_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 4000,
+      "railways": 380,
       "rail_stations_major": 400
     },
     "full": {
@@ -135,7 +135,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 4000,
+          "railways": 380,
           "rail_stations_major": 400
         },
         "full": {
@@ -155,17 +155,16 @@
   },
   "preview_artifacts": {
     "railways": {
-      "size_bytes": 1224709,
-      "sha256": "b67e4310df9e14addfd7f158a27bd461f3d1cfc4d1bdc362b66145186f20c0bb",
-      "feature_count": 4000
+      "size_bytes": 141416,
+      "sha256": "f1aee0b72e69b7ac7c2b3d7065dfb2335112aa697c829c129e0e8df61adcb4f0",
+      "feature_count": 380
     },
     "rail_stations_major": {
       "size_bytes": 108079,
       "sha256": "111df52260dc10da46e23cabab5b2860a3d18c14e3aebbfd6f2ff0a6614c3e4e",
       "feature_count": 400,
       "interchange_indices": [
-        129,
-        283
+        114
       ]
     }
   }

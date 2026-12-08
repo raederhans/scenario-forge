@@ -1,6 +1,6 @@
 import { getEraRailNetwork } from "../transport_corridors.js";
 import { isGlobalLineFeatureCoveredByCompletePack, getCompleteCoverageIsoSetForFamily } from "../transport_country_coverage.js";
-import { TRANSPORT_DETAIL, TRANSPORT_DISPLAY, resolveTransportOverviewScaleTier, transportReveal, eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../transport_scenario_profile.js";
+import { TRANSPORT_DETAIL, TRANSPORT_DISPLAY, TRANSPORT_STROKES, resolveTransportOverviewScaleTier, transportReveal, eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../transport_scenario_profile.js";
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
 import { ensureTransportOverviewStyleConfigState } from "../state/ui_state.js";
 import {
@@ -872,7 +872,9 @@ function drawLineFamily(family, k, interactive, era = false) {
   const defaults = getTransportCapabilityDefaultOverviewConfig(family);
   const widthFactor = 1 + (config.visualStrength - defaults.visualStrength) * .6;
   const maxWidth = Math.max(0, ...Object.values(styles).map(style => style.width)) * widthFactor;
-  const padding = (maxWidth + (profile === "modern" && strategy.scaleTier === "local" ? .6 : 0)) / (2*k);
+  const casingWidth = family === "rail" && strategy.scaleTier !== "world" ? TRANSPORT_STROKES.railCasingWidth
+    : family === "road" && profile === "modern" && strategy.scaleTier === "local" ? TRANSPORT_STROKES.casingWidth : 0;
+  const padding = (maxWidth + casingWidth) / (2*k);
   const measureLabel = strategy.labelsEnabled ? viewportLabelMeasure(k) : null;
   for (const source of sources) {
     source.count = 0;
@@ -905,7 +907,8 @@ function drawLineFamily(family, k, interactive, era = false) {
       const id = corridor || feature;
       let group = groups.get(id);
       if (!group) {
-        group = { source, style, length, fade, lineClass, level: era ? props.level : 0, features: [], visibleLength: 0 };
+        group = { source, style, length, fade, lineClass, level: era ? props.level : 0,
+          hubConnector: era && props.hubConnector, features: [], visibleLength: 0 };
         groups.set(id, group);
         candidates.push(group);
       }
@@ -920,7 +923,7 @@ function drawLineFamily(family, k, interactive, era = false) {
     if (item.visibleLength > budget) continue;
     budget -= item.visibleLength;
     const { source, lineClass } = item;
-    const batchKey = source.name + ":" + lineClass + ":" + item.fade;
+    const batchKey = source.name + ":" + lineClass + ":" + item.fade + ":" + Number(item.hubConnector);
     if (!batches.has(batchKey)) batches.set(batchKey, { ...item, features: [], labels: [] });
     const batch = batches.get(batchKey);
     batch.features.push(...item.features);
@@ -943,10 +946,10 @@ function drawLineFamily(family, k, interactive, era = false) {
       break;
     }
   }
-  for (const { source, style, fade, lineClass, features, labels } of batches.values()) {
+  for (const { source, style, fade, lineClass, hubConnector, features, labels } of batches.values()) {
     const opacity = Math.min(1, style.opacity * config.opacity / defaults.opacity) * fade;
     const width = style.width * widthFactor;
-    for (const spec of buildTransportOverviewLineStrokeSpecs({ family, lineClass, width, opacity, color: config.primaryColor }, { strategy, k })) {
+    for (const spec of buildTransportOverviewLineStrokeSpecs({ family, lineClass, hubConnector, width, opacity, color: config.primaryColor }, { strategy, k })) {
       drawTransportOverviewLineStroke(features, spec, source.viewport);
     }
     queueTransportLineLabels(source.name, labels, { familyId: family, packId: source.packId,

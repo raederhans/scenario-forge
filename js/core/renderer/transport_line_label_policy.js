@@ -18,12 +18,16 @@ export function resolveTransportOverviewLineDash(dashPx, k) {
     .filter((value) => value > 0);
 }
 
-export function buildTransportOverviewLineStrokeSpecs({ family, lineClass, width, opacity, color }, { strategy, k }) {
+export function buildTransportOverviewLineStrokeSpecs({ family, lineClass, hubConnector, width, opacity, color }, { strategy, k }) {
   const inner = { strokeStyle: color, lineWidth: width / k, opacity,
     dash: resolveTransportOverviewLineDash(TRANSPORT_STROKES[family], k) };
-  if (strategy.profile !== "modern" || strategy.scaleTier !== "local" || !["mainline", "motorway"].includes(lineClass)) return [inner];
-  return [{ strokeStyle: TRANSPORT_STROKES.casing, lineWidth: (width + TRANSPORT_STROKES.casingWidth) / k,
-    opacity: Math.min(TRANSPORT_STROKES.casingOpacity, opacity), dash: inner.dash }, inner];
+  const railCasing = family === "rail" && strategy.scaleTier !== "world" && (lineClass === "mainline" || hubConnector);
+  const roadCasing = family === "road" && lineClass === "motorway" && strategy.profile === "modern" && strategy.scaleTier === "local";
+  if (!railCasing && !roadCasing) return [inner];
+  const extraWidth = railCasing ? TRANSPORT_STROKES.railCasingWidth : TRANSPORT_STROKES.casingWidth;
+  const casingOpacity = railCasing ? TRANSPORT_STROKES.railCasingOpacity : TRANSPORT_STROKES.casingOpacity;
+  return [{ strokeStyle: TRANSPORT_STROKES.casing, lineWidth: (width + extraWidth) / k,
+    opacity: Math.min(casingOpacity, opacity), dash: inner.dash }, inner];
 }
 
 export function projectTransportLineGeometry(geometry, projectPoint) {

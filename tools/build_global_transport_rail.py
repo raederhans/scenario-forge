@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from tools.build_transport_line_previews import GLOBAL_MIN_KM, PREVIEW_RULE, write_preview
 from map_builder.transport_workbench_contracts import finalize_transport_manifest
 from map_builder.overture_transport_common import (
     OVERTURE_RELEASE,
@@ -78,42 +79,36 @@ RAIL_SHARD_IDS = tuple(spec['id'] for spec in RAIL_SHARDS)
 REGION_POLICY_BY_ID = {
     'japan': {
         'full_min_length_m': {'standard_gauge': 6_000.0, 'unknown': 16_000.0},
-        'preview_min_length_by_line_class': {'mainline': 25_000.0, 'regional': 28_000.0, 'secondary': 70_000.0},
         'simplify_meters': {'standard_gauge': 90.0, 'unknown': 130.0},
         'drop_unnamed_standard_gauge': False,
         'drop_unknown_without_name': False,
     },
     'europe': {
         'full_min_length_m': {'standard_gauge': 8_000.0, 'unknown': 20_000.0},
-        'preview_min_length_by_line_class': {'mainline': 35_000.0, 'regional': 35_000.0, 'secondary': 90_000.0},
         'simplify_meters': {'standard_gauge': 120.0, 'unknown': 160.0},
         'drop_unnamed_standard_gauge': False,
         'drop_unknown_without_name': False,
     },
     'russia': {
         'full_min_length_m': {'standard_gauge': 10_000.0, 'unknown': 24_000.0},
-        'preview_min_length_by_line_class': {'mainline': 42_000.0, 'regional': 52_000.0, 'secondary': 120_000.0},
         'simplify_meters': {'standard_gauge': 140.0, 'unknown': 180.0},
         'drop_unnamed_standard_gauge': False,
         'drop_unknown_without_name': False,
     },
     'east_asia': {
         'full_min_length_m': {'standard_gauge': 8_000.0, 'unknown': 20_000.0},
-        'preview_min_length_by_line_class': {'mainline': 35_000.0, 'regional': 40_000.0, 'secondary': 100_000.0},
         'simplify_meters': {'standard_gauge': 120.0, 'unknown': 160.0},
         'drop_unnamed_standard_gauge': False,
         'drop_unknown_without_name': False,
     },
     'north_america': {
         'full_min_length_m': {'standard_gauge': 10_000.0, 'unknown': 24_000.0},
-        'preview_min_length_by_line_class': {'mainline': 45_000.0, 'regional': 55_000.0, 'secondary': 130_000.0},
         'simplify_meters': {'standard_gauge': 140.0, 'unknown': 180.0},
         'drop_unnamed_standard_gauge': False,
         'drop_unknown_without_name': False,
     },
     'low_priority': {
         'full_min_length_m': {'standard_gauge': 30_000.0, 'unknown': 120_000.0},
-        'preview_min_length_by_line_class': {'mainline': 150_000.0, 'regional': 220_000.0, 'secondary': 320_000.0},
         'simplify_meters': {'standard_gauge': 260.0, 'unknown': 320.0},
         'drop_unnamed_standard_gauge': True,
         'drop_unknown_without_name': True,
@@ -346,16 +341,6 @@ def normalize_rail_batch(
     return normalized[NORMALIZED_RAILWAY_COLUMNS].copy()
 
 
-def build_preview_railways(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    if gdf.empty:
-        return empty_railways_frame()
-    region_id = str(gdf.iloc[0].get('focus_region') or 'low_priority')
-    policy = region_policy(region_id)
-    min_lengths = gdf['class'].map(policy['preview_min_length_by_line_class']).fillna(0.0).astype(float)
-    preview = gdf.loc[(gdf['length_m'] >= min_lengths) & (gdf['reveal_rank'] <= 2)].copy()
-    return preview[RAILWAY_COLUMNS].copy()
-
-
 def empty_station_collection() -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(
         columns=['id', 'name', 'city_key', 'importance', 'importance_rank', 'source', 'geometry'],
@@ -526,7 +511,7 @@ def build_audit_payload(
     shard_spec: dict[str, Any],
     source_signature: dict[str, Any],
     result: dict[str, Any],
-    preview_railways: gpd.GeoDataFrame,
+    preview_stats: dict[str, int],
     railways: gpd.GeoDataFrame,
     major_stations: gpd.GeoDataFrame,
     output_size_bytes: dict[str, int] | None = None,
@@ -542,14 +527,13 @@ def build_audit_payload(
         'source_policy': 'overture_only_checked_in_v1',
         'raw_line_count': int(result['raw_line_count']),
         'filtered_line_count': int(result['filtered_line_count']),
-        'preview_line_count': int(len(preview_railways)),
+        'preview_line_count': preview_stats['chain_count'],
         'major_station_count': int(len(major_stations)),
         'line_class_counts': result['line_class_counts'],
         'region_counts': result['region_counts'],
-        'preview_thresholds_m': {
-            region_id: policy['preview_min_length_by_line_class']
-            for region_id, policy in REGION_POLICY_BY_ID.items()
-        },
+        'preview_thresholds_m': {cls: km * 1000 for cls, km in GLOBAL_MIN_KM['railways'].items()},
+        'preview_rule': PREVIEW_RULE,
+        'preview_chains': preview_stats,
         'output_size_bytes': output_size_bytes or {
             'railways_preview': paths['railways_preview'].stat().st_size,
             'railways_full': paths['railways_full'].stat().st_size,
@@ -583,7 +567,7 @@ def build_manifest_payload(
     region_spec: dict[str, Any],
     shard_spec: dict[str, Any],
     source_signature: dict[str, Any],
-    preview_railways: gpd.GeoDataFrame,
+    preview_stats: dict[str, int],
     railways: gpd.GeoDataFrame,
     audit: dict[str, Any],
     build_command: str,
@@ -611,7 +595,7 @@ def build_manifest_payload(
         },
         'feature_counts': {
             'preview': {
-                'railways': int(len(preview_railways)),
+                'railways': preview_stats['chain_count'],
             },
             'full': {
                 'railways': int(len(railways)),
@@ -685,14 +669,11 @@ def main() -> None:
                 )
                 rail_chunks = result['rail_chunks']
                 log_progress(f'finished normalized rail chunk scan; chunks={len(rail_chunks)}; kept={result["filtered_line_count"]}')
-                log_progress('starting preview backbone assembly')
-                preview_railways = materialize_railways_from_chunks(rail_chunks, build_preview_railways)
-                write_json(paths['railways_preview'], topojson_from_gdf(preview_railways, 'railways'), compact=True)
-                log_progress('finished preview backbone assembly')
                 log_progress('starting full backbone assembly')
                 railways = materialize_railways_from_chunks(rail_chunks, lambda chunk: chunk[RAILWAY_COLUMNS].copy())
                 write_json(paths['railways_full'], topojson_from_gdf(railways, 'railways'), compact=True)
                 log_progress('finished full backbone assembly')
+                preview_stats = write_preview(paths['railways_full'], paths['railways_preview'], 'railways', GLOBAL_MIN_KM['railways'])
             major_stations = empty_station_collection()
             log_progress('writing phase-B placeholder station sidecars')
             write_json(paths['stations_full'], feature_collection_payload(major_stations), compact=False)
@@ -717,7 +698,7 @@ def main() -> None:
                 shard_spec=shard_spec,
                 source_signature=source_signature,
                 result=result,
-                preview_railways=preview_railways,
+                preview_stats=preview_stats,
                 railways=railways,
                 major_stations=major_stations,
             )
@@ -727,7 +708,7 @@ def main() -> None:
                 region_spec=region_spec,
                 shard_spec=shard_spec,
                 source_signature=source_signature,
-                preview_railways=preview_railways,
+                preview_stats=preview_stats,
                 railways=railways,
                 audit=audit,
                 build_command=build_command,

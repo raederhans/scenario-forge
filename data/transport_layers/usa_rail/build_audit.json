@@ -21,7 +21,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 8000,
+      "railways": 1844,
       "rail_stations_major": 500
     },
     "full": {
@@ -37,6 +37,16 @@
     "railways": 81531,
     "rail_stations_major": 1031
   },
-  "preview_rule": "Top 8000 NARN mainline passenger/STRACNET rows by passenger flag, strategic flag, and miles; fallback to longest mainline rows if official flags are empty.",
-  "scope_rule": "COUNTRY='US' NARN rows; U.S. states plus Alaska/Hawaii as present in source, territories excluded by source filter."
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
+  "scope_rule": "COUNTRY='US' NARN rows; U.S. states plus Alaska/Hawaii as present in source, territories excluded by source filter.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 111,
+    "chain_count": 1844,
+    "single_edge_chains": 82
+  },
+  "preview_thresholds_m": {
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
+  }
 }

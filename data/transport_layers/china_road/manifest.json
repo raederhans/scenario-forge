@@ -210,7 +210,7 @@
   "recipe_version": "china_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 911,
       "road_labels": 212
     },
     "full": {
@@ -261,7 +261,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4000,
+          "roads": 911,
           "road_labels": 212
         },
         "full": {
@@ -281,9 +281,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 1072076,
-      "sha256": "a509f1367a28995d3baafb76fe2754dd449bcced0d29b3d8d292ed859cf39e95",
-      "feature_count": 4000
+      "size_bytes": 299408,
+      "sha256": "e642ccb9660c523735d7722b8dd326f8fe59537a23eb3b43fca594bab9afb0c5",
+      "feature_count": 911
     }
   }
 }

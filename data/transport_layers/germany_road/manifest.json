@@ -30,7 +30,7 @@
   "recipe_version": "germany_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 22167,
+      "roads": 822,
       "road_labels": 160
     },
     "full": {
@@ -80,7 +80,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 22167,
+          "roads": 822,
           "road_labels": 160
         },
         "full": {
@@ -101,9 +101,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 5374519,
-      "sha256": "2fa5a0ee76402198b85184242b57dc723ee8de4c9051125ff27ca2b1ebc29499",
-      "feature_count": 22167
+      "size_bytes": 416999,
+      "sha256": "f35e6823c310d6a6a1d5ef6231e977c7d281308239f502936521f73fd2e9b441",
+      "feature_count": 822
     }
   }
 }

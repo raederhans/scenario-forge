@@ -6,8 +6,9 @@ import { getTransportOverviewLineFeatureClass } from "../js/core/transport_overv
 const radians = Math.PI / 180;
 const stationCell = ([lon, lat]) => Math.round(lon * 100) + "," + Math.round(lat * 100);
 
-export function corridorTables(collection, family, hubCells = new Set()) {
+export function corridorTables(collection, family, hubCells) {
   const junctions = new Map();
+  const vertexOwners = new Map();
   const parent = collection.features.map((_, i) => i);
   const lengths = new Float64Array(parent.length);
   function root(i) {
@@ -33,6 +34,16 @@ export function corridorTables(collection, family, hubCells = new Set()) {
         lengths[index] += Math.hypot(dx, y-v) * radians * 6371.0088;
       }
       if (!type) continue;
+      if (hubCells) {
+        // A junction can be an interior vertex after the through route has been merged.
+        for (const [i, at] of coords.entries()) {
+          const key = [type, Math.round(at[0]*10000), Math.round(at[1]*10000)].join("|");
+          const interior = i > 0 && i < coords.length-1;
+          const previous = vertexOwners.get(key);
+          if (previous && previous.index !== index && (previous.interior || interior)) hubCells.add(stationCell(at));
+          if (!previous || interior) vertexOwners.set(key, {index, interior});
+        }
+      }
       for (const [at, near] of [[coords[0], coords[1]], [coords.at(-1), coords.at(-2)]]) {
         const key = [type, Math.round(at[0]*10000), Math.round(at[1]*10000)].join("|");
         const dx = (near[0]-at[0])*Math.cos(at[1]*radians), dy = near[1]-at[1];
@@ -46,7 +57,7 @@ export function corridorTables(collection, family, hubCells = new Set()) {
     if (ends.length === 2) {
       join(...ends);
     } else if (ends.length > 2) {
-      hubCells.add(stationCell(ends[0].at));
+      hubCells?.add(stationCell(ends[0].at));
       // 岔口优先沿同一路号、转角最小的方向接续。
       const pairs = [];
       ends.forEach((a,i) => {
@@ -73,7 +84,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const tables = JSON.parse(readFileSync(0, "utf8")).map(({path, key, family, stations}) => {
     const topology = JSON.parse(readFileSync(path));
     const hubs = new Set();
-    const table = corridorTables(topojson.feature(topology, topology.objects[key]), family, hubs);
+    const table = corridorTables(topojson.feature(topology, topology.objects[key]), family, stations ? hubs : undefined);
     const interchanges = [];
     if (stations) {
       JSON.parse(readFileSync(stations)).features.forEach(({geometry,properties}, index) => {

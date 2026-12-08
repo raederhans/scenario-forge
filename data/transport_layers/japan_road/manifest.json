@@ -31,7 +31,7 @@
   "recipe_version": "japan_road_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4794,
+      "roads": 2420,
       "road_labels": 4187
     },
     "full": {
@@ -75,7 +75,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4794,
+          "roads": 2420,
           "road_labels": 4187
         },
         "full": {
@@ -116,9 +116,9 @@
   },
   "preview_artifacts": {
     "roads": {
-      "size_bytes": 4492978,
-      "sha256": "2650e0672eab5426fb247c3e4e027a80ecfa567c3d7c976440ae4d59eaba1c71",
-      "feature_count": 4794
+      "size_bytes": 1844586,
+      "sha256": "6f911e4ae509eb77fbab4a024d1a0f1b44087f36a53ddaf86835fc8bb0e063c1",
+      "feature_count": 2420
     }
   }
 }

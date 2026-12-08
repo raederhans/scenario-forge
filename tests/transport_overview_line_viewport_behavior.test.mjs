@@ -83,8 +83,7 @@ test("indexed strokes match the full-scan viewport subset", () => {
     const full = harness(family, features, { indexed: false });
     const indexed = harness(family, features);
     const bounds = new Map(features.map((feature) => [feature, full.bounds(feature)]));
-    const width = family === "road" ? 1.35 : 1.30;
-    const padding = (width + .6) / 12;
+    const padding = (family === "road" ? 1.35 + .6 : 1.55 + 1) / 12;
     const transforms = [matrix(8, 8, 200, 150), matrix(8, 8, -25000, 150), matrix(8, 8, 25200, 150)];
     for (const transform of transforms) {
       indexed.setTransform(transform);

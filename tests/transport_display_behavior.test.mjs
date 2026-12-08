@@ -70,20 +70,38 @@ for (const [region, center] of [["Europe",[10,50]], ["East China",[120,31]], ["N
   }
 }
 
-test("only local modern mainlines and motorways receive the narrow casing", () => {
+test("rail mainlines at regional and local scales and local modern motorways receive casing", () => {
   for (const profile of ["modern","historical"]) for (const scale of [1,3,6,9]) for (const family of ["rail","road"]) {
     const strategy = resolveTransportOverviewLineStrategy(family, {}, {scale,profile});
     for (const lineClass of strategy.allowedClasses) {
       const style = strategy.styles[lineClass];
       const specs = buildTransportOverviewLineStrokeSpecs({ family, lineClass, ...style, color: "#762832" }, {strategy,k:scale});
-      const cased = profile === "modern" && scale >= 4.1 && ["mainline","motorway"].includes(lineClass);
+      const cased = family === "rail" ? scale >= 1.65 && lineClass === "mainline"
+        : profile === "modern" && scale >= 4.1 && lineClass === "motorway";
       assert.equal(specs.length, cased ? 2 : 1);
       assert.equal(specs.at(-1).strokeStyle, "#762832");
       assert.deepEqual(specs.at(-1).dash,family === "rail" ? [5/scale,3/scale] : []);
       if (cased) {
-        assert.ok(Math.abs((specs[0].lineWidth-specs[1].lineWidth)*scale - .6) < 1e-9);
-        assert.equal(specs[0].opacity,.3);
+        assert.ok(Math.abs((specs[0].lineWidth-specs[1].lineWidth)*scale - (family === "rail" ? 1 : .6)) < 1e-9);
+        assert.equal(specs[0].opacity, family === "rail" ? .78 : .3);
+        assert.equal(specs[0].strokeStyle, "#fff8eb");
       }
+    }
+  }
+});
+
+test("era hub connectors qualify for casing from regional scale", () => {
+  for (const scale of [1, 3, 6]) {
+    const strategy = resolveTransportOverviewLineStrategy("rail", {}, {scale, profile: "historical"});
+    const style = strategy.styles.regional || strategy.styles.mainline;
+    const specs = buildTransportOverviewLineStrokeSpecs({
+      family: "rail", lineClass: "regional", hubConnector: true, ...style, color: "#38485A",
+    }, {strategy, k: scale});
+    assert.equal(specs.length, scale === 1 ? 1 : 2);
+    if (scale === 6) {
+      const modern = resolveTransportOverviewLineStrategy("rail", {}, {scale, profile: "modern"});
+      assert.equal(style.width, modern.styles.regional.width);
+      assert.equal(style.opacity, modern.styles.regional.opacity);
     }
   }
 });

@@ -36,7 +36,7 @@
   "recipe_version": "usa_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 8000,
+      "railways": 1844,
       "rail_stations_major": 500
     },
     "full": {
@@ -87,7 +87,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 8000,
+          "railways": 1844,
           "rail_stations_major": 500
         },
         "full": {
@@ -113,18 +113,45 @@
   },
   "preview_artifacts": {
     "railways": {
-      "size_bytes": 2881960,
-      "sha256": "60128430e38b52bac209952a6700aabe9c547639eb03814f2acb5ee2576befb1",
-      "feature_count": 8000
+      "size_bytes": 1352824,
+      "sha256": "541d75421cd17a929dc48b1e4b6447d9abd3e40475d50eddaeca631760a793f6",
+      "feature_count": 1844
     },
     "rail_stations_major": {
       "size_bytes": 125520,
       "sha256": "945175dd83af96243dd81c621e1837f72d487d38ee3870632ef08423feedc9a9",
       "feature_count": 500,
       "interchange_indices": [
+        16,
+        23,
         49,
+        53,
+        68,
+        89,
+        93,
+        97,
+        136,
+        166,
+        174,
+        181,
+        190,
+        228,
+        230,
+        242,
+        270,
+        284,
+        285,
+        297,
+        323,
+        343,
+        364,
+        388,
+        390,
         398,
-        404
+        401,
+        404,
+        460,
+        461
       ]
     }
   }

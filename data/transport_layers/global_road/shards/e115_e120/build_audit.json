@@ -5,7 +5,7 @@
   "source_policy": "overture_only_checked_in_v1",
   "raw_segment_count": 251108,
   "filtered_segment_count": 64340,
-  "preview_feature_count": 5029,
+  "preview_feature_count": 758,
   "label_candidate_count": 0,
   "preview_label_candidate_count": 0,
   "class_counts": {
@@ -13,11 +13,11 @@
     "trunk": 7212
   },
   "preview_thresholds_m": {
-    "motorway": 8000.0,
-    "trunk": 22000.0
+    "motorway": 35000,
+    "trunk": 65000
   },
   "output_size_bytes": {
-    "roads_preview": 1659045,
+    "roads_preview": 756225,
     "roads_full": 17217128,
     "labels_preview": 42,
     "labels_full": 42
@@ -53,5 +53,11 @@
     "Rows are filtered, simplified, and spilled to normalized temp parquet chunks before preview/full backbone assembly.",
     "road_labels is emitted as an empty placeholder sidecar until the dedicated ref-label phase is finalized.",
     "Shard scope: e115_e120 (115.0 to 120.0 longitude center assignment)."
-  ]
+  ],
+  "preview_chains": {
+    "endpoint_interior_contacts": 8085,
+    "chain_count": 673,
+    "single_edge_chains": 1
+  },
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length."
 }

@@ -15,7 +15,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 6000,
+      "roads": 162,
       "road_labels": 34
     },
     "full": {
@@ -27,7 +27,7 @@
     "bdcarto_troncon_de_route": 2586859
   },
   "matched_count": 50000,
-  "preview_rule": "BDCARTO metropolitan France motorway/trunk/high-importance roads capped at 6000 rows.",
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
   "scope_rule": "IGN BDCARTO FXX France metropolitaine archive; overseas territory archives are separate and excluded.",
   "source_gpkg": ".runtime/tmp/transport/france_road_bdcarto_target_7z/troncon_de_route.gpkg",
   "source_gpkg_signature": {
@@ -35,5 +35,16 @@
     "path": ".runtime/tmp/transport/france_road_bdcarto_target_7z/troncon_de_route.gpkg",
     "size_bytes": 2532630528,
     "sha256": "3aa8c47fcca2bd2e6d47f6a9da1ce7b3469f4d79ca903d5cb5c9c385a04992e3"
+  },
+  "preview_chains": {
+    "endpoint_interior_contacts": 119,
+    "chain_count": 162,
+    "single_edge_chains": 0
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
   }
 }
