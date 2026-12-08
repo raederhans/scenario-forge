@@ -882,10 +882,12 @@ function drawLineFamily(family, k, interactive, era = false) {
     source.viewport = lineViewport(source.data.features, padding);
     const groups = new Map();
     for (const feature of source.data.features) {
-      if (source.covered?.size && isGlobalLineFeatureCoveredByCompletePack(feature, source.covered)) continue;
       const props = feature.properties;
       const lineClass = era ? props.class : getIncludedTransportOverviewLineClass(family, feature, strategy);
       if (!lineClass) continue;
+      // 国家铁路包没有干线等级，完整包只替换全局线里的次级线，干线骨架仍由全局线画。
+      if (source.covered?.size && !(family === "rail" && lineClass === "mainline")
+        && isGlobalLineFeatureCoveredByCompletePack(feature, source.covered)) continue;
       let style = styles[lineClass], fade = 1, minimum;
       if (era) {
         if (props.level < display.eraLevel && !props.hubConnector) continue;
@@ -894,11 +896,8 @@ function drawLineFamily(family, k, interactive, era = false) {
         if (!props.hubConnector) fade = transportReveal(k, props.level === 1 ? 4.1 : props.level === 2 ? 1.65 : 0);
       } else {
         fade = transportReveal(k, style.start);
+        // 国家包预览已按连通链长筛过，这里与全局线用同一档位门槛。
         minimum = style.length;
-        if (source.packId && strategy.scaleTier === "local") {
-          const skeleton = k < TRANSPORT_DETAIL.regionalZoom ? TRANSPORT_DETAIL.localSkeleton : TRANSPORT_DETAIL.regionalLength;
-          minimum = Math.max(minimum, skeleton);
-        }
       }
       if (!fade) continue;
       const corridor = feature.corridor;

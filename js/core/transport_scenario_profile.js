@@ -5,7 +5,7 @@ export function resolveTransportScenarioProfile(scenarioId) {
 }
 
 export const TRANSPORT_COLORS = { rail: "#38485A", road: "#A66330", airport: "#285985", port: "#28736F" };
-export const TRANSPORT_DETAIL = { localSkeleton: 65, regionalLength: 60, regionalZoom: 6, stationZoom: 8, labelLength: 160 };
+export const TRANSPORT_DETAIL = { stationZoom: 8, labelLength: 160 };
 export const TRANSPORT_STROKES = { rail: [5, 3], road: [], casing: "#fff8eb", casingWidth: 0.6, casingOpacity: 0.30, railCasingWidth: 1.0, railCasingOpacity: 0.78 };
 const line = (width, opacity, length, start = 0) => ({ width, opacity, length, start });
 const point = (rank, radius, opacity, limit) => ({ rank, radius, opacity, limit });
