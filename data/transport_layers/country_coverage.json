@@ -1,0 +1,332 @@
+{
+  "china_rail": {
+    "iso2": "CN",
+    "family": "rail",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      76.215524,
+      18.236544,
+      134.386818,
+      53.009014
+    ]
+  },
+  "china_road": {
+    "iso2": "CN",
+    "family": "road",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      75.211827,
+      18.312692,
+      134.655956,
+      49.610637
+    ]
+  },
+  "china_airport": {
+    "iso2": "CN",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      75.288831,
+      16.833801,
+      134.365977,
+      52.913253
+    ]
+  },
+  "china_port": {
+    "iso2": "CN",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      90.166667,
+      3.2,
+      134.3,
+      53.016667
+    ]
+  },
+  "france_rail": {
+    "iso2": "FR",
+    "family": "rail",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -4.477628,
+      41.927633,
+      9.448431,
+      51.076031
+    ]
+  },
+  "france_road": {
+    "iso2": "FR",
+    "family": "road",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      -4.445502,
+      42.463903,
+      8.157676,
+      51.057886
+    ]
+  },
+  "france_airport": {
+    "iso2": "FR",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -5.083333,
+      41.483333,
+      9.45,
+      50.95
+    ]
+  },
+  "france_port": {
+    "iso2": "FR",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -5.1,
+      41.366667,
+      9.5,
+      51.033333
+    ]
+  },
+  "germany_rail": {
+    "iso2": "DE",
+    "family": "rail",
+    "completeness": "complete",
+    "coverage_bbox": [
+      5.980463,
+      47.397609,
+      15.032298,
+      54.907976
+    ]
+  },
+  "germany_road": {
+    "iso2": "DE",
+    "family": "road",
+    "completeness": "complete",
+    "coverage_bbox": [
+      5.876656,
+      47.387113,
+      15.008712,
+      54.903844
+    ]
+  },
+  "germany_airport": {
+    "iso2": "DE",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      6.150405,
+      47.673089,
+      14.138934,
+      54.913875
+    ]
+  },
+  "germany_port": {
+    "iso2": "DE",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -130.216667,
+      47.55,
+      115.333333,
+      56.683333
+    ]
+  },
+  "india_rail": {
+    "iso2": "IN",
+    "family": "rail",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      68.972858,
+      8.087703,
+      95.745067,
+      34.258308
+    ]
+  },
+  "india_road": {
+    "iso2": "IN",
+    "family": "road",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      68.545214,
+      8.188008,
+      96.43885,
+      34.601831
+    ]
+  },
+  "india_airport": {
+    "iso2": "IN",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      70.008147,
+      8.726447,
+      96.134838,
+      32.688632
+    ]
+  },
+  "india_port": {
+    "iso2": "IN",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      69.166667,
+      8.166667,
+      88.616667,
+      32.7
+    ]
+  },
+  "japan_rail": {
+    "iso2": "JP",
+    "family": "rail",
+    "completeness": "complete",
+    "coverage_bbox": [
+      129.0,
+      30.75,
+      145.824962,
+      45.520413
+    ]
+  },
+  "japan_road": {
+    "iso2": "JP",
+    "family": "road",
+    "completeness": "complete",
+    "coverage_bbox": [
+      129.0,
+      30.75,
+      145.824962,
+      45.520413
+    ]
+  },
+  "russia_rail": {
+    "iso2": "RU",
+    "family": "rail",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      19.894557,
+      41.824573,
+      177.89964,
+      70.32218
+    ]
+  },
+  "russia_road": {
+    "iso2": "RU",
+    "family": "road",
+    "completeness": "sparse",
+    "coverage_bbox": [
+      20.069031,
+      41.636924,
+      152.317735,
+      69.652215
+    ]
+  },
+  "russia_airport": {
+    "iso2": "RU",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -179.109559,
+      42.813798,
+      179.2936,
+      73.51672
+    ]
+  },
+  "russia_port": {
+    "iso2": "RU",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -179.433333,
+      42.6,
+      175.3,
+      76.0
+    ]
+  },
+  "uk_rail": {
+    "iso2": "GB",
+    "family": "rail",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -5.845873,
+      50.121143,
+      1.833279,
+      58.590865
+    ]
+  },
+  "uk_road": {
+    "iso2": "GB",
+    "family": "road",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -6.744422,
+      50.091927,
+      1.756344,
+      58.612378
+    ]
+  },
+  "uk_airport": {
+    "iso2": "GB",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -7.45,
+      49.916667,
+      1.366667,
+      60.75
+    ]
+  },
+  "uk_port": {
+    "iso2": "GB",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -113.666667,
+      18.416667,
+      22.0,
+      60.75
+    ]
+  },
+  "usa_rail": {
+    "iso2": "US",
+    "family": "rail",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -150.127216,
+      25.466524,
+      -67.29062,
+      64.926145
+    ]
+  },
+  "usa_road": {
+    "iso2": "US",
+    "family": "road",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -158.104187,
+      17.974175,
+      -65.648979,
+      61.57107
+    ]
+  },
+  "usa_airport": {
+    "iso2": "US",
+    "family": "airport",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -177.381309,
+      -14.331662,
+      145.768611,
+      71.284861
+    ]
+  },
+  "usa_port": {
+    "iso2": "US",
+    "family": "port",
+    "completeness": "complete",
+    "coverage_bbox": [
+      -178.133333,
+      20.65,
+      177.566667,
+      71.283333
+    ]
+  }
+}

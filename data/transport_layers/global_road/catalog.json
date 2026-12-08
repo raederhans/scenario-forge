@@ -31,7 +31,7 @@
       "lon_max": -120.0,
       "feature_counts": {
         "preview": {
-          "roads": 423
+          "roads": 436
         },
         "full": {
           "roads": 27245
@@ -49,7 +49,7 @@
       "lon_max": -90.0,
       "feature_counts": {
         "preview": {
-          "roads": 4214
+          "roads": 4233
         },
         "full": {
           "roads": 170283
@@ -67,7 +67,7 @@
       "lon_max": -85.0,
       "feature_counts": {
         "preview": {
-          "roads": 1306
+          "roads": 1310
         },
         "full": {
           "roads": 42345
@@ -85,7 +85,7 @@
       "lon_max": -82.5,
       "feature_counts": {
         "preview": {
-          "roads": 608
+          "roads": 609
         },
         "full": {
           "roads": 27550
@@ -121,7 +121,7 @@
       "lon_max": -75.0,
       "feature_counts": {
         "preview": {
-          "roads": 940
+          "roads": 941
         },
         "full": {
           "roads": 52636
@@ -139,7 +139,7 @@
       "lon_max": -70.0,
       "feature_counts": {
         "preview": {
-          "roads": 739
+          "roads": 744
         },
         "full": {
           "roads": 52200
@@ -247,7 +247,7 @@
       "lon_max": 0.0,
       "feature_counts": {
         "preview": {
-          "roads": 2042
+          "roads": 2046
         },
         "full": {
           "roads": 71227
@@ -265,7 +265,7 @@
       "lon_max": 5.0,
       "feature_counts": {
         "preview": {
-          "roads": 1172
+          "roads": 1173
         },
         "full": {
           "roads": 35680
@@ -283,7 +283,7 @@
       "lon_max": 10.0,
       "feature_counts": {
         "preview": {
-          "roads": 1686
+          "roads": 1707
         },
         "full": {
           "roads": 59642
@@ -319,7 +319,7 @@
       "lon_max": 14.0,
       "feature_counts": {
         "preview": {
-          "roads": 803
+          "roads": 806
         },
         "full": {
           "roads": 18710
@@ -337,7 +337,7 @@
       "lon_max": 16.0,
       "feature_counts": {
         "preview": {
-          "roads": 792
+          "roads": 796
         },
         "full": {
           "roads": 14250
@@ -409,7 +409,7 @@
       "lon_max": 30.0,
       "feature_counts": {
         "preview": {
-          "roads": 668
+          "roads": 672
         },
         "full": {
           "roads": 18713
@@ -427,7 +427,7 @@
       "lon_max": 45.0,
       "feature_counts": {
         "preview": {
-          "roads": 1534
+          "roads": 1537
         },
         "full": {
           "roads": 48356
@@ -463,7 +463,7 @@
       "lon_max": 90.0,
       "feature_counts": {
         "preview": {
-          "roads": 2234
+          "roads": 2249
         },
         "full": {
           "roads": 33983
@@ -499,7 +499,7 @@
       "lon_max": 100.0,
       "feature_counts": {
         "preview": {
-          "roads": 671
+          "roads": 674
         },
         "full": {
           "roads": 6875
@@ -517,7 +517,7 @@
       "lon_max": 105.0,
       "feature_counts": {
         "preview": {
-          "roads": 2519
+          "roads": 2523
         },
         "full": {
           "roads": 38467
@@ -535,7 +535,7 @@
       "lon_max": 110.0,
       "feature_counts": {
         "preview": {
-          "roads": 4826
+          "roads": 4835
         },
         "full": {
           "roads": 54586
@@ -553,7 +553,7 @@
       "lon_max": 115.0,
       "feature_counts": {
         "preview": {
-          "roads": 5453
+          "roads": 5472
         },
         "full": {
           "roads": 68960
@@ -571,7 +571,7 @@
       "lon_max": 120.0,
       "feature_counts": {
         "preview": {
-          "roads": 5029
+          "roads": 5067
         },
         "full": {
           "roads": 64340
@@ -589,7 +589,7 @@
       "lon_max": 125.0,
       "feature_counts": {
         "preview": {
-          "roads": 1825
+          "roads": 1864
         },
         "full": {
           "roads": 31316
@@ -607,7 +607,7 @@
       "lon_max": 130.0,
       "feature_counts": {
         "preview": {
-          "roads": 1456
+          "roads": 1487
         },
         "full": {
           "roads": 21470
@@ -625,7 +625,7 @@
       "lon_max": 135.0,
       "feature_counts": {
         "preview": {
-          "roads": 527
+          "roads": 544
         },
         "full": {
           "roads": 11911
@@ -643,7 +643,7 @@
       "lon_max": 140.0,
       "feature_counts": {
         "preview": {
-          "roads": 423
+          "roads": 447
         },
         "full": {
           "roads": 17759
@@ -661,7 +661,7 @@
       "lon_max": 145.0,
       "feature_counts": {
         "preview": {
-          "roads": 351
+          "roads": 353
         },
         "full": {
           "roads": 10233
@@ -679,7 +679,7 @@
       "lon_max": 150.0,
       "feature_counts": {
         "preview": {
-          "roads": 98
+          "roads": 100
         },
         "full": {
           "roads": 4962
@@ -697,7 +697,7 @@
       "lon_max": 180.0,
       "feature_counts": {
         "preview": {
-          "roads": 120
+          "roads": 121
         },
         "full": {
           "roads": 7795
