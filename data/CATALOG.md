@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1391
+- entries: 1392
 
 ## Counts by role
 
@@ -73,6 +73,7 @@
 | transport_build_audit | 132 |
 | transport_carrier_payload | 8 |
 | transport_catalog | 2 |
+| transport_country_coverage | 1 |
 | transport_manifest | 140 |
 | transport_pack | 298 |
 | transport_provenance_payload | 8 |
@@ -921,6 +922,7 @@
 | transport:china_road:preview:road_labels | data/transport_layers/china_road/road_labels.preview.geojson | transport_pack | geojson | json | schema://geojson/feature_collection/point/v1 |  | default | python tools/build_transport_country_real_packs.py --pack china_road |  |
 | transport:china_road:preview:roads | data/transport_layers/china_road/roads.preview.topo.json | transport_pack | topojson | json | schema://topojson/line_collection/roads_v1 |  | default | python tools/build_transport_country_real_packs.py --pack china_road |  |
 | transport:china_road:full:roads | data/transport_layers/china_road/roads.topo.json | transport_pack | topojson | json | schema://topojson/line_collection/roads_v1 |  | default | python tools/build_transport_country_real_packs.py --pack china_road |  |
+| transport_country_coverage | data/transport_layers/country_coverage.json | transport_country_coverage | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.transport_country_coverage |  |
 | transport:france_airport:full:airports | data/transport_layers/france_airport/airports.geojson | transport_pack | geojson | json | schema://geojson/feature_collection/point/v1 |  | default | python tools/build_transport_country_real_packs.py --pack france_airport |  |
 | transport:france_airport:preview:airports | data/transport_layers/france_airport/airports.preview.geojson | transport_pack | geojson | json | schema://geojson/feature_collection/point/v1 |  | default | python tools/build_transport_country_real_packs.py --pack france_airport |  |
 | transport:france_airport:build_audit | data/transport_layers/france_airport/build_audit.json | transport_build_audit | json | json | schema://transport/build_audit/v1 |  | no-cache | python tools/build_transport_country_real_packs.py --pack france_airport |  |

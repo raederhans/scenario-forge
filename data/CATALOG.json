@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1391,
+    "entries": 1392,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -69,6 +69,7 @@
       "transport_build_audit": 132,
       "transport_carrier_payload": 8,
       "transport_catalog": 2,
+      "transport_country_coverage": 1,
       "transport_manifest": 140,
       "transport_pack": 298,
       "transport_provenance_payload": 8,
@@ -80,11 +81,11 @@
     "by_format": {
       "geojson": 157,
       "javascript": 2,
-      "json": 1060,
+      "json": 1061,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1389,
+      "json": 1390,
       "module": 2
     }
   },
@@ -12512,6 +12513,19 @@
         "transport:china_road:default:paths:full:roads",
         "variants.default.paths.full.roads"
       ]
+    },
+    {
+      "key": "transport_country_coverage",
+      "url": "data/transport_layers/country_coverage.json",
+      "role": "transport_country_coverage",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.transport_country_coverage",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
     },
     {
       "key": "transport:france_airport:full:airports",

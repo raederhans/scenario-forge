@@ -633,8 +633,8 @@
       "artifact_class": "manual",
       "owner": "data/runtime_asset_registry.json",
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "size_bytes": 390769,
-      "sha256": "2b8110a678f566648c9e4cb82d43ae4b4bd87c7b757fc1bb9b82a5c342208ab9"
+      "size_bytes": 390915,
+      "sha256": "1ae07bd5630c6f60c88c4de168f45e5ead99d1d676bb8bb94810ddfb69ae00e2"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7975,6 +7975,10 @@
         "url": "data/global_contours.mid.minor.topo.json",
         "role": "context_layer",
         "family_id": "physical_contours_mid_minor"
+      },
+      "transport_country_coverage": {
+        "url": "data/transport_layers/country_coverage.json",
+        "role": "transport_country_coverage"
       },
       "transport_catalog:rail": {
         "url": "data/transport_layers/global_rail/catalog.json",

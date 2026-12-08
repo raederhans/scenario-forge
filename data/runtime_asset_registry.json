@@ -176,6 +176,10 @@
       "role": "context_layer",
       "family_id": "physical_contours_mid_minor"
     },
+    "transport_country_coverage": {
+      "url": "data/transport_layers/country_coverage.json",
+      "role": "transport_country_coverage"
+    },
     "transport_catalog:rail": {
       "url": "data/transport_layers/global_rail/catalog.json",
       "role": "transport_catalog",
