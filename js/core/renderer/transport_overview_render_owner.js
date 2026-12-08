@@ -1,7 +1,10 @@
-import { eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../transport_scenario_profile.js";
+import { getEraRailNetwork } from "../transport_corridors.js";
+import { isGlobalLineFeatureCoveredByCompletePack, getCompleteCoverageIsoSetForFamily } from "../transport_country_coverage.js";
+import { TRANSPORT_DETAIL, TRANSPORT_DISPLAY, TRANSPORT_STROKES, resolveTransportOverviewScaleTier, transportReveal, eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../transport_scenario_profile.js";
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
 import { ensureTransportOverviewStyleConfigState } from "../state/ui_state.js";
 import {
+  getTransportCapabilityDefaultOverviewConfig,
   normalizeTransportOverviewVisualMode,
   resolveTransportOverviewLineStrategy,
   resolveTransportOverviewPointStrategy,
@@ -15,9 +18,7 @@ import {
   resolveTransportFacilityIconKey,
 } from "./transport_facility_icons.js";
 import {
-  applyTransportFacilityDensity,
   findTransportFacilityLabelPlacement,
-  getTransportFacilityDensityStrategy,
   getTransportFacilityEntryStableSortKey,
   getTransportFacilityLabelCandidates,
   getTransportFacilityLabelBatchIdentity,
@@ -30,17 +31,16 @@ import {
   getTransportOverviewLabelZoomConfig,
   getTransportOverviewPointImportanceRank,
   shouldIncludeTransportOverviewPointFeature,
-  getTransportCountryOverlayStateForFamily,
+  getDrawnTransportPacks,
+  getTransportPointMatchKeys,
+  isTransportPackDrawn,
 } from "../transport_overview_visibility_policy.js";
 import {
   getTransportOverviewAirportVisualStyle,
   getTransportOverviewPortVisualStyle,
-  getTransportOverviewRailVisualStyle,
-  getTransportOverviewRoadVisualStyle,
 } from "./transport_overview_style_policy.js";
 import {
   buildTransportOverviewLineStrokeSpecs,
-  buildTransportLineViewportIndex,
   getTransportLineFeatureLabelAnchor,
   getTransportLineLabelGridSize,
   getTransportOverviewRailLabelText,
@@ -48,7 +48,6 @@ import {
   getRoadLabelClassPriority,
   measureProjectedLineSetLength,
   projectTransportLineGeometry,
-  resolveTransportRoadLabelClassAndPriority,
 } from "./transport_line_label_policy.js";
 
 export function createTransportOverviewRenderOwner({
@@ -85,7 +84,9 @@ export function createTransportOverviewRenderOwner({
   let pendingLabelBatches = [];
   const lineIndexes = new WeakMap();
 
+  let facilityPlan = null;
   function resetLabelCandidates() {
+    facilityPlan = null;
     pendingLabelBatches = [];
   }
 
@@ -96,12 +97,16 @@ export function createTransportOverviewRenderOwner({
     if (!context || !runtimeState.showTransport) return 0;
     const transform = getCurrentZoomTransform();
     let labelCount = 0;
+    const display = currentDisplay(k);
+    const remaining = { line: Math.floor(display.lineLabels * viewportMP()), point: Math.floor(display.pointLabels * viewportMP()) };
     for (const batch of pendingLabelBatches) {
       if (batch.scenarioId !== runtimeState.activeScenarioId
         || batch.sceneGeneration !== runtimeState.sceneGeneration
         || batch.scenarioDataGeneration !== runtimeState.scenarioDataGeneration) continue;
       const visibilityField = { airport: "showAirports", port: "showPorts", road: "showRoad", rail: "showRail" }[batch.options.familyId];
       if (!runtimeState[visibilityField]) continue;
+      const packId = batch.options.packId;
+      if (packId && !isTransportPackDrawn(runtimeState.transportCountryOverlayState?.packsById[packId])) continue;
       const entries = batch.entries.map((entry) => ({
         ...entry,
         screenX: entry.x * transform.k + transform.x,
@@ -109,9 +114,13 @@ export function createTransportOverviewRenderOwner({
         screenScale: transform.k,
       }));
       const startedAt = nowMs();
+      const kind = batch.kind || "point";
+      const limit = remaining[kind];
+      if (!limit) continue;
       const count = batch.kind === "line"
-        ? drawTransportLineLabels(entries, { ...batch.options, k, occupiedBoxes })
-        : drawTransportFacilityLabels(entries, { ...batch.options, k, occupiedBoxes });
+        ? drawTransportLineLabels(entries, { ...batch.options, k, occupiedBoxes, limit })
+        : drawTransportFacilityLabels(entries, { ...batch.options, k, occupiedBoxes, limit });
+      remaining[kind] -= count;
       labelCount += count;
       collectContextMetric(`${batch.metricName}Labels`, nowMs() - startedAt, {
         labelCount: count, candidateCount: entries.length, skipped: false,
@@ -131,7 +140,7 @@ export function createTransportOverviewRenderOwner({
     });
   }
 
-  function drawTransportLineLabels(entries, { familyId, labelColor, secondaryLabelColor, k, occupiedBoxes }) {
+  function drawTransportLineLabels(entries, { familyId, labelColor, secondaryLabelColor, k, occupiedBoxes, limit }) {
     const config = getTransportOverviewFamilyConfig(familyId);
     const strategy = resolveTransportOverviewLineStrategy(familyId, config, getTransportStrategyOptions(k));
     if (!config.labelsEnabled || !strategy.labelsEnabled) return 0;
@@ -151,6 +160,7 @@ export function createTransportOverviewRenderOwner({
     context.textAlign = "center";
     context.textBaseline = "middle";
     for (const entry of candidates) {
+      if (labelCount >= limit) break;
       const primary = isPrimary(entry);
       const screenFontSize = primary ? 10.5 : 9.5;
       const zoomScale = entry.screenScale;
@@ -221,68 +231,35 @@ function getTransportOverviewFamilyConfig(familyId) {
   return config?.[familyId] || {};
 }
 
-function getTransportCountryOverlayCollection(familyId, layerKey) {
-  const overlayState = getTransportCountryOverlayStateForFamily(runtimeState, familyId);
-  return overlayState?.collectionsByLayer?.[layerKey] || null;
-}
-
-function collectTransportCountryOverlayMetric(metricName, familyId, reason) {
-  const collectionKey = {
-    road: "roads",
-    rail: "railways",
-    airport: "airports",
-    port: "ports",
-  }[familyId] || "airports";
-  const collection = getTransportCountryOverlayCollection(familyId, collectionKey);
-  collectContextMetric(metricName, 0, {
-    featureCount: getFeatureCollectionFeatureCount(collection),
-    visibleFeatureCount: 0,
-    labelCount: 0,
-    interactive: false,
-    skipped: true,
-    reason,
-  });
-}
-
-function prepareViewportLines(collection, visualStyle, strategy, k, widthFloorPx) {
+function lineViewport(features, padding) {
   const canvas = context?.canvas;
-  const matrix = typeof context?.getTransform === "function" ? context.getTransform() : null;
-  if (!(canvas?.width > 0 && canvas?.height > 0 && matrix)) {
-    return { features: collection.features, paths: null, counts: { visitedFeatureCount: collection.features.length, indexBuildFeatureCount: 0, pathBuildCount: 0 } };
-  }
+  const matrix = context?.getTransform?.();
+  if (!(canvas?.width > 0 && canvas?.height > 0 && matrix)) return { contains: () => true };
   const inverse = matrix.inverse();
   const corners = [[0, 0], [canvas.width, 0], [0, canvas.height], [canvas.width, canvas.height]]
-    .map(([x, y]) => [inverse.a * x + inverse.c * y + inverse.e, inverse.b * x + inverse.d * y + inverse.f]);
-  const maxWidth = Math.max(widthFloorPx + 0.7, ...Object.entries(visualStyle)
-    .filter(([key]) => key.endsWith("Width"))
-    .map(([, value]) => value * strategy.widthMultiplier)) / Math.max(0.0001, Number(k || 1));
-  const padding = maxWidth * strategy.profileWidthMultiplier / 2;
-  const clip = {
-    minX: Math.min(...corners.map(([x]) => x)) - padding,
-    maxX: Math.max(...corners.map(([x]) => x)) + padding,
-    minY: Math.min(...corners.map(([, y]) => y)) - padding,
-    maxY: Math.max(...corners.map(([, y]) => y)) + padding,
-  };
+    .map(([x, y]) => [inverse.a*x + inverse.c*y + inverse.e, inverse.b*x + inverse.d*y + inverse.f]);
+  const left = Math.min(...corners.map(p => p[0])) - padding;
+  const right = Math.max(...corners.map(p => p[0])) + padding;
+  const top = Math.min(...corners.map(p => p[1])) - padding;
+  const bottom = Math.max(...corners.map(p => p[1])) + padding;
   const generation = getProjectionGeometryGeneration(projection);
-  let cached = lineIndexes.get(collection);
-  let indexBuildFeatureCount = 0;
-  if (!cached || cached.generation !== generation || cached.features !== collection.features || cached.featureCount !== collection.features.length) {
-    cached = {
-      generation,
-      features: collection.features,
-      featureCount: collection.features.length,
-      index: buildTransportLineViewportIndex(collection.features, (feature) => pathCanvas.bounds(feature)),
-      paths: new WeakMap(),
-    };
-    lineIndexes.set(collection, cached);
-    indexBuildFeatureCount = collection.features.length;
+  let cache = lineIndexes.get(features);
+  if (!cache || cache.generation !== generation) {
+    cache = { generation, bounds: new WeakMap(), paths: new WeakMap() };
+    lineIndexes.set(features, cache);
   }
-  const result = cached.index.query(clip);
-  return {
-    features: result.features,
-    paths: cached.paths,
-    counts: { visitedFeatureCount: result.visitedFeatureCount, indexBuildFeatureCount, pathBuildCount: 0 },
+  const boundsOf = (feature) => {
+    let bounds = cache.bounds.get(feature);
+    if (!bounds) { bounds = pathCanvas.bounds(feature); cache.bounds.set(feature, bounds); }
+    return bounds;
   };
+  return { paths: cache.paths, contains(feature) {
+    const bounds = boundsOf(feature);
+    return bounds[0][0] <= right && bounds[1][0] >= left && bounds[0][1] <= bottom && bounds[1][1] >= top;
+  }, inside(feature) {
+    const bounds = boundsOf(feature);
+    return bounds[0][0] >= left && bounds[1][0] <= right && bounds[0][1] >= top && bounds[1][1] <= bottom;
+  }};
 }
 
 function getTransportLinePath(feature, viewport) {
@@ -297,7 +274,6 @@ function getTransportLinePath(feature, viewport) {
     pathCanvas.context(previousContext);
   }
   viewport.paths.set(feature, path);
-  viewport.counts.pathBuildCount += 1;
   return path;
 }
 
@@ -326,20 +302,6 @@ function drawTransportOverviewLineStroke(features, { strokeStyle, lineWidth, opa
   }
 }
 
-function drawTransportOverviewLineSet(features, style, { baseOpacity, strategy, k, widthFloorPx = 0.75, viewport = null } = {}) {
-  if (!features.length) return;
-  const strokeSpecs = buildTransportOverviewLineStrokeSpecs(style, {
-    baseOpacity,
-    strategy,
-    k,
-    widthFloorPx,
-  });
-  for (const strokeSpec of strokeSpecs) {
-    strokeSpec.lineWidth *= strategy.profileWidthMultiplier;
-    drawTransportOverviewLineStroke(features, strokeSpec, viewport);
-  }
-}
-
 function getCurrentZoomTransform() {
   const transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity || { x: 0, y: 0, k: 1 };
   return {
@@ -353,8 +315,8 @@ function buildContextFacilityEntries(
   collection,
   pointStrategy = {},
   {
-    densityStrategy = null,
     getLabelText = null,
+    include = null,
   } = {},
 ) {
   const featureCount = getFeatureCollectionFeatureCount(collection);
@@ -386,7 +348,7 @@ function buildContextFacilityEntries(
   // 这里先在世界坐标下收集候选，再补齐 screen 坐标与 stableSortKey。
   // 后面的 density、hover、label 都共享这份 entry，避免不同 pass 各自做一套筛选。
   collection.features.forEach((feature) => {
-    if (feature?.geometry?.type !== "Point") return;
+    if (feature?.geometry?.type !== "Point" || (include && !include(feature))) return;
     const coordinates = feature.geometry.coordinates;
     if (!Array.isArray(coordinates) || coordinates.length < 2) return;
     const projected = projection([coordinates[0], coordinates[1]]);
@@ -416,15 +378,10 @@ function buildContextFacilityEntries(
       },
     });
   });
-  const densityFilteredEntries = densityStrategy
-    ? applyTransportFacilityDensity(entries, densityStrategy)
-    : entries.sort((left, right) => right.importanceRank - left.importanceRank);
   return {
     featureCount,
-    entries: densityFilteredEntries,
+    entries,
     unfilteredVisibleFeatureCount: entries.length,
-    densityLevel: densityStrategy?.level || "",
-    densityGridSizePx: densityStrategy?.gridSizePx || 0,
     skipped: false,
     reason: "",
   };
@@ -454,7 +411,7 @@ function drawTransportFacilityLabels(entries, {
   labelHalo,
   nationalLabelScale,
   regionalLabelScale,
-  radiusScale,
+  radiusScale, radiusPx, limit,
   occupiedBoxes,
 }) {
   const normalizedFamilyId = String(familyId || "").trim().toLowerCase();
@@ -473,9 +430,10 @@ function drawTransportFacilityLabels(entries, {
   // label 采用“候选 -> placement -> occupiedBoxes”的单通道流程，
   // 这样国家级与地区级标签共用同一套碰撞结果，避免不同 rank 互相覆盖。
   candidates.forEach((entry) => {
+    if (labelCount >= limit) return;
     const usesFacilityIcon = normalizedFamilyId === "airport" || normalizedFamilyId === "port";
     const zoomScale = Math.max(0.0001, Number(entry.screenScale || 1));
-    const iconSizePx = usesFacilityIcon
+    const iconSizePx = radiusPx ? radiusPx * 2 : usesFacilityIcon
       ? resolveTransportFacilityIconDrawSizePx(normalizedFamilyId, entry.properties, { visualScale: radiusScale })
       : (entry.importanceRank >= 3 ? 10.4 : 8.6);
     const importanceScale = entry.importanceRank >= 3 ? 1 : 0.92;
@@ -514,7 +472,6 @@ function drawContextFacilityPointLayer(
     familyId = "",
     interactive = false,
     visible = true,
-    pointStrategy = {},
     shape = "diamond",
     fillStyle = "#2563eb",
     strokeStyle = "#eff6ff",
@@ -525,13 +482,14 @@ function drawContextFacilityPointLayer(
     labelsEnabled = true,
     nationalLabelScale = 2.2,
     regionalLabelScale = 5.2,
-    getLabelText = null,
     radiusScale = 1,
     strokeScale = 1,
     hoverScale = 1.18,
     highlightStroke = "#ffffff",
     packId = "global",
     appendHoverEntries = false,
+    radiusPx = null,
+    preparedEntries = null,
   } = {},
 ) {
   const startedAt = nowMs();
@@ -569,14 +527,7 @@ function drawContextFacilityPointLayer(
     });
     return;
   }
-  const renderState = buildContextFacilityEntries(collection, pointStrategy, {
-    // 机场/港口的 global overview 先在屏幕空间做密度裁剪；
-    // country overlay 仍沿用同一渲染/hover 通道，只是叠加更细的 pack 数据。
-    densityStrategy: normalizedFamilyId === "airport" || normalizedFamilyId === "port"
-      ? getTransportFacilityDensityStrategy(k)
-      : null,
-    getLabelText,
-  });
+  const renderState = preparedEntries;
   if (renderState.skipped) {
     clearCurrentPackHoverEntries();
     collectContextMetric(metricName, nowMs() - startedAt, {
@@ -609,7 +560,7 @@ function drawContextFacilityPointLayer(
     const radiusBase = entry.importanceRank >= 3 ? 5.2 : entry.importanceRank === 2 ? 4.3 : 3.5;
     const iconKey = resolveTransportFacilityIconKey(normalizedFamilyId, entry.properties);
     const iconCell = getTransportFacilityIconCell(iconKey);
-    const iconSizePx = iconCell
+    const iconSizePx = radiusPx ? radiusPx * 2 : iconCell
       ? resolveTransportFacilityIconDrawSizePx(normalizedFamilyId, entry.properties, { visualScale: radiusScale })
       : radiusBase * radiusScale * 2;
     const zoomScale = Math.max(0.0001, Number(entry.screenScale || 1));
@@ -620,7 +571,7 @@ function drawContextFacilityPointLayer(
       stableId: String(entry.properties?.stable_key || entry.properties?.id || entry.label || `${entry.x}:${entry.y}`).trim(),
       shape: drawsAtlasIcon ? "icon" : shape,
       iconKey,
-      markerRadiusPx: iconCell ? Math.max(4.5, iconSizePx * 0.52) : radiusBase * radiusScale,
+      markerRadiusPx: radiusPx ?? (iconCell ? Math.max(4.5, iconSizePx * 0.52) : radiusBase * radiusScale),
       hoverScale: Number(hoverScale || 1.18),
       highlightStroke: String(highlightStroke || strokeStyle || "#ffffff"),
       projectedPoint: [entry.x, entry.y],
@@ -628,6 +579,7 @@ function drawContextFacilityPointLayer(
       coordinates: Array.isArray(entry.properties?.__coordinates) ? entry.properties.__coordinates : null,
       properties: entry.properties,
     };
+    context.globalAlpha = opacity * (entry.fade ?? 1);
     markerEntry.hoverRadiusPx = getFacilityHoverRadiusPx(markerEntry);
     markerEntry.tooltipText = buildFacilityTooltipText(markerEntry);
     hoverEntries.push(markerEntry);
@@ -642,7 +594,7 @@ function drawContextFacilityPointLayer(
         size: iconWorldSize,
         tintColor: fillStyle,
         strokeColor: highlightFactor > 1 ? markerEntry.highlightStroke : strokeStyle,
-        opacity,
+        opacity: context.globalAlpha,
         scale: zoomScale,
         strokeScale,
       });
@@ -703,12 +655,13 @@ function drawContextFacilityPointLayer(
     ...getTransportFacilityLabelBatchIdentity(runtimeState),
     options: {
       familyId: normalizedFamilyId,
+      packId: appendHoverEntries ? normalizedPackId : null,
       labelColor,
       labelSize,
       labelHalo,
       nationalLabelScale,
       regionalLabelScale,
-      radiusScale,
+      radiusScale, radiusPx,
     },
   });
 
@@ -727,104 +680,126 @@ function drawContextFacilityPointLayer(
   });
 }
 
-function drawAirportPointCollection(metricName, collection, k, { interactive = false, packId = "global", appendHoverEntries = false } = {}) {
-  const airportConfig = getTransportOverviewFamilyConfig("airport");
-  const labelZoomConfig = getTransportOverviewLabelZoomConfig("airport", airportConfig.labelDensity);
-  const visualStyle = getTransportOverviewAirportVisualStyle(airportConfig.primaryColor, airportConfig.visualStrength);
-  const strategy = resolveTransportOverviewPointStrategy("airport", airportConfig, getTransportStrategyOptions(k));
-  drawContextFacilityPointLayer(metricName, collection, k, {
-    familyId: "airport",
-    interactive,
-    visible: !!runtimeState.showTransport && !!runtimeState.showAirports,
-    pointStrategy: strategy,
-    fillStyle: visualStyle.fillStyle,
-    strokeStyle: visualStyle.strokeStyle,
-    labelColor: visualStyle.labelColor,
-    opacity: clamp(Number(airportConfig.opacity ?? 0.68), 0, 1) * strategy.opacityMultiplier,
-    labelsEnabled: strategy.labelsEnabled,
-    labelSize: airportConfig.labelSize,
-    labelHalo: airportConfig.labelHalo,
-    nationalLabelScale: labelZoomConfig.nationalLabelScale,
-    regionalLabelScale: labelZoomConfig.regionalLabelScale,
-    radiusScale: visualStyle.radiusScale * strategy.radiusMultiplier,
-    strokeScale: visualStyle.strokeScale * strategy.strokeMultiplier,
-    hoverScale: visualStyle.hoverScale,
-    highlightStroke: visualStyle.highlightStroke,
-    getLabelText: (properties, feature, labelOptions) => getTransportOverviewAirportLabelText(properties, airportConfig.labelMode, {
-      ...labelOptions,
-      labelSize: airportConfig.labelSize,
-    }),
-    packId,
-    appendHoverEntries,
-  });
+function currentDisplay(k) {
+  return TRANSPORT_DISPLAY[resolveTransportScenarioProfile(runtimeState.activeScenarioId)][resolveTransportOverviewScaleTier(k)];
 }
 
-function drawCountryAirportsLayer(k, { interactive = false } = {}) {
-  const overlayState = getTransportCountryOverlayStateForFamily(runtimeState, "airport");
-  if (!overlayState) return;
-  drawAirportPointCollection("drawCountryAirportsLayer", overlayState.collectionsByLayer?.airports, k, {
-    interactive,
-    packId: overlayState.activePackId,
-    appendHoverEntries: true,
-  });
+function getPointOptions(family, k, interactive) {
+  const config = getTransportOverviewFamilyConfig(family);
+  const profile = resolveTransportScenarioProfile(runtimeState.activeScenarioId);
+  const strategy = resolveTransportOverviewPointStrategy(family, config, { scale: k, profile });
+  const airport = family === "airport";
+  const visual = (airport ? getTransportOverviewAirportVisualStyle : getTransportOverviewPortVisualStyle)(config.primaryColor, config.visualStrength);
+  const defaults = getTransportCapabilityDefaultOverviewConfig(family);
+  return { ...visual, familyId: family, interactive, visible: !!runtimeState.showTransport && !!runtimeState[airport ? "showAirports" : "showPorts"],
+    pointStrategy: strategy, shape: airport ? "diamond" : "square", radiusPx: strategy.radius * (1 + .5 * (config.visualStrength - defaults.visualStrength)),
+    opacity: Math.min(1, strategy.opacity * config.opacity / defaults.opacity), labelsEnabled: strategy.labelsEnabled,
+    labelSize: config.labelSize, labelHalo: config.labelHalo, nationalLabelScale: 1.65, regionalLabelScale: 4.1,
+    getLabelText: (p, f, options) => (airport ? getTransportOverviewAirportLabelText : getTransportOverviewPortLabelText)(
+      p, config.labelMode, { ...options, labelSize: config.labelSize, profile }),
+  };
 }
 
-function drawAirportsLayer(k, { interactive = false } = {}) {
+function prepareFacilityPlan(k, interactive) {
+  if (facilityPlan) return facilityPlan;
+  const groups = [];
+  const candidates = [];
+  const display = currentDisplay(k);
+  const add = (name, collection, options, pack, include) => {
+    const preparedEntries = buildContextFacilityEntries(collection, options.pointStrategy, { getLabelText: options.getLabelText, include });
+    const group = { name, collection, options, pack, preparedEntries: { ...preparedEntries, entries: [], densityLevel: resolveTransportOverviewScaleTier(k), densityGridSizePx: display.spacing } };
+    groups.push(group);
+    for (const entry of preparedEntries.entries) {
+      const priority = options.familyId === "rail" && pack ? 3 : entry.importanceRank;
+      candidates.push({ entry, group, priority });
+    }
+  };
+  for (const [family, name, layer] of [["airport", "drawAirportsLayer", "airports"], ["port", "drawPortsLayer", "ports"]]) {
+    const options = getPointOptions(family, k, interactive);
+    const global = runtimeState[layer + "Data"];
+    if (!options.visible || interactive) {
+      groups.push({ name, collection: global, options });
+      continue;
+    }
+    add(name, global, options);
+    for (const pack of getDrawnTransportPacks(runtimeState, family)) {
+      add(name + ":" + pack.packId, pack.collectionsByLayer[layer], options, pack);
+    }
+  }
+  const era = eraRailwaysReplaceModernRail(runtimeState);
+  if (runtimeState.showTransport && !interactive && ((era && k >= 1.65) || (!era && runtimeState.showRail && k >= TRANSPORT_DETAIL.stationZoom))) {
+    const options = { familyId: "rail", visible: true, interactive, shape: "square", labelsEnabled: false,
+      radiusPx: display.port.radius * .75, fillStyle: getTransportOverviewFamilyConfig("rail").primaryColor,
+      opacity: display.port.opacity, pointStrategy: {}, getLabelText: () => "" };
+    if (era) {
+      const stations = getEraRailNetwork(runtimeState.scenarioEraRailwaysData).stations;
+      if (stations.features.length) add("drawEraSupplyNodes", stations, options);
+    } else {
+      add("drawRailStationsMajorLayer", runtimeState.railStationsMajorData, options);
+      for (const pack of getDrawnTransportPacks(runtimeState, "rail")) {
+        add("drawRailStationsMajorLayer:" + pack.packId, pack.collectionsByLayer.rail_stations_major, options, pack,
+          f => f.isInterchange || f.properties?.importance_rank >= 3 || f.properties?.importance === "capital_core");
+      }
+    }
+  }
+  const keys = candidate => getTransportPointMatchKeys(candidate.group.options.familyId, candidate.entry.properties, candidate.entry.properties.__coordinates);
+  const replacements = new Map();
+  for (const c of candidates) if (c.group.pack && c.group.options.familyId !== "rail") {
+    for (const key of keys(c)) replacements.set(c.group.options.familyId + key, c);
+  }
+  const ranked = candidates.filter(c => {
+    if (c.group.pack || c.group.options.familyId === "rail") return true;
+    const replacement = keys(c).map(key => replacements.get(c.group.options.familyId + key)).find(Boolean);
+    if (replacement) replacement.priority = Math.max(c.priority, replacement.priority);
+    return !replacement;
+  });
+  ranked.sort((a,b) => b.priority - a.priority
+    || (b.entry.properties.hubDegree || 0) - (a.entry.properties.hubDegree || 0)
+    || a.entry.stableSortKey.localeCompare(b.entry.stableSortKey));
+  const mp = viewportMP(), gap = display.spacing;
+  const remaining = { airport: Math.floor(mp * display.airport.limit), port: Math.floor(mp * display.port.limit) };
+  let total = remaining.airport + remaining.port;
+  const cells = new Map();
+  for (const { entry, group } of ranked) {
+    const family = group.options.familyId;
+    if (!total) break;
+    if (remaining[family] === 0) continue;
+    const x = Math.floor(entry.screenX / gap), y = Math.floor(entry.screenY / gap);
+    let near = false;
+    for (let i=x-1; i<=x+1 && !near; i++) for (let j=y-1; j<=y+1 && !near; j++) {
+      near = cells.get(i + ":" + j)?.some(p => Math.hypot(p.screenX-entry.screenX, p.screenY-entry.screenY) < gap);
+    }
+    if (near) continue;
+    entry.fade = transportReveal(k, family === "rail" ? (era ? 1.65 : TRANSPORT_DETAIL.stationZoom)
+      : entry.importanceRank < 3 ? 4.1 : 0);
+    if (!entry.fade) continue;
+    const key = x + ":" + y;
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(entry);
+    group.preparedEntries.entries.push(entry);
+    if (family !== "rail") remaining[family]--;
+    total--;
+  }
+  return facilityPlan = groups;
+}
+
+function drawFacilityFamily(family, k, interactive) {
   syncRenderTargets();
-  // 主图先画 global overview，再把已经 Apply 的 country overlay 叠上去。
-  // 这样默认世界层始终可见，国家包只覆盖当前 family 的增强细节。
-  drawAirportPointCollection("drawAirportsLayer", runtimeState.airportsData, k, { interactive });
-  drawCountryAirportsLayer(k, { interactive });
+  const groups = prepareFacilityPlan(k, interactive).filter(group => group.options.familyId === family);
+  if (!groups.length) clearFacilityHoverEntries?.(family);
+  for (const {name, collection, options, pack, preparedEntries} of groups) {
+    drawContextFacilityPointLayer(name, collection, k, { ...options, preparedEntries, packId: pack?.packId, appendHoverEntries: !!pack });
+  }
 }
 
-function drawPortsLayer(k, { interactive = false } = {}) {
-  syncRenderTargets();
-  drawPortPointCollection("drawPortsLayer", runtimeState.portsData, k, { interactive });
-  drawCountryPortsLayer(k, { interactive });
+function drawStations(k, interactive) {
+  const minimum = eraRailwaysReplaceModernRail(runtimeState) ? 1.65 : TRANSPORT_DETAIL.stationZoom;
+  if (k >= minimum && (runtimeState.railStationsMajorData || eraRailwaysReplaceModernRail(runtimeState) || getDrawnTransportPacks(runtimeState, "rail").length)) {
+    drawFacilityFamily("rail", k, interactive);
+  } else clearFacilityHoverEntries?.("rail");
 }
-
-function drawCountryPortsLayer(k, { interactive = false } = {}) {
-  const overlayState = getTransportCountryOverlayStateForFamily(runtimeState, "port");
-  if (!overlayState) return;
-  drawPortPointCollection("drawCountryPortsLayer", overlayState.collectionsByLayer?.ports, k, {
-    interactive,
-    packId: overlayState.activePackId,
-    appendHoverEntries: true,
-  });
-}
-
-function drawPortPointCollection(metricName, collection, k, { interactive = false, packId = "global", appendHoverEntries = false } = {}) {
-  const portConfig = getTransportOverviewFamilyConfig("port");
-  const labelZoomConfig = getTransportOverviewLabelZoomConfig("port", portConfig.labelDensity);
-  const visualStyle = getTransportOverviewPortVisualStyle(portConfig.primaryColor, portConfig.visualStrength);
-  const strategy = resolveTransportOverviewPointStrategy("port", portConfig, getTransportStrategyOptions(k));
-  drawContextFacilityPointLayer(metricName, collection, k, {
-    familyId: "port",
-    interactive,
-    visible: !!runtimeState.showTransport && !!runtimeState.showPorts,
-    pointStrategy: strategy,
-    shape: "square",
-    fillStyle: visualStyle.fillStyle,
-    strokeStyle: visualStyle.strokeStyle,
-    labelColor: visualStyle.labelColor,
-    opacity: clamp(Number(portConfig.opacity ?? 0.64), 0, 1) * strategy.opacityMultiplier,
-    labelsEnabled: strategy.labelsEnabled,
-    labelSize: portConfig.labelSize,
-    labelHalo: portConfig.labelHalo,
-    nationalLabelScale: labelZoomConfig.nationalLabelScale,
-    regionalLabelScale: labelZoomConfig.regionalLabelScale,
-    radiusScale: visualStyle.radiusScale * strategy.radiusMultiplier,
-    strokeScale: visualStyle.strokeScale * strategy.strokeMultiplier,
-    hoverScale: visualStyle.hoverScale,
-    highlightStroke: visualStyle.highlightStroke,
-    getLabelText: (properties, feature, labelOptions) => getTransportOverviewPortLabelText(properties, portConfig.labelMode, {
-      ...labelOptions,
-      labelSize: portConfig.labelSize,
-    }),
-    packId,
-    appendHoverEntries,
-  });
-}
+function drawAirportsLayer(k, { interactive = false } = {}) { drawFacilityFamily("airport", k, interactive); }
+function drawPortsLayer(k, { interactive = false } = {}) { drawFacilityFamily("port", k, interactive); }
 
 function selectTransportOverviewLabelEntries(candidates, {
   gridSize,
@@ -850,717 +825,166 @@ function selectTransportOverviewLabelEntries(candidates, {
   return visibleLabelEntries;
 }
 
-function drawEraRailwaysLayer(k, { interactive = false } = {}) {
+function viewportMP() {
+  const dpr = runtimeState.dpr || 1;
+  const width = runtimeState.width || context?.canvas?.width / dpr;
+  const height = runtimeState.height || context?.canvas?.height / dpr;
+  return width && height ? width * height / 1e6 : 1;
+}
+
+const lengths = new WeakMap();
+function projectedLength(feature, k) {
+  const generation = getProjectionGeometryGeneration(projection);
+  let cached = lengths.get(feature);
+  if (!cached || cached.generation !== generation) {
+    const length = pathCanvas.measure ? pathCanvas.measure(feature)
+      : measureProjectedLineSetLength(projectTransportLineGeometry(feature.geometry, projection));
+    cached = { generation, length };
+    lengths.set(feature, cached);
+  }
+  return cached.length * k;
+}
+
+function viewportLabelMeasure(k) {
+  if (!runtimeState.width || !runtimeState.height || !projection?.stream || !globalThis.d3?.geoClipRectangle) return null;
+  const { x, y } = getCurrentZoomTransform();
+  const clip = globalThis.d3.geoClipRectangle(-x/k, -y/k, (runtimeState.width-x)/k, (runtimeState.height-y)/k);
+  const path = globalThis.d3.geoPath({ stream: output => projection.stream(clip(output)) });
+  return feature => path.measure(feature) * k;
+}
+
+function drawLineFamily(family, k, interactive, era = false) {
   syncRenderTargets();
-  const startedAt = nowMs();
-  const collection = runtimeState.scenarioEraRailwaysData;
-  const featureCount = getFeatureCollectionFeatureCount(collection);
-  const reason = !runtimeState.showTransport || !runtimeState.showEraRailways
-    ? "hidden" : interactive ? "interactive-pass"
-      : !collection?.features?.length ? "no-data" : !pathCanvas ? "no-path" : "";
-  if (reason) {
-    collectContextMetric("drawEraRailwaysLayer", nowMs() - startedAt, {
-      featureCount, visibleFeatureCount: 0, interactive: !!interactive, skipped: true, reason,
-    });
+  const name = era ? "drawEraRailwaysLayer" : family === "rail" ? "drawRailwaysLayer" : "drawRoadsLayer";
+  const visible = runtimeState.showTransport && (era ? runtimeState.showEraRailways :
+    family === "road" ? runtimeState.showRoad : runtimeState.showRail && !eraRailwaysReplaceModernRail(runtimeState));
+  const data = era ? runtimeState.scenarioEraRailwaysData : family === "rail" ? runtimeState.railwaysData : runtimeState.roadsData;
+  const packs = era ? [] : getDrawnTransportPacks(runtimeState, family);
+  const reason = !visible ? "hidden" : interactive ? "interactive-pass" : !pathCanvas ? "no-path" : "";
+  if (reason || (!data && !packs.length)) {
+    collectContextMetric(name, 0, { featureCount: getFeatureCollectionFeatureCount(data), visibleFeatureCount: 0,
+      skipped: true, interactive, reason: reason || "no-data" });
     return;
   }
-  const groups = [[], [], [], [], []];
-  const nodes = [];
-  for (const feature of collection.features) {
-    if (feature.properties?.kind === "railway" && feature.geometry?.type === "LineString") {
-      groups[clamp(Math.round(Number(feature.properties.level) || 1), 1, 5) - 1].push(feature);
-    } else if (feature.properties?.kind === "supply_node" && feature.geometry?.type === "Point") {
-      nodes.push(feature);
+  const profile = era ? "historical" : resolveTransportScenarioProfile(runtimeState.activeScenarioId);
+  const config = getTransportOverviewFamilyConfig(family);
+  const strategy = resolveTransportOverviewLineStrategy(family, config, { scale: k, profile });
+  const { display, styles } = strategy;
+  const key = family === "rail" ? "railways" : "roads";
+  const sources = [{ data: era ? getEraRailNetwork(data).lines : data, name, covered: getCompleteCoverageIsoSetForFamily(packs, family) },
+    ...packs.map(pack => ({ data: pack.collectionsByLayer[key], name: name + ":" + pack.packId, packId: pack.packId }))];
+  const started = nowMs();
+  const candidates = [];
+  const pixelsPerRadian = projection?.scale?.() * k;
+  const defaults = getTransportCapabilityDefaultOverviewConfig(family);
+  const widthFactor = 1 + (config.visualStrength - defaults.visualStrength) * .6;
+  const maxWidth = Math.max(0, ...Object.values(styles).map(style => style.width)) * widthFactor;
+  const casingWidth = family === "rail" && strategy.scaleTier !== "world" ? TRANSPORT_STROKES.railCasingWidth
+    : family === "road" && profile === "modern" && strategy.scaleTier === "local" ? TRANSPORT_STROKES.casingWidth : 0;
+  const padding = (maxWidth + casingWidth) / (2*k);
+  // 线墨预算只算视口内的长度；完全在视口内的线直接用缓存的投影长度，跨边的线才裁剪测量。
+  const measureVisible = viewportLabelMeasure(k);
+  const measureLabel = strategy.labelsEnabled ? measureVisible : null;
+  const visibleLengthOf = (feature, viewport) => !measureVisible || viewport.inside?.(feature) !== false
+    ? projectedLength(feature, k) : measureVisible(feature);
+  for (const source of sources) {
+    source.count = 0;
+    if (!source.data || !maxWidth) continue;
+    source.viewport = lineViewport(source.data.features, padding);
+    const groups = new Map();
+    for (const feature of source.data.features) {
+      const props = feature.properties;
+      const lineClass = era ? props.class : getIncludedTransportOverviewLineClass(family, feature, strategy);
+      if (!lineClass) continue;
+      // 国家铁路包没有干线等级，完整包只替换全局线里的次级线，干线骨架仍由全局线画。
+      if (source.covered?.size && !(family === "rail" && lineClass === "mainline")
+        && isGlobalLineFeatureCoveredByCompletePack(feature, source.covered)) continue;
+      let style = styles[lineClass], fade = 1, minimum;
+      if (era) {
+        if (props.level < display.eraLevel && !props.hubConnector) continue;
+        style ||= styles.mainline;
+        minimum = 0;
+        if (!props.hubConnector) fade = transportReveal(k, props.level === 1 ? 4.1 : props.level === 2 ? 1.65 : 0);
+      } else {
+        fade = transportReveal(k, style.start);
+        // 国家包预览已按连通链长筛过，这里与全局线用同一档位门槛。
+        minimum = style.length;
+      }
+      if (!fade) continue;
+      const corridor = feature.corridor;
+      const length = corridor && pixelsPerRadian ? corridor.radians * pixelsPerRadian : projectedLength(feature, k);
+      if (length < minimum || !source.viewport.contains(feature)) continue;
+      const id = corridor || feature;
+      let group = groups.get(id);
+      if (!group) {
+        group = { source, style, length, fade, lineClass, level: era ? props.level : 0,
+          hubConnector: era && props.hubConnector, features: [], visibleLength: 0 };
+        groups.set(id, group);
+        candidates.push(group);
+      }
+      group.features.push(feature);
+      group.visibleLength += visibleLengthOf(feature, source.viewport);
     }
   }
-  const widths = [0.7, 1.0, 1.35, 1.75, 2.2];
-  const scale = clamp(Math.sqrt(k) / 1.4, 0.75, 1.6);
-  let visibleFeatureCount = 0;
-  context.save();
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  context.setLineDash([]);
-  groups.forEach((features, index) => {
-    if (!features.length) return;
-    context.beginPath();
-    features.forEach((feature) => pathCanvas(feature));
-    context.strokeStyle = "#ffffff";
-    context.globalAlpha = 0.45;
-    context.lineWidth = (widths[index] * scale + 1.2) / k;
-    context.stroke();
-    context.strokeStyle = "#3d342c";
-    context.globalAlpha = 0.85;
-    context.lineWidth = widths[index] * scale / k;
-    context.stroke();
-    visibleFeatureCount += features.length;
-  });
-  if (k >= 2.2 && projection) {
-    context.globalAlpha = 1;
-    context.fillStyle = "#3d342c";
-    context.strokeStyle = "#ffffff";
-    context.lineWidth = 0.8 / k;
-    for (const feature of nodes) {
-      const [x, y] = projection(feature.geometry.coordinates);
-      context.fillRect(x - 2 / k, y - 2 / k, 4 / k, 4 / k);
-      context.strokeRect(x - 2 / k, y - 2 / k, 4 / k, 4 / k);
-      visibleFeatureCount += 1;
+  candidates.sort((a,b) => b.level - a.level || b.style.width - a.style.width || b.length - a.length);
+  let budget = viewportMP() * display.density[family];
+  const batches = new Map();
+  for (const item of candidates) {
+    if (item.visibleLength > budget) continue;
+    budget -= item.visibleLength;
+    const { source, lineClass } = item;
+    const batchKey = source.name + ":" + lineClass + ":" + item.fade + ":" + Number(item.hubConnector);
+    if (!batches.has(batchKey)) batches.set(batchKey, { ...item, features: [], labels: [] });
+    const batch = batches.get(batchKey);
+    batch.features.push(...item.features);
+    source.count += item.features.length;
+    if (!strategy.labelsEnabled || item.visibleLength < TRANSPORT_DETAIL.labelLength) continue;
+    const screenLength = measureLabel ? item.features.reduce((sum,f) => sum + measureLabel(f), 0) : item.visibleLength;
+    if (screenLength < TRANSPORT_DETAIL.labelLength) continue;
+    for (const feature of item.features) {
+      const label = family === "road" ? getTransportOverviewRoadLabelText(feature.properties, config.labelMode)
+        : getTransportOverviewRailLabelText(feature.properties);
+      if (!label) continue;
+      const anchor = getTransportLineFeatureLabelAnchor(feature, {getLineMidpointFromCoordinates, getMultiLineLabelAnchor});
+      if (!anchor) continue;
+      const [x,y] = projection(anchor);
+      const view = getCurrentZoomTransform();
+      if (runtimeState.width && (x*k+view.x < 0 || x*k+view.x > runtimeState.width)) continue;
+      if (runtimeState.height && (y*k+view.y < 0 || y*k+view.y > runtimeState.height)) continue;
+      batch.labels.push({ x, y, label, lineClass, priority: getRoadLabelClassPriority(lineClass), projectedLength: screenLength/k,
+        minimumScreenLength: TRANSPORT_DETAIL.labelLength });
+      break;
     }
   }
-  context.restore();
-  collectContextMetric("drawEraRailwaysLayer", nowMs() - startedAt, {
-    featureCount, visibleFeatureCount, interactive: false, skipped: false,
+  for (const { source, style, fade, lineClass, hubConnector, features, labels } of batches.values()) {
+    const opacity = Math.min(1, style.opacity * config.opacity / defaults.opacity) * fade;
+    const width = style.width * widthFactor;
+    for (const spec of buildTransportOverviewLineStrokeSpecs({ family, lineClass, hubConnector, width, opacity, color: config.primaryColor }, { strategy, k })) {
+      drawTransportOverviewLineStroke(features, spec, source.viewport);
+    }
+    queueTransportLineLabels(source.name, labels, { familyId: family, packId: source.packId,
+      labelColor: config.primaryColor, secondaryLabelColor: config.primaryColor });
+  }
+  for (const source of sources) collectContextMetric(source.name, nowMs() - started, {
+    featureCount: getFeatureCollectionFeatureCount(source.data), visibleFeatureCount: source.count, interactive, skipped: false,
   });
+}
+
+function drawEraRailwaysLayer(k, { interactive = false } = {}) {
+  drawLineFamily("rail", k, interactive, true);
 }
 
 function drawRailwaysLayer(k, { interactive = false } = {}) {
+  pendingLabelBatches = pendingLabelBatches.filter(b => b.options.familyId !== "rail");
   drawEraRailwaysLayer(k, { interactive });
-  pendingLabelBatches = pendingLabelBatches.filter((batch) => batch.metricName !== "drawRailwaysLayer");
-  syncRenderTargets();
-  const startedAt = nowMs();
-  const replaced = eraRailwaysReplaceModernRail(runtimeState);
-  if (replaced) clearFacilityHoverEntries?.("rail");
-  const visible = !!runtimeState.showTransport && !!runtimeState.showRail && !replaced;
-  const collection = runtimeState.railwaysData;
-  const featureCount = getFeatureCollectionFeatureCount(collection);
-  if (!visible) {
-    collectContextMetric("drawRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "hidden",
-    });
-    return;
-  }
-  if (interactive) {
-    collectContextMetric("drawRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: true,
-      skipped: true,
-      reason: "interactive-pass",
-    });
-    return;
-  }
-  if (!collection?.features?.length || !pathCanvas) {
-    collectContextMetric("drawRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: !pathCanvas ? "no-path" : "no-data",
-    });
-    drawCountryRailwaysLayer(k, { interactive });
-    return;
-  }
-  const railConfig = getTransportOverviewFamilyConfig("rail");
-  const strategy = resolveTransportOverviewLineStrategy("rail", railConfig, getTransportStrategyOptions(k));
-  const visualStyle = getTransportOverviewRailVisualStyle(railConfig.primaryColor, railConfig.visualStrength);
-  const viewport = prepareViewportLines(collection, visualStyle, strategy, k, 1.05);
-  const featuresByClass = {
-    secondary: [],
-    regional: [],
-    mainline: [],
-  };
-  const labelCandidates = [];
-  viewport.features.forEach((feature) => {
-    const properties = feature?.properties || {};
-    const lineClass = getIncludedTransportOverviewLineClass("rail", feature, strategy);
-    if (!lineClass) return;
-    if (lineClass === "mainline") {
-      featuresByClass.mainline.push(feature);
-    } else if (lineClass === "regional") {
-      featuresByClass.regional.push(feature);
-    } else if (lineClass === "secondary") {
-      featuresByClass.secondary.push(feature);
-    } else {
-      return;
-    }
-
-    if (!strategy.labelsEnabled || !railConfig.labelsEnabled) return;
-    const label = getTransportOverviewRailLabelText(properties, railConfig.labelMode);
-    if (!label || typeof projection !== "function") return;
-    const anchorGeo = getTransportLineFeatureLabelAnchor(feature, {
-      getLineMidpointFromCoordinates,
-      getMultiLineLabelAnchor,
-    });
-    if (!Array.isArray(anchorGeo) || anchorGeo.length < 2) return;
-    const anchorProjected = projection(anchorGeo);
-    if (!Array.isArray(anchorProjected) || anchorProjected.length < 2 || !Number.isFinite(anchorProjected[0]) || !Number.isFinite(anchorProjected[1])) return;
-    const projectedLines = projectTransportLineGeometry(feature.geometry, projection);
-    const projectedLength = measureProjectedLineSetLength(projectedLines);
-    const minimumScreenLength = lineClass === "mainline" ? 110 : lineClass === "regional" ? 72 : 58;
-    labelCandidates.push({
-      label,
-      lineClass,
-      projectedLength,
-      minimumScreenLength,
-      x: anchorProjected[0],
-      y: anchorProjected[1],
-    });
-  });
-  const stationCollection = runtimeState.railStationsMajorData;
-  const stationFeatureCount = getFeatureCollectionFeatureCount(stationCollection);
-  if (Array.isArray(stationCollection?.features) && stationCollection.features.length) {
-    drawContextFacilityPointLayer("drawRailStationsMajorLayer", stationCollection, k, {
-      familyId: "rail",
-      interactive,
-      visible,
-      shape: "square",
-      fillStyle: visualStyle.regionalStroke,
-      strokeStyle: mixCanvasColors(visualStyle.regionalStroke, "#ffffff", 0.7) || "#ffffff",
-      labelColor: visualStyle.mainlineStroke,
-      opacity: clamp(Number(railConfig.opacity ?? 0.72), 0, 1) * 0.9 * strategy.opacityMultiplier,
-      labelsEnabled: false,
-      radiusScale: 0.92 * Math.max(0.88, strategy.widthMultiplier * 0.92),
-      strokeScale: 0.95,
-      hoverScale: 1.1,
-      highlightStroke: "#ffffff",
-      getLabelText: null,
-    });
-  } else {
-    collectContextMetric("drawRailStationsMajorLayer", 0, {
-      featureCount: stationFeatureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: visible ? "no-data" : "hidden",
-    });
-  }
-  const visibleFeatureCount = featuresByClass.mainline.length + featuresByClass.regional.length + featuresByClass.secondary.length;
-  if (!visibleFeatureCount) {
-    collectContextMetric("drawRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "filtered",
-      ...viewport.counts,
-    });
-    drawCountryRailwaysLayer(k, { interactive });
-    return;
-  }
-
-  const baseRailOpacity = clamp(Number(railConfig.opacity ?? 0.72), 0, 1);
-  drawTransportOverviewLineSet(featuresByClass.secondary, {
-    casingStroke: visualStyle.secondaryCasingStroke,
-    innerStroke: visualStyle.secondaryStroke,
-    casingWidth: visualStyle.secondaryCasingWidth,
-    innerWidth: visualStyle.secondaryWidth,
-    opacity: visualStyle.secondaryOpacity,
-    dashPx: visualStyle.secondaryDashPx,
-  }, {
-    baseOpacity: baseRailOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 0.78,
-  });
-  drawTransportOverviewLineSet(featuresByClass.regional, {
-    casingStroke: visualStyle.regionalCasingStroke,
-    innerStroke: visualStyle.regionalStroke,
-    casingWidth: visualStyle.regionalCasingWidth,
-    innerWidth: visualStyle.regionalWidth,
-    opacity: visualStyle.regionalOpacity,
-    dashPx: visualStyle.regionalDashPx,
-  }, {
-    baseOpacity: baseRailOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 0.9,
-  });
-  drawTransportOverviewLineSet(featuresByClass.mainline, {
-    casingStroke: visualStyle.mainlineCasingStroke,
-    innerStroke: visualStyle.mainlineStroke,
-    casingWidth: visualStyle.mainlineCasingWidth,
-    innerWidth: visualStyle.mainlineWidth,
-    opacity: visualStyle.mainlineOpacity,
-  }, {
-    baseOpacity: baseRailOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 1.05,
-  });
-
-  queueTransportLineLabels("drawRailwaysLayer", labelCandidates, {
-    familyId: "rail",
-    labelColor: visualStyle.mainlineStroke,
-    secondaryLabelColor: visualStyle.mainlineStroke,
-  });
-
-  collectContextMetric("drawRailwaysLayer", nowMs() - startedAt, {
-    featureCount,
-    visibleFeatureCount,
-    labelCount: 0,
-    labelsDeferred: true,
-    ...viewport.counts,
-    interactive: !!interactive,
-    skipped: false,
-  });
-  drawCountryRailwaysLayer(k, { interactive });
+  drawLineFamily("rail", k, interactive);
+  drawStations(k, interactive);
 }
 
 function drawRoadsLayer(k, { interactive = false } = {}) {
-  pendingLabelBatches = pendingLabelBatches.filter((batch) => batch.kind !== "line" || batch.options.familyId !== "road");
-  syncRenderTargets();
-  const startedAt = nowMs();
-  const visible = !!runtimeState.showTransport && !!runtimeState.showRoad;
-  const collection = runtimeState.roadsData;
-  const featureCount = getFeatureCollectionFeatureCount(collection);
-  if (!visible) {
-    collectContextMetric("drawRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "hidden",
-    });
-    return;
-  }
-  if (interactive) {
-    collectContextMetric("drawRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: true,
-      skipped: true,
-      reason: "interactive-pass",
-    });
-    return;
-  }
-  if (!collection?.features?.length || !pathCanvas) {
-    collectContextMetric("drawRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: !pathCanvas ? "no-path" : "no-data",
-    });
-    drawCountryRoadsLayer(k, { interactive });
-    return;
-  }
-  const roadConfig = getTransportOverviewFamilyConfig("road");
-  const strategy = resolveTransportOverviewLineStrategy("road", roadConfig, getTransportStrategyOptions(k));
-  const visualStyle = getTransportOverviewRoadVisualStyle(roadConfig.primaryColor, roadConfig.visualStrength);
-  const viewport = prepareViewportLines(collection, visualStyle, strategy, k, 1.1);
-  const featuresByClass = {
-    secondary: [],
-    primary: [],
-    trunk: [],
-    motorway: [],
-  };
-  viewport.features.forEach((feature) => {
-    const roadClass = getIncludedTransportOverviewLineClass("road", feature, strategy);
-    if (!roadClass) return;
-    if (roadClass === "motorway") {
-      featuresByClass.motorway.push(feature);
-    } else if (roadClass === "trunk") {
-      featuresByClass.trunk.push(feature);
-    } else if (roadClass === "primary") {
-      featuresByClass.primary.push(feature);
-    } else if (roadClass === "secondary") {
-      featuresByClass.secondary.push(feature);
-    }
-  });
-  const visibleFeatureCount = featuresByClass.motorway.length + featuresByClass.trunk.length + featuresByClass.primary.length + featuresByClass.secondary.length;
-  if (!visibleFeatureCount) {
-    collectContextMetric("drawRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "filtered",
-      ...viewport.counts,
-    });
-    drawCountryRoadsLayer(k, { interactive });
-    return;
-  }
-
-  const baseRoadOpacity = clamp(Number(roadConfig.opacity ?? 0.72), 0, 1);
-  drawTransportOverviewLineSet(featuresByClass.secondary, {
-    casingStroke: visualStyle.secondaryCasingStroke,
-    innerStroke: visualStyle.secondaryStroke,
-    casingWidth: visualStyle.secondaryCasingWidth,
-    innerWidth: visualStyle.secondaryWidth,
-    opacity: visualStyle.secondaryOpacity,
-    dashPx: visualStyle.secondaryDashPx,
-  }, {
-    baseOpacity: baseRoadOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 0.68,
-  });
-  drawTransportOverviewLineSet(featuresByClass.primary, {
-    casingStroke: visualStyle.primaryCasingStroke,
-    innerStroke: visualStyle.primaryStroke,
-    casingWidth: visualStyle.primaryCasingWidth,
-    innerWidth: visualStyle.primaryWidth,
-    opacity: visualStyle.primaryOpacity,
-    dashPx: visualStyle.primaryDashPx,
-  }, {
-    baseOpacity: baseRoadOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 0.78,
-  });
-  drawTransportOverviewLineSet(featuresByClass.trunk, {
-    casingStroke: visualStyle.trunkCasingStroke,
-    innerStroke: visualStyle.trunkStroke,
-    casingWidth: visualStyle.trunkCasingWidth,
-    innerWidth: visualStyle.trunkWidth,
-    opacity: visualStyle.trunkOpacity,
-    dashPx: visualStyle.trunkDashPx,
-  }, {
-    baseOpacity: baseRoadOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 0.95,
-  });
-  drawTransportOverviewLineSet(featuresByClass.motorway, {
-    casingStroke: visualStyle.motorwayCasingStroke,
-    innerStroke: visualStyle.motorwayStroke,
-    casingWidth: visualStyle.motorwayCasingWidth,
-    innerWidth: visualStyle.motorwayWidth,
-    opacity: visualStyle.motorwayOpacity,
-  }, {
-    baseOpacity: baseRoadOpacity,
-    strategy,
-    k,
-    viewport,
-    widthFloorPx: 1.1,
-  });
-
-  const labelsEnabled = !!roadConfig.labelsEnabled && strategy.labelsEnabled && typeof projection === "function";
-  if (labelsEnabled) {
-    const labelCandidates = [];
-    Object.entries(featuresByClass).forEach(([roadClass, features]) => {
-      features.forEach((feature) => {
-        const properties = feature?.properties || {};
-        const label = getTransportOverviewRoadLabelText(properties, roadConfig.labelMode);
-        if (!label) return;
-        const anchorGeo = getTransportLineFeatureLabelAnchor(feature, {
-          getLineMidpointFromCoordinates,
-          getMultiLineLabelAnchor,
-        });
-        if (!Array.isArray(anchorGeo) || anchorGeo.length < 2) return;
-        const anchorProjected = projection(anchorGeo);
-        if (!Array.isArray(anchorProjected) || anchorProjected.length < 2 || !Number.isFinite(anchorProjected[0]) || !Number.isFinite(anchorProjected[1])) return;
-        const projectedLines = projectTransportLineGeometry(feature.geometry, projection);
-        const projectedLength = measureProjectedLineSetLength(projectedLines);
-        const minimumScreenLength = roadClass === "motorway" ? 120 : roadClass === "trunk" ? 88 : 70;
-        labelCandidates.push({
-          label,
-          roadClass,
-          projectedLength,
-          minimumScreenLength,
-          x: anchorProjected[0],
-          y: anchorProjected[1],
-          priority: getRoadLabelClassPriority(roadClass),
-        });
-      });
-    });
-    queueTransportLineLabels("drawRoadsLayer", labelCandidates, {
-      familyId: "road",
-      labelColor: visualStyle.motorwayStroke,
-      secondaryLabelColor: visualStyle.trunkStroke,
-    });
-  }
-
-  collectContextMetric("drawRoadsLayer", nowMs() - startedAt, {
-    featureCount,
-    visibleFeatureCount,
-    labelCount: 0,
-    labelsDeferred: true,
-    ...viewport.counts,
-    interactive: !!interactive,
-    skipped: false,
-  });
-  drawCountryRoadsLayer(k, { interactive });
+  pendingLabelBatches = pendingLabelBatches.filter(b => b.options.familyId !== "road");
+  drawLineFamily("road", k, interactive);
 }
-
-
-function drawCountryRailwaysLayer(k, { interactive = false } = {}) {
-  syncRenderTargets();
-  const startedAt = nowMs();
-  const overlayState = getTransportCountryOverlayStateForFamily(runtimeState, "rail");
-  if (!overlayState) return;
-  // country rail overlay 只在对应 family 已 Apply 且 source gate 通过后参与主图渲染。
-  const visible = !!runtimeState.showTransport && !!runtimeState.showRail;
-  const collection = overlayState.collectionsByLayer?.railways;
-  const stationCollection = overlayState.collectionsByLayer?.rail_stations_major;
-  const featureCount = getFeatureCollectionFeatureCount(collection);
-  if (!visible) {
-    collectContextMetric("drawCountryRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "hidden",
-    });
-    setVisibleFacilityHoverEntries("rail", [], { append: true, packId: overlayState.activePackId });
-    return;
-  }
-  if (interactive) {
-    collectContextMetric("drawCountryRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: true,
-      skipped: true,
-      reason: "interactive-pass",
-    });
-    return;
-  }
-  const railConfig = getTransportOverviewFamilyConfig("rail");
-  const strategy = resolveTransportOverviewLineStrategy("rail", railConfig, getTransportStrategyOptions(k));
-  const visualStyle = getTransportOverviewRailVisualStyle(railConfig.primaryColor, railConfig.visualStrength);
-  drawContextFacilityPointLayer("drawCountryRailStationsMajorLayer", stationCollection, k, {
-    familyId: "rail",
-    interactive,
-    visible,
-    shape: "square",
-    fillStyle: visualStyle.regionalStroke,
-    strokeStyle: mixCanvasColors(visualStyle.regionalStroke, "#ffffff", 0.7) || "#ffffff",
-    labelColor: visualStyle.mainlineStroke,
-    opacity: clamp(Number(railConfig.opacity ?? 0.72), 0, 1) * 0.9 * strategy.opacityMultiplier,
-    labelsEnabled: false,
-    radiusScale: 0.92 * Math.max(0.88, strategy.widthMultiplier * 0.92),
-    strokeScale: 0.95,
-    hoverScale: 1.1,
-    highlightStroke: "#ffffff",
-    getLabelText: null,
-    packId: overlayState.activePackId,
-    appendHoverEntries: true,
-  });
-  if (!collection?.features?.length || !pathCanvas) {
-    collectContextMetric("drawCountryRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: !pathCanvas ? "no-path" : "no-data",
-    });
-    return;
-  }
-  const viewport = prepareViewportLines(collection, visualStyle, strategy, k, 1.05);
-  const featuresByClass = {
-    secondary: [],
-    regional: [],
-    mainline: [],
-  };
-  viewport.features.forEach((feature) => {
-    const lineClass = getIncludedTransportOverviewLineClass("rail", feature, strategy);
-    if (!lineClass) return;
-    if (lineClass === "mainline") featuresByClass.mainline.push(feature);
-    else if (lineClass === "regional") featuresByClass.regional.push(feature);
-    else if (lineClass === "secondary") featuresByClass.secondary.push(feature);
-  });
-  const visibleFeatureCount = featuresByClass.mainline.length + featuresByClass.regional.length + featuresByClass.secondary.length;
-  if (!visibleFeatureCount) {
-    collectContextMetric("drawCountryRailwaysLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "filtered",
-      ...viewport.counts,
-    });
-    return;
-  }
-  const baseRailOpacity = clamp(Number(railConfig.opacity ?? 0.72), 0, 1);
-  drawTransportOverviewLineSet(featuresByClass.secondary, {
-    casingStroke: visualStyle.secondaryCasingStroke,
-    innerStroke: visualStyle.secondaryStroke,
-    casingWidth: visualStyle.secondaryCasingWidth,
-    innerWidth: visualStyle.secondaryWidth,
-    opacity: visualStyle.secondaryOpacity,
-    dashPx: visualStyle.secondaryDashPx,
-  }, { baseOpacity: baseRailOpacity, strategy, k, viewport, widthFloorPx: 0.78 });
-  drawTransportOverviewLineSet(featuresByClass.regional, {
-    casingStroke: visualStyle.regionalCasingStroke,
-    innerStroke: visualStyle.regionalStroke,
-    casingWidth: visualStyle.regionalCasingWidth,
-    innerWidth: visualStyle.regionalWidth,
-    opacity: visualStyle.regionalOpacity,
-    dashPx: visualStyle.regionalDashPx,
-  }, { baseOpacity: baseRailOpacity, strategy, k, viewport, widthFloorPx: 0.9 });
-  drawTransportOverviewLineSet(featuresByClass.mainline, {
-    casingStroke: visualStyle.mainlineCasingStroke,
-    innerStroke: visualStyle.mainlineStroke,
-    casingWidth: visualStyle.mainlineCasingWidth,
-    innerWidth: visualStyle.mainlineWidth,
-    opacity: visualStyle.mainlineOpacity,
-  }, { baseOpacity: baseRailOpacity, strategy, k, viewport, widthFloorPx: 1.05 });
-  collectContextMetric("drawCountryRailwaysLayer", nowMs() - startedAt, {
-    featureCount,
-    visibleFeatureCount,
-    ...viewport.counts,
-    labelCount: 0,
-    interactive: !!interactive,
-    skipped: false,
-  });
-}
-
-function drawCountryRoadsLayer(k, { interactive = false } = {}) {
-  pendingLabelBatches = pendingLabelBatches.filter((batch) => batch.metricName !== "drawCountryRoadsLayer");
-  syncRenderTargets();
-  const startedAt = nowMs();
-  const overlayState = getTransportCountryOverlayStateForFamily(runtimeState, "road");
-  if (!overlayState) return;
-  const visible = !!runtimeState.showTransport && !!runtimeState.showRoad;
-  const collection = overlayState.collectionsByLayer?.roads;
-  const labelCollection = overlayState.collectionsByLayer?.road_labels;
-  const featureCount = getFeatureCollectionFeatureCount(collection);
-  if (!visible) {
-    collectContextMetric("drawCountryRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "hidden",
-    });
-    return;
-  }
-  if (interactive) {
-    collectContextMetric("drawCountryRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: true,
-      skipped: true,
-      reason: "interactive-pass",
-    });
-    return;
-  }
-  if (!collection?.features?.length || !pathCanvas) {
-    collectContextMetric("drawCountryRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: !pathCanvas ? "no-path" : "no-data",
-    });
-    return;
-  }
-  const roadConfig = getTransportOverviewFamilyConfig("road");
-  const strategy = resolveTransportOverviewLineStrategy("road", roadConfig, getTransportStrategyOptions(k));
-  const visualStyle = getTransportOverviewRoadVisualStyle(roadConfig.primaryColor, roadConfig.visualStrength);
-  const viewport = prepareViewportLines(collection, visualStyle, strategy, k, 1.1);
-  const featuresByClass = {
-    secondary: [],
-    primary: [],
-    trunk: [],
-    motorway: [],
-  };
-  viewport.features.forEach((feature) => {
-    const roadClass = getIncludedTransportOverviewLineClass("road", feature, strategy);
-    if (!roadClass) return;
-    if (roadClass === "motorway") featuresByClass.motorway.push(feature);
-    else if (roadClass === "trunk") featuresByClass.trunk.push(feature);
-    else if (roadClass === "primary") featuresByClass.primary.push(feature);
-    else if (roadClass === "secondary") featuresByClass.secondary.push(feature);
-  });
-  const visibleFeatureCount = featuresByClass.motorway.length + featuresByClass.trunk.length + featuresByClass.primary.length + featuresByClass.secondary.length;
-  if (!visibleFeatureCount) {
-    collectContextMetric("drawCountryRoadsLayer", nowMs() - startedAt, {
-      featureCount,
-      visibleFeatureCount: 0,
-      labelCount: 0,
-      interactive: !!interactive,
-      skipped: true,
-      reason: "filtered",
-      ...viewport.counts,
-    });
-    return;
-  }
-  const baseRoadOpacity = clamp(Number(roadConfig.opacity ?? 0.72), 0, 1);
-  drawTransportOverviewLineSet(featuresByClass.secondary, {
-    casingStroke: visualStyle.secondaryCasingStroke,
-    innerStroke: visualStyle.secondaryStroke,
-    casingWidth: visualStyle.secondaryCasingWidth,
-    innerWidth: visualStyle.secondaryWidth,
-    opacity: visualStyle.secondaryOpacity,
-    dashPx: visualStyle.secondaryDashPx,
-  }, { baseOpacity: baseRoadOpacity, strategy, k, viewport, widthFloorPx: 0.68 });
-  drawTransportOverviewLineSet(featuresByClass.primary, {
-    casingStroke: visualStyle.primaryCasingStroke,
-    innerStroke: visualStyle.primaryStroke,
-    casingWidth: visualStyle.primaryCasingWidth,
-    innerWidth: visualStyle.primaryWidth,
-    opacity: visualStyle.primaryOpacity,
-    dashPx: visualStyle.primaryDashPx,
-  }, { baseOpacity: baseRoadOpacity, strategy, k, viewport, widthFloorPx: 0.78 });
-  drawTransportOverviewLineSet(featuresByClass.trunk, {
-    casingStroke: visualStyle.trunkCasingStroke,
-    innerStroke: visualStyle.trunkStroke,
-    casingWidth: visualStyle.trunkCasingWidth,
-    innerWidth: visualStyle.trunkWidth,
-    opacity: visualStyle.trunkOpacity,
-    dashPx: visualStyle.trunkDashPx,
-  }, { baseOpacity: baseRoadOpacity, strategy, k, viewport, widthFloorPx: 0.95 });
-  drawTransportOverviewLineSet(featuresByClass.motorway, {
-    casingStroke: visualStyle.motorwayCasingStroke,
-    innerStroke: visualStyle.motorwayStroke,
-    casingWidth: visualStyle.motorwayCasingWidth,
-    innerWidth: visualStyle.motorwayWidth,
-    opacity: visualStyle.motorwayOpacity,
-  }, { baseOpacity: baseRoadOpacity, strategy, k, viewport, widthFloorPx: 1.1 });
-
-  const labelsEnabled = !!roadConfig.labelsEnabled && strategy.labelsEnabled && typeof projection === "function";
-  if (labelsEnabled && Array.isArray(labelCollection?.features) && labelCollection.features.length) {
-    const labelCandidates = labelCollection.features
-      .map((feature) => {
-        const properties = feature?.properties || {};
-        const coordinates = feature?.geometry?.coordinates;
-        const label = getTransportOverviewRoadLabelText(properties, roadConfig.labelMode);
-        if (!label || !Array.isArray(coordinates) || coordinates.length < 2) return null;
-        const anchorProjected = projection(coordinates);
-        if (!Array.isArray(anchorProjected) || anchorProjected.length < 2 || !Number.isFinite(anchorProjected[0]) || !Number.isFinite(anchorProjected[1])) return null;
-        const { roadClass, priority } = resolveTransportRoadLabelClassAndPriority(properties);
-        return {
-          label,
-          roadClass,
-          priority,
-          x: anchorProjected[0],
-          y: anchorProjected[1],
-        };
-      })
-      .filter(Boolean);
-    queueTransportLineLabels("drawCountryRoadsLayer", labelCandidates, {
-      familyId: "road",
-      labelColor: visualStyle.motorwayStroke,
-      secondaryLabelColor: visualStyle.trunkStroke,
-    });
-  }
-  collectContextMetric("drawCountryRoadsLayer", nowMs() - startedAt, {
-    featureCount,
-    visibleFeatureCount,
-    ...viewport.counts,
-    labelCount: 0,
-    labelsDeferred: true,
-    interactive: !!interactive,
-    skipped: false,
-  });
-}
-
 
   return {
     resetLabelCandidates,

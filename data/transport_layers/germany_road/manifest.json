@@ -30,7 +30,7 @@
   "recipe_version": "germany_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 22167,
+      "roads": 822,
       "road_labels": 160
     },
     "full": {
@@ -80,7 +80,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 22167,
+          "roads": 822,
           "road_labels": 160
         },
         "full": {
@@ -97,6 +97,13 @@
       "scope_policy": "Germany national mainland and islands represented by Natural Earth admin1.",
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 Länder carrier."
+    }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 416999,
+      "sha256": "f35e6823c310d6a6a1d5ef6231e977c7d281308239f502936521f73fd2e9b441",
+      "feature_count": 822
     }
   }
 }

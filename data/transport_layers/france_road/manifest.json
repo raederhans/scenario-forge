@@ -30,7 +30,7 @@
   "recipe_version": "france_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 6000,
+      "roads": 162,
       "road_labels": 34
     },
     "full": {
@@ -81,7 +81,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 6000,
+          "roads": 162,
           "road_labels": 34
         },
         "full": {
@@ -103,6 +103,13 @@
       "scope_policy": "Metropolitan France only; overseas departments and collectivities excluded unless a future pack covers them.",
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 metropolitan carrier clipped to Europe."
+    }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 112586,
+      "sha256": "adc8d100082a84dec84c31be17dc190bcdaaac22bbb49e3068be589b56dc6301",
+      "feature_count": 162
     }
   }
 }

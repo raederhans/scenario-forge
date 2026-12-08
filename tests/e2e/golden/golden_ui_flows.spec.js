@@ -4,7 +4,6 @@
 const fs = require("fs");
 const { test, expect } = require("@playwright/test");
 const {
-  chooseStyledOption,
   collectPageErrors,
   colorShareAround,
   colorShareInPng,
@@ -104,45 +103,28 @@ test("appearance: switching layer tabs shows their settings and a style change r
   expect(errors).toEqual([]);
 });
 
-test("transport: a country pack applied from the workbench turns its family on, and the family toggle hides and shows it on the map", async ({ page }) => {
+test("transport: zooming into Germany loads its road pack and the road toggle hides and restores it", async ({ page }) => {
   test.setTimeout(240_000);
   const errors = collectPageErrors(page);
-  await openApp(page);
+  const scenarioId = "modern_world";
+  await openApp(page, { scenarioId });
   await openLayersTask(page);
   await page.locator("#appearanceTabTransport").click();
+  await page.locator("#transportAppearanceMasterToggle").check();
+  await page.locator("#transportRoadCard > summary").click();
   const roadToggle = page.locator("#toggleRoad");
-  await expect(roadToggle).not.toBeChecked();
-
-  await page.locator("#scenarioTransportWorkbenchBtn").click();
-  const workbench = page.locator("#transportWorkbenchOverlay");
-  await expect(workbench).toBeVisible();
-  await page.locator("#transportWorkbenchFamilyTabRoad").click();
-  await expect(page.locator("#transportWorkbenchFamilyTabRoad")).toHaveAttribute("aria-selected", "true");
-  await chooseStyledOption(page, page.locator("#transportWorkbenchPackSelectAppSelectButton"), "germany_road");
-  const apply = page.locator("#transportWorkbenchApplyBtn");
-  await expect(apply).toBeEnabled({ timeout: 60_000 });
-  await apply.click();
-  await page.locator("#transportWorkbenchCloseBtn").click();
-  await expect(workbench).toBeHidden();
-  await expect(roadToggle).toBeChecked({ timeout: 90_000 });
-
-  // Closing the workbench resets the view, so zoom in only after it is closed.
-  const point = await zoomTo(page, GERMANY_LON_LAT, { steps: 3 });
-  const snapshot = () => snapshotAround(page, point, { radius: 60 });
-  const withRoads = await settledShare(page, snapshot);
-  await page.locator("#transportRoadCard").click();
-  await roadToggle.uncheck();
-  await parkMouse(page);
-  await expect.poll(async () => settledShare(page, async () => pixelChangeShare(page, withRoads, await snapshot())), {
-    timeout: 30_000,
-    message: "roads are still drawn after hiding the road family",
-  }).toBeGreaterThan(0.05);
   await roadToggle.check();
-  await parkMouse(page);
-  await expect.poll(async () => settledShare(page, async () => pixelChangeShare(page, withRoads, await snapshot())), {
-    timeout: 30_000,
-    message: "roads did not come back after showing the road family",
-  }).toBeLessThan(0.01);
+  const visibleRoads = () => page.evaluate(() => globalThis.__scenarioForgeTestApi.visibleRoadFeatureCount("germany_road"));
+  expect(await visibleRoads()).toBe(0);
+
+  await zoomTo(page, GERMANY_LON_LAT, { scenarioId });
+  expect((await readStatus(page)).viewport.k).toBeGreaterThanOrEqual(4.1);
+  await expect.poll(visibleRoads, { timeout: 90_000 }).toBeGreaterThan(0);
+  await roadToggle.uncheck();
+  await waitForSettled(page, { scenarioId });
+  await expect.poll(visibleRoads).toBe(0);
+  await roadToggle.check();
+  await expect.poll(visibleRoads, { timeout: 90_000 }).toBeGreaterThan(0);
   expect(errors).toEqual([]);
 });
 
@@ -208,51 +190,34 @@ test("export workbench: hiding a layer leaves it out of the exported image", asy
   expect(errors).toEqual([]);
 });
 
-test("language: switching updates the top bar, both sidebars and the transport workbench, and switching back restores them", async ({ page }) => {
+test("language: switching updates the top bar, both sidebars and transport appearance, and switching back restores them", async ({ page }) => {
   test.setTimeout(180_000);
   const errors = collectPageErrors(page);
   await openApp(page);
   await openLayersTask(page);
   await page.locator("#appearanceTabTransport").click();
-  const shell = {
+  const surfaces = {
     topBar: page.locator("#workspaceExportBtn"),
     leftSidebar: page.locator("#editorTaskLayersBtn"),
     rightSidebar: page.locator("#editorSegmentInspector"),
-    layerPanel: page.locator("#scenarioTransportWorkbenchBtn"),
+    transportMaster: page.locator("#lblTransportAppearanceMasterToggle"),
+    roadFamily: page.locator("#transportRoadCard #lblTransportRoadFamily"),
   };
-  const workbench = {
-    familyTab: page.locator("#transportWorkbenchFamilyTabRoad"),
-    applyButton: page.locator("#transportWorkbenchApplyBtn"),
-  };
-  const readTexts = async (surfaces) => Object.fromEntries(await Promise.all(
+  const readTexts = async () => Object.fromEntries(await Promise.all(
     Object.entries(surfaces).map(async ([key, locator]) => [key, (await locator.innerText()).trim()]),
   ));
-  // The workbench is modal (it covers the language button), so read it by opening it.
-  const read = async () => {
-    await page.locator("#scenarioTransportWorkbenchBtn").click();
-    await expect(page.locator("#transportWorkbenchOverlay")).toBeVisible();
-    const texts = { ...await readTexts(shell), ...await readTexts(workbench) };
-    await page.locator("#transportWorkbenchCloseBtn").click();
-    await expect(page.locator("#transportWorkbenchOverlay")).toBeHidden();
-    return texts;
-  };
-
-  const english = await read();
+  const english = await readTexts();
   for (const text of Object.values(english)) expect(text).toMatch(/[A-Za-z]/);
 
   const language = page.locator("#btnToggleLang");
-  const englishShell = await readTexts(shell);
   await language.click();
-  await expect.poll(() => readTexts(shell)).not.toEqual(englishShell);
-  const chinese = await read();
-  for (const [key, text] of Object.entries(chinese)) {
-    expect(text, `${key} is not translated`).toMatch(/[一-鿿]/);
-    expect(text, `${key} did not change`).not.toBe(english[key]);
+  for (const [key, locator] of Object.entries(surfaces)) {
+    await expect(locator, `${key} is not translated`).toHaveText(/[一-鿿]/);
+    await expect(locator).not.toHaveText(english[key]);
   }
 
   await language.click();
-  await expect.poll(() => readTexts(shell)).toEqual(englishShell);
-  expect(await read()).toEqual(english);
+  await expect.poll(readTexts).toEqual(english);
   expect(errors).toEqual([]);
 });
 

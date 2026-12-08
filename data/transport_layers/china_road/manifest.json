@@ -210,7 +210,7 @@
   "recipe_version": "china_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 911,
       "road_labels": 212
     },
     "full": {
@@ -261,7 +261,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4000,
+          "roads": 911,
           "road_labels": 212
         },
         "full": {
@@ -277,6 +277,13 @@
       "scope_policy": "Admin1 preview scope follows Natural Earth CHN polygons used by checked-in data.",
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 provincial carrier."
+    }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 299408,
+      "sha256": "e642ccb9660c523735d7722b8dd326f8fe59537a23eb3b43fca594bab9afb0c5",
+      "feature_count": 911
     }
   }
 }

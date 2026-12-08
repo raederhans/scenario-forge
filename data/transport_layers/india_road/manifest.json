@@ -60,7 +60,7 @@
   "recipe_version": "india_road_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 473,
       "road_labels": 84
     },
     "full": {
@@ -111,7 +111,7 @@
       },
       "feature_counts": {
         "preview": {
-          "roads": 4000,
+          "roads": 473,
           "road_labels": 84
         },
         "full": {
@@ -127,6 +127,13 @@
       "scope_policy": "India admin1 preview scope follows Natural Earth polygons used by checked-in data.",
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 state carrier."
+    }
+  },
+  "preview_artifacts": {
+    "roads": {
+      "size_bytes": 205603,
+      "sha256": "43d3efe3ac400d08dc48880501a4bf93e39bbf7feb3052b2d2e02a3bc08e6546",
+      "feature_count": 473
     }
   }
 }

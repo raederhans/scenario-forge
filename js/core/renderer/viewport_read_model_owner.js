@@ -83,7 +83,7 @@ export function createViewportReadModelOwner({
       .map((value) => Number(Number(value).toFixed(3))).join("|");
   }
 
-  function getViewportGeoBounds() {
+  function getViewportGeoBounds({ includeEdges = false } = {}) {
     if (typeof capabilities.invertProjectionPoint !== "function") {
       return [...WORLD_GEO_BOUNDS];
     }
@@ -92,8 +92,8 @@ export function createViewportReadModelOwner({
       : null;
     if (!transform) return [...WORLD_GEO_BOUNDS];
     const { width, height } = getViewportDimensions({ min: 1 });
-    const insetX = Math.min(width * viewportGeoBoundsInsetXRatio, viewportGeoBoundsInsetXMax);
-    const insetY = Math.min(height * viewportGeoBoundsInsetYRatio, viewportGeoBoundsInsetYMax);
+    const insetX = includeEdges ? 0 : Math.min(width * viewportGeoBoundsInsetXRatio, viewportGeoBoundsInsetXMax);
+    const insetY = includeEdges ? 0 : Math.min(height * viewportGeoBoundsInsetYRatio, viewportGeoBoundsInsetYMax);
     const regionalBounds = capabilities.getRegionalBounds?.();
     const samplePoints = [
       [insetX, insetY],
@@ -128,12 +128,16 @@ export function createViewportReadModelOwner({
         // Projection inversion can fail near singularities; remaining samples still define the view.
       }
     });
-    if (!longitudes.length || !latitudes.length) return [...WORLD_GEO_BOUNDS];
+    if (!longitudes.length || !latitudes.length) return includeEdges ? null : [...WORLD_GEO_BOUNDS];
     const sortedLongitudes = [...longitudes].sort((left, right) => left - right);
     const sortedLatitudes = [...latitudes].sort((left, right) => left - right);
-    const trimCount = sortedLongitudes.length >= 7 && sortedLatitudes.length >= 7 ? 1 : 0;
+    const trimCount = !includeEdges && sortedLongitudes.length >= 7 && sortedLatitudes.length >= 7 ? 1 : 0;
     const longitudeAt = (index) => regionalBounds
       ? wrapLongitude(sortedLongitudes[index] + meridian) : sortedLongitudes[index];
+    if (includeEdges) {
+      const gap = sortedLongitudes.findIndex((lon, i) => i > 0 && lon - sortedLongitudes[i - 1] > 180);
+      if (gap > 0) return [longitudeAt(gap), sortedLatitudes[0], longitudeAt(gap - 1), sortedLatitudes.at(-1)];
+    }
     return [
       longitudeAt(trimCount),
       sortedLatitudes[trimCount],

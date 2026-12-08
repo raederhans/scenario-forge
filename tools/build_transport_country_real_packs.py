@@ -55,6 +55,7 @@ from map_builder.transport_source_extract_cache import (  # noqa: E402
     source_marker_from_signature,
     write_marker,
 )
+from tools.build_transport_line_previews import COUNTRY_GRID, COUNTRY_MIN_KM, PREVIEW_RULE, derive_chains, grid_points
 from map_builder.transport_workbench_contracts import finalize_transport_manifest  # noqa: E402
 
 OUTPUT_ROOT = PROJECT_ROOT / "data" / "transport_layers"
@@ -142,6 +143,11 @@ def write_pack(
     carrier_asset_key = resolve_pack_carrier_asset_key(pack_id)
     if not carrier_asset_key:
         raise RuntimeError(f"{pack_id}: missing carrier_asset_key registry entry")
+    if geometry_kind == "line" and family in ("rail", "road"):
+        key = "railways" if family == "rail" else "roads"
+        audit_extra = {**audit_extra, "preview_chains": preview[key].attrs["preview_chains"],
+                       "preview_thresholds_m": {cls: km * 1000 for cls, km in COUNTRY_MIN_KM[key].items()},
+                       "preview_rule": PREVIEW_RULE}
     result = write_country_pack(
         output_dir,
         pack_id=pack_id,
@@ -739,7 +745,24 @@ def _finalize_osm_gpkg_output(output: Any, frames: list[gpd.GeoDataFrame], *, pa
     return gdf
 
 
+def country_line_preview(frame: gpd.GeoDataFrame, key: str) -> gpd.GeoDataFrame:
+    def rows():
+        for feature in frame.iterfeatures():
+            geometry = feature["geometry"]
+            lines = geometry["coordinates"]
+            for coords in [lines] if geometry["type"] == "LineString" else lines:
+                yield feature["properties"], grid_points(coords, COUNTRY_GRID)
+
+    chains, stats = derive_chains(rows(), key, COUNTRY_GRID, COUNTRY_MIN_KM[key])
+    records = [{**props, "geometry": LineString(coords)} for props, coords in chains]
+    preview = gpd.GeoDataFrame(records, columns=frame.columns, geometry="geometry", crs=frame.crs)
+    preview.attrs["preview_chains"] = stats
+    return preview
+
+
 def _preview_osm_gpkg_output(output: Any, gdf: gpd.GeoDataFrame, preview_limit: int, *, pack_id: str) -> gpd.GeoDataFrame:
+    if output.output_layer in COUNTRY_MIN_KM:
+        return country_line_preview(gdf, output.output_layer)
     if output.preview_strategy == "field_filter":
         preview = gdf[gdf[output.preview_filter_field].isin(output.preview_filter_values)].head(preview_limit).copy()
         if preview.empty:
@@ -1116,7 +1139,7 @@ def build_germany_road() -> None:
                     rows.append({"id": elem.attrib.get(ns_gml + "id", ""), "name": meta.get("ref") or road_class, "ref": meta.get("ref"), "road_class": road_class, "source_region": "DE", "geometry": geom})
                 elem.clear()
     gdf = simplified_lines(gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326"))
-    preview = gdf[gdf["road_class"].isin(["motorway", "trunk"])].copy()
+    preview = country_line_preview(gdf, "roads")
     write_pack(pack_id, "road", "line", {"roads": preview, "road_labels": line_labels(preview)}, {"roads": gdf, "road_labels": line_labels(gdf)}, {"source_row_count": {"AX_Strasse": len(road_meta), "AX_Strassenachse": raw_axes}, "matched_count": len(gdf), "filter_rule": "widmung 1301/1303 -> motorway/primary federal road context"}, build_command="python tools/build_transport_country_real_packs.py --pack germany_road")
 
 
@@ -1146,7 +1169,7 @@ def build_uk_road() -> None:
         road_class = "motorway" if "MOTORWAY" in tema.upper() else "primary"
         rows.append({"id": f"ni-{getattr(row, 'OBJECTID')}", "name": tema, "ref": "", "road_class": road_class, "source_region": "NI", "geometry": getattr(row, "geometry")})
     gdf = simplified_lines(gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326"))
-    preview = gdf[gdf["road_class"].isin(["motorway", "trunk"])].copy()
+    preview = country_line_preview(gdf, "roads")
     write_pack(pack_id, "road", "line", {"roads": preview, "road_labels": line_labels(preview)}, {"roads": gdf, "road_labels": line_labels(gdf)}, {"source_row_count": {"os_open_roads_gb": raw_gb, "osni_50k_transport_lines": raw_ni}, "matched_count": len(gdf), "source_region_counts": gdf["source_region"].value_counts().to_dict()}, build_command="python tools/build_transport_country_real_packs.py --pack uk_road")
 
 
@@ -1172,7 +1195,7 @@ def build_usa_road() -> None:
             }
         )
     gdf = simplified_lines(gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326"), tolerance=0.002)
-    preview = gdf[gdf["road_class"].isin(["motorway", "trunk"])].copy()
+    preview = country_line_preview(gdf, "roads")
     write_pack(
         pack_id,
         "road",
@@ -1199,7 +1222,7 @@ def build_france_rail() -> None:
     lines["rail_status"] = lines["line_status"].astype(str)
     lines["status"] = lines["rail_status"].map(lambda value: "active" if is_operating_france_rail_status(value) else "inactive")
     full_lines = simplified_lines(lines[["id", "name", "code_ligne", "rail_status", "status", "geometry"]].copy(), tolerance=0.0005)
-    preview_lines = full_lines[full_lines["rail_status"].map(is_operating_france_rail_status)].copy()
+    preview_lines = country_line_preview(full_lines, "railways")
     stations = stations[stations.geometry.notnull()].copy()
     stations["id"] = stations["code_uic"].astype(str)
     stations["name"] = stations["libelle"].astype(str)
@@ -1254,7 +1277,7 @@ def build_germany_rail() -> None:
                 elem.clear()
     railways = simplified_lines(gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326"), tolerance=0.0008)
     stations = gpd.GeoDataFrame(station_rows, geometry="geometry", crs="EPSG:4326")
-    preview_lines = railways[railways["rail_category"].str.contains("1100|1101", na=False)].copy()
+    preview_lines = country_line_preview(railways, "railways")
     preview_stations = stations[stations["station_category"].isin(["1010", "1020"])].copy()
     if preview_lines.empty:
         raise SystemExit(f"{pack_id}: DLM250 rail preview selection is empty.")
@@ -1304,15 +1327,7 @@ def build_usa_rail() -> None:
             }
         )
     railways = simplified_lines(gpd.GeoDataFrame(rows, geometry="geometry", crs="EPSG:4326"), tolerance=0.0015)
-    preview_mask = railways["passenger_service"].astype(str).str.len().gt(0) | railways["strategic_network"].astype(str).str.len().gt(0)
-    preview_lines = railways.loc[preview_mask].copy()
-    if preview_lines.empty:
-        preview_lines = railways.sort_values("miles", ascending=False).head(6000).copy()
-    else:
-        preview_lines = preview_lines.assign(
-            _passenger_rank=preview_lines["passenger_service"].astype(str).str.len().gt(0).astype(int),
-            _strategic_rank=preview_lines["strategic_network"].astype(str).str.len().gt(0).astype(int),
-        ).sort_values(["_passenger_rank", "_strategic_rank", "miles"], ascending=[False, False, False]).head(8000).drop(columns=["_passenger_rank", "_strategic_rank"])
+    preview_lines = country_line_preview(railways, "railways")
     station_rows = []
     for row in stations.itertuples(index=False):
         row_data = row._asdict()
@@ -1520,9 +1535,7 @@ def build_france_road() -> None:
     roads = roads.sort_values(["_class_rank", "importance", "ref", "id"]).head(FRANCE_ROAD_FULL_MAX_ROWS)
     roads = roads.drop(columns=["_class_rank"])
     roads = simplified_lines(roads, tolerance=0.0008)
-    preview = roads[
-        roads["road_class"].isin(["motorway", "trunk"]) | roads["importance"].le(2)
-    ].sort_values(["road_class", "importance", "ref"]).head(6000).copy()
+    preview = country_line_preview(roads, "roads")
     if roads.empty:
         raise SystemExit(f"{pack_id}: BDCARTO road selection is empty.")
     if preview.empty:
@@ -1603,7 +1616,7 @@ def build_uk_rail() -> None:
             }
         )
     stations = gpd.GeoDataFrame(station_rows, geometry="geometry", crs="EPSG:4326")
-    preview_lines = railways.head(5000).copy()
+    preview_lines = country_line_preview(railways, "railways")
     preview_stations = stations.head(600).copy()
     write_pack(
         pack_id,

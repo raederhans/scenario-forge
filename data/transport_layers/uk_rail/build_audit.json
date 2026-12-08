@@ -21,7 +21,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 3180,
+      "railways": 532,
       "rail_stations_major": 600
     },
     "full": {
@@ -38,6 +38,16 @@
     "railways": 3180,
     "rail_stations_major": 2148
   },
-  "preview_rule": "First 5000 simplified Network Rail reference lines and first 600 active NaPTAN RSE rail-station entrances after station-name de-duplication.",
-  "scope_rule": "Network Rail and NaPTAN cover Great Britain; Northern Ireland rail remains a future UK source gap."
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
+  "scope_rule": "Network Rail and NaPTAN cover Great Britain; Northern Ireland rail remains a future UK source gap.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 434,
+    "chain_count": 532,
+    "single_edge_chains": 10
+  },
+  "preview_thresholds_m": {
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
+  }
 }

@@ -11,14 +11,25 @@ const TRANSPORT_LINE_CLASS_BY_FAMILY = Object.freeze({
 
 const lineClassCache = { rail: new WeakMap(), road: new WeakMap() };
 
-export function getTransportCountryOverlayStateForFamily(runtimeState, familyId) {
-  const normalizedFamilyId = String(familyId || "").trim().toLowerCase();
-  const overlayState = runtimeState.transportCountryOverlayState;
-  // 优先读取按 family 持久化的新 overlay；只有旧状态还没迁完时，才回退到 legacy 顶层单 family 形态。
-  const familyOverlay = overlayState?.overlaysByFamily?.[normalizedFamilyId];
-  if (familyOverlay?.status === "ready") return familyOverlay;
-  if (overlayState?.status !== "ready" || overlayState.family !== normalizedFamilyId) return null;
-  return overlayState;
+export function getDrawnTransportPacks(state, family) {
+  return Object.values(state.transportCountryOverlayState?.packsById || {})
+    .filter(pack => pack.family === family && isTransportPackDrawn(pack));
+}
+
+export function isTransportPackDrawn(pack) {
+  return pack?.status === "ready" && pack.inView;
+}
+
+export function getTransportPointMatchKeys(family, properties, coordinates) {
+  const fields = family === "airport" ? ["iata", "icao", "unlocode"] : ["unlocode"];
+  const keys = [];
+  for (const field of fields) {
+    const code = String(properties?.[field] || "").trim().toUpperCase();
+    if (code) keys.push(`${field}:${code}`);
+  }
+  const name = properties?.name?.trim().toLowerCase();
+  if (name && coordinates) keys.push(`name:${name}:${coordinates[0]},${coordinates[1]}`);
+  return keys;
 }
 
 function normalizeFamilyId(familyId) {

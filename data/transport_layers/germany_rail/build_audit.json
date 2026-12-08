@@ -15,7 +15,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 17090,
+      "railways": 720,
       "rail_stations_major": 4579
     },
     "full": {
@@ -31,5 +31,15 @@
     "railways": 21872,
     "rail_stations_major": 8778
   },
-  "preview_rule": "DLM250 bahnkategorie 1100/1101 lines and station categories 1010/1020."
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 5,
+    "chain_count": 720,
+    "single_edge_chains": 39
+  },
+  "preview_thresholds_m": {
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
+  }
 }

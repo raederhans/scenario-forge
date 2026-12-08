@@ -21,7 +21,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 787,
+      "railways": 293,
       "rail_stations_major": 3279
     },
     "full": {
@@ -37,5 +37,15 @@
     "railways": 1638,
     "rail_stations_major": 6469
   },
-  "preview_rule": "keep only SNCF operating/Exploitee rail lines; passenger stations only"
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 132,
+    "chain_count": 293,
+    "single_edge_chains": 188
+  },
+  "preview_thresholds_m": {
+    "mainline": 0,
+    "regional": 12000,
+    "secondary": 22000
+  }
 }

@@ -36,7 +36,7 @@
   "recipe_version": "uk_rail_real_sources_v1",
   "feature_counts": {
     "preview": {
-      "railways": 3180,
+      "railways": 532,
       "rail_stations_major": 600
     },
     "full": {
@@ -87,7 +87,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 3180,
+          "railways": 532,
           "rail_stations_major": 600
         },
         "full": {
@@ -109,6 +109,34 @@
       "scope_policy": "Great Britain rail scope only; Northern Ireland rail remains a future UK source gap, and overseas territories are excluded.",
       "projection_profile": "geoConicConformal",
       "basemap_profile": "Natural Earth admin1 carrier clipped to Great Britain for this rail pack."
+    }
+  },
+  "preview_artifacts": {
+    "railways": {
+      "size_bytes": 290959,
+      "sha256": "81913a49b41aa0b0af29da744b1cf118864f1bfe9f957c99df7eb10d9120f8a3",
+      "feature_count": 532
+    },
+    "rail_stations_major": {
+      "size_bytes": 153569,
+      "sha256": "f8bd2a41dfa853a58cd35a79b19f70e2b770471eab5dc35527d1fc32ccb773e0",
+      "feature_count": 600,
+      "interchange_indices": [
+        1,
+        11,
+        61,
+        66,
+        99,
+        143,
+        179,
+        180,
+        310,
+        311,
+        562,
+        577,
+        579,
+        596
+      ]
     }
   }
 }

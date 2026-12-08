@@ -1,3 +1,4 @@
+import { attachTransportCorridors } from "../transport_corridors.js";
 import { resolveDataUrl } from "../data_base_url.js";
 import { resolveDataAssetUrl } from "../runtime_asset_registry.js";
 import {
@@ -158,12 +159,12 @@ async function loadContextLayerPackInternal(layerName, d3Client) {
         const roadsObject = topology?.objects?.roads;
         const roadsCollection = roadsObject ? globalThis.topojson.feature(topology, roadsObject) : null;
         if (Array.isArray(roadsCollection?.features) && roadsCollection.features.length) {
+          attachTransportCorridors(roadsCollection, roadsObject);
           roadFeatures.push(...roadsCollection.features);
         }
       }
-      return {
-        roads: { type: "FeatureCollection", features: roadFeatures },
-      };
+      const roads = { type: "FeatureCollection", features: roadFeatures };
+      return { roads };
     })().catch((error) => {
       globalRoadContextCollectionsPromise = null;
       throw error;
@@ -198,6 +199,7 @@ async function loadContextLayerPackInternal(layerName, d3Client) {
             const railwaysObject = topology?.objects?.railways;
             const railwaysCollection = railwaysObject ? globalThis.topojson.feature(topology, railwaysObject) : null;
             if (Array.isArray(railwaysCollection?.features) && railwaysCollection.features.length) {
+              attachTransportCorridors(railwaysCollection, railwaysObject);
               railFeatures.push(...railwaysCollection.features);
             }
           }
@@ -209,9 +211,8 @@ async function loadContextLayerPackInternal(layerName, d3Client) {
             }
           }
         }
-        return layerName === "railways"
-          ? { type: "FeatureCollection", features: railFeatures }
-          : { type: "FeatureCollection", features: stationFeatures };
+        const data = { type: "FeatureCollection", features: layerName === "railways" ? railFeatures : stationFeatures };
+        return data;
       } finally {
         activeRailContextLoads -= 1;
         if (!activeRailContextLoads) globalRailContextMetadataPromises.clear();

@@ -1,5 +1,5 @@
-import { eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../../core/transport_scenario_profile.js";
-import { getTransportCountryOverlayStateForFamily, getTransportOverviewFilteredFeatureCount } from "../../core/transport_overview_visibility_policy.js";
+import { eraRailwaysReplaceModernRail } from "../../core/transport_scenario_profile.js";
+import { getDrawnTransportPacks, getTransportOverviewFilteredFeatureCount } from "../../core/transport_overview_visibility_policy.js";
 
 const TRANSPORT_RENDER_METRIC_NAMES = Object.freeze({
   airport: "drawAirportsLayer",
@@ -215,16 +215,19 @@ export function buildTransportFamilySummaryText({
   visualMode,
   translate,
 }) {
-  if (masterEnabled && familyId === "rail" && eraRailwaysReplaceModernRail(state)) return translateUi(translate, "Replaced by era railways");
+  if (masterEnabled && familyId === "rail" && eraRailwaysReplaceModernRail(state)) {
+    const metric = getTransportMetricByName("drawEraRailwaysLayer", metrics);
+    return isTransportFamilyRenderSettlingMetric(metric) ? translateUi(translate, "Loading…")
+      : formatTransportFamilyCountText(familyId, metric.visibleFeatureCount, translate);
+  }
   if (!familyEnabled || !masterEnabled) return translateUi(translate, "Off");
   const metric = getTransportFamilyRenderMetric(familyId, metrics);
   // 标题行只放一个状态：关闭、加载中，或当前可见数量；加载中不能显示成 0 个。
   if (isTransportFamilyRenderSettlingMetric(metric)) return translateUi(translate, "Loading…");
   let visibleCount = Math.max(0, Math.round(Number(metric.visibleFeatureCount || 0)));
-  if (resolveTransportScenarioProfile(state.activeScenarioId) === "historical" && getTransportCountryOverlayStateForFamily(state, familyId)) {
-    const countryMetricName = TRANSPORT_RENDER_METRIC_NAMES[familyId].replace("draw", "drawCountry");
-    const countryMetric = getTransportMetricByName(countryMetricName, metrics);
-    visibleCount += Number(countryMetric?.visibleFeatureCount || 0);
+  for (const pack of getDrawnTransportPacks(state, familyId)) {
+    const name = `${TRANSPORT_RENDER_METRIC_NAMES[familyId]}:${pack.packId}`;
+    visibleCount += Number(getTransportMetricByName(name, metrics)?.visibleFeatureCount || 0);
   }
   return formatTransportFamilyCountText(familyId, visibleCount, translate);
 }

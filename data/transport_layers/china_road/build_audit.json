@@ -195,7 +195,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 911,
       "road_labels": 212
     },
     "full": {
@@ -237,7 +237,18 @@
     "geofabrik_gpkg_zhejiang": 189394
   },
   "matched_count": 50000,
-  "preview_rule": "Geofabrik free GeoPackage major OSM road classes capped at 4000 rows.",
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
   "scope_rule": "Subregion GeoPackages clipped to transport_carrier:china.",
-  "filter_rule": "OSM fclass whitelist; local/residential/track/service road classes remain future local-detail packs."
+  "filter_rule": "OSM fclass whitelist; local/residential/track/service road classes remain future local-detail packs.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 37,
+    "chain_count": 911,
+    "single_edge_chains": 84
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
+  }
 }

@@ -1,1 +1,1 @@
-{"type":"Topology","objects":{"railways":{"geometries":[],"type":"GeometryCollection"}},"bbox":[],"arcs":[]}
+{"type":"Topology","objects":{"railways":{"type":"GeometryCollection","geometries":[],"corridor_index":[],"corridor_len_hm":[]}},"transform":{"scale":[1e-05,1e-05],"translate":[0,0]},"arcs":[]}

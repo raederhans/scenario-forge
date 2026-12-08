@@ -35,16 +35,11 @@ import {
 import { resetDevTransientImportState } from "./state/dev_state.js";
 import { prepareImportedProjectState, captureImportedProjectPatch, commitImportedProjectPatch } from "./interaction_funnel/import_apply_orchestration.js";
 import {
-  applyTransportCountryOverlayState,
-  clearTransportCountryOverlayState,
-  loadTransportCountryOverlayState,
-} from "./transport_country_overlay.js";
-import {
   getTransportOverviewDataLayerKeys,
   getTransportOverviewVisibilityField,
   listTransportOverviewCapabilityFamilyIds,
 } from "./transport_capability_registry.js";
-import { isTargetMainMapPackId } from "./transport_pack_resolver.js";
+import { createDefaultTransportCountryOverlayState } from "./transport_country_overlay.js";
 import { syncProjectImportUiState as syncProjectImportUiStateHelper } from "./interaction_funnel/ui_sync.js";
 import {
   normalizeSpecialZoneLayersState,
@@ -167,52 +162,6 @@ function resolveHooks(hooks = {}) {
 
 function syncProjectImportUiState({ scenarioImportAudit, hooks, recovery = false }) {
   return syncProjectImportUiStateHelper({ scenarioImportAudit, hooks, recovery });
-}
-
-// project import 既要恢复文件里显式保存的 overlay pack，也要兼容旧工程只留下
-// activePackId 的形态；这里统一收集 pack id，后面按 pack 顺序逐个恢复。
-export function resolveImportedTransportCountryOverlayPackIds(target, importedState = {}) {
-  const packIds = [];
-  const pushPackId = (packId) => {
-    const normalizedPackId = String(packId || "").trim().toLowerCase();
-    if (normalizedPackId && isTargetMainMapPackId(normalizedPackId) && !packIds.includes(normalizedPackId)) {
-      packIds.push(normalizedPackId);
-    }
-  };
-  const pushPackIdsFromFamilyMap = (packIdsByFamily) => {
-    if (!packIdsByFamily || typeof packIdsByFamily !== "object") return;
-    Object.values(packIdsByFamily).forEach(pushPackId);
-  };
-  const importedPackIdsByFamily = importedState?.transportCountryOverlayState?.activePackIdByFamily || {};
-  pushPackIdsFromFamilyMap(importedPackIdsByFamily);
-  const explicitPackId = String(importedState?.transportCountryOverlayState?.activePackId || "").trim().toLowerCase();
-  pushPackId(explicitPackId);
-  const activePackIdByFamily = target?.styleConfig?.transportOverview?.activePackIdByFamily || {};
-  pushPackIdsFromFamilyMap(activePackIdByFamily);
-  return packIds;
-}
-
-// country overlay 仍然以 pack 为加载单位，所以导入工程时要把要用到的 pack
-// 逐个读回 runtime，再让 applyTransportCountryOverlayState 负责合并到统一状态。
-async function restoreImportedTransportCountryOverlayState(target, importedState = {}, isCurrent = () => true) {
-  const activePackIds = resolveImportedTransportCountryOverlayPackIds(target, importedState);
-  if (!activePackIds.length) {
-    clearTransportCountryOverlayState(target, "project-import-no-country-pack");
-    return null;
-  }
-  try {
-    let appliedState = null;
-    for (const activePackId of activePackIds) {
-      const overlayState = await loadTransportCountryOverlayState(activePackId);
-      if (!isCurrent()) return null;
-      appliedState = applyTransportCountryOverlayState(target, overlayState);
-    }
-    return appliedState;
-  } catch (error) {
-    if (!isCurrent()) return null;
-    console.warn(`[project-import] Unable to restore transport country overlays ${activePackIds.join(", ")}.`, error);
-    throw error;
-  }
 }
 
 export function stageImportedProjectPatch(data, preparedImport) {
@@ -396,6 +345,7 @@ async function applyImportedProjectState(data, { ui, hooks, request, fileName, f
     commitImportedProjectPatch(state, previous);
     throw error;
   }
+  state.transportCountryOverlayState = createDefaultTransportCountryOverlayState();
   state.projectName = data.projectName;
   state.projectFileBinding = { handle: fileHandle || null };
   state.projectFileStem = fileName.replace(/\.[^.]*$/, "");
@@ -452,7 +402,6 @@ async function applyImportedProjectState(data, { ui, hooks, request, fileName, f
     if (valid()) validateImportedContextLayerResult(result);
   });
   complete("transport-overview", ({ isCurrent: valid, signal }) => restoreImportedTransportOverviewDataLayers(state, valid, signal));
-  complete("transport-country-overlays", ({ isCurrent: valid }) => restoreImportedTransportCountryOverlayState(state, data, valid));
   let job;
   let uiInitialized = false;
   const retry = async resource => {

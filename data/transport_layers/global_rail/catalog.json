@@ -83,7 +83,7 @@
       "lat_max": 72.0,
       "feature_counts": {
         "preview": {
-          "railways": 1647
+          "railways": 1206
         },
         "full": {
           "railways": 8901
@@ -104,7 +104,7 @@
       "lat_max": 72.0,
       "feature_counts": {
         "preview": {
-          "railways": 1484
+          "railways": 1049
         },
         "full": {
           "railways": 9451
@@ -125,7 +125,7 @@
       "lat_max": 72.0,
       "feature_counts": {
         "preview": {
-          "railways": 1625
+          "railways": 1111
         },
         "full": {
           "railways": 5915
@@ -146,7 +146,7 @@
       "lat_max": 46.0,
       "feature_counts": {
         "preview": {
-          "railways": 596
+          "railways": 499
         },
         "full": {
           "railways": 2695
@@ -167,7 +167,7 @@
       "lat_max": 78.0,
       "feature_counts": {
         "preview": {
-          "railways": 250
+          "railways": 224
         },
         "full": {
           "railways": 1313
@@ -188,7 +188,7 @@
       "lat_max": 78.0,
       "feature_counts": {
         "preview": {
-          "railways": 372
+          "railways": 337
         },
         "full": {
           "railways": 1253
@@ -209,7 +209,7 @@
       "lat_max": 78.0,
       "feature_counts": {
         "preview": {
-          "railways": 133
+          "railways": 138
         },
         "full": {
           "railways": 721
@@ -230,7 +230,7 @@
       "lat_max": 78.0,
       "feature_counts": {
         "preview": {
-          "railways": 150
+          "railways": 171
         },
         "full": {
           "railways": 865
@@ -272,7 +272,7 @@
       "lat_max": 55.0,
       "feature_counts": {
         "preview": {
-          "railways": 1030
+          "railways": 1041
         },
         "full": {
           "railways": 3589
@@ -293,7 +293,7 @@
       "lat_max": 55.0,
       "feature_counts": {
         "preview": {
-          "railways": 787
+          "railways": 780
         },
         "full": {
           "railways": 3591
@@ -356,7 +356,7 @@
       "lat_max": 75.0,
       "feature_counts": {
         "preview": {
-          "railways": 299
+          "railways": 391
         },
         "full": {
           "railways": 1989
@@ -377,7 +377,7 @@
       "lat_max": 75.0,
       "feature_counts": {
         "preview": {
-          "railways": 1367
+          "railways": 1892
         },
         "full": {
           "railways": 8112
@@ -398,7 +398,7 @@
       "lat_max": 75.0,
       "feature_counts": {
         "preview": {
-          "railways": 237
+          "railways": 432
         },
         "full": {
           "railways": 2356
@@ -419,7 +419,7 @@
       "lat_max": 13.0,
       "feature_counts": {
         "preview": {
-          "railways": 46
+          "railways": 230
         },
         "full": {
           "railways": 345
@@ -440,7 +440,7 @@
       "lat_max": 13.0,
       "feature_counts": {
         "preview": {
-          "railways": 25
+          "railways": 153
         },
         "full": {
           "railways": 212
@@ -461,7 +461,7 @@
       "lat_max": 38.0,
       "feature_counts": {
         "preview": {
-          "railways": 12
+          "railways": 44
         },
         "full": {
           "railways": 56
@@ -482,7 +482,7 @@
       "lat_max": 38.0,
       "feature_counts": {
         "preview": {
-          "railways": 21
+          "railways": 100
         },
         "full": {
           "railways": 126
@@ -503,7 +503,7 @@
       "lat_max": 38.0,
       "feature_counts": {
         "preview": {
-          "railways": 45
+          "railways": 133
         },
         "full": {
           "railways": 175
@@ -524,7 +524,7 @@
       "lat_max": 35.0,
       "feature_counts": {
         "preview": {
-          "railways": 72
+          "railways": 441
         },
         "full": {
           "railways": 496
@@ -545,7 +545,7 @@
       "lat_max": 35.0,
       "feature_counts": {
         "preview": {
-          "railways": 29
+          "railways": 136
         },
         "full": {
           "railways": 183
@@ -566,7 +566,7 @@
       "lat_max": 35.0,
       "feature_counts": {
         "preview": {
-          "railways": 22
+          "railways": 159
         },
         "full": {
           "railways": 228
@@ -587,7 +587,7 @@
       "lat_max": 35.0,
       "feature_counts": {
         "preview": {
-          "railways": 3
+          "railways": 26
         },
         "full": {
           "railways": 37

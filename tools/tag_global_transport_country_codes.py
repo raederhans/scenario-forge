@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,7 +19,7 @@ LAYERS = ROOT / "data/transport_layers"
 COUNTRIES = {"china": "CN", "france": "FR", "germany": "DE", "india": "IN",
              "japan": "JP", "russia": "RU", "uk": "GB", "usa": "US"}
 SPARSE = {"china_road", "france_road", "india_road", "russia_road",
-          "china_rail", "india_rail", "russia_rail"}
+          "china_rail", "india_rail", "russia_rail", "uk_rail"}
 
 
 def read_json(path):
@@ -39,10 +41,12 @@ def build_coverage():
                 continue
             pack = f"{country}_{family}"
             bbox = read_json(LAYERS / pack / "manifest.json").get("clip_bbox") or list(polygon.bounds)
+            area = polygon.intersection(box(*bbox))
+            parts = area.geoms if hasattr(area, "geoms") else [area]
+            bounds = sorted(list(part.bounds) for part in parts if part.area >= 0.02)
             catalog[pack] = {"iso2": iso, "family": family, "completeness": "sparse" if pack in SPARSE else "complete",
-                             "coverage_bbox": bbox}
+                             "coverage_bbox": bbox, "coverage_bboxes": bounds}
             if family in coverage:
-                area = polygon.intersection(box(*bbox))
                 prepare(area)
                 coverage[family][iso] = area
     return catalog, coverage
@@ -126,6 +130,61 @@ def tag_topology(topo, name, coverage):
     topo["objects"][name]["geometries"] = result
 
 
+def write_corridor_tables(packs):
+    jobs = []
+    for family, key in (("rail", "railways"), ("road", "roads")):
+        catalog = read_json(LAYERS / f"global_{family}/catalog.json")
+        manifests = [ROOT / entry["manifest_path"] for entry in catalog["entries"]]
+        manifests += [LAYERS / pack / "manifest.json" for pack, item in packs.items() if item["family"] == family]
+        for manifest_path in manifests:
+            manifest = read_json(manifest_path)
+            jobs.append({"family": family, "key": key, "path": manifest["paths"]["preview"][key],
+                         "manifest": str(manifest_path),
+                         "stations": manifest["paths"]["preview"].get("rail_stations_major")
+                         if manifest_path.parent.name in packs else None})
+    result = subprocess.run(["node", str(ROOT / "tools/build_transport_corridor_tables.mjs")], cwd=ROOT,
+                            input=json.dumps(jobs), capture_output=True, text=True, check=True)
+    for job, built in zip(jobs, json.loads(result.stdout), strict=True):
+        table = built["table"]
+        path = ROOT / job["path"]
+        topo = read_json(path)
+        layer = topo["objects"][job["key"]]
+        if any(layer.get(key) != value for key, value in table.items()):
+            layer.update(table)
+            path.write_bytes(json.dumps(topo, ensure_ascii=False, separators=(",", ":")).encode())
+        manifest_path = Path(job["manifest"])
+        manifest = read_json(manifest_path)
+        key = job["key"]
+        count = len(layer["geometries"])
+        manifest["feature_counts"]["preview"][key] = count
+        manifest["variants"]["default"]["feature_counts"]["preview"][key] = count
+        audit_path = ROOT / manifest["paths"]["build_audit"]
+        audit = read_json(audit_path)
+        if "feature_counts" in audit:
+            audit["feature_counts"]["preview"][key] = count
+        else:
+            audit["preview_line_count" if key == "railways" else "preview_feature_count"] = count
+        if "output_size_bytes" in audit:
+            audit["output_size_bytes"][key + "_preview"] = path.stat().st_size
+        if audit != read_json(audit_path):
+            write_json(audit_path, audit)
+        if manifest_path.parent.name in packs:
+            payload = path.read_bytes()
+            metadata = {"size_bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
+                        "feature_count": len(layer["geometries"])}
+            artifacts = manifest.setdefault("preview_artifacts", {})
+            artifacts[job["key"]] = metadata
+            if job["stations"]:
+                stations = (ROOT / job["stations"]).read_bytes()
+                artifacts["rail_stations_major"] = {
+                    "size_bytes": len(stations), "sha256": hashlib.sha256(stations).hexdigest(),
+                    "feature_count": len(json.loads(stations)["features"]),
+                    "interchange_indices": built["interchanges"],
+                }
+        if manifest != read_json(manifest_path):
+            write_json(manifest_path, manifest)
+
+
 def main():
     packs, coverage = build_coverage()
     totals = Counter()
@@ -151,14 +210,11 @@ def main():
             totals["bytes_before"] += len(raw)
             totals["bytes_after"] += path.stat().st_size
             totals["features_after"] += count
-            if manifest["feature_counts"]["preview"][key] != count:
-                manifest["feature_counts"]["preview"][key] = count
-                manifest["variants"]["default"]["feature_counts"]["preview"][key] = count
-                write_json(manifest_path, manifest)
             entry["feature_counts"]["preview"][key] = count
         if catalog != read_json(catalog_path):
             write_json(catalog_path, catalog)
     write_json(LAYERS / "country_coverage.json", packs)
+    write_corridor_tables(packs)
     print(dict(totals), dict(sorted(tagged.items())))
 
 

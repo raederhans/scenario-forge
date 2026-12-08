@@ -2,9 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import d3 from "../vendor/d3.v7.min.js";
 import { createTransportOverviewRenderOwner } from "../js/core/renderer/transport_overview_render_owner.js";
-import { resolveTransportOverviewLineStrategy } from "../js/core/transport_capability_registry.js";
+import { getTransportCapabilityDefaultOverviewConfig, resolveTransportOverviewLineStrategy } from "../js/core/transport_capability_registry.js";
 import { buildTransportOverviewLineStrokeSpecs } from "../js/core/renderer/transport_line_label_policy.js";
-import { getTransportOverviewRailVisualStyle, getTransportOverviewRoadVisualStyle } from "../js/core/renderer/transport_overview_style_policy.js";
 
 class RecordedPath {
   moveTo() {} lineTo() {} closePath() {} arc() {}
@@ -43,12 +42,13 @@ function harness(family, features, { indexed = true } = {}) {
   const rawPath = d3.geoPath(projection, context);
   const path = (feature) => { rawPath.context().id = feature.id; rawPath(feature); };
   path.context = (...args) => args.length ? rawPath.context(...args) : rawPath.context();
+  path.measure = rawPath.measure;
   path.bounds = (feature) => rawPath.bounds(feature);
   const collection = { type: "FeatureCollection", features };
   const config = { labelsEnabled: false, scopeLinkMode: "manual",
-    scope: family === "road" ? "all" : "mainline_plus_regional", importanceThreshold: "all", opacity: 1, visualStrength: 0.5 };
+    scope: family === "road" ? "all" : "mainline_plus_regional", importanceThreshold: "all", opacity: 1, visualStrength: getTransportCapabilityDefaultOverviewConfig(family).visualStrength };
   const dataKey = family === "road" ? "roadsData" : "railwaysData";
-  const state = { showTransport: true, showRoad: true, showRail: true, zoomTransform: { k: 4 },
+  const state = { showTransport: true, showRoad: true, showRail: true, width: 400, height: 300, zoomTransform: { k: 6 },
     styleConfig: { transportOverview: { visualMode: "network", [family]: config } }, [dataKey]: collection };
   const owner = createTransportOverviewRenderOwner({ state, helpers: {
     collectContextMetric() {},
@@ -62,7 +62,7 @@ function harness(family, features, { indexed = true } = {}) {
     setTransform(value) { transform = value; },
     draw() {
       strokes.length = 0;
-      owner[family === "road" ? "drawRoadsLayer" : "drawRailwaysLayer"](4);
+      owner[family === "road" ? "drawRoadsLayer" : "drawRailwaysLayer"](6);
     },
     bounds: (feature) => rawPath.bounds(feature),
   };
@@ -81,27 +81,27 @@ test("indexed strokes match the full-scan viewport subset", () => {
   for (const family of ["road", "rail"]) {
     const features = featuresFor(family);
     const full = harness(family, features, { indexed: false });
-    full.draw();
     const indexed = harness(family, features);
-    const bounds = new Map(features.map((feature) => [feature.id, full.bounds(feature)]));
-    const padding = Math.max(...full.strokes.map((stroke) => stroke.width)) / 2;
+    const bounds = new Map(features.map((feature) => [feature, full.bounds(feature)]));
+    const padding = (family === "road" ? 1.35 + .6 : 1.55 + 1) / 12;
     const transforms = [matrix(8, 8, 200, 150), matrix(8, 8, -25000, 150), matrix(8, 8, 25200, 150)];
     for (const transform of transforms) {
       indexed.setTransform(transform);
       indexed.draw();
-      const expected = full.strokes.filter((stroke) => intersects(bounds.get(stroke.id), transform, indexed.context.canvas, padding));
-      assert.ok(expected.length > 0);
-      assert.deepEqual(indexed.strokes, expected);
+      const visible = features.filter(f => intersects(bounds.get(f), transform, indexed.context.canvas, padding));
+      const reference = harness(family, visible, { indexed: false });
+      reference.draw();
+      assert.ok(reference.strokes.length > 0);
+      assert.deepEqual(indexed.strokes, reference.strokes);
     }
   }
 });
 
 test("casing width includes lines immediately outside the canvas boundary", () => {
   for (const family of ["road", "rail"]) {
-    const style = family === "road" ? getTransportOverviewRoadVisualStyle(undefined, 0.5) : getTransportOverviewRailVisualStyle(undefined, 0.5);
     const primary = family === "road" ? "motorway" : "mainline";
-    const strategy = resolveTransportOverviewLineStrategy(family, {}, { scale: 4, visualMode: "network" });
-    const specs = buildTransportOverviewLineStrokeSpecs({ casingWidth: style[`${primary}CasingWidth`], innerWidth: style[`${primary}Width`] }, { strategy, k: 4, widthFloorPx: family === "road" ? 1.1 : 1.05 });
+    const strategy = resolveTransportOverviewLineStrategy(family, {}, { scale: 6 });
+    const specs = buildTransportOverviewLineStrokeSpecs({ family, lineClass: primary, ...strategy.styles[primary] }, { strategy, k: 6 });
     const radius = Math.max(...specs.map((spec) => spec.lineWidth)) / 2;
     const features = [0.9, 1.1].map((factor, id) => ({ type: "Feature", id, properties: { class: primary, reveal_rank: 1 },
       geometry: { type: "LineString", coordinates: [[-factor * radius * 180 / (Math.PI * 1000), -1], [-factor * radius * 180 / (Math.PI * 1000), -2]] } }));

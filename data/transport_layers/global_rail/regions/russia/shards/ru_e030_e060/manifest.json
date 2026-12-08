@@ -19,7 +19,7 @@
   },
   "feature_counts": {
     "preview": {
-      "railways": 250
+      "railways": 224
     },
     "full": {
       "railways": 1313
@@ -54,7 +54,7 @@
       },
       "feature_counts": {
         "preview": {
-          "railways": 250
+          "railways": 224
         },
         "full": {
           "railways": 1313

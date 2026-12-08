@@ -14,7 +14,7 @@ function renderHarness() {
   const strokes = [];
   const context = {
     save() {}, restore() {}, setLineDash() {}, beginPath() {},
-    stroke() { strokes.push(this.lineWidth); },
+    stroke() { strokes.push([this.lineWidth, this.strokeStyle]); },
   };
   const state = { showTransport: true, showEraRailways: true, showRail: false,
     scenarioEraRailwaysData: collection([railway(3), railway(1), railway(5), railway(), railway(2), railway(4)]) };
@@ -28,16 +28,21 @@ function renderHarness() {
   return { owner, strokes };
 }
 
-test("era railways draw level batches with screen widths and halos while modern rail is hidden", () => {
-  const { owner, strokes } = renderHarness();
-  owner.drawRailwaysLayer(2);
-  assert.equal(strokes.length, 10);
-  const scale = Math.sqrt(2) / 1.4;
-  [0.7, 1, 1.35, 1.75, 2.2].forEach((width, index) => {
-    const [halo, main] = strokes.slice(index * 2, index * 2 + 2);
-    assert.equal(main, width * scale / 2);
-    assert.equal(halo, (width * scale + 1.2) / 2);
-  });
+test("era railways reveal levels by zoom and case only the trunk lines", () => {
+  const casing = "#fff8eb", rail = "#38485a";
+  const cased = (width, extra) => [[width + extra, casing], [width, rail]];
+  for (const [k, expected] of [
+    // 世界档只画干线，不描边。
+    [1, [[.55, rail], [.55, rail], [.55, rail]]],
+    // 区域档干线加浅色描边，二级线不描边。
+    [2, [...cased(1.2, 1), [2.2, casing], [2.2, casing], [1.2, rail], [1.2, rail], [1.2, rail]]],
+    // 近景档再加入一级线，同样不描边。
+    [6, [...cased(1.55, 1), [2.55, casing], [2.55, casing], [1.55, rail], [1.55, rail], [.9, rail], [.9, rail], [.9, rail]]],
+  ]) {
+    const { owner, strokes } = renderHarness();
+    owner.drawRailwaysLayer(k);
+    assert.deepEqual(strokes.map(([width, color]) => [Number((width * k).toFixed(3)), color.toLowerCase()]), expected);
+  }
 });
 
 function loadingHarness(loader) {

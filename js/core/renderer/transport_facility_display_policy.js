@@ -7,17 +7,6 @@ export function getTransportFacilityLabelBatchIdentity(state) {
   };
 }
 
-export function getTransportFacilityDensityStrategy(k) {
-  const scale = Math.max(0.0001, Number(k || 1));
-  if (scale >= 5) {
-    return { level: "local", gridSizePx: 16, maxVisible: 5000 };
-  }
-  if (scale >= 2.4) {
-    return { level: "regional", gridSizePx: 32, maxVisible: 1200 };
-  }
-  return { level: "world", gridSizePx: 56, maxVisible: 600 };
-}
-
 export function getTransportFacilityEntryStableSortKey(feature, properties = {}, coordinates = []) {
   const coordinateKey = Array.isArray(coordinates) && coordinates.length >= 2
     ? `${coordinates[0] ?? ""}:${coordinates[1] ?? ""}`
@@ -31,25 +20,6 @@ export function getTransportFacilityEntryStableSortKey(feature, properties = {},
     || feature?.id
     || ""
   ).trim();
-}
-
-export function applyTransportFacilityDensity(entries, densityStrategy) {
-  const sortedEntries = [...entries].sort((left, right) => {
-    if (right.importanceRank !== left.importanceRank) return right.importanceRank - left.importanceRank;
-    return String(left.stableSortKey || "").localeCompare(String(right.stableSortKey || ""));
-  });
-  const gridSizePx = Math.max(1, Number(densityStrategy?.gridSizePx || 1));
-  const maxVisible = Math.max(1, Number(densityStrategy?.maxVisible || sortedEntries.length));
-  const usedBuckets = new Set();
-  const filteredEntries = [];
-  for (const entry of sortedEntries) {
-    const bucket = `${Math.floor(Number(entry.screenX || 0) / gridSizePx)}:${Math.floor(Number(entry.screenY || 0) / gridSizePx)}`;
-    if (usedBuckets.has(bucket)) continue;
-    usedBuckets.add(bucket);
-    filteredEntries.push(entry);
-    if (filteredEntries.length >= maxVisible) break;
-  }
-  return filteredEntries;
 }
 
 export function getTransportFacilityLabelCandidates(entries, {
@@ -182,6 +152,11 @@ export function getTransportOverviewAirportLabelText(properties = {}, mode = "ad
 
 export function getTransportOverviewPortLabelText(properties = {}, mode = "adaptive", options = {}) {
   const name = String(properties.name || "").trim();
+  if (options.profile === "historical") {
+    const city = String(properties.city || properties.locality || properties.municipality || properties.location || "").trim();
+    return city.replace(/\s*(?:[·|,–—-]\s*)?(?:global|regional|major) hub port\s*$/i, "")
+      .replace(/\s*\([A-Z]{3}\)\s*$/, "").trim();
+  }
   const designation = String(properties.legal_designation_label || properties.legal_designation || "").trim();
   const normalized = String(mode || "").trim().toLowerCase();
   if (normalized === "cargo_focus") return designation || name;

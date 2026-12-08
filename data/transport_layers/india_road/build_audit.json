@@ -45,7 +45,7 @@
   },
   "feature_counts": {
     "preview": {
-      "roads": 4000,
+      "roads": 473,
       "road_labels": 84
     },
     "full": {
@@ -62,7 +62,18 @@
     "geofabrik_gpkg_western_zone": 174884
   },
   "matched_count": 50000,
-  "preview_rule": "Geofabrik free GeoPackage major OSM road classes capped at 4000 rows.",
+  "preview_rule": "Active lines joined by class, route reference and smallest turn, then selected by chain length.",
   "scope_rule": "Subregion GeoPackages clipped to transport_carrier:india.",
-  "filter_rule": "OSM fclass whitelist; local/residential/track/service road classes remain future local-detail packs."
+  "filter_rule": "OSM fclass whitelist; local/residential/track/service road classes remain future local-detail packs.",
+  "preview_chains": {
+    "endpoint_interior_contacts": 264,
+    "chain_count": 473,
+    "single_edge_chains": 24
+  },
+  "preview_thresholds_m": {
+    "motorway": 8000,
+    "trunk": 15000,
+    "primary": 22000,
+    "secondary": 36000
+  }
 }
