@@ -1,3 +1,4 @@
+import { activeScenarioHasEraRailways, resolveTransportScenarioProfile } from "../../core/transport_scenario_profile.js";
 import { callRuntimeHook } from "../../core/state/index.js";
 import { ensureActiveScenarioOptionalLayerLoaded } from "../../core/scenario/scenario_resources.js";
 import { setAppearanceVisibilityState } from "../../core/state/actions/appearance_visibility_actions.js";
@@ -53,14 +54,9 @@ export function createTransportAppearanceController({
   const toggleEraRailways = document.getElementById("toggleEraRailways");
   const eraRailwaysToggleRow = document.getElementById("eraRailwaysToggleRow");
 
-  // 启动剧本的 activeScenarioManifest 可能是启动包内嵌的子集，不含 era_railways_url；
-  // 与可选图层加载器一致，以剧本 bundle 缓存里的完整 manifest 为准。
-  function activeScenarioHasEraRailways() {
-    const scenarioId = String(runtimeState.activeScenarioId || "").trim();
-    return !!(runtimeState.scenarioEraRailwaysData
-      || runtimeState.scenarioBundleCacheById?.[scenarioId]?.manifest?.era_railways_url
-      || runtimeState.activeScenarioManifest?.era_railways_url);
-  }
+  const profileHint = document.createElement("p");
+  profileHint.hidden = true;
+  transportAirportCard?.before(profileHint);
   const toggleRail = document.getElementById("toggleRail");
   const toggleRoad = document.getElementById("toggleRoad");
 
@@ -171,6 +167,7 @@ export function createTransportAppearanceController({
     buildTransportFamilySummaryTextForState({
       familyId,
       masterEnabled,
+      state: runtimeState,
       familyEnabled,
       familyConfig,
       effectiveScope,
@@ -243,6 +240,9 @@ export function createTransportAppearanceController({
     const railScopeState = getEffectiveTransportScopeState("rail", railConfig);
     const roadScopeState = getEffectiveTransportScopeState("road", roadConfig);
 
+    const historical = resolveTransportScenarioProfile(runtimeState.activeScenarioId) === "historical";
+    profileHint.hidden = !historical;
+    if (!profileHint.hidden) profileHint.textContent = t("Historical scenario: transport detail is reduced", "ui");
     if (transportAppearanceMasterToggle) transportAppearanceMasterToggle.checked = transportEnabled;
     if (transportVisualMode) transportVisualMode.value = visualMode;
     if (transportFacilityUnderlyingMapSelection) {
@@ -319,7 +319,7 @@ export function createTransportAppearanceController({
     if (railScope) railScope.value = railScopeState.scope;
     if (railImportanceThreshold) railImportanceThreshold.value = railScopeState.importanceThreshold;
     if (toggleEraRailways) toggleEraRailways.checked = runtimeState.showEraRailways !== false;
-    if (eraRailwaysToggleRow) eraRailwaysToggleRow.hidden = !activeScenarioHasEraRailways();
+    if (eraRailwaysToggleRow) eraRailwaysToggleRow.hidden = !activeScenarioHasEraRailways(runtimeState);
     if (toggleRail) toggleRail.checked = !!runtimeState.showRail;
     if (transportRailSummaryMeta) {
       transportRailSummaryMeta.textContent = buildTransportFamilySummaryText("rail", transportEnabled, !!runtimeState.showRail, railConfig, railScopeState);
@@ -333,7 +333,7 @@ export function createTransportAppearanceController({
     if (roadOpacity) roadOpacity.value = String(Math.round(Number(roadOpacityValueRaw) * 100));
     if (roadOpacityValue) roadOpacityValue.textContent = formatTransportPercent(roadOpacityValueRaw);
     if (roadPrimaryColor) roadPrimaryColor.value = normalizeOceanFillColor(getTransportFamilyValue(roadConfig, roadDefaults, "primaryColor", "#374151"));
-    if (roadLabelsEnabled) roadLabelsEnabled.checked = !!getTransportFamilyValue(roadConfig, roadDefaults, "labelsEnabled", false);
+    if (roadLabelsEnabled) roadLabelsEnabled.checked = !historical && !!getTransportFamilyValue(roadConfig, roadDefaults, "labelsEnabled", false);
     if (roadLabelDensity) roadLabelDensity.value = String(getTransportFamilyValue(roadConfig, roadDefaults, "labelDensity", "sparse"));
     if (roadCoverageReach) roadCoverageReach.value = String(Math.round(Number(roadCoverageReachValueRaw) * 100));
     if (roadCoverageReachValue) roadCoverageReachValue.textContent = formatTransportPercent(roadCoverageReachValueRaw);
@@ -364,6 +364,7 @@ export function createTransportAppearanceController({
     [toggleAirports, togglePorts, toggleRail, toggleRoad].forEach((control) => {
       if (control) control.disabled = false;
     });
+    if (roadLabelsEnabled) roadLabelsEnabled.disabled = !transportEnabled || historical;
     if (transportVisualMode) transportVisualMode.disabled = !transportEnabled;
     if (transportFacilityUnderlyingMapSelection) transportFacilityUnderlyingMapSelection.disabled = !transportEnabled;
 
@@ -410,8 +411,16 @@ export function createTransportAppearanceController({
           void requestTransportOverviewDataLayers(familyId, "transport-master-toggle");
         }
       }
+      if (runtimeState.showRail) requestEraRailwaysForRail();
     }
     renderTransportAppearanceDirty("toggle-transport-overview");
+  };
+
+  // 直接场景启动不会预拉时代铁路；铁路一打开就补拉，拉到之前先画精简后的现代铁路。
+  const requestEraRailwaysForRail = () => {
+    if (runtimeState.showEraRailways === false || runtimeState.scenarioEraRailwaysData) return;
+    if (!activeScenarioHasEraRailways(runtimeState)) return;
+    void ensureActiveScenarioOptionalLayerLoaded("erarailways", { renderNow: true });
   };
 
   const releaseDeferredContextForTransportToggle = (reason) => {
@@ -501,6 +510,7 @@ export function createTransportAppearanceController({
         }
         if (runtimeState.showRail) {
           void requestTransportOverviewDataLayers("rail", "toolbar-toggle");
+          requestEraRailwaysForRail();
         }
         renderTransportAppearanceDirty("toggle-rail");
       });

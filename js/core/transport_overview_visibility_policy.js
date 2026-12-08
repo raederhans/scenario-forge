@@ -11,6 +11,16 @@ const TRANSPORT_LINE_CLASS_BY_FAMILY = Object.freeze({
 
 const lineClassCache = { rail: new WeakMap(), road: new WeakMap() };
 
+export function getTransportCountryOverlayStateForFamily(runtimeState, familyId) {
+  const normalizedFamilyId = String(familyId || "").trim().toLowerCase();
+  const overlayState = runtimeState.transportCountryOverlayState;
+  // 优先读取按 family 持久化的新 overlay；只有旧状态还没迁完时，才回退到 legacy 顶层单 family 形态。
+  const familyOverlay = overlayState?.overlaysByFamily?.[normalizedFamilyId];
+  if (familyOverlay?.status === "ready") return familyOverlay;
+  if (overlayState?.status !== "ready" || overlayState.family !== normalizedFamilyId) return null;
+  return overlayState;
+}
+
 function normalizeFamilyId(familyId) {
   return String(familyId || "").trim().toLowerCase();
 }
@@ -40,6 +50,7 @@ export function getTransportOverviewLabelZoomConfig(familyId, labelDensity) {
 }
 
 export function shouldIncludeTransportOverviewPointFeature(feature, strategy = {}) {
+  if (strategy.requiredRank != null) return Number(feature?.properties?.importance_rank) === strategy.requiredRank;
   return getTransportOverviewPointImportanceRank(feature) >= Math.max(1, Math.round(Number(strategy.thresholdRank || 1)));
 }
 
@@ -93,7 +104,7 @@ export function getTransportOverviewLineRevealRank(familyId, feature, lineClass 
 export function getIncludedTransportOverviewLineClass(familyId, feature, strategy = {}) {
   const normalizedFamilyId = normalizeFamilyId(familyId);
   const lineClass = getTransportOverviewLineFeatureClass(normalizedFamilyId, feature);
-  if (!lineClass) return "";
+  if (!lineClass || (strategy.allowedClasses && !strategy.allowedClasses.includes(lineClass))) return "";
   const revealRank = getTransportOverviewLineRevealRank(normalizedFamilyId, feature, lineClass);
   if (revealRank > Math.max(1, Math.round(Number(strategy.maximumRevealRank || 1)))) return "";
   if (getTransportOverviewLineClassScopeRank(normalizedFamilyId, lineClass) > Math.max(1, Math.round(Number(strategy.minimumScopeRank || 1)))) return "";
@@ -109,6 +120,7 @@ export function getTransportOverviewFilteredFeatureCount({
   collection,
   familyConfig,
   effectiveScope,
+  profile,
   zoomScale,
   visualMode,
 }) {
@@ -120,14 +132,14 @@ export function getTransportOverviewFilteredFeatureCount({
     const strategy = resolveTransportOverviewLineStrategy(
       normalizedFamilyId,
       { ...familyConfig, ...effectiveScope },
-      { scale, visualMode },
+      { scale, visualMode, profile },
     );
     return features.filter((feature) => shouldIncludeTransportOverviewLineFeature(normalizedFamilyId, feature, strategy)).length;
   }
   const strategy = resolveTransportOverviewPointStrategy(
     normalizedFamilyId,
     { ...familyConfig, ...effectiveScope },
-    { scale, visualMode },
+    { scale, visualMode, profile },
   );
   return features.filter((feature) => shouldIncludeTransportOverviewPointFeature(feature, strategy)).length;
 }

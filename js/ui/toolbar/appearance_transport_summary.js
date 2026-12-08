@@ -1,4 +1,5 @@
-import { getTransportOverviewFilteredFeatureCount } from "../../core/transport_overview_visibility_policy.js";
+import { eraRailwaysReplaceModernRail, resolveTransportScenarioProfile } from "../../core/transport_scenario_profile.js";
+import { getTransportCountryOverlayStateForFamily, getTransportOverviewFilteredFeatureCount } from "../../core/transport_overview_visibility_policy.js";
 
 const TRANSPORT_RENDER_METRIC_NAMES = Object.freeze({
   airport: "drawAirportsLayer",
@@ -80,6 +81,7 @@ function buildFilteredCountCacheKey({
   familyConfig,
   effectiveScope,
   zoomScale,
+  profile,
   visualMode,
 }) {
   const scale = Number(zoomScale || 1);
@@ -90,6 +92,7 @@ function buildFilteredCountCacheKey({
     countScope.scope,
     countScope.importanceThreshold,
     scaleKey,
+    profile,
     normalizeTransportSummaryKeyToken(visualMode),
   ].join("|");
 }
@@ -100,6 +103,7 @@ function computeTransportFamilyFilteredCount({
   familyConfig,
   effectiveScope,
   zoomScale,
+  profile,
   visualMode,
 }) {
   return getTransportOverviewFilteredFeatureCount({
@@ -108,6 +112,7 @@ function computeTransportFamilyFilteredCount({
     familyConfig,
     effectiveScope,
     zoomScale,
+    profile,
     visualMode,
   });
 }
@@ -118,6 +123,7 @@ export function getTransportFamilyFilteredCount({
   effectiveScope,
   collections,
   zoomScale,
+  profile,
   visualMode,
 }) {
   const collection = getTransportFamilyCollection(familyId, collections);
@@ -129,6 +135,7 @@ export function getTransportFamilyFilteredCount({
       familyConfig,
       effectiveScope,
       zoomScale,
+      profile,
       visualMode,
     });
   }
@@ -137,6 +144,7 @@ export function getTransportFamilyFilteredCount({
     familyConfig,
     effectiveScope,
     zoomScale,
+    profile,
     visualMode,
   });
   if (collectionCache.filteredCounts.has(cacheKey)) {
@@ -148,6 +156,7 @@ export function getTransportFamilyFilteredCount({
     familyConfig,
     effectiveScope,
     zoomScale,
+    profile,
     visualMode,
   });
   collectionCache.filteredCounts.set(cacheKey, filteredCount);
@@ -155,7 +164,10 @@ export function getTransportFamilyFilteredCount({
 }
 
 export function getTransportFamilyRenderMetric(familyId, metricsSource) {
-  const metricName = TRANSPORT_RENDER_METRIC_NAMES[familyId];
+  return getTransportMetricByName(TRANSPORT_RENDER_METRIC_NAMES[familyId], metricsSource);
+}
+
+function getTransportMetricByName(metricName, metricsSource) {
   if (!metricName) return null;
   const metrics = metricsSource && typeof metricsSource === "object" ? metricsSource : {};
   // transport summary 以 contextBreakdown 为首选真相源，因为 renderer 现在把
@@ -193,6 +205,7 @@ export function formatTransportFamilyCountText(familyId, count, translate) {
 export function buildTransportFamilySummaryText({
   familyId,
   masterEnabled,
+  state = {},
   familyEnabled,
   familyConfig,
   effectiveScope,
@@ -202,10 +215,16 @@ export function buildTransportFamilySummaryText({
   visualMode,
   translate,
 }) {
+  if (masterEnabled && familyId === "rail" && eraRailwaysReplaceModernRail(state)) return translateUi(translate, "Replaced by era railways");
   if (!familyEnabled || !masterEnabled) return translateUi(translate, "Off");
   const metric = getTransportFamilyRenderMetric(familyId, metrics);
   // 标题行只放一个状态：关闭、加载中，或当前可见数量；加载中不能显示成 0 个。
   if (isTransportFamilyRenderSettlingMetric(metric)) return translateUi(translate, "Loading…");
-  const visibleCount = Math.max(0, Math.round(Number(metric.visibleFeatureCount || 0)));
+  let visibleCount = Math.max(0, Math.round(Number(metric.visibleFeatureCount || 0)));
+  if (resolveTransportScenarioProfile(state.activeScenarioId) === "historical" && getTransportCountryOverlayStateForFamily(state, familyId)) {
+    const countryMetricName = TRANSPORT_RENDER_METRIC_NAMES[familyId].replace("draw", "drawCountry");
+    const countryMetric = getTransportMetricByName(countryMetricName, metrics);
+    visibleCount += Number(countryMetric?.visibleFeatureCount || 0);
+  }
   return formatTransportFamilyCountText(familyId, visibleCount, translate);
 }
