@@ -5,7 +5,6 @@ from pathlib import Path
 from shapely.geometry import box
 
 from map_builder.processors.contour_lod import decode_topology
-from tools.build_pages_dist import PagesProductionPublicationPolicy
 from tools.tag_global_transport_country_codes import tag_topology
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +47,3 @@ def test_german_and_swiss_interior_railways():
         samples = [g["properties"] for g, line in zip(geometries, lines) if area.covers(line)]
         assert samples
         assert all(p.get("country_iso") == iso for p in samples)
-
-
-def test_pages_publishes_country_coverage():
-    assert PagesProductionPublicationPolicy().allows("data/transport_layers/country_coverage.json")

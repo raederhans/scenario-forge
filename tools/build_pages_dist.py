@@ -205,7 +205,6 @@ TRANSPORT_METADATA_FILE_NAMES = {
     "provenance.json",
 }
 TRANSPORT_SMALL_DIRECT_RUNTIME_FILES = {
-    "data/transport_layers/country_coverage.json",
     "data/transport_layers/global_airport/airports.geojson",
     "data/transport_layers/global_port/ports.geojson",
     "data/transport_layers/hoi4_era_rail/era_rail.geojson",

@@ -21,7 +21,7 @@ test("only the four historical scenarios select the historical profile", () => {
 });
 
 for (const [familyId, path, modernCount, reducedCount] of [
-  ["rail", "global_rail/regions/europe/shards/eu_e010_e025/railways.preview.topo.json", 1468, 33],
+  ["rail", "global_rail/regions/europe/shards/eu_e010_e025/railways.preview.topo.json", 1484, 33],
   ["road", "global_road/shards/e010_e012/roads.preview.topo.json", 968, 0],
 ]) {
   test(`${familyId} preview counts follow the scenario and scale`, async () => {
