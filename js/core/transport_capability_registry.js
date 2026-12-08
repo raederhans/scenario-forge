@@ -1,3 +1,4 @@
+import { TRANSPORT_SCENARIO_PROFILES } from "./transport_scenario_profile.js";
 import {
   MAIN_MAP_CONSUMER_KEYS_BY_FAMILY,
   getTargetMainMapPackMeta,
@@ -339,7 +340,7 @@ function resolveTransportOverviewPointWorldFloor(familyId, visualMode) {
   return 3;
 }
 
-export function resolveTransportOverviewPointStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution" } = {}) {
+export function resolveTransportOverviewPointStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution", profile = "modern" } = {}) {
   const normalizedMode = normalizeTransportOverviewVisualMode(visualMode);
   const scaleTier = resolveTransportOverviewScaleTier(scale);
   const baseThresholdRank = Math.max(
@@ -365,6 +366,7 @@ export function resolveTransportOverviewPointStrategy(familyId, familyConfig = {
   return {
     scaleTier,
     thresholdRank,
+    requiredRank: TRANSPORT_SCENARIO_PROFILES[profile].facilityRank,
     radiusMultiplier,
     strokeMultiplier,
     opacityMultiplier,
@@ -380,7 +382,7 @@ function getTransportOverviewLineRevealRankThreshold(familyId, value) {
   return normalized === "primary" ? 1 : normalized === "secondary" ? 2 : 3;
 }
 
-export function resolveTransportOverviewLineStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution" } = {}) {
+export function resolveTransportOverviewLineStrategy(familyId, familyConfig = {}, { scale = 1, visualMode = "distribution", profile = "modern" } = {}) {
   const normalizedMode = normalizeTransportOverviewVisualMode(visualMode);
   const scaleTier = resolveTransportOverviewScaleTier(scale);
   const baseMinimumScopeRank = getTransportOverviewScopeThresholdRank(familyId, familyConfig.scope);
@@ -399,13 +401,16 @@ export function resolveTransportOverviewLineStrategy(familyId, familyConfig = {}
     opacityMultiplier *= normalizedMode === "coverage" ? 0.96 : 1.02;
     labelsEnabled = !!familyConfig.labelsEnabled && normalizedMode !== "coverage";
   }
+  const rules = TRANSPORT_SCENARIO_PROFILES[profile][familyId];
   return {
     scaleTier,
+    allowedClasses: rules?.[scaleTier],
+    profileWidthMultiplier: rules?.width ?? 1,
     minimumScopeRank,
     maximumRevealRank,
     widthMultiplier,
-    opacityMultiplier,
-    labelsEnabled,
+    opacityMultiplier: opacityMultiplier * (rules?.opacity ?? 1),
+    labelsEnabled: labelsEnabled && rules?.labels !== false,
   };
 }
 

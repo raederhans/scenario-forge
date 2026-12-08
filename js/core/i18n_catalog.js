@@ -10501,6 +10501,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "显示城市标签",
     "en": "Show City Labels"
   },
+  "Historical scenario: transport detail is reduced": {
+    "zh": "历史剧本：交通按年代精简显示",
+    "en": "Historical scenario: transport detail is reduced"
+  },
+  "Replaced by era railways": {
+    "zh": "由时代铁路替代",
+    "en": "Replaced by era railways"
+  },
   "Show Era Railways": {
     "zh": "显示时代铁路",
     "en": "Show Era Railways"

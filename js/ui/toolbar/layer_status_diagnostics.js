@@ -540,6 +540,7 @@ export function buildTransportFamilyDiagnostics(state = {}, { translate } = {}) 
       summary: sanitizeLayerStatusText(buildTransportFamilySummaryText({
         familyId,
         masterEnabled,
+        state,
         familyEnabled,
         familyConfig,
         effectiveScope,
