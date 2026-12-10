@@ -10,6 +10,10 @@ import { callRuntimeHook } from "../../core/state/index.js";
 export const TEXTURE_STYLE_PATHS = Object.freeze([
   "styleConfig.texture.mode",
   "styleConfig.texture.opacity",
+  "styleConfig.texture.surfaceMaterial",
+  "styleConfig.texture.surfaceOpacity",
+  "styleConfig.texture.gridMode",
+  "styleConfig.texture.gridOpacity",
   "styleConfig.texture.paper.assetId",
   "styleConfig.texture.paper.scale",
   "styleConfig.texture.paper.warmth",
@@ -62,6 +66,11 @@ function formatCycleSecondsPerDay(rawValue, t = (value) => value) {
 function collectTextureNodes(documentRef) {
   return {
     textureSelect: documentRef.getElementById("textureSelect"),
+    textureGridSelect: documentRef.getElementById("textureGridSelect"),
+    textureGridOpacity: documentRef.getElementById("textureGridOpacity"),
+    textureGridOpacityValue: documentRef.getElementById("textureGridOpacityValue"),
+    texturePaperVignette: documentRef.getElementById("texturePaperVignette"),
+    texturePaperVignetteValue: documentRef.getElementById("texturePaperVignetteValue"),
     textureOpacity: documentRef.getElementById("textureOpacity"),
     texturePaperControls: documentRef.getElementById("texturePaperControls"),
     texturePaperScale: documentRef.getElementById("texturePaperScale"),
@@ -219,24 +228,29 @@ export function createAppearanceTextureOwner({
     textureHistoryKind = "";
   };
 
-  const renderTextureModePanels = (mode = runtimeState.styleConfig.texture?.mode || "none") => {
-    nodes.texturePaperControls?.classList.toggle("hidden", mode !== "paper");
-    nodes.textureGraticuleControls?.classList.toggle("hidden", mode !== "graticule");
-    nodes.textureDraftGridControls?.classList.toggle("hidden", mode !== "draft_grid");
+  const renderTextureModePanels = (texture) => {
+    nodes.texturePaperControls?.classList.toggle("hidden", texture.surfaceMaterial === "none");
+    nodes.textureGraticuleControls?.classList.toggle("hidden", texture.gridMode !== "graticule");
+    nodes.textureDraftGridControls?.classList.toggle("hidden", texture.gridMode !== "draft_grid");
   };
 
   const renderTextureUI = () => {
     const texture = syncTextureConfig();
-    const mode = normalizeTextureMode(texture.mode);
     const degreesLabel = "°";
-    if (nodes.textureSelect) nodes.textureSelect.value = mode;
-    const textureOpacityDisabled = mode === "none";
+    if (nodes.textureSelect) nodes.textureSelect.value = texture.surfaceMaterial;
+    if (nodes.textureGridSelect) nodes.textureGridSelect.value = texture.gridMode;
+    if (nodes.textureGridOpacity) {
+      nodes.textureGridOpacity.value = String(Math.round(texture.gridOpacity * 100));
+      nodes.textureGridOpacity.disabled = texture.gridMode === "none";
+    }
+    updateValueLabel(nodes.textureGridOpacityValue, `${Math.round(texture.gridOpacity * 100)}%`);
+    const textureOpacityDisabled = texture.surfaceMaterial === "none";
     if (nodes.textureOpacity) {
-      nodes.textureOpacity.value = String(Math.round(texture.opacity * 100));
+      nodes.textureOpacity.value = String(Math.round(texture.surfaceOpacity * 100));
       nodes.textureOpacity.disabled = textureOpacityDisabled;
       nodes.textureOpacity.setAttribute("aria-disabled", textureOpacityDisabled ? "true" : "false");
     }
-    updateValueLabel(nodes.textureOpacityValue, `${Math.round(texture.opacity * 100)}%`);
+    updateValueLabel(nodes.textureOpacityValue, `${Math.round(texture.surfaceOpacity * 100)}%`);
     if (nodes.texturePaperScale) nodes.texturePaperScale.value = String(Math.round(texture.paper.scale * 100));
     updateValueLabel(nodes.texturePaperScaleValue, `${texture.paper.scale.toFixed(2)}x`);
     if (nodes.texturePaperWarmth) nodes.texturePaperWarmth.value = String(Math.round(texture.paper.warmth * 100));
@@ -245,6 +259,8 @@ export function createAppearanceTextureOwner({
     updateValueLabel(nodes.texturePaperGrainValue, `${Math.round(texture.paper.grain * 100)}%`);
     if (nodes.texturePaperWear) nodes.texturePaperWear.value = String(Math.round(texture.paper.wear * 100));
     updateValueLabel(nodes.texturePaperWearValue, `${Math.round(texture.paper.wear * 100)}%`);
+    if (nodes.texturePaperVignette) nodes.texturePaperVignette.value = String(Math.round(texture.paper.vignette * 100));
+    updateValueLabel(nodes.texturePaperVignetteValue, `${Math.round(texture.paper.vignette * 100)}%`);
 
     if (nodes.textureGraticuleMajorStep) nodes.textureGraticuleMajorStep.value = String(texture.graticule.majorStep);
     updateValueLabel(nodes.textureGraticuleMajorStepValue, `${Math.round(texture.graticule.majorStep)}${degreesLabel}`);
@@ -296,7 +312,7 @@ export function createAppearanceTextureOwner({
     if (nodes.textureDraftMinorOpacity) nodes.textureDraftMinorOpacity.value = String(Math.round(texture.draftGrid.minorOpacity * 100));
     updateValueLabel(nodes.textureDraftMinorOpacityValue, `${Math.round(texture.draftGrid.minorOpacity * 100)}%`);
     if (nodes.textureDraftDash) nodes.textureDraftDash.value = texture.draftGrid.dash;
-    renderTextureModePanels(mode);
+    renderTextureModePanels(texture);
   };
 
   const renderDayNightUI = () => {
@@ -422,17 +438,43 @@ export function createAppearanceTextureOwner({
     if (nodes.textureSelect && nodes.textureSelect.dataset.bound !== "true") {
       nodes.textureSelect.addEventListener("change", (event) => {
         updateTextureStyle((texture) => {
-          texture.mode = normalizeTextureMode(event.target.value);
+          const material = String(event.target.value);
+          if (!["none", "paper", "printed", "matte"].includes(material)) return;
+          if (material !== "none" && material !== texture.surfaceMaterial) {
+            const presets = {
+              paper: { warmth: 0.52, grain: 0.35, wear: 0.28, vignette: 0.18 },
+              printed: { warmth: 0.22, grain: 0.30, wear: 0.06, vignette: 0.02 },
+              matte: { warmth: 0.05, grain: 0.20, wear: 0, vignette: 0 },
+            };
+            Object.assign(texture.paper, presets[material]);
+          }
+          texture.surfaceMaterial = material;
         }, { historyKind: "texture-mode", commitHistory: true });
       });
       nodes.textureSelect.dataset.bound = "true";
     }
 
+    if (nodes.textureGridSelect && nodes.textureGridSelect.dataset.bound !== "true") {
+      nodes.textureGridSelect.addEventListener("change", (event) => {
+        updateTextureStyle((texture) => {
+          const mode = normalizeTextureMode(event.target.value);
+          texture.gridMode = mode === "paper" ? "none" : mode;
+        }, { historyKind: "texture-mode", commitHistory: true });
+      });
+      nodes.textureGridSelect.dataset.bound = "true";
+    }
+    bindTextureRange(nodes.textureGridOpacity, (event, commit, renderReason) => {
+      const value = Number(event.target.value);
+      updateTextureStyle((texture) => {
+        if (texture.gridMode === "none") return;
+        texture.gridOpacity = clamp(Number.isFinite(value) ? value / 100 : 0.58, 0, 1);
+      }, { historyKind: "texture-opacity", commitHistory: commit, renderReason });
+    });
     bindTextureRange(nodes.textureOpacity, (event, commit, renderReason) => {
       const value = Number(event.target.value);
       updateTextureStyle((texture) => {
-        if (normalizeTextureMode(texture.mode) === "none") return;
-        texture.opacity = clamp(Number.isFinite(value) ? value / 100 : 0.88, 0, 1);
+        if (texture.surfaceMaterial === "none") return;
+        texture.surfaceOpacity = clamp(Number.isFinite(value) ? value / 100 : 0.58, 0, 1);
       }, { historyKind: "texture-opacity", commitHistory: commit, renderReason });
     });
     const percent = (value) => value / 100;
@@ -442,6 +484,7 @@ export function createAppearanceTextureOwner({
       [nodes.texturePaperWarmth, "paper", "warmth", percent, 0.62, 0, 1, "texture-paper-warmth"],
       [nodes.texturePaperGrain, "paper", "grain", percent, 0.34, 0, 1, "texture-paper-grain"],
       [nodes.texturePaperWear, "paper", "wear", percent, 0.26, 0, 1, "texture-paper-wear"],
+      [nodes.texturePaperVignette, "paper", "vignette", percent, 0.10, 0, 1, "texture-paper-wear"],
       [nodes.textureGraticuleLabelSize, "graticule", "labelSize", Math.round, 12, 9, 24, "texture-graticule-label-size"],
       [nodes.textureGraticuleMajorWidth, "graticule", "majorWidth", identity, 1.2, 0.2, 4, "texture-graticule-major-width"],
       [nodes.textureGraticuleMinorWidth, "graticule", "minorWidth", identity, 0.7, 0.1, 3, "texture-graticule-minor-width"],

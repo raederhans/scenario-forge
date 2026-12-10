@@ -687,8 +687,13 @@ function normalizeTransportOverviewStyleConfig(rawConfig) {
 
 function createDefaultTextureStyleConfig() {
   return {
+    // Legacy mode/opacity project the independent surface and grid for old consumers.
     mode: "none",
     opacity: 0.58,
+    surfaceMaterial: "none",
+    surfaceOpacity: 0.58,
+    gridMode: "none",
+    gridOpacity: 0.58,
     sphereClip: true,
     paper: {
       assetId: "paper_vintage_01",
@@ -751,9 +756,21 @@ function normalizeTextureStyleConfig(rawConfig) {
   );
   const dash = String(rawDraftGrid.dash || defaults.draftGrid.dash).trim().toLowerCase();
 
+  const legacyMode = normalizeTextureMode(raw.mode);
+  const legacyOpacity = clamp(toFiniteNumber(raw.opacity, defaults.opacity), 0, 1);
+  const requestedMaterial = String(raw.surfaceMaterial ?? (legacyMode === "paper" ? "paper" : "none")).trim().toLowerCase();
+  const surfaceMaterial = ["none", "paper", "printed", "matte"].includes(requestedMaterial) ? requestedMaterial : "none";
+  const requestedGrid = normalizeTextureMode(raw.gridMode ?? (legacyMode === "paper" ? "none" : legacyMode));
+  const gridMode = requestedGrid === "paper" ? "none" : requestedGrid;
+  const surfaceOpacity = clamp(toFiniteNumber(raw.surfaceOpacity ?? legacyOpacity, defaults.surfaceOpacity), 0, 1);
+  const gridOpacity = clamp(toFiniteNumber(raw.gridOpacity ?? legacyOpacity, defaults.gridOpacity), 0, 1);
   return {
-    mode: normalizeTextureMode(raw.mode),
-    opacity: clamp(toFiniteNumber(raw.opacity, defaults.opacity), 0, 1),
+    mode: surfaceMaterial !== "none" ? "paper" : gridMode,
+    opacity: surfaceMaterial !== "none" ? surfaceOpacity : gridOpacity,
+    surfaceMaterial,
+    surfaceOpacity,
+    gridMode,
+    gridOpacity,
     sphereClip: raw.sphereClip === undefined ? defaults.sphereClip : !!raw.sphereClip,
     paper: {
       assetId: String(rawPaper.assetId || defaults.paper.assetId).trim() || defaults.paper.assetId,

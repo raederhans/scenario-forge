@@ -8108,6 +8108,7 @@ function getActiveTransformedFramePassNames() {
 }
 
 function filterCurrentEnabledRenderPasses(passNames) {
+  const texture = normalizeTextureStyleConfig(runtimeState.styleConfig?.texture);
   return filterEnabledRenderPassNames(passNames, {
     showPhysical: !!runtimeState.showPhysical,
     physicalMode: normalizePhysicalStyleConfig(runtimeState.styleConfig?.physical).mode,
@@ -8117,7 +8118,8 @@ function filterCurrentEnabledRenderPasses(passNames) {
     showStrategicResourceMarkers: !!runtimeState.showStrategicResourceMarkers,
     showCityPoints: !!runtimeState.showCityPoints,
     showScenarioProjectMarkers: hasVisibleScenarioProjectMarkers(runtimeState.activeScenarioManifest, runtimeState),
-    textureMode: normalizeTextureMode(runtimeState.styleConfig?.texture?.mode),
+    textureSurfaceEnabled: texture.surfaceMaterial !== "none",
+    textureGridMode: texture.gridMode,
     dayNightEnabled: !!getDayNightRuntimeOwner().getDayNightStyleConfig().enabled,
     populationHeatmapEnabled: isPopulationRequested(runtimeState) && runtimeState.styleConfig.population.mode === "heatmap",
   });
@@ -9930,6 +9932,8 @@ function getTextureStyleConfig() {
 }
 
 function requestTextureRerender() {
+  // A decoded paper asset changes pixels without changing the style signature.
+  invalidateRenderPasses(["effects"], "texture-asset-ready");
   requestRendererRender("texture-rerender", {
     fallback: () => {
       if (rendererSurfaceHost.getContext()) {

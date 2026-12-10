@@ -29,6 +29,25 @@ export function createVisualEffectsPassOwner({
   const texturePatternCache = new Map();
   const textureGeometryCache = new Map();
   const textureNoiseTileCache = new Map();
+  // Keep the small tile set deterministic. Only pattern transforms and geometry can vary.
+  const MAX_PATTERN_CACHE = 24;
+  const MAX_GEOMETRY_CACHE = 12;
+  function touchCache(cache, key) {
+    if (!cache.has(key)) return null;
+    const value = cache.get(key);
+    cache.delete(key);
+    cache.set(key, value);
+    return value;
+  }
+  function storeBounded(cache, key, value, limit) {
+    cache.delete(key);
+    cache.set(key, value);
+    while (cache.size > limit) cache.delete(cache.keys().next().value);
+    return value;
+  }
+  const materialFor = texture => texture.surfaceMaterial ?? (normalizeTextureMode(texture.mode) === "paper" ? "paper" : "none");
+  const gridModeFor = texture => texture.gridMode ?? normalizeTextureMode(texture.mode);
+  const gridOpacityFor = texture => texture.gridOpacity ?? texture.opacity;
 
   function resolvePaperTextureAssetUrl(assetId) {
     return PAPER_TEXTURE_ASSET_URLS[String(assetId || "").trim()] || null;
@@ -79,7 +98,7 @@ export function createVisualEffectsPassOwner({
     if (!getContext() || !source || !cacheKey) return null;
     const normalizedScale = clamp(Number(scale) || 1, 0.25, 4);
     const key = `${cacheKey}|${normalizedScale.toFixed(3)}`;
-    const cached = texturePatternCache.get(key);
+    const cached = touchCache(texturePatternCache, key);
     if (cached) return cached;
 
     const pattern = getContext().createPattern(source, "repeat");
@@ -88,73 +107,74 @@ export function createVisualEffectsPassOwner({
       const matrix = createPatternTransform(normalizedScale);
       if (matrix) pattern.setTransform(matrix);
     }
-    texturePatternCache.set(key, pattern);
-    return pattern;
+    return storeBounded(texturePatternCache, key, pattern, MAX_PATTERN_CACHE);
   }
 
-  function getPaperNoiseTile(paperConfig) {
-    const scaleBucket = Math.round((paperConfig?.scale || 1) * 100);
-    const grainBucket = Math.round((paperConfig?.grain || 0) * 100);
-    const wearBucket = Math.round((paperConfig?.wear || 0) * 100);
-    const warmthBucket = Math.round((paperConfig?.warmth || 0) * 100);
-    const key = `${scaleBucket}|${grainBucket}|${wearBucket}|${warmthBucket}`;
+  // Reusable neutral masks. Slider changes affect opacity only, never their random seed.
+  function getPaperNoiseTile(kind, material) {
+    const profile = material === "paper" ? "paper" : material === "printed" ? "printed" : "matte";
+    const key = kind === "wear" ? "wear" : `grain:${profile}`;
     const cached = textureNoiseTileCache.get(key);
     if (cached) return cached;
-
     const tile = createCanvas();
     tile.width = PAPER_NOISE_TILE_SIZE;
     tile.height = PAPER_NOISE_TILE_SIZE;
-    const tileCtx = tile.getContext("2d");
-    if (!tileCtx) return null;
-
-    const rng = createSeededRandom(scaleBucket * 17 + grainBucket * 29 + wearBucket * 43 + warmthBucket * 59);
-    tileCtx.clearRect(0, 0, tile.width, tile.height);
-
-    const speckCount = Math.round(900 + grainBucket * 14);
-    for (let index = 0; index < speckCount; index += 1) {
-      const alpha = 0.012 + rng() * 0.03;
-      const shade = Math.round(88 + rng() * 70);
-      tileCtx.fillStyle = `rgba(${shade}, ${shade - 6}, ${Math.max(24, shade - 22)}, ${alpha})`;
-      const x = rng() * tile.width;
-      const y = rng() * tile.height;
-      const size = rng() < 0.82 ? 1 : 2 + rng() * 1.8;
-      tileCtx.fillRect(x, y, size, size);
+    const ctx = tile.getContext("2d");
+    if (!ctx) return null;
+    const rng = createSeededRandom(kind === "wear" ? 8137 : profile === "paper" ? 1729 : profile === "printed" ? 2519 : 3251);
+    const size = tile.width;
+    // Wrap each mark at the tile boundary to avoid discontinuities on repetition.
+    const wrapped = (x, y, draw) => {
+      for (const dx of [-size, 0, size]) {
+        for (const dy of [-size, 0, size]) {
+          draw(x + dx, y + dy);
+        }
+      }
+    };
+    if (kind === "wear") {
+      for (let i = 0; i < 12; i++) {
+        const x = rng() * size, y = rng() * size, radius = 9 + rng() * 26;
+        const alpha = 0.07 + rng() * 0.12;
+        wrapped(x, y, (px, py) => {
+          if (px + radius < 0 || px - radius > size || py + radius < 0 || py - radius > size) return;
+          const gradient = ctx.createRadialGradient(px, py, radius * 0.08, px, py, radius);
+          gradient.addColorStop(0, `rgba(126, 91, 53, ${alpha})`);
+          gradient.addColorStop(1, "rgba(126, 91, 53, 0)");
+          ctx.fillStyle = gradient;
+          ctx.fillRect(px - radius, py - radius, radius * 2, radius * 2);
+        });
+      }
+    } else {
+      const specks = profile === "paper" ? 2600 : profile === "printed" ? 3600 : 2800;
+      const fibers = profile === "paper" ? 500 : profile === "printed" ? 180 : 60;
+      for (let i = 0; i < specks; i++) {
+        const x = rng() * size, y = rng() * size;
+        const dot = profile === "paper" ? 0.55 + rng() * 1.5 : 0.4 + rng() * 0.85;
+        const shade = rng() < 0.55 ? "35, 32, 27" : "247, 246, 241";
+        ctx.fillStyle = `rgba(${shade}, ${0.15 + rng() * 0.30})`;
+        ctx.fillRect(x, y, dot, dot);
+        if (x + dot > size) ctx.fillRect(x - size, y, dot, dot);
+        if (y + dot > size) ctx.fillRect(x, y - size, dot, dot);
+        if (x + dot > size && y + dot > size) ctx.fillRect(x - size, y - size, dot, dot);
+      }
+      ctx.lineCap = "round";
+      for (let i = 0; i < fibers; i++) {
+        const x = rng() * size, y = rng() * size;
+        const length = (profile === "paper" ? 5 : 2) + rng() * 7;
+        const angle = rng() * Math.PI * 2;
+        const dx = Math.cos(angle) * length, dy = Math.sin(angle) * length;
+        ctx.strokeStyle = `rgba(70, 63, 52, ${0.08 + rng() * 0.15})`;
+        ctx.lineWidth = 0.35 + rng() * 0.55;
+        wrapped(x, y, (px, py) => {
+          if (Math.max(px, px + dx) < -1 || Math.min(px, px + dx) > size + 1 ||
+              Math.max(py, py + dy) < -1 || Math.min(py, py + dy) > size + 1) return;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px + dx, py + dy);
+          ctx.stroke();
+        });
+      }
     }
-
-    const fiberCount = Math.round(260 + grainBucket * 2.6);
-    tileCtx.lineCap = "round";
-    for (let index = 0; index < fiberCount; index += 1) {
-      const x = rng() * tile.width;
-      const y = rng() * tile.height;
-      const length = 4 + rng() * 12;
-      const angle = rng() * Math.PI * 2;
-      tileCtx.strokeStyle = `rgba(98, 74, 52, ${0.018 + rng() * 0.025})`;
-      tileCtx.lineWidth = 0.35 + rng() * 0.8;
-      tileCtx.beginPath();
-      tileCtx.moveTo(x, y);
-      tileCtx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
-      tileCtx.stroke();
-    }
-
-    const stainCount = Math.round(10 + wearBucket * 0.1);
-    for (let index = 0; index < stainCount; index += 1) {
-      const radius = 12 + rng() * 26;
-      const x = rng() * tile.width;
-      const y = rng() * tile.height;
-      const gradient = tileCtx.createRadialGradient(x, y, radius * 0.12, x, y, radius);
-      gradient.addColorStop(0, `rgba(128, 92, 54, ${0.022 + rng() * 0.028})`);
-      gradient.addColorStop(1, "rgba(128, 92, 54, 0)");
-      tileCtx.fillStyle = gradient;
-      tileCtx.beginPath();
-      tileCtx.arc(x, y, radius, 0, Math.PI * 2);
-      tileCtx.fill();
-    }
-
-    if (warmthBucket > 0) {
-      tileCtx.fillStyle = `rgba(171, 132, 78, ${0.02 + warmthBucket / 5500})`;
-      tileCtx.fillRect(0, 0, tile.width, tile.height);
-    }
-
     textureNoiseTileCache.set(key, tile);
     return tile;
   }
@@ -239,7 +259,7 @@ export function createVisualEffectsPassOwner({
     rotation = [0, 0, 0],
     includeLabels = true,
   } = {}) {
-    const cached = textureGeometryCache.get(cacheKey);
+    const cached = touchCache(textureGeometryCache, cacheKey);
     if (cached) return cached;
     const rotatePoint = createGeoRotation(rotation);
     const geometry = {
@@ -281,8 +301,7 @@ export function createVisualEffectsPassOwner({
       });
     }
 
-    textureGeometryCache.set(cacheKey, geometry);
-    return geometry;
+    return storeBounded(textureGeometryCache, cacheKey, geometry, MAX_GEOMETRY_CACHE);
   }
 
   function getTextureLineAnchor(line) {
@@ -356,75 +375,63 @@ export function createVisualEffectsPassOwner({
     }
   }
 
-  function drawOldPaperTexture(k, { interactive = false } = {}) {
-    if (!getContext() || !getPathCanvas() || !getPathSvg()) return;
+  function drawSurfaceMaterial(k, { interactive = false } = {}) {
+    const ctx = getContext();
+    if (!ctx || !getPathCanvas() || !getPathSvg()) return;
     const texture = getTextureStyleConfig();
+    const material = materialFor(texture);
+    const opacity = clamp(Number(texture.surfaceOpacity ?? texture.opacity) || 0, 0, 1);
+    if (material === "none" || opacity === 0) return;
     const paper = texture.paper || {};
-    const assetImage = ensureTextureAssetImage(paper.assetId);
-    const noiseTile = getPaperNoiseTile(paper);
+    // Use the existing authored asset only for vintage paper. Other surfaces use the
+    // lightweight procedural masks. Source-over is intentional across cached passes.
+    const asset = material === "paper" ? ensureTextureAssetImage(paper.assetId) : null;
     const sphereBounds = getPathSvg().bounds({ type: "Sphere" });
-    const minX = sphereBounds?.[0]?.[0] || 0;
-    const minY = sphereBounds?.[0]?.[1] || 0;
-    const maxX = sphereBounds?.[1]?.[0] || getViewportSize().width;
-    const maxY = sphereBounds?.[1]?.[1] || getViewportSize().height;
-    const centerX = (minX + maxX) / 2;
-    const centerY = (minY + maxY) / 2;
-    const radius = Math.max(maxX - minX, maxY - minY) * 0.58;
-
-    withTextureSphereClip(texture.sphereClip, () => {
-      getContext().save();
-      try {
-      getContext().globalCompositeOperation = "multiply";
-      getContext().globalAlpha = clamp(texture.opacity * (0.24 + paper.warmth * 0.22), 0, interactive ? 0.28 : 0.42);
-      getContext().fillStyle = `rgba(205, 182, 138, ${0.42 + paper.warmth * 0.18})`;
-      getContext().beginPath();
+    const minX = sphereBounds?.[0]?.[0] ?? 0;
+    const minY = sphereBounds?.[0]?.[1] ?? 0;
+    const maxX = sphereBounds?.[1]?.[0] ?? getViewportSize().width;
+    const maxY = sphereBounds?.[1]?.[1] ?? getViewportSize().height;
+    const width = maxX - minX, height = maxY - minY;
+    if (!(width > 0 && height > 0 && Number.isFinite(width) && Number.isFinite(height))) return;
+    const centerX = (minX + maxX) / 2, centerY = (minY + maxY) / 2;
+    const radius = Math.hypot(width, height) / 2;
+    const scale = Number(paper.scale) || 1;
+    // Quantize transform only. Masks and visual positions stay stable during other edits.
+    const patternScale = Math.round(scale * 40) / 40;
+    const fillSurface = (style, alpha, blend = "source-over") => {
+      if (!style || !(alpha > 0)) return;
+      ctx.globalCompositeOperation = blend;
+      ctx.globalAlpha = clamp(alpha, 0, 1);
+      ctx.fillStyle = style;
+      ctx.beginPath();
       getPathCanvas()({ type: "Sphere" });
-      getContext().fill();
-
-      if (assetImage) {
-        const assetPattern = getTexturePattern(assetImage, `paper-asset:${paper.assetId}`, paper.scale);
-        if (assetPattern) {
-          getContext().globalCompositeOperation = getSafeBlendMode(paper.blendMode, "multiply");
-          getContext().globalAlpha = clamp(texture.opacity * (interactive ? 0.15 : 0.34), 0, 0.42);
-          getContext().fillStyle = assetPattern;
-          getContext().beginPath();
-          getPathCanvas()({ type: "Sphere" });
-          getContext().fill();
-        }
+      ctx.fill();
+    };
+    withTextureSphereClip(texture.sphereClip, () => {
+      const warmth = clamp(Number(paper.warmth) || 0, 0, 1);
+      if (asset) {
+        const pattern = getTexturePattern(asset, `paper-asset:${paper.assetId}`, patternScale);
+        fillSurface(pattern, opacity * 0.20, getSafeBlendMode(paper.blendMode, "source-over"));
       }
-
-      if (noiseTile) {
-        const noisePattern = getTexturePattern(
-          noiseTile,
-          `paper-noise:${Math.round(paper.grain * 100)}:${Math.round(paper.wear * 100)}:${Math.round(paper.warmth * 100)}`,
-          paper.scale * 0.88
-        );
-        if (noisePattern) {
-          getContext().globalCompositeOperation = "multiply";
-          getContext().globalAlpha = clamp(texture.opacity * (0.22 + paper.grain * 0.3 + paper.wear * 0.22), 0, interactive ? 0.24 : 0.48);
-          getContext().fillStyle = noisePattern;
-          getContext().beginPath();
-          getPathCanvas()({ type: "Sphere" });
-          getContext().fill();
-        }
+      // Tint is deliberately restrained: country and thematic colors remain legible.
+      const tint = material === "paper" ? "#d1ae72" : material === "printed" ? "#e5d3b1" : "#e8e2d4";
+      fillSurface(tint, opacity * warmth * (material === "paper" ? 0.26 : 0.18));
+      const grain = clamp(Number(paper.grain) || 0, 0, 1);
+      if (grain > 0) {
+        const tile = getPaperNoiseTile("grain", material);
+        if (tile) fillSurface(getTexturePattern(tile, `grain:${material}`, patternScale), opacity * grain * 0.80);
       }
-
-      const vignette = getContext().createRadialGradient(
-        centerX,
-        centerY,
-        radius * 0.24,
-        centerX,
-        centerY,
-        radius * 1.06
-      );
-      vignette.addColorStop(0, "rgba(88, 62, 34, 0)");
-      vignette.addColorStop(1, `rgba(88, 62, 34, ${0.18 + paper.vignette * 0.42})`);
-      getContext().globalCompositeOperation = "multiply";
-      getContext().globalAlpha = clamp(texture.opacity * (0.14 + paper.vignette * 0.65), 0, 0.32);
-      getContext().fillStyle = vignette;
-      getContext().fillRect(minX - 24, minY - 24, maxX - minX + 48, maxY - minY + 48);
-      } finally {
-        getContext().restore();
+      const wear = clamp(Number(paper.wear) || 0, 0, 1);
+      if (wear > 0) {
+        const tile = getPaperNoiseTile("wear", material);
+        if (tile) fillSurface(getTexturePattern(tile, "wear", patternScale * 1.8), opacity * wear * 0.85);
+      }
+      const edge = clamp(Number(paper.vignette) || 0, 0, 1);
+      if (edge > 0) {
+        const vignette = ctx.createRadialGradient(centerX, centerY, radius * 0.35, centerX, centerY, radius);
+        vignette.addColorStop(0, "rgba(88, 62, 34, 0)");
+        vignette.addColorStop(1, "rgba(88, 62, 34, 0.52)");
+        fillSurface(vignette, opacity * edge);
       }
     });
   }
@@ -460,8 +467,6 @@ export function createVisualEffectsPassOwner({
       config.majorStep,
       config.minorStep,
       config.labelStep,
-      config.majorWidth,
-      config.minorWidth,
     ].join("|");
     return buildTextureGraticuleGeometry(cacheKey, {
       majorStep: config.majorStep,
@@ -480,13 +485,13 @@ export function createVisualEffectsPassOwner({
       drawProjectedTextureLines(geometry.minorLines, {
         color: config.color,
         width: config.minorWidth,
-        opacity: texture.opacity * config.minorOpacity * (interactive ? 0.9 : 1),
+        opacity: gridOpacityFor(texture) * config.minorOpacity * (interactive ? 0.9 : 1),
         k,
       });
       drawProjectedTextureLines(geometry.majorLines, {
         color: config.color,
         width: config.majorWidth,
-        opacity: texture.opacity * config.majorOpacity,
+        opacity: gridOpacityFor(texture) * config.majorOpacity,
         k,
       });
     });
@@ -501,7 +506,7 @@ export function createVisualEffectsPassOwner({
         geometry.majorLines,
         config,
         k,
-        texture.opacity * clamp((config.majorOpacity * 1.25) + 0.08, 0, 0.78)
+        gridOpacityFor(texture) * clamp((config.majorOpacity * 1.25) + 0.08, 0, 0.78)
       );
     });
   }
@@ -535,7 +540,7 @@ export function createVisualEffectsPassOwner({
         drawProjectedTextureLines(geometry.minorLines, {
           color: config.color,
           width: Math.max(0.22, (Number(config.width) || 1) * 0.68),
-          opacity: texture.opacity * config.minorOpacity,
+          opacity: gridOpacityFor(texture) * config.minorOpacity,
           dash: minorDash,
           k,
         });
@@ -543,7 +548,7 @@ export function createVisualEffectsPassOwner({
       drawProjectedTextureLines(geometry.majorLines, {
         color: config.color,
         width: config.width,
-        opacity: texture.opacity * config.majorOpacity,
+        opacity: gridOpacityFor(texture) * config.majorOpacity,
         dash: majorDash,
         k,
       });
@@ -553,14 +558,14 @@ export function createVisualEffectsPassOwner({
 
   function drawEffectsPass(k, { interactive = false } = {}) {
     const texture = getTextureStyleConfig();
-    if (normalizeTextureMode(texture.mode) !== "paper") return;
+    if (materialFor(texture) === "none") return;
     if (!isBootInteractionReady()) return;
-    drawOldPaperTexture(k, { interactive });
+    drawSurfaceMaterial(k, { interactive });
   }
 
   function drawLineEffectsPass(k, { interactive = false } = {}) {
     const texture = getTextureStyleConfig();
-    const mode = String(texture.mode || "none").trim().toLowerCase();
+    const mode = gridModeFor(texture);
     if (!isBootInteractionReady()) return;
     if (mode === "graticule") {
       drawGraticuleTextureLines(k, { interactive });
@@ -573,7 +578,7 @@ export function createVisualEffectsPassOwner({
 
   function drawTextureLabelEffectsPass(k) {
     const texture = getTextureStyleConfig();
-    const mode = String(texture.mode || "none").trim().toLowerCase();
+    const mode = gridModeFor(texture);
     if (!isBootInteractionReady()) return;
     if (mode === "graticule") {
       drawGraticuleTextureLabels(k);

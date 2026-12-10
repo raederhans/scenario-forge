@@ -74,7 +74,7 @@ export function getBakePassNamesForLayer(layerId, exportUi, {
     ];
   }
   if (layerId === "line") {
-    return visibility.effects === false ? [] : ["lineEffects", "borders"];
+    return visibility.effects === false ? [] : ["lineEffects", "borders", "textureLabels"];
   }
   if (layerId === "text") {
     return textVisibility["render-labels"] === false ? [] : ["labels"];

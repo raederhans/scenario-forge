@@ -68,3 +68,19 @@ test("river detail tier changes the reusable context signature without changing 
   state.showRivers = false;
   assert.equal(at(4.9), at(5));
 });
+
+test("surface adjustments do not change grid signatures and grid changes do not invalidate material", () => {
+  const { state, policy } = createHarness();
+  state.styleConfig.texture = { surfaceMaterial: "paper", gridMode: "graticule", surfaceOpacity: 0.5, gridOpacity: 0.4 };
+  const signature = name => policy.getRenderPassSignature(name);
+  const material = signature("effects"), line = signature("lineEffects"), labels = signature("textureLabels");
+  state.styleConfig.texture.surfaceOpacity = 0.8;
+  assert.notEqual(signature("effects"), material);
+  assert.equal(signature("lineEffects"), line);
+  assert.equal(signature("textureLabels"), labels);
+  const changedMaterial = signature("effects");
+  state.styleConfig.texture.gridOpacity = 0.8;
+  assert.equal(signature("effects"), changedMaterial);
+  assert.notEqual(signature("lineEffects"), line);
+  assert.notEqual(signature("textureLabels"), labels);
+});

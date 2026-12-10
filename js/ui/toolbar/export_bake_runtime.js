@@ -109,6 +109,7 @@ export function createExportBakeRuntime({
         `dirtyRevision:${dirtyRevision}`,
         `passBorders:${String(signatures.borders || "")}`,
         `passLineEffects:${String(signatures.lineEffects || "")}`,
+        `passTextureLabels:${String(signatures.textureLabels || "")}`,
       ];
     }
     const legendDependency = exportUi.textVisibility?.legend ? JSON.stringify(getPoliticalExportLegend(runtimeState)) : "";

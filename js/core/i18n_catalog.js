@@ -7495,6 +7495,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "旧纸张",
     "en": "Old Paper"
   },
+  "Surface Material": { "zh": "表面材质", "en": "Surface Material" },
+  "Printed Paper": { "zh": "印刷纸张", "en": "Printed Paper" },
+  "Matte Paper": { "zh": "哑光纸张", "en": "Matte Paper" },
+  "Cartographic Grid": { "zh": "制图网格", "en": "Cartographic Grid" },
+  "Paper Vignette": { "zh": "边缘老化", "en": "Paper Vignette" },
   "On": {
     "zh": "开启",
     "en": "On"
