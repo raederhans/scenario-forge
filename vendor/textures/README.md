@@ -15,3 +15,11 @@ References consulted during implementation:
 - MDN `CanvasPattern.setTransform`: https://developer.mozilla.org/en-US/docs/Web/API/CanvasPattern/setTransform
 - D3 geo shapes and graticules: https://d3js.org/d3-geo/shape
 - Texture look reference only: https://everytexture.com/everytexture-com-stock-paper-texture-00078/
+
+## Procedural printed and matte surfaces
+
+Printed Paper and Matte Paper share the existing Effects render pass with Old Paper.
+The renderer generates fixed-seed transparent grain and wear tiles on demand (three
+grain profiles, one shared wear mask). Opacity and warmth are compositing parameters;
+changing them does not regenerate tiles. The vintage SVG remains a bundled local
+asset; no external scans, network assets, extra WebGL passes or pixel readback.

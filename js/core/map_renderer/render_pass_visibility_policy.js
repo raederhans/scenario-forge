@@ -10,6 +10,8 @@ export function filterEnabledRenderPassNames(passNames, {
   showCityPoints = false,
   showScenarioProjectMarkers = false,
   textureMode = "none",
+  textureSurfaceEnabled = textureMode === "paper",
+  textureGridMode = textureMode,
   dayNightEnabled = false,
   populationHeatmapEnabled = false,
 } = {}) {
@@ -18,9 +20,9 @@ export function filterEnabledRenderPassNames(passNames, {
     physicalBase: showPhysical && physicalMode !== "contours_only",
     contextBase: showPhysical || showUrban || showRivers,
     contextMarkers: showTransport || showStrategicResourceMarkers || showCityPoints || showScenarioProjectMarkers,
-    effects: textureMode === "paper",
-    lineEffects: textureMode === "graticule" || textureMode === "draft_grid",
-    textureLabels: textureMode === "graticule",
+    effects: textureSurfaceEnabled,
+    lineEffects: textureGridMode === "graticule" || textureGridMode === "draft_grid",
+    textureLabels: textureGridMode === "graticule",
     dayNight: dayNightEnabled,
   };
   return passNames.filter((name) => !(name in enabled) || !!enabled[name]);

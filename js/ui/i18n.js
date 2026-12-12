@@ -137,7 +137,7 @@ function updateUIText() {
     ["exportBtn", "Download Snapshot"],
     ["lblEditingRules", "Editing Rules"],
     ["lblTexture", "Texture"],
-    ["lblOverlay", "Overlay"],
+    ["lblOverlay", "Surface Material"],
     ["optTextureNone", "Clean"],
     ["optTexturePaper", "Old Paper"],
     ["optTextureDraftGrid", "Draft Grid"],

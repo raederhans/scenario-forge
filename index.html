@@ -1251,12 +1251,12 @@
               >
                 <h2 id="lblTexture" class="section-header" data-i18n="Texture">Texture</h2>
                 <div class="space-y-3 mt-3">
-                  <label id="lblOverlay" class="section-header-block" for="textureSelect" data-i18n="Overlay">Overlay</label>
+                  <label id="lblOverlay" class="section-header-block" for="textureSelect" data-i18n="Surface Material">Surface Material</label>
                   <select id="textureSelect" class="select-input mt-2">
                     <option id="optTextureNone" value="none" selected data-i18n="Clean">Clean</option>
                     <option id="optTexturePaper" value="paper" data-i18n="Old Paper">Old Paper</option>
-                    <option id="optTextureDraftGrid" value="draft_grid" data-i18n="Draft Grid">Draft Grid</option>
-                    <option id="optTextureGraticule" value="graticule" data-i18n="Graticule">Graticule</option>
+                    <option value="printed" data-i18n="Printed Paper">Printed Paper</option>
+                    <option value="matte" data-i18n="Matte Paper">Matte Paper</option>
                   </select>
                   <div>
                     <div class="range-row">
@@ -1294,6 +1294,26 @@
                       </div>
                       <input id="texturePaperWear" type="range" min="0" max="100" value="26" class="range-input" />
                     </div>
+                    <div>
+                      <div class="range-row">
+                        <label class="range-label" for="texturePaperVignette" data-i18n="Paper Vignette">Paper Vignette</label>
+                        <span id="texturePaperVignetteValue" class="range-value">10%</span>
+                      </div>
+                      <input id="texturePaperVignette" type="range" min="0" max="100" value="10" class="range-input" />
+                    </div>
+                  </div>
+                  <label class="section-header-block" for="textureGridSelect" data-i18n="Cartographic Grid">Cartographic Grid</label>
+                  <select id="textureGridSelect" class="select-input mt-2">
+                    <option value="none" selected data-i18n="None">None</option>
+                    <option id="optTextureDraftGrid" value="draft_grid" data-i18n="Draft Grid">Draft Grid</option>
+                    <option id="optTextureGraticule" value="graticule" data-i18n="Graticule">Graticule</option>
+                  </select>
+                  <div>
+                    <div class="range-row">
+                      <label class="range-label" for="textureGridOpacity" data-i18n="Opacity">Opacity</label>
+                      <span id="textureGridOpacityValue" class="range-value">58%</span>
+                    </div>
+                    <input id="textureGridOpacity" type="range" min="0" max="100" value="58" class="range-input" />
                   </div>
                   <div id="textureGraticuleControls" class="space-y-2 hidden">
                     <div>

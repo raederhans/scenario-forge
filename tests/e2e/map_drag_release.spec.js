@@ -119,7 +119,7 @@ for (const scenarioId of ["hoi4_1936", "tno_1962"]) {
     await chooseStyledOption(page, page.locator("#textureSelectAppSelectButton"), "paper");
     await waitForSettled(page, { scenarioId });
     await dragTo(svgPoint, expectUndoIcon, [["effects", "effectsPassRenders"], ["dayNight", "dayNightPassRenders"]]);
-    await chooseStyledOption(page, page.locator("#textureSelectAppSelectButton"), "graticule");
+    await chooseStyledOption(page, page.locator("#textureGridSelectAppSelectButton"), "graticule");
     await waitForSettled(page, { scenarioId });
     await dragTo(svgPoint, expectUndoIcon, [["textureLabels", "labelPassRenders"], ["dayNight", "dayNightPassRenders"]]);
 

@@ -25,6 +25,7 @@ import {
   normalizeExportWorkbenchUiState,
   normalizeLakeStyleConfig,
   normalizePhysicalStyleConfig,
+  normalizeTextureStyleConfig,
   normalizeTransportOverviewStyleConfig,
   normalizeTransportWorkbenchPointDeltas,
   normalizeTransportWorkbenchUiState,
@@ -578,9 +579,13 @@ export function restoreImportedStyleConfigState(
         }
       : currentStyleConfig.specialZones,
     texture: imported.texture && typeof imported.texture === "object"
-      ? {
+      ? normalizeTextureStyleConfig({
           ...(currentStyleConfig.texture || defaults.texture),
           ...imported.texture,
+          // Do not accidentally inherit independent layers while restoring a legacy project.
+          ...(Object.hasOwn(imported.texture, "mode") && !Object.hasOwn(imported.texture, "surfaceMaterial") && !Object.hasOwn(imported.texture, "gridMode")
+            ? { surfaceMaterial: undefined, surfaceOpacity: undefined, gridMode: undefined, gridOpacity: undefined }
+            : {}),
           paper: {
             ...((currentStyleConfig.texture && currentStyleConfig.texture.paper) || defaults.texture.paper),
             ...(imported.texture.paper || {}),
@@ -593,7 +598,7 @@ export function restoreImportedStyleConfigState(
             ...((currentStyleConfig.texture && currentStyleConfig.texture.draftGrid) || defaults.texture.draftGrid),
             ...(imported.texture.draftGrid || {}),
           },
-        }
+        })
       : currentStyleConfig.texture,
     dayNight: imported.dayNight && typeof imported.dayNight === "object"
       ? normalizeDayNightStyle({
