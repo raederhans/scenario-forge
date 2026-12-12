@@ -22,8 +22,8 @@
     "data/world_cities.geojson"
   ],
   "counts": {
-    "road_lines": 2030,
-    "rail_lines": 392,
+    "road_lines": 1076,
+    "rail_lines": 283,
     "major_stations": 18,
     "urban_anchor_points": 18,
     "city_points": 24,
