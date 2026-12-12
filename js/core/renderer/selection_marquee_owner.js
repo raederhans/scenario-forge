@@ -3,25 +3,50 @@ function spacedLassoPoints(a, b) {
 }
 
 export function createSelectionMarqueeOwner({
-  state, surfaceHost, getScreenPoint, isPointPickActive, query, add, warnIndexUnavailable, suppressNextClick,
+  state, surfaceHost, getScreenPoint, isPointPickActive, getTerritoryInteraction = () => null,
+  query, add, warnIndexUnavailable, suppressNextClick,
 }) {
   let session = null;
   let frame = null;
   let preview = null;
+  let spaceHeld = false;
+
+  function isAvailable(territory) {
+    return state.currentTool === "select" && !isPointPickActive(state) && !state.intensityFieldTool?.active
+      && !state.specialZoneEditor?.active && !state.operationalLineEditor?.active && !state.operationGraphicsEditor?.active
+      && !state.unitCounterEditor?.active && !state.mapLabelEditor?.active
+      && !(territory && (territory.busy || territory.sampling || state.startupReadonly
+        || state.bootBlocking || state.scenarioApplyInFlight));
+  }
+
+  function isSessionCurrent() {
+    const territory = getTerritoryInteraction();
+    const { x, y, k } = state.zoomTransform;
+    const transform = session.transform;
+    return isAvailable(territory) && territory === session.territory
+      && territory?.selectionShape === session.selectionShape && state.sceneGeneration === session.sceneGeneration
+      && x === transform.x && y === transform.y && k === transform.k;
+  }
 
   function down(event) {
+    if (session || spaceHeld || event.defaultPrevented || event.button !== 0) return false;
+    const territory = getTerritoryInteraction();
+    if (!isAvailable(territory)) return false;
+    const selectionShape = territory?.selectionShape;
     const platform = globalThis.navigator?.userAgentData?.platform || globalThis.navigator?.platform || "";
-    const modified = event.metaKey || (event.ctrlKey && !/^mac/i.test(platform));
-    if (session || event.pointerType !== "mouse" || event.button !== 0 || !modified
-      || state.currentTool !== "select" || isPointPickActive(state) || state.intensityFieldTool?.active
-      || state.specialZoneEditor?.active || state.operationalLineEditor?.active || state.operationGraphicsEditor?.active
-      || state.unitCounterEditor?.active || state.mapLabelEditor?.active) return false;
+    const modified = event.pointerType === "mouse" && (event.metaKey || (event.ctrlKey && !/^mac/i.test(platform)));
+    const type = modified ? (event.shiftKey ? "lasso" : "rect") : selectionShape;
+    if (type !== "rect" && type !== "lasso") return false;
     event.preventDefault();
     const node = surfaceHost.getInteractionRect().node();
     node.setPointerCapture(event.pointerId);
     surfaceHost.getMapContainer().focus({ preventScroll: true });
     const start = getScreenPoint(event);
-    session = { id: event.pointerId, node, type: event.shiftKey ? "lasso" : "rect", points: [start], dragging: false };
+    session = {
+      id: event.pointerId, node, type, points: [start], dragging: false, territory, selectionShape,
+      sceneGeneration: state.sceneGeneration, transform: { ...state.zoomTransform },
+      subtract: !!territory && !!event.altKey,
+    };
     return true;
   }
 
@@ -47,45 +72,53 @@ export function createSelectionMarqueeOwner({
 
   function draw() {
     frame = null;
-    const { points, type } = session;
+    const { points, type, subtract, territory } = session;
+    const color = subtract ? "#ef4444" : "#2563eb";
     preview ??= surfaceHost.getSelectionMarqueeGroup().append("path")
-      .attr("fill", "#2563eb").attr("fill-opacity", 0.14).attr("fill-rule", "evenodd")
-      .attr("stroke", "#2563eb").attr("stroke-dasharray", "5 3");
+      .attr("fill", color).attr("fill-opacity", 0.14).attr("fill-rule", "evenodd")
+      .attr("stroke", territory ? (subtract ? "#ffd2ac" : "#b9e8ff") : color)
+      .attr("stroke-dasharray", "5 3").attr("pointer-events", "none");
     const [a, b] = points;
     preview.attr("d", type === "rect" ? `M${a}H${b[0]}V${b[1]}H${a[0]}Z` : `M${points.join("L")}Z`);
   }
 
   function move(event) {
     if (!session || session.id !== event.pointerId) return false;
+    if (!isSessionCurrent()) return cancel(event);
     update(event);
     if (session.dragging && frame === null) frame = requestAnimationFrame(draw);
     return true;
   }
 
-  function cancel(event) {
-    if (!session || (event?.pointerId != null && event.pointerId !== session.id)) return false;
-    const { id, node, dragging } = session;
+  function release() {
+    const { id, node } = session;
     session = null;
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     preview?.remove();
     preview = null;
     if (node.hasPointerCapture(id)) node.releasePointerCapture(id);
-    if (dragging) suppressNextClick();
+  }
+
+  function cancel(event) {
+    if (!session || (event?.pointerId != null && event.pointerId !== session.id)) return false;
+    release();
+    suppressNextClick();
     return true;
   }
 
   function end(event) {
     if (!session || session.id !== event.pointerId) return false;
-    if (event.type !== "pointerup") return cancel(event);
+    if (event.type !== "pointerup" || !isSessionCurrent()) return cancel(event);
     update(event);
-    const { points, type, dragging } = session;
-    cancel(event);
+    const { points, type, dragging, territory, subtract, transform } = session;
+    release();
     if (dragging) {
-      const { x, y, k } = state.zoomTransform;
-      const ids = query({ type, points: points.map(([sx, sy]) => [(sx - x) / k, (sy - y) / k]) });
+      suppressNextClick();
+      const { x, y, k } = transform;
+      const ids = query({ type, points: points.map(([sx, sy]) => [(sx - x) / k, (sy - y) / k]) }, { territory });
       if (ids === null) warnIndexUnavailable();
-      else add(ids);
+      else add(ids, { subtract });
     }
     return true;
   }
@@ -96,5 +129,36 @@ export function createSelectionMarqueeOwner({
     return true;
   }
 
-  return { down, move, end, cancel, blocksZoom };
+  function setSpaceHeld(held) {
+    if (spaceHeld === held) return;
+    spaceHeld = held;
+    surfaceHost.getMapContainer()?.classList.toggle("territory-pan", held);
+  }
+
+  function handleKeyDown(event) {
+    if (event.defaultPrevented || event.key !== " " || event.altKey || event.ctrlKey || event.metaKey) return;
+    const territory = getTerritoryInteraction();
+    if (!territory?.selectionShape || !isAvailable(territory) || event.target !== surfaceHost.getMapContainer()) return;
+    event.preventDefault();
+    cancel();
+    setSpaceHeld(true);
+  }
+
+  function handleKeyUp(event) {
+    if (event.key === " ") setSpaceHeld(false);
+  }
+
+  function reset() {
+    cancel();
+    setSpaceHeld(false);
+  }
+
+  function wantsTouch() {
+    const territory = getTerritoryInteraction();
+    return !spaceHeld && !!territory?.selectionShape && isAvailable(territory);
+  }
+
+  return { down, move, end, cancel, reset, blocksZoom, handleKeyDown, handleKeyUp, wantsTouch,
+    get active() { return !!session; },
+  };
 }

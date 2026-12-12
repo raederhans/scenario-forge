@@ -31,6 +31,7 @@ import {
   ensurePaintContoursReady,
   ensureBathymetryReadyForExport,
   ensureCountryLabelsReadyForExport,
+  closeTerritoryInteraction,
 } from "../core/map_renderer/public.js";
 import { captureHistoryState, getLatestHistoryEntry, pushHistoryEntry, redoHistory, undoHistory } from "../core/history_manager.js";
 import { findNearCountryColor, getCountryColorHintText } from "../core/near_country_color_hint.js";
@@ -1431,6 +1432,7 @@ function initToolbar({ render } = {}) {
 
   const toolGuidance = createToolGuidance({ state: runtimeState, t });
   function updateToolUI() {
+    if (runtimeState.currentTool !== "select") closeTerritoryInteraction();
     toolButtons.forEach((button) => {
       const isActive = button.dataset.tool === runtimeState.currentTool;
       button.classList.toggle("is-active", isActive);

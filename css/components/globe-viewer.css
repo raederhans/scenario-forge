@@ -1,0 +1,191 @@
+@layer overrides {
+  .globe-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border: 0;
+    background: #111820;
+    color: #f1f5f9;
+    color-scheme: dark;
+    font: 500 var(--fs-sm)/1.4 var(--font-body);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    user-select: none;
+  }
+  .globe-viewer::backdrop { background: #111820; }
+  .globe-viewer[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .globe-viewer [hidden] { display: none; }
+  .globe-header, .globe-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 20px;
+  }
+  .globe-header { border-bottom: 1px solid #ffffff19; }
+  .globe-actions { display: flex; gap: 6px; }
+  .globe-actions #globePaintBtn { border: 1px solid #ffffff25; color: #f0f5fa; }
+  .globe-title {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 var(--fs-md)/1.4 var(--font-body);
+    color: inherit;
+  }
+  .globe-mode {
+    min-width: 8em;
+    text-align: right;
+    font-size: var(--fs-sm);
+    color: #b6c5d5;
+  }
+  .globe-stage {
+    display: grid;
+    position: relative;
+    place-items: center;
+    min-height: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .globe-annotations {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .globe-lasso {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .globe-lasso path {
+    fill: #58bfff30;
+    fill-rule: evenodd;
+    stroke: #b9e8ff;
+    stroke-width: 1.5px;
+    stroke-dasharray: 5 3;
+    stroke-linejoin: round;
+  }
+  .globe-lasso.is-subtract path { fill: #ffa76a30; stroke: #ffd2ac; }
+  .globe-viewer .globe-marquee.is-subtract { background: #ffa76a30; border-color: #ffd2ac; }
+  .globe-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: grab;
+  }
+  .globe-canvas:active { cursor: grabbing; }
+  .globe-canvas[data-brush]:not([data-brush=""]) { cursor: crosshair; }
+  .globe-viewer .globe-canvas.is-rotating { cursor: grab; }
+  .globe-viewer .globe-canvas.is-rotating:active { cursor: grabbing; }
+  .globe-canvas:focus-visible { outline: 1px solid #6c9ec0; outline-offset: -2px; }
+  .globe-notice { max-width: min(32em, 82vw); text-align: center; font-size: var(--fs-md); }
+  .globe-progress { width: min(240px, 70vw); height: 6px; margin-top: 16px; accent-color: #9bc8eb; }
+  .globe-hint { color: #b6c5d5; font-weight: 400; }
+  .globe-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    background: #1d2935;
+    border: 1px solid #ffffff20;
+    border-radius: var(--radius-md);
+  }
+  .globe-control {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    min-height: 36px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .globe-control:disabled { opacity: 0.4; cursor: default; }
+  .globe-control:hover:not(:disabled) { background: #ffffff13; }
+  .globe-control:focus-visible { outline: 2px solid #9bc8eb; outline-offset: -2px; }
+  .globe-control[aria-pressed] { color: #b6c5d5; }
+  .globe-control[aria-pressed="true"] { background: #33485d; color: #e0f2ff; }
+  .globe-brush {
+    box-sizing: border-box;
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    width: min(326px, calc(100% - 28px));
+    max-height: calc(100% - 28px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #17222e;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    box-shadow: 0 8px 26px #0004;
+    padding: 10px 12px 12px;
+    font: 500 13px/1.4 var(--font-body);
+  }
+  .globe-brush .gb-row { display: flex; align-items: center; gap: 5px; }
+  .gb-header > strong { font-size: 15px; margin-right: auto; }
+  .gb-header .globe-control { min-height: 32px; padding-inline: 8px; }
+  .gb-modes { margin: 8px 0 12px; padding: 3px; background: #233445; border-radius: 7px; }
+  .gb-modes .globe-control { flex: 1; padding-inline: 3px; }
+  .gb-modes .globe-control[aria-pressed=true] { background: #add7f5; color: #162537; }
+  .gb-palette { justify-content: space-between; flex-wrap: wrap; }
+  .gb-current { color: #f0f5fa; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .gb-color, .gb-swatch {
+    width: 27px;
+    height: 27px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #ffffff40;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .gb-color::-webkit-color-swatch-wrapper { padding: 0; }
+  .gb-color::-webkit-color-swatch { border: none; border-radius: 4px; }
+  .gb-swatch[aria-pressed=true], .gb-swatch:hover, .globe-brush :focus-visible { outline: 2px solid #c7e9ff; outline-offset: 1px; }
+  .gb-protect { color: #c4d7e8; margin-top: 12px; padding-top: 10px; border-top: 1px solid #ffffff25; cursor: pointer; }
+  .gb-protect input { accent-color: #add7f5; margin: 0 2px 0 0; }
+  .globe-percent { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
+  #globeResetBtn { border-left: 1px solid #ffffff24; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+  @media (max-width: 620px) {
+    .globe-header, .globe-footer { gap: 6px; padding: 8px; }
+    .globe-mode { min-width: 0; flex-shrink: 0; }
+    .globe-footer { flex-direction: column-reverse; }
+    .globe-hint { font-size: var(--fs-xs); }
+    .globe-control { min-height: 42px; min-width: 42px; }
+    .globe-control[aria-pressed] span { display: none; }
+    .globe-brush { top: auto; bottom: 6px; left: 6px; width: calc(100% - 12px); }
+    .gb-modes .globe-control[aria-pressed] span { display: inline; }
+    .globe-brush .gb-swatches { flex: 1; justify-content: flex-end; }
+    .gb-swatch { width: clamp(22px, 7vw, 32px); height: 32px; }
+  }
+  @media (max-width: 365px) {
+    #globeResetBtn span { display: none; }
+  }
+  @media (max-height: 480px) {
+    .globe-header, .globe-footer { padding-block: 2px; }
+    .globe-hint { display: none; }
+  }
+}

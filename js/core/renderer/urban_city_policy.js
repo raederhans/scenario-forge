@@ -23,7 +23,7 @@ import { getRegionalLayerFilter } from "./regional_layer_filter.js";
 
 // Yield after every merge write, including tail copies: a large sorted run
 // must remain interruptible even when the comparator always prefers one side.
-function* stableSortCityEntries(entries, compare) {
+export function* stableSortCityEntries(entries, compare) {
   let source = entries;
   let target = new Array(entries.length);
   for (let width = 1; width < entries.length; width *= 2) {

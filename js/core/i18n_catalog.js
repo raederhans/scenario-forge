@@ -4238,6 +4238,285 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "导出失败：可用内存不足。请降低导出分辨率（例如 2× → 1×），关闭高占用页签后重试。",
     "en": "Export failed: not enough available memory. Reduce export resolution (for example 2× → 1×), close heavy tabs, then retry."
   },
+  "Countries and territories": {
+    "zh": "国家与领土",
+    "en": "Countries and territories"
+  },
+  "Country dossier": {
+    "zh": "国家档案",
+    "en": "Country dossier"
+  },
+  "Edit parcels": {
+    "zh": "批量调整",
+    "en": "Edit parcels"
+  },
+  "Click": {
+    "zh": "点选",
+    "en": "Click"
+  },
+  "Box": {
+    "zh": "框选",
+    "en": "Box"
+  },
+  "Lasso": {
+    "zh": "套索",
+    "en": "Lasso"
+  },
+  "Add ring": {
+    "zh": "扩一圈",
+    "en": "Add ring"
+  },
+  "Add one ring of parcels sharing a border, including across countries.": {
+    "zh": "沿共边向外扩选一圈，可跨国界。",
+    "en": "Add one ring of parcels sharing a border, including across countries."
+  },
+  "Remove last ring": {
+    "zh": "撤回一圈",
+    "en": "Remove last ring"
+  },
+  "Select parcels": {
+    "zh": "选择地块",
+    "en": "Select parcels"
+  },
+  "Added {count} parcels": {
+    "zh": "本圈新增 {count} 块",
+    "en": {
+      "one": "Added {count} parcel",
+      "other": "Added {count} parcels"
+    }
+  },
+  "No parcel centers inside the selection.": {
+    "zh": "范围内没有地块中心，请扩大选区。",
+    "en": "No parcel centers inside the selection."
+  },
+  "No more adjacent land parcels.": {
+    "zh": "没有更多共边的陆地地块。",
+    "en": "No more adjacent land parcels."
+  },
+  "Could not load adjacent parcels.": {
+    "zh": "未能加载相邻地块，请重试。",
+    "en": "Could not load adjacent parcels."
+  },
+  "Drag to add · Alt-drag to subtract · Space-drag to rotate": {
+    "zh": "拖动加选 · Alt 拖动减选 · 空格拖动旋转",
+    "en": "Drag to add · Alt-drag to subtract · Space-drag to rotate"
+  },
+  "Drag to add · Alt-drag to subtract · Space-drag to pan": {
+    "zh": "拖动加选 · Alt 拖动减选 · 空格拖动平移",
+    "en": "Drag to add · Alt-drag to subtract · Space-drag to pan"
+  },
+  "Parcels are selected by their center · Scroll to zoom": {
+    "zh": "按地块中心选取 · 滚轮缩放",
+    "en": "Parcels are selected by their center · Scroll to zoom"
+  },
+  "Select whole country": {
+    "zh": "选全境",
+    "en": "Select whole country"
+  },
+  "Pick destination on map": {
+    "zh": "在地图上点选接收国",
+    "en": "Pick destination on map"
+  },
+  "Transfer": {
+    "zh": "转交",
+    "en": "Transfer"
+  },
+  "Restore parcels": {
+    "zh": "恢复原状",
+    "en": "Restore parcels"
+  },
+  "Click the destination country on the map.": {
+    "zh": "在地图上点选接收国，已选地块会保留。",
+    "en": "Click the destination country on the map."
+  },
+  "Click a country to open its dossier.": {
+    "zh": "点击地图上的国家，查看国家档案。",
+    "en": "Click a country to open its dossier."
+  },
+  "Click parcels to toggle them. Ctrl-drag to select, drag to rotate.": {
+    "zh": "点击可多选，再点取消。Ctrl 拖动框选，直接拖动旋转。",
+    "en": "Click parcels to toggle them. Ctrl-drag to select, drag to rotate."
+  },
+  "Click parcels to toggle them, or Ctrl-drag to select an area.": {
+    "zh": "逐块点击可多选，再点取消。按住 Ctrl 拖动框选。",
+    "en": "Click parcels to toggle them, or Ctrl-drag to select an area."
+  },
+  "Territory tools unavailable": {
+    "zh": "暂时无法使用领土工具，请稍后重试。",
+    "en": "Territory tools unavailable"
+  },
+  "Several countries share this color. Give the destination a unique color first.": {
+    "zh": "多个国家共用此色，请先为接收国设置独立的国家色。",
+    "en": "Several countries share this color. Give the destination a unique color first."
+  },
+  "Choose a valid country color.": {
+    "zh": "请选择有效的国家色。",
+    "en": "Choose a valid country color."
+  },
+  "Could not open the country dossier.": {
+    "zh": "国家档案暂时无法打开。",
+    "en": "Could not open the country dossier."
+  },
+  "Pick a parcel owned by the destination country.": {
+    "zh": "请点选接收国所属的陆地。",
+    "en": "Pick a parcel owned by the destination country."
+  },
+  "Choose a land parcel.": {
+    "zh": "请选择可调整的陆地。",
+    "en": "Choose a land parcel."
+  },
+  "Finding parcels…": {
+    "zh": "正在查找地块…",
+    "en": "Finding parcels…"
+  },
+  "Could not load the entire country.": {
+    "zh": "未能加载全国地块，请重试。",
+    "en": "Could not load the entire country."
+  },
+  "Edit undone": {
+    "zh": "已撤销调整",
+    "en": "Edit undone"
+  },
+  "Edit redone": {
+    "zh": "已重做调整",
+    "en": "Edit redone"
+  },
+  "No parcels changed. Check the selection and paint protection.": {
+    "zh": "未更改地块，请检查所选范围和涂色保护设置。",
+    "en": "No parcels changed. Check the selection and paint protection."
+  },
+  "Changed {count} · Skipped {skipped}": {
+    "zh": "已调整 {count} 块，跳过 {skipped} 块",
+    "en": "Changed {count} · Skipped {skipped}"
+  },
+  "Changed {count} parcels": {
+    "zh": "已调整 {count} 个地块",
+    "en": "Changed {count} parcels"
+  },
+  "Updating globe…": {
+    "zh": "正在更新地球仪…",
+    "en": "Updating globe…"
+  },
+  "Click a country for details · Drag to rotate · Scroll to zoom": {
+    "zh": "点击国家查看档案 · 拖动旋转 · 滚轮或双指缩放",
+    "en": "Click a country for details · Drag to rotate · Scroll to zoom"
+  },
+  "Edits applied. Reopen the globe to refresh the map.": {
+    "zh": "调整已写入项目，请重新打开地球仪以刷新地图。",
+    "en": "Edits applied. Reopen the globe to refresh the map."
+  },
+  "Regional map": {
+    "zh": "区域地图",
+    "en": "Regional map"
+  },
+  "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools": {
+    "zh": "Ctrl+Z 撤销 · Ctrl+Y 重做 · Esc 退出调整",
+    "en": "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools"
+  },
+  "Select by region": {
+    "zh": "按行政区选择",
+    "en": "Select by region"
+  },
+  "{region} · {count} parcels": {
+    "zh": "{region} · {count} 块",
+    "en": "{region} · {count} parcels"
+  },
+  "Choose destination country": {
+    "zh": "选择接收国",
+    "en": "Choose destination country"
+  },
+  "Confirm transfer": {
+    "zh": "确认转交",
+    "en": "Confirm transfer"
+  },
+  "Preview · {count}": {
+    "zh": "预览 · {count} 块",
+    "en": "Preview · {count}"
+  },
+  "{count} unchanged": {
+    "zh": "{count} 块保持原状",
+    "en": "{count} unchanged"
+  },
+  "Could not load administrative regions.": {
+    "zh": "暂时无法加载行政区。",
+    "en": "Could not load administrative regions."
+  },
+  "The selection changed. Review the updated preview before confirming.": {
+    "zh": "转交范围或颜色已变化，请查看最新预览后再确认。",
+    "en": "The selection changed. Review the updated preview before confirming."
+  },
+  "Adjust the selection or change the destination. Esc cancels the preview.": {
+    "zh": "可继续调整选区或更换接收国，按 Esc 取消预览。",
+    "en": "Adjust the selection or change the destination. Esc cancels the preview."
+  },
+  "Drag to rotate · Scroll to zoom · Esc cancel preview": {
+    "zh": "拖动旋转 · 滚轮缩放 · Esc 取消预览",
+    "en": "Drag to rotate · Scroll to zoom · Esc cancel preview"
+  },
+  "Paint parcels": {
+    "zh": "地块涂色",
+    "en": "Paint parcels"
+  },
+  "Drag to paint · Alt to pick a color · Space-drag to rotate · Esc to exit": {
+    "zh": "拖动涂色 · Alt 取色 · 空格拖动旋转 · Esc 退出",
+    "en": "Drag to paint · Alt to pick a color · Space-drag to rotate · Esc to exit"
+  },
+  "Click land to pick its color · Space-drag to rotate · Esc to exit": {
+    "zh": "点击地块取色 · 空格拖动旋转 · Esc 退出",
+    "en": "Click land to pick its color · Space-drag to rotate · Esc to exit"
+  },
+  "Drag to restore parcels · Space-drag to rotate · Esc to exit": {
+    "zh": "拖动恢复地块 · 空格拖动旋转 · Esc 退出",
+    "en": "Drag to restore parcels · Space-drag to rotate · Esc to exit"
+  },
+  "Bake Globe": {
+    "zh": "生成地球仪",
+    "en": "Bake Globe"
+  },
+  "Globe preview": {
+    "zh": "地球仪预览",
+    "en": "Globe preview"
+  },
+  "Read only": {
+    "zh": "只读",
+    "en": "Read only"
+  },
+  "Back to editor": {
+    "zh": "返回编辑器",
+    "en": "Back to editor"
+  },
+  "Drag to rotate · Scroll or pinch to zoom": {
+    "zh": "拖动旋转 · 滚轮或双指缩放",
+    "en": "Drag to rotate · Scroll or pinch to zoom"
+  },
+  "Use the arrow keys to rotate, + and − to zoom, and Home to reset.": {
+    "zh": "用方向键旋转，按加减键缩放，按 Home 键复位。",
+    "en": "Use the arrow keys to rotate, + and − to zoom, and Home to reset."
+  },
+  "Preparing globe…": {
+    "zh": "正在准备全球地图…",
+    "en": "Preparing globe…"
+  },
+  "Baking globe…": {
+    "zh": "正在生成地球仪…",
+    "en": "Baking globe…"
+  },
+  "Could not open the globe. Try again.": {
+    "zh": "无法打开地球仪，请重试。",
+    "en": "Could not open the globe. Try again."
+  },
+  "Globe preview requires WebGL 2. Check hardware acceleration and try again.": {
+    "zh": "地球仪需要 WebGL 2，请检查浏览器的硬件加速设置后重试。",
+    "en": "Globe preview requires WebGL 2. Check hardware acceleration and try again."
+  },
+  "The map is not ready. Wait for it to load and try again.": {
+    "zh": "地图数据尚未就绪，请在加载完成后重试。",
+    "en": "The map is not ready. Wait for it to load and try again."
+  },
+  "Regional map · Read only": {
+    "zh": "区域地图 · 只读",
+    "en": "Regional map · Read only"
+  },
   "Export image": {
     "zh": "导出图片",
     "en": "Export image"

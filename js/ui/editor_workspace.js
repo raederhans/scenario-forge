@@ -1,6 +1,8 @@
 import { createButton } from "./components/button.js";
+import { showToast } from "./components/toast.js";
 import { createUiIcon, setUiIcon } from "./components/ui_icons.js";
 import { initCommandPalette, shortcuts, formatShortcut, shortcutLabel } from "./command_palette.js";
+import { toggleFlatTerritoryTools } from "./territory_tools.js";
 
 // Reuse panes already mounted in the workspace. Remaining legacy panes move
 // with their element references, event handlers, and native form contracts.
@@ -686,6 +688,30 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   inspectorToggle.setAttribute("aria-label", t("Inspector", "ui"));
   inspectorToggle.dataset.i18nAriaLabel = "Inspector";
   setUiIcon(inspectorToggle, "panel-right");
+  const territory = button("", "workspaceTerritoryBtn", () => toggleFlatTerritoryTools(territory));
+  territory.title = t("Countries and territories", "ui");
+  territory.dataset.i18nTitle = "Countries and territories";
+  territory.setAttribute("aria-expanded", "false");
+  territory.append(createUiIcon("territory", { doc: documentRef }), make("span", "", "Countries and territories"));
+  topActions.append(territory);
+  const globe = button("", "workspaceGlobeBtn", async () => {
+    if (globe.getAttribute("aria-busy") === "true") return;
+    globe.setAttribute("aria-busy", "true");
+    try {
+      const { openGlobePreview } = await import("./globe/globe_preview.js");
+      openGlobePreview(globe);
+    } catch (error) {
+      console.error("[globe] Preview unavailable", error);
+      showToast(t("Could not open the globe. Try again.", "ui"), { tone: "error" });
+    } finally {
+      globe.removeAttribute("aria-busy");
+    }
+  });
+  globe.setAttribute("aria-haspopup", "dialog");
+  globe.title = t("Bake Globe", "ui");
+  globe.dataset.i18nTitle = "Bake Globe";
+  globe.append(createUiIcon("globe", { doc: documentRef }), make("span", "", "Bake Globe"));
+  topActions.append(globe);
   for (const id of ["workspaceExportBtn", "workspaceSaveBtn"]) move(id, topActions);
   const divider = make("span", "editor-project-divider");
   divider.setAttribute("aria-hidden", "true");
@@ -697,7 +723,8 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       .map(({ action, label, keys, group }) => ({ key: action, label, shortcut: formatShortcut(keys),
         button: get(action === "text" ? "toolMapTextBtn" : action), group })),
     ...[
-      ["workspaceSaveBtn", "Save project"], ["workspaceExportBtn", "Export image"],
+      ["workspaceSaveBtn", "Save project"], ["workspaceExportBtn", "Export image"], ["workspaceGlobeBtn", "Bake Globe"],
+      ["workspaceTerritoryBtn", "Countries and territories"],
       ["quickReexportBtn", "Export with last settings"],
       ["btnToggleLang", "Switch language"], ["scenarioGuideBtn", "User guide"],
     ].map(([key, label]) => ({ key, label, button: get(key), group: "Project" })),

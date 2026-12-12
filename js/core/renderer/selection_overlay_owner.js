@@ -1,9 +1,11 @@
 import { t } from "../i18n.js";
+import { normalizeHexColor } from "../color_hex_utils.js";
 
 export function createSelectionOverlayOwner({
   getOverlayProjectionSignature,
   getTopologyRevision,
   getDevSelectionIds,
+  getTerritoryPreview = () => null,
   getInspectorSelection,
   getLandFeatures,
   getLandIndex,
@@ -52,15 +54,19 @@ export function createSelectionOverlayOwner({
     ]);
   }
 
-  function getDevSelectionOverlaySignature() {
+  function getDevSelectionOverlaySignature(preview) {
     const ids = getDevSelectionIds();
+    const previewIds = preview?.featureIds;
     return [
       getOverlayProjectionSignature(),
       ids,
       ids?.length || 0,
       Number(getTopologyRevision() || 0),
       getLandFeatures()?.length || 0,
-      ids?.length > 50 ? getSelectionBoundaryRevision() : 0,
+      ids?.length > 50 || previewIds?.length ? getSelectionBoundaryRevision() : 0,
+      preview?.color,
+      previewIds,
+      previewIds?.length || 0,
     ];
   }
 
@@ -104,48 +110,80 @@ export function createSelectionOverlayOwner({
     }
   }
 
-  function renderDevSelectionOverlay() {
-    if (!getDevGroup() || !getPath()) return;
-    const orderedIds = normalizeIds(getDevSelectionIds());
+  function buildTerritoryPreviewData(orderedIds, features, path) {
+    if (!features.length) return [];
+    const fillPath = path({ type: "FeatureCollection", features });
+    if (!fillPath) return [];
+    const overlayData = [{ previewPart: "fill", devSelectionKey: "preview-fill", path: fillPath }];
+    // The paint contour graph removes interior seams between changed parcels.
+    // While it builds, use topology when available and keep the painted area visible.
+    const boundary = getSelectionBoundary(new Set(orderedIds));
+    let outlinePath = boundary && path(boundary);
+    if (!outlinePath && features.length <= 50) {
+      const merged = buildDevSelectionOverlayData(orderedIds, features);
+      if (merged.length === 1) outlinePath = path(merged[0]);
+    }
+    if (outlinePath) {
+      for (const previewPart of ["halo", "outline"]) {
+        overlayData.push({ previewPart, devSelectionKey: `preview-${previewPart}`, path: outlinePath });
+      }
+    }
+    return overlayData;
+  }
+
+  function renderDevSelectionOverlay(preview = getTerritoryPreview()) {
+    const group = getDevGroup();
+    const path = getPath();
+    if (!group || !path) return;
+    const previewColor = preview?.featureIds?.length ? normalizeHexColor(preview.color) : null;
+    const orderedIds = normalizeIds(previewColor ? preview.featureIds : getDevSelectionIds());
+    const landIndex = getLandIndex();
     const data = orderedIds
-      .map((featureId) => getLandIndex()?.get(featureId) || null)
+      .map((featureId) => landIndex?.get(featureId) || null)
       .filter(Boolean);
     const outlineOnly = orderedIds.length > 50;
     let overlayData;
-    if (outlineOnly) {
+    if (previewColor) {
+      overlayData = buildTerritoryPreviewData(orderedIds, data, path);
+    } else if (outlineOnly) {
       const geometry = getSelectionBoundary(new Set(orderedIds), { adoptPassive: true });
       if (geometry) {
         overlayData = [true, false].map(halo => ({ type: "Feature", geometry, halo,
           devSelectionKey: halo ? "boundary-halo" : "boundary" }));
       } else {
-        const [[x0, y0], [x1, y1]] = getPath().bounds({ type: "FeatureCollection", features: data });
+        const [[x0, y0], [x1, y1]] = path.bounds({ type: "FeatureCollection", features: data });
         overlayData = Number.isFinite(x0) ? [{ devSelectionKey: "bounds", path: `M${x0},${y0}H${x1}V${y1}H${x0}Z` }] : [];
       }
     } else {
       overlayData = buildDevSelectionOverlayData(orderedIds, data);
     }
 
-    const selection = getDevGroup()
+    const selection = group
       .selectAll("path.dev-selected-feature")
       .data(overlayData, (feature, index) => feature?.devSelectionKey || getFeatureId(feature) || `dev-selection-${index}`);
 
     selection
       .enter()
       .append("path")
-      .attr("class", "dev-selected-feature")
       .attr("role", "presentation")
       .attr("aria-hidden", "true")
       .attr("vector-effect", "non-scaling-stroke")
       .merge(selection)
-      .attr("d", outlineOnly ? d => d.path ?? getPath()(d) : getPath())
-      .attr("fill", outlineOnly ? "none" : "rgba(14, 165, 233, 0.14)")
-      .attr("stroke", d => d.halo ? "rgba(255, 255, 255, 0.55)" : "rgba(14, 165, 233, 0.94)")
-      .attr("stroke-width", d => d.halo ? 3.85 : 1.35);
+      .attr("class", d => d.previewPart ? `dev-selected-feature territory-preview-${d.previewPart}` : "dev-selected-feature")
+      .attr("d", d => d.path ?? path(d))
+      .attr("fill", d => d.previewPart === "fill" ? previewColor
+        : previewColor || outlineOnly ? "none" : "rgba(14, 165, 233, 0.14)")
+      .attr("fill-opacity", previewColor ? 0.78 : null)
+      .attr("stroke", d => {
+        if (d.previewPart) return { fill: "none", halo: "#ffffff", outline: "#15283b" }[d.previewPart];
+        return d.halo ? "rgba(255, 255, 255, 0.55)" : "rgba(14, 165, 233, 0.94)";
+      })
+      .attr("stroke-width", d => d.previewPart === "halo" || d.halo ? 3.85 : 1.35);
 
     selection.exit().remove();
-    getDevGroup()
-      .attr("aria-hidden", data.length ? "false" : "true")
-      .attr("aria-label", data.length ? t("{count} parcels selected", "ui", { count: data.length }) : null);
+    group
+      .attr("aria-hidden", overlayData.length ? "false" : "true")
+      .attr("aria-label", overlayData.length ? t("{count} parcels selected", "ui", { count: data.length }) : null);
   }
 
   function renderInspectorHighlightOverlay() {
@@ -222,10 +260,11 @@ export function createSelectionOverlayOwner({
     const group = getDevGroup();
     const path = getPath();
     if (!group || !path) return;
-    const signature = getDevSelectionOverlaySignature();
+    const preview = getTerritoryPreview();
+    const signature = getDevSelectionOverlaySignature(preview);
     if (!force && !isDevDirty() && group === lastDevGroup && path === lastDevPath
       && signature.every((value, index) => value === lastDevSignature[index])) return;
-    renderDevSelectionOverlay();
+    renderDevSelectionOverlay(preview);
     markDevClean();
     lastDevSignature = signature;
     lastDevGroup = group;

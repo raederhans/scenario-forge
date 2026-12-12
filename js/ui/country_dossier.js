@@ -1,10 +1,19 @@
 import { state } from "../core/state.js";
 import { subscribeChanges } from "../core/state/changes.js";
-import { on, off, STATE_BUS_EVENTS } from "../core/state/index.js";
-import { getDossierPartyIdeology } from "./country_dossier_terms.js";
-import { getCountryProfileImagePath, getRulingParty, setDataImageSource } from "../core/country_profiles.js";
+import { callRuntimeHook, on, off, STATE_BUS_EVENTS } from "../core/state/index.js";
+import { getDossierHeader, getDossierPartyIdeology, getScenarioSubjectKindLabel } from "./country_dossier_terms.js";
+import {
+  getCountryProfileImagePath, getEffectivePolicies, getLoadedCountryProfiles, getRulingParty,
+  getUnificationFlag, loadCountryProfiles, setDataImageSource,
+} from "../core/country_profiles.js";
+import { estimateCountryFigures } from "../core/country_profile_estimates.js";
+import {
+  redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
+} from "../core/country_profile_override_commands.js";
+import { getCityOverrideId } from "../core/city_name_overrides.js";
+import { normalizeCountryCodeAlias } from "../core/country_code_aliases.js";
 import { resolveDataUrl } from "../core/data_base_url.js";
-import { t } from "../core/i18n.js";
+import { getOwnershipDisplayName, t } from "../core/i18n.js";
 import { setUiIcon } from "./components/ui_icons.js";
 import { keyboardChord } from "./command_palette.js";
 import {
@@ -39,6 +48,7 @@ const POLICY_GROUP_LABELS = {
 };
 const SVG_NS = "http://www.w3.org/2000/svg";
 let activeDossier = null;
+let dossierRequest = 0;
 
 function el(tag, className = "", text = "") {
   const node = document.createElement(tag);
@@ -96,7 +106,7 @@ const FIGURE_FORMATS = {
   military_factories: (value) => [formatFactories(value), ""],
 };
 
-function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor = null }) {
+function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor = null, readOnly = false }) {
   const text = (value) => value?.[zh ? "zh" : "en"] || "";
   const tr = (key) => t(key, "ui");
   const currentPolicies = () => editor?.getPolicies() || profile.policies;
@@ -302,7 +312,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
       const enforcement = typeof effectiveness === "string" ? text(doc.enforcement[effectiveness]) : `${effectiveness}%`;
       card.appendChild(el("em", "", enforcement));
     }
-    if (editor && options.length > 1) card.appendChild(controls(category, position, options.length));
+    if (editor && !readOnly && options.length > 1) card.appendChild(controls(category, position, options.length));
     card.title = options.map((option) => text(option.name)).join(" / ");
     policyCards.set(category, { card, filled });
     return card;
@@ -313,7 +323,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   const resetAllButtons = [];
   // 放在标题旁而不是标题里，标题的可访问名称保持干净。
   const resetAll = (header) => {
-    if (!editor) return;
+    if (!editor || readOnly) return;
     const node = button("cd-reset-all", tr("Restore all opening levels"), tr("Restore all opening levels"), "reset-all");
     node.hidden = !editor.hasAdjustments();
     node.addEventListener("click", () => editor.resetAll());
@@ -423,7 +433,11 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   return { body, refreshPolicies, setEstimate };
 }
 
-const getRings = ({ type, coordinates }) => (type === "Polygon" ? coordinates : coordinates.flat());
+function getRings(geometry) {
+  if (geometry.type === "Polygon") return geometry.coordinates;
+  if (geometry.type === "MultiPolygon") return geometry.coordinates.flat();
+  return [];
+}
 
 // 几何的经纬范围是否伸进以 center 为圆心的视野。
 function isInView(geometry, [lon, lat], radius) {
@@ -446,15 +460,18 @@ function drawTerritory(canvas, { features, owned, color }) {
   const ratio = Math.min(2, globalThis.devicePixelRatio || 1);
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
-  if (!owned.length || !width || !height) return;
+  if (!owned.length || !width || !height || !d3) return;
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   const context = canvas.getContext("2d");
+  if (!context) return;
   context.scale(ratio, ratio);
   const center = d3.geoCentroid(territory);
+  if (!center.every(Number.isFinite)) return;
   const projection = d3.geoAzimuthalEqualArea().rotate([-center[0], -center[1]])
     .fitExtent([[width * 0.56, 14], [width * 0.96, height - 14]], territory);
   const scale = projection.scale();
+  if (!Number.isFinite(scale) || scale <= 0) return;
   const [originX, originY] = projection(center);
   // 半个像素以内的细节在缩略图上看不出来；投影对侧的地块会被拉成环，不画。
   const tolerance = 30 / scale;
@@ -468,7 +485,7 @@ function drawTerritory(canvas, { features, owned, color }) {
         last = point;
         return true;
       }).map((point) => projection(point));
-      if (points.some(([x, y]) => Math.hypot(x - originX, y - originY) > farSide)) return;
+      if (!points.length || points.some(([x, y]) => Math.hypot(x - originX, y - originY) > farSide)) return;
       // 子路径上万时 closePath 极慢，直接连回起点。
       context.moveTo(...points.at(-1));
       points.forEach(([x, y]) => context.lineTo(x, y));
@@ -489,17 +506,103 @@ function drawTerritory(canvas, { features, owned, color }) {
   drawLand(owned, color);
 }
 
+function getCapitalName(code) {
+  const override = state.capitalOverrides?.[code];
+  if (override?.cityId === null) return "";
+  const cities = callRuntimeHook(state, "getEffectiveCityCollectionFn")?.features || [];
+  const capital = cities.find(feature => override
+    ? getCityOverrideId(feature) === override.cityId
+    : feature.properties?.__city_capital_tags?.includes(code));
+  if (!capital) return "";
+  const id = getCityOverrideId(capital);
+  const props = capital.properties;
+  const language = state.currentLanguage === "zh" ? "zh" : "en";
+  return state.cityNameOverrides?.[id]?.[language] || props.__city_display_name_override?.[language]
+    || props.__city_locale?.[language] || props[`label_${language}`] || props[`name_${language}`] || props.name || id;
+}
+
+function getCountryTerritory(code) {
+  const features = [];
+  const owned = [];
+  for (const [id, feature] of state.landIndex || []) {
+    if (feature?.geometry?.type !== "Polygon" && feature?.geometry?.type !== "MultiPolygon") continue;
+    features.push(feature);
+    if (callRuntimeHook(state, "resolveBorderIdentityFn", id, feature) === code) owned.push(feature);
+  }
+  return { features, owned };
+}
+
+function getDossierPolicyEditor(code, doc, profile) {
+  if (!profile.policies) return null;
+  const opening = getEffectivePolicies(profile, {}, code, doc);
+  const getPolicies = () => getEffectivePolicies(profile, state.countryProfileOverrides, code, doc);
+  return {
+    getPolicies,
+    isAdjusted: category => getPolicies()[category]?.[0] !== opening[category]?.[0],
+    hasAdjustments: () => Object.entries(getPolicies()).some(([category, value]) => value[0] !== opening[category]?.[0]),
+    step(category, delta) {
+      const position = getPolicies()[category]?.[0];
+      if (Number.isInteger(position)) setCountryPolicyLevel(code, category, position + delta);
+    },
+    reset: category => resetCountryPolicyLevel(code, category),
+    resetAll: () => resetCountryPolicyLevels(code),
+    undo: undoCountryPolicyChange,
+    redo: redoCountryPolicyChange,
+  };
+}
+
+/** Opens the same dossier from a map hit or the inspector. A supplied host must be an open dialog. */
+export async function openCountryDossierForCode(rawCode, options = {}) {
+  const code = /^color:#[0-9a-f]{6}$/i.test(rawCode) ? rawCode.toLowerCase() : normalizeCountryCodeAlias(rawCode);
+  if (!code) return null;
+  const { host, trigger, signal, isCurrent, readOnly = !!host } = options;
+  const canOpen = () => !signal?.aborted && (!host || (host.open && host.isConnected)) && (!isCurrent || isCurrent());
+  if (!canOpen()) return null;
+  const request = ++dossierRequest;
+  const { activeScenarioId: scenarioId, projectFileBinding } = state;
+  const doc = getLoadedCountryProfiles(scenarioId) || await loadCountryProfiles(scenarioId);
+  if (request !== dossierRequest || !canOpen() || scenarioId !== state.activeScenarioId
+    || projectFileBinding !== state.projectFileBinding) return null;
+  const profile = doc?.countries?.[code] || null;
+  const country = state.scenarioCountriesByTag?.[code];
+  const name = (typeof options.name === "function" ? options.name() : options.name) || getOwnershipDisplayName(code);
+  const flagUrl = options.flagUrl || getUnificationFlag(state, code) || getCountryProfileImagePath(scenarioId, profile?.flag);
+  const rawColor = options.color || state.sovereignBaseColors?.[code] || state.countryPalette?.[code] || country?.color_hex
+    || (code.startsWith("color:") && code.slice(6)) || "#9daaaa";
+  const lightColor = globalThis.d3?.hcl(rawColor);
+  if (lightColor) lightColor.l = Math.max(lightColor.l, 50);
+  const capital = typeof options.capitalName === "function" ? options.capitalName() : options.capitalName;
+  const header = getDossierHeader(state, code, capital || getCapitalName(code));
+  if (!profile) {
+    header.facts.unshift(code);
+    if (country?.subject_kind && country.parent_owner_tag) {
+      header.facts.push(getScenarioSubjectKindLabel({ ...country, code }, getOwnershipDisplayName(country.parent_owner_tag)));
+    }
+  }
+  return openCountryDossier({
+    scenarioId, doc, profile, name, flagUrl, host, trigger, signal, readOnly,
+    zh: state.currentLanguage === "zh", color: lightColor?.formatHex() || rawColor,
+    ...header,
+    reopen: () => openCountryDossierForCode(code, options),
+    getTerritory: options.getTerritory || (() => getCountryTerritory(code)),
+    editor: profile ? getDossierPolicyEditor(code, doc, profile) : null,
+    estimateFigures: profile ? () => estimateCountryFigures(state, { scenarioId, doc, code }) : null,
+  });
+}
+
 export function openCountryDossier({
   scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory,
-  editor = null, estimateFigures = null,
+  editor = null, estimateFigures = null, host = null, trigger = null, signal, readOnly = !!host,
 }) {
+  if (signal?.aborted || (host && (!host.open || !host.isConnected))) return null;
   activeDossier?.close();
   const styled = loadStyles();
-  const previouslyFocused = captureFocusOrigin(document);
-  const overlay = el("div", "country-dossier-overlay");
+  const previouslyFocused = trigger || captureFocusOrigin(document);
+  const overlay = el(host ? "dialog" : "div", "country-dossier-overlay");
   const dialog = el("div", "country-dossier");
+  const modal = host ? overlay : dialog;
   dialog.style.setProperty("--cd-nation", color);
-  applyDialogContract(dialog, { labelledBy: "countryDossierTitle" });
+  applyDialogContract(modal, { labelledBy: "countryDossierTitle" });
 
   const header = el("header", "cd-header");
   const map = el("canvas", "cd-map");
@@ -522,16 +625,17 @@ export function openCountryDossier({
   closeButton.setAttribute("aria-label", t("Close", "ui"));
   setUiIcon(closeButton, "close");
   header.append(copy, closeButton);
-  const view = createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor });
-  dialog.append(header, view.body);
+  const view = profile ? createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly }) : null;
+  dialog.appendChild(header);
+  if (view) dialog.appendChild(view.body);
   overlay.appendChild(dialog);
-  document.body.appendChild(overlay);
+  (host || document.body).appendChild(overlay);
 
   const projectBinding = state.projectFileBinding;
   // 估算是异步的：只采用本弹窗最近一次请求的结果。
   let estimateRequest = 0;
   const refreshEstimate = () => {
-    if (!estimateFigures) return;
+    if (!estimateFigures || !view) return;
     const request = ++estimateRequest;
     Promise.resolve(estimateFigures()).then((estimate) => {
       if (request === estimateRequest && activeDossier?.dialog === dialog) view.setEstimate(estimate);
@@ -549,7 +653,7 @@ export function openCountryDossier({
     globalThis.requestAnimationFrame(() => {
       refreshQueued = false;
       if (activeDossier?.dialog !== dialog) return;
-      view.refreshPolicies();
+      view?.refreshPolicies();
       refreshEstimate();
     });
   });
@@ -557,7 +661,7 @@ export function openCountryDossier({
     if (state.activeScenarioId !== scenarioId) close();
     else if ((state.currentLanguage === "zh") !== zh) {
       close();
-      reopen();
+      reopen?.();
     }
   };
   on(STATE_BUS_EVENTS.RENDER_COUNTRY_LIST, refreshContext);
@@ -576,37 +680,55 @@ export function openCountryDossier({
     globalThis.removeEventListener("resize", resize);
     clearTimeout(resizeTimer);
     document.removeEventListener("keydown", handleKeydown, true);
+    signal?.removeEventListener("abort", close);
+    host?.removeEventListener("close", close);
+    if (host && overlay.open) overlay.close();
     overlay.remove();
     // 弹层打开期间检查器可能重绘过身份卡。
-    restoreFocusOrigin(previouslyFocused, document.querySelector(".country-dossier-card"));
+    if (!host || (host.open && host.isConnected && !signal?.aborted)) {
+      restoreFocusOrigin(previouslyFocused, host ? null : document.querySelector(".country-dossier-card"));
+    }
   };
   function handleKeydown(event) {
-    if (event.defaultPrevented || getActiveModal() !== dialog) return;
+    if (event.defaultPrevented || (getActiveModal() !== modal && !(host && overlay.open && overlay.contains(event.target)))) return;
     if (event.key === "Escape") {
       event.preventDefault();
+      event.stopPropagation();
       close();
       return;
     }
     // 全局快捷键在弹层打开时整体让出；档案能调档，撤销与重做在这里接上。
-    const chord = editor ? keyboardChord(event) : "";
+    const chord = editor && !readOnly ? keyboardChord(event) : "";
     if (chord === "Mod+Z" || chord === "Mod+Shift+Z" || chord === "Mod+Y") {
       event.preventDefault();
       if (chord === "Mod+Z") editor.undo();
       else editor.redo();
       return;
     }
-    trapSurfaceTab(event, dialog);
+    trapSurfaceTab(event, modal);
   }
   activeDossier = { dialog, close };
   refreshEstimate();
   document.addEventListener("keydown", handleKeydown, true);
   closeButton.addEventListener("click", close);
+  signal?.addEventListener("abort", close, { once: true });
+  if (host) {
+    host.addEventListener("close", close, { once: true });
+    overlay.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    });
+    overlay.addEventListener("close", close);
+    overlay.showModal();
+  }
   overlay.addEventListener("click", (event) => {
     if (event.target === overlay) close();
   });
   globalThis.requestAnimationFrame(() => {
-    if (getActiveModal() === dialog) focusSurface(dialog);
+    if (host ? overlay.open : getActiveModal() === modal) focusSurface(modal);
     // 先让档案出现，再画版图；画布尺寸来自样式表。
     styled.then(() => setTimeout(drawMap, 30));
   });
+  return { close };
 }

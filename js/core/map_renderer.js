@@ -364,6 +364,7 @@ import { createZoomInteractionLifecycleOwner } from "./renderer/zoom_interaction
 import { createMapInteractionEventBindingOwner } from "./renderer/map_interaction_event_binding_owner.js";
 import { createSelectionMarqueeOwner } from "./renderer/selection_marquee_owner.js";
 import { querySelectionShape } from "./renderer/selection_shape_query.js";
+import { canEditTerritory } from "./territory_edit.js";
 import { createRendererSurfaceHost } from "./renderer/renderer_surface_host.js";
 import { createRendererSurfaceLifecycleOwner } from "./renderer/renderer_surface_lifecycle_owner.js";
 import { createRendererProjectionPathOwner } from "./renderer/renderer_projection_path_owner.js";
@@ -806,6 +807,27 @@ const renderSnapshotOwner = createRenderSnapshotOwner();
 let rendererViewportUpdateOwner = null;
 
 // --- owner 初始化区：getXxxOwner() 统一承载组装入口与依赖注入。 ---
+// The territory tool can hold offscreen parcels. Leave the regular selection
+// intact while the tool temporarily owns the map clicks and selection outline.
+let territoryInteraction = null;
+export function setTerritoryInteraction(interaction) {
+  if (territoryInteraction !== interaction) selectionMarquee.reset();
+  territoryInteraction = interaction;
+  refreshTerritorySelection();
+}
+
+export function closeTerritoryInteraction({ escape = false } = {}) {
+  if (!territoryInteraction) return false;
+  if (escape) territoryInteraction.escape();
+  else territoryInteraction.close();
+  return true;
+}
+
+export function refreshTerritorySelection() {
+  runtimeState.devSelectionOverlayDirty = true;
+  requestInteractionRender("territory-selection");
+}
+
 function markDevSelectionOverlayClean() {
   runtimeState.devSelectionOverlayDirty = false;
 }
@@ -833,7 +855,8 @@ const getSelectionOverlayOwner = lazyOwner(() => createSelectionOverlayOwner({
   getSelectionBoundaryRevision: () => getPaintContourRuntimeOwner().getRevision(),
   getZoomScale: () => runtimeState.zoomTransform?.k || 1,
   getTopologyRevision: () => Number(runtimeState.topologyRevision || 0),
-  getDevSelectionIds: () => runtimeState.devSelectionOrder,
+  getDevSelectionIds: () => territoryInteraction?.ids ?? runtimeState.devSelectionOrder,
+  getTerritoryPreview: () => territoryInteraction?.preview,
   getInspectorSelection: () => ({
     featureIds: Array.isArray(runtimeState.inspectorHighlightFeatureIds)
       ? Array.from(runtimeState.inspectorHighlightFeatureIds, (id) => String(id || "").trim()).filter(Boolean) : [],
@@ -2000,6 +2023,7 @@ const {
   ensurePaintContoursReady,
   getPaintContourDiagnostics,
   resolveBorderIdentity,
+  resolveClassifiedBorderFeature,
   getBorderPaletteRevision,
   getClassifiedBorderMeshes,
   disposePaintContoursIfCreated,
@@ -2846,6 +2870,7 @@ const getClickSelectionTransactionOwner = lazyOwner(() => createClickSelectionTr
     setSelectedFacilityEntry: getFacilityInteractionRuntime().setSelectedFacilityEntry,
   },
   services: {
+    getTerritoryInteraction: () => territoryInteraction,
     appendOperationalLineVertexFromEvent,
     appendOperationGraphicVertexFromEvent,
     appendSpecialZoneVertexFromEvent,
@@ -2908,15 +2933,16 @@ const selectionMarquee = createSelectionMarqueeOwner({
   surfaceHost: rendererSurfaceHost,
   getScreenPoint: event => d3.pointer(event, rendererSurfaceHost.getMapSvg()),
   isPointPickActive: isMapPointPickActive,
-  query: shape => querySelectionShape({
+  getTerritoryInteraction: () => territoryInteraction,
+  query: (shape, { territory }) => querySelectionShape({
     shape, grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta, items: runtimeState.spatialItems,
-    isEligible: isDevSelectionEligibleFeature,
+    isEligible: territory ? (feature, id) => canEditTerritory(id, feature) : isDevSelectionEligibleFeature,
     getCentroid: feature => {
       const point = labelsRuntime.getFeatureGeoCentroid(feature);
       return point && rendererSurfaceHost.getProjection()(point);
     },
   }),
-  add: addFeaturesToDevSelection,
+  add: (ids, modifiers) => territoryInteraction ? territoryInteraction.add(ids, modifiers) : addFeaturesToDevSelection(ids),
   warnIndexUnavailable: () => showToast(t("Map index is not ready.", "ui"), { tone: "warning" }),
   suppressNextClick: () => { suppressNextClickAfterBrush = true; },
 });
@@ -4491,6 +4517,56 @@ function getOverviewFrameOwner() {
   return overviewFrameOwner;
 }
 
+function getWorldMapHelpers() {
+  return {
+    getFeatureId, getEffectiveAtlantropaFeatures, getEffectiveWaterRegionFeatures,
+    ensureNavigationSources: (layers) => callRuntimeHook(runtimeState, "ensureScenarioNavigationSourcesFn", { layers }),
+    isAntarcticSectorFeature, isBaseGeographyScenarioFeature, shouldExcludePoliticalVisualFeature,
+    getResolvedFeatureColor, getWaterRegionColor, getWaterRegionDefaultStyle,
+    isLakeRegion, isWaterRegionRenderable, collectSafeWaterRegionGeometryParts,
+    getOceanBaseFillColor, landFill: LAND_FILL_COLOR,
+  };
+}
+
+export async function captureGlobeSnapshot({ signal } = {}) {
+  const { collectGlobeSnapshot } = await import("./globe/globe_snapshot.js");
+  return collectGlobeSnapshot(runtimeState, {
+    ...getWorldMapHelpers(),
+    captureProjectView,
+    labelsRuntime,
+    getGlobeCountrySource: labelsRuntime.getGlobeCountrySource,
+    getCountryLabelColors: labelsRuntime.getCountryLabelColors,
+    getCountryName: labelsRuntime.getCountryName,
+    getSuppressedCodes: labelsRuntime.getSuppressedCodes,
+    isSelectable: isDevSelectionEligibleFeature,
+    getDisplayOwnerCode,
+    isScenarioShellFeature,
+    orderPoliticalShellUnderlayFirst,
+    resolveBorderIdentity,
+    resolveClassifiedBorderFeature, getInternalBorderStrokeColor, getDashPattern,
+    getPhysicalLandMaskInfo, getPhysicalAtlasClass, getPhysicalAtlasLayer, getAtlasFeatureAlphaMultiplier,
+    getPhysicalPresetRenderProfile, getPhysicalReliefOverlayBlendMode, getSafeBlendMode, getSafeCanvasColor,
+    async getGlobeBathymetry(oceanColor) {
+      const oceanStyle = getOceanStyleConfig();
+      if (!doesOceanStyleRequireBathymetry(oceanStyle) || !(oceanStyle.opacity > 0)) return null;
+      const runtime = syncBathymetryTextureScenario();
+      await runtime.ensure();
+      const tones = runtime.getToneSurface({ oceanStyle, baseRgb: globalThis.d3.rgb(oceanColor) });
+      return tones?.key ? { tones, oceanStyle } : null;
+    },
+    useGlobeOceanSurface(feature, id) {
+      return !isLakeRegion(feature) && ((isMacroOceanWaterRegion(feature) && !isOpenOceanPaintEnabled())
+        || !resolveWaterRegionOverride(id, feature, runtimeState.waterRegionsById,
+          runtimeState.waterRegionOverrides, getSafeCanvasColor));
+    },
+    getReadyContours() {
+      const contours = getPaintContourRuntimeOwner();
+      if (contours.diagnostics().status !== "ready") return {};
+      return { classification: contours.getClassification(), coastMesh: contours.getCoastMesh() };
+    },
+  }, { signal });
+}
+
 function getNavigationSceneOwner() {
   navigationSceneOwner ||= createNavigationSceneOwner(runtimeState, {
     surface: rendererSurfaceHost,
@@ -4499,14 +4575,9 @@ function getNavigationSceneOwner() {
         if (name === "navigationFramePrepare") overviewFrameOwner?.clear();
         recordRenderPerfMetric(name, duration, details);
       },
-      getFeatureId, getEffectiveAtlantropaFeatures, getEffectiveWaterRegionFeatures,
-      ensureNavigationSources: (layers) => callRuntimeHook(runtimeState, "ensureScenarioNavigationSourcesFn", { layers }),
-      isAntarcticSectorFeature, isBaseGeographyScenarioFeature, shouldExcludePoliticalVisualFeature,
-      getResolvedFeatureColor, getWaterRegionColor, getWaterRegionDefaultStyle,
-      isLakeRegion, isWaterRegionRenderable, collectSafeWaterRegionGeometryParts,
+      ...getWorldMapHelpers(),
       getCachedWaterPath: (feature, parts) => getScenarioRegionOverlayRenderOwner().getCachedWaterFeaturePath(feature, parts),
       getCachedLandPath: (feature, featureId) => getPoliticalFeaturePathEntry(feature, { featureId, allowBuild: false })?.path,
-      getOceanBaseFillColor, landFill: LAND_FILL_COLOR,
       canDrawLabels: (transform) => canReplayNavigationLabels(transform),
       drawLabels: (transform) => replayNavigationLabels(transform),
       getDetailIdentity: (reference) => JSON.stringify([
@@ -12537,9 +12608,9 @@ function isBrushNavigationModifier(event) {
 
 function shouldAllowZoomEvent(event) {
   const type = String(event?.type || "").toLowerCase();
+  if (type.startsWith("touch")) return getMapInteractionEventBindingOwner().shouldAllowTouchNavigation(event);
   if (selectionMarquee.blocksZoom(event)) return false;
   if (type === "wheel") return true;
-  if (type.startsWith("touch")) return getMapInteractionEventBindingOwner().shouldAllowTouchNavigation();
   if (event?.ctrlKey) return false;
   if (typeof event?.button === "number" && event.button !== 0) return false;
   if (runtimeState.specialZoneEditor?.active) return false;
@@ -12782,6 +12853,10 @@ async function handleClick(event, interactionContext = null) {
   return getClickSelectionTransactionOwner().handleClick(event, interactionContext);
 }
 async function handleDoubleClick(event, _interactionContext = null) {
+  if (territoryInteraction && runtimeState.currentTool === "select") {
+    event?.preventDefault?.();
+    return;
+  }
   if (runtimeState.startupReadonly) {
     if (event?.preventDefault) event.preventDefault();
     blockStartupReadonlyInteraction();

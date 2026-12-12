@@ -27,6 +27,9 @@ export {
   setMapData,
 
   // Selection and fill tools.
+  setTerritoryInteraction,
+  closeTerritoryInteraction,
+  refreshTerritorySelection,
   addFeatureToDevSelection,
   addFeaturesToDevSelection,
   cancelSelectionMarquee,
@@ -95,6 +98,7 @@ export {
   isExportRenderOverBudget,
   getOceanBaseFillColor,
   getMapExportFrame,
+  captureGlobeSnapshot,
   renderExportPassesToCanvas,
   ensurePaintContoursReady,
   ensureBathymetryReadyForExport,

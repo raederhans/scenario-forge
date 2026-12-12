@@ -225,6 +225,16 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
       return;
     }
 
+    const territory = state.currentTool === "select" && services.getTerritoryInteraction?.();
+    if (territory) {
+      event?.preventDefault?.();
+      if (event?.detail >= 2) return;
+      const hit = getHitFromEvent(event, { enableSnap: false, snapPx: 0, eventType: "click" });
+      const feature = hit?.targetType === "land" && state.landIndex.get(hit.id);
+      queueTooltipUpdate({ visible: false });
+      territory.pick(feature ? { id: hit.id, feature } : null, event);
+      return;
+    }
     const facilityHit = getHoveredFacilityEntryFromEvent(event);
     const clickedFacilityEntry = facilityHit?.familyId === "project" && state.currentTool !== "select"
       ? null : facilityHit;

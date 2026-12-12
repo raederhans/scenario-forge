@@ -72,3 +72,67 @@ test("a membership change redraws a fixed selection, and shell-only territory dr
   assert.equal(group.children.length, 0);
   assert.equal(group.getAttribute("aria-hidden"), "true");
 });
+
+test("a territory transfer previews only changed parcels and clears back to the normal selection", ctx => {
+  const { add } = harness(ctx);
+  const group = add("g");
+  group.querySelectorAll = () => group.children.slice();
+  group.insertBefore = node => { node.parentNode = group; return group.appendChild(node); };
+  group.removeChild = node => node.remove();
+  const svgGroup = d3.select(group);
+  const features = [parcel("west", 0), parcel("east", 1), parcel("unchanged", 5)];
+  const ids = Object.freeze(features.map(feature => feature.id));
+  const changedIds = Object.freeze(ids.slice(0, 2));
+  const landIndex = new Map(features.map(item => [item.id, item]));
+  const boundary = createSelectionBoundaryIndex(buildPaintContourGraph(features));
+  let path = d3.geoPath();
+  let contourRevision = 0;
+  let preview = null;
+  const owner = createSelectionOverlayOwner({
+    getOverlayProjectionSignature: () => "", getTopologyRevision: () => 1,
+    getDevSelectionIds: () => ids, getTerritoryPreview: () => preview,
+    getLandFeatures: () => features, getLandIndex: () => landIndex, getFeatureId: item => item.id,
+    getTopojson: () => null, getRuntimeTopology: () => null,
+    getDevGroup: () => svgGroup, getPath: () => path,
+    getSelectionBoundaryRevision: () => contourRevision,
+    getSelectionBoundary: selectedIds => contourRevision ? boundary.getBoundaryLines(selectedIds) : null,
+    isDevDirty: () => false, markDevClean() {},
+  });
+  const draw = () => owner.renderDevSelectionOverlayIfNeeded();
+  const previewPart = part => group.children.find(node => node.getAttribute("class")?.includes("territory-preview-" + part));
+  const changedArea = { type: "FeatureCollection", features: features.slice(0, 2) };
+
+  draw();
+  assert.equal(group.children.length, 3);
+  preview = { color: "#884400", featureIds: changedIds };
+  draw();
+  const fill = previewPart("fill");
+  assert.equal(group.children.length, 1);
+  assert.equal(fill.getAttribute("d"), path(changedArea));
+  assert.equal(fill.getAttribute("fill"), "#884400");
+  assert.equal(fill.getAttribute("stroke"), "none");
+  assert.equal(previewPart("outline"), undefined);
+
+  // The outer contour arrives after the fill, without adding parcel seams.
+  contourRevision++;
+  draw();
+  const edge = boundary.getBoundaryLines(new Set(changedIds));
+  for (const part of ["outline", "halo"]) assert.equal(previewPart(part).getAttribute("d"), path(edge));
+  assert.equal(previewPart("outline").getAttribute("fill"), "none");
+  assert.ok(!edge.coordinates.some(line => line.every(([lon]) => lon === 1)));
+
+  preview = { color: "#227744", featureIds: changedIds };
+  draw();
+  assert.equal(previewPart("fill"), fill);
+  assert.equal(fill.getAttribute("fill"), "#227744");
+  path = d3.geoPath(d3.geoIdentity().scale(4));
+  draw();
+  assert.equal(fill.getAttribute("d"), path(changedArea));
+  assert.equal(previewPart("outline").getAttribute("d"), path(edge));
+
+  preview = null;
+  draw();
+  assert.equal(group.children.length, 3);
+  assert.deepEqual(group.children.map(node => node.getAttribute("d")), features.map(path));
+  assert.ok(group.children.every(node => node.getAttribute("fill") === "rgba(14, 165, 233, 0.14)"));
+});

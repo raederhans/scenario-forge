@@ -2,12 +2,14 @@ const RIVER_LOW_MAX_SCALERANK = 5;
 const RIVER_MID_MAX_SCALERANK = 7;
 const RIVER_HIGH_MAX_SCALERANK = 8;
 
+export const RIVER_MIN_ZOOM = Object.freeze({ low: 1, mid: 1.4, high: 2.5, detail: 5 });
+
 // Keep this token in the context-base cache signature and transform reuse decision.
 export function getRiverZoomBucket(k) {
   const zoom = Math.max(0.0001, Number(k) || 1);
-  if (zoom < 1.4) return "low";
-  if (zoom < 2.5) return "mid";
-  if (zoom < 5) return "high";
+  if (zoom < RIVER_MIN_ZOOM.mid) return "low";
+  if (zoom < RIVER_MIN_ZOOM.high) return "mid";
+  if (zoom < RIVER_MIN_ZOOM.detail) return "high";
   return "detail";
 }
 
@@ -66,6 +68,60 @@ const RIVER_CLASS_STYLE_FACTORS = {
   },
 };
 
+export function getRiverZoomStyleFactors(k) {
+  return RIVER_ZOOM_STYLE_FACTORS[getRiverZoomBucket(k)];
+}
+
+function getRiverClassKind(feature) {
+  const props = feature?.properties || {};
+  const featureClass = String(props.featurecla || props.FEATURECLA || "").trim().toLowerCase();
+  switch (featureClass) {
+    case "river":
+      return "river";
+    case "river (intermittent)":
+      return "intermittent";
+    case "lake centerline":
+      return "lakeCenterline";
+    case "canal":
+      return "canal";
+    default:
+      return "unknown";
+  }
+}
+
+export function getRiverVisibilityProfile(feature) {
+  const props = feature?.properties || {};
+  const classKind = getRiverClassKind(feature);
+  const rawScalerank = Number(props.scalerank ?? props.SCALERANK ?? 8);
+  const scalerank = Number.isFinite(rawScalerank) ? Math.min(12, Math.max(0, Math.round(rawScalerank))) : 8;
+  const minZoom = Number(props.min_zoom ?? props.minZoom);
+  const classStyle = RIVER_CLASS_STYLE_FACTORS[classKind] || RIVER_CLASS_STYLE_FACTORS.unknown;
+  const rankWidthFactor = scalerank <= 5 ? 1.15 : scalerank <= 7 ? 1 : scalerank === 8 ? 0.85 : 0.75;
+  const profile = {
+    classKind,
+    scalerank,
+    minZoom: Number.isFinite(minZoom) ? minZoom : null,
+    widthFactor: classStyle.widthFactor * rankWidthFactor,
+    opacityFactor: classStyle.opacityFactor * (scalerank <= 7 ? 1 : 0.82),
+    outlineFactor: classStyle.outlineFactor * (scalerank <= 5 ? 1 : 0.45),
+  };
+  profile.firstBucket = getFirstVisibleBucket(profile);
+  return profile;
+}
+
+function getFirstVisibleBucket(profile) {
+  if (profile.classKind === "river") {
+    if (profile.scalerank <= RIVER_LOW_MAX_SCALERANK) return "low";
+    if (profile.scalerank <= RIVER_MID_MAX_SCALERANK
+      || (profile.scalerank === RIVER_HIGH_MAX_SCALERANK && profile.minZoom !== null && profile.minZoom <= 5)) return "mid";
+    return profile.scalerank <= RIVER_HIGH_MAX_SCALERANK ? "high" : "detail";
+  }
+  if (profile.classKind === "intermittent") return profile.scalerank <= 6 ? "high" : "detail";
+  if (profile.classKind === "canal") return "detail";
+  // Lake centerlines run through lake polygons and clutter the water surface.
+  return null;
+}
+
 export function createRiverLayerRenderOwner({
   state = {},
   helpers = {},
@@ -84,62 +140,6 @@ export function createRiverLayerRenderOwner({
     pathBoundsInScreen,
   } = helpers;
 
-  function getRiverZoomStyleFactors(k) {
-    return RIVER_ZOOM_STYLE_FACTORS[getRiverZoomBucket(k)];
-  }
-
-  function getRiverClassKind(feature) {
-    const props = feature?.properties || {};
-    const featureClass = String(props.featurecla || props.FEATURECLA || "").trim().toLowerCase();
-    switch (featureClass) {
-      case "river":
-        return "river";
-      case "river (intermittent)":
-        return "intermittent";
-      case "lake centerline":
-        return "lakeCenterline";
-      case "canal":
-        return "canal";
-      default:
-        return "unknown";
-    }
-  }
-
-  function getRiverVisibilityProfile(feature) {
-    const props = feature?.properties || {};
-    const classKind = getRiverClassKind(feature);
-    const rawScalerank = Number(props.scalerank ?? props.SCALERANK ?? 8);
-    const scalerank = clamp(
-      Number.isFinite(rawScalerank) ? Math.round(rawScalerank) : 8,
-      0,
-      12,
-    );
-    const minZoom = Number(props.min_zoom ?? props.minZoom);
-    const classStyle = RIVER_CLASS_STYLE_FACTORS[classKind] || RIVER_CLASS_STYLE_FACTORS.unknown;
-    const rankWidthFactor = scalerank <= 5 ? 1.15 : scalerank <= 7 ? 1 : scalerank === 8 ? 0.85 : 0.75;
-    return {
-      classKind,
-      scalerank,
-      minZoom: Number.isFinite(minZoom) ? minZoom : null,
-      widthFactor: classStyle.widthFactor * rankWidthFactor,
-      opacityFactor: classStyle.opacityFactor * (scalerank <= 7 ? 1 : 0.82),
-      outlineFactor: classStyle.outlineFactor * (scalerank <= 5 ? 1 : 0.45),
-    };
-  }
-
-  function getFirstVisibleBucket(profile) {
-    if (profile.classKind === "river") {
-      if (profile.scalerank <= RIVER_LOW_MAX_SCALERANK) return "low";
-      if (profile.scalerank <= RIVER_MID_MAX_SCALERANK
-        || (profile.scalerank === RIVER_HIGH_MAX_SCALERANK && profile.minZoom !== null && profile.minZoom <= 5)) return "mid";
-      return profile.scalerank <= RIVER_HIGH_MAX_SCALERANK ? "high" : "detail";
-    }
-    if (profile.classKind === "intermittent") return profile.scalerank <= 6 ? "high" : "detail";
-    if (profile.classKind === "canal") return "detail";
-    // Lake centerlines run through lake polygons and clutter the water surface.
-    return null;
-  }
-
   let classifiedData = null;
   let candidatesByBucket = null;
   function getCandidates(bucket) {
@@ -148,7 +148,7 @@ export function createRiverLayerRenderOwner({
       const tiers = { low: [], mid: [], high: [], detail: [] };
       for (const feature of data.features) {
         const profile = getRiverVisibilityProfile(feature);
-        const firstBucket = getFirstVisibleBucket(profile);
+        const { firstBucket } = profile;
         if (firstBucket) tiers[firstBucket].push({ feature, profile });
       }
       candidatesByBucket = {

@@ -294010,6 +294010,10 @@
       "en": "Add more vertices before switching this graphic to a closed style.",
       "zh": "在将此图形切换为闭合样式之前添加更多顶点。"
     },
+    "Add one ring of parcels sharing a border, including across countries.": {
+      "en": "Add one ring of parcels sharing a border, including across countries.",
+      "zh": "沿共边向外扩选一圈，可跨国界。"
+    },
     "Add parent group": {
       "en": "Add parent group",
       "zh": "添加上级地块组"
@@ -294021,6 +294025,10 @@
     "Add preset unit deployments": {
       "en": "Add preset unit deployments",
       "zh": "加入预置部队部署"
+    },
+    "Add ring": {
+      "en": "Add ring",
+      "zh": "扩一圈"
     },
     "Add scenario defense lines": {
       "en": "Add scenario defense lines",
@@ -294060,6 +294068,13 @@
       },
       "zh": "已加入 {count} 条作战线。"
     },
+    "Added {count} parcels": {
+      "en": {
+        "one": "Added {count} parcel",
+        "other": "Added {count} parcels"
+      },
+      "zh": "本圈新增 {count} 块"
+    },
     "Added {count} units.": {
       "en": {
         "one": "Added {count} unit.",
@@ -294078,6 +294093,10 @@
     "Adjust the road rules on the left, then select a road or route label to inspect it.": {
       "en": "Adjust the road rules on the left, then select a road or route label to inspect it.",
       "zh": "在左侧调整道路规则，再选择道路或路线编号查看详情。"
+    },
+    "Adjust the selection or change the destination. Esc cancels the preview.": {
+      "en": "Adjust the selection or change the destination. Esc cancels the preview.",
+      "zh": "可继续调整选区或更换接收国，按 Esc 取消预览。"
     },
     "Adriatic Sea": {
       "en": "Adriatic Sea",
@@ -294673,6 +294692,10 @@
       "en": "Back to Parent",
       "zh": "返回母国"
     },
+    "Back to editor": {
+      "en": "Back to editor",
+      "zh": "返回编辑器"
+    },
     "Backend": {
       "en": "Backend",
       "zh": "渲染后端"
@@ -294688,6 +294711,10 @@
     "Badlands & Canyon": {
       "en": "Badlands & Canyon",
       "zh": "恶地与峡谷"
+    },
+    "Bake Globe": {
+      "en": "Bake Globe",
+      "zh": "生成地球仪"
     },
     "Bake cache cleared": {
       "en": "Bake cache cleared",
@@ -294724,6 +294751,10 @@
     "Bake ready": {
       "en": "Bake ready",
       "zh": "烘焙已就绪"
+    },
+    "Baking globe…": {
+      "en": "Baking globe…",
+      "zh": "正在生成地球仪…"
     },
     "Balanced": {
       "en": "Balanced",
@@ -294981,6 +295012,10 @@
       "en": "Bounded zoom/pan",
       "zh": "有界缩放/平移"
     },
+    "Box": {
+      "en": "Box",
+      "zh": "框选"
+    },
     "Branch": {
       "en": "Branch",
       "zh": "分支"
@@ -295233,6 +295268,14 @@
       "en": "Change {name} color",
       "zh": "更改 {name} 的颜色"
     },
+    "Changed {count} parcels": {
+      "en": "Changed {count} parcels",
+      "zh": "已调整 {count} 个地块"
+    },
+    "Changed {count} · Skipped {skipped}": {
+      "en": "Changed {count} · Skipped {skipped}",
+      "zh": "已调整 {count} 块，跳过 {skipped} 块"
+    },
     "Changes to this order stay in the workbench.": {
       "en": "Changes to this order stay in the workbench.",
       "zh": "此顺序的更改仅保留在工作台中。"
@@ -295329,6 +295372,10 @@
       "en": "Choose a country, water region, or special region.",
       "zh": "选择国家、水域或特殊区域。"
     },
+    "Choose a land parcel.": {
+      "en": "Choose a land parcel.",
+      "zh": "请选择可调整的陆地。"
+    },
     "Choose a line type below or from the bottom command bar to begin drawing.": {
       "en": "Choose a line type below or from the bottom command bar to begin drawing.",
       "zh": "在下方或底部命令栏中选择线型以开始绘制。"
@@ -295353,6 +295400,10 @@
       "en": "Choose a source track and filter industrial sites by land type.",
       "zh": "选择来源类别，并按土地类型筛选工业地点。"
     },
+    "Choose a valid country color.": {
+      "en": "Choose a valid country color.",
+      "zh": "请选择有效的国家色。"
+    },
     "Choose an active owner before changing political ownership or borders.": {
       "en": "Choose an active owner before changing political ownership or borders.",
       "zh": "更改政治归属或动态边界前，请先选择激活所属。"
@@ -295368,6 +295419,10 @@
     "Choose country": {
       "en": "Choose country",
       "zh": "选择国家"
+    },
+    "Choose destination country": {
+      "en": "Choose destination country",
+      "zh": "选择接收国"
     },
     "Choose how dense port points should be summarized.": {
       "en": "Choose how dense port points should be summarized.",
@@ -295640,9 +295695,21 @@
       "en": "Cleared baked cache.",
       "zh": "已清空烘焙缓存。"
     },
+    "Click": {
+      "en": "Click",
+      "zh": "点选"
+    },
+    "Click a country for details · Drag to rotate · Scroll to zoom": {
+      "en": "Click a country for details · Drag to rotate · Scroll to zoom",
+      "zh": "点击国家查看档案 · 拖动旋转 · 滚轮或双指缩放"
+    },
     "Click a country on the map to show it here.": {
       "en": "Click a country on the map to show it here.",
       "zh": "在地图上点击一个国家，它会显示在这里。"
+    },
+    "Click a country to open its dossier.": {
+      "en": "Click a country to open its dossier.",
+      "zh": "点击地图上的国家，查看国家档案。"
     },
     "Click a drained basin or exposure zone on the map, or choose one from the list.": {
       "en": "Click a drained basin or exposure zone on the map, or choose one from the list.",
@@ -295700,6 +295767,10 @@
       "en": "Click countries to paint. Use the dock below the map for quick tools and the left panel for deeper controls.",
       "zh": "点击国家进行绘制。使用地图下方的工具栏快速操作，左侧面板进行详细设置。"
     },
+    "Click land to pick its color · Space-drag to rotate · Esc to exit": {
+      "en": "Click land to pick its color · Space-drag to rotate · Esc to exit",
+      "zh": "点击地块取色 · 空格拖动旋转 · Esc 退出"
+    },
     "Click map to add vertices, double-click to finish.": {
       "en": "Click map to add vertices, double-click to finish.",
       "zh": "单击地图添加顶点，双击完成。"
@@ -295707,6 +295778,18 @@
     "Click parcels to add or remove; press Esc to finish.": {
       "en": "Click parcels to add or remove; press Esc to finish.",
       "zh": "点击地块加入或移除，按 Esc 结束"
+    },
+    "Click parcels to toggle them, or Ctrl-drag to select an area.": {
+      "en": "Click parcels to toggle them, or Ctrl-drag to select an area.",
+      "zh": "逐块点击可多选，再点取消。按住 Ctrl 拖动框选。"
+    },
+    "Click parcels to toggle them. Ctrl-drag to select, drag to rotate.": {
+      "en": "Click parcels to toggle them. Ctrl-drag to select, drag to rotate.",
+      "zh": "点击可多选，再点取消。Ctrl 拖动框选，直接拖动旋转。"
+    },
+    "Click the destination country on the map.": {
+      "en": "Click the destination country on the map.",
+      "zh": "在地图上点选接收国，已选地块会保留。"
     },
     "Click the map to place the capital. Press Esc to cancel.": {
       "en": "Click the map to place the capital. Press Esc to cancel.",
@@ -295999,6 +296082,10 @@
     "Confirm action": {
       "en": "Confirm action",
       "zh": "确认操作"
+    },
+    "Confirm transfer": {
+      "en": "Confirm transfer",
+      "zh": "确认转交"
     },
     "Congo Lake": {
       "en": "Congo Lake",
@@ -296304,9 +296391,29 @@
       "en": "Could not import the project.",
       "zh": "无法导入项目。"
     },
+    "Could not load adjacent parcels.": {
+      "en": "Could not load adjacent parcels.",
+      "zh": "未能加载相邻地块，请重试。"
+    },
+    "Could not load administrative regions.": {
+      "en": "Could not load administrative regions.",
+      "zh": "暂时无法加载行政区。"
+    },
     "Could not load scenario annotations.": {
       "en": "Could not load scenario annotations.",
       "zh": "未能载入剧本标注。"
+    },
+    "Could not load the entire country.": {
+      "en": "Could not load the entire country.",
+      "zh": "未能加载全国地块，请重试。"
+    },
+    "Could not open the country dossier.": {
+      "en": "Could not open the country dossier.",
+      "zh": "国家档案暂时无法打开。"
+    },
+    "Could not open the globe. Try again.": {
+      "en": "Could not open the globe. Try again.",
+      "zh": "无法打开地球仪，请重试。"
     },
     "Could not restore {resource}.": {
       "en": "Could not restore {resource}.",
@@ -296339,6 +296446,10 @@
     "Countries": {
       "en": "Countries",
       "zh": "国家"
+    },
+    "Countries and territories": {
+      "en": "Countries and territories",
+      "zh": "国家与领土"
     },
     "Country": {
       "en": "Country",
@@ -296395,6 +296506,10 @@
     "Country display name": {
       "en": "Country display name",
       "zh": "国家显示名称"
+    },
+    "Country dossier": {
+      "en": "Country dossier",
+      "zh": "国家档案"
     },
     "Country file": {
       "en": "Country file",
@@ -296499,6 +296614,10 @@
     "Cross hatch": {
       "en": "Cross hatch",
       "zh": "交叉斜线"
+    },
+    "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools": {
+      "en": "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools",
+      "zh": "Ctrl+Z 撤销 · Ctrl+Y 重做 · Esc 退出调整"
     },
     "Ctrl/⌘ + drag: box select · Ctrl/⌘ + Shift + drag: lasso": {
       "en": "Ctrl/⌘ + drag: box select · Ctrl/⌘ + Shift + drag: lasso",
@@ -297180,9 +297299,33 @@
       "en": "After reopening, check the scenario, annotations, labels, and export settings.",
       "zh": "重新打开后，核对剧本、标注、标签和导出设置。"
     },
+    "Drag to add · Alt-drag to subtract · Space-drag to pan": {
+      "en": "Drag to add · Alt-drag to subtract · Space-drag to pan",
+      "zh": "拖动加选 · Alt 拖动减选 · 空格拖动平移"
+    },
+    "Drag to add · Alt-drag to subtract · Space-drag to rotate": {
+      "en": "Drag to add · Alt-drag to subtract · Space-drag to rotate",
+      "zh": "拖动加选 · Alt 拖动减选 · 空格拖动旋转"
+    },
+    "Drag to paint · Alt to pick a color · Space-drag to rotate · Esc to exit": {
+      "en": "Drag to paint · Alt to pick a color · Space-drag to rotate · Esc to exit",
+      "zh": "拖动涂色 · Alt 取色 · 空格拖动旋转 · Esc 退出"
+    },
     "Drag to reorder exported layer groups. Visibility only applies to this export session.": {
       "en": "Drag to reorder exported layer groups. Visibility only applies to this export session.",
       "zh": "拖动以重排导出图层组。可见性设置仅影响当前导出会话。"
+    },
+    "Drag to restore parcels · Space-drag to rotate · Esc to exit": {
+      "en": "Drag to restore parcels · Space-drag to rotate · Esc to exit",
+      "zh": "拖动恢复地块 · 空格拖动旋转 · Esc 退出"
+    },
+    "Drag to rotate · Scroll or pinch to zoom": {
+      "en": "Drag to rotate · Scroll or pinch to zoom",
+      "zh": "拖动旋转 · 滚轮或双指缩放"
+    },
+    "Drag to rotate · Scroll to zoom · Esc cancel preview": {
+      "en": "Drag to rotate · Scroll to zoom · Esc cancel preview",
+      "zh": "拖动旋转 · 滚轮缩放 · Esc 取消预览"
     },
     "Drag transport layers into the order you want to review.": {
       "en": "Drag transport layers into the order you want to review.",
@@ -297352,6 +297495,14 @@
       "en": "Edit operational line",
       "zh": "编辑作战线"
     },
+    "Edit parcels": {
+      "en": "Edit parcels",
+      "zh": "批量调整"
+    },
+    "Edit redone": {
+      "en": "Edit redone",
+      "zh": "已重做调整"
+    },
     "Edit the small project legend list for the current working map.": {
       "en": "Edit the small project legend list for the current working map.",
       "zh": "编辑当前工作地图的小型图例列表。"
@@ -297359,6 +297510,10 @@
     "Edit tools": {
       "en": "Edit tools",
       "zh": "编辑工具"
+    },
+    "Edit undone": {
+      "en": "Edit undone",
+      "zh": "已撤销调整"
     },
     "Edit unit counter": {
       "en": "Edit unit counter",
@@ -297395,6 +297550,10 @@
     "Editing works best on a desktop screen.": {
       "en": "Editing works best on a desktop screen.",
       "zh": "编辑功能建议在桌面端使用"
+    },
+    "Edits applied. Reopen the globe to refresh the map.": {
+      "en": "Edits applied. Reopen the globe to refresh the map.",
+      "zh": "调整已写入项目，请重新打开地球仪以刷新地图。"
     },
     "Effects": {
       "en": "Effects",
@@ -298015,6 +298174,10 @@
       "en": "Find source region",
       "zh": "查找来源区域"
     },
+    "Finding parcels…": {
+      "en": "Finding parcels…",
+      "zh": "正在查找地块…"
+    },
     "Fine hatch": {
       "en": "Fine hatch",
       "zh": "细斜线"
@@ -298228,6 +298391,14 @@
     "Global recolor": {
       "en": "Global recolor",
       "zh": "全局换色"
+    },
+    "Globe preview": {
+      "en": "Globe preview",
+      "zh": "地球仪预览"
+    },
+    "Globe preview requires WebGL 2. Check hardware acceleration and try again.": {
+      "en": "Globe preview requires WebGL 2. Check hardware acceleration and try again.",
+      "zh": "地球仪需要 WebGL 2，请检查浏览器的硬件加速设置后重试。"
     },
     "Glow": {
       "en": "Glow",
@@ -299180,6 +299351,10 @@
     "Large city": {
       "en": "Large city",
       "zh": "大型城市"
+    },
+    "Lasso": {
+      "en": "Lasso",
+      "zh": "套索"
     },
     "Last Action": {
       "en": "Last Action",
@@ -300660,6 +300835,10 @@
       "en": "No mineral site selected",
       "zh": "未选择矿点"
     },
+    "No more adjacent land parcels.": {
+      "en": "No more adjacent land parcels.",
+      "zh": "没有更多共边的陆地地块。"
+    },
     "No new annotations.": {
       "en": "No new annotations.",
       "zh": "没有新增标注。"
@@ -300691,6 +300870,14 @@
     "No palette suggestions": {
       "en": "No palette suggestions",
       "zh": "暂无色板建议"
+    },
+    "No parcel centers inside the selection.": {
+      "en": "No parcel centers inside the selection.",
+      "zh": "范围内没有地块中心，请扩大选区。"
+    },
+    "No parcels changed. Check the selection and paint protection.": {
+      "en": "No parcels changed. Check the selection and paint protection.",
+      "zh": "未更改地块，请检查所选范围和涂色保护设置。"
     },
     "No parcels changed: all were already painted.": {
       "en": "No parcels changed: all were already painted.",
@@ -301356,6 +301543,10 @@
       "en": "Paint only unpainted regions",
       "zh": "仅涂未上色地块"
     },
+    "Paint parcels": {
+      "en": "Paint parcels",
+      "zh": "地块涂色"
+    },
     "Paint regions to generate a legend.": {
       "en": "Paint regions to generate a legend.",
       "zh": "为区域上色以生成图例。"
@@ -301462,6 +301653,10 @@
       "en": "Parcel density",
       "zh": "地块人口密度"
     },
+    "Parcels are selected by their center · Scroll to zoom": {
+      "en": "Parcels are selected by their center · Scroll to zoom",
+      "zh": "按地块中心选取 · 滚轮缩放"
+    },
     "Parent Country": {
       "en": "Parent Country",
       "zh": "母国"
@@ -301538,9 +301733,17 @@
       "en": "Physical region names",
       "zh": "地貌区域名称"
     },
+    "Pick a parcel owned by the destination country.": {
+      "en": "Pick a parcel owned by the destination country.",
+      "zh": "请点选接收国所属的陆地。"
+    },
     "Pick color": {
       "en": "Pick color",
       "zh": "取色"
+    },
+    "Pick destination on map": {
+      "en": "Pick destination on map",
+      "zh": "在地图上点选接收国"
     },
     "Pick the target and the owner before painting.": {
       "en": "Pick the target and the owner before painting.",
@@ -301802,6 +302005,10 @@
       "en": "Preparing export data…",
       "zh": "正在准备导出数据…"
     },
+    "Preparing globe…": {
+      "en": "Preparing globe…",
+      "zh": "正在准备全球地图…"
+    },
     "Preparing industrial land preview": {
       "en": "Preparing industrial land preview",
       "zh": "正在准备工业用地预览"
@@ -301929,6 +302136,10 @@
     "Preview unavailable. Export settings remain editable.": {
       "en": "Preview unavailable. Export settings remain editable.",
       "zh": "预览暂不可用，但仍可继续调整导出设置。"
+    },
+    "Preview · {count}": {
+      "en": "Preview · {count}",
+      "zh": "预览 · {count} 块"
     },
     "Previous page": {
       "en": "Previous page",
@@ -302286,6 +302497,10 @@
       "en": "Raw file URL",
       "zh": "原始文件地址"
     },
+    "Read only": {
+      "en": "Read only",
+      "zh": "只读"
+    },
     "Read-only scenario asset": {
       "en": "Read-only scenario asset",
       "zh": "只读场景资产"
@@ -302470,6 +302685,14 @@
       "en": "Regional detail",
       "zh": "区域细节"
     },
+    "Regional map": {
+      "en": "Regional map",
+      "zh": "区域地图"
+    },
+    "Regional map · Read only": {
+      "en": "Regional map · Read only",
+      "zh": "区域地图 · 只读"
+    },
     "Register": {
       "en": "Register",
       "zh": "注册"
@@ -302533,6 +302756,10 @@
     "Remove brush": {
       "en": "Remove brush",
       "zh": "移除笔刷"
+    },
+    "Remove last ring": {
+      "en": "Remove last ring",
+      "zh": "撤回一圈"
     },
     "Remove member": {
       "en": "Remove member",
@@ -302681,6 +302908,10 @@
     "Restore original country color": {
       "en": "Restore original country color",
       "zh": "恢复本国原色"
+    },
+    "Restore parcels": {
+      "en": "Restore parcels",
+      "zh": "恢复原状"
     },
     "Restore scenario capital": {
       "en": "Restore scenario capital",
@@ -303678,6 +303909,10 @@
       "en": "Select appearance preset",
       "zh": "选择外观预设"
     },
+    "Select by region": {
+      "en": "Select by region",
+      "zh": "按行政区选择"
+    },
     "Select country": {
       "en": "Select country",
       "zh": "选择国家"
@@ -303701,6 +303936,10 @@
     "Select or hover a land tile with a parent group.": {
       "en": "Select or hover a land tile with a parent group.",
       "zh": "选择或悬停有上级组的陆地地块。"
+    },
+    "Select parcels": {
+      "en": "Select parcels",
+      "zh": "选择地块"
     },
     "Select source layer": {
       "en": "Select source layer",
@@ -303729,6 +303968,10 @@
     "Select which official port legal classes remain visible.": {
       "en": "Select which official port legal classes remain visible.",
       "zh": "选择哪些官方港口法律类别保持可见。"
+    },
+    "Select whole country": {
+      "en": "Select whole country",
+      "zh": "选全境"
     },
     "Select zone layer": {
       "en": "Select zone layer",
@@ -303885,6 +304128,10 @@
     "Settlements & transport": {
       "en": "Settlements & transport",
       "zh": "聚落与交通"
+    },
+    "Several countries share this color. Give the destination a unique color first.": {
+      "en": "Several countries share this color. Give the destination a unique color first.",
+      "zh": "多个国家共用此色，请先为接收国设置独立的国家色。"
     },
     "Shading opacity": {
       "en": "Shading opacity",
@@ -304801,6 +305048,10 @@
       "en": "Territory change summary",
       "zh": "本图改动摘要"
     },
+    "Territory tools unavailable": {
+      "en": "Territory tools unavailable",
+      "zh": "暂时无法使用领土工具，请稍后重试。"
+    },
     "Tertiary": {
       "en": "Tertiary",
       "zh": "第三"
@@ -304977,6 +305228,10 @@
       "en": "The map changed. Review the updated merge report.",
       "zh": "地图已更改，请重新核对合并报告。"
     },
+    "The map is not ready. Wait for it to load and try again.": {
+      "en": "The map is not ready. Wait for it to load and try again.",
+      "zh": "地图数据尚未就绪，请在加载完成后重试。"
+    },
     "The map needs clearer borders, softer terrain, visible cities, stronger coastlines, or a reusable visual style.": {
       "en": "The map needs clearer borders, softer terrain, visible cities, stronger coastlines, or a reusable visual style.",
       "zh": "地图需要更清楚的边界、更柔和的地形、可见城市、更强海岸线或可复用视觉风格时使用。"
@@ -305048,6 +305303,10 @@
     "The selected sample project could not be opened.": {
       "en": "The selected sample project could not be opened.",
       "zh": "所选示例项目无法打开。"
+    },
+    "The selection changed. Review the updated preview before confirming.": {
+      "en": "The selection changed. Review the updated preview before confirming.",
+      "zh": "转交范围或颜色已变化，请查看最新预览后再确认。"
     },
     "The server does not allow this app to read the file across origins (CORS).": {
       "en": "The server does not allow this app to read the file across origins (CORS).",
@@ -305425,6 +305684,10 @@
       "en": "Town",
       "zh": "小镇"
     },
+    "Transfer": {
+      "en": "Transfer",
+      "zh": "转交"
+    },
     "Transfer not applied": {
       "en": "Transfer not applied",
       "zh": "未申请转移"
@@ -305733,6 +305996,10 @@
       "en": "Updated {updated} regions. Preserved {preserved} belonging to other countries or custom colors.",
       "zh": "已更新 {updated} 块，保留 {preserved} 块已归他国或自定义颜色的地块。"
     },
+    "Updating globe…": {
+      "en": "Updating globe…",
+      "zh": "正在更新地球仪…"
+    },
     "Upland Plateaus": {
       "en": "Upland Plateaus",
       "zh": "高地高原"
@@ -305872,6 +306139,10 @@
     "Use short intent lines and quiet captions so arrows support the frontline instead of overpowering it.": {
       "en": "Use short intent lines and quiet captions so arrows support the frontline instead of overpowering it.",
       "zh": "使用简短的意图线和低调标签，让箭头辅助前线而不是压过前线。"
+    },
+    "Use the arrow keys to rotate, + and − to zoom, and Home to reset.": {
+      "en": "Use the arrow keys to rotate, + and − to zoom, and Home to reset.",
+      "zh": "用方向键旋转，按加减键缩放，按 Home 键复位。"
     },
     "Use the bottom command bar for fast entry, or start drawing here for the selected line type.": {
       "en": "Use the bottom command bar for fast entry, or start drawing here for the selected line type.",
@@ -306580,6 +306851,10 @@
       "en": "{count} regions · approx. {area} km² · gained {gained} / lost {lost}",
       "zh": "实际 {count} 块 · 约 {area} km² · 获得 {gained} 块 / 失去 {lost} 块"
     },
+    "{count} unchanged": {
+      "en": "{count} unchanged",
+      "zh": "{count} 块保持原状"
+    },
     "{name} (originally {origin})": {
       "en": "{name} (originally {origin})",
       "zh": "{name}（原属{origin}）"
@@ -306595,6 +306870,10 @@
     "{name} shares this color with {other}; ownership may not change.": {
       "en": "{name} shares this color with {other}; ownership may not change.",
       "zh": "{name} 与 {other} 使用相同颜色，地块归属可能不会改变。"
+    },
+    "{region} · {count} parcels": {
+      "en": "{region} · {count} parcels",
+      "zh": "{region} · {count} 块"
     },
     "{seconds}s / day": {
       "en": "{seconds}s / day",
