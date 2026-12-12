@@ -3,6 +3,13 @@
 // boundary lies on members than on other parcels, so it does not get its own outline.
 export function createSelectionBoundaryIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () => false } = {}) {
   const sourceIds = graph.featureIds.map(resolveSourceFeatureId);
+  const gapNeighbours = new Map();
+  const gaps = graph.coast?.selectionGaps || [];
+  for (let i = 0; i < gaps.length; i += 2) {
+    const point = gaps[i];
+    if (!gapNeighbours.has(point)) gapNeighbours.set(point, []);
+    gapNeighbours.get(point).push(sourceIds[gaps[i + 1]]);
+  }
   const incident = new Map();
   const arcs = [];
   function add(mesh, arc, left, right, overlap = false) {
@@ -61,9 +68,9 @@ export function createSelectionBoundaryIndex(graph, { resolveSourceFeatureId = i
   }
   let lastSignature, lastResult;
   return {
-    getBoundaryLines(memberIdSet, { adoptPassive = false } = {}) {
+    getBoundaryLines(memberIdSet, { adoptPassive = false, countryOutline = false } = {}) {
       const members = new Set(memberIdSet);
-      const signature = JSON.stringify([adoptPassive, ...[...members].sort()]);
+      const signature = JSON.stringify([adoptPassive, countryOutline, ...[...members].sort()]);
       if (signature === lastSignature) return lastResult;
       if (adoptPassive && members.size) adopt(members);
       const candidates = new Set();
@@ -73,11 +80,16 @@ export function createSelectionBoundaryIndex(graph, { resolveSourceFeatureId = i
         const { mesh, arc, left, right, overlap } = arcs[index];
         if (overlap && !members.has(left)) continue;
         if (members.has(left) === members.has(right)) continue;
-        const line = [];
+        let line = [];
         for (let point = mesh.offsets[arc]; point < mesh.offsets[arc + 1]; point++) {
+          const opposite = countryOutline && mesh === graph.coast && gapNeighbours.get(point);
+          if (opposite && opposite.every(id => members.has(id))) {
+            if (line.length > 1) coordinates.push(line);
+            line = [];
+          }
           line.push([mesh.coordinates[point * 2], mesh.coordinates[point * 2 + 1]]);
         }
-        coordinates.push(line);
+        if (line.length > 1) coordinates.push(line);
       }
       lastSignature = signature;
       lastResult = coordinates.length ? { type: 'MultiLineString', coordinates } : null;

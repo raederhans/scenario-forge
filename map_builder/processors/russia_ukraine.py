@@ -9,6 +9,7 @@ import pandas as pd
 from shapely.ops import unary_union
 
 from map_builder import config as cfg
+from map_builder.geo.utils import simplify_polygon_coverage
 from map_builder.io.fetch import fetch_or_load_geojson
 
 
@@ -184,9 +185,7 @@ def apply_russia_ukraine_replacement(main_gdf: gpd.GeoDataFrame) -> gpd.GeoDataF
     ru_gdf["name"] = ru_gdf["shapeName"].astype(str)
     ru_gdf["cntr_code"] = "RU"
     ru_gdf = ru_gdf[["id", "name", "cntr_code", "geometry"]].copy()
-    ru_gdf["geometry"] = ru_gdf.geometry.simplify(
-        tolerance=cfg.SIMPLIFY_RU_UA, preserve_topology=True
-    )
+    ru_gdf = simplify_polygon_coverage(ru_gdf, cfg.SIMPLIFY_RU_UA, label="Russia ADM2")
     ru_combined = gpd.GeoDataFrame(
         pd.concat([ru_gdf, ru_city_overrides], ignore_index=True),
         crs=main_gdf.crs,

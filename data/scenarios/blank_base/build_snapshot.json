@@ -13,13 +13,13 @@
     "countries.json": "96979a1c14ac4c5f83d5b622e92844afa07a1c2cec98fc0826ec1a086fea67ea",
     "geo_locale_patch.json": "f0b102f32d476998ba144bdd3a3f674f823f375c22aae8f06df02d62a4e07dfb",
     "owners.by_feature.json": "d21b6824b8fa35208c1c0a0faa3c3ce4664cdc633950ab811d865f1be46bbfb9",
-    "runtime_topology.topo.json": "6c6af46c75ef68af9c4f8799a2435cf9d9121f029885bd23d0f1a05c360d79b2",
+    "runtime_topology.topo.json": "04676b747af00e3433772a27c156586ad9b01b9126069878922657e5b743ab90",
     "special_zone_layers.json": "4565092b196e374cdf1054eaf5bf0f2982f7f028f14ff7d183984f7dfa75b56f"
   },
   "output_sha": {},
   "profile": "lightweight_base",
   "report_paths": {},
   "scenario_id": "blank_base",
-  "snapshot_fingerprint": "f8e5c75fb3c6cb4b7f3119a702c22b4031e2d54e6c7e0d80ef2f3611a6e7b34d",
+  "snapshot_fingerprint": "f87f9937c4ef9355d8bf108a115be72173b4a8cf2f15e63ca6013a26e7ff7520",
   "water_count": 0
 }

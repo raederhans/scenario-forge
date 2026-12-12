@@ -4,6 +4,9 @@ import { packContourPolygons, createContourPolygonQuery, createContourWaterQuery
 // ownership, palette, projection or viewport state participates in adjacency.
 // Coordinates are snapped to 1e-7 degrees for identity, not for rendering.
 const SCALE = 1e7;
+// Match the contour search radius even on blank maps without near-seam pairing.
+const SELECTION_GAP_LIMIT = 0.05;
+const GAP_PROBES = [0.001, 0.005, 0.015, 0.03, SELECTION_GAP_LIMIT];
 const INCREMENTAL_FEATURE_RATIO = 0.2;
 // A closure that widens the context past this share of all features falls
 // back to a full finish, which then costs about the same.
@@ -958,6 +961,45 @@ function quantizedSegments(geometry, diagnostics, precisions) {
   return { shared, remaining };
 }
 
+function probeInland(x, y, nx, ny, inland, covered) {
+  for (const distance of GAP_PROBES) {
+    const px = x + nx * distance, py = y + ny * distance;
+    if (!inland(px, py)) return null;
+    const owner = covered(px, py);
+    if (owner >= 0) return owner;
+  }
+  return -1;
+}
+
+// Probe along the outward normal. Keep all opposite owners: a long state line
+// can face several parcels, only some of which may be selected after painting.
+function selectionGapNeighbours(a, b, nx, ny, inland, covered) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  if (Math.abs(dx) > 180) return null;
+  const length = Math.hypot(dx, dy);
+  const count = Math.max(1, Math.ceil(length / SELECTION_GAP_LIMIT));
+  let neighbours;
+  for (let i = 0; i < count; i++) {
+    const t = (i + 0.5) / count;
+    const x = a[0] + dx * t, y = a[1] + dy * t;
+    if (!inland(x + nx * 1e-5, y + ny * 1e-5)) return null;
+    const opposite = probeInland(x, y, nx, ny, inland, covered);
+    if (opposite === null) return null;
+    if (opposite < 0) {
+      // At a short end cap the normal runs along the gap. Require both banks
+      // just past the cap, within the same search radius.
+      if (length > SELECTION_GAP_LIMIT) return null;
+      const u = (nx + ny) * Math.SQRT1_2, v = (ny - nx) * Math.SQRT1_2;
+      const left = probeInland(x, y, u, v, inland, covered);
+      const right = probeInland(x, y, -v, u, inland, covered);
+      return left != null && right != null && left >= 0 && right >= 0 ? new Set([left, right]) : null;
+    }
+    neighbours ||= new Set();
+    neighbours.add(opposite);
+  }
+  return neighbours;
+}
+
 function sharedSegments(geometry, diagnostics, options, polygons) {
   const shared = [...geometry.shared], remaining = geometry.remaining;
   diagnostics.oneSidedSegments = remaining.length;
@@ -982,8 +1024,12 @@ function sharedSegments(geometry, diagnostics, options, polygons) {
       const a = point(lo), b = point(hi);
       const owner = Math.abs(edge.members[0]) - 1;
       const segment = { start: a, end: b, a: coordinate(a), b: coordinate(b), owner };
-      if (coverer < 0) coast.push(segment);
-      else overlap.push({ ...segment, coverer, pair: [owner, coverer] });
+      if (coverer < 0) {
+        segment.landSide = sign;
+        if (options.land) segment.gapNeighbours = selectionGapNeighbours(a, b,
+          sign * dy / length, -sign * dx / length, options.land.interior, covered);
+        coast.push(segment);
+      } else overlap.push({ ...segment, coverer, pair: [owner, coverer] });
     };
     let cursor = 0;
     for (const [lo, hi] of (consumed.get(edge) || []).sort((a, b) => a[0] - b[0])) {
@@ -992,6 +1038,28 @@ function sharedSegments(geometry, diagnostics, options, polygons) {
     emit(cursor, 1);
   }
   return { shared, coast, overlap };
+}
+
+// Close to the coast the physical land mask is too coarse to distinguish a
+// tiny pond from a strait. A complete one-owner loop gives stronger evidence:
+// an island has land on the inside, a hole has land on the outside.
+function smallInteriorLoop(edges, steps) {
+  if (steps.length < 3) return false;
+  const first = edges[Math.abs(steps[0]) - 1], last = edges[Math.abs(steps.at(-1)) - 1];
+  const origin = steps[0] > 0 ? first.a : first.b;
+  if (compare(origin, steps.at(-1) > 0 ? last.b : last.a) !== 0) return false;
+  const side = first.landSide * Math.sign(steps[0]);
+  let twiceArea = 0;
+  for (const token of steps) {
+    const edge = edges[Math.abs(token) - 1];
+    if (edge.landSide * Math.sign(token) !== side) return false;
+    const { a, b } = edge;
+    const ax = a[0] - origin[0], ay = a[1] - origin[1];
+    const bx = b[0] - origin[0], by = b[1] - origin[1];
+    if (Math.max(Math.abs(ax), Math.abs(ay), Math.abs(bx), Math.abs(by)) > 0.25 * SCALE) return false;
+    twiceArea += Math.sign(token) * (ax * by - bx * ay);
+  }
+  return twiceArea * side < 0 && Math.abs(twiceArea) <= (SELECTION_GAP_LIMIT * SCALE) ** 2 / 2;
 }
 
 function packChains(groups, featureIds, diagnostics, coast, overlap = false) {
@@ -1044,7 +1112,8 @@ function packChains(groups, featureIds, diagnostics, coast, overlap = false) {
         index = next;
       }
       if (steps.length) {
-        const path = { edges, steps: Int32Array.from(steps), pair };
+        const path = { edges, steps: Int32Array.from(steps), pair,
+          interiorLoop: coast && !overlap && smallInteriorLoop(edges, steps) };
         paths.push(path); groupPaths.push(path); pointCount += steps.length + 1;
       }
     }
@@ -1060,12 +1129,13 @@ function packChains(groups, featureIds, diagnostics, coast, overlap = false) {
   const owners = new Uint32Array(coast ? 0 : paths.length * 2);
   const coastOwners = coast ? new Uint32Array(paths.length) : null;
   const overlapCoverers = overlap ? new Uint32Array(paths.length) : null;
+  const selectionGaps = [];
   let position = 0;
   const writePoint = (edge, second) => {
     coordinates[position * 2] = edgeCoordinate(edge, second, 0, true);
     coordinates[position * 2 + 1] = edgeCoordinate(edge, second, 1, true); position++;
   };
-  paths.forEach(({ edges, steps, pair }, index) => {
+  paths.forEach(({ edges, steps, pair, interiorLoop }, index) => {
     offsets[index] = position;
     if (!coast) { owners[index * 2] = pair[0]; owners[index * 2 + 1] = pair[1]; }
     else coastOwners[index] = edges[0].owner;
@@ -1073,12 +1143,16 @@ function packChains(groups, featureIds, diagnostics, coast, overlap = false) {
     for (let step = 0; step < steps.length; step++) {
       const token = steps[step], edge = edges[Math.abs(token) - 1], forward = token > 0;
       if (!step) writePoint(edge, !forward);
+      // Sparse pairs keyed by the segment's end point in the packed chain.
+      if (edge.gapNeighbours) for (const id of edge.gapNeighbours) selectionGaps.push(position, id);
+      else if (interiorLoop) selectionGaps.push(position, edge.owner);
       writePoint(edge, forward);
     }
   });
   offsets[paths.length] = position;
   if (overlap) return { coordinates, offsets, overlapOwners: coastOwners, overlapCoverers };
-  if (coast) return { coordinates, offsets, coastOwners, arcs: Uint32Array.from(paths, (_, index) => index) };
+  if (coast) return { coordinates, offsets, coastOwners, selectionGaps: Uint32Array.from(selectionGaps),
+    arcs: Uint32Array.from(paths, (_, index) => index) };
   return { featureIds: [...featureIds], coordinates, offsets, owners,
     diagnostics: { ...diagnostics, arcCount: paths.length, pointCount, packedBytes: coordinates.byteLength + offsets.byteLength + owners.byteLength } };
 }
@@ -1214,7 +1288,7 @@ export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMas
     if (geometryCache) for (const box of areas) dirtyBounds.push(box);
   }
   function neighbors(boxes) {
-    const result = new Set(), padding = Math.max(nearSeamTolerance, 1e-4) + 1e-7;
+    const result = new Set(), padding = Math.max(nearSeamTolerance, SELECTION_GAP_LIMIT) + 1e-7;
     for (const a of boxes) visitCells(a, padding, key => {
       for (const { id, box: b, dead } of boundaryCells.get(key) || []) {
         if (dead || result.has(id)) continue;

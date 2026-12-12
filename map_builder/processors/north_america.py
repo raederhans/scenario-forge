@@ -14,7 +14,7 @@ import requests
 from shapely.ops import unary_union
 
 from map_builder import config as cfg
-from map_builder.geo.utils import pick_column
+from map_builder.geo.utils import pick_column, simplify_polygon_coverage
 from map_builder.io.fetch import fetch_or_load_geojson, get_headers
 
 _PROVINCE_BY_FED_PREFIX = {
@@ -934,7 +934,7 @@ def _solve_us_state_quotas(stats: pd.DataFrame, target: int) -> dict[str, int]:
     return {row.state: int(row.quota) for row in work.itertuples(index=False)}
 
 
-def _build_us_zones() -> gpd.GeoDataFrame:
+def _build_us_zones(*, simplify: bool = True) -> gpd.GeoDataFrame:
     counties = _read_zip_layer(
         cfg.US_COUNTY_2024_500K_URL,
         cfg.US_COUNTY_2024_500K_FILENAME,
@@ -1152,10 +1152,9 @@ def _build_us_zones() -> gpd.GeoDataFrame:
     us_out = gpd.GeoDataFrame(records, crs="EPSG:4326")
     us_out = us_out[us_out.geometry.notna() & ~us_out.geometry.is_empty].copy()
     us_out = _assign_us_feature_names(us_out)
-    us_out["geometry"] = us_out.geometry.simplify(
-        cfg.SIMPLIFY_US_COUNTY, preserve_topology=True
-    )
-    return us_out
+    if not simplify:
+        return us_out
+    return simplify_polygon_coverage(us_out, cfg.SIMPLIFY_US_COUNTY, label="US county zones")
 
 
 def apply_north_america_replacement(hybrid_gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
