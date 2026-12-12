@@ -173,7 +173,9 @@ export function createSelectionOverlayOwner({
     // A country outline also spans its non-interactive shell parcels: by owner for
     // a country, by surrounding members for an explicit group.
     let geometry = renderAsGroup && memberIds.length
-      ? getSelectionBoundary(new Set(outlineIds), { adoptPassive: featureIds.length > 0 }) : null;
+      ? getSelectionBoundary(new Set(outlineIds), {
+        adoptPassive: featureIds.length > 0, countryOutline: !featureIds.length,
+      }) : null;
     if (renderAsGroup && memberIds.length && !geometry) {
       const merged = buildDevSelectionOverlayData(outlineIds, data, true);
       if (merged !== data) geometry = merged[0].geometry;

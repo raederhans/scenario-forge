@@ -1,10 +1,17 @@
 function* packContourPolygonsSteps(collection) {
   const polygons = [];
+  const lakePolygons = [];
   function visit(value) {
     if (!value) return;
     if (Array.isArray(value)) value.forEach(visit);
     else if (value.type === 'FeatureCollection') value.features.forEach(visit);
-    else if (value.type === 'Feature') visit(value.geometry);
+    else if (value.type === 'Feature') {
+      const start = polygons.length;
+      visit(value.geometry);
+      if (value.properties?.water_type === 'lake') {
+        for (let i = start; i < polygons.length; i++) lakePolygons.push(i);
+      }
+    }
     else if (value.type === 'GeometryCollection') value.geometries.forEach(visit);
     else if (value.type === 'Polygon') polygons.push(value.coordinates);
     else if (value.type === 'MultiPolygon') polygons.push(...value.coordinates);
@@ -31,7 +38,8 @@ function* packContourPolygonsSteps(collection) {
     }
   }
   ringOffsets[r] = point; polygonOffsets[polygons.length] = r;
-  return { coordinates, ringOffsets, polygonOffsets };
+  return { coordinates, ringOffsets, polygonOffsets,
+    ...(lakePolygons.length ? { lakePolygons: Uint32Array.from(lakePolygons) } : {}) };
 }
 
 export function packContourPolygons(collection) {
@@ -41,6 +49,7 @@ export function packContourPolygons(collection) {
 
 export function createContourPolygonQuery(packed, cacheCells = true) {
   const { coordinates: c, ringOffsets, polygonOffsets } = packed;
+  const lakes = new Set(packed.lakePolygons);
   const latitudeIndex = new Map(), boundaryCells = new Set(), cells = new Map();
   const cellKey = (x, y) => (((x + 720) % 1440 + 1440) % 1440) * 1024 + y + 360;
   for (let p = 0; p < polygonOffsets.length - 1; p++) {
@@ -60,13 +69,14 @@ export function createContourPolygonQuery(packed, cacheCells = true) {
         }
       }
     }
-    const polygon = { x0, x1, y0, y1, rows };
+    const polygon = { x0, x1, y0, y1, rows, lake: lakes.has(p) };
     for (let row = Math.floor(y0 * 4); row <= Math.floor(y1 * 4); row++) {
       let bucket = latitudeIndex.get(row); if (!bucket) latitudeIndex.set(row, bucket = []); bucket.push(polygon);
     }
   }
-  function exact(x, y) {
+  function exact(x, y, skipLakes = false) {
     for (const polygon of latitudeIndex.get(Math.floor(y * 4)) || []) {
+      if (skipLakes && polygon.lake) continue;
       if (y < polygon.y0 || y > polygon.y1) continue;
       const px = x + 360 * Math.round(((polygon.x0 + polygon.x1) / 2 - x) / 360);
       if (px < polygon.x0 || px > polygon.x1) continue;
@@ -80,12 +90,18 @@ export function createContourPolygonQuery(packed, cacheCells = true) {
     return false;
   }
   if (!cacheCells) return exact;
-  return (x, y) => {
+  const contains = (x, y) => {
     const key = cellKey(Math.floor(x * 4), Math.floor(y * 4));
     if (boundaryCells.has(key)) return exact(x, y);
     if (!cells.has(key)) cells.set(key, exact(x, y));
     return cells.get(key);
   };
+  // The coarse physical mask and detailed coasts can disagree within a cell.
+  // Only an entirely inland cell is strong enough evidence to hide a gap.
+  contains.interior = (x, y) => !boundaryCells.has(cellKey(Math.floor(x * 4), Math.floor(y * 4)))
+    && contains(x, y);
+  contains.exceptLakes = (x, y) => contains(x, y) && (!lakes.size || exact(x, y, true));
+  return contains;
 }
 
 export function packContourWaterMask({ land = null, water = null, addedLand = null } = {}) {
@@ -112,5 +128,9 @@ export function createContourWaterQuery(mask) {
   if (!mask) return null;
   const land = createContourPolygonQuery(mask.land), water = createContourPolygonQuery(mask.water);
   const hasLand = mask.land.polygonOffsets.length > 1;
-  return (x, y) => (hasLand ? land(x, y) : true) && !water(x, y);
+  const dry = (x, y) => (!hasLand || land(x, y)) && !water(x, y);
+  // A country outline can span a thin reservoir between its own parcels.
+  // Coast generation and actual land adjacency still use the full water mask.
+  dry.interior = (x, y) => hasLand && land.interior(x, y) && !water.exceptLakes(x, y);
+  return dry;
 }

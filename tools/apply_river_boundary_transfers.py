@@ -157,14 +157,14 @@ def has_core(face, km):
     return not scale(face, dx, dy, origin=(lon, lat)).buffer(-km).is_empty
 
 
-def encode_pair(topology, rows, pair, updated, arc_users):
-    shared, neighbors = external_arcs(rows, pair, arc_users)
+def _encode_geometry_group(topology, rows, indices, updated, arc_users):
+    shared, neighbors = external_arcs(rows, indices, arc_users)
     fixed = [topology["arcs"][ref] for ref in shared]
     tracker = {"type": "MultiLineString", "arcs": [[i] for i in range(len(shared))]}
-    targets = [{"type": "Polygon", "arcs": []} for _ in pair]
+    targets = [{"type": "Polygon", "arcs": []} for _ in indices]
     local = {"arcs": fixed, "objects": {"source": tracker, "political": {"geometries": targets}}}
-    encoded = _encode_exact_coverage([feature_id(rows[i]) for i in pair], updated)
-    rewrite_shared_arcs(local, encoded, {0, 1})
+    encoded = _encode_exact_coverage([feature_id(rows[i]) for i in indices], updated)
+    rewrite_shared_arcs(local, encoded, set(range(len(indices))))
     used = {ref for row in targets for ref in arc_refs(row["arcs"])}
     for old, chain in zip(fixed, tracker["arcs"]):
         coords = ring_coordinates(local, chain)
@@ -179,33 +179,23 @@ def encode_pair(topology, rows, pair, updated, arc_users):
     return local["arcs"], targets, actual, neighbors, dict(zip(shared, tracker["arcs"]))
 
 
-def apply_face(topology, rows, shapes, a, b, face, adjacent, memberships, arc_users):
-    old_a, old_b = shapes[a], shapes[b]
-    new_a, new_b = old_a.difference(face), old_b.union(face)
-    for before, after in ((old_a, new_a), (old_b, new_b)):
-        if after.is_empty or after.geom_type not in ("Polygon", "MultiPolygon") or not after.is_valid:
-            raise ValueError("invalid_geometry")
-        if component_count(after) > component_count(before):
-            raise ValueError("feature_connectivity")
-    for members in memberships[a]:
-        if b in members:
-            continue
-        rest = unary_union([shapes[i] for i in members if i != a])
-        if component_count(rest.union(new_a)) > component_count(rest.union(old_a)):
-            raise ValueError("group_connectivity")
+def apply_geometry_group(topology, rows, shapes, indices, updated, arc_users, *, validate=None):
+    """Write replacement polygons in place while preserving exterior shared arcs.
 
-    arcs, targets, actual, neighbors, replacements = encode_pair(
-        topology, rows, (a, b), [new_a, new_b], arc_users)
-    if old_a.union(old_b).symmetric_difference(actual[0].union(actual[1])).area > AREA_TOLERANCE:
-        raise ValueError("coverage")
-    # A∪B 不变，和第三方的既有重叠只会在 A、B 之间换主，所以按整体比较。
-    old_pair = old_a.union(old_b)
-    new_pair = actual[0].union(actual[1])
-    for j in adjacent:
-        if j not in (a, b) and new_pair.intersection(shapes[j]).area > old_pair.intersection(shapes[j]).area + AREA_TOLERANCE:
-            raise ValueError("overlap")
-    if actual[0].intersection(actual[1]).area > AREA_TOLERANCE:
-        raise ValueError("overlap")
+    The optional validator receives the decoded replacements before any writes.
+    Callers own checks on expected coverage and overlaps between polygons.
+    """
+    indices, updated = tuple(indices), tuple(updated)
+    if len(indices) != len(updated) or len(set(indices)) != len(indices):
+        raise ValueError("invalid_group")
+    if not indices:
+        return
+    if any(g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon") or not g.is_valid for g in updated):
+        raise ValueError("invalid_geometry")
+    arcs, targets, actual, neighbors, replacements = _encode_geometry_group(
+        topology, rows, indices, updated, arc_users)
+    if validate is not None:
+        validate(actual)
 
     # Keep unsplit external arcs at their original indices, including reversed uses.
     global_refs = {}
@@ -232,10 +222,40 @@ def apply_face(topology, rows, shapes, a, b, face, adjacent, memberships, arc_us
 
     for row, _ in neighbors.values():
         update_refs(row, remap_arcs(row["arcs"], replacements))
-    for i, target, geometry in zip((a, b), targets, actual):
+    for i, target, geometry in zip(indices, targets, actual):
         update_refs(rows[i], remap_arcs(target["arcs"], global_refs))
         rows[i]["type"] = target["type"]
         shapes[i] = geometry
+
+
+def apply_face(topology, rows, shapes, a, b, face, adjacent, memberships, arc_users):
+    old_a, old_b = shapes[a], shapes[b]
+    new_a, new_b = old_a.difference(face), old_b.union(face)
+    for before, after in ((old_a, new_a), (old_b, new_b)):
+        if after.is_empty or after.geom_type not in ("Polygon", "MultiPolygon") or not after.is_valid:
+            raise ValueError("invalid_geometry")
+        if component_count(after) > component_count(before):
+            raise ValueError("feature_connectivity")
+    for members in memberships[a]:
+        if b in members:
+            continue
+        rest = unary_union([shapes[i] for i in members if i != a])
+        if component_count(rest.union(new_a)) > component_count(rest.union(old_a)):
+            raise ValueError("group_connectivity")
+
+    def validate_transfer(actual):
+        # Existing overlap with a third party can change hands within A∪B.
+        old_pair = old_a.union(old_b)
+        new_pair = actual[0].union(actual[1])
+        if old_pair.symmetric_difference(new_pair).area > AREA_TOLERANCE:
+            raise ValueError("coverage")
+        for j in adjacent:
+            if j not in (a, b) and new_pair.intersection(shapes[j]).area > old_pair.intersection(shapes[j]).area + AREA_TOLERANCE:
+                raise ValueError("overlap")
+        if actual[0].intersection(actual[1]).area > AREA_TOLERANCE:
+            raise ValueError("overlap")
+
+    apply_geometry_group(topology, rows, shapes, (a, b), (new_a, new_b), arc_users, validate=validate_transfer)
 
 
 def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=None,

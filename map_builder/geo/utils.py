@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Iterable
 
 import geopandas as gpd
+import shapely
 from shapely.geometry import Point, box
 from shapely.ops import transform
 from topojson import Topology
@@ -25,6 +26,23 @@ def pick_column(df: gpd.GeoDataFrame, candidates: Iterable[str]) -> str | None:
         if col in df.columns:
             return col
     return None
+
+
+def simplify_polygon_coverage(
+    frame: gpd.GeoDataFrame, tolerance: float, *, label: str
+) -> gpd.GeoDataFrame:
+    """Simplify neighboring polygons together so they retain shared edges."""
+    if frame.empty:
+        return frame
+    geometry = frame.geometry
+    if (not geometry.geom_type.isin(["Polygon", "MultiPolygon"]).all()
+            or geometry.is_empty.any() or not geometry.is_valid.all()
+            or not shapely.coverage_is_valid(geometry.array)):
+        raise ValueError(f"{label} source is not a valid polygon coverage.")
+    # Simplify the outline along with the shared edges to keep dense coastlines
+    # at the source layer's configured level of detail.
+    simplified = shapely.coverage_simplify(geometry.array, tolerance, simplify_boundary=True)
+    return frame.set_geometry(simplified)
 
 
 def round_geometries(gdf: gpd.GeoDataFrame, precision: int = 4) -> gpd.GeoDataFrame:
