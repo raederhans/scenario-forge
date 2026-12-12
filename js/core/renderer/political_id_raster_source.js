@@ -296,6 +296,7 @@ export function createPoliticalIdRasterSource({
     const sceneChanged = !hasPublished || normalizedSceneKey !== baseline.sceneKey;
     const projectionChanged = !hasPublished || normalizedProjectionKey !== baseline.projectionKey;
     const coverageChanged = !hasPublished || normalizedCoverageKey !== baseline.coverageKey;
+    const globallyChanged = sceneChanged || projectionChanged || coverageChanged;
     const nextIdsByCode = new Map();
     if (!sceneChanged) for (const [id, code] of idsByCode) {
       nextIdsByCode.set(id, code); yield "mapping-copy";
@@ -336,7 +337,16 @@ export function createPoliticalIdRasterSource({
       return version;
     };
     const nextEntries = [], nextById = new Map(), nextGeometryById = new Map();
+    let sharedOrderChanged = false, previousDrawOrder = -1;
     for (const candidate of candidates) {
+      // Insertions and removals can shift positions without reordering shared features.
+      if (!globallyChanged && !sharedOrderChanged) {
+        const oldDrawOrder = oldById.get(candidate.id)?.drawOrder;
+        if (oldDrawOrder !== undefined) {
+          sharedOrderChanged = oldDrawOrder < previousDrawOrder;
+          previousDrawOrder = oldDrawOrder;
+        }
+      }
       const entry = Object.freeze({ id: candidate.id, code: nextIdsByCode.get(candidate.id),
         feature: candidate.feature, bounds: candidate.bounds, drawOrder: nextEntries.length,
         ...(indexed ? { originalIndex: candidate.originalIndex, baseTier: candidate.baseTier } : {}),
@@ -344,8 +354,7 @@ export function createPoliticalIdRasterSource({
       nextEntries.push(entry); nextById.set(entry.id, entry); nextGeometryById.set(entry.id, candidate.geometry);
       yield "entries";
     }
-    const globallyChanged = sceneChanged || projectionChanged || coverageChanged;
-    const movedIds = globallyChanged ? new Set() : yield* movedIdsByLongestIncreasingSubsequence(oldEntries, nextEntries);
+    const movedIds = sharedOrderChanged ? yield* movedIdsByLongestIncreasingSubsequence(oldEntries, nextEntries) : new Set();
     const changedIds = [], dirtyBounds = [];
     for (const entry of nextEntries) {
       const previous = oldById.get(entry.id) || null;

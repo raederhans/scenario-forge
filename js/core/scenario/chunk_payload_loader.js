@@ -8,10 +8,13 @@ import {
 } from "../state/actions/scenario_chunk_runtime_actions.js";
 import { recordScenarioChunkPayloadSourceBytes, touchScenarioChunkPayloadCache, trimScenarioChunkPayloadCache } from "./bundle_cache.js";
 import { getScenarioChunkPayloadEvictionIds } from "./bundle_cache_policy.js";
+import { decodePoliticalDetailDelta, resolvePoliticalDeltaBase } from "./political_detail_delta.js";
 import {
   clearScenarioBundleChunkProtectionState,
   removeScenarioBundleChunkPayloadState,
 } from "../state/actions/scenario_activation_actions.js";
+
+const geometrySetByEntry = new WeakMap();
 
 function ensureScenarioChunkPayloadCache(bundle) {
   if (!bundle || typeof bundle !== "object") return {};
@@ -46,7 +49,10 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
     bundle.chunkPayloadProtectedIds = chunks.map((chunk) => String(chunk.id));
     const selected = new Set(bundle.chunkPayloadProtectedIds);
     for (const [request, entry] of chunkRequestsByRequest) {
-      if (entry.bundle === bundle) scheduler.reprioritize(request, selected.has(entry.chunkId) ? 1 : -1);
+      if (entry.bundle !== bundle) continue;
+      // A delta may still be waiting for its base, outside the scheduler.
+      request.priority = selected.has(entry.chunkId) ? 1 : -1;
+      scheduler.reprioritize(request, request.priority);
     }
     trimScenarioChunkPayloadCache(bundle, activePayloadIds(bundle));
     let loaded = 0;
@@ -85,6 +91,9 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
     const chunkId = String(chunkMeta?.id || "").trim();
     if (!bundle || !chunkId) return null;
     const payloadCache = ensureScenarioChunkPayloadCache(bundle);
+    if (payloadCache[chunkId] && geometrySetByEntry.get(payloadCache[chunkId]) !== (chunkMeta.geometrySetId || undefined)) {
+      delete payloadCache[chunkId];
+    }
     if (payloadCache[chunkId]) {
       const payload = payloadCache[chunkId];
       recordScenarioChunkPayloadSourceBytes(payload, chunkMeta);
@@ -100,10 +109,15 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
       for (const [request, entry] of chunkRequestsByRequest) {
         // Joining a visible request from speculative prewarm must not demote it.
         // Only a new selection above may explicitly lower obsolete priorities.
-        if (entry.bundle === bundle && entry.chunkId === chunkId) scheduler.promote(request, priority);
+        if (entry.bundle !== bundle || entry.chunkId !== chunkId) continue;
+        request.priority = Math.max(request.priority, priority);
+        scheduler.promote(request, priority);
       }
       try {
         const payload = await promiseCache[chunkId];
+        if (geometrySetByEntry.get(payload) !== (chunkMeta.geometrySetId || undefined)) {
+          throw new Error(`Political geometry version changed while loading ${chunkId}.`);
+        }
         completeScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });
         return payload;
       } catch (error) {
@@ -115,12 +129,12 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
         finishScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });
       }
     }
-    const request = { controller: new AbortController(), promise: null };
+    const request = { controller: new AbortController(), promise: null, priority };
     chunkRequestsByRequest.set(request, { bundle, chunkId });
     let loadStarted = false;
     // Keep cache publication and generation settlement in the fetch continuation,
     // inside admission; the scheduler must not add an observer-visible gap.
-    const loadPromise = scheduler.schedule(async () => {
+    const scheduleLoad = (base) => scheduler.schedule(async () => {
       loadStarted = true;
       try {
         const result = await loadScenarioChunkFile(chunkMeta.url, {
@@ -130,7 +144,9 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
           signal: request.controller.signal,
         });
         request.controller.signal.throwIfAborted();
-        const payload = { layerKey: chunkMeta.layer, payload: result?.payload || null };
+        const data = decodePoliticalDetailDelta(result?.payload || null, chunkMeta, base?.payload);
+        const payload = { layerKey: chunkMeta.layer, payload: data };
+        if (chunkMeta.geometrySetId) geometrySetByEntry.set(payload, chunkMeta.geometrySetId);
         recordScenarioChunkPayloadSourceBytes(payload, chunkMeta);
         payloadCache[chunkId] = payload;
         completeScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });
@@ -143,8 +159,15 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
       } finally {
         finishScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });
       }
-    }, { key: request, bytes: estimateChunkLoadBytes(chunkMeta), priority,
-      signal: request.controller.signal }).catch((error) => {
+    }, { key: request, bytes: estimateChunkLoadBytes(chunkMeta), priority: request.priority, speculative: request.priority < 0,
+      signal: request.controller.signal });
+    // An oversized base must be able to run alone. Resolve it through the same
+    // cache before reserving any scheduler bytes or slots for the dependent.
+    const loadBase = async () => {
+      const meta = resolvePoliticalDeltaBase(bundle, chunkMeta);
+      return loadScenarioChunkPayload(bundle, meta, { d3Client, priority });
+    };
+    const loadPromise = (chunkMeta.deltaBaseId ? loadBase().then(scheduleLoad) : scheduleLoad(null)).catch((error) => {
       // Queued cancellation never enters the operation's try/finally.
       if (!loadStarted) {
         failScenarioChunkLoadState(runtimeState, chunkId,

@@ -61,3 +61,43 @@ test("startup worker client restores transferred geometry", async () => {
     globalThis.Worker = originalWorker;
   }
 });
+
+test("standalone topology expansion rejects cancelled and incomplete collections without recycling the worker", async (t) => {
+  const { decodeRuntimeChunkViaWorker, terminateStartupWorker } = await import("../js/core/startup_worker_client.js");
+  const { Worker, topojson, d3 } = globalThis;
+  t.after(() => {
+    terminateStartupWorker();
+    Object.assign(globalThis, { Worker, topojson, d3 });
+  });
+  const controller = new AbortController();
+  const geometries = Array.from({ length: 200 }, (_, id) => ({ type: "Polygon", id, arcs: [[0]] }));
+  const topology = { type: "Topology", arcs: [[[0, 0], [1, 0], [0, 1], [0, 0]]],
+    objects: { political: { type: "GeometryCollection", geometries } } };
+  let instances = 0, processed = 0, incomplete = false;
+  globalThis.Worker = class {
+    constructor() { instances++; }
+    postMessage({ taskId }) {
+      this.onmessage({ data: { type: "RUNTIME_CHUNK_READY", taskId,
+        expandPoliticalTopology: true, runtimePoliticalTopology: topology } });
+    }
+    terminate() {}
+  };
+  globalThis.d3 = { geoArea: () => 0.5 };
+  globalThis.topojson = { feature(value, collection) {
+    processed += collection.geometries.length;
+    if (!controller.signal.aborted) controller.abort();
+    return { type: "FeatureCollection", features: incomplete ? [] : collection.geometries.map(({ id }) => ({
+      type: "Feature", id, geometry: { type: "Polygon", coordinates: value.arcs },
+    })) };
+  } };
+  const runtimeTopologyUrl = "data/scenarios/modern_world/runtime_topology.topo.pgeom.gz";
+  await assert.rejects(decodeRuntimeChunkViaWorker({ runtimeTopologyUrl, signal: controller.signal }), { name: "AbortError" });
+  assert.ok(processed > 0 && processed < geometries.length);
+  incomplete = true;
+  await assert.rejects(decodeRuntimeChunkViaWorker({ runtimeTopologyUrl }), /Incomplete political topology/);
+  incomplete = false;
+  const result = await decodeRuntimeChunkViaWorker({ runtimeTopologyUrl });
+  assert.deepEqual(result.decodedCollections.politicalData.features.map(f => f.id), geometries.map(g => g.id));
+  assert.ok(result.decodedCollections.politicalData.features.every(f => f.sphericalArea === 0.5));
+  assert.equal(instances, 1);
+});

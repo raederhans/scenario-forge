@@ -1260,6 +1260,24 @@ def validate_dist_political_id_raster_manifest(url: str, scenario_id: str) -> No
             raise ValueError(f"Political raster payload integrity mismatch: {tile_path}")
 
 
+def _validate_political_topology_delivery(url: str, digest: str, *, chunk: dict | None = None) -> None:
+    is_binary = url.endswith(".pgeom.gz")
+    if chunk is not None and is_binary != (chunk.get("data_format") == "political-topology-v1"):
+        raise ValueError(f"Political topology format and URL disagree: {url}")
+    if not is_binary:
+        return
+    path = _dist_path_for_app_url(url)
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing political topology: {url}")
+    if chunk is not None and (chunk.get("encoding") != "gzip" or path.stat().st_size != chunk.get("byte_size")):
+        raise ValueError(f"Political topology delivery size or encoding mismatch: {url}")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ValueError(f"Political topology digest mismatch: {url}")
+    with gzip.open(path, "rb") as stream:
+        if stream.read(4) != b"PGT1":
+            raise ValueError(f"Invalid political topology header: {url}")
+
+
 def validate_dist_scenario_startup_urls() -> None:
     """Fail Pages builds when published scenario metadata points at absent files."""
     scenarios_dir = APP_DIST_ROOT / "data" / "scenarios"
@@ -1298,6 +1316,10 @@ def validate_dist_scenario_startup_urls() -> None:
             if (field_name.endswith("_url") or field_name in {"startup_bundle_url_en", "startup_bundle_url_zh"}) and isinstance(value, str) and value.startswith("data/scenarios/"):
                 _require_dist_url(value, source=f"{scenario_id}.manifest.{field_name}", missing=missing,
                                   startup_bundle=field_name in {"startup_bundle_url_en", "startup_bundle_url_zh"})
+        _validate_political_topology_delivery(
+            str(manifest.get("runtime_topology_url") or "").strip(),
+            manifest.get("runtime_topology_delivery_sha256"),
+        )
         raster_manifest_url = str(manifest.get("political_id_raster_manifest_url") or "").strip()
         if raster_manifest_url and _dist_path_for_app_url(raster_manifest_url).is_file():
             validate_dist_political_id_raster_manifest(raster_manifest_url, scenario_id)
@@ -1307,9 +1329,17 @@ def validate_dist_scenario_startup_urls() -> None:
             # manifest 自己存在还不够，chunk manifest 里列出来的每个 chunk URL 也要真的能在 dist 里找到。
             detail_manifest = json.loads(detail_manifest_path.read_text(encoding="utf-8"))
             chunks = detail_manifest.get("chunks") if isinstance(detail_manifest, dict) else []
+            if isinstance(detail_manifest, dict) and "detail_attributes" in detail_manifest:
+                _require_dist_url(
+                    str(detail_manifest["detail_attributes"].get("url") or "").strip(),
+                    source=f"{scenario_id}.detail_attributes", missing=missing, required=True,
+                )
             if isinstance(chunks, list):
                 for chunk in chunks:
                     if isinstance(chunk, dict):
+                        _validate_political_topology_delivery(
+                            str(chunk.get("url") or "").strip(), chunk.get("sha256"), chunk=chunk,
+                        )
                         _require_dist_url(
                             str(chunk.get("url") or "").strip(),
                             source=f"{scenario_id}.detail_chunk[{chunk.get('id', '')}]",

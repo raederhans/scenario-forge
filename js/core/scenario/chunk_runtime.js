@@ -10,6 +10,7 @@ import {
 } from "./chunk_layer_payloads.js";
 import { getScenarioChunkActiveMergeIds, isPendingScenarioChunkPromotionCurrent } from "./chunk_promotion_queries.js";
 import { createScenarioChunkPayloadLoader } from "./chunk_payload_loader.js";
+import { trimScenarioChunkPayloadCache } from "./bundle_cache.js";
 import { selectScenarioFocusPrewarmChunks } from "../scenario_chunk_manager.js";
 
 function composeScenarioChunkPayloadLoader(runtimeState, normalizeScenarioId, getScenarioBundleId, loadScenarioChunkFile) {
@@ -2961,6 +2962,11 @@ function createScenarioChunkRuntimeController({
       return !cacheOnlyChunkIdSet.has(normalizedChunkId) || retainedActiveChunkIdSet.has(normalizedChunkId);
     });
     const politicalFeatureIds = collectScenarioPoliticalFeatureIdsForChunkIds(bundle, changedPoliticalChunkIds);
+    // While loading, both viewports are protected. Release the old pins after
+    // reading their changed IDs instead of retaining them until the next pan.
+    if (selection.evictableChunkIds.length) {
+      trimScenarioChunkPayloadCache(bundle, ensureActiveScenarioChunkState().loadedChunkIds);
+    }
     const hasGlobalPoliticalCoverage = mergedLayerPayloads.political?.globalCoverage === true
       && primaryMergedLayerPayloads.political === mergedLayerPayloads.political;
     const primaryVisibleFeatureSubsetChanged = !hasGlobalPoliticalCoverage

@@ -60,6 +60,7 @@ export async function loadMeasuredJsonResource(
     cache = "default",
     credentials = "same-origin",
     signal = null,
+    decodeBinary = null,
   } = {}
 ) {
   if (!url) {
@@ -98,6 +99,7 @@ export async function loadMeasuredJsonResource(
         url,
         label,
         signal,
+        decodeBinary,
       });
     } catch (error) {
       if (error?.name === "AbortError") throw error;
@@ -129,8 +131,8 @@ export async function loadMeasuredJsonResource(
         );
       }
       throw createDataLoaderError(
-        "invalid-json",
-        `[data_loader] Invalid JSON for ${label} at ${url}: ${error?.message || error}`,
+        decodeBinary ? "invalid-binary" : "invalid-json",
+        `[data_loader] Invalid ${decodeBinary ? "binary payload" : "JSON"} for ${label} at ${url}: ${error?.message || error}`,
         {
           label,
           url,
@@ -159,8 +161,8 @@ export async function loadMeasuredJsonResource(
       },
     };
   }
-  if (!d3Client || typeof d3Client.json !== "function") {
-    throw createDataLoaderError("missing-loader", `[data_loader] No JSON loader available for ${label}.`, {
+  if (decodeBinary || !d3Client || typeof d3Client.json !== "function") {
+    throw createDataLoaderError("missing-loader", `[data_loader] No ${decodeBinary ? "binary" : "JSON"} loader available for ${label}.`, {
       label,
       url,
     });

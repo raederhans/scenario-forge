@@ -27,6 +27,7 @@ import {
   normalizeScenarioId as sharedNormalizeScenarioId,
 } from "./shared.js";
 import "../scenario_chunk_format_shared.js";
+import "../political_chunk_binary_shared.js";
 
 const SCENARIO_RUNTIME_SHELL_REQUIRED_OBJECTS = Object.freeze([
   "land_mask",
@@ -334,8 +335,15 @@ function scenarioBundleHasChunkedData(bundle) {
   return Array.isArray(bundle?.chunkRegistry?.chunks) && bundle.chunkRegistry.chunks.length > 0;
 }
 
+function loadMeasuredScenarioResource(url, options) {
+  return loadMeasuredJsonResource(url, {
+    ...options,
+    decodeBinary: globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(url),
+  });
+}
+
 function loadOptionalScenarioResource(d3Client, url, options = {}) {
-  return sharedLoadOptionalScenarioResource(loadMeasuredJsonResource, d3Client, url, options);
+  return sharedLoadOptionalScenarioResource(loadMeasuredScenarioResource, d3Client, url, options);
 }
 
 function getScenarioBundleId(bundle, { normalizeScenarioId = sharedNormalizeScenarioId } = {}) {
@@ -383,7 +391,7 @@ async function loadScenarioChunkFile(
       console.warn(`[scenario] Worker chunk load failed for "${normalizedUrl}". Falling back to main thread.`, error);
     }
   }
-  const result = await loadMeasuredJsonResource(cacheBust(normalizedUrl), {
+  const result = await loadMeasuredScenarioResource(cacheBust(normalizedUrl), {
     d3Client,
     label: `scenario:${resourceLabel}`,
     signal,

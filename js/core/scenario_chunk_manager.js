@@ -53,46 +53,21 @@ function inflateBounds(bounds, paddingLon = 0, paddingLat = 0) {
   ];
 }
 
-function boundsIntersect(leftBounds, rightBounds) {
-  const [leftMinLon, leftMinLat, leftMaxLon, leftMaxLat] = normalizeBounds(leftBounds);
-  const [rightMinLon, rightMinLat, rightMaxLon, rightMaxLat] = normalizeBounds(rightBounds);
-  return !(
-    leftMaxLon < rightMinLon
-    || rightMaxLon < leftMinLon
-    || leftMaxLat < rightMinLat
-    || rightMaxLat < leftMinLat
-  );
+// Normalized manifests already have numeric bounds. Preserve legacy inputs
+// with longitudes crossing the date line or values outside the map.
+function selectionBounds(bounds) {
+  if (Array.isArray(bounds) && bounds.length === 4
+    && Number.isFinite(bounds[0]) && Number.isFinite(bounds[1])
+    && Number.isFinite(bounds[2]) && Number.isFinite(bounds[3])
+    && bounds[0] >= -180 && bounds[2] <= 180 && bounds[0] <= bounds[2]
+    && Math.abs(bounds[1]) <= 90 && Math.abs(bounds[3]) <= 90) return bounds;
+  return normalizeBounds(bounds);
 }
 
-function getBoundsOverlapArea(leftBounds, rightBounds) {
-  const [leftMinLon, leftMinLat, leftMaxLon, leftMaxLat] = normalizeBounds(leftBounds);
-  const [rightMinLon, rightMinLat, rightMaxLon, rightMaxLat] = normalizeBounds(rightBounds);
-  const overlapMinLon = Math.max(leftMinLon, rightMinLon);
-  const overlapMinLat = Math.max(leftMinLat, rightMinLat);
-  const overlapMaxLon = Math.min(leftMaxLon, rightMaxLon);
-  const overlapMaxLat = Math.min(leftMaxLat, rightMaxLat);
-  if (overlapMaxLon <= overlapMinLon || overlapMaxLat <= overlapMinLat) {
-    return 0;
-  }
-  return (overlapMaxLon - overlapMinLon) * (overlapMaxLat - overlapMinLat);
-}
-
-function getBoundsArea(bounds) {
-  const [minLon, minLat, maxLon, maxLat] = normalizeBounds(bounds);
-  if (maxLon <= minLon || maxLat <= minLat) {
-    return 0;
-  }
-  return (maxLon - minLon) * (maxLat - minLat);
-}
-
-function getBoundsCenterDistance(bounds, viewportBbox) {
-  const [minLon, minLat, maxLon, maxLat] = normalizeBounds(bounds);
-  const [viewMinLon, viewMinLat, viewMaxLon, viewMaxLat] = normalizeBounds(viewportBbox);
-  const centerLon = (minLon + maxLon) / 2;
-  const centerLat = (minLat + maxLat) / 2;
-  const viewportCenterLon = (viewMinLon + viewMaxLon) / 2;
-  const viewportCenterLat = (viewMinLat + viewMaxLat) / 2;
-  return Math.hypot(centerLon - viewportCenterLon, centerLat - viewportCenterLat);
+function boundsIntersect(rawBounds, viewport) {
+  const bounds = selectionBounds(rawBounds);
+  return bounds[2] >= viewport[0] && viewport[2] >= bounds[0]
+    && bounds[3] >= viewport[1] && viewport[3] >= bounds[1];
 }
 
 function normalizeFeatureBoundsList(rawBoundsList = []) {
@@ -137,42 +112,39 @@ function getChunkVisibleFeatureIndexes(chunk, viewportBbox, { expectedFeatureCou
   return indexes;
 }
 
-function getChunkVisibleFeatureCount(chunk, viewportBbox) {
-  const visibleIndexes = getChunkVisibleFeatureIndexes(chunk, viewportBbox);
-  if (Array.isArray(visibleIndexes)) return visibleIndexes.length;
-  return Math.max(0, Number(chunk?.featureCount || 0));
-}
-
-function getChunkVisibleFeatureIndexSignature(chunk, viewportBbox) {
-  const visibleIndexes = getChunkVisibleFeatureIndexes(chunk, viewportBbox);
-  if (!Array.isArray(visibleIndexes)) return "*";
-  return visibleIndexes.join(".");
-}
-
-function getVisibleFeatureSubsetSignature(chunks, viewportBbox) {
-  return (Array.isArray(chunks) ? chunks : [])
-    .map((chunk) => `${String(chunk?.id || "").trim()}:${getChunkVisibleFeatureIndexSignature(chunk, viewportBbox)}`)
-    .join("|");
+function summarizeVisibleFeatures(chunks, viewport) {
+  let total = 0, political = 0;
+  const allKeys = [], politicalKeys = [];
+  for (const chunk of chunks) {
+    const indexes = getChunkVisibleFeatureIndexes(chunk, viewport);
+    const count = indexes?.length ?? Math.max(0, Number(chunk.featureCount || 0));
+    const key = `${String(chunk.id || "").trim()}:${indexes ? indexes.join(".") : "*"}`;
+    total += count;
+    allKeys.push(key);
+    if (chunk.layer === "political") {
+      political += count;
+      politicalKeys.push(key);
+    }
+  }
+  return { total, political, signature: allKeys.join("|"), politicalSignature: politicalKeys.join("|") };
 }
 
 function chunkIntersectsViewport(chunk, viewportBbox) {
   return getChunkSelectionBounds(chunk).some((bounds) => boundsIntersect(bounds, viewportBbox));
 }
 
-function getChunkOverlapArea(chunk, viewportBbox) {
-  return getChunkSelectionBounds(chunk)
-    .reduce((sum, bounds) => sum + getBoundsOverlapArea(bounds, viewportBbox), 0);
-}
-
-function getChunkSelectionArea(chunk) {
-  return getChunkSelectionBounds(chunk)
-    .reduce((sum, bounds) => sum + getBoundsArea(bounds), 0);
-}
-
-function getChunkCenterDistance(chunk, viewportBbox) {
-  const boundsList = getChunkSelectionBounds(chunk);
-  if (!boundsList.length) return Number.POSITIVE_INFINITY;
-  return Math.min(...boundsList.map((bounds) => getBoundsCenterDistance(bounds, viewportBbox)));
+function measureChunkInViewport(chunk, viewport) {
+  let overlap = 0, area = 0, distance = Infinity;
+  const cx = (viewport[0] + viewport[2]) / 2, cy = (viewport[1] + viewport[3]) / 2;
+  for (const raw of getChunkSelectionBounds(chunk)) {
+    const [x0, y0, x1, y1] = selectionBounds(raw);
+    const width = Math.min(x1, viewport[2]) - Math.max(x0, viewport[0]);
+    const height = Math.min(y1, viewport[3]) - Math.max(y0, viewport[1]);
+    if (width > 0 && height > 0) overlap += width * height;
+    if (x1 > x0 && y1 > y0) area += (x1 - x0) * (y1 - y0);
+    distance = Math.min(distance, Math.hypot((x0 + x1) / 2 - cx, (y0 + y1) / 2 - cy));
+  }
+  return { overlap, ratio: overlap / Math.max(1, area), distance };
 }
 
 function normalizeChunkEntry(rawChunk = {}) {
@@ -200,6 +172,8 @@ function normalizeChunkEntry(rawChunk = {}) {
     layer: layerKey,
     lod: String(rawChunk.lod || "detail").trim().toLowerCase(),
     lodGroupId: String(rawChunk.lod_group_id || rawChunk.lodGroupId || "").trim(),
+    deltaBaseId: String(rawChunk.delta_base_id || rawChunk.deltaBaseId || "").trim(),
+    geometrySetId: String(rawChunk.geometry_set_id || rawChunk.geometrySetId || "").trim(),
     bounds: normalizeBounds(rawChunk.bounds),
     minZoom: clampNumber(rawChunk.min_zoom ?? rawChunk.minZoom, 0, 99, 0),
     maxZoom: clampNumber(rawChunk.max_zoom ?? rawChunk.maxZoom, 0, 99, 99),
@@ -231,6 +205,13 @@ function sortChunksForSelection(chunks, focusCountry = "", viewportBbox = [-180,
   const normalizedFocusCountry = String(focusCountry || "").trim().toUpperCase();
   const normalizedViewportBbox = normalizeBounds(viewportBbox);
   const loadedChunkIdSet = new Set((Array.isArray(loadedChunkIds) ? loadedChunkIds : []).map((value) => String(value || "").trim()));
+  // A comparator can revisit a large country many times. Scope the result
+  // to this one selection so a pan or a replaced manifest cannot reuse it.
+  const scores = new Map();
+  function score(chunk) {
+    if (!scores.has(chunk)) scores.set(chunk, measureChunkInViewport(chunk, normalizedViewportBbox));
+    return scores.get(chunk);
+  }
   return [...chunks].sort((left, right) => {
     const leftFocus = normalizedFocusCountry && left.countryCodes.includes(normalizedFocusCountry) ? 1 : 0;
     const rightFocus = normalizedFocusCountry && right.countryCodes.includes(normalizedFocusCountry) ? 1 : 0;
@@ -241,15 +222,10 @@ function sortChunksForSelection(chunks, focusCountry = "", viewportBbox = [-180,
     const leftLoaded = loadedChunkIdSet.has(left.id) ? 1 : 0;
     const rightLoaded = loadedChunkIdSet.has(right.id) ? 1 : 0;
     if (leftLoaded !== rightLoaded) return rightLoaded - leftLoaded;
-    const leftOverlapArea = getChunkOverlapArea(left, normalizedViewportBbox);
-    const rightOverlapArea = getChunkOverlapArea(right, normalizedViewportBbox);
-    const leftOverlapRatio = leftOverlapArea / Math.max(1, getChunkSelectionArea(left));
-    const rightOverlapRatio = rightOverlapArea / Math.max(1, getChunkSelectionArea(right));
-    if (Math.abs(leftOverlapRatio - rightOverlapRatio) > 0.0001) return rightOverlapRatio - leftOverlapRatio;
-    const leftCenterDistance = getChunkCenterDistance(left, normalizedViewportBbox);
-    const rightCenterDistance = getChunkCenterDistance(right, normalizedViewportBbox);
-    if (Math.abs(leftCenterDistance - rightCenterDistance) > 0.0001) return leftCenterDistance - rightCenterDistance;
-    if (Math.abs(leftOverlapArea - rightOverlapArea) > 0.0001) return rightOverlapArea - leftOverlapArea;
+    const a = score(left), b = score(right);
+    if (Math.abs(a.ratio - b.ratio) > 0.0001) return b.ratio - a.ratio;
+    if (Math.abs(a.distance - b.distance) > 0.0001) return a.distance - b.distance;
+    if (Math.abs(a.overlap - b.overlap) > 0.0001) return b.overlap - a.overlap;
     if (left.priority !== right.priority) return right.priority - left.priority;
     if (left.lod !== right.lod) {
       if (left.lod === "detail") return -1;
@@ -378,7 +354,10 @@ export function selectScenarioFocusPrewarmChunks({ chunks = [], focusCountry = "
   const country = String(focusCountry || "").trim().toUpperCase();
   if (!country) return [];
   const bounds = normalizeBounds(viewportBbox);
-  const countryChunks = chunks.filter((chunk) => chunk?.countryCodes?.includes(country));
+  // Folded detail shards have an empty zoom interval. Legacy prewarm bypasses
+  // the current zoom, but must not fetch a shard that is never selectable.
+  const countryChunks = chunks.filter((chunk) => chunk?.countryCodes?.includes(country)
+    && (chunk.minZoom ?? 0) < (chunk.maxZoom ?? 99));
   // Legacy callers and shards retain their existing detail prewarm. Declared
   // families consume the current display precision; explicit exact consumers
   // can request detail without mutating the resident hysteresis state.
@@ -400,6 +379,7 @@ export function selectScenarioFocusPrewarmChunks({ chunks = [], focusCountry = "
 }
 
 export function normalizeScenarioChunkManifest(payload = {}) {
+  const detailAttributes = payload?.detail_attributes || payload?.detailAttributes;
   const chunks = Array.isArray(payload?.chunks)
     ? payload.chunks.map((rawChunk) => normalizeChunkEntry(rawChunk)).filter(Boolean)
     : [];
@@ -413,6 +393,7 @@ export function normalizeScenarioChunkManifest(payload = {}) {
   return {
     version: Number(payload?.version || 1) || 1,
     scenarioId: String(payload?.scenario_id || payload?.scenarioId || "").trim(),
+    ...(detailAttributes?.url ? { detailAttributes } : {}),
     chunks,
     byLayer,
   };
@@ -594,6 +575,7 @@ export function selectScenarioChunks({
   const normalizedFocusCountry = String(focusCountry || "").trim().toUpperCase();
   const required = [];
   const optional = [];
+  const viewport = normalizeBounds(viewportBbox);
   const visibleLayerSet = new Set((Array.isArray(visibleLayers) ? visibleLayers : []).map((value) => String(value || "").trim().toLowerCase()));
   visibleLayerSet.forEach((layerKey) => {
     // Detail budgets govern extra precision, never the existence of countries.
@@ -609,7 +591,7 @@ export function selectScenarioChunks({
       layerKey,
       zoom,
     }).filter((chunk) => !isScenarioPoliticalBaseChunk(chunk)
-      && (chunk.globalCoverage || chunkIntersectsViewport(chunk, viewportBbox)));
+      && (chunk.globalCoverage || chunkIntersectsViewport(chunk, viewport)));
     if (layerKey === "political") candidates = selectPoliticalLodFamilies(candidates, loadedChunkIds);
     const ordered = sortChunksForSelection(candidates, focusCountry, viewportBbox, loadedChunkIds);
     const focusDetailChunks = normalizedFocusCountry
@@ -662,12 +644,10 @@ export function selectScenarioChunks({
   const uniqueOptional = Array.from(new Map(optional.map((chunk) => [chunk.id, chunk])).values())
     .filter((chunk) => !uniqueRequired.some((requiredChunk) => requiredChunk.id === chunk.id));
   const selectedFeatureCountSum = uniqueRequired.reduce((sum, chunk) => sum + Math.max(0, Number(chunk.featureCount || 0)), 0);
-  const selectedVisibleFeatureCountSum = uniqueRequired.reduce((sum, chunk) => sum + getChunkVisibleFeatureCount(chunk, viewportBbox), 0);
+  const visible = summarizeVisibleFeatures(uniqueRequired, viewport);
   const selectedPoliticalChunks = uniqueRequired.filter((chunk) => chunk.layer === "political");
   const selectedPoliticalFeatureCountSum = selectedPoliticalChunks
     .reduce((sum, chunk) => sum + Math.max(0, Number(chunk.featureCount || 0)), 0);
-  const selectedPoliticalVisibleFeatureCountSum = selectedPoliticalChunks
-    .reduce((sum, chunk) => sum + getChunkVisibleFeatureCount(chunk, viewportBbox), 0);
   const selectedByteCountSum = uniqueRequired.reduce((sum, chunk) => sum + Math.max(0, Number(chunk.byteSize || 0)), 0);
   const selectedDecodedByteCountSum = uniqueRequired.reduce((sum, chunk) => sum + Math.max(0, Number(chunk.decodedByteSize || chunk.byteSize || 0)), 0);
   const selectedCoordCountSum = uniqueRequired.reduce((sum, chunk) => sum + Math.max(0, Number(chunk.coordCount || 0)), 0);
@@ -688,16 +668,16 @@ export function selectScenarioChunks({
     zoom,
     viewportBbox: normalizeBounds(viewportBbox),
     selectedFeatureCountSum,
-    selectedVisibleFeatureCountSum,
+    selectedVisibleFeatureCountSum: visible.total,
     selectedPoliticalFeatureCountSum,
-    selectedPoliticalVisibleFeatureCountSum,
+    selectedPoliticalVisibleFeatureCountSum: visible.political,
     selectedByteCountSum,
     selectedDecodedByteCountSum,
     selectedCoordCountSum,
     selectedPartCountSum,
     selectedEstimatedPathCostSum,
-    visibleFeatureSubsetSignature: getVisibleFeatureSubsetSignature(uniqueRequired, viewportBbox),
-    politicalVisibleFeatureSubsetSignature: getVisibleFeatureSubsetSignature(selectedPoliticalChunks, viewportBbox),
+    visibleFeatureSubsetSignature: visible.signature,
+    politicalVisibleFeatureSubsetSignature: visible.politicalSignature,
   };
 }
 

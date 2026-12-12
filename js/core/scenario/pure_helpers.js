@@ -8,6 +8,7 @@ import {
 import {
   recordScenarioPerfMetricState,
 } from "../state/scenario_runtime_state.js";
+import { getPoliticalGeometrySnapshot } from "../political_geometry_store.js";
 
 const DEFAULT_OCEAN_FILL_COLOR = "#aadaff";
 const SCENARIO_RENDER_PROFILES = new Set(["auto", "balanced", "full"]);
@@ -15,6 +16,9 @@ const EMPTY_FROZEN_LIST = Object.freeze([]);
 const hoi4FarEastSovietRuntimeCandidateFeatureIdsByTopology = new WeakMap();
 
 function normalizeScenarioFeatureCollection(payload) {
+  // A composed world already has the public collection shape. Rewrapping it
+  // here would discard the ID index and its previous-revision delta.
+  if (payload?.globalCoverage === true && getPoliticalGeometrySnapshot(payload)) return payload;
   return Array.isArray(payload?.features)
     ? { type: "FeatureCollection", features: payload.features,
       ...(payload.globalCoverage === true ? { globalCoverage: true } : {}) }
@@ -32,6 +36,7 @@ function areScenarioFeatureCollectionsEquivalent(leftPayload, rightPayload) {
   if ((leftPayload?.globalCoverage === true) !== (rightPayload?.globalCoverage === true)) return false;
   const left = Array.isArray(leftPayload?.features) ? leftPayload.features : EMPTY_FROZEN_LIST;
   const right = Array.isArray(rightPayload?.features) ? rightPayload.features : EMPTY_FROZEN_LIST;
+  if (left === right) return true;
   if (left.length !== right.length) return false;
   // A same-ID replacement can contain new geometry or properties. Only identical,
   // ordered feature references permit hydration to skip the payload update.

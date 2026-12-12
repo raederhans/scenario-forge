@@ -9,6 +9,9 @@ from pathlib import Path
 
 from map_builder.json_source import portable_gzip_bytes
 from tools.published_geometry_normalization import normalize_published_geometry, round_published_political_chunks
+from tools.scenario_chunk_format import decode_political_chunk
+from tools.political_chunk_binary import pack_political_base_chunks, pack_standalone_political_topologies
+from tools.political_detail_delta import pack_political_detail_deltas
 from tools.political_detail_partition import (
     feature_bounds, geometry_coordinates, geometry_part_count,
     partition_political_detail_features, political_detail_chunk_ids,
@@ -115,6 +118,96 @@ def _raw_feature_tokens(raw: bytes) -> list[bytes]:
     raise ValueError("Political detail payload is missing features")
 
 
+def _folded_layer_attributes(base: Path, details: list[Path]) -> dict | None:
+    """Prove exact coverage by ID before dropping an inactive layer's geometry."""
+    def feature_id(feature):
+        value = (feature.get("properties") or {}).get("id")
+        if value is None:
+            value = feature.get("id")
+        return str(value).strip() if value is not None else ""
+
+    payload = json.loads(base.read_bytes())
+    if payload.get("type") == "Topology" and "transform" not in payload:
+        payload = decode_political_chunk(payload)
+    if payload.get("type") != "FeatureCollection":
+        return None
+    by_id = {feature_id(f): f for f in payload["features"]}
+    if not by_id or "" in by_id or len(by_id) != len(payload["features"]):
+        return None
+    seen = set()
+    attributes = {}
+    for path in details:
+        collection = json.loads(path.read_bytes())
+        if collection.get("type") != "FeatureCollection" or set(collection) != {"type", "features"}:
+            return None
+        for feature in collection["features"]:
+            key = feature_id(feature)
+            original = by_id.get(key)
+            if not original or not feature.get("geometry") or feature["geometry"] != original.get("geometry"):
+                return None
+            # A feature can straddle multiple cells. Preserve any detail-only
+            # metadata without changing which properties are visible at startup.
+            if feature != original:
+                values = {k: v for k, v in feature.items() if k != "geometry"}
+                if key in seen and attributes.get(key) != values:
+                    return None
+                attributes[key] = values
+            elif key in attributes:
+                return None
+            seen.add(key)
+    return attributes if seen == by_id.keys() else None
+
+
+def _prune_folded_details(app_root: Path, manifest_path: Path, excluded: set[Path]) -> int:
+    folder = manifest_path.parent
+    context_path = folder / "context_lod.manifest.json"
+    if excluded.intersection({manifest_path, context_path, folder / "runtime_meta.json"}):
+        return 0
+    manifest = json.loads(manifest_path.read_bytes())
+    chunks = manifest.get("chunks", [])
+    context = json.loads(context_path.read_bytes()) if context_path.is_file() else {}
+    active = {cid for entries in context.get("layers", {}).values() for entry in entries
+              if entry.get("min_zoom") != 99 or entry.get("max_zoom") != 99
+              for cid in entry.get("chunk_ids", [])}
+    dropped = {}
+    attributes = {}
+    for layer in sorted({c["layer"] for c in chunks if c.get("layer")}):
+        entries = [c for c in chunks if c.get("layer") == layer]
+        bases = [c for c in entries if c.get("lod") == "coarse" and c.get("global_coverage")
+                 and c.get("min_zoom") == 0 and c.get("max_zoom") == 99]
+        details = [c for c in entries if c.get("lod") == "detail"]
+        if len(bases) != 1 or not details or any(c.get("lod_group_id") for c in entries):
+            continue
+        if any(c.get("min_zoom") != 99 or c.get("max_zoom") != 99 or c["id"] in active for c in details):
+            continue
+        paths = [_local_data_path(app_root, c["url"]) for c in [*bases, *details]]
+        if any(not path.is_relative_to((folder / "chunks").resolve()) for path in paths):
+            raise ValueError("Folded chunk escapes its scenario chunks directory")
+        if any(path in excluded or path.suffix not in _JSON_SUFFIXES for path in paths):
+            continue
+        extra = _folded_layer_attributes(paths[0], paths[1:])
+        if extra is None:
+            continue
+        if extra:
+            attributes[layer] = extra
+        dropped.update({c["id"]: [] for c in details})
+    if dropped:
+        manifest["chunks"] = [c for c in chunks if c["id"] not in dropped]
+        if attributes:
+            path = folder / "detail_attributes.json.gz"
+            if path in excluded or path.is_symlink() or path.with_suffix("").exists() or path.exists():
+                raise ValueError(f"Cannot overwrite an existing or protected detail attribute file: {path}")
+            encoded = portable_gzip_bytes(json.dumps(attributes, separators=(",", ":"), ensure_ascii=False).encode())
+            path.write_bytes(encoded)
+            manifest["detail_attributes"] = {
+                "url": path.relative_to(app_root).as_posix(), "encoding": "gzip",
+                "byte_size": len(encoded), "sha256": hashlib.sha256(encoded).hexdigest(),
+            }
+        _write_json(manifest_path, manifest)
+        _update_chunk_references(folder, manifest["chunks"], dropped)
+    return len(dropped)
+
+
 def _partition_published_details(app_root: Path, manifest_path: Path, manifest: dict, source_sizes: dict) -> None:
     """Apply the source generator's shard policy to existing whole-owner assets."""
     chunks = []
@@ -173,9 +266,12 @@ def _partition_published_details(app_root: Path, manifest_path: Path, manifest: 
             metadata.pop("cache_byte_size", None)
             chunks.append(metadata)
     manifest["chunks"] = chunks
-    if not replacements:
-        return
-    meta_path = manifest_path.parent / "runtime_meta.json"
+    if replacements:
+        _update_chunk_references(manifest_path.parent, chunks, replacements)
+
+
+def _update_chunk_references(folder: Path, chunks: list[dict], replacements: dict) -> None:
+    meta_path = folder / "runtime_meta.json"
     if meta_path.is_file():
         meta = json.loads(meta_path.read_bytes())
         counts = {}
@@ -183,13 +279,16 @@ def _partition_published_details(app_root: Path, manifest_path: Path, manifest: 
             layer = chunk.get("layer", "")
             counts[layer] = counts.get(layer, 0) + 1
         meta.update(total_chunk_count=len(chunks), political_chunk_count=counts.get("political", 0), layer_chunk_counts=counts)
+        if "scenario_atlantropa_chunk_count" in meta:
+            meta["scenario_atlantropa_chunk_count"] = counts.get("scenario_atlantropa", 0)
         _write_json(meta_path, meta)
-    context_path = manifest_path.parent / "context_lod.manifest.json"
+    context_path = folder / "context_lod.manifest.json"
     if context_path.is_file():
         context = json.loads(context_path.read_bytes())
         for entries in context.get("layers", {}).values():
             for entry in entries:
                 entry["chunk_ids"] = [new for old in entry.get("chunk_ids", []) for new in replacements.get(old, [old])]
+            entries[:] = [entry for entry in entries if entry["chunk_ids"]]
         _write_json(context_path, context)
 
 
@@ -208,7 +307,7 @@ def _refresh_scenario_source_hashes(app_root: Path) -> None:
             "cores_sha256": manifest_path.parent / "cores.by_feature.json",
         }
         runtime_url = str(manifest.get("runtime_topology_url") or "").strip()
-        if runtime_url:
+        if runtime_url and not runtime_url.endswith(".pgeom.gz"):
             paths["runtime_topology_sha256"] = _local_data_path(app_root, runtime_url)
         hashes = {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in paths.items() if path.is_file()}
         # Replace only digest string tokens. Geometry and numeric tokens in the
@@ -244,15 +343,24 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
             compacted_count += 1
             whitespace_saved += source_size - compact_size
 
+    manifests = sorted((data_root / "scenarios").glob("*/detail_chunks.manifest.json"))
+    folded_count = sum(_prune_folded_details(app_root, path, excluded) for path in manifests)
     geometry_normalization = normalize_published_geometry(app_root, byte_exact_paths=excluded)
     chunk_count = 0
     gzip_saved = 0
-    for manifest_path in sorted((data_root / "scenarios").glob("*/detail_chunks.manifest.json")):
+    delta_stats = []
+    for manifest_path in manifests:
         manifest = json.loads(manifest_path.read_bytes())
         _partition_published_details(app_root, manifest_path, manifest, source_sizes)
         rounding = round_published_political_chunks(app_root, manifest_path, manifest, excluded)
         if rounding:
             geometry_normalization.append(rounding)
+        delta = pack_political_detail_deltas(app_root, manifest_path, manifest, excluded)
+        if delta:
+            delta_stats.append(delta)
+        binary = pack_political_base_chunks(app_root, manifest_path, manifest, excluded)
+        chunk_count += binary["gzip_chunk_count"]
+        gzip_saved += binary["gzip_saved_bytes"]
         chunks_dir = (manifest_path.parent / "chunks").resolve()
         referenced_paths = set()
         for chunk in manifest.get("chunks", []):
@@ -287,6 +395,7 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
             ):
                 path.unlink()
 
+    standalone = pack_standalone_political_topologies(app_root, excluded)
     _refresh_scenario_source_hashes(app_root)
 
     # Existing startup sidecars must exactly match any newly compacted plain
@@ -336,4 +445,6 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
         _write_json(manifest_path, manifest)
     return {"compacted_files": compacted_count, "whitespace_saved_bytes": whitespace_saved,
             "gzip_chunk_count": chunk_count, "gzip_saved_bytes": gzip_saved,
-            "geometry_normalization": geometry_normalization}
+            "geometry_normalization": geometry_normalization,
+            "folded_chunk_count": folded_count, "political_detail_deltas": delta_stats,
+            "standalone_political_topologies": standalone}

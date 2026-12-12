@@ -9,9 +9,97 @@ from pathlib import Path
 
 from tools.runtime_json_packing import compact_json_bytes, pack_published_runtime_data
 from tools.political_detail_partition import partition_political_detail_features
+from tools.scenario_chunk_format import feature_collection_to_topology
 
 
 class RuntimeJsonPackingTests(unittest.TestCase):
+    def test_only_identical_inactive_layers_fold_and_detail_attributes_remain_available(self):
+        runtime = Path(__file__).resolve().parents[1] / ".runtime/tmp"
+        runtime.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=runtime) as temporary:
+            app = Path(temporary)
+            folder = app / "data/scenarios/sample"
+            (folder / "chunks").mkdir(parents=True)
+            chunks = []
+            layers = {}
+
+            def add(layer, lod, features, *, minimum=None, family=""):
+                cid = f"{layer}.{lod}.{len(chunks)}"
+                path = folder / "chunks" / f"{cid}.json"
+                payload = {"type": "FeatureCollection", "features": features}
+                if layer == "political" and lod == "coarse":
+                    payload = feature_collection_to_topology(payload)
+                path.write_text(json.dumps(payload), encoding="utf-8")
+                zoom = {"lod": lod, "min_zoom": minimum if minimum is not None else (0 if lod == "coarse" else 99),
+                        "max_zoom": 99}
+                chunks.append(dict(zoom, layer=layer, id=cid, url=path.relative_to(app).as_posix(),
+                                   global_coverage=lod == "coarse", lod_group_id=family))
+                layers.setdefault(layer, []).append(dict(zoom, chunk_ids=[cid]))
+
+            def feature(key, x=1, **properties):
+                return {"type": "Feature", "id": key, "properties": {"id": key, **properties},
+                        "geometry": {"type": "Polygon", "coordinates": [[[0, 0], [0, 1], [x, 1], [0, 0]]]}}
+
+            a, b = feature("A"), feature("B")
+            add("political", "coarse", [a, b])
+            add("political", "detail", [b, feature("A", aliases=["旧称"], claimants=["AA", "BB"])])
+            add("scenario_atlantropa", "coarse", [a, b])
+            add("scenario_atlantropa", "detail", [b, a])
+            add("scenario_atlantropa", "detail", [b])
+            add("changed", "coarse", [a])
+            add("changed", "detail", [feature("A", 1.000000001)])
+            add("incomplete", "coarse", [a, b])
+            add("incomplete", "detail", [a])
+            add("active", "coarse", [a])
+            add("active", "detail", [a], minimum=2)
+            add("family", "coarse", [a])
+            add("family", "detail", [a], family="exact")
+            add("context", "coarse", [a])
+            add("context", "detail", [a])
+            layers["context"][-1]["min_zoom"] = 1
+            manifest = folder / "detail_chunks.manifest.json"
+            context = folder / "context_lod.manifest.json"
+            meta = folder / "runtime_meta.json"
+            manifest.write_text(json.dumps({"chunks": chunks}))
+            context.write_text(json.dumps({"layers": layers}))
+            meta.write_text(json.dumps({"scenario_atlantropa_chunk_count": 3}))
+            report = pack_published_runtime_data(app)
+            self.assertEqual(report["folded_chunk_count"], 3)
+            published = json.loads(manifest.read_bytes())
+            remaining = {c["id"] for c in published["chunks"]}
+            self.assertEqual(remaining, {c["id"] for c in chunks if c["lod"] == "coarse"
+                                        or c["layer"] not in {"political", "scenario_atlantropa"}})
+            self.assertEqual({p.name for p in (folder / "chunks").iterdir()},
+                             {Path(c["url"]).name for c in published["chunks"]})
+            delivery_layers = json.loads(context.read_bytes())["layers"]
+            self.assertTrue(all(entry["chunk_ids"] for entries in delivery_layers.values() for entry in entries))
+            self.assertEqual({cid for entries in delivery_layers.values() for entry in entries
+                              for cid in entry["chunk_ids"]}, remaining)
+            counts = json.loads(meta.read_bytes())
+            self.assertEqual(counts["total_chunk_count"], len(remaining))
+            self.assertEqual(counts["scenario_atlantropa_chunk_count"], 1)
+            self.assertEqual(counts["political_chunk_count"], 1)
+            attrs = published["detail_attributes"]
+            raw = (app / attrs["url"]).read_bytes()
+            self.assertEqual(len(raw), attrs["byte_size"])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), attrs["sha256"])
+            extra = json.loads(gzip.decompress(raw))["political"]["A"]
+            self.assertEqual(extra["properties"], {"id": "A", "aliases": ["旧称"], "claimants": ["AA", "BB"]})
+            self.assertNotIn("geometry", extra)
+            self.assertEqual(pack_published_runtime_data(app)["folded_chunk_count"], 0)
+            self.assertEqual(json.loads(manifest.read_bytes()), published)
+
+            from unittest.mock import patch
+            from tools import build_pages_dist
+            index = {"scenarios": [{"scenario_id": "sample", "manifest_url": "data/scenarios/sample/manifest.json"}]}
+            (folder.parent / "index.json").write_text(json.dumps(index))
+            (folder / "manifest.json").write_text(json.dumps({"detail_chunk_manifest_url": manifest.relative_to(app).as_posix()}))
+            with patch.object(build_pages_dist, "APP_DIST_ROOT", app):
+                build_pages_dist.validate_dist_scenario_startup_urls()
+                (app / attrs["url"]).unlink()
+                with self.assertRaisesRegex(FileNotFoundError, "sample.detail_attributes"):
+                    build_pages_dist.validate_dist_scenario_startup_urls()
+
     def test_population_detail_delivery_records_match_the_gzip_file(self):
         runtime = Path(__file__).resolve().parents[1] / ".runtime/tmp"
         runtime.mkdir(parents=True, exist_ok=True)

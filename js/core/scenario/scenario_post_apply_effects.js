@@ -673,6 +673,8 @@ async function syncVisibleScenarioOptionalLayersForPostApply({
 
 async function runPostScenarioApplyEffects({
   bundle,
+  cooperativeRefresh = false,
+  preparedBounds = null,
   scenarioId = "",
   deferChunkPrewarm = false,
   deferOptionalLayers = false,
@@ -713,11 +715,17 @@ async function runPostScenarioApplyEffects({
         scenarioApplyRequestId: transactionScenarioApplyRequestId,
       },
     });
-    refreshMapDataForScenarioApply({
+    const refresh = refreshMapDataForScenarioApply({
       suppressRender: useSingleFinalRender ? true : suppressRender,
       refreshPlan,
       applyOpeningView,
+      preparedBounds,
+      cooperativeRefresh,
+      isCurrent: () => isScenarioApplyContextCurrent(currentnessContext),
     });
+    if (cooperativeRefresh && (await refresh).mode === "superseded") {
+      return { scenarioMapRefreshMode: "superseded" };
+    }
     recordRenderTransactionSnapshot(runtimeState, {
       phase: "scenario-refresh-map-data-complete",
       reason: "scenario-post-apply",

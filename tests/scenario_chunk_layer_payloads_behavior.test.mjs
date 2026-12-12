@@ -1,6 +1,25 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { buildMergedScenarioChunkLayerPayloads } from "../js/core/scenario/chunk_layer_payloads.js";
+import { getPoliticalGeometrySnapshot } from "../js/core/political_geometry_store.js";
+import { normalizeScenarioFeatureCollection } from "../js/core/scenario/pure_helpers.js";
+
+test("a cached bundle cannot keep another activation's detail view or drawing order", () => {
+  const bundle = { chunkRegistry: { byLayer: { political: [
+    { id: "base", layer: "political", lod: "coarse", globalCoverage: true },
+    { id: "detail", layer: "political", lod: "detail" },
+  ] } } };
+  const entry = (...ids) => ({ layerKey: "political", payload: { features: ids.map(id => ({ properties: { id } })) } });
+  const base = entry("a", "b"), detail = entry("b");
+  const merge = state => buildMergedScenarioChunkLayerPayloads(bundle, state).mergedLayerPayloads.political;
+  const previous = { loadedChunkIds: ["base", "detail"], payloadByChunkId: { base, detail } };
+  const first = normalizeScenarioFeatureCollection(merge(previous));
+  assert.deepEqual([...getPoliticalGeometrySnapshot(first).changedIds].sort(), ["a", "b"]);
+  const next = merge({ loadedChunkIds: ["base"], payloadByChunkId: { base } });
+  assert.deepEqual(next.features, base.payload.features);
+  assert.equal(getPoliticalGeometrySnapshot(next).previousRevision, 0);
+  assert.equal(getPoliticalGeometrySnapshot(merge(previous)).previousRevision, getPoliticalGeometrySnapshot(first).revision);
+});
 
 function fixture() {
   const a = { id: "a" }, b = { id: "b" };

@@ -29,13 +29,22 @@ export function buildOwnerBorderMesh({
 } = {}) {
   const object = runtimeTopology?.objects?.political;
   if (!object || !globalTopojson) return null;
+  // Adjacent arcs repeatedly visit the same entities. Ownership and eligibility
+  // are stable during this synchronous mesh build, but may change on the next.
+  const excluded = new Map();
+  const owners = new Map();
+  function isExcluded(entity) {
+    if (!excluded.has(entity)) excluded.set(entity, shouldExcludeOwnerBorderEntity(entity, { excludeSea }));
+    return excluded.get(entity);
+  }
+  function ownerOf(entity) {
+    if (!owners.has(entity)) owners.set(entity, resolveOwnerBorderCode(entity, ownershipContext));
+    return owners.get(entity);
+  }
   return globalTopojson.mesh(runtimeTopology, object, (a, b) => {
-    if (!a || !b) return false;
-    if (shouldExcludeOwnerBorderEntity(a, { excludeSea }) || shouldExcludeOwnerBorderEntity(b, { excludeSea })) {
-      return false;
-    }
-    const ownerA = resolveOwnerBorderCode(a, ownershipContext);
-    const ownerB = resolveOwnerBorderCode(b, ownershipContext);
+    if (!a || !b || a === b || isExcluded(a) || isExcluded(b)) return false;
+    const ownerA = ownerOf(a);
+    const ownerB = ownerOf(b);
     return !!(ownerA && ownerB && ownerA !== ownerB);
   });
 }

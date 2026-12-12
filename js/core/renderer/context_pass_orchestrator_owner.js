@@ -28,6 +28,7 @@ export function createContextPassOrchestratorOwner({
   const recordRenderPerfMetric = requireEffect("recordRenderPerfMetric");
   const recordDeferredRiversLayerMetric = requireEffect("recordDeferredRiversLayerMetric");
   const drawPhysicalContourLayer = requireEffect("drawPhysicalContourLayer");
+  const withRegionalLandClip = requireEffect("withRegionalLandClip");
   const drawUrbanLayer = requireEffect("drawUrbanLayer");
   const drawRiversLayer = requireEffect("drawRiversLayer");
   const drawRoadsLayer = requireEffect("drawRoadsLayer");
@@ -86,8 +87,10 @@ export function createContextPassOrchestratorOwner({
         recordDeferredRiversLayerMetric({ interactive: false, reason: "staged-apply" });
       } else {
         drawPhysicalContourLayer(k, { interactive });
-        drawUrbanLayer(k, { interactive });
-        drawRiversLayer(k, { interactive });
+        withRegionalLandClip(() => {
+          drawUrbanLayer(k, { interactive });
+          drawRiversLayer(k, { interactive });
+        }, { k });
       }
     } finally {
       endContextMetricSession();
@@ -160,7 +163,7 @@ export function createContextPassOrchestratorOwner({
       drawScenarioRegionOverlaysPass(k);
       drawScenarioReliefOverlaysPass(k);
       // Scenario urban supplements sit on land this pass paints over contextBase.
-      drawUrbanLayer(k, { interactive, scope: "scenario-overlay" });
+      withRegionalLandClip(() => drawUrbanLayer(k, { interactive, scope: "scenario-overlay" }), { urbanOnly: true });
     } finally {
       endContextMetricSession();
     }

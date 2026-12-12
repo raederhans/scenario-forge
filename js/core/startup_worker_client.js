@@ -2,7 +2,9 @@ import { parseToggleParam } from "./data_loader/startup_url_params.js";
 import { getSearchParams } from "./data_loader/startup_url_params.js";
 import { resolveDataUrl } from "./data_base_url.js";
 import { createWorkerTaskClient } from "./worker_task_client.js";
+import { yieldToBackground } from "./background_yield.js";
 import "./geometry_transfer_codec_shared.js";
+import "./scenario_chunk_format_shared.js";
 
 const STARTUP_WORKER_URL = new URL("../workers/startup_boot.worker.js", import.meta.url);
 const STARTUP_WORKER_TIMEOUT_MS = 20_000;
@@ -30,15 +32,56 @@ const MESSAGE_TYPES = Object.freeze({
 });
 
 let taskCounter = 0;
+
+function checkCancellation(signal) {
+  if (signal?.aborted) throw new DOMException("Worker task aborted.", "AbortError");
+}
+
+async function expandPoliticalTopology(topology, signal) {
+  const political = topology?.objects?.political;
+  if (topology?.type !== "Topology" || !Array.isArray(topology.arcs) || topology.transform
+      || political?.type !== "GeometryCollection" || !Array.isArray(political.geometries)) {
+    throw new Error("Invalid standalone political topology.");
+  }
+  const features = [];
+  const { orientPoliticalFeatureCollection } = globalThis.__scenarioForgeScenarioChunkFormatShared;
+  // TopoJSON reuses absolute arc points. Only the collection containers are
+  // rebuilt, using the same winding and area rules as the classic worker.
+  let sliceStart = performance.now();
+  const batchSize = 32;
+  for (let i = 0; i < political.geometries.length; i += batchSize) {
+    checkCancellation(signal);
+    const geometries = political.geometries.slice(i, i + batchSize);
+    const batch = globalThis.topojson.feature(topology, { type: "GeometryCollection", geometries });
+    if (batch?.type !== "FeatureCollection" || batch.features?.length !== geometries.length) {
+      throw new Error("Incomplete political topology expansion.");
+    }
+    orientPoliticalFeatureCollection(batch, globalThis.d3.geoArea);
+    features.push(...batch.features);
+    if (performance.now() - sliceStart >= 6 && features.length < political.geometries.length) {
+      await yieldToBackground();
+      sliceStart = performance.now();
+    }
+  }
+  checkCancellation(signal);
+  return { type: "FeatureCollection", features };
+}
+
 const createStartupWorkerTaskClient = () => createWorkerTaskClient({
   createWorker: () => new Worker(STARTUP_WORKER_URL),
   createTaskId: (type) => `${type}:${Date.now()}:${++taskCounter}`,
   resolveTimeoutMs: resolveTaskTimeoutMs,
-  resolveMessage: async (message) => {
+  resolveMessage: async (message, { signal }) => {
     if (!message.geometryTransport) return message;
     const startedAt = performance.now();
     const { field, payload } = message.geometryTransport;
-    const value = await globalThis.__scenarioForgeGeometryTransferCodecShared.unpackAsync(payload);
+    const value = await globalThis.__scenarioForgeGeometryTransferCodecShared.unpackAsync(payload,
+      message.expandPoliticalTopology && signal ? {
+        yieldControl: async () => {
+          await yieldToBackground();
+          checkCancellation(signal);
+        },
+      } : undefined);
     return { ...message, ...(field === "message" ? value : { [field]: value }), geometryTransport: undefined,
       metrics: { ...message.metrics, geometryUnpackingMs: performance.now() - startedAt } };
   },
@@ -165,7 +208,15 @@ export async function decodeRuntimeChunkViaWorker({
     runtimeTopologyUrl: resolveWorkerResourceUrl(runtimeTopologyUrl),
     chunkUrl: resolveWorkerResourceUrl(chunkUrl),
     chunkType,
+    canExpandPoliticalTopology: chunkType === "runtime-topology"
+      && typeof globalThis.topojson?.feature === "function" && typeof globalThis.d3?.geoArea === "function",
   }, { timeoutMs, signal });
+  if (message.expandPoliticalTopology) {
+    const startedAt = performance.now();
+    const politicalData = await expandPoliticalTopology(message.runtimePoliticalTopology, signal);
+    message.decodedCollections = { ...message.decodedCollections, politicalData };
+    message.metrics = { ...message.metrics, politicalExpansionMs: performance.now() - startedAt };
+  }
   return {
     runtimePoliticalTopology: message.runtimePoliticalTopology || null,
     runtimePoliticalMeta: message.runtimePoliticalMeta || null,

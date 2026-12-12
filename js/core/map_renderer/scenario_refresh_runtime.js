@@ -647,12 +647,37 @@ function createScenarioRefreshRuntime(deps = {}) {
     }
   }
 
+  let preparingScenarioFrame = false;
+
+  // Apply requests are serialized. Keep the previous frame on screen while
+  // scheduled callbacks run between rebuilding the new scene's dependencies.
+  async function runScenarioFrameStages(stages, finish, isCurrent) {
+    const scenarioId = runtimeState.activeScenarioId;
+    const requestId = runtimeState.currentScenarioApplyRequestId;
+    preparingScenarioFrame = true;
+    try {
+      for (const stage of stages) {
+        stage();
+        await yieldToMain();
+        if (scenarioId !== runtimeState.activeScenarioId || requestId !== runtimeState.currentScenarioApplyRequestId || !isCurrent()) {
+          return { mode: "superseded" };
+        }
+      }
+    } finally {
+      preparingScenarioFrame = false;
+    }
+    return finish();
+  }
+
   function refreshMapDataForScenarioApply({
     suppressRender = false,
     refreshPlan = null,
     refreshKind = "scenario-apply",
     previousRefreshState = null,
     applyOpeningView = null,
+    cooperativeRefresh = false,
+    isCurrent = () => true,
+    preparedBounds = null,
   } = {}) {
     const cameraChanged = needsScenarioRefit();
     if (refreshKind === "deferred-detail") {
@@ -670,75 +695,90 @@ function createScenarioRefreshRuntime(deps = {}) {
       refreshOpeningOwnerBorders: true,
       resetWaterCacheReason: "scenario-switch-complete",
     });
-    resetRendererTransactionState({ hitCanvasDirty: true });
-    rebuildPrimaryPoliticalDerivedState({
-      scheduleUiMode: "deferred",
-      buildSpatial: !cameraChanged,
-      includeSecondarySpatial: false,
-    });
-    clearLastGoodFrame("scenario-apply-refresh");
-    invalidateInteractionComposite("scenario-apply-refresh");
-    resetFirstVisibleFramePainted("scenario-apply-refresh");
-    const targetPasses = rendererRefreshPlan.targetPasses;
-    invalidateRenderPasses(targetPasses, "scenario-apply-refresh");
-    clearRenderPassReferenceTransforms(targetPasses);
-    markAllOverlaysDirty();
-    rebuildStaticMeshes({
-      refreshOpeningOwnerBorders: rendererRefreshPlan.refreshOpeningOwnerBorders,
-    });
-    invalidateBorderCache();
-    updateDynamicBorderStatusUI();
-    if (cameraChanged) {
-      fitProjection();
-      resetZoomToFit();
-    } else {
-      updateSpecialZonesPaths();
-      renderSpecialZoneEditorOverlay();
-      updateZoomTranslateExtent();
+    function rebuildIndexes() {
+      resetRendererTransactionState({ hitCanvasDirty: true });
+      rebuildPrimaryPoliticalDerivedState({
+        scheduleUiMode: "deferred",
+        buildSpatial: !cameraChanged,
+        includeSecondarySpatial: false,
+        preparedBounds: cameraChanged ? null : preparedBounds,
+      });
+      clearLastGoodFrame("scenario-apply-refresh");
+      invalidateInteractionComposite("scenario-apply-refresh");
+      resetFirstVisibleFramePainted("scenario-apply-refresh");
+      const targetPasses = rendererRefreshPlan.targetPasses;
+      invalidateRenderPasses(targetPasses, "scenario-apply-refresh");
+      clearRenderPassReferenceTransforms(targetPasses);
+      markAllOverlaysDirty();
     }
-    const atlantropaWaterFeatureCount = getEffectiveAtlantropaFeatures().water.length;
-    resetScenarioWaterCacheAdaptiveState(rendererRefreshPlan.resetWaterCacheReason || "scenario-switch-complete");
-    let atlantropaWaterIndexCount = 0;
-    let atlantropaWaterSpatialCount = 0;
-    if (atlantropaWaterFeatureCount > 0) {
-      rebuildAuxiliaryRegionIndexes();
-      atlantropaWaterIndexCount = Array.from(runtimeState.waterRegionsById?.keys?.() || [])
-        .filter((featureId) => String(featureId || "").startsWith("ATLSEA_")).length;
-      getSpatialIndexRuntimeOwner().resetSecondarySpatialIndexState({
-        preserveCurrent: true,
-        reason: "scenario-apply-atlantropa-water",
+    function rebuildBorders() {
+      rebuildStaticMeshes({
+        refreshOpeningOwnerBorders: rendererRefreshPlan.refreshOpeningOwnerBorders,
       });
-      getSpatialIndexRuntimeOwner().buildSecondarySpatialIndexes({
-        allowComputeMissingBounds: true,
-      });
-      atlantropaWaterSpatialCount = (Array.isArray(runtimeState.waterSpatialItems) ? runtimeState.waterSpatialItems : [])
-        .filter((item) => String(item?.featureId || item?.id || "").startsWith("ATLSEA_")).length;
-      queueIndexUiRefresh({
-        renderWaterRegionList: true,
-        renderSpecialRegionList: true,
-      });
-    } else {
-      scheduleSecondarySpatialIndexBuild({
-        reason: "scenario-apply-secondary-spatial",
-      });
+      invalidateBorderCache();
+      updateDynamicBorderStatusUI();
     }
-    applyOpeningView?.();
-    if (!suppressRender) {
-      render();
+    function updateCamera() {
+      if (cameraChanged) {
+        fitProjection();
+        resetZoomToFit();
+      } else {
+        updateSpecialZonesPaths();
+        renderSpecialZoneEditorOverlay();
+        updateZoomTranslateExtent();
+      }
     }
-    recordRenderPerfMetric("scenarioApplyMapRefresh", nowMs() - startedAt, {
-      activeScenarioId: String(runtimeState.activeScenarioId || ""),
-      suppressRender: !!suppressRender,
-      landCount: Array.isArray(runtimeState.landData?.features) ? runtimeState.landData.features.length : 0,
-      atlantropaWaterFeatureCount,
-      atlantropaWaterIndexCount,
-      atlantropaWaterSpatialCount,
-      refreshKind,
-    });
-    return { mode: "full", reason: refreshKind === "deferred-detail" ? "scope-fallback" : "scenario-apply" };
+    function finishRefresh() {
+      const atlantropaWaterFeatureCount = getEffectiveAtlantropaFeatures().water.length;
+      resetScenarioWaterCacheAdaptiveState(rendererRefreshPlan.resetWaterCacheReason || "scenario-switch-complete");
+      let atlantropaWaterIndexCount = 0;
+      let atlantropaWaterSpatialCount = 0;
+      if (atlantropaWaterFeatureCount > 0) {
+        rebuildAuxiliaryRegionIndexes();
+        atlantropaWaterIndexCount = Array.from(runtimeState.waterRegionsById?.keys?.() || [])
+          .filter((featureId) => String(featureId || "").startsWith("ATLSEA_")).length;
+        getSpatialIndexRuntimeOwner().resetSecondarySpatialIndexState({
+          preserveCurrent: true,
+          reason: "scenario-apply-atlantropa-water",
+        });
+        getSpatialIndexRuntimeOwner().buildSecondarySpatialIndexes({
+          allowComputeMissingBounds: true,
+        });
+        atlantropaWaterSpatialCount = (Array.isArray(runtimeState.waterSpatialItems) ? runtimeState.waterSpatialItems : [])
+          .filter((item) => String(item?.featureId || item?.id || "").startsWith("ATLSEA_")).length;
+        queueIndexUiRefresh({
+          renderWaterRegionList: true,
+          renderSpecialRegionList: true,
+        });
+      } else {
+        scheduleSecondarySpatialIndexBuild({
+          reason: "scenario-apply-secondary-spatial",
+        });
+      }
+      applyOpeningView?.();
+      if (!suppressRender) {
+        render();
+      }
+      recordRenderPerfMetric("scenarioApplyMapRefresh", nowMs() - startedAt, {
+        activeScenarioId: String(runtimeState.activeScenarioId || ""),
+        suppressRender: !!suppressRender,
+        landCount: Array.isArray(runtimeState.landData?.features) ? runtimeState.landData.features.length : 0,
+        atlantropaWaterFeatureCount,
+        atlantropaWaterIndexCount,
+        atlantropaWaterSpatialCount,
+        refreshKind,
+      });
+      return { mode: "full", reason: refreshKind === "deferred-detail" ? "scope-fallback" : "scenario-apply" };
+    }
+
+    const stages = [rebuildIndexes, rebuildBorders, updateCamera];
+    if (cooperativeRefresh) return runScenarioFrameStages(stages, finishRefresh, isCurrent);
+    for (const stage of stages) stage();
+    return finishRefresh();
   }
 
   return {
+    isPreparingScenarioFrame: () => preparingScenarioFrame,
     captureRefreshState,
     cancelDeferredScenarioChunkPromotionInfraRefresh,
     resetDeferredScenarioChunkPromotionState,

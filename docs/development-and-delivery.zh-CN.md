@@ -24,6 +24,17 @@ TNO 严格数据合约用 `npm run verify:tno-strict-contracts`（一次输出 s
 
 `dist/` 不签入。Pages 产物由 CI 用 `tools/build_pages_dist.py` 从源码构建，其中编辑器 JS 由 `tools/build_editor_bundle.mjs`（esbuild）打包到 `app/js/bundle/`；本地需要时运行 `npm run verify:pages-dist`。
 
+地块源数据继续使用 JSON。发布时，`tools/runtime_json_packing.py` 在产物副本中执行以下处理。
+
+- 缩放区间为 `[99, 99)` 的细片只有在全层 ID 覆盖和几何均与基础片一致时才移除。独有属性通过分片清单的 `detail_attributes` 保留。
+- TNO 完成原有的绕向和坐标精度处理后，精细片可用基础片中的下标代表相同几何。加载器校验 `geometry_set_id` 和地块 ID 后共享坐标，属性和轮廓精度仍按各片独立处理。
+- 当无损编码比压缩 JSON 更小时，基础政区或独立剧本拓扑使用 `.pgeom.gz`。解压后的 PGT1 存储两张坐标表、弧长、坐标索引差值和其余 TopoJSON 字段。微度整数无法精确还原的值按双精度保存。
+- 独立剧本的 `source.runtime_topology_sha256` 保留原始几何版本，供人口和特殊区域图层匹配。发布校验单独使用 `runtime_topology_delivery_sha256` 检查二进制文件。
+
+读取发布资源时以剧本和分片清单中的 URL 为准。加载只含政区的完整 PGT1 拓扑时，如果客户端支持展开，Worker 只传一份拓扑。主线程分批生成 GeoJSON，沿用原有绕向和面积计算规则。展开的地块与拓扑共享坐标点，编辑时应替换变动的几何，避免原地改写坐标。启动包、多图层拓扑和普通分片继续沿用各自的传输方式。
+
+验证格式变更时，用同一份产物分别检查默认 Worker 路径与 `?startup_worker=0` 的主线程路径。
+
 `tests/quarantine.json` 是 PR 上唯一的跳过清单，每一项都必须写明原因，修好或删掉后立即移除。每周运行（`weekly.yml`）用 `--with-slow` 额外运行慢测试，但仍跳过隔离项，只在出现新的破坏时报红；需要完整审计时手动用 `--all`（连隔离项一起跑）。
 
 | 阶段 | 使用方式 |

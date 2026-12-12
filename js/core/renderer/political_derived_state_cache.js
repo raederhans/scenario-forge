@@ -1,4 +1,5 @@
 import { getPoliticalGeometrySnapshot } from "../political_geometry_store.js";
+import { sharesProjectedShape } from "./projected_shape_identity.js";
 
 // One committed derived-state baseline. Geometry payload generations may change
 // independently; callers supply the scene/projection/semantic identity instead.
@@ -26,15 +27,20 @@ export function createPoliticalDerivedStateCache({ getFeatureId, onMiss = () => 
     const snapshot = getPoliticalGeometrySnapshot(collection);
     const next = snapshot?.featuresById || capture(collection?.features);
     const changedIds = [];
+    const sharedShapeIds = new Set();
     const removedIds = [];
     const hasDelta = snapshot && baseline.geometryRevision > 0 && snapshot.previousRevision === baseline.geometryRevision;
     const candidates = hasDelta ? snapshot.changedIds.map((id) => [id, next.get(id)]) : next;
     for (const [id, feature] of candidates) {
       if (!next.has(id)) continue;
-      if (baseline.features.get(id) !== feature || !Object.hasOwn(colors || {}, id)) changedIds.push(id);
+      const previous = baseline.features.get(id);
+      if (previous !== feature || !Object.hasOwn(colors || {}, id)) {
+        changedIds.push(id);
+        if (sharesProjectedShape(previous?.geometry, feature?.geometry)) sharedShapeIds.add(id);
+      }
     }
     for (const id of hasDelta ? snapshot.removedIds : baseline.features.keys()) if (!next.has(id)) removedIds.push(id);
-    return { features: next, changedIds, removedIds };
+    return { features: next, changedIds, removedIds, sharedShapeIds };
   }
   function commit({ identity, collection, colors, colorRevision }) {
     const snapshot = getPoliticalGeometrySnapshot(collection);
