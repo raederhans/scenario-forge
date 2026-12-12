@@ -1,3 +1,4 @@
+import { normalizeAtlantropaLayers } from "./scenario/tno_layers.js";
 import { clamp } from "./value_normalization.js";
 import { normalizeOperationLabelSize } from "./renderer/operation_graphic_geometry.js";
 import { normalizeProjectCountriesPayload, serializeProjectCountries } from "./project_countries.js";
@@ -502,6 +503,9 @@ class FileManager {
       ...buildTransportOverviewLayerVisibility(appState),
       showSpecialZones: !!appState.showSpecialZones,
     });
+    if (appState.activeScenarioId === "tno_1962") {
+      layerVisibility.atlantropaLayers = normalizeAtlantropaLayers(appState.atlantropaLayers);
+    }
     // export 的职责是把当前 runtimeState 收敛成稳定 schema。
     // 这里宁可集中做一次 normalize，也不要让读取方承担多套历史字段和 UI 派生状态。
     const payload = {

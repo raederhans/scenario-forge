@@ -655,6 +655,58 @@
   font-size: var(--type-body);
 }
 
+.tno-unification, .tno-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.tno-field {
+  gap: 4px;
+  color: var(--ink-700);
+  font-size: var(--type-label);
+}
+.tno-field .select-input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.tno-note { font-size: var(--fs-xs); line-height: 1.5; color: var(--ink-700); }
+.tno-route-options, .tno-route-preview { display: flex; align-items: center; gap: 10px; }
+.tno-route-options button { flex: 1 1 auto; min-width: 0; }
+.tno-route-preview img { width: 39px; height: 26px; object-fit: contain; }
+.tno-route-preview span { font-weight: 600; overflow-wrap: anywhere; }
+.tno-unification [hidden], #atlantropaGeography[hidden], #atlantropaGeography [role="status"]:empty { display: none; }
+
+.tno-country-part[hidden] { display: none; }
+.tno-country-part { min-width: 0; overflow-wrap: anywhere; }
+.tno-country-part .inspector-form-disclosure-body, .tno-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  font-size: var(--type-label);
+  line-height: 1.5;
+}
+.tno-line { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.tno-line > :first-child { max-width: 9em; color: var(--ink-700); }
+.tno-line > :last-child { text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
+.tno-country-part .tno-links, .tno-choices { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.tno-line .tno-links { justify-content: flex-end; }
+.tno-country-part .tno-link {
+  font: inherit; color: var(--accent-ink, #994715); background: none; border: 0; padding: 0;
+  cursor: pointer; overflow-wrap: anywhere; text-align: inherit;
+}
+.tno-country-part .tno-link:hover { text-decoration: underline; }
+.tno-country-part .tno-choices { gap: 4px; align-items: stretch; }
+.tno-country-part .tno-choice {
+  flex: 1 1 auto; font: inherit; padding: 5px 7px; background: transparent;
+  border: 1px solid var(--line-1); border-radius: 6px; color: var(--ink-700); cursor: pointer;
+}
+.tno-country-part .tno-choice[aria-pressed="true"] {
+  color: var(--accent-ink, #994715); border-color: currentColor; background: var(--accent-soft, #f5e7d8);
+}
+.tno-prose { margin: 0; }
+.tno-source, .tno-warning { color: var(--ink-700); font-size: var(--fs-xs); }
+.tno-country-part :is(.tno-members, .tno-source) summary { cursor: pointer; padding-block: 4px; }
+.tno-country-part .tno-members .tno-links { padding-block: 6px; }
+
 /* ── 对象 › 国家列表层级 ──────────────────────────────────────────
    大洲是分组栏（底色 + 计数），展开内容缩进并带引导线，避免与下一个大洲混成一列；
    「相关国家」是父国行下的一行小字入口，不再撑高父国行。 */

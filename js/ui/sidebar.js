@@ -1,5 +1,7 @@
 import { getScenarioSubjectKindLabel } from "./country_dossier_terms.js";
 import { initSelectionPanel } from "./selection_panel.js";
+import { createUnificationPanel } from "./sidebar/tno_unification_panel.js";
+import { createTnoCountryPanels } from "./sidebar/tno_country_panels.js";
 import { ensureHgoIdentitySettings as ensureHgoIdentityRuntimeState } from "./sidebar/hgo_identity_state.js";
 import { createStrategicPanelView } from "./sidebar/strategic_panel_view.js";
 import { setSelectedColorState } from "../core/state/actions/appearance_selection_actions.js";
@@ -1220,6 +1222,29 @@ function initSidebar({ render } = {}) {
   regionSearchController.mount(searchInput.closest(".inspector-search-shell"), { input: searchInput });
 
   const renamedPlacesCache = { features: null, hasAny: false };
+  const renderTnoPanels = createTnoCountryPanels({
+    state: runtimeState, host: countryInspectorSelected, showToast, getName: getInspectorCountryDisplayName,
+    selectCountry: code => selectInspectorCountry(code),
+    canSelect: code => latestCountryStatesByCode.has(code),
+    resize: scheduleAdaptiveInspectorHeights,
+    locate(ids, label, extent) {
+      const { matchedIds } = filterToVisibleFeatureIds(ids);
+      if (matchedIds.length < ids.length && extent?.length === 4 && extent.every(Number.isFinite)) {
+        setInspectorFeatureHighlight(ids, { groupMode: true, label });
+        focusGeoBounds(extent, { animate: true });
+        return true;
+      }
+      if (!matchedIds.length) return false;
+      const features = matchedIds.map(id => runtimeState.landIndex.get(id)).filter(f => f?.geometry);
+      if (!features.length) return false;
+      const geometry = { type: "FeatureCollection", features };
+      const bounds = globalThis.d3.geoBounds(geometry).flat();
+      if (!bounds.every(Number.isFinite)) return false;
+      setInspectorFeatureHighlight(matchedIds, { groupMode: true, label });
+      focusGeoBounds(bounds, { animate: true, maxScale: 50, geometry });
+      return true;
+    },
+  });
   const countryInspectorController = createCountryInspectorController({
     focusGeoBounds,
     resolveInspectorGroup: (code, id) => callRuntimeHook(runtimeState, "resolveInspectorGroupForFeatureFn", code, id,
@@ -1248,7 +1273,10 @@ function initSidebar({ render } = {}) {
       appearanceToggle.checked = !!enabled;
       appearanceToggle.dispatchEvent(new Event("change", { bubbles: true }));
     },
-    onSelectedCountryRendered: regionSearchController.setCountry,
+    onSelectedCountryRendered(code) {
+      regionSearchController.setCountry(code);
+      renderTnoPanels(code);
+    },
     runtimeState: state,
     list,
     searchInput,
@@ -1558,6 +1586,9 @@ function initSidebar({ render } = {}) {
   };
 
   const { renderScenarioActionsPanel } = createScenarioInspectorController({
+    renderUnification: createUnificationPanel({
+      state: runtimeState, appendActionSection, focusFeatureIds, showToast, resize: scheduleAdaptiveInspectorHeights,
+    }),
     t: translateCountryGeoLabel,
     selectGroupSystem: storeInspectorGroupSystem,
     getView: () => ({

@@ -1,0 +1,692 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "panama_canal",
+      "group": "panama",
+      "title": {
+        "zh": "巴拿马运河区",
+        "en": "Panama Canal Zone"
+      },
+      "description": {
+        "zh": "开局由美国下属的运河区管理。原作谈判允许将运河移交给巴拿马。本方案涵盖项目中运河区的全部两块地。",
+        "en": "The US-administered Canal Zone holds the canal at the opening. The mod's negotiation can hand it to Panama. The option covers both Canal Zone parcels on this map."
+      },
+      "tags": [
+        "USA",
+        "PAN",
+        "PCZ"
+      ],
+      "ids": [
+        "PA_ADM1_PAN-1337__SPLIT_PCZ",
+        "PA_ADM1_PAN-1340__SPLIT_PCZ"
+      ],
+      "source": "TNO 1.10.0c · history/states/685-Panama Canal.txt · events/TNO_Panama.txt (PAN_forpol.4)",
+      "from": "PCZ",
+      "target": "PAN",
+      "action": {
+        "zh": "移交巴拿马",
+        "en": "Transfer to Panama"
+      },
+      "bounds": [
+        -80.08,
+        8.88,
+        -79.5486,
+        9.4
+      ]
+    },
+    {
+      "id": "kwantung",
+      "group": "kwantung",
+      "title": {
+        "zh": "关东州与大连",
+        "en": "Kwantung and Dalian"
+      },
+      "description": {
+        "zh": "日本直接控制关东州，项目将两块地列为满洲核心。原作第 810 州还列有日本核心。",
+        "en": "Japan administers Kwantung directly and both map parcels are Manchukuo cores. The mod also lists Japan as a core of state 810."
+      },
+      "tags": [
+        "JAP",
+        "MAN"
+      ],
+      "ids": [
+        "CN_CITY_17275852B83272093468807__SPLIT_KWANTUNG",
+        "CN_CITY_17275852B83272093468807__SPLIT_REST"
+      ],
+      "source": "TNO 1.10.0c · history/states/810-Kanto-shu.txt · district_groups.manual.json",
+      "bounds": [
+        121.0638,
+        38.7177,
+        122.2159,
+        39.3635
+      ]
+    },
+    {
+      "id": "hawaii_accords",
+      "group": "pacific",
+      "title": {
+        "zh": "夏威夷与檀香山谈判",
+        "en": "Hawaii and the Honolulu Accords"
+      },
+      "description": {
+        "zh": "开局由日本属下的夏威夷占领政府管理。原作协议可将夏威夷交回美国。这里仅移交项目中的五块夏威夷地块。",
+        "en": "Japan’s occupation government administers Hawaii at the opening. A mod agreement can return Hawaii to the US. The option covers the five Hawaiian parcels on this map."
+      },
+      "tags": [
+        "JAP",
+        "USA",
+        "JHAW"
+      ],
+      "ids": [
+        "US_CNTY_15001",
+        "US_CNTY_15003",
+        "US_CNTY_15005",
+        "US_CNTY_15007",
+        "US_CNTY_15009"
+      ],
+      "source": "TNO 1.10.0c · history/states/629-Hawaii.txt · events/TNO_America_NPP.txt (USA.hawaiinegot.12)",
+      "from": "JHAW",
+      "target": "USA",
+      "action": {
+        "zh": "移交美国",
+        "en": "Transfer to the United States"
+      },
+      "bounds": [
+        -178.3332,
+        18.9101,
+        -154.8069,
+        28.4035
+      ]
+    },
+    {
+      "id": "nordic_frontier",
+      "group": "nordic",
+      "title": {
+        "zh": "挪威北部与芬兰北境",
+        "en": "Northern Norway and the Finnish frontier"
+      },
+      "description": {
+        "zh": "挪威北部归德国下属的挪威专员辖区，芬兰掌管拉普兰与穆尔曼尼。原作开局的芬兰具有统一条约组织观察员身份。",
+        "en": "Germany's Norwegian administration holds northern Norway. Finland governs Lapland and Muurmanni and has Pakt observer status in the mod at the opening."
+      },
+      "tags": [
+        "GER",
+        "FIN",
+        "RKNO"
+      ],
+      "ids": [
+        "FI1D7__SPLIT_AJOS",
+        "FI1D7__SPLIT_ENONTEKIO",
+        "FI1D7__SPLIT_INARI",
+        "FI1D7__SPLIT_KITTILA",
+        "FI1D7__SPLIT_KURSU",
+        "FI1D7__SPLIT_LAPPI",
+        "FI1D7__SPLIT_LOUE",
+        "FI1D7__SPLIT_LUOSTO",
+        "FI1D7__SPLIT_NARKAUS",
+        "FI1D7__SPLIT_NORTH_KEMPELE",
+        "FI1D7__SPLIT_NORTH_LI",
+        "FI1D7__SPLIT_NORTH_VAALA",
+        "FI1D7__SPLIT_POKKA",
+        "FI1D7__SPLIT_VUOTSO",
+        "NO071",
+        "NO074__SPLIT_DIVIDALEN",
+        "NO074__SPLIT_ETELA_VARNANKI",
+        "NO074__SPLIT_FINNMARK",
+        "NO074__SPLIT_HELLIGSKOGEN",
+        "NO074__SPLIT_KUNES",
+        "NO074__SPLIT_NORJA",
+        "NO074__SPLIT_NYELV",
+        "NO074__SPLIT_OLDERDALEN",
+        "NO074__SPLIT_TANA",
+        "NO074__SPLIT_TROMS",
+        "NO074__SPLIT_VAGGE",
+        "NO074__SPLIT_VARDO",
+        "NO0B1",
+        "NO_PRIMARY_GAP_15",
+        "NO_PRIMARY_GAP_16",
+        "NO_PRIMARY_GAP_26",
+        "NO_PRIMARY_GAP_27",
+        "NO_PRIMARY_GAP_28",
+        "NO_PRIMARY_GAP_29",
+        "NO_PRIMARY_GAP_30",
+        "NO_PRIMARY_GAP_31",
+        "NO_PRIMARY_GAP_32",
+        "RU_MRG_4ed360a39448",
+        "RU_MRG_83744c263574",
+        "RU_MRG_8ec2184da20a",
+        "RU_RAY_50074027B24281986961151",
+        "RU_RAY_50074027B34626679799477",
+        "RU_RAY_50074027B44344912803329",
+        "RU_RAY_50074027B47892582969199",
+        "RU_RAY_50074027B55571784565288__SPLIT_REST",
+        "RU_RAY_50074027B55571784565288__SPLIT_SALLA",
+        "RU_RAY_50074027B59329255842991",
+        "RU_RAY_50074027B9218213171589"
+      ],
+      "source": "TNO 1.10.0c · history/countries/{GER,FIN} · history/states/{896,1359} · district_groups.manual.json",
+      "bounds": [
+        -9.0919,
+        64.9514,
+        41.3771,
+        80.4745
+      ]
+    },
+    {
+      "id": "canada_bah",
+      "group": "caribbean",
+      "title": {
+        "zh": "巴哈马",
+        "en": "Bahamas"
+      },
+      "description": {
+        "zh": "巴哈马由当地殖民政府管理，开局行政上隶属加拿大。",
+        "en": "The local colonial government of Bahamas answers to Canada at the opening."
+      },
+      "tags": [
+        "CAN",
+        "BAH"
+      ],
+      "ids": [
+        "BS"
+      ],
+      "source": "TNO 1.10.0c · history/countries/CAN - Canada.txt · countries.json",
+      "bounds": [
+        -78.9722,
+        20.941,
+        -72.7441,
+        26.9488
+      ]
+    },
+    {
+      "id": "canada_blz",
+      "group": "caribbean",
+      "title": {
+        "zh": "伯利兹",
+        "en": "Belize"
+      },
+      "description": {
+        "zh": "伯利兹由当地殖民地管理，开局行政上隶属加拿大。",
+        "en": "The local colony of Belize answers to Canada at the opening."
+      },
+      "tags": [
+        "CAN",
+        "BLZ"
+      ],
+      "ids": [
+        "BZ_ADM1_BLZ-1323",
+        "BZ_ADM1_BLZ-1324",
+        "BZ_ADM1_BLZ-1325",
+        "BZ_ADM1_BLZ-1326",
+        "BZ_ADM1_BLZ-1355",
+        "BZ_ADM1_BLZ-1356"
+      ],
+      "source": "TNO 1.10.0c · history/countries/CAN - Canada.txt · countries.json",
+      "bounds": [
+        -89.2359,
+        15.8932,
+        -87.7886,
+        18.4901
+      ]
+    },
+    {
+      "id": "canada_guy",
+      "group": "caribbean",
+      "title": {
+        "zh": "英属圭亚那",
+        "en": "British Guiana"
+      },
+      "description": {
+        "zh": "英属圭亚那由当地殖民地管理，开局行政上隶属加拿大。",
+        "en": "The local colony of British Guiana answers to Canada at the opening."
+      },
+      "tags": [
+        "CAN",
+        "GUY"
+      ],
+      "ids": [
+        "GY_ADM1_GUY-671",
+        "GY_ADM1_GUY-672",
+        "GY_ADM1_GUY-673",
+        "GY_ADM1_GUY-674",
+        "GY_ADM1_GUY-675",
+        "GY_ADM1_GUY-676",
+        "GY_ADM1_GUY-677",
+        "GY_ADM1_GUY-678",
+        "GY_ADM1_GUY-679",
+        "GY_ADM1_GUY-680"
+      ],
+      "source": "TNO 1.10.0c · history/countries/CAN - Canada.txt · countries.json",
+      "bounds": [
+        -61.3969,
+        1.1976,
+        -56.4827,
+        8.5576
+      ]
+    },
+    {
+      "id": "canada_jam",
+      "group": "caribbean",
+      "title": {
+        "zh": "牙买加",
+        "en": "Jamaica"
+      },
+      "description": {
+        "zh": "牙买加由当地殖民地管理，开局行政上隶属加拿大。",
+        "en": "The local colony of Jamaica answers to Canada at the opening."
+      },
+      "tags": [
+        "CAN",
+        "JAM"
+      ],
+      "ids": [
+        "JM"
+      ],
+      "source": "TNO 1.10.0c · history/countries/CAN - Canada.txt · countries.json",
+      "bounds": [
+        -78.3242,
+        17.7123,
+        -76.2001,
+        18.5283
+      ]
+    },
+    {
+      "id": "canada_tri",
+      "group": "caribbean",
+      "title": {
+        "zh": "特立尼达和多巴哥",
+        "en": "Trinidad and Tobago"
+      },
+      "description": {
+        "zh": "特立尼达和多巴哥由当地殖民地管理，开局行政上隶属加拿大。",
+        "en": "The local colony of Trinidad and Tobago answers to Canada at the opening."
+      },
+      "tags": [
+        "CAN",
+        "TRI"
+      ],
+      "ids": [
+        "TT"
+      ],
+      "source": "TNO 1.10.0c · history/countries/CAN - Canada.txt · countries.json",
+      "bounds": [
+        -61.9081,
+        10.0729,
+        -60.54,
+        11.3228
+      ]
+    },
+    {
+      "id": "iberia_portugal",
+      "group": "iberia",
+      "title": {
+        "zh": "葡萄牙本土",
+        "en": "Mainland Portugal"
+      },
+      "description": {
+        "zh": "开局作为伊比利亚联盟的一部分。这里定位项目定义的葡萄牙本土范围。",
+        "en": "Part of the Iberian Union at the opening. The map selection covers the project's mainland Portugal district."
+      },
+      "tags": [
+        "IBR",
+        "POR"
+      ],
+      "ids": [
+        "PT111",
+        "PT112",
+        "PT119",
+        "PT11A",
+        "PT11B",
+        "PT11C",
+        "PT11D",
+        "PT11E",
+        "PT150",
+        "PT16B",
+        "PT16D",
+        "PT16E",
+        "PT16F",
+        "PT16G",
+        "PT16H",
+        "PT16I",
+        "PT16J",
+        "PT170",
+        "PT181",
+        "PT184",
+        "PT185",
+        "PT186",
+        "PT187"
+      ],
+      "source": "district_groups.manual.json · cores.by_feature.json",
+      "bounds": [
+        -9.4879,
+        36.9801,
+        -6.1893,
+        42.1545
+      ]
+    },
+    {
+      "id": "iberia_north_africa",
+      "group": "iberia",
+      "title": {
+        "zh": "伊比利亚在北非的直辖地",
+        "en": "Iberian direct rule in North Africa"
+      },
+      "description": {
+        "zh": "摩洛哥与撒哈拉分区由联盟直接管辖。另设政权的摩洛哥和西属阿尔及利亚可以独立查看。",
+        "en": "The Union directly administers the Morocco and Sahara district. Morocco and Iberian Algeria have their own separate government entries."
+      },
+      "tags": [
+        "IBR"
+      ],
+      "ids": [
+        "EH_ADMIN0_PASSTHROUGH__SPLIT_RDO",
+        "EH_ADMIN0_PASSTHROUGH__SPLIT_SHM",
+        "MAR-1454__SPLIT_REST",
+        "MAR-1454__SPLIT_SPANISH",
+        "MAR-3456",
+        "MAR-3457__SPLIT_IFNI",
+        "MAR-3457__SPLIT_REST__SPLIT_ABTEH",
+        "MAR-3457__SPLIT_REST__SPLIT_ASSA",
+        "MAR-3457__SPLIT_REST__SPLIT_BIR_LAHLOU",
+        "MAR-3457__SPLIT_REST__SPLIT_EL_OUATIA",
+        "MAR-3457__SPLIT_REST__SPLIT_GUELMIM",
+        "MAR-3457__SPLIT_REST__SPLIT_INNER_CAPE_JUBY",
+        "MAR-3457__SPLIT_REST__SPLIT_LAAYOUNE",
+        "MAR-3457__SPLIT_REST__SPLIT_MSIED",
+        "MAR-3457__SPLIT_REST__SPLIT_SOUTH_MSIED",
+        "MAR-3457__SPLIT_REST__SPLIT_TATA",
+        "MAR-3457__SPLIT_REST__SPLIT_ZAG",
+        "MAR-3469",
+        "MR_ADM1_MRT-2783__SPLIT_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_CHEGGAA",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_BIN_MOHGREIN",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_CENTRAL_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_FORT_TRINQUET",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_NORTHEAST_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_WEST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_NORTHEAST_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_NORTH_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_OUTER_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_OUTER_WEST_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_SOUTH_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_SOUTH_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_ZOUERAT",
+        "MR_ADM1_MRT-2785",
+        "MR_ADM1_MRT-2786",
+        "MR_ADM1_MRT-2795",
+        "MR_ADM1_MRT-2798"
+      ],
+      "source": "district_groups.manual.json · owners.by_feature.json",
+      "bounds": [
+        -17.084,
+        17.0857,
+        -1.0278,
+        35.444
+      ]
+    },
+    {
+      "id": "iberia_morocco",
+      "group": "iberia",
+      "title": {
+        "zh": "摩洛哥政府",
+        "en": "Moroccan government"
+      },
+      "description": {
+        "zh": "在项目中单列为伊比利亚附属政府。原作将它列为依附国。",
+        "en": "The project maps Morocco as a separate government under Iberia. The mod uses the reliant-state level of autonomy."
+      },
+      "tags": [
+        "IBR",
+        "MOR"
+      ],
+      "ids": [
+        "MAR-1445__SPLIT_REST",
+        "MAR-1445__SPLIT_TANGIER",
+        "MAR-1446",
+        "MAR-1447__SPLIT_FRENCH",
+        "MAR-1447__SPLIT_REST",
+        "MAR-1448",
+        "MAR-1449",
+        "MAR-1450",
+        "MAR-1451",
+        "MAR-1452",
+        "MAR-1453",
+        "MAR-1455__SPLIT_IFNI",
+        "MAR-1455__SPLIT_REST",
+        "MAR-1456",
+        "MAR-1457"
+      ],
+      "source": "TNO 1.10.0c · history/countries/IBR - Iberia.txt · countries.json",
+      "bounds": [
+        -10.388,
+        29.0838,
+        -2.9358,
+        35.9179
+      ]
+    },
+    {
+      "id": "iberia_algeria",
+      "group": "iberia",
+      "title": {
+        "zh": "西属阿尔及利亚",
+        "en": "Iberian Algeria"
+      },
+      "description": {
+        "zh": "开局为伊比利亚下属的军事政府。",
+        "en": "Administered by a military government under Iberia at the opening."
+      },
+      "tags": [
+        "IBR",
+        "SLG"
+      ],
+      "ids": [
+        "DZA-2144",
+        "DZA-2145",
+        "DZA-2146",
+        "DZA-2147",
+        "DZA-2148__SPLIT_AIN_SEFRA",
+        "DZA-2148__SPLIT_BENI_OUNIF",
+        "DZA-2148__SPLIT_DJENIENE_BOUREZG",
+        "DZA-2148__SPLIT_EASTERN_OUM_EL_ASSEL",
+        "DZA-2148__SPLIT_EAST_ADRAR",
+        "DZA-2148__SPLIT_EAST_TINDOUF",
+        "DZA-2148__SPLIT_NORTH_ADRAR",
+        "DZA-2148__SPLIT_NORTH_BENI_OUNIF",
+        "DZA-2148__SPLIT_OUM_EL_ASSEL",
+        "DZA-2148__SPLIT_SOUTH_AIN_SEFRA",
+        "DZA-2148__SPLIT_TINDOUF",
+        "DZA-2148__SPLIT_WEST_BENI_OUNIF",
+        "DZA-2149",
+        "DZA-2150__SPLIT_EAST_TINDOUF",
+        "DZA-2150__SPLIT_NORTH_CENTRAL_TINDOUF",
+        "DZA-2150__SPLIT_NORTH_ERG_CHECH",
+        "DZA-2150__SPLIT_OUM_EL_ASSEL",
+        "DZA-2150__SPLIT_OUTER_TINDOUF",
+        "DZA-2150__SPLIT_SOUTHWEST_TINDOUF",
+        "DZA-2150__SPLIT_SOUTH_CENTRAL_TINDOUF",
+        "DZA-2150__SPLIT_SOUTH_TINDOUF",
+        "DZA-2150__SPLIT_TINDOUF",
+        "DZA-2150__SPLIT_WEST_ERG_CHECH",
+        "DZA-2150__SPLIT_WEST_TINDOUF",
+        "DZA-2190",
+        "DZA-2199",
+        "DZA-2200",
+        "DZA-2201",
+        "DZA-2202",
+        "DZA-2203",
+        "DZA-2204",
+        "DZA-2205",
+        "DZA-2206"
+      ],
+      "source": "TNO 1.10.0c · history/countries/IBR - Iberia.txt · countries.json",
+      "bounds": [
+        -8.6959,
+        25.5062,
+        2.6612,
+        36.548
+      ]
+    },
+    {
+      "id": "iberia_icve",
+      "group": "iberia",
+      "title": {
+        "zh": "佛得角海外省",
+        "en": "Cape Verde Overseas Province"
+      },
+      "description": {
+        "zh": "项目将此地绘为伊比利亚联盟下属海外省，并同时记录葡萄牙和伊比利亚核心。",
+        "en": "The project maps this overseas province under the Iberian Union and records both Portuguese and Iberian cores."
+      },
+      "tags": [
+        "IBR",
+        "POR",
+        "ICVE"
+      ],
+      "ids": [
+        "CV_ADM1_CPV-5041",
+        "CV_ADM1_CPV-5042",
+        "CV_ADM1_CPV-5043",
+        "CV_ADM1_CPV-5044",
+        "CV_ADM1_CPV-5045",
+        "CV_ADM1_CPV-5046",
+        "CV_ADM1_CPV-5047",
+        "CV_ADM1_CPV-5048",
+        "CV_ADM1_CPV-5049",
+        "CV_ADM1_CPV-5050",
+        "CV_ADM1_CPV-5051",
+        "CV_ADM1_CPV-5052",
+        "CV_ADM1_CPV-5053",
+        "CV_ADM1_CPV-5054",
+        "CV_ADM1_CPV-5055",
+        "CV_ADM1_CPV-5056",
+        "CV_ADM1_CPV-5057",
+        "CV_ADM1_CPV-5058",
+        "CV_ADM1_CPV-5059",
+        "CV_ADM1_CPV-5060",
+        "CV_ADM1_CPV-5061",
+        "CV_ADM1_CPV-5062"
+      ],
+      "source": "data/scenario-rules/tno_1962.split_overlay.json · cores.by_feature.json",
+      "bounds": [
+        -25.3605,
+        14.8031,
+        -22.6784,
+        17.1969
+      ]
+    },
+    {
+      "id": "iberia_igui",
+      "group": "iberia",
+      "title": {
+        "zh": "葡属几内亚海外省",
+        "en": "Portuguese Guinea Overseas Province"
+      },
+      "description": {
+        "zh": "项目将此地绘为伊比利亚联盟下属海外省，并同时记录葡萄牙和伊比利亚核心。",
+        "en": "The project maps this overseas province under the Iberian Union and records both Portuguese and Iberian cores."
+      },
+      "tags": [
+        "IBR",
+        "POR",
+        "IGUI"
+      ],
+      "ids": [
+        "GW_ADM1_GNB-5500",
+        "GW_ADM1_GNB-769",
+        "GW_ADM1_GNB-770",
+        "GW_ADM1_GNB-771",
+        "GW_ADM1_GNB-772",
+        "GW_ADM1_GNB-773",
+        "GW_ADM1_GNB-776",
+        "GW_ADM1_GNB-777",
+        "GW_ADM1_GNB-778"
+      ],
+      "source": "data/scenario-rules/tno_1962.split_overlay.json · cores.by_feature.json",
+      "bounds": [
+        -16.7276,
+        10.9287,
+        -13.6603,
+        12.6802
+      ]
+    },
+    {
+      "id": "iberia_istp",
+      "group": "iberia",
+      "title": {
+        "zh": "圣多美和普林西比海外省",
+        "en": "São Tomé and Príncipe Overseas Province"
+      },
+      "description": {
+        "zh": "项目将此地绘为伊比利亚联盟下属海外省，并同时记录葡萄牙和伊比利亚核心。",
+        "en": "The project maps this overseas province under the Iberian Union and records both Portuguese and Iberian cores."
+      },
+      "tags": [
+        "IBR",
+        "POR",
+        "ISTP"
+      ],
+      "ids": [
+        "ST_ADM1_STP-4861",
+        "ST_ADM1_STP-4862"
+      ],
+      "source": "data/scenario-rules/tno_1962.split_overlay.json · cores.by_feature.json",
+      "bounds": [
+        6.471,
+        0.0241,
+        7.4575,
+        1.6924
+      ]
+    },
+    {
+      "id": "iberia_itim",
+      "group": "iberia",
+      "title": {
+        "zh": "葡属帝汶海外省",
+        "en": "Portuguese Timor Overseas Province"
+      },
+      "description": {
+        "zh": "项目将此地绘为伊比利亚联盟下属海外省，并同时记录葡萄牙和伊比利亚核心。",
+        "en": "The project maps this overseas province under the Iberian Union and records both Portuguese and Iberian cores."
+      },
+      "tags": [
+        "IBR",
+        "POR",
+        "ITIM"
+      ],
+      "ids": [
+        "TL_ADM1_TLS-541",
+        "TL_ADM1_TLS-542",
+        "TL_ADM1_TLS-543",
+        "TL_ADM1_TLS-544",
+        "TL_ADM1_TLS-545",
+        "TL_ADM1_TLS-546",
+        "TL_ADM1_TLS-547",
+        "TL_ADM1_TLS-548",
+        "TL_ADM1_TLS-549",
+        "TL_ADM1_TLS-550",
+        "TL_ADM1_TLS-551",
+        "TL_ADM1_TLS-552",
+        "TL_ADM1_TLS-553"
+      ],
+      "source": "data/scenario-rules/tno_1962.split_overlay.json · cores.by_feature.json",
+      "bounds": [
+        124.0302,
+        -9.5004,
+        127.3135,
+        -8.1359
+      ]
+    }
+  ]
+}

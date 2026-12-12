@@ -311,6 +311,7 @@ export function createDefaultUiState() {
     allowOpenOceanPaint: openOceanLayerVisibility.allowOpenOceanPaint,
     showScenarioSpecialRegions: true,
     showScenarioAtlantropa: true,
+    atlantropaLayers: {},
     showScenarioReliefOverlays: true,
     showEraRailways: true,
     showCityPoints: true,

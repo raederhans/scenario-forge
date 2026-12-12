@@ -42,6 +42,7 @@ export function renderCountryGroupButtons(container, countryState, {
 }
 
 export function createScenarioInspectorController({
+  renderUnification,
   t,
   getView,
   selectGroupSystem,
@@ -385,6 +386,7 @@ export function createScenarioInspectorController({
       return;
     }
 
+    renderUnification?.(container, countryState);
     renderScenarioRelatedCountryGroups(container, countryState);
     renderScenarioVisualAdjustments(container, countryState);
   };

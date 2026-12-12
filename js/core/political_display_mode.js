@@ -4,9 +4,11 @@ import {
   governmentColor, NO_DATA_COLOR, OTHER_COLOR, unalignedColor,
 } from "./political_overrides.js";
 import { getObjectIdentityToken } from "./renderer/object_identity.js";
+import { getTnoRelations } from "./scenario/tno_layers.js";
+import { getEconomicSphere, sphereOption } from "./scenario/tno_economic_spheres.js";
 
 export { NO_DATA_COLOR };
-export const POLITICAL_DISPLAY_MODES = ["country", "alliance", "government"];
+export const POLITICAL_DISPLAY_MODES = ["country", "alliance", "government", "economic_sphere"];
 const payloadSupport = new WeakMap();
 const nonemptyTables = new WeakMap();
 const displayCache = new WeakMap();
@@ -31,6 +33,7 @@ export function isPoliticalDisplayModeSupported(state) {
 }
 
 export function isPoliticalDisplayModeActive(state) {
+  if (state?.politicalDisplayMode === "economic_sphere" && (state.activeScenarioId !== "tno_1962" || !getTnoRelations())) return false;
   return normalizePoliticalDisplayMode(state?.politicalDisplayMode) !== "country"
     && !state?.scenarioApplyInFlight && isPoliticalDisplayModeSupported(state);
 }
@@ -64,6 +67,11 @@ export function resolvePoliticalDisplayColor(state, ownerTag) {
   if (!ownerTag || ownerTag.startsWith("color:")) return NO_DATA_COLOR;
   const { colors } = getDisplayCache(state);
   if (!colors.has(ownerTag)) {
+    if (state.politicalDisplayMode === "economic_sphere") {
+      const color = sphereOption(getEconomicSphere(state, ownerTag), false)?.color || NO_DATA_COLOR;
+      colors.set(ownerTag, color);
+      return color;
+    }
     const { alliance, ideology } = getPoliticalIdentity(state, ownerTag);
     const color = state.politicalDisplayMode === "government" ? governmentColor(ideology)
       : alliance ? getDisplayAlliance(state, alliance).color : unalignedColor(ideology);
@@ -73,6 +81,16 @@ export function resolvePoliticalDisplayColor(state, ownerTag) {
 }
 
 function buildPoliticalDisplayLegend(state, owners, zh) {
+  if (state.politicalDisplayMode === "economic_sphere") {
+    const tags = new Set([...owners].map(tag => getEconomicSphere(state, tag)));
+    const entries = [...tags].sort().map(tag => sphereOption(tag, zh)).filter(Boolean);
+    entries.push({ color: NO_DATA_COLOR, label: zh ? "未加入或未收录" : "Outside a sphere or unrecorded" });
+    return {
+      title: zh ? "经济圈" : "Economic spheres",
+      note: zh ? "按经济圈着色，独立于正式阵营。" : "Economic spheres are independent of formal alliances.",
+      entries,
+    };
+  }
   const alliance = state.politicalDisplayMode === "alliance";
   const categories = new Map();
   for (const tag of owners) {

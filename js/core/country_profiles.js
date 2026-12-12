@@ -45,16 +45,28 @@ function isProfileKey(key) {
     && key !== "__proto__" && key !== "constructor" && key !== "prototype";
 }
 
+export function isUnificationFlag(path) {
+  return typeof path === "string" && /^data\/scenarios\/tno_1962\/unification_flags\/[a-zA-Z0-9_-]+\.svg$/.test(path);
+}
+
+export function getUnificationFlag(state, tag) {
+  const path = state.countryProfileOverrides?.[tag]?.unificationFlag;
+  return state.activeScenarioId === "tno_1962" && isUnificationFlag(path) ? path : "";
+}
+
 export function normalizeCountryProfileOverrides(raw) {
   const result = {};
   if (!isRecord(raw)) return result;
   for (const [tag, entry] of Object.entries(raw)) {
-    if (!isProfileKey(tag) || !isRecord(entry) || !isRecord(entry.policies)) continue;
+    if (!isProfileKey(tag) || !isRecord(entry)) continue;
     const policies = {};
-    for (const [category, position] of Object.entries(entry.policies)) {
+    for (const [category, position] of Object.entries(isRecord(entry.policies) ? entry.policies : {})) {
       if (isProfileKey(category) && Number.isInteger(position) && position >= 0) policies[category] = position;
     }
-    if (Object.keys(policies).length) result[tag] = { policies };
+    const flag = isUnificationFlag(entry.unificationFlag) ? entry.unificationFlag : "";
+    if (Object.keys(policies).length || flag) {
+      result[tag] = flag ? { policies, unificationFlag: flag } : { policies };
+    }
   }
   return result;
 }

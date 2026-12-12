@@ -7,6 +7,7 @@ import {
 } from "./political_overrides.js";
 import { state, callRuntimeHook } from "./state.js";
 import { commitChange } from "./state/changes.js";
+import { isEconomicSphere } from "./scenario/tno_economic_spheres.js";
 
 const scope = { politicalOverrides: true };
 const issuedAllianceIds = new WeakMap();
@@ -37,6 +38,11 @@ export function setCountryAlliance(tag, id) {
   return setCountryField(tag, "alliance", id);
 }
 
+export function setCountryEconomicSphere(tag, id) {
+  if (state.activeScenarioId !== "tno_1962" || (id !== null && !isEconomicSphere(id))) return false;
+  return setCountryField(tag, "sphere", id);
+}
+
 export function setCountryIdeology(tag, id) {
   if (!listIdeologyOptions(state, tag).some(option => option.id === id)) return false;
   return setCountryField(tag, "ideology", id);
@@ -47,7 +53,7 @@ export function resetCountryPolitical(rawTag, field) {
   if (!Object.hasOwn(state.politicalOverrides, tag)) return false;
   const { [tag]: entry, ...politicalOverrides } = state.politicalOverrides;
   if (field !== undefined) {
-    if ((field !== "alliance" && field !== "ideology") || !Object.hasOwn(entry, field)) return false;
+    if (!["alliance", "ideology", "sphere"].includes(field) || !Object.hasOwn(entry, field)) return false;
     const { [field]: removed, ...remaining } = entry;
     if (Object.keys(remaining).length) politicalOverrides[tag] = remaining;
   }
