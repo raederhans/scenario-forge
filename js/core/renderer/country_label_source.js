@@ -20,7 +20,7 @@ function freezeMap(map) {
   const reject = () => { throw new TypeError('Country label membership is read-only'); };
   return Object.freeze(Object.assign(map, { set: reject, delete: reject, clear: reject }));
 }
-function eligible(feature) {
+export function isCountryLabelFeatureEligible(feature) {
   const props = feature?.properties || {}, id = getFeatureId(feature);
   return !props.water_type && !/water|ocean|marine|sea/.test(text(props.geometry_role).toLowerCase())
     && text(props.detail_tier).toLowerCase() !== 'antarctic_sector'
@@ -248,7 +248,7 @@ export function createCountryLabelSourceOwner({ state, topojson = globalThis.top
       const id = getFeatureId(feature);
       if (id && seen.has(id)) return;
       if (id) seen.add(id);
-      if (!eligible(feature) || !isEligible(feature, id)) return;
+      if (!isCountryLabelFeatureEligible(feature) || !isEligible(feature, id)) return;
       // Scenario reference is complete and immutable. Never borrow geographic
       // identity when a historical scenario has not assigned this feature.
       const ownerCode = c.scenarioId ? reference.getScenarioGroupCode(id) : reference.getBaseGroupCode(feature);

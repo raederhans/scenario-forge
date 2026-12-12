@@ -6,7 +6,7 @@ import test from "node:test";
 import { harness, Node } from "./helpers/toolbar_document_fixture.mjs";
 import { emit, STATE_BUS_EVENTS } from "../js/core/state/index.js";
 import { commitChange } from "../js/core/state/changes.js";
-import { openCountryDossier } from "../js/ui/country_dossier.js";
+import { openCountryDossier, openCountryDossierForCode } from "../js/ui/country_dossier.js";
 import { getIdeologyOption } from "../js/core/political_overrides.js";
 import { state } from "../js/core/state.js";
 import { getDossierHeader, getDossierPartyIdeology, getScenarioSubjectKindLabel } from "../js/ui/country_dossier_terms.js";
@@ -121,4 +121,108 @@ test("档案保留开局党派数据，随语言刷新，切换项目或剧本�
   state.activeScenarioId = "tno_1962";
   emit(STATE_BUS_EVENTS.RENDER_COUNTRY_LIST);
   assert.equal(doc.querySelector(".country-dossier"), null);
+});
+
+function nativeDossierHarness(context, scenarioId) {
+  const { doc, add } = harness(context);
+  doc.head = add("head", doc);
+  const original = { activeScenarioId: state.activeScenarioId, currentLanguage: state.currentLanguage,
+    countryProfileOverrides: state.countryProfileOverrides, scenarioCountriesByTag: state.scenarioCountriesByTag };
+  Object.assign(state, { activeScenarioId: scenarioId, currentLanguage: "zh", countryProfileOverrides: {}, scenarioCountriesByTag: {} });
+  context.after(() => Object.assign(state, original));
+  doc.createElement = (tag) => {
+    const node = new Node(tag, doc);
+    node.style.setProperty = (key, value) => { node.style[key] = value; };
+    Object.defineProperty(node, "firstChild", { get: () => node.children[0] });
+    node.append = (...children) => children.forEach((child) => {
+      node.appendChild(typeof child === "string" ? Object.assign(new Node("#text", doc), { textContent: child }) : child);
+    });
+    node.replaceWith = (next) => {
+      const parent = node.parentElement;
+      parent.children[parent.children.indexOf(node)] = next;
+      next.parentElement = parent;
+      node.parentElement = null;
+    };
+    if (tag === "dialog") {
+      node.showModal = () => { node.open = true; };
+      node.close = () => { node.open = false; };
+    }
+    return node;
+  };
+  const host = add("dialog");
+  host.setAttribute("aria-modal", "true");
+  host.showModal();
+  const trigger = add("canvas", host);
+  trigger.tabIndex = 0;
+  trigger.focus();
+  return { doc, host, trigger };
+}
+
+test("球面打开完整档案，保留已调整的政策档位，退出回到球面", async (context) => {
+  const scenarioId = "hoi4_1939";
+  const { doc, host, trigger } = nativeDossierHarness(context, scenarioId);
+  const fixture = readJson(new URL(`../data/country_profiles/v1/${scenarioId}.json`, import.meta.url));
+  context.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => fixture }));
+  const [category, [opening]] = Object.entries(fixture.countries.ENG.policies).find(([name]) => fixture.policies[name].options.length > 1);
+  const position = opening === 0 ? 1 : 0;
+  state.countryProfileOverrides.ENG = { policies: { [category]: position } };
+  const options = { host, trigger, name: "英国", capitalName: () => "伦敦" };
+  const controller = new AbortController();
+  await openCountryDossierForCode("ENG", { ...options, signal: controller.signal });
+  const overlay = host.querySelector(".country-dossier-overlay");
+  assert.equal(overlay.tagName, "DIALOG");
+  assert.equal(overlay.open, true);
+  assert.equal(doc.querySelector("#countryDossierTitle").textContent, "英国");
+  assert.ok(doc.querySelector(".cd-flag").src.endsWith(".webp"));
+  assert.ok(doc.querySelector(".cd-facts").children.some((item) => item.textContent === "首都 · 伦敦"));
+  const adjustedCard = doc.querySelectorAll(".cd-policy").find(item => item.dataset.category === category);
+  assert.ok(adjustedCard.classList.contains("is-adjusted"));
+  assert.equal(adjustedCard.querySelector(".cd-steps").children[position].classList.contains("is-on"), true);
+  assert.equal(doc.querySelector(".cd-step"), null);
+  const closeButton = doc.querySelector(".cd-close");
+  assert.equal(doc.activeElement, closeButton);
+  const escape = closeButton.fire("keydown", { key: "Escape" });
+  assert.equal(escape.defaultPrevented, true);
+  assert.equal(host.open, true);
+  assert.equal(host.querySelector(".country-dossier-overlay"), null);
+  assert.equal(doc.activeElement, trigger);
+
+  await openCountryDossierForCode("ENG", { ...options, signal: controller.signal });
+  const reopened = host.querySelector(".country-dossier-overlay");
+  assert.notEqual(reopened, overlay);
+  const canceled = reopened.fire("cancel");
+  assert.equal(canceled.defaultPrevented, true);
+  assert.equal(host.open, true);
+  assert.equal(doc.activeElement, trigger);
+  await openCountryDossierForCode("ENG", { ...options, signal: controller.signal });
+  controller.abort();
+  assert.equal(host.querySelector(".country-dossier-overlay"), null);
+
+  await openCountryDossierForCode("ENG", { trigger, name: "英国" });
+  assert.ok(doc.querySelector(".cd-step"));
+  doc.querySelector(".cd-close").click();
+});
+
+test("缺少完整档案时显示国家名称和基础国情，点击结束后不会打开过期档案", async (context) => {
+  const { doc, host, trigger } = nativeDossierHarness(context, "rcw_1919");
+  state.scenarioCountriesByTag = {
+    TST: { display_name_zh: "示例自治区", subject_kind: "autonomous_region", parent_owner_tag: "PAR" },
+    PAR: { display_name_zh: "示例共和国" },
+  };
+  const fallback = await openCountryDossierForCode("tst", { host, trigger });
+  assert.equal(doc.querySelector("#countryDossierTitle").textContent, "示例自治区");
+  const facts = doc.querySelector(".cd-facts").children.map(item => item.textContent);
+  assert.deepEqual(facts, ["TST", "示例共和国的自治区"]);
+  assert.equal(doc.querySelector(".cd-body"), null);
+  fallback.close();
+
+  state.activeScenarioId = "modern_world";
+  let respond;
+  context.mock.method(globalThis, "fetch", () => new Promise((resolve) => { respond = resolve; }));
+  const controller = new AbortController();
+  const outdated = openCountryDossierForCode("TST", { host, trigger, signal: controller.signal });
+  controller.abort();
+  respond({ ok: true, json: async () => ({ countries: {} }) });
+  assert.equal(await outdated, null);
+  assert.equal(host.querySelector(".country-dossier-overlay"), null);
 });

@@ -206,6 +206,7 @@ export function createPaintContourAssembly({
     ensurePaintContoursReady,
     getPaintContourDiagnostics,
     resolveBorderIdentity,
+    resolveClassifiedBorderFeature,
     getBorderPaletteRevision,
     getClassifiedBorderMeshes,
     disposePaintContoursIfCreated,

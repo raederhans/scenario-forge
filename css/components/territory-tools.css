@@ -1,0 +1,218 @@
+@layer overrides {
+  .territory-tools {
+    --tt-bg: var(--surface-panel);
+    --tt-muted: var(--ink-600);
+    --tt-text: var(--ink-900);
+    --tt-edge: var(--line-2);
+    --tt-subtle: var(--surface-sunken);
+    --tt-active: var(--accent);
+    --tt-contrast: #fff;
+    position: absolute;
+    z-index: var(--z-map-overlay, 12);
+    top: 84px;
+    left: 14px;
+    box-sizing: border-box;
+    width: min(330px, calc(100% - 28px));
+    max-height: calc(100% - 108px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+    background: var(--tt-bg);
+    color: var(--tt-text);
+    border: 1px solid var(--tt-edge);
+    border-radius: var(--radius-lg, 10px);
+    font: 500 13px/1.45 var(--font-body);
+    box-shadow: 0 8px 26px #0b131f30;
+  }
+  .map-stage:has(.territory-tools) :is(#parcelSelectionPanel, #mapOnboardingHint, #toolHudChip),
+  .territory-tools[hidden], .territory-tools [hidden] { display: none; }
+  .globe-viewer .territory-tools {
+    --tt-bg: #17222e;
+    --tt-muted: #b8c9d8;
+    --tt-text: #f0f5fa;
+    --tt-edge: #ffffff25;
+    --tt-subtle: #233445;
+    --tt-active: #add7f5;
+    --tt-contrast: #162537;
+    top: 14px;
+    max-height: calc(100% - 28px);
+  }
+  .tt-title, .tt-header, .tt-modes, .tt-picked, .tt-row, .tt-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tt-header { justify-content: space-between; margin-bottom: 8px; }
+  .tt-title { font: 650 15px/1.35 var(--font-body); color: inherit; margin: 0; }
+  .tt-modes { padding: 3px; gap: 3px; background: var(--tt-subtle); border-radius: 7px; }
+  .tt-modes .tt-button { flex: 1; border-color: transparent; }
+  .tt-hint { margin: 10px 1px 2px; color: var(--tt-muted); font-size: 12px; }
+  .tt-picked { margin-top: 10px; gap: 10px; }
+  .tt-identity { min-width: 0; flex: 1; }
+  .tt-name, .tt-place {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tt-place { font-size: 12px; color: var(--tt-muted); }
+  .tt-swatch { width: 6px; height: 32px; border-radius: 3px; }
+  .tt-editing { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--tt-edge); }
+  .tt-editing > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
+  .tt-shapes.tt-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    gap: 4px;
+  }
+  .tt-shapes .tt-button {
+    padding-inline: 3px;
+    gap: 4px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .tt-ring { justify-content: space-between; font-size: 12px; color: var(--tt-muted); }
+  .tt-ring .tt-button { min-height: 28px; padding: 3px 6px; color: var(--tt-text); }
+  .globe-canvas[data-selection-shape]:not(.is-rotating), #mapContainer[data-selection-shape] { cursor: crosshair; }
+  /* The SVG interaction rect alone does not prevent native pan on touch. */
+  #mapContainer[data-selection-shape], #mapContainer[data-selection-shape] #map-svg { touch-action: none; }
+  #mapContainer[data-selection-shape].territory-pan { cursor: grab; }
+  #mapContainer[data-selection-shape].territory-pan:active { cursor: grabbing; }
+  .map-stage:has(.territory-tools) .selection-marquee-layer path,
+  .globe-lasso path {
+    stroke-width: 1.75px;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 1px #07131e);
+  }
+  .tt-count { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .tt-region-label { display: block; margin-bottom: 5px; color: var(--tt-muted); font-size: 12px; }
+  .tt-choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tt-choices .tt-region { min-height: 31px; padding: 4px 8px; gap: 9px; }
+  .tt-region-source { font-size: 11px; color: var(--tt-muted); }
+  .tt-region-name { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tt-region-count { font-variant-numeric: tabular-nums; }
+  .tt-region::after { content: "+"; color: var(--tt-active); font-weight: bold; }
+  .tt-region[aria-pressed=true] { border-color: var(--tt-active); background: var(--tt-subtle); }
+  .tt-region[aria-pressed=true]::after { content: "✓"; }
+  .tt-preview { flex-wrap: wrap; padding-top: 9px; border-top: 1px solid var(--tt-edge); }
+  .tt-summary { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .tt-preview-color { width: 11px; height: 24px; border-radius: 3px; border: 1px solid var(--tt-edge); }
+  .tt-skipped { color: var(--tt-muted); font-size: 11px; }
+  .tt-button, .tt-color, .tt-target {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    padding: 5px 8px;
+    min-height: 33px;
+    flex-shrink: 0;
+    background: transparent;
+    border-radius: 5px;
+    box-sizing: border-box;
+    border: 1px solid var(--tt-edge);
+    justify-content: center;
+  }
+  .tt-header .tt-button { border-color: transparent; }
+  .territory-tools select.tt-target,
+  .territory-tools select.tt-target:is(:hover, :focus, :disabled) {
+    min-width: 0;
+    flex: 1;
+    color-scheme: light;
+    color: var(--tt-text);
+    background: var(--tt-subtle);
+  }
+  .globe-viewer .territory-tools select.tt-target { color-scheme: dark; }
+  .globe-viewer .territory-tools select.tt-target:is(:hover, :focus, :disabled) {
+    color-scheme: dark;
+    border-color: var(--tt-active);
+  }
+  @supports not (appearance: base-select) {
+    .territory-tools select.tt-target { appearance: auto; }
+  }
+  .tt-target option { background-color: var(--tt-bg); color: var(--tt-text); }
+  .tt-target option:checked { background-color: var(--tt-active); color: var(--tt-contrast); }
+  @supports (appearance: base-select) {
+    .tt-target, .tt-target::picker(select) { appearance: base-select; }
+    .tt-target { align-items: center; justify-content: space-between; white-space: nowrap; overflow: hidden; }
+    .tt-target::picker(select) {
+      background-color: var(--tt-bg);
+      color: var(--tt-text);
+      border: 1px solid var(--tt-edge);
+      border-radius: 6px;
+      padding: 4px;
+      max-height: min(42vh, 320px);
+      max-width: calc(100vw - 24px);
+      box-shadow: 0 8px 24px #0004;
+      overscroll-behavior: contain;
+    }
+    .tt-target option { padding: 7px 10px; border-radius: 4px; }
+    .tt-target option:not(:checked):is(:hover, :focus-visible) { background-color: var(--tt-subtle); }
+  }
+  .tt-button:disabled, .tt-color:disabled, .tt-target:disabled { cursor: default; opacity: .48; }
+  .tt-button:not(:disabled):hover { background: var(--tt-subtle); border-color: var(--tt-active); }
+  .tt-modes .tt-button[aria-pressed=true] { background: var(--tt-bg); box-shadow: 0 1px 3px #0002; color: var(--tt-active); }
+  .tt-primary, .tt-row .tt-button[aria-pressed=true], .tt-primary:not(:disabled):hover {
+    background: var(--tt-active);
+    color: var(--tt-contrast);
+    border-color: transparent;
+  }
+  .tt-primary:not(:disabled):hover { filter: brightness(.92); }
+  .tt-row .tt-button[aria-pressed=true]:not(:disabled):hover { background: var(--tt-active); }
+  .territory-tools :focus-visible { outline: 2px solid var(--tt-active); outline-offset: 1px; }
+  .tt-button[data-action=reset] { margin-right: auto; }
+  .tt-color { width: 35px; height: 33px; padding: 2px 4px; }
+  .tt-status { color: var(--tt-active); margin: 10px 0 0; font-size: 12px; }
+  .tt-error { color: #ac3a18; }
+  .globe-viewer .tt-error { color: #ffb196; }
+  .globe-header #globeTerritoryBtn { border: 1px solid #ffffff25; }
+  .globe-header #globeTerritoryBtn[aria-expanded=true] { background: #33485d; }
+  .globe-hover {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    background: #111c27f5;
+    color: #eff6ff;
+    pointer-events: none;
+    padding: 7px 12px;
+    border-radius: 5px;
+    border: 1px solid #ffffff30;
+    border-left: 4px solid;
+    box-shadow: 0 3px 14px #0003;
+    max-width: min(290px, 70%);
+    font-size: 13px;
+  }
+  .globe-hover span { display: block; color: #c8d9eb; font-size: 12px; margin-top: 2px; }
+  .globe-marquee {
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: 1px dashed #b9e8ff;
+    background: #58bfff30;
+    z-index: 2;
+  }
+  @media (max-width: 365px) {
+    .tt-shapes .ui-icon { display: none; }
+  }
+  @media (max-width: 900px) {
+    .globe-hint { max-width: 38%; }
+  }
+  @media (max-width: 620px) {
+    .globe-hint { max-width: none; text-align: center; }
+    .globe-header #globeTerritoryBtn { min-width: 40px; }
+    .globe-header #globeTerritoryBtn span { display: none; }
+    .map-stage .territory-tools, .globe-viewer .territory-tools {
+      top: auto;
+      bottom: 6px;
+      left: 6px;
+      width: calc(100% - 12px);
+      max-height: 50%;
+      padding: 9px;
+    }
+    .map-stage .territory-tools { bottom: 78px; }
+    .tt-header { margin-bottom: 4px; }
+    .tt-button { min-height: 36px; padding-inline: 6px; }
+    .tt-row { flex-wrap: wrap; gap: 4px; }
+    .tt-hint { margin-block: 5px 0; }
+    .territory-tools:has(.tt-preview:not([hidden])) .tt-hint { display: none; }
+    .tt-editing, .tt-picked { margin-top: 6px; padding-top: 4px; }
+  }
+}

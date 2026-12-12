@@ -48,7 +48,7 @@ jobs:
         run: node tools/run_all_tests.mjs ${{ matrix.suite }}
 
   browser-specs:
-    # The specs outside tests/e2e/golden: sample guide and map drag release.
+    # The specs outside tests/e2e/golden: sample guide, map drag release and globe editor.
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -71,7 +71,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - name: Run the remaining browser specs
-        run: node node_modules/@playwright/test/cli.js test tests/e2e/sample_guide_deeplink.spec.js tests/e2e/map_drag_release.spec.js --workers=1 --retries=0
+        run: node node_modules/@playwright/test/cli.js test tests/e2e/sample_guide_deeplink.spec.js tests/e2e/map_drag_release.spec.js tests/e2e/globe_preview.spec.js --workers=1 --retries=0
 
   data-verify:
     uses: ./.github/workflows/data-verify.yml

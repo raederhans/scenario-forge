@@ -10,23 +10,39 @@ export function createMapInteractionEventBindingOwner({
     return event.pointerType === "touch" || event.pointerType === "pen";
   }
 
-  function shouldAllowTouchNavigation() {
-    return !getters.isTouchBrushEnabled() || touchNavigation || activeTouchPointers.size > 1;
+  function startTouchNavigation() {
+    if (touchNavigation) return;
+    touchNavigation = true;
+    handlers.marquee?.cancel();
+    handlers.cancelBrushSession();
+    handlers.cancelPhysicalIntensitySession();
+  }
+
+  function shouldAllowTouchNavigation(event) {
+    // D3 listens to TouchEvents, which can reach its filter before the
+    // corresponding pointerdown. A new two-finger gesture has both touches.
+    if (event?.touches?.length > 1) startTouchNavigation();
+    return touchNavigation || (!handlers.marquee?.wantsTouch() && !getters.isTouchBrushEnabled());
+  }
+
+  function startMarquee(event) {
+    if (!handlers.marquee?.down(event)) return false;
+    handlers.handleMouseLeave();
+    return true;
   }
 
   function handlePointerDown(event) {
-    effects.clearSuppressedClick?.();
     if (!isTouchPointer(event)) {
-      return handlers.handlePhysicalIntensityPointerDown(event) || handlers.marquee?.down(event);
+      effects.clearSuppressedClick?.();
+      return handlers.handlePhysicalIntensityPointerDown(event) || startMarquee(event);
     }
+    if (!activeTouchPointers.size && !touchNavigation) effects.clearSuppressedClick?.();
     activeTouchPointers.add(event.pointerId);
     if (activeTouchPointers.size > 1) {
-      touchNavigation = true;
-      handlers.cancelBrushSession();
-      handlers.cancelPhysicalIntensitySession();
+      startTouchNavigation();
     }
-    if (shouldAllowTouchNavigation() || !event.isPrimary) return;
-    handlers.handleBrushPointerDown(event);
+    if (touchNavigation || !event.isPrimary || startMarquee(event)) return;
+    if (getters.isTouchBrushEnabled()) handlers.handleBrushPointerDown(event);
   }
 
   function handlePointerMove(event) {
@@ -37,8 +53,9 @@ export function createMapInteractionEventBindingOwner({
   }
 
   function handleWindowPointerMove(event) {
-    if (!isTouchPointer(event) || !activeTouchPointers.has(event.pointerId) || shouldAllowTouchNavigation()) return;
-    handlers.handleBrushPointerMove(event);
+    if (!isTouchPointer(event) || !activeTouchPointers.has(event.pointerId) || touchNavigation) return;
+    if (handlers.marquee?.move(event)) return;
+    if (getters.isTouchBrushEnabled()) handlers.handleBrushPointerMove(event);
   }
 
   function handlePointerEnd(event) {
@@ -46,8 +63,10 @@ export function createMapInteractionEventBindingOwner({
       return handlers.handlePhysicalIntensityPointerEnd(event) || handlers.marquee?.end(event);
     }
     if (!activeTouchPointers.has(event.pointerId)) return;
-    handlers.handleBrushPointerEnd(event);
-    handlers.handlePhysicalIntensityPointerEnd(event);
+    if (!handlers.marquee?.end(event)) {
+      handlers.handleBrushPointerEnd(event);
+      handlers.handlePhysicalIntensityPointerEnd(event);
+    }
     activeTouchPointers.delete(event.pointerId);
     if (!activeTouchPointers.size) touchNavigation = false;
   }
@@ -97,9 +116,19 @@ export function createMapInteractionEventBindingOwner({
       throw new Error("Map interaction event binding owner requires window.addEventListener.");
     }
 
-    interactionRect.on("mousemove", requireFunction(handlers, "handleMouseMove"));
+    const handleMouseMove = requireFunction(handlers, "handleMouseMove");
+    interactionRect.on("mousemove", event => {
+      if (!handlers.marquee?.active) handleMouseMove(event);
+    });
     interactionRect.on("pointerdown.fieldTool", handlePointerDown);
-    if (handlers.marquee) interactionRect.on("contextmenu.marquee", () => handlers.marquee.cancel());
+    if (handlers.marquee) {
+      interactionRect.on("contextmenu.marquee", () => handlers.marquee.cancel());
+      // Keep the gesture cancelable for D3 if a second finger joins after
+      // the first move. A stationary finger still generates a normal click.
+      interactionRect.on("touchmove.marquee", event => {
+        if (handlers.marquee.active && event.cancelable) event.preventDefault();
+      }, { passive: false });
+    }
     interactionRect.on("pointermove.fieldTool", handlePointerMove);
     interactionRect.on("mousedown.brush", requireFunction(handlers, "handleBrushPointerDown"));
     interactionRect.on("mouseleave", requireFunction(handlers, "handleMouseLeave"));
@@ -117,7 +146,16 @@ export function createMapInteractionEventBindingOwner({
         handlers.marquee?.cancel(event);
       },
     );
-    if (handlers.marquee) targetWindow.addEventListener("blur", handlers.marquee.cancel);
+    if (handlers.marquee) {
+      targetWindow.addEventListener("keydown", handlers.marquee.handleKeyDown, true);
+      targetWindow.addEventListener("keyup", handlers.marquee.handleKeyUp, true);
+      targetWindow.addEventListener("blur", () => {
+        if (activeTouchPointers.size) startTouchNavigation();
+        activeTouchPointers.clear();
+        touchNavigation = false;
+        handlers.marquee.reset();
+      });
+    }
     targetWindow.addEventListener("resize", requireFunction(handlers, "handleResize"));
     targetWindow.addEventListener("mapcreator:sidebar-layout-start", requireFunction(handlers, "handleSidebarLayoutStart"));
     targetWindow.addEventListener("mapcreator:sidebar-layout-refresh", bindSidebarLayoutRefresh);

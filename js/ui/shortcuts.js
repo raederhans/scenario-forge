@@ -17,6 +17,7 @@ import { getActiveModal } from "./ui_contract.js";
 import {
   cancelMapPointPick,
   cancelSelectionMarquee,
+  closeTerritoryInteraction,
   clearDevSelection,
   cancelActiveStrategicInteractionModes,
   cancelSpecialZoneDraw,
@@ -262,6 +263,10 @@ function initShortcuts({ pan = panMapByPixels, cancelMarquee = cancelSelectionMa
       else resetZoomToFit({ animate: true });
       return;
     case "escape":
+      if (closeTerritoryInteraction({ escape: true })) {
+        event.preventDefault();
+        return;
+      }
       if (runtimeState.brushModeEnabled && callRuntimeHook(runtimeState, "cancelBrushStrokeFn")) {
         event.preventDefault();
         return;

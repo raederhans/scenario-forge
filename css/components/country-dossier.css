@@ -13,6 +13,24 @@
   background: rgb(10 14 15 / 62%);
 }
 
+dialog.country-dossier-overlay {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+}
+
+dialog.country-dossier-overlay:not([open]) {
+  display: none;
+}
+
+dialog.country-dossier-overlay::backdrop {
+  background: transparent;
+}
+
 .country-dossier {
   position: relative;
   width: min(1080px, 100%);

@@ -37,6 +37,12 @@
   .mobile-editing-hint { display: flex; }
 }
 .editor-project-actions { gap: var(--space-2); }
+.editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) { display: inline-flex; align-items: center; gap: var(--space-2); }
+.editor-project-bar #workspaceTerritoryBtn[aria-expanded="true"] { background: var(--accent); color: white; }
+@media (max-width: 1240px) {
+  .editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) { width: var(--control-md); padding: 0; justify-content: center; flex-shrink: 0; }
+  .editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
 .editor-project-divider {
   width: 1px;
   height: var(--space-6);

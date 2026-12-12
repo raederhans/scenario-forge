@@ -363,10 +363,10 @@
       "geo_entry_count": 73431,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "119d6ea2d5a434cf92d94a7ad91992a10a741981a946bb0af8730161ff15ba7b",
-      "size_bytes": 8640168,
+      "sha256": "ade73c0b920072cb3421002a4fc9d76379c3ce8e8c5d8642353ef431364effc1",
+      "size_bytes": 8650460,
       "type": "locales",
-      "ui_entry_count": 3215
+      "ui_entry_count": 3284
     },
     "marine_regions.refined.source.geojson": {
       "artifact_class": "derived",

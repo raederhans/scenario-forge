@@ -764,6 +764,8 @@ export function createLabelsRuntime({
     computeUrbanAdaptivePaintFromHostColor,
     getEffectiveUrbanMode,
     buildCityRevealPlan,
+    getCityDisplayLabel,
+    getCityVisualCapitalState,
     getCityLabelRenderStyle,
     getCityMarkerRenderStyle,
     getCachedEffectiveCityCollection,
@@ -772,6 +774,13 @@ export function createLabelsRuntime({
     getVisibleMapLabels,
     getLastCountryLabels: () => lastCountryLabels,
     getCountryName,
+    getCountryLabelColors,
+    async getGlobeCountrySource() {
+      const source = getCountryLabelSourceOwner();
+      await source.prepare({ flush: true });
+      return source.getSource();
+    },
+    requestChineseTextGlyphs: titles => getCountryLabelRenderOwner().requestChineseTextGlyphs(titles),
     getCountryLabelStatus,
     getSuppressedCodes: coverage.getSuppressedCodes,
     getCountryLabelReadiness,
