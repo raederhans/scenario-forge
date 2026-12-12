@@ -4,6 +4,8 @@ import {
   isCompactLonLatGeometry,
 } from "./projected_coordinate_bounds.js";
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
+import { createProjectedShapeCache } from "./projected_shape_identity.js";
+import { yieldToBackground } from "../background_yield.js";
 import {
   buildWaterRegionFeatureFromParts,
   collectPolygonalGeometryParts,
@@ -70,19 +72,25 @@ export function createProjectedGeometryBoundsOwner({
   const waterSnapshots = createWaterSanitizationSnapshotCache();
   let waterSnapshotRevision = Number(getContextLayerRevision() || 0);
   const waterSphericalSanitizationWarnings = new Set();
-  let projectedBoundsByGeometry = new WeakMap();
+  let projectedBoundsByGeometry = createProjectedShapeCache();
   let projectedPartBounds = new WeakMap();
   const polygonPartsByGeometry = new WeakMap();
   let boundsProjectionGeneration = -1;
   let boundsScenarioId = "";
+  let preparationId = 0;
+  let adoptedBounds = null;
 
   function ensureGeometryBoundsIdentity() {
     const generation = getProjectionGeometryGeneration(getProjection());
     const scenarioId = String(getActiveScenarioId() || "");
-    if (generation !== boundsProjectionGeneration || scenarioId !== boundsScenarioId) {
-      projectedBoundsByGeometry = new WeakMap();
-      projectedPartBounds = new WeakMap();
-      if (boundsProjectionGeneration !== -1) {
+    if (adoptedBounds || generation !== boundsProjectionGeneration || scenarioId !== boundsScenarioId) {
+      const candidate = adoptedBounds;
+      adoptedBounds = null;
+      const reuse = candidate && candidate.generation === generation && candidate.scenarioId === scenarioId
+        && candidate.pathRef === getBoundsPath();
+      projectedBoundsByGeometry = reuse ? candidate.shapes : createProjectedShapeCache();
+      projectedPartBounds = reuse ? candidate.parts : new WeakMap();
+      if (candidate || boundsProjectionGeneration !== -1) {
         ensureCache();
         clearProjectedBoundsCacheEntriesState(state);
         resetHostWaterPathCaches();
@@ -106,8 +114,12 @@ export function createProjectedGeometryBoundsOwner({
     const pathRef = getBoundsPath();
     if (!pathRef || !geoObject) return null;
     ensureGeometryBoundsIdentity();
+    return measureGeoBounds(geoObject, pathRef, projectedPartBounds, allowCoordinateFallback);
+  }
+
+  function measureGeoBounds(geoObject, pathRef, parts, allowCoordinateFallback) {
     const geometry = geoObject.type === "Feature" ? geoObject.geometry : geoObject;
-    const cached = geometry && projectedPartBounds.get(geometry);
+    const cached = geometry && parts.get(geometry);
     if (cached?.pathRef === pathRef) return cached.bounds;
     let bounds = null;
     try {
@@ -117,15 +129,64 @@ export function createProjectedGeometryBoundsOwner({
     }
     if (!bounds || bounds.length !== 2) return allowCoordinateFallback ? computeProjectedCoordinateBounds(geoObject) : null;
     const projectedBounds = buildProjectedBounds(bounds[0]?.[0], bounds[0]?.[1], bounds[1]?.[0], bounds[1]?.[1]);
-    if (projectedBounds && geometry && typeof geometry === "object") projectedPartBounds.set(geometry, { pathRef, bounds: projectedBounds });
+    if (projectedBounds && geometry && typeof geometry === "object") parts.set(geometry, { pathRef, bounds: projectedBounds });
     return projectedBounds || (allowCoordinateFallback ? computeProjectedCoordinateBounds(geoObject) : null);
+  }
+
+  // Build in isolation while the previous scene is still interactive. The
+  // regular identity transition publishes the new caches only after commit.
+  async function prepareProjectedFeatureBoundsChunked({
+    features, scenarioId, isCurrent = () => true,
+    yieldControl = yieldToBackground, nowMs = () => performance.now(),
+  } = {}) {
+    const id = ++preparationId;
+    const generation = getProjectionGeometryGeneration(getProjection());
+    const pathRef = getBoundsPath();
+    const target = String(scenarioId || "");
+    const stats = { computedBounds: 0, yieldCount: 0, maxSliceMs: 0 };
+    if (!target || !generation || !pathRef || !Array.isArray(features) || !features.length) {
+      return { status: "skipped", ...stats };
+    }
+    const valid = () => id === preparationId && isCurrent()
+      && generation === getProjectionGeometryGeneration(getProjection()) && pathRef === getBoundsPath();
+    const shapes = createProjectedShapeCache();
+    const parts = new WeakMap();
+    let index = 0;
+    while (index < features.length) {
+      if (!valid()) return { status: "cancelled", ...stats };
+      await yieldControl();
+      stats.yieldCount++;
+      if (!valid()) return { status: "cancelled", ...stats };
+      const start = nowMs();
+      const end = Math.min(index + 400, features.length);
+      do {
+        const feature = features[index++];
+        const geometry = feature?.geometry;
+        if (geometry && typeof geometry === "object" && shapes.get(geometry) === undefined) {
+          shapes.set(geometry, measureGeoBounds(feature, pathRef, parts, true));
+          stats.computedBounds++;
+        }
+      } while (index < end && nowMs() - start < 6);
+      stats.maxSliceMs = Math.max(stats.maxSliceMs, nowMs() - start);
+    }
+    if (!valid()) return { status: "cancelled", ...stats };
+    let consumed = false;
+    function adopt() {
+      if (consumed) return false;
+      consumed = true;
+      if (!valid() || String(getActiveScenarioId() || "") !== target) return false;
+      adoptedBounds = { generation, scenarioId: target, pathRef, shapes, parts };
+      return true;
+    }
+    return { status: "prepared", ...stats, adopt };
   }
 
   function computeProjectedFeatureBounds(feature) {
     ensureGeometryBoundsIdentity();
     const geometry = feature?.geometry;
     if (!geometry || typeof geometry !== "object") return computeProjectedGeoBounds(feature);
-    if (projectedBoundsByGeometry.has(geometry)) return projectedBoundsByGeometry.get(geometry);
+    const cached = projectedBoundsByGeometry.get(geometry);
+    if (cached !== undefined) return cached;
     const bounds = computeProjectedGeoBounds(feature);
     projectedBoundsByGeometry.set(geometry, bounds);
     return bounds;
@@ -135,11 +196,11 @@ export function createProjectedGeometryBoundsOwner({
     ensureGeometryBoundsIdentity();
     const resolvedFeatureId = featureId || getFeatureId(feature);
     const geometry = feature?.geometry;
-    const cached = geometry && projectedBoundsByGeometry.has(geometry);
+    const cached = projectedBoundsByGeometry.get(geometry);
     // The public ID map can be populated by spatial-index builders. Only the
     // geometry cache proves which shape those bounds describe after a LOD swap.
-    if (!cached && !allowCompute) return null;
-    const bounds = cached ? projectedBoundsByGeometry.get(geometry) : computeProjectedFeatureBounds(feature);
+    if (cached === undefined && !allowCompute) return null;
+    const bounds = cached === undefined ? computeProjectedFeatureBounds(feature) : cached;
     if (resolvedFeatureId) {
       ensureCache();
       syncProjectedBoundsCacheEntryState(state, resolvedFeatureId, bounds);
@@ -159,7 +220,8 @@ export function createProjectedGeometryBoundsOwner({
   }
 
   function clearProjectedBoundsCache() {
-    projectedBoundsByGeometry = new WeakMap();
+    adoptedBounds = null;
+    projectedBoundsByGeometry = createProjectedShapeCache();
     projectedPartBounds = new WeakMap();
     ensureCache();
     clearProjectedBoundsCacheEntriesState(state);
@@ -390,6 +452,7 @@ export function createProjectedGeometryBoundsOwner({
   return Object.freeze({
     computeProjectedCoordinateBounds,
     computeProjectedGeoBounds,
+    prepareProjectedFeatureBoundsChunked,
     computeProjectedFeatureBounds,
     getProjectedFeatureBounds,
     rebuildProjectedBoundsCache,

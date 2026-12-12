@@ -6,9 +6,9 @@
 // 指标说明：
 // - encodedBytes: HTTP 响应体实际接收字节（解压前，来源于 response.arrayBuffer().byteLength 或 response.text() 的 UTF-8 字节）。
 //   若传输层已自动处理 Content-Encoding: gzip，则该值反映递交给 JS 的已解压响应体大小，不必然等同于网络传输包体积。
-// - decodedBytes: UTF-8 解码后的真实字节大小（在 non-ASCII 下反映真实 UTF-8 字节，而非 UTF-16 字符串长度）。
+// - decodedBytes: 解压后的字节数，JSON 按 UTF-8 计算，二进制按原始缓冲区计算。
 // - decompressMs: 客户端实际执行 gzip 解压的耗时毫秒（未解压或传输层已解压时为 0）。
-// - jsonParseMs: JSON.parse 耗时毫秒。
+// - jsonParseMs: JSON.parse 或调用方指定的二进制解码耗时毫秒。
 
 var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJsonResourceDecoderShared || (() => {
   const EXPLICIT_GZIP_EXTENSIONS = Object.freeze([
@@ -326,11 +326,11 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
     );
   }
 
-  async function decodeResponsePayload(response, { url = "", label = "resource", signal = null } = {}) {
+  async function decodeResponsePayload(response, { url = "", label = "resource", signal = null, decodeBinary = null } = {}) {
     throwIfAborted(signal);
     const isExplicitGzip = isExplicitGzipJsonUrl(url);
 
-    if (!isExplicitGzip) {
+    if (!isExplicitGzip && !decodeBinary) {
       // Plain URL path: preserve standard behavior, never probe .gz speculatively.
       // Fast path: use response.text() directly, avoiding extra array buffer allocations.
       let rawText = "";
@@ -373,11 +373,11 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
       };
     }
 
-    // Explicit gzip URL path (.json.gz, .geojson.gz, .topojson.gz)
+    // Explicit gzip and binary resources must keep their response bytes intact.
     let buffer;
     if (typeof response.arrayBuffer === "function") {
       buffer = await response.arrayBuffer();
-    } else if (typeof response.text === "function") {
+    } else if (!decodeBinary && typeof response.text === "function") {
       const text = await response.text();
       if (!cachedTextEncoder && typeof TextEncoder === "function") {
         cachedTextEncoder = new TextEncoder();
@@ -391,41 +391,22 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
     const bodyReadAt = nowMs();
 
     const isGzip = hasGzipMagicBytes(buffer);
-    let rawText = "";
-    let encodedBytes = buffer.byteLength;
-    let decodedBytes = 0;
+    const encodedBytes = buffer.byteLength;
     let decompressMs = 0;
-    let compressed = false;
-    let compressedBytes = 0;
 
     if (isGzip) {
       const decompressStartedAt = nowMs();
-      const decompressedBuffer = await decompressGzip(buffer, { signal, label });
+      buffer = await decompressGzip(buffer, { signal, label });
       const decompressCompletedAt = nowMs();
       decompressMs = decompressCompletedAt - decompressStartedAt;
       throwIfAborted(signal);
-
-      decodedBytes = decompressedBuffer.byteLength;
-      rawText = decodeUtf8Bytes(decompressedBuffer);
-      compressed = true;
-      compressedBytes = buffer.byteLength;
-    } else {
-      // Body has no gzip magic bytes: HTTP Content-Encoding already transparently decompressed it!
-      // Do not double-decode. Treat the received buffer as decoded UTF-8 JSON.
-      decodedBytes = buffer.byteLength;
-      encodedBytes = decodedBytes;
-      rawText = decodeUtf8Bytes(buffer);
-      decompressMs = 0;
-      compressed = false;
-      compressedBytes = 0;
     }
 
+    // A transparent HTTP Content-Encoding may already have removed gzip.
+    const rawText = decodeBinary ? "" : decodeUtf8Bytes(buffer);
     throwIfAborted(signal);
     const parseStartedAt = nowMs();
-    let payload = null;
-    if (rawText) {
-      payload = JSON.parse(rawText);
-    }
+    const payload = decodeBinary ? decodeBinary(buffer) : (rawText ? JSON.parse(rawText) : null);
     const parseCompletedAt = nowMs();
     throwIfAborted(signal);
 
@@ -436,9 +417,9 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
       decompressMs,
       jsonParseMs: parseCompletedAt - parseStartedAt,
       encodedBytes,
-      decodedBytes,
-      compressedBytes,
-      compressed,
+      decodedBytes: buffer.byteLength,
+      compressedBytes: isGzip ? encodedBytes : 0,
+      compressed: isGzip,
     };
   }
 

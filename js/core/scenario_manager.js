@@ -1,4 +1,5 @@
 import { countryNames, createDefaultScenarioReleasableIndex, defaultCountryPalette, normalizeMapSemanticMode, state as runtimeState } from "./state.js";
+import { yieldToBackground } from "./background_yield.js";
 import { isRegionalScenario } from "./scenario/scenario_region.js";
 import {
   beginScenarioApplyRequestState,
@@ -8,6 +9,7 @@ import {
 import { ensureSovereigntyState } from "./sovereignty_manager.js";
 import {
   invalidateOceanBackgroundVisualState,
+  prepareScenarioProjectedBounds,
 } from "./scenario/scenario_renderer_bridge.js";
 import {
   loadDeferredDetailBundle,
@@ -636,6 +638,18 @@ async function applyScenarioBundle(
       },
     });
 
+    // Keep startup, imports and chunk promotion on their own scheduling paths.
+    const cooperativeRefresh = transactionScenarioApplyRequestId > 0 && !runtimeState.bootBlocking
+      && !suppressRender && !scenarioSupportsChunkedRuntime(bundle);
+    const preparedBounds = cooperativeRefresh && canContinueScenarioApplyRequest()
+      && !isRegionalScenario(bundle.manifest) && !isRegionalScenario(runtimeState.activeScenarioManifest)
+      ? await prepareScenarioProjectedBounds({
+        features: getScenarioTopologyFeatureCollection(staged.runtimeTopologyPayload, "political", bundle)?.features,
+        scenarioId: staged.scenarioId,
+        isCurrent: canContinueScenarioApplyRequest,
+      }) : null;
+    if (cooperativeRefresh && !preparedBounds && canContinueScenarioApplyRequest()) await yieldToBackground();
+
     if (!canContinueScenarioApplyRequest()) {
       recordScenarioApplyRequestSnapshot({
         requestId: transactionScenarioApplyRequestId,
@@ -748,6 +762,8 @@ async function applyScenarioBundle(
       prewarmFailed = false,
     } = await runPostScenarioApplyEffects({
       bundle,
+      cooperativeRefresh,
+      preparedBounds,
       scenarioId: staged.scenarioId,
       deferChunkPrewarm,
       renderNow,
@@ -756,6 +772,14 @@ async function applyScenarioBundle(
       scenarioApplyRequestId: transactionScenarioApplyRequestId,
       isScenarioApplyRequestCurrent: canContinueScenarioApplyRequest,
     });
+    if (scenarioMapRefreshMode === "superseded") {
+      // A queued target does not own the runtime until this transaction exits.
+      if (getCurrentScenarioApplyRequestId() === transactionScenarioApplyRequestId
+        && runtimeState.activeScenarioId === staged.scenarioId) {
+        restoreStaleScenarioApplyRollbackSnapshot({ scenarioId: staged.scenarioId, callbackPhase: "map-refresh" });
+      }
+      return;
+    }
     recordRenderTransactionSnapshot(runtimeState, {
       phase: "scenario-post-apply-complete",
       reason: markDirtyReason,

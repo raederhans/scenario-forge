@@ -1,4 +1,5 @@
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
+import { sharesProjectedShape } from "./projected_shape_identity.js";
 import { GeometryBudgetMap, getGeometryRetentionWeights, PROJECTED_PATH_CACHE_BUDGET } from "./geometry_cache_budget.js";
 import { pageResourceBudget } from "../runtime_resource_budget.js";
 import { getProjectedPathResourceAccounting } from "./projected_path_resource_accounting.js";
@@ -11,7 +12,7 @@ const POLITICAL_PATH_WARMUP_CPU_BUDGET_MS = 4;
 const POLITICAL_PATH_WARMUP_TIMEOUT_MS = 24;
 
 export function isPoliticalFeaturePathEntryCurrent(entry, feature) {
-  return !!entry?.path && !!feature?.geometry && entry.geometryRef === feature.geometry;
+  return !!entry?.path && sharesProjectedShape(entry.geometryRef, feature?.geometry);
 }
 
 export function createPoliticalPathCacheOwner(runtimeState, {

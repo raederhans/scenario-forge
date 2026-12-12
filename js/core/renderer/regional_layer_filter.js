@@ -171,13 +171,28 @@ export function getRegionalLandMaskInfo(state) {
   return filter && { collection: filter.land, maskSource: "regional-members", maskFeatureCount: filter.land.features.length };
 }
 
-export function drawRegionalUrbanLayer(state, surface, applyLandClip, draw, k, options) {
-  if (!getScenarioRegion(state.activeScenarioManifest) || !state.showUrban) return draw(k, options);
+// On a transparent pass a single mask avoids rasterizing thousands of
+// regional polygons for each individual urban fill and river stroke.
+export function withRegionalLandClip(state, surface, applyLandClip, draw, {
+  urbanOnly = false, getIsolatedMask = null, k,
+} = {}) {
+  if ((!state.showUrban && (urbanOnly || !state.showRivers)) || !getScenarioRegion(state.activeScenarioManifest)) {
+    return draw();
+  }
   const context = surface.getContext();
   context.save();
   try {
-    applyLandClip();
-    return draw(k, options);
+    const mask = !urbanOnly && getIsolatedMask?.(context, k);
+    if (!mask) {
+      applyLandClip();
+      return draw();
+    }
+    const result = draw();
+    context.globalCompositeOperation = "destination-in";
+    context.globalAlpha = 1;
+    context.fillStyle = "#000";
+    context.fill(mask);
+    return result;
   } finally {
     context.restore();
   }

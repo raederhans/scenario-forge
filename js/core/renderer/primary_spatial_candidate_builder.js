@@ -1,4 +1,5 @@
 import { appendLandSpatialItemsRange, iterateSpatialGridSnapshot } from "./spatial_index_runtime_builders.js";
+import { sharesProjectedShape } from "./projected_shape_identity.js";
 
 const MAX_PICKING_KEY = 0xffffff;
 const PRIMARY_FIELDS = ["landIndex", "countryToFeatureIds", "idToKey", "keyToId",
@@ -55,7 +56,10 @@ export function createPrimarySpatialCandidateBuilder({ state, helpers, gridConst
         rememberSource(features, index, feature);
         candidate.landIndex.set(id, feature);
         const unchanged = !!incrementalDelta && !changedIds.has(id) && state.landIndex?.get(id) === feature;
-        cacheBounds(feature, id, unchanged);
+        // Metadata still controls picking, culling and country indexes.
+        const reuseBounds = unchanged || (incrementalDelta?.sharedShapeIds?.has(id)
+          && sharesProjectedShape(state.landIndex?.get(id)?.geometry, feature.geometry));
+        cacheBounds(feature, id, reuseBounds);
         if (!shouldExcludePoliticalInteractionFeature(feature, id)) {
           const country = helpers.getFeatureCountryCodeNormalized(feature);
           if (country) {

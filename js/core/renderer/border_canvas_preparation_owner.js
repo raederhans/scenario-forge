@@ -2,6 +2,9 @@ import { createCanvasGpuSubmissionClient } from "../canvas_gpu_submission_client
 import { runCanvasDrawBatches as defaultRunCanvasDrawBatches } from "./canvas_draw_batch.js";
 
 const abortError = () => new DOMException("Stale border canvas candidate.", "AbortError");
+// Amortize bitmap snapshots and worker fences across small native strokes.
+// A path with unknown cost still gets its own submission.
+const BORDER_BATCH_POINTS = 32_768;
 
 export function createBorderCanvasPreparationOwner({
   readSnapshot, readCache, draw, getPaintWork = () => 1,
@@ -110,7 +113,9 @@ export function createBorderCanvasPreparationOwner({
       // re-signs every pass input. A changed view reaches prepare() on its next
       // render, which aborts this job; the key is checked again before ready.
       const result = await runCanvasDrawBatches({ canvas, signal: job.controller.signal, isCurrent: live,
-        batchSize: Number.MAX_SAFE_INTEGER, maxBatchWork: 8192, getPaintWork, gpuConsumer: consumer,
+        batchSize: Number.MAX_SAFE_INTEGER, maxBatchWork: BORDER_BATCH_POINTS,
+        getPaintWork: command => getPaintWork(command) ?? BORDER_BATCH_POINTS,
+        gpuConsumer: consumer,
         // Root installs and restores its render target only inside this sync
         // callback. All runner yields happen after that scope has closed.
         draw: context => {

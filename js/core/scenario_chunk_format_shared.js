@@ -74,6 +74,7 @@ var SCENARIO_FORGE_SCENARIO_CHUNK_FORMAT_SHARED = globalThis.__scenarioForgeScen
     if (collection?.type !== "FeatureCollection" || !Array.isArray(collection.features) || collection.features.length !== political.geometries.length) {
       throw new Error("[scenario_chunk] Topology decoder did not return the political FeatureCollection.");
     }
+    if (Object.hasOwn(payload, "geometry_set_id")) collection.geometry_set_id = payload.geometry_set_id;
     return typeof globalThis.d3?.geoArea === "function"
       ? orientPoliticalFeatureCollection(collection, globalThis.d3.geoArea)
       : collection;

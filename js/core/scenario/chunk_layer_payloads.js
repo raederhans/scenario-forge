@@ -2,14 +2,11 @@ import { registerContourSourcePrecision } from "../paint_contour_source.js";
 import { getPoliticalLodRank } from "./political_lod_policy.js";
 import { createPoliticalGeometryStore, getPoliticalGeometrySnapshot } from "../political_geometry_store.js";
 
-// Derives layer payloads from a captured chunk state. The controller owns state commits.
+// A bundle survives scenario switches. Its last merged view must not pin the
+// old viewport's detail after the bundle's bounded payload cache evicts it.
+// A rollback keeps its own active chunk state and can reuse the same view.
 const politicalGeometryStores = new WeakMap();
-
-// Viewport merge is more expensive than selecting the already merged layer. Keep
-// a one-entry cache per bundle, keyed by the viewport and the exact payload
-// objects participating in the merge. Object identity makes invalidation safe
-// when a chunk is replaced while avoiding another state surface.
-const primaryViewportMergeCacheByBundle = new WeakMap();
+const primaryViewportMergeCache = new WeakMap();
 const payloadIdentityByObject = new WeakMap();
 let nextPayloadIdentity = 1;
 
@@ -129,8 +126,8 @@ export function buildMergedScenarioChunkLayerPayloads(bundle, chunkState, {
       changedLayerKeys.push(layerKey);
       if (!layerChunkPayloads.length) {
         if (layerKey === "political") {
-          primaryViewportMergeCacheByBundle.delete(bundle);
-          politicalGeometryStores.delete(bundle);
+          primaryViewportMergeCache.delete(chunkState);
+          politicalGeometryStores.delete(chunkState);
         }
         mergedLayerPayloads[layerKey] = null;
         primaryMergedLayerPayloads[layerKey] = null;
@@ -138,11 +135,11 @@ export function buildMergedScenarioChunkLayerPayloads(bundle, chunkState, {
         return;
       }
       if (hasPersistentPoliticalBase && layerChunkPayloads.every((payload) => Array.isArray(payload.features))) {
-        let store = politicalGeometryStores.get(bundle);
-        if (!store) politicalGeometryStores.set(bundle, store = createPoliticalGeometryStore());
+        let store = politicalGeometryStores.get(chunkState);
+        if (!store) politicalGeometryStores.set(chunkState, store = createPoliticalGeometryStore());
         mergedLayerPayloads[layerKey] = store.compose(layerChunkPayloads);
       } else {
-        if (layerKey === "political") politicalGeometryStores.delete(bundle);
+        if (layerKey === "political") politicalGeometryStores.delete(chunkState);
         mergedLayerPayloads[layerKey] = mergeScenarioChunkPayloads(layerKey, layerChunkPayloads);
       }
     }
@@ -166,7 +163,7 @@ export function buildMergedScenarioChunkLayerPayloads(bundle, chunkState, {
         fullChunkCount: layerChunkPayloadEntries.filter(({ entry }) => entry?.payload).length,
         unboundedChunkCount: 0,
       };
-      primaryViewportMergeCacheByBundle.delete(bundle);
+      primaryViewportMergeCache.delete(chunkState);
     } else if (layerKey === "political" && typeof mergeScenarioChunkPayloadsForViewport === "function") {
       chunkMetaById ||= buildScenarioChunkMetaIndex(bundle);
       const viewportKey = Array.isArray(viewportBbox)
@@ -176,7 +173,7 @@ export function buildMergedScenarioChunkLayerPayloads(bundle, chunkState, {
         chunk: chunkMetaById.get(String(chunkId || "").trim()) || null,
         payload: entry?.payload || null,
       }));
-      const previousViewportCache = primaryViewportMergeCacheByBundle.get(bundle);
+      const previousViewportCache = primaryViewportMergeCache.get(chunkState);
       const canReusePrimaryViewport = previousViewportCache
         && previousViewportCache.merge === mergeScenarioChunkPayloadsForViewport
         && previousViewportCache.key === `${nextSignature}|${viewportKey}`
@@ -196,7 +193,7 @@ export function buildMergedScenarioChunkLayerPayloads(bundle, chunkState, {
         );
         primaryMergedLayerPayloads[layerKey] = primaryResult?.payload || null;
         primaryLayerStats[layerKey] = primaryResult?.stats || null;
-        primaryViewportMergeCacheByBundle.set(bundle, {
+        primaryViewportMergeCache.set(chunkState, {
           merge: mergeScenarioChunkPayloadsForViewport,
           key: `${nextSignature}|${viewportKey}`,
           entries: politicalEntries,

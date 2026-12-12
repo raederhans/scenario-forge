@@ -1,3 +1,4 @@
+import { sharesProjectedShape } from "./projected_shape_identity.js";
 import {
   appendLandIndexEntriesRange,
   appendLandSpatialItemsRange,
@@ -184,9 +185,12 @@ export function createSpatialIndexRuntimeOwner({
       const feature = features[index];
       const id = getFeatureId(feature) || `feature-${index}`;
       nextIds.add(id);
-      const featureChanged = state.landIndex.get(id) !== feature;
+      const previous = state.landIndex.get(id);
+      const featureChanged = previous !== feature;
       if (featureChanged) state.landIndex.set(id, feature);
-      if (!changedIds || changedIds.has(id) || featureChanged) {
+      const reuseBounds = incrementalDelta?.sharedShapeIds?.has(id) && projectedBoundsCache?.has(id)
+        && sharesProjectedShape(previous?.geometry, feature.geometry);
+      if (!reuseBounds && (!changedIds || changedIds.has(id) || featureChanged)) {
         projectedBoundsCache?.delete(id);
         const bounds = getProjectedFeatureBounds(feature, { featureId: id, allowCompute: true });
         if (bounds) projectedBoundsCache?.set(id, bounds);

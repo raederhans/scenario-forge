@@ -4,7 +4,8 @@ import test from "node:test";
 import { createUrbanCityPolicyOwner } from "../js/core/renderer/urban_city_policy.js";
 import { createCityPointsRenderOwner } from "../js/core/renderer/city_points_render_owner.js";
 import * as cityPolicy from "../js/core/renderer/city_reveal_policy.js";
-import { getRegionalLayerFilter } from "../js/core/renderer/regional_layer_filter.js";
+import { getRegionalLayerFilter, withRegionalLandClip } from "../js/core/renderer/regional_layer_filter.js";
+import { createContextPassOrchestratorOwner } from "../js/core/renderer/context_pass_orchestrator_owner.js";
 
 const require = createRequire(import.meta.url);
 const d3 = require("../vendor/d3.v7.min.js");
@@ -17,6 +18,70 @@ const point = (id, coordinates, properties = {}) => ({ type: "Feature", id, prop
 const collection = (...features) => ({ type: "FeatureCollection", features });
 const land = collection(polygon("local", [ring(2, 2, 12, 12), ring(8, 8, 10, 10).reverse()]));
 const ids = features => features.map(f => f.properties.id);
+
+test("regional urban and river draws share one clip, with a separate urban supplement", () => {
+  const state = { activeScenarioManifest: manifest, showUrban: true, showRivers: true };
+  const events = [];
+  let clipped = false;
+  const context = { save() { assert.equal(clipped, false); }, restore() { clipped = false; } };
+  const surface = { getContext: () => context };
+  const clip = () => { events.push("clip"); clipped = true; };
+  const noop = () => {};
+  const owner = createContextPassOrchestratorOwner({
+    getters: { getDeferContextBasePass: () => false },
+    resolvers: { resolveContextBaseDeferredSnapshot: noop, resolveContextMarkersDeferredSnapshot: noop },
+    helpers: { nowMs: () => 0 },
+    effects: {
+      beginContextMetricSession: noop, endContextMetricSession: noop, collectContextMetric: noop,
+      recordRenderPerfMetric: noop, recordDeferredRiversLayerMetric: noop, drawPhysicalContourLayer: noop,
+      drawRoadsLayer: noop, drawRailwaysLayer: noop, drawAirportsLayer: noop, drawPortsLayer: noop,
+      drawStrategicResourceMarkersLayer: noop, drawCityPointsLayer: noop,
+      drawScenarioRegionOverlaysPass: noop, drawScenarioReliefOverlaysPass: noop,
+      withRegionalLandClip: (draw, options) => withRegionalLandClip(state, surface, clip, draw, options),
+      drawUrbanLayer: (_, { scope }) => events.push([scope || "urban", clipped]),
+      drawRiversLayer: () => events.push(["rivers", clipped]),
+    },
+  });
+  owner.drawContextBasePass(1);
+  owner.drawContextScenarioPass(1);
+  assert.deepEqual(events, ["clip", ["urban", true], ["rivers", true], "clip", ["scenario-overlay", true]]);
+  assert.equal(clipped, false);
+  state.showUrban = false;
+  assert.throws(() => withRegionalLandClip(state, surface, clip, () => {
+    assert.equal(clipped, true);
+    throw new Error("interrupted");
+  }), /interrupted/);
+  assert.equal(clipped, false);
+  state.activeScenarioManifest = {};
+  withRegionalLandClip(state, surface, clip, () => assert.equal(clipped, false));
+});
+
+test("an isolated regional pass masks once after painting and preserves unrelated overlays", () => {
+  const state = { activeScenarioManifest: manifest, showUrban: true, showRivers: true };
+  const events = [];
+  const mask = {};
+  const context = {
+    globalAlpha: 0.35, globalCompositeOperation: "source-over",
+    save() { this.saved = [this.globalAlpha, this.globalCompositeOperation]; },
+    restore() { [this.globalAlpha, this.globalCompositeOperation] = this.saved; },
+    fill(path) {
+      assert.equal(path, mask);
+      events.push([this.globalCompositeOperation, this.globalAlpha]);
+    },
+  };
+  const surface = { getContext: () => context };
+  const clip = () => events.push("clip");
+  const draw = () => events.push("paint");
+  const getIsolatedMask = () => mask;
+  withRegionalLandClip(state, surface, clip, draw, { getIsolatedMask });
+  assert.deepEqual(events, ["paint", ["destination-in", 1]]);
+  assert.equal(context.globalCompositeOperation, "source-over");
+  assert.equal(context.globalAlpha, 0.35);
+  events.length = 0;
+  withRegionalLandClip(state, surface, clip, draw, { getIsolatedMask, urbanOnly: true });
+  withRegionalLandClip(state, surface, clip, draw, { getIsolatedMask: () => null });
+  assert.deepEqual(events, ["clip", "paint", "clip", "paint"]);
+});
 
 function setup(t) {
   const previous = Object.getOwnPropertyDescriptor(globalThis, "d3");

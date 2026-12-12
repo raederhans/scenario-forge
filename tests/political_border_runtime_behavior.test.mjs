@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import topojson from '../vendor/topojson-client.min.js';
+import { buildOwnerBorderMesh } from '../js/core/renderer/border_mesh_dynamic_runtime.js';
 import { createPoliticalBorderRuntime } from '../js/core/renderer/political_border_runtime.js';
 
 const mesh = {type:'MultiLineString', coordinates:[[[9.5599,47.541],[9.5959,47.4837]]]};
@@ -27,4 +29,39 @@ test('an empty complete political mesh is valid and never falls back to referenc
   assert.deepEqual(h.owner.getMeshes(),[]);
   assert.equal(h.owner.diagnostics().status,'ready');
   assert.equal(h.calls(),0);
+});
+
+test('shared border arcs reuse entity decisions within a build and reflect later ownership and sea changes', () => {
+  const west = { type: 'Polygon', arcs: [[0, 1, 2]], properties: { owner: 'A' } };
+  const east = { type: 'Polygon', arcs: [[-2, -1, 3]], properties: { owner: 'B' } };
+  const runtimeTopology = {
+    type: 'Topology',
+    objects: { political: { type: 'GeometryCollection', geometries: [west, east] } },
+    arcs: [[[0, 0], [0, 1]], [[0, 1], [0, 2]], [[0, 2], [-1, 1], [0, 0]], [[0, 0], [1, 1], [0, 2]]],
+  };
+  const decisions = [], lookups = [];
+  const build = () => buildOwnerBorderMesh({
+    runtimeTopology, globalTopojson: topojson, excludeSea: true,
+    shouldExcludeOwnerBorderEntity(entity, { excludeSea }) {
+      decisions.push(entity);
+      return excludeSea && entity.properties.sea;
+    },
+    resolveOwnerBorderCode(entity) {
+      lookups.push(entity);
+      return entity.properties.owner;
+    },
+  }).coordinates;
+  const boundary = [[[0, 0], [0, 1], [0, 2]]];
+  assert.deepEqual(build(), boundary);
+  assert.deepEqual(decisions, [west, east]);
+  assert.deepEqual(lookups, [west, east]);
+  east.properties.owner = 'A';
+  assert.deepEqual(build(), []);
+  east.properties.owner = 'B';
+  east.properties.sea = true;
+  lookups.length = 0;
+  assert.deepEqual(build(), []);
+  assert.deepEqual(lookups, []);
+  east.properties.sea = false;
+  assert.deepEqual(build(), boundary);
 });

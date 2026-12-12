@@ -244,16 +244,29 @@ export function buildGlobalCountryBorderMesh({
 } = {}) {
   const object = primaryTopology?.objects?.political;
   if (!object || !globalThis.topojson) return null;
+  // A geometry may border many arcs. Keep decisions local to this synchronous
+  // build so the next build can read updated feature and display policies.
+  const exclusions = new Map();
+  const countryCodes = new Map();
+  function isExcluded(geometry) {
+    if (!exclusions.has(geometry)) {
+      exclusions.set(geometry, shouldExcludePoliticalInteractionFeature(asFeatureLike(geometry)));
+    }
+    return exclusions.get(geometry);
+  }
+  function getCountryCode(geometry) {
+    if (!countryCodes.has(geometry)) {
+      countryCodes.set(geometry, getFeatureCountryCodeNormalized(geometry));
+    }
+    return countryCodes.get(geometry);
+  }
   return globalThis.topojson.mesh(
     primaryTopology,
     object,
     (a, b) => {
-      if (!a || !b) return false;
-      if (shouldExcludePoliticalInteractionFeature(asFeatureLike(a)) || shouldExcludePoliticalInteractionFeature(asFeatureLike(b))) {
-        return false;
-      }
-      const codeA = getFeatureCountryCodeNormalized(a);
-      const codeB = getFeatureCountryCodeNormalized(b);
+      if (!a || !b || a === b || isExcluded(a) || isExcluded(b)) return false;
+      const codeA = getCountryCode(a);
+      const codeB = getCountryCode(b);
       return !!(codeA && codeB && codeA !== codeB);
     }
   );

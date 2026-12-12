@@ -3,6 +3,7 @@ import test from "node:test";
 import { createSpatialIndexRuntimeOwner } from "../js/core/renderer/spatial_index_runtime_owner.js";
 import { createDefaultSpatialIndexState } from "../js/core/state/spatial_index_state.js";
 import { collectSpatialItemsForProjectedRects } from "../js/core/renderer/spatial_query_index.js";
+import { createPoliticalDerivedStateCache } from "../js/core/renderer/political_derived_state_cache.js";
 
 const feature = (id, x = 10, extra = {}) => ({ id, country: "AA", geometry: {},
   bounds: { minX: x, minY: x, maxX: x + 3, maxY: x + 3, area: 9 }, ...extra });
@@ -39,6 +40,40 @@ function harness(features = [feature("a"), feature("b", 30)], constants = {}) {
   return { state, owner, computed, publicReads, culls,
     setDimensions: (next) => { dimensions = next; }, setPath: (next) => { path = next; } };
 }
+
+test("detail attributes update picking and country membership without projecting shared polygons again", async () => {
+  for (const prepared of [true, false]) {
+    const geometry = { type: "Polygon", coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] };
+    const a = feature("a", 10, { geometry }), b = feature("b", 30, { geometry });
+    const h = harness([a, b]);
+    const cache = createPoliticalDerivedStateCache({ getFeatureId: f => f.id });
+    const previousCollection = h.state.landData;
+    const options = { identity: ["scene"], colors: { a: "red", b: "green" } };
+    cache.commit({ ...options, collection: previousCollection });
+    const detail = { ...a, geometry: { ...geometry }, country: "BB", borderCountry: "CC" };
+    const changed = feature("b", 70, { geometry: structuredClone(geometry) });
+    const features = [detail, changed];
+    const incrementalDelta = cache.describe({ ...options, previousCollection, collection: { features } });
+    assert.deepEqual(incrementalDelta.changedIds, ["a", "b"]);
+    assert.deepEqual([...incrementalDelta.sharedShapeIds], ["a"]);
+    const projectedBoundsCache = h.state.projectedBoundsById;
+    if (prepared) {
+      const result = await h.owner.preparePrimarySpatialCandidateChunked({ features, incrementalDelta,
+        projectedBoundsCache, yieldControl: async () => {} });
+      assert.equal(h.owner.adoptPrimarySpatialCandidate(result.candidate).status, "published");
+      assert.deepEqual(h.computed, [changed]);
+    } else {
+      h.state.landData = { features };
+      h.owner.reconcileRuntimePrimaryIndex({ incrementalDelta, projectedBoundsCache });
+      assert.deepEqual(h.publicReads, [changed]);
+      h.owner.buildSpatialIndex({ includeSecondary: false, reuseExisting: true });
+    }
+    assert.equal(h.state.landIndex.get("a"), detail);
+    assert.deepEqual(h.state.countryToFeatureIds.get("BB"), ["a"]);
+    assert.equal(h.state.spatialItemsById.get("a").borderMeshCountryCode, "CC");
+    assert.equal(h.state.projectedBoundsById.get("b").minX, 70);
+  }
+});
 
 test("primary candidate keeps live bounds, maps and hits immutable until atomic adoption", async () => {
   const h = harness();

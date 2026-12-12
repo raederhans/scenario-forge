@@ -99,6 +99,39 @@ test("an overlap order reversal dirties a moved feature covering the changed ove
   assert.equal(dirty.minX <= 8 && dirty.maxX >= 10 && dirty.minY <= 0 && dirty.maxY >= 10, true);
 });
 
+test("staged insertions and removals only dirty the affected features when shared order is preserved", async () => {
+  const { source, publish } = harness();
+  const bounds = { minX: 0, minY: 0, maxX: 10, maxY: 10 };
+  const removed = feature("removed", "#030405", bounds);
+  const a = feature("a", "#010203", bounds);
+  const b = feature("b", "#020304", bounds);
+  const inserted = feature("inserted", "#040506", bounds);
+  const before = publish([removed, a, b]);
+  const input = { collection: { features: [a, b, inserted] } };
+  const controller = new AbortController();
+  await assert.rejects(source.prepare(input, {
+    signal: controller.signal, workBatch: 1,
+    yieldControl: async ({ phase }) => {
+      if (phase === "entries") controller.abort();
+    },
+  }), { name: "AbortError" });
+  assert.deepEqual(source.getSnapshot(), before);
+
+  const prepared = await source.prepare(input);
+  assert.deepEqual(source.getSnapshot(), before);
+  const after = source.commitPrepared(prepared);
+  assert.equal(after.geometryRevision, before.geometryRevision + 1);
+  assert.deepEqual(after.entries.map(({ id, drawOrder }) => [id, drawOrder]), [["a", 0], ["b", 1], ["inserted", 2]]);
+  assert.deepEqual(after.changedIds, ["inserted"]);
+  assert.deepEqual(after.removedIds, ["removed"]);
+  assert.deepEqual(after.dirtyBounds, [
+    { id: "inserted", oldBounds: null, newBounds: bounds, previousCoverageUnknown: false },
+    { id: "removed", oldBounds: bounds, newBounds: null, previousCoverageUnknown: false },
+  ]);
+  assert.deepEqual(after.entries.slice(0, 2).map(({ geometryVersion }) => geometryVersion),
+    before.entries.slice(1).map(({ geometryVersion }) => geometryVersion));
+});
+
 test("color edits and undo restore the palette bytes", () => {
   const h = harness();
   const a = feature("a", "#102030", { minX: 0, minY: 0, maxX: 1, maxY: 1 });

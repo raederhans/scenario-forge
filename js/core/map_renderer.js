@@ -263,7 +263,7 @@ import {
 } from "./renderer/facility_surface.js";
 import { createRiverLayerRenderOwner } from "./renderer/river_layer_render_owner.js";
 import { resolveEffectiveWaterRegionFeatures, getScenarioWaterYear, isLakeRegion, isLakeInteractionEnabled } from "./renderer/effective_water_regions.js";
-import { drawRegionalUrbanLayer, getRegionalLandMaskInfo, getRegionalLayerFilter } from "./renderer/regional_layer_filter.js";
+import { withRegionalLandClip, getRegionalLandMaskInfo, getRegionalLayerFilter } from "./renderer/regional_layer_filter.js";
 import { createOceanRenderOwner, usesOceanBathymetry, usesOceanSurfacePattern } from "./renderer/ocean_render_owner.js";
 import { hidesRegionalBackdrop } from "./scenario/scenario_region.js";
 import { createProjectedGeographicPathCache } from "./renderer/projected_geographic_path_cache.js";
@@ -1490,7 +1490,6 @@ const getFacilitySurfaceOwner = lazyOwner(() => createFacilitySurfaceOwner({
 const getRiverLayerRenderOwner = lazyOwner(() => createRiverLayerRenderOwner({
   state,
   helpers: {
-    applyPhysicalLandClipMask,
     clamp,
     collectContextMetric,
     getContext: () => rendererSurfaceHost.getContext(),
@@ -2133,7 +2132,7 @@ function getBorderCanvasPreparationOwner() {
     draw: (context, snapshot) => withRenderTarget(context, () => {
       drawBordersPass(prepareTargetContext(context, snapshot.reference, snapshot.layout));
     }),
-    getPaintWork: command => getBorderDrawOwner().getPathWork(command.args?.[0]) ?? 8192,
+    getPaintWork: command => getBorderDrawOwner().getPathWork(command.args?.[0]),
     canAllocate: bytes => bytes + getPhysicalCandidateBytes() <= canvasCandidateMaxBytes,
     onResource: (bytes, allocation) => bytes ? pageResourceBudget.update(borderCanvasResourceOwner, allocation)
       : pageResourceBudget.release(borderCanvasResourceOwner),
@@ -3047,8 +3046,10 @@ const getContextPassOrchestratorOwner = lazyOwner(() => createContextPassOrchest
     recordRenderPerfMetric,
     recordDeferredRiversLayerMetric,
     drawPhysicalContourLayer,
-    drawUrbanLayer: (k, options) => drawRegionalUrbanLayer(runtimeState, rendererSurfaceHost, applyPhysicalLandClipMask,
-      labelsRuntime.drawUrbanLayer, k, options),
+    withRegionalLandClip: (draw, options) => withRegionalLandClip(
+      runtimeState, rendererSurfaceHost, applyPhysicalLandClipMask, draw, { ...options, getIsolatedMask: getRegionalContextMask },
+    ),
+    drawUrbanLayer: labelsRuntime.drawUrbanLayer,
     drawRiversLayer,
     drawRoadsLayer: (k, options) => getTransportOverviewRenderOwner().drawRoadsLayer(k, options),
     drawRailwaysLayer: (k, options) =>
@@ -3655,7 +3656,8 @@ const getRenderPipelinePassesOwner = lazyOwner(() => createRenderPipelinePassesO
       }
       return null;
     },
-    canYieldRenderPassWork: () => runtimeState.firstVisibleFramePainted
+    canYieldRenderPassWork: () => (runtimeState.firstVisibleFramePainted
+      || (runtimeState.scenarioApplyInFlight && !runtimeState.activeScenarioManifest?.detail_chunk_manifest_url))
       && isBootInteractionReady() && (!hasPendingPoliticalColorEdit() || tnoRasterSceneOwner?.isActive()),
     nowMs,
     // The active render boundary still coalesces requests until its finally
@@ -9550,6 +9552,18 @@ function getPhysicalLandClipPath(maskInfo, landMask) {
   }
 }
 
+function getRegionalContextMask(context, k) {
+  // Only this cleared pass belongs entirely to urban and river paint. A
+  // contour or hillshade underneath would otherwise be masked a second time.
+  if (!context.canvas || context.canvas !== getRenderPassCacheState().canvases?.contextBase) return null;
+  if (runtimeState.showPhysical && !(k < 4 && normalizePhysicalStyleConfig(runtimeState.styleConfig?.physical).mode === "atlas_only")) {
+    return null;
+  }
+  const mask = getPhysicalLandMaskInfo();
+  return mask.maskSource === "regional-members" && mask.collection
+    ? getPhysicalLandClipPath(mask, mask.collection).path : null;
+}
+
 function applyPhysicalLandClipMask() {
   const startedAt = nowMs();
   const maskInfo = getPhysicalLandMaskInfo();
@@ -10996,6 +11010,7 @@ function reconcileRenderFrameResources() {
 }
 
 function drawCanvas() {
+  if (scenarioRefreshRuntime?.isPreparingScenarioFrame()) return;
   getTransportCountryAutoLoader().update();
   // Render signatures resolve the effective water list several times per frame;
   // within one synchronous frame its inputs cannot change, so reuse it there.
@@ -11439,6 +11454,7 @@ function renderHoverOverlay() {
 }
 
 function render() {
+  if (scenarioRefreshRuntime?.isPreparingScenarioFrame()) return;
   getFacilityInteractionRuntime().syncFacilityInfoCardVisibility();
   const startedAt = perfIsEnabled() ? nowMs() : 0;
   const metricSequenceStartedAt = startedAt > 0
@@ -13039,6 +13055,7 @@ function rebuildPrimaryPoliticalDerivedState({
   buildSpatial = true,
   includeSecondarySpatial = false,
   incremental = false,
+  preparedBounds = null,
   preparedPoliticalState = null,
 } = {}) {
   if (preparedPoliticalState) return preparedPoliticalState.adopt();
@@ -13061,10 +13078,22 @@ function rebuildPrimaryPoliticalDerivedState({
     buildSpatial,
     includeSecondarySpatial,
     incrementalDelta,
-    reuseGeometry: incremental,
+    reuseGeometry: incremental || !!preparedBounds?.adopt(),
   });
   return { coverageInputSnapshot, incremental: !!incrementalDelta, changedFeatureCount: incrementalDelta?.changedIds.length || 0,
     removedFeatureCount: incrementalDelta?.removedIds.length || 0 };
+}
+
+export async function prepareScenarioProjectedBounds({ features, scenarioId, isCurrent }) {
+  const startedAt = nowMs();
+  const result = await getProjectedGeometryBoundsOwner().prepareProjectedFeatureBoundsChunked({
+    features, scenarioId, isCurrent, yieldControl: yieldToMain, nowMs,
+  });
+  const { status, computedBounds, yieldCount, maxSliceMs } = result;
+  recordRenderPerfMetric("scenarioProjectedBoundsPreparation", nowMs() - startedAt, {
+    scenarioId, status, computedBounds, yieldCount, maxSliceMs,
+  });
+  return status === "prepared" ? result : null;
 }
 
 // Prepare the complete next political authority before chunk payload publication.

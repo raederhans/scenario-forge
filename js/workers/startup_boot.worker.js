@@ -4,6 +4,7 @@ importScripts(
   new URL("../core/feature_identity_shared.js", self.location.href).href,
   new URL("../core/json_resource_decoder_shared.js", self.location.href).href,
   new URL("../core/scenario_chunk_format_shared.js", self.location.href).href,
+  new URL("../core/political_chunk_binary_shared.js", self.location.href).href,
   new URL("../core/startup_topology_codec_shared.js", self.location.href).href,
   new URL("../core/geometry_transfer_codec_shared.js", self.location.href).href,
   new URL("../../vendor/d3.v7.min.js", self.location.href).href,
@@ -173,6 +174,7 @@ async function fetchJsonResource(url, label, { signal = null } = {}) {
       url: resolvedUrl,
       label,
       signal,
+      decodeBinary: globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(resolvedUrl),
     });
   } catch (error) {
     if (isAbortError(error) || signal?.aborted) {
@@ -397,14 +399,16 @@ function postWorkerMessage(type, payload, { signal = null } = {}) {
     || type === MESSAGE_TYPES.STARTUP_BUNDLE_READY
     || type === MESSAGE_TYPES.DETAIL_TOPOLOGY_READY;
   if (startupReady || type === MESSAGE_TYPES.RUNTIME_CHUNK_READY) {
-    const field = startupReady ? "message" : (payload.chunkPayload ? "chunkPayload" : "decodedCollections");
+    const topologyOnly = payload.expandPoliticalTopology === true;
+    const field = startupReady ? "message" : topologyOnly ? "runtimePoliticalTopology"
+      : (payload.chunkPayload ? "chunkPayload" : "decodedCollections");
     const startedAt = nowMs();
     try {
       const transport = globalThis.__scenarioForgeGeometryTransferCodecShared.pack(startupReady ? payload : payload[field], {
-        includeTopologyArcs: startupReady,
+        includeTopologyArcs: startupReady || topologyOnly,
         // Startup envelopes carry topology arcs and the collections decoded from
         // them; sharing keeps one copy of every point on the main thread.
-        shareReferences: true,
+        shareReferences: !topologyOnly,
       });
       throwIfAborted(signal);
       if (transport.transferables.length) {
@@ -711,12 +715,21 @@ async function handleDecodeRuntimeChunk(message, { signal = null } = {}) {
   const metaCompletedAt = nowMs();
 
   throwIfAborted(signal);
+  // Standalone PGT1 contains absolute arcs. Sending its GeoJSON separately
+  // would duplicate every shared point on the receiving side. Older clients
+  // and topologies with other layers still need the full worker result.
+  const topology = runtimeTopologyResult.payload;
+  const expandPoliticalTopology = message.canExpandPoliticalTopology === true
+    && !!globalThis.__scenarioForgePoliticalChunkBinaryShared?.decoderFor(runtimeTopologyUrl)
+    && topology?.objects?.political?.type === "GeometryCollection"
+    && Object.keys(topology.objects).length === 1 && !topology.transform;
   postWorkerMessage(MESSAGE_TYPES.RUNTIME_CHUNK_READY, {
     taskId,
-    runtimePoliticalTopology: runtimeTopologyResult.payload,
+    runtimePoliticalTopology: topology,
     runtimePoliticalMeta,
+    ...(expandPoliticalTopology ? { expandPoliticalTopology: true } : {}),
     decodedCollections: {
-      politicalData: decodeTopologyObject(runtimeTopologyResult.payload, "political"),
+      politicalData: expandPoliticalTopology ? null : decodeTopologyObject(topology, "political"),
       scenarioLandMaskData:
         decodeTopologyObject(runtimeTopologyResult.payload, "land_mask")
         || decodeTopologyObject(runtimeTopologyResult.payload, "land"),
