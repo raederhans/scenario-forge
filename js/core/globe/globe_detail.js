@@ -54,7 +54,7 @@ function sameView(a, b) {
 
 export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onChange }) {
   const uniform = name => gl.getUniformLocation(program, name);
-  const lowMemory = navigator.deviceMemory <= 4;
+  const lowMemory = globalThis.navigator?.deviceMemory <= 4;
   const fine = { name: "fine", unit: 1, source: snapshot, bytes: 0, strength: uniform("fineStrength") };
   // Keep transport independent of the land and depth textures. Only allocate
   // a viewport-sized overlay when the scenario actually supplies linework.

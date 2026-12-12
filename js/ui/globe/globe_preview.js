@@ -89,7 +89,7 @@ function buildPreview() {
 function textureWidth(view) {
   // This is a user-initiated foreground view. Heavy scenarios alone can
   // exhaust the speculative prefetch budget before the globe is even opened.
-  const lowMemory = navigator.deviceMemory && navigator.deviceMemory <= 4;
+  const lowMemory = globalThis.navigator?.deviceMemory <= 4;
   return view.maxTextureSize >= 4096 && !lowMemory ? 4096 : 2048;
 }
 

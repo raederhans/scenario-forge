@@ -215,7 +215,7 @@ export function createGlobeView(canvas, {
   // sets use one cancellable geographic mask shared across all camera angles.
   async function bakeSelection(mask, features) {
     const { signal } = mask.job;
-    const width = Math.min(maxTextureSize, navigator.deviceMemory <= 4 ? 2048 : 4096);
+    const width = Math.min(maxTextureSize, globalThis.navigator?.deviceMemory <= 4 ? 2048 : 4096);
     const owner = Symbol("globe-selection");
     pageResourceBudget.update(owner, { bitmaps: width * width * 2 });
     let surface;

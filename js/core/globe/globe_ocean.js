@@ -157,7 +157,7 @@ export function createGlobeOcean(gl, program, { tones, oceanStyle }, maxSize, on
   // Use the editor's bounded cache. A partially loaded window keeps the
   // complete overview until all of its sea tiles can be swapped together.
   async function refine(center, zoom, signal) {
-    if (zoom < 2.2 || navigator.deviceMemory <= 4) return;
+    if (zoom < 2.2 || globalThis.navigator?.deviceMemory <= 4) return;
     const window = depthWindow(manifest, center, maxSize, source.getCapacity());
     if (!window?.tiles.length || lastWindow?.every((n, i) => n === window.rect[i])) return;
     await source.requestTiles(window.tiles.map(tile => tile.key));
