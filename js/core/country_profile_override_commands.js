@@ -9,7 +9,7 @@ const scope = { countryProfileOverrides: true };
 function commitPolicies(kind, tag, policies) {
   const before = captureHistoryState(scope);
   const overrides = { ...state.countryProfileOverrides };
-  if (Object.keys(policies).length) overrides[tag] = { policies };
+  if (Object.keys(policies).length || overrides[tag]?.unificationFlag) overrides[tag] = { ...overrides[tag], policies };
   else delete overrides[tag];
   state.countryProfileOverrides = overrides;
   pushHistoryEntry({ kind, before, after: captureHistoryState(scope), meta: { scenarioId: state.activeScenarioId } });
@@ -38,7 +38,7 @@ export function resetCountryPolicyLevel(tag, category) {
 }
 
 export function resetCountryPolicyLevels(tag) {
-  if (!Object.hasOwn(state.countryProfileOverrides, tag)) return false;
+  if (!Object.keys(state.countryProfileOverrides[tag]?.policies || {}).length) return false;
   return commitPolicies("reset-country-policy-levels", tag, {});
 }
 

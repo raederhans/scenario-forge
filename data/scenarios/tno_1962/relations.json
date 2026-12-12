@@ -1,0 +1,1149 @@
+{
+  "version": 1,
+  "sourceVersion": "1.10.0c",
+  "asOf": "1962-01-01",
+  "byTag": {
+    "ALB": {
+      "sourceTag": "ALB",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "AMR": {
+      "sourceTag": "AMR",
+      "sphere": "JAP",
+      "sphereSource": "explicit"
+    },
+    "ANG": {
+      "sourceTag": "ANG",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "AOI": {
+      "sourceTag": "IEA",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_colonial_government"
+    },
+    "ARG": {
+      "sourceTag": "ARG",
+      "status": "TRI_Observer",
+      "bloc": "triumvirate",
+      "sphere": "ARG",
+      "sphereSource": "explicit"
+    },
+    "ARM": {
+      "sourceTag": "ARM",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "TUR",
+      "sphereSource": "subject",
+      "sourceParent": "TUR",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "AST": {
+      "sourceTag": "AST",
+      "status": "OFN_Independent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "AZH": {
+      "sourceTag": "AZH",
+      "status": "Sphere_Coequal",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "BAH": {
+      "sourceTag": "BAH",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction",
+      "sourceParent": "CAN",
+      "sourceSubjectKind": "autonomy_colonial_government"
+    },
+    "BHU": {
+      "sourceTag": "BHU",
+      "status": "Sphere_Fully_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sourceParent": "AZH",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "BKU": {
+      "sourceTag": "BKU",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "TUR",
+      "sphereSource": "explicit",
+      "sourceParent": "TUR",
+      "sourceSubjectKind": "autonomy_military_government"
+    },
+    "BLZ": {
+      "sourceTag": "BLZ",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction",
+      "sourceParent": "CAN",
+      "sourceSubjectKind": "autonomy_colony"
+    },
+    "BOL": {
+      "sourceTag": "BOL",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations"
+    },
+    "BRA": {
+      "sourceTag": "BRA",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "BRA",
+      "sphereSource": "explicit"
+    },
+    "BRG": {
+      "sourceTag": "BRG",
+      "status": "Pakt_Ordensstaat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "BUL": {
+      "sourceTag": "BUL",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "BUR": {
+      "sourceTag": "BUR",
+      "status": "Sphere_Economic_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "CAM": {
+      "sourceTag": "CAM",
+      "status": "Sphere_Economic_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "CAN": {
+      "sourceTag": "CAN",
+      "status": "OFN_Independent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "CHD": {
+      "sourceTag": "CHD",
+      "sphere": "ITA",
+      "sphereSource": "explicit"
+    },
+    "CHI": {
+      "sourceTag": "CHI",
+      "status": "Sphere_Core_Member",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "CHL": {
+      "sourceTag": "CHL",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "CLC": {
+      "sourceTag": "CLC",
+      "sphere": "JAP",
+      "sphereSource": "explicit"
+    },
+    "CLL": {
+      "sourceTag": "CLL",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "COL": {
+      "sourceTag": "COL",
+      "sphere": "IBR",
+      "sphereSource": "explicit"
+    },
+    "COS": {
+      "sourceTag": "COS",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "CRO": {
+      "sourceTag": "CRO",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_heavily_associated"
+    },
+    "CUB": {
+      "sourceTag": "CUB",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations"
+    },
+    "DEN": {
+      "sourceTag": "DEN",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "DOM": {
+      "sourceTag": "DOM",
+      "status": "TRI_Observer",
+      "bloc": "triumvirate",
+      "sphere": "IBR",
+      "sphereSource": "explicit"
+    },
+    "ECU": {
+      "sourceTag": "ECU",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "EGY": {
+      "sourceTag": "EGY",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_heavily_associated"
+    },
+    "ELS": {
+      "sourceTag": "ELS",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "ENG": {
+      "sourceTag": "ENG",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "FIN": {
+      "sourceTag": "FIN",
+      "status": "Pakt_Observer",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "FRA": {
+      "sourceTag": "FRS",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt"
+    },
+    "GCE": {
+      "sourceTag": "CRN",
+      "status": "Pakt_Military_Authority",
+      "bloc": "einheitspakt"
+    },
+    "GCO": {
+      "sourceTag": "COG",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "GEA": {
+      "sourceTag": "GRO",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "GER": {
+      "sourceTag": "GER",
+      "status": "Pakt_Leader",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "GMA": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "GNG": {
+      "sourceTag": "GNG",
+      "status": "Sphere_Corporate_Dependency",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "GRE": {
+      "sourceTag": "GRE",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "GUA": {
+      "sourceTag": "GUA",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "GUC": {
+      "sourceTag": "GUC",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "BRA",
+      "sphereSource": "explicit",
+      "sourceParent": "BRA",
+      "sourceSubjectKind": "autonomy_military_government"
+    },
+    "GUY": {
+      "sourceTag": "GUY",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction",
+      "sourceParent": "CAN",
+      "sourceSubjectKind": "autonomy_colony"
+    },
+    "GUZ": {
+      "sourceTag": "GUZ",
+      "status": "Sphere_Chinese_Warlord",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction",
+      "sourceParent": "CHI",
+      "sourceSubjectKind": "autonomy_china_warlord_regime"
+    },
+    "GXC": {
+      "sourceTag": "GUX",
+      "status": "Sphere_Chinese_Warlord",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction",
+      "sourceParent": "CHI",
+      "sourceSubjectKind": "autonomy_china_warlord_regime"
+    },
+    "HAI": {
+      "sourceTag": "HAI",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "HON": {
+      "sourceTag": "HON",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "HUN": {
+      "sourceTag": "HUN",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "IAL": {
+      "sourceTag": "ILG",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_military_government"
+    },
+    "IBR": {
+      "sourceTag": "IBR",
+      "status": "TRI_Founder_IB",
+      "bloc": "triumvirate",
+      "sphere": "IBR",
+      "sphereSource": "explicit"
+    },
+    "ICE": {
+      "sourceTag": "ICE",
+      "status": "OFN_Independent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "ICVE": {
+      "sphere": "IBR",
+      "sphereSource": "inherited",
+      "sphereVia": "IBR"
+    },
+    "IDJI": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "AOI"
+    },
+    "IERI": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "AOI"
+    },
+    "IETH": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "AOI"
+    },
+    "IGUI": {
+      "sphere": "IBR",
+      "sphereSource": "inherited",
+      "sphereVia": "IBR"
+    },
+    "IKEN": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "AOI"
+    },
+    "IME": {
+      "sourceTag": "IME",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_colonial_government"
+    },
+    "INS": {
+      "sourceTag": "INS",
+      "status": "Sphere_Economic_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "IRE": {
+      "sourceTag": "IRE",
+      "status": "Pakt_Observer",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "IRQ": {
+      "sourceTag": "IRQ",
+      "status": "TRI_Member",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit"
+    },
+    "ISOM": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "AOI"
+    },
+    "ISTP": {
+      "sphere": "IBR",
+      "sphereSource": "inherited",
+      "sphereVia": "IBR"
+    },
+    "ISUE": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "ITA"
+    },
+    "ITA": {
+      "sourceTag": "ITA",
+      "status": "TRI_Founder_IT",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit"
+    },
+    "ITIM": {
+      "sphere": "IBR",
+      "sphereSource": "inherited",
+      "sphereVia": "IBR"
+    },
+    "JAM": {
+      "sourceTag": "JAM",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction",
+      "sourceParent": "CAN",
+      "sourceSubjectKind": "autonomy_colony"
+    },
+    "JAP": {
+      "sourceTag": "JAP",
+      "status": "Sphere_Leader",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "explicit"
+    },
+    "JHAW": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "JOR": {
+      "sourceTag": "JOR",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_heavily_associated"
+    },
+    "JTWN": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "KLT": {
+      "sourceTag": "KLT",
+      "sourceParent": "AFG",
+      "sourceSubjectKind": "autonomy_satellite"
+    },
+    "KOR": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "LAO": {
+      "sourceTag": "LAO",
+      "status": "Sphere_Fully_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "LBA": {
+      "sphere": "ITA",
+      "sphereSource": "inherited",
+      "sphereVia": "ITA"
+    },
+    "LEB": {
+      "sourceTag": "LEB",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "LIB": {
+      "sourceTag": "LIB",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "MAD": {
+      "sourceTag": "MAD",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction",
+      "sourceParent": "FRA",
+      "sourceSubjectKind": "autonomy_colonial_government"
+    },
+    "MAL": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "MAN": {
+      "sourceTag": "MAN",
+      "status": "Sphere_Core_Member",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "MC": {
+      "sourceTag": "MOC",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "MEN": {
+      "sourceTag": "MEN",
+      "status": "Sphere_Chinese_Warlord",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction",
+      "sourceParent": "CHI",
+      "sourceSubjectKind": "autonomy_china_warlord_regime"
+    },
+    "MEX": {
+      "sourceTag": "MEX",
+      "sphere": "MEX",
+      "sphereSource": "explicit"
+    },
+    "MNT": {
+      "sourceTag": "MNT",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "MOR": {
+      "sourceTag": "MOR",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "IBR",
+      "sphereSource": "subject",
+      "sourceParent": "IBR",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "NCP": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "NIC": {
+      "sourceTag": "NIC",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "NIE": {
+      "sourceTag": "ULS",
+      "status": "Pakt_Observer",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "NRB": {
+      "sourceTag": "NRB",
+      "status": "Sphere_Imp_Protectorate",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "NZL": {
+      "sourceTag": "NZL",
+      "status": "OFN_Independent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "OE00": {
+      "sphere": "GER",
+      "sphereSource": "inherited",
+      "sphereVia": "RKO"
+    },
+    "OE01": {
+      "sphere": "GER",
+      "sphereSource": "inherited",
+      "sphereVia": "RKO"
+    },
+    "OE02": {
+      "sphere": "GER",
+      "sphereSource": "inherited",
+      "sphereVia": "RKO"
+    },
+    "OE03": {
+      "sphere": "GER",
+      "sphereSource": "inherited",
+      "sphereVia": "RKO"
+    },
+    "OMA": {
+      "sourceTag": "OMA",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_heavily_associated"
+    },
+    "PAD": {
+      "sourceTag": "PAD",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "PAK": {
+      "sourceTag": "PAK",
+      "sourceParent": "AFG",
+      "sourceSubjectKind": "autonomy_military_government"
+    },
+    "PAN": {
+      "sourceTag": "PAN",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "PAR": {
+      "sourceTag": "PAR",
+      "sphere": "ARG",
+      "sphereSource": "explicit"
+    },
+    "PCZ": {
+      "sphere": "USA",
+      "sphereSource": "inherited",
+      "sphereVia": "USA"
+    },
+    "PER": {
+      "sourceTag": "PER",
+      "status": "Pakt_Bundnispartner",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "PHI": {
+      "sourceTag": "PHI",
+      "status": "Sphere_Fully_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "PRU": {
+      "sourceTag": "PRU",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "QMA": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "RGC": {
+      "sphere": "JAP",
+      "sphereSource": "inherited",
+      "sphereVia": "JAP"
+    },
+    "RKK": {
+      "sourceTag": "CAU",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "RKM": {
+      "sourceTag": "MCW",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "RKN": {
+      "sourceTag": "HOL",
+      "status": "Pakt_Integrated_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_integrated_reichskommissariat"
+    },
+    "RKNO": {
+      "sourceTag": "NOR",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_autonomous_reichskommissariat"
+    },
+    "RKO": {
+      "sourceTag": "OST",
+      "status": "Pakt_Integrated_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_integrated_reichskommissariat"
+    },
+    "RKP": {
+      "sourceTag": "GGN",
+      "status": "Pakt_Integrated_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_integrated_reichskommissariat"
+    },
+    "RKU": {
+      "sourceTag": "UKR",
+      "status": "Pakt_Autonomous_Reichskommissariat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_integrated_reichskommissariat"
+    },
+    "ROM": {
+      "sourceTag": "ROM",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "SAF": {
+      "sourceTag": "SAF",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "SAU": {
+      "sourceTag": "SAU",
+      "status": "TRI_Observer",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit"
+    },
+    "SCO": {
+      "sourceTag": "SCO",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "SER": {
+      "sourceTag": "SER",
+      "status": "Pakt_Marionettenstaat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_collaborator_puppet_state"
+    },
+    "SHO": {
+      "sourceTag": "SHO",
+      "sphere": "JAP",
+      "sphereSource": "explicit"
+    },
+    "SHX": {
+      "sourceTag": "SHX",
+      "status": "Sphere_Chinese_Warlord",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction",
+      "sourceParent": "CHI",
+      "sourceSubjectKind": "autonomy_china_warlord_regime"
+    },
+    "SIA": {
+      "sourceTag": "THA",
+      "status": "Sphere_Coequal",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "SLG": {
+      "sourceTag": "SLG",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "IBR",
+      "sphereSource": "subject",
+      "sourceParent": "IBR",
+      "sourceSubjectKind": "autonomy_military_government"
+    },
+    "SLO": {
+      "sourceTag": "SLO",
+      "status": "Pakt_Marionettenstaat",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "subject",
+      "sourceParent": "GER",
+      "sourceSubjectKind": "autonomy_collaborator_puppet_state"
+    },
+    "SNM": {
+      "sourceTag": "SNM",
+      "status": "TRI_Member",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_associated"
+    },
+    "SNS": {
+      "sourceTag": "SNS",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "TUR",
+      "sphereSource": "explicit",
+      "sourceParent": "TUR",
+      "sourceSubjectKind": "autonomy_heavily_associated"
+    },
+    "STC": {
+      "sourceTag": "STC",
+      "sphere": "ARG",
+      "sphereSource": "explicit",
+      "sourceParent": "PAR",
+      "sourceSubjectKind": "autonomy_collaborator_puppet_state"
+    },
+    "SUR": {
+      "sourceTag": "SUR",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction"
+    },
+    "SWE": {
+      "sourceTag": "SWE",
+      "status": "Pakt_Observer",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "SWI": {
+      "sourceTag": "SWI",
+      "status": "TRI_Observer",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "explicit"
+    },
+    "TNS": {
+      "sourceTag": "TNS",
+      "status": "Pakt_Mitstreiter",
+      "bloc": "einheitspakt",
+      "sphere": "GER",
+      "sphereSource": "faction"
+    },
+    "TRI": {
+      "sourceTag": "TRI",
+      "status": "OFN_Dependent_Member",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "faction",
+      "sourceParent": "CAN",
+      "sourceSubjectKind": "autonomy_colony"
+    },
+    "TUN": {
+      "sourceTag": "TUN",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "TUR": {
+      "sourceTag": "TUR",
+      "status": "TRI_Founder_TR",
+      "bloc": "triumvirate",
+      "sphere": "TUR",
+      "sphereSource": "explicit"
+    },
+    "URG": {
+      "sourceTag": "URG",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "USA": {
+      "sourceTag": "USA",
+      "status": "OFN_Leader_of_The_Free_World",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "VEN": {
+      "sourceTag": "VEN",
+      "status": "OFN_Observer",
+      "bloc": "organization_of_free_nations",
+      "sphere": "USA",
+      "sphereSource": "explicit"
+    },
+    "VIN": {
+      "sourceTag": "VIN",
+      "status": "Sphere_Fully_Dependent",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction"
+    },
+    "WLS": {
+      "sourceTag": "WAL",
+      "sphere": "GER",
+      "sphereSource": "explicit"
+    },
+    "YEM": {
+      "sourceTag": "YEM",
+      "status": "TRI_Member_Client",
+      "bloc": "triumvirate",
+      "sphere": "ITA",
+      "sphereSource": "subject",
+      "sourceParent": "ITA",
+      "sourceSubjectKind": "autonomy_reliant"
+    },
+    "YUN": {
+      "sourceTag": "YUN",
+      "status": "Sphere_Chinese_Warlord",
+      "bloc": "japanese_co_prosperity_sphere",
+      "sphere": "JAP",
+      "sphereSource": "faction",
+      "sourceParent": "CHI",
+      "sourceSubjectKind": "autonomy_china_warlord_regime"
+    }
+  },
+  "statuses": {
+    "OFN_Dependent_Member": {
+      "zh": "依附成员",
+      "en": "Dependent Member"
+    },
+    "OFN_Independent_Member": {
+      "zh": "独立成员",
+      "en": "Independent Member"
+    },
+    "OFN_Leader_of_The_Free_World": {
+      "zh": "主导国",
+      "en": "Leading Power"
+    },
+    "OFN_Observer": {
+      "zh": "观察员",
+      "en": "Observer"
+    },
+    "Pakt_Autonomous_Reichskommissariat": {
+      "zh": "自治专员辖区",
+      "en": "Autonomous Reichskommissariat"
+    },
+    "Pakt_Bundnispartner": {
+      "zh": "盟约伙伴",
+      "en": "Treaty Partner"
+    },
+    "Pakt_Integrated_Reichskommissariat": {
+      "zh": "一体化专员辖区",
+      "en": "Integrated Reichskommissariat"
+    },
+    "Pakt_Leader": {
+      "zh": "主导国",
+      "en": "Leading Power"
+    },
+    "Pakt_Marionettenstaat": {
+      "zh": "傀儡国",
+      "en": "Puppet State"
+    },
+    "Pakt_Military_Authority": {
+      "zh": "军事管辖区",
+      "en": "Military Authority"
+    },
+    "Pakt_Mitstreiter": {
+      "zh": "协力国",
+      "en": "Associated Partner"
+    },
+    "Pakt_Observer": {
+      "zh": "观察员",
+      "en": "Observer"
+    },
+    "Pakt_Ordensstaat": {
+      "zh": "骑士团国",
+      "en": "Order-State"
+    },
+    "Sphere_Chinese_Warlord": {
+      "zh": "中国地方军阀",
+      "en": "Chinese Warlord"
+    },
+    "Sphere_Coequal": {
+      "zh": "平等成员",
+      "en": "Coequal Member"
+    },
+    "Sphere_Core_Member": {
+      "zh": "核心成员",
+      "en": "Core Member"
+    },
+    "Sphere_Corporate_Dependency": {
+      "zh": "企业属地",
+      "en": "Corporate Dependency"
+    },
+    "Sphere_Economic_Dependent": {
+      "zh": "经济依附国",
+      "en": "Economically Dependent Member"
+    },
+    "Sphere_Fully_Dependent": {
+      "zh": "全面依附国",
+      "en": "Fully Dependent Member"
+    },
+    "Sphere_Imp_Protectorate": {
+      "zh": "帝国保护国",
+      "en": "Imperial Protectorate"
+    },
+    "Sphere_Leader": {
+      "zh": "主导国",
+      "en": "Leading Power"
+    },
+    "TRI_Founder_IB": {
+      "zh": "创始国",
+      "en": "Founding Member"
+    },
+    "TRI_Founder_IT": {
+      "zh": "创始国",
+      "en": "Founding Member"
+    },
+    "TRI_Founder_TR": {
+      "zh": "创始国",
+      "en": "Founding Member"
+    },
+    "TRI_Member": {
+      "zh": "成员国",
+      "en": "Member"
+    },
+    "TRI_Member_Client": {
+      "zh": "附属成员",
+      "en": "Client Member"
+    },
+    "TRI_Observer": {
+      "zh": "观察员",
+      "en": "Observer"
+    }
+  },
+  "subjectKinds": {
+    "autonomy_associated": {
+      "zh": "联系国",
+      "en": "Associated State"
+    },
+    "autonomy_autonomous_reichskommissariat": {
+      "zh": "自治专员辖区",
+      "en": "Autonomous Reichskommissariat"
+    },
+    "autonomy_china_warlord_regime": {
+      "zh": "军阀政权",
+      "en": "Warlord Government"
+    },
+    "autonomy_collaborator_puppet_state": {
+      "zh": "合作主义傀儡国",
+      "en": "Collaborationist Puppet State"
+    },
+    "autonomy_colonial_government": {
+      "zh": "殖民政府",
+      "en": "Colonial Government"
+    },
+    "autonomy_colony": {
+      "zh": "殖民地",
+      "en": "Colony"
+    },
+    "autonomy_heavily_associated": {
+      "zh": "紧密联系国",
+      "en": "Closely Associated State"
+    },
+    "autonomy_integrated_reichskommissariat": {
+      "zh": "一体化专员辖区",
+      "en": "Integrated Reichskommissariat"
+    },
+    "autonomy_military_government": {
+      "zh": "军事政府",
+      "en": "Military Government"
+    },
+    "autonomy_reliant": {
+      "zh": "依附国",
+      "en": "Reliant State"
+    },
+    "autonomy_satellite": {
+      "zh": "卫星国",
+      "en": "Satellite State"
+    }
+  }
+}

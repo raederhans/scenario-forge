@@ -1,0 +1,121 @@
+{
+  "source": {
+    "version": "TNO 1.10.0c",
+    "conditions": "common/scripted_triggers/TNO_RUS_scripted_triggers.txt / can_form_*（常规路线）与 is_*_state",
+    "unions": "common/decisions/TNO_RUS_reunification.txt / russian_total_reunification 及两个跨区决议",
+    "mapping": "开局俄区内优先取剧本大区州号，其次用战略值州号。额外州按地域归组，缺少州号的图瓦、堪察加和北极岛屿按所属政权补足。74 个成立条件州用于确定分组，制图范围还包含各区腹地。脱离原模组成立条件的推演单列。",
+    "unmappedStates": "573 兹拉托乌斯特、865 尤尔林斯基和 866 盖尼在两份地块表中均无同号记录。以现有西西伯利亚和西俄地块覆盖这些地区，不另造州界。"
+  },
+  "regions": {
+    "west_russia": {
+      "homeTags": ["WRS", "KOM", "SAM", "GOR", "VOL", "VYT", "TAT", "PRM", "GAY", "BKR", "ONG", "RFA"],
+      "requiredStates": [214, 249, 250, 251, 252, 256, 262, 351, 397, 398, 399, 400, 651, 752, 753, 755, 850, 851, 853, 854, 855, 856, 857, 860, 861, 862, 864, 865, 866, 867, 868, 869, 870],
+      "additionalStates": [238, 246],
+      "name": {"zh": "西俄罗斯统一", "en": "West Russia"},
+      "description": {"zh": "从阿尔汉格尔斯克到伏尔加河中游。奥涅加和南乌拉尔单独选择，莫斯科仍在辖区内。", "en": "From Arkhangelsk to the middle Volga. Onega and the Southern Urals are separate. Moscow remains outside the region."}
+    },
+    "west_siberia": {
+      "homeTags": ["OMS", "FAV", "ZLT", "SVR", "TYM", "BOP", "VOK", "URA"],
+      "requiredStates": [403, 571, 572, 573, 579, 580, 653, 863, 871],
+      "additionalStates": [581, 754, 756, 844, 845],
+      "name": {"zh": "西西伯利亚统一", "en": "West Siberia"},
+      "description": {"zh": "整合鄂木斯克、秋明、斯维尔德洛夫斯克与沃尔库塔。乌赫塔归入西俄罗斯。", "en": "Unite Omsk, Tyumen, Sverdlovsk and Vorkuta. Ukhta belongs to West Russia."}
+    },
+    "central_siberia": {
+      "homeTags": ["TOM", "SBA", "ALT", "RUR", "NOV", "PRC", "KRS", "NRL"],
+      "requiredStates": [40, 568, 569, 570, 577, 578, 654, 757, 887, 888],
+      "additionalStates": [516, 567, 576, 758, 761, 814],
+      "name": {"zh": "中西伯利亚统一", "en": "Central Siberia"},
+      "description": {"zh": "以托木斯克、新西伯利亚和克拉斯诺亚尔斯克为中心，纳入图瓦与泰梅尔半岛。", "en": "Tomsk, Novosibirsk and Krasnoyarsk, including Tuva and the Taymyr Peninsula."}
+    },
+    "far_east": {
+      "homeTags": ["MAG", "PFC", "IRK", "BRY", "CHT", "AMR", "OMO", "YAK"],
+      "requiredStates": [561, 562, 563, 564, 565, 566, 574, 637, 644, 759, 760, 886, 889, 890, 891],
+      "additionalStates": [149, 657, 1364],
+      "name": {"zh": "远东统一", "en": "Far East"},
+      "description": {"zh": "从贝加尔湖地区到堪察加，含基廉斯克与北布里亚特，保留满洲国的开局边界。", "en": "From Lake Baikal to Kamchatka, including Kirensk and northern Buryatia. Manchukuo keeps its opening borders."}
+    },
+    "southern_urals": {
+      "homeTags": ["ORN", "URL", "MGN", "ORS", "OUR"],
+      "requiredStates": [582, 652, 846, 847, 848, 849, 852],
+      "name": {"zh": "南乌拉尔", "en": "Southern Urals"},
+      "description": {"zh": "奥伦堡、奥尔斯克、马格尼托哥尔斯克与乌拉尔联盟。可单独整合或并入相邻政权。", "en": "Orenburg, Orsk, Magnitogorsk and the Ural League. Keep them together or add them to a neighboring state."}
+    }
+  },
+  "adjustments": [
+    {
+      "region": "southern_urals",
+      "reason": "斯特尔利塔马克、萨拉瓦特两座城市与西俄本区不相连，随外围地块归入南乌拉尔。",
+      "ids": ["RU_RAY_50074027B5244237471572", "RU_RAY_50074027B34679445513717"]
+    },
+    {
+      "region": "central_siberia",
+      "reason": "穆拉夫连科城区位于诺里尔斯克所辖的普罗夫区内，随外围地块归组。",
+      "ids": ["RU_RAY_50074027B23262720042196"]
+    },
+    {
+      "region": "west_siberia",
+      "reason": "涅夫捷尤甘斯克周边、科加雷姆和汉特曼西斯克区虽有科尔帕舍沃州号，与中西伯利亚本区不相连，随周围地块归入西西伯利亚。",
+      "ids": ["RU_RAY_50074027B23799547406598", "RU_RAY_50074027B61219657375498", "RU_RAY_50074027B5850936607294"]
+    }
+  ],
+  "unions": {
+    "western_union": {
+      "members": ["west_russia", "west_siberia"],
+      "name": {"zh": "西部俄罗斯统一", "en": "Western Russian unification"},
+      "description": {"zh": "合并西俄罗斯与西西伯利亚。南乌拉尔仍可独立选择。", "en": "Combine West Russia and West Siberia. The Southern Urals remain a separate choice."}
+    },
+    "eastern_union": {
+      "members": ["central_siberia", "far_east"],
+      "name": {"zh": "西伯利亚统一", "en": "Siberian unification"},
+      "description": {"zh": "合并中西伯利亚与远东，西界止于西西伯利亚。", "en": "Combine Central Siberia and the Far East up to the West Siberian frontier."}
+    },
+    "russia": {
+      "members": ["western_union", "eastern_union", "southern_urals"],
+      "name": {"zh": "全俄统一", "en": "Russian reunification"},
+      "description": {"zh": "合并四大区与南乌拉尔。奥涅加、德占区和其他对外领土诉求另选。", "en": "Combine all four regions and the Southern Urals. Onega, German-held territories and other claims are optional."}
+    }
+  },
+  "options": {
+    "onega": {
+      "name": {"zh": "奥涅加", "en": "Onega"},
+      "description": {"zh": "单独选择开局的奥涅加政权，不改变邻近芬兰领土。", "en": "Select the opening Onega territory without changing neighboring Finnish land."}
+    },
+    "moskowien": {
+      "name": {"zh": "收复莫斯科辖区", "en": "Reclaim Moskowien"},
+      "description": {"zh": "按莫斯科专员辖区的开局边界，包括莫斯科、英格里亚和顿河下游。", "en": "The opening borders of Reichskommissariat Moskowien, including Moscow, Ingria and the lower Don."}
+    },
+    "kaukasien": {
+      "name": {"zh": "收复高加索辖区", "en": "Reclaim Kaukasien"},
+      "description": {"zh": "按高加索专员辖区的开局边界，不涉及独立的亚美尼亚和周边国家。", "en": "The opening borders of Reichskommissariat Kaukasien, leaving Armenia and neighboring countries unchanged."}
+    },
+    "karelia": {
+      "name": {"zh": "卡累利阿与维堡", "en": "Karelia and Vyborg"},
+      "description": {"zh": "芬兰控制的白卡累利阿、东卡累利阿、奥洛涅茨与卡累利阿地峡。科拉另选。", "en": "Finnish-held White and East Karelia, Olonets and the Karelian Isthmus. Kola is separate."}
+    },
+    "kola": {
+      "name": {"zh": "科拉半岛与佩察莫", "en": "Kola and Petsamo"},
+      "description": {"zh": "摩尔曼斯克沿岸、科拉半岛与佩察莫，包括萨拉东部边区。", "en": "The Murmansk coast, Kola Peninsula and Petsamo, including the eastern Salla borderland."}
+    },
+    "amur_frontier": {
+      "name": {"zh": "阿穆尔路线 · 黑龙江北岸", "en": "Amur route · northern frontier"},
+      "description": {"zh": "按海兰泡与阿穆尔边区推演有限领土移交。保留满洲国对乌苏里沿海的控制。", "en": "A limited transfer based on the Hailanpao and Amur frontier district. Manchukuo retains the Ussuri coast."}
+    },
+    "outer_manchuria": {
+      "name": {"zh": "外东北", "en": "Outer Manchuria"},
+      "description": {"zh": "含阿穆尔边区、黑龙江下游和乌苏里地区。范围止于满洲国境内的俄源地块。", "en": "The Amur frontier, Lower Amur and Ussuri districts within Manchukuo, limited to land from the Russian base map."}
+    },
+    "sakhalin_kurils": {
+      "name": {"zh": "萨哈林与千岛群岛", "en": "Sakhalin and the Kurils"},
+      "description": {"zh": "选择日本控制的萨哈林及千岛列岛地块，保留北海道与日本本土。", "en": "Japanese-held parts of Sakhalin and the Kurils. Hokkaido and mainland Japan are unaffected."}
+    },
+    "kazakhstan": {
+      "name": {"zh": "整合哈萨克斯坦", "en": "Integrate Kazakhstan"},
+      "description": {"zh": "按哈萨克斯坦的开局边界整合，不延伸至其他中亚政权。", "en": "Use Kazakhstan’s opening borders, leaving other Central Asian states untouched."}
+    },
+    "ussr_1991": {
+      "name": {"zh": "推演 · 苏联末期版图", "en": "Alternative · late Soviet borders"},
+      "description": {"zh": "以十五个加盟共和国的底图地块近似还原解体前的苏联，包含俄罗斯本土及各边区。", "en": "Approximate the USSR before dissolution using the base-map territories of all 15 republics, including Russia and its borderlands."}
+    }
+  }
+}

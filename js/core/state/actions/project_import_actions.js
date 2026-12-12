@@ -62,6 +62,7 @@ export function captureProjectImportState(target) {
     showRivers: target.showRivers,
     showRoad: target.showRoad,
     showScenarioAtlantropa: target.showScenarioAtlantropa,
+    atlantropaLayers: target.atlantropaLayers,
     showScenarioReliefOverlays: target.showScenarioReliefOverlays,
     showEraRailways: target.showEraRailways,
     showScenarioSpecialRegions: target.showScenarioSpecialRegions,
@@ -95,6 +96,7 @@ export function captureProjectImportState(target) {
 }
 
 export function applyProjectImportPatch(target, patch) {
+  if (Object.hasOwn(patch, "atlantropaLayers")) target.atlantropaLayers = patch.atlantropaLayers;
   if (Object.hasOwn(patch, "onlyUnpainted")) target.onlyUnpainted = patch.onlyUnpainted;
   if (Object.hasOwn(patch, "annotationView")) target.annotationView = patch.annotationView;
   if (Object.hasOwn(patch, "customPresets")) target.customPresets = patch.customPresets;

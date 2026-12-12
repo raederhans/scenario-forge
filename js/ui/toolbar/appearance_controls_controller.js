@@ -25,6 +25,7 @@ import { createAppearanceCityPointsOwner } from "./appearance_city_points_owner.
 import { createAppearancePhysicalOwner } from "./appearance_physical_owner.js";
 import { createAppearanceReferenceOwner } from "./appearance_reference_owner.js";
 import { createAppearanceRiversOwner } from "./appearance_rivers_owner.js";
+import { createAtlantropaControls } from "./atlantropa_controls.js";
 import { createAppearancePresetsOwner } from "./appearance_presets_owner.js";
 import {
   buildLayerStatusDiagnostics,
@@ -385,6 +386,7 @@ export function createAppearanceControlsController({
     captureHistoryState: captureRuntimeHistoryState,
     pushHistoryEntry: pushRuntimeHistoryEntry,
   });
+  const renderAtlantropaControls = createAtlantropaControls(runtimeState, scheduleLayerRenderDirty);
   const riversOwner = createAppearanceRiversOwner({
     runtimeState,
     clamp,
@@ -606,6 +608,7 @@ export function createAppearanceControlsController({
     if (toggleUrban) toggleUrban.checked = !!runtimeState.showUrban;
     physicalOwner.renderPhysicalUi();
     riversOwner.renderRiversUi();
+    renderAtlantropaControls();
     syncUrbanControls();
     urbanIntensityFieldEditor.render();
     appearancePresetsOwner.renderAppearancePresetsUi();

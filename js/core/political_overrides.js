@@ -1,4 +1,5 @@
 import { normalizeHexColor } from "./color_hex_utils.js";
+import { isEconomicSphere } from "./scenario/tno_economic_spheres.js";
 import { normalizeProjectCountryName } from "./project_countries.js";
 import { normalizeCountryCodeAlias as canonicalCountryCode } from "./country_code_aliases.js";
 
@@ -59,6 +60,8 @@ export function normalizePoliticalOverrides(raw) {
     const alliance = own(entry, "alliance");
     const ideology = own(entry, "ideology");
     const clean = {};
+    const sphere = own(entry, "sphere");
+    if (sphere === null || isEconomicSphere(sphere)) clean.sphere = sphere;
     if (alliance === null || validId(alliance, allianceIdPattern)) clean.alliance = alliance;
     if (validId(ideology, ideologyIdPattern)) clean.ideology = ideology;
     if (Object.keys(clean).length) result[tag] = clean;

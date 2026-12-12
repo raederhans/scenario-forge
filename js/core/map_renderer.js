@@ -8,6 +8,8 @@ import { createFacilityInteractionRuntime } from "./renderer/facility_interactio
 import { createIndexUiRefreshScheduler } from "./renderer/index_ui_refresh_scheduler.js";
 import { buildScenarioProjectMarkerEntries, drawScenarioProjectMarkers, hasVisibleScenarioProjectMarkers } from "./renderer/scenario_project_markers.js";
 import { resolveAtlantropaSeaFillColor } from "./scenario/atlantropa_sea_color.js";
+import { getAtlantropaGeography } from "./scenario/tno_layers.js";
+import { drawAtlantropaGeography } from "./renderer/atlantropa_geography.js";
 import { resolveInspectorDrillStep, resolveInspectorStepUp } from "./inspector_drilldown.js";
 import { createHitTestingOwner } from "./map_renderer/hit_testing_owner.js";
 import { lazyOwner } from "./map_renderer/lazy_owner.js";
@@ -4960,6 +4962,9 @@ function getScenarioOverlaySignatureToken() {
 function getRenderPassSignature(passName, transform) {
   let signature = getRenderPassSignaturePolicy().getRenderPassSignature(passName, transform);
   if (passName === "contextMarkers") {
+    if (getAtlantropaGeography(runtimeState)) {
+      signature += "|atlantropa:" + JSON.stringify([runtimeState.atlantropaLayers, runtimeState.currentLanguage, runtimeState.styleConfig?.rivers]);
+    }
     signature += `|projects:${runtimeState.activeScenarioId}:${!!runtimeState.showScenarioAtlantropa}:${getObjectIdentityToken(runtimeState.activeScenarioManifest?.project_markers)}:${transform.k}`;
   }
   const layout = getRenderPassLayout(passName);
@@ -10290,6 +10295,15 @@ function drawContextMarkersPass(k, options = undefined) {
   // Candidate lifetime matches the cached marker pass, not an individual frame.
   getTransportOverviewRenderOwner().resetLabelCandidates();
   invalidateRenderPasses("labels", "transport-label-candidates");
+  const geography = getAtlantropaGeography(runtimeState);
+  if (geography) {
+    drawAtlantropaGeography({
+      context: rendererSurfaceHost.getContext(), projection: rendererSurfaceHost.getProjection(),
+      pathCanvas: rendererSurfaceHost.getPathCanvas(), k, data: geography,
+      layers: runtimeState.atlantropaLayers, language: runtimeState.currentLanguage,
+      riverStyle: runtimeState.styleConfig?.rivers,
+    });
+  }
   getContextPassOrchestratorOwner().drawContextMarkersPass(k, options);
   if (runtimeState.showTransport && !options?.interactive && !exportRenderInProgress) {
     requestRuntimeHookAfterPaint(runtimeState, "updateTransportAppearanceUIFn");

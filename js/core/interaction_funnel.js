@@ -1,3 +1,4 @@
+import { hasAtlantropaLayers, loadAtlantropaGeography, normalizeAtlantropaLayers } from "./scenario/tno_layers.js";
 import { cloneImportedUiValue as cloneImportedProjectValue } from "./state/ui_state.js";
 import { restoreProjectCountries, serializeProjectCountries } from "./project_countries.js";
 import { normalizePaintMode } from "./map_editing_policy.js";
@@ -260,6 +261,8 @@ export function stageImportedProjectPatch(data, preparedImport) {
   draft.intensityFields = normalizeIntensityFieldsState(data.intensityFields);
   draft.appearancePresets = normalizeAppearancePresetsState(data.appearancePresets);
   restoreImportedLayerVisibilityState(draft, data.layerVisibility);
+  draft.atlantropaLayers = draft.activeScenarioId === "tno_1962"
+    ? normalizeAtlantropaLayers(data.layerVisibility?.atlantropaLayers) : {};
   draft.legendConfig = data.legendConfig;
   draft.legendLabels = data.legendLabels;
   draft.countryNameOverrides = data.countryNameOverrides;
@@ -381,6 +384,7 @@ async function applyImportedProjectState(data, { ui, hooks, request, fileName, f
   if (data.viewState) required.push({ name: "map-view", run: () => callRuntimeHook(state, "restoreProjectViewFn", data.viewState) });
   const optional = [];
   const complete = (name, run) => optional.push({ name, run });
+  if (hasAtlantropaLayers(state)) complete("atlantropa", loadAtlantropaGeography);
   const paletteId = String(data.activePaletteId || "").trim();
   if (paletteId) complete(`palette:${paletteId}`, ({ isCurrent: valid }) => setActivePaletteSource(paletteId, {
     syncUI: true, overwriteCountryPalette: false, isCurrent: valid,

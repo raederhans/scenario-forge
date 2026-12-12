@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1392,
+    "entries": 1398,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -54,7 +54,12 @@
       "scenario_annotation_pack": 4,
       "scenario_country_stats": 3,
       "scenario_country_stats_manifest": 1,
+      "scenario_diplomacy": 1,
+      "scenario_geography": 1,
+      "scenario_identity_presets": 1,
+      "scenario_institutions": 1,
       "scenario_registry": 1,
+      "scenario_territory_presets": 2,
       "source_ledger_asset": 8,
       "special_zones": 1,
       "terrain_contours_major_topology": 1,
@@ -79,13 +84,13 @@
       "world_urban_lights": 1
     },
     "by_format": {
-      "geojson": 157,
+      "geojson": 158,
       "javascript": 2,
-      "json": 1061,
+      "json": 1066,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1390,
+      "json": 1396,
       "module": 2
     }
   },
@@ -1180,6 +1185,32 @@
       "aliases": []
     },
     {
+      "key": "tno_1962:atlantropa_geography",
+      "url": "data/scenarios/tno_1962/atlantropa_geography.geojson",
+      "role": "scenario_geography",
+      "format": "geojson",
+      "schemaRef": "schema://geojson/feature_collection/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:atlantropa_geography",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "tno_1962:country_institutions",
+      "url": "data/scenarios/tno_1962/country_institutions.json",
+      "role": "scenario_institutions",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:country_institutions",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
       "key": "political_id_raster:tno_1962",
       "url": "data/scenarios/tno_1962/political_id_raster/manifest.json",
       "role": "political_id_raster_manifest",
@@ -1188,6 +1219,58 @@
       "hashRef": "",
       "owner": "runtime_asset_registry.assets.political_id_raster:tno_1962",
       "cachePolicy": "no-cache",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "tno_1962:relations",
+      "url": "data/scenarios/tno_1962/relations.json",
+      "role": "scenario_diplomacy",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:relations",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "tno_1962:territorial_questions",
+      "url": "data/scenarios/tno_1962/territorial_questions.json",
+      "role": "scenario_territory_presets",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:territorial_questions",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "tno_1962:unification",
+      "url": "data/scenarios/tno_1962/unification.json",
+      "role": "scenario_territory_presets",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:unification",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "tno_1962:unification_identities",
+      "url": "data/scenarios/tno_1962/unification_identities.json",
+      "role": "scenario_identity_presets",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.tno_1962:unification_identities",
+      "cachePolicy": "default",
       "sourceId": "",
       "readMode": "json",
       "aliases": []

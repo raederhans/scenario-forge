@@ -20,7 +20,7 @@ import { getOwnershipDisplayName } from "../../core/i18n.js";
 import { showAppDialog } from "../components/app_dialog.js";
 import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
 import {
-  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectivePolicies,
+  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectivePolicies, getUnificationFlag,
   getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
 import {
@@ -274,9 +274,9 @@ export function createCountryInspectorController({
     return metaBits.join(" · ");
   };
 
-  const updateFlagImage = (image, identity, preferredTier = "small") => {
+  const updateFlagImage = (image, identity, tag) => {
     if (!image) return;
-    const flagUrl = getFlagTierUrl(identity, preferredTier);
+    const flagUrl = getUnificationFlag(runtimeState, tag) || getFlagTierUrl(identity, "small");
     image.alt = "";
     image.setAttribute("aria-hidden", "true");
     image.classList.toggle("hidden", !flagUrl);
@@ -525,7 +525,7 @@ export function createCountryInspectorController({
       ref.swatch.style.backgroundColor = getResolvedCountryColor(countryState);
     }
     const identity = getCountryHgoIdentity(countryState);
-    updateFlagImage(ref.flag, identity, "small");
+    updateFlagImage(ref.flag, identity, countryState.code);
     if (ref.title) {
       ref.title.textContent = getCountryInspectorDisplayName(countryState, identity);
     }
@@ -638,7 +638,7 @@ export function createCountryInspectorController({
     flag.className = "hgo-identity-row-flag";
     flag.loading = "lazy";
     flag.decoding = "async";
-    updateFlagImage(flag, identity, "small");
+    updateFlagImage(flag, identity, countryState.code);
 
     const title = document.createElement("div");
     title.className = "country-select-title";
@@ -1022,7 +1022,7 @@ export function createCountryInspectorController({
       || getFlagTierUrl(identity, "medium", { allowPreferredFallback: false })
       || getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
       || getFlagTierUrl(identity, "small");
-    const flagUrl = (!identity?.flag?.preferredVariantKey
+    const flagUrl = getUnificationFlag(runtimeState, countryState.code) || (!identity?.flag?.preferredVariantKey
       && getCountryProfileImagePath(dossier?.scenarioId, dossier?.profile.flag)) || hgoFlagUrl;
     if (flagUrl) {
       const flag = document.createElement("img");
@@ -1087,7 +1087,7 @@ export function createCountryInspectorController({
 
     const variants = Array.isArray(identity.flag?.variants) ? identity.flag.variants : [];
     const hasBaseFlag = !!(identity.flag?.preferredBaseFlag || Object.keys(identity.flag?.base || {}).length > 0);
-    if (hasBaseFlag || variants.length > 0) {
+    if (!getUnificationFlag(runtimeState, countryState.code) && (hasBaseFlag || variants.length > 0)) {
       const countryCode = normalizeCountryCode(countryState?.code || identity.sourceTag || identity.tag || "");
       const selectedVariantKey = identity.flag?.preferredVariantKey || "";
       const options = [

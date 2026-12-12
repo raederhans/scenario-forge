@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1392
+- entries: 1398
 
 ## Counts by role
 
@@ -58,7 +58,12 @@
 | scenario_annotation_pack | 4 |
 | scenario_country_stats | 3 |
 | scenario_country_stats_manifest | 1 |
+| scenario_diplomacy | 1 |
+| scenario_geography | 1 |
+| scenario_identity_presets | 1 |
+| scenario_institutions | 1 |
 | scenario_registry | 1 |
+| scenario_territory_presets | 2 |
 | source_ledger_asset | 8 |
 | special_zones | 1 |
 | terrain_contours_major_topology | 1 |
@@ -166,7 +171,13 @@
 | political_id_raster:hoi4_1936 | data/scenarios/hoi4_1936/political_id_raster/manifest.json | political_id_raster_manifest | json | json | schema://political-id-raster/manifest/v1 |  | no-cache | runtime_asset_registry.assets.political_id_raster:hoi4_1936 |  |
 | political_id_raster:hoi4_1939 | data/scenarios/hoi4_1939/political_id_raster/manifest.json | political_id_raster_manifest | json | json | schema://political-id-raster/manifest/v1 |  | no-cache | runtime_asset_registry.assets.political_id_raster:hoi4_1939 |  |
 | scenario_registry | data/scenarios/index.json | scenario_registry | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.scenario_registry |  |
+| tno_1962:atlantropa_geography | data/scenarios/tno_1962/atlantropa_geography.geojson | scenario_geography | geojson | json | schema://geojson/feature_collection/v1 |  | default | runtime_asset_registry.assets.tno_1962:atlantropa_geography |  |
+| tno_1962:country_institutions | data/scenarios/tno_1962/country_institutions.json | scenario_institutions | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.tno_1962:country_institutions |  |
 | political_id_raster:tno_1962 | data/scenarios/tno_1962/political_id_raster/manifest.json | political_id_raster_manifest | json | json | schema://political-id-raster/manifest/v1 |  | no-cache | runtime_asset_registry.assets.political_id_raster:tno_1962 |  |
+| tno_1962:relations | data/scenarios/tno_1962/relations.json | scenario_diplomacy | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.tno_1962:relations |  |
+| tno_1962:territorial_questions | data/scenarios/tno_1962/territorial_questions.json | scenario_territory_presets | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.tno_1962:territorial_questions |  |
+| tno_1962:unification | data/scenarios/tno_1962/unification.json | scenario_territory_presets | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.tno_1962:unification |  |
+| tno_1962:unification_identities | data/scenarios/tno_1962/unification_identities.json | scenario_identity_presets | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.tno_1962:unification_identities |  |
 | context_layer:urban_tno_atlantropa | data/scenarios/tno_1962/urban_overlays.geojson | context_layer | geojson | json | schema://geojson/feature_collection/v1 |  | default | runtime_asset_registry.assets.context_layer:urban_tno_atlantropa |  |
 | special_zones | data/special_zones.geojson | special_zones | geojson | json | schema://geojson/feature_collection/v1 |  | default | runtime_asset_registry.assets.special_zones |  |
 | thematic_layer_catalog | data/thematic_layers/index.json | thematic_layer_catalog | json | json | schema://thematic/layer_index/v1 | data/manifest.json::outputs::thematic_layers/index.json::sha256 | default | tools.build_thematic_layers |  |

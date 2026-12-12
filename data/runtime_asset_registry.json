@@ -146,6 +146,36 @@
       "family_id": "urban",
       "description": "Synthetic urban patches on TNO Atlantropa land; appended to urban only while tno_1962 shows that land."
     },
+    "tno_1962:atlantropa_geography": {
+      "url": "data/scenarios/tno_1962/atlantropa_geography.geojson",
+      "role": "scenario_geography",
+      "description": "Pre-project coastline and optional northern Adriatic reconstruction."
+    },
+    "tno_1962:relations": {
+      "url": "data/scenarios/tno_1962/relations.json",
+      "role": "scenario_diplomacy",
+      "description": "Opening international status, government relationships and economic spheres."
+    },
+    "tno_1962:territorial_questions": {
+      "url": "data/scenarios/tno_1962/territorial_questions.json",
+      "role": "scenario_territory_presets",
+      "description": "Bilateral territorial questions with map extents and optional transfers."
+    },
+    "tno_1962:country_institutions": {
+      "url": "data/scenarios/tno_1962/country_institutions.json",
+      "role": "scenario_institutions",
+      "description": "Opening political institutions and their geographic context."
+    },
+    "tno_1962:unification": {
+      "url": "data/scenarios/tno_1962/unification.json",
+      "role": "scenario_territory_presets",
+      "description": "Russian unification regions and separate alternate borders."
+    },
+    "tno_1962:unification_identities": {
+      "url": "data/scenarios/tno_1962/unification_identities.json",
+      "role": "scenario_identity_presets",
+      "description": "Russian staged country names, flag references and capital choices."
+    },
     "context_layer:physical_semantics": {
       "url": "data/global_physical_semantics.topo.json",
       "role": "context_layer",
