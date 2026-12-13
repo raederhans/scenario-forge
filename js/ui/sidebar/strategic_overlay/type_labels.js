@@ -12,4 +12,5 @@ export const OPERATION_GRAPHIC_KIND_LABELS = Object.freeze({
   naval: "Naval",
   encirclement: "Encirclement",
   theater: "Theater",
+  rally: "Rally point",
 });

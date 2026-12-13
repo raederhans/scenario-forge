@@ -33,7 +33,24 @@ export function createZoomInteractionLifecycleOwner({
   let disposed = false;
   let mousePointer = null;
   let zoomTarget = null;
+  let overlayRoot = null;
   const updateMap = requireFunction(effects, "updateMap", "effects");
+
+  // Interactive symbols sit above (and are siblings of) the map's zoom rect.
+  // Reuse that rect's D3 wheel gesture so the mouse anchor, zoom bounds and
+  // gesture state remain continuous when the pointer crosses a symbol.
+  function handleOverlayWheel(event) {
+    if (disposed || event.defaultPrevented || !event.target?.closest?.(
+      ".division-layer, .unit-counters-layer, .operational-lines-layer, .operation-graphics-layer, .operation-graphics-editor-layer",
+    )) return;
+    const node = zoomTarget.node();
+    zoomTarget.on("wheel.zoom")?.call(node, event, node.__data__);
+  }
+
+  function detachOverlayWheel() {
+    overlayRoot?.removeEventListener("wheel", handleOverlayWheel);
+    overlayRoot = null;
+  }
 
   function rememberMousePointer(event) {
     mousePointer = event.pointerType === "mouse" && event.button === 0
@@ -230,6 +247,7 @@ export function createZoomInteractionLifecycleOwner({
 
   function initZoom() {
     releaseMousePointer();
+    detachOverlayWheel();
     zoomTarget?.on("pointerdown.zoomCapture", null);
     disposed = false;
     const d3 = getD3();
@@ -254,6 +272,8 @@ export function createZoomInteractionLifecycleOwner({
     effects.updateZoomTranslateExtent?.();
     zoomTarget = d3.select(node);
     zoomTarget.call(zoomBehavior);
+    overlayRoot = node.ownerSVGElement;
+    overlayRoot?.addEventListener("wheel", handleOverlayWheel, { passive: false });
     zoomTarget.on("dblclick.zoom", null);
     zoomTarget.on("pointerdown.zoomCapture", rememberMousePointer);
     effects.resetZoomToFit?.();
@@ -266,6 +286,7 @@ export function createZoomInteractionLifecycleOwner({
 
   function dispose() {
     releaseMousePointer();
+    detachOverlayWheel();
     zoomTarget?.on("pointerdown.zoomCapture", null);
     zoomTarget = null;
     disposed = true;

@@ -1,6 +1,8 @@
 import { normalizeOperationLabelSize } from "./operation_graphic_geometry.js";
 import { cancelMapPointPick, isMapPointPickActive } from "../map_point_picker.js";
 import { placeMapLabel } from "./strategic_overlay_runtime/map_label_runtime_domain.js";
+import { isFront, withoutFront } from "../divisions/model.js";
+import { detachFrontFromPlans } from "../divisions/plans.js";
 import { createOperationGraphicsRuntimeDomain } from "./strategic_overlay_runtime/operation_graphics_runtime_domain.js";
 import { createSpecialZonesRuntimeDomain } from "./strategic_overlay_runtime/special_zones_runtime_domain.js";
 import { createUnitCounterRuntimeDomain } from "./strategic_overlay_runtime/unit_counter_runtime_domain.js";
@@ -271,6 +273,7 @@ export function createStrategicOverlayRuntimeOwner({
   }
 
   function addScenarioAnnotationPresets(entries, kind = "add-scenario-annotations") {
+    operationGraphicsDomain.finishPendingVertexDrag();
     const counts = { operationalLines: 0, operationGraphics: 0, unitCounters: 0 };
     const patch = {};
     for (const [key, presets] of Object.entries(entries)) {
@@ -343,6 +346,9 @@ export function createStrategicOverlayRuntimeOwner({
       points: [...points],
       selectedVertexIndex: -1,
     });
+    if (state.divisionEditor?.active && isFront({ kind, points })) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", { frontId: id });
+    }
     patchStrategicOverlayEditorState(state, "strategicOverlayUi", {
       activeMode: "idle",
       modalEntityId: id,
@@ -367,6 +373,12 @@ export function createStrategicOverlayRuntimeOwner({
     const selectedId = String(id || "").trim();
     const line = getOperationalLineById(selectedId);
     const editorPatch = { selectedId: selectedId || null, selectedVertexIndex: -1 };
+    if (state.divisionEditor?.active && isFront(line)) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", {
+        frontId: selectedId, editingPlan: false, planId: "", planHighlightIds: [],
+        ...(state.divisionEditor.frontId !== selectedId ? { frontSection: 0 } : {}),
+      });
+    }
     if (line) {
       Object.assign(editorPatch, {
         kind: String(line.kind || defaultOperationalLineKind),
@@ -400,10 +412,15 @@ export function createStrategicOverlayRuntimeOwner({
     if (!selectedId) return false;
     const line = getOperationalLineById(selectedId);
     if (!line) return false;
-    const before = captureHistoryState({ strategicOverlay: ["operationalLines"] });
     const nextKind = partial.kind
       ? String(partial.kind || defaultOperationalLineKind).trim().toLowerCase()
       : String(line.kind || defaultOperationalLineKind);
+    const losingFront = nextKind !== line.kind && !isFront({ ...line, kind: nextKind });
+    const detach = losingFront && state.divisions?.some(unit => unit.frontId === selectedId);
+    const graphics = losingFront && detachFrontFromPlans(state.operationGraphics, selectedId);
+    const strategicOverlay = detach ? ["operationalLines", "divisions"] : ["operationalLines"];
+    if (graphics) strategicOverlay.push("operationGraphics");
+    const before = captureHistoryState({ strategicOverlay });
     const entityPatch = {};
     if (partial.kind !== undefined) entityPatch.kind = nextKind;
     if (partial.label !== undefined) entityPatch.label = String(partial.label || "");
@@ -418,12 +435,14 @@ export function createStrategicOverlayRuntimeOwner({
       entityPatch.attachedCounterIds = partial.attachedCounterIds.map((value) => String(value || "").trim()).filter(Boolean);
     }
     patchStrategicOverlayEntityState(state, "operationalLines", selectedId, entityPatch);
+    if (detach) commitStrategicOverlayCollectionsState(state, { divisions: withoutFront(state.divisions, selectedId) });
+    if (graphics) commitStrategicOverlayCollectionsState(state, { operationGraphics: graphics });
     selectOperationalLineById(selectedId);
     setStrategicOverlayDirtyState(state, "operationalLinesDirty", true);
     commitHistoryEntry({
       kind: "update-operational-line",
       before,
-      after: captureHistoryState({ strategicOverlay: ["operationalLines"] }),
+      after: captureHistoryState({ strategicOverlay }),
     });
     markDirty("update-operational-line");
     updateStrategicOverlayUi();
@@ -435,7 +454,12 @@ export function createStrategicOverlayRuntimeOwner({
     ensureOperationalLineEditorState();
     const selectedId = String(state.operationalLineEditor.selectedId || "").trim();
     if (!selectedId) return false;
-    const before = captureHistoryState({ strategicOverlay: ["operationalLines", "unitCounters"] });
+    const detach = state.divisions?.some(unit => unit.frontId === selectedId);
+    const strategicOverlay = ["operationalLines", "unitCounters"];
+    const graphics = detachFrontFromPlans(state.operationGraphics, selectedId);
+    if (graphics) strategicOverlay.push("operationGraphics");
+    if (detach) strategicOverlay.push("divisions");
+    const before = captureHistoryState({ strategicOverlay });
     const nextLines = (state.operationalLines || []).filter((entry) => String(entry?.id || "") !== selectedId);
     if (nextLines.length === (state.operationalLines || []).length) return false;
     const nextCounters = (state.unitCounters || []).map((counter) => {
@@ -453,7 +477,12 @@ export function createStrategicOverlayRuntimeOwner({
     commitStrategicOverlayCollectionsState(state, {
       operationalLines: nextLines,
       unitCounters: nextCounters,
+      ...(graphics ? { operationGraphics: graphics } : {}),
+      ...(detach ? { divisions: withoutFront(state.divisions, selectedId) } : {}),
     });
+    if (state.divisionEditor?.frontId === selectedId) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", { frontId: "" });
+    }
     unitCounterDomain.syncOperationalLineAttachedCounterIds();
     patchStrategicOverlayEditorState(state, "operationalLineEditor", { selectedId: null, points: [], mode: "idle" });
     setStrategicOverlayDirtyState(state, "operationalLinesDirty", true);
@@ -461,7 +490,7 @@ export function createStrategicOverlayRuntimeOwner({
     commitHistoryEntry({
       kind: "delete-operational-line",
       before,
-      after: captureHistoryState({ strategicOverlay: ["operationalLines", "unitCounters"] }),
+      after: captureHistoryState({ strategicOverlay }),
     });
     markDirty("delete-operational-line");
     updateStrategicOverlayUi();
@@ -622,8 +651,13 @@ export function createStrategicOverlayRuntimeOwner({
     applySpecialZoneMembershipDragFeature,
     beginSpecialZoneMembershipDrag,
     cancelActiveStrategicInteractionModes() {
+      const preview = state.divisionEditor?.preview;
+      if (preview) {
+        patchStrategicOverlayEditorState(state, "divisionEditor", { preview: null });
+        setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
+      }
       const cancelledPick = isMapPointPickActive(state) && cancelMapPointPick();
-      return cancelDrawingModes() || cancelledPick;
+      return cancelDrawingModes() || cancelledPick || !!preview;
     },
     cancelOperationalLineDraw,
     commitSpecialZoneMembershipClick,

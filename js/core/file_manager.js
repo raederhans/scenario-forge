@@ -14,6 +14,8 @@ import { normalizeStrategicValuesStyle } from "./thematic/strategic_values_view_
 import { normalizeThematicWgiStyle } from "./thematic/thematic_wgi_view_model.js";
 import { normalizePopulationStyle } from "./thematic/population_spatial_view_model.js";
 import { normalizeQuickFillScope } from "./quick_fill_hierarchy.js";
+import { normalizeForces, normalizeDivisionSections } from "./divisions/model.js";
+import { normalizePlanLinks } from "./divisions/plans.js";
 // Project file manager (Phase 13)
 import {
   state as runtimeState,
@@ -289,12 +291,13 @@ function normalizeOperationGraphics(rawGraphics, { importing = false } = {}) {
       const points = Array.isArray(raw.points)
         ? raw.points.map((point) => normalizeProjectCoordinatePair(point)).filter(Boolean)
         : [];
-      if (points.length < (CLOSED_OPERATION_GRAPHIC_KINDS.has(kind) ? 3 : 2)) return null;
+      if (points.length < (kind === "rally" ? 1 : CLOSED_OPERATION_GRAPHIC_KINDS.has(kind) ? 3 : 2)) return null;
       const labelSize = normalizeOperationLabelSize(raw.labelSize);
       const stroke = normalizeProjectHexColor(raw.stroke) || null;
       return {
         id: String(raw.id || `opg_${index + 1}`).trim() || `opg_${index + 1}`,
         kind,
+        ...(raw.forcePlan ? { forcePlan: raw.forcePlan } : {}),
         label: String(raw.label || "").trim(),
         ...(labelSize !== 9 ? { labelSize } : {}),
         ...(importing || raw.flipped === true ? { flipped: raw.flipped === true } : {}),
@@ -324,6 +327,21 @@ function normalizeOperationalLines(rawLines, { importing = false } = {}) {
       const attachedCounterIds = Array.isArray(raw.attachedCounterIds)
         ? raw.attachedCounterIds.map((value) => String(value || "").trim()).filter(Boolean)
         : [];
+      const borderTags = Array.isArray(raw.borderTags) && raw.borderTags.length === 2
+        && raw.borderTags.every(tag => typeof tag === "string" && tag.length > 0 && tag.length <= 48)
+        ? raw.borderTags.map(tag => tag.trim().toUpperCase()) : null;
+      const paths = Array.isArray(raw.additionalPaths) ? raw.additionalPaths : [];
+      const metadata = Array.isArray(raw.divisionSections)
+        ? normalizeDivisionSections(raw.divisionSections, 1 + paths.length) : null;
+      const additionalPaths = [];
+      const divisionSections = metadata ? [metadata[0]] : [];
+      paths.forEach((path, i) => {
+        if (!Array.isArray(path)) return;
+        const normalized = path.map(point => normalizeProjectCoordinatePair(point)).filter(Boolean);
+        if (normalized.length < 2) return;
+        additionalPaths.push(normalized);
+        if (metadata) divisionSections.push(metadata[i + 1]);
+      });
       // operational line 这里只保留可序列化的挂接关系；
       // 真正的 counter 布局恢复留给运行时按 lineId 重新连线，避免项目文件里混入 UI 临时状态。
       return {
@@ -339,6 +357,9 @@ function normalizeOperationalLines(rawLines, { importing = false } = {}) {
         width: clamp(Number.isFinite(Number(raw.width)) ? Number(raw.width) : 0, 0, 16),
         opacity: clamp(Number.isFinite(Number(raw.opacity)) ? Number(raw.opacity) : 1, 0, 1),
         attachedCounterIds,
+        ...(borderTags ? { borderTags } : {}),
+        ...(additionalPaths.length ? { additionalPaths } : {}),
+        ...(metadata ? { divisionSections } : {}),
       };
     })
     .filter(Boolean);
@@ -506,6 +527,8 @@ class FileManager {
     if (appState.activeScenarioId === "tno_1962") {
       layerVisibility.atlantropaLayers = normalizeAtlantropaLayers(appState.atlantropaLayers);
     }
+    const operationalLines = normalizeOperationalLines(appState.operationalLines);
+    const forces = normalizeForces({ divisions: appState.divisions, headquarters: appState.headquarters, operationalLines });
     // export 的职责是把当前 runtimeState 收敛成稳定 schema。
     // 这里宁可集中做一次 normalize，也不要让读取方承担多套历史字段和 UI 派生状态。
     const payload = {
@@ -535,10 +558,11 @@ class FileManager {
       // 真实可编辑数据已经全部收口到 specialZoneLayers，避免两套 special zone 真相源并存。
       manualSpecialZones: { type: "FeatureCollection", features: [] },
       annotationView: normalizeAnnotationView(appState.annotationView),
-      operationalLines: normalizeOperationalLines(appState.operationalLines),
-      operationGraphics: normalizeOperationGraphics(appState.operationGraphics),
+      operationalLines,
+      operationGraphics: normalizePlanLinks(normalizeOperationGraphics(appState.operationGraphics), { ...forces, operationalLines }),
       mapLabels: normalizeMapLabels(appState.mapLabels),
       unitCounters: normalizeUnitCounters(appState.unitCounters),
+      ...forces,
       intensityFields: serializeIntensityFieldsState(appState.intensityFields),
       appearancePresets: serializeAppearancePresetsState(appState.appearancePresets),
       customPresets: appState.customPresets || {},
@@ -827,6 +851,9 @@ class FileManager {
     data.operationGraphics = normalizeOperationGraphics(data.operationGraphics, { importing: true });
     data.mapLabels = normalizeMapLabels(data.mapLabels, { migrateLegacy: true });
     data.unitCounters = normalizeUnitCounters(data.unitCounters);
+    Object.assign(data, normalizeForces(data));
+    data.operationGraphics = normalizePlanLinks(data.operationGraphics, data);
+    delete data.divisionEditor;
     if (!data.layerVisibility || typeof data.layerVisibility !== "object") {
       data.layerVisibility = {};
     }

@@ -2815,6 +2815,7 @@ details.card[open]:not(.editor-scenario-menu) > summary::after {
 
 .strategic-workspace-header-copy {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 6px;
   min-width: 0;
@@ -3020,6 +3021,10 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 }
 
 .strategic-command-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1h);
   min-height: var(--control-lg);
   padding: 0 14px;
   border: 1px solid var(--line-1);
@@ -3041,6 +3046,22 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 .strategic-command-btn:hover {
   transform: translateY(-1px);
   box-shadow: var(--bevel), var(--shadow-1);
+}
+
+.strategic-sample {
+  flex: none;
+  width: 72px;
+  height: 30px;
+  pointer-events: none;
+}
+.strategic-command-btn .strategic-sample {
+  width: 44px;
+  height: 20px;
+}
+:is(#operationalLineEditorHint, #operationGraphicEditorHint) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .strategic-command-btn.is-active {
@@ -3163,8 +3184,8 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 }
 
 .unit-counter-preview-shell.is-compact {
-  width: 148px;
-  min-width: 148px;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 6px;
 }
 
@@ -3181,13 +3202,10 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
   align-items: center;
 }
 
-.unit-counter-preview-actions .btn {
-  width: auto;
-  min-width: auto;
-  min-height: 0;
-}
-
-.unit-counter-detail-icon-btn {
+#rightSidebar .unit-counter-preview-actions > .unit-counter-detail-icon-btn {
+  background: var(--metal-sheen) var(--surface-raised);
+  border: 1px solid var(--line-brass);
+  color: var(--accent);
   width: 32px;
   height: 32px;
   min-width: 32px;
@@ -3280,9 +3298,9 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 
 .unit-counter-preview-body {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
   padding: 8px 10px 10px 16px;
 }
 
@@ -3292,53 +3310,28 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 }
 
 .unit-counter-preview-card.is-compact .unit-counter-preview-body {
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 8px;
+  grid-template-columns: min(48%, 76px) minmax(0, 1fr);
+  gap: 4px;
   padding: 6px 8px 8px 14px;
 }
 
 .unit-counter-preview-card.is-detail .unit-counter-preview-body {
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: min(40%, 106px) minmax(0, 1fr);
+  gap: 9px;
   padding: 10px 12px 12px 18px;
 }
 
 .unit-counter-preview-symbol {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 2px;
-  border: 1px solid rgba(17, 24, 39, 0.7);
-  background: rgba(248, 245, 235, 0.84);
-  color: #0f172a;
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.unit-counter-preview-card.is-detail .unit-counter-preview-symbol {
-  width: 58px;
-  height: 58px;
-  font-size: 0.96rem;
-}
-
-.unit-counter-preview-card.is-compact .unit-counter-preview-symbol {
-  width: 32px;
-  height: 32px;
-  font-size: var(--fs-xs);
+  display: grid;
+  place-items: center;
+  min-width: 0;
 }
 
 .unit-counter-preview-symbol svg {
-  width: 34px;
-  height: 34px;
+  display: block;
+  width: 100%;
+  height: auto;
   overflow: visible;
-}
-
-.unit-counter-preview-card.is-compact .unit-counter-preview-symbol svg {
-  width: 24px;
-  height: 24px;
 }
 
 .unit-counter-preview-copy {
@@ -3404,7 +3397,7 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 
 .unit-counter-preview-stat {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  grid-template-columns: max-content minmax(16px, 1fr) 24px;
   gap: 6px;
   align-items: center;
   font-size: var(--fs-xs);
@@ -3572,19 +3565,27 @@ body.frontline-mode-active:not(.strategic-workspace-open) .strategic-command-bar
 }
 
 .counter-editor-modal .unit-counter-detail-drawer {
+  min-width: 0;
+  gap: 8px;
+  padding: 0;
+  align-self: start;
+  border: 0;
+}
+
+.counter-editor-modal .unit-counter-grid-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.counter-editor-modal .unit-counter-grid-row label {
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: 14px;
-  padding: 16px;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  color: var(--ink-700);
 }
 
-.counter-editor-modal #unitCounterIdentityGroup {
-  grid-column: 1;
-}
-
-.counter-editor-modal #unitCounterCombatGroup,
-.counter-editor-modal #unitCounterFinishGroup {
-  grid-column: 2;
+.counter-editor-modal .unit-counter-grid-row input {
+  min-width: 0;
+  width: 100%;
 }
 
 .unit-counter-detail-block {
@@ -3754,8 +3755,9 @@ body.counter-editor-modal-open {
 
 .counter-editor-modal-body {
   display: grid;
-  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  gap: 18px;
+  grid-template-columns: minmax(260px, 336px) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 12px 18px;
   padding: 18px 24px 24px;
   align-items: start;
 }
@@ -3766,8 +3768,6 @@ body.counter-editor-modal-open {
 }
 
 .counter-editor-modal-preview {
-  position: sticky;
-  top: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -3794,6 +3794,7 @@ body.counter-editor-modal-open {
 }
 
 .counter-editor-modal-controls {
+  grid-area: 1 / 2 / 3 / 3;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3897,6 +3898,9 @@ body.counter-editor-modal-open {
 
 .counter-editor-symbol-grid {
   display: grid;
+  max-height: max(245px, calc(100vh - 390px));
+  overflow-y: auto;
+  padding: 2px;
   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
   gap: 10px;
 }
@@ -3940,7 +3944,11 @@ body.counter-editor-modal-open {
 }
 
 .counter-editor-symbol-card > svg path {
-  fill: currentColor;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: .65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .counter-editor-symbol-card-title,
@@ -4156,20 +4164,12 @@ body.developer-mode .counter-editor-hoi4-card.is-candidate {
 
   .counter-editor-modal-body {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    padding: 14px;
   }
 
-  .counter-editor-modal-preview {
-    position: static;
-  }
-
-  .counter-editor-modal .unit-counter-detail-drawer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .counter-editor-modal #unitCounterIdentityGroup,
-  .counter-editor-modal #unitCounterCombatGroup,
-  .counter-editor-modal #unitCounterFinishGroup {
-    grid-column: auto;
+  .counter-editor-modal-controls {
+    grid-area: auto;
   }
 }
 

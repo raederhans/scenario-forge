@@ -29,6 +29,7 @@ Two browser editors, one project. Nothing to install; projects are saved as file
 - **Pick a scenario** and paint the map province by province, or quick-fill whole regions. Register new countries, move capitals, and draw releasable countries from their preset borders.
 - **Change the view, not the map.** Switch between countries, factions and government types; turn on modern place names next to the historical ones.
 - **Letter the map.** Country names follow the territory you actually paint. Add your own straight or curved map text, frontlines and the scenario's preset defensive lines.
+- **Deploy divisions.** Start with an opening roster or place your own units. Organize the command chain, stack and move divisions, and preview positions along a border or a hand-drawn front. [Guide in Chinese](docs/divisions-and-frontlines.zh-CN.md)
 - **Read the scenario's own data.** Colour historical scenarios by starting population, resources or core territory (and factories in HOI4), and add roads, rail, terrain, rivers, night lights and ocean depth.
 - **Keep and share your work.** Projects autosave in the browser and save as files. Export PNG or JPG at up to 4×, or share an editable project by link. English and Chinese interface.
 

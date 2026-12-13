@@ -40,10 +40,18 @@ const EXPORT_TEXT_LAYER_VIEW_MODELS = Object.freeze([
 const EXPORT_TEXT_LAYER_IDS = Object.freeze(EXPORT_TEXT_LAYER_VIEW_MODELS.map((layer) => layer.id));
 const EXPORT_TEXT_LAYER_MODEL_BY_ID = new Map(EXPORT_TEXT_LAYER_VIEW_MODELS.map((layer) => [layer.id, layer]));
 const EXPORT_ANNOTATION_FAMILY_VIEW_MODELS = Object.freeze([
-  Object.freeze({ id: "operational-lines", label: "Operational lines", selector: ".operational-lines-layer .operational-line" }),
-  Object.freeze({ id: "operation-graphics", label: "Operation graphics", selector: ".operation-graphics-layer .operation-graphic" }),
-  Object.freeze({ id: "unit-counters", label: "Unit counters", selector: ".unit-counters-layer .unit-counter" }),
+  Object.freeze({ id: "operational-lines", label: "Operational lines", layer: ".operational-lines-layer", marker: ".operational-line" }),
+  Object.freeze({ id: "operation-graphics", label: "Operation graphics", layer: ".operation-graphics-layer", marker: ".operation-graphic" }),
+  Object.freeze({ id: "unit-counters", label: "Unit counters", layer: ".unit-counters-layer", marker: ".unit-counter" }),
+  Object.freeze({ id: "divisions", label: "Division markers", layer: ".division-layer", marker: ".division-marker" }),
+  Object.freeze({ id: "headquarters", label: "Command markers", layer: ".division-layer", marker: ".division-hq-marker" }),
 ]);
+export const EXPORT_SVG_TRANSIENT_SELECTOR = [
+  "[data-strategic-transient]", "[data-division-transient]", ".operation-graphics-editor-layer",
+  ".division-highlight", ".division-caption", ".division-preview", ".division-command-links", ".division-move-preview",
+  ".operational-line-hit", ".operation-graphic-hit",
+].join(", ");
+export const EXPORT_SVG_ANNOTATION_MARKER_SELECTOR = EXPORT_ANNOTATION_FAMILY_VIEW_MODELS.map(family => family.marker).join(", ");
 const EXPORT_BAKE_OUTPUT_MODELS = Object.freeze([
   Object.freeze({ id: "color", name: "Color bake", summary: "Base color and scenario fills" }),
   Object.freeze({ id: "line", name: "Line bake", summary: "Borders and line effects" }),
@@ -125,13 +133,33 @@ function normalizeExportWorkbenchTextVisibility(value, includeTextLayer = true, 
   );
 }
 
+export function isExportSvgNodeVisible(node, mapSvg) {
+  for (let element = node; element; element = element.parentElement) {
+    const display = element.style?.display || element.getAttribute("display");
+    const visibility = element.style?.visibility || element.getAttribute("visibility");
+    const opacity = element.style?.opacity || element.getAttribute("opacity");
+    if (display === "none" || visibility === "hidden" || visibility === "collapse"
+      || (opacity && (Number(opacity) === 0 || opacity === "0%"))
+      || element.hasAttribute("hidden") || element.classList.contains("hidden")
+      || element.matches(EXPORT_SVG_TRANSIENT_SELECTOR)) return false;
+    if (element === mapSvg) break;
+  }
+  return true;
+}
+
 function getExportAnnotationFamilyCounts(mapSvg = null) {
-  return Object.fromEntries(
-    EXPORT_ANNOTATION_FAMILY_VIEW_MODELS.map((family) => [
-      family.id,
-      mapSvg ? mapSvg.querySelectorAll(family.selector).length : 0,
-    ])
-  );
+  const viewport = mapSvg?.querySelector(".viewport-layer");
+  const counts = EXPORT_ANNOTATION_FAMILY_VIEW_MODELS.map(({ id, layer, marker }) => {
+    let count = 0;
+    for (const child of viewport?.children || []) {
+      if (!child.matches(layer) || !isExportSvgNodeVisible(child, mapSvg)) continue;
+      for (const node of child.querySelectorAll(marker)) {
+        if (isExportSvgNodeVisible(node, child)) count++;
+      }
+    }
+    return [id, count];
+  });
+  return Object.fromEntries(counts);
 }
 
 function getExportAnnotationCountSummary(mapSvg = null) {
@@ -316,8 +344,8 @@ function createExportWorkbenchController({
     return parts.join(" · ");
   };
 
-  const getExportTextLayerEntries = () => {
-    const mapSvg = document.getElementById("map-svg");
+  const getExportTextLayerEntries = (exportUi) => {
+    const mapSvg = exportUi.textVisibility?.["svg-annotations"] !== false ? document.getElementById("map-svg") : null;
     const annotationSummary = getExportAnnotationCountSummary(mapSvg);
     return [
       {
@@ -344,7 +372,7 @@ function createExportWorkbenchController({
       .map((layerId) => EXPORT_MAIN_LAYER_MODEL_BY_ID.get(layerId))
       .filter((entry) => entry && exportUi.visibility?.[entry.id] !== false)
       .map((entry) => ({ id: entry.id, label: entry.name }));
-    const textEntries = getExportTextLayerEntries()
+    const textEntries = getExportTextLayerEntries(exportUi)
       .filter((entry) => exportUi.textVisibility?.[entry.id] !== false)
       .map((entry) => ({ id: entry.id, label: entry.name }));
     return [...mainEntries, ...textEntries];
@@ -515,7 +543,7 @@ function createExportWorkbenchController({
         .join(" · ");
       return summary || t("No strategic annotations currently visible", "ui");
     };
-    getExportTextLayerEntries().forEach((entry) => {
+    getExportTextLayerEntries(exportUi).forEach((entry) => {
       const item = document.createElement("div");
       item.className = "export-workbench-layer-item";
       item.dataset.exportTextLayerId = entry.id;

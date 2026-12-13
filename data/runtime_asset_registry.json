@@ -26,6 +26,31 @@
       "role": "scenario_annotation_pack",
       "description": "Editable scenario annotations for tno_1962."
     },
+    "division_roster_hoi4_1936": {
+      "url": "data/operational_presets/divisions/hoi4_1936.json",
+      "role": "division_roster",
+      "description": "Optional opening army roster and command links for the 1936 scenario."
+    },
+    "division_roster_hoi4_1939": {
+      "url": "data/operational_presets/divisions/hoi4_1939.json",
+      "role": "division_roster",
+      "description": "Optional opening army roster and command links for the 1939 scenario."
+    },
+    "division_roster_hoi4_1936_expanded": {
+      "url": "data/operational_presets/divisions/hoi4_1936.expanded.json",
+      "role": "division_roster",
+      "description": "Alternative 1936 opening roster with the selected expansion rules."
+    },
+    "division_roster_hoi4_1939_expanded": {
+      "url": "data/operational_presets/divisions/hoi4_1939.expanded.json",
+      "role": "division_roster",
+      "description": "Alternative 1939 opening roster with the selected expansion rules."
+    },
+    "division_roster_tno_1962": {
+      "url": "data/operational_presets/divisions/tno_1962.json",
+      "role": "division_roster",
+      "description": "Optional opening army roster for the 1962 alternate-history scenario."
+    },
     "build_manifest": {
       "url": "data/manifest.json",
       "role": "build_manifest",

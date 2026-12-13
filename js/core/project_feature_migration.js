@@ -100,6 +100,15 @@ export function planProjectFeatureMigration(data, { manifest, validFeatureIds } 
       } } : {}),
     }));
   }
+  for (const key of ["divisions", "headquarters"]) {
+    if (!Array.isArray(data[key]) || !data[key].some(row => isRecord(row?.anchor))) continue;
+    auxiliary[key] = data[key].map((division) => !isRecord(division?.anchor) ? division : ({
+      ...division,
+      anchor: { ...division.anchor,
+        featureId: remapAnchor(division.anchor.featureId, `${key}.${division.id}.anchor.featureId`),
+      },
+    }));
+  }
   let migratedEntries = 0;
   function remap(entries, field) {
     const result = {};

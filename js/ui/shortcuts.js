@@ -17,6 +17,7 @@ import { getActiveModal } from "./ui_contract.js";
 import {
   cancelMapPointPick,
   cancelSelectionMarquee,
+  cancelDivisionGesture,
   closeTerritoryInteraction,
   clearDevSelection,
   cancelActiveStrategicInteractionModes,
@@ -140,7 +141,8 @@ function initShortcuts({ pan = panMapByPixels, cancelMarquee = cancelSelectionMa
 
   window.addEventListener("keydown", (event) => {
     if (event.defaultPrevented) return;
-    if (event.key === "Escape" && (cancelMarquee() || cancelMapPointPick())) {
+    if (event.key === "Escape" && (cancelMarquee() || cancelMapPointPick()
+      || (runtimeState.divisionEditor?.active && !getActiveModal() && cancelDivisionGesture()))) {
       event.preventDefault();
       return;
     }

@@ -118,7 +118,7 @@ export function refreshUnitCounterIdentitySection({
   } = elements;
   syncSelectOptions(unitCounterPresetSelect, getSidebarUnitCounterPresetOptions(model.effectivePresetId).map((preset) => ({
     value: preset.id,
-    label: `${preset.label} · ${preset.shortCode}`,
+    label: `${t(preset.label, "ui")} · ${preset.shortCode}`,
   })), {
     value: model.effectivePresetId,
     signatureKey: "presetOptionsSignature",
@@ -262,6 +262,7 @@ export function refreshUnitCounterCombatSection({
     const value = String(button.dataset.value || "").trim().toLowerCase();
     const active = model.effectiveCombatState.statsPresetId !== "random" && value === model.effectiveCombatState.statsPresetId;
     button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
     button.setAttribute("aria-pressed", active ? "true" : "false");
   });
   unitCounterOrganizationInput && (unitCounterOrganizationInput.value = String(model.effectiveCombatState.organizationPct));

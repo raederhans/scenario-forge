@@ -162,7 +162,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Armed Forces"
   },
   "AUTO": {
-    "zh": "汽车",
+    "zh": "自动",
     "en": "AUTO"
   },
   "Abandoned": {
@@ -997,7 +997,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Apply a subtle overlay texture for a vintage map feel."
   },
   "Apply a symbol, then return to the map to continue placement or edit the selected counter live.": {
-    "zh": "应用符号，然后返回地图以继续放置或实时编辑所选计数器。",
+    "zh": "应用军标后，回到地图继续放置或编辑所选兵牌。",
     "en": "Apply a symbol, then return to the map to continue placement or edit the selected counter live."
   },
   "Apply appearance preset": {
@@ -1081,7 +1081,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Atlas Only"
   },
   "Attached counters will fall back to province or free anchors.": {
-    "zh": "附属计数器将回退到省份锚点或自由锚点。",
+    "zh": "挂在这条线上的兵牌会回到原来的省份或手动位置。",
     "en": "Attached counters will fall back to province or free anchors."
   },
   "Attack": {
@@ -1105,7 +1105,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Authoritarian monarchism"
   },
   "Auto": {
-    "zh": "汽车",
+    "zh": "自动",
     "en": "Auto"
   },
   "Auto Contrast": {
@@ -1113,7 +1113,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Auto Contrast"
   },
   "Auto from placement": {
-    "zh": "自动从展示位置开始",
+    "zh": "按落点自动判定",
     "en": "Auto from placement"
   },
   "Auto-Fill": {
@@ -1421,7 +1421,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Before editing, look at the chips at the top of the map. Mode shows the active tool, View shows the map state you are seeing, and Split shows how many countries have split ownership. If any chip looks wrong, switch to the correct scenario or project first."
   },
   "Before export, make sure Strategic annotations are enabled and no line, label, or counter hides the country you want to show.": {
-    "zh": "导出前确认战略标注已开启，并且线条、标签或计数器没有遮住要展示的国家。",
+    "zh": "导出前请确认已开启战略标注，线条、标签和兵牌没有遮住要展示的国家。",
     "en": "Before export, make sure Strategic annotations are enabled and no line, label, or counter hides the country you want to show."
   },
   "Before sending files out, keep one editable project JSON and one exported output from the same reviewed state. This keeps later fixes traceable.": {
@@ -1545,11 +1545,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Browse All Colors"
   },
   "Browse Hearts of Iron IV counter icons.": {
-    "zh": "浏览《钢铁雄心 IV》的单位计数器图标。",
+    "zh": "浏览《钢铁雄心 IV》兵牌图标。",
     "en": "Browse Hearts of Iron IV counter icons."
   },
   "Browse symbols, tune combat state, and preview the selected counter in one place.": {
-    "zh": "浏览符号、调整战斗状态并在一处预览选定的计数器。",
+    "zh": "选择军标，调整状态条，预览所选兵牌。",
     "en": "Browse symbols, tune combat state, and preview the selected counter in one place."
   },
   "Browse the full palette library for manual work and palette reference.": {
@@ -2304,7 +2304,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Close Workspace"
   },
   "Close counter editor": {
-    "zh": "关闭计数器编辑器",
+    "zh": "关闭兵牌编辑器",
     "en": "Close counter editor"
   },
   "Close export workbench": {
@@ -2852,27 +2852,27 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Could not restore {resource}."
   },
   "Counter Editor": {
-    "zh": "计数器编辑器",
+    "zh": "兵牌编辑器",
     "en": "Counter Editor"
   },
   "Counter Label": {
-    "zh": "计数器标签",
+    "zh": "兵牌标签",
     "en": "Counter Label"
   },
   "Counter Scale": {
-    "zh": "计数器秤",
+    "zh": "兵牌大小",
     "en": "Counter Scale"
   },
   "Counter fill color": {
-    "zh": "计数器填充色",
+    "zh": "兵牌底色",
     "en": "Counter fill color"
   },
   "Counter fill swatch": {
-    "zh": "计数器填充色样本",
+    "zh": "底色样本",
     "en": "Counter fill swatch"
   },
   "Counters should read like map pieces first. Keep only unit, nation, echelon, and label in the fast path.": {
-    "zh": "计数器应首先像地图棋子一样易读。在快速路径中只保留单位、国家、梯队和标签。",
+    "zh": "快速编辑只显示兵种、国家、编制层级和标签。",
     "en": "Counters should read like map pieces first. Keep only unit, nation, echelon, and label in the fast path."
   },
   "Countries": {
@@ -3028,7 +3028,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Create operational line"
   },
   "Create operational lines, operation graphics, and unit counters as project-local strategic annotations for export and handoff.": {
-    "zh": "绘制作战线、行动图形和单位计数器，随项目保存并可导出。",
+    "zh": "绘制作战线和行动图形，放置兵牌。标注随项目保存，也可以导出。",
     "en": "Draw operational lines, operation graphics, and unit counters. Save them with the project or export them."
   },
   "Critical checks": {
@@ -3280,7 +3280,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Delete"
   },
   "Delete Counter": {
-    "zh": "删除计数器",
+    "zh": "删除兵牌",
     "en": "Delete Counter"
   },
   "Delete Empty District": {
@@ -3356,7 +3356,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Delete the selected special region?"
   },
   "Delete the selected unit counter?": {
-    "zh": "删除所选单位计数器？",
+    "zh": "删除所选兵牌？",
     "en": "Delete the selected unit counter?"
   },
   "Delete this city": {
@@ -3364,7 +3364,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Delete this city"
   },
   "Delete unit counter": {
-    "zh": "删除兵棋",
+    "zh": "删除兵牌",
     "en": "Delete unit counter"
   },
   "Delete zone layer": {
@@ -3752,7 +3752,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Offensive Line"
   },
   "Draw Spearhead Line": {
-    "zh": "穿插线",
+    "zh": "突击线",
     "en": "Spearhead Line"
   },
   "Draw operation graphic": {
@@ -3904,7 +3904,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Edit tools"
   },
   "Edit unit counter": {
-    "zh": "编辑兵棋",
+    "zh": "编辑兵牌",
     "en": "Edit unit counter"
   },
   "Edit vertices and style.": {
@@ -5250,7 +5250,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Frontline rendering is disabled until you explicitly enable it for this project."
   },
   "Frontline: This section combines the derived frontline overlay with the project-local strategic workspace. Use the first for fast conflict-edge reading and the second for operational lines, graphics, and unit counters.": {
-    "zh": "前线：这里同时管理场景推导前线叠加层和项目本地战略工作区。前者用于快速查看冲突边界，后者用于绘制作战线、图形和单位计数器。",
+    "zh": "在前线面板查看剧本中的冲突边界，或在战略工作区绘制作战线、行动图形和兵牌。",
     "en": "Frontline: This section combines the derived frontline overlay with the project-local strategic workspace. Use the first for fast conflict-edge reading and the second for operational lines, graphics, and unit counters."
   },
   "Frontlines & Annotations": {
@@ -5262,7 +5262,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Frontlines and strategic annotations workspace."
   },
   "Full Counter Preview": {
-    "zh": "完整计数器预览",
+    "zh": "兵牌预览",
     "en": "Full Counter Preview"
   },
   "Full official": {
@@ -5290,7 +5290,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "GNI per capita"
   },
   "Game renderer keeps the lighter counter style and uses a short internal code or abbreviation.": {
-    "zh": "游戏渲染器保留更简洁的计数器样式，并使用简短的内部代码或缩写。",
+    "zh": "游戏风格的兵牌用军标和缩写表示兵种。",
     "en": "Game renderer keeps the lighter counter style and uses a short internal code or abbreviation."
   },
   "Game renderer uses short codes like HQ or ARM. MILSTD expects a SIDC string.": {
@@ -5962,7 +5962,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Interior groups built"
   },
   "Internal": {
-    "zh": "内部的",
+    "zh": "内置军标",
     "en": "Internal"
   },
   "Internal Borders": {
@@ -6078,7 +6078,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Keep Current Project"
   },
   "Keep Strategic annotations enabled when frontlines, operational graphics, or unit counters must appear in the final output.": {
-    "zh": "最终输出需要前线、作战图形或单位计数器时，保持战略标注开启。",
+    "zh": "如需导出前线、行动图形或兵牌，请开启战略标注。",
     "en": "Keep Strategic annotations enabled when frontlines, operational graphics, or unit counters must appear in the final output."
   },
   "Keep a working reference visible while you line up opacity, scale, and offsets.": {
@@ -6510,7 +6510,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Line style + hue"
   },
   "Lines, graphics and unit counters are saved with the project and included in exports.": {
-    "zh": "作战线、图形和单位标记随项目保存，并包含在导出中。",
+    "zh": "作战线、行动图形和兵牌随项目保存，导出时一并绘制。",
     "en": "Lines, graphics and unit counters are saved with the project and included in exports."
   },
   "Link Lakes To Ocean": {
@@ -7417,7 +7417,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Move map label"
   },
   "Move unit counter": {
-    "zh": "移动兵棋",
+    "zh": "移动兵牌",
     "en": "Move unit counter"
   },
   "Move up": {
@@ -7905,7 +7905,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "No transport schema loaded yet"
   },
   "No unit counters": {
-    "zh": "没有单位计数器",
+    "zh": "暂无兵牌",
     "en": "No unit counters"
   },
   "No visual overrides to clear.": {
@@ -7981,7 +7981,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Nudge selected map label"
   },
   "ORG": {
-    "zh": "奥格",
+    "zh": "组织度",
     "en": "ORG"
   },
   "OSM / Geofabrik Japan and N06.": {
@@ -8141,7 +8141,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Open Workspace"
   },
   "Open counter editor": {
-    "zh": "打开计数器编辑器",
+    "zh": "打开兵牌编辑器",
     "en": "Open counter editor"
   },
   "Open development workspace": {
@@ -8205,7 +8205,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Open the right-side Inspector and confirm that the selected country is the one you actually want to edit."
   },
   "Open the strategic workspace, draw operational lines and graphics, then place unit counters and save the project.": {
-    "zh": "打开战略工作区，绘制作战线和行动图形，再放置单位计数器并保存项目。",
+    "zh": "打开战略工作区，绘制作战线和行动图形，再放置兵牌并保存项目。",
     "en": "Open the strategic workspace, draw operational lines and graphics, then place unit counters and save the project."
   },
   "Open the transport workbench for transport preview, layer order, diagnostics, and apply-to-map controls.": {
@@ -8233,11 +8233,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Operation graphics"
   },
   "Operation graphics and unit counters stay in the same frontline workspace and remain project-local.": {
-    "zh": "行动图形和单位计数器保留在同一前线工作区内，并且仅保存在当前项目中。",
+    "zh": "行动图形和兵牌都在前线工作区编辑，仅随当前项目保存。",
     "en": "Operation graphics and unit counters stay in the same frontline workspace and remain project-local."
   },
   "Operation graphics and unit counters stay project-local.": {
-    "zh": "行动图形和单位计数器仅保存在当前项目中。",
+    "zh": "行动图形和兵牌仅随当前项目保存。",
     "en": "Operation graphics and unit counters stay project-local."
   },
   "Operational Lines": {
@@ -8253,7 +8253,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Operational lines"
   },
   "Operational lines, graphics, counters, and other SVG overlays": {
-    "zh": "作战线、图形、计数器和其他 SVG 叠加",
+    "zh": "作战线、行动图形、兵牌和其他 SVG 叠加层",
     "en": "Operational lines, graphics, counters, and other SVG overlays"
   },
   "Operator type": {
@@ -8707,11 +8707,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Place map text"
   },
   "Place unit counter": {
-    "zh": "放置兵棋",
+    "zh": "放置兵牌",
     "en": "Place unit counter"
   },
   "Placed Counters": {
-    "zh": "已放置计数器",
+    "zh": "已放置的兵牌",
     "en": "Placed Counters"
   },
   "Placing on map": {
@@ -9263,7 +9263,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Project-local battle planning tools."
   },
   "Project-local lines, graphics, and unit counters for export.": {
-    "zh": "用于导出的项目本地作战线、作战图形和单位计数器。",
+    "zh": "导出当前项目中的作战线、行动图形和兵牌。",
     "en": "Project-local lines, graphics, and unit counters for export."
   },
   "Promote To Shared Template": {
@@ -9871,7 +9871,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Review focus"
   },
   "Review imported Hearts of Iron IV counter icons. This library is read-only for now.": {
-    "zh": "查看导入的钢铁雄心 IV 计数器图标。该库目前是只读的。",
+    "zh": "查看已导入的《钢铁雄心 IV》兵牌图标。此图标库目前仅供浏览。",
     "en": "Review imported Hearts of Iron IV counter icons. This library is read-only for now."
   },
   "Review industrial sites from the selected source track.": {
@@ -10303,7 +10303,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Scenario Actions change political ownership and dynamic borders. Use Visual Adjustments for color-only edits."
   },
   "Scenario Actions, Quick Fill, special zones, frontlines, operational graphics, and unit counters help you move from single-country edits to a readable campaign map.": {
-    "zh": "场景操作、快速填充、特殊区域、前线、行动图形和单位计数器，可以把单国编辑推进成可读的战役地图。",
+    "zh": "通过剧本操作、快速填充、特殊区域、前线、行动图形和兵牌，可以从编辑一个国家开始，逐步绘制战役地图。",
     "en": "Scenario Actions, Quick Fill, special zones, frontlines, operational graphics, and unit counters help you move from single-country edits to a readable campaign map."
   },
   "Scenario Audit": {
@@ -10583,7 +10583,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search commands"
   },
   "Search counter presets, then apply one to the editor.": {
-    "zh": "搜索单位计数器预设，再应用到编辑器。",
+    "zh": "搜索兵牌预设，选中后应用到编辑器。",
     "en": "Search counter presets, then apply one to the editor."
   },
   "Search countries": {
@@ -10635,7 +10635,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Search symbols."
   },
   "Search the internal counter catalog, then apply a preset back into the editor.": {
-    "zh": "搜索内部计数器目录，然后将预设应用回编辑器。",
+    "zh": "搜索内置兵牌，选中后应用到编辑器。",
     "en": "Search the internal counter catalog, then apply a preset back into the editor."
   },
   "Search...": {
@@ -11822,7 +11822,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Symbol / Code"
   },
   "Symbol Browser": {
-    "zh": "符号浏览器",
+    "zh": "军标库",
     "en": "Symbol Browser"
   },
   "Symbol treatment for major stations.": {
@@ -12358,7 +12358,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "This removes the selected manual zone from the current project. You can undo the deletion from history."
   },
   "This removes the selected project-local counter from the map.": {
-    "zh": "这会从地图中移除当前项目中的所选计数器。",
+    "zh": "将从当前项目的地图上移除所选兵牌。",
     "en": "This removes the selected project-local counter from the map."
   },
   "This replaces the current map. Nothing of yours is uploaded. Only open links you trust.": {
@@ -12778,11 +12778,11 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Union with layer"
   },
   "Unit Counters": {
-    "zh": "单位计数器",
+    "zh": "手工兵牌",
     "en": "Unit Counters"
   },
   "Unit counters": {
-    "zh": "单位计数器",
+    "zh": "手工兵牌",
     "en": "Unit counters"
   },
   "United Kingdom": {
@@ -12934,7 +12934,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Use Fill for individual subdivisions, Quick Fill for groups and Brush for a continuous stroke."
   },
   "Use Frontline after you apply a scenario. This section combines the derived conflict overlay with the project-local strategic workspace for operational lines, graphics, and unit counters.": {
-    "zh": "先应用场景，再使用 Frontline。这个区块同时管理 derived conflict overlay 和 project-local strategic workspace，用于 operational lines、graphics 和 unit counters。",
+    "zh": "应用剧本后，在前线面板查看冲突边界。可以在战略工作区绘制作战线和行动图形，放置兵牌。",
     "en": "Use Frontline after you apply a scenario. This section combines the derived conflict overlay with the project-local strategic workspace for operational lines, graphics, and unit counters."
   },
   "Use Guide for workflow steps and Reference for visual alignment. Both stay in the Project tab so you can check instructions without losing context.": {
@@ -13018,7 +13018,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "Use the center frame to drag families into the order you want future transport layers to draw."
   },
   "Use the gear button for the full counter editor.": {
-    "zh": "使用完整计数器编辑器的齿轮按钮。",
+    "zh": "点齿轮打开兵牌编辑器。",
     "en": "Use the gear button for the full counter editor."
   },
   "Use the network and status controls to focus the review.": {
@@ -13482,7 +13482,7 @@ export const UI_COPY_CATALOG = Object.freeze({
     "en": "companion actions"
   },
   "counters": {
-    "zh": "个计数器",
+    "zh": "张兵牌",
     "en": "counters"
   },
   "e.g. Buffer Zone A...": {
@@ -13771,8 +13771,1332 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "生成模式",
     "en": "Generation Mode"
   },
+  "Forces": {
+    "zh": "部队",
+    "en": "Forces"
+  },
+  "Divisions": {
+    "zh": "师级部队",
+    "en": "Divisions"
+  },
+  "Divisions & command": {
+    "zh": "部队与指挥链",
+    "en": "Divisions & command"
+  },
+  "Adjusted location": {
+    "zh": "地块校正",
+    "en": "Adjusted location"
+  },
+  "All divisions": {
+    "zh": "全部师",
+    "en": "All divisions"
+  },
+  "Army": {
+    "zh": "集团军",
+    "en": "Army"
+  },
+  "Army Group {number}": {
+    "zh": "第 {number} 集团军群",
+    "en": "Army Group {number}"
+  },
+  "Army group": {
+    "zh": "集团军群",
+    "en": "Army group"
+  },
+  "Army {number}": {
+    "zh": "第 {number} 集团军",
+    "en": "Army {number}"
+  },
+  "Assign to front": {
+    "zh": "指派到前线",
+    "en": "Assign to front"
+  },
+  "Assigned divisions will stay at their current locations.": {
+    "zh": "已指派的部队将留在原地。",
+    "en": "Assigned divisions will stay at their current locations."
+  },
+  "Assigned without moving. Use Deploy along front to reposition.": {
+    "zh": "已指派，驻地不变。点击「沿线部署」可调整位置。",
+    "en": "Assigned without moving. Use Deploy along front to reposition."
+  },
+  "Awaiting placement": {
+    "zh": "待部署",
+    "en": "Awaiting placement"
+  },
+  "Borders unavailable. Draw a front on the map.": {
+    "zh": "暂时无法读取国界，可在地图上绘制前线。",
+    "en": "Borders unavailable. Draw a front on the map."
+  },
+  "Change command": {
+    "zh": "调整隶属",
+    "en": "Change command"
+  },
+  "Choose a front": {
+    "zh": "选择前线",
+    "en": "Choose a front"
+  },
+  "Choose a front or draw one on the map.": {
+    "zh": "选择现有前线，或在地图上绘制。",
+    "en": "Choose a front or draw one on the map."
+  },
+  "Choose a land parcel for the division.": {
+    "zh": "请选择陆地地块。",
+    "en": "Choose a land parcel for the division."
+  },
+  "Clear selection": {
+    "zh": "取消选择",
+    "en": "Clear selection"
+  },
+  "Click a land parcel to place the division. Units on the same parcel stack.": {
+    "zh": "点击陆地放置部队。放在同一地块的师会堆叠。",
+    "en": "Click a land parcel to place the division. Units on the same parcel stack."
+  },
+  "Click land to move the selected divisions. Esc cancels.": {
+    "zh": "点击陆地移动所选部队，按 Esc 取消。",
+    "en": "Click land to move the selected divisions. Esc cancels."
+  },
+  "Click land to place the division. Esc cancels.": {
+    "zh": "点击陆地放置该师，按 Esc 取消。",
+    "en": "Click land to place the division. Esc cancels."
+  },
+  "Click to add points. {count} placed. Double-click to finish.": {
+    "zh": "已放置 {count} 个点。点击添加，双击完成。",
+    "en": "Click to add points. {count} placed. Double-click to finish."
+  },
+  "Command chain": {
+    "zh": "指挥链",
+    "en": "Command chain"
+  },
+  "Command level": {
+    "zh": "指挥层级",
+    "en": "Command level"
+  },
+  "Command updated for {count} divisions.": {
+    "zh": "已调整 {count} 个师的隶属关系。",
+    "en": "Command updated for {count} divisions."
+  },
+  "Commander": {
+    "zh": "指挥官",
+    "en": "Commander"
+  },
+  "Corps": {
+    "zh": "军",
+    "en": "Corps"
+  },
+  "Corps {number}": {
+    "zh": "第 {number} 军",
+    "en": "Corps {number}"
+  },
+  "Delete frontline": {
+    "zh": "删除前线",
+    "en": "Delete frontline"
+  },
+  "Deploy along front": {
+    "zh": "沿线部署",
+    "en": "Deploy along front"
+  },
+  "Deploy moves all assigned divisions of this country along the line.": {
+    "zh": "沿线部署会移动本国指派到这条前线的所有师。",
+    "en": "Deploy moves all assigned divisions of this country along the line."
+  },
+  "Deployed {count} divisions.": {
+    "zh": "已沿线部署 {count} 个师。",
+    "en": "Deployed {count} divisions."
+  },
+  "Detach from front": {
+    "zh": "解除指派",
+    "en": "Detach from front"
+  },
+  "Detached. Positions kept.": {
+    "zh": "已解除指派，驻地不变。",
+    "en": "Detached. Positions kept."
+  },
+  "Disband headquarters": {
+    "zh": "撤销司令部",
+    "en": "Disband headquarters"
+  },
+  "Division list": {
+    "zh": "师名册",
+    "en": "Division list"
+  },
+  "Division name": {
+    "zh": "师名",
+    "en": "Division name"
+  },
+  "Division type": {
+    "zh": "兵种",
+    "en": "Division type"
+  },
+  "Division {number}": {
+    "zh": "第 {number} 师",
+    "en": "Division {number}"
+  },
+  "Drag a vertex on the map, then deploy again to update positions.": {
+    "zh": "在地图上拖动顶点调整前线，再次沿线部署可更新驻地。",
+    "en": "Drag a vertex on the map, then deploy again to update positions."
+  },
+  "Draw on map": {
+    "zh": "手绘前线",
+    "en": "Draw on map"
+  },
+  "Edit division": {
+    "zh": "编辑师",
+    "en": "Edit division"
+  },
+  "Edit frontline": {
+    "zh": "编辑前线",
+    "en": "Edit frontline"
+  },
+  "Edit headquarters": {
+    "zh": "编辑司令部",
+    "en": "Edit headquarters"
+  },
+  "Filter divisions": {
+    "zh": "筛选部队",
+    "en": "Filter divisions"
+  },
+  "Form HQ with selection": {
+    "zh": "用所选师组建司令部",
+    "en": "Form HQ with selection"
+  },
+  "Front {number}": {
+    "zh": "第 {number} 前线",
+    "en": "Front {number}"
+  },
+  "Frontline name": {
+    "zh": "前线名称",
+    "en": "Frontline name"
+  },
+  "Frontlines": {
+    "zh": "前线",
+    "en": "Frontlines"
+  },
+  "Generated name": {
+    "zh": "生成师名",
+    "en": "Generated name"
+  },
+  "Generated grouping": {
+    "zh": "自动编组",
+    "en": "Generated grouping"
+  },
+  "Headquarters name": {
+    "zh": "司令部名称",
+    "en": "Headquarters name"
+  },
+  "Inspect HQ": {
+    "zh": "查看上级",
+    "en": "Inspect HQ"
+  },
+  "Load all": {
+    "zh": "加入全部",
+    "en": "Load all"
+  },
+  "Load an opening roster or place a division on the map.": {
+    "zh": "可载入开局名册，也可以手动放置一个师。",
+    "en": "Load an opening roster or place a division on the map."
+  },
+  "Load country": {
+    "zh": "加入本国",
+    "en": "Load country"
+  },
+  "Loaded {count} divisions.": {
+    "zh": "已加入 {count} 个师。",
+    "en": "Loaded {count} divisions."
+  },
+  "Matched location": {
+    "zh": "地名匹配",
+    "en": "Matched location"
+  },
+  "Move": {
+    "zh": "移动",
+    "en": "Move"
+  },
+  "Name list": {
+    "zh": "名称池",
+    "en": "Name list"
+  },
+  "Nearby · {count} divisions": {
+    "zh": "附近 · {count} 个师",
+    "en": "Nearby · {count} divisions"
+  },
+  "Neighboring country": {
+    "zh": "邻国",
+    "en": "Neighboring country"
+  },
+  "New frontline": {
+    "zh": "新建前线",
+    "en": "New frontline"
+  },
+  "New headquarters": {
+    "zh": "新建司令部",
+    "en": "New headquarters"
+  },
+  "No land found along this front. Adjust the line or zoom in.": {
+    "zh": "沿线没有找到可用陆地，请调整前线或放大地图。",
+    "en": "No land found along this front. Adjust the line or zoom in."
+  },
+  "No matching divisions.": {
+    "zh": "没有符合条件的师。",
+    "en": "No matching divisions."
+  },
+  "No shared land border found. Draw a front on the map.": {
+    "zh": "未找到相接的陆地边界，可手绘前线。",
+    "en": "No shared land border found. Draw a front on the map."
+  },
+  "On front": {
+    "zh": "已指派",
+    "en": "On front"
+  },
+  "On this front": {
+    "zh": "当前前线",
+    "en": "On this front"
+  },
+  "Only this country": {
+    "zh": "仅显示本国",
+    "en": "Only this country"
+  },
+  "Only unassigned divisions are grouped. Generated names are marked in the tree.": {
+    "zh": "只编入尚无上级的师。指挥树会标明自动生成的编组。",
+    "en": "Only unassigned divisions are grouped. Generated names are marked in the tree."
+  },
+  "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions.": {
+    "zh": "开局驻地由原省份换算而来。按驻地生成的指挥关系可自由调整。",
+    "en": "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions."
+  },
+  "Opening roster": {
+    "zh": "开局名册",
+    "en": "Opening roster"
+  },
+  "Opening roster unavailable.": {
+    "zh": "开局名册读取失败。",
+    "en": "Opening roster unavailable."
+  },
+  "Opening roster · {country} {count} / {total}": {
+    "zh": "开局名册 · {country} {count} / 共 {total} 师",
+    "en": "Opening roster · {country} {count} / {total}"
+  },
+  "Organize by location": {
+    "zh": "按驻地自动编组",
+    "en": "Organize by location"
+  },
+  "Place a division to begin.": {
+    "zh": "可以先在地图上放置一个师。",
+    "en": "Place a division to begin."
+  },
+  "Place division": {
+    "zh": "放置新师",
+    "en": "Place division"
+  },
+  "Place on map": {
+    "zh": "在地图上放置",
+    "en": "Place on map"
+  },
+  "Preset lines": {
+    "zh": "预设防线",
+    "en": "Preset lines"
+  },
+  "Projected location": {
+    "zh": "投影估算",
+    "en": "Projected location"
+  },
+  "Reading opening roster…": {
+    "zh": "正在读取开局名册…",
+    "en": "Reading opening roster…"
+  },
+  "Reading shared borders…": {
+    "zh": "正在读取相邻国界…",
+    "en": "Reading shared borders…"
+  },
+  "Remove divisions": {
+    "zh": "移除部队",
+    "en": "Remove divisions"
+  },
+  "Remove the selected divisions from this project?": {
+    "zh": "从当前项目移除所选部队？",
+    "en": "Remove the selected divisions from this project?"
+  },
+  "Save changes": {
+    "zh": "保存修改",
+    "en": "Save changes"
+  },
+  "Save headquarters": {
+    "zh": "保存司令部",
+    "en": "Save headquarters"
+  },
+  "Search units or headquarters": {
+    "zh": "搜索部队、驻地或司令部",
+    "en": "Search units or headquarters"
+  },
+  "Select a division or a headquarters. Shift-click to select more.": {
+    "zh": "选择一个师或司令部。按住 Shift 点击可多选。",
+    "en": "Select a division or a headquarters. Shift-click to select more."
+  },
+  "Select all": {
+    "zh": "全选",
+    "en": "Select all"
+  },
+  "Select assigned": {
+    "zh": "选择已指派师",
+    "en": "Select assigned"
+  },
+  "Select stack": {
+    "zh": "选择整叠",
+    "en": "Select stack"
+  },
+  "Show divisions": {
+    "zh": "显示部队",
+    "en": "Show divisions"
+  },
+  "Source name": {
+    "zh": "原始师名",
+    "en": "Source name"
+  },
+  "Source province {id}": {
+    "zh": "原省份 {id}",
+    "en": "Source province {id}"
+  },
+  "Opening region {region}": {
+    "zh": "开局地区 {region}",
+    "en": "Opening region {region}"
+  },
+  "Source province is not land": {
+    "zh": "原省份不是陆地",
+    "en": "Source province is not land"
+  },
+  "Opening site has no map parcel": {
+    "zh": "开局驻地缺少对应地块",
+    "en": "Opening site has no map parcel"
+  },
+  "No land within 25 km of the opening site": {
+    "zh": "开局坐标 25 公里内没有可用陆地",
+    "en": "No land within 25 km of the opening site"
+  },
+  "Stack · {count} divisions": {
+    "zh": "同地堆叠 · {count} 个师",
+    "en": "Stack · {count} divisions"
+  },
+  "Subordinates will report to its parent or become unassigned.": {
+    "zh": "下属改归上一级指挥。没有上级时，保留为未分配部队。",
+    "en": "Subordinates will report to its parent or become unassigned."
+  },
+  "Superior headquarters": {
+    "zh": "上级司令部",
+    "en": "Superior headquarters"
+  },
+  "Theater HQ": {
+    "zh": "战区",
+    "en": "Theater HQ"
+  },
+  "Theater {number}": {
+    "zh": "第 {number} 战区",
+    "en": "Theater {number}"
+  },
+  "Trace shared border": {
+    "zh": "沿国界生成",
+    "en": "Trace shared border"
+  },
+  "Unresolved location": {
+    "zh": "原驻地待核",
+    "en": "Unresolved location"
+  },
+  "Uses the longest continuous land border.": {
+    "zh": "沿最长的一段相邻陆地国界生成。",
+    "en": "Uses the longest continuous land border."
+  },
+  "Without a front": {
+    "zh": "未指派前线",
+    "en": "Without a front"
+  },
+  "{count} divisions selected": {
+    "zh": "已选择 {count} 个师",
+    "en": "{count} divisions selected"
+  },
+  "{total} divisions · {waiting} awaiting placement": {
+    "zh": "共 {total} 个师 · {waiting} 个待部署",
+    "en": "{total} divisions · {waiting} awaiting placement"
+  },
+  "{placed} placed · {waiting} awaiting placement": {
+    "zh": "已部署 {placed} 个师 · {waiting} 个待部署",
+    "en": "{placed} placed · {waiting} awaiting placement"
+  },
+  "{country} · {count} assigned": {
+    "zh": "{country} · 已指派 {count} 个师",
+    "en": "{country} · {count} assigned"
+  },
+  "{count} direct reports": {
+    "zh": "直属 {count} 个单位",
+    "en": "{count} direct reports"
+  },
+  "{count} headquarters · {loose} unassigned": {
+    "zh": "{count} 个司令部 · {loose} 个师尚无上级",
+    "en": "{count} headquarters · {loose} unassigned"
+  },
+  "Load opening divisions": {
+    "zh": "载入开局部队",
+    "en": "Load opening divisions"
+  },
+  "Move divisions": {
+    "zh": "移动部队",
+    "en": "Move divisions"
+  },
+  "Assign divisions to front": {
+    "zh": "向前线指派部队",
+    "en": "Assign divisions to front"
+  },
+  "Create border front": {
+    "zh": "沿国界创建前线",
+    "en": "Create border front"
+  },
+  "Infantry": {
+    "zh": "步兵",
+    "en": "Infantry"
+  },
+  "Motorized": {
+    "zh": "摩托化步兵",
+    "en": "Motorized"
+  },
+  "Mechanized": {
+    "zh": "机械化步兵",
+    "en": "Mechanized"
+  },
+  "Armored": {
+    "zh": "装甲兵",
+    "en": "Armored"
+  },
+  "Cavalry": {
+    "zh": "骑兵",
+    "en": "Cavalry"
+  },
+  "Recon": {
+    "zh": "侦察兵",
+    "en": "Recon"
+  },
+  "Airborne": {
+    "zh": "空降兵",
+    "en": "Airborne"
+  },
+  "Marines": {
+    "zh": "海军陆战队",
+    "en": "Marines"
+  },
+  "Mountain": {
+    "zh": "山地步兵",
+    "en": "Mountain"
+  },
+  "Militia": {
+    "zh": "民兵",
+    "en": "Militia"
+  },
+  "Artillery": {
+    "zh": "炮兵",
+    "en": "Artillery"
+  },
+  "Engineer": {
+    "zh": "工兵",
+    "en": "Engineer"
+  },
+  "Anti-Air": {
+    "zh": "防空兵",
+    "en": "Anti-Air"
+  },
+  "Anti-Tank": {
+    "zh": "反坦克部队",
+    "en": "Anti-Tank"
+  },
+  "Logistics": {
+    "zh": "后勤部队",
+    "en": "Logistics"
+  },
+  "Garrison": {
+    "zh": "守备部队",
+    "en": "Garrison"
+  },
+  "Border section": {
+    "zh": "边界分段",
+    "en": "Border section"
+  },
+  "Choose sections, then locate them to preview the border.": {
+    "zh": "选择国界区段后，点击「定位」预览。",
+    "en": "Choose sections, then locate them to preview the border."
+  },
+  "Trace the shared land border.": {
+    "zh": "沿两国共享的陆地边界生成前线。",
+    "en": "Trace the shared land border."
+  },
+  "Default rules · No optional DLC": {
+    "zh": "默认规则 · 未启用可选扩展包",
+    "en": "Default rules · No optional DLC"
+  },
+  "Reassign HQ": {
+    "zh": "调整司令部隶属",
+    "en": "Reassign HQ"
+  },
+  "Sichuan forces (source roster)": {
+    "zh": "川军（原版合编名册）",
+    "en": "Sichuan forces (source roster)"
+  },
+  "Gulf Governorate (source roster)": {
+    "zh": "海湾总督区（原模组合编名册）",
+    "en": "Gulf Governorate (source roster)"
+  },
+  "British Burma": {
+    "zh": "英属缅甸",
+    "en": "British Burma"
+  },
+  "Base game": {
+    "zh": "基础开局",
+    "en": "Base game"
+  },
+  "With expansions": {
+    "zh": "扩展开局",
+    "en": "With expansions"
+  },
+  "Opening roster rules": {
+    "zh": "开局名册规则",
+    "en": "Opening roster rules"
+  },
+  "Undo the import before switching rosters.": {
+    "zh": "如需切换名册，请先撤销导入。",
+    "en": "Undo the import before switching rosters."
+  },
+  "Seven expansions · Default rules": {
+    "zh": "启用 7 个扩展包 · 默认规则",
+    "en": "Seven expansions · Default rules"
+  },
+  "Division controls": {
+    "zh": "部署与指挥",
+    "en": "Division controls"
+  },
+  "Belgian Congo": {
+    "zh": "比属刚果",
+    "en": "Belgian Congo"
+  },
+  "Guangdong": {
+    "zh": "广东",
+    "en": "Guangdong"
+  },
+  "Ningxia Ma Clique": {
+    "zh": "宁夏马家军",
+    "en": "Ningxia Ma Clique"
+  },
+  "Northeastern Army (source roster)": {
+    "zh": "东北军（开局名单）",
+    "en": "Northeastern Army (source roster)"
+  },
+  "Gansu Ma Clique": {
+    "zh": "甘肃马家军",
+    "en": "Gansu Ma Clique"
+  },
+  "Preview positions": {
+    "zh": "预览站位",
+    "en": "Preview positions"
+  },
+  "Hide preview": {
+    "zh": "关闭预览",
+    "en": "Hide preview"
+  },
+  "Gold dots show planned positions. Deploy to apply, or press Esc to cancel.": {
+    "zh": "金色圆点标出预定驻地。点击「沿线部署」生效，按 Esc 取消。",
+    "en": "Gold dots show planned positions. Deploy to apply, or press Esc to cancel."
+  },
+  "Restore opening positions": {
+    "zh": "恢复开局驻地",
+    "en": "Restore opening positions"
+  },
+  "Divisions are already in position.": {
+    "zh": "各师已在预定位置。",
+    "en": "Divisions are already in position."
+  },
+  "All sections ({count})": {
+    "zh": "全部区段（{count} 段）",
+    "en": "All sections ({count})"
+  },
+  "Main sections ({count}, ≥{km} km)": {
+    "zh": "主要区段（{count} 段，≥{km} 公里）",
+    "en": "Main sections ({count}, ≥{km} km)"
+  },
   "面积模式优先现代大国排序": {
     "zh": "面积模式优先现代大国排序",
     "en": "Prefer modern major-power order for area modes"
+  },
+  "Responsibility sector": {
+    "zh": "责任区段",
+    "en": "Responsibility sector"
+  },
+  "Reposition more divisions": {
+    "zh": "整段或全线重排",
+    "en": "Reposition more divisions"
+  },
+  "Preview whole front": {
+    "zh": "预览全线",
+    "en": "Preview whole front"
+  },
+  "Reposition whole front": {
+    "zh": "重排全线",
+    "en": "Reposition whole front"
+  },
+  "Preview sector": {
+    "zh": "预览本段",
+    "en": "Preview sector"
+  },
+  "Reposition sector": {
+    "zh": "重排本段",
+    "en": "Reposition sector"
+  },
+  "Sector name": {
+    "zh": "区段名称",
+    "en": "Sector name"
+  },
+  "Save sector name": {
+    "zh": "保存区段名称",
+    "en": "Save sector name"
+  },
+  "Pick sections on map": {
+    "zh": "在地图上选段",
+    "en": "Pick sections on map"
+  },
+  "Save picked front": {
+    "zh": "保存前线",
+    "en": "Save picked front"
+  },
+  "Undo pick": {
+    "zh": "撤销取点",
+    "en": "Undo pick"
+  },
+  "Sector {number}": {
+    "zh": "区段 {number}",
+    "en": "Sector {number}"
+  },
+  "Click the other end of this sector. {count} added.": {
+    "zh": "点击本区段的另一端。已添加 {count} 段。",
+    "en": "Click the other end of this sector. {count} added."
+  },
+  "{count} sectors added. Pick another start or save the front.": {
+    "zh": "已添加 {count} 段。可点选下一段起点，也可保存前线。",
+    "en": "{count} sectors added. Pick another start or save the front."
+  },
+  "Click one end of a sector on a shared border.": {
+    "zh": "在两国陆地边界上点击区段的起点。",
+    "en": "Click one end of a sector on a shared border."
+  },
+  "Assigned. Current positions kept.": {
+    "zh": "已指派，部队留在当前驻地。",
+    "en": "Assigned. Current positions kept."
+  },
+  "No positions changed. {locked} pinned · {skipped} skipped.": {
+    "zh": "驻地无变动。{locked} 师固定 · {skipped} 师无落点。",
+    "en": "No positions changed. {locked} pinned · {skipped} skipped."
+  },
+  "Repositioned {moved} · {locked} pinned · {skipped} skipped.": {
+    "zh": "已移动 {moved} 师 · {locked} 师固定 · {skipped} 师无落点。",
+    "en": "Repositioned {moved} · {locked} pinned · {skipped} skipped."
+  },
+  "Whole front": {
+    "zh": "全线",
+    "en": "Whole front"
+  },
+  "Whole front · {count} assigned": {
+    "zh": "全线 · 已指派 {count} 师",
+    "en": "Whole front · {count} assigned"
+  },
+  "{sector} · {count} assigned": {
+    "zh": "{sector} · 已指派 {count} 师",
+    "en": "{sector} · {count} assigned"
+  },
+  "Preview selected": {
+    "zh": "预览所选师",
+    "en": "Preview selected"
+  },
+  "Reposition selected": {
+    "zh": "重排所选师",
+    "en": "Reposition selected"
+  },
+  "{count} reviewed · {placed} placed · {locked} pinned · {skipped} skipped · {stations} positions": {
+    "zh": "本次 {count} 师 · {placed} 师有落点 · {locked} 师固定 · {skipped} 师跳过 · {stations} 个落点",
+    "en": "{count} reviewed · {placed} placed · {locked} pinned · {skipped} skipped · {stations} positions"
+  },
+  "{count} selected and assigned to this front": {
+    "zh": "已选中 {count} 个属于此前线的师",
+    "en": "{count} selected and assigned to this front"
+  },
+  "{sector} · {stations} positions · {skipped} skipped": {
+    "zh": "{sector} · {stations} 个落点 · 跳过 {skipped} 师",
+    "en": "{sector} · {stations} positions · {skipped} skipped"
+  },
+  "Move headquarters": {
+    "zh": "移动司令部",
+    "en": "Move headquarters"
+  },
+  "Hold positions": {
+    "zh": "固定驻地",
+    "en": "Hold positions"
+  },
+  "Release positions": {
+    "zh": "解除固定",
+    "en": "Release positions"
+  },
+  "Place assembly point": {
+    "zh": "放置集结点",
+    "en": "Place assembly point"
+  },
+  "Edit deployment plan": {
+    "zh": "编辑部署计划",
+    "en": "Edit deployment plan"
+  },
+  "Unlink deployment plan": {
+    "zh": "解除部署计划关联",
+    "en": "Unlink deployment plan"
+  },
+  "Restore opening record": {
+    "zh": "恢复开局资料",
+    "en": "Restore opening record"
+  },
+  "Restore opening command": {
+    "zh": "恢复开局指挥资料",
+    "en": "Restore opening command"
+  },
+  "Symbols and movement": {
+    "zh": "军标与移动",
+    "en": "Symbols and movement"
+  },
+  "Map command level": {
+    "zh": "地图显示层级",
+    "en": "Map command level"
+  },
+  "Name display": {
+    "zh": "名称显示",
+    "en": "Name display"
+  },
+  "Headquarters sites": {
+    "zh": "显示司令部驻地",
+    "en": "Headquarters sites"
+  },
+  "Move selection": {
+    "zh": "移动方式",
+    "en": "Move selection"
+  },
+  "Exact placement": {
+    "zh": "精确放置",
+    "en": "Exact placement"
+  },
+  "Hold Alt while dragging to ignore nearby stations.": {
+    "zh": "拖动时按住 Alt 可临时关闭驻地吸附。",
+    "en": "Hold Alt while dragging to ignore nearby stations."
+  },
+  "Back to previous selection": {
+    "zh": "返回上次选择",
+    "en": "Back to previous selection"
+  },
+  "Select all reports": {
+    "zh": "选中全部下属",
+    "en": "Select all reports"
+  },
+  "Select matching reports": {
+    "zh": "选中匹配的下属",
+    "en": "Select matching reports"
+  },
+  "Pin positions": {
+    "zh": "固定驻地",
+    "en": "Pin positions"
+  },
+  "Reveal in list": {
+    "zh": "在名册中查看",
+    "en": "Reveal in list"
+  },
+  "Compare with opening roster": {
+    "zh": "与开局名册对照",
+    "en": "Compare with opening roster"
+  },
+  "Restore opening details": {
+    "zh": "恢复开局资料",
+    "en": "Restore opening details"
+  },
+  "Click land to place a unit. Nearby units can share a station.": {
+    "zh": "点击陆地放置。靠近已有驻地时会自动堆叠。",
+    "en": "Click land to place a unit. Nearby units can share a station."
+  },
+  "Place HQ": {
+    "zh": "放置司令部",
+    "en": "Place HQ"
+  },
+  "Clear HQ site": {
+    "zh": "撤下司令部标记",
+    "en": "Clear HQ site"
+  },
+  "Deployment plans": {
+    "zh": "部署计划",
+    "en": "Deployment plans"
+  },
+  "Plan or map graphic": {
+    "zh": "计划或地图标注",
+    "en": "Plan or map graphic"
+  },
+  "Plan name": {
+    "zh": "计划名称",
+    "en": "Plan name"
+  },
+  "Phase note": {
+    "zh": "阶段说明",
+    "en": "Phase note"
+  },
+  "Rally point": {
+    "zh": "集结点",
+    "en": "Rally point"
+  },
+  "Theater area": {
+    "zh": "战区范围",
+    "en": "Theater area"
+  },
+  "Direction arrow": {
+    "zh": "方向箭头",
+    "en": "Direction arrow"
+  },
+  "Select linked divisions": {
+    "zh": "选中关联部队",
+    "en": "Select linked divisions"
+  },
+  "Select in area": {
+    "zh": "选中区内部队",
+    "en": "Select in area"
+  },
+  "Gather selection here": {
+    "zh": "所选师集中到这里",
+    "en": "Gather selection here"
+  },
+  "Link selection": {
+    "zh": "关联所选",
+    "en": "Link selection"
+  },
+  "Edit shape": {
+    "zh": "调整图形",
+    "en": "Edit shape"
+  },
+  "Unlink graphic": {
+    "zh": "解除关联",
+    "en": "Unlink graphic"
+  },
+  "Links record the selected divisions. Drawing a plan leaves stations unchanged.": {
+    "zh": "计划记录关联时选中的师。绘制图形不会移动部队。",
+    "en": "Links record the selected divisions. Drawing a plan leaves stations unchanged."
+  },
+  "Delete plan": {
+    "zh": "删除计划",
+    "en": "Delete plan"
+  },
+  "Remove this graphic and its note? All divisions will stay in place.": {
+    "zh": "删除这个图形和阶段说明？相关部队将留在原驻地。",
+    "en": "Remove this graphic and its note? All divisions will stay in place."
+  },
+  "New deployment plan": {
+    "zh": "新建部署计划",
+    "en": "New deployment plan"
+  },
+  "{count} linked divisions": {
+    "zh": "已关联 {count} 师",
+    "en": "{count} linked divisions"
+  },
+  "Current selection · {count} divisions": {
+    "zh": "当前选中 {count} 师",
+    "en": "Current selection · {count} divisions"
+  },
+  "Gather {count} here": {
+    "zh": "将 {count} 师集中到这里",
+    "en": "Gather {count} here"
+  },
+  "Replace link": {
+    "zh": "替换关联",
+    "en": "Replace link"
+  },
+  "{count} selected": {
+    "zh": "已选 {count} 师",
+    "en": "{count} selected"
+  },
+  "{count} filtered out": {
+    "zh": "其中 {count} 师被筛掉",
+    "en": "{count} filtered out"
+  },
+  "{onLine} here · {assigned} on front": {
+    "zh": "在线 {onLine} 师 · 全线 {assigned} 师",
+    "en": "{onLine} here · {assigned} on front"
+  },
+  "Box select": {
+    "zh": "框选",
+    "en": "Box select"
+  },
+  "Lasso select": {
+    "zh": "套索",
+    "en": "Lasso select"
+  },
+  "Alt subtracts · Space pans": {
+    "zh": "Alt 减选 · 空格平移",
+    "en": "Alt subtracts · Space pans"
+  },
+  "Pin": {
+    "zh": "固定",
+    "en": "Pin"
+  },
+  "Release": {
+    "zh": "解锁",
+    "en": "Release"
+  },
+  "Assign": {
+    "zh": "指派",
+    "en": "Assign"
+  },
+  "Select {count} matches": {
+    "zh": "选中匹配的 {count} 师",
+    "en": "Select {count} matches"
+  },
+  "Select all {count} reports": {
+    "zh": "选中全部 {count} 师",
+    "en": "Select all {count} reports"
+  },
+  "Click a name to inspect. Check a box to select. Drag to change command.": {
+    "zh": "点名称查看编制，勾选下属，拖到上级即可转隶。",
+    "en": "Click a name to inspect. Check a box to select. Drag to change command."
+  },
+  "Pinned": {
+    "zh": "已固定",
+    "en": "Pinned"
+  },
+  "Choose a different or higher command.": {
+    "zh": "请换一个符合层级的上级。",
+    "en": "Choose a different or higher command."
+  },
+  "Suggestion for {count} unassigned divisions": {
+    "zh": "建议将 {count} 个未编组师编入",
+    "en": "Suggestion for {count} unassigned divisions"
+  },
+  "Click land to mark a rally point.": {
+    "zh": "点击陆地标记集结点。",
+    "en": "Click land to mark a rally point."
+  },
+  "Choose a headquarters site. Subordinates stay in place.": {
+    "zh": "点击陆地选定司令部驻地，下属位置保持不变。",
+    "en": "Choose a headquarters site. Subordinates stay in place."
+  },
+  "Choose a new position for {name}. Others keep their spacing.": {
+    "zh": "选择「{name}」的新驻地，其他师保持相对位置。",
+    "en": "Choose a new position for {name}. Others keep their spacing."
+  },
+  "Choose a station for {count} divisions. Esc cancels.": {
+    "zh": "为 {count} 师选择集中驻地。按 Esc 取消。",
+    "en": "Choose a station for {count} divisions. Esc cancels."
+  },
+  "Opening loaded · {count}": {
+    "zh": "已载入开局名册 · {count} 师",
+    "en": "Opening loaded · {count}"
+  },
+  "{count} divisions": {
+    "zh": "{count} 师",
+    "en": "{count} divisions"
+  },
+  "Division stations": {
+    "zh": "师级驻地",
+    "en": "Division stations"
+  },
+  "Command by zoom": {
+    "zh": "随缩放显示编制",
+    "en": "Command by zoom"
+  },
+  "Follow interface language": {
+    "zh": "跟随界面语言",
+    "en": "Follow interface language"
+  },
+  "Original names": {
+    "zh": "原文名称",
+    "en": "Original names"
+  },
+  "Chinese names": {
+    "zh": "中文名称",
+    "en": "Chinese names"
+  },
+  "Bilingual names": {
+    "zh": "中外文对照",
+    "en": "Bilingual names"
+  },
+  "Gather at one station": {
+    "zh": "集中到同一驻地",
+    "en": "Gather at one station"
+  },
+  "Keep relative positions": {
+    "zh": "保持相对位置平移",
+    "en": "Keep relative positions"
+  },
+  "Script comment": {
+    "zh": "源脚本注释",
+    "en": "Script comment"
+  },
+  "Original HQ missing. Keep current command.": {
+    "zh": "开局上级已不存在，恢复时保留当前隶属。",
+    "en": "Original HQ missing. Keep current command."
+  },
+  "Opening site on this map · {tag}": {
+    "zh": "开局驻地在底图中属于 {tag}",
+    "en": "Opening site on this map · {tag}"
+  },
+  "Select this station": {
+    "zh": "选中这个驻地的全部师",
+    "en": "Select this station"
+  },
+  "Station": {
+    "zh": "驻地",
+    "en": "Station"
+  },
+  "{divisions} div · {stations} sites": {
+    "zh": "{divisions}师 · {stations}处",
+    "en": "{divisions} div · {stations} sites"
+  },
+  "Move {count} divisions": {
+    "zh": "移动 {count} 个师",
+    "en": "Move {count} divisions"
+  },
+  "Snapped to a nearby station": {
+    "zh": "已吸附到附近驻地",
+    "en": "Snapped to a nearby station"
+  },
+  "All units must have a land destination.": {
+    "zh": "所选单位的落点必须全部位于陆地。",
+    "en": "All units must have a land destination."
+  },
+  "Headquarters site": {
+    "zh": "司令部驻地",
+    "en": "Headquarters site"
+  },
+  "Command summary": {
+    "zh": "指挥层级汇总",
+    "en": "Command summary"
+  },
+  "Rename sector": {
+    "zh": "修改区段名称",
+    "en": "Rename sector"
+  },
+  "Gather {count} divisions here": {
+    "zh": "将 {count} 个师集中到此处",
+    "en": "Gather {count} divisions here"
+  },
+  "Translate {count} divisions": {
+    "zh": "保持间距平移 {count} 个师",
+    "en": "Translate {count} divisions"
+  },
+  "Deployment side": {
+    "zh": "部署侧",
+    "en": "Deployment side"
+  },
+  "Choose a side": {
+    "zh": "选择部署侧",
+    "en": "Choose a side"
+  },
+  "Choose a side before repositioning visiting divisions.": {
+    "zh": "这是第三国部队，请先选择部署在哪一侧。",
+    "en": "Choose a side before repositioning visiting divisions."
+  },
+  "{count} pinned": {
+    "zh": "{count} 师已固定",
+    "en": "{count} pinned"
+  },
+  "Select these reports": {
+    "zh": "选中这组下属师",
+    "en": "Select these reports"
+  },
+  "Division markers": {
+    "zh": "师级兵牌",
+    "en": "Division markers"
+  },
+  "Command markers": {
+    "zh": "指挥标记",
+    "en": "Command markers"
+  },
+  "Counter key": {
+    "zh": "兵牌图例",
+    "en": "Counter key"
+  },
+  "Unit number or branch code": {
+    "zh": "单师 · 番号或兵种缩写",
+    "en": "Unit number or branch code"
+  },
+  "Three divisions at one station": {
+    "zh": "同一驻地 · 3 个师",
+    "en": "Three divisions at one station"
+  },
+  "Four divisions at two stations": {
+    "zh": "2 处驻地 · 共 4 个师",
+    "en": "Four divisions at two stations"
+  },
+  "Gold corners mark the selection. Jade edges mark the current front or plan.": {
+    "zh": "金色角标表示选中，青绿色边框表示隶属当前前线或计划。",
+    "en": "Gold corners mark the selection. Jade edges mark the current front or plan."
+  },
+  "Choose a station or division to inspect its country.": {
+    "zh": "这里有多个国家的部队。选择驻地或师后切换所属国家。",
+    "en": "Choose a station or division to inspect its country."
+  },
+  "Two countries · five divisions": {
+    "zh": "2 国 · 共 5 个师",
+    "en": "Two countries · five divisions"
+  },
+  "A pin means at least one division holds its station.": {
+    "zh": "金色图钉表示至少有一个师固定了驻地。",
+    "en": "A pin means at least one division holds its station."
+  },
+  "Headquarters": {
+    "zh": "司令部",
+    "en": "Headquarters"
+  },
+  "Fighter Wing": {
+    "zh": "战斗机联队",
+    "en": "Fighter Wing"
+  },
+  "Bomber Wing": {
+    "zh": "轰炸机联队",
+    "en": "Bomber Wing"
+  },
+  "Air Wing": {
+    "zh": "航空联队",
+    "en": "Air Wing"
+  },
+  "Transport Wing": {
+    "zh": "运输机联队",
+    "en": "Transport Wing"
+  },
+  "Carrier Group": {
+    "zh": "航母编队",
+    "en": "Carrier Group"
+  },
+  "Destroyer Squadron": {
+    "zh": "驱逐舰中队",
+    "en": "Destroyer Squadron"
+  },
+  "Submarine Flotilla": {
+    "zh": "潜艇编队",
+    "en": "Submarine Flotilla"
+  },
+  "Naval Group": {
+    "zh": "海军编队",
+    "en": "Naval Group"
+  },
+  "Battalion": {
+    "zh": "营",
+    "en": "Battalion"
+  },
+  "Regiment": {
+    "zh": "团",
+    "en": "Regiment"
+  },
+  "Brigade": {
+    "zh": "旅",
+    "en": "Brigade"
+  },
+  "Division": {
+    "zh": "师",
+    "en": "Division"
+  },
+  "Wing": {
+    "zh": "联队",
+    "en": "Wing"
+  },
+  "Task Force": {
+    "zh": "特遣舰队",
+    "en": "Task Force"
+  },
+  "Ground": {
+    "zh": "陆军",
+    "en": "Ground"
+  },
+  "Support": {
+    "zh": "支援",
+    "en": "Support"
+  },
+  "Command": {
+    "zh": "指挥",
+    "en": "Command"
+  },
+  "Air": {
+    "zh": "空军",
+    "en": "Air"
+  },
+  "Nation: Auto": {
+    "zh": "自动判定国家",
+    "en": "Nation: Auto"
+  },
+  "Nation: Manual": {
+    "zh": "手动指定国家",
+    "en": "Nation: Manual"
+  },
+  "Style and markings": {
+    "zh": "样式与标记",
+    "en": "Style and markings"
+  },
+  "Game style": {
+    "zh": "游戏风格",
+    "en": "Game style"
+  },
+  "Small counter": {
+    "zh": "小号兵牌",
+    "en": "Small counter"
+  },
+  "Medium counter": {
+    "zh": "中号兵牌",
+    "en": "Medium counter"
+  },
+  "Large counter": {
+    "zh": "大号兵牌",
+    "en": "Large counter"
+  },
+  "Symbol style": {
+    "zh": "军标样式",
+    "en": "Symbol style"
+  },
+  "Counter size": {
+    "zh": "兵牌大小",
+    "en": "Counter size"
+  },
+  "Counter subtitle": {
+    "zh": "副标题",
+    "en": "Counter subtitle"
+  },
+  "Strength text": {
+    "zh": "兵力文字",
+    "en": "Strength text"
+  },
+  "SIDC / Symbol Code": {
+    "zh": "SIDC / 军标代码",
+    "en": "SIDC / Symbol Code"
+  },
+  "Random state": {
+    "zh": "随机状态",
+    "en": "Random state"
+  },
+  "Organization level": {
+    "zh": "组织度",
+    "en": "Organization level"
+  },
+  "Equipment level": {
+    "zh": "装备率",
+    "en": "Equipment level"
+  },
+  "Elite": {
+    "zh": "精锐",
+    "en": "Elite"
+  },
+  "Regular": {
+    "zh": "常备",
+    "en": "Regular"
+  },
+  "Worn": {
+    "zh": "疲惫",
+    "en": "Worn"
+  },
+  "Understrength": {
+    "zh": "缺编",
+    "en": "Understrength"
+  },
+  "Improvised": {
+    "zh": "临时组建",
+    "en": "Improvised"
+  },
+  "Paper": {
+    "zh": "纸色",
+    "en": "Paper"
   }
 });

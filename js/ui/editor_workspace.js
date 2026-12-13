@@ -300,10 +300,11 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
     ["countries", "Countries", "Countries", "countryInspectorSection", "countryInspectorDetail"],
     ["water", "Water Regions", "Water", "waterInspectorSection", "waterInspectorDetail"],
     ["special", "Special Regions", "Special", "specialRegionInspectorSection", "specialRegionInspectorDetail"],
+    ["divisions", "Divisions & command", "Forces", "divisionRoster", "divisionInspector"],
   ]) {
     const section = get(sectionId);
     if (!section) continue;
-    section.open = true;
+    if (section.tagName === "DETAILS") section.open = true;
     section.classList.add("editor-object-section");
     objectHost.append(section);
     const btn = button(navLabel, `editorObjects-${key}`, () => selectObject(key));
@@ -317,6 +318,9 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
     const extras = key === "countries" ? [get("selectedCountryActionsSection")] : [];
     const property = addProperty(key, label, [detail, ...extras], "objects");
     propertyEntries.get(key).trigger = btn;
+    if (key === "divisions") {
+      get("openDivisionRoster")?.addEventListener("click", () => selectObject(key, { reveal: true }));
+    }
     // The detail owner hides its whole card without a selection. Keep its
     // existing empty-state message outside that card in the property pane.
     if (key === "water") move("waterInspectorEmpty", property);
@@ -367,7 +371,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       // Selection owners can rebuild the list before this event bubbles here.
       // The original path still distinguishes a selection from group toggles.
       const selectedItem = event.composedPath().find((node) => node.matches?.(
-        ".country-select-main-btn, .inspector-item-btn[data-region-id]"
+        ".country-select-main-btn, .inspector-item-btn[data-region-id], .division-row-main, .division-inspect-btn"
       ));
       if (selectedItem) showProperty(key, { reveal: true });
     });

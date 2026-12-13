@@ -151,6 +151,13 @@ export function migrateMergedFeatureProjectData(data, lineage, validFeatureIds, 
       ...(counter.layoutAnchor?.kind === "feature" ? { layoutAnchor: { ...counter.layoutAnchor, key: remapAnchor(counter.layoutAnchor.key) } } : {}),
     });
   }
+  for (const key of ["divisions", "headquarters"]) {
+    if (!Array.isArray(data[key]) || !data[key].some(row => isRecord(row?.anchor))) continue;
+    result[key] = data[key].map((division) => !isRecord(division?.anchor) ? division : ({
+      ...division,
+      anchor: { ...division.anchor, featureId: remapAnchor(division.anchor.featureId) },
+    }));
+  }
   return { data: result, summary };
 }
 
@@ -165,5 +172,7 @@ export function collectProjectFeatureIds(data) {
     ids.push(counter?.anchor?.featureId);
     if (counter?.layoutAnchor?.kind === "feature") ids.push(counter.layoutAnchor.key);
   });
+  (Array.isArray(data?.divisions) ? data.divisions : []).forEach((division) => ids.push(division?.anchor?.featureId));
+  (Array.isArray(data?.headquarters) ? data.headquarters : []).forEach((hq) => ids.push(hq?.anchor?.featureId));
   return ids.filter((id) => typeof id === "string" && id);
 }

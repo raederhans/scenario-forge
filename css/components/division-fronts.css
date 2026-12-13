@@ -1,0 +1,23 @@
+@layer overrides {
+.division-front-fields {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1h);
+  grid-template-columns: minmax(0, 1fr);
+}
+.division-front-field { color: var(--ink-700); font-size: var(--fs-xs); }
+.division-front-name { grid-template-columns: minmax(0, 1fr) auto; }
+.division-front-scopes .division-front-fields { padding-bottom: var(--space-1); }
+.division-front-scopes .division-front-fields .division-front-fields { padding-top: var(--space-1); }
+.division-front-breakdown {
+  white-space: pre-line;
+  max-height: 8em;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.division-border-picking {
+  padding: var(--space-2);
+  border-inline-start: 2px solid var(--accent);
+  background: var(--accent-soft);
+}
+}

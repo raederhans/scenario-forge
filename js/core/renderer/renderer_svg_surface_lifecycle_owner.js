@@ -30,6 +30,12 @@ const VIEWPORT_GROUP_DEFINITIONS = Object.freeze([
     label: "Strategic unit counters",
   },
   {
+    selector: "g.division-layer",
+    className: "division-layer",
+    pointerEvents: "none",
+    label: "Army divisions",
+  },
+  {
     selector: "g.map-label-handles",
     className: "map-label-handles",
     pointerEvents: "none",

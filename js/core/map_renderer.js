@@ -252,6 +252,9 @@ import { isScenarioStrategicValuesUsable } from "./scenario/strategic_values.js"
 import { createColorResolutionStrategyOwner, isColorResolutionOceanFeature } from "./renderer/color_resolution_strategy.js";
 import { createStrategicOverlayHelpersOwner } from "./renderer/strategic_overlay_helpers.js";
 import { createStrategicOverlayRenderOwner } from "./renderer/strategic_overlay_render_owner.js";
+import { createDivisionOverlay } from "./renderer/division_overlay.js";
+import { queryDivisionSelection } from "./divisions/markers.js";
+import { setDivisionEditor } from "./divisions/actions.js";
 import { freezeCountryLabels } from "./renderer/strategic_overlay_runtime/map_label_runtime_domain.js";
 export { syncMapLabelHandles } from "./renderer/map_label_handles_owner.js";
 import { renderMapLabelHandles } from "./renderer/map_label_handles_owner.js";
@@ -1421,17 +1424,41 @@ const getStrategicOverlayHelpersOwner = lazyOwner(() => createStrategicOverlayHe
   },
 }));
 
+const getDivisionOverlay = lazyOwner(() => createDivisionOverlay(runtimeState, {
+  getGroup: () => rendererSurfaceHost.getViewportGroup()?.select("g.division-layer"),
+  getFrontGroup: () => rendererSurfaceHost.getOperationalLinesGroup(),
+  getPlanGroup: () => rendererSurfaceHost.getOperationGraphicsGroup(),
+  getCounterGroup: () => rendererSurfaceHost.getUnitCountersGroup(),
+  project: getProjectedPoint,
+  getPoint: getMapLonLatFromEvent,
+  landAt: getDivisionLandId,
+  getLandId: getLandFeatureIdFromEvent,
+  revealInspector: () => {
+    if (globalThis.matchMedia?.("(max-width: 1023px)").matches) callRuntimeHook(runtimeState, "toggleRightPanelFn", true);
+  },
+  focusGeoBounds, showToast, t,
+}));
+
 const getStrategicOverlayRenderOwner = lazyOwner(() => createStrategicOverlayRenderOwner({
   state,
   helpers: {
     getProjectionRenderSignature,
   },
   renderers: {
-    renderOperationGraphicsOverlay: () => getStrategicOverlayHelpersOwner().renderOperationGraphicsOverlay(),
-    renderOperationalLinesOverlay: () => getStrategicOverlayHelpersOwner().renderOperationalLinesOverlay(),
+    renderOperationGraphicsOverlay: () => {
+      getStrategicOverlayHelpersOwner().renderOperationGraphicsOverlay();
+      if (runtimeState.operationGraphics?.some(graphic => graphic.forcePlan)) getDivisionOverlay().positionFrontLabels();
+    },
+    renderOperationalLinesOverlay: () => {
+      getStrategicOverlayHelpersOwner().renderOperationalLinesOverlay();
+      if (runtimeState.divisions?.length) getDivisionOverlay().positionFrontLabels();
+    },
     renderSpecialZones: () => getStrategicOverlayHelpersOwner().renderSpecialZones(),
     renderUnitCountersOverlay,
-    syncUnitCounterScalesDuringZoom: () => getStrategicOverlayHelpersOwner().syncUnitCounterScalesDuringZoom(),
+    syncUnitCounterScalesDuringZoom: () => {
+      if (runtimeState.divisions?.length || runtimeState.headquarters?.length) getDivisionOverlay().syncScale();
+      return getStrategicOverlayHelpersOwner().syncUnitCounterScalesDuringZoom();
+    },
   },
 }));
 
@@ -2928,13 +2955,36 @@ const getClickSelectionTransactionOwner = lazyOwner(() => createClickSelectionTr
   },
 }));
 
+let divisionBorderHandlers = null;
+function setDivisionBorderPickingHandlers(handlers) {
+  divisionBorderHandlers = handlers || null;
+}
+
+function cancelDivisionGesture() {
+  const editor = runtimeState.divisionEditor;
+  if (!editor?.active) return false;
+  if (editor.borderPicking && divisionBorderHandlers) {
+    divisionBorderHandlers.cancel?.();
+    return true;
+  }
+  if (getDivisionOverlay().cancelDrag?.()) return true;
+  if (editor.selectionShape && !editor.preview) {
+    setDivisionEditor({ selectionShape: "" });
+    return true;
+  }
+  return false;
+}
+
 const selectionMarquee = createSelectionMarqueeOwner({
   state: runtimeState,
   surfaceHost: rendererSurfaceHost,
   getScreenPoint: event => d3.pointer(event, rendererSurfaceHost.getMapSvg()),
-  isPointPickActive: isMapPointPickActive,
+  isPointPickActive: target => isMapPointPickActive(target) || !!target.divisionEditor?.borderPicking,
+  getDivisionInteraction: () => runtimeState.divisionEditor?.active ? runtimeState.divisionEditor : null,
   getTerritoryInteraction: () => territoryInteraction,
-  query: (shape, { territory }) => querySelectionShape({
+  query: (shape, { territory, division }) => division
+    ? queryDivisionSelection(runtimeState.divisions, getProjectedPoint, shape, division.mapFilter || division.nationTag)
+    : querySelectionShape({
     shape, grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta, items: runtimeState.spatialItems,
     isEligible: territory ? (feature, id) => canEditTerritory(id, feature) : isDevSelectionEligibleFeature,
     getCentroid: feature => {
@@ -2942,7 +2992,15 @@ const selectionMarquee = createSelectionMarqueeOwner({
       return point && rendererSurfaceHost.getProjection()(point);
     },
   }),
-  add: (ids, modifiers) => territoryInteraction ? territoryInteraction.add(ids, modifiers) : addFeaturesToDevSelection(ids),
+  add: (ids, modifiers) => {
+    if (!modifiers.division) return territoryInteraction ? territoryInteraction.add(ids, modifiers) : addFeaturesToDevSelection(ids);
+    const selected = new Set(modifiers.division.selectedIds);
+    for (const id of ids) {
+      if (modifiers.subtract) selected.delete(id);
+      else selected.add(id);
+    }
+    setDivisionEditor({ selectedIds: [...selected], selectedHqId: "", stackIds: [] });
+  },
   warnIndexUnavailable: () => showToast(t("Map index is not ready.", "ui"), { tone: "warning" }),
   suppressNextClick: () => { suppressNextClickAfterBrush = true; },
 });
@@ -2953,7 +3011,7 @@ const getMapInteractionEventBindingOwner = lazyOwner(() => createMapInteractionE
     getInteractionRect: () => rendererSurfaceHost.getInteractionRect(),
     getWindow: () => window,
     getInteractionRectNode: () => rendererSurfaceHost.getInteractionRect()?.node?.(),
-    isTouchBrushEnabled: () => !isMapPointPickActive(runtimeState) && (runtimeState.brushModeEnabled || getIntensityFieldTool().active),
+    isTouchBrushEnabled: () => !runtimeState.divisionEditor?.active && !isMapPointPickActive(runtimeState) && (runtimeState.brushModeEnabled || getIntensityFieldTool().active),
     hasMouseBrushDrag: () => !!brushSession || getStrategicOverlayRuntimeOwner().hasSpecialZoneMembershipDragSession(),
   },
   handlers: {
@@ -11520,6 +11578,26 @@ function getLandFeatureIdFromEvent(event, eventType = "unit-counter-hit") {
   return hit?.targetType === "land" ? String(hit.id || "") : "";
 }
 
+function hoverDivision(unit) {
+  getDivisionOverlay().hoverUnit(unit);
+}
+
+function divisionScreenPoint(anchor) {
+  const point = anchor && getProjectedPoint([anchor.lon, anchor.lat]);
+  if (!point) return null;
+  const { x, y, k } = runtimeState.zoomTransform;
+  return [point[0] * k + x, point[1] * k + y];
+}
+
+function getDivisionLandId(lonLat) {
+  const projected = getProjectedPoint(lonLat);
+  if (!projected) return "";
+  const hit = getHitTestingOwner().getLandHitFromPointer(null, {
+    px: projected[0], py: projected[1], lonLat, zoomK: runtimeState.zoomTransform?.k || 1,
+  }, { enableSnap: false, eventType: "compat" });
+  return hit?.id || "";
+}
+
 function renderOperationGraphicsEditorOverlay() {
   return getOperationGraphicsEditorRenderOwner().renderOperationGraphicsEditorOverlay();
 }
@@ -11532,6 +11610,7 @@ function getUnitCounterIconPath(iconId = "") {
 function renderUnitCountersOverlay() {
   getStrategicOverlayHelpersOwner().renderUnitCountersOverlay();
   getStrategicOverlayHelpersOwner().bindUnitCounterOverlayInteractions();
+  getDivisionOverlay().render();
 }
 
 function renderHoverOverlay() {
@@ -11883,6 +11962,12 @@ function ensureUnitCounterCounter() {
 }
 
 function handleMouseMove(event) {
+  if (runtimeState.divisionEditor?.borderPicking && divisionBorderHandlers) {
+    const coord = getMapLonLatFromEvent(event);
+    if (coord) divisionBorderHandlers.move?.(coord, event);
+    else divisionBorderHandlers.leave?.();
+    return;
+  }
   getMapHoverInteractionOwner().scheduleMouseMove(event);
 }
 
@@ -12850,9 +12935,17 @@ function applyBrushHit(hit) {
 }
 
 async function handleClick(event, interactionContext = null) {
+  if (runtimeState.divisionEditor?.borderPicking && divisionBorderHandlers) {
+    const coord = getMapLonLatFromEvent(event);
+    if (coord) divisionBorderHandlers.pick?.(coord, event);
+    return;
+  }
+  if (runtimeState.divisionEditor?.active && !isMapPointPickActive(runtimeState)
+    && !runtimeState.operationalLineEditor?.active && !runtimeState.operationGraphicsEditor?.active) return;
   return getClickSelectionTransactionOwner().handleClick(event, interactionContext);
 }
 async function handleDoubleClick(event, _interactionContext = null) {
+  if (runtimeState.divisionEditor?.active && !runtimeState.operationalLineEditor?.active && !runtimeState.operationGraphicsEditor?.active) return;
   if (territoryInteraction && runtimeState.currentTool === "select") {
     event?.preventDefault?.();
     return;
@@ -13006,6 +13099,7 @@ function handleSidebarLayoutStart() {
 }
 
 function handleMapMouseLeave() {
+  if (runtimeState.divisionEditor?.borderPicking) divisionBorderHandlers?.leave?.();
   getMapHoverInteractionOwner().handleMapMouseLeave();
 }
 
@@ -13492,6 +13586,11 @@ export {
   updateSelectedOperationalLine,
   addScenarioDefenseLinePresets,
   addScenarioAnnotationPresets,
+  getDivisionLandId,
+  hoverDivision,
+  divisionScreenPoint,
+  setDivisionBorderPickingHandlers,
+  cancelDivisionGesture,
   startOperationGraphicDraw,
   undoOperationGraphicVertex,
   finishOperationGraphicDraw,

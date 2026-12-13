@@ -1,31 +1,37 @@
 const DEFAULT_UNIT_COUNTER_PRESET_ID = "inf";
 
+// Centred in the existing 10 × 10 catalogue viewBox. The frame is part of the
+// mark so the roster, game counters and printed map all use the same symbol.
+const field = "M-4.5-2.7H4.5V2.7H-4.5Z";
+const saltire = "M-4.5-2.7L4.5 2.7M-4.5 2.7L4.5-2.7";
+const track = "M-1.75-1.55H1.75a1.55 1.55 0 0 1 0 3.1H-1.75a1.55 1.55 0 0 1 0-3.1Z";
+const waves = "M-4.5 2.4q1.12-1 2.25 0T0 2.4t2.25 0t2.25 0";
 const UNIT_COUNTER_ICON_PATHS = Object.freeze({
-  infantry: "M -3.6 -2.8 L -1.1 -2.8 L -1.1 -0.8 L 1.1 -0.8 L 1.1 -2.8 L 3.6 -2.8 L 3.6 -0.8 L 1.1 -0.8 L 1.1 3.1 L -1.1 3.1 L -1.1 -0.8 L -3.6 -0.8 Z",
-  motorized: "M -3.8 0.6 L -2.4 -2.1 L 1.8 -2.1 L 3.7 0.6 L 2.4 0.6 L 1.7 -0.5 L -0.8 -0.5 L -1.5 0.6 Z M -2 2.5 A 1 1 0 1 0 -2 2.48 Z M 2 2.5 A 1 1 0 1 0 2 2.48 Z",
-  mechanized: "M -3.9 -1.8 L 2.1 -1.8 L 3.8 -0.2 L 3.8 1.2 L -3.9 1.2 Z M -2.5 2.6 A 0.95 0.95 0 1 0 -2.5 2.58 Z M 1.8 2.6 A 0.95 0.95 0 1 0 1.8 2.58 Z",
-  armor: "M -4 1.2 L -2.8 -1.8 L 1.6 -1.8 L 3.8 -0.2 L 3.8 1.8 L -4 1.8 Z M -2.6 2.8 A 0.95 0.95 0 1 0 -2.6 2.78 Z M 1.9 2.8 A 0.95 0.95 0 1 0 1.9 2.78 Z",
-  artillery: "M -3.5 0.2 L -0.8 0.2 L 2.4 -2.2 L 3.6 -1.1 L 0.5 1.8 L -3.5 1.8 Z M -2.3 2.7 A 1 1 0 1 0 -2.3 2.68 Z",
-  hq: "M 0 -3.8 L 0.9 -0.9 L 3.8 -0.9 L 1.4 0.8 L 2.3 3.8 L 0 2.1 L -2.3 3.8 L -1.4 0.8 L -3.8 -0.9 L -0.9 -0.9 Z",
-  garrison: "M -3.8 -2.8 L 3.8 -2.8 L 3.8 2.8 L -3.8 2.8 Z M -1.2 -1.2 L 1.2 -1.2 L 1.2 1.2 L -1.2 1.2 Z",
-  air: "M 0 -3.8 L 1.1 -0.4 L 4 0 L 1.1 0.8 L 0.3 3.8 L -0.3 3.8 L -1.1 0.8 L -4 0 L -1.1 -0.4 Z",
-  naval: "M -3.8 1.5 C -2.9 -0.4 -1.6 -1.8 0 -1.8 C 1.6 -1.8 2.9 -0.4 3.8 1.5 Z M -4 2.5 C -2.9 1.6 -1.4 1.6 0 2.5 C 1.4 1.6 2.9 1.6 4 2.5",
-  cavalry: "M -3.7 1.7 L -1.8 -2 L 1.5 -2 L 3.8 1.7 L 1.3 1.7 L 0.4 0.2 L -1.4 0.2 L -2.1 1.7 Z",
-  recon: "M -3.8 -0.6 L -1.1 -3.1 L 1.5 -0.5 L 3.8 -2.6 L 2.2 3.1 L -0.4 0.6 L -2.6 3.1 Z",
-  airborne: "M -4 0.2 L -1.6 -3.1 L -0.3 -0.8 L 0.3 -0.8 L 1.6 -3.1 L 4 0.2 L 1.3 0.4 L 0.7 3.6 L -0.7 3.6 L -1.3 0.4 Z",
-  marine: "M -3.6 -0.2 C -2.4 -1.8 -0.9 -2.5 0 -2.5 C 0.9 -2.5 2.4 -1.8 3.6 -0.2 M -3.8 1.4 C -2.4 0.4 -1 0.4 0 1.4 C 1 0.4 2.4 0.4 3.8 1.4 M -3.4 3 C -2 2 -0.7 2 0 3 C 0.7 2 2 2 3.4 3",
-  mountain: "M -4 2.6 L -1.8 -2.6 L 0.1 0.3 L 2.4 -3.2 L 4 2.6 Z",
-  militia: "M -3.6 -1.2 L 3.6 -1.2 L 0 3.4 Z",
-  engineer: "M -3.8 0.1 L -1.3 0.1 L -1.3 -2.6 L 1.3 -2.6 L 1.3 0.1 L 3.8 0.1 L 3.8 2.5 L -3.8 2.5 Z",
-  antiair: "M 0 -3.8 L 0.9 -0.8 L 3.8 -0.8 L 1.4 0.7 L 2.4 3.8 L 0 1.8 L -2.4 3.8 L -1.4 0.7 L -3.8 -0.8 L -0.9 -0.8 Z",
-  antitank: "M -4 -2.2 L 4 2.2 M -4 2.2 L 4 -2.2 M -1.1 -3.6 L 1.1 -3.6 L 1.1 3.6 L -1.1 3.6 Z",
-  logistics: "M -3.8 -1.6 L 0.8 -1.6 L 3.8 0.2 L 3.8 2.2 L -3.8 2.2 Z M -2.4 3 A 0.9 0.9 0 1 0 -2.4 2.98 Z M 1.9 3 A 0.9 0.9 0 1 0 1.9 2.98 Z",
-  fighter: "M 0 -3.8 L 1 -0.5 L 3.8 -0.1 L 1.1 0.8 L 0.6 3.8 L -0.6 3.8 L -1.1 0.8 L -3.8 -0.1 L -1 -0.5 Z",
-  bomber: "M -4 0.8 L -1.3 -2.2 L 0 -1.2 L 1.3 -2.2 L 4 0.8 L 2.4 1 L 1.2 3.2 L -1.2 3.2 L -2.4 1 Z",
-  transport: "M -4 0.3 L -1.4 -1.2 L -0.5 -3.1 L 0.5 -3.1 L 1.4 -1.2 L 4 0.3 L 1.2 1.1 L 0.5 3.6 L -0.5 3.6 L -1.2 1.1 Z",
-  carrier: "M -4 -1 L 3 -1 L 4 0.3 L 3 1.7 L -4 1.7 Z M -3.2 3 C -2.2 2.2 -0.8 2.2 0 3 C 0.8 2.2 2.2 2.2 3.2 3",
-  submarine: "M -3.8 1.2 C -2.2 -0.8 2.2 -0.8 3.8 1.2 C 2 2.3 -2 2.3 -3.8 1.2 M -1 3.1 L 1 3.1",
-  destroyer: "M -4 1.5 L -2.6 -1.1 L 1.4 -1.1 L 4 1.5 Z M -3.8 2.8 C -2.8 2 -1.4 2 0 2.8 C 1.4 2 2.8 2 3.8 2.8",
+  infantry: field + saltire,
+  motorized: "M-4.5-2.7H4.5V1H-4.5ZM-4.5-2.7L4.5 1M-4.5 1L4.5-2.7M-3 2.5H-2M-.5 2.5H.5M2 2.5H3",
+  mechanized: field + track + "M-4.5-2.7L-2.4-1.45M4.5-2.7L2.4-1.45M-4.5 2.7L-2.4 1.45M4.5 2.7L2.4 1.45",
+  armor: field + track,
+  cavalry: field + "M-4.5 2.7L4.5-2.7",
+  recon: field + "M-4.5 2.7L4.5-2.7M-4.5 0H4.5",
+  airborne: field + "M-3 .4Q0-3.8 3 .4ZM-2 .4L0 2.7L2 .4",
+  marine: field + "M0-1.8V1.55M-1.35-1H1.35M-2.7.1Q0 3 2.7.1",
+  mountain: field + "M-4.5 2.7L-1.45-1.3L.45.85L2-1L4.5 2.7",
+  militia: field + "M-3 1.5V-1.55L0 .7L3-1.55V1.5",
+  artillery: field + "M-1 0a1 1 0 1 0 2 0a1 1 0 1 0-2 0ZM-.55 0H.55",
+  engineer: field + "M-2.9 1.5V-1.2H2.9V1.5M0-1.2V.6",
+  antiair: field + "M-4.5 2.7Q0-4.8 4.5 2.7",
+  antitank: field + "M-4.5 2.7L0-2.7L4.5 2.7",
+  logistics: field + "M-4.5 0H4.5M0-2.7V2.7",
+  hq: "M-4 3V-3H4.4L3.25-.8L4.4 1.5H-4M-2.6-1.75H1.9M-2.6 0H.15",
+  garrison: field + "M-3 1.45V-1.4H-1.3V-.25H1.3V-1.4H3V1.45Z",
+  air: "M-4.4 1.5L0-2L4.4 1.5M0-2V2.8",
+  fighter: "M0-3L.7-.75L4.3.9L.65.55L0 2.8L-.65.55L-4.3.9L-.7-.75Z",
+  bomber: "M-4.5 1.4L-3-1.6L0-.5L3-1.6L4.5 1.4H1.25L0 2.8L-1.25 1.4ZM0-.5V-2.8",
+  transport: "M0-2.9V2.4M-4.3.55L0-1L4.3.55M-2 2.5H2",
+  naval: "M-4.5-1.25H4.5L2.5.9H-3ZM-1.6-1.25V-2.7H1.5V-1.25" + waves,
+  carrier: "M-4.5-2H4.5L3.3.8H-3.3ZM-2.5-.7H2.5" + waves,
+  destroyer: "M-4.5-.9H4.5L2.6.95H-2.8ZM0-.9V-2.8L2-.9" + waves,
+  submarine: "M-4.5 0Q-3-1.7 0-1Q3-1.7 4.5 0Q0 2.3-4.5 0ZM-.75-1V-2.7H.6V-1" + waves,
 });
 
 const UNIT_COUNTER_CATEGORY_LABELS = Object.freeze({
@@ -402,9 +408,9 @@ const UNIT_COUNTER_ECHELONS = Object.freeze([
 ]);
 
 const UNIT_COUNTER_SCREEN_SIZE = Object.freeze({
-  small: Object.freeze({ width: 24, height: 15, symbolBox: 9, scale: 1 }),
-  medium: Object.freeze({ width: 28, height: 18, symbolBox: 10, scale: 1 }),
-  large: Object.freeze({ width: 34, height: 22, symbolBox: 12, scale: 1 }),
+  small: Object.freeze({ width: 45, height: 27, symbolBox: 18, scale: 5 / 6, gap: 3 }),
+  medium: Object.freeze({ width: 54, height: 32, symbolBox: 22, scale: 1, gap: 3 }),
+  large: Object.freeze({ width: 66, height: 39, symbolBox: 27, scale: 11 / 9, gap: 3 }),
 });
 
 function normalizeUnitCounterSizeToken(value) {

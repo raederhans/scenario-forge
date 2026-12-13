@@ -363,10 +363,10 @@
       "geo_entry_count": 73431,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "ade73c0b920072cb3421002a4fc9d76379c3ce8e8c5d8642353ef431364effc1",
-      "size_bytes": 8650460,
+      "sha256": "4c947cfaba2cb4a5970e5c34775913dc0634a8f4d5f3d321b9dd899533104bc0",
+      "size_bytes": 8688409,
       "type": "locales",
-      "ui_entry_count": 3284
+      "ui_entry_count": 3615
     },
     "marine_regions.refined.source.geojson": {
       "artifact_class": "derived",
@@ -633,8 +633,8 @@
       "artifact_class": "manual",
       "owner": "data/runtime_asset_registry.json",
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "size_bytes": 392343,
-      "sha256": "635e5fd75a10da5fae06c08716ebb72ef2ef66077b42d97fa028e944d2b01d6f"
+      "size_bytes": 393541,
+      "sha256": "a1c8a4deddf3238292f612d8e9c3fd33e682ffa6a3c3e59f3692a64f79b48416"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7825,6 +7825,31 @@
         "url": "data/operational_presets/packs/tno_1962.json",
         "role": "scenario_annotation_pack",
         "description": "Editable scenario annotations for tno_1962."
+      },
+      "division_roster_hoi4_1936": {
+        "url": "data/operational_presets/divisions/hoi4_1936.json",
+        "role": "division_roster",
+        "description": "Optional opening army roster and command links for the 1936 scenario."
+      },
+      "division_roster_hoi4_1939": {
+        "url": "data/operational_presets/divisions/hoi4_1939.json",
+        "role": "division_roster",
+        "description": "Optional opening army roster and command links for the 1939 scenario."
+      },
+      "division_roster_hoi4_1936_expanded": {
+        "url": "data/operational_presets/divisions/hoi4_1936.expanded.json",
+        "role": "division_roster",
+        "description": "Alternative 1936 opening roster with the selected expansion rules."
+      },
+      "division_roster_hoi4_1939_expanded": {
+        "url": "data/operational_presets/divisions/hoi4_1939.expanded.json",
+        "role": "division_roster",
+        "description": "Alternative 1939 opening roster with the selected expansion rules."
+      },
+      "division_roster_tno_1962": {
+        "url": "data/operational_presets/divisions/tno_1962.json",
+        "role": "division_roster",
+        "description": "Optional opening army roster for the 1962 alternate-history scenario."
       },
       "build_manifest": {
         "url": "data/manifest.json",

@@ -32,6 +32,7 @@ export function syncCountryUi({ renderNow = false } = {}) {
   emitStateBusEvent(STATE_BUS_EVENTS.UPDATE_ACTIVE_SOVEREIGN_UI);
   emitStateBusEvent(STATE_BUS_EVENTS.UPDATE_DYNAMIC_BORDER_STATUS);
   emitStateBusEvent(STATE_BUS_EVENTS.UPDATE_SCENARIO_CONTEXT_BAR);
+  emitStateBusEvent(STATE_BUS_EVENTS.UPDATE_STRATEGIC_OVERLAY_UI);
   syncScenarioUi();
   if (renderNow) {
     flushRenderBoundary("scenario-country-ui");

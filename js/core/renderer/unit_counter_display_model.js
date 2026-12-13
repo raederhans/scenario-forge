@@ -5,6 +5,7 @@ import {
   normalizeUnitCounterSizeToken,
   UNIT_COUNTER_SCREEN_SIZE,
 } from "../unit_counter_presets.js";
+import { normalizeHexColor } from "../color_hex_utils.js";
 
 export const DEFAULT_MILSTD_SIDC = "130310001412110000000000000000";
 
@@ -103,6 +104,33 @@ export function getUnitCounterScreenMetrics(size = "medium") {
   return UNIT_COUNTER_SCREEN_SIZE[token] || UNIT_COUNTER_SCREEN_SIZE.medium;
 }
 
+export function unitCounterCaption(label, count) {
+  const title = String(label || "").trim();
+  if (count === 1) return title;
+  const chars = Array.from(title);
+  const limit = /[^\x00-\xff]/.test(title) ? 10 : 18;
+  return chars.length > limit ? chars.slice(0, limit - 1).join("") + "…" : title;
+}
+
+// Use the same dimensions for a manual stack and for the historical symbols
+// around it. A transient selection label must not shift permanent artwork.
+export function unitCounterFootprint(counter, count, zoom, labels) {
+  const metrics = getUnitCounterScreenMetrics(counter.size);
+  let width = metrics.width;
+  let captionHeight = 0;
+  if (labels) {
+    for (const [value, threshold] of [[counter.label, 7], [counter.subLabel, 10]]) {
+      if (!value || zoom < threshold) continue;
+      const text = unitCounterCaption(value, count);
+      if (!text) continue;
+      captionHeight += 16;
+      const length = Array.from(text).reduce((n, ch) => n + (/[^\x00-\xff]/.test(ch) ? 13 : 7.5), 0);
+      width = Math.max(width, length + 7);
+    }
+  }
+  return { width, height: metrics.height + captionHeight, captionHeight };
+}
+
 export function getUnitCounterSlotOffset(slotIndex = 0, stackCount = 1, metrics = UNIT_COUNTER_SCREEN_SIZE.medium) {
   const count = Math.max(1, Number(stackCount) || 1);
   const index = Math.max(0, Number(slotIndex) || 0);
@@ -111,8 +139,9 @@ export function getUnitCounterSlotOffset(slotIndex = 0, stackCount = 1, metrics 
   const row = Math.floor(index / Math.max(1, columns));
   const col = index % Math.max(1, columns);
   const itemsInRow = row === rows - 1 ? Math.min(columns, count - row * columns) : columns;
-  const x = (col - (itemsInRow - 1) / 2) * Math.max(metrics.width * 0.76, 18);
-  const y = (row - (rows - 1) / 2) * Math.max(metrics.height * 0.84, 14);
+  const pitch = (size, compact) => metrics.gap == null ? compact : size + metrics.gap;
+  const x = (col - (itemsInRow - 1) / 2) * pitch(metrics.width, Math.max(metrics.width * .76, 18));
+  const y = (row - (rows - 1) / 2) * pitch(metrics.height, Math.max(metrics.height * .84, 14));
   return [x, y];
 }
 
@@ -185,9 +214,10 @@ export function createUnitCounterDisplayModel(runtimeState, {
       runtimeState.countryNames?.[normalizedTag] || normalizedTag
     ) || runtimeState.countryNames?.[normalizedTag] || normalizedTag;
     const color = String(
-      scenarioEntry?.color_hex
-      || scenarioEntry?.colorHex
-      || runtimeState.countryPalette?.[normalizedTag]
+      normalizeHexColor(runtimeState.sovereignBaseColors?.[normalizedTag])
+      || normalizeHexColor(scenarioEntry?.color_hex || scenarioEntry?.colorHex)
+      || normalizeHexColor(runtimeState.resolvedDefaultCountryPalette?.[normalizedTag])
+      || normalizeHexColor(runtimeState.countryPalette?.[normalizedTag])
       || ColorManager.getPoliticalFallbackColor(normalizedTag, 0)
       || "#7c8ba1"
     ).trim() || "#7c8ba1";
@@ -209,6 +239,13 @@ export function createUnitCounterDisplayModel(runtimeState, {
       presetId: preset.id,
     });
     const combatState = getNormalizedUnitCounterCombatState(counter);
+    const unitType = String(counter.unitType || "").trim().toUpperCase();
+    const token = String(counter.symbolCode || counter.sidc || "").trim().toUpperCase();
+    const abbreviation = unitType && unitType !== preset.unitType ? unitType : preset.shortCode;
+    // A manual short code belongs on the face. Keep long standard symbol
+    // identifiers in the editor and use the branch abbreviation in game view.
+    const customCode = renderer === "game" && token !== preset.shortCode && token !== preset.unitType
+      && /^[\p{L}\p{N}.-]{1,5}$/u.test(token) ? token : "";
     return {
       counter,
       preset,
@@ -228,7 +265,7 @@ export function createUnitCounterDisplayModel(runtimeState, {
       statsSource: combatState.statsSource,
       echelon: String(counter.echelon || preset.defaultEchelon || "").trim().toLowerCase(),
       echelonLabel: getUnitCounterEchelonLabel(counter.echelon || preset.defaultEchelon || ""),
-      shortCode: String(counter.unitType || preset.shortCode || "").trim().toUpperCase() || preset.shortCode,
+      shortCode: customCode || abbreviation,
       iconId: String(counter.iconId || preset.iconId || "infantry").trim().toLowerCase() || "infantry",
       shellVariant: preset.shellVariant || "line",
       sidc,
@@ -280,10 +317,20 @@ export function createUnitCounterDisplayModel(runtimeState, {
       const sortedBucket = bucket.counters
         .slice()
         .sort(compareUnitCounterRenderOrder);
+      // Mixed-size manual counters sharing one anchor must agree on their grid.
+      // Reserve the space for any captions that will actually be drawn.
+      const slotMetrics = sortedBucket.length > 1 ? { width: 0, height: 0, gap: 3 } : null;
+      if (slotMetrics) for (const item of sortedBucket) {
+        const metrics = unitCounterFootprint(item, sortedBucket.length, runtimeState.zoomTransform?.k || 1,
+          runtimeState.annotationView?.showUnitLabels !== false);
+        slotMetrics.width = Math.max(slotMetrics.width, metrics.width);
+        slotMetrics.height = Math.max(slotMetrics.height, metrics.height);
+      }
       return sortedBucket.map((counter, slotIndex) => ({
         counter,
         stackCount: sortedBucket.length,
         slotIndex,
+        slotMetrics,
         anchor: bucket.anchor,
       }));
     });

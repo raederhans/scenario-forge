@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1398
+- entries: 1403
 
 ## Counts by role
 
@@ -21,6 +21,7 @@
 | defense_line_presets | 1 |
 | detail_topology_na_v1 | 1 |
 | detail_topology_na_v2 | 1 |
+| division_roster | 5 |
 | feature_migration_table | 2 |
 | geo_aliases | 1 |
 | hgo_flags_index | 1 |
@@ -136,6 +137,11 @@
 | source:marine_regions_refinement_supplement_v19 | data/marine_regions.additional.source.geojson | source_ledger_asset | geojson | json | schema://geojson/feature_collection/v1 | data/source_ledger.json::marine_regions_refinement_supplement_v19::current_local_sha256 | default | source_ledger | marine_regions_refinement_supplement_v19 |
 | manifest_output:marine_regions.refined.source.geojson | data/marine_regions.refined.source.geojson | marine_refinement_source | geojson | json | schema://geojson/feature_collection/v1 | data/manifest.json::outputs::marine_regions.refined.source.geojson::sha256 | default | tools/build_marine_refinement_sources.py | marine_regions_shared_refinement |
 | defense_line_presets | data/operational_presets/defense_lines.json | defense_line_presets | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.defense_line_presets |  |
+| division_roster_hoi4_1936_expanded | data/operational_presets/divisions/hoi4_1936.expanded.json | division_roster | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.division_roster_hoi4_1936_expanded |  |
+| division_roster_hoi4_1936 | data/operational_presets/divisions/hoi4_1936.json | division_roster | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.division_roster_hoi4_1936 |  |
+| division_roster_hoi4_1939_expanded | data/operational_presets/divisions/hoi4_1939.expanded.json | division_roster | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.division_roster_hoi4_1939_expanded |  |
+| division_roster_hoi4_1939 | data/operational_presets/divisions/hoi4_1939.json | division_roster | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.division_roster_hoi4_1939 |  |
+| division_roster_tno_1962 | data/operational_presets/divisions/tno_1962.json | division_roster | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.division_roster_tno_1962 |  |
 | annotation_pack_hoi4_1936 | data/operational_presets/packs/hoi4_1936.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_hoi4_1936 |  |
 | annotation_pack_hoi4_1939 | data/operational_presets/packs/hoi4_1939.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_hoi4_1939 |  |
 | annotation_pack_rcw_1919 | data/operational_presets/packs/rcw_1919.json | scenario_annotation_pack | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.annotation_pack_rcw_1919 |  |

@@ -40,7 +40,8 @@ export function applyUnitCounterPresetSelection({
 }) {
   const normalizedPresetId = String(nextPresetId || unitCounterPresets[0].id).trim().toUpperCase();
   const nextPreset = getUnitCounterPresetMeta(normalizedPresetId);
-  const nextRenderer = String(nextPreset.defaultRenderer || "game").trim().toLowerCase();
+  const nextRenderer = String(state.unitCounterEditor?.renderer || state.annotationView?.unitRendererDefault
+    || nextPreset.defaultRenderer || "game").trim().toLowerCase();
   const fallbackToken = nextRenderer === "milstd"
     ? String(nextPreset.baseSidc || "").trim().toUpperCase()
     : String(nextPreset.shortCode || "").trim().toUpperCase();
@@ -518,7 +519,7 @@ export function createUnitCounterCatalog({
     if (unitCounterCatalogCategoriesEl) {
       const categoryOptions = usingHoi4Catalog
         ? getHoi4CatalogFilterOptions(effectivePresetId)
-        : [["all", t("All", "ui")], ...unitCounterCatalogCategories.map((category) => [category, getUnitCounterCategoryLabel(category)])];
+        : [["all", t("All", "ui")], ...unitCounterCatalogCategories.map((category) => [category, t(getUnitCounterCategoryLabel(category), "ui")])];
       const activeCategory = usingHoi4Catalog
         ? normalizeCatalogCategory(hoi4Category)
         : normalizeCatalogCategory(internalCategory);
@@ -565,10 +566,10 @@ export function createUnitCounterCatalog({
         icon.appendChild(path);
         const title = document.createElement("span");
         title.className = "counter-editor-symbol-card-title";
-        title.textContent = preset.label;
+        title.textContent = t(preset.label, "ui");
         const subtitle = document.createElement("span");
         subtitle.className = "counter-editor-symbol-card-subtitle";
-        subtitle.textContent = `${preset.shortCode} · ${getUnitCounterCategoryLabel(preset.category)}`;
+        subtitle.textContent = `${preset.shortCode} · ${t(getUnitCounterCategoryLabel(preset.category), "ui")}`;
         const active = preset.id === effectivePresetId;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", active ? "true" : "false");

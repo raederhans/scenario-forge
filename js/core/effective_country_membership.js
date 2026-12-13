@@ -41,17 +41,21 @@ function getGeometryIndex(state) {
   return index;
 }
 
+export function getEffectiveBorderResolver(state, resolveBorderIdentity = state.resolveBorderIdentityFn) {
+  if (resolveBorderIdentity) return resolveBorderIdentity;
+  const { reference } = getMapDataBoundary(state);
+  const tags = getScenarioCountryTags(state.scenarioCountriesByTag);
+  return createBorderIdentityResolver({
+    sovereignBaseColors: state.sovereignBaseColors,
+    getCountryTags: () => tags,
+    getReferenceOwner: (id, feature) => reference.getBaseGroupCode(feature || id),
+    getOverrideColor: id => state.visualOverrides?.[id],
+  });
+}
+
 export function getEffectiveCountryMembership(state, code, { resolveBorderIdentity = state.resolveBorderIdentityFn } = {}) {
   const { reference } = getMapDataBoundary(state);
-  if (!resolveBorderIdentity) {
-    const tags = getScenarioCountryTags(state.scenarioCountriesByTag);
-    resolveBorderIdentity = createBorderIdentityResolver({
-      sovereignBaseColors: state.sovereignBaseColors,
-      getCountryTags: () => tags,
-      getReferenceOwner: (id, feature) => reference.getBaseGroupCode(feature || id),
-      getOverrideColor: id => state.visualOverrides?.[id],
-    });
-  }
+  resolveBorderIdentity = getEffectiveBorderResolver(state, resolveBorderIdentity);
   const { byId, shells } = getGeometryIndex(state);
   const candidates = new Set(state.activeScenarioId && state.mapSemanticMode !== "blank"
     ? reference.getScenarioGroupFeatureIds(code) : reference.getGeographicCountryFeatureIds(code));

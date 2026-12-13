@@ -176,9 +176,14 @@ export function bindUnitCounterSidebarEvents({
     unitCounterRendererSelect.addEventListener("change", (event) => {
       const nextRenderer = String(event.target.value || "game");
       const editorPatch = { renderer: nextRenderer };
-      if (nextRenderer === "milstd" && !String(state.unitCounterEditor.sidc || state.unitCounterEditor.symbolCode || "").trim()) {
-        editorPatch.sidc = "130310001412110000000000000000";
+      const token = String(state.unitCounterEditor.sidc || state.unitCounterEditor.symbolCode || "").trim().toUpperCase();
+      const preset = getUnitCounterPresetMeta(state.unitCounterEditor.presetId);
+      if (nextRenderer === "milstd" && (!token || [preset.id, preset.shortCode, preset.unitType].includes(token))) {
+        editorPatch.sidc = preset.baseSidc;
         editorPatch.symbolCode = editorPatch.sidc;
+      } else if (nextRenderer === "game" && token === preset.baseSidc) {
+        editorPatch.sidc = preset.shortCode;
+        editorPatch.symbolCode = preset.shortCode;
       }
       patchStrategicOverlayEditorState(state, "unitCounterEditor", editorPatch);
       state.annotationView = {
@@ -186,7 +191,7 @@ export function bindUnitCounterSidebarEvents({
         unitRendererDefault: nextRenderer,
       };
       if (!state.unitCounterEditor.active && state.unitCounterEditor.selectedId) {
-        mapRenderer.updateSelectedUnitCounter({ renderer: nextRenderer });
+        mapRenderer.updateSelectedUnitCounter(editorPatch);
       } else if (render) {
         render();
       }

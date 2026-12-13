@@ -1,0 +1,184 @@
+/* The editor keeps its history controls and switches the remaining dock tools. */
+@layer overrides {
+  body.division-mode-active #bottomDock .bottom-dock-primary > .dock-group-mode { display: none !important; }
+}
+body.division-mode-active #bottomDock.is-collapsed #divisionDock { display: none; }
+body.division-mode-active #bottomDock:not(.dev-workspace-mode) > .bottom-dock-primary {
+  display: grid;
+  grid-template-areas: "selection history";
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1h);
+}
+body.division-mode-active #bottomDock .bottom-dock-primary > .dock-group:not(.dock-group-history-colors),
+body.division-mode-active #bottomDock .dock-group-history-colors > :not(.dock-inline-cluster-history),
+body.division-mode-active :is(#scenarioContextActiveText, #scenarioContextSelectionItem),
+body:not(.division-mode-active) .division-context-country,
+#divisionDock[hidden], #divisionDock [hidden] { display: none !important; }
+body.division-mode-active #bottomDock .dock-group-history-colors { align-self: end; padding-inline-start: 2px; }
+#divisionDock {
+  grid-area: selection;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--ink-900);
+}
+#divisionDock .division-dock-scope {
+  width: 100%;
+  color: var(--ink-700);
+  padding: 0 4px;
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#divisionDock .division-dock-actions {
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  gap: 3px;
+  max-width: 100%;
+  scrollbar-width: thin;
+}
+#bottomDock #divisionDock button.division-dock-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: auto;
+  height: auto;
+  min-width: 30px;
+  min-height: 32px;
+  max-width: none;
+  padding: 5px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-1);
+  font-family: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-700);
+  background: var(--surface-raised, #fff);
+  white-space: nowrap;
+  cursor: pointer;
+}
+#divisionDock .division-dock-button svg { width: 16px; height: 16px; }
+#bottomDock #divisionDock button:is(:hover:not(:disabled), [aria-pressed="true"]) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+#bottomDock #divisionDock button.is-primary:not(:disabled) { background: var(--accent); color: var(--surface-raised); border-color: var(--accent); }
+#bottomDock #divisionDock button:disabled { opacity: .46; cursor: default; }
+#bottomDock #divisionDock button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#divisionFilters {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  gap: var(--space-1h);
+  background: var(--surface-raised, #fff);
+  border-top: 0;
+  border-bottom: 1px solid var(--line-1);
+  padding-block: var(--space-1);
+}
+#divisionFilters::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: var(--editor-gutter, 12px);
+  background: var(--surface-raised, #fff);
+  pointer-events: none;
+}
+#divisionList :is(button, input) {
+  scroll-margin-block-start: calc(5rem + 2.5em);
+}
+#divisionRoster .division-scope {
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#divisionRoster .division-hq-row { gap: 4px; }
+#divisionRoster [data-drag-hq], #divisionRoster:has(#divisionCommandTab[aria-pressed="true"]) [data-drag-unit] { cursor: grab; }
+#divisionRoster .is-drop-target { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+#divisionRoster .is-drop-blocked { background: #fef2ef; box-shadow: inset 0 0 0 1px #cd6853; }
+#divisionRoster .division-children { margin-inline-start: 7px; padding-inline-start: 3px; }
+.division-panel .division-chain:empty, .division-panel .division-actions:not(:has(> :not([hidden]))) { display: none; }
+.division-panel .division-parent-link,
+.division-panel .division-station {
+  background: transparent;
+  border: none;
+  font: inherit;
+  padding: 2px;
+  color: var(--accent);
+  cursor: pointer;
+  text-align: start;
+}
+.division-panel .division-parent-link:hover { text-decoration: underline; }
+.division-report-duties {
+  display: grid;
+  gap: var(--space-1);
+  max-height: 9rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.division-report-duties button:hover { background: var(--accent-soft); }
+.division-panel .division-station {
+  width: 100%;
+  background: var(--surface-sunken);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: var(--space-1h);
+}
+.division-stack-row { display: flex; align-items: center; gap: 5px; }
+#divisionStationCard {
+  position: absolute;
+  z-index: 6;
+  width: 218px;
+  padding: var(--space-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-2);
+  background: var(--surface-panel);
+  pointer-events: auto;
+}
+.division-card-header { display: flex; align-items: center; justify-content: space-between; }
+.division-card-close {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+.division-card-close svg { width: 16px; height: 16px; }
+#divisionStationCard .division-stack-list { max-height: min(240px, 38vh); }
+#divisionStationCard .division-actions { gap: var(--space-1); }
+#divisionStationCard .division-actions button { font-size: var(--fs-xs); padding-inline: var(--space-1h); }
+.division-comparison {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 8px;
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+.division-comparison dt { color: var(--ink-500); }
+.division-comparison dd { margin: 0; overflow-wrap: anywhere; }
+.division-comparison .has-change { color: var(--accent); font-weight: 600; }
+#divisionPlanDrawing { padding: var(--space-2); background: var(--accent-soft); }
+#divisionPlanDetails { gap: var(--space-1h); padding-bottom: 0; }
+#divisionOpening:not([open]) > summary { color: var(--ink-700); font-size: var(--fs-xs); }
+@media (max-width: 767px) {
+  body.division-mode-active #bottomDock:not(.dev-workspace-mode) > .bottom-dock-primary { gap: 2px; }
+  #bottomDock #divisionDock button.division-dock-button { min-height: 35px; padding: 4px 6px; }
+  #divisionDock .division-dock-scope { white-space: normal; }
+}
