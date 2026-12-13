@@ -1,0 +1,622 @@
+{
+  "GNG_between_two_worlds_dummy": {
+    "zh": "东京控制着广东的经济命脉，南京仍把这片土地视为中国的一部分。对广州、香港和澳门的许多家庭来说，两边都无法替他们回答一个问题。下一代究竟会把哪里当作自己的国家？",
+    "en": "Tokyo holds the purse strings, while Nanjing still claims Guangdong as Chinese territory. For many families in Guangzhou, Hong Kong and Macau, neither capital can answer a more personal question. Which country will their children call home?"
+  },
+  "GNG_kenpeitai_pervasive_kenpeitai_networks_dummy": {
+    "zh": "从码头的工人宿舍到企业的董事会，宪兵队的耳目无处不在。行政长官能从东京获得支持，也必须接受这支独立于民政府的力量对广东事务的干预。",
+    "en": "The reach of the Kempeitai extends from dockside dormitories to corporate boardrooms. Tokyo backs the Chief Executive, but its agents answer to authorities beyond the civil administration."
+  },
+  "CHI_Research_Dummy_idea": {
+    "zh": "大学需要仪器，工厂需要工程师。南京希望国内院校能逐渐承担技术培训，摆脱对日本专家和进口设备的依赖。",
+    "en": "Universities need equipment and factories need engineers. Nanjing wants domestic colleges to train a generation of specialists able to work independently of Japanese advisers and imported machinery."
+  },
+  "GER_mefo_bills_1936_fake_ns": {
+    "zh": "军需企业收到的付款凭证上，签发人是一家几乎没有雇员的公司。国家为票据担保，银行可以贴现，政府由此把重整军备的部分开支移到了公开预算之外。",
+    "en": "Suppliers are paid in bills issued by a company with hardly any staff. State guarantees and bank discounts allow the government to keep much of the cost of rearmament outside the published budget."
+  },
+  "GER_mefo_bills_1939_fake_ns": {
+    "zh": "第一批梅福券已陆续到期。旧账需要现金兑付，新订单仍在增加，财政部门必须在征税、借款和延期之间作出选择。",
+    "en": "The earliest MEFO bills are falling due. As suppliers seek cash and new orders accumulate, the Treasury must choose between taxation, fresh borrowing and further deferrals."
+  },
+  "GER_army_1936_fake_ns": {
+    "zh": "扩编速度远远超过军校培养新军官的速度。原来十万人的职业军队提供了骨干，如今每支新部队都在争取经验丰富的军士。",
+    "en": "Expansion has outpaced the military academies. The old professional army of a hundred thousand provides a nucleus, but every new formation needs experienced noncommissioned officers."
+  },
+  "GER_airforce_fake_ns": {
+    "zh": "空军终于可以公开招募人员。飞行学校和航空工厂迅速扩张，民航部门培养的技术人员也陆续转入新机构。",
+    "en": "The air force can now recruit openly. Flying schools and aircraft factories are expanding as specialists trained in civil aviation move into the new service."
+  },
+  "GER_army_1939_fake_ns": {
+    "zh": "几轮扩编后，旧国防军的职业军官与新征召的士兵共同构成了今天的军队。高层人事调整也让军方与元首之间的权力关系发生了变化。",
+    "en": "Successive expansions have brought the old professional officer corps together with large numbers of conscripts. Changes at the top have also shifted power toward the political leadership."
+  },
+  "GER_wehrwirtschaft_fake_ns": {
+    "zh": "四年计划让工业原料优先流向政府指定的部门。企业可以得到巨额订单，普通消费者却越来越难买到熟悉的进口商品。",
+    "en": "The Four Year Plan gives priority access to raw materials to designated industries. Government contracts swell company order books while familiar imported goods disappear from shops."
+  },
+  "CHI_neglected_countryside_fake_ns": {
+    "zh": "沿海城市里银行和工厂渐多，许多县里的农户仍要靠高息借贷度过青黄不接的月份。一次歉收就可能让一家人失去田地。",
+    "en": "Banks and factories multiply in coastal cities. In many counties, families still borrow at high interest between harvests. A single bad crop can cost a household its land."
+  },
+  "CHI_corruption_in_the_armed_forces_fake_ns": {
+    "zh": "名册上的人数和实际领饷的人数常常对不上。军饷经过层层转拨，基层官兵拿到手的数目很难与中央的账本相符。",
+    "en": "Regimental rolls seldom agree with the number of soldiers drawing pay. After funds pass through several offices, the amounts reaching the ranks bear little resemblance to the central accounts."
+  },
+  "CHI_nine_power_treaty_sea_fake_ns": {
+    "zh": "九国公约确认尊重中国主权与门户开放原则。南京希望借签字国的外交影响力维护权益，但各国愿意承担多少责任仍是疑问。",
+    "en": "The Nine-Power Treaty affirms Chinese sovereignty and the Open Door. Nanjing appeals to its signatories for diplomatic support, with little certainty about how far they will go."
+  },
+  "CHI_corruption_in_the_administration_fake_ns": {
+    "zh": "机关内迁打乱了原有的核账程序。物资和经费经手的部门越多，地方官员借机谋取私利的空间也越大。",
+    "en": "Relocation inland has disrupted routine audits. Each extra office handling scarce supplies or public funds offers another opportunity for private gain."
+  },
+  "CHI_protracted_warfare_idea_fake_ns": {
+    "zh": "沿海工业区相继失守，政府把学校、工厂和机关向内地迁移。能否在新的城市里恢复生产和教育，决定着社会可以支撑多久。",
+    "en": "With coastal industrial districts lost, schools, factories and ministries move inland. The endurance of society depends on how soon production and teaching can resume in unfamiliar towns."
+  },
+  "CHI_gung_ho_idea_fake_ns": {
+    "zh": "工合运动把流离失所的工人组织成小型合作社。几台机器、一间借来的铺面就能让一批熟练工人重新开工，为内地补充日用品。",
+    "en": "The Industrial Cooperatives movement brings displaced workers into small workshops. A few machines and a borrowed storefront let skilled hands earn a living again and supply inland towns."
+  },
+  "PRC_central_committee_1936_fake": {
+    "zh": "长征之后，中央在陕北重新建立与各地组织的联系。如何在根据地站稳脚跟，又能争取更多抗日力量，是会议桌上的首要问题。",
+    "en": "After the Long March, the Central Committee rebuilds contacts from northern Shaanxi. Its members debate how to consolidate the base while widening support for resistance to Japan."
+  },
+  "PRC_central_committee_1939_fake": {
+    "zh": "延安的干部学校不断迎来新学员。中央要让各地组织在统一战线之下保持协调，还要处理根据地与国民政府之间日益复杂的关系。",
+    "en": "New students arrive at the cadre schools in Yan’an. The Central Committee coordinates local organizations within the united front while managing increasingly complex relations with the National Government."
+  },
+  "PRC_the_chinese_red_army_1936_fake": {
+    "zh": "多年转战让红军失去了许多老兵。抵达陕北的队伍与本地部队会合后，安置伤员和保障粮食成为根据地的日常负担。",
+    "en": "Years on the move have cost the Red Army many veterans. After the survivors join local forces in northern Shaanxi, care for the wounded and the food supply weigh on nearby villages."
+  },
+  "PRC_the_chinese_red_army_1939_fake": {
+    "zh": "红军主力改编后已有新的番号，老部队的政治传统仍延续下来。军队与地方组织之间的密切联系也改变着乡村的日常生活。",
+    "en": "The main Red Army formations now serve under new designations, yet much of their political culture survives. Close ties with local organizations are changing everyday village life."
+  },
+  "PRC_agrarian_society_1936_fake": {
+    "zh": "根据地的大多数家庭依靠土地为生。地租、借贷和一季的收成，往往比远方城市里的政局更直接地影响农民的选择。",
+    "en": "Most families in the base areas live off the land. Rent, credit and the latest harvest often shape political loyalties more directly than events in distant cities."
+  },
+  "PRC_agrarian_society_1939_fake": {
+    "zh": "根据地的大多数家庭依靠土地为生。地租、借贷和一季的收成，往往比远方城市里的政局更直接地影响农民的选择。",
+    "en": "Most families in the base areas live off the land. Rent, credit and the latest harvest often shape political loyalties more directly than events in distant cities."
+  },
+  "JAP_1936_fake_state_shintoism_idea": {
+    "zh": "学校典礼、节日庆典和神社参拜把对天皇的忠诚带入日常生活。国家通过地方行政机构维系着遍布各地的神社体系。",
+    "en": "School ceremonies, public festivals and shrine visits bring loyalty to the emperor into daily life. Local administrations sustain a national network of shrines."
+  },
+  "JAP_1939_fake_state_shintoism_idea": {
+    "zh": "学校典礼、节日庆典和神社参拜把对天皇的忠诚带入日常生活。国家通过地方行政机构维系着遍布各地的神社体系。",
+    "en": "School ceremonies, public festivals and shrine visits bring loyalty to the emperor into daily life. Local administrations sustain a national network of shrines."
+  },
+  "JAP_1936_fake_industrial_idea": {
+    "zh": "工业带沿太平洋海岸延伸，纺织品出口为新机器换来外汇。山间村落仍靠佃作过活，城市工厂吸引着越来越多的农家子女。",
+    "en": "Textile exports pay for new machinery along the industrial Pacific coast. In mountain villages, tenant farming persists as growing numbers of young people leave for factory jobs."
+  },
+  "FRA_inefficient_economy_2": {
+    "zh": "许多企业仍以家庭作坊和小厂为主。它们擅长满足本地订单，却很难为大规模更新设备筹集长期资金。",
+    "en": "Family workshops and small factories remain common. They know their local markets well but struggle to finance the replacement of machinery on a large scale."
+  },
+  "FRA_matignon_agreements": {
+    "zh": "马提尼翁协议让工会获得更大的谈判空间。工资、集体合同和工人代表成为工厂里需要劳资双方共同商定的事务。",
+    "en": "The Matignon Agreements strengthened organized labor. Wages, collective contracts and workplace representation now require formal negotiations between employers and workers."
+  },
+  "trotskyite_plot_nsb": {
+    "zh": "托洛茨基远在国外，他的名字却频繁出现在党内指控中。过去的一次交往或一封旧信，都可能成为干部审查中的疑点。",
+    "en": "Trotsky lives abroad, yet his name features in accusations within the party. A former association or an old letter may cast suspicion on an official under review."
+  },
+  "SOV_second_five_year_plan_fake_1936_ns": {
+    "zh": "第二个五年计划进入第四年。新工业城市需要机器和熟练工人，各地工厂也在争相刷新生产纪录。",
+    "en": "The second Five-Year Plan enters its fourth year. New industrial cities need machinery and trained workers as factories across the country compete to set production records."
+  },
+  "SOV_second_five_year_plan_fake_1939_ns": {
+    "zh": "第三个五年计划把更多资源投向重工业。乌拉尔以东的新厂需要铁路、电力和住房，计划部门必须同时安排这些配套工程。",
+    "en": "The third Five-Year Plan directs more resources to heavy industry. New plants east of the Urals require railways, electricity and housing, all of which must fit into the state plan."
+  },
+  "SOV_purged_junior_army_officers_2": {
+    "zh": "清洗留下大量空缺，一批年轻军官仓促接任新职。没有人能够确定，今天签署的评语是否会成为明天审查的依据。",
+    "en": "The purges have left numerous vacancies. Young officers take up new posts in haste, unsure whether the appraisals they sign today will be used against them tomorrow."
+  },
+  "great_depression_3": {
+    "zh": "工厂重新招工，银行的门前也不再排着挤兑的长队。然而失业仍然普遍，许多家庭离不开联邦救济和公共工程的工资。",
+    "en": "Factories are hiring again and queues outside banks have vanished. Unemployment remains high, and many households still depend on federal relief and public works wages."
+  },
+  "USA_neutrality_act_aat": {
+    "zh": "国会希望避免美国再次卷入欧洲的冲突。中立法限制了与交战国的交易，总统在外交上能够作出的承诺也受到约束。",
+    "en": "Congress wants to keep America out of another European conflict. Neutrality legislation restricts commerce with belligerents and limits the commitments the president can make abroad."
+  },
+  "USA_political_division": {
+    "zh": "同一场选举，在不同的电视台和社交平台上会呈现出截然不同的故事。跨党派议员担心在初选中受到挑战，哪怕通过一份预算也需要几轮艰难谈判。",
+    "en": "The same election tells different stories on rival networks and social feeds. Legislators who reach across the aisle face challenges at home, and even a budget can take several rounds of bargaining."
+  },
+  "PRC_chinese_communist_party_idea": {
+    "zh": "从中央部委到基层街道，党组织参与干部任用和政策落实。中央确定的任务如何落到地方，取决于各级党委对资源和人事的协调。",
+    "en": "Party organizations shape appointments and policy from central ministries to neighborhood offices. Local committees coordinate staff and resources to translate national priorities into practice."
+  },
+  "PRC_coronavirus_pandemic_idea4": {
+    "zh": "剧本中的疫情已趋缓，医院仍需为局部反复预留床位。企业开始恢复跨地区往来，地方政府也在重新估算公共卫生开支。",
+    "en": "In this scenario the outbreak has subsided. Hospitals keep beds in reserve for local flare-ups as businesses resume travel and local authorities revise public health budgets."
+  },
+  "SOV_Russian_Orthodox_Church": {
+    "zh": "教堂重新成为许多城镇的公共生活中心。教会在学校、纪念仪式和家庭政策上的影响，使它成为政府经常寻求支持的社会力量。",
+    "en": "Churches have regained a public role in many towns. Influence over education, commemorations and family policy makes the Church a frequent partner of the government."
+  },
+  "SOV_Putinism_Faltering": {
+    "zh": "总统府依靠地方行政长官、国有企业和安全部门之间的协调维持秩序。地方仍有讨价还价的余地，但重大决策集中在莫斯科。",
+    "en": "The presidency relies on regional governors, state companies and security agencies to keep the system running. Regions can bargain, but major decisions remain concentrated in Moscow."
+  },
+  "JAP_political_monopoly_idea": {
+    "zh": "长期执政让地方后援会、行业团体与执政党议员建立了稳定联系。许多政策争论在党内协商时便已决定走向。",
+    "en": "Long incumbency has built durable ties between local support groups, trade associations and governing-party legislators. Internal negotiations often settle the direction of policy before parliamentary debate."
+  },
+  "ENG_commonwealth_of_nations_leader": {
+    "zh": "共同的历史让伦敦与许多英联邦国家保留了教育、法律和人员往来。各成员拥有不同的外交目标，英国需要逐项争取它们的支持。",
+    "en": "Education, law and migration keep London connected to Commonwealth members. Each pursues its own foreign policy, so Britain must build support issue by issue."
+  },
+  "ENG_nato_eu_leader_idea": {
+    "zh": "伦敦希望在欧洲的安全事务中保留核心地位。与北美和欧洲伙伴的长期承诺，也使国内的预算讨论始终带着外交分量。",
+    "en": "London seeks a central role in European security. Long-standing commitments to North American and European partners give domestic budget debates a diplomatic dimension."
+  },
+  "ENG_eu_gambit_idea": {
+    "zh": "退出欧盟改变了英国企业与欧洲客户打交道的方式。海关手续、行业标准与人员流动成为政府和商界反复磋商的议题。",
+    "en": "Leaving the European Union changed how British firms trade with customers across the Channel. Customs paperwork, industry standards and mobility dominate discussions with government."
+  },
+  "ENG_sun_sets_idea": {
+    "zh": "从前遍布世界的帝国已留在老地图上。伦敦仍拥有广泛的外交联系，议会却必须为每一项海外承诺找到现实的预算来源。",
+    "en": "The empire survives on old maps. London retains extensive diplomatic connections, but Parliament must still find the money for each overseas commitment."
+  },
+  "ENG_struggling_health_sector_idea": {
+    "zh": "门诊预约和手术排期越来越长。医院需要更多护士和病床，财政部门则要求每一笔新增拨款都能缩短患者的等待时间。",
+    "en": "Appointments and operations are booked months ahead. Hospitals ask for nurses and beds while the Treasury wants each funding increase to bring measurable reductions in waiting times."
+  },
+  "FRA_french_spirit_idea": {
+    "zh": "共和国的公共仪式让不同背景的公民共享一套政治语言。街头示威、公开辩论和激烈的选举也都属于这份传统。",
+    "en": "Republican ceremonies give citizens from different backgrounds a shared political language. Demonstrations, public debate and fiercely contested elections are part of the same tradition."
+  },
+  "FRA_mass_migration_idea": {
+    "zh": "新移民为城市带来劳动力，也使住房、学校和公共服务的分配成为地方议会的焦点。不同街区感受到的变化并不相同。",
+    "en": "New arrivals expand the urban workforce as local councils debate housing, school places and public services. The changes are felt differently from one neighborhood to another."
+  },
+  "FRA_yellow_vests_idea": {
+    "zh": "一件车里常备的黄色反光背心成了抗议的标志。燃油税点燃了不满，随后进入讨论的还有小城镇的就业和公共服务。",
+    "en": "A reflective vest kept in the car became a symbol of protest. Fuel taxes sparked the movement, which soon took up jobs and public services in smaller towns."
+  },
+  "FRA_Generation_of_Slackers_idea": {
+    "zh": "这句带有偏见的称呼折射出代际争论。年轻人质疑长期临时合同与高房租，部分雇主却把招聘困难归咎于工作观念的变化。",
+    "en": "This loaded label reflects a generational dispute. Young workers point to temporary contracts and high rents while some employers blame changing attitudes toward work for recruitment difficulties."
+  },
+  "agrarian_society_1": {
+    "zh": "村庄按农时安排一年，城里的工厂也要等农闲才能招足短工。",
+    "en": "Villages follow the farming calendar. Town factories wait for the slack season to hire temporary hands."
+  },
+  "AST_great_depression_taog_spirit_fake": {
+    "zh": "羊毛和小麦的出口价格下跌，牧场主和码头工人都在等待海外买家回来。",
+    "en": "Falling wool and wheat prices leave station owners and dockworkers waiting for overseas buyers to return."
+  },
+  "AST_citizen_army_spirit_fake": {
+    "zh": "营房里常见的是平日有本职工作的市民，集训结束后他们又回到农场和店铺。",
+    "en": "Many in uniform have civilian jobs and return to farms and shops when their annual camp ends."
+  },
+  "AUS_austrofascism_fake_ns": {
+    "zh": "祖国阵线把行业团体纳入国家政治，昔日各党争夺的议席已失去分量。",
+    "en": "The Fatherland Front has drawn occupational bodies into government, leaving little room for the old parliamentary parties."
+  },
+  "BEL_scars_of_ww1_ns_fake": {
+    "zh": "西佛兰德的村庄虽已重建，沿路的墓园仍让人记得上一次大战的代价。",
+    "en": "Villages in West Flanders have been rebuilt, but roadside cemeteries keep the cost of the last war in view."
+  },
+  "BEL_corruption_ns_fake": {
+    "zh": "一连串公款挪用和行贿丑闻让选民怀疑，公共合同究竟由谁说了算。",
+    "en": "A succession of bribery and embezzlement scandals has left voters asking who really awards public contracts."
+  },
+  "BEL_corruption_ns_fake_2": {
+    "zh": "一连串公款挪用和行贿丑闻让选民怀疑，公共合同究竟由谁说了算。",
+    "en": "A succession of bribery and embezzlement scandals has left voters asking who really awards public contracts."
+  },
+  "BEL_chasseurs_ardennais_ns_ncns": {
+    "zh": "阿登地区独特的军旅传统把当地城镇与这支部队联系在一起。绿色贝雷帽已成为地方荣誉的象征。",
+    "en": "The Ardennes towns have close ties to this regional formation. Its green beret is a familiar emblem of local pride."
+  },
+  "BUL_army_restrictions_aat": {
+    "zh": "《讷伊条约》限制了保加利亚的军队规模。索非亚一直希望通过外交谈判修改这些条款。",
+    "en": "The Treaty of Neuilly limits the size of the Bulgarian army. Sofia seeks to revise the settlement through diplomacy."
+  },
+  "CAN_great_depression_1": {
+    "zh": "草原省份的旱灾和小麦价格暴跌接踵而至，铁路沿线的城镇开始为失业者筹办救济。",
+    "en": "Drought and a collapse in wheat prices hit the Prairies together. Towns along the railway organize relief for the unemployed."
+  },
+  "CAN_conscription_crisis": {
+    "zh": "上一次大战留下的征兵争议仍横亘在魁北克与渥太华之间。联邦政府的每项承诺都要经受两种语言报纸的检验。",
+    "en": "The conscription dispute of the last war still divides Quebec and Ottawa. Every federal pledge is scrutinized in two languages."
+  },
+  "CZE_a_divided_nation_fake_ns": {
+    "zh": "布拉格的议员围绕自治权、语言和预算分配争论不休，边境地区对中央的信任逐渐动摇。",
+    "en": "Disputes over autonomy, language and public spending in Prague erode confidence in the capital along the frontier."
+  },
+  "DEN_fake_neglected_military_ns": {
+    "zh": "多年紧缩让国防预算在议会中排在民生开支之后，营舍和器材的更新一再延期。",
+    "en": "Years of restraint have put defense behind social spending in parliament, repeatedly postponing the renewal of barracks and equipment."
+  },
+  "DEN_fake_economic_crisis_ns": {
+    "zh": "英国市场的波动直接影响丹麦农场的收入。黄油和培根卖不上价，乡间合作社也随之吃紧。",
+    "en": "Danish farm incomes track the British market. Low prices for butter and bacon put rural cooperatives under pressure."
+  },
+  "DEN_fake_industrial_capability_ns": {
+    "zh": "船厂和食品加工业积累了熟练工人，大部分工业原料仍要通过港口进口。",
+    "en": "Shipyards and food processors employ skilled workers, but most industrial raw materials still arrive by sea."
+  },
+  "DEN_fake_industrial_capability_2_ns": {
+    "zh": "船厂和食品加工业积累了熟练工人，大部分工业原料仍要通过港口进口。",
+    "en": "Shipyards and food processors employ skilled workers, but most industrial raw materials still arrive by sea."
+  },
+  "democratic_opposition": {
+    "zh": "反对党在议会外也有自己的报纸和社团，政府无法只凭一道命令就让这些声音平息。",
+    "en": "Opposition parties have newspapers and associations beyond parliament. A decree alone cannot quiet them."
+  },
+  "EST_vaps_idea_1": {
+    "zh": "独立战争老兵的政治运动虽然受到压制，在部分地方社团里仍有听众。",
+    "en": "The veterans’ political movement has been suppressed but retains an audience in some local associations."
+  },
+  "ETH_on_our_own_idea_aat": {
+    "zh": "亚的斯亚贝巴向国际联盟寄予厚望，来自日内瓦的承诺却迟迟没有变成实质援助。",
+    "en": "Addis Ababa placed its hopes in the League of Nations. Promises from Geneva have been slow to translate into tangible help."
+  },
+  "FIN_sisu_2": {
+    "zh": "芬兰人用“西苏”形容一种倔强的韧劲。即使前景渺茫，也要把手头的事坚持做完。",
+    "en": "Finns call it sisu, the stubborn determination to finish a difficult undertaking even when the prospects are bleak."
+  },
+  "FIN_between_a_tiger_and_a_bear": {
+    "zh": "赫尔辛基希望保住独立的外交空间，柏林和莫斯科的一举一动都牵动着议会。",
+    "en": "Helsinki seeks room for an independent foreign policy. Every move in Berlin or Moscow reverberates in parliament."
+  },
+  "white_guards": {
+    "zh": "内战年代留下的白卫组织仍活跃在地方社会，其纪念活动也让战争的旧分歧延续下来。",
+    "en": "Local White Guard associations survive from the civil war. Their commemorations keep old divisions alive."
+  },
+  "semi_agrarian_nation": {
+    "zh": "木材厂和城镇吸收了一部分劳动力，许多工人的家庭仍靠一小块农田维持生计。",
+    "en": "Mills and towns employ a growing workforce, while many workers’ families still depend on small farms."
+  },
+  "FIN_shackled_industry": {
+    "zh": "出口收入集中在木材和纸浆上，机器与燃料依赖进口，外汇不足常让新工厂迟迟无法开工。",
+    "en": "Timber and pulp dominate exports. A shortage of foreign currency for imported machinery and fuel can keep new plants idle."
+  },
+  "HOL_shell_shocked_spectator_5": {
+    "zh": "荷兰在大战中保持了中立。边境涌入的难民和港口经历的封锁仍让许多人害怕欧洲再起冲突。",
+    "en": "The Netherlands remained neutral in the Great War. Memories of refugees at the border and blockaded ports still haunt public debate."
+  },
+  "HOL_de_crisisjaren_5": {
+    "zh": "鹿特丹的转口贸易和乡间的农产品出口一同萎缩，政府的紧缩政策又使复苏格外缓慢。",
+    "en": "Transit trade in Rotterdam and agricultural exports have both shrunk. Fiscal restraint makes the recovery especially slow."
+  },
+  "HUN_treaty_of_triannon_aat": {
+    "zh": "《特里亚农条约》改变了匈牙利的边界。许多家庭如今分居国境两侧，修约成为布达佩斯政坛长期的共同诉求。",
+    "en": "The Treaty of Trianon redrew Hungary’s borders. Families now live on opposite sides, and revision remains a shared demand in Budapest."
+  },
+  "ICE_the_icelandic_economy_modifier_fake_idea": {
+    "zh": "渔获的价格决定港口一年的景气，卖鱼换来的外汇还要支付进口燃料和粮食。",
+    "en": "The price of the catch determines the fortunes of fishing towns and pays for imported fuel and grain."
+  },
+  "idea_INS_great_depression_fake": {
+    "zh": "橡胶和蔗糖的国际行情下跌，种植园削减工日，依靠出口税的殖民当局也不得不缩减开支。",
+    "en": "Falling rubber and sugar prices cut plantation workdays and squeeze a colonial administration dependent on export duties."
+  },
+  "idea_INS_great_depression_fake_2": {
+    "zh": "橡胶和蔗糖的国际行情下跌，种植园削减工日，依靠出口税的殖民当局也不得不缩减开支。",
+    "en": "Falling rubber and sugar prices cut plantation workdays and squeeze a colonial administration dependent on export duties."
+  },
+  "idea_INS_mismanaged_admin_fake": {
+    "zh": "巴达维亚的命令要经过驻地官员和地方首领才能抵达各岛，税款和统计数字则要沿原路返回。",
+    "en": "Orders from Batavia travel through residents and local chiefs to reach the islands. Taxes and statistics make the long journey back."
+  },
+  "idea_INS_mismanaged_admin_fake_2": {
+    "zh": "巴达维亚的命令要经过驻地官员和地方首领才能抵达各岛，税款和统计数字则要沿原路返回。",
+    "en": "Orders from Batavia travel through residents and local chiefs to reach the islands. Taxes and statistics make the long journey back."
+  },
+  "ITA_iri_fake_ns": {
+    "zh": "工业复兴机构接手了银行在许多企业中的股份，国家由此成为造船、钢铁等行业的重要股东。",
+    "en": "The Institute for Industrial Reconstruction took over bank holdings in numerous firms, making the state a major shareholder in shipbuilding and steel."
+  },
+  "ITA_re_fake_ns": {
+    "zh": "皇家陆军的各支部队保留着统一战争以来的地方传统。罗马要在这些传统和全国统一的管理制度之间寻找平衡。",
+    "en": "The Royal Army retains regional traditions dating to unification. Rome must reconcile them with a common national administration."
+  },
+  "LAT_perkonkrust_idea": {
+    "zh": "雷霆十字党鼓吹排外民族主义。组织遭禁后，部分成员仍在地下散发刊物。",
+    "en": "Thunder Cross promotes exclusionary nationalism. Some members continue circulating underground publications after the ban."
+  },
+  "LIT_iron_wolf_idea_bad_1": {
+    "zh": "铁狼团失去了公开活动的空间，昔日成员在民族主义者之中仍保留着私人联系。",
+    "en": "Iron Wolf has lost its public platform, though former members retain personal ties among nationalists."
+  },
+  "LIT_military_idea_1": {
+    "zh": "经费只够维持现有编制，改善营舍和补足人员待遇的提案被一再搁置。",
+    "en": "The budget barely covers the establishment. Proposals for better quarters and pay are repeatedly deferred."
+  },
+  "LIT_seimas_idea_1": {
+    "zh": "议会的权限和代表产生方式始终是立陶宛政坛的争议焦点，总统与各党派对此各有打算。",
+    "en": "The powers and composition of the Seimas remain contested between the presidency and Lithuania’s political parties."
+  },
+  "MAL_colonial_administration_idea": {
+    "zh": "锡矿和橡胶园带来的财富沿着港口流向海外，采矿区和种植园周围的社区只能分得其中一小部分。",
+    "en": "Wealth from tin mines and rubber estates flows overseas through the ports. Surrounding communities retain only a small share."
+  },
+  "warlord": {
+    "zh": "地方长官掌握着自己的税源和人事任命。中央的政令能否兑现，常取决于省城里的谈判。",
+    "en": "Provincial strongmen control revenues and appointments. Decisions issued by the capital often depend on a second round of bargaining in the provinces."
+  },
+  "CHI_ineffective_bureaucracy_1": {
+    "zh": "战乱留下的税册残缺不全，相邻县份甚至使用不同的征收办法，省政府很难掌握真实的财政状况。",
+    "en": "War has left tax rolls incomplete. Neighboring counties use different collection rules, leaving the province uncertain of its finances."
+  },
+  "CHI_illiteracy_1": {
+    "zh": "乡村学校缺少教师和经费，许多人要请识字的邻居代读公文、代写家书。",
+    "en": "Rural schools lack teachers and funds. Many villagers depend on literate neighbors to read public notices or write letters home."
+  },
+  "NEP_royal_army": {
+    "zh": "皇家陆军的高级职位与宫廷家族紧密相连，军中资历也是加德满都政治生活的一部分。",
+    "en": "Senior appointments in the Royal Army are closely tied to court families. Military seniority carries weight in Kathmandu politics."
+  },
+  "ENG_colonial_government": {
+    "zh": "总督向伦敦负责，地方议事机构能参与的事务则受殖民地章程限制。",
+    "en": "The governor answers to London. The colonial charter limits which matters local councils can decide."
+  },
+  "PHI_island_nation_ns_fake": {
+    "zh": "邮件、稻米和旅客都要靠岛际航运流动。一次台风就能让小岛与马尼拉失去数日联系。",
+    "en": "Mail, rice and passengers depend on inter-island shipping. A typhoon can cut a small island off from Manila for days."
+  },
+  "PHI_island_nation_ns_fake_2": {
+    "zh": "邮件、稻米和旅客都要靠岛际航运流动。一次台风就能让小岛与马尼拉失去数日联系。",
+    "en": "Mail, rice and passengers depend on inter-island shipping. A typhoon can cut a small island off from Manila for days."
+  },
+  "PHI_the_great_depression_ns_fake": {
+    "zh": "蔗糖和椰干的销路取决于美国市场，价格波动直接传到岛上的收购站。",
+    "en": "Sugar and copra depend on American buyers. Price changes reach village trading posts across the islands."
+  },
+  "PHI_the_great_depression_ns_fake_2": {
+    "zh": "蔗糖和椰干的销路取决于美国市场，价格波动直接传到岛上的收购站。",
+    "en": "Sugar and copra depend on American buyers. Price changes reach village trading posts across the islands."
+  },
+  "PHI_philippine_army_ns_fake": {
+    "zh": "自治邦逐步接手本地防务，建立全国性的常备机构成为新政府的一笔长期开支。",
+    "en": "The Commonwealth is assuming responsibility for local defense. A permanent national establishment adds a lasting charge to the new budget."
+  },
+  "PHI_philippine_army_ns_fake_2": {
+    "zh": "自治邦逐步接手本地防务，建立全国性的常备机构成为新政府的一笔长期开支。",
+    "en": "The Commonwealth is assuming responsibility for local defense. A permanent national establishment adds a lasting charge to the new budget."
+  },
+  "POL_the_polish_romanian_alliance": {
+    "zh": "华沙与布加勒斯特通过同盟条约互相提供外交保障，两国都关切东部边界的安全。",
+    "en": "Warsaw and Bucharest look to their alliance for mutual assurances over the security of their eastern borders."
+  },
+  "RAJ_princely_states": {
+    "zh": "土邦君主保留了各自的宫廷、税制和法律。新德里的每项全印改革都要面对数百种不同的地方安排。",
+    "en": "Princely rulers retain their courts, taxes and laws. Each all-India reform must contend with hundreds of local arrangements."
+  },
+  "RAJ_marginalized_muslim_community": {
+    "zh": "选区划分和公职名额牵动着穆斯林社群的政治代表权，许多地方领袖要求在新制度中得到明确保障。",
+    "en": "Constituencies and public appointments shape Muslim representation. Community leaders seek firm guarantees in any constitutional settlement."
+  },
+  "idea_RAJ_great_depression_1": {
+    "zh": "原棉、黄麻和粮食的售价下跌，农民的现金收入锐减，旧债和地租却照常到期。",
+    "en": "Prices for cotton, jute and grain have fallen. Rural incomes shrink while old debts and rents still fall due."
+  },
+  "ROM_king_carol_ii_ba": {
+    "zh": "卡罗尔二世借助宫廷亲信绕开党派领袖。谁能接近国王，往往和谁在议会中拥有多数同样重要。",
+    "en": "Carol II works through a circle of courtiers. Access to the king can matter as much as a parliamentary majority."
+  },
+  "ROM_underdeveloped_arms_industry_fake": {
+    "zh": "国内工厂规模有限，大笔采购依赖国外厂商和外汇。政府希望把更多合同留在本国。",
+    "en": "Small domestic factories leave the state reliant on foreign firms and foreign exchange. Ministers want more contracts to stay at home."
+  },
+  "ROM_armed_forces_fake": {
+    "zh": "大战后并入的各省带来了不同的行政和军旅传统。统一军队的人事制度仍是一项长期工程。",
+    "en": "Provinces incorporated after the Great War brought different administrative and military traditions. A common personnel system remains a long-term project."
+  },
+  "SAF_history_of_segregation": {
+    "zh": "土地、居住和就业法规按肤色划分权利。矿区和城市依赖黑人劳工，却不给他们平等的政治代表权。",
+    "en": "Land, residence and employment laws divide rights by race. Mines and cities depend on Black workers while denying them equal political representation."
+  },
+  "SIA_beacon_of_independance": {
+    "zh": "周边大片土地已成为欧洲殖民地，暹罗仍能派遣自己的使节，与各国直接谈判。",
+    "en": "While neighboring territories came under European rule, Siam kept its own diplomatic service and the right to negotiate directly."
+  },
+  "SIA_cultural_divide": {
+    "zh": "曼谷推行统一的学校教育和行政语言，边远地区的家庭仍沿用各自的语言和习俗。",
+    "en": "Bangkok promotes common schools and an official language while many outlying communities retain their own speech and customs."
+  },
+  "SIA_disorganized_industry": {
+    "zh": "碾米厂集中在河港附近，内陆的小作坊难以获得稳定的电力和长期贷款。",
+    "en": "Rice mills cluster around river ports. Inland workshops struggle to secure dependable power and long-term credit."
+  },
+  "SIA_king_rama_viii": {
+    "zh": "年轻的拉玛八世在海外求学，国内由摄政机构代行王权，王室与新宪政秩序的关系仍在磨合。",
+    "en": "The young Rama VIII studies abroad while a regency acts in his name. The monarchy is still finding its place in the constitutional order."
+  },
+  "SPA_carlism_1": {
+    "zh": "卡洛斯派拥护另一支王位继承系，在纳瓦拉等地依靠教区和地方社团维持影响。",
+    "en": "The Carlists back a rival line of succession and retain influence through parishes and local associations, especially in Navarre."
+  },
+  "SPR_national_strikes_3": {
+    "zh": "铁路、码头和工厂相继停工，各地工会提出的工资与工时要求已成为全国政治议题。",
+    "en": "Stoppages spread through railways, docks and factories. Local demands over wages and hours have become national political questions."
+  },
+  "SWE_hungershield": {
+    "zh": "大战期间的粮食短缺仍是瑞典工人家庭的集体记忆，面包价格一有变化就会牵动政局。",
+    "en": "Wartime food shortages remain vivid in working households. Even a change in the price of bread carries political weight."
+  },
+  "SWI_swiss_neutrality": {
+    "zh": "联邦的中立政策需要得到邻国承认，也需要各州在贸易、过境和外交问题上保持一致。",
+    "en": "Federal neutrality depends on recognition abroad and agreement among the cantons over trade, transit and diplomacy."
+  },
+  "idea_URG_low_amounts_of_external_debts": {
+    "zh": "偿付海外债权人的压力较小，蒙得维的亚可以把更多财政收入留给国内公共事业。",
+    "en": "A modest foreign debt lets Montevideo keep more public revenue available for domestic services."
+  },
+  "YUG_idea_serbian_general_staff": {
+    "zh": "塞尔维亚军官在总参谋部占据重要职位，其他地区的军官要求得到更公平的晋升机会。",
+    "en": "Serbian officers hold leading posts on the general staff. Officers from other regions seek a fairer share of promotions."
+  },
+  "AST_war_is_coming_spirit_fake": {
+    "zh": "欧洲的危机使澳大利亚重新审视对英国的承诺，报纸也开始讨论太平洋另一端的风险。",
+    "en": "The European crisis has reopened debate over Australia’s commitments to Britain and its own position in the Pacific."
+  },
+  "AST_referendum_aviation_idea": {
+    "zh": "跨州航线日渐密集，联邦终于有机会为各州机场和航空公司制定统一规则。",
+    "en": "Growing interstate air traffic has given the Commonwealth a chance to set common rules for airports and carriers."
+  },
+  "HUN_levente_associations_act_of_defense_and_secret_rearmament": {
+    "zh": "莱文特协会把各地青少年纳入统一的体育活动体系，政府借此强化对校外教育的影响。",
+    "en": "Levente associations organize youth sports across the country, extending government influence beyond the classroom."
+  },
+  "HUN_hungarian_national_defense_association_horthyist": {
+    "zh": "国防协会汇集了退伍军人和保守派人士，成员与摄政政府的关系给了它政治影响力。",
+    "en": "The defense association brings together veterans and conservatives whose ties to the regency give it political influence."
+  },
+  "IRQ_regent_idea": {
+    "zh": "费萨尔二世尚且年幼，阿卜杜勒·伊拉代行王权。宫廷与内阁在对英关系上必须寻求共识。",
+    "en": "With Faisal II still a child, Abd al-Ilah acts as regent. Court and cabinet must find common ground on relations with Britain."
+  },
+  "MEN_true_mongol_state": {
+    "zh": "自治政府以蒙古民族自决作为立国主张，实际行政却深受日本顾问和地方王公的影响。",
+    "en": "The autonomous government invokes Mongolian self-determination while Japanese advisers and local princes shape its administration."
+  },
+  "NOR_fake_independent_norway_ns": {
+    "zh": "脱离与瑞典的联合之后，挪威独立经营外交与海外航运。保障商船通行是奥斯陆的长期关切。",
+    "en": "Since leaving the union with Sweden, Norway has managed its own diplomacy and overseas shipping. Merchant access remains a priority in Oslo."
+  },
+  "POR_volunteers_in_the_war_nationalist": {
+    "zh": "葡萄牙志愿者曾越过边界加入西班牙国民派，归国者把战争经历带回了本土政治生活。",
+    "en": "Portuguese volunteers crossed the border to join the Spanish Nationalists. Those returning carry their wartime experience into politics at home."
+  },
+  "SLO_slovak_army": {
+    "zh": "新国家继承了旧共和国的一部分军队，军官要在新的政治权威下重新确定自己的职责。",
+    "en": "The new state inherited part of the former republic’s army. Its officers must redefine their duties under a new political authority."
+  },
+  "SLO_clerical_politics": {
+    "zh": "教士在议会和政府中身居要职，教区网络也成为国家政策进入乡村的重要渠道。",
+    "en": "Clergy hold senior posts in parliament and government. Parish networks carry state policy into the countryside."
+  },
+  "SLO_rapid_brigades": {
+    "zh": "快速旅是新军队追求现代化的象征，也让人们看到国内工业与政府雄心之间的差距。",
+    "en": "The rapid brigades symbolize the new army’s modern ambitions and the gap between those ambitions and domestic industry."
+  },
+  "SPR_agricultural_mishandlement": {
+    "zh": "大地产的分配、租佃权和季节工工资把地主与农民推向对立，地方政府难以让各方认可同一套改革办法。",
+    "en": "Land distribution, tenancy rights and seasonal wages divide owners and laborers. Local authorities struggle to secure agreement on reform."
+  },
+  "YUG_idea_foreign_capital": {
+    "zh": "外国银行和企业为新矿山与铁路提供资金，利润汇回海外的比例也引来国内争议。",
+    "en": "Foreign firms finance mines and railways. The share of profits sent abroad is increasingly disputed at home."
+  },
+  "YUG_idea_expanded_mining_industry": {
+    "zh": "新的矿井带来出口收入，矿区周围的工人聚落也需要住房、学校和交通。",
+    "en": "New mines earn export income. Growing settlements around them need homes, schools and transport."
+  },
+  "YUG_idea_orthodox_church_support": {
+    "zh": "正教会的支持让政府更容易接触乡村社群，也引起其他宗教团体对自身地位的关注。",
+    "en": "Orthodox Church support helps the government reach rural communities and raises questions about the place of other faiths."
+  },
+  "IEA_colonia_primigenia": {
+    "zh": "厄立特里亚是意大利早期殖民统治的中心。港口、铁路和殖民机关至今仍集中在这片土地上。",
+    "en": "Eritrea was a center of early Italian colonial rule. Ports, railways and colonial offices remain concentrated here."
+  },
+  "IEA_the_neverending_war": {
+    "zh": "意大利的地图早已把高原涂成同一种颜色，地方官员的报告里却年年出现新的抵抗活动。",
+    "en": "Italian maps have long shown a uniform color across the highlands. Provincial reports tell a different story of persistent resistance."
+  },
+  "IEA_somali_youth_league": {
+    "zh": "索马里青年团试图跨越氏族与殖民地边界，把分散的社群团结在独立诉求之下。",
+    "en": "The Somali Youth League seeks to unite communities across clan and colonial boundaries behind a demand for independence."
+  },
+  "IEA_legacy_mau_mau_rebellion": {
+    "zh": "起义与镇压留下的土地纠纷和家庭创伤仍未解决，殖民当局很难恢复当地人的信任。",
+    "en": "Land disputes and family losses from the uprising and its repression remain unresolved. Trust in the colonial administration is scarce."
+  },
+  "DOM_Modernizing_Military": {
+    "zh": "新的军校制度为年轻军官提供了晋升机会，也动摇了旧日依靠私人关系维持的秩序。",
+    "en": "A new academy system offers careers to younger officers and unsettles an older order built on personal connections."
+  },
+  "EGY_arab_socialist_union": {
+    "zh": "联盟把工会、农民代表和公务人员组织到同一政治框架里，力图让国家的发展计划深入地方。",
+    "en": "The Union brings labor, farmers and officials into one political organization to carry national development plans into local communities."
+  },
+  "EGY_muslim_brotherhood": {
+    "zh": "穆斯林兄弟会依靠宗教、教育和慈善网络维持社会影响，与政府争夺群众的政治认同。",
+    "en": "The Muslim Brotherhood draws influence from religious, educational and charitable networks, competing with the state for public allegiance."
+  },
+  "FAV_aerial_society": {
+    "zh": "在这片广袤的土地上，飞行员把彼此隔绝的聚落连在一起。飞机到来的日子也是收信和交换消息的日子。",
+    "en": "Pilots link isolated settlements across an immense territory. The day an aircraft arrives is also the day letters and news change hands."
+  },
+  "FIN_Supporting_Onega_1": {
+    "zh": "赫尔辛基把奥涅加视为东部边境的重要邻居，持续提供援助的费用也引起国内讨论。",
+    "en": "Helsinki regards Onega as a vital neighbor on its eastern frontier. The expense of continued aid is debated at home."
+  },
+  "HAI_Professionalism_Army_3": {
+    "zh": "地方民兵承担了许多维持秩序的职责，首都发出的命令往往要先经过当地首领同意。",
+    "en": "Local militias carry much of the burden of public order. Instructions from the capital often depend on the consent of local leaders."
+  },
+  "KYR_Stabilization_Regime": {
+    "zh": "当局以恢复秩序为首要承诺，临时性的行政措施何时结束却始终没有明确日期。",
+    "en": "The authorities promise to restore order first. No clear date has been set for the end of temporary administrative measures."
+  },
+  "MGN_SANITY_HIGH": {
+    "zh": "李森科眼下还能维持一套连贯的计划。研究人员琢磨着他的每句话，试图判断这段平静能维持多久。",
+    "en": "Lysenko can still sustain a coherent plan. Researchers weigh his every word for clues to how long this calm will last."
+  },
+  "MGN_Lysenko_Influence_Very_Low": {
+    "zh": "在马格尼托哥尔斯克，内务人民委员部内部的团结压缩了李森科独自决断的空间。",
+    "en": "In Magnitogorsk, unity within the NKVD leaves Lysenko little room to make decisions alone."
+  },
+  "PAD_Coprinces": {
+    "zh": "安道尔的两位共同元首来自山谷两侧，地方议会在两套传统权威之间维持自治。",
+    "en": "Andorra’s two co-princes represent authorities on opposite sides of the mountains. The local council preserves autonomy between them."
+  },
+  "PAD_Golden_Years": {
+    "zh": "山口的商店与旅馆迎来越来越多的客人，关税差异使这片狭小的山谷成了热门的购物目的地。",
+    "en": "Visitors fill mountain shops and hotels. Differences in customs duties have turned the small valley into a busy shopping destination."
+  },
+  "PAD_Unstructured_Immigration": {
+    "zh": "旅馆和商铺需要新雇员，外来人口增加的速度却超过了山谷里的住房建设。",
+    "en": "Hotels and shops need new employees. New arrivals outpace the construction of housing in the valley."
+  },
+  "HOL_apathetic_populace": {
+    "zh": "多年占领让许多人把公开政治视为危险的奢侈品，私下的抱怨很少变成公开行动。",
+    "en": "Years of occupation have made public politics a dangerous luxury for many. Private grievances rarely turn into public action."
+  },
+  "WAL_Free_Welsh_Army": {
+    "zh": "威尔士自由军把独立诉求带入了战后的政治生活，自治的边界依旧是各派争论的核心。",
+    "en": "The Free Wales Army has brought the cause of independence into postwar politics. The limits of self-government remain disputed."
+  },
+  "WAL_welsh_coal_income_idea_dummy": {
+    "zh": "南威尔士矿谷的煤炭为国库带来收入。煤价的每一次起落，也关系着矿镇家庭下个月的生计。",
+    "en": "Coal from the valleys of South Wales brings revenue to the treasury. Every swing in prices affects household incomes in the mining towns."
+  },
+  "CHI_army_corruption_1": {
+    "zh": "名册上的人数和实际领饷的人数常常对不上。军饷经过层层转拨，基层官兵拿到手的数目很难与中央的账本相符。",
+    "en": "Regimental rolls seldom agree with the number of soldiers drawing pay. After funds pass through several offices, the amounts reaching the ranks bear little resemblance to the central accounts."
+  },
+  "BRA_rapid_industrialisation": {
+    "zh": "从圣保罗郊外的汽车厂到内陆的新公路，大规模投资正在改变巴西。进城寻找工作的家庭越来越多，住房和供水已赶不上城市的扩张。",
+    "en": "Investment is changing Brazil, from the motor plants outside São Paulo to new highways inland. Families arrive looking for work faster than the cities can provide housing and water."
+  },
+  "IBR_Iberian_Economic_Nightmare": {
+    "zh": "关税、汇率和两套行政传统把伊比利亚的市场分割开来。马德里与里斯本都需要增长，却很难就改革的代价该由谁承担达成一致。",
+    "en": "Tariffs, exchange rates and two administrative traditions divide Iberian markets. Madrid and Lisbon both need growth but disagree over who should pay for reform."
+  },
+  "IBR_Colonial_Effects": {
+    "zh": "海外领地为半岛带来原料和贸易收入，维持总督府、港口和地方行政的账单也一起寄到了首都。",
+    "en": "Overseas territories supply the peninsula with raw materials and trade revenues. The bills for governors, ports and local administration arrive alongside them."
+  },
+  "UKR_breadbasket_of_the_reich": {
+    "zh": "占领当局把乌克兰视为帝国的粮仓，每年都在账本上列出新的征粮指标。村庄里留下多少种粮和口粮，却很少进入同一份报告。",
+    "en": "The occupation authorities see Ukraine as the breadbasket of the Reich. Their reports set new grain quotas each year but seldom record how much seed and food remain in the villages."
+  },
+  "COG_eastern_instability": {
+    "zh": "东部省份的冲突迫使居民离乡，矿区和边境城镇的贸易也时断时续。首都很难在那里维持稳定的公共服务。",
+    "en": "Conflict in the eastern provinces displaces families and interrupts trade in mining districts and border towns. The capital struggles to maintain regular public services."
+  }
+}

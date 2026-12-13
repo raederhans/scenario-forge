@@ -43,7 +43,7 @@ function updateFlag(target, tag, path) {
   const entry = { policies: {}, ...overrides[tag] };
   if (path) entry.unificationFlag = path;
   else delete entry.unificationFlag;
-  if (entry.unificationFlag || Object.keys(entry.policies).length) overrides[tag] = entry;
+  if (entry.unificationFlag || Object.keys(entry.policies).length || entry.leaderId || Array.isArray(entry.spirits)) overrides[tag] = entry;
   else delete overrides[tag];
   target.countryProfileOverrides = overrides;
 }

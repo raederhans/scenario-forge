@@ -334,6 +334,14 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "海军总长",
     "en": "Chief of Navy"
   },
+  "Change country leader": {
+    "zh": "更换国家领导人",
+    "en": "Change country leader"
+  },
+  "Edit national spirits": {
+    "zh": "编辑国家精神",
+    "en": "Edit national spirits"
+  },
   "Country details": {
     "zh": "国家详情",
     "en": "Country details"

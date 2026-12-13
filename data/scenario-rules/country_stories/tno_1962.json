@@ -1,0 +1,368 @@
+{
+  "countries": {
+    "GNG": {
+      "zh": "珠江三城的工厂昼夜赶货，立法会里的席位却掌握在日本企业和官僚手上。广州、香港、澳门各有自己的商业和社群网络，夹在日本侨民与中国工人之间的珠人，常常承担翻译、管理与斡旋工作。交易出了岔子可以托人通融，一旦东京追问账目或者宪兵出面，小小一笔买卖也可能牵动整个政权。",
+      "en": "Factories in the three Pearl River cities fill orders around the clock, while Japanese firms and officials hold the seats in the Legislative Council. Guangzhou, Hong Kong and Macao each have their own commercial and community networks. The Zhujin often translate, manage and mediate between Japanese settlers and Chinese workers. A troubled deal can usually be smoothed over through a contact, until an inquiry from Tokyo or an intervention by the Kenpeitai turns it into a matter of state."
+    },
+    "USA": {
+      "zh": "上一场战争的败局已经写进太平洋地图，华盛顿正在重建盟友对美国的信心。自由国家组织的伙伴要求美国兑现安全承诺，国内却有人追问，为何海外防务总能先于公路、医疗与穷人的生计得到拨款。南方的种族隔离也把一场内政争论推到世界面前，两大政治联盟内部各有无法轻易说服的选民。",
+      "en": "The last war's defeat is written into the map of the Pacific. Washington is trying to rebuild confidence among its allies, who expect the United States to honor its security commitments. At home, voters ask why overseas defense gets funded ahead of roads, health care and relief for poor households. Segregation in the South has made a domestic dispute visible abroad, and both major political coalitions contain constituencies that will be hard to persuade."
+    },
+    "JAP": {
+      "zh": "东京用资源、信贷和航线把共荣圈连在一起，却很难用一道命令统合帝国内部。皇室、陆海军、两院和财阀都有各自的影响力。殖民地提供港口、工厂与粮食，也把当地的矛盾带回东京。内阁调动一次预算或更换一名关键官员，都得盘算有谁会因此失去在海外的地位。",
+      "en": "Tokyo holds the Co-Prosperity Sphere together with resources, credit and shipping routes. An order from the cabinet can do only so much within the empire, where the court, the services, the two chambers and the zaibatsu all wield influence. Dependent territories supply ports, factories and grain, and bring their local conflicts back to Tokyo. Even a budget change or a crucial appointment can upend someone's standing overseas."
+    },
+    "GER": {
+      "zh": "柏林靠行政专员和军警维系庞大的战后疆域，殖民统治的强制劳动和暴力也成了经济的一部分。首都仍能举行盛大的仪式，政府内部却已经开始盘算元首病倒以后，谁能调动党组织、军队与工业部门。东部各行政区看着柏林的动静，知道继任者之争可能先在边疆留下后果。",
+      "en": "Berlin governs its vast postwar holdings through commissioners and security forces. Colonial violence and forced labor have become part of the economy. The capital can still stage lavish ceremonies, even as officials calculate who can command the party, the armed forces and industry should the Führer's health give out. Administrators in the east are watching Berlin closely. The borderlands may feel the consequences of a succession struggle first."
+    },
+    "CHI": {
+      "zh": "南京的稻米和原料沿铁路、河道与海港运往日本，换回来的投资和订单仍要经过共荣圈的安排。中央名义上管辖大片土地，地方行政机构与军阀却保有各自的地盘和武装。开办学校、培养工程师和扩充工业，看似是几件寻常政务，却是南京在战后贸易分工里争取更多自主权的办法。",
+      "en": "Rice and raw materials travel from China to Japan by rail, river and sea. Investment and orders come back on terms set within the Sphere. Nanjing claims authority over a broad territory, though regional administrations and warlords retain their own ground and armed forces. Opening schools, training engineers and expanding industry are ordinary tasks of government with a larger purpose here. Each gives Nanjing a chance to gain some leverage in the postwar trading system."
+    },
+    "ITA": {
+      "zh": "罗马凭舰队和手中的港口在地中海维持势力，贸易却已经不如战后初期兴旺。法西斯党仍掌握政府，翁贝托二世保有王位，军方和政界各自估量这套安排还能撑多久。驻外指挥官关心的是军费和航线，本土政客却越来越难避开一个问题，帝国的维持成本最终由谁来付？",
+      "en": "Rome keeps its position in the Mediterranean through the fleet and the ports it controls, even as trade falls away from its early postwar levels. The Fascist Party still governs and Umberto II retains the crown. Officers and politicians are weighing how long the arrangement can last. Commanders abroad worry about budgets and sea lanes, while politicians at home face the question of who will pay to maintain the empire."
+    },
+    "ENG": {
+      "zh": "伦敦招牌上还是英国的名字，德国企业却已深深嵌进本地产业，英吉利海峡对面的柏林也能左右许多人事与安全决策。为当局效力的英国自由军团有军营和制服，地下抵抗则在矿区、街区和乡间寻求落脚点。地方居民周旋于治安机关和秘密组织之间，一场罢工或者一次搜捕都可能是一场政治较量。",
+      "en": "Britain's name still stands over the offices in London, though German firms are entrenched in local industry and Berlin can shape appointments and security decisions from across the Channel. The British Free Corps has barracks and uniforms. The underground needs shelter in mining towns, neighborhoods and rural districts. Residents must deal with the authorities and the clandestine groups around them, and a strike or a raid can easily become a contest for political control."
+    },
+    "MAN": {
+      "zh": "新京的宫廷、协和会与关东军各有一套命令系统。朝廷维持满洲帝国的仪式，行政官僚管理产业与铁路，日方驻军则在关键政务和治安事务中保有决定性的影响。矿山和重工业推动了城市的发展，工人仍要承受严厉管束。东部山区的抵抗，也让官方报告里的繁荣与边地的日常相去甚远。",
+      "en": "The court in Hsinking, the Concordia Association and the Kwantung Army each have their own lines of authority. The palace maintains the ceremonies of the Manchurian empire, bureaucrats oversee industry and rail, and the Japanese garrison retains decisive influence over security and major decisions. Mines and heavy industry draw people into the cities, where workers face strict controls. Resistance in the eastern hills tells a different story from the prosperity described in official reports."
+    },
+    "BRA": {
+      "zh": "新工厂沿城市周边铺开，大地产仍主宰内陆的生计和地方政治。洛特当过将军，如今要在选举产生的政府与习惯于干预政局的军方之间周旋。巴西在自由国家组织拥有观察员身份，也在本地区维持自己的经济圈。对外有多少回旋余地，终究取决于国内能否为基建、土地和军费分出轻重缓急。",
+      "en": "New factories spread around Brazilian cities, while large estates still dominate livelihoods and politics in the interior. Lott, a former general, must deal with an elected government and a military accustomed to intervening in politics. Brazil is an OFN observer and maintains an economic sphere of its own. Its freedom of action abroad depends in part on the choices it makes at home about infrastructure, land and military spending."
+    },
+    "IBR": {
+      "zh": "半岛合并后，马德里与里斯本的旧官僚和军官网络都存续下来。两位领袖可以共同行使权力，征税、军队指挥和海外省份的支出却仍要在双方机构间协调。经济疲弱时，来自北非或葡萄牙海外领地的争议很容易变成半岛内部分配资源的争执，几场人事调整也足以牵动联合政府。",
+      "en": "The union left the old bureaucratic and military networks in Madrid and Lisbon in place. The two leaders can exercise authority jointly, though taxation, military command and spending on overseas provinces still require coordination between their institutions. In a weak economy, a dispute in North Africa or Portuguese overseas territory can turn into a quarrel over money on the peninsula. A few changes in personnel can test the union government."
+    },
+    "CAN": {
+      "zh": "流亡的伊丽莎白二世在加拿大维持着王室的延续，渥太华还要回答联邦内几份久未解决的难题。魁北克的地位、西部各省对联邦的怨气，与海外领地的事务一起挤进议会日程。美国的外交选择又时时牵动国防和贸易，加拿大人仍在争论，联邦究竟准备为这些承诺承担多少费用。",
+      "en": "From exile in Canada, Elizabeth II provides continuity for the Crown. Ottawa still has old federal questions to settle. The place of Quebec, discontent in the western provinces and the affairs of overseas territories compete for Parliament's time. American decisions shape Canadian defense and trade, and Canadians are still debating how much the federation should pay to honor those commitments."
+    },
+    "WRS": {
+      "zh": "西俄罗斯革命阵线把旧红军的指挥体系带进了破碎的北方。老兵还能组织一场战役，农庄却遭过轰炸，前线补给要同城镇口粮一起算。叶戈罗夫身边的将领都以重建国家为目标，对战后由谁掌权、军队应当怎样介入地方治理，却未必有相同的答案。",
+      "en": "The West Russian Revolutionary Front has brought the old Red Army's chain of command into a shattered north. Its veterans can still organize a campaign, but farms have been bombed and the army's supplies must come out of the same stores as town rations. Yegorov's generals share the aim of rebuilding the country. They have less reason to agree on who should govern afterward or what role the army should have in local affairs."
+    },
+    "KOM": {
+      "zh": "瑟克特夫卡尔曾是避难者的落脚点，如今成了各路报人、干部、军人和流亡政客的会合处。这座共和国容得下立场悬殊的党派，也让几派人都觉得再走一步便可掌权。政府同时要让军械厂继续出货、组织空袭后的救济。议会里一场关于财政或治安的普通争论，往往也在决定谁能继续执政。",
+      "en": "Syktyvkar took in refugees and became a gathering place for journalists, officials, soldiers and political exiles. The republic accommodates parties with sharply different aims, and several think power is within reach. Meanwhile, the government has to keep the arsenal producing and organize relief after air raids. An ordinary debate over finance or policing may also determine who can stay in office."
+    },
+    "TYM": {
+      "zh": "秋明把列宁的遗体、党的机关和乌拉尔汽车厂都留在同一片领土上。汽车厂需要钢材、燃料和熟练工人，空袭与动荡却会切断原料和粮食供应。卡冈诺维奇靠党的体系集中资源，身边的干部对重建的次序和地方应有多少自主权各有主张。争执随时可能从会议室传到厂区。",
+      "en": "Tyumen holds Lenin's remains, the Party offices and the Ural Automotive Plant within the same territory. The plant needs steel, fuel and skilled workers, while air raids and instability can interrupt deliveries of raw materials and grain. Kaganovich uses the Party to pool resources. His officials disagree about what to rebuild first and how much room to leave local administrations, and their disputes can quickly reach the factory floor."
+    },
+    "OMS": {
+      "zh": "鄂木斯克黑色联盟的干部常用空袭、战俘营和败亡的记忆解释当下的一切。学校、工厂与地方机构都要为筹备下一场战争让路。卡尔贝舍夫的资历仍能给政权带来威望，亚佐夫等军官已经深度介入日常运作。那些在轰炸中幸存的家庭，仍得面对征调与统制带来的新负担。",
+      "en": "Officials of the Black League in Omsk see the present through the memory of bombing, captivity and defeat. Schools, factories and local administrations are expected to make way for preparations for another war. Karbyshev's record still gives the regime prestige, while officers such as Yazov are deeply involved in its daily operations. Families who survived the bombing now face the demands of requisitions and military rule."
+    },
+    "NOV": {
+      "zh": "新西伯利亚的铁路和飞机厂留下了技工、仓库与修理车间，也让这座城市能够供养一支比邻居更成规模的军队。维持生产得靠企业和地方当局合作，久而久之，大企业也可以左右铁路运力、岗位和公家合同。波克雷什金需要他们支撑联邦，巴尔瑙尔等地方却担心自治会被这些利益压下去。",
+      "en": "The railways and aircraft plant left Novosibirsk with skilled workers, depots and repair shops. They also help it maintain an army on a larger scale than its neighbors. Keeping production going requires cooperation between firms and local authorities, giving major businesses influence over rail capacity, jobs and public contracts. Pokryshkin needs their support for the federation, while places such as Barnaul worry about losing their autonomy to those interests."
+    },
+    "TOM": {
+      "zh": "中西伯利亚共和国失去地盘后，托木斯克靠临时政府维持政务。四个沙龙集中了文艺界、学术界、军人和政治团体，辩论从未来宪法一直延伸到粮食和工业。临时政府眼下还要照顾首都与军队的日常供应。共和国能否重新吸引各地加入，要看这些有理想的团体能否一起解决这些难题。",
+      "en": "After the Central Siberian Republic lost territory, a provisional government kept public affairs going in Tomsk. Its four salons bring together artists, scholars, officers and political groups. They debate everything from a future constitution to grain and industry. The provisional government also has to keep the capital and the army supplied. Bringing other districts back into the republic may depend on whether the salons can solve some of those immediate problems together."
+    },
+    "SBA": {
+      "zh": "安加拉河流域的工坊与村镇曾依赖遍布全苏的供应线，旧国家散去后，当地委员会只好用配给和交换维持生产。流亡者与无政府主义者在这里建立公社，黑军则负责保卫聚落、协调征用。军队和公社都需要粮食、燃料和人手，困难的时候，谁能替一个村子答应这些要求便成了争议。",
+      "en": "Workshops and villages along the Angara once relied on supply lines that crossed the Soviet Union. After its collapse, local committees kept production going by rationing and barter. Exiles and anarchists formed communes, and the Black Army took responsibility for defense and coordinating requisitions. Soldiers and communes both need food, fuel and labor. In difficult seasons, the question of who can pledge a village's resources becomes a dispute of its own."
+    },
+    "IRK": {
+      "zh": "旧苏联的干部和档案一路撤到了贝加尔湖畔。伊尔库茨克有水电站、铁路和一套仍能运作的行政组织，内务人民委员部也保留了战时统制的权力。亚戈达试图清点人口、重建生产并维持对东部的控制。布里亚特的叛离让电站、铁路和干部的去向一下子变成了生死攸关的事。",
+      "en": "Soviet officials and their records retreated as far as Lake Baikal. Irkutsk has a hydroelectric station, a railway and a working administration, while the NKVD retains the powers it exercised in wartime. Yagoda wants to account for the population, restore production and hold the east. Buryatia's break with his government has raised the stakes over control of the power station, the rail line and the whereabouts of officials."
+    },
+    "BRY": {
+      "zh": "布里亚特的革命派从伊尔库茨克分离出来，争取的是一套能让基层重新参加决策的苏维埃制度。支持者有年轻军人和活动家，也有亲历旧制度的干部。所有人都得先在贝加尔湖以东筹措粮食、药品和过冬物资。等到动员需要与地方意见撞在一起，几派人对布哈林遗产的不同理解就会浮现。",
+      "en": "Buryatia's revolutionaries broke with Irkutsk to pursue a Soviet system in which local communities could take part in decisions again. Their supporters include young soldiers and activists as well as officials who knew the old order. East of Lake Baikal they first have to secure food, medicine and winter supplies. Once mobilization runs up against local wishes, their different readings of Bukharin's legacy will start to matter."
+    },
+    "AMR": {
+      "zh": "退回阿穆尔河畔的俄国法西斯党带回了哈尔滨侨民政治的派系、仇恨与人脉。罗扎耶夫斯基的政权用党组织与治安机关管束地方，又要依赖外来援助和有限的人口恢复生产。补给越吃紧，边境来往和居民背景就越容易成为清查的对象，正常的贸易和迁徙也因此变得更加困难。",
+      "en": "The Russian Fascist Party carried the factions, hatreds and connections of Harbin's émigré politics back to the Amur. Rodzaevsky's regime uses the party and its security agencies to police the territory. It also relies on outside help and a small population to restore production. As supplies tighten, officials scrutinize border crossings and residents' backgrounds ever more closely, making ordinary trade and travel harder."
+    },
+    "MAG": {
+      "zh": "马加丹的港口让远东海岸仍能接收燃料、药品和海外消息。马特科夫斯基同阿穆尔的同路人决裂后，在这里统合侨民团体与港口利益。要让船愿意入港、商人愿意赊账，当局就得同理念不同的人交涉。当地居民看到的政权强弱，也常取决于一艘补给船能否在冬季风浪里如期进港。",
+      "en": "The port of Magadan keeps fuel, medicine and news from overseas moving into the Far East. Since his split with former allies on the Amur, Matkovsky has had to bring émigré groups and port interests together here. Persuading ships to call and merchants to extend credit means dealing with people who do not share his views. For local residents, the strength of the regime can come down to whether a supply ship makes it through winter seas on time."
+    },
+    "VYT": {
+      "zh": "维亚特卡的白军军官拥戴同一位沙皇，对未来俄国却各有想法，宫廷里有人寄望于恢复旧秩序，也有人主张立宪和议会。伊热夫斯克的工厂让军官能够修造装备，空袭后的城镇也指望保住这里的工作。王室要安抚军队，同时还得回应民众对粮价、治安和参政的要求。",
+      "en": "Vyatka's White officers serve the same tsar and envision different futures for Russia. Some at court hope to restore the old order, while others favor a constitution and parliament. The plant at Izhevsk lets officers repair and build equipment, and bombed towns depend on the jobs it provides. The monarchy must keep its army together while addressing demands over food prices, security and political representation."
+    },
+    "ZLT": {
+      "zh": "兹拉托乌斯特的厂房还在开工。邻近的政权彼此交恶，采购员却会在同一座车站下车。德拉贡诺夫靠这些订单给工人发薪，商人则指望列车回程时捎来粮食。任何一位买主若能独占这座城，工厂引以为傲的独立便到了头。",
+      "en": "The workshops of Zlatoust still have orders. Purchasing agents from rival governments step off trains at the same station. Dragunov relies on their orders to pay the workers, and merchants count on grain arriving on the return journey. Should any customer take sole possession of the city, the factories would lose their prized independence."
+    },
+    "ONG": {
+      "zh": "西俄罗斯战争后，芬兰需要一道能够隔开俄国各派的缓冲地带。奥涅加的俄国反共志愿军正好填补了这块空白。他们看守通往白海的道路，向赫尔辛基领取补给，却盼着有一天能亲自决定卡累利阿的归属。",
+      "en": "After the West Russian War, Finland wanted a buffer against the Russian factions. The Russian anti-communist volunteers in Onega filled the gap. They guard the roads to the White Sea and draw supplies from Helsinki, while hoping one day to decide the fate of Karelia for themselves."
+    },
+    "FRA": {
+      "zh": "北方故土隔着勃艮第的边界，铁路在检查站前断开，离散的家庭只能靠辗转寄来的书信保持联系。法兰西国的部长们仍以整个法国的名义行事。每届政府都要回答同一个难题，怎样在不触怒柏林的情况下，让国境线那头的人相信自己没有被遗忘。",
+      "en": "Checkpoints interrupt the rail routes north into Burgundy. Separated families keep in touch through letters sent by circuitous routes. Ministers of the French State still speak in the name of all France. Each government must find a way to reassure people beyond the border that they are remembered without provoking Berlin."
+    },
+    "RKM": {
+      "zh": "从莫斯科发出的命令伴着列车走向各地，往往只在车站附近才算数。占领当局既要向柏林交出粮食和税款，又离不开熟悉乡村的地方办事员。向上呈报的收成数字和最后运抵仓库的粮食之间，养活了许多不愿让专员知道的人。",
+      "en": "Orders from Moscow travel with the trains and often carry little weight beyond the stations. The occupation authorities owe Berlin grain and taxes, yet rely on clerks who know the countryside. The difference between the harvest reported on paper and the grain delivered to the depots feeds many people the commissioner would rather not know about."
+    },
+    "RKN": {
+      "zh": "荷兰的港口、堤坝和市政机关照旧需要熟悉本地事务的人来维持。专员公署把大批职位交给了荷兰民族社会主义运动，一纸任命便能把地方党务关系变成行政权力。如今接替专员的人选还没有定论，争夺这些职位的派别已经各自站好队。",
+      "en": "Dutch ports, dikes and municipal offices still depend on local expertise. The commissioner has filled posts with members of the Dutch National Socialist Movement, turning party connections into administrative power. The succession remains unsettled, but the factions competing for those offices have already chosen sides."
+    },
+    "RAJ": {
+      "zh": "在德里，五年计划的图表把水坝、钢厂和新城连在一起。铁路向东却会在国境线上停下，分属两个政府的家庭和商号还记得过去的通路。尼赫鲁希望共和国能凭建设的成绩吸引东部同胞，国大党内部已经在议论谁来接过这项事业。",
+      "en": "In Delhi, the charts of the Five-Year Plan connect dams, mills and new towns. Trains heading east stop at a frontier where families and trading houses still remember the old through routes. Nehru hopes the republic’s development will draw his compatriots in the east closer. Congress is already debating who will inherit the undertaking."
+    },
+    "SWE": {
+      "zh": "德国的订单让瑞典矿区和港口保持繁忙，出口所得也为社会民主党的住房和福利计划提供了税源。反对派担忧，倘若柏林把合同和外交要求摆在同一张桌上，斯德哥尔摩还有多少拒绝的余地。",
+      "en": "German orders keep Swedish mines and ports busy. Export earnings help finance Social Democratic housing and welfare programmes. The opposition wonders how much freedom Stockholm would have to say no if Berlin presented a trade contract and a diplomatic demand at the same table."
+    },
+    "FIN": {
+      "zh": "卡累利阿的学校开始使用芬兰语，新移民带着政府分配的土地文件抵达村镇。留在当地的俄语家庭担心下一次迁徙会轮到自己。赫尔辛基把东部边境的安全寄托在这些定居点上，也把越来越多的预算投向边防。",
+      "en": "Karelian schools are switching to Finnish, and new settlers arrive in villages with government land grants. Russian-speaking families wonder whose turn it will be to move next. Helsinki is staking its eastern security on these settlements and devoting a growing share of its budget to the frontier."
+    },
+    "TAT": {
+      "zh": "喀山的印刷厂曾替苏联印制课本，如今排字工人把鞑靼斯坦的新宪法排上了版。作家和教师参与建设共和国，商人则在伏尔加河沿岸寻找能够接受新关卡和新货币的伙伴。周围已有好几个政府宣称这片土地终将回到俄罗斯。",
+      "en": "Presses that once printed Soviet schoolbooks in Kazan now set the type for Tatarstan’s constitution. Writers and teachers are building a republic, while merchants seek partners along the Volga willing to deal with new checkpoints and currencies. Several neighbours already insist this land will return to Russia."
+    },
+    "TUR": {
+      "zh": "安卡拉的外交官往返于地中海各国首都，竭力让盟友接受土耳其对边界和贸易的安排。新纳入管辖的地区却把学校用语、地方职位和税款分配送上了内阁的议程。伊诺努在国外争来的每一项权益，都要在国内找到维持它的办法。",
+      "en": "Ankara’s diplomats travel between Mediterranean capitals seeking acceptance of Turkey’s frontiers and trade arrangements. Newly administered territories bring questions of school languages, local appointments and tax revenues before the cabinet. Every concession İnönü wins abroad creates an obligation to sustain it at home."
+    },
+    "AST": {
+      "zh": "从前，堪培拉只需向伦敦打听帝国的太平洋计划。如今悉尼码头的工人看着美国船只靠岸，政府也得亲自到华盛顿争取承诺。比兹利既要说服选民承担新的防务开支，又要让战后长大的年轻人相信，国家有能力决定自己的前途。",
+      "en": "Canberra once looked to London for the empire’s Pacific plans. Now dockers in Sydney watch American ships come alongside, and ministers must negotiate directly with Washington. Beazley needs voters to accept new defence costs and a generation raised since the war to believe Australia can choose its own future."
+    },
+    "NZL": {
+      "zh": "惠灵顿的议会同时讨论太平洋防务、废除死刑和毛利人的权利。乡村选民关心羊毛和乳制品能运往哪里，城市工会则盼望出口收入能带来更好的生活。霍利约克必须在明年选举前向两边交代他的施政成绩。",
+      "en": "Parliament in Wellington debates Pacific security alongside abolition of the death penalty and Māori rights. Rural voters want reliable markets for wool and dairy produce. Urban unions want export earnings to deliver better living conditions. Holyoake faces both constituencies in next year’s election."
+    },
+    "PHI": {
+      "zh": "马尼拉的法律文书载着共和国的印章，许多省份的居民却得听命于另外一套权力。日军、地方显贵和游击队各自征求粮食与人手。尤洛想靠撤回前任几项不得人心的政策挽救政府的信用，首先得让命令传出首都。",
+      "en": "Legal documents in Manila carry the republic’s seal. In many provinces Japanese forces, local patrons and guerrillas make competing demands for food and labour. Yulo wants to restore trust by reversing unpopular policies of his predecessor. First he must make those decisions felt beyond the capital."
+    },
+    "BUR": {
+      "zh": "独立庆典上的旗帜把昂山和昔日同僚团结在一起，到了谈判桌前，山地各族与平原政府却对自治有各自的理解。日本人仍在关心铁路和港口能否照常运转。仰光若要把独立变成持久的政治安排，还得让边地代表愿意回来开会。",
+      "en": "The flag at independence brought Aung San and his old comrades together. At the negotiating table the hill communities and the lowland government have different ideas of autonomy. Japan watches the railways and ports closely. Rangoon needs the frontier delegates to keep returning to talks if independence is to last."
+    },
+    "SIA": {
+      "zh": "宣布废除王室的宪章让披汶颂堪的权力达到了顶点，也让曼谷那些习惯在王室、军方和文官之间周旋的人失去了退路。大元帅每一次缺席公开活动，都会引来新的猜测。各部的官员开始留意谁有权在文件上代签。",
+      "en": "The charter abolishing the monarchy brought Phibun to the height of his power. It also closed off old avenues of compromise between the palace, officers and civil servants. Each public appearance the marshal misses starts a new round of speculation. Officials watch closely to see who may sign papers on his behalf."
+    },
+    "BUL": {
+      "zh": "索非亚仍以鲍里斯三世在战时取得的疆域为豪，地方上却要为新边界重新分配土地、官职和学校经费。沙皇年事已高，宫廷开始把年轻的西美昂带进公众视野。老臣们最想知道的是，下一代君主能否让他们继续留在原来的位置上。",
+      "en": "Sofia takes pride in the borders Boris III secured during the war. Local authorities must divide land, offices and school budgets across the enlarged kingdom. As the tsar ages, the palace brings young Simeon into public life. His father’s ministers wonder which of them will still have a place at court."
+    },
+    "HUN": {
+      "zh": "摄政的姓氏依旧是霍尔蒂，布达佩斯各部的任命名单却越来越能体现首相伊姆雷迪的意志。与德国做生意的企业家能在内阁找到熟人，旧日追随摄政家族的官员则在等待机会。谁能安排下一批人事，谁就能决定匈牙利与柏林走得多近。",
+      "en": "The regent still bears the Horthy name, but appointments in Budapest increasingly reflect Prime Minister Imrédy’s wishes. Businessmen trading with Germany have friends in the cabinet, while officials loyal to the regent’s family wait for an opening. The next round of appointments will shape Hungary’s ties to Berlin."
+    },
+    "PER": {
+      "zh": "从南部油田到德黑兰的部委，一笔石油收入在到账之前就有了好几个去处。王宫想用它兴建现代工业，地方显贵关心灌溉和道路，外国公司则要求合同如期履行。沙阿想要亲自主持国家建设，就必须先争取支配这些收入的权力。",
+      "en": "By the time revenues from the southern oilfields reach Tehran, several claims have already been laid on them. The palace wants modern industry, provincial patrons want irrigation and roads, and foreign firms expect their contracts honoured. The shah needs control of the proceeds to direct development himself."
+    }
+  },
+  "openingBios": {
+    "GNG": {
+      "zh": "铃木曾任日本内阁企划院总裁，参与以统制方式组织战时生产。井野选中他接管广东，看中的是他在中国的履历、军界人脉与经济计划经验。他带着安田银行的支持上任，决心让习惯自行其是的四大企业重新服从东京。",
+      "en": "As head of Japan's Cabinet Planning Board, Suzuki helped direct the wartime economy. Ino chose him for Guangdong because of his experience in China, military connections and work in economic planning. He takes office with the support of Yasuda Bank and a mandate to bring the Four Companies back under Tokyo's direction."
+    },
+    "USA": {
+      "zh": "尼克松从加州国会议员做到参议员，曾和麦卡锡一起调查政府内疑似法西斯分子。1960年，他同民主党人肯尼迪联手胜选，副总统的声望随即成了白宫里的压力。尼克松想把精力放在对德、对日政策上，国内的民权冲突却迫使他表态。",
+      "en": "Nixon rose from the House to the Senate as a California Republican and joined McCarthy in investigating suspected fascists in government. He won the 1960 election on a joint ticket with Democrat John F. Kennedy, whose popularity soon complicated life in the White House. Nixon wants to concentrate on Germany and Japan, but the struggle over civil rights demands his attention at home."
+    },
+    "JAP": {
+      "zh": "井野从农林官僚走到首相官邸，对粮政与官厅预算相当熟悉。如今他既要应付帝国议会里的党团与贵族，又把广东这样重要的海外经济据点交给有军政经验的铃木贞一。在须经多方协调的帝国内阁里，这是一次把东京意图带到海外的尝试。",
+      "en": "Ino reached the prime minister's office through the agriculture bureaucracy, where he learned the politics of food supplies and ministry budgets. Now he deals with factions and peers in the Imperial Diet and entrusts a valuable overseas economy in Guangdong to Suzuki Teiichi, a veteran of military planning. The appointment is an attempt to extend Tokyo's authority through a cabinet that has to accommodate many interests."
+    },
+    "GER": {
+      "zh": "希特勒在两次大战之间攫取政权，以侵略、屠杀和强制劳动建立纳粹统治。架空战局的胜利让这一体系扩张到欧洲大片地区。到了1962年，他病体衰弱，身边的军方、党务和工业权贵已经开始竞争继承权。",
+      "en": "Hitler seized power between the wars and built Nazi rule through aggression, mass murder and forced labor. Victory in this alternate war extended the system across much of Europe. By 1962 his health is failing, and the military, party and industrial elites around him are already competing for the succession."
+    },
+    "CHI": {
+      "zh": "高宗武在九州帝国大学求学，熟悉日本政界与外交惯例。汪精卫将他引入外交界，他亲眼见过对日条约压缩中国政府的余地。坐到南京决策桌前之后，他仍要同东京交涉，也要举证学校、工厂和行政改革为何值得争取。",
+      "en": "Gao studied at Kyushu Imperial University and learned Japanese politics and diplomatic practice. Brought into diplomacy by Wang Jingwei, he saw how the terms of agreements with Japan reduced the Chinese government's room to maneuver. In Nanjing he must continue to negotiate with Tokyo while making a case for schools, industry and administrative reform."
+    },
+    "ITA": {
+      "zh": "齐亚诺是墨索里尼的女婿，早年参加侵略埃塞俄比亚的空中作战，后来担任外交大臣。战争期间，他力图阻止柏林压倒罗马。接掌政府后，他打算放宽部分法西斯统制，也得同依赖旧制度维持地位的党务和军方人士继续打交道。",
+      "en": "Mussolini's son-in-law Ciano flew in the invasion of Ethiopia before becoming foreign minister. During the war he worked to keep Berlin from dominating Rome. Having inherited the government, he wants to relax parts of Fascist rule and must deal with the party officials and officers whose standing depends on the old arrangements."
+    },
+    "ENG": {
+      "zh": "多姆维尔早年在皇家海军服役，曾任海军情报主管。退役后他投身亲纳粹政治活动，战时一度遭到拘禁。德国占领让他从英国政治边缘进入政府中枢。旧军衔能给他一点权威，他能否继续管住政府却仰赖德国的支持。",
+      "en": "Domvile served in the Royal Navy and once directed naval intelligence. After retiring he took up pro-Nazi political activity and was interned during the war. German occupation took him from the margins of British politics to the center of government. His old rank lends him a measure of authority, while his ability to stay in power depends on German backing."
+    },
+    "MAN": {
+      "zh": "溥仪幼年登上清朝皇位，辛亥革命后退位，随后在日本扶植下成为满洲国皇帝。新京宫廷给了他仪典和名号，关键政务自有行政机构与关东军决断。面对朝臣和家族，他仍想保住皇室的地位，继承问题也逐渐摆上台面。",
+      "en": "Puyi ascended the Qing throne as a child, abdicated after the 1911 Revolution and later became emperor in Manchuria with Japanese backing. The court in Hsinking gives him ceremony and titles, while the bureaucracy and the Kwantung Army settle major affairs. He still seeks a future for his house, and the succession is becoming a matter the court must address."
+    },
+    "BRA": {
+      "zh": "洛特从军近四十年，曾随巴西远征军参与保卫英国。回国后，他在军人可能打断选举与交接时数度为文官程序撑腰。如今他自己当上总统，既熟悉军方的诉求，也知道那些曾凭他的干预才得以维持的制度有多脆弱。",
+      "en": "Lott spent nearly four decades in uniform and served with the Brazilian Expeditionary Force in the defense of Britain. Back home he repeatedly upheld civilian procedures when officers threatened elections or transfers of power. As president he knows the military's demands firsthand, and knows how fragile the institutions he once intervened to protect can be."
+    },
+    "IBR": {
+      "zh": "佛朗哥靠西班牙内战中的胜利取得统治权，随后在军方、长枪党与保守派之间分配职位和资源。进入伊比利亚联合政府后，他还得同萨拉查及葡萄牙的机构分享权力。原先靠个人裁断压下的争端，现在往往要通过双方协商才能收场。",
+      "en": "Franco gained power through victory in the Spanish Civil War and maintained it by distributing offices and resources among the army, the Falange and conservatives. In the Iberian government he must share authority with Salazar and Portuguese institutions. Disputes he once settled personally now often require negotiation between both sides."
+    },
+    "CAN": {
+      "zh": "皮尔逊在大战期间担任外交官，先后在伦敦和华盛顿工作。英国沦陷后，他在议会里主张巩固对美关系、加强自由国家组织，也参与改善加拿大在中立国家的声誉。自由党重回执政后，这位老外交官还要兑现当初答应选民的社会政策。",
+      "en": "Pearson was a diplomat in London and Washington in the years around the war. After Britain fell, he advocated stronger ties with Washington and closer OFN cooperation in Parliament, while working to improve Canada's standing among neutral countries. After the Liberals returned to government, the veteran diplomat also had social policy promises to keep."
+    },
+    "WRS": {
+      "zh": "叶戈罗夫年轻时加入帝俄军队，革命后转入红军，在数次战争中负伤。莫斯科沦陷以后，他把西俄罗斯的残存部队重新组织成阵线。如今他年近八十，旧伤与北方的气候消耗着他的精力，军官们已在为他的接班人选角力。",
+      "en": "Yegorov joined the Imperial Army as a young man, moved to the Red Army after the revolution and was wounded in several wars. After Moscow fell, he assembled the remaining forces in West Russia into the Front. Now approaching eighty, he is worn down by old wounds and the northern climate, while his officers are already positioning themselves for the succession."
+    },
+    "KOM": {
+      "zh": "沃兹涅先斯基原是苏联经济官员，曾受红军之命主持科米地区的重建。他借这段履历积累支持，在旧党内争斗中推动建立代议制度。选举给了他组织政府的权威，也把主张截然不同的派系请进了同一间议事厅。",
+      "en": "Voznesensky was a Soviet economic official sent by the Red Army to oversee reconstruction in Komi. That work earned him support, which he used to build a representative system amid the old Party feuds. Elections give him authority to form a government, and bring factions with profoundly different aims into the same chamber."
+    },
+    "TYM": {
+      "zh": "卡冈诺维奇是斯大林的支持者，因反对布哈林的路线被调往西西伯利亚。远离战线让他有机会把当地党务和工业组织起来，他也在旧国家瓦解时攒下了自己的力量。如今，是继续集中指挥还是向其他干部让步，关系着他能否维持这个政权。",
+      "en": "A supporter of Stalin, Kaganovich was sent to West Siberia after opposing Bukharin's policies. Distance from the front let him organize the local Party and industry, building a position of his own as the old state fell apart. His government's future depends in part on how much authority he can keep in his own hands and how much he has to delegate."
+    },
+    "OMS": {
+      "zh": "卡尔贝舍夫曾先后在帝俄军队和红军服役，被德国俘虏后从集中营逃往西伯利亚。他与卡冈诺维奇决裂，在鄂木斯克建立黑色联盟，把对德复仇当作国家使命。年老之后，他发现建立起来的军官集团已越来越难控制。",
+      "en": "Karbyshev served in the Imperial and Red armies. Captured by the Germans, he escaped from the camps to Siberia. He broke with Kaganovich and founded the Black League in Omsk, making revenge against Germany the regime's purpose. In old age he has found the officers he gathered increasingly difficult to control."
+    },
+    "NOV": {
+      "zh": "波克雷什金在战争中成为王牌飞行员，返乡后进入新西伯利亚的市政管理。战时征兵和配给激化了城市与中西伯利亚共和国的矛盾，他便与巴尔瑙尔市长舒克申合作另立政府。盟友如今仍在，联邦内部的分歧也日渐清楚。",
+      "en": "An ace pilot in the war, Pokryshkin returned home and entered municipal government in Novosibirsk. Conscription and rationing strained the city's ties with the Central Siberian Republic, and he joined Barnaul mayor Shukshin in establishing a separate government. Their alliance survives, though differences within the federation are becoming harder to ignore."
+    },
+    "TOM": {
+      "zh": "帕斯捷尔纳克以诗作和译著闻名。德军逼近莫斯科时，他与一批知识分子东迁托木斯克，后来参与建立中西伯利亚共和国。各地分离后，他接手临时政府，平日要在沙龙的宪政设想、军队的要求和城里的物资短缺之间周旋。",
+      "en": "Pasternak made his name as a poet and translator. As the Germans approached Moscow, he fled east with other intellectuals and helped establish the Central Siberian Republic in Tomsk. After several regions broke away, he took charge of the provisional government. His days now involve balancing the salons' constitutional plans, the army's demands and shortages in the city."
+    },
+    "SBA": {
+      "zh": "西伯利亚苏维埃由安加拉流域的地方协调机构发展而来，集合了社区代表和无政府主义组织者。各地把配给、交换和防卫问题带到会议上，也保留自行安排事务的权利。黑军在安保方面的话语权，时常考验这种协商方式。",
+      "en": "The Siberian Soviet grew out of local coordinating bodies in the Angara basin, bringing together community delegates and anarchist organizers. Districts take questions of rationing, trade and defense to its meetings while retaining control of their own affairs. The Black Army's influence over security often tests the limits of those arrangements."
+    },
+    "IRK": {
+      "zh": "亚戈达曾领导苏联内务人民委员部，靠监控和清洗保护布哈林的政权。败局中，他将最高苏维埃主席团成员撤往东方，在贝加尔湖畔重建行政体系。他以这段延续性宣称正统，仍不断有部下和辖区脱离伊尔库茨克。",
+      "en": "As head of the NKVD, Yagoda used surveillance and purges to protect Bukharin's government. During the defeat he evacuated members of the Supreme Soviet Presidium eastward and rebuilt the administration near Lake Baikal. He claims legitimacy from that continuity even as subordinates and districts continue to break with Irkutsk."
+    },
+    "BRY": {
+      "zh": "萨布林幼年随苏联残部东撤，后来从军担任政委。父亲战死的记忆让他珍视旧国家的革命理想，他对内务机关的监控却越来越不满。中西伯利亚战争期间，他占领电台公开同亚戈达决裂，从部队政委变成了叛乱政权的领袖。",
+      "en": "Sablin was evacuated east as a child with the Soviet remnants and later became a military commissar. The memory of his father's death in the war bound him to the old country's revolutionary ideals, and he grew increasingly disillusioned with NKVD surveillance. During the Central Siberian War, he seized a radio station to announce his break with Yagoda and became the leader of an insurgent government."
+    },
+    "AMR": {
+      "zh": "罗扎耶夫斯基从布拉戈维申斯克出走，进入哈尔滨的俄侨政治圈，在那里成为俄国法西斯党的领袖。他把反布尔什维主义和反犹主义带回俄罗斯远东，靠亲信与党警控制边地。过去合作过的侨民领袖，如今也在附近管着各自的政权。",
+      "en": "Rodzaevsky fled Blagoveshchensk for the Russian émigré circles in Harbin, where he became leader of the Russian Fascist Party. He brought anti-Bolshevism and antisemitism back into the Russian Far East and controls his territory through loyalists and party police. Former émigré allies now govern rival territories nearby."
+    },
+    "MAG": {
+      "zh": "马特科夫斯基在哈尔滨的俄国法西斯党里积累了人脉，擅长谈判与派系协调。他同罗扎耶夫斯基分道扬镳后以马加丹为据点，在港口商人和流亡党人之间寻找支持。谁肯提供信贷和物资，关系到他的政权能在远东走多远。",
+      "en": "Matkovsky built connections in the Russian Fascist Party in Harbin and gained a reputation for negotiation and factional management. After breaking with Rodzaevsky, he made Magadan his base and sought support among port merchants and fellow exiles. The regime's prospects in the Far East depend on who will extend it credit and supplies."
+    },
+    "VYT": {
+      "zh": "弗拉基米尔·基里洛维奇出身罗曼诺夫家族的流亡支系，在维亚特卡以弗拉基米尔三世的名号复立君主制。白军把他视为能暂时维持团结的人选，要求政治改革的民众也盯着宫廷。是否同议会分享权力，是他迟早要回答的问题。",
+      "en": "Vladimir Kirillovich came from an exiled branch of the Romanov family and restored the monarchy in Vyatka as Vladimir III. White officers see him as a figure who can hold them together for now. Citizens seeking reform are also watching the palace, and sooner or later he must decide whether to share authority with a parliament."
+    }
+  },
+  "candidates": {
+    "amr_alexander_bolotov": {
+      "zh": "博洛托夫在开局负责阿穆尔政权的治安事务，掌握的是地方机关和党内人事。若由他接掌政府，他能倚靠熟悉的治安网络，仍得设法让行政与经济部门继续办事。",
+      "en": "Bolotov oversees security for the Amur government at the opening. His influence comes from local offices and party appointments. In office he could draw on those networks, though he would still need the civil administration and economic departments to function."
+    },
+    "azh_lakshmi_sahgal": {
+      "zh": "医生萨加尔在马来亚加入印度国民军，率领以詹西女王命名的女子部队。军中的经历让她接触到独立运动里的女性组织者，行医又让她看到普通家庭在和平时期最迫切的需要。",
+      "en": "A physician, Sahgal joined the Indian National Army in Malaya and commanded the women's regiment named for the Rani of Jhansi. Military service brought her into contact with women organizing for independence. Medicine kept her close to the needs families faced in peacetime."
+    },
+    "bra_luis_carlos_prestes": {
+      "zh": "普列斯特斯从军官成为共产党领导人，早年随起义队伍走过巴西内陆。农村土地和工人组织是他能够动员支持者的议题，也使他与大地产利益和许多高级军官长期对立。",
+      "en": "Prestes went from army officer to Communist leader, traversing the Brazilian interior with a rebel column early in his career. Land ownership and labor organization help him rally supporters and have long put him at odds with major landowners and senior officers."
+    },
+    "bra_silvio_frota": {
+      "zh": "弗罗塔的影响力来自陆军。他偏好以反共与军纪作为衡量政府的尺度，一旦将领直接进入内阁，如何维持军队同文官机构的日常合作就会成为他的难题。",
+      "en": "Frota's influence comes from the army. He judges governments by their commitment to anticommunism and military discipline. If officers take direct control of the cabinet, he will have to keep them working with the civilian institutions they govern."
+    },
+    "can_robert_stanfield": {
+      "zh": "斯坦菲尔德从新斯科舍的省政走向全国政治，习惯先谈地方财政与公共服务。要把这段经验用在联邦，他得争取分处东西部的选民，也得处理保守党内部对加拿大海外角色的分歧。",
+      "en": "Stanfield came to national politics through provincial government in Nova Scotia, where budgets and public services were central concerns. Applying that experience federally would mean winning voters from east to west and dealing with Conservative divisions over Canada's role abroad."
+    },
+    "eng_anthony_crosland": {
+      "zh": "克洛斯兰关心教育、工资与公共财政，希望借议会政治缩小社会差距。把这些原则放进战后的英国，就会遇到一个具体难题。重建需要投资，许多工业部门已经受德国企业控制。",
+      "en": "Crosland is concerned with education, pay and public finances, and looks to parliamentary politics to reduce inequality. In postwar Britain that means confronting the practical problem of finding money for reconstruction when German firms already control much of industry."
+    },
+    "eng_barbara_castle": {
+      "zh": "卡斯尔的政治经历与工党、工会和地方组织紧密相关。她把劳动条件与物价放在政治讨论的前面，这些事务在德国企业深度介入的英国格外棘手，因为一次谈判可能同时牵涉厂方和当局。",
+      "en": "Castle's political life is tied to Labour, unions and local organizers. She puts working conditions and prices high on the agenda. With German companies deeply involved in British industry, a single round of negotiations may involve employers and the authorities alike."
+    },
+    "eng_harold_wilson": {
+      "zh": "威尔逊受过经济学训练，熟悉计划、产业与贸易问题。要把这套本领用在战后英国，他需要说服劳工组织和地方政治力量接受同一套重建安排，还得找出可由本国政府支配的投资。",
+      "en": "Trained as an economist, Wilson knows the politics of planning, industry and trade. To apply that experience in postwar Britain, he would need a reconstruction program acceptable to unions and local groups, as well as investment that the British government could actually direct."
+    },
+    "eng_edmund_veesenmayer": {
+      "zh": "费森迈尔是德国派驻英国政权的安全官员。地方官员必须计算他的态度，他也要不断向柏林解释局势。若直接执政，他将接手这套合作关系本身带来的抵抗和经济负担。",
+      "en": "Veesenmayer is a German security official serving in Britain's collaboration government. Local officials must account for his position, and he must keep Berlin informed. Direct rule would leave him dealing with the resistance and economic burdens of the arrangements he helps administer."
+    },
+    "ger_ferdinand_schorner": {
+      "zh": "舍尔纳的履历来自战场指挥，执行军令以严酷著称。若柏林的权力落到他手里，军人将更直接地参与政务，他也要面对如何维持地方行政与工业的日常运转。",
+      "en": "Schörner made his career in field command and became notorious for harsh enforcement of military orders. His rise in Berlin would bring officers into government more directly and leave him responsible for the daily workings of civil administration and industry."
+    },
+    "ger_karl_donitz": {
+      "zh": "邓尼茨从潜艇部队走上海军指挥层，对造舰、远洋补给和封锁的成本有切身认识。柏林的继承之争若把他推到台前，海军的声望能给他起点，党务与陆军的人脉还须另行争取。",
+      "en": "Dönitz rose from the submarine service to naval command, gaining firsthand knowledge of the costs of shipbuilding, oceangoing supply and blockade. If the succession struggle in Berlin brings him forward, naval prestige would give him a start. He would still need support among party officials and the army."
+    },
+    "ger_theodor_oberlander": {
+      "zh": "奥柏兰德借对东欧的研究进入纳粹政治，也参与了德国在东部的占领活动。他关心中央应怎样驾驭各地的行政机构。他所拟定的变通方案，服务的仍是德国在征服区的支配。",
+      "en": "Oberländer entered Nazi politics through his expertise in eastern Europe and took part in German occupation activities there. His concern is how the central government can direct administrations across the east. The compromises he is willing to make still serve German rule over the conquered territories."
+    },
+    "ibr_mario_soares": {
+      "zh": "苏亚雷斯从法律与反对派活动进入葡萄牙政治。若他进入政府，他要让原来靠地下和私人关系串联的同道能够公开活动，同时处理同西班牙方面共享的行政权力。",
+      "en": "Soares came to Portuguese politics through law and opposition activity. In government he would need to give allies accustomed to working privately or underground room to organize in public, while negotiating the powers their institutions share with Spain."
+    },
+    "ibr_santiago_carrillo": {
+      "zh": "卡里略是西班牙共产党的组织者，内战经验和流亡网络塑造了他的政治生涯。若回到公开政治，他得为地下组织争取立足之地，也要同对战后秩序另有构想的其他反对派协商。",
+      "en": "Carrillo is an organizer of the Spanish Communist Party whose political life was shaped by the civil war and networks in exile. A return to public politics would require him to secure space for underground organizers and negotiate with other opponents of the regime who have plans of their own."
+    },
+    "ibr_alvaro_cunhal": {
+      "zh": "库尼亚尔长期在葡萄牙共产党活动，对监禁与地下组织的生活都很熟悉。葡萄牙地方支部和工人组织是他政治力量的重要来源，毛病百出的伊比利亚联合政权也会迫使他与半岛其他力量打交道。",
+      "en": "A longtime Portuguese Communist, Cunhal knows both imprisonment and the daily work of clandestine organization. Local branches and workers' groups form much of his base in Portugal. The troubles of the Iberian Union would also require him to deal with political forces elsewhere on the peninsula."
+    },
+    "ibr_manuel_fraga": {
+      "zh": "弗拉加熟悉行政、媒体与旧政权内部的晋升规则。若由他组成政府，他能着手调整宣传和行政办法，改革能走多远则取决于哪些改变会遭到军方和旧官僚反对。",
+      "en": "Fraga knows public administration, the press and the routes to promotion under the old regime. Given charge of a government he could begin changing how it communicates and administers policy. How far he gets would depend on what the military and old bureaucracy are prepared to accept."
+    },
+    "ita_council_of_fascism": {
+      "zh": "法西斯大委员会是由政权要人组成的机构。由委员会集体掌权时，各派可以在会议里分配职务和政策权限，也可以拖住对手的提案。军队和王室都会密切关注这些争论。",
+      "en": "The Grand Council of Fascism is made up of leading figures in the regime. Under collective rule, factions can divide offices and policy responsibilities in council and slow their rivals' proposals. The army and the royal court would follow those debates closely."
+    },
+    "ita_junio_valerio_borghese": {
+      "zh": "博尔盖塞凭海军经历与特种部队的人脉进入意大利右翼政治。军中名望能帮他号召一批支持者，运作一个需要同王室、官僚和商界协商的政府还要靠别的本领。",
+      "en": "Borghese entered the Italian right through his naval career and his connections among special forces veterans. His military standing can bring supporters to his side. Running a government that has to negotiate with the court, civil servants and businesses would take different skills."
+    },
+    "man_sejima_ryuzo": {
+      "zh": "濑岛龙三出身日军参谋系统，熟悉跨部门的联络和人事。他在满洲的路线依靠军方组织，若走到台前，还得同掌握地方事务的官僚与企业经理打交道。",
+      "en": "Sejima comes from the Japanese military staff, where he learned to coordinate between departments and manage appointments. His position in Manchuria rests on military organization. Leadership would also require him to deal with bureaucrats and managers who run local affairs."
+    },
+    "man_takasaki_tatsunosuke": {
+      "zh": "高碕达之助的履历横跨工业企业与满洲的经济经营机构。他的影响来自资金、原料和生产合同。走到政府前台后，他还须处理各地官员和日军对同一批资源的要求。",
+      "en": "Takasaki's career spans industry and the agencies that oversee the Manchurian economy. His influence comes from financing, raw materials and production contracts. In government he would have to reconcile demands on those resources from local officials and the Japanese military."
+    },
+    "mex_del_rosal": {
+      "zh": "科罗纳·德尔·罗萨尔在军中受训，随后把精力转向伊达尔戈州和革命制度党的组织工作。地方上的人事关系让他在党内提名时有了发言权。",
+      "en": "Corona del Rosal trained in the army before turning to politics in Hidalgo and organizing for the PRI. His provincial contacts give him a voice when the party chooses its nominees."
+    },
+    "mex_antonio_mena": {
+      "zh": "奥尔蒂斯·梅纳熟悉社会保险的账本，也能同银行家讨论汇率。在革命制度党内，看重物价稳定和长期投资的官员愿意把经济事务交给他。",
+      "en": "Ortiz Mena knows the accounts of the social insurance system as well as the banking world’s concerns about exchange rates. PRI officials who prize stable prices and long-term investment trust his economic judgement."
+    },
+    "ind_indira_gandhi": {
+      "zh": "英迪拉年轻时投身退出印度运动，后来在父亲尼赫鲁身边处理信函、接待来宾，随他出访各国。等她出任国大党主席时，那些原来通过父亲认识她的人已经开始直接征求她的意见。",
+      "en": "Indira joined the Quit India movement in her youth. Later she managed correspondence, received visitors and travelled abroad with her father, Nehru. By the time she chaired Congress, people who had met her through him were seeking her advice directly."
+    },
+    "nor_gunnar_garbo": {
+      "zh": "加尔博自称中间派，在社会议题上却常走在温和派同僚前面。他反对把经济自由奉为唯一尺度，这让自由党的老选民对这位新面孔既好奇又不安。",
+      "en": "Garbo calls himself a centrist but is often well ahead of fellow moderates on social questions. His refusal to treat economic freedom as the only measure of liberty intrigues and unsettles veteran Liberal voters."
+    },
+    "wal_john_morris": {
+      "zh": "莫里斯习惯把自己说成一个只关心法律的务实派。独立时他还在准备法律考试，后来却发现，威尔士需要起草的每一部新法律都会把他带回政治争论。",
+      "en": "Morris likes to describe himself as a pragmatist interested only in law. He was studying for a legal exam at independence. Each new statute Wales needs has drawn him back into the political arguments he once avoided."
+    },
+    "ita_edgardo_sogno": {
+      "zh": "索尼奥在外交圈里结识了许多对意大利前途各有打算的人。他坚持君主制，也反对共产党，这使他能够联络一批很难在同一场公开会议上碰面的保守派。",
+      "en": "Diplomatic service introduced Sogno to men with very different plans for Italy. His monarchism and hostility to communism let him bring together conservatives who would rarely be seen at the same public meeting."
+    }
+  }
+}

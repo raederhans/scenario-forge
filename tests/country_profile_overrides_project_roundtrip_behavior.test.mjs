@@ -42,6 +42,17 @@ test("项目规范化只接受合法国家键、类别键和非负整数档位",
     { "A-1": { policies: { "tax-rate_2": 0 } } });
 });
 
+test("项目往返保留人物和精神编号且拒绝路径值", () => {
+  const target = { activeScenarioId: "tno_1962" };
+  const overrides = { AA: { policies: { tax: 1 }, leaderId: "leader_2", spirits: ["spirit_a", "spirit_b"] } };
+  const payload = FileManager.buildProjectPayload({ ...target, countryProfileOverrides: overrides });
+  const normalized = FileManager.normalizeImportedProjectData(payload).countryProfileOverrides;
+  assert.deepEqual(normalized, overrides);
+  assert.deepEqual(FileManager.normalizeImportedProjectData({ countryProfileOverrides: {
+    AA: { leaderId: "../portrait.png", spirits: ["../spirit", "spirit_ok"] },
+  } }).countryProfileOverrides, { AA: { spirits: ["spirit_ok"] } });
+});
+
 test("重置和退出剧本清空档位，激活事务回滚恢复原值", () => {
   const overrides = { AA: { policies: { tax: 2 } } };
   state.activeScenarioId = "tno_1962";

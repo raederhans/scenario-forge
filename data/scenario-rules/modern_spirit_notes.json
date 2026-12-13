@@ -1,0 +1,486 @@
+{
+  "arab_league_member": {
+    "zh": "成员国身份使该国参与阿拉伯国家间的政治协调与共同议题磋商；各国立场不同，联盟决议仍依赖成员间协商。",
+    "en": "Membership draws the country into Arab coordination and shared regional discussions. Divergent national positions mean that common decisions still depend on negotiation."
+  },
+  "TAL_popular_jihad": {
+    "zh": "塔利班将武装斗争描述为宗教义务，并以此号召支持者、维持队伍士气；这也使与阿富汗政府及其盟友的冲突更难降温。",
+    "en": "The Taliban frames its armed struggle as a religious duty, rallying supporters and sustaining morale. That framing also makes de-escalation with the Afghan government and its allies harder."
+  },
+  "TAL_opiod_production": {
+    "zh": "阿片经济为塔利班控制区带来现金与就业，也把乡村生计、武装筹资和非法贸易绑在一起。",
+    "en": "The opium economy brings cash and work to Taliban-held areas while binding rural livelihoods to insurgent finance and illicit trade."
+  },
+  "african_union_member": {
+    "zh": "非盟成员身份为该国提供大陆级外交协商与共同机构渠道，但实际合作仍受各国能力和利益分歧制约。",
+    "en": "African Union membership gives the country a place in continental diplomacy and shared institutions. Practical cooperation remains constrained by unequal capacity and competing interests."
+  },
+  "MEX_cartel_presence_minor": {
+    "zh": "贩毒集团已在部分边境与运输网络扎根，地方政府承受渗透和恐吓压力；国家机构仍能维持大部分日常秩序。",
+    "en": "Cartels have footholds in some border and transit networks, pressuring local officials through infiltration and intimidation. State institutions still maintain most day-to-day order."
+  },
+  "ARG_bloated_social_welfare": {
+    "zh": "庞大的补贴和福利承诺维持了广泛的社会保障，却也加重财政负担，使政府难以在削减支出与保护低收入群体间取舍。",
+    "en": "Extensive subsidies and benefits sustain a broad safety net but strain public finances, leaving governments to balance cuts against protection for low-income households."
+  },
+  "commonwealth_of_nations_member": {
+    "zh": "英联邦联系提供持续的外交、教育与文化往来，也为成员国保留了一个跨越多个地区的协商网络。",
+    "en": "Commonwealth ties sustain diplomatic, educational and cultural exchanges, giving members a consultation network that spans several regions."
+  },
+  "CHA_encroaching_sahara": {
+    "zh": "撒哈拉边缘的干旱与土地退化正向南推进，牧场和耕地竞争加剧，迫使社区迁移并放大地方冲突风险。",
+    "en": "Drought and land degradation are advancing along the Sahara's edge. Competition for pasture and farmland displaces communities and heightens local conflict risks."
+  },
+  "MEX_cartel_presence_moderate": {
+    "zh": "贩毒集团影响已延伸至更多城镇和交通走廊，地方警务与司法承受更大压力；暴力会随地盘争夺和执法行动起伏。",
+    "en": "Cartel influence has spread into more towns and transport corridors, putting greater pressure on local policing and courts. Violence rises and falls with turf disputes and enforcement operations."
+  },
+  "BRA_not_world_power_idea": {
+    "zh": "巴西拥有大陆级人口、资源与外交分量，却尚未把这些优势稳定转化为全球影响力；扩张雄心与国内治理能力之间仍有落差。",
+    "en": "Brazil has continental-scale population, resources and diplomatic weight, yet has not consistently converted them into global influence. Its ambitions still outrun its domestic governing capacity."
+  },
+  "BRA_systemic_corruption_idea": {
+    "zh": "公共合同和政治关系网为寻租留下空间，腐败调查常牵动执政联盟；预算和政策因此容易被短期政治交易扭曲。",
+    "en": "Public contracts and political networks create openings for rent-seeking. Corruption investigations often unsettle governing coalitions, while budgets and policy become vulnerable to short-term bargains."
+  },
+  "BRA_mass_homicide_idea": {
+    "zh": "高凶杀率持续夺去生命并削弱社区安全感，警务资源被迫投入治安危机，预防犯罪和长期社会政策更难推进。",
+    "en": "A high homicide toll costs lives and erodes community security. Police resources are consumed by the crisis, leaving less room for prevention and long-term social policy."
+  },
+  "BRA_agricultural_society_idea": {
+    "zh": "农业出口带来外汇与资源优势，但土地和投资仍集中于大宗生产，制造业升级和城市就业未能同步跟上。",
+    "en": "Agricultural exports provide foreign exchange and resource advantages, but land and investment remain concentrated in commodity production. Manufacturing upgrades and urban employment have not kept pace."
+  },
+  "BLR_Lukashenko_rule_idea": {
+    "zh": "卢卡申科及其亲信控制国家机关与选举程序，安全部门压制组织化反对力量；政权稳定依赖行政控制和对精英的约束。",
+    "en": "Lukashenko and his inner circle control state institutions and electoral processes, while security services suppress organized opposition. Regime stability rests on administrative control and discipline over elites."
+  },
+  "COG_tenuous_social_contract": {
+    "zh": "刚果（金）幅员辽阔、资源丰厚，偏远地区却难以获得稳定的公共服务和安全保障；民众对中央政府的信任因而脆弱。",
+    "en": "The Democratic Republic of the Congo is vast and resource-rich, yet remote areas lack reliable services and security. Public trust in the central government remains fragile."
+  },
+  "swiss_political_system": {
+    "zh": "直接民主、联邦自治和频繁公民投票让政策须经过多层协商；金融、制药和精密制造则支撑着富裕而高度开放的经济。",
+    "en": "Direct democracy, federal autonomy and frequent referendums make policy a multi-stage negotiation. Finance, pharmaceuticals and precision manufacturing support a wealthy, open economy."
+  },
+  "CHL_pinochet_legacy_idea": {
+    "zh": "皮诺切特时期留下的宪制安排和军方历史角色仍是政治争论焦点；民主制度已恢复，但对威权遗产的评价持续分化社会。",
+    "en": "Constitutional arrangements and the military's historic role under Pinochet remain politically contested. Democracy has returned, but disagreement over the authoritarian legacy still divides society."
+  },
+  "CHL_estallido_social_idea": {
+    "zh": "2019年抗议把养老金、教育、医疗和不平等问题推上街头，社会要求重写规则；治安冲突与改革期待并存。",
+    "en": "The 2019 protests brought pensions, education, health care and inequality into the streets. Demands to rewrite the rules coexist with clashes over public order and the pace of reform."
+  },
+  "CUB_island_of_freedom": {
+    "zh": "革命政权以反帝和社会平等塑造国家认同，并将党国体制视为抵御外部干预的屏障；政治参与仍受严格管控。",
+    "en": "The revolutionary government grounds national identity in anti-imperialism and social equality, presenting the party-state as a shield against foreign intervention. Political participation remains tightly controlled."
+  },
+  "CUB_us_blockade_idea": {
+    "zh": "美国贸易禁运限制古巴获得市场、信贷和关键物资，哈瓦那将其视为持续围困；古巴则依赖替代贸易渠道缓冲冲击。",
+    "en": "The US embargo restricts Cuba's access to markets, credit and essential goods, and Havana treats it as an ongoing siege. Alternative trade channels soften but cannot remove the pressure."
+  },
+  "visegrad_group_member": {
+    "zh": "维谢格拉德合作把中欧数国聚在移民、欧盟政策和地区利益等议题上；成员间在具体立场上仍时有分歧。",
+    "en": "Visegrád cooperation brings several Central European states together on migration, EU policy and regional interests. Members still disagree over particular positions."
+  },
+  "SPR_the_ghost_of_franco_idea": {
+    "zh": "佛朗哥独裁留下的记忆仍影响西班牙对国家统一、历史责任和军政关系的讨论；民主共识存在，但地区认同分歧未消。",
+    "en": "The memory of Franco's dictatorship continues to shape debates over national unity, historical accountability and civil-military relations. Democratic consensus holds, while regional identity disputes persist."
+  },
+  "SPR_basque_nationalism_idea": {
+    "zh": "巴斯克语言、自治传统和独特历史支撑强烈的地区认同，独立派与自治派围绕其在西班牙国家中的位置持续竞争。",
+    "en": "Basque language, autonomy and distinct history sustain a strong regional identity. Independence advocates and autonomists continue to contest the region's place within Spain."
+  },
+  "ETH_chinese_investments": {
+    "zh": "中国资金参与基础设施和工业项目，为埃塞俄比亚带来建设能力，也扩大了外债、项目回报和对外依赖方面的争论。",
+    "en": "Chinese financing supports infrastructure and industrial projects in Ethiopia, adding construction capacity while sharpening debate over debt, returns and external dependence."
+  },
+  "SOV_EEC_Member": {
+    "zh": "欧亚经济共同体把俄罗斯与若干后苏联经济体连接起来，推动关税协调和市场合作；成员国对一体化深度仍有不同期待。",
+    "en": "The Eurasian Economic Community links Russia with several post-Soviet economies through tariff coordination and market cooperation. Members differ over how far integration should go."
+  },
+  "GRE_memories_of_megali_idea": {
+    "zh": "“伟大理想”所代表的扩张记忆仍留在希腊民族叙事中，尤其牵动对小亚细亚、塞浦路斯和土耳其关系的看法。",
+    "en": "The memory of the Megali Idea remains part of Greek national narratives, shaping views of Anatolia, Cyprus and relations with Turkey."
+  },
+  "GRE_recovering_economy_idea": {
+    "zh": "债务危机后的经济开始恢复，旅游、服务业和出口支撑增长；失业、收入损失与公共债务留下的代价仍未消退。",
+    "en": "The economy is recovering after the debt crisis, with tourism, services and exports supporting growth. Unemployment, lost income and the burden of public debt remain."
+  },
+  "GRE_anti_austerity_idea": {
+    "zh": "多年紧缩削弱公共服务并压低家庭收入，反紧缩情绪持续影响选举与街头政治，财政纪律和社会救济难以兼顾。",
+    "en": "Years of austerity weakened public services and household incomes. Anti-austerity sentiment continues to shape elections and protests, complicating efforts to balance fiscal discipline with relief."
+  },
+  "GRE_political_disillusionment_idea": {
+    "zh": "轮替执政未能迅速改善生活水平，选民对传统政党和改革承诺失去耐心，政治信任恢复缓慢。",
+    "en": "Alternation in government has not quickly improved living standards. Voters have grown impatient with established parties and reform promises, and political trust is slow to return."
+  },
+  "CEN_banana_republic": {
+    "zh": "出口作物、港口和铁路长期受少数地主及外国企业左右，政治权力围绕土地与贸易利益运转，基层劳动者议价能力有限。",
+    "en": "Export crops, ports and railways have long been shaped by a small landowning class and foreign firms. Political power follows land and trade interests, while workers have little bargaining leverage."
+  },
+  "HKN_spirit_of_hk": {
+    "zh": "香港的自治承诺、法治传统和街头抗争塑造鲜明的城市政治身份；北京与本地社会对自治边界的理解日益冲突。",
+    "en": "Hong Kong's promised autonomy, legal institutions and street movements shape a distinct civic identity. Beijing and local society increasingly disagree over the limits of that autonomy."
+  },
+  "HOU_famine": {
+    "zh": "也门战事、封锁和基础设施破坏切断粮食与医疗供应，援助难以抵达最脆弱的家庭，饥饿成为大规模生存危机。",
+    "en": "War, blockade and damaged infrastructure interrupt food and medical supplies in Yemen. Aid struggles to reach the most vulnerable households, making hunger a mass survival crisis."
+  },
+  "HOU_saudi_air_strikes": {
+    "zh": "沙特空袭持续打击胡塞武装控制区，损毁交通与补给设施并迫使部队分散，前线行动受到空中威胁牵制。",
+    "en": "Saudi air strikes keep pressure on Houthi-held territory, damaging transport and supply infrastructure and forcing forces to disperse under the threat from the air."
+  },
+  "SOM_failed_state": {
+    "zh": "中央政府难以将权力延伸到全国，地方武装、宗族网络和青年党争夺地盘；安全、税收与公共服务都高度碎片化。",
+    "en": "The central government struggles to project authority nationwide as local armed groups, clan networks and al-Shabaab compete for control. Security, revenue and public services remain fragmented."
+  },
+  "HUN_Faux_Democracy": {
+    "zh": "选举仍定期举行，但媒体、司法和公共资源向执政党倾斜，竞争规则逐步收窄，反对派难以获得公平空间。",
+    "en": "Elections continue, but media, courts and public resources tilt toward the governing party. The rules of competition have narrowed, leaving the opposition with less fair space."
+  },
+  "INS_jungle_warfare": {
+    "zh": "印度尼西亚的部队依靠群岛环境中的分散部署和丛林行动经验，应对地形复杂、补给困难的边远地区任务。",
+    "en": "Indonesian forces draw on dispersed deployment and jungle experience across the archipelago, where remote operations face difficult terrain and supply lines."
+  },
+  "ASEAN_member": {
+    "zh": "东盟成员身份带来区域贸易、外交和安全对话渠道，其不干涉原则有助维持合作，也限制了对成员国内政危机的集体回应。",
+    "en": "ASEAN membership provides channels for regional trade, diplomacy and security dialogue. Non-interference supports cooperation but limits collective responses to members' domestic crises."
+  },
+  "idea_ISR_vanguard_of_judaism": {
+    "zh": "以色列将自身视为犹太民族家园与犹太生活中心，国家制度、移民政策和安全观都深受这一历史使命影响。",
+    "en": "Israel sees itself as the homeland of the Jewish people and a center of Jewish life. This historic mission shapes state institutions, immigration policy and its approach to security."
+  },
+  "RAJ_religious_sectarianism_idea": {
+    "zh": "印度多宗教社会的政治竞争有时沿宗教边界展开，地方冲突和身份动员考验世俗制度及少数群体保障。",
+    "en": "Political competition in India's multi-religious society sometimes follows religious lines. Local clashes and identity mobilization test secular institutions and protections for minorities."
+  },
+  "RAJ_remnant_caste_system_idea": {
+    "zh": "法律禁止种姓歧视，但世袭等级仍影响婚姻、就业和社会机会；配额政策与反歧视措施持续面对根深蒂固的壁垒。",
+    "en": "Caste discrimination is illegal, yet inherited hierarchy still shapes marriage, employment and opportunity. Reservation policies and anti-discrimination measures confront entrenched barriers."
+  },
+  "RAJ_transitioning_economy_idea": {
+    "zh": "服务业和制造业扩张推动经济转型，庞大非正规部门与城乡差距却让增长成果分配不均，新增岗位也难覆盖年轻劳动力。",
+    "en": "Services and manufacturing are expanding, but a vast informal sector and rural-urban gaps distribute growth unevenly. New jobs struggle to keep pace with the young workforce."
+  },
+  "RAJ_rising_hindu_nationalism_idea": {
+    "zh": "印度教民族主义将多数宗教传统与国家认同紧密相连，重塑选举议题和公共生活；少数群体担忧公民平等受到侵蚀。",
+    "en": "Hindu nationalism closely links the majority's religious tradition to national identity, reshaping elections and public life. Minority communities fear that equal citizenship is eroding."
+  },
+  "PER_glory_of_islamic_revolution": {
+    "zh": "伊斯兰革命仍为伊朗政权提供合法性叙事，纪念活动、国家机构与对外政策共同强调革命的独立和抵抗理念。",
+    "en": "The Islamic Revolution remains a source of legitimacy for Iran's government. Commemorations, state institutions and foreign policy reinforce its ideals of independence and resistance."
+  },
+  "PER_islamic_revolutionary_guard_corps": {
+    "zh": "革命卫队兼具军事、安全和经济职能，在维护政权与投射地区影响方面举足轻重，其势力也牵动文官权力边界。",
+    "en": "The Revolutionary Guard combines military, security and economic roles, central to regime protection and regional influence. Its reach also shapes the limits of civilian authority."
+  },
+  "PER_widespread_corruption": {
+    "zh": "制裁、寻租和权力网络侵蚀公共资源，民众普遍认为机会取决于关系，政府服务与经济管理的公信力因此受损。",
+    "en": "Sanctions, rent-seeking and patronage networks drain public resources. Many believe access depends on connections, weakening trust in public services and economic management."
+  },
+  "PER_anti_government_sentiment": {
+    "zh": "经济压力与政治限制累积出强烈不满，抗议虽受安全机构压制，政府仍须面对社会信任和统治合法性的持续流失。",
+    "en": "Economic hardship and political restrictions have built deep resentment. Security forces suppress protests, yet the government continues to lose public trust and legitimacy."
+  },
+  "PER_limited_nuclear_program": {
+    "zh": "核计划带来能源与技术雄心，也招致制裁和外交孤立；高昂投入与民生需求之间的取舍日益尖锐。",
+    "en": "The nuclear program serves ambitions in energy and technology but brings sanctions and diplomatic isolation. The trade-off between its cost and domestic needs is increasingly stark."
+  },
+  "ITA_stifling_administration_idea": {
+    "zh": "官僚程序繁复、审批周期漫长，拖慢公共工程和企业投资；地方与中央权限交错，又使改革难以统一推进。",
+    "en": "Dense bureaucracy and slow approvals delay public works and business investment. Overlapping regional and central powers make reform difficult to coordinate."
+  },
+  "ITA_italynomics_1_idea": {
+    "zh": "意大利经济依靠制造业、出口和中小企业网络，产业区展现竞争力；南北差距与增长乏力则限制整体发展。",
+    "en": "Italy's economy relies on manufacturing, exports and networks of small firms. Industrial districts remain competitive, while the North-South divide and weak growth constrain the whole country."
+  },
+  "ITA_political_chaos_idea": {
+    "zh": "联合政府频繁重组，党派谈判和议会算术常压过长期规划；政策方向容易随联盟变化而摇摆。",
+    "en": "Coalitions are repeatedly reshuffled as party bargaining and parliamentary arithmetic crowd out long-term planning. Policy direction can shift with each change in alliance."
+  },
+  "PRK_heavy_sanctions_idea": {
+    "zh": "联合国与多国制裁切断朝鲜获得外汇、燃料和关键技术的渠道，政府依靠配给、走私和有限贸易维系体系。",
+    "en": "UN and national sanctions restrict North Korea's access to foreign currency, fuel and key technology. The government relies on rationing, smuggling and limited trade to sustain its system."
+  },
+  "PRK_Total_Control_idea": {
+    "zh": "劳动党通过安全机关、组织生活和信息封锁监控社会，个人忠诚与政治可靠性优先于自主选择。",
+    "en": "The Workers' Party monitors society through security agencies, mass organizations and information controls. Political reliability and personal loyalty take priority over individual choice."
+  },
+  "KOR_dominance_of_chaebols": {
+    "zh": "大型家族企业集团主导出口、投资和就业，与政府关系密切；其全球竞争力带动增长，市场集中也压缩中小企业空间。",
+    "en": "Large family-run conglomerates dominate exports, investment and employment through close ties with government. Their global reach drives growth but market concentration limits smaller firms."
+  },
+  "KOR_aging_population_idea": {
+    "zh": "低生育率与寿命延长使劳动力收缩、养老和医疗需求上升，家庭照护压力与财政成本同步加重。",
+    "en": "Low birth rates and longer lives are shrinking the workforce while raising pension and health-care needs. Care burdens on families and public costs are both increasing."
+  },
+  "KOR_economic_bubble_idea": {
+    "zh": "出口、科技与城市建设带来罕见繁荣，资产价格和家庭负债随之攀升；经济信心高涨之下，泡沫风险也在累积。",
+    "en": "Exports, technology and urban development have brought an exceptional boom, alongside rising asset prices and household debt. Confidence is high, but so is the risk of a bubble."
+  },
+  "KOR_imf_idea": {
+    "zh": "1997年金融危机及国际货币基金组织救助留下深刻记忆，企业重组和劳动市场改革提升竞争力，也让家庭长期承受不安全感。",
+    "en": "The 1997 crisis and IMF rescue remain vivid memories. Corporate restructuring and labor reforms improved competitiveness but left households with lasting insecurity."
+  },
+  "KOR_candlelight_idea": {
+    "zh": "烛光示威展现了大规模和平动员的力量，并推动总统问责；公民社会把街头参与视为监督权力的重要方式。",
+    "en": "The candlelight protests demonstrated the force of peaceful mass mobilization and helped hold a president to account. Civil society sees public demonstrations as a vital check on power."
+  },
+  "KAZ_close_ties_to_moscow": {
+    "zh": "俄语网络、能源基础设施和安全合作维系哈萨克斯坦与莫斯科的密切联系；阿斯塔纳仍试图保留多向外交空间。",
+    "en": "Russian-language networks, energy infrastructure and security cooperation keep Kazakhstan close to Moscow. Astana still seeks room for a multi-vector foreign policy."
+  },
+  "SRL_rajapaksa_family_idea": {
+    "zh": "拉贾帕克萨家族长期主导斯里兰卡政治，亲属关系延伸至政府和关键机构；家族声望与经济危机责任同时成为焦点。",
+    "en": "The Rajapaksa family has long dominated Sri Lankan politics, with relatives holding government and institutional roles. Its standing is now bound up with responsibility for the economic crisis."
+  },
+  "HRL_slave_trade": {
+    "zh": "利比亚政权薄弱、武装团体割据，移民和被拘押者遭受勒索与贩卖；奴役人口成为武装网络牟利的一环。",
+    "en": "Weak authority and armed-group control in Libya expose migrants and detainees to extortion and trafficking. Enslaved people become a source of profit for armed networks."
+  },
+  "HRL_war_exhaustion": {
+    "zh": "多年冲突耗尽公共财政和社会耐心，民兵招募、基础设施损毁与人口流离失所不断累积战争代价。",
+    "en": "Years of conflict have drained public finances and social patience. Militia recruitment, damaged infrastructure and displacement continue to compound the cost of war."
+  },
+  "HRL_lawless_desert": {
+    "zh": "南部沙漠地带远离中央控制，边境走私和武装路线交错，国家难以监管广阔领土或保护沿线社区。",
+    "en": "Remote southern desert areas lie beyond reliable central control, where smuggling routes and armed networks overlap. The state struggles to police the vast territory and protect communities."
+  },
+  "HRL_gaddafis_ghost": {
+    "zh": "卡扎菲政权的遗产仍影响利比亚政治语言与社会记忆；旧体制网络、革命叙事和新权力中心彼此竞争。",
+    "en": "The legacy of Gaddafi still shapes Libya's political language and public memory. Networks of the old regime, revolutionary narratives and new centers of power compete."
+  },
+  "MOL_corruption_plague": {
+    "zh": "寡头网络和官商勾连削弱国家机构，公共采购与司法容易受私人利益左右，民众对政府的信任持续偏低。",
+    "en": "Oligarchic networks and business-political ties weaken state institutions. Procurement and courts are vulnerable to private interests, keeping public trust low."
+  },
+  "MOL_relations_with_romania": {
+    "zh": "语言、历史和两岸亲缘维系摩尔多瓦与罗马尼亚的密切联系，罗马尼亚支持其欧洲道路，统一议题仍具争议。",
+    "en": "Language, history and family ties connect Moldova closely with Romania. Bucharest supports its European course, while the question of unification remains contested."
+  },
+  "MOL_underdeveloped_army": {
+    "zh": "国防预算和装备现代化长期不足，军队规模有限且战备能力受约束；面对德涅斯特河沿岸冲突，安全依赖伙伴支持。",
+    "en": "Long-term underinvestment and limited modernization constrain Moldova's small armed forces. With the Transnistrian conflict unresolved, security depends heavily on partners."
+  },
+  "MOL_pro_european_opposition": {
+    "zh": "亲欧派反对力量推动司法改革和融入欧盟，把政府对俄政策与腐败问题作为动员焦点。",
+    "en": "Pro-European opposition forces campaign for judicial reform and EU integration, making the government's policy toward Russia and corruption central issues."
+  },
+  "BRM_ethnic_tensions": {
+    "zh": "缅甸中央军政府与少数民族武装之间的冲突延续多年，地方自治、军方控制和族群安全诉求难以调和。",
+    "en": "Conflict between Myanmar's central military authorities and ethnic armed groups has endured for decades. Autonomy, military control and community security remain hard to reconcile."
+  },
+  "MON_divided_government_idea": {
+    "zh": "蒙古总统与议会政府由不同政治力量控制时，权责与外交方向易生摩擦，政策推进受党争牵制。",
+    "en": "When Mongolia's president and parliamentary government are controlled by different forces, disputes over authority and foreign policy can slow decision-making."
+  },
+  "MON_mpp_dominated_politics_idea": {
+    "zh": "蒙古人民党凭借组织网络和长期执政优势占据政坛中心，反对党仍参与竞争，但政治资源分布并不均衡。",
+    "en": "The Mongolian People's Party sits at the center of politics through its organization and long incumbency. Opposition parties compete, but political resources remain unevenly distributed."
+  },
+  "MON_corrupt_bureaucracy_idea": {
+    "zh": "矿业收益、公共合同和官员关系网交织，审批与监管可能被私人利益俘获，削弱民众对公共机构的信心。",
+    "en": "Mining revenues, public contracts and officials' networks overlap. Permits and oversight can be captured by private interests, undermining confidence in public institutions."
+  },
+  "MON_between_two_giants_idea": {
+    "zh": "蒙古夹在俄罗斯与中国之间，贸易、能源和交通依赖邻国；政府借助“第三邻国”外交寻求更大的战略回旋。",
+    "en": "Mongolia lies between Russia and China and depends on them for trade, energy and transport. Its third-neighbor policy seeks greater strategic room."
+  },
+  "MRT_rising_fire_idea": {
+    "zh": "毛里塔尼亚的萨赫勒边境面对跨境武装活动和地区动荡，政府加强安全部署，同时担忧冲突向南蔓延。",
+    "en": "Mauritania's Sahelian frontier faces cross-border armed activity and regional instability. The government strengthens security while watching for violence to spread south."
+  },
+  "MEX_obrador_moderate_revolution": {
+    "zh": "洛佩斯·奥夫拉多尔以“第四次转型”承诺重塑国家与精英关系，扩大社会项目并集中行政权力；支持者视其为变革，批评者担忧制衡弱化。",
+    "en": "López Obrador's Fourth Transformation promises to remake relations between the state and elites through social programs and stronger executive control. Supporters see change, while critics fear weaker checks."
+  },
+  "MEX_cartel_presence_severe": {
+    "zh": "贩毒集团已能挑战多个地区的公共权力，暴力、勒索和腐败深植地方治理；联邦部署难以迅速恢复安全与司法秩序。",
+    "en": "Cartels can challenge public authority across multiple regions. Violence, extortion and corruption are embedded in local governance, and federal deployments struggle to restore security and justice."
+  },
+  "NGA_rampant_piratry": {
+    "zh": "几内亚湾沿岸的海盗和海上犯罪威胁商船与能源运输，迫使尼日利亚投入海军巡逻和区域协作。",
+    "en": "Piracy and maritime crime in the Gulf of Guinea threaten shipping and energy routes, pushing Nigeria toward naval patrols and regional cooperation."
+  },
+  "NIC_revolutionary_spirit": {
+    "zh": "桑地诺革命遗产为执政运动提供政治身份，政府以反帝和社会改革延续其叙事；革命象征与现实治理之间仍有张力。",
+    "en": "The Sandinista revolution gives the governing movement its political identity. Anti-imperialism and social reform sustain its narrative, though revolutionary symbols sit uneasily with present-day rule."
+  },
+  "NIC_legacy_of_protests": {
+    "zh": "2018年抗议遭到强力镇压后，伤亡、流亡和政治拘押留下深刻创伤；反对派组织空间受限，社会对话难以恢复。",
+    "en": "The violent repression of the 2018 protests left deep scars through deaths, exile and political detention. Opposition space is restricted and social dialogue remains difficult to restore."
+  },
+  "PRU_constitutional_crisis": {
+    "zh": "总统与国会围绕解散权、弹劾和提前选举反复冲突，短命内阁削弱政策连续性，宪法边界成为政治斗争核心。",
+    "en": "The president and Congress repeatedly clash over dissolution, impeachment and early elections. Short-lived cabinets weaken continuity as constitutional limits become the focus of political struggle."
+  },
+  "PAK_fervent_nationalism": {
+    "zh": "巴基斯坦国家认同与伊斯兰传统、印巴分治记忆及克什米尔议题紧密相连，民族主义推动团结，也强化对外对抗。",
+    "en": "Pakistan's national identity is tied to Islam, Partition and Kashmir. Nationalism can unite the country while hardening confrontation abroad."
+  },
+  "POL_nationalism_idea": {
+    "zh": "历史上的分割、占领与复国塑造强烈的主权意识，政治力量常以民族传统和国家安全争夺公众支持。",
+    "en": "Partition, occupation and restoration have shaped a strong sense of sovereignty. Political forces often appeal to national tradition and security to win support."
+  },
+  "POL_legacy_idea": {
+    "zh": "团结工会与反共运动的记忆构成现代波兰的重要政治遗产，影响对国家主权、欧洲合作和俄罗斯威胁的判断。",
+    "en": "The memory of Solidarity and anti-communist resistance is central to modern Poland, shaping views of sovereignty, European cooperation and the threat from Russia."
+  },
+  "POL_splintered_society_idea": {
+    "zh": "城乡、世代和宗教价值观差异不断政治化，媒体与政党各自巩固支持阵营，公共讨论难以形成共同事实基础。",
+    "en": "Rural-urban, generational and religious divides have become politicized. Parties and media reinforce separate camps, making shared ground in public debate harder to find."
+  },
+  "POL_eurosceptic_divide_idea": {
+    "zh": "对欧盟权限和波兰主权边界的争论横跨政党与社会，法治、移民和一体化问题持续拉开亲欧派与疑欧派距离。",
+    "en": "Debate over EU authority and Polish sovereignty cuts across politics and society. Rule of law, migration and integration keep pro-European and Eurosceptic camps apart."
+  },
+  "TRA_cobasna_ammunition_depot": {
+    "zh": "科巴斯纳大型苏联时期弹药库位于德涅斯特河沿岸，储存与驻军问题使当地僵局带有持续的安全风险。",
+    "en": "The large Soviet-era ammunition depot at Cobasna lies in Transnistria. Its stockpiles and the forces guarding them add a persistent security risk to the frozen conflict."
+  },
+  "TRA_for_our_native_bender": {
+    "zh": "“本土宾杰尔”口号把地方身份与德涅斯特河沿岸的政治诉求相连，强化脱离摩尔多瓦后的独立叙事。",
+    "en": "The slogan of a native Bender links local identity to Transnistria's political claims, reinforcing the separatist narrative developed after its break with Moldova."
+  },
+  "TRA_sheriff_monopoly": {
+    "zh": "谢里夫企业集团深度介入德涅斯特河沿岸的零售、媒体和经济生活，商业垄断与政权权力相互依存。",
+    "en": "The Sheriff conglomerate is deeply involved in Transnistrian retail, media and economic life. Commercial dominance and political power are closely intertwined."
+  },
+  "QUE_quebec_separatism_idea": {
+    "zh": "魁北克的法语身份与自治传统持续支撑主权运动，独立公投虽未成功，联邦关系仍受语言权利和权力分配影响。",
+    "en": "Quebec's French-speaking identity and autonomy sustain a sovereignty movement. Referendums failed, but language rights and the division of powers continue to shape federal relations."
+  },
+  "SER_scars_of_bombings_idea": {
+    "zh": "北约1999年轰炸造成的伤亡与破坏仍深植塞尔维亚公共记忆，影响对西方的态度以及科索沃和安全议题。",
+    "en": "The casualties and destruction from NATO's 1999 bombing campaign remain embedded in Serbian public memory, shaping attitudes toward the West, Kosovo and security."
+  },
+  "SER_massive_emigration_problem": {
+    "zh": "年轻人持续迁往西欧寻找更高工资和稳定机会，人口流失削弱劳动力与地方社区，也加重人口老龄化。",
+    "en": "Young people continue to leave for higher wages and stability in Western Europe. Emigration drains the workforce and local communities while accelerating population aging."
+  },
+  "SER_between_two_spheres_idea": {
+    "zh": "塞尔维亚在欧盟融入与对俄关系之间寻求平衡，能源、贸易和科索沃问题使外交选择始终受到多方牵制。",
+    "en": "Serbia balances EU integration against ties with Russia. Energy, trade and Kosovo leave its foreign policy pulled in several directions."
+  },
+  "SAU_foriegn_advisors": {
+    "zh": "外国顾问参与沙特军事现代化和大型建设项目，为王国引入专业能力，也让关键安全与技术领域依赖外部伙伴。",
+    "en": "Foreign advisers support Saudi military modernization and major projects, bringing expertise while leaving key security and technical fields reliant on outside partners."
+  },
+  "SAU_petro_dollar": {
+    "zh": "石油出口收入与美元体系相连，支撑王国财政和国际影响力；油价波动与能源转型则考验经济多元化计划。",
+    "en": "Oil export revenues link the kingdom to the dollar system and underpin its finances and influence. Price swings and the energy transition test plans for diversification."
+  },
+  "SAU_loyal_allegiance_council": {
+    "zh": "效忠委员会由王室成员组成，负责确认王位继承安排；其协商机制把继承合法性与王室内部共识紧密相连。",
+    "en": "The Allegiance Council, composed of royal family members, confirms succession arrangements. Its deliberations tie the legitimacy of succession to consensus within the royal house."
+  },
+  "SAU_memories_of_royal_purge": {
+    "zh": "王室清洗与反腐行动展示王储集中权力的决心，也使王族、商界和官僚精英更加谨慎地应对政治风向。",
+    "en": "Royal purges and anti-corruption campaigns demonstrate the crown prince's determination to consolidate power, making royal, business and bureaucratic elites more cautious."
+  },
+  "SCO_Sovereignty_Movement": {
+    "zh": "苏格兰独立运动以民意授权和公投为核心诉求，脱欧后的主权争论重新激化了爱丁堡与伦敦之间的宪政冲突。",
+    "en": "Scotland's independence movement centers on popular consent and a referendum. Post-Brexit sovereignty disputes have renewed constitutional conflict between Edinburgh and London."
+  },
+  "SCO_Unionist_Terror_Attacks": {
+    "zh": "亲英统一派的暴力活动威胁苏格兰地区安全，令独立辩论与公共秩序相互纠缠，也使政治和解更困难。",
+    "en": "Violence by pro-Union militants threatens security in Scotland, entangling the independence debate with public order and making political reconciliation harder."
+  },
+  "SCO_Undignified_Independence": {
+    "zh": "若苏格兰在缺乏英国同意和清晰过渡安排下独立，货币、债务与边界问题将迅速成为建国负担。",
+    "en": "If Scotland becomes independent without UK agreement or a clear transition, currency, debt and border questions would quickly burden the new state."
+  },
+  "ROJ_Legacy_Of_Turk": {
+    "zh": "土耳其越境军事行动及对边境地区的控制改变了罗贾瓦安全格局，迫使库尔德自治力量在防务、外交与生存间取舍。",
+    "en": "Turkish cross-border operations and control along the frontier have reshaped Rojava's security. Kurdish self-administration must balance defense, diplomacy and survival."
+  },
+  "SWE_nordic_neutrality": {
+    "zh": "瑞典长期奉行军事不结盟，以国防自主和外交斡旋维护安全；避免正式阵营牵制，也意味着危机时须更多依靠自身防务。",
+    "en": "Sweden's tradition of military non-alignment relies on self-reliant defense and diplomacy. Avoiding formal blocs preserves freedom of action but leaves it more dependent on its own forces in a crisis."
+  },
+  "SIG_economic_titan_idea": {
+    "zh": "新加坡凭借港口、金融、制造业和高技能劳动力形成高度开放的贸易经济，在区域供应链中占据关键位置。",
+    "en": "Singapore has built an open trade economy around its port, finance, manufacturing and skilled workforce, occupying a key position in regional supply chains."
+  },
+  "SIG_fortified_island_idea": {
+    "zh": "新加坡领土狭小且缺乏战略纵深，依靠全民服役、先进装备和持续战备维持防卫威慑。",
+    "en": "Singapore's small territory offers little strategic depth. National service, advanced equipment and sustained readiness underpin its deterrent defense."
+  },
+  "AAS_foothold_in_the_Horn": {
+    "zh": "阿尔沙巴布在索马里部分地区维持据点并开展袭击，政府军和非洲联盟力量须持续争夺道路、城镇与补给线。",
+    "en": "Al-Shabaab maintains strongholds and conducts attacks across parts of Somalia. Government and African Union forces must keep contesting roads, towns and supply lines."
+  },
+  "SOM_piratry": {
+    "zh": "索马里沿海海盗活动虽较高峰期减弱，贫困、失业和海上治理薄弱仍为劫船网络留下恢复空间。",
+    "en": "Somali piracy has declined from its peak, but poverty, unemployment and weak maritime governance leave conditions for pirate networks to return."
+  },
+  "SYR_failing_curency": {
+    "zh": "战争、制裁和货币管制使叙利亚镑持续贬值，工资追不上物价，家庭储蓄和基本生活迅速缩水。",
+    "en": "War, sanctions and currency controls have driven the Syrian pound down. Wages lag behind prices as household savings and basic living standards collapse."
+  },
+  "SYR_inexperienced_generals": {
+    "zh": "叙利亚军队在长期战争中损失大量专业军官，新晋指挥官经验不足，协同、后勤和部队整顿均受影响。",
+    "en": "Years of war have cost the Syrian military many professional officers. Inexperienced replacements weaken coordination, logistics and force reorganization."
+  },
+  "SYR_alawite_dominated_army": {
+    "zh": "阿拉维派在军队和安全机关高层占据显著位置，政权借此维系核心忠诚，却加深多数逊尼派对国家机构的疏离。",
+    "en": "Alawites hold a prominent place in the upper ranks of the military and security services. This sustains core regime loyalties while deepening Sunni alienation from state institutions."
+  },
+  "TMS_totalitarian_cult_state_idea": {
+    "zh": "萨帕尔穆拉特·尼亚佐夫留下的个人崇拜制度深入公共教育与行政生活，政治忠诚围绕领袖遗产和国家宣传塑造。",
+    "en": "The personality cult built under Saparmurat Niyazov permeated education and public administration. Political loyalty remains shaped by the leader's legacy and state propaganda."
+  },
+  "TUR_turkish_nationalism_idea": {
+    "zh": "土耳其民族主义把共和国世俗传统、国家统一和突厥身份结合起来，在库尔德问题与对外政策上具有强大动员力。",
+    "en": "Turkish nationalism combines the republic's secular tradition, territorial unity and Turkic identity, mobilizing opinion on the Kurdish question and foreign policy."
+  },
+  "TUR_political_cronyism_idea": {
+    "zh": "执政党将政治忠诚与公共职位、合同和资源分配相连，亲信网络扩大行政控制，也削弱制度中立和公平竞争。",
+    "en": "The governing party links political loyalty to public jobs, contracts and resources. Patronage extends executive control while weakening institutional neutrality and fair competition."
+  },
+  "TUR_disjointed_diplomacy_idea": {
+    "zh": "土耳其同时追求北约成员责任、地区影响力和战略自主，频繁转向使盟友难以判断其长期外交承诺。",
+    "en": "Turkey balances NATO commitments, regional influence and strategic autonomy. Frequent shifts make it difficult for allies to judge its long-term commitments."
+  },
+  "TUR_kurdish_insurgency_idea": {
+    "zh": "库尔德武装冲突在东南部持续，边境行动又将伊拉克和叙利亚卷入安全议程，政治解决与军事打击彼此拉扯。",
+    "en": "Armed conflict with Kurdish groups persists in the southeast, while cross-border operations draw Iraq and Syria into the security agenda. Political settlement and military action compete."
+  },
+  "TUR_currency_crisis_idea": {
+    "zh": "里拉贬值与高通胀侵蚀工资和储蓄，利率政策争议削弱市场信心，进口成本上升又加剧企业与家庭压力。",
+    "en": "Lira depreciation and high inflation erode wages and savings. Disputes over interest-rate policy weaken confidence, while rising import costs squeeze firms and households."
+  },
+  "CHI_prc_embargo_idea0": {
+    "zh": "大陆对台湾实施贸易禁运，试图以经济压力迫使台北让步；两岸贸易联系因此受到政治目标直接牵制。",
+    "en": "The mainland imposes a trade embargo on Taiwan to pressure Taipei politically, placing cross-strait commercial ties directly under strategic strain."
+  },
+  "UKR_zelensky_growing_authoritarism": {
+    "zh": "国内冲突背景下，泽连斯基政府集中决策，行政与安全机构影响上升；恢复秩序的需要与议会监督、政治竞争空间之间出现张力。",
+    "en": "Against the backdrop of domestic conflict, Zelensky’s government centralizes decisions and expands the influence of executive and security institutions. The drive to restore order strains parliamentary oversight and political competition."
+  },
+  "VEN_bolivarian_revolution": {
+    "zh": "查韦斯倡导的玻利瓦尔革命以石油收入推动社会项目并强化国家控制；经济崩溃和权力集中让其承诺遭到严峻质疑。",
+    "en": "Chávez's Bolivarian Revolution used oil revenues for social programs and expanded state control. Economic collapse and concentrated power have put its promises under severe scrutiny."
+  },
+  "VEN_economy_under_sanctions_idea": {
+    "zh": "金融和石油制裁限制委内瑞拉获取资本、市场与技术，进一步压缩出口收入，政府转向折价销售和非正式渠道。",
+    "en": "Financial and oil sanctions restrict Venezuela's access to capital, markets and technology, further reducing export revenues. The government turns to discounted sales and informal channels."
+  },
+  "VEN_cia_backed_opposition": {
+    "zh": "政府指控反对派受美国情报机构支持，借此强化国家安全叙事并压缩其活动空间；反对派则争取国际承认和援助。",
+    "en": "The government accuses the opposition of US intelligence backing, using a security narrative to restrict its activity. Opposition leaders seek international recognition and support."
+  },
+  "VIN_communist_party_vietnam": {
+    "zh": "越南共产党垄断国家政治权力，同时通过革新开放发展市场经济；党对媒体、组织和政治竞争保持严格控制。",
+    "en": "The Communist Party monopolizes political power while developing a market economy through Đổi Mới. It retains tight control over media, organizations and political competition."
+  },
+  "SAF_racial_tensions": {
+    "zh": "种族隔离结束后，财富、土地和教育机会仍高度不均，贫困与失业沿种族界线集中，社会和解进程屡遭挫折。",
+    "en": "Wealth, land and educational opportunity remain deeply unequal after apartheid. Poverty and unemployment still follow racial lines, repeatedly testing social reconciliation."
+  },
+  "SAF_anc_corruption": {
+    "zh": "非国大长期执政形成广泛政治网络，国有企业与公共合同的腐败丑闻削弱执政党信誉，反腐与党内团结相互冲突。",
+    "en": "Long ANC incumbency has built extensive political networks. Scandals involving state firms and public contracts damage its credibility, pitting anti-corruption efforts against party unity."
+  }
+}

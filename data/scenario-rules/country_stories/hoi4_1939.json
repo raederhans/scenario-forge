@@ -1,0 +1,200 @@
+{
+  "countries": {
+    "USA": {
+      "zh": "华盛顿的争论已从救济规模延伸到美国能向交战国出售什么。沿海港口和制造商关注跨洋订单，要求维持中立的议员则警惕商船牵出新的军事承诺。两洋舰队和飞机工厂都在争取更长远的拨款，国民是否愿意为欧洲的安全承担风险，仍然没有共识。",
+      "en": "Debate in Washington has widened from the scale of relief to what America may sell to countries at war. Coastal ports and manufacturers watch for overseas orders, while defenders of neutrality fear that merchant shipping could draw the country into military commitments. Fleets and aircraft factories seek longer-term appropriations, and the public remains divided over what risks to take for European security."
+    },
+    "ENG": {
+      "zh": "伦敦郊区已能看见防空演习和救护站，一封来自东欧的电报却仍可能改变动员的时刻。英国须让对波兰的保证听起来可信，同时设法保护通往北海和大西洋的航路。外交官在莫斯科争取将要用到的盟友，内阁还得考虑怎样把有限的远征兵力用于大陆。",
+      "en": "Air-raid drills and first-aid posts are visible in London's suburbs. A telegram from Eastern Europe could still determine when mobilization starts. Britain must make its guarantee to Poland credible and keep the routes into the North Sea and Atlantic open. Diplomats in Moscow seek allies while the cabinet considers what a limited expeditionary army can accomplish on the continent."
+    },
+    "FRA": {
+      "zh": "工厂延时开工给法军带来更多装备，铁路部门也得为同时运输军人、器材和日常货物做准备。工事背后的许多村镇早已明白自己处于前线。巴黎对华沙的承诺，让守卫法国本土与支援东欧成为同一项政治责任，两者需要的时间和部署却有很大差别。",
+      "en": "Longer factory shifts mean more equipment for the French army, and railway officials must prepare to move troops and equipment alongside ordinary freight. Towns and villages behind the fortifications know they stand on the front line. Paris has made homeland defense and support for Poland part of the same political obligation, although they demand very different timetables and dispositions."
+    },
+    "GER": {
+      "zh": "新划入的土地给柏林增加了工厂、人口和铁路枢纽，也带来了占领、管制和征收的日常事务。德国商人和军需部门仍要向国外购买原料。面对波兰的边境危机，纳粹领导层把外交期限安排在军队的计划周围，希望用一连串局部行动避开它正在招致的长期战争。",
+      "en": "Newly incorporated territory brings Berlin factories, people, and rail junctions, along with the daily business of occupation, controls, and requisition. German firms and military suppliers still depend on imported raw materials. With the crisis on Poland's borders, the Nazi leadership sets diplomatic deadlines around army plans and gambles that a series of limited moves can avert the longer war it risks provoking."
+    },
+    "ITA": {
+      "zh": "亚得里亚海对岸已经有了意军据点，征服的开销也压在罗马账上。海军看得到从直布罗陀到苏伊士的一道道关口，工业部门则要从海外取得煤和石油。与柏林的同盟抬高了别人对意大利出兵的预期，国内仓库和船队能负担多大一场战争仍不明朗。",
+      "en": "Italian troops now have a foothold across the Adriatic, and Rome has to pay for the conquest. The navy looks out on a chain of chokepoints from Gibraltar to Suez, while industry still needs coal and oil from abroad. An alliance with Berlin raises expectations of Italian intervention, with the warehouses and merchant fleet offering little certainty about the scale of war the country can sustain."
+    },
+    "SOV": {
+      "zh": "从莫斯科往西，外交谈判离不开红军如何抵达未来的战场。往东，弹药、燃料和人员已经由长途铁路送去支援蒙古边地的作战。军队在整肃后还在重排指挥岗位，克里姆林宫必须同时估量东西两线的时间，并为一场尚未确定会怎样开始的欧洲战争保留余地。",
+      "en": "To the west of Moscow, negotiations turn on how the Red Army could reach a future battlefield. To the east, ammunition, fuel, and personnel are already traveling by rail to support operations on the Mongolian frontier. As the military refills assignments disrupted by the purges, the Kremlin must reckon with demands at both ends of the country and leave room for a European war whose opening is still uncertain."
+    },
+    "JAP": {
+      "zh": "从前线送回的战报要求增派人手和物资，国内每一次增加产量又要挤占外汇和民用配给。中国战线越深，维持占领区运输就越费力，满洲边境的战事又要求陆军另作准备。与德国靠近到什么程度，东京各部门依旧有不同答案。",
+      "en": "Dispatches from the front ask for more men and supplies, while every increase in output competes for foreign currency and civilian allocations. Deeper operations in China stretch the transport system of the occupied areas, and fighting on the Manchurian frontier sets further demands on the army. Government ministries in Tokyo still differ over how closely Japan should align with Germany."
+    },
+    "CHI": {
+      "zh": "重庆的防空警报可以打断店铺营业、工厂轮班和政府会议，内迁的机关与学校仍得在山城找到新的落脚处。国民政府的控制力很大程度上取决于能否把税款、物资与人员跨省调动。后方的粮食、房租和运输也随着战争变贵，许多人因此从日常开支里感到战线的远近。",
+      "en": "Air-raid alarms in Chongqing can interrupt a shop's business, a factory shift, or a government meeting. Offices and schools evacuated inland still need premises in the hill city. The National Government's authority rests in part on moving revenue, supplies, and people across provincial borders. Changes in the cost of food, rent, and transport give households their own measure of the war."
+    },
+    "POL": {
+      "zh": "从波罗的海向南，外交争端很快落到一条边境公路、一批报关货物或一列军运列车上。新工业区正在补足军工底子，时间却未必够华沙完成扩军。政府希望靠抵抗意志争取盟国援助，同时必须为一条过长、很难处处设防的边界作出取舍。",
+      "en": "From the Baltic southward, diplomacy quickly comes down to a border road, a customs consignment, or a military train. New industrial towns are strengthening the arms industry, with little time for Warsaw to complete its buildup. The government hopes that a willingness to resist will bring allied support, while a long frontier forces choices about where to defend."
+    },
+    "FIN": {
+      "zh": "赫尔辛基报纸上的欧洲危机，到了卡累利阿就变成修路、征用车辆和储存物资的清单。与苏联接壤的城镇要继续做生意，也得为部分居民可能撤离作准备。北欧中立可以协调立场，芬兰到底能从邻国得到多少实际支持，仍要在危机中见分晓。",
+      "en": "The European crisis in Helsinki's newspapers becomes a list of roads, vehicles, and reserves in Karelia. Towns on the Soviet frontier have to keep trading while preparing for a possible evacuation. Nordic neutrality helps align diplomatic positions, while the amount of practical support Finland can expect from its neighbors remains uncertain."
+    },
+    "SPR": {
+      "zh": "战争结束后，铁路要修，粮食要运，逃难者和退伍军人都在找住所与工作。地方官员还必须执行审查和惩处，许多共和派家庭生活在缺席和沉默里。对罗马和柏林有旧债的马德里，也得顾及海运和粮食进口在多大程度上仰赖英法。",
+      "en": "With the war over, rail lines need repairs, food needs shipping, and refugees and veterans alike need homes and jobs. Local officials are also enforcing screenings and punishments, leaving many Republican families to live with absences and silence. Madrid owes Rome and Berlin for their support and has to reckon with its dependence on British and French access for shipping and food imports."
+    },
+    "TUR": {
+      "zh": "哈塔伊的港口换了旗帜，铁路、海关和地方官署都要接入共和国的行政体系。海峡如今有了重新设防的依据，安卡拉仍得维持黑海贸易，并和地中海两岸的国家谈安全。欧洲的危机让土耳其的港口和铁路更有外交分量，也让争取时间成了政府的优先事项。",
+      "en": "Hatay's ports have changed flags, and their railways, customs offices, and local authorities now have to join the republic's administration. The straits can again be fortified, while Ankara needs to keep Black Sea trade open and negotiate security on both shores of the Mediterranean. Europe's crisis gives Turkey's ports and railways more diplomatic weight and makes time a priority for the government."
+    },
+    "CAN": {
+      "zh": "哈利法克斯和蒙特利尔盯着欧洲的航运消息，草原农场同样需要为秋收找到买家。英国若进入战争，加拿大既会收到海运与采购需求，也要在国内讨论兵役、军费和行政权。政府想在行动上保留选择空间，魁北克和英语各省对可承担的代价各有底线。",
+      "en": "Halifax and Montreal watch shipping news from Europe, while prairie farms need buyers for the autumn harvest. A British war would bring requests for shipping and supplies as well as Canadian arguments over service, spending, and executive power. Ottawa wants room to decide how to act, and Quebec and the English-speaking provinces draw different lines over what the country can bear."
+    },
+    "RAJ": {
+      "zh": "德里掌握铁路、军队和对外决策，民选省政府却已开始用本地预算办教育、农业和救济。不同省份的执政党有各自的支持者，土邦还由自己的统治者处理内政。伦敦若要求印度承担战争负担，动员权在总督手里，向地方争取政治支持的工作却落不到同一张桌上。",
+      "en": "Delhi controls the railways, the armed forces, and foreign affairs, while elected provincial governments already use local budgets for schools, agriculture, and relief. The parties in office answer to different constituencies, and the rulers of princely states still manage their own internal affairs. The viceroy can mobilize on London's orders, but winning support for the burden means dealing with many centers of power."
+    },
+    "PRC": {
+      "zh": "从各地来到延安的学生把行李放进窑洞，几个月后又带着课本和介绍信分赴前线。根据地需要教师、会计和能同地方士绅谈判的干部。重庆仍掌握着正式的军队番号与部分经费，延安派出去的人却要在远离后方的村庄里维持一套日常行政。",
+      "en": "Students arriving in Yan’an unpack in cave dwellings and leave months later with textbooks and letters of introduction. The base areas need teachers, accountants and organizers able to negotiate with local notables. Chongqing still controls formal army designations and some funding. The people Yan’an sends out must keep village administrations running far from either centre."
+    }
+  },
+  "openingBios": {
+    "USA": {
+      "zh": "从纽约州长到两届总统，罗斯福习惯把危机化成联邦可以动用的具体行政工具。新政受到国会保守派牵制后，他仍拥有广播和总统职位带来的公众影响力。欧洲形势越紧，他越需要在向海外伸手之前说服国内选民。",
+      "en": "From the New York governorship through two presidential terms, Roosevelt has made a habit of turning crises into problems for federal agencies to address. Congressional conservatives now constrain his program, but radio and the presidency still give him a direct audience. As Europe grows more tense, he has to persuade voters at home before he can act abroad."
+    },
+    "ENG": {
+      "zh": "张伯伦由伯明翰市政进入中央政府，做过卫生大臣和财政大臣，习惯亲自读预算、推敲细节。慕尼黑谈判曾让他把安全寄托于首脑承诺，德军进入布拉格后，他的内阁必须为可能履行的军事保证准备资源。",
+      "en": "Chamberlain came to national politics through Birmingham's municipal government, served in the health ministry and at the Treasury, and habitually examines budgets and details himself. Munich put his faith in personal assurances from other leaders to the test. With German troops in Prague, his cabinet must find resources to honor military guarantees."
+    },
+    "FRA": {
+      "zh": "达拉第在一战中当过步兵军官，后来从普罗旺斯进入激进党领导层，也曾主管国防。以总理身份从慕尼黑回国时，他已经知道法国民众多么希望避战。扩充军备和维持议会多数，如今都要靠这种民意给政府留下的时间。",
+      "en": "Daladier was an infantry officer in the Great War before rising from Provence through the Radical Party and holding the defense portfolio. Returning from Munich as premier, he knew how strongly the French public wanted to avoid war. His government is now using the time that sentiment has bought to rebuild its military capacity and preserve a parliamentary majority."
+    },
+    "GER": {
+      "zh": "希特勒把针对异议者和犹太人的迫害交给日益庞大的党国机关，并亲自把持扩张的外交时机。奥地利与捷克的得手让他更能压过将领的顾虑，他也越来越依赖这种先提出最后通牒、再迫使官僚和军队跟进的统治方式。",
+      "en": "Hitler entrusts persecution of dissenters and Jews to an expanding party-state apparatus while reserving the timing of foreign expansion for himself. Gains in Austria and the Czech lands have strengthened his hand against cautious generals and reinforced his habit of setting deadlines that officials and the armed forces must then follow."
+    },
+    "ITA": {
+      "zh": "墨索里尼在二十年代借国王任命进入政府，并逐步把竞争性政治压缩到党与法团控制的机构中。如今他能以个人权威缔结同盟、调动军队，工业和金融部门却会用库存、外汇和船运合约提醒他这些决定的代价。",
+      "en": "Mussolini entered government by royal appointment in the 1920s and gradually confined political life to institutions controlled by the party and its corporations. His personal standing now allows him to make alliances and move troops, while officials in industry and finance reckon with the costs in stockpiles, currency, and shipping contracts."
+    },
+    "SOV": {
+      "zh": "斯大林以总书记身份把控制伸入军队、外交机构和各地党委，干部遭清洗后的任命仍由党审查。面对德国与日本方向的压力，最终外交取舍往往收束到他和少数几名政治局成员手中，莫洛托夫负责把决定化成条款。",
+      "en": "As general secretary, Stalin extends his authority into the armed forces, diplomatic service, and regional party committees, with the party screening replacements after the purges. Under pressure from Germany and Japan, final diplomatic choices narrow to Stalin and a few Politburo colleagues, with Molotov responsible for turning those decisions into terms."
+    },
+    "JAP": {
+      "zh": "平沼骐一郎长期在司法界任职，曾任司法大臣和枢密院议长，并以国本社联结保守官僚。接掌内阁后，他必须为延续中的对华战争调集物资，同时协调陆海军对于同欧洲列强建立何种关系的分歧。",
+      "en": "Hiranuma spent much of his career in the judiciary, served as Justice Minister and president of the Privy Council, and brought conservative officials together through the Kokuhonsha. In office he must allocate resources to the continuing war in China and mediate between army and navy over relations with the European powers."
+    },
+    "CHI": {
+      "zh": "蒋介石从总司令部和军事委员会指挥抗战，需要通过国民政府的名义维持各战区与地方将领的合作。迁都以后，他在重庆争取外援、协调内迁机关，并要在共同抗日的框架内处置国共之间不断出现的摩擦。",
+      "en": "From his headquarters and the Military Affairs Commission, Chiang directs resistance by keeping war zones and provincial commanders within the National Government's command. Now based in Chongqing, he seeks foreign aid, coordinates evacuated institutions, and tries to contain Nationalist–Communist friction within the common war effort."
+    },
+    "POL": {
+      "zh": "莫希奇茨基把化学工业和国家建设联系得很紧，重视技术官僚在工业投资中的作用。他作为总统依靠宫廷文官和经济部长，同雷兹-希米格维领导的军方分掌权力。对德危机已经要求这套分工能够作出共同决定。",
+      "en": "Mościcki sees chemical industry as part of state-building and values technical expertise in public investment. The presidency works through civilian officials and economic ministers and shares power with the military under Rydz-Śmigły. The crisis with Germany now requires those centers to reach decisions together."
+    },
+    "FIN": {
+      "zh": "卡扬德曾研究芬兰森林的分类与利用，也主持过林业行政。他在政坛依靠进步党，与社会民主党和农民联盟的合作让内阁同时为工薪者与乡村选民说话。边境压力要求他协调国防开支与这个执政联盟的国内议程。",
+      "en": "Cajander studied Finnish forests and directed the forestry administration before leading a Progressive-led cabinet. Cooperation with the Social Democrats and Agrarians lets it speak for workers and rural voters. The pressure on the frontier now forces him to reconcile defense spending with their domestic program."
+    },
+    "SPR": {
+      "zh": "佛朗哥在摩洛哥殖民战争中迅速升迁，并在内战中取得国民军指挥权。他把传统主义者和长枪党并进一个受自己控制的政党，战后则凭军队与任命权在这些力量之间分配职位，以免任何一派独占新政权。",
+      "en": "Franco rose rapidly in the colonial war in Morocco and won command of the Nationalist forces during the civil war. He merged Traditionalists and Falangists into a party under his control. With the war won, military authority and appointments let him distribute positions without allowing one faction to dominate the regime."
+    },
+    "TUR": {
+      "zh": "伊诺努参加独立战争，在洛桑代表新政权谈判，又长期担任共和国总理。接任总统后，他借原有行政班底维持工业计划，在对外关系上同时同英国、法国和邻近列强打交道，力求让安卡拉掌握决定出兵的时机。",
+      "en": "İnönü fought in the War of Independence, negotiated for the new government at Lausanne, and served for years as prime minister. As president he relies on the established administration to sustain industrial plans and deals with Britain, France, and neighboring powers so that Ankara keeps control over when to commit its forces."
+    },
+    "CAN": {
+      "zh": "出身劳资调解工作的麦肯齐·金常用分步承诺维持党内团结，法裔政治家拉普安特是他在魁北克的重要伙伴。如今首相要同时保持同英美的联系，并说服议会相信国家仍有权决定自己的战时义务。",
+      "en": "With a career grounded in labor mediation, Mackenzie King often keeps his party together by making commitments in stages. The French Canadian politician Ernest Lapointe is his principal ally in Quebec. The prime minister now has to maintain British and American ties and persuade parliament that Canada still decides its own wartime obligations."
+    },
+    "RAJ": {
+      "zh": "林利思戈是苏格兰贵族，主持过审查印度宪制改革的议会委员会，1936 年赴任总督。他负责落实省级自治，同时继续掌管中央行政、国防与外交。遇到国大党与伦敦意见相左时，制度赋予他的权力大于他能动员的政治支持。",
+      "en": "A Scottish aristocrat, Linlithgow chaired the parliamentary committee examining constitutional reform in India before taking office as viceroy in 1936. He implements provincial autonomy while retaining central administration, defense, and foreign affairs. Where Congress and London disagree, formal authority gives him more leverage than his political support does."
+    },
+    "PRC": {
+      "zh": "毛泽东在延安为干部讲授战争与政治，把分散在各地的经验写成文章送往前线。统一战线给了他同重庆谈判的机会，如何让外地组织服从延安的决策也占据着他的时间。",
+      "en": "In Yan’an Mao lectures cadres on politics and war, turning reports from scattered districts into essays for organizers at the front. The united front gives him access to Chongqing, while much of his time goes to securing the allegiance of distant party organizations."
+    }
+  },
+  "candidates": {
+    "ita_ferruccio_parri": {
+      "zh": "帕里参加过一战，后来加入反法西斯团体「正义与自由」。在架空的执政路线里，他要把地下运动的网络带进公开政治，通过不同反对派的合作重建行政机构。",
+      "en": "Parri served in the Great War and later joined the anti-Fascist Justice and Liberty movement. A path to office would ask him to carry underground networks into open politics and rebuild government through cooperation among opposition groups."
+    },
+    "ita_ivanoe_bonomi": {
+      "zh": "博诺米早年活跃于改良派社会主义阵营，担任首相时曾面对法西斯街头暴力。他的政治经验来自联合内阁，重新组阁时可凭旧议会的关系争取各派文官与地方领袖。",
+      "en": "Bonomi emerged from reformist socialism and faced Fascist street violence as prime minister. He knows how coalitions work and could draw on connections from the old parliament to bring officials and local leaders into a new cabinet."
+    },
+    "ita_palmiro_togliatti": {
+      "zh": "托利亚蒂参与建立意大利共产党，法西斯巩固统治后在国外维持党组织，并在共产国际担任要职。他若回到罗马执政，第一项政治考验是让地下工人组织与其他反对派坐进同一间会议室。",
+      "en": "Togliatti helped found the Italian Communist Party. Once Fascism took hold, he helped maintain the party abroad and assumed senior responsibilities in the Comintern. If he returns to govern in Rome, an early test will be bringing underground workers' organizations and other opposition parties to the same table."
+    },
+    "ita_sandro_pertini": {
+      "zh": "佩尔蒂尼在律师生涯早年投身社会党，因协助反法西斯人士出逃被捕，先后经历监禁和流放。无论他从哪里回到公开政坛，政治犯和工人对新政府的要求都会经由他的经历变得具体。",
+      "en": "A lawyer who joined the Socialist Party early in his career, Pertini was arrested after helping an anti-Fascist escape and endured prison and internal exile. Any return to public life would give political prisoners and workers a leader with direct experience of their demands."
+    },
+    "ita_vittorio_emanuele_iii": {
+      "zh": "维托里奥·埃马努埃莱三世在 1922 年选择任命墨索里尼组阁，王室此后保留了法定任命权。国王若亲自让王冠重回政治中心，要回答原来依附党国的军官与官僚应当效忠谁。",
+      "en": "Victor Emmanuel III chose to appoint Mussolini to form a government in 1922 and retained the Crown's formal powers of appointment. Should he put the monarchy back at the center of politics, he would have to settle where the loyalties of officers and officials tied to the party-state now lie."
+    },
+    "pol_stanislaw_mikolajczyk": {
+      "zh": "米科瓦伊奇克从大波兰的农业社团走进议会，把合作社和地方农民组织视作政党的基础。若由他组阁，华沙的政治日程将更直接地听见乡村关于地权、农产品价格和地方选举的诉求。",
+      "en": "Mikołajczyk rose from agricultural associations in Greater Poland to parliament, treating cooperatives and farmers' organizations as the basis of party life. A cabinet under him would give rural demands over land, crop prices, and local elections a more direct hearing in Warsaw."
+    },
+    "pol_wincenty_witos": {
+      "zh": "维托斯从加利西亚乡村组织农民，数度出任总理，对农业合作社和乡镇议会的力量了如指掌。布列斯特审判迫使他流亡，但他仍能让波兰农民运动从村庄走进全国政治。",
+      "en": "Witos organized peasants in rural Galicia and served repeatedly as prime minister, drawing on cooperatives and municipal councils for support. The Brest trial drove him into exile, yet he remains a figure capable of carrying Poland's rural movement into national politics."
+    },
+    "pol_wladyslaw_sikorski": {
+      "zh": "西科尔斯基在独立战争后进入军政高层，曾担任总理，随着毕苏斯基一派巩固权力逐渐退出军方核心。他与旧执政集团的距离，使不满现状的政党和军官都有理由来找他合作。",
+      "en": "Sikorski rose to senior military and political office after the struggle for Polish independence and served as prime minister. Piłsudski's consolidation pushed him away from the army's inner circle. His distance from the ruling camp gives both parties and officers dissatisfied with the government a reason to seek him out."
+    },
+    "fin_carl_mannerheim": {
+      "zh": "曼纳海姆曾在俄罗斯帝国军队服役，芬兰内战中指挥白军，后来主持国防委员会。他熟悉军备筹措，也清楚国防预算终究得由议会拨出。若兼掌政务，他得把军事威望变成适用于平民政府的政治合作。",
+      "en": "Mannerheim served in the Imperial Russian Army, commanded the Whites in the Finnish Civil War, and later chaired the Defense Council. He knows how to prepare the armed forces and where their budget comes from. A move into government would require turning military prestige into cooperation with civilian institutions."
+    },
+    "fin_juho_kusti_paasikivi": {
+      "zh": "巴锡基维曾主持谈判并签署《塔尔图和约》，也有在银行和财政机构工作的经验。他处理对俄关系时看重能落实的书面条款，愿意用务实协议为小国留出贸易和外交空间。",
+      "en": "Paasikivi led Finland's negotiators at Tartu and drew on experience in banking and finance. In dealings with Russia he values written terms that can be carried out and sees practical agreements as a way to preserve room for a small state's trade and diplomacy."
+    },
+    "fin_vaino_tanner": {
+      "zh": "坦纳从合作社系统进入政坛，曾领导社会民主党内阁，使城市工人运动成为议会中的执政力量。他要求政府拿出可执行的财政安排，和农民党派谈判时同样在意乡村购买力与工人生活开支。",
+      "en": "Tanner came into politics through the cooperative movement and led a Social Democratic cabinet that brought organized urban labor into government. He looks for commitments the treasury can make good on, weighing rural purchasing power alongside workers' living costs in negotiations with agrarian parties."
+    },
+    "spr_jose_diaz": {
+      "zh": "迪亚斯出身塞维利亚的面包工人，在工会斗争中加入共产党。他关心工人组织如何在全国政治中取得发言权，也把同共和派和其他左翼组织合作视为争取政治空间的一条道路。",
+      "en": "A baker from Seville, Díaz joined the Communist Party through the labor movement. He wants worker organizations to have a voice in national politics and sees cooperation with Republicans and other parties on the left as a way to win room to operate."
+    },
+    "tur_celal_bayar": {
+      "zh": "拜亚尔从银行业和民族运动进入共和国政府，主持创办土耳其实业银行。他相信由国家主导基础工业的同时也能为民间企业留出位置，处理工业投资时尤其在意信贷、企业管理和成本。",
+      "en": "Bayar came to the republican government through banking and the national movement and oversaw the founding of İşbank. He sees room for private enterprise alongside state-led basic industry and pays particular attention to credit, management, and costs when judging an investment."
+    },
+    "tur_fevzi_cakmak": {
+      "zh": "恰克马克在奥斯曼军队历练，作为总参谋长为安卡拉赢得独立战争立下军功。军队内部有人看重他的资历与纪律观念。由他负责政府时，文官制度与总参谋部之间的界线将成为首要议题。",
+      "en": "Çakmak trained in the Ottoman army and helped direct the independence war as chief of the General Staff. His seniority and emphasis on military discipline give him a following in the officer corps. If he takes charge of a cabinet, the line between civilian institutions and the General Staff becomes an immediate question."
+    },
+    "can_j_s_woodsworth": {
+      "zh": "伍兹沃思曾是牧师和社会工作者，参与组织合作协会联邦。他把失业保障、老年金和劳工代表视为可以由议会推进的改革，并坚持让加拿大自行判断卷入海外战争所需付出的代价。",
+      "en": "A former minister and social worker, Woodsworth helped found the Co-operative Commonwealth Federation. He looks to parliament for jobless relief, old-age pensions, and labor representation, and wants Canada to judge for itself the costs of involvement in an overseas war."
+    },
+    "can_tim_buck": {
+      "zh": "巴克在机械行业工作，随后成为加拿大共产党领袖。政府以禁止非法组织的条款将他判入狱，释放后的公开活动又给了他接触劳工群众的机会。他的政治前景取决于工会与其他左翼团体愿意合作多深。",
+      "en": "Buck worked as a machinist before leading the Communist Party of Canada. Convicted under legislation against unlawful associations, he found a public audience among working people after leaving prison. His prospects depend on how far unions and other organizations on the left are prepared to cooperate."
+    },
+    "raj_v_d_savarkar": {
+      "zh": "萨瓦尔卡早年参与反殖民地下活动，因刑事判决被关进安达曼群岛监狱，后来在印度本土受限制居住。他关于印度教民族认同的论述获得组织响应，也使共存和代表权成为他的政治路线必须面对的冲突。",
+      "en": "Savarkar's early anti-colonial underground activity led to imprisonment in the Andaman Islands and later restrictions on his residence on the mainland. His account of Hindu national identity attracted an organized following and made coexistence and political representation points of contention in any program he advances."
+    },
+    "ita_grand_council": {
+      "zh": "法西斯大委员会把党的元老、政府重臣和各利益集团的代表召集到同一张长桌旁。平日里他们表决通过领袖的决定，到了危急关头，一份动议也足以使王室重新过问政府人选。",
+      "en": "The Grand Council brings party veterans, senior ministers and representatives of organized interests to one table. They usually endorse the Duce’s decisions. In a crisis, a motion here could bring the crown back into the choice of a government."
+    }
+  }
+}

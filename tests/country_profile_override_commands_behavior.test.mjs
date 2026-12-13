@@ -1,11 +1,16 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { state } from "../js/core/state.js";
 import { subscribeChanges } from "../js/core/state/changes.js";
 import { captureHistoryState, pushHistoryEntry, redoHistory, undoHistory } from "../js/core/history_manager.js";
-import { getCountryPolicyOverride, getEffectivePolicies, loadCountryProfiles } from "../js/core/country_profiles.js";
 import {
-  redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
+  getCountryPolicyOverride, getEffectivePolicies, getEffectiveLeader, getEffectiveSpiritIds,
+  loadCountryLibrary, loadCountryProfiles,
+} from "../js/core/country_profiles.js";
+import {
+  canRedoCountryProfileChange, canUndoCountryProfileChange, redoCountryPolicyChange, resetCountryPolicyLevel,
+  resetCountryPolicyLevels, setCountryLeader, setCountryPolicyLevel, setCountrySpirits, undoCountryPolicyChange,
 } from "../js/core/country_profile_override_commands.js";
 
 test("档位编辑可撤销重做，单项与整国还原仅影响指定范围", async (t) => {
@@ -81,4 +86,71 @@ test("档位编辑可撤销重做，单项与整国还原仅影响指定范围",
   assert.equal(redoCountryPolicyChange(), true);
   assert.equal(getCountryPolicyOverride(state, "AA", "tax"), 1);
   assert.equal(redoCountryPolicyChange(), false);
+});
+
+test("领导人和国家精神覆盖校验、互斥并可撤销重做", async (t) => {
+  state.activeScenarioId = "tno_1962";
+  state.historyPast = [];
+  state.historyFuture = [];
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.includes("tno_1962.leaders.json")) return { ok: true, json: async () => ({ countries: {
+      AA: [{ id: "leader_2", name: { en: "Second" } }],
+    } }) };
+    if (url.includes("tno_1962.spirits.json")) return { ok: true, json: async () => ({ spirits: {
+      spirit_a: { group: "choice" }, spirit_b: { group: "choice" }, spirit_c: { group: "other" },
+    } }) };
+    return { ok: true, json: async () => ({ countries: {
+      AA: { leader: { id: "leader_1", name: { en: "First" } }, spirits: ["spirit_a"], policies: {} },
+    } }) };
+  });
+  await loadCountryProfiles(state.activeScenarioId);
+  await loadCountryLibrary(state.activeScenarioId);
+  state.countryProfileOverrides = {};
+  assert.equal(setCountryLeader("AA", "missing"), false);
+  assert.equal(setCountrySpirits("AA", ["spirit_a", "spirit_b"]), false);
+  assert.deepEqual(state.countryProfileOverrides, {});
+  assert.equal(setCountryLeader("AA", "leader_2"), true);
+  assert.equal(canUndoCountryProfileChange(), true);
+  assert.equal(getEffectiveLeader({ leader: { id: "leader_1" } }, state.countryProfileOverrides, "AA",
+    { countries: { AA: [{ id: "leader_2" }] } }).id, "leader_2");
+  assert.equal(setCountrySpirits("AA", ["spirit_c"]), true);
+  assert.deepEqual(getEffectiveSpiritIds({ spirits: ["spirit_a"] }, state.countryProfileOverrides, "AA",
+    { spirits: { spirit_a: {}, spirit_c: {} } }), ["spirit_c"]);
+  assert.equal(undoCountryPolicyChange(), true);
+  assert.deepEqual(state.countryProfileOverrides.AA.spirits, undefined);
+  assert.equal(undoCountryPolicyChange(), true);
+  assert.deepEqual(state.countryProfileOverrides, {});
+  assert.equal(canUndoCountryProfileChange(), false);
+  assert.equal(canRedoCountryProfileChange(), true);
+  assert.equal(redoCountryPolicyChange(), true);
+  assert.equal(state.countryProfileOverrides.AA.leaderId, "leader_2");
+  assert.equal(setCountrySpirits("AA", ["spirit_c"]), true);
+  assert.equal(setCountryLeader("AA", ""), true);
+  assert.equal(setCountrySpirits("AA", null), true);
+  assert.deepEqual(state.countryProfileOverrides, {});
+});
+
+test("旧项目保留已改归属的人物，还原后仅可在新归属地任命", async (t) => {
+  state.activeScenarioId = "modern_world";
+  state.historyPast = [];
+  state.historyFuture = [];
+  const id = "fla_ron_desantis_char";
+  state.countryProfileOverrides = { FLA: { leaderId: id } };
+  t.mock.method(globalThis, "fetch", async url => ({
+    ok: true, json: async () => JSON.parse(readFileSync(new URL("../data/country_profiles/v1/" +
+      url.split("/").at(-1), import.meta.url), "utf8")),
+  }));
+  const doc = await loadCountryProfiles(state.activeScenarioId);
+  const library = await loadCountryLibrary(state.activeScenarioId);
+  const leader = tag => getEffectiveLeader(doc.countries[tag], state.countryProfileOverrides, tag, library);
+  assert.equal(leader("FLA").id, id);
+  assert.equal(setCountryLeader("FLA", ""), true);
+  assert.equal(leader("FLA").name.en, doc.countries.FLA.leader.name.en);
+  assert.equal(setCountryLeader("FLA", id), false);
+  assert.equal(undoCountryPolicyChange(), true);
+  assert.equal(leader("FLA").id, id);
+  assert.equal(redoCountryPolicyChange(), true);
+  assert.equal(setCountryLeader("US", id), true);
+  assert.equal(leader("US").id, id);
+  assert.equal(leader("US").bio.zh.includes("佛罗里达"), true);
 });

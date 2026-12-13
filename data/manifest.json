@@ -633,8 +633,8 @@
       "artifact_class": "manual",
       "owner": "data/runtime_asset_registry.json",
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "size_bytes": 393541,
-      "sha256": "a1c8a4deddf3238292f612d8e9c3fd33e682ffa6a3c3e59f3692a64f79b48416"
+      "size_bytes": 395505,
+      "sha256": "a9ae317893ddce762e0965edd2e5c387ee095959d9aed083200c861fe5a0cb9d"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7875,6 +7875,46 @@
         "url": "data/country_profiles/v1/tno_1962.json",
         "role": "country_profiles",
         "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+      },
+      "country_leaders_hoi4_1936": {
+        "url": "data/country_profiles/v1/hoi4_1936.leaders.json",
+        "role": "country_leaders",
+        "description": "Candidate leaders, portraits and biographical notes for the country dossier."
+      },
+      "country_leaders_hoi4_1939": {
+        "url": "data/country_profiles/v1/hoi4_1939.leaders.json",
+        "role": "country_leaders",
+        "description": "Candidate leaders, portraits and biographical notes for the country dossier."
+      },
+      "country_leaders_modern_world": {
+        "url": "data/country_profiles/v1/modern_world.leaders.json",
+        "role": "country_leaders",
+        "description": "Candidate leaders, portraits and biographical notes for the country dossier."
+      },
+      "country_leaders_tno_1962": {
+        "url": "data/country_profiles/v1/tno_1962.leaders.json",
+        "role": "country_leaders",
+        "description": "Candidate leaders, portraits and biographical notes for the country dossier."
+      },
+      "country_spirits_hoi4_1936": {
+        "url": "data/country_profiles/v1/hoi4_1936.spirits.json",
+        "role": "country_spirits",
+        "description": "National spirit descriptions, stage options and shared choices for the country dossier."
+      },
+      "country_spirits_hoi4_1939": {
+        "url": "data/country_profiles/v1/hoi4_1939.spirits.json",
+        "role": "country_spirits",
+        "description": "National spirit descriptions, stage options and shared choices for the country dossier."
+      },
+      "country_spirits_modern_world": {
+        "url": "data/country_profiles/v1/modern_world.spirits.json",
+        "role": "country_spirits",
+        "description": "National spirit descriptions, stage options and shared choices for the country dossier."
+      },
+      "country_spirits_tno_1962": {
+        "url": "data/country_profiles/v1/tno_1962.spirits.json",
+        "role": "country_spirits",
+        "description": "National spirit descriptions, stage options and shared choices for the country dossier."
       },
       "country_profile_weights_hoi4_1936": {
         "url": "data/country_profiles/v1/hoi4_1936.weights.json",

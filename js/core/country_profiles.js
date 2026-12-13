@@ -9,6 +9,64 @@ export const COUNTRY_PROFILE_SCENARIOS = Object.freeze(Object.keys(IMAGE_FOLDERS
 
 const requests = new Map();
 const documents = new Map();
+const countryLibraryRequests = new Map();
+const countryLibraryDocuments = new Map();
+
+function fetchCountryLibraryPart(scenarioId, part) {
+  const key = `${scenarioId}:${part}`;
+  if (!countryLibraryRequests.has(key)) {
+    const promise = fetch(resolveDataUrl(`${BASE_PATH}${scenarioId}.${part}.json`))
+      .then((response) => {
+        if (!response.ok) throw new Error(`Country ${part} request failed: ${response.status}`);
+        return response.json();
+      })
+      .then((doc) => {
+        const field = part === "leaders" ? "countries" : "spirits";
+        if (!isRecord(doc?.[field])) throw new Error(`Invalid country ${part} library.`);
+        return doc;
+      })
+      .catch((error) => {
+        countryLibraryRequests.delete(key);
+        console.warn(`[country-profiles] Failed to load ${part} library.`, error);
+        return null;
+      });
+    countryLibraryRequests.set(key, promise);
+  }
+  return countryLibraryRequests.get(key);
+}
+
+// 资料库分成两份并行加载，分别缓存和重试。单份缺失时仍返回另一份已加载内容。
+export function loadCountryLibrary(scenarioId) {
+  if (!COUNTRY_PROFILE_SCENARIOS.includes(scenarioId)) return Promise.resolve(null);
+  const cached = countryLibraryDocuments.get(scenarioId);
+  if (cached?.leadersAvailable && cached?.spiritsAvailable) return Promise.resolve(cached);
+  const pending = countryLibraryRequests.get(`${scenarioId}:combined`);
+  if (pending) return pending;
+  const promise = Promise.all([
+    fetchCountryLibraryPart(scenarioId, "leaders"),
+    fetchCountryLibraryPart(scenarioId, "spirits"),
+  ]).then(([leaderDoc, spiritDoc]) => {
+    const library = {
+      countries: isRecord(leaderDoc?.countries) ? leaderDoc.countries : {},
+      legacyLeaders: isRecord(leaderDoc?.legacyLeaders) ? leaderDoc.legacyLeaders : {},
+      openingBios: isRecord(leaderDoc?.openingBios) ? leaderDoc.openingBios : {},
+      stories: isRecord(leaderDoc?.stories) ? leaderDoc.stories : {},
+      spirits: isRecord(spiritDoc?.spirits) ? spiritDoc.spirits : {},
+      leadersAvailable: !!leaderDoc,
+      spiritsAvailable: !!spiritDoc,
+    };
+    countryLibraryDocuments.set(scenarioId, library);
+    return library;
+  }).finally(() => {
+    countryLibraryRequests.delete(`${scenarioId}:combined`);
+  });
+  countryLibraryRequests.set(`${scenarioId}:combined`, promise);
+  return promise;
+}
+
+export function getLoadedCountryLibrary(scenarioId) {
+  return countryLibraryDocuments.get(scenarioId) || null;
+}
 
 async function fetchProfiles(scenarioId) {
   const response = await fetch(resolveDataUrl(`${BASE_PATH}${scenarioId}.json`));
@@ -64,11 +122,60 @@ export function normalizeCountryProfileOverrides(raw) {
       if (isProfileKey(category) && Number.isInteger(position) && position >= 0) policies[category] = position;
     }
     const flag = isUnificationFlag(entry.unificationFlag) ? entry.unificationFlag : "";
-    if (Object.keys(policies).length || flag) {
-      result[tag] = flag ? { policies, unificationFlag: flag } : { policies };
+    const leaderId = isLibraryId(entry.leaderId) ? entry.leaderId : "";
+    let normalizedSpirits = null;
+    if (Array.isArray(entry.spirits)) {
+      if (entry.spirits.length === 0) normalizedSpirits = [];
+      else {
+        const validIds = [...new Set(entry.spirits.filter(isLibraryId))];
+        if (validIds.length) normalizedSpirits = validIds;
+      }
+    }
+    if (Object.keys(policies).length || flag || leaderId || normalizedSpirits !== null) {
+      result[tag] = {};
+      if (Object.keys(policies).length) result[tag].policies = policies;
+      if (flag) result[tag].unificationFlag = flag;
+      if (leaderId) result[tag].leaderId = leaderId;
+      if (normalizedSpirits !== null) result[tag].spirits = normalizedSpirits;
     }
   }
   return result;
+}
+
+function isLibraryId(value) {
+  return isProfileKey(value) && value.length <= 160;
+}
+
+export function getEffectiveLeader(profile, overrides, tag, library) {
+  const openingBio = library?.openingBios?.[tag];
+  const openingLeader = profile?.leader || null;
+  const id = overrides?.[tag]?.leaderId;
+  if (isLibraryId(id)) {
+    const leader = library?.countries?.[tag]?.find?.((item) => item?.id === id)
+      || library?.legacyLeaders?.[tag]?.find?.((item) => item?.id === id);
+    if (leader) return leader;
+  }
+  return openingLeader && openingBio && !openingLeader.bio ? { ...openingLeader, bio: openingBio } : openingLeader;
+}
+
+export function validSpiritSelection(ids, library) {
+  if (!Array.isArray(ids) || !library?.spirits) return false;
+  const seen = new Set();
+  for (const id of ids) {
+    if (!isLibraryId(id) || !Object.hasOwn(library.spirits, id)) return false;
+    const key = library.spirits[id].group || id;
+    if (seen.has(key)) return false;
+    seen.add(key);
+  }
+  return true;
+}
+
+export function getEffectiveSpiritIds(profile, overrides, tag, library) {
+  const stored = overrides?.[tag]?.spirits;
+  const baseline = Array.isArray(profile?.spirits) ? profile.spirits : [];
+  if (library?.spiritsAvailable === false || !validSpiritSelection(stored, library)
+    || (!stored.length && !Object.keys(library.spirits).length)) return [...baseline];
+  return [...stored];
 }
 
 function countryPolicyOverrides(overrides, tag) {

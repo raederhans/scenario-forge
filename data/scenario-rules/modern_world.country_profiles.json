@@ -342,7 +342,11 @@
   "countries": {
     "ABK": {
       "leader": {
-        "name": {"en": "Badra Gunba", "zh": "巴德拉·贡巴"}
+        "name": {"en": "Badra Gunba", "zh": "巴德拉·贡巴"},
+        "portrait_asset": "portraits/abk_badra_gunba",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Badra_Gunba_2025-05-10_(cropped_2).jpg", "author": "kremlin.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [
         {
@@ -363,20 +367,32 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Vladimir Delba", "zh": "弗拉基米尔·杰尔巴"}
+          "name": {"en": "Vladimir Delba", "zh": "弗拉基米尔·杰尔巴"},
+          "portrait_asset": "portraits/abk_vladimir_delba",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vladimir_Delba_2026.jpg", "author": "Russian Government / Government.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "notes": "KKP 对应阿布哈兹，ABK 在本版模组为伊拉克萨德尔运动。"
     },
     "ACE": {
       "leader": {
-        "name": {"en": "Muzakir Manaf", "zh": "穆扎基尔·马纳夫"}
+        "name": {"en": "Muzakir Manaf", "zh": "穆扎基尔·马纳夫"},
+        "portrait_asset": "portraits/ace_muzakir_manaf",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Gubernur_Aceh_Muzakir_Manaf_Mualem_(cropped).png", "author": "Provinsi Aceh", "license": "Public domain"}
+        ]
       },
       "ideology": "democratic"
     },
     "AD": {
       "leader": {
-        "name": {"en": "Xavier Espot Zamora", "zh": "哈维尔·埃斯波特·萨莫拉"}
+        "name": {"en": "Xavier Espot Zamora", "zh": "哈维尔·埃斯波特·萨莫拉"},
+        "portrait_asset": "portraits/ad_xavier_espot_zamora",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Xavier_Espot_Zamora_in_2024_(cropped).jpg", "author": "Nebojša Tejić", "license": "Public domain"}
+        ]
       },
       "flag": "hgo:ADR",
       "parties": [
@@ -398,13 +414,22 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Emmanuel Macron and Josep-Lluís Serrano Pentinat", "zh": "埃马纽埃尔·马克龙、若塞普-柳伊斯·塞拉诺·彭蒂纳特"}
+          "name": {"en": "Emmanuel Macron and Josep-Lluís Serrano Pentinat", "zh": "埃马纽埃尔·马克龙、若塞普-柳伊斯·塞拉诺·彭蒂纳特"},
+          "portrait_asset": "portraits/ad_emmanuel_macron_and_josep_lluis_serrano_pentinat",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/l_fra_emmanuel_macron.webp"},
+            {"source": "https://commons.wikimedia.org/wiki/File:JLSerranoP.jpg", "author": "Conferencia Episcopal Española (CEE)", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+          ]
         }
       }
     },
     "ADJ": {
       "leader": {
-        "name": {"en": "Government of Adjara", "zh": "阿扎尔自治共和国政府"}
+        "name": {"en": "Government of Adjara", "zh": "阿扎尔自治共和国政府"},
+        "portrait_asset": "portraits/adj_government_of_adjara",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Flag_of_Adjara.svg", "author": "Urmas", "license": "Public domain", "emblem": true}
+        ]
       },
       "ideology": "democratic"
     },
@@ -415,7 +440,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mohammed bin Rashid Al Maktoum", "zh": "穆罕默德·本·拉希德·阿勒马克图姆"}
+          "name": {"en": "Mohammed bin Rashid Al Maktoum", "zh": "穆罕默德·本·拉希德·阿勒马克图姆"},
+          "portrait_asset": "portraits/ae_mohammed_bin_rashid_al_maktoum",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mohammed_bin_Rashid_Al_Maktoum_(15-02-2021).jpg", "author": "President.gov.ua", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "parties": [],
@@ -430,7 +459,11 @@
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mohammad Hassan Akhund", "zh": "穆罕默德·哈桑·阿洪德"}
+          "name": {"en": "Mohammad Hassan Akhund", "zh": "穆罕默德·哈桑·阿洪德"},
+          "portrait_asset": "portraits/af_mohammad_hassan_akhund",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Hasan_Akhund.png", "author": "Uranus TV Kunduz", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+          ]
         },
         "foreign_minister": {
           "name": {"en": "Amir Khan Muttaqi", "zh": "阿米尔·汗·穆塔基"},
@@ -444,13 +477,21 @@
     },
     "AJK": {
       "leader": {
-        "name": {"en": "Faisal Mumtaz Rathore", "zh": "费萨尔·穆姆塔兹·拉托尔"}
+        "name": {"en": "Faisal Mumtaz Rathore", "zh": "费萨尔·穆姆塔兹·拉托尔"},
+        "portrait_asset": "portraits/ajk_faisal_mumtaz_rathore",
+        "portrait_credits": [
+          {"source": "https://rahbarkisan.com/?p=42579", "illustration": true}
+        ]
       },
       "ideology": "democratic"
     },
     "AL": {
       "leader": {
-        "name": {"en": "Edi Rama", "zh": "埃迪·拉马"}
+        "name": {"en": "Edi Rama", "zh": "埃迪·拉马"},
+        "portrait_asset": "portraits/al_edi_rama",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Edi_Rama_2026_(cropped).jpg", "author": "© European Union 2026 / © European Union, 1998 – 2026", "license": "Attribution"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -461,17 +502,29 @@
     },
     "AM": {
       "leader": {
-        "name": {"en": "Nikol Pashinyan", "zh": "尼科尔·帕希尼扬"}
+        "name": {"en": "Nikol Pashinyan", "zh": "尼科尔·帕希尼扬"},
+        "portrait_asset": "portraits/am_nikol_pashinyan",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:K%C3%A4tlemine_Armeenia_peaminister_Pashinyan%27iga_(552477480461).jpg", "author": "Stenbocki maja", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Vahagn Khachaturyan", "zh": "瓦哈根·哈恰图良"}
+          "name": {"en": "Vahagn Khachaturyan", "zh": "瓦哈根·哈恰图良"},
+          "portrait_asset": "portraits/am_vahagn_khachaturyan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:President_of_the_RA_Vahagn_Khachaturyan.jpg", "author": "Press service of the President of Armenia / President.am", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
+          ]
         }
       }
     },
     "AMB": {
       "leader": {
-        "name": {"en": "Ambazonian separatist administrations", "zh": "安巴佐尼亚各分离派当局"}
+        "name": {"en": "Ambazonian separatist administrations", "zh": "安巴佐尼亚各分离派当局"},
+        "portrait_asset": "portraits/amb_ambazonian_separatist_administrations",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/f_amb.webp", "emblem": true}
+        ]
       },
       "parties": [],
       "ideology": "neutrality"
@@ -483,7 +536,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Esperança da Costa", "zh": "埃斯佩兰萨·达科斯塔"}
+          "name": {"en": "Esperança da Costa", "zh": "埃斯佩兰萨·达科斯塔"},
+          "portrait_asset": "portraits/ao_esperanca_da_costa",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Esperan%C3%A7a_da_Costa_-_1st_Session_of_the_OACPS-EU_Joint_Parliamentary_Assembly_(cropped)_(cropped).jpg", "author": "© European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -495,10 +552,18 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Victoria Villarruel", "zh": "维多利亚·比利亚鲁埃尔"}
+          "name": {"en": "Victoria Villarruel", "zh": "维多利亚·比利亚鲁埃尔"},
+          "portrait_asset": "portraits/ar_victoria_villarruel",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Victoria_villarruel_2025_(cropped).jpg", "author": "Senado de la Nación Argentina", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Luis Caputo", "zh": "路易斯·卡普托"}
+          "name": {"en": "Luis Caputo", "zh": "路易斯·卡普托"},
+          "portrait_asset": "portraits/ar_luis_caputo",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Luis_Caputo_-_Retrato_Oficial_2024.png", "author": "Gobierno argentino / Argentine State portal", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "summary": {"en": "Javier Milei's government is focused on bringing down inflation and restraining public spending. La Libertad Avanza still needs other congressional blocs to advance tax and labour reforms.", "zh": "米莱政府以压低通胀和控制财政支出为重心。自由前进在国会仍需争取其他党团支持，才能推进税制与劳动改革。"},
@@ -522,18 +587,30 @@
     },
     "ARK": {
       "leader": {
-        "name": {"en": "Twan Mrat Naing", "zh": "通米亚乃"}
+        "name": {"en": "Twan Mrat Naing", "zh": "通米亚乃"},
+        "portrait_asset": "portraits/ark_twan_mrat_naing",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:General_Twan_Mrat_Naing.jpg", "author": "Tun Lin Lin", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"}
+        ]
       },
       "ideology": "neutrality",
       "cabinet": {
         "deputy": {
-          "name": {"en": "Nyo Twan Awng", "zh": "纽通昂"}
+          "name": {"en": "Nyo Twan Awng", "zh": "纽通昂"},
+          "portrait_asset": "portraits/ark_nyo_twan_awng",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Nyo_Twan_Awng.png", "author": "Steve Sandford / Voice of America", "license": "PD-USGov-VOA"}
+          ]
         }
       }
     },
     "AT": {
       "leader": {
         "name": {"en": "Christian Stocker", "zh": "克里斯蒂安·施托克尔"},
+        "portrait_asset": "portraits/at_christian_stocker",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Christian_Stocker.jpg", "author": "Stenbocki maja", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ],
         "title": {"en": "Federal Chancellor", "zh": "联邦总理"}
       },
       "cabinet": {
@@ -582,27 +659,55 @@
           "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
         },
         "deputy": {
-          "name": {"en": "Richard Marles", "zh": "理查德·马尔斯"}
+          "name": {"en": "Richard Marles", "zh": "理查德·马尔斯"},
+          "portrait_asset": "portraits/au_richard_marles",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Richard_marles_2022_portrait.jpg", "author": "Commonwealth of Australia - Department of Defence", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Jim Chalmers", "zh": "吉姆·查默斯"}
+          "name": {"en": "Jim Chalmers", "zh": "吉姆·查默斯"},
+          "portrait_asset": "portraits/au_jim_chalmers",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Jim_Chalmers_at_the_2026_Australian_Labor_Party_National_Conference_(028A9057).jpg", "author": "Yu Chu Chin", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Penny Wong", "zh": "黄英贤"}
+          "name": {"en": "Penny Wong", "zh": "黄英贤"},
+          "portrait_asset": "portraits/au_penny_wong",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Penny_Wong_DFAT_official_(cropped).jpg", "author": "Department of Foreign Affairs and Trade website – www.dfat.gov.au", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "military": {
         "high_command": {
-          "name": {"en": "David Johnston", "zh": "戴维·约翰斯顿"}
+          "name": {"en": "David Johnston", "zh": "戴维·约翰斯顿"},
+          "portrait_asset": "portraits/au_david_johnston",
+          "portrait_credits": [
+            {"source": "workshop/394360/3815728540/gfx/Leaders/AST/AST_David_Johnston_char.png"}
+          ]
         },
         "army_chief": {
-          "name": {"en": "Simon Stuart", "zh": "西蒙·斯图尔特"}
+          "name": {"en": "Simon Stuart", "zh": "西蒙·斯图尔特"},
+          "portrait_asset": "portraits/au_simon_stuart",
+          "portrait_credits": [
+            {"source": "workshop/394360/3815728540/gfx/Leaders/AST/AST_Simon_Stuart_char.png"}
+          ]
         },
         "navy_chief": {
-          "name": {"en": "Mark Hammond", "zh": "马克·哈蒙德"}
+          "name": {"en": "Mark Hammond", "zh": "马克·哈蒙德"},
+          "portrait_asset": "portraits/au_mark_hammond",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vice_Admiral_Mark_Hammond_speaks_during_a_US_Naval_Nuclear_Power_School_graduation_ceremony_in_July_2023.jpg", "author": "U.S. Navy photo by Mass Communication Specialist 2nd Class Dart D. De La Garza", "license": "Public domain"}
+          ]
         },
         "air_chief": {
-          "name": {"en": "Stephen Chappell", "zh": "斯蒂芬·查佩尔"}
+          "name": {"en": "Stephen Chappell", "zh": "斯蒂芬·查佩尔"},
+          "portrait_asset": "portraits/au_stephen_chappell",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:COMPACAF_and_RAAF_Chief_of_Air_Force_visits_Base_Tindal_during_Pitch_Black_24_(8559591)_(cropped).jpg", "author": "U.S. Air Force photo by Staff Sgt. Spencer Tobler", "license": "Public domain"}
+          ]
         }
       },
       "summary": {"en": "Anthony Albanese returned to office with a Labor government. Housing supply and living costs dominate domestic debate, while mineral exports tie the economy closely to Asian demand.", "zh": "阿尔巴尼斯在连任后继续由工党组阁。住房供给和生活成本主导国内辩论，矿产出口则使经济与亚洲需求紧密相连。"},
@@ -636,7 +741,11 @@
     },
     "AX": {
       "leader": {
-        "name": {"en": "Katrin Sjögren", "zh": "卡特琳·舍格伦"}
+        "name": {"en": "Katrin Sjögren", "zh": "卡特琳·舍格伦"},
+        "portrait_asset": "portraits/ax_katrin_sjogren",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Katrin_Sj%C3%B6gren_(Lib),_lantr%C3%A5d_2023_(cropped).jpg", "author": "Therese Andersson/Ålands landskapsregering", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "ideology": "democratic"
     },
@@ -647,16 +756,28 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Ali Asadov", "zh": "阿里·阿萨多夫"}
+          "name": {"en": "Ali Asadov", "zh": "阿里·阿萨多夫"},
+          "portrait_asset": "portraits/az_ali_asadov",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B8_%D0%90%D1%81%D0%B0%D0%B4%D0%BE%D0%B2_(25-08-2022).jpg", "author": "Пресс-служба Правительства РФ / Government.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "deputy": {
-          "name": {"en": "Mehriban Aliyeva", "zh": "梅赫里班·阿利耶娃"}
+          "name": {"en": "Mehriban Aliyeva", "zh": "梅赫里班·阿利耶娃"},
+          "portrait_asset": "portraits/az_mehriban_aliyeva",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mehriban_Aliyeva_-_2025_(cropped).jpg", "author": "Press Service of the President of the Republic of Azerbaijan / President.az", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "BA": {
       "leader": {
-        "name": {"en": "Borjana Krišto", "zh": "博里亚娜·克里什托"}
+        "name": {"en": "Borjana Krišto", "zh": "博里亚娜·克里什托"},
+        "portrait_asset": "portraits/ba_borjana_kristo",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Borjana_Kri%C5%A1to_(2025-06-11).jpg", "author": "Lukasz Kobus - European Commission / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [
         {
@@ -683,19 +804,31 @@
     },
     "BAL": {
       "leader": {
-        "name": {"en": "Sarfraz Bugti", "zh": "萨尔弗拉兹·布格蒂"}
+        "name": {"en": "Sarfraz Bugti", "zh": "萨尔弗拉兹·布格蒂"},
+        "portrait_asset": "portraits/bal_sarfraz_bugti",
+        "portrait_credits": [
+          {"source": "https://cm.balochistan.gob.pk/chief-minister", "illustration": true}
+        ]
       },
       "ideology": "democratic"
     },
     "BAR": {
       "leader": {
-        "name": {"en": "Abdulraof Macacua", "zh": "阿卜杜拉乌夫·马卡夸"}
+        "name": {"en": "Abdulraof Macacua", "zh": "阿卜杜拉乌夫·马卡夸"},
+        "portrait_asset": "portraits/bar_abdulraof_macacua",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:MP_Abdulraof_A._Macacua_(2026).jpg", "author": "Bangsamoro Parliament", "license": "Public domain"}
+        ]
       },
       "ideology": "neutrality"
     },
     "BAS": {
       "leader": {
-        "name": {"en": "Radiy Khabirov", "zh": "拉季·哈比罗夫"}
+        "name": {"en": "Radiy Khabirov", "zh": "拉季·哈比罗夫"},
+        "portrait_asset": "portraits/bas_radiy_khabirov",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D0%B4%D0%B8%D0%B9_%D0%A5%D0%B0%D0%B1%D0%B8%D1%80%D0%BE%D0%B2_-_%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_(cropped).jpg", "author": "Дмитрий Дикушин / Bashkortostan.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "flag": "BSK_bashkiria",
       "parties": [],
@@ -708,7 +841,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Mohammed Shahabuddin", "zh": "穆罕默德·谢哈布丁"}
+          "name": {"en": "Mohammed Shahabuddin", "zh": "穆罕默德·谢哈布丁"},
+          "portrait_asset": "portraits/bd_mohammed_shahabuddin",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_ban_mohammad_shahabuddin_char.webp"}
+          ]
         }
       },
       "parties": [],
@@ -725,7 +862,11 @@
           "portrait": "gfx/leaders/BEL/Philippe.png"
         },
         "foreign_minister": {
-          "name": {"en": "Maxime Prévot", "zh": "马克西姆·普雷沃"}
+          "name": {"en": "Maxime Prévot", "zh": "马克西姆·普雷沃"},
+          "portrait_asset": "portraits/be_maxime_prevot",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Belgian_Minister_of_Foreign_Affairs_Maxime_Pr%C3%A9vot.jpg", "author": "Konrad Laskowski / MFA / Gov.pl", "license": "CC BY 3.0 pl", "license_url": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"}
+          ]
         }
       },
       "parties": [
@@ -765,13 +906,21 @@
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Rimtalba Jean Emmanuel Ouédraogo", "zh": "里姆塔尔巴·让·埃马纽埃尔·韦德拉奥果"}
+          "name": {"en": "Rimtalba Jean Emmanuel Ouédraogo", "zh": "里姆塔尔巴·让·埃马纽埃尔·韦德拉奥果"},
+          "portrait_asset": "portraits/bf_rimtalba_jean_emmanuel_ouedraogo",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Jean-Emmanuel_Ou%C3%A9draogo.jpg", "author": "Bamjo226", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       }
     },
     "BG": {
       "leader": {
-        "name": {"en": "Rosen Zhelyazkov", "zh": "罗森·热利亚兹科夫"}
+        "name": {"en": "Rosen Zhelyazkov", "zh": "罗森·热利亚兹科夫"},
+        "portrait_asset": "portraits/bg_rosen_zhelyazkov",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Rosen_Zhelyazkov_2025_(cropped_2).jpg", "author": "Daina Le Lardic - European Parliament / © European Union", "license": "European Parliament", "license_url": "https://www.europarl.europa.eu/legal-notice/"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -782,7 +931,11 @@
     },
     "BGV": {
       "leader": {
-        "name": {"en": "Ishmael Toroama", "zh": "伊什梅尔·托罗阿马"}
+        "name": {"en": "Ishmael Toroama", "zh": "伊什梅尔·托罗阿马"},
+        "portrait_asset": "portraits/bgv_ishmael_toroama",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Ishmael_Toroama_at_Harbor_with_Pat_Conroy_Cropped.jpg", "author": "Daniel Walding, Department of Foreign Affairs and Trade website – www.dfat.gov.au.", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "flag": "hgo:BGV",
       "ideology": "democratic"
@@ -794,7 +947,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Salman bin Hamad Al Khalifa", "zh": "萨勒曼·本·哈马德·阿勒哈利法"}
+          "name": {"en": "Salman bin Hamad Al Khalifa", "zh": "萨勒曼·本·哈马德·阿勒哈利法"},
+          "portrait_asset": "portraits/bh_salman_bin_hamad_al_khalifa",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Salman_bin_Hamad_Al_Khalifa,_Crown_Prince_and_Prime_Minister_of_Bahrain.jpg", "author": "Number 10", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "parties": [],
@@ -846,7 +1003,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Edmand Lara", "zh": "埃德曼德·拉拉"}
+          "name": {"en": "Edmand Lara", "zh": "埃德曼德·拉拉"},
+          "portrait_asset": "portraits/bo_edmand_lara",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Edmand_Lara_2025_(cropped).jpg", "author": "Sebastián Rodríguez / Presidencia de Chile / Estado de Chile", "license": "CC BY 3.0 cl", "license_url": "https://creativecommons.org/licenses/by/3.0/cl/deed.en"}
+          ]
         }
       }
     },
@@ -858,13 +1019,25 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Geraldo Alckmin", "zh": "热拉尔多·阿尔克明"}
+          "name": {"en": "Geraldo Alckmin", "zh": "热拉尔多·阿尔克明"},
+          "portrait_asset": "portraits/br_geraldo_alckmin",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:08.08.2026_-_FOTOS_OFICIAIS_-_55450293534.jpg", "author": "Ricardo Stuckert", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Fernando Haddad", "zh": "费尔南多·阿达"}
+          "name": {"en": "Fernando Haddad", "zh": "费尔南多·阿达"},
+          "portrait_asset": "portraits/br_fernando_haddad",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Fernando_Haddad_posse_min._da_Fazenda.jpg", "author": "Ricardo Stuckert", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Mauro Vieira", "zh": "毛罗·维埃拉"}
+          "name": {"en": "Mauro Vieira", "zh": "毛罗·维埃拉"},
+          "portrait_asset": "portraits/br_mauro_vieira",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mauro_Vieira_em_2023.jpeg", "author": "Υπουργείο Εξωτερικών", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
+          ]
         }
       },
       "summary": {"en": "Luiz Inácio Lula da Silva must assemble support bill by bill in a fragmented Congress. After the Belém climate conference, Brazil still faces difficult choices over forest protection and energy development.", "zh": "卢拉政府在党派分散的国会中逐案争取支持。贝伦气候大会之后，亚马孙森林保护与能源开发仍是巴西的政策难题。"},
@@ -887,16 +1060,28 @@
       },
       "military": {
         "army_chief": {
-          "name": {"en": "Tomás Miguel Miné Ribeiro Paiva", "zh": "托马斯·米格尔·米内·里贝罗·派瓦"}
+          "name": {"en": "Tomás Miguel Miné Ribeiro Paiva", "zh": "托马斯·米格尔·米内·里贝罗·派瓦"},
+          "portrait_asset": "portraits/br_tomas_miguel_mine_ribeiro_paiva",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/leaders/BRA/BRA_tomas_r_paiva.png"}
+          ]
         },
         "air_chief": {
-          "name": {"en": "Marcelo Kanitz Damasceno", "zh": "马塞洛·卡尼茨·达马塞诺"}
+          "name": {"en": "Marcelo Kanitz Damasceno", "zh": "马塞洛·卡尼茨·达马塞诺"},
+          "portrait_asset": "portraits/br_marcelo_kanitz_damasceno",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:CRE_-_Comiss%C3%A3o_de_Rela%C3%A7%C3%B5es_Exteriores_e_Defesa_Nacional_(52869332782)_(cropped).jpg", "author": "Agência Senado from Brasilia, Brazil", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       }
     },
     "BS": {
       "leader": {
-        "name": {"en": "Philip Davis", "zh": "菲利普·戴维斯"}
+        "name": {"en": "Philip Davis", "zh": "菲利普·戴维斯"},
+        "portrait_asset": "portraits/bs_philip_davis",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Philip_%22Brave%22_Davis_(profile).jpg", "author": "Palácio do Planalto from Brasilia, Brasil", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+        ]
       },
       "parties": [
         {
@@ -925,7 +1110,11 @@
     },
     "BT": {
       "leader": {
-        "name": {"en": "Tshering Tobgay", "zh": "策林·托杰"}
+        "name": {"en": "Tshering Tobgay", "zh": "策林·托杰"},
+        "portrait_asset": "portraits/bt_tshering_tobgay",
+        "portrait_credits": [
+          {"source": "workshop/394360/3815728540/gfx/Leaders/BHU/BHU_Tshering_Tobgay_char.png"}
+        ]
       },
       "parties": [
         {
@@ -946,19 +1135,31 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Jigme Khesar Namgyel Wangchuck", "zh": "吉格梅·凯萨尔·纳姆耶尔·旺楚克"}
+          "name": {"en": "Jigme Khesar Namgyel Wangchuck", "zh": "吉格梅·凯萨尔·纳姆耶尔·旺楚克"},
+          "portrait_asset": "portraits/bt_jigme_khesar_namgyel_wangchuck",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_bhu_jigme_wangchuck_char.webp"}
+          ]
         }
       }
     },
     "BTR": {
       "leader": {
-        "name": {"en": "Hagrama Mohilary", "zh": "哈格拉马·莫希拉里"}
+        "name": {"en": "Hagrama Mohilary", "zh": "哈格拉马·莫希拉里"},
+        "portrait_asset": "portraits/btr_hagrama_mohilary",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Hagrama_Mohilary.jpg", "author": "Comrade1986", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "ideology": "democratic"
     },
     "BUR": {
       "leader": {
-        "name": {"en": "Alexey Tsydenov", "zh": "阿列克谢·齐杰诺夫"}
+        "name": {"en": "Alexey Tsydenov", "zh": "阿列克谢·齐杰诺夫"},
+        "portrait_asset": "portraits/bur_alexey_tsydenov",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Aleksey_Tsydenov_(2017-02-07)_2.jpg", "author": "The Russian Presidential Press and Information Office / Kremlin.ru", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+        ]
       },
       "flag": "OCC_free_buryatia",
       "parties": [],
@@ -994,7 +1195,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Alexander Turchin", "zh": "亚历山大·图尔钦"}
+          "name": {"en": "Alexander Turchin", "zh": "亚历山大·图尔钦"},
+          "portrait_asset": "portraits/by_alexander_turchin",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%A2%D1%83%D1%80%D1%87%D0%B8%D0%BD_(07-04-2025).jpg", "author": "Дмитрий Астахов / РИА Новости / Пресс-служба Правительства РФ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -1039,15 +1244,27 @@
           "portrait": "gfx/leaders/ENG/ENG_charles_iii.png"
         },
         "foreign_minister": {
-          "name": {"en": "Anita Anand", "zh": "阿妮塔·阿南德"}
+          "name": {"en": "Anita Anand", "zh": "阿妮塔·阿南德"},
+          "portrait_asset": "portraits/ca_anita_anand",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Anita_Anand,_December_2025_(P-068488_00-05)_(cropped).jpg", "author": "Jennifer Jacquemart / European Commission / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "François-Philippe Champagne", "zh": "弗朗索瓦-菲利普·商鹏飞"}
+          "name": {"en": "François-Philippe Champagne", "zh": "弗朗索瓦-菲利普·商鹏飞"},
+          "portrait_asset": "portraits/ca_francois_philippe_champagne",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois-Philippe_Champagne,_2017_(cropped).jpg", "author": "Reinis Inkēns, Saeimas Administrācija", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
+          ]
         }
       },
       "military": {
         "high_command": {
-          "name": {"en": "Jennie Carignan", "zh": "珍妮·卡里尼昂"}
+          "name": {"en": "Jennie Carignan", "zh": "珍妮·卡里尼昂"},
+          "portrait_asset": "portraits/ca_jennie_carignan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:General_Jennie_Carignan_in_2024_(cropped).jpg", "author": "Chairman of the Joint Chiefs of Staff", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       },
       "summary": {"en": "Mark Carney leads a Liberal minority government following the federal election. Ottawa is responding to US tariffs and trying to dismantle barriers to trade between provinces.", "zh": "卡尼领导的自由党在联邦大选后组建少数政府。如何应对美国关税并减少省际贸易壁垒，成为渥太华的经济议题。"},
@@ -1086,13 +1303,21 @@
     },
     "CAB": {
       "leader": {
-        "name": {"en": "Cabinda Provincial Government", "zh": "卡宾达省政府"}
+        "name": {"en": "Cabinda Provincial Government", "zh": "卡宾达省政府"},
+        "portrait_asset": "portraits/cab_cabinda_provincial_government",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Province_of_Cabinda.svg", "author": "Province of Cabinda", "license": "PD-Angola", "emblem": true}
+        ]
       },
       "ideology": "neutrality"
     },
     "CAT": {
       "leader": {
-        "name": {"en": "Salvador Illa", "zh": "萨尔瓦多·伊利亚"}
+        "name": {"en": "Salvador Illa", "zh": "萨尔瓦多·伊利亚"},
+        "portrait_asset": "portraits/cat_salvador_illa",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Salvador_Illa_i_Roca,_President_de_la_Generalitat_de_Catalunya_(cropped).png", "author": "Generalitat de Catalunya", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+        ]
       },
       "parties": [
         {
@@ -1125,7 +1350,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Judith Suminwa Tuluka", "zh": "朱迪丝·苏明瓦·图卢卡"}
+          "name": {"en": "Judith Suminwa Tuluka", "zh": "朱迪丝·苏明瓦·图卢卡"},
+          "portrait_asset": "portraits/cd_judith_suminwa_tuluka",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_DRC_Judith_Suminwa_Tuluka_(2025)_(cropped).jpg", "author": "首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -1150,7 +1379,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Anatole Collinet Makosso", "zh": "阿纳托尔·科利内·马科索"}
+          "name": {"en": "Anatole Collinet Makosso", "zh": "阿纳托尔·科利内·马科索"},
+          "portrait_asset": "portraits/cg_anatole_collinet_makosso",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Anatole_Collinet_Makosso_-_2023_(cropped).jpg", "author": "Michele Spatari / European Union, 2023 / EC - Audiovisual Service / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -1165,7 +1398,11 @@
     },
     "CHR": {
       "leader": {
-        "name": {"en": "Chinland Council", "zh": "钦邦委员会"}
+        "name": {"en": "Chinland Council", "zh": "钦邦委员会"},
+        "portrait_asset": "portraits/chr_chinland_council",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Chin_National_Front.svg", "author": "Albert Poliakoff", "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "emblem": true}
+        ]
       },
       "parties": [],
       "ideology": "neutrality"
@@ -1225,7 +1462,11 @@
           "portrait": "gfx/leaders/PRC/Wang_Yi.png"
         },
         "economy_minister": {
-          "name": {"en": "Lan Fo'an", "zh": "蓝佛安"}
+          "name": {"en": "Lan Fo'an", "zh": "蓝佛安"},
+          "portrait_asset": "portraits/cn_lan_fo_an",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Yallen_Lan_meeting_2024(crop).jpg", "author": "U.S. Department of Treasury", "license": "Public domain"}
+          ]
         },
         "security_minister": {
           "name": {"en": "Wang Xiaohong", "zh": "王小洪"},
@@ -1259,7 +1500,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Francia Márquez", "zh": "弗朗西亚·马尔克斯"}
+          "name": {"en": "Francia Márquez", "zh": "弗朗西亚·马尔克斯"},
+          "portrait_asset": "portraits/co_francia_marquez",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vicepresidenta_Francia_M%C3%A1rquez_en_su_despacho.jpg", "author": "Andrés Castilla", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -1293,7 +1538,11 @@
       },
       "cabinet": {
         "foreign_minister": {
-          "name": {"en": "Arnoldo André Tinoco", "zh": "阿诺尔多·安德烈·蒂诺科"}
+          "name": {"en": "Arnoldo André Tinoco", "zh": "阿诺尔多·安德烈·蒂诺科"},
+          "portrait_asset": "portraits/cr_arnoldo_andre_tinoco",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Ministro_de_Relaciones_Exteriores_y_Culto_Arnoldo_Andr%C3%A9_Tinoco.jpg", "author": "Presidencia de la República de Costa Rica", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -1304,13 +1553,21 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Manuel Marrero Cruz", "zh": "曼努埃尔·马雷罗·克鲁斯"}
+          "name": {"en": "Manuel Marrero Cruz", "zh": "曼努埃尔·马雷罗·克鲁斯"},
+          "portrait_asset": "portraits/cu_manuel_marrero_cruz",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Manuel_Marrero_Cruz_before_the_funeral_of_Shinzo_Abe.jpg", "author": "内閣官房内閣広報室 / 首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "CV": {
       "leader": {
-        "name": {"en": "Ulisses Correia e Silva", "zh": "乌利塞斯·科雷亚·席尔瓦"}
+        "name": {"en": "Ulisses Correia e Silva", "zh": "乌利塞斯·科雷亚·席尔瓦"},
+        "portrait_asset": "portraits/cv_ulisses_correia_e_silva",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Ulisses_Correia_e_Silva_2024.jpg", "author": "The White House", "license": "Public domain"}
+        ]
       },
       "parties": [
         {
@@ -1331,7 +1588,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "José Maria Neves", "zh": "若泽·马里亚·内韦斯"}
+          "name": {"en": "José Maria Neves", "zh": "若泽·马里亚·内韦斯"},
+          "portrait_asset": "portraits/cv_jose_maria_neves",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Maria_Neves,_2023.jpg", "author": "Ricardo Stuckert of Palácio do Planalto (Palace of Planalto, workplace of Brazilian president)", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       }
     },
@@ -1344,7 +1605,11 @@
       "ideology": "democratic",
       "cabinet": {
         "foreign_minister": {
-          "name": {"en": "Constantinos Kombos", "zh": "康斯坦丁诺斯·孔博斯"}
+          "name": {"en": "Constantinos Kombos", "zh": "康斯坦丁诺斯·孔博斯"},
+          "portrait_asset": "portraits/cy_constantinos_kombos",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:2026_Constantinos_Kombos_(cropped).jpg", "author": "Foreign, Commonwealth & Development Office", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -1384,7 +1649,11 @@
     },
     "DAG": {
       "leader": {
-        "name": {"en": "Sergey Melikov", "zh": "谢尔盖·梅利科夫"}
+        "name": {"en": "Sergey Melikov", "zh": "谢尔盖·梅利科夫"},
+        "portrait_asset": "portraits/dag_sergey_melikov",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BB%D0%B0%D0%B2%D0%B0_%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B8_%D0%94%D0%B0%D0%B3%D0%B5%D1%81%D1%82%D0%B0%D0%BD_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9C%D0%B5%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2_(cropped).jpg", "author": "Пресс-служба Главы Республики Дагестан / President.e-dag.ru", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+        ]
       },
       "flag": "hgo:DAG",
       "parties": [],
@@ -1402,16 +1671,32 @@
           "portrait": "gfx/leaders/GER/GER_frank_walter_steinmeier.png"
         },
         "deputy": {
-          "name": {"en": "Lars Klingbeil", "zh": "拉尔斯·克林拜尔"}
+          "name": {"en": "Lars Klingbeil", "zh": "拉尔斯·克林拜尔"},
+          "portrait_asset": "portraits/de_lars_klingbeil",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/interface/ideas/GER/advisors/GER_lars_klingbeil_eco.png"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Johann Wadephul", "zh": "约翰·瓦德富尔"}
+          "name": {"en": "Johann Wadephul", "zh": "约翰·瓦德富尔"},
+          "portrait_asset": "portraits/de_johann_wadephul",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Foreign_Secretary_David_Lammy_meets_with_German_Foreign_Minister_(54661093118)_(cropped).jpg", "author": "Foreign, Commonwealth & Development Office", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Katherina Reiche", "zh": "卡特琳娜·赖歇"}
+          "name": {"en": "Katherina Reiche", "zh": "卡特琳娜·赖歇"},
+          "portrait_asset": "portraits/de_katherina_reiche",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Informal_meeting_of_energy_ministers_-_54516706484_(cropped).jpg", "author": "Polish presidency of the Council of the EU 2025", "license": "Public domain"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Alexander Dobrindt", "zh": "亚历山大·多布林特"}
+          "name": {"en": "Alexander Dobrindt", "zh": "亚历山大·多布林特"},
+          "portrait_asset": "portraits/de_alexander_dobrindt",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Visit_of_Magnus_Brunner,_European_Commissioner,_to_Germany._14_(cropped).jpg", "author": "Adam Berry / European Union, 2025 / C - Audiovisual Service / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "military": {
@@ -1471,20 +1756,36 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Abdoulkader Kamil Mohamed", "zh": "阿卜杜勒卡德尔·卡米勒·穆罕默德"}
+          "name": {"en": "Abdoulkader Kamil Mohamed", "zh": "阿卜杜勒卡德尔·卡米勒·穆罕默德"},
+          "portrait_asset": "portraits/dj_abdoulkader_kamil_mohamed",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Abdoulkader_Kamil_Mohamed_at_Erdo%C4%9Fan%27s_inauguration_2023.png", "author": "The President's Office, Maldives / The President's Office of the Republic of Maldives", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "DK": {
       "leader": {
-        "name": {"en": "Mette Frederiksen", "zh": "梅特·弗雷泽里克森"}
+        "name": {"en": "Mette Frederiksen", "zh": "梅特·弗雷泽里克森"},
+        "portrait_asset": "portraits/dk_mette_frederiksen",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Mette_Frederiksen_by_Christian_Ursilva_(2026).jpg", "author": "Christian Ursilva", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Frederik X", "zh": "腓特烈十世"}
+          "name": {"en": "Frederik X", "zh": "腓特烈十世"},
+          "portrait_asset": "portraits/dk_frederik_x",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_den_frederick_x_char.webp"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Lars Løkke Rasmussen", "zh": "拉尔斯·勒克·拉斯穆森"}
+          "name": {"en": "Lars Løkke Rasmussen", "zh": "拉尔斯·勒克·拉斯穆森"},
+          "portrait_asset": "portraits/dk_lars_lkke_rasmussen",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Lars_L%C3%B8kke_Rasmussen_by_Christian_Ursilva_(2025).jpg", "author": "Christian Ursilva from København, Danmark", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -1518,7 +1819,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Sifi Ghrieb", "zh": "西菲·格里布"}
+          "name": {"en": "Sifi Ghrieb", "zh": "西菲·格里布"},
+          "portrait_asset": "portraits/dz_sifi_ghrieb",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Sifi_Ghrieb,_August_2026.png", "author": "Algeria Press Service / ALGÉRIE PRESSE SERVICE وكالة الأنباء الجزائرية", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -1547,11 +1852,19 @@
     },
     "EE": {
       "leader": {
-        "name": {"en": "Kristen Michal", "zh": "克里斯滕·米哈尔"}
+        "name": {"en": "Kristen Michal", "zh": "克里斯滕·米哈尔"},
+        "portrait_asset": "portraits/ee_kristen_michal",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Kristen_Michal_in_2026.jpg", "author": "Stenbocki maja", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Alar Karis", "zh": "阿拉尔·卡里斯"}
+          "name": {"en": "Alar Karis", "zh": "阿拉尔·卡里斯"},
+          "portrait_asset": "portraits/ee_alar_karis",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Alar_Karis,_February_18,_2026_(cropped).jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+          ]
         }
       },
       "parties": [
@@ -1584,7 +1897,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mostafa Madbouly", "zh": "穆斯塔法·马德布利"}
+          "name": {"en": "Mostafa Madbouly", "zh": "穆斯塔法·马德布利"},
+          "portrait_asset": "portraits/eg_mostafa_madbouly",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mostafa_Madbouly_(cropped).jpg", "author": "Office of the Prime Minister of Egypt", "license": "Public domain"}
+          ]
         }
       },
       "parties": [],
@@ -1613,7 +1930,11 @@
           "portrait": "gfx/leaders/SPR/Felipe_VI.png"
         },
         "foreign_minister": {
-          "name": {"en": "José Manuel Albares", "zh": "何塞·曼努埃尔·阿尔瓦雷斯"}
+          "name": {"en": "José Manuel Albares", "zh": "何塞·曼努埃尔·阿尔瓦雷斯"},
+          "portrait_asset": "portraits/es_jose_manuel_albares",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Jos%C3%A9_Manuel_Albares,_2025_(cropped).jpg", "author": "Pool Moncloa / Fernando Calvo / Ministry of the Presidency. Government of Spain", "license": "Attribution"}
+          ]
         }
       }
     },
@@ -1624,13 +1945,21 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Taye Atske Selassie", "zh": "塔耶·阿茨克·塞拉西"}
+          "name": {"en": "Taye Atske Selassie", "zh": "塔耶·阿茨克·塞拉西"},
+          "portrait_asset": "portraits/et_taye_atske_selassie",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Taye_Atske_Selassie_MFA_Portrait.jpg", "author": "Ministry of Foreign Affairs of Ethiopia", "license": "Public domain"}
+          ]
         }
       }
     },
     "EUS": {
       "leader": {
-        "name": {"en": "Imanol Pradales", "zh": "伊马诺尔·普拉达莱斯"}
+        "name": {"en": "Imanol Pradales", "zh": "伊马诺尔·普拉达莱斯"},
+        "portrait_asset": "portraits/eus_imanol_pradales",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Imanol_Pradales.jpg", "author": "Gobierno Vasco (Irekia)", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+        ]
       },
       "parties": [
         {
@@ -1657,7 +1986,11 @@
     },
     "FI": {
       "leader": {
-        "name": {"en": "Petteri Orpo", "zh": "彼得里·奥尔波"}
+        "name": {"en": "Petteri Orpo", "zh": "彼得里·奥尔波"},
+        "portrait_asset": "portraits/fi_petteri_orpo",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Petteri-Orpo-01_(cropped).jpg", "author": "Lauri Heikkinen, valtioneuvoston kanslia", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -1665,7 +1998,11 @@
           "portrait": "gfx/leaders/FIN/FIN_Alexander_Stubb.png"
         },
         "foreign_minister": {
-          "name": {"en": "Elina Valtonen", "zh": "埃利娜·瓦尔托宁"}
+          "name": {"en": "Elina Valtonen", "zh": "埃利娜·瓦尔托宁"},
+          "portrait_asset": "portraits/fi_elina_valtonen",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:2026_Elina_Valtonen_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         }
       },
       "parties": [
@@ -1693,7 +2030,11 @@
     },
     "FK": {
       "leader": {
-        "name": {"en": "Executive Council of the Falkland Islands", "zh": "福克兰群岛行政委员会"}
+        "name": {"en": "Executive Council of the Falkland Islands", "zh": "福克兰群岛行政委员会"},
+        "portrait_asset": "portraits/fk_executive_council_of_the_falkland_islands",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/f_fal_eng.webp", "emblem": true}
+        ]
       },
       "flag": "hgo:FAL_ENG",
       "ideology": "democratic"
@@ -1701,6 +2042,10 @@
     "FLA": {
       "leader": {
         "name": {"en": "Matthias Diependaele", "zh": "马蒂亚斯·迪彭达勒"},
+        "portrait_asset": "portraits/fla_matthias_diependaele",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:2Photographers_Matthias_Diependaele.jpg", "author": "Jürgen de Witte", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ],
         "title": {"en": "Minister-President of Flanders", "zh": "佛兰德大区首席大臣"}
       },
       "parties": [
@@ -1734,7 +2079,11 @@
     },
     "FO": {
       "leader": {
-        "name": {"en": "Aksel V. Johannesen", "zh": "阿克塞尔·约翰内森"}
+        "name": {"en": "Aksel V. Johannesen", "zh": "阿克塞尔·约翰内森"},
+        "portrait_asset": "portraits/fo_aksel_v_johannesen",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:2025_Aksel_Johannesen_-_(cropped).jpg", "author": "Arlington National Cemetery", "license": "Public domain"}
+        ]
       },
       "flag": "hgo:FAR",
       "parties": [
@@ -1778,7 +2127,11 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Fabien Mandon", "zh": "法比安·芒东"}
+          "name": {"en": "Fabien Mandon", "zh": "法比安·芒东"},
+          "portrait_asset": "portraits/fr_fabien_mandon",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Chef_d%27%C3%A9tat-major_des_arm%C3%A9es_Fabien_Andr%C3%A9_Herv%C3%A9_Mandon.jpg", "author": "État-Major des Armées – Cabinet Communication", "license": "Licence Ouverte", "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence"}
+          ]
         }
       },
       "summary": {"en": "Emmanuel Macron enters the latter part of his presidency without a stable majority in the National Assembly. Sébastien Lecornu needs opposition support or abstentions to get budgets through.", "zh": "马克龙的总统任期进入后半段，国民议会没有稳定多数。勒科尔尼政府必须在预算表决中争取反对派支持或弃权。"},
@@ -1810,7 +2163,11 @@
     },
     "GAG": {
       "leader": {
-        "name": {"en": "Executive Committee of Gagauzia", "zh": "加告兹自治地区执行委员会"}
+        "name": {"en": "Executive Committee of Gagauzia", "zh": "加告兹自治地区执行委员会"},
+        "portrait_asset": "portraits/gag_executive_committee_of_gagauzia",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Flag_of_Gagauzia.svg", "author": "Urmas", "license": "CC BY-SA 2.5", "license_url": "https://creativecommons.org/licenses/by-sa/2.5/", "emblem": true}
+        ]
       },
       "ideology": "democratic"
     },
@@ -1838,15 +2195,27 @@
           "portrait": "gfx/interface/ideas/ENG/advisors/Eco/ENG_rachel_reeves.png"
         },
         "security_minister": {
-          "name": {"en": "Shabana Mahmood", "zh": "沙巴娜·马哈茂德"}
+          "name": {"en": "Shabana Mahmood", "zh": "沙巴娜·马哈茂德"},
+          "portrait_asset": "portraits/gb_shabana_mahmood",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Shabana_Mahmood_Official_Cabinet_Portrait,_September_2025_(cropped).jpg", "author": "Lauren Hurley / No 10 Downing Street", "license": "OGL 3", "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3"}
+          ]
         }
       },
       "military": {
         "high_command": {
-          "name": {"en": "Richard Knighton", "zh": "理查德·奈顿"}
+          "name": {"en": "Richard Knighton", "zh": "理查德·奈顿"},
+          "portrait_asset": "portraits/gb_richard_knighton",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Air_Chief_Marshal_Sir_Rich_Knighton_2024.jpg", "author": "Andrew Wheeler", "license": "OGL 3", "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3"}
+          ]
         },
         "army_chief": {
-          "name": {"en": "Roly Walker", "zh": "罗利·沃克"}
+          "name": {"en": "Roly Walker", "zh": "罗利·沃克"},
+          "portrait_asset": "portraits/gb_roly_walker",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Lt._Gen._Sir_Charles_Roland_Vincent_Walker_(cropped).jpg", "author": "Leroy Council", "license": "Public domain"}
+          ]
         }
       },
       "summary": {"en": "Labour's Commons majority gives Keir Starmer room to pursue his NHS and housing agenda. Devolution gives Scotland, Wales and Northern Ireland substantial discretion over these services.", "zh": "工党凭借下院多数推进公共医疗和住房建设议程。苏格兰、威尔士和北爱尔兰的权力下放，使这些政策在各地的实施方式有所不同。"},
@@ -1890,7 +2259,11 @@
     },
     "GBT": {
       "leader": {
-        "name": {"en": "Government of Gilgit-Baltistan", "zh": "吉尔吉特-巴尔蒂斯坦政府"}
+        "name": {"en": "Government of Gilgit-Baltistan", "zh": "吉尔吉特-巴尔蒂斯坦政府"},
+        "portrait_asset": "portraits/gbt_government_of_gilgit_baltistan",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Gilgit-Baltistan.png", "author": "Government of Gilgit Baltistan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "emblem": true}
+        ]
       },
       "ideology": "neutrality"
     },
@@ -1901,20 +2274,32 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Mikheil Kavelashvili", "zh": "米哈伊尔·卡韦拉什维利"}
+          "name": {"en": "Mikheil Kavelashvili", "zh": "米哈伊尔·卡韦拉什维利"},
+          "portrait_asset": "portraits/ge_mikheil_kavelashvili",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mikheil_Kavelashvili_-_President_of_Georgia.jpg", "author": "Giorgi Abdaladze / President.ge", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "GF": {
       "leader": {
-        "name": {"en": "Gabriel Serville", "zh": "加布里埃尔·塞维尔"}
+        "name": {"en": "Gabriel Serville", "zh": "加布里埃尔·塞维尔"},
+        "portrait_asset": "portraits/gf_gabriel_serville",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Gabriel_Serville_(cropped).jpg", "author": "Jean-Luc Hauser", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "flag": "FRA",
       "ideology": "democratic"
     },
     "GG": {
       "leader": {
-        "name": {"en": "Lindsay de Sausmarez", "zh": "林赛·德索斯马雷"}
+        "name": {"en": "Lindsay de Sausmarez", "zh": "林赛·德索斯马雷"},
+        "portrait_asset": "portraits/gg_lindsay_de_sausmarez",
+        "portrait_credits": [
+          {"source": "https://parliament.gg/members-and-constitution/people/lindsay-de-sausmarez", "illustration": true}
+        ]
       },
       "ideology": "democratic"
     },
@@ -1942,13 +2327,21 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Jane Naana Opoku-Agyemang", "zh": "简·娜娜·奥波库-阿杰芒"}
+          "name": {"en": "Jane Naana Opoku-Agyemang", "zh": "简·娜娜·奥波库-阿杰芒"},
+          "portrait_asset": "portraits/gh_jane_naana_opoku_agyemang",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Jane_Naana_Opoku-Agyemang.jpg", "author": "Richest Kid", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
     "GL": {
       "leader": {
-        "name": {"en": "Jens-Frederik Nielsen", "zh": "延斯-弗雷德里克·尼尔森"}
+        "name": {"en": "Jens-Frederik Nielsen", "zh": "延斯-弗雷德里克·尼尔森"},
+        "portrait_asset": "portraits/gl_jens_frederik_nielsen",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Jens-Frederik_Nielsen_by_Christian_Ursilva.jpg", "author": "Christian Ursilva", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "flag": "base:GRN_democratic",
       "parties": [
@@ -1989,13 +2382,21 @@
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Amadou Oury Bah", "zh": "阿马杜·乌里·巴"}
+          "name": {"en": "Amadou Oury Bah", "zh": "阿马杜·乌里·巴"},
+          "portrait_asset": "portraits/gn_amadou_oury_bah",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Bah_Oury_(cropped2).jpg", "author": "GdMrjess", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       }
     },
     "GP": {
       "leader": {
-        "name": {"en": "Ary Chalus", "zh": "阿里·沙吕斯"}
+        "name": {"en": "Ary Chalus", "zh": "阿里·沙吕斯"},
+        "portrait_asset": "portraits/gp_ary_chalus",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:DeputeXIVeLegVeRep-Ary_Chalus2.jpg", "author": "LeCardinal, CC-BY.", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "flag": "FRA",
       "ideology": "democratic"
@@ -2007,7 +2408,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Manuel Osa Nsue Nsua", "zh": "曼努埃尔·奥萨·恩苏埃·恩苏阿"}
+          "name": {"en": "Manuel Osa Nsue Nsua", "zh": "曼努埃尔·奥萨·恩苏埃·恩苏阿"},
+          "portrait_asset": "portraits/gq_manuel_osa_nsue_nsua",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Manuel_Osa_Nsue_Nsua_(cropped).jpg", "author": "Cabinet Public Relations Office of the Cabinet Secretariat / 首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -2018,13 +2423,21 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Konstantinos Tasoulas", "zh": "康斯坦丁诺斯·塔苏拉斯"}
+          "name": {"en": "Konstantinos Tasoulas", "zh": "康斯坦丁诺斯·塔苏拉斯"},
+          "portrait_asset": "portraits/gr_konstantinos_tasoulas",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_gre_konstantinos_tsoulas.webp"}
+          ]
         }
       }
     },
     "GS": {
       "leader": {
-        "name": {"en": "Government of South Georgia and the South Sandwich Islands", "zh": "南乔治亚和南桑威奇群岛政府"}
+        "name": {"en": "Government of South Georgia and the South Sandwich Islands", "zh": "南乔治亚和南桑威奇群岛政府"},
+        "portrait_asset": "portraits/gs_government_of_south_georgia_and_the_south_sandwich_islands",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Coat_of_arms_of_South_Georgia_and_the_South_Sandwich_Islands.svg", "author": "PavelD", "license": "Public domain", "emblem": true}
+        ]
       },
       "ideology": "democratic"
     },
@@ -2053,7 +2466,11 @@
     },
     "GW": {
       "leader": {
-        "name": {"en": "Horta N'Tam", "zh": "奥尔塔·恩塔姆"}
+        "name": {"en": "Horta N'Tam", "zh": "奥尔塔·恩塔姆"},
+        "portrait_asset": "portraits/gw_horta_n_tam",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Le_Tchad_c%C3%A9l%C3%A8bre_ce_mardi_11_ao%C3%BBt_2026_le_66%E1%B5%89_anniversaire_101_(cropped).jpg", "author": "Abakar B", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+        ]
       },
       "parties": [],
       "ideology": "neutrality"
@@ -2084,17 +2501,33 @@
     "HK": {
       "leader": {
         "name": {"en": "John Lee Ka-chiu", "zh": "李家超"},
+        "portrait_asset": "portraits/hk_john_lee_ka_chiu",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Inmediahk_-_John_Lee_2023_(cropped).jpg", "author": "inmediahk", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
+        ],
         "title": {"en": "Chief Executive", "zh": "行政长官"}
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Eric Chan Kwok-ki", "zh": "陈国基"}
+          "name": {"en": "Eric Chan Kwok-ki", "zh": "陈国基"},
+          "portrait_asset": "portraits/hk_eric_chan_kwok_ki",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Eric_Chan_Kwok-ki_2023_(cropped).jpg", "author": "inmediahk", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Paul Chan Mo-po", "zh": "陈茂波"}
+          "name": {"en": "Paul Chan Mo-po", "zh": "陈茂波"},
+          "portrait_asset": "portraits/hk_paul_chan_mo_po",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Paul_Chan_Mo-po_20260219.jpg", "author": "Will629", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Chris Tang Ping-keung", "zh": "邓炳强"}
+          "name": {"en": "Chris Tang Ping-keung", "zh": "邓炳强"},
+          "portrait_asset": "portraits/hk_chris_tang_ping_keung",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Tang_Ping-keung_20201012.jpg", "author": "中国新闻网", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+          ]
         }
       },
       "parties": [],
@@ -2130,7 +2563,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Mahdi al-Mashat", "zh": "迈赫迪·马沙特"}
+          "name": {"en": "Mahdi al-Mashat", "zh": "迈赫迪·马沙特"},
+          "portrait_asset": "portraits/hou_mahdi_al_mashat",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mehdi_Al_Mashat3_(cropped).png", "author": "Aden TV", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+          ]
         }
       },
       "parties": [],
@@ -2138,7 +2575,11 @@
     },
     "HR": {
       "leader": {
-        "name": {"en": "Andrej Plenković", "zh": "安德烈·普连科维奇"}
+        "name": {"en": "Andrej Plenković", "zh": "安德烈·普连科维奇"},
+        "portrait_asset": "portraits/hr_andrej_plenkovic",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Andrej_Plenkovi%C4%87.jpg", "author": "© European Union 2024 - Source : European Commission / © European Union, 1998 – 2026", "license": "Attribution"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -2149,13 +2590,21 @@
     },
     "HT": {
       "leader": {
-        "name": {"en": "Transitional Presidential Council", "zh": "海地过渡总统委员会"}
+        "name": {"en": "Transitional Presidential Council", "zh": "海地过渡总统委员会"},
+        "portrait_asset": "portraits/ht_transitional_presidential_council",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/f_hai.webp", "emblem": true}
+        ]
       },
       "parties": [],
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Alix Didier Fils-Aimé", "zh": "阿利克斯·迪迪埃·菲斯-艾梅"}
+          "name": {"en": "Alix Didier Fils-Aimé", "zh": "阿利克斯·迪迪埃·菲斯-艾梅"},
+          "portrait_asset": "portraits/ht_alix_didier_fils_aime",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:2026_Alix_Didier_Fils-Aim%C3%A9_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         }
       }
     },
@@ -2166,10 +2615,18 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Tamás Sulyok", "zh": "舒尤克·陶马什"}
+          "name": {"en": "Tamás Sulyok", "zh": "舒尤克·陶马什"},
+          "portrait_asset": "portraits/hu_tamas_sulyok",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Sulyok_Tam%C3%A1s_hivatalos_portr%C3%A9ja_(cropped).jpg", "author": "Sándor Palota", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Péter Szijjártó", "zh": "西雅尔多·彼得"}
+          "name": {"en": "Péter Szijjártó", "zh": "西雅尔多·彼得"},
+          "portrait_asset": "portraits/hu_peter_szijjarto",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:P%C3%A9ter_Szijj%C3%A1rt%C3%B3_in_2025_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         }
       },
       "parties": [
@@ -2198,10 +2655,18 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Gibran Rakabuming Raka", "zh": "吉布兰·拉卡布明·拉卡"}
+          "name": {"en": "Gibran Rakabuming Raka", "zh": "吉布兰·拉卡布明·拉卡"},
+          "portrait_asset": "portraits/id_gibran_rakabuming_raka",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gibran_Rakabuming_2024_official_portrait.jpg", "author": "Darwis Triadi & Ministry of State Secretariat", "license": "Public domain"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Sugiono", "zh": "苏吉约诺"}
+          "name": {"en": "Sugiono", "zh": "苏吉约诺"},
+          "portrait_asset": "portraits/id_sugiono",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Sugiono,_Menteri_Luar_Negeri_Indonesia_(cropped).jpg", "author": "Ministry of Foreign Affairs of Indonesia", "license": "Public domain"}
+          ]
         }
       },
       "summary": {"en": "Prabowo Subianto governs through a broad coalition and has made free nutritious meals a flagship programme. Investment in nickel processing and uneven development across the archipelago shape fiscal and industrial policy.", "zh": "普拉博沃政府以大联盟为基础，把免费营养餐列为旗舰项目。镍矿加工投资与群岛各地发展不均，共同影响财政和产业政策。"},
@@ -2229,29 +2694,57 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Agus Subiyanto", "zh": "阿古斯·苏比延托"}
+          "name": {"en": "Agus Subiyanto", "zh": "阿古斯·苏比延托"},
+          "portrait_asset": "portraits/id_agus_subiyanto",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Panglima_TNI_Jenderal_TNI_Agus_Subiyanto.jpg", "author": "Indonesian National Armed Forces", "license": "Public domain"}
+          ]
         },
         "army_chief": {
-          "name": {"en": "Maruli Simanjuntak", "zh": "马鲁利·西曼俊塔克"}
+          "name": {"en": "Maruli Simanjuntak", "zh": "马鲁利·西曼俊塔克"},
+          "portrait_asset": "portraits/id_maruli_simanjuntak",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Kasad_Jenderal_TNI_Maruli_Simanjuntak.jpg", "author": "Indonesian Army Information Services", "license": "Public domain"}
+          ]
         },
         "navy_chief": {
-          "name": {"en": "Muhammad Ali", "zh": "穆罕默德·阿里"}
+          "name": {"en": "Muhammad Ali", "zh": "穆罕默德·阿里"},
+          "portrait_asset": "portraits/id_muhammad_ali",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:KASAL,Laksamana_TNI_Muhammad_Ali.jpg", "author": "Indonesian Navy Information Service", "license": "Public domain"}
+          ]
         },
         "air_chief": {
-          "name": {"en": "Mohamad Tonny Harjono", "zh": "穆罕默德·托尼·哈尔约诺"}
+          "name": {"en": "Mohamad Tonny Harjono", "zh": "穆罕默德·托尼·哈尔约诺"},
+          "portrait_asset": "portraits/id_mohamad_tonny_harjono",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Kasau_Marsekal_TNI_Mohamad_Tonny_Harjono.jpg", "author": "Indonesian Air Force Information Service", "license": "Public domain"}
+          ]
         }
       }
     },
     "IE": {
       "leader": {
-        "name": {"en": "Micheál Martin", "zh": "米歇尔·马丁"}
+        "name": {"en": "Micheál Martin", "zh": "米歇尔·马丁"},
+        "portrait_asset": "portraits/ie_micheal_martin",
+        "portrait_credits": [
+          {"source": "workshop/394360/2142407679/gfx/leaders/APF/Portrait_Ireland_Micheal_Martin.png"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Catherine Connolly", "zh": "凯瑟琳·康诺利"}
+          "name": {"en": "Catherine Connolly", "zh": "凯瑟琳·康诺利"},
+          "portrait_asset": "portraits/ie_catherine_connolly",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Official_Photograph_of_President_Catherine_Connolly_(cropped).jpg", "author": "Unknown authorUnknown author", "license": "Public domain"}
+          ]
         },
         "deputy": {
-          "name": {"en": "Simon Harris", "zh": "西蒙·哈里斯"}
+          "name": {"en": "Simon Harris", "zh": "西蒙·哈里斯"},
+          "portrait_asset": "portraits/ie_simon_harris",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Official_Photograph_of_T%C3%A1naiste_Simon_Harris_(cropped).jpg", "author": "Unknown authorUnknown author", "license": "Public domain"}
+          ]
         }
       },
       "parties": [
@@ -2288,21 +2781,37 @@
           "portrait": "gfx/leaders/ISR/Isaac Herzog.png"
         },
         "foreign_minister": {
-          "name": {"en": "Gideon Sa'ar", "zh": "吉德翁·萨尔"}
+          "name": {"en": "Gideon Sa'ar", "zh": "吉德翁·萨尔"},
+          "portrait_asset": "portraits/il_gideon_sa_ar",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gideon_Saar_new.jpg", "author": "Sharon Gabay", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Bezalel Smotrich", "zh": "贝扎莱尔·斯莫特里赫"}
+          "name": {"en": "Bezalel Smotrich", "zh": "贝扎莱尔·斯莫特里赫"},
+          "portrait_asset": "portraits/il_bezalel_smotrich",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Bezalel_Smotrich.jpg", "author": "Avi Ohayon / Government Press Office of Israel", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
+          ]
         }
       },
       "military": {
         "high_command": {
-          "name": {"en": "Eyal Zamir", "zh": "埃亚勒·扎米尔"}
+          "name": {"en": "Eyal Zamir", "zh": "埃亚勒·扎米尔"},
+          "portrait_asset": "portraits/il_eyal_zamir",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Eyal_Zamir-RAV_ALUF.jpg", "author": "IDF Spokesperson's Unit photographer", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
+          ]
         }
       }
     },
     "IM": {
       "leader": {
-        "name": {"en": "Alfred Cannan", "zh": "阿尔弗雷德·坎南"}
+        "name": {"en": "Alfred Cannan", "zh": "阿尔弗雷德·坎南"},
+        "portrait_asset": "portraits/im_alfred_cannan",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Alfred_Cannan,_2023.jpg", "author": "Alfred Cannan", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+        ]
       },
       "flag": "hgo:MNX",
       "ideology": "democratic"
@@ -2319,7 +2828,11 @@
           "portrait": "gfx/leaders/RAJ/Droupadi Murmu.png"
         },
         "foreign_minister": {
-          "name": {"en": "Subrahmanyam Jaishankar", "zh": "苏杰生"}
+          "name": {"en": "Subrahmanyam Jaishankar", "zh": "苏杰生"},
+          "portrait_asset": "portraits/in_subrahmanyam_jaishankar",
+          "portrait_credits": [
+            {"source": "workshop/394360/3717668738/gfx/interface/ideas/RAJ/sjaishankar.png"}
+          ]
         },
         "economy_minister": {
           "name": {"en": "Nirmala Sitharaman", "zh": "尼尔马拉·西塔拉曼"},
@@ -2332,7 +2845,11 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Anil Chauhan", "zh": "阿尼尔·乔汉"}
+          "name": {"en": "Anil Chauhan", "zh": "阿尼尔·乔汉"},
+          "portrait_asset": "portraits/in_anil_chauhan",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_raj_anil_chauhan.webp"}
+          ]
         },
         "army_chief": {
           "name": {"en": "Upendra Dwivedi", "zh": "乌彭德拉·德维维迪"},
@@ -2343,7 +2860,11 @@
           "portrait": "gfx/leaders/RAJ/Amar Preet Singh.png"
         },
         "navy_chief": {
-          "name": {"en": "Dinesh K. Tripathi", "zh": "迪内什·特里帕蒂"}
+          "name": {"en": "Dinesh K. Tripathi", "zh": "迪内什·特里帕蒂"},
+          "portrait_asset": "portraits/in_dinesh_k_tripathi",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/Leaders/RAJ/Dinesh Kumar Tripathi.png"}
+          ]
         }
       },
       "summary": {"en": "Narendra Modi relies on National Democratic Alliance partners for his third-term Lok Sabha majority. Expanding manufacturing employment and improving infrastructure are shared challenges for the union and state governments.", "zh": "莫迪在第三个任期依靠全国民主联盟伙伴维持人民院多数。扩大制造业就业和改善基础设施是中央与各邦共同面对的任务。"},
@@ -2377,7 +2898,11 @@
     },
     "ING": {
       "leader": {
-        "name": {"en": "Mahmud-Ali Kalimatov", "zh": "马哈茂德-阿里·卡利马托夫"}
+        "name": {"en": "Mahmud-Ali Kalimatov", "zh": "马哈茂德-阿里·卡利马托夫"},
+        "portrait_asset": "portraits/ing_mahmud_ali_kalimatov",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Mahmud-Ali_Kalimatov_(2019-06-26)_cropped.jpg", "author": "kremlin.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "flag": "hgo:ING",
       "parties": [],
@@ -2385,13 +2910,21 @@
     },
     "IO": {
       "leader": {
-        "name": {"en": "British Indian Ocean Territory Administration", "zh": "英属印度洋领地管理局"}
+        "name": {"en": "British Indian Ocean Territory Administration", "zh": "英属印度洋领地管理局"},
+        "portrait_asset": "portraits/io_british_indian_ocean_territory_administration",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Indian_Ocean_Territory_1990.svg", "author": "Caleb Moore", "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/", "emblem": true}
+        ]
       },
       "ideology": "neutrality"
     },
     "IQ": {
       "leader": {
-        "name": {"en": "Mohammed Shia' al-Sudani", "zh": "穆罕默德·希亚·苏达尼"}
+        "name": {"en": "Mohammed Shia' al-Sudani", "zh": "穆罕默德·希亚·苏达尼"},
+        "portrait_asset": "portraits/iq_mohammed_shia_al_sudani",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Iraq_Prime_Minister_Al-Sudani_(54266610408)_(cropped)(2).jpg", "author": "Number 10", "license": "OGL 3", "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -2399,7 +2932,11 @@
           "portrait": "gfx/leaders/IRQ/Abdul Latif Rashid.png"
         },
         "foreign_minister": {
-          "name": {"en": "Fuad Hussein", "zh": "福阿德·侯赛因"}
+          "name": {"en": "Fuad Hussein", "zh": "福阿德·侯赛因"},
+          "portrait_asset": "portraits/iq_fuad_hussein",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Fuad_Hussein_2025_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         }
       },
       "parties": [
@@ -2431,7 +2968,11 @@
           "portrait": "gfx/texticons/HoG/PER/PER_Masoud_Pezeshkian.png"
         },
         "foreign_minister": {
-          "name": {"en": "Abbas Araghchi", "zh": "阿巴斯·阿拉格齐"}
+          "name": {"en": "Abbas Araghchi", "zh": "阿巴斯·阿拉格齐"},
+          "portrait_asset": "portraits/ir_abbas_araghchi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Abbas_Araghchi_2026.jpg", "author": "Foreign Ministry of Oman", "license": "OGL-om 1.0", "license_url": "https://www.oman.om/en/home-footer-level/faq/open-government-licence-oman"}
+          ]
         }
       },
       "parties": [
@@ -2461,7 +3002,11 @@
     },
     "IS": {
       "leader": {
-        "name": {"en": "Kristrún Frostadóttir", "zh": "克里斯特伦·弗罗斯塔多蒂尔"}
+        "name": {"en": "Kristrún Frostadóttir", "zh": "克里斯特伦·弗罗斯塔多蒂尔"},
+        "portrait_asset": "portraits/is_kristrun_frostadottir",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:NYCW_2026_-_Kristr%C3%BAn_Frostad%C3%B3ttir_09_(cropped).jpg", "author": "Xuthoria", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -2504,13 +3049,25 @@
           "portrait": "gfx/leaders/ITA/ITA_sergio_mattarella.png"
         },
         "foreign_minister": {
-          "name": {"en": "Antonio Tajani", "zh": "安东尼奥·塔亚尼"}
+          "name": {"en": "Antonio Tajani", "zh": "安东尼奥·塔亚尼"},
+          "portrait_asset": "portraits/it_antonio_tajani",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Minister_Antonio_Tajani_2025.jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Giancarlo Giorgetti", "zh": "詹卡洛·焦尔杰蒂"}
+          "name": {"en": "Giancarlo Giorgetti", "zh": "詹卡洛·焦尔杰蒂"},
+          "portrait_asset": "portraits/it_giancarlo_giorgetti",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Giancarlo_Giorgetti_December_2023_(cropped).jpg", "author": "© European Union, 1998 – 2026", "license": "Attribution"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Matteo Piantedosi", "zh": "马泰奥·皮安泰多西"}
+          "name": {"en": "Matteo Piantedosi", "zh": "马泰奥·皮安泰多西"},
+          "portrait_asset": "portraits/it_matteo_piantedosi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Matteo_Piantedosi_Ministro_(cropped).png", "author": "Ministero dell'Interno / Ministero dell’Interno", "license": "CC BY 3.0 it", "license_url": "https://creativecommons.org/licenses/by/3.0/it/deed.en"}
+          ]
         }
       },
       "summary": {"en": "Giorgia Meloni's right-wing coalition governs with a parliamentary majority. High public debt limits its room to manoeuvre as it works to deliver EU recovery projects on schedule.", "zh": "梅洛尼领导的右翼联盟在议会执政。政府需要在高额公共债务约束下按期落实欧盟复苏基金项目。"},
@@ -2548,16 +3105,28 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Luciano Portolano", "zh": "卢恰诺·波尔托拉诺"}
+          "name": {"en": "Luciano Portolano", "zh": "卢恰诺·波尔托拉诺"},
+          "portrait_asset": "portraits/it_luciano_portolano",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gen._Luciano_PORTOLANO_(cropped).jpg", "author": "RobertoDS86", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         },
         "army_chief": {
-          "name": {"en": "Carmine Masiello", "zh": "卡尔米内·马谢洛"}
+          "name": {"en": "Carmine Masiello", "zh": "卡尔米内·马谢洛"},
+          "portrait_asset": "portraits/it_carmine_masiello",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:2025_Carmine_Masiello_(cropped).jpg", "author": "Arlington National Cemetery", "license": "Public domain"}
+          ]
         }
       }
     },
     "JE": {
       "leader": {
-        "name": {"en": "Lyndon Farnham", "zh": "林登·法纳姆"}
+        "name": {"en": "Lyndon Farnham", "zh": "林登·法纳姆"},
+        "portrait_asset": "portraits/je_lyndon_farnham",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Farnham_after_2024_CM_election.png", "author": "Saltywalrusprkl", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "ideology": "democratic"
     },
@@ -2575,7 +3144,11 @@
     },
     "JNK": {
       "leader": {
-        "name": {"en": "Omar Abdullah", "zh": "奥马尔·阿卜杜拉"}
+        "name": {"en": "Omar Abdullah", "zh": "奥马尔·阿卜杜拉"},
+        "portrait_asset": "portraits/jnk_omar_abdullah",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Omar_Abdullah,_Chief_Minister_of_Jammu_%26_Kashmir.jpg", "author": "Prime Minister's Office", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "ideology": "democratic"
     },
@@ -2586,7 +3159,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Jafar Hassan", "zh": "贾法尔·哈桑"}
+          "name": {"en": "Jafar Hassan", "zh": "贾法尔·哈桑"},
+          "portrait_asset": "portraits/jo_jafar_hassan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:HE_Jafar_Hassan_(cropped).jpg", "author": "رئاسة الوزراء", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -2602,10 +3179,18 @@
           "portrait": "gfx/leaders/JAP/JAP_naruhito.png"
         },
         "foreign_minister": {
-          "name": {"en": "Toshimitsu Motegi", "zh": "茂木敏充"}
+          "name": {"en": "Toshimitsu Motegi", "zh": "茂木敏充"},
+          "portrait_asset": "portraits/jp_toshimitsu_motegi",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/interface/ideas/JAP/ministers/JAP_toshimitsu_motegi_for.png"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Satsuki Katayama", "zh": "片山皋月"}
+          "name": {"en": "Satsuki Katayama", "zh": "片山皋月"},
+          "portrait_asset": "portraits/jp_satsuki_katayama",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Satsuki_Katayama,_Minister_of_Finance.jpg", "author": "Cabinet Public Relations Office of the Cabinet Secretariat / 首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "summary": {"en": "Sanae Takaichi leads a Liberal Democratic government in partnership with Nippon Ishin. Imported energy costs, real wages and an ageing population shape the budget debate.", "zh": "高市早苗领导自民党政府，与日本维新会合作。进口能源价格、实际工资和人口老龄化影响预算取舍。"},
@@ -2660,7 +3245,11 @@
     },
     "JUB": {
       "leader": {
-        "name": {"en": "Ahmed Mohamed Islam", "zh": "艾哈迈德·穆罕默德·伊斯兰"}
+        "name": {"en": "Ahmed Mohamed Islam", "zh": "艾哈迈德·穆罕默德·伊斯兰"},
+        "portrait_asset": "portraits/jub_ahmed_mohamed_islam",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Ahmed_Mohamed_Islam_Madobe_December_2020_(cropped).jpg", "author": "Government of Somalia", "license": "Public domain"}
+        ]
       },
       "flag": "hgo:JUB",
       "ideology": "democratic"
@@ -2689,10 +3278,18 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Kithure Kindiki", "zh": "基图雷·金迪基"}
+          "name": {"en": "Kithure Kindiki", "zh": "基图雷·金迪基"},
+          "portrait_asset": "portraits/ke_kithure_kindiki",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Kithure_Kindiki.jpg", "author": "Unknown authorUnknown author", "license": "Public domain"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Musalia Mudavadi", "zh": "穆萨利娅·穆达瓦迪"}
+          "name": {"en": "Musalia Mudavadi", "zh": "穆萨利娅·穆达瓦迪"},
+          "portrait_asset": "portraits/ke_musalia_mudavadi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Musalia_Mudavadi,_Prime_Cabinet_Secretary_and_Cabinet_Secretary_for_Foreign_and_Diaspora_Affairs_of_Kenya,_at_the_Department_of_State_in_Washington,_D.C._on_February_1,_2024_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         }
       }
     },
@@ -2720,7 +3317,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Adylbek Kasymaliev", "zh": "阿德尔别克·卡瑟马利耶夫"}
+          "name": {"en": "Adylbek Kasymaliev", "zh": "阿德尔别克·卡瑟马利耶夫"},
+          "portrait_asset": "portraits/kg_adylbek_kasymaliev",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Adylbek_Kasymaliev_(2024-14-05).jpg", "author": "Марсель Бадыкшин / Tatarstan.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -2823,23 +3424,39 @@
     },
     "KRG": {
       "leader": {
-        "name": {"en": "Masrour Barzani", "zh": "马斯鲁尔·巴尔扎尼"}
+        "name": {"en": "Masrour Barzani", "zh": "马斯鲁尔·巴尔扎尼"},
+        "portrait_asset": "portraits/krg_masrour_barzani",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Masrour_Masoud_2025_(cropped).jpg", "author": "DHSgov", "license": "Public domain"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Nechirvan Barzani", "zh": "内奇尔万·巴尔扎尼"}
+          "name": {"en": "Nechirvan Barzani", "zh": "内奇尔万·巴尔扎尼"},
+          "portrait_asset": "portraits/krg_nechirvan_barzani",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/leaders/KUR/KUR_nechirvan_idris_barzani.png"}
+          ]
         }
       }
     },
     "KW": {
       "leader": {
-        "name": {"en": "Mishal Al-Ahmad Al-Jaber Al-Sabah", "zh": "米沙勒·艾哈迈德·贾比尔·萨巴赫"}
+        "name": {"en": "Mishal Al-Ahmad Al-Jaber Al-Sabah", "zh": "米沙勒·艾哈迈德·贾比尔·萨巴赫"},
+        "portrait_asset": "portraits/kw_mishal_al_ahmad_al_jaber_al_sabah",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Emir_of_Kuwait_Sheikh_Mishal_Al-Ahmad_Al-Jaber_Al-Sabah.jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "parties": [],
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Ahmad Abdullah Al-Ahmad Al-Sabah", "zh": "艾哈迈德·阿卜杜拉·艾哈迈德·萨巴赫"}
+          "name": {"en": "Ahmad Abdullah Al-Ahmad Al-Sabah", "zh": "艾哈迈德·阿卜杜拉·艾哈迈德·萨巴赫"},
+          "portrait_asset": "portraits/kw_ahmad_abdullah_al_ahmad_al_sabah",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Ahmad_Al-Abdullah_Al-Sabah.jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+          ]
         }
       }
     },
@@ -2873,7 +3490,11 @@
       "notes": "2022 年祖国之光党改名为阿玛纳特党。",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Olzhas Bektenov", "zh": "奥尔扎斯·别克捷诺夫"}
+          "name": {"en": "Olzhas Bektenov", "zh": "奥尔扎斯·别克捷诺夫"},
+          "portrait_asset": "portraits/kz_olzhas_bektenov",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Olzhas_Bektenov_(cropped).jpg", "author": "Шахай Шүкірәлі Өмірұлы", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -2891,7 +3512,11 @@
     },
     "LB": {
       "leader": {
-        "name": {"en": "Nawaf Salam", "zh": "纳瓦夫·萨拉姆"}
+        "name": {"en": "Nawaf Salam", "zh": "纳瓦夫·萨拉姆"},
+        "portrait_asset": "portraits/lb_nawaf_salam",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Participation_of_Nawaf_Salam,_in_the_UNGA_(P-070489-00-14)_(cropped).jpg", "author": "Andrea Renault / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -2904,13 +3529,21 @@
     },
     "LDK": {
       "leader": {
-        "name": {"en": "Kavinder Gupta", "zh": "卡温德·古普塔"}
+        "name": {"en": "Kavinder Gupta", "zh": "卡温德·古普塔"},
+        "portrait_asset": "portraits/ldk_kavinder_gupta",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Kavinder_Gupta_2025_portrait.jpg", "author": "President's Secretariat", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "ideology": "neutrality"
     },
     "LI": {
       "leader": {
-        "name": {"en": "Brigitte Haas", "zh": "布丽吉特·哈斯"}
+        "name": {"en": "Brigitte Haas", "zh": "布丽吉特·哈斯"},
+        "portrait_asset": "portraits/li_brigitte_haas",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Brigitte_Haas_2025_(cropped).jpg", "author": "Michael Zanghellini, Information und Kommunikation der Regierung, Vaduz / Presse- und Informationsamt, Vaduz", "license": "Attribution"}
+        ]
       },
       "parties": [
         {
@@ -2936,7 +3569,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Hans-Adam II", "zh": "汉斯-亚当二世"}
+          "name": {"en": "Hans-Adam II", "zh": "汉斯-亚当二世"},
+          "portrait_asset": "portraits/li_hans_adam_ii",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Hans-Adam_II_2025_(cropped).jpg", "author": "Roland Korner / Presse- und Informationsamt, Vaduz", "license": "Attribution"}
+          ]
         }
       }
     },
@@ -3008,13 +3645,21 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Jeremiah Koung", "zh": "杰里迈亚·库昂"}
+          "name": {"en": "Jeremiah Koung", "zh": "杰里迈亚·库昂"},
+          "portrait_asset": "portraits/lr_jeremiah_koung",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vice_President_Koung_(cropped).jpg", "author": "U.S. Embassy Monrovia, Liberia", "license": "Public domain"}
+          ]
         }
       }
     },
     "LS": {
       "leader": {
-        "name": {"en": "Sam Matekane", "zh": "萨姆·马特凯恩"}
+        "name": {"en": "Sam Matekane", "zh": "萨姆·马特凯恩"},
+        "portrait_asset": "portraits/ls_sam_matekane",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Sam_Matekane.jpg", "author": "United States Department of State Africa U.S.-Africa Leaders Summit: Photos and Videos", "license": "Public domain"}
+        ]
       },
       "parties": [
         {
@@ -3042,7 +3687,11 @@
     },
     "LT": {
       "leader": {
-        "name": {"en": "Inga Ruginienė", "zh": "因加·鲁吉涅内"}
+        "name": {"en": "Inga Ruginienė", "zh": "因加·鲁吉涅内"},
+        "portrait_asset": "portraits/lt_inga_ruginiene",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Inga_Ruginien%C4%97,_Lithunian_Minister_for_Social_Security_and_Labour.jpg", "author": "Europäische Kommission - Audiovisueller Dienst, Lukasz Kobus, Yügen, CE - Service audiovisuel, EC - Audiovisual Service / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -3075,7 +3724,11 @@
     },
     "LU": {
       "leader": {
-        "name": {"en": "Luc Frieden", "zh": "吕克·弗里登"}
+        "name": {"en": "Luc Frieden", "zh": "吕克·弗里登"},
+        "portrait_asset": "portraits/lu_luc_frieden",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Luc_Frieden_EP_2025_(cropped).jpg", "author": "European Parliament / © European Union", "license": "European Parliament", "license_url": "https://www.europarl.europa.eu/legal-notice/"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -3108,11 +3761,19 @@
     },
     "LV": {
       "leader": {
-        "name": {"en": "Evika Siliņa", "zh": "埃维卡·西利尼娅"}
+        "name": {"en": "Evika Siliņa", "zh": "埃维卡·西利尼娅"},
+        "portrait_asset": "portraits/lv_evika_silina",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Evika_Sili%C5%86a_(2024)_(cropped).jpg", "author": "© European Union, 1998 – 2026", "license": "Attribution"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Edgars Rinkēvičs", "zh": "埃德加斯·林克维奇斯"}
+          "name": {"en": "Edgars Rinkēvičs", "zh": "埃德加斯·林克维奇斯"},
+          "portrait_asset": "portraits/lv_edgars_rinkevics",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Edgars_Rink%C4%93vi%C4%8Ds_in_2026.jpg", "author": "Stenbocki maja", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -3127,6 +3788,10 @@
     "M23": {
       "leader": {
         "name": {"en": "Corneille Nangaa", "zh": "科尔内耶·南加"},
+        "portrait_asset": "portraits/m23_corneille_nangaa",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:CORNEILLE_NANGAA.jpg", "author": "Martine", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ],
         "title": {"en": "AFC Coordinator", "zh": "刚果河联盟协调员"}
       },
       "military": {
@@ -3186,13 +3851,21 @@
       "flag": "hgo:MCO",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Christophe Mirmand", "zh": "克里斯托夫·米尔芒"}
+          "name": {"en": "Christophe Mirmand", "zh": "克里斯托夫·米尔芒"},
+          "portrait_asset": "portraits/mc_christophe_mirmand",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Christophe_Mirmand_(cropped).jpg", "author": "Claudio Centonze / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "MD": {
       "leader": {
-        "name": {"en": "Alexandru Munteanu", "zh": "亚历山德鲁·蒙泰亚努"}
+        "name": {"en": "Alexandru Munteanu", "zh": "亚历山德鲁·蒙泰亚努"},
+        "portrait_asset": "portraits/md_alexandru_munteanu",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Alexandru_Munteanu_official_portrait.jpg", "author": "Government of Moldova / Gov.md", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -3200,7 +3873,11 @@
           "portrait": "gfx/leaders/MOL/Maia_Sandu.dds"
         },
         "foreign_minister": {
-          "name": {"en": "Mihai Popșoi", "zh": "米哈伊·波普绍伊"}
+          "name": {"en": "Mihai Popșoi", "zh": "米哈伊·波普绍伊"},
+          "portrait_asset": "portraits/md_mihai_popsoi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mihai_Pop%C8%99oi,_official_portrait_2025.jpg", "author": "Government of Moldova / Gov.md", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       },
       "parties": [
@@ -3223,11 +3900,19 @@
     },
     "ME": {
       "leader": {
-        "name": {"en": "Milojko Spajić", "zh": "米洛伊科·斯帕伊奇"}
+        "name": {"en": "Milojko Spajić", "zh": "米洛伊科·斯帕伊奇"},
+        "portrait_asset": "portraits/me_milojko_spajic",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Milojko_Spaji%C4%87_at_EU-Montenegro_Intergovernmental_Conference_European_Council_on_26_June_2024_(cropped).jpg", "author": "belgium24.eu", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Jakov Milatović", "zh": "雅科夫·米拉托维奇"}
+          "name": {"en": "Jakov Milatović", "zh": "雅科夫·米拉托维奇"},
+          "portrait_asset": "portraits/me_jakov_milatovic",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Jakov_Milatovi%C4%87_(2024-12-18)_(cropped).jpg", "author": "© European Union, 1998 – 2026", "license": "Attribution"}
+          ]
         }
       },
       "parties": [
@@ -3263,7 +3948,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Gordana Siljanovska-Davkova", "zh": "戈尔达娜·西利亚诺夫斯卡-达夫科娃"}
+          "name": {"en": "Gordana Siljanovska-Davkova", "zh": "戈尔达娜·西利亚诺夫斯卡-达夫科娃"},
+          "portrait_asset": "portraits/mk_gordana_siljanovska_davkova",
+          "portrait_credits": [
+            {"source": "data/country_profiles/v1/modern_world/candidates/l_mac_gordana_siljanovska_davkova_char.webp"}
+          ]
         }
       },
       "parties": [
@@ -3308,7 +3997,11 @@
     },
     "MN": {
       "leader": {
-        "name": {"en": "Gombojavyn Zandanshatar", "zh": "贡布扎布·赞丹沙塔尔"}
+        "name": {"en": "Gombojavyn Zandanshatar", "zh": "贡布扎布·赞丹沙塔尔"},
+        "portrait_asset": "portraits/mn_gombojavyn_zandanshatar",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Gombojavyn_Zandanshatar_(2025).jpg", "author": "Press Service of the Ministry of Foreign Affairs of the Russian Federation / mid.ru", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+        ]
       },
       "parties": [
         {
@@ -3337,11 +4030,19 @@
     "MO": {
       "leader": {
         "name": {"en": "Sam Hou Fai", "zh": "岑浩辉"},
+        "portrait_asset": "portraits/mo_sam_hou_fai",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Sam_Hou_Fai.jpg", "author": "中国新闻网", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+        ],
         "title": {"en": "Chief Executive", "zh": "行政长官"}
       },
       "cabinet": {
         "economy_minister": {
-          "name": {"en": "Tai Kin Ip", "zh": "戴建业"}
+          "name": {"en": "Tai Kin Ip", "zh": "戴建业"},
+          "portrait_asset": "portraits/mo_tai_kin_ip",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%E6%88%B4%E5%BB%BA%E6%A5%AD%E5%8F%B8%E9%95%B7.png", "author": "中國新聞網", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+          ]
         }
       },
       "parties": [],
@@ -3349,7 +4050,11 @@
     },
     "MQ": {
       "leader": {
-        "name": {"en": "Serge Letchimy", "zh": "塞尔日·莱奇米"}
+        "name": {"en": "Serge Letchimy", "zh": "塞尔日·莱奇米"},
+        "portrait_asset": "portraits/mq_serge_letchimy",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Serge_Letchimy.jpg", "author": "Jean-Luc Hauser", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "flag": "FRA",
       "ideology": "democratic"
@@ -3378,13 +4083,21 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mokhtar Ould Djay", "zh": "穆赫塔尔·乌尔德·杰伊"}
+          "name": {"en": "Mokhtar Ould Djay", "zh": "穆赫塔尔·乌尔德·杰伊"},
+          "portrait_asset": "portraits/mr_mokhtar_ould_djay",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A7%D8%B1_%D9%88%D9%84%D8%AF_%D8%A3%D8%AC%D8%A7%D9%8A_2025_(2)_(cropped).jpg", "author": "Madar - مدار", "license": "CC BY 3.0", "license_url": "https://creativecommons.org/licenses/by/3.0"}
+          ]
         }
       }
     },
     "MT": {
       "leader": {
-        "name": {"en": "Robert Abela", "zh": "罗伯特·阿贝拉"}
+        "name": {"en": "Robert Abela", "zh": "罗伯特·阿贝拉"},
+        "portrait_asset": "portraits/mt_robert_abela",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Robert_Abela_-_Official_Portrait_2022_(cropped).jpg", "author": "Media Relations Office, Office of the Prime Minister of Malta", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "flag": "base:MLT_democratic",
       "parties": [
@@ -3406,13 +4119,21 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Myriam Spiteri Debono", "zh": "米丽娅姆·斯皮泰里·德博诺"}
+          "name": {"en": "Myriam Spiteri Debono", "zh": "米丽娅姆·斯皮泰里·德博诺"},
+          "portrait_asset": "portraits/mt_myriam_spiteri_debono",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Myriam_Spiteri_Debono_on_April_20,_2024_(cropped).jpg", "author": "© European Union 2024 - Source : EP", "license": "European Parliament", "license_url": "https://www.europarl.europa.eu/legal-notice/"}
+          ]
         }
       }
     },
     "MU": {
       "leader": {
-        "name": {"en": "Navin Ramgoolam", "zh": "纳温·拉姆古兰"}
+        "name": {"en": "Navin Ramgoolam", "zh": "纳温·拉姆古兰"},
+        "portrait_asset": "portraits/mu_navin_ramgoolam",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Navin_Ramgoolam,_2025.jpg", "author": "Ministry of External Affairs", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "parties": [
         {
@@ -3433,13 +4154,21 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Dharam Gokhool", "zh": "达拉姆·戈库尔"}
+          "name": {"en": "Dharam Gokhool", "zh": "达拉姆·戈库尔"},
+          "portrait_asset": "portraits/mu_dharam_gokhool",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Dharam_Gokhool_on_March_11,_2025_(cropped).jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+          ]
         }
       }
     },
     "MV": {
       "leader": {
-        "name": {"en": "Mohamed Muizzu", "zh": "穆罕默德·穆伊兹"}
+        "name": {"en": "Mohamed Muizzu", "zh": "穆罕默德·穆伊兹"},
+        "portrait_asset": "portraits/mv_mohamed_muizzu",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Dr_Muizzu_in_December_2023.jpg", "author": "The President's Office, Maldives / The President's Office of the Republic of Maldives", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [
         {
@@ -3491,10 +4220,18 @@
       },
       "cabinet": {
         "foreign_minister": {
-          "name": {"en": "Juan Ramón de la Fuente", "zh": "胡安·拉蒙·德拉富恩特"}
+          "name": {"en": "Juan Ramón de la Fuente", "zh": "胡安·拉蒙·德拉富恩特"},
+          "portrait_asset": "portraits/mx_juan_ramon_de_la_fuente",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Juan_Ram%C3%B3n_de_la_Fuente_2025_(cropped).jpg", "author": "U.S. Department of State", "license": "Public domain"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Omar García Harfuch", "zh": "奥马尔·加西亚·阿尔富奇"}
+          "name": {"en": "Omar García Harfuch", "zh": "奥马尔·加西亚·阿尔富奇"},
+          "portrait_asset": "portraits/mx_omar_garcia_harfuch",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Garc%C3%ADa_Harfuch_(cropped_3).jpg", "author": "EneasMx", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       },
       "summary": {"en": "Claudia Sheinbaum relies on Morena and its congressional allies to advance reforms. Manufacturing exports to the United States, cross-border trade rules and local security shape federal policy.", "zh": "辛鲍姆依靠莫雷纳及盟友的国会席位推行改革。面向美国的制造业出口、跨境贸易规则与地方治安牵动联邦政策。"},
@@ -3532,7 +4269,11 @@
           "portrait": "gfx/leaders/MAL/MAL_sultan_ibrahim.png"
         },
         "deputy": {
-          "name": {"en": "Ahmad Zahid Hamidi", "zh": "艾哈迈德·扎希德·哈米迪"}
+          "name": {"en": "Ahmad Zahid Hamidi", "zh": "艾哈迈德·扎希德·哈米迪"},
+          "portrait_asset": "portraits/my_ahmad_zahid_hamidi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Rumah_Terbuka_Tahun_Baru_Cina_MCA_2026_20260217_102810_(Ahmad_Zahid_Hamidi).jpg", "author": "Taufik", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       },
       "parties": [
@@ -3588,26 +4329,46 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Lucia Witbooi", "zh": "卢西娅·维特博伊"}
+          "name": {"en": "Lucia Witbooi", "zh": "卢西娅·维特博伊"},
+          "portrait_asset": "portraits/na_lucia_witbooi",
+          "portrait_credits": [
+            {"source": "https://www.parliament.na/dt_team/witbooi-lucia-3/", "illustration": true}
+          ]
         },
         "head_of_government": {
-          "name": {"en": "Elijah Ngurare", "zh": "伊莱贾·恩古拉雷"}
+          "name": {"en": "Elijah Ngurare", "zh": "伊莱贾·恩古拉雷"},
+          "portrait_asset": "portraits/na_elijah_ngurare",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Elijah_T._Ngurare_(cropped).jpg", "author": "Martin Hipangwa", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
     "NAG": {
       "leader": {
-        "name": {"en": "Neiphiu Rio", "zh": "内菲乌·里奥"}
+        "name": {"en": "Neiphiu Rio", "zh": "内菲乌·里奥"},
+        "portrait_asset": "portraits/nag_neiphiu_rio",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Neiphiu_Rio.jpg", "author": "Prime Minister's Office", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "ideology": "democratic"
     },
     "NCY": {
       "leader": {
-        "name": {"en": "Tufan Erhürman", "zh": "图凡·埃尔许尔曼"}
+        "name": {"en": "Tufan Erhürman", "zh": "图凡·埃尔许尔曼"},
+        "portrait_asset": "portraits/ncy_tufan_erhurman",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Erh%C3%BCrman_at_Dereboyu_on_the_Republic_Day_of_Turkey_2025_(cropped).jpg", "author": "User:ToprakM", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Ünal Üstel", "zh": "于纳尔·于斯泰尔"}
+          "name": {"en": "Ünal Üstel", "zh": "于纳尔·于斯泰尔"},
+          "portrait_asset": "portraits/ncy_unal_ustel",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%C3%9Cnal_%C3%9Cstel_2026.jpg", "author": "Press Service of the President of the Republic of Azerbaijan / President.az", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "parties": [
@@ -3639,7 +4400,11 @@
     },
     "NES": {
       "leader": {
-        "name": {"en": "Abdikhadir Ahmed Aw-Ali", "zh": "阿卜迪卡迪尔·艾哈迈德·奥-阿里"}
+        "name": {"en": "Abdikhadir Ahmed Aw-Ali", "zh": "阿卜迪卡迪尔·艾哈迈德·奥-阿里"},
+        "portrait_asset": "portraits/nes_abdikhadir_ahmed_aw_ali",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Abdilkadir_Firdhiye.jpg", "author": "Abdi saakir", "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+        ]
       },
       "parties": [],
       "ideology": "neutrality"
@@ -3673,18 +4438,32 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Kashim Shettima", "zh": "卡希姆·谢蒂马"}
+          "name": {"en": "Kashim Shettima", "zh": "卡希姆·谢蒂马"},
+          "portrait_asset": "portraits/ng_kashim_shettima",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Kashim_Shettima_office_portrait.jpg", "author": "Opeyemi Adelani", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
     "NI": {
       "leader": {
-        "name": {"en": "Daniel Ortega and Rosario Murillo", "zh": "丹尼尔·奥尔特加、罗萨里奥·穆里略"}
+        "name": {"en": "Daniel Ortega and Rosario Murillo", "zh": "丹尼尔·奥尔特加、罗萨里奥·穆里略"},
+        "portrait_asset": "portraits/ni_daniel_ortega_and_rosario_murillo",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/candidates/l_nic_daniel_ortega_char.webp"},
+          {"source": "https://commons.wikimedia.org/wiki/File:2017_Rosario_Murillo_(cropped).jpg", "author": "Office of the President, Republic of China (Taiwan)", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"}
+        ]
       }
     },
     "NIR": {
       "leader": {
-        "name": {"en": "Michelle O'Neill and Emma Little-Pengelly", "zh": "米歇尔·奥尼尔、埃玛·利特尔-彭格利"}
+        "name": {"en": "Michelle O'Neill and Emma Little-Pengelly", "zh": "米歇尔·奥尼尔、埃玛·利特尔-彭格利"},
+        "portrait_asset": "portraits/nir_michelle_o_neill_and_emma_little_pengelly",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Michelle_O'Neill,_Feb_2024_02_(cropped).jpg", "author": "Sinn Féin", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0/"},
+          {"source": "https://commons.wikimedia.org/wiki/File:Emma_Little-Pengelly_on_March_17,_2024.jpg", "author": "Adam Schultz / The White House", "license": "PD-USGov-POTUS"}
+        ]
       },
       "flag": "ENG",
       "parties": [
@@ -3726,7 +4505,11 @@
     },
     "NO": {
       "leader": {
-        "name": {"en": "Jonas Gahr Støre", "zh": "约纳斯·加尔·斯特勒"}
+        "name": {"en": "Jonas Gahr Støre", "zh": "约纳斯·加尔·斯特勒"},
+        "portrait_asset": "portraits/no_jonas_gahr_stre",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Jonas_Gahr_St%C3%B8re_under_%C3%A5pningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg", "author": "Torbjørn Kjosvold/SMK", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -3734,7 +4517,11 @@
           "portrait": "gfx/leaders/NOR/Harald_V.png"
         },
         "economy_minister": {
-          "name": {"en": "Jens Stoltenberg", "zh": "延斯·斯托尔滕贝格"}
+          "name": {"en": "Jens Stoltenberg", "zh": "延斯·斯托尔滕贝格"},
+          "portrait_asset": "portraits/no_jens_stoltenberg",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/event_pictures/report_event/norway/bondevik_stoltenberg.dds"}
+          ]
         }
       },
       "parties": [
@@ -3762,7 +4549,11 @@
     },
     "NP": {
       "leader": {
-        "name": {"en": "Sushila Karki", "zh": "苏希拉·卡尔基"}
+        "name": {"en": "Sushila Karki", "zh": "苏希拉·卡尔基"},
+        "portrait_asset": "portraits/np_sushila_karki",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Sushila_Karki.jpg", "author": "US Embassy Kathmandu", "license": "Public domain"}
+        ]
       },
       "parties": [],
       "ideology": "democratic",
@@ -3775,7 +4566,11 @@
     },
     "NUN": {
       "leader": {
-        "name": {"en": "John Main", "zh": "约翰·梅因"}
+        "name": {"en": "John Main", "zh": "约翰·梅因"},
+        "portrait_asset": "portraits/nun_john_main",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Premier_John_Main_at_the_2026_Summer_Meeting_of_Canada%27s_Premiers.jpg", "author": "Canada's Premiers", "license": "Public domain"}
+        ]
       },
       "flag": "hgo:NUN",
       "ideology": "democratic"
@@ -3911,10 +4706,18 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Sara Duterte", "zh": "萨拉·杜特尔特"}
+          "name": {"en": "Sara Duterte", "zh": "萨拉·杜特尔特"},
+          "portrait_asset": "portraits/ph_sara_duterte",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vice_President_Sara_Z._Duterte_(6x9_cropped).jpg", "author": "Office of the Vice President of the Philippines", "license": "Public domain"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Theresa Lazaro", "zh": "特雷莎·拉萨罗"}
+          "name": {"en": "Theresa Lazaro", "zh": "特雷莎·拉萨罗"},
+          "portrait_asset": "portraits/ph_theresa_lazaro",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:20250319_UsecLazaro.jpg", "author": "Department of Foreign Affairs", "license": "Public domain"}
+          ]
         }
       }
     },
@@ -3948,13 +4751,21 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Asim Munir", "zh": "阿西姆·穆尼尔"}
+          "name": {"en": "Asim Munir", "zh": "阿西姆·穆尼尔"},
+          "portrait_asset": "portraits/pk_asim_munir",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Field_Marshal_Asim_Munir.jpg", "author": "Inter Services Public Relations Pakistan", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
     "PL": {
       "leader": {
-        "name": {"en": "Donald Tusk", "zh": "唐纳德·图斯克"}
+        "name": {"en": "Donald Tusk", "zh": "唐纳德·图斯克"},
+        "portrait_asset": "portraits/pl_donald_tusk",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025_(2).jpg", "author": "Gov.pl", "license": "CC BY 3.0 pl", "license_url": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -3962,7 +4773,11 @@
           "portrait": "gfx/leaders/PLD/Karol_Nawrocki.png"
         },
         "foreign_minister": {
-          "name": {"en": "Radosław Sikorski", "zh": "拉多斯瓦夫·西科尔斯基"}
+          "name": {"en": "Radosław Sikorski", "zh": "拉多斯瓦夫·西科尔斯基"},
+          "portrait_asset": "portraits/pl_radosaw_sikorski",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Min._Rados%C5%82aw_Sikorski_2024_(3x4_cropped).jpg", "author": "Ministry of Foreign Affairs of Poland / Gov.pl", "license": "CC BY 3.0 pl", "license_url": "https://creativecommons.org/licenses/by/3.0/pl/deed.en"}
+          ]
         }
       },
       "parties": [
@@ -3995,7 +4810,11 @@
     },
     "PM": {
       "leader": {
-        "name": {"en": "Bernard Briand", "zh": "贝尔纳·布里昂"}
+        "name": {"en": "Bernard Briand", "zh": "贝尔纳·布里昂"},
+        "portrait_asset": "portraits/pm_bernard_briand",
+        "portrait_credits": [
+          {"source": "https://outremers360.com/bassin-atlantique-appli/bernard-briand-elu-president-du-conseil-territorial-de-saint-pierre-et-miquelon", "illustration": true}
+        ]
       },
       "flag": "hgo:SPM",
       "ideology": "democratic"
@@ -4007,7 +4826,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Alexander Rosenberg", "zh": "亚历山大·罗森贝格"}
+          "name": {"en": "Alexander Rosenberg", "zh": "亚历山大·罗森贝格"},
+          "portrait_asset": "portraits/pmr_alexander_rosenberg",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%BE%D0%B7%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3_%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B5%D0%B2%D0%B8%D1%87_-_%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%84%D0%BE%D1%82%D0%BE_%D0%9F%D1%80%D0%B5%D0%B4%D1%81%D0%B5%D0%B4%D0%B0%D1%82%D0%B5%D0%BB%D1%8F_%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B0_%D0%9F%D0%9C%D0%A0.jpg", "author": "Правительство Приднестровья / Government.gospmr.org", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "parties": [
@@ -4030,7 +4853,11 @@
     },
     "PNT": {
       "leader": {
-        "name": {"en": "Said Abdullahi Deni", "zh": "赛义德·阿卜杜拉希·德尼"}
+        "name": {"en": "Said Abdullahi Deni", "zh": "赛义德·阿卜杜拉希·德尼"},
+        "portrait_asset": "portraits/pnt_said_abdullahi_deni",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Said_Abdullahi_Deni_(22-05-2021)_(cropped).jpg", "author": "Government of Puntland", "license": "Public domain"}
+        ]
       },
       "parties": [],
       "ideology": "neutrality",
@@ -4038,7 +4865,11 @@
     },
     "PR": {
       "leader": {
-        "name": {"en": "Jenniffer González-Colón", "zh": "珍妮弗·冈萨雷斯-科隆"}
+        "name": {"en": "Jenniffer González-Colón", "zh": "珍妮弗·冈萨雷斯-科隆"},
+        "portrait_asset": "portraits/pr_jenniffer_gonzalez_colon",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Jenniffer_Gonz%C3%A1lez_Colon_Portrait.png", "author": "PoliticsPR20", "license": "Public domain"}
+        ]
       },
       "parties": [
         {
@@ -4070,13 +4901,21 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mohammad Mustafa", "zh": "穆罕默德·穆斯塔法"}
+          "name": {"en": "Mohammad Mustafa", "zh": "穆罕默德·穆斯塔法"},
+          "portrait_asset": "portraits/ps_mohammad_mustafa",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mohammad_Mustafa_January_2025.jpg", "author": "European Communities/Photo: Jennifer Jacquemart / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "PT": {
       "leader": {
-        "name": {"en": "Luís Montenegro", "zh": "路易斯·蒙特内格罗"}
+        "name": {"en": "Luís Montenegro", "zh": "路易斯·蒙特内格罗"},
+        "portrait_asset": "portraits/pt_luis_montenegro",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Lu%C3%ADs_Montenegro,_2025.06.26_(01)_(cropped).jpg", "author": "© European Union, 1998 – 2026", "license": "Attribution"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -4084,7 +4923,11 @@
           "portrait": "gfx/leaders/POR/POR_marcelo_rebelo_de_sousa.png"
         },
         "foreign_minister": {
-          "name": {"en": "Paulo Rangel", "zh": "保罗·兰热尔"}
+          "name": {"en": "Paulo Rangel", "zh": "保罗·兰热尔"},
+          "portrait_asset": "portraits/pt_paulo_rangel",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Paulo_Rangel_and_Magnus_Brunner_(cropped).jpg", "author": "Carlos Costa / European Union, 2025 / C - Audiovisual Service / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "parties": [
@@ -4123,7 +4966,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mohammed bin Abdulrahman Al Thani", "zh": "穆罕默德·本·阿卜杜勒拉赫曼·阿勒萨尼"}
+          "name": {"en": "Mohammed bin Abdulrahman Al Thani", "zh": "穆罕默德·本·阿卜杜勒拉赫曼·阿勒萨尼"},
+          "portrait_asset": "portraits/qa_mohammed_bin_abdulrahman_al_thani",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mohammed_bin_Abdulrahman_Al-Thani_of_Qatar_on_25_January_2024_-_2_(cropped).jpg", "author": "UK Government", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       },
       "parties": [],
@@ -4131,7 +4978,11 @@
     },
     "QUE": {
       "leader": {
-        "name": {"en": "François Legault", "zh": "弗朗索瓦·勒戈"}
+        "name": {"en": "François Legault", "zh": "弗朗索瓦·勒戈"},
+        "portrait_asset": "portraits/que_francois_legault",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:2025-11-14_InaugurationREM_Deux-Montagnes_Fran%C3%A7ois_Legault.jpg", "author": "Lea-Kim", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "parties": [
         {
@@ -4163,14 +5014,22 @@
     },
     "RE": {
       "leader": {
-        "name": {"en": "Huguette Bello", "zh": "于盖特·贝洛"}
+        "name": {"en": "Huguette Bello", "zh": "于盖特·贝洛"},
+        "portrait_asset": "portraits/re_huguette_bello",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Huguette_Bello_-_2023_(cropped).jpg", "author": "Laura Morosoli / European Union, 2023 / EC - Audiovisual Service / © European Union, 2026", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "flag": "hgo:REU",
       "ideology": "democratic"
     },
     "RO": {
       "leader": {
-        "name": {"en": "Ilie Bolojan", "zh": "伊利耶·博洛让"}
+        "name": {"en": "Ilie Bolojan", "zh": "伊利耶·博洛让"},
+        "portrait_asset": "portraits/ro_ilie_bolojan",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Ilie_Bolojan_(16_April_2026)_(cropped).jpg", "author": "gov.ro (Romanian Government) / Government of Romania", "license": "Attribution"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -4186,7 +5045,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Đuro Macut", "zh": "久罗·马楚特"}
+          "name": {"en": "Đuro Macut", "zh": "久罗·马楚特"},
+          "portrait_asset": "portraits/rs_uro_macut",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%C4%90uro_Macut_in_2025_(cropped).jpg", "author": "Vlada APV", "license": "CC BY-SA 3.0", "license_url": "https://creativecommons.org/licenses/by-sa/3.0"}
+          ]
         }
       }
     },
@@ -4198,7 +5061,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mohamed Hassan al-Taishi", "zh": "穆罕默德·哈桑·泰希"}
+          "name": {"en": "Mohamed Hassan al-Taishi", "zh": "穆罕默德·哈桑·泰希"},
+          "portrait_asset": "portraits/rsf_mohamed_hassan_al_taishi",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mohammed_Hassan_Taishi_2020.png", "author": "European Commission Audiovisual Service (Wikimedia Commons attribution: © European Union, 2026)", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0/"}
+          ]
         }
       },
       "parties": [],
@@ -4220,7 +5087,11 @@
           "portrait": "gfx/interface/ideas/SOV/advisors/Sergey_Lavrov.dds"
         },
         "economy_minister": {
-          "name": {"en": "Anton Siluanov", "zh": "安东·西卢安诺夫"}
+          "name": {"en": "Anton Siluanov", "zh": "安东·西卢安诺夫"},
+          "portrait_asset": "portraits/ru_anton_siluanov",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Anton_Siluanov_(2019-09-25).jpg", "author": "kremlin.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "security_minister": {
           "name": {"en": "Vladimir Kolokoltsev", "zh": "弗拉基米尔·科洛科利采夫"},
@@ -4274,7 +5145,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Justin Nsengiyumva", "zh": "贾斯廷·恩森吉尤姆瓦"}
+          "name": {"en": "Justin Nsengiyumva", "zh": "贾斯廷·恩森吉尤姆瓦"},
+          "portrait_asset": "portraits/rw_justin_nsengiyumva",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Justin_Nsengiyumva_in_June_2026_(cropped).jpg", "author": "BTN TV Rwanda", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -4290,10 +5165,18 @@
           "portrait": "gfx/leaders/SAU/Salman bin Abdulaziz Al Saud.png"
         },
         "foreign_minister": {
-          "name": {"en": "Faisal bin Farhan", "zh": "费萨尔·本·法尔汉"}
+          "name": {"en": "Faisal bin Farhan", "zh": "费萨尔·本·法尔汉"},
+          "portrait_asset": "portraits/sa_faisal_bin_farhan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Faisal_bin_Farhan_Al_Saud_20220719_(2)_(cropped).jpg", "author": "内閣官房内閣広報室 / 首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Mohammed Al-Jadaan", "zh": "穆罕默德·贾丹"}
+          "name": {"en": "Mohammed Al-Jadaan", "zh": "穆罕默德·贾丹"},
+          "portrait_asset": "portraits/sa_mohammed_al_jadaan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:SaudiFinanceMinister2025IMF.png", "author": "Jedyrris", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       },
       "summary": {"en": "Crown Prince Mohammed bin Salman directs the government as prime minister. Oil revenue finances tourism, sports and industrial projects, leaving their pace exposed to crude prices.", "zh": "王储穆罕默德·本·萨勒曼以首相身份主持政府。王国用石油收入支持旅游、体育和工业项目，项目进度也受到油价制约。"},
@@ -4317,7 +5200,11 @@
     },
     "SC": {
       "leader": {
-        "name": {"en": "Patrick Herminie", "zh": "帕特里克·埃尔米尼"}
+        "name": {"en": "Patrick Herminie", "zh": "帕特里克·埃尔米尼"},
+        "portrait_asset": "portraits/sc_patrick_herminie",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Patrick_Herminie_-_President_of_Seychelles_(cropped2).jpg", "author": "State House", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [
         {
@@ -4379,13 +5266,22 @@
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Kamil Idris", "zh": "卡米勒·伊德里斯"}
+          "name": {"en": "Kamil Idris", "zh": "卡米勒·伊德里斯"},
+          "portrait_asset": "portraits/sd_kamil_idris",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Sudanese_Prime_Minister_Idris_at_the_Hilton_Hotel_London,_2026-05-16_(cropped).jpg", "author": "Press Information Department", "license": "Public domain"}
+          ]
         }
       }
     },
     "SDF": {
       "leader": {
         "name": {"en": "Hussein Osman and Evîn Siwêd", "zh": "侯赛因·奥斯曼、埃温·西韦德"},
+        "portrait_asset": "portraits/sdf_hussein_osman_and_evin_siwed",
+        "portrait_credits": [
+          {"source": "https://syriacpress.com/blog/2025/01/09/administration-of-north-and-east-syria-calls-for-inclusive-representation-in-transition-government/", "illustration": true},
+          {"source": "https://www.vilaweb.cat/noticies/evin-siwed-turkey-exploits-the-void-in-syria-to-intensify-attacks-on-the-kurds/", "illustration": true}
+        ],
         "title": {"en": "Executive Council Co-chairs", "zh": "行政委员会共同主席"}
       },
       "military": {
@@ -4398,11 +5294,19 @@
     },
     "SE": {
       "leader": {
-        "name": {"en": "Ulf Kristersson", "zh": "乌尔夫·克里斯特松"}
+        "name": {"en": "Ulf Kristersson", "zh": "乌尔夫·克里斯特松"},
+        "portrait_asset": "portraits/se_ulf_kristersson",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Ulf_Kristersson_June_2025_(cropped2).jpg", "author": "Lowe Lilliehorn", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Carl XVI Gustaf", "zh": "卡尔十六世·古斯塔夫"}
+          "name": {"en": "Carl XVI Gustaf", "zh": "卡尔十六世·古斯塔夫"},
+          "portrait_asset": "portraits/se_carl_xvi_gustaf",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:06.11.2025_%E2%80%93_Recep%C3%A7%C3%A3o_Oficial_dos_Chefes_de_Delega%C3%A7%C3%A3o_da_C%C3%BApula_do_Clima_(54906269035)_(Carlos_XVI_Gustavo).jpg", "author": "Lula Oficial", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       },
       "parties": [
@@ -4439,16 +5343,28 @@
           "portrait": "gfx/leaders/SIG/Tharman_Shanmugaratnam.png"
         },
         "deputy": {
-          "name": {"en": "Gan Kim Yong", "zh": "颜金勇"}
+          "name": {"en": "Gan Kim Yong", "zh": "颜金勇"},
+          "portrait_asset": "portraits/sg_gan_kim_yong",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gan_Kim_Yong_2025_(cropped).jpg", "author": "Foreign, Commonwealth & Development Office", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Vivian Balakrishnan", "zh": "维文"}
+          "name": {"en": "Vivian Balakrishnan", "zh": "维文"},
+          "portrait_asset": "portraits/sg_vivian_balakrishnan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vivian_Balakrishnan_March_2023.jpg", "author": "Department of Foreign Affairs and Trade (DFAT)/Sarah Friend / Department of Foreign Affairs and Trade website – www.dfat.gov.au", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
     "SH": {
       "leader": {
-        "name": {"en": "Nigel Phillips", "zh": "奈杰尔·菲利普斯"}
+        "name": {"en": "Nigel Phillips", "zh": "奈杰尔·菲利普斯"},
+        "portrait_asset": "portraits/sh_nigel_phillips",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Nigel_Phillips.jpg", "author": "UK Government", "license": "OGL 3", "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3"}
+        ]
       },
       "flag": "hgo:STH_ENG",
       "ideology": "democratic"
@@ -4463,11 +5379,19 @@
     },
     "SI": {
       "leader": {
-        "name": {"en": "Robert Golob", "zh": "罗伯特·戈洛布"}
+        "name": {"en": "Robert Golob", "zh": "罗伯特·戈洛布"},
+        "portrait_asset": "portraits/si_robert_golob",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Izjava_predsednika_vlade_o_(55052776117)_(cropped).jpg", "author": "Vlada Republike Slovenije from Ljubljana, Slovenia", "license": "Public domain"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Nataša Pirc Musar", "zh": "娜塔莎·皮尔茨·穆萨尔"}
+          "name": {"en": "Nataša Pirc Musar", "zh": "娜塔莎·皮尔茨·穆萨尔"},
+          "portrait_asset": "portraits/si_natasa_pirc_musar",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/leaders/SLO/Natasa_Musar.png"}
+          ]
         }
       },
       "parties": [
@@ -4530,7 +5454,11 @@
     },
     "SM": {
       "leader": {
-        "name": {"en": "Congress of State", "zh": "圣马力诺国务会议"}
+        "name": {"en": "Congress of State", "zh": "圣马力诺国务会议"},
+        "portrait_asset": "portraits/sm_congress_of_state",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/f_smr.webp", "emblem": true}
+        ]
       },
       "flag": "hgo:SMR",
       "ideology": "democratic"
@@ -4565,7 +5493,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Ousmane Sonko", "zh": "奥斯曼·松科"}
+          "name": {"en": "Ousmane Sonko", "zh": "奥斯曼·松科"},
+          "portrait_asset": "portraits/sn_ousmane_sonko",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Ousmane_Sonko_(cropped).jpg", "author": "Bossphotographe", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       },
       "parties": [
@@ -4593,7 +5525,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Hamza Abdi Barre", "zh": "哈姆扎·阿卜迪·巴雷"}
+          "name": {"en": "Hamza Abdi Barre", "zh": "哈姆扎·阿卜迪·巴雷"},
+          "portrait_asset": "portraits/so_hamza_abdi_barre",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Hamza_Abdi_Barre_2025_official_portrait.jpg", "author": "Government of Somalia", "license": "Public domain"}
+          ]
         }
       },
       "parties": [],
@@ -4647,7 +5583,11 @@
     },
     "SRP": {
       "leader": {
-        "name": {"en": "Government of Republika Srpska", "zh": "塞族共和国政府"}
+        "name": {"en": "Government of Republika Srpska", "zh": "塞族共和国政府"},
+        "portrait_asset": "portraits/srp_government_of_republika_srpska",
+        "portrait_credits": [
+          {"source": "data/country_profiles/v1/modern_world/f_srp.webp", "emblem": true}
+        ]
       }
     },
     "SS": {
@@ -4658,7 +5598,11 @@
     },
     "ST": {
       "leader": {
-        "name": {"en": "Américo Ramos", "zh": "阿梅里科·拉莫斯"}
+        "name": {"en": "Américo Ramos", "zh": "阿梅里科·拉莫斯"},
+        "portrait_asset": "portraits/st_americo_ramos",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Am%C3%A9rico_Ramos_meets_Shigeru_Ishiba_(cropped).jpg", "author": "首相官邸", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [
         {
@@ -4680,7 +5624,11 @@
       "flag": "hgo:SAO",
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Carlos Vila Nova", "zh": "卡洛斯·维拉·诺瓦"}
+          "name": {"en": "Carlos Vila Nova", "zh": "卡洛斯·维拉·诺瓦"},
+          "portrait_asset": "portraits/st_carlos_vila_nova",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:WSIS_FORUM_2015_Day_2_-_Carlos_Vila_Nova_(cropped).jpg", "author": "ITU Pictures", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       }
     },
@@ -4695,7 +5643,11 @@
     },
     "STY": {
       "leader": {
-        "name": {"en": "Arno Kompatscher", "zh": "阿诺·孔帕彻"}
+        "name": {"en": "Arno Kompatscher", "zh": "阿诺·孔帕彻"},
+        "portrait_asset": "portraits/sty_arno_kompatscher",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Arno_Kompatscher_2015_crop.jpg", "author": "Foto: Dragan TaticBundesministerium für Europa, Integration und Äußeres", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+        ]
       },
       "ideology": "democratic"
     },
@@ -4721,10 +5673,18 @@
       },
       "cabinet": {
         "foreign_minister": {
-          "name": {"en": "Asaad al-Shaibani", "zh": "阿萨德·谢巴尼"}
+          "name": {"en": "Asaad al-Shaibani", "zh": "阿萨德·谢巴尼"},
+          "portrait_asset": "portraits/sy_asaad_al_shaibani",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Asaad_al-Shaibani,_Foreign_Minister_of_Syria,_in_March_2026.jpg", "author": "Minister Falconer meets Syrian President by Foreign, Commonwealth & Development Office, CC BY 4.0", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Anas Khattab", "zh": "阿纳斯·哈塔卜"}
+          "name": {"en": "Anas Khattab", "zh": "阿纳斯·哈塔卜"},
+          "portrait_asset": "portraits/sy_anas_khattab",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Anas_Khattab.jpg", "author": "THMH2011", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       },
       "parties": [],
@@ -4732,7 +5692,11 @@
       "flag": "FSA",
       "military": {
         "high_command": {
-          "name": {"en": "Ali Noureddine al-Naasan", "zh": "阿里·努尔丁·纳桑"}
+          "name": {"en": "Ali Noureddine al-Naasan", "zh": "阿里·努尔丁·纳桑"},
+          "portrait_asset": "portraits/sy_ali_noureddine_al_naasan",
+          "portrait_credits": [
+            {"source": "https://www.youtube.com/watch?v=l-YDmWUUu6U", "illustration": true}
+          ]
         }
       },
       "notes": "三颗红星的新国旗取 FSA 旗；主卡取沙拉本人使用旧名时的头像。"
@@ -4746,7 +5710,11 @@
       "ideology": "neutrality",
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Russell Dlamini", "zh": "拉塞尔·德拉米尼"}
+          "name": {"en": "Russell Dlamini", "zh": "拉塞尔·德拉米尼"},
+          "portrait_asset": "portraits/sz_russell_dlamini",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Russell_Dlamini_official_portrait.jpg", "author": "總統府 / Office of the President of the Republic of China", "license": "Attribution"}
+          ]
         }
       }
     },
@@ -4767,7 +5735,11 @@
     },
     "TF": {
       "leader": {
-        "name": {"en": "Administration of the French Southern and Antarctic Lands", "zh": "法属南部和南极领地管理局"}
+        "name": {"en": "Administration of the French Southern and Antarctic Lands", "zh": "法属南部和南极领地管理局"},
+        "portrait_asset": "portraits/tf_administration_of_the_french_southern_and_antarctic_lands",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_French_Southern_and_Antarctic_Lands.svg", "author": "Académie de Grenoble / Xrmap", "license": "Public domain", "emblem": true}
+        ]
       },
       "flag": "FRA",
       "ideology": "democratic"
@@ -4780,11 +5752,19 @@
     },
     "TH": {
       "leader": {
-        "name": {"en": "Anutin Charnvirakul", "zh": "阿努廷·参威拉军"}
+        "name": {"en": "Anutin Charnvirakul", "zh": "阿努廷·参威拉军"},
+        "portrait_asset": "portraits/th_anutin_charnvirakul",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Anutin_Charnvirakul_September_2026_(cropped).jpg", "author": "Jonathan Mazin", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Maha Vajiralongkorn", "zh": "玛哈·哇集拉隆功"}
+          "name": {"en": "Maha Vajiralongkorn", "zh": "玛哈·哇集拉隆功"},
+          "portrait_asset": "portraits/th_maha_vajiralongkorn",
+          "portrait_credits": [
+            {"source": "workshop/394360/3350890356/gfx/leaders/SIA/SIA_rama_x.png"}
+          ]
         }
       },
       "parties": [
@@ -4812,7 +5792,11 @@
     },
     "TIG": {
       "leader": {
-        "name": {"en": "Tadesse Werede", "zh": "塔德塞·韦雷德"}
+        "name": {"en": "Tadesse Werede", "zh": "塔德塞·韦雷德"},
+        "portrait_asset": "portraits/tig_tadesse_werede",
+        "portrait_credits": [
+          {"source": "https://eastleighvoice.co.ke/ethiopia/140824/tigray-interim-president-unveils-new-cabinet%2C-reinstates-army-members-suspended-by-predecessor", "illustration": true}
+        ]
       },
       "parties": [],
       "ideology": "neutrality"
@@ -4825,7 +5809,11 @@
     },
     "TL": {
       "leader": {
-        "name": {"en": "Xanana Gusmão", "zh": "夏纳纳·古斯芒"}
+        "name": {"en": "Xanana Gusmão", "zh": "夏纳纳·古斯芒"},
+        "portrait_asset": "portraits/tl_xanana_gusmao",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:PM_Kishida_meeting_with_PM_Gusm%C3%A3o_of_Timor-Leste_(cropped).jpg", "author": "首相官邸ホームページ", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "cabinet": {
         "head_of_state": {
@@ -4889,13 +5877,25 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Cevdet Yılmaz", "zh": "杰夫代特·耶尔马兹"}
+          "name": {"en": "Cevdet Yılmaz", "zh": "杰夫代特·耶尔马兹"},
+          "portrait_asset": "portraits/tr_cevdet_ylmaz",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Cevdet_Yilmaz_(cropped).jpg", "author": "The President's Office, Maldives / The President's Office of the Republic of Maldives", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Hakan Fidan", "zh": "哈坎·菲丹"}
+          "name": {"en": "Hakan Fidan", "zh": "哈坎·菲丹"},
+          "portrait_asset": "portraits/tr_hakan_fidan",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Munich_Security_Conference_(54326135247)(cropped).jpg", "author": "Foreign, Commonwealth & Development Office", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Mehmet Şimşek", "zh": "穆罕默德·希姆谢克"}
+          "name": {"en": "Mehmet Şimşek", "zh": "穆罕默德·希姆谢克"},
+          "portrait_asset": "portraits/tr_mehmet_simsek",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Turkey%27s_Minister_of_Finance_Mehmet_Simsek_(15943285911)_(cropped).jpg", "author": "DFID - UK Department for International Development", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         }
       },
       "summary": {"en": "Recep Tayyip Erdoğan continues to direct policy from the presidency. Bringing down inflation, rebuilding earthquake-hit provinces and managing ties with Syria's new authorities occupy Ankara.", "zh": "埃尔多安继续以总统身份主导国家决策。抑制通胀、震后重建以及与叙利亚新当局的关系占据安卡拉的议程。"},
@@ -4925,7 +5925,11 @@
     },
     "TT": {
       "leader": {
-        "name": {"en": "Kamla Persad-Bissessar", "zh": "卡姆拉·珀萨德-比塞萨尔"}
+        "name": {"en": "Kamla Persad-Bissessar", "zh": "卡姆拉·珀萨德-比塞萨尔"},
+        "portrait_asset": "portraits/tt_kamla_persad_bissessar",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Kamla_Persad-Bissessar,_2025.jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+        ]
       },
       "parties": [
         {
@@ -4946,13 +5950,21 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Christine Kangaloo", "zh": "克里斯蒂娜·坎加卢"}
+          "name": {"en": "Christine Kangaloo", "zh": "克里斯蒂娜·坎加卢"},
+          "portrait_asset": "portraits/tt_christine_kangaloo",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat,_Shri_Narendra_Damodardas_Modi_receives_%E2%80%98The_Order_of_the_Republic_of_Trinidad_and_Tobago%E2%80%99_(cropped).jpg", "author": "Prime Minister's Office (GODL-India)", "license": "GODL-India", "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"}
+          ]
         }
       }
     },
     "TUV": {
       "leader": {
-        "name": {"en": "Vladislav Khovalyg", "zh": "弗拉季斯拉夫·霍瓦雷格"}
+        "name": {"en": "Vladislav Khovalyg", "zh": "弗拉季斯拉夫·霍瓦雷格"},
+        "portrait_asset": "portraits/tuv_vladislav_khovalyg",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%BE%D0%B2%D0%B0%D0%BB%D1%8B%D0%B3_%D0%92._%D0%A2.jpg", "author": "Press Service of the Government of the Republic of Tuva / Rtyva.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+        ]
       },
       "parties": [],
       "ideology": "neutrality",
@@ -4965,13 +5977,25 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Hsiao Bi-khim", "zh": "萧美琴"}
+          "name": {"en": "Hsiao Bi-khim", "zh": "萧美琴"},
+          "portrait_asset": "portraits/tw_hsiao_bi_khim",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%E8%95%AD%E7%BE%8E%E7%90%B4%E5%89%AF%E7%B8%BD%E7%B5%B1_1.jpg", "author": "總統府 / Office of the President of the Republic of China", "license": "Attribution"}
+          ]
         },
         "head_of_government": {
-          "name": {"en": "Cho Jung-tai", "zh": "卓荣泰"}
+          "name": {"en": "Cho Jung-tai", "zh": "卓荣泰"},
+          "portrait_asset": "portraits/tw_cho_jung_tai",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%E5%8D%93%E6%A6%AE%E6%B3%B0%E9%99%A2%E9%95%B7_2.jpg", "author": "外交部 / Ministry of Foreign Affairs", "license": "Attribution"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Lin Chia-lung", "zh": "林佳龙"}
+          "name": {"en": "Lin Chia-lung", "zh": "林佳龙"},
+          "portrait_asset": "portraits/tw_lin_chia_lung",
+          "portrait_credits": [
+            {"source": "workshop/394360/3609728809/gfx/Leaders/CHI/minister/CHI_Lin_Chia_lung_for.png"}
+          ]
         }
       },
       "parties": [
@@ -4998,7 +6022,11 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Mei Chia-shu", "zh": "梅家树"}
+          "name": {"en": "Mei Chia-shu", "zh": "梅家树"},
+          "portrait_asset": "portraits/tw_mei_chia_shu",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E8%BB%8D%E4%BA%8C%E7%B4%9A%E4%B8%8A%E5%B0%87%E6%A2%85%E5%AE%B6%E6%A8%B92022.jpeg", "author": "軍聞社 / 軍事新聞通訊社全球資訊網", "license": "Attribution"}
+          ]
         }
       }
     },
@@ -5009,7 +6037,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Mwigulu Nchemba", "zh": "姆维古卢·恩琴巴"}
+          "name": {"en": "Mwigulu Nchemba", "zh": "姆维古卢·恩琴巴"},
+          "portrait_asset": "portraits/tz_mwigulu_nchemba",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:DKT._MWIGULU_LAMECK_NCHEMBA.jpg", "author": "Hassan Silayo", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -5020,10 +6052,18 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Yulia Svyrydenko", "zh": "尤利娅·斯维里坚科"}
+          "name": {"en": "Yulia Svyrydenko", "zh": "尤利娅·斯维里坚科"},
+          "portrait_asset": "portraits/ua_yulia_svyrydenko",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%92%D0%98%D0%A0%D0%98%D0%94%D0%95%D0%9D%D0%9A%D0%9E_%D0%AE%D0%BB%D1%96%D1%8F_%D0%90%D0%BD%D0%B0%D1%82%D0%BE%D0%BB%D1%96%D1%97%D0%B2%D0%BD%D0%B0_(cropped_2).jpg", "author": "me.gov.ua", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Andrii Sybiha", "zh": "安德里·瑟比加"}
+          "name": {"en": "Andrii Sybiha", "zh": "安德里·瑟比加"},
+          "portrait_asset": "portraits/ua_andrii_sybiha",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_%D0%A1%D0%B8%D0%B1%D0%B8%D0%B3%D0%B0_(cropped).jpg", "author": "Ministry of Foreign Affairs of Ukraine / Mfa.gov.ua", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "military": {
@@ -5040,10 +6080,18 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Robinah Nabbanja", "zh": "罗比娜·纳班贾"}
+          "name": {"en": "Robinah Nabbanja", "zh": "罗比娜·纳班贾"},
+          "portrait_asset": "portraits/ug_robinah_nabbanja",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Nabbanja_Robinah.jpg", "author": "Ssemmanda will", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         },
         "deputy": {
-          "name": {"en": "Jessica Alupo", "zh": "杰西卡·阿卢波"}
+          "name": {"en": "Jessica Alupo", "zh": "杰西卡·阿卢波"},
+          "portrait_asset": "portraits/ug_jessica_alupo",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Alupo_Jessica_Rose_Epel.jpg", "author": "Ssemmanda will", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       }
     },
@@ -5063,7 +6111,11 @@
           "portrait": "gfx/leaders/USA/USC_marco_rubio.png"
         },
         "economy_minister": {
-          "name": {"en": "Scott Bessent", "zh": "斯科特·贝森特"}
+          "name": {"en": "Scott Bessent", "zh": "斯科特·贝森特"},
+          "portrait_asset": "portraits/us_scott_bessent",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Treasury_Secretary_Scott_Bessent_(borderless)_(cropped).jpg", "author": "U.S. Department of the Treasury", "license": "Public domain"}
+          ]
         },
         "security_minister": {
           "name": {"en": "Kristi Noem", "zh": "克里斯蒂·诺姆"},
@@ -5072,16 +6124,32 @@
       },
       "military": {
         "high_command": {
-          "name": {"en": "Dan Caine", "zh": "丹·凯恩"}
+          "name": {"en": "Dan Caine", "zh": "丹·凯恩"},
+          "portrait_asset": "portraits/us_dan_caine",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gen_J._Daniel_Caine_(2).jpg", "author": "Benjamin D. Applebaum, U.S. Department of Defense", "license": "Public domain"}
+          ]
         },
         "army_chief": {
-          "name": {"en": "Randy George", "zh": "兰迪·乔治"}
+          "name": {"en": "Randy George", "zh": "兰迪·乔治"},
+          "portrait_asset": "portraits/us_randy_george",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:GEN_Randy_A._George_(2).jpg", "author": "William Pratt, U.S. Army", "license": "Public domain"}
+          ]
         },
         "navy_chief": {
-          "name": {"en": "Daryl Caudle", "zh": "达里尔·考德尔"}
+          "name": {"en": "Daryl Caudle", "zh": "达里尔·考德尔"},
+          "portrait_asset": "portraits/us_daryl_caudle",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:ADM_Daryl_L._Caudle_(2).jpg", "author": "U.S. Navy", "license": "Public domain"}
+          ]
         },
         "air_chief": {
-          "name": {"en": "Kenneth Wilsbach", "zh": "肯尼思·威尔斯巴赫"}
+          "name": {"en": "Kenneth Wilsbach", "zh": "肯尼思·威尔斯巴赫"},
+          "portrait_asset": "portraits/us_kenneth_wilsbach",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Gen_Kenneth_S._Wilsbach_(4).jpg", "author": "U.S. Air Force", "license": "Public domain"}
+          ]
         }
       },
       "summary": {"en": "In his second term Donald Trump has made tariffs and border enforcement priorities. Republicans hold both chambers of Congress, with little room to spare in the House.", "zh": "特朗普在第二个任期把关税和边境执法列为优先事项。共和党在国会两院均占多数，众议院席位优势很小。"},
@@ -5127,7 +6195,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Carolina Cosse", "zh": "卡罗利娜·科塞"}
+          "name": {"en": "Carolina Cosse", "zh": "卡罗利娜·科塞"},
+          "portrait_asset": "portraits/uy_carolina_cosse",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Ceremonia_de_asuncion_del_mando_Presidencial_-_20250301dicimouyvc0232_(cropped).jpg", "author": "Sala de Medios, Intendencia de Montevideo", "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0"}
+          ]
         }
       }
     },
@@ -5138,7 +6210,11 @@
       },
       "cabinet": {
         "head_of_government": {
-          "name": {"en": "Abdulla Aripov", "zh": "阿卜杜拉·阿里波夫"}
+          "name": {"en": "Abdulla Aripov", "zh": "阿卜杜拉·阿里波夫"},
+          "portrait_asset": "portraits/uz_abdulla_aripov",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Minnikhanov_on_Vladimir_Putin%27s_state_visit_to_Uzbekistan_(2024-05-27)_11_(cropped)_(cropped).jpg", "author": "tatarstan.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       }
     },
@@ -5157,7 +6233,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Delcy Rodríguez", "zh": "德尔茜·罗德里格斯"}
+          "name": {"en": "Delcy Rodríguez", "zh": "德尔茜·罗德里格斯"},
+          "portrait_asset": "portraits/ve_delcy_rodriguez",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Delcy_Rodr%C3%ADguez_-_02_(19-01-2026)_(cropped_2)_(b).jpg", "author": "Presidency of Venezuela", "license": "Public domain"}
+          ]
         }
       }
     },
@@ -5188,7 +6268,11 @@
     },
     "WLS": {
       "leader": {
-        "name": {"en": "Eluned Morgan", "zh": "埃莉内德·摩根"}
+        "name": {"en": "Eluned Morgan", "zh": "埃莉内德·摩根"},
+        "portrait_asset": "portraits/wls_eluned_morgan",
+        "portrait_credits": [
+          {"source": "workshop/394360/3350890356/gfx/texticons/ENG/texticon portraits/Eluned_Morgan_Portrait.png"}
+        ]
       },
       "parties": [
         {
@@ -5215,7 +6299,11 @@
     },
     "XK": {
       "leader": {
-        "name": {"en": "Albin Kurti", "zh": "阿尔宾·库尔蒂"}
+        "name": {"en": "Albin Kurti", "zh": "阿尔宾·库尔蒂"},
+        "portrait_asset": "portraits/xk_albin_kurti",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Albin_Kurti_2026_(cropped).jpg", "author": "© European Union 2026 / © European Union, 1998 – 2026", "license": "Attribution"}
+        ]
       },
       "parties": [
         {
@@ -5236,7 +6324,11 @@
       },
       "cabinet": {
         "head_of_state": {
-          "name": {"en": "Vjosa Osmani", "zh": "维约萨·奥斯马尼"}
+          "name": {"en": "Vjosa Osmani", "zh": "维约萨·奥斯马尼"},
+          "portrait_asset": "portraits/xk_vjosa_osmani",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Vjosa_Osmani.jpg", "author": "DRIDSJ", "license": "CC0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"}
+          ]
         }
       }
     },
@@ -5250,7 +6342,11 @@
     },
     "YT": {
       "leader": {
-        "name": {"en": "Departmental Council of Mayotte", "zh": "马约特省议会"}
+        "name": {"en": "Departmental Council of Mayotte", "zh": "马约特省议会"},
+        "portrait_asset": "portraits/yt_departmental_council_of_mayotte",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Mayotte.svg", "author": "Xfigpower / Xrmap", "license": "Public domain", "emblem": true}
+        ]
       },
       "flag": "FRA",
       "ideology": "democratic"
@@ -5263,16 +6359,32 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Paul Mashatile", "zh": "保罗·马沙蒂莱"}
+          "name": {"en": "Paul Mashatile", "zh": "保罗·马沙蒂莱"},
+          "portrait_asset": "portraits/za_paul_mashatile",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Paul_Mashatile,_Deputy_President_of_the_Republic_of_South_Africa_-_2025_(cropped).jpg", "author": "State Duma of the Russian Federation / Duma.gov.ru", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         },
         "foreign_minister": {
-          "name": {"en": "Ronald Lamola", "zh": "罗纳德·拉莫拉"}
+          "name": {"en": "Ronald Lamola", "zh": "罗纳德·拉莫拉"},
+          "portrait_asset": "portraits/za_ronald_lamola",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Ronald_Lamola,_International_Relations_and_Cooperation_of_South_Africa,_on_16_July_2024_(cropped).jpg", "author": "Foreign, Commonwealth & Development Office", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         },
         "economy_minister": {
-          "name": {"en": "Enoch Godongwana", "zh": "伊诺克·戈东瓜纳"}
+          "name": {"en": "Enoch Godongwana", "zh": "伊诺克·戈东瓜纳"},
+          "portrait_asset": "portraits/za_enoch_godongwana",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:SA_Finance_Minister_Godongwana_with_US_Treasury_Secretary_Yellen_in_2022_(cropped).jpg", "author": "US Embassy South Africa", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+          ]
         },
         "security_minister": {
-          "name": {"en": "Firoz Cachalia", "zh": "菲罗兹·卡查利亚"}
+          "name": {"en": "Firoz Cachalia", "zh": "菲罗兹·卡查利亚"},
+          "portrait_asset": "portraits/za_firoz_cachalia",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Firoz_Cachalia_2025.png", "author": "Radio 786", "license": "CC BY 4.0", "license_url": "https://creativecommons.org/licenses/by/4.0"}
+          ]
         }
       },
       "summary": {"en": "After losing its outright parliamentary majority, the ANC formed a government of national unity with the Democratic Alliance and other parties. Cyril Ramaphosa must build agreement inside it on budgets, electricity supply and employment.", "zh": "非国大在失去议会绝对多数后，与民主联盟等政党组成民族团结政府。拉马福萨需要在这一联盟内部就预算、电力供应和就业政策达成共识。"},
@@ -5311,7 +6423,11 @@
     },
     "ZAN": {
       "leader": {
-        "name": {"en": "Hussein Mwinyi", "zh": "侯赛因·姆维尼"}
+        "name": {"en": "Hussein Mwinyi", "zh": "侯赛因·姆维尼"},
+        "portrait_asset": "portraits/zan_hussein_mwinyi",
+        "portrait_credits": [
+          {"source": "https://commons.wikimedia.org/wiki/File:Hussein_Alli_Mwinyi_(cropped).jpg", "author": "MONUSCO Photos", "license": "CC BY 2.0", "license_url": "https://creativecommons.org/licenses/by/2.0"}
+        ]
       },
       "ideology": "neutrality"
     },
@@ -5339,7 +6455,11 @@
       },
       "cabinet": {
         "deputy": {
-          "name": {"en": "Mutale Nalumango", "zh": "穆塔莱·纳卢曼戈"}
+          "name": {"en": "Mutale Nalumango", "zh": "穆塔莱·纳卢曼戈"},
+          "portrait_asset": "portraits/zm_mutale_nalumango",
+          "portrait_credits": [
+            {"source": "https://commons.wikimedia.org/wiki/File:Mutale_Nalumango_in_2020_(3x4_cropped).jpg", "author": "Chellah Tukuta Rancen", "license": "Public domain"}
+          ]
         }
       }
     },

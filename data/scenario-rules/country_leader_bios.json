@@ -1,0 +1,342 @@
+{
+  "usa_alf_landon": {
+    "zh": "堪萨斯州共和党州长。兰登强调州政府的自主权和财政节制，也愿意保留新政中广受欢迎的救济措施。",
+    "en": "The Republican governor of Kansas champions state autonomy and fiscal restraint while accepting popular relief measures from the New Deal."
+  },
+  "usa_earl_browder": {
+    "zh": "白劳德领导美国共产党，试图把工会运动、反法西斯团体和新政支持者团结到一条人民阵线上。",
+    "en": "As head of the Communist Party USA, Browder seeks a popular front of trade unions, antifascist groups and supporters of the New Deal."
+  },
+  "usa_william_dudley_pelley": {
+    "zh": "佩里从电影编剧转入极右翼政治。他创建银衫军，鼓吹反犹主义和独裁统治。",
+    "en": "A former screenwriter turned far-right organizer, Pelley founded the Silver Legion and promoted antisemitism and authoritarian rule."
+  },
+  "usa_carnot_wheeler": {
+    "zh": "惠勒的支持者寄望于少数有产者接管华盛顿的决策。在这条架空路线里，选举与国会的地位都将受到挑战。",
+    "en": "In this alternate path, Wheeler’s supporters look to a small circle of property owners to direct Washington, challenging elections and congressional power."
+  },
+  "ger_konrad_adenauer": {
+    "zh": "曾任科隆市长的阿登纳来自天主教中央党。他熟悉莱茵地区的地方政治，也深知柏林与各邦之间的权力分配意味着什么。",
+    "en": "A Catholic Centre politician and former mayor of Cologne, Adenauer knows Rhineland politics and the stakes of dividing power between Berlin and the states."
+  },
+  "ger_walter_warlimont": {
+    "zh": "瓦利蒙特出身职业军官团，长期在军政机关任职。若由他接掌政府，军队高层将在内阁中占据重要位置。",
+    "en": "A career officer with a background in military administration, Warlimont would bring senior officers directly into the affairs of the cabinet."
+  },
+  "ger_wilhelm_pieck": {
+    "zh": "木工出身的皮克从工会走向德国共产党领导层。流亡经历使他与莫斯科和海外党组织保持着密切联系。",
+    "en": "A carpenter by trade, Pieck rose through the unions into the Communist Party leadership. Exile tied him closely to Moscow and party organizations abroad."
+  },
+  "eng_winston_churchill": {
+    "zh": "丘吉尔先后执掌海军部和财政部。离开内阁后，他在下院频繁发言，警告同僚关注德国扩军对欧洲均势的影响。",
+    "en": "A former First Lord of the Admiralty and Chancellor of the Exchequer, Churchill uses his years out of office to warn the Commons about German rearmament."
+  },
+  "eng_neville_chamberlain": {
+    "zh": "张伯伦从伯明翰市政起家，担任财政大臣期间以预算管理著称。他希望通过直接谈判化解欧洲危机。",
+    "en": "Chamberlain began in Birmingham local government and built a reputation at the Treasury. He favors direct negotiations to settle European crises."
+  },
+  "eng_stanley_baldwin": {
+    "zh": "鲍德温以温和的公众形象维系保守党各派，在议会中力求让联合政府保持稳定。",
+    "en": "Baldwin relies on his conciliatory public manner to hold Conservative factions together and maintain a stable coalition in Parliament."
+  },
+  "eng_harry_pollitt": {
+    "zh": "造船工人出身的波立特领导英国共产党，在工业区和工会中寻求支持。",
+    "en": "A former shipyard worker, Pollitt leads the Communist Party of Great Britain and looks to industrial districts and trade unions for support."
+  },
+  "eng_oswald_mosley": {
+    "zh": "莫斯利早年在保守党和工党之间辗转，后来组建英国法西斯联盟，以街头集会挑战议会政治。",
+    "en": "After turns in Conservative and Labour politics, Mosley founded the British Union of Fascists and challenged parliamentary government through street rallies."
+  },
+  "eng_horatio_dundas": {
+    "zh": "在这条架空路线中，邓达斯代表主张集中行政权的一派。白厅官员和传统精英是他组建政府的重要依靠。",
+    "en": "In this alternate path Dundas represents advocates of concentrated executive power, drawing on Whitehall officials and established elites to form a government."
+  },
+  "chi_wang_jingwei": {
+    "zh": "汪精卫早年追随孙中山，历任国民政府和行政院要职。他在国民党内拥有独立的政治人脉，对日政策也常与蒋介石相左。",
+    "en": "A former associate of Sun Yat-sen and head of the Executive Yuan, Wang has his own base in the Kuomintang and often differs with Chiang over Japan."
+  },
+  "chi_weng_wenhao": {
+    "zh": "地质学家翁文灏从实地调查走入政府，参与资源勘察和工业规划。工程师与技术官僚是他最熟悉的政治伙伴。",
+    "en": "Geologist Weng Wenhao entered public service through resource surveys and industrial planning. Engineers and technical administrators form his natural circle."
+  },
+  "chi_zhang_xueliang": {
+    "zh": "九一八事变后，张学良和东北军辗转入关。如何收复故土，始终牵动着他与南京政府的关系。",
+    "en": "Displaced with the Northeastern Army after the Mukden Incident, Zhang Xueliang sees relations with Nanjing through the question of recovering his home provinces."
+  },
+  "chi_zhang_guotao": {
+    "zh": "张国焘是中共早期领导人之一，曾主持鄂豫皖根据地的工作。长征中的路线分歧让他与中央领导层渐行渐远。",
+    "en": "An early Communist leader, Zhang Guotao directed the Hubei–Henan–Anhui base. Disputes during the Long March estranged him from the central leadership."
+  },
+  "jap_kyuichi_tokuda": {
+    "zh": "德田球一是日本共产党早期成员。长期的监禁和地下活动使他的名字与反对治安维持法的运动联系在一起。",
+    "en": "An early Japanese Communist, Tokuda became associated with opposition to the Peace Preservation Law through years of imprisonment and clandestine politics."
+  },
+  "jap_tetsu_katayama": {
+    "zh": "片山哲是律师和基督教社会主义者，长期参与劳工问题和议会政治，希望通过选举推动社会改革。",
+    "en": "A lawyer and Christian socialist, Katayama works through parliamentary politics and labor advocacy to pursue social reform."
+  },
+  "jap_keisuke_okada": {
+    "zh": "海军出身的冈田启介曾组建跨党派内阁，试图在政党、军部与宫廷之间维持平衡。",
+    "en": "A former admiral, Okada headed a broad cabinet that sought a working balance among the parties, the military and the court."
+  },
+  "sov_aleksandr_kerensky": {
+    "zh": "克伦斯基曾任俄国临时政府总理。流亡海外的他仍把二月革命和立宪议会视为俄国可以重新选择的道路。",
+    "en": "Once head of Russia’s Provisional Government, Kerensky remains in exile and looks back to the February Revolution and Constituent Assembly as an alternative future."
+  },
+  "sov_konstantin_rodzayevsky": {
+    "zh": "罗扎耶夫斯基在哈尔滨的俄侨社会中建立了法西斯组织，主张以极端民族主义政权取代苏维埃制度。",
+    "en": "Rodzaevsky built a fascist organization among Russian émigrés in Harbin and sought an ultranationalist replacement for Soviet rule."
+  },
+  "fra_edouard_daladier": {
+    "zh": "达拉第是激进党政坛的熟面孔，多次参与组阁。维持议会多数与应对欧洲危机同时考验着他的联盟。",
+    "en": "A Radical Party veteran of several cabinets, Daladier must keep a parliamentary majority together while responding to crises in Europe."
+  },
+  "fra_pierre_laval": {
+    "zh": "赖伐尔从律师和地方议员走上总理职位，擅长在第三共和国多变的议会联盟中寻找合作伙伴。",
+    "en": "A lawyer and municipal politician who rose to the premiership, Laval knows how to find partners in the shifting coalitions of the Third Republic."
+  },
+  "fra_charles_maurras": {
+    "zh": "莫拉斯以《法兰西行动报》为阵地宣传君主主义和排外民族主义，长期反对第三共和国的议会制度。",
+    "en": "Through Action française, Maurras championed monarchism and exclusionary nationalism in opposition to the parliamentary Third Republic."
+  },
+  "fra_marcel_bucard": {
+    "zh": "比卡尔是一战老兵，后来领导法兰西主义运动，仿效意大利法西斯政治组织。",
+    "en": "A veteran of the Great War, Bucard leads the Francist movement, modeled on Italian fascist political organizations."
+  },
+  "fra_maurice_thorez": {
+    "zh": "矿工出身的多列士领导法国共产党，推动共产党与社会党、激进党组成反法西斯联盟。",
+    "en": "A former miner, Thorez leads the French Communist Party and advocates an antifascist alliance with Socialists and Radicals."
+  },
+  "fra_rene_nicod": {
+    "zh": "尼科曾在汝拉山区的工业城镇奥约纳从事地方政治，熟悉工人社团和市政事务。",
+    "en": "Nicod built his political career in the industrial town of Oyonnax, with close ties to labor associations and municipal government."
+  },
+  "fra_denis_guillaumat": {
+    "zh": "这条架空路线把组阁的重任交给了吉约马。他需要争取职业军官和共和国文官体系的双重支持。",
+    "en": "In this alternate path Guillaumat must build a government with the support of both career officers and the Republic’s civil service."
+  },
+  "gng_li_kashing": {
+    "zh": "从塑胶制品起家的李嘉诚把长江实业带进广东的企业政治。在日本财团把持的立法会里，他试图为本地商人和珠人社群争取发言权。",
+    "en": "Li Ka-shing built Cheung Kong on the plastics trade. In a Legislative Council dominated by Japanese firms, he seeks a voice for local entrepreneurs and the Zhujin community."
+  },
+  "ger_helmut_schmidt": {
+    "zh": "施密特把政治改革与外交和解看作同一件事的两面。要让德国重新赢得外界信任，他首先得说服国内那些害怕改变的人。",
+    "en": "Schmidt sees political reform and diplomatic reconciliation as inseparable. Winning confidence abroad begins with persuading those at home who fear change."
+  },
+  "ger_edda_goring": {
+    "zh": "戈林的姓氏既是政治资本，也是沉重的负担。埃达身边聚集着一批希望延续其父政治遗产的旧人。",
+    "en": "The Göring name is both a political asset and a burden. Veterans of her father’s circle gather around Edda in hopes of preserving his legacy."
+  },
+  "usa_george_mcgovern": {
+    "zh": "麦戈文把对外干预的代价带回了美国国内的讨论。他希望让长期被海外危机挤压的民生议题重新进入白宫议程。",
+    "en": "McGovern brings the costs of intervention into domestic debate, seeking a place on the White House agenda for social programs crowded out by crises abroad."
+  },
+  "usa_robert_mcnamara": {
+    "zh": "麦克纳马拉习惯用预算表和统计报告审视政府。在他的班底中，来自企业和大学的管理专家拥有特别的影响力。",
+    "en": "McNamara reads government through budgets and statistics. Managers drawn from business and universities wield unusual influence in his circle."
+  },
+  "chi_zhou_fohai": {
+    "zh": "周佛海在南京政府的财政与行政机构中积累了人脉，也熟悉如何在各派和日本顾问之间周旋。",
+    "en": "Zhou Fohai has built connections throughout Nanjing’s financial and administrative offices and knows how to negotiate with factions and Japanese advisers."
+  },
+  "chi_tao_xisheng": {
+    "zh": "陶希圣以学者和政论家的身份进入政坛。他擅长为政府的路线寻找历史依据，也深知报刊舆论的分量。",
+    "en": "A scholar and political commentator, Tao Xisheng understands the influence of the press and the uses of history in defending government policy."
+  },
+  "chi_zhang_renli": {
+    "zh": "张仁蠡的政治经验来自城市行政。在南京的权力格局中，他把地方官员和工商界的支持视为立足之本。",
+    "en": "Zhang Renli comes from municipal administration. In Nanjing he looks to local officials and commercial circles for a political base."
+  },
+  "kom_yuri_andropov": {
+    "zh": "安德罗波夫在科米复杂的党派斗争中倚重组织纪律。他熟悉官僚机构内部的运作，也知道该向谁打听消息。",
+    "en": "Andropov prizes organization in Komi’s factional politics. He understands the bureaucracy and knows where to seek information."
+  },
+  "kom_leonid_kantorovich": {
+    "zh": "数学家康托罗维奇相信，合理配置有限资源需要精确计算。他希望把研究室里的方法带进科米的计划机关。",
+    "en": "Mathematician Kantorovich wants to take the allocation of scarce resources from the laboratory to Komi’s planning offices."
+  },
+  "kom_ivan_morozov": {
+    "zh": "莫罗佐夫熟悉地方党组织和各区干部。在首都各派争夺话语权时，他的支持来自长期经营的地方关系。",
+    "en": "Morozov knows the district officials and party organizations. While factions compete in the capital, he draws on long-standing provincial ties."
+  },
+  "kom_national_assembly": {
+    "zh": "各派未能就一位领袖达成一致。议会暂时承担集体领导职责，每一项决议都需要跨党派协商。",
+    "en": "With no agreement on a single leader, the Assembly acts collectively. Each decision requires negotiation across party lines."
+  },
+  "usa_bernie_sanders_char": {
+    "zh": "佛蒙特州独立派参议员桑德斯长期关注收入分配、工会权利和全民医疗。他的竞选网络依靠小额捐款和基层志愿者。",
+    "en": "Vermont independent Bernie Sanders campaigns on inequality, union rights and universal health care, drawing on small donations and grassroots volunteers."
+  },
+  "usa_joe_biden_char": {
+    "zh": "拜登从特拉华州进入参议院，长期参与外交与司法事务。他熟悉国会协商，也重视美国与传统盟友的关系。",
+    "en": "Biden entered the Senate from Delaware and spent decades on foreign affairs and judicial issues. His political style emphasizes congressional negotiation and traditional alliances."
+  },
+  "usa_nikki_haley_char": {
+    "zh": "黑利曾任南卡罗来纳州州长和美国常驻联合国代表，兼有州政府管理与多边外交经验。",
+    "en": "A former South Carolina governor and United States ambassador to the United Nations, Haley brings experience in state administration and diplomacy."
+  },
+  "usa_pete_buttigeg_char": {
+    "zh": "布蒂吉格从印第安纳州南本德市长任上走向全国政坛，常以地方治理经验解释交通和公共投资问题。",
+    "en": "Buttigieg rose to national politics as mayor of South Bend, Indiana. He draws on local government experience when discussing transport and public investment."
+  },
+  "usa_gloria_la_riva_char": {
+    "zh": "拉里瓦长期参与美国社会主义运动，曾多次以小党候选人的身份参选，主张扩大公共所有制。",
+    "en": "La Riva is a veteran socialist organizer and minor-party presidential candidate who advocates expanded public ownership."
+  },
+  "usa_peta_lindsey_char": {
+    "zh": "琳赛从学生运动和反战活动走入社会主义政治，在传统两党之外组织青年选民。",
+    "en": "Lindsay entered socialist politics through student and antiwar activism, organizing young voters outside the two major parties."
+  },
+  "usa_richard_spencer_char": {
+    "zh": "斯宾塞以鼓吹白人民族主义而知名，他在这条架空路线中的崛起意味着美国极右翼势力进入政府核心。",
+    "en": "Spencer is known for promoting white nationalism. His rise in this alternate path brings the American far right into the center of government."
+  },
+  "usa_thomas_rousseau_char": {
+    "zh": "卢梭是美国白人民族主义团体的组织者，在这条架空路线中代表排外的极右翼派别。",
+    "en": "Rousseau is an organizer of American white nationalist groups and represents an exclusionary far-right faction in this alternate path."
+  },
+  "usa_burt_colucci_char": {
+    "zh": "科卢奇来自美国新纳粹运动。在这条极端的架空路线中，种族主义政治取代了原有的党派竞争。",
+    "en": "Colucci comes from the American neo-Nazi movement. In this extreme alternate path, racist politics displaces conventional party competition."
+  },
+  "usa_valeria_wasserman_char": {
+    "zh": "在这个架空分支中，沃瑟曼走上政治前台，争取把分散的左翼社群联合到同一个政府之下。",
+    "en": "In this fictional branch, Wasserman steps into public leadership to bring disparate left-wing communities into a common government."
+  },
+  "ger_angela_merkel_char": {
+    "zh": "默克尔从东德的科研工作走上联邦总理的位置。她擅长在联合政府内部协调分歧，把欧洲合作视为德国外交的支点。",
+    "en": "Merkel went from research in East Germany to the federal chancellery. Her approach centers on coalition compromise and European cooperation."
+  },
+  "jap_fumio_kishida_char": {
+    "zh": "岸田文雄来自广岛政界，曾长期主持外交事务。在自民党内，他以协调各派利益的作风著称。",
+    "en": "Kishida comes from Hiroshima politics and served extensively in foreign affairs. Within the LDP he is known for brokering compromises among factions."
+  },
+  "sov_mikhail_mishustin": {
+    "zh": "米舒斯京曾主持联邦税务部门，重视数字化行政和财政执行。他倾向于让有部门经验的官员承担具体改革。",
+    "en": "Mishustin’s experience in federal taxation informs his emphasis on digital administration, budgets and reforms led by experienced officials."
+  },
+  "sov_alexei_navalny": {
+    "zh": "在这条架空时间线中，纳瓦利内从反腐倡议者转入执政。昔日反对派的地方网络是他推动政治改革的基础。",
+    "en": "In this alternate timeline Navalny moves from anticorruption campaigning to government. Regional opposition networks underpin his reform program."
+  },
+  "prc_chen_jining": {
+    "zh": "陈吉宁曾在高校和环境治理部门任职，后来转入城市管理。科技、产业与城市空间之间的协调是他熟悉的议题。",
+    "en": "Chen Jining’s career spans universities, environmental administration and municipal government. He brings experience connecting research, industry and urban planning."
+  },
+  "donald_trump": {
+    "zh": "从房地产业和电视节目走入政坛的特朗普在第二个任期重返白宫。关税、移民与制造业就业仍是他向选民反复强调的议题。",
+    "en": "A businessman and television personality before entering politics, Trump returns to the White House for a second term focused on tariffs, immigration and manufacturing jobs."
+  },
+  "xi_jinping": {
+    "zh": "习近平曾在福建、浙江等地任职，后来担任中共中央总书记和国家主席。产业升级、科技自主和党内纪律贯穿其施政议程。",
+    "en": "After provincial posts in Fujian and Zhejiang, Xi rose to the leadership of the party and state. Industrial upgrading, technological autonomy and party discipline shape his agenda."
+  },
+  "vladimir_putin": {
+    "zh": "普京从圣彼得堡市政府进入莫斯科的权力中枢，长期担任总统或总理。他重视中央对地方的控制和俄罗斯在周边地区的影响力。",
+    "en": "Putin moved from municipal government in St Petersburg to Moscow, serving as president and prime minister. His priorities include federal control over the regions and influence in neighboring states."
+  },
+  "friedrich_merz": {
+    "zh": "默茨从联邦议院转入商界，又回到基民盟领导层。领导联合政府后，他需要在企业界的改革诉求和执政伙伴的社会政策之间协调。",
+    "en": "Merz returned from business to lead the Christian Democrats. As coalition chancellor he must reconcile calls for economic reform with the social commitments of his partners."
+  },
+  "sanae_takaichi": {
+    "zh": "高市早苗曾负责总务和经济安全事务。出任首相后，她要把保守派的政策主张转化为能在国会取得支持的预算。",
+    "en": "Takaichi held portfolios in internal affairs and economic security. As prime minister she must turn conservative priorities into a budget capable of passing the Diet."
+  },
+  "keir_starmer": {
+    "zh": "斯塔默在出任工党领袖前长期从事法律工作。掌权后，他面临的难题是如何在财政约束下改善医疗、住房与地方公共服务。",
+    "en": "A former prosecutor and lawyer, Starmer leads a Labour government facing pressure to improve health care, housing and local services within tight fiscal limits."
+  },
+  "emmanuel_macron": {
+    "zh": "马克龙曾任经济部长，随后组建自己的政治运动。总统府需要在分散的议会力量之间寻找支持，推动预算和欧洲议程。",
+    "en": "A former economy minister, Macron built his own political movement. His presidency depends on finding support in a fragmented parliament for budgets and European policy."
+  },
+  "luiz_inacio_lula_da_silva": {
+    "zh": "卢拉从圣保罗州的金属工人工会走向总统府。减贫、公共投资与工业就业始终是他维持执政联盟的共同议题。",
+    "en": "Lula’s path to the presidency began in the metalworkers’ unions of São Paulo. Poverty reduction, public investment and industrial jobs help hold his coalition together."
+  },
+  "mark_carney": {
+    "zh": "卡尼先后主持加拿大和英国的中央银行。他把金融危机时期的政策经验带入联邦政府，尤其关注投资和跨境贸易。",
+    "en": "Carney led the central banks of Canada and Britain. He brings crisis-management experience to the federal government, with a particular interest in investment and cross-border trade."
+  },
+  "anthony_albanese": {
+    "zh": "阿尔巴尼斯长期代表悉尼内西区选民，曾负责基础设施和交通事务。工党政府的住房与生活成本政策尤其受到城市家庭关注。",
+    "en": "A long-serving representative of inner Sydney, Albanese held transport and infrastructure portfolios. Urban households watch his Labor government’s housing and living-cost policies closely."
+  },
+  "giorgia_meloni": {
+    "zh": "梅洛尼从青年政治组织进入议会，后来领导意大利兄弟党。她需要协调右翼联盟各党的利益，也要处理罗马与欧盟机构的关系。",
+    "en": "Meloni rose from youth politics to lead Brothers of Italy. She balances competing parties in the right-wing coalition and manages Rome’s relationship with European institutions."
+  },
+  "narendra_modi": {
+    "zh": "莫迪从古吉拉特邦首席部长升任总理，重视基础设施建设和制造业投资。联邦议会中的盟党也在争取本邦的发展资源。",
+    "en": "Modi came to the premiership from Gujarat, emphasizing infrastructure and manufacturing. Coalition partners in the national parliament also seek investment for their own states."
+  },
+  "bul_bogdan_filov": {
+    "zh": "菲洛夫在古代遗址和博物馆里建立声望，后来掌管教育事务。对沙皇身边的保守派来说，这位学者既有在欧洲大学积累的人脉，又没有自己的议会派系。",
+    "en": "Filov made his name on archaeological digs and in museums before moving into education policy. Palace conservatives valued his connections at European universities and the absence of a parliamentary faction of his own."
+  },
+  "bul_georgi_dimitrov": {
+    "zh": "在莱比锡的国会纵火案审判中，季米特洛夫亲自出庭辩护，一举成为欧洲左翼熟悉的面孔。他身在莫斯科，仍设法让流亡者和国内地下组织保持联系。",
+    "en": "Dimitrov’s defence at the Reichstag fire trial in Leipzig made him a familiar face to the European left. From Moscow he sought to keep exiles in touch with underground organizers in Bulgaria."
+  },
+  "bul_nikola_petkov": {
+    "zh": "佩特科夫出身政治世家，父兄都死于政治暴力。他在农民联盟里替乡村选民发声。议会的大门一旦关闭，散布各地的农会就成了他维系支持的途径。",
+    "en": "Petkov lost both his father and his brother to political violence. In the Agrarian Union he spoke for rural voters. When parliament closed its doors, local farmers’ associations gave him a way to hold his following together."
+  },
+  "brg_leon_degrelle": {
+    "zh": "德格雷勒靠比利时雷克斯党的报刊与集会起家，后来为德国效力。在勃艮第，他愈是熟悉党卫队体制的运转，就愈令希姆莱难以放心。",
+    "en": "Degrelle built a following through the Belgian Rexist press and mass meetings before going into German service. In Burgundy, his intimate knowledge of the SS administration has made him indispensable to a suspicious Himmler."
+  },
+  "gre_georgios_mavros": {
+    "zh": "马夫罗斯在雅典议会圈子以外原本鲜为人知。一场危机把他推到台前，昔日让各派都能接受他的模糊承诺，如今得逐一兑现。",
+    "en": "Few outside Athens parliamentary circles knew Mavros before a crisis brought him to prominence. The carefully ambiguous promises that made him acceptable to rival factions have come due."
+  },
+  "hol_cornelis_van_geelkerken": {
+    "zh": "范海尔克肯在荷兰民族社会主义运动中经营党务多年。他希望仿照意大利建立威权政府，在向柏林表示忠诚的同时争取自行处理荷兰事务的权力。",
+    "en": "A veteran organizer of the Dutch National Socialist Movement, Van Geelkerken looks to the Italian model of authoritarian rule. He professes loyalty to Berlin while pressing for Dutch control of domestic affairs."
+  },
+  "nor_alv_kjos": {
+    "zh": "许多人以为恢复选举只会让挪威中左翼各党重新排座次。克约斯却把一批重视宗教与地方传统的选民带到了保守党身边，让右翼重新有了组阁的机会。",
+    "en": "Most observers expected restored elections to settle the balance between Norway’s centre-left parties. Kjøs brought voters attached to religion and local tradition into the Conservative fold, giving the right a chance to form a government."
+  },
+  "nor_einar_gerhardsen": {
+    "zh": "德国占领结束后，工党人盖哈德森想把抵抗时期积累的威望用在重建上。对外，他主张加强同西方的联系，为刚刚恢复的议会政治争取保障。",
+    "en": "After the occupation, Labour’s Gerhardsen hopes to put the authority earned in the resistance to work in reconstruction. He seeks closer ties with the West to protect Norway’s newly restored parliamentary institutions."
+  },
+  "nor_knut_lofsnes": {
+    "zh": "勒夫斯内斯在传统抵抗组织之外走出了一条通向议会的路。他在左翼的支持者希望摆脱大国支配，反对派却担心孤立会使挪威更容易受到德国的压力。",
+    "en": "Løfsnes found a route into politics outside the established resistance networks. His supporters on the left want independence from the great powers. His opponents fear isolation will leave Norway exposed to German pressure."
+  },
+  "ser_borislav_pekic": {
+    "zh": "佩基奇以作家和异见者的身份度过多年。如今他参与重建民主党，昔日写在纸上的公民自由，到了需要通过议会和法院来兑现的时候。",
+    "en": "Pekić spent years as a writer and dissident. Rebuilding the Democratic Party means finding a way to secure in parliament and the courts the liberties he once defended on paper."
+  },
+  "ser_nikola_milosevic": {
+    "zh": "米洛舍维奇把知识界的朋友聚到自由党身边。反对乔西奇使他们团结起来，至于该怎样改革经济、是否迎回国王，他们还得说服彼此。",
+    "en": "Milošević gathered fellow intellectuals into the Liberal Party. Opposition to Ćosić united them, but the economic reforms they favour and the possible return of the king remain open to debate."
+  },
+  "ser_veljko_guberina": {
+    "zh": "古贝里纳设法让彼此争执的民族主义派别在激进党的旗帜下共同参选。他在讲台上呼吁民族团结，听众中也有人记得上一个作出这种承诺的人。",
+    "en": "Guberina persuaded quarrelling nationalist factions to stand together under the Radical Party banner. Some in the audience for his speeches on national unity remember the last man to make such promises."
+  },
+  "ser_vladimir_copic": {
+    "zh": "乔皮奇从小听着卡拉乔尔杰的传说长大。在分裂的塞尔维亚，他靠亲自走访和演说凝聚追随者，乡里对英雄的期待也日益压在他肩上。",
+    "en": "Ćopić grew up on stories of Karađorđe. Personal visits and speeches brought him followers in a divided Serbia, along with the increasingly heavy expectations of communities looking for a hero."
+  },
+  "wal_julian_cayo_evans": {
+    "zh": "卡约－埃文斯把反对英语同化的主张带进了激进民族主义运动。在他夺取政权的这条路线中，曾为威尔士独立奔走的自由派也成了他的对手。",
+    "en": "Cayo-Evans carried his opposition to Anglicization into militant nationalism. In the branch where he seizes power, even the liberals who campaigned for Welsh independence find themselves in opposition."
+  },
+  "wal_welsh_assembly": {
+    "zh": "独立后的威尔士把议会安置在卡迪夫旧市政厅。各派连谁该主持会议都难以谈妥，预算案却不能再等。这里的领导席位代表整个议会。",
+    "en": "Independent Wales installed its assembly in Cardiff’s old city hall. The factions can barely agree on who should chair a sitting, yet the budget cannot wait. The assembly holds office collectively."
+  },
+  "ita_roberto_farinacci": {
+    "zh": "法里纳奇靠克雷莫纳的地方组织和报纸在法西斯党内取得影响力。即使离开党务中枢，他仍利用这张关系网向罗马的温和派施压。",
+    "en": "Farinacci gained influence in the Fascist Party through his organization and newspaper in Cremona. Even outside the party leadership he could use those connections to put pressure on moderates in Rome."
+  },
+  "mex_octavio_paz": {
+    "zh": "帕斯的外交生涯使他得以从海外观察自己的国家。他以诗歌和随笔追问墨西哥人的身份，这也让他很难安于替政府解释每一个决定。",
+    "en": "Diplomatic postings gave Paz a view of Mexico from abroad. His poems and essays asked what it meant to be Mexican, an inquiry that sat uneasily with the duty to defend every decision of his government."
+  }
+}
