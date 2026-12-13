@@ -2,7 +2,7 @@ import { isMapPointPickActive } from "../map_point_picker.js";
 import { applyFeaturePaintState } from "../state/color_state.js";
 
 export function isBrushPanGesture(state, event) {
-  return !!(state.brushModeEnabled && (isMapPointPickActive(state) || event?.shiftKey || state.brushPanModifierActive));
+  return !!(state.brushModeEnabled && (state.divisionEditor?.active || isMapPointPickActive(state) || event?.shiftKey || state.brushPanModifierActive));
 }
 
 export function createBrushInteractionSessionOwner(runtimeState, {
@@ -149,7 +149,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   }
 
   function handleBrushPointerDown(event) {
-    if (isMapPointPickActive(runtimeState)) return;
+    if (runtimeState.divisionEditor?.active || isMapPointPickActive(runtimeState)) return;
     if (runtimeState.startupReadonly) {
       if (event?.preventDefault) event.preventDefault();
       blockStartupReadonlyInteraction();
@@ -170,7 +170,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   }
 
   function handleBrushPointerMove(event) {
-    if (isMapPointPickActive(runtimeState) || runtimeState.startupReadonly) {
+    if (runtimeState.divisionEditor?.active || isMapPointPickActive(runtimeState) || runtimeState.startupReadonly) {
       return;
     }
     const current = getBrushSession();

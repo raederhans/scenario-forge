@@ -4,6 +4,7 @@ function spacedLassoPoints(a, b) {
 
 export function createSelectionMarqueeOwner({
   state, surfaceHost, getScreenPoint, isPointPickActive, getTerritoryInteraction = () => null,
+  getDivisionInteraction = () => null,
   query, add, warnIndexUnavailable, suppressNextClick,
 }) {
   let session = null;
@@ -11,28 +12,35 @@ export function createSelectionMarqueeOwner({
   let preview = null;
   let spaceHeld = false;
 
-  function isAvailable(territory) {
+  function interactions() {
+    const division = getDivisionInteraction();
+    return { division, territory: division ? null : getTerritoryInteraction() };
+  }
+
+  function isAvailable({ territory, division }) {
     return state.currentTool === "select" && !isPointPickActive(state) && !state.intensityFieldTool?.active
       && !state.specialZoneEditor?.active && !state.operationalLineEditor?.active && !state.operationGraphicsEditor?.active
       && !state.unitCounterEditor?.active && !state.mapLabelEditor?.active
-      && !(territory && (territory.busy || territory.sampling || state.startupReadonly
-        || state.bootBlocking || state.scenarioApplyInFlight));
+      && !territory?.busy && !territory?.sampling && !division?.borderPicking
+      && !((territory || division) && (state.startupReadonly || state.bootBlocking || state.scenarioApplyInFlight));
   }
 
   function isSessionCurrent() {
-    const territory = getTerritoryInteraction();
+    const scope = interactions();
+    const { territory, division } = scope;
     const { x, y, k } = state.zoomTransform;
     const transform = session.transform;
-    return isAvailable(territory) && territory === session.territory
-      && territory?.selectionShape === session.selectionShape && state.sceneGeneration === session.sceneGeneration
+    return isAvailable(scope) && territory === session.territory && division === session.division
+      && (division || territory)?.selectionShape === session.selectionShape && state.sceneGeneration === session.sceneGeneration
       && x === transform.x && y === transform.y && k === transform.k;
   }
 
   function down(event) {
     if (session || spaceHeld || event.defaultPrevented || event.button !== 0) return false;
-    const territory = getTerritoryInteraction();
-    if (!isAvailable(territory)) return false;
-    const selectionShape = territory?.selectionShape;
+    const scope = interactions();
+    const { territory, division } = scope;
+    if (!isAvailable(scope)) return false;
+    const selectionShape = (division || territory)?.selectionShape;
     const platform = globalThis.navigator?.userAgentData?.platform || globalThis.navigator?.platform || "";
     const modified = event.pointerType === "mouse" && (event.metaKey || (event.ctrlKey && !/^mac/i.test(platform)));
     const type = modified ? (event.shiftKey ? "lasso" : "rect") : selectionShape;
@@ -43,9 +51,9 @@ export function createSelectionMarqueeOwner({
     surfaceHost.getMapContainer().focus({ preventScroll: true });
     const start = getScreenPoint(event);
     session = {
-      id: event.pointerId, node, type, points: [start], dragging: false, territory, selectionShape,
+      id: event.pointerId, node, type, points: [start], dragging: false, territory, division, selectionShape,
       sceneGeneration: state.sceneGeneration, transform: { ...state.zoomTransform },
-      subtract: !!territory && !!event.altKey,
+      subtract: !!(territory || division) && !!event.altKey,
     };
     return true;
   }
@@ -72,8 +80,8 @@ export function createSelectionMarqueeOwner({
 
   function draw() {
     frame = null;
-    const { points, type, subtract, territory } = session;
-    const color = subtract ? "#ef4444" : "#2563eb";
+    const { points, type, subtract, territory, division } = session;
+    const color = subtract ? "#ef4444" : division ? "#e89e20" : "#2563eb";
     preview ??= surfaceHost.getSelectionMarqueeGroup().append("path")
       .attr("fill", color).attr("fill-opacity", 0.14).attr("fill-rule", "evenodd")
       .attr("stroke", territory ? (subtract ? "#ffd2ac" : "#b9e8ff") : color)
@@ -111,14 +119,15 @@ export function createSelectionMarqueeOwner({
     if (!session || session.id !== event.pointerId) return false;
     if (event.type !== "pointerup" || !isSessionCurrent()) return cancel(event);
     update(event);
-    const { points, type, dragging, territory, subtract, transform } = session;
+    const { points, type, dragging, territory, division, subtract, transform } = session;
     release();
     if (dragging) {
       suppressNextClick();
       const { x, y, k } = transform;
-      const ids = query({ type, points: points.map(([sx, sy]) => [(sx - x) / k, (sy - y) / k]) }, { territory });
+      const shape = { type, points: points.map(([sx, sy]) => [(sx - x) / k, (sy - y) / k]) };
+      const ids = query(shape, division ? { territory: null, division } : { territory });
       if (ids === null) warnIndexUnavailable();
-      else add(ids, { subtract });
+      else add(ids, division ? { subtract, territory: null, division } : { subtract });
     }
     return true;
   }
@@ -137,8 +146,9 @@ export function createSelectionMarqueeOwner({
 
   function handleKeyDown(event) {
     if (event.defaultPrevented || event.key !== " " || event.altKey || event.ctrlKey || event.metaKey) return;
-    const territory = getTerritoryInteraction();
-    if (!territory?.selectionShape || !isAvailable(territory) || event.target !== surfaceHost.getMapContainer()) return;
+    const scope = interactions();
+    if (!(scope.division || scope.territory)?.selectionShape || !isAvailable(scope)
+      || event.target !== surfaceHost.getMapContainer()) return;
     event.preventDefault();
     cancel();
     setSpaceHeld(true);
@@ -154,8 +164,8 @@ export function createSelectionMarqueeOwner({
   }
 
   function wantsTouch() {
-    const territory = getTerritoryInteraction();
-    return !spaceHeld && !!territory?.selectionShape && isAvailable(territory);
+    const scope = interactions();
+    return !spaceHeld && !!(scope.division || scope.territory)?.selectionShape && isAvailable(scope);
   }
 
   return { down, move, end, cancel, reset, blocksZoom, handleKeyDown, handleKeyUp, wantsTouch,

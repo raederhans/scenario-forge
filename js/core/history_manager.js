@@ -18,8 +18,10 @@ import {
 } from "./state/actions/appearance_preset_actions.js";
 import { setIntensityFieldsState } from "./state/actions/intensity_field_actions.js";
 import {
+  FORCE_COLLECTION_KEYS,
   restoreStrategicOverlaySnapshotState,
   setStrategicOverlayDirtyState,
+  toImmutableForceCollection,
 } from "./state/actions/strategic_overlay_actions.js";
 import { restoreSpecialZoneSnapshotState } from "./state/actions/special_zone_actions.js";
 import { markDirty } from "./dirty_state.js";
@@ -138,10 +140,12 @@ function captureHistoryState({
       annotationView: {}, operationalLines: [], operationGraphics: [], unitCounters: [], mapLabels: [],
       specialZoneLayers: {}, specialZoneMembershipBrushMode: "add",
     };
-    // true preserves legacy callers; scoped callers clone only the collections they edit.
+    // Existing annotation edits use true. Keep division and headquarters history opt-in by scope.
     const keys = strategicOverlay === true ? Object.keys(defaults) : uniqueKeys(strategicOverlay);
     keys.forEach((key) => {
-      if (Object.prototype.hasOwnProperty.call(defaults, key)) {
+      if (FORCE_COLLECTION_KEYS.includes(key)) {
+        snapshot[key] = toImmutableForceCollection(runtimeState[key]);
+      } else if (Object.prototype.hasOwnProperty.call(defaults, key)) {
         snapshot[key] = JSON.parse(JSON.stringify(runtimeState[key] || defaults[key]));
       }
     });
@@ -210,19 +214,61 @@ function applyStyleSnapshot(stylePatch) {
   return styleConfig;
 }
 
+function equalForceData(left, right) {
+  if (Object.is(left, right)) return true;
+  if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return Array.isArray(left) && Array.isArray(right) && left.length === right.length
+      && left.every((entry, index) => equalForceData(entry, right[index]));
+  }
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length
+    && keys.every((key) => Object.hasOwn(right, key) && equalForceData(left[key], right[key]));
+}
+
+function splitForceHistory(snapshot) {
+  const rest = { ...snapshot };
+  const forces = {};
+  for (const key of FORCE_COLLECTION_KEYS) {
+    if (!Object.hasOwn(rest, key)) continue;
+    forces[key] = rest[key];
+    delete rest[key];
+  }
+  return { forces, rest };
+}
+
+function mentionsForceHistory(snapshot) {
+  return !!snapshot && FORCE_COLLECTION_KEYS.some((key) => Object.hasOwn(snapshot, key));
+}
+
 function hasHistoryDelta(before, after) {
-  return stableStringify(before) !== stableStringify(after);
+  if (!mentionsForceHistory(before) && !mentionsForceHistory(after)) {
+    return stableStringify(before) !== stableStringify(after);
+  }
+  const left = splitForceHistory(before);
+  const right = splitForceHistory(after);
+  return !equalForceData(left.forces, right.forces) || stableStringify(left.rest) !== stableStringify(right.rest);
 }
 
 function pushHistoryEntry(entry) {
   const stripReference = (snapshot) => {
     if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) return snapshot;
     const { sovereigntyByFeatureId: _retired, ...paintAndOtherDomains } = snapshot;
+    for (const key of FORCE_COLLECTION_KEYS) {
+      if (Array.isArray(paintAndOtherDomains[key])) {
+        paintAndOtherDomains[key] = toImmutableForceCollection(paintAndOtherDomains[key]);
+      }
+    }
     return paintAndOtherDomains;
   };
+  const hasForceChanges = mentionsForceHistory(entry?.before) || mentionsForceHistory(entry?.after);
   const nextEntry = entry && typeof entry === "object" ? {
     ...entry, before: stripReference(entry.before), after: stripReference(entry.after),
-    meta: { ...(entry.meta || {}), affectsSovereignty: false },
+    meta: {
+      ...(hasForceChanges ? { scenarioId: runtimeState.activeScenarioId } : {}),
+      ...(entry.meta || {}),
+      affectsSovereignty: false,
+    },
   } : null;
   if (!nextEntry || !hasHistoryDelta(nextEntry.before, nextEntry.after)) {
     return false;

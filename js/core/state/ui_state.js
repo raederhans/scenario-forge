@@ -2,6 +2,7 @@ import { normalizeStrategicValuesStyle } from "../thematic/strategic_values_view
 import { normalizeThematicWgiStyle } from "../thematic/thematic_wgi_view_model.js";
 import { normalizePopulationStyle } from "../thematic/population_spatial_view_model.js";
 import { normalizeRenderingStyleConfig } from "../renderer/display_quality_policy.js";
+import { toImmutableForceCollection } from "./actions/strategic_overlay_actions.js";
 // UI state defaults.
 // 这里收口 overlay dirty 标记、可见性开关、workbench UI 和样式配置，
 // 避免 state.js 与 UI reset 路径再维护第二份默认 shape。
@@ -342,6 +343,8 @@ export function createDefaultUiState() {
     operationalLines: [],
     operationGraphics: [],
     unitCounters: [],
+    divisions: toImmutableForceCollection(),
+    headquarters: toImmutableForceCollection(),
     mapLabels: [],
     transportWorkbenchPointDeltas: createDefaultTransportWorkbenchPointDeltas(),
     transportWorkbenchUi: createDefaultTransportWorkbenchUiState(),
@@ -404,11 +407,15 @@ export function restoreImportedAnnotationOverlayState(
   const nextUnitCounters = Array.isArray(importedState.unitCounters)
     ? clone(importedState.unitCounters)
     : [];
+  const nextDivisions = toImmutableForceCollection(importedState.divisions);
+  const nextHeadquarters = toImmutableForceCollection(importedState.headquarters);
   Object.assign(target, {
     annotationView: nextAnnotationView,
     operationalLines: nextOperationalLines,
     operationGraphics: nextOperationGraphics,
     unitCounters: nextUnitCounters,
+    divisions: nextDivisions,
+    headquarters: nextHeadquarters,
     mapLabels: nextMapLabels,
     operationalLinesDirty: true,
     operationGraphicsDirty: true,
@@ -420,6 +427,8 @@ export function restoreImportedAnnotationOverlayState(
     operationalLines: nextOperationalLines,
     operationGraphics: nextOperationGraphics,
     unitCounters: nextUnitCounters,
+    divisions: nextDivisions,
+    headquarters: nextHeadquarters,
     mapLabels: nextMapLabels,
   };
 }

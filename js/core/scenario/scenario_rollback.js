@@ -126,6 +126,10 @@ const ROLLBACK_REQUIRED_KEYS = Object.freeze([
   "politicalOverrides",
   "politicalAlliances",
   "projectCities",
+  "divisions",
+  "headquarters",
+  "divisionEditor",
+  "operationGraphics",
   "cityNameOverrides",
   "sovereignBaseColors",
   "activeSovereignCode",
@@ -232,11 +236,15 @@ function validateScenarioApplyRollbackSnapshot(snapshot) {
   throw new Error(`Invalid rollback snapshot: missing required keys: ${preview}${suffix}`);
 }
 
+const immutableStateKeys = new Set([
+  "countryProfileOverrides", "politicalOverrides", "politicalAlliances", "divisions", "headquarters",
+]);
+
 function cloneScenarioRollbackCaptureValues(snapshot, cloneValue) {
   return Object.fromEntries(
     Object.entries(snapshot.values).map(([key, value]) => [
       key,
-      key === "countryProfileOverrides" || key === "politicalOverrides" || key === "politicalAlliances" ? value : cloneValue(value),
+      immutableStateKeys.has(key) ? value : cloneValue(value),
     ]),
   );
 }
@@ -420,6 +428,10 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       politicalOverrides: snapshot.politicalOverrides,
       politicalAlliances: snapshot.politicalAlliances,
       projectCities: cloneScenarioStateValue(snapshot.projectCities),
+      divisions: snapshot.divisions,
+      headquarters: snapshot.headquarters,
+      divisionEditor: cloneScenarioStateValue(snapshot.divisionEditor),
+      operationGraphics: cloneScenarioStateValue(snapshot.operationGraphics),
       cityNameOverrides: cloneScenarioStateValue(snapshot.cityNameOverrides),
       sovereignBaseColors:
         cloneScenarioStateValue(snapshot.sovereignBaseColors),

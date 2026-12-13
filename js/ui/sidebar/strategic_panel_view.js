@@ -1,4 +1,4 @@
-import { applyMapLabelStyleToPreset, freezeVisibleCountryLabels, updateSelectedOperationalLine } from "../../core/map_renderer/public.js";
+import { applyMapLabelStyleToPreset, freezeVisibleCountryLabels, getUnitCounterPreviewData, updateSelectedOperationalLine } from "../../core/map_renderer/public.js";
 import { STATE_BUS_EVENTS, subscribeStateBusEvent } from "../../core/state/index.js";
 import { createUnitCounterPreview } from "./unit_counter_preview.js";
 import { createButton } from "../components/button.js";
@@ -6,6 +6,7 @@ import { createTextInput } from "../components/text_input.js";
 import { setUiIcon } from "../components/ui_icons.js";
 import { DEFAULT_UNIT_COUNTER_PRESET_ID, getUnitCounterCategoryLabel, getUnitCounterIconPathById } from "../../core/unit_counter_presets.js";
 import { OPERATIONAL_LINE_KIND_LABELS, OPERATION_GRAPHIC_KIND_LABELS } from "./strategic_overlay/type_labels.js";
+import { paintStrategicSample } from "./strategic_overlay/symbol_preview.js";
 
 export function readMapLabelField(field, k) {
   const key = field.dataset.labelField;
@@ -96,6 +97,8 @@ export function createStrategicPanelView({
     shell.className = groupClassName;
     const select = buildSelect(id, options);
     select.classList.add("frontline-segmented-native");
+    select.dataset.appSelectSkip = "true";
+    select.hidden = true;
     shell.appendChild(select);
     options.forEach(([value, label]) => {
       const button = document.createElement("button");
@@ -195,6 +198,7 @@ export function createStrategicPanelView({
     formatUnitCounterListLabel,
     renderUnitCounterPreview,
   } = createUnitCounterPreview({
+    getUnitCounterPreviewData,
     runtimeState, countryNames, t, getDirectGeoLabel, getScenarioCountryMeta,
     ensureCountryPaletteColor, getDynamicCountryEntries, resolveUnitCounterCombatState,
   });
@@ -331,6 +335,7 @@ export function createStrategicPanelView({
       ["naval", "Naval Style"],
       ["encirclement", "Encirclement Style"],
       ["theater", "Theater Style"],
+      ["rally", "Rally point"],
     ]);
     const graphicsStrokeInput = buildInput("operationGraphicStrokeInput", "", "color");
     graphicsStrokeInput.value = "#991b1b";
@@ -417,8 +422,9 @@ export function createStrategicPanelView({
     const unitDetailToggleBtn = document.createElement("button");
     unitDetailToggleBtn.type = "button";
     unitDetailToggleBtn.id = "unitCounterDetailToggleBtn";
-    unitDetailToggleBtn.className = "btn secondary unit-counter-detail-icon-btn";
-    unitDetailToggleBtn.setAttribute("aria-label", t("Toggle details", "ui"));
+    unitDetailToggleBtn.className = "btn-secondary unit-counter-detail-icon-btn";
+    unitDetailToggleBtn.title = t("Open counter editor", "ui");
+    unitDetailToggleBtn.setAttribute("aria-label", unitDetailToggleBtn.title);
     unitDetailToggleBtn.setAttribute("aria-haspopup", "dialog");
     unitDetailToggleBtn.textContent = "\u2699";
     unitPreviewActions.appendChild(unitDetailToggleBtn);
@@ -451,9 +457,9 @@ export function createStrategicPanelView({
     unitPresetNationRow.appendChild(unitEchelonSelect);
     unitPresetNationRow.appendChild(unitLabelInput);
 
-    const unitIdentityGroup = buildDetailGroup("unitCounterIdentityGroup", "Identity", { open: true });
+    const unitIdentityGroup = buildDetailGroup("unitCounterIdentityGroup", "Style and markings", { open: true });
     const unitCombatGroup = buildDetailGroup("unitCounterCombatGroup", "Combat State", { open: true });
-    const unitFinishGroup = buildDetailGroup("unitCounterFinishGroup", "Finish", { open: false });
+    const unitFinishGroup = buildDetailGroup("unitCounterFinishGroup", "Counter fill color", { open: false });
 
     const counterEditorModalOverlay = document.createElement("div");
     counterEditorModalOverlay.id = "unitCounterEditorModalOverlay";
@@ -574,31 +580,37 @@ export function createStrategicPanelView({
     const unitModeRow = buildRow();
     unitModeRow.className = "unit-counter-grid-row mt-2";
     const unitRendererSelect = buildSelect("unitCounterRendererSelect", [
-      ["game", "Game"],
+      ["game", "Game style"],
       ["milstd", "MILSTD"],
     ]);
     const unitSizeSelect = buildSelect("unitCounterSizeSelect", [
-      ["small", "Small"],
-      ["medium", "Medium"],
-      ["large", "Large"],
+      ["small", "Small counter"],
+      ["medium", "Medium counter"],
+      ["large", "Large counter"],
     ]);
+    unitRendererSelect.setAttribute("aria-label", t("Symbol style", "ui"));
+    unitSizeSelect.setAttribute("aria-label", t("Counter size", "ui"));
     unitModeRow.appendChild(unitRendererSelect);
     unitModeRow.appendChild(unitSizeSelect);
 
     const unitCopyRow = buildRow();
     unitCopyRow.className = "unit-counter-grid-row mt-2";
-    const unitSubLabelInput = buildInput("unitCounterSubLabelInput", "Sub-label");
-    const unitStrengthInput = buildInput("unitCounterStrengthInput", "Strength");
+    const unitSubLabelInput = buildInput("unitCounterSubLabelInput", "Counter subtitle");
+    const unitStrengthInput = buildInput("unitCounterStrengthInput", "Strength text");
+    unitSubLabelInput.setAttribute("aria-label", unitSubLabelInput.placeholder);
+    unitStrengthInput.setAttribute("aria-label", unitStrengthInput.placeholder);
     unitCopyRow.appendChild(unitSubLabelInput);
     unitCopyRow.appendChild(unitStrengthInput);
 
     const unitSymbolInput = buildInput("unitCounterSymbolInput", "SIDC / Symbol Code");
+    unitSymbolInput.setAttribute("aria-label", t("SIDC / Symbol Code", "ui"));
     const unitSymbolHint = document.createElement("p");
     unitSymbolHint.id = "unitCounterSymbolHint";
     unitSymbolHint.className = "sidebar-tool-hint mt-2";
     unitSymbolHint.textContent = t("Short code or SIDC.", "ui");
     unitIdentityBlock.appendChild(unitModeRow);
     unitIdentityBlock.appendChild(unitCopyRow);
+    unitSymbolInput.classList.add("mt-2");
     unitIdentityBlock.appendChild(unitSymbolInput);
     unitIdentityBlock.appendChild(unitSymbolHint);
 
@@ -615,13 +627,13 @@ export function createStrategicPanelView({
     unitCombatPresetField.shell.querySelectorAll("button").forEach((button) => {
       button.dataset.unitCounterStatsPresetChoice = "true";
     });
-    const unitRandomizeBtn = buildButton("unitCounterStatsRandomizeBtn", "Randomize");
+    const unitRandomizeBtn = buildButton("unitCounterStatsRandomizeBtn", "Random state");
     unitRandomizeBtn.classList.add("secondary");
 
     const unitCombatPresetStack = document.createElement("div");
     unitCombatPresetStack.className = "unit-counter-combat-preset-stack mt-2";
     unitCombatPresetStack.appendChild(unitCombatPresetField.shell);
-    unitCombatPresetStack.appendChild(unitRandomizeBtn);
+    unitCombatPresetField.shell.appendChild(unitRandomizeBtn);
 
     const unitStatInputs = buildRow();
     unitStatInputs.className = "unit-counter-grid-row mt-2";
@@ -633,20 +645,26 @@ export function createStrategicPanelView({
     unitEquipmentInput.min = "0";
     unitEquipmentInput.max = "100";
     unitEquipmentInput.step = "1";
-    unitStatInputs.appendChild(unitOrganizationInput);
-    unitStatInputs.appendChild(unitEquipmentInput);
+    unitOrganizationInput.setAttribute("aria-label", t("Organization level", "ui"));
+    unitEquipmentInput.setAttribute("aria-label", t("Equipment level", "ui"));
+    for (const field of [unitOrganizationInput, unitEquipmentInput]) {
+      const label = document.createElement("label");
+      label.textContent = field.getAttribute("aria-label") + " (%)";
+      label.appendChild(field);
+      unitStatInputs.appendChild(label);
+    }
 
     const unitCombatBars = document.createElement("div");
     unitCombatBars.className = "unit-counter-combat-bar-stack mt-2";
     unitCombatBars.append(
       buildCombatBar({
         id: "unitCounterOrganizationBar",
-        label: "Organization",
+        label: "Organization level",
         className: "unit-counter-combat-bar is-org",
       }),
       buildCombatBar({
         id: "unitCounterEquipmentBar",
-        label: "Equipment",
+        label: "Equipment level",
         className: "unit-counter-combat-bar is-equipment",
       })
     );
@@ -684,8 +702,8 @@ export function createStrategicPanelView({
     unitDetailDrawer.appendChild(unitCombatGroup.shell);
     unitDetailDrawer.appendChild(unitFinishGroup.shell);
 
-    counterEditorModalControls.append(unitCounterCatalogPanel, unitDetailDrawer);
-    counterEditorModalBody.append(counterEditorModalPreview, counterEditorModalControls);
+    counterEditorModalControls.appendChild(unitCounterCatalogPanel);
+    counterEditorModalBody.append(counterEditorModalPreview, counterEditorModalControls, unitDetailDrawer);
     counterEditorModal.append(counterEditorModalHeader, counterEditorModalBody);
     counterEditorModalOverlay.appendChild(counterEditorModal);
 
@@ -922,7 +940,11 @@ export function createStrategicPanelView({
       button.type = "button";
       button.className = "strategic-command-btn";
       button.dataset.lineKind = lineKind;
-      button.textContent = t(label, "ui");
+      const text = document.createElement("span");
+      text.dataset.i18n = label;
+      text.textContent = t(label, "ui");
+      button.appendChild(text);
+      paintStrategicSample(button, { kind: lineKind });
       strategicCommandBar.appendChild(button);
     });
     document.body.appendChild(strategicCommandBar);

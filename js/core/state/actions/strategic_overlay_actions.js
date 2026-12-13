@@ -1,20 +1,26 @@
 // Canonical strategic-overlay collection, editor, and dirty-state authority.
 // Rendering, history orchestration, persistence, metrics, and UI effects stay in callers.
 
+import { createDefaultDivisionEditorState } from "../strategic_overlay_state.js";
+import { clearPlanReferences } from "../../divisions/plans.js";
+
+export const FORCE_COLLECTION_KEYS = Object.freeze(["divisions", "headquarters"]);
+
 export const STRATEGIC_OVERLAY_COLLECTION_KEYS = Object.freeze([
   "operationalLines",
   "operationGraphics",
   "unitCounters",
   "mapLabels",
+  ...FORCE_COLLECTION_KEYS,
 ]);
 
 export const STRATEGIC_OVERLAY_ENTITY_FIELD_KEYS = Object.freeze({
   operationalLines: Object.freeze([
     "kind", "label", "labelSize", "labelOnPath", "flipped", "points", "stylePreset", "stroke", "width", "opacity",
-    "attachedCounterIds",
+    "attachedCounterIds", "borderTags", "additionalPaths", "divisionSections",
   ]),
   operationGraphics: Object.freeze([
-    "kind", "label", "labelSize", "labelOnPath", "flipped", "points", "stylePreset", "stroke", "width", "opacity",
+    "kind", "label", "labelSize", "labelOnPath", "flipped", "points", "stylePreset", "stroke", "width", "opacity", "forcePlan",
   ]),
   mapLabels: Object.freeze(["text", "countryCode", "fallbackName", "lon", "lat", "size", "rotation", "curve", "tracking", "uppercase", "colorMode", "replaceCountryName", "preset", "italic", "weight", "color", "opacity"]),
   unitCounters: Object.freeze([
@@ -23,6 +29,8 @@ export const STRATEGIC_OVERLAY_ENTITY_FIELD_KEYS = Object.freeze({
     "organizationPct", "equipmentPct", "statsPresetId", "statsSource", "size", "attachment",
     "layoutAnchor", "anchor", "facing", "zIndex",
   ]),
+  divisions: Object.freeze(["nationTag", "label", "labelZh", "customLabel", "presetId", "anchor", "hqId", "frontId", "frontSectionId", "pinned", "origin"]),
+  headquarters: Object.freeze(["nationTag", "label", "labelZh", "customLabel", "anchor", "level", "parentId", "commander", "generated", "source"]),
 });
 
 export const STRATEGIC_OVERLAY_EDITOR_FIELD_KEYS = Object.freeze({
@@ -41,6 +49,7 @@ export const STRATEGIC_OVERLAY_EDITOR_FIELD_KEYS = Object.freeze({
     "attachment", "baseFillColor", "organizationPct", "equipmentPct", "statsPresetId",
     "statsSource", "size", "selectedId", "returnSelectionId", "counter",
   ]),
+  divisionEditor: Object.freeze(Object.keys(createDefaultDivisionEditorState())),
   strategicOverlayUi: Object.freeze([
     "activeMode", "modalOpen", "modalSection", "modalEntityId", "modalEntityType",
     "counterEditorModalOpen", "counterCatalogSource", "counterCatalogCategory",
@@ -53,6 +62,8 @@ const COLLECTION_DIRTY_KEY = Object.freeze({
   operationGraphics: "operationGraphicsDirty",
   unitCounters: "unitCountersDirty",
   mapLabels: "mapLabelsDirty",
+  divisions: "unitCountersDirty",
+  headquarters: "unitCountersDirty",
 });
 
 function assertStateTarget(target) {
@@ -81,6 +92,31 @@ function cloneStateValue(value) {
   return value;
 }
 
+const immutableForceCollections = new WeakSet();
+const immutableForceRecords = new WeakSet();
+const emptyForceCollection = Object.freeze([]);
+
+function freezeForceRecord(value) {
+  if (!value || typeof value !== "object" || Object.isFrozen(value)) return value;
+  Object.values(value).forEach(freezeForceRecord);
+  return Object.freeze(value);
+}
+
+export function toImmutableForceCollection(collection, cloneValue = cloneStateValue) {
+  if (!Array.isArray(collection) || !collection.length) return emptyForceCollection;
+  if (immutableForceCollections.has(collection)) return collection;
+  // Only records produced by this action can be shared with history or a later edit.
+  const result = collection.map((record) => {
+    if (immutableForceRecords.has(record)) return record;
+    const immutable = freezeForceRecord(cloneValue(record));
+    if (immutable && typeof immutable === "object") immutableForceRecords.add(immutable);
+    return immutable;
+  });
+  Object.freeze(result);
+  immutableForceCollections.add(result);
+  return result;
+}
+
 function detachActionInputs(inputs) {
   return { ...inputs };
 }
@@ -96,7 +132,9 @@ function prepareCollectionPatch(patch, cloneValue, { markDirty }) {
     if (!Array.isArray(patch[key])) {
       throw new TypeError(`[strategic_overlay_actions] ${key} must be an array`);
     }
-    assignments[key] = cloneValue(patch[key]);
+    assignments[key] = FORCE_COLLECTION_KEYS.includes(key)
+      ? toImmutableForceCollection(patch[key], cloneValue)
+      : cloneValue(patch[key]);
     if (markDirty) assignments[COLLECTION_DIRTY_KEY[key]] = true;
     updatedKeys.push(key);
   }
@@ -170,6 +208,12 @@ export function commitStrategicOverlayCollectionsState(
   if (Object.hasOwn(prepared.assignments, "unitCounters")) {
     target.unitCounters = prepared.assignments.unitCounters;
   }
+  if (Object.hasOwn(prepared.assignments, "divisions")) {
+    target.divisions = prepared.assignments.divisions;
+  }
+  if (Object.hasOwn(prepared.assignments, "headquarters")) {
+    target.headquarters = prepared.assignments.headquarters;
+  }
   if (Object.hasOwn(prepared.assignments, "unitCountersDirty")) {
     target.unitCountersDirty = prepared.assignments.unitCountersDirty;
   }
@@ -192,7 +236,13 @@ export function restoreStrategicOverlaySnapshotState(
     }
   }
   const inputs = detachActionInputs({ collectionPatch, options: { cloneValue, markDirty } });
-  return commitStrategicOverlayCollectionsState(target, inputs.collectionPatch, inputs.options);
+  const result = commitStrategicOverlayCollectionsState(target, inputs.collectionPatch, inputs.options);
+  if (inputs.collectionPatch.operationGraphics && target.divisionEditor?.planId) {
+    const plan = target.operationGraphics.find(row => row.id === target.divisionEditor.planId)?.forcePlan;
+    patchStrategicOverlayEditorState(target, "divisionEditor", { planHighlightIds: plan?.unitIds || [] });
+    if (markDirty) setStrategicOverlayDirtyState(target, "unitCountersDirty");
+  }
+  return result;
 }
 
 export function patchStrategicOverlayEntityGroupState(
@@ -269,19 +319,10 @@ export function patchStrategicOverlayEntityGroupState(
     return { ...entity, ...assignments };
   });
   if (changedEntityIds.length) {
-    if (inputs.collectionKey === "operationalLines") {
-      target.operationalLines = nextCollection;
-      if (inputs.markDirty !== false) target.operationalLinesDirty = true;
-    } else if (inputs.collectionKey === "operationGraphics") {
-      target.operationGraphics = nextCollection;
-      if (inputs.markDirty !== false) target.operationGraphicsDirty = true;
-    } else if (inputs.collectionKey === "mapLabels") {
-      target.mapLabels = nextCollection;
-      if (inputs.markDirty !== false) target.mapLabelsDirty = true;
-    } else {
-      target.unitCounters = nextCollection;
-      if (inputs.markDirty !== false) target.unitCountersDirty = true;
-    }
+    target[inputs.collectionKey] = FORCE_COLLECTION_KEYS.includes(inputs.collectionKey)
+      ? toImmutableForceCollection(nextCollection, inputs.cloneValue)
+      : nextCollection;
+    if (inputs.markDirty !== false) target[COLLECTION_DIRTY_KEY[inputs.collectionKey]] = true;
   }
   return Object.freeze({
     changedEntityIds: Object.freeze(changedEntityIds),
@@ -383,6 +424,8 @@ export function patchStrategicOverlayEditorState(
     target.mapLabelEditor = current;
   } else if (inputs.editorKey === "unitCounterEditor") {
     target.unitCounterEditor = current;
+  } else if (inputs.editorKey === "divisionEditor") {
+    target.divisionEditor = current;
   } else {
     target.strategicOverlayUi = current;
   }
@@ -415,6 +458,9 @@ export function setStrategicOverlayDirtyState(target, dirtyKey, value = true) {
 
 // Restore only this domain's prevalidated project fields; retain references for rollback.
 export function restoreProjectImportFields(target, patch) {
+  if (Object.hasOwn(patch, "divisionEditor")) target.divisionEditor = patch.divisionEditor;
+  if (Object.hasOwn(patch, "divisions")) target.divisions = patch.divisions;
+  if (Object.hasOwn(patch, "headquarters")) target.headquarters = patch.headquarters;
   if (Object.hasOwn(patch, "operationGraphics")) target.operationGraphics = patch.operationGraphics;
   if (Object.hasOwn(patch, "operationGraphicsDirty")) target.operationGraphicsDirty = patch.operationGraphicsDirty;
   if (Object.hasOwn(patch, "operationGraphicsEditor")) target.operationGraphicsEditor = patch.operationGraphicsEditor;
@@ -428,4 +474,13 @@ export function restoreProjectImportFields(target, patch) {
   if (Object.hasOwn(patch, "unitCounterEditor")) target.unitCounterEditor = patch.unitCounterEditor;
   if (Object.hasOwn(patch, "unitCounters")) target.unitCounters = patch.unitCounters;
   if (Object.hasOwn(patch, "unitCountersDirty")) target.unitCountersDirty = patch.unitCountersDirty;
+}
+
+export function resetDivisionDeploymentState(target) {
+  const graphics = clearPlanReferences(target.operationGraphics);
+  commitStrategicOverlayCollectionsState(target, {
+    divisions: [], headquarters: [],
+    ...(target.operationGraphics && graphics !== target.operationGraphics ? { operationGraphics: graphics } : {}),
+  });
+  target.divisionEditor = createDefaultDivisionEditorState();
 }

@@ -143,12 +143,41 @@ export function createDefaultStrategicOverlayUiState() {
   };
 }
 
+export function createDefaultDivisionEditorState() {
+  return {
+    selectedIds: [],
+    selectedHqId: "",
+    inspectingHq: false,
+    selectionShape: "",
+    moveMode: "gather",
+    exactPlacement: false,
+    mapLevel: "division",
+    showHQ: true,
+    nameStyle: "",
+    borderPicking: false,
+    planDraft: null,
+    planId: "",
+    editingPlan: false,
+    planHighlightIds: [],
+    nationTag: "",
+    frontId: "",
+    editingFront: false,
+    frontSection: 0,
+    preview: null,
+    mapFilter: "",
+    active: false,
+    stackIds: [],
+    openStationId: "",
+  };
+}
+
 export function createDefaultStrategicOverlayState(options = {}) {
   return {
     specialZoneEditor: createDefaultSpecialZoneEditorState(),
     operationGraphicsEditor: createDefaultOperationGraphicsEditorState(),
     mapLabelEditor: createDefaultMapLabelEditorState(),
     unitCounterEditor: createDefaultUnitCounterEditorState(options.unitCounterEditor),
+    divisionEditor: createDefaultDivisionEditorState(),
     operationalLineEditor: createDefaultOperationalLineEditorState(),
     strategicOverlayUi: createDefaultStrategicOverlayUiState(),
   };
@@ -171,6 +200,7 @@ export function resetStrategicOverlayEditorState(
     unitCounterEditor: createDefaultUnitCounterEditorState({
       renderer: unitCounterRenderer,
     }),
+    divisionEditor: createDefaultDivisionEditorState(),
     strategicOverlayUi: createDefaultStrategicOverlayUiState(),
   });
   return {
@@ -179,6 +209,7 @@ export function resetStrategicOverlayEditorState(
     operationGraphicsEditor: target.operationGraphicsEditor,
     mapLabelEditor: target.mapLabelEditor,
     unitCounterEditor: target.unitCounterEditor,
+    divisionEditor: target.divisionEditor,
     strategicOverlayUi: target.strategicOverlayUi,
   };
 }

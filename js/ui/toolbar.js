@@ -1620,7 +1620,11 @@ function initToolbar({ render } = {}) {
     updateZoomUi();
   }
 
+  const exitDivisionPanel = () => {
+    if (runtimeState.divisionEditor?.active) document.getElementById("editorObjects-countries")?.click();
+  };
   const runToolSelection = (tool, { dismissHint = true, feedbackLabel = "" } = {}) => {
+    exitDivisionPanel();
     const nextTool = tool || "select";
     if (nextTool === "eyedropper" && runtimeState.currentTool !== "eyedropper") {
       runtimeState.eyedropperPreviousTool = runtimeState.currentTool;
@@ -1638,6 +1642,7 @@ function initToolbar({ render } = {}) {
   };
 
   const runBrushModeToggle = (nextValue = !runtimeState.brushModeEnabled, { dismissHint = true } = {}) => {
+    exitDivisionPanel();
     runtimeState.brushModeEnabled = !!nextValue;
     if (runtimeState.brushModeEnabled && (runtimeState.currentTool === "eyedropper" || runtimeState.currentTool === "select")) {
       runtimeState.currentTool = "fill";

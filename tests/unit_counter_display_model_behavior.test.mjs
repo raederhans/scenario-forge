@@ -5,6 +5,8 @@ import {
   DEFAULT_MILSTD_SIDC,
   getUnitCounterEffectiveSidc,
   getUnitCounterSlotOffset,
+  unitCounterFootprint,
+  unitCounterCaption,
 } from "../js/core/renderer/unit_counter_display_model.js";
 
 function createModel(runtimeState = {}) {
@@ -35,6 +37,18 @@ test("unit symbols accept full SIDC and aliases with preset and unknown fallback
   assert.equal(getUnitCounterEffectiveSidc({}), DEFAULT_MILSTD_SIDC);
 });
 
+test("manual artwork uses the short code for its branch and respects custom unit text", () => {
+  const model = createModel();
+  const card = (presetId, unitType) => model.getUnitCounterCardModel({ presetId, unitType, renderer: "game" });
+  assert.equal(card("mountain", "MOUNTAIN").shortCode, "MTN");
+  assert.equal(card("destroyer", "DESTROYER").shortCode, "DD");
+  assert.equal(card("mountain", "  IX ").shortCode, "IX");
+  const custom = { presetId: "mountain", unitType: "MOUNTAIN", renderer: "game" };
+  assert.equal(model.getUnitCounterCardModel({ ...custom, symbolCode: "IX" }).shortCode, "IX");
+  assert.equal(model.getUnitCounterCardModel({ ...custom, sidc: "山1" }).shortCode, "山1");
+  assert.equal(model.getUnitCounterCardModel({ ...custom, sidc: DEFAULT_MILSTD_SIDC }).shortCode, "MTN");
+});
+
 test("military symbol URIs escape SVG", (t) => {
   mockMilSymbol(t, () => '<svg id="unit">&</svg>');
   const model = createModel();
@@ -44,4 +58,27 @@ test("military symbol URIs escape SVG", (t) => {
 
 test("stack slots center a partial last row", () => {
   assert.deepEqual(getUnitCounterSlotOffset(4, 5, { width: 100, height: 50 }), [38, 21]);
+});
+
+test("mixed-size manual stacks reserve the printed title and keep their slots when selection changes", () => {
+  const anchor = { lon: 12, lat: 50 };
+  const state = { unitCounters: [
+    { id: "a", anchor, label: "一个很长很长的测试兵牌名称", subLabel: "独立标记", size: "large" },
+    { id: "b", anchor, label: "2", size: "small" }, { id: "c", anchor, size: "medium" },
+  ], zoomTransform: { k: 6.2 }, unitCounterEditor: {} };
+  const model = createModel(state);
+  const first = model.getUnitCounterRenderEntries()[0].slotMetrics;
+  state.unitCounterEditor.selectedId = "a";
+  assert.deepEqual(model.getUnitCounterRenderEntries()[0].slotMetrics, first);
+  state.zoomTransform.k = 14;
+  const rows = model.getUnitCounterRenderEntries();
+  const { width, height, captionHeight } = unitCounterFootprint(state.unitCounters[0], 3, 14, true);
+  assert.equal(captionHeight, 32);
+  assert.equal(unitCounterCaption(state.unitCounters[0].label, 3), "一个很长很长的测试…");
+  assert.ok(width > first.width && height > first.height);
+  const slots = rows.map(row => getUnitCounterSlotOffset(row.slotIndex, row.stackCount, row.slotMetrics));
+  assert.ok(slots[1][0] - slots[0][0] > width);
+  assert.ok(slots[2][1] - slots[0][1] > height);
+  state.annotationView = { showUnitLabels: false };
+  assert.deepEqual(model.getUnitCounterRenderEntries()[0].slotMetrics, first);
 });

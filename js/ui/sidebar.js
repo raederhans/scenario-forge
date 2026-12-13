@@ -4,6 +4,7 @@ import { createUnificationPanel } from "./sidebar/tno_unification_panel.js";
 import { createTnoCountryPanels } from "./sidebar/tno_country_panels.js";
 import { ensureHgoIdentitySettings as ensureHgoIdentityRuntimeState } from "./sidebar/hgo_identity_state.js";
 import { createStrategicPanelView } from "./sidebar/strategic_panel_view.js";
+import { createDivisionPanel } from "./sidebar/division_controller.js";
 import { setSelectedColorState } from "../core/state/actions/appearance_selection_actions.js";
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { commitFeaturePaint } from "../core/feature_paint_commands.js";
@@ -1849,6 +1850,12 @@ function initSidebar({ render } = {}) {
 
   bindProjectSupportDiagnosticsEvents();
 
+  const divisionPanel = createDivisionPanel({
+    state, mapRenderer, t, showToast, showAppDialog,
+    getNationOptions: () => getDynamicCountryEntries().map(entry => ({
+      value: entry.code, label: entry.code + " · " + entry.displayName,
+    })),
+  });
   ({
     bindEvents: bindStrategicOverlayEvents,
     closeCounterEditorModal,
@@ -1860,6 +1867,7 @@ function initSidebar({ render } = {}) {
     state,
     elements: strategicPanelView.elements,
     helpers: {
+      refreshDivisionPanel: divisionPanel.refresh,
       mapRenderer,
       render,
       t,
@@ -1943,7 +1951,10 @@ function initSidebar({ render } = {}) {
       }
     },
     t,
-    onNavigate,
+    onNavigate: (key) => {
+      onNavigate(key);
+      divisionPanel.navigate(key);
+    },
     setSidebarTab: setRightSidebarTab,
     setStrategicMode: (active) => {
       document.body.classList.toggle("frontline-mode-active", active);

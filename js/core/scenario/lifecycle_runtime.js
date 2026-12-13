@@ -10,6 +10,7 @@ import {
 } from "../state/scenario_runtime_state.js";
 import { setScenarioChunkRuntimeHooksState } from "../state/actions/scenario_chunk_runtime_actions.js";
 import { setScenarioPoliticalChunkPayloadState } from "../state/actions/scenario_chunk_promotion_actions.js";
+import { resetDivisionDeploymentState } from "../state/actions/strategic_overlay_actions.js";
 import {
   restoreScenarioDataHealthState,
   restoreScenarioHydrationHealthGateState,
@@ -156,6 +157,7 @@ function createScenarioLifecycleRuntime({
     runtimeState.politicalOverrides = {};
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];
+    resetDivisionDeploymentState(runtimeState);
     runtimeState.cityNameOverrides = baseCityNameOverrides(runtimeState.cityNameOverrides);
     for (const { tag } of serializeProjectCountries(runtimeState)) unregisterProjectCountryState(runtimeState, tag);
     runtimeState.sovereignBaseColors = { ...(runtimeState.scenarioFixedOwnerColors || {}) };
@@ -290,6 +292,7 @@ function createScenarioLifecycleRuntime({
     runtimeState.politicalOverrides = {};
     runtimeState.politicalAlliances = {};
     runtimeState.projectCities = [];
+    resetDivisionDeploymentState(runtimeState);
     runtimeState.cityNameOverrides = baseCityNameOverrides(runtimeState.cityNameOverrides);
     const defaults = syncResolvedDefaultCountryPalette({ overwriteCountryPalette: false });
     runtimeState.sovereignBaseColors = { ...(defaults || runtimeState.resolvedDefaultCountryPalette || defaultCountryPalette) };

@@ -889,6 +889,10 @@ function createDefaultAnnotationView() {
     showOperationalLines: true,
     showOperationGraphics: true,
     showUnitCounters: true,
+    showDivisions: true,
+    showDivisionHQ: true,
+    divisionMapLevel: "division",
+    divisionNames: "",
   };
 }
 
@@ -910,6 +914,11 @@ function normalizeAnnotationView(rawConfig) {
     showOperationalLines: raw.showOperationalLines === undefined ? defaults.showOperationalLines : !!raw.showOperationalLines,
     showOperationGraphics: raw.showOperationGraphics === undefined ? defaults.showOperationGraphics : !!raw.showOperationGraphics,
     showUnitCounters: raw.showUnitCounters === undefined ? defaults.showUnitCounters : !!raw.showUnitCounters,
+    showDivisions: raw.showDivisions === undefined ? defaults.showDivisions : !!raw.showDivisions,
+    showDivisionHQ: raw.showDivisionHQ !== false,
+    divisionMapLevel: ["division", "auto", "corps", "army", "army_group", "theater"].includes(raw.divisionMapLevel)
+      ? raw.divisionMapLevel : defaults.divisionMapLevel,
+    divisionNames: ["original", "zh", "dual"].includes(raw.divisionNames) ? raw.divisionNames : "",
     showUnitLabels: raw.showUnitLabels === undefined ? defaults.showUnitLabels : !!raw.showUnitLabels,
   };
 }

@@ -1,6 +1,8 @@
 import { commitUiVisibilityState } from "../state/actions/ui_visibility_actions.js";
 import { baseCityNameOverrides } from "../capital_overrides.js";
 import { isRegionalScenario } from "./scenario_region.js";
+import { createDefaultDivisionEditorState } from "../state/strategic_overlay_state.js";
+import { clearPlanReferences } from "../divisions/plans.js";
 // Scenario apply pipeline.
 // 这个模块只负责“准备 staged apply runtimeState”和“把 staged runtimeState 落到 runtime runtimeState”。
 // scenario_manager.js 继续保留事务协调、回滚、post-apply、入口控制。
@@ -432,6 +434,7 @@ function createScenarioApplyPipeline({
     const scenarioContextLandMaskData = staged.scenarioContextLandMaskFromTopology || null;
     const scenarioWaterRegionsData = staged.scenarioWaterRegionsFromTopology || null;
     const scenarioAtlantropaData = staged.scenarioAtlantropaFromTopology || null;
+    const sameScenario = runtimeState.activeScenarioId === staged.scenarioId;
     const scenarioDistrictGroupByFeatureId = buildScenarioDistrictGroupByFeatureId(staged.districtGroupsPayload);
     const releasableCatalog = mergeReleasableCatalogs(runtimeState.defaultReleasableCatalog, bundle.releasableCatalog);
     const fixedOwnerColors = { ...staged.scenarioColorMap };
@@ -494,6 +497,12 @@ function createScenarioApplyPipeline({
       politicalOverrides: {},
       politicalAlliances: {},
       projectCities: [],
+      divisions: sameScenario ? (runtimeState.divisions || []) : [],
+      operationGraphics: sameScenario ? (runtimeState.operationGraphics || []) : clearPlanReferences(runtimeState.operationGraphics),
+      headquarters: sameScenario ? (runtimeState.headquarters || []) : [],
+      divisionEditor: sameScenario && runtimeState.divisionEditor
+        ? runtimeState.divisionEditor
+        : createDefaultDivisionEditorState(),
       cityNameOverrides: baseCityNameOverrides(runtimeState.cityNameOverrides),
       scenarioGeneratedColorTags: staged.scenarioGeneratedColorTags || [],
       scenarioFixedOwnerColors: fixedOwnerColors,

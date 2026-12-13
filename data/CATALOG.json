@@ -2,7 +2,7 @@
   "version": 1,
   "generated_at": "2026-11-08T02:57:05Z",
   "counts": {
-    "entries": 1398,
+    "entries": 1403,
     "by_role": {
       "bathymetry_texture_manifest": 1,
       "build_manifest": 1,
@@ -17,6 +17,7 @@
       "defense_line_presets": 1,
       "detail_topology_na_v1": 1,
       "detail_topology_na_v2": 1,
+      "division_roster": 5,
       "feature_migration_table": 2,
       "geo_aliases": 1,
       "hgo_flags_index": 1,
@@ -86,11 +87,11 @@
     "by_format": {
       "geojson": 158,
       "javascript": 2,
-      "json": 1066,
+      "json": 1071,
       "topojson": 172
     },
     "by_read_mode": {
-      "json": 1396,
+      "json": 1401,
       "module": 2
     }
   },
@@ -708,6 +709,71 @@
       "schemaRef": "schema://json/object/v1",
       "hashRef": "",
       "owner": "runtime_asset_registry.assets.defense_line_presets",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "division_roster_hoi4_1936_expanded",
+      "url": "data/operational_presets/divisions/hoi4_1936.expanded.json",
+      "role": "division_roster",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.division_roster_hoi4_1936_expanded",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "division_roster_hoi4_1936",
+      "url": "data/operational_presets/divisions/hoi4_1936.json",
+      "role": "division_roster",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.division_roster_hoi4_1936",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "division_roster_hoi4_1939_expanded",
+      "url": "data/operational_presets/divisions/hoi4_1939.expanded.json",
+      "role": "division_roster",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.division_roster_hoi4_1939_expanded",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "division_roster_hoi4_1939",
+      "url": "data/operational_presets/divisions/hoi4_1939.json",
+      "role": "division_roster",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.division_roster_hoi4_1939",
+      "cachePolicy": "default",
+      "sourceId": "",
+      "readMode": "json",
+      "aliases": []
+    },
+    {
+      "key": "division_roster_tno_1962",
+      "url": "data/operational_presets/divisions/tno_1962.json",
+      "role": "division_roster",
+      "format": "json",
+      "schemaRef": "schema://json/object/v1",
+      "hashRef": "",
+      "owner": "runtime_asset_registry.assets.division_roster_tno_1962",
       "cachePolicy": "default",
       "sourceId": "",
       "readMode": "json",

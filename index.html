@@ -30,6 +30,9 @@
     <link rel="stylesheet" href="css/editor-workspace.css" />
     <link rel="stylesheet" href="css/editor-shell.css" />
     <link rel="stylesheet" href="css/editor-tool-guidance.css" />
+    <link rel="stylesheet" href="css/components/division-panel.css" />
+    <link rel="stylesheet" href="css/components/division-fronts.css" />
+    <link rel="stylesheet" href="css/components/division-workspace.css" />
     <link rel="stylesheet" href="css/dev-workspace.css" />
     <link rel="preload" href="data/scenarios/index.json" as="fetch" crossorigin />
     <link rel="modulepreload" href="js/main.js" />
@@ -3069,6 +3072,8 @@
               <div id="legendEditorStack" class="inspector-panel-body inspector-stack"></div>
             </details>
 
+            <section id="divisionRoster" class="division-panel"></section>
+            <section id="divisionInspector" class="division-panel"></section>
             <h2 hidden id="frontlineProjectHeading" class="visually-hidden" data-i18n="Frontlines & Annotations">Frontlines &amp; Annotations</h2>
             <details id="frontlineProjectSection" class="card inspector-section inspector-section-secondary sidebar-section-shell is-secondary" aria-labelledby="frontlineProjectHeading lblFrontlineProject">
               <summary id="lblFrontlineProject" class="sidebar-section-head">
@@ -3086,7 +3091,9 @@
                   <label><input type="checkbox" data-annotation-view="showOperationalLines" checked> <span data-i18n="Operational lines">Operational lines</span></label>
                   <label><input type="checkbox" data-annotation-view="showOperationGraphics" checked> <span data-i18n="Operation graphics">Operation graphics</span></label>
                   <label><input type="checkbox" data-annotation-view="showUnitCounters" checked> <span data-i18n="Unit counters">Unit counters</span></label>
+                  <label><input type="checkbox" data-annotation-view="showDivisions" checked> <span data-i18n="Divisions">Divisions</span></label>
                 </fieldset>
+                <button type="button" id="openDivisionRoster" class="btn--secondary" data-i18n="Divisions &amp; command">Divisions &amp; command</button>
                 <div id="frontlineTabStack" class="inspector-frontline-stack"></div>
               </div>
             </details>

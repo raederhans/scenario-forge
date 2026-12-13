@@ -293886,9 +293886,13 @@
       "en": "Edit colors and labels on HGO maps.",
       "zh": "编辑 HGO 地图的颜色和标签。"
     },
+    "A pin means at least one division holds its station.": {
+      "en": "A pin means at least one division holds its station.",
+      "zh": "金色图钉表示至少有一个师固定了驻地。"
+    },
     "AUTO": {
       "en": "AUTO",
-      "zh": "汽车"
+      "zh": "自动"
     },
     "Abandoned": {
       "en": "Abandoned",
@@ -294098,6 +294102,10 @@
       "en": "Adjust the selection or change the destination. Esc cancels the preview.",
       "zh": "可继续调整选区或更换接收国，按 Esc 取消预览。"
     },
+    "Adjusted location": {
+      "en": "Adjusted location",
+      "zh": "地块校正"
+    },
     "Adriatic Sea": {
       "en": "Adriatic Sea",
       "zh": "亚得里亚海"
@@ -294158,9 +294166,21 @@
       "en": "Aggregation stays dynamic and only steps in when the current view becomes dense.",
       "zh": "聚合保持动态，并且仅在当前视图变得密集时才介入。"
     },
+    "Air": {
+      "en": "Air",
+      "zh": "空军"
+    },
+    "Air Wing": {
+      "en": "Air Wing",
+      "zh": "航空联队"
+    },
     "Air cargo terminal": {
       "en": "Air cargo terminal",
       "zh": "航空货运站"
+    },
+    "Airborne": {
+      "en": "Airborne",
+      "zh": "空降兵"
     },
     "Airport": {
       "en": "Airport",
@@ -294234,6 +294254,10 @@
       "en": "All caps",
       "zh": "全大写"
     },
+    "All divisions": {
+      "en": "All divisions",
+      "zh": "全部师"
+    },
     "All mapped parcels": {
       "en": "All mapped parcels",
       "zh": "全部映射地块"
@@ -294246,9 +294270,17 @@
       "en": "All members",
       "zh": "全部成员"
     },
+    "All sections ({count})": {
+      "en": "All sections ({count})",
+      "zh": "全部区段（{count} 段）"
+    },
     "All selected parcels were skipped.": {
       "en": "All selected parcels were skipped.",
       "zh": "已跳过所有选中的地块。"
+    },
+    "All units must have a land destination.": {
+      "en": "All units must have a land destination.",
+      "zh": "所选单位的落点必须全部位于陆地。"
     },
     "Alliance": {
       "en": "Alliance",
@@ -294340,6 +294372,10 @@
       },
       "zh": "同时更新涂成 {country} 旧颜色的 {count} 个地块？"
     },
+    "Alt subtracts · Space pans": {
+      "en": "Alt subtracts · Space pans",
+      "zh": "Alt 减选 · 空格平移"
+    },
     "Alt+Click": {
       "en": "Alt+Click",
       "zh": "Alt+单击"
@@ -294395,6 +294431,14 @@
     "Antarctica": {
       "en": "Antarctica",
       "zh": "南极洲"
+    },
+    "Anti-Air": {
+      "en": "Anti-Air",
+      "zh": "防空兵"
+    },
+    "Anti-Tank": {
+      "en": "Anti-Tank",
+      "zh": "反坦克部队"
     },
     "Appearance": {
       "en": "Appearance",
@@ -294474,7 +294518,7 @@
     },
     "Apply a symbol, then return to the map to continue placement or edit the selected counter live.": {
       "en": "Apply a symbol, then return to the map to continue placement or edit the selected counter live.",
-      "zh": "应用符号，然后返回地图以继续放置或实时编辑所选计数器。"
+      "zh": "应用军标后，回到地图继续放置或编辑所选兵牌。"
     },
     "Apply appearance preset": {
       "en": "Apply appearance preset",
@@ -294520,9 +294564,33 @@
       "en": "Approximate",
       "zh": "近似映射"
     },
+    "Armored": {
+      "en": "Armored",
+      "zh": "装甲兵"
+    },
+    "Army": {
+      "en": "Army",
+      "zh": "集团军"
+    },
+    "Army Group {number}": {
+      "en": "Army Group {number}",
+      "zh": "第 {number} 集团军群"
+    },
+    "Army group": {
+      "en": "Army group",
+      "zh": "集团军群"
+    },
+    "Army {number}": {
+      "en": "Army {number}",
+      "zh": "第 {number} 集团军"
+    },
     "Arrows and markers.": {
       "en": "Arrows and markers.",
       "zh": "箭头与标记。"
+    },
+    "Artillery": {
+      "en": "Artillery",
+      "zh": "炮兵"
     },
     "Asia": {
       "en": "Asia",
@@ -294532,9 +294600,33 @@
       "en": "Assets",
       "zh": "素材"
     },
+    "Assign": {
+      "en": "Assign",
+      "zh": "指派"
+    },
     "Assign Selection": {
       "en": "Assign Selection",
       "zh": "分配当前选择"
+    },
+    "Assign divisions to front": {
+      "en": "Assign divisions to front",
+      "zh": "向前线指派部队"
+    },
+    "Assign to front": {
+      "en": "Assign to front",
+      "zh": "指派到前线"
+    },
+    "Assigned divisions will stay at their current locations.": {
+      "en": "Assigned divisions will stay at their current locations.",
+      "zh": "已指派的部队将留在原地。"
+    },
+    "Assigned without moving. Use Deploy along front to reposition.": {
+      "en": "Assigned without moving. Use Deploy along front to reposition.",
+      "zh": "已指派，驻地不变。点击「沿线部署」可调整位置。"
+    },
+    "Assigned. Current positions kept.": {
+      "en": "Assigned. Current positions kept.",
+      "zh": "已指派，部队留在当前驻地。"
     },
     "Atlantropa: the Gibraltar dam has lowered the Mediterranean, exposing salt flats and a new coastline": {
       "en": "Atlantropa: the Gibraltar dam has lowered the Mediterranean, exposing salt flats and a new coastline",
@@ -294558,7 +294650,7 @@
     },
     "Attached counters will fall back to province or free anchors.": {
       "en": "Attached counters will fall back to province or free anchors.",
-      "zh": "附属计数器将回退到省份锚点或自由锚点。"
+      "zh": "挂在这条线上的兵牌会回到原来的省份或手动位置。"
     },
     "Attack": {
       "en": "Attack",
@@ -294582,7 +294674,7 @@
     },
     "Auto": {
       "en": "Auto",
-      "zh": "汽车"
+      "zh": "自动"
     },
     "Auto Contrast": {
       "en": "Auto Contrast",
@@ -294590,7 +294682,7 @@
     },
     "Auto from placement": {
       "en": "Auto from placement",
-      "zh": "自动从展示位置开始"
+      "zh": "按落点自动判定"
     },
     "Auto-Fill": {
       "en": "Auto-Fill",
@@ -294680,6 +294772,10 @@
       "en": "Available when the active scenario enables coastal accent.",
       "zh": "当前场景启用海岸强调时可用。"
     },
+    "Awaiting placement": {
+      "en": "Awaiting placement",
+      "zh": "待部署"
+    },
     "Awaiting real family schema": {
       "en": "Awaiting real family schema",
       "zh": "等待真实类别结构"
@@ -294695,6 +294791,10 @@
     "Back to editor": {
       "en": "Back to editor",
       "zh": "返回编辑器"
+    },
+    "Back to previous selection": {
+      "en": "Back to previous selection",
+      "zh": "返回上次选择"
     },
     "Backend": {
       "en": "Backend",
@@ -294796,6 +294896,10 @@
       "en": "Base frame tuning",
       "zh": "基础框架调整"
     },
+    "Base game": {
+      "en": "Base game",
+      "zh": "基础开局"
+    },
     "Base image": {
       "en": "Base image",
       "zh": "基础图像"
@@ -294896,6 +295000,10 @@
       "en": "Bathymetry opacity is zero",
       "zh": "测深效果不透明度为零"
     },
+    "Battalion": {
+      "en": "Battalion",
+      "zh": "营"
+    },
     "Bay": {
       "en": "Bay",
       "zh": "海湾（Bay）"
@@ -294910,7 +295018,7 @@
     },
     "Before export, make sure Strategic annotations are enabled and no line, label, or counter hides the country you want to show.": {
       "en": "Before export, make sure Strategic annotations are enabled and no line, label, or counter hides the country you want to show.",
-      "zh": "导出前确认战略标注已开启，并且线条、标签或计数器没有遮住要展示的国家。"
+      "zh": "导出前请确认已开启战略标注，线条、标签和兵牌没有遮住要展示的国家。"
     },
     "Before sending files out, keep one editable project JSON and one exported output from the same reviewed state. This keeps later fixes traceable.": {
       "en": "Save the project and export the map from the same version.",
@@ -294924,6 +295032,10 @@
       "en": "Belarus hybrid",
       "zh": "白俄罗斯混合拓扑"
     },
+    "Belgian Congo": {
+      "en": "Belgian Congo",
+      "zh": "比属刚果"
+    },
     "Below screen resolution": {
       "en": "Below screen resolution",
       "zh": "低于屏幕清晰度"
@@ -294931,6 +295043,10 @@
     "Berlin": {
       "en": "Berlin",
       "zh": "柏林"
+    },
+    "Bilingual names": {
+      "en": "Bilingual names",
+      "zh": "中外文对照"
     },
     "Bind OSM geometry and N06 motorway hardening into one Japan adapter.": {
       "en": "Bind OSM geometry and N06 motorway hardening into one Japan adapter.",
@@ -294956,6 +295072,10 @@
       "en": "Board behavior",
       "zh": "排序板行为"
     },
+    "Bomber Wing": {
+      "en": "Bomber Wing",
+      "zh": "轰炸机联队"
+    },
     "Bonded area": {
       "en": "Bonded area",
       "zh": "保税区"
@@ -294967,6 +295087,10 @@
     "Border rayons kept": {
       "en": "Border rayons kept",
       "zh": "保留的边境区"
+    },
+    "Border section": {
+      "en": "Border section",
+      "zh": "边界分段"
     },
     "Borders": {
       "en": "Borders",
@@ -294983,6 +295107,10 @@
     "Borders and line effects": {
       "en": "Borders and line effects",
       "zh": "边界与线条效果"
+    },
+    "Borders unavailable. Draw a front on the map.": {
+      "en": "Borders unavailable. Draw a front on the map.",
+      "zh": "暂时无法读取国界，可在地图上绘制前线。"
     },
     "Bottom left": {
       "en": "Bottom left",
@@ -295016,13 +295144,25 @@
       "en": "Box",
       "zh": "框选"
     },
+    "Box select": {
+      "en": "Box select",
+      "zh": "框选"
+    },
     "Branch": {
       "en": "Branch",
       "zh": "分支"
     },
+    "Brigade": {
+      "en": "Brigade",
+      "zh": "旅"
+    },
     "Brightness": {
       "en": "Brightness",
       "zh": "亮度"
+    },
+    "British Burma": {
+      "en": "British Burma",
+      "zh": "英属缅甸"
     },
     "Broad major": {
       "en": "Broad major",
@@ -295038,11 +295178,11 @@
     },
     "Browse Hearts of Iron IV counter icons.": {
       "en": "Browse Hearts of Iron IV counter icons.",
-      "zh": "浏览《钢铁雄心 IV》的单位计数器图标。"
+      "zh": "浏览《钢铁雄心 IV》兵牌图标。"
     },
     "Browse symbols, tune combat state, and preview the selected counter in one place.": {
       "en": "Browse symbols, tune combat state, and preview the selected counter in one place.",
-      "zh": "浏览符号、调整战斗状态并在一处预览选定的计数器。"
+      "zh": "选择军标，调整状态条，预览所选兵牌。"
     },
     "Browse the full palette library for manual work and palette reference.": {
       "en": "Browse the full palette library for manual work and palette reference.",
@@ -295184,6 +295324,10 @@
       "en": "Cargo Focus",
       "zh": "货运优先"
     },
+    "Carrier Group": {
+      "en": "Carrier Group",
+      "zh": "航母编队"
+    },
     "Category": {
       "en": "Category",
       "zh": "类别"
@@ -295191,6 +295335,10 @@
     "Category {index}": {
       "en": "Category {index}",
       "zh": "类别 {index}"
+    },
+    "Cavalry": {
+      "en": "Cavalry",
+      "zh": "骑兵"
     },
     "Centrist monarchism": {
       "en": "Centrist monarchism",
@@ -295203,6 +295351,10 @@
     "Change annotation visibility": {
       "en": "Change annotation visibility",
       "zh": "修改注记可见性"
+    },
+    "Change command": {
+      "en": "Change command",
+      "zh": "调整隶属"
     },
     "Change drafting grid": {
       "en": "Change drafting grid",
@@ -295328,6 +295480,10 @@
       "en": "Chinese Name",
       "zh": "中文名称"
     },
+    "Chinese names": {
+      "en": "Chinese names",
+      "zh": "中文名称"
+    },
     "Chokepoint": {
       "en": "Chokepoint",
       "zh": "战略要冲"
@@ -295372,6 +295528,26 @@
       "en": "Choose a country, water region, or special region.",
       "zh": "选择国家、水域或特殊区域。"
     },
+    "Choose a different or higher command.": {
+      "en": "Choose a different or higher command.",
+      "zh": "请换一个符合层级的上级。"
+    },
+    "Choose a front": {
+      "en": "Choose a front",
+      "zh": "选择前线"
+    },
+    "Choose a front or draw one on the map.": {
+      "en": "Choose a front or draw one on the map.",
+      "zh": "选择现有前线，或在地图上绘制。"
+    },
+    "Choose a headquarters site. Subordinates stay in place.": {
+      "en": "Choose a headquarters site. Subordinates stay in place.",
+      "zh": "点击陆地选定司令部驻地，下属位置保持不变。"
+    },
+    "Choose a land parcel for the division.": {
+      "en": "Choose a land parcel for the division.",
+      "zh": "请选择陆地地块。"
+    },
     "Choose a land parcel.": {
       "en": "Choose a land parcel.",
       "zh": "请选择可调整的陆地。"
@@ -295379,6 +295555,10 @@
     "Choose a line type below or from the bottom command bar to begin drawing.": {
       "en": "Choose a line type below or from the bottom command bar to begin drawing.",
       "zh": "在下方或底部命令栏中选择线型以开始绘制。"
+    },
+    "Choose a new position for {name}. Others keep their spacing.": {
+      "en": "Choose a new position for {name}. Others keep their spacing.",
+      "zh": "选择「{name}」的新驻地，其他师保持相对位置。"
     },
     "Choose a pack for this layer": {
       "en": "Choose map data for this layer",
@@ -295396,9 +295576,25 @@
       "en": "Choose a sea or strait from the map or list. To select lakes, first enable lake interaction in settings.",
       "zh": "从地图或列表选择海域或海峡。要选择湖泊，请先在设置中开启湖泊交互。"
     },
+    "Choose a side": {
+      "en": "Choose a side",
+      "zh": "选择部署侧"
+    },
+    "Choose a side before repositioning visiting divisions.": {
+      "en": "Choose a side before repositioning visiting divisions.",
+      "zh": "这是第三国部队，请先选择部署在哪一侧。"
+    },
     "Choose a source track and filter industrial sites by land type.": {
       "en": "Choose a source track and filter industrial sites by land type.",
       "zh": "选择来源类别，并按土地类型筛选工业地点。"
+    },
+    "Choose a station for {count} divisions. Esc cancels.": {
+      "en": "Choose a station for {count} divisions. Esc cancels.",
+      "zh": "为 {count} 师选择集中驻地。按 Esc 取消。"
+    },
+    "Choose a station or division to inspect its country.": {
+      "en": "Choose a station or division to inspect its country.",
+      "zh": "这里有多个国家的部队。选择驻地或师后切换所属国家。"
     },
     "Choose a valid country color.": {
       "en": "Choose a valid country color.",
@@ -295471,6 +295667,10 @@
     "Choose or drop an image": {
       "en": "Choose or drop an image",
       "zh": "选择或拖入图片"
+    },
+    "Choose sections, then locate them to preview the border.": {
+      "en": "Choose sections, then locate them to preview the border.",
+      "zh": "选择国界区段后，点击「定位」预览。"
     },
     "Choose target and resolution, check the preview, confirm layer order, then run the export.": {
       "en": "Choose target and resolution, check the preview, confirm layer order, then run the export.",
@@ -295616,6 +295816,10 @@
       "en": "Clear Core Territory Visual Overrides",
       "zh": "清除核心领土视觉覆盖"
     },
+    "Clear HQ site": {
+      "en": "Clear HQ site",
+      "zh": "撤下司令部标记"
+    },
     "Clear Highlight": {
       "en": "Clear Highlight",
       "zh": "清晰突出显示"
@@ -295672,6 +295876,10 @@
       "en": "Clear owner assignment from selected features",
       "zh": "清除所选地块的归属"
     },
+    "Clear selection": {
+      "en": "Clear selection",
+      "zh": "取消选择"
+    },
     "Clear the current map?": {
       "en": "Clear the current map?",
       "zh": "清空当前地图吗？"
@@ -295715,6 +295923,10 @@
       "en": "Click a drained basin or exposure zone on the map, or choose one from the list.",
       "zh": "点击地图上的排水盆地或裸露区，或从列表中选择。"
     },
+    "Click a land parcel to place the division. Units on the same parcel stack.": {
+      "en": "Click a land parcel to place the division. Units on the same parcel stack.",
+      "zh": "点击陆地放置部队。放在同一地块的师会堆叠。"
+    },
     "Click a logistics hub point in the carrier to inspect its live source attributes.": {
       "en": "Click a logistics hub point in the carrier to inspect its live source attributes.",
       "zh": "单击预览面板中的物流枢纽点，查看其实时来源属性。"
@@ -295722,6 +295934,10 @@
     "Click a mineral point or label in the carrier to inspect the live source attributes.": {
       "en": "Click a mineral point or label in the carrier to inspect the live source attributes.",
       "zh": "单击预览面板中的矿产点或标签，查看实时来源属性。"
+    },
+    "Click a name to inspect. Check a box to select. Drag to change command.": {
+      "en": "Click a name to inspect. Check a box to select. Drag to change command.",
+      "zh": "点名称查看编制，勾选下属，拖到上级即可转隶。"
     },
     "Click a parcel on the map, or search for a country on the left.": {
       "en": "Click a parcel on the map, or search for a country on the left.",
@@ -295767,13 +295983,33 @@
       "en": "Click countries to paint. Use the dock below the map for quick tools and the left panel for deeper controls.",
       "zh": "点击国家进行绘制。使用地图下方的工具栏快速操作，左侧面板进行详细设置。"
     },
+    "Click land to mark a rally point.": {
+      "en": "Click land to mark a rally point.",
+      "zh": "点击陆地标记集结点。"
+    },
+    "Click land to move the selected divisions. Esc cancels.": {
+      "en": "Click land to move the selected divisions. Esc cancels.",
+      "zh": "点击陆地移动所选部队，按 Esc 取消。"
+    },
     "Click land to pick its color · Space-drag to rotate · Esc to exit": {
       "en": "Click land to pick its color · Space-drag to rotate · Esc to exit",
       "zh": "点击地块取色 · 空格拖动旋转 · Esc 退出"
     },
+    "Click land to place a unit. Nearby units can share a station.": {
+      "en": "Click land to place a unit. Nearby units can share a station.",
+      "zh": "点击陆地放置。靠近已有驻地时会自动堆叠。"
+    },
+    "Click land to place the division. Esc cancels.": {
+      "en": "Click land to place the division. Esc cancels.",
+      "zh": "点击陆地放置该师，按 Esc 取消。"
+    },
     "Click map to add vertices, double-click to finish.": {
       "en": "Click map to add vertices, double-click to finish.",
       "zh": "单击地图添加顶点，双击完成。"
+    },
+    "Click one end of a sector on a shared border.": {
+      "en": "Click one end of a sector on a shared border.",
+      "zh": "在两国陆地边界上点击区段的起点。"
     },
     "Click parcels to add or remove; press Esc to finish.": {
       "en": "Click parcels to add or remove; press Esc to finish.",
@@ -295806,6 +296042,14 @@
     "Click the map to place · Esc to cancel": {
       "en": "Click the map to place · Esc to cancel",
       "zh": "单击地图放置 · Esc 取消"
+    },
+    "Click the other end of this sector. {count} added.": {
+      "en": "Click the other end of this sector. {count} added.",
+      "zh": "点击本区段的另一端。已添加 {count} 段。"
+    },
+    "Click to add points. {count} placed. Double-click to finish.": {
+      "en": "Click to add points. {count} placed. Double-click to finish.",
+      "zh": "已放置 {count} 个点。点击添加，双击完成。"
     },
     "Click to inspect a region or country. Press F to switch to fill before painting.": {
       "en": "Click to inspect a region or country. Press F to switch to fill before painting.",
@@ -295845,7 +296089,7 @@
     },
     "Close counter editor": {
       "en": "Close counter editor",
-      "zh": "关闭计数器编辑器"
+      "zh": "关闭兵牌编辑器"
     },
     "Close export workbench": {
       "en": "Close export workbench",
@@ -296007,9 +296251,41 @@
       "en": "Combat State",
       "zh": "战斗状态"
     },
+    "Command": {
+      "en": "Command",
+      "zh": "指挥"
+    },
+    "Command by zoom": {
+      "en": "Command by zoom",
+      "zh": "随缩放显示编制"
+    },
+    "Command chain": {
+      "en": "Command chain",
+      "zh": "指挥链"
+    },
+    "Command level": {
+      "en": "Command level",
+      "zh": "指挥层级"
+    },
+    "Command markers": {
+      "en": "Command markers",
+      "zh": "指挥标记"
+    },
     "Command palette": {
       "en": "Command palette",
       "zh": "命令面板"
+    },
+    "Command summary": {
+      "en": "Command summary",
+      "zh": "指挥层级汇总"
+    },
+    "Command updated for {count} divisions.": {
+      "en": "Command updated for {count} divisions.",
+      "zh": "已调整 {count} 个师的隶属关系。"
+    },
+    "Commander": {
+      "en": "Commander",
+      "zh": "指挥官"
     },
     "Comment": {
       "en": "Comment",
@@ -296046,6 +296322,10 @@
     "Company managed": {
       "en": "Company managed",
       "zh": "公司管理"
+    },
+    "Compare with opening roster": {
+      "en": "Compare with opening roster",
+      "zh": "与开局名册对照"
     },
     "Composite bake": {
       "en": "Composite bake",
@@ -296371,6 +296651,14 @@
       "en": "Could not apply the territory.",
       "zh": "领土未能应用。"
     },
+    "Corps": {
+      "en": "Corps",
+      "zh": "军"
+    },
+    "Corps {number}": {
+      "en": "Corps {number}",
+      "zh": "第 {number} 军"
+    },
     "Corridor": {
       "en": "Corridor",
       "zh": "走廊"
@@ -296421,27 +296709,39 @@
     },
     "Counter Editor": {
       "en": "Counter Editor",
-      "zh": "计数器编辑器"
+      "zh": "兵牌编辑器"
     },
     "Counter Label": {
       "en": "Counter Label",
-      "zh": "计数器标签"
+      "zh": "兵牌标签"
     },
     "Counter Scale": {
       "en": "Counter Scale",
-      "zh": "计数器秤"
+      "zh": "兵牌大小"
     },
     "Counter fill color": {
       "en": "Counter fill color",
-      "zh": "计数器填充色"
+      "zh": "兵牌底色"
     },
     "Counter fill swatch": {
       "en": "Counter fill swatch",
-      "zh": "计数器填充色样本"
+      "zh": "底色样本"
+    },
+    "Counter key": {
+      "en": "Counter key",
+      "zh": "兵牌图例"
+    },
+    "Counter size": {
+      "en": "Counter size",
+      "zh": "兵牌大小"
+    },
+    "Counter subtitle": {
+      "en": "Counter subtitle",
+      "zh": "副标题"
     },
     "Counters should read like map pieces first. Keep only unit, nation, echelon, and label in the fast path.": {
       "en": "Counters should read like map pieces first. Keep only unit, nation, echelon, and label in the fast path.",
-      "zh": "计数器应首先像地图棋子一样易读。在快速路径中只保留单位、国家、梯队和标签。"
+      "zh": "快速编辑只显示兵种、国家、编制层级和标签。"
     },
     "Countries": {
       "en": "Countries",
@@ -296599,13 +296899,17 @@
       "en": "Create a preset or custom layer to start editing map membership.",
       "zh": "创建预设或自定义图层后开始编辑地图成员。"
     },
+    "Create border front": {
+      "en": "Create border front",
+      "zh": "沿国界创建前线"
+    },
     "Create operational line": {
       "en": "Create operational line",
       "zh": "绘制作战线"
     },
     "Create operational lines, operation graphics, and unit counters as project-local strategic annotations for export and handoff.": {
       "en": "Draw operational lines, operation graphics, and unit counters. Save them with the project or export them.",
-      "zh": "绘制作战线、行动图形和单位计数器，随项目保存并可导出。"
+      "zh": "绘制作战线和行动图形，放置兵牌。标注随项目保存，也可以导出。"
     },
     "Critical checks": {
       "en": "Critical checks",
@@ -296686,6 +296990,10 @@
     "Current preview (1×)": {
       "en": "Current preview (1×)",
       "zh": "当前预览（1×）"
+    },
+    "Current selection · {count} divisions": {
+      "en": "Current selection · {count} divisions",
+      "zh": "当前选中 {count} 师"
     },
     "Current settings": {
       "en": "Current settings",
@@ -296847,6 +297155,10 @@
       "en": "Default color",
       "zh": "默认颜色"
     },
+    "Default rules · No optional DLC": {
+      "en": "Default rules · No optional DLC",
+      "zh": "默认规则 · 未启用可选扩展包"
+    },
     "Defensive Line": {
       "en": "Defensive Line",
       "zh": "防御线"
@@ -296861,7 +297173,7 @@
     },
     "Delete Counter": {
       "en": "Delete Counter",
-      "zh": "删除计数器"
+      "zh": "删除兵牌"
     },
     "Delete Empty District": {
       "en": "Delete Empty District",
@@ -296891,6 +297203,10 @@
       "en": "Delete appearance preset",
       "zh": "删除外观预设"
     },
+    "Delete frontline": {
+      "en": "Delete frontline",
+      "zh": "删除前线"
+    },
     "Delete graphic vertex": {
       "en": "Delete graphic vertex",
       "zh": "删除作战图形顶点"
@@ -296910,6 +297226,10 @@
     "Delete operational line": {
       "en": "Delete operational line",
       "zh": "删除作战线"
+    },
+    "Delete plan": {
+      "en": "Delete plan",
+      "zh": "删除计划"
     },
     "Delete point {number}": {
       "en": "Delete point {number}",
@@ -296933,7 +297253,7 @@
     },
     "Delete the selected unit counter?": {
       "en": "Delete the selected unit counter?",
-      "zh": "删除所选单位计数器？"
+      "zh": "删除所选兵牌？"
     },
     "Delete this city": {
       "en": "Delete this city",
@@ -296941,7 +297261,7 @@
     },
     "Delete unit counter": {
       "en": "Delete unit counter",
-      "zh": "删除兵棋"
+      "zh": "删除兵牌"
     },
     "Delete zone layer": {
       "en": "Delete zone layer",
@@ -296987,6 +297307,26 @@
       "en": "Density surface",
       "zh": "密度面"
     },
+    "Deploy along front": {
+      "en": "Deploy along front",
+      "zh": "沿线部署"
+    },
+    "Deploy moves all assigned divisions of this country along the line.": {
+      "en": "Deploy moves all assigned divisions of this country along the line.",
+      "zh": "沿线部署会移动本国指派到这条前线的所有师。"
+    },
+    "Deployed {count} divisions.": {
+      "en": "Deployed {count} divisions.",
+      "zh": "已沿线部署 {count} 个师。"
+    },
+    "Deployment plans": {
+      "en": "Deployment plans",
+      "zh": "部署计划"
+    },
+    "Deployment side": {
+      "en": "Deployment side",
+      "zh": "部署侧"
+    },
     "Depth Field": {
       "en": "Depth Field",
       "zh": "深度场"
@@ -297006,6 +297346,18 @@
     "Designation": {
       "en": "Designation",
       "zh": "指定类别"
+    },
+    "Destroyer Squadron": {
+      "en": "Destroyer Squadron",
+      "zh": "驱逐舰中队"
+    },
+    "Detach from front": {
+      "en": "Detach from front",
+      "zh": "解除指派"
+    },
+    "Detached. Positions kept.": {
+      "en": "Detached. Positions kept.",
+      "zh": "已解除指派，驻地不变。"
     },
     "Detail Deferred": {
       "en": "Detail Deferred",
@@ -297087,9 +297439,17 @@
       "en": "Differentiate lifecycle by line style, brightness, and opacity first.",
       "zh": "首先通过线条样式、亮度和不透明度来区分生命周期。"
     },
+    "Direction arrow": {
+      "en": "Direction arrow",
+      "zh": "方向箭头"
+    },
     "Disabled": {
       "en": "Disabled",
       "zh": "残疾人"
+    },
+    "Disband headquarters": {
+      "en": "Disband headquarters",
+      "zh": "撤销司令部"
     },
     "Discard and Load": {
       "en": "Discard and Load",
@@ -297174,6 +297534,50 @@
     "Disused": {
       "en": "Disused",
       "zh": "停用"
+    },
+    "Division": {
+      "en": "Division",
+      "zh": "师"
+    },
+    "Division controls": {
+      "en": "Division controls",
+      "zh": "部署与指挥"
+    },
+    "Division list": {
+      "en": "Division list",
+      "zh": "师名册"
+    },
+    "Division markers": {
+      "en": "Division markers",
+      "zh": "师级兵牌"
+    },
+    "Division name": {
+      "en": "Division name",
+      "zh": "师名"
+    },
+    "Division stations": {
+      "en": "Division stations",
+      "zh": "师级驻地"
+    },
+    "Division type": {
+      "en": "Division type",
+      "zh": "兵种"
+    },
+    "Division {number}": {
+      "en": "Division {number}",
+      "zh": "第 {number} 师"
+    },
+    "Divisions": {
+      "en": "Divisions",
+      "zh": "师级部队"
+    },
+    "Divisions & command": {
+      "en": "Divisions & command",
+      "zh": "部队与指挥链"
+    },
+    "Divisions are already in position.": {
+      "en": "Divisions are already in position.",
+      "zh": "各师已在预定位置。"
     },
     "Does not fit or is obscured in this view": {
       "en": "Does not fit or is obscured in this view",
@@ -297279,6 +297683,10 @@
       "en": "Draft Overrides",
       "zh": "草稿覆盖"
     },
+    "Drag a vertex on the map, then deploy again to update positions.": {
+      "en": "Drag a vertex on the map, then deploy again to update positions.",
+      "zh": "在地图上拖动顶点调整前线，再次沿线部署可更新驻地。"
+    },
     "Drag layers in the center board to change their order.": {
       "en": "Drag layers in the center board to change their order.",
       "zh": "在中间拖动图层以调整顺序。"
@@ -297353,7 +297761,11 @@
     },
     "Draw Spearhead Line": {
       "en": "Spearhead Line",
-      "zh": "穿插线"
+      "zh": "突击线"
+    },
+    "Draw on map": {
+      "en": "Draw on map",
+      "zh": "手绘前线"
     },
     "Draw operation graphic": {
       "en": "Draw operation graphic",
@@ -297455,6 +297867,22 @@
       "en": "Edit country color",
       "zh": "编辑国家颜色"
     },
+    "Edit deployment plan": {
+      "en": "Edit deployment plan",
+      "zh": "编辑部署计划"
+    },
+    "Edit division": {
+      "en": "Edit division",
+      "zh": "编辑师"
+    },
+    "Edit frontline": {
+      "en": "Edit frontline",
+      "zh": "编辑前线"
+    },
+    "Edit headquarters": {
+      "en": "Edit headquarters",
+      "zh": "编辑司令部"
+    },
     "Edit history": {
       "en": "Edit history",
       "zh": "编辑历史记录"
@@ -297503,6 +297931,10 @@
       "en": "Edit redone",
       "zh": "已重做调整"
     },
+    "Edit shape": {
+      "en": "Edit shape",
+      "zh": "调整图形"
+    },
     "Edit the small project legend list for the current working map.": {
       "en": "Edit the small project legend list for the current working map.",
       "zh": "编辑当前工作地图的小型图例列表。"
@@ -297517,7 +297949,7 @@
     },
     "Edit unit counter": {
       "en": "Edit unit counter",
-      "zh": "编辑兵棋"
+      "zh": "编辑兵牌"
     },
     "Edit vertices and style.": {
       "en": "Edit vertices and style.",
@@ -297558,6 +297990,10 @@
     "Effects": {
       "en": "Effects",
       "zh": "效果"
+    },
+    "Elite": {
+      "en": "Elite",
+      "zh": "精锐"
     },
     "Empire Borders": {
       "en": "Empire Borders",
@@ -297663,6 +298099,10 @@
       "en": "Energy stays inspect-first, but the same mode language is available when facility density rises.",
       "zh": "能源保持检查优先，但当设施密度上升时，可以使用相同的模式语言。"
     },
+    "Engineer": {
+      "en": "Engineer",
+      "zh": "工兵"
+    },
     "English Name": {
       "en": "English Name",
       "zh": "英文名称"
@@ -297690,6 +298130,10 @@
     "Equipment": {
       "en": "Equipment",
       "zh": "设备"
+    },
+    "Equipment level": {
+      "en": "Equipment level",
+      "zh": "装备率"
     },
     "Erase": {
       "en": "Erase",
@@ -297729,6 +298173,10 @@
     "Every province of the present-day world with no owner assigned. Paint your own alternate history from scratch: countries, borders and colours are entirely up to you.": {
       "en": "Every province of the present-day world with no owner assigned. Paint your own alternate history from scratch: countries, borders and colours are entirely up to you.",
       "zh": "当代世界的全部地块，没有任何预设归属。适合从零开始绘制自己的架空历史：国家、疆界和配色完全由你决定。"
+    },
+    "Exact placement": {
+      "en": "Exact placement",
+      "zh": "精确放置"
     },
     "Exceeds 8K limit": {
       "en": "Exceeds 8K limit",
@@ -298042,6 +298490,10 @@
       "en": "Ferry service",
       "zh": "渡轮服务"
     },
+    "Fighter Wing": {
+      "en": "Fighter Wing",
+      "zh": "战斗机联队"
+    },
     "File": {
       "en": "File",
       "zh": "文件"
@@ -298125,6 +298577,10 @@
     "Filter context layers": {
       "en": "Filter context layers",
       "zh": "筛选上下文图层"
+    },
+    "Filter divisions": {
+      "en": "Filter divisions",
+      "zh": "筛选部队"
     },
     "Filter energy facilities by normalized source status.": {
       "en": "Filter energy facilities by normalized source status.",
@@ -298230,6 +298686,10 @@
       "en": "Flip Side",
       "zh": "翻转朝向"
     },
+    "Follow interface language": {
+      "en": "Follow interface language",
+      "zh": "跟随界面语言"
+    },
     "Follow style": {
       "en": "Follow style",
       "zh": "跟随"
@@ -298254,9 +298714,17 @@
       "en": "Forbidden",
       "zh": "禁止项"
     },
+    "Forces": {
+      "en": "Forces",
+      "zh": "部队"
+    },
     "Forest": {
       "en": "Forest",
       "zh": "森林"
+    },
+    "Form HQ with selection": {
+      "en": "Form HQ with selection",
+      "zh": "用所选师组建司令部"
     },
     "Format": {
       "en": "Format",
@@ -298276,6 +298744,10 @@
       },
       "zh": "发现 {count} 份未保存的工作。"
     },
+    "Four divisions at two stations": {
+      "en": "Four divisions at two stations",
+      "zh": "2 处驻地 · 共 4 个师"
+    },
     "Fragments": {
       "en": "Fragments",
       "zh": "碎片数"
@@ -298292,6 +298764,10 @@
       "en": "From {countries}",
       "zh": "来源：{countries}"
     },
+    "Front {number}": {
+      "en": "Front {number}",
+      "zh": "第 {number} 前线"
+    },
     "Frontline": {
       "en": "Frontline",
       "zh": "前线"
@@ -298300,13 +298776,21 @@
       "en": "Frontline is off",
       "zh": "前线已关闭"
     },
+    "Frontline name": {
+      "en": "Frontline name",
+      "zh": "前线名称"
+    },
     "Frontline rendering is disabled until you explicitly enable it for this project.": {
       "en": "Frontline rendering is disabled until you explicitly enable it for this project.",
       "zh": "在你为此项目显式启用前，前线渲染处于禁用状态。"
     },
     "Frontline: This section combines the derived frontline overlay with the project-local strategic workspace. Use the first for fast conflict-edge reading and the second for operational lines, graphics, and unit counters.": {
       "en": "Frontline: This section combines the derived frontline overlay with the project-local strategic workspace. Use the first for fast conflict-edge reading and the second for operational lines, graphics, and unit counters.",
-      "zh": "前线：这里同时管理场景推导前线叠加层和项目本地战略工作区。前者用于快速查看冲突边界，后者用于绘制作战线、图形和单位计数器。"
+      "zh": "在前线面板查看剧本中的冲突边界，或在战略工作区绘制作战线、行动图形和兵牌。"
+    },
+    "Frontlines": {
+      "en": "Frontlines",
+      "zh": "前线"
     },
     "Frontlines & Annotations": {
       "en": "Frontlines & Annotations",
@@ -298318,7 +298802,7 @@
     },
     "Full Counter Preview": {
       "en": "Full Counter Preview",
-      "zh": "完整计数器预览"
+      "zh": "兵牌预览"
     },
     "Full official": {
       "en": "Full official",
@@ -298346,11 +298830,39 @@
     },
     "Game renderer keeps the lighter counter style and uses a short internal code or abbreviation.": {
       "en": "Game renderer keeps the lighter counter style and uses a short internal code or abbreviation.",
-      "zh": "游戏渲染器保留更简洁的计数器样式，并使用简短的内部代码或缩写。"
+      "zh": "游戏风格的兵牌用军标和缩写表示兵种。"
     },
     "Game renderer uses short codes like HQ or ARM. MILSTD expects a SIDC string.": {
       "en": "Game renderer uses short codes like HQ or ARM. MILSTD expects a SIDC string.",
       "zh": "游戏渲染器使用 HQ 或 ARM 等短代码。 MILSTD 需要一个 SIDC 字符串。"
+    },
+    "Game style": {
+      "en": "Game style",
+      "zh": "游戏风格"
+    },
+    "Gansu Ma Clique": {
+      "en": "Gansu Ma Clique",
+      "zh": "甘肃马家军"
+    },
+    "Garrison": {
+      "en": "Garrison",
+      "zh": "守备部队"
+    },
+    "Gather at one station": {
+      "en": "Gather at one station",
+      "zh": "集中到同一驻地"
+    },
+    "Gather selection here": {
+      "en": "Gather selection here",
+      "zh": "所选师集中到这里"
+    },
+    "Gather {count} divisions here": {
+      "en": "Gather {count} divisions here",
+      "zh": "将 {count} 个师集中到此处"
+    },
+    "Gather {count} here": {
+      "en": "Gather {count} here",
+      "zh": "将 {count} 师集中到这里"
     },
     "Generate and copy link": {
       "en": "Generate and copy link",
@@ -298359,6 +298871,14 @@
     "Generated": {
       "en": "Generated",
       "zh": "生成时间"
+    },
+    "Generated grouping": {
+      "en": "Generated grouping",
+      "zh": "自动编组"
+    },
+    "Generated name": {
+      "en": "Generated name",
+      "zh": "生成师名"
     },
     "Geo Country": {
       "en": "Geo Country",
@@ -298420,6 +298940,14 @@
       "en": "Go to selected location",
       "zh": "定位所选地点"
     },
+    "Gold corners mark the selection. Jade edges mark the current front or plan.": {
+      "en": "Gold corners mark the selection. Jade edges mark the current front or plan.",
+      "zh": "金色角标表示选中，青绿色边框表示隶属当前前线或计划。"
+    },
+    "Gold dots show planned positions. Deploy to apply, or press Esc to cancel.": {
+      "en": "Gold dots show planned positions. Deploy to apply, or press Esc to cancel.",
+      "zh": "金色圆点标出预定驻地。点击「沿线部署」生效，按 Esc 取消。"
+    },
     "Government": {
       "en": "Government",
       "zh": "政体"
@@ -298472,9 +299000,17 @@
       "en": "Grid",
       "zh": "网格"
     },
+    "Ground": {
+      "en": "Ground",
+      "zh": "陆军"
+    },
     "Group": {
       "en": "Group",
       "zh": "分组"
+    },
+    "Guangdong": {
+      "en": "Guangdong",
+      "zh": "广东"
     },
     "Guide": {
       "en": "Guide",
@@ -298487,6 +299023,10 @@
     "Gulf": {
       "en": "Gulf",
       "zh": "海湾（Gulf）"
+    },
+    "Gulf Governorate (source roster)": {
+      "en": "Gulf Governorate (source roster)",
+      "zh": "海湾总督区（原模组合编名册）"
     },
     "Gulf of Gabès": {
       "en": "Gulf of Gabès",
@@ -298564,6 +299104,22 @@
       "en": "Has Override",
       "zh": "已有覆盖"
     },
+    "Headquarters": {
+      "en": "Headquarters",
+      "zh": "司令部"
+    },
+    "Headquarters name": {
+      "en": "Headquarters name",
+      "zh": "司令部名称"
+    },
+    "Headquarters site": {
+      "en": "Headquarters site",
+      "zh": "司令部驻地"
+    },
+    "Headquarters sites": {
+      "en": "Headquarters sites",
+      "zh": "显示司令部驻地"
+    },
     "Help": {
       "en": "Help",
       "zh": "帮助"
@@ -298619,6 +299175,10 @@
     "Hide or lower the reference before final export unless you intentionally want it visible in the composition.": {
       "en": "Hide or lower the reference before final export unless you intentionally want it visible in the composition.",
       "zh": "最终导出前隐藏或降低参考图，除非你明确希望它出现在构图里。"
+    },
+    "Hide preview": {
+      "en": "Hide preview",
+      "zh": "关闭预览"
     },
     "Hide short or crowded road segments to keep major roads readable.": {
       "en": "Hide short or crowded road segments to keep major roads readable.",
@@ -298724,9 +299284,17 @@
       "en": "Hold Alt and click to sample a color",
       "zh": "按住 Alt 点击取色"
     },
+    "Hold Alt while dragging to ignore nearby stations.": {
+      "en": "Hold Alt while dragging to ignore nearby stations.",
+      "zh": "拖动时按住 Alt 可临时关闭驻地吸附。"
+    },
     "Hold and drag to pan": {
       "en": "Hold and drag to pan",
       "zh": "按住并拖动以平移地图"
+    },
+    "Hold positions": {
+      "en": "Hold positions",
+      "zh": "固定驻地"
     },
     "Hold to Compare Baseline": {
       "en": "Hold to Compare Baseline",
@@ -298824,6 +299392,10 @@
       "en": "Important",
       "zh": "重要的"
     },
+    "Improvised": {
+      "en": "Improvised",
+      "zh": "临时组建"
+    },
     "In visual coloring mode, a subdivision painted in a country’s base color belongs to that country on the map.": {
       "en": "In visual coloring mode, a subdivision painted in a country’s base color belongs to that country on the map.",
       "zh": "在视觉上色模式下，把地块涂成哪个国家的底色，它在图上就属于哪个国家。"
@@ -298908,6 +299480,10 @@
       "en": "Industrial landuse",
       "zh": "工业用地"
     },
+    "Infantry": {
+      "en": "Infantry",
+      "zh": "步兵"
+    },
     "Info": {
       "en": "Info",
       "zh": "信息"
@@ -298931,6 +299507,10 @@
     "Inspect": {
       "en": "Inspect",
       "zh": "检查"
+    },
+    "Inspect HQ": {
+      "en": "Inspect HQ",
+      "zh": "查看上级"
     },
     "Inspect countries, active owners, and direct color overrides.": {
       "en": "Inspect countries, active owners, and direct color overrides.",
@@ -299026,7 +299606,7 @@
     },
     "Internal": {
       "en": "Internal",
-      "zh": "内部的"
+      "zh": "内置军标"
     },
     "Internal Borders": {
       "en": "Internal Borders",
@@ -299142,7 +299722,7 @@
     },
     "Keep Strategic annotations enabled when frontlines, operational graphics, or unit counters must appear in the final output.": {
       "en": "Keep Strategic annotations enabled when frontlines, operational graphics, or unit counters must appear in the final output.",
-      "zh": "最终输出需要前线、作战图形或单位计数器时，保持战略标注开启。"
+      "zh": "如需导出前线、行动图形或兵牌，请开启战略标注。"
     },
     "Keep a working reference visible while you line up opacity, scale, and offsets.": {
       "en": "Keep a working reference visible while you line up opacity, scale, and offsets.",
@@ -299179,6 +299759,10 @@
     "Keep ports inspect-first, but allow aggregate and density views when the official layer becomes crowded.": {
       "en": "Keep ports inspect-first, but allow aggregate and density views when the official layer becomes crowded.",
       "zh": "港口默认先按检查视图呈现；当官方图层过密时，允许切换到聚合和密度视图。"
+    },
+    "Keep relative positions": {
+      "en": "Keep relative positions",
+      "zh": "保持相对位置平移"
     },
     "Keep service lines from dominating national views.": {
       "en": "Keep service lines from dominating national views.",
@@ -299352,8 +299936,16 @@
       "en": "Large city",
       "zh": "大型城市"
     },
+    "Large counter": {
+      "en": "Large counter",
+      "zh": "大号兵牌"
+    },
     "Lasso": {
       "en": "Lasso",
+      "zh": "套索"
+    },
+    "Lasso select": {
+      "en": "Lasso select",
       "zh": "套索"
     },
     "Last Action": {
@@ -299574,7 +300166,7 @@
     },
     "Lines, graphics and unit counters are saved with the project and included in exports.": {
       "en": "Lines, graphics and unit counters are saved with the project and included in exports.",
-      "zh": "作战线、图形和单位标记随项目保存，并包含在导出中。"
+      "zh": "作战线、行动图形和兵牌随项目保存，导出时一并绘制。"
     },
     "Link Lakes To Ocean": {
       "en": "Link Lakes To Ocean",
@@ -299588,9 +300180,17 @@
       "en": "Link copied.",
       "zh": "已复制链接。"
     },
+    "Link selection": {
+      "en": "Link selection",
+      "zh": "关联所选"
+    },
     "Linked to the current ocean fill color.": {
       "en": "Linked to the current ocean fill color.",
       "zh": "已关联当前海洋填充色。"
+    },
+    "Links record the selected divisions. Drawing a plan leaves stations unchanged.": {
+      "en": "Links record the selected divisions. Drawing a plan leaves stations unchanged.",
+      "zh": "计划记录关联时选中的师。绘制图形不会移动部队。"
     },
     "Live Computer UTC": {
       "en": "Live Computer UTC",
@@ -299652,6 +300252,14 @@
       "en": "Load a supported family to inspect live parameters, preview controls, and map application rules.",
       "zh": "加载一个已接入的家族后，就能查看实时参数、预览控件和地图应用规则。"
     },
+    "Load all": {
+      "en": "Load all",
+      "zh": "加入全部"
+    },
+    "Load an opening roster or place a division on the map.": {
+      "en": "Load an opening roster or place a division on the map.",
+      "zh": "可载入开局名册，也可以手动放置一个师。"
+    },
     "Load another sample": {
       "en": "Load another sample",
       "zh": "加载另一个示例"
@@ -299660,6 +300268,10 @@
       "en": "Load another sample?",
       "zh": "加载另一个示例？"
     },
+    "Load country": {
+      "en": "Load country",
+      "zh": "加入本国"
+    },
     "Load data": {
       "en": "Load data",
       "zh": "加载数据"
@@ -299667,6 +300279,10 @@
     "Load error": {
       "en": "Load error",
       "zh": "加载失败"
+    },
+    "Load opening divisions": {
+      "en": "Load opening divisions",
+      "zh": "载入开局部队"
     },
     "Loaded": {
       "en": "Loaded",
@@ -299687,6 +300303,10 @@
     "Loaded tiles": {
       "en": "Loaded tiles",
       "zh": "已加载瓦片"
+    },
+    "Loaded {count} divisions.": {
+      "en": "Loaded {count} divisions.",
+      "zh": "已加入 {count} 个师。"
     },
     "Loaded · 0 visible": {
       "en": "Loaded · 0 visible",
@@ -299844,6 +300464,10 @@
       "en": "Login",
       "zh": "登录"
     },
+    "Logistics": {
+      "en": "Logistics",
+      "zh": "后勤部队"
+    },
     "Logistics Hubs": {
       "en": "Logistics Hubs",
       "zh": "物流枢纽"
@@ -299939,6 +300563,10 @@
     "Main layers": {
       "en": "Main layers",
       "zh": "主要层"
+    },
+    "Main sections ({count}, ≥{km} km)": {
+      "en": "Main sections ({count}, ≥{km} km)",
+      "zh": "主要区段（{count} 段，≥{km} 公里）"
     },
     "Mainline + Regional": {
       "en": "Mainline + Regional",
@@ -300095,6 +300723,10 @@
       "en": "Map color",
       "zh": "地图色"
     },
+    "Map command level": {
+      "en": "Map command level",
+      "zh": "地图显示层级"
+    },
     "Map content": {
       "en": "Map content",
       "zh": "地图内容"
@@ -300171,6 +300803,10 @@
       "en": "Map zoom controls",
       "zh": "地图缩放控件"
     },
+    "Marines": {
+      "en": "Marines",
+      "zh": "海军陆战队"
+    },
     "Marker Scale": {
       "en": "Marker Scale",
       "zh": "标记缩放"
@@ -300178,6 +300814,10 @@
     "Markers": {
       "en": "Markers",
       "zh": "标记"
+    },
+    "Matched location": {
+      "en": "Matched location",
+      "zh": "地名匹配"
     },
     "Matches": {
       "en": "Matches",
@@ -300219,6 +300859,10 @@
       "en": "Mean years of schooling",
       "zh": "平均受教育年限"
     },
+    "Mechanized": {
+      "en": "Mechanized",
+      "zh": "机械化步兵"
+    },
     "Mediterranean supplement": {
       "en": "Mediterranean supplement",
       "zh": "地中海补充数据"
@@ -300230,6 +300874,10 @@
     "Medium city": {
       "en": "Medium city",
       "zh": "中型城市"
+    },
+    "Medium counter": {
+      "en": "Medium counter",
+      "zh": "中号兵牌"
     },
     "Member ids": {
       "en": "Member ids",
@@ -300294,6 +300942,10 @@
     "Military factory share": {
       "en": "Military factory share",
       "zh": "军工占比"
+    },
+    "Militia": {
+      "en": "Militia",
+      "zh": "民兵"
     },
     "Min Area (px)": {
       "en": "Min Area (px)",
@@ -300439,6 +301091,10 @@
       "en": "More points required",
       "zh": "还需要更多顶点"
     },
+    "Motorized": {
+      "en": "Motorized",
+      "zh": "摩托化步兵"
+    },
     "Motorway": {
       "en": "Motorway",
       "zh": "高速公路"
@@ -300459,6 +301115,10 @@
       "en": "Motorway, trunk, and primary roads are available. Road links are hidden by default.",
       "zh": "可查看高速、主干和一级道路。连接线默认隐藏。"
     },
+    "Mountain": {
+      "en": "Mountain",
+      "zh": "山地步兵"
+    },
     "Mountain Hills": {
       "en": "Mountain Hills",
       "zh": "山麓丘陵"
@@ -300466,6 +301126,14 @@
     "Mountains": {
       "en": "Mountains",
       "zh": "山地"
+    },
+    "Move": {
+      "en": "Move",
+      "zh": "移动"
+    },
+    "Move divisions": {
+      "en": "Move divisions",
+      "zh": "移动部队"
     },
     "Move down": {
       "en": "Move down",
@@ -300475,17 +301143,29 @@
       "en": "Move graphic vertex",
       "zh": "移动作战图形顶点"
     },
+    "Move headquarters": {
+      "en": "Move headquarters",
+      "zh": "移动司令部"
+    },
     "Move map label": {
       "en": "Move map label",
       "zh": "移动地图文字"
     },
+    "Move selection": {
+      "en": "Move selection",
+      "zh": "移动方式"
+    },
     "Move unit counter": {
       "en": "Move unit counter",
-      "zh": "移动兵棋"
+      "zh": "移动兵牌"
     },
     "Move up": {
       "en": "Move up",
       "zh": "上移"
+    },
+    "Move {count} divisions": {
+      "en": "Move {count} divisions",
+      "zh": "移动 {count} 个师"
     },
     "Multi select": {
       "en": "Multi select",
@@ -300535,6 +301215,14 @@
       "en": "Name Only",
       "zh": "仅名称"
     },
+    "Name display": {
+      "en": "Name display",
+      "zh": "名称显示"
+    },
+    "Name list": {
+      "en": "Name list",
+      "zh": "名称池"
+    },
     "Names & display": {
       "en": "Names & display",
       "zh": "名称与显示"
@@ -300546,6 +301234,14 @@
     "Names from 200% zoom; terrain shading from 400%. Current geography reference.": {
       "en": "At 200% zoom, landform names appear. At 400%, Alpine details and terrain shading appear. Based on present-day geography.",
       "zh": "放大至 200% 显示地貌名称，400% 显示阿尔卑斯细节与地形阴影。以现今地理为参考。"
+    },
+    "Nation: Auto": {
+      "en": "Nation: Auto",
+      "zh": "自动判定国家"
+    },
+    "Nation: Manual": {
+      "en": "Nation: Manual",
+      "zh": "手动指定国家"
     },
     "National": {
       "en": "National",
@@ -300571,6 +301267,10 @@
       "en": "Naval",
       "zh": "海军"
     },
+    "Naval Group": {
+      "en": "Naval Group",
+      "zh": "海军编队"
+    },
     "Naval Style": {
       "en": "Naval Style",
       "zh": "海军样式"
@@ -300579,9 +301279,17 @@
       "en": "Navigation",
       "zh": "导航"
     },
+    "Nearby · {count} divisions": {
+      "en": "Nearby · {count} divisions",
+      "zh": "附近 · {count} 个师"
+    },
     "Nearshore Fill Exit": {
       "en": "Nearshore Fill Exit",
       "zh": "近岸色带退出"
+    },
+    "Neighboring country": {
+      "en": "Neighboring country",
+      "zh": "邻国"
     },
     "Neighbors": {
       "en": "Neighbors",
@@ -300623,6 +301331,18 @@
       "en": "New country {n}",
       "zh": "新国家 {n}"
     },
+    "New deployment plan": {
+      "en": "New deployment plan",
+      "zh": "新建部署计划"
+    },
+    "New frontline": {
+      "en": "New frontline",
+      "zh": "新建前线"
+    },
+    "New headquarters": {
+      "en": "New headquarters",
+      "zh": "新建司令部"
+    },
     "New layer": {
       "en": "New layer",
       "zh": "新建图层"
@@ -300638,6 +301358,10 @@
     "Next page": {
       "en": "Next page",
       "zh": "下一页"
+    },
+    "Ningxia Ma Clique": {
+      "en": "Ningxia Ma Clique",
+      "zh": "宁夏马家军"
     },
     "No": {
       "en": "No",
@@ -300775,6 +301499,14 @@
       "en": "No items to show.",
       "zh": "暂无可显示的项目。"
     },
+    "No land found along this front. Adjust the line or zoom in.": {
+      "en": "No land found along this front. Adjust the line or zoom in.",
+      "zh": "沿线没有找到可用陆地，请调整前线或放大地图。"
+    },
+    "No land within 25 km of the opening site": {
+      "en": "No land within 25 km of the opening site",
+      "zh": "开局坐标 25 公里内没有可用陆地"
+    },
     "No layers to copy from": {
       "en": "No layers to copy from",
       "zh": "没有可复制图层"
@@ -300802,6 +301534,10 @@
     "No matching countries": {
       "en": "No matching countries",
       "zh": "没有匹配的国家/地区"
+    },
+    "No matching divisions.": {
+      "en": "No matching divisions.",
+      "zh": "没有符合条件的师。"
     },
     "No matching layers": {
       "en": "No matching layers",
@@ -300891,6 +301627,10 @@
       "en": "No port selected",
       "zh": "未选择港口"
     },
+    "No positions changed. {locked} pinned · {skipped} skipped.": {
+      "en": "No positions changed. {locked} pinned · {skipped} skipped.",
+      "zh": "驻地无变动。{locked} 师固定 · {skipped} 师无落点。"
+    },
     "No preset defense lines for this scenario.": {
       "en": "No preset defense lines for this scenario.",
       "zh": "当前剧本没有预置防线。"
@@ -300947,6 +301687,10 @@
       "en": "No selection",
       "zh": "未选中"
     },
+    "No shared land border found. Draw a front on the map.": {
+      "en": "No shared land border found. Draw a front on the map.",
+      "zh": "未找到相接的陆地边界，可手绘前线。"
+    },
     "No special regions available": {
       "en": "No special regions available",
       "zh": "暂无可选特殊区域"
@@ -300977,7 +301721,7 @@
     },
     "No unit counters": {
       "en": "No unit counters",
-      "zh": "没有单位计数器"
+      "zh": "暂无兵牌"
     },
     "No visual overrides to clear.": {
       "en": "No colors to clear.",
@@ -301010,6 +301754,10 @@
     "North America": {
       "en": "North America",
       "zh": "北美"
+    },
+    "Northeastern Army (source roster)": {
+      "en": "Northeastern Army (source roster)",
+      "zh": "东北军（开局名单）"
     },
     "Not available yet": {
       "en": "Not available yet",
@@ -301053,7 +301801,7 @@
     },
     "ORG": {
       "en": "ORG",
-      "zh": "奥格"
+      "zh": "组织度"
     },
     "OSM / Geofabrik Japan and N06.": {
       "en": "OSM / Geofabrik Japan and N06.",
@@ -301143,6 +301891,14 @@
       "en": "On",
       "zh": "开启"
     },
+    "On front": {
+      "en": "On front",
+      "zh": "已指派"
+    },
+    "On this front": {
+      "en": "On this front",
+      "zh": "当前前线"
+    },
     "On-map Small": {
       "en": "On-map Small",
       "zh": "地图上小"
@@ -301174,6 +301930,14 @@
     "Only show water regions that currently have an explicit override.": {
       "en": "Only show water regions that currently have an explicit override.",
       "zh": "只显示当前存在显式覆盖的水域。"
+    },
+    "Only this country": {
+      "en": "Only this country",
+      "zh": "仅显示本国"
+    },
+    "Only unassigned divisions are grouped. Generated names are marked in the tree.": {
+      "en": "Only unassigned divisions are grouped. Generated names are marked in the tree.",
+      "zh": "只编入尚无上级的师。指挥树会标明自动生成的编组。"
     },
     "Opacity": {
       "en": "Opacity",
@@ -301213,7 +301977,7 @@
     },
     "Open counter editor": {
       "en": "Open counter editor",
-      "zh": "打开计数器编辑器"
+      "zh": "打开兵牌编辑器"
     },
     "Open development workspace": {
       "en": "Open development workspace",
@@ -301277,7 +302041,7 @@
     },
     "Open the strategic workspace, draw operational lines and graphics, then place unit counters and save the project.": {
       "en": "Open the strategic workspace, draw operational lines and graphics, then place unit counters and save the project.",
-      "zh": "打开战略工作区，绘制作战线和行动图形，再放置单位计数器并保存项目。"
+      "zh": "打开战略工作区，绘制作战线和行动图形，再放置兵牌并保存项目。"
     },
     "Open the transport workbench for transport preview, layer order, diagnostics, and apply-to-map controls.": {
       "en": "Open the transport workbench for transport preview, layer order, diagnostics, and apply-to-map controls.",
@@ -301295,6 +302059,42 @@
       "en": "Open workbench",
       "zh": "打开工作台"
     },
+    "Opening loaded · {count}": {
+      "en": "Opening loaded · {count}",
+      "zh": "已载入开局名册 · {count} 师"
+    },
+    "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions.": {
+      "en": "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions.",
+      "zh": "开局驻地由原省份换算而来。按驻地生成的指挥关系可自由调整。"
+    },
+    "Opening region {region}": {
+      "en": "Opening region {region}",
+      "zh": "开局地区 {region}"
+    },
+    "Opening roster": {
+      "en": "Opening roster",
+      "zh": "开局名册"
+    },
+    "Opening roster rules": {
+      "en": "Opening roster rules",
+      "zh": "开局名册规则"
+    },
+    "Opening roster unavailable.": {
+      "en": "Opening roster unavailable.",
+      "zh": "开局名册读取失败。"
+    },
+    "Opening roster · {country} {count} / {total}": {
+      "en": "Opening roster · {country} {count} / {total}",
+      "zh": "开局名册 · {country} {count} / 共 {total} 师"
+    },
+    "Opening site has no map parcel": {
+      "en": "Opening site has no map parcel",
+      "zh": "开局驻地缺少对应地块"
+    },
+    "Opening site on this map · {tag}": {
+      "en": "Opening site on this map · {tag}",
+      "zh": "开局驻地在底图中属于 {tag}"
+    },
     "Operation Graphics": {
       "en": "Operation Graphics",
       "zh": "行动图形"
@@ -301305,11 +302105,11 @@
     },
     "Operation graphics and unit counters stay in the same frontline workspace and remain project-local.": {
       "en": "Operation graphics and unit counters stay in the same frontline workspace and remain project-local.",
-      "zh": "行动图形和单位计数器保留在同一前线工作区内，并且仅保存在当前项目中。"
+      "zh": "行动图形和兵牌都在前线工作区编辑，仅随当前项目保存。"
     },
     "Operation graphics and unit counters stay project-local.": {
       "en": "Operation graphics and unit counters stay project-local.",
-      "zh": "行动图形和单位计数器仅保存在当前项目中。"
+      "zh": "行动图形和兵牌仅随当前项目保存。"
     },
     "Operational Lines": {
       "en": "Operational Lines",
@@ -301325,7 +302125,7 @@
     },
     "Operational lines, graphics, counters, and other SVG overlays": {
       "en": "Operational lines, graphics, counters, and other SVG overlays",
-      "zh": "作战线、图形、计数器和其他 SVG 叠加"
+      "zh": "作战线、行动图形、兵牌和其他 SVG 叠加层"
     },
     "Operator type": {
       "en": "Operator type",
@@ -301339,9 +302139,25 @@
       "en": "Organization",
       "zh": "组织"
     },
+    "Organization level": {
+      "en": "Organization level",
+      "zh": "组织度"
+    },
+    "Organize by location": {
+      "en": "Organize by location",
+      "zh": "按驻地自动编组"
+    },
+    "Original HQ missing. Keep current command.": {
+      "en": "Original HQ missing. Keep current command.",
+      "zh": "开局上级已不存在，恢复时保留当前隶属。"
+    },
     "Original case": {
       "en": "Original case",
       "zh": "原样"
+    },
+    "Original names": {
+      "en": "Original names",
+      "zh": "原文名称"
     },
     "Other": {
       "en": "Other",
@@ -301641,6 +302457,10 @@
       "en": "Panels toggle left panel",
       "zh": "面板，切换左侧面板"
     },
+    "Paper": {
+      "en": "Paper",
+      "zh": "纸色"
+    },
     "Paper Scale": {
       "en": "Paper Scale",
       "zh": "纸张缩放"
@@ -301717,6 +302537,10 @@
       "en": "Phase",
       "zh": "阶段"
     },
+    "Phase note": {
+      "en": "Phase note",
+      "zh": "阶段说明"
+    },
     "Phase:": {
       "en": "Phase:",
       "zh": "阶段："
@@ -301745,6 +302569,10 @@
       "en": "Pick destination on map",
       "zh": "在地图上点选接收国"
     },
+    "Pick sections on map": {
+      "en": "Pick sections on map",
+      "zh": "在地图上选段"
+    },
     "Pick the target and the owner before painting.": {
       "en": "Pick the target and the owner before painting.",
       "zh": "绘制前先选目标和归属方。"
@@ -301752,6 +302580,26 @@
     "Pilot scope stays on motorway, trunk, and primary.": {
       "en": "Pilot scope stays on motorway, trunk, and primary.",
       "zh": "试点范围停留在高速公路、主干道和主干道上。"
+    },
+    "Pin": {
+      "en": "Pin",
+      "zh": "固定"
+    },
+    "Pin positions": {
+      "en": "Pin positions",
+      "zh": "固定驻地"
+    },
+    "Pinned": {
+      "en": "Pinned",
+      "zh": "已固定"
+    },
+    "Place HQ": {
+      "en": "Place HQ",
+      "zh": "放置司令部"
+    },
+    "Place a division to begin.": {
+      "en": "Place a division to begin.",
+      "zh": "可以先在地图上放置一个师。"
     },
     "Place a label to start lettering the map.": {
       "en": "Place a label to start lettering the map.",
@@ -301761,6 +302609,10 @@
       "en": "Place another map label",
       "zh": "连续放置地图文字"
     },
+    "Place assembly point": {
+      "en": "Place assembly point",
+      "zh": "放置集结点"
+    },
     "Place capital": {
       "en": "Place capital",
       "zh": "放置首都"
@@ -301768,6 +302620,10 @@
     "Place capital on map…": {
       "en": "Place capital on map…",
       "zh": "在地图上放置首都…"
+    },
+    "Place division": {
+      "en": "Place division",
+      "zh": "放置新师"
     },
     "Place intensity point": {
       "en": "Place intensity point",
@@ -301785,13 +302641,17 @@
       "en": "Place map text",
       "zh": "放置地图文字"
     },
+    "Place on map": {
+      "en": "Place on map",
+      "zh": "在地图上放置"
+    },
     "Place unit counter": {
       "en": "Place unit counter",
-      "zh": "放置兵棋"
+      "zh": "放置兵牌"
     },
     "Placed Counters": {
       "en": "Placed Counters",
-      "zh": "已放置计数器"
+      "zh": "已放置的兵牌"
     },
     "Placing on map": {
       "en": "Placing on map",
@@ -301808,6 +302668,14 @@
     "Plan lines.": {
       "en": "Plan lines.",
       "zh": "规划线条。"
+    },
+    "Plan name": {
+      "en": "Plan name",
+      "zh": "计划名称"
+    },
+    "Plan or map graphic": {
+      "en": "Plan or map graphic",
+      "zh": "计划或地图标注"
     },
     "Plateaus": {
       "en": "Plateaus",
@@ -302061,6 +302929,10 @@
       "en": "Preset library",
       "zh": "预设库"
     },
+    "Preset lines": {
+      "en": "Preset lines",
+      "zh": "预设防线"
+    },
     "Preset not applied": {
       "en": "Preset not applied",
       "zh": "未应用预设"
@@ -302125,9 +302997,21 @@
       "en": "Preview only",
       "zh": "仅供预览"
     },
+    "Preview positions": {
+      "en": "Preview positions",
+      "zh": "预览站位"
+    },
     "Preview rendering and final export resolution are independent. Final export is capped at 8K (7680 × 4320).": {
       "en": "Up to 8K, keeps map aspect ratio",
       "zh": "最高 8K，按地图比例导出"
+    },
+    "Preview sector": {
+      "en": "Preview sector",
+      "zh": "预览本段"
+    },
+    "Preview selected": {
+      "en": "Preview selected",
+      "zh": "预览所选师"
     },
     "Preview source": {
       "en": "Preview source",
@@ -302136,6 +303020,10 @@
     "Preview unavailable. Export settings remain editable.": {
       "en": "Preview unavailable. Export settings remain editable.",
       "zh": "预览暂不可用，但仍可继续调整导出设置。"
+    },
+    "Preview whole front": {
+      "en": "Preview whole front",
+      "zh": "预览全线"
     },
     "Preview · {count}": {
       "en": "Preview · {count}",
@@ -302351,7 +303239,11 @@
     },
     "Project-local lines, graphics, and unit counters for export.": {
       "en": "Project-local lines, graphics, and unit counters for export.",
-      "zh": "用于导出的项目本地作战线、作战图形和单位计数器。"
+      "zh": "导出当前项目中的作战线、行动图形和兵牌。"
+    },
+    "Projected location": {
+      "en": "Projected location",
+      "zh": "投影估算"
     },
     "Promote To Shared Template": {
       "en": "Promote To Shared Template",
@@ -302481,6 +303373,14 @@
       "en": "Raj",
       "zh": "拉吉"
     },
+    "Rally point": {
+      "en": "Rally point",
+      "zh": "集结点"
+    },
+    "Random state": {
+      "en": "Random state",
+      "zh": "随机状态"
+    },
     "Raster acceleration (experimental)": {
       "en": "Raster acceleration (experimental)",
       "zh": "栅格加速（试用）"
@@ -302505,6 +303405,14 @@
       "en": "Read-only scenario asset",
       "zh": "只读场景资产"
     },
+    "Reading opening roster…": {
+      "en": "Reading opening roster…",
+      "zh": "正在读取开局名册…"
+    },
+    "Reading shared borders…": {
+      "en": "Reading shared borders…",
+      "zh": "正在读取相邻国界…"
+    },
     "Ready": {
       "en": "Ready",
       "zh": "已就绪"
@@ -302524,6 +303432,10 @@
     "Reapply Core Territory": {
       "en": "Reapply Core Territory",
       "zh": "重新应用核心领土"
+    },
+    "Reassign HQ": {
+      "en": "Reassign HQ",
+      "zh": "调整司令部隶属"
     },
     "Rebuild political borders based on current ownership": {
       "en": "Rebuild political borders based on current ownership",
@@ -302568,6 +303480,10 @@
     "Recommended export": {
       "en": "Recommended export",
       "zh": "推荐导出"
+    },
+    "Recon": {
+      "en": "Recon",
+      "zh": "侦察兵"
     },
     "Red Flood": {
       "en": "Red Flood",
@@ -302632,6 +303548,10 @@
     "Refresh Community": {
       "en": "Refresh Community",
       "zh": "刷新社区"
+    },
+    "Regiment": {
+      "en": "Regiment",
+      "zh": "团"
     },
     "Region": {
       "en": "Region",
@@ -302705,6 +303625,10 @@
       "en": "Register new country {name}",
       "zh": "登记新国家 {name}"
     },
+    "Regular": {
+      "en": "Regular",
+      "zh": "常备"
+    },
     "Regulatory quality": {
       "en": "Regulatory quality",
       "zh": "监管质量"
@@ -302733,9 +303657,17 @@
       "en": "Releasables",
       "zh": "可释放"
     },
+    "Release": {
+      "en": "Release",
+      "zh": "解锁"
+    },
     "Release policy": {
       "en": "Release policy",
       "zh": "发布政策"
+    },
+    "Release positions": {
+      "en": "Release positions",
+      "zh": "解除固定"
     },
     "Reload Audit": {
       "en": "Reload Audit",
@@ -302757,6 +303689,10 @@
       "en": "Remove brush",
       "zh": "移除笔刷"
     },
+    "Remove divisions": {
+      "en": "Remove divisions",
+      "zh": "移除部队"
+    },
     "Remove last ring": {
       "en": "Remove last ring",
       "zh": "撤回一圈"
@@ -302764,6 +303700,14 @@
     "Remove member": {
       "en": "Remove member",
       "zh": "移除成员"
+    },
+    "Remove the selected divisions from this project?": {
+      "en": "Remove the selected divisions from this project?",
+      "zh": "从当前项目移除所选部队？"
+    },
+    "Remove this graphic and its note? All divisions will stay in place.": {
+      "en": "Remove this graphic and its note? All divisions will stay in place.",
+      "zh": "删除这个图形和阶段说明？相关部队将留在原驻地。"
     },
     "Remove zone members": {
       "en": "Remove zone members",
@@ -302780,6 +303724,10 @@
     "Rename country to {name}": {
       "en": "Rename country to {name}",
       "zh": "将国家改名为 {name}"
+    },
+    "Rename sector": {
+      "en": "Rename sector",
+      "zh": "修改区段名称"
     },
     "Rename zone layer": {
       "en": "Rename zone layer",
@@ -302833,6 +303781,10 @@
       "en": "Replace color",
       "zh": "替换颜色"
     },
+    "Replace link": {
+      "en": "Replace link",
+      "zh": "替换关联"
+    },
     "Replace with dev selection": {
       "en": "Replace with selected parcels",
       "zh": "用已选地块替换"
@@ -302856,6 +303808,26 @@
     "Report submitted for review.": {
       "en": "Report submitted for review.",
       "zh": "举报已提交审核。"
+    },
+    "Reposition more divisions": {
+      "en": "Reposition more divisions",
+      "zh": "整段或全线重排"
+    },
+    "Reposition sector": {
+      "en": "Reposition sector",
+      "zh": "重排本段"
+    },
+    "Reposition selected": {
+      "en": "Reposition selected",
+      "zh": "重排所选师"
+    },
+    "Reposition whole front": {
+      "en": "Reposition whole front",
+      "zh": "重排全线"
+    },
+    "Repositioned {moved} · {locked} pinned · {skipped} skipped.": {
+      "en": "Repositioned {moved} · {locked} pinned · {skipped} skipped.",
+      "zh": "已移动 {moved} 师 · {locked} 师固定 · {skipped} 师无落点。"
     },
     "Republican fascism": {
       "en": "Republican fascism",
@@ -302901,9 +303873,29 @@
       "en": "Resource type",
       "zh": "资源种类"
     },
+    "Responsibility sector": {
+      "en": "Responsibility sector",
+      "zh": "责任区段"
+    },
     "Restore": {
       "en": "Restore",
       "zh": "恢复"
+    },
+    "Restore opening command": {
+      "en": "Restore opening command",
+      "zh": "恢复开局指挥资料"
+    },
+    "Restore opening details": {
+      "en": "Restore opening details",
+      "zh": "恢复开局资料"
+    },
+    "Restore opening positions": {
+      "en": "Restore opening positions",
+      "zh": "恢复开局驻地"
+    },
+    "Restore opening record": {
+      "en": "Restore opening record",
+      "zh": "恢复开局资料"
     },
     "Restore original country color": {
       "en": "Restore original country color",
@@ -302949,6 +303941,10 @@
       "en": "Return to",
       "zh": "返回"
     },
+    "Reveal in list": {
+      "en": "Reveal in list",
+      "zh": "在名册中查看"
+    },
     "Review": {
       "en": "Review",
       "zh": "审查"
@@ -302979,7 +303975,7 @@
     },
     "Review imported Hearts of Iron IV counter icons. This library is read-only for now.": {
       "en": "Review imported Hearts of Iron IV counter icons. This library is read-only for now.",
-      "zh": "查看导入的钢铁雄心 IV 计数器图标。该库目前是只读的。"
+      "zh": "查看已导入的《钢铁雄心 IV》兵牌图标。此图标库目前仅供浏览。"
     },
     "Review industrial sites from the selected source track.": {
       "en": "Review industrial sites from the selected source track.",
@@ -303173,6 +304169,10 @@
       "en": "SIDC (e.g. 130310001412110000000000000000)",
       "zh": "SIDC（例如 130310001412110000000000000000）"
     },
+    "SIDC / Symbol Code": {
+      "en": "SIDC / Symbol Code",
+      "zh": "SIDC / 军标代码"
+    },
     "SVG annotations": {
       "en": "SVG annotations",
       "zh": "SVG 标注"
@@ -303305,13 +304305,25 @@
       "en": "Save as copy",
       "zh": "另存为副本"
     },
+    "Save changes": {
+      "en": "Save changes",
+      "zh": "保存修改"
+    },
     "Save first": {
       "en": "Save first",
       "zh": "先保存"
     },
+    "Save headquarters": {
+      "en": "Save headquarters",
+      "zh": "保存司令部"
+    },
     "Save or load your map state as a project file.": {
       "en": "Save or load your map state as a project file.",
       "zh": "将当前地图状态保存或加载为项目文件。"
+    },
+    "Save picked front": {
+      "en": "Save picked front",
+      "zh": "保存前线"
     },
     "Save project": {
       "en": "Save project",
@@ -303320,6 +304332,10 @@
     "Save scenario layer asset": {
       "en": "Save scenario layer asset",
       "zh": "保存场景图层资产"
+    },
+    "Save sector name": {
+      "en": "Save sector name",
+      "zh": "保存区段名称"
     },
     "Save status": {
       "en": "Save status",
@@ -303407,7 +304423,7 @@
     },
     "Scenario Actions, Quick Fill, special zones, frontlines, operational graphics, and unit counters help you move from single-country edits to a readable campaign map.": {
       "en": "Scenario Actions, Quick Fill, special zones, frontlines, operational graphics, and unit counters help you move from single-country edits to a readable campaign map.",
-      "zh": "场景操作、快速填充、特殊区域、前线、行动图形和单位计数器，可以把单国编辑推进成可读的战役地图。"
+      "zh": "通过剧本操作、快速填充、特殊区域、前线、行动图形和兵牌，可以从编辑一个国家开始，逐步绘制战役地图。"
     },
     "Scenario Audit": {
       "en": "Scenario Audit",
@@ -303649,6 +304665,10 @@
       "en": "Screen-space width for trunk strokes.",
       "zh": "主干笔画的屏幕空间宽度。"
     },
+    "Script comment": {
+      "en": "Script comment",
+      "zh": "源脚本注释"
+    },
     "Sea": {
       "en": "Sea",
       "zh": "海域"
@@ -303687,7 +304707,7 @@
     },
     "Search counter presets, then apply one to the editor.": {
       "en": "Search counter presets, then apply one to the editor.",
-      "zh": "搜索单位计数器预设，再应用到编辑器。"
+      "zh": "搜索兵牌预设，选中后应用到编辑器。"
     },
     "Search countries": {
       "en": "Search countries",
@@ -303743,7 +304763,11 @@
     },
     "Search the internal counter catalog, then apply a preset back into the editor.": {
       "en": "Search the internal counter catalog, then apply a preset back into the editor.",
-      "zh": "搜索内部计数器目录，然后将预设应用回编辑器。"
+      "zh": "搜索内置兵牌，选中后应用到编辑器。"
+    },
+    "Search units or headquarters": {
+      "en": "Search units or headquarters",
+      "zh": "搜索部队、驻地或司令部"
     },
     "Search...": {
       "en": "Search...",
@@ -303760,6 +304784,14 @@
     "Section glossary": {
       "en": "Section glossary",
       "zh": "章节词汇表"
+    },
+    "Sector name": {
+      "en": "Sector name",
+      "zh": "区段名称"
+    },
+    "Sector {number}": {
+      "en": "Sector {number}",
+      "zh": "区段 {number}"
     },
     "Select a bathymetry style to adjust these controls.": {
       "en": "Select a bathymetry style to adjust these controls.",
@@ -303784,6 +304816,10 @@
     "Select a country to view its properties.": {
       "en": "Select a country to view its properties.",
       "zh": "选择一个国家以查看属性。"
+    },
+    "Select a division or a headquarters. Shift-click to select more.": {
+      "en": "Select a division or a headquarters. Shift-click to select more.",
+      "zh": "选择一个师或司令部。按住 Shift 点击可多选。"
     },
     "Select a facility to see its subtype, status, and operator.": {
       "en": "Select a facility to see its subtype, status, and operator.",
@@ -303877,6 +304913,18 @@
       "en": "Select a water region to inspect",
       "zh": "选择一个水域地块进行查看"
     },
+    "Select all": {
+      "en": "Select all",
+      "zh": "全选"
+    },
+    "Select all reports": {
+      "en": "Select all reports",
+      "zh": "选中全部下属"
+    },
+    "Select all {count} reports": {
+      "en": "Select all {count} reports",
+      "zh": "选中全部 {count} 师"
+    },
     "Select an airport to review its details.": {
       "en": "Select an airport to review its details.",
       "zh": "选择机场以查看详情。"
@@ -303909,6 +304957,10 @@
       "en": "Select appearance preset",
       "zh": "选择外观预设"
     },
+    "Select assigned": {
+      "en": "Select assigned",
+      "zh": "选择已指派师"
+    },
     "Select by region": {
       "en": "Select by region",
       "zh": "按行政区选择"
@@ -303920,6 +304972,18 @@
     "Select district": {
       "en": "Select district",
       "zh": "选择分区"
+    },
+    "Select in area": {
+      "en": "Select in area",
+      "zh": "选中区内部队"
+    },
+    "Select linked divisions": {
+      "en": "Select linked divisions",
+      "zh": "选中关联部队"
+    },
+    "Select matching reports": {
+      "en": "Select matching reports",
+      "zh": "选中匹配的下属"
     },
     "Select or create a layer before editing members.": {
       "en": "Select or create a layer before editing members.",
@@ -303945,6 +305009,10 @@
       "en": "Select source layer",
       "zh": "选择来源图层"
     },
+    "Select stack": {
+      "en": "Select stack",
+      "zh": "选择整叠"
+    },
     "Select the country in the country list, then click its color swatch in the Inspector to change its base color.": {
       "en": "Select the country in the country list, then click its color swatch in the Inspector to change its base color.",
       "zh": "要给国家换色，先在国家列表中选中它，再点击检查器中的色块修改底色。"
@@ -303956,6 +305024,14 @@
     "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.": {
       "en": "Select the map feature, read Inspector, set Active Owner, then use Activate, Fill, Eraser, or Scenario Actions.",
       "zh": "选中地图要素，阅读检查器，设置当前归属方，然后使用激活、填充、橡皮擦或场景操作。"
+    },
+    "Select these reports": {
+      "en": "Select these reports",
+      "zh": "选中这组下属师"
+    },
+    "Select this station": {
+      "en": "Select this station",
+      "zh": "选中这个驻地的全部师"
     },
     "Select tool": {
       "en": "Select tool",
@@ -303976,6 +305052,10 @@
     "Select zone layer": {
       "en": "Select zone layer",
       "zh": "选择特殊区域图层"
+    },
+    "Select {count} matches": {
+      "en": "Select {count} matches",
+      "zh": "选中匹配的 {count} 师"
     },
     "Selected": {
       "en": "Selected",
@@ -304129,6 +305209,10 @@
       "en": "Settlements & transport",
       "zh": "聚落与交通"
     },
+    "Seven expansions · Default rules": {
+      "en": "Seven expansions · Default rules",
+      "zh": "启用 7 个扩展包 · 默认规则"
+    },
     "Several countries share this color. Give the destination a unique color first.": {
       "en": "Several countries share this color. Give the destination a unique color first.",
       "zh": "多个国家共用此色，请先为接收国设置独立的国家色。"
@@ -304277,6 +305361,10 @@
       "en": "Show development workspace",
       "zh": "显示开发工作台"
     },
+    "Show divisions": {
+      "en": "Show divisions",
+      "zh": "显示部队"
+    },
     "Show guide": {
       "en": "Show guide",
       "zh": "显示引导"
@@ -304361,6 +305449,10 @@
       "en": "Showing overview; refining this view…",
       "zh": "已显示全局概览，正在细化当前视野…"
     },
+    "Sichuan forces (source roster)": {
+      "en": "Sichuan forces (source roster)",
+      "zh": "川军（原版合编名册）"
+    },
     "Single layer": {
       "en": "Single layer",
       "zh": "单层"
@@ -304420,6 +305512,10 @@
       "en": "Small city",
       "zh": "小城"
     },
+    "Small counter": {
+      "en": "Small counter",
+      "zh": "小号兵牌"
+    },
     "Smallest settlements shown": {
       "en": "Smallest settlements shown",
       "zh": "最低显示等级"
@@ -304431,6 +305527,10 @@
     "Snap hit": {
       "en": "Snap hit",
       "zh": "吸附命中"
+    },
+    "Snapped to a nearby station": {
+      "en": "Snapped to a nearby station",
+      "zh": "已吸附到附近驻地"
     },
     "Snapshot": {
       "en": "Snapshot",
@@ -304548,9 +305648,21 @@
       "en": "Source missing",
       "zh": "来源缺失"
     },
+    "Source name": {
+      "en": "Source name",
+      "zh": "原始师名"
+    },
     "Source policy": {
       "en": "Source policy",
       "zh": "来源政策"
+    },
+    "Source province is not land": {
+      "en": "Source province is not land",
+      "zh": "原省份不是陆地"
+    },
+    "Source province {id}": {
+      "en": "Source province {id}",
+      "zh": "原省份 {id}"
     },
     "Source region": {
       "en": "Source region",
@@ -304688,6 +305800,10 @@
       "en": "Square grid",
       "zh": "方格"
     },
+    "Stack · {count} divisions": {
+      "en": "Stack · {count} divisions",
+      "zh": "同地堆叠 · {count} 个师"
+    },
     "Staggered dots": {
       "en": "Staggered dots",
       "zh": "交错点阵"
@@ -304723,6 +305839,10 @@
     "Static Meshes": {
       "en": "Static Meshes",
       "zh": "静态网格"
+    },
+    "Station": {
+      "en": "Station",
+      "zh": "驻地"
     },
     "Station opacity": {
       "en": "Station opacity",
@@ -304816,6 +305936,10 @@
       "en": "Strength",
       "zh": "强度"
     },
+    "Strength text": {
+      "en": "Strength text",
+      "zh": "兵力文字"
+    },
     "Strict": {
       "en": "Strict",
       "zh": "严格的"
@@ -304864,6 +305988,10 @@
       "en": "Style and labels.",
       "zh": "样式与标签。"
     },
+    "Style and markings": {
+      "en": "Style and markings",
+      "zh": "样式与标记"
+    },
     "Style presets": {
       "en": "Style presets",
       "zh": "样式预设"
@@ -304876,6 +306004,14 @@
       "en": "Subject Governments",
       "zh": "附属政府"
     },
+    "Submarine Flotilla": {
+      "en": "Submarine Flotilla",
+      "zh": "潜艇编队"
+    },
+    "Subordinates will report to its parent or become unassigned.": {
+      "en": "Subordinates will report to its parent or become unassigned.",
+      "zh": "下属改归上一级指挥。没有上级时，保留为未分配部队。"
+    },
     "Subtitle": {
       "en": "Subtitle",
       "zh": "副标题"
@@ -304883,6 +306019,10 @@
     "Subtract layer": {
       "en": "Subtract layer",
       "zh": "减去图层"
+    },
+    "Suggestion for {count} unassigned divisions": {
+      "en": "Suggestion for {count} unassigned divisions",
+      "zh": "建议将 {count} 个未编组师编入"
     },
     "Summarize selected parcels": {
       "en": "Summarize selected parcels",
@@ -304892,6 +306032,10 @@
       "en": "Summary scope",
       "zh": "汇总范围"
     },
+    "Superior headquarters": {
+      "en": "Superior headquarters",
+      "zh": "上级司令部"
+    },
     "Supply": {
       "en": "Supply",
       "zh": "补给"
@@ -304899,6 +306043,10 @@
     "Supply Style": {
       "en": "Supply Style",
       "zh": "补给样式"
+    },
+    "Support": {
+      "en": "Support",
+      "zh": "支援"
     },
     "Suppress short primary": {
       "en": "Suppress short primary",
@@ -304938,11 +306086,19 @@
     },
     "Symbol Browser": {
       "en": "Symbol Browser",
-      "zh": "符号浏览器"
+      "zh": "军标库"
+    },
+    "Symbol style": {
+      "en": "Symbol style",
+      "zh": "军标样式"
     },
     "Symbol treatment for major stations.": {
       "en": "Symbol treatment for major stations.",
       "zh": "主要车站的符号处理。"
+    },
+    "Symbols and movement": {
+      "en": "Symbols and movement",
+      "zh": "军标与移动"
     },
     "Sync Computer UTC Time": {
       "en": "Sync Computer UTC Time",
@@ -304991,6 +306147,10 @@
     "Target:": {
       "en": "Target:",
       "zh": "目标："
+    },
+    "Task Force": {
+      "en": "Task Force",
+      "zh": "特遣舰队"
     },
     "Technical details": {
       "en": "Technical details",
@@ -305328,9 +306488,21 @@
       "en": "Theater",
       "zh": "战区"
     },
+    "Theater HQ": {
+      "en": "Theater HQ",
+      "zh": "战区"
+    },
     "Theater Style": {
       "en": "Theater Style",
       "zh": "战区样式"
+    },
+    "Theater area": {
+      "en": "Theater area",
+      "zh": "战区范围"
+    },
+    "Theater {number}": {
+      "en": "Theater {number}",
+      "zh": "第 {number} 战区"
     },
     "Thematic": {
       "en": "Thematic",
@@ -305486,7 +306658,7 @@
     },
     "This removes the selected project-local counter from the map.": {
       "en": "This removes the selected project-local counter from the map.",
-      "zh": "这会从地图中移除当前项目中的所选计数器。"
+      "zh": "将从当前项目的地图上移除所选兵牌。"
     },
     "This replaces the current map. Nothing of yours is uploaded. Only open links you trust.": {
       "en": "This replaces the current map. Nothing of yours is uploaded. Only open links you trust.",
@@ -305555,6 +306727,10 @@
     "This tab is reserved so the right-side deck keeps one stable structure across families.": {
       "en": "This tab is reserved so the right-side deck keeps one stable structure across families.",
       "zh": "保留这个标签页，让右侧控制面板在各类别之间保持稳定结构。"
+    },
+    "Three divisions at one station": {
+      "en": "Three divisions at one station",
+      "zh": "同一驻地 · 3 个师"
     },
     "Threshold": {
       "en": "Threshold",
@@ -305684,6 +306860,14 @@
       "en": "Town",
       "zh": "小镇"
     },
+    "Trace shared border": {
+      "en": "Trace shared border",
+      "zh": "沿国界生成"
+    },
+    "Trace the shared land border.": {
+      "en": "Trace the shared land border.",
+      "zh": "沿两国共享的陆地边界生成前线。"
+    },
     "Transfer": {
       "en": "Transfer",
       "zh": "转交"
@@ -305696,6 +306880,10 @@
       "en": "Transfer territory or change a country’s base color.",
       "zh": "划转领土，或调整一个国家的底色。"
     },
+    "Translate {count} divisions": {
+      "en": "Translate {count} divisions",
+      "zh": "保持间距平移 {count} 个师"
+    },
     "Transparent background": {
       "en": "Transparent background",
       "zh": "透明背景"
@@ -305707,6 +306895,10 @@
     "Transport Visual Mode": {
       "en": "Transport Visual Mode",
       "zh": "交通显示模式"
+    },
+    "Transport Wing": {
+      "en": "Transport Wing",
+      "zh": "运输机联队"
     },
     "Transport actions": {
       "en": "Transport actions",
@@ -305795,6 +306987,10 @@
     "Twilight Width": {
       "en": "Twilight Width",
       "zh": "晨昏带宽度"
+    },
+    "Two countries · five divisions": {
+      "en": "Two countries · five divisions",
+      "zh": "2 国 · 共 5 个师"
     },
     "Two weeks before the invasion of Poland. Germany has annexed Austria, the Sudetenland and Bohemia-Moravia, Italy has occupied Albania, and the Spanish Civil War has just ended. In the Far East, Japan has been at war with China for two years.": {
       "en": "Two weeks before the invasion of Poland. Germany has annexed Austria, the Sudetenland and Bohemia-Moravia, Italy has occupied Albania, and the Spanish Civil War has just ended. In the Far East, Japan has been at war with China for two years.",
@@ -305888,6 +307084,10 @@
       "en": "Under construction",
       "zh": "建设中"
     },
+    "Understrength": {
+      "en": "Understrength",
+      "zh": "缺编"
+    },
     "Undo": {
       "en": "Undo",
       "zh": "撤销"
@@ -305900,6 +307100,14 @@
       "en": "Undo applied",
       "zh": "已撤销"
     },
+    "Undo pick": {
+      "en": "Undo pick",
+      "zh": "撤销取点"
+    },
+    "Undo the import before switching rosters.": {
+      "en": "Undo the import before switching rosters.",
+      "zh": "如需切换名册，请先撤销导入。"
+    },
     "Undo: {action}": {
       "en": "Undo: {action}",
       "zh": "撤销：{action}"
@@ -305910,11 +307118,15 @@
     },
     "Unit Counters": {
       "en": "Unit Counters",
-      "zh": "单位计数器"
+      "zh": "手工兵牌"
     },
     "Unit counters": {
       "en": "Unit counters",
-      "zh": "单位计数器"
+      "zh": "手工兵牌"
+    },
+    "Unit number or branch code": {
+      "en": "Unit number or branch code",
+      "zh": "单师 · 番号或兵种缩写"
     },
     "United Kingdom": {
       "en": "United Kingdom",
@@ -305939,6 +307151,14 @@
     "Unknown error": {
       "en": "Unknown error",
       "zh": "未知错误"
+    },
+    "Unlink deployment plan": {
+      "en": "Unlink deployment plan",
+      "zh": "解除部署计划关联"
+    },
+    "Unlink graphic": {
+      "en": "Unlink graphic",
+      "zh": "解除关联"
     },
     "Unmap": {
       "en": "Unmap",
@@ -305971,6 +307191,10 @@
     "Unregistered color {color}": {
       "en": "Unregistered color {color}",
       "zh": "未登记颜色 {color}"
+    },
+    "Unresolved location": {
+      "en": "Unresolved location",
+      "zh": "原驻地待核"
     },
     "Unsaved changes": {
       "en": "Unsaved changes",
@@ -306070,7 +307294,7 @@
     },
     "Use Frontline after you apply a scenario. This section combines the derived conflict overlay with the project-local strategic workspace for operational lines, graphics, and unit counters.": {
       "en": "Use Frontline after you apply a scenario. This section combines the derived conflict overlay with the project-local strategic workspace for operational lines, graphics, and unit counters.",
-      "zh": "先应用场景，再使用 Frontline。这个区块同时管理 derived conflict overlay 和 project-local strategic workspace，用于 operational lines、graphics 和 unit counters。"
+      "zh": "应用剧本后，在前线面板查看冲突边界。可以在战略工作区绘制作战线和行动图形，放置兵牌。"
     },
     "Use Guide for workflow steps and Reference for visual alignment. Both stay in the Project tab so you can check instructions without losing context.": {
       "en": "Use Guide for workflow steps and Reference for visual alignment. Both stay in the Project tab so you can check instructions without losing context.",
@@ -306158,7 +307382,7 @@
     },
     "Use the gear button for the full counter editor.": {
       "en": "Use the gear button for the full counter editor.",
-      "zh": "使用完整计数器编辑器的齿轮按钮。"
+      "zh": "点齿轮打开兵牌编辑器。"
     },
     "Use the network and status controls to focus the review.": {
       "en": "Use the network and status controls to focus the review.",
@@ -306207,6 +307431,10 @@
     "Username": {
       "en": "Username",
       "zh": "用户名"
+    },
+    "Uses the longest continuous land border.": {
+      "en": "Uses the longest continuous land border.",
+      "zh": "沿最长的一段相邻陆地国界生成。"
     },
     "Using compatible display": {
       "en": "Using compatible display",
@@ -306476,6 +307704,14 @@
       "en": "Whether branch lines participate at the current zoom gate.",
       "zh": "支线是否参与当前缩放门。"
     },
+    "Whole front": {
+      "en": "Whole front",
+      "zh": "全线"
+    },
+    "Whole front · {count} assigned": {
+      "en": "Whole front · {count} assigned",
+      "zh": "全线 · 已指派 {count} 师"
+    },
     "Wholesale market": {
       "en": "Wholesale market",
       "zh": "批发市场"
@@ -306492,13 +307728,25 @@
       "en": "Will write {count} parcels",
       "zh": "将为 {count} 个地块写入涂色"
     },
+    "Wing": {
+      "en": "Wing",
+      "zh": "联队"
+    },
     "With country B’s color selected, click a border subdivision in country A and watch the border move. To transfer a whole province, choose its quick-fill level and double-click inside it.": {
       "en": "With country B’s color selected, click a border subdivision in country A and watch the border move. To transfer a whole province, choose its quick-fill level and double-click inside it.",
       "zh": "选好乙国底色后，单击甲国的一个边境地块，观察边界变化。要划出整个省，选好对应的快填层级，再双击省内的地块。"
     },
+    "With expansions": {
+      "en": "With expansions",
+      "zh": "扩展开局"
+    },
     "With the Select tool, Ctrl/Cmd-click or Shift-click parcels to select them.": {
       "en": "With the Select tool, Ctrl/Cmd-click or Shift-click parcels to select them.",
       "zh": "使用选择工具，按住 Ctrl/Cmd 或 Shift 单击地块即可多选。"
+    },
+    "Without a front": {
+      "en": "Without a front",
+      "zh": "未指派前线"
     },
     "Workbench inspector tabs": {
       "en": "Workbench inspector tabs",
@@ -306539,6 +307787,10 @@
     "Workspace status": {
       "en": "Workspace status",
       "zh": "工作区状态"
+    },
+    "Worn": {
+      "en": "Worn",
+      "zh": "疲惫"
     },
     "Yes": {
       "en": "Yes",
@@ -306626,7 +307878,7 @@
     },
     "counters": {
       "en": "counters",
-      "zh": "个计数器"
+      "zh": "张兵牌"
     },
     "e.g. Buffer Zone A...": {
       "en": "e.g. Buffer Zone A...",
@@ -306812,13 +308064,41 @@
       "en": "{country} preview",
       "zh": "{country}预览"
     },
+    "{country} · {count} assigned": {
+      "en": "{country} · {count} assigned",
+      "zh": "{country} · 已指派 {count} 个师"
+    },
+    "{count} direct reports": {
+      "en": "{count} direct reports",
+      "zh": "直属 {count} 个单位"
+    },
+    "{count} divisions": {
+      "en": "{count} divisions",
+      "zh": "{count} 师"
+    },
+    "{count} divisions selected": {
+      "en": "{count} divisions selected",
+      "zh": "已选择 {count} 个师"
+    },
     "{count} features selected.": {
       "en": "{count} features selected.",
       "zh": "已选择 {count} 个地块。"
     },
+    "{count} filtered out": {
+      "en": "{count} filtered out",
+      "zh": "其中 {count} 师被筛掉"
+    },
     "{count} fragments": {
       "en": "{count} fragments",
       "zh": "含 {count} 个碎片"
+    },
+    "{count} headquarters · {loose} unassigned": {
+      "en": "{count} headquarters · {loose} unassigned",
+      "zh": "{count} 个司令部 · {loose} 个师尚无上级"
+    },
+    "{count} linked divisions": {
+      "en": "{count} linked divisions",
+      "zh": "已关联 {count} 师"
     },
     "{count} matching regions": {
       "en": "{count} matching regions",
@@ -306834,6 +308114,10 @@
         "other": "{count} parcels selected"
       },
       "zh": "已选 {count} 块"
+    },
+    "{count} pinned": {
+      "en": "{count} pinned",
+      "zh": "{count} 师已固定"
     },
     "{count} preset lines; {present} already on map": {
       "en": "{count} preset lines; {present} already on map",
@@ -306851,9 +308135,29 @@
       "en": "{count} regions · approx. {area} km² · gained {gained} / lost {lost}",
       "zh": "实际 {count} 块 · 约 {area} km² · 获得 {gained} 块 / 失去 {lost} 块"
     },
+    "{count} reviewed · {placed} placed · {locked} pinned · {skipped} skipped · {stations} positions": {
+      "en": "{count} reviewed · {placed} placed · {locked} pinned · {skipped} skipped · {stations} positions",
+      "zh": "本次 {count} 师 · {placed} 师有落点 · {locked} 师固定 · {skipped} 师跳过 · {stations} 个落点"
+    },
+    "{count} sectors added. Pick another start or save the front.": {
+      "en": "{count} sectors added. Pick another start or save the front.",
+      "zh": "已添加 {count} 段。可点选下一段起点，也可保存前线。"
+    },
+    "{count} selected": {
+      "en": "{count} selected",
+      "zh": "已选 {count} 师"
+    },
+    "{count} selected and assigned to this front": {
+      "en": "{count} selected and assigned to this front",
+      "zh": "已选中 {count} 个属于此前线的师"
+    },
     "{count} unchanged": {
       "en": "{count} unchanged",
       "zh": "{count} 块保持原状"
+    },
+    "{divisions} div · {stations} sites": {
+      "en": "{divisions} div · {stations} sites",
+      "zh": "{divisions}师 · {stations}处"
     },
     "{name} (originally {origin})": {
       "en": "{name} (originally {origin})",
@@ -306871,6 +308175,14 @@
       "en": "{name} shares this color with {other}; ownership may not change.",
       "zh": "{name} 与 {other} 使用相同颜色，地块归属可能不会改变。"
     },
+    "{onLine} here · {assigned} on front": {
+      "en": "{onLine} here · {assigned} on front",
+      "zh": "在线 {onLine} 师 · 全线 {assigned} 师"
+    },
+    "{placed} placed · {waiting} awaiting placement": {
+      "en": "{placed} placed · {waiting} awaiting placement",
+      "zh": "已部署 {placed} 个师 · {waiting} 个待部署"
+    },
     "{region} · {count} parcels": {
       "en": "{region} · {count} parcels",
       "zh": "{region} · {count} 块"
@@ -306878,6 +308190,18 @@
     "{seconds}s / day": {
       "en": "{seconds}s / day",
       "zh": "{seconds} 秒 / 天"
+    },
+    "{sector} · {count} assigned": {
+      "en": "{sector} · {count} assigned",
+      "zh": "{sector} · 已指派 {count} 师"
+    },
+    "{sector} · {stations} positions · {skipped} skipped": {
+      "en": "{sector} · {stations} positions · {skipped} skipped",
+      "zh": "{sector} · {stations} 个落点 · 跳过 {skipped} 师"
+    },
+    "{total} divisions · {waiting} awaiting placement": {
+      "en": "{total} divisions · {waiting} awaiting placement",
+      "zh": "共 {total} 个师 · {waiting} 个待部署"
     },
     "{to} gained {count} parcels from {from} ({examples}).": {
       "en": {

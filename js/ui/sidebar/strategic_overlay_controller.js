@@ -19,6 +19,7 @@ import { getCountryNameOverride } from "../../core/country_name_overrides.js";
 import { getLocalizedScenarioCountryName } from "../../core/scenario/scenario_country_display.js";
 import { hasScenarioAnnotationPresets, loadScenarioAnnotationEntries } from "../../core/scenario/scenario_annotation_packs.js";
 import { OPERATIONAL_LINE_KIND_LABELS, OPERATION_GRAPHIC_KIND_LABELS } from "./strategic_overlay/type_labels.js";
+import { updateStrategicHint } from "./strategic_overlay/symbol_preview.js";
 
 export function bindMapLabelPanel({ section, state, startPlacement, refresh, focusGeoBounds, countryName }) {
   const selectedId = () => state.mapLabelEditor.selectedId;
@@ -295,6 +296,7 @@ export function createStrategicOverlayController({
   });
 
   const STRATEGIC_OVERLAY_REFRESH_SCOPES = Object.freeze([
+    "divisions",
     "operationalLines",
     "operationGraphics",
     "counterIdentity",
@@ -441,6 +443,10 @@ export function createStrategicOverlayController({
   const refreshStrategicOverlayUI = ({ scopes = "all" } = {}) => {
     refreshAnnotationPresets();
     const normalizedScopes = normalizeStrategicOverlayRefreshScopes(scopes);
+    if (hasStrategicOverlayScope(normalizedScopes, "divisions", "operationalLines")) {
+      helpers.refreshDivisionPanel?.();
+    }
+    if (normalizedScopes.size === 1 && normalizedScopes.has("divisions")) return;
     const annotationView = normalizeAnnotationView(state.annotationView);
     for (const toggle of annotationToggles) toggle.checked = annotationView[toggle.dataset.annotationView];
     const syncSelectOptions = (selectEl, options, { value, disabled, signatureKey = "optionsSignature" } = {}) => {
@@ -600,13 +606,11 @@ export function createStrategicOverlayController({
     if (operationalLineFinishBtn) operationalLineFinishBtn.disabled = !isOperationalLineDrawing;
     if (operationalLineCancelBtn) operationalLineCancelBtn.disabled = !isOperationalLineDrawing;
     if (operationalLineDeleteBtn) operationalLineDeleteBtn.disabled = !hasSelectedOperationalLine;
-    if (operationalLineEditorHint) {
-      operationalLineEditorHint.textContent = isOperationalLineDrawing
-        ? t("Drawing vertices.", "ui")
-        : hasSelectedOperationalLine
-        ? t("Line selected.", "ui")
-        : t("Choose type and draw.", "ui");
-    }
+    updateStrategicHint(operationalLineEditorHint, t(isOperationalLineDrawing ? "Drawing vertices."
+      : hasSelectedOperationalLine ? "Line selected." : "Choose type and draw.", "ui"), {
+      kind: operationalLineKind, stylePreset: labelSource.stylePreset, flipped: labelSource.flipped,
+      stroke: operationalLineStroke, opacity: operationalLineOpacity, width: operationalLineWidth,
+    });
     if (isOperationalLineDrawing || hasSelectedOperationalLine) {
       const linesAccordion = document.getElementById("accordionLines");
       const linesAccordionHeader = linesAccordion?.querySelector?.(".strategic-accordion-header");
@@ -687,13 +691,10 @@ export function createStrategicOverlayController({
     if (operationGraphicFinishBtn) operationGraphicFinishBtn.disabled = !isGraphicDrawing;
     if (operationGraphicCancelBtn) operationGraphicCancelBtn.disabled = !isGraphicDrawing;
     if (operationGraphicDeleteBtn) operationGraphicDeleteBtn.disabled = !hasSelectedGraphic;
-    if (operationGraphicEditorHint) {
-      operationGraphicEditorHint.textContent = isGraphicDrawing
-        ? t("Drawing path.", "ui")
-        : hasSelectedGraphic
-        ? t("Graphic selected.", "ui")
-        : t("Start drawing or select a line.", "ui");
-    }
+    updateStrategicHint(operationGraphicEditorHint, t(isGraphicDrawing ? "Drawing path."
+      : hasSelectedGraphic ? "Graphic selected." : "Start drawing or select a line.", "ui"), {
+      kind: operationKind, stylePreset: operationPreset, stroke: operationStroke, width: operationWidth, opacity: operationOpacity,
+    });
     if (isGraphicDrawing || hasSelectedGraphic) {
       const graphicsAccordion = document.getElementById("accordionGraphics");
       const graphicsAccordionHeader = graphicsAccordion?.querySelector?.(".strategic-accordion-header");
@@ -863,6 +864,7 @@ export function createStrategicOverlayController({
         state.annotationView = normalizeAnnotationView({ ...state.annotationView, [toggle.dataset.annotationView]: toggle.checked });
         pushHistoryEntry({ kind: "annotation-visibility", before, after: snapshot() });
         markDirty("annotation-visibility");
+        if (toggle.dataset.annotationView === "showDivisions") refreshStrategicOverlayUI();
         render();
       });
     }
@@ -1081,10 +1083,17 @@ export function createStrategicOverlayController({
   if (operationGraphicKindSelect && !operationGraphicKindSelect.dataset.bound) {
     operationGraphicKindSelect.addEventListener("change", (event) => {
       const nextKind = String(event.target.value || "attack");
-      if (!state.operationGraphicsEditor.active && state.operationGraphicsEditor.selectedId) {
-        mapRenderer.updateSelectedOperationGraphic({ kind: nextKind });
+      const editor = state.operationGraphicsEditor;
+      const previous = !editor.active && editor.selectedId && state.operationGraphics.find(row => row.id === editor.selectedId);
+      const source = previous || editor;
+      // Follow a matching style when switching kind. Keep a deliberately
+      // different preset (and any custom stroke, width, or opacity) intact.
+      const patch = { kind: nextKind };
+      if (!source.stylePreset || source.stylePreset === source.kind) patch.stylePreset = nextKind;
+      if (previous) {
+        mapRenderer.updateSelectedOperationGraphic(patch);
       } else {
-        patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { kind: nextKind });
+        patchStrategicOverlayEditorState(state, "operationGraphicsEditor", patch);
         if (render) {
           render();
         }

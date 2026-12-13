@@ -1,4 +1,6 @@
 import { normalizeOperationLabelSize } from "../operation_graphic_geometry.js";
+import { editableFrontSection } from "../../divisions/model.js";
+import { planSelection } from "../../divisions/plans.js";
 // Operation graphic runtime mutations.
 import {
   commitStrategicOverlayCollectionsState,
@@ -53,10 +55,16 @@ export function createOperationGraphicsRuntimeDomain({
 
   let vertexDragSession = null;
 
-  function getVertexTarget(collection, vertexIndex) {
+  function getEditableEntity(collection) {
     const tools = vertexCollections[collection];
     tools.ensureEditor();
     const entity = tools.getById(state[tools.editorKey].selectedId);
+    const section = collection === "operationalLines" ? editableFrontSection(entity, state.divisionEditor) : 0;
+    return section ? { ...entity, points: entity.additionalPaths[section - 1], editingSection: section } : entity;
+  }
+
+  function getVertexTarget(collection, vertexIndex) {
+    const entity = getEditableEntity(collection);
     return Number.isInteger(vertexIndex) && Array.isArray(entity?.points?.[vertexIndex]) ? entity : null;
   }
 
@@ -114,6 +122,7 @@ export function createOperationGraphicsRuntimeDomain({
 
   function cancelOperationGraphicDraw() {
     ensureOperationGraphicsEditorState();
+    if (state.divisionEditor?.planDraft) patchStrategicOverlayEditorState(state, "divisionEditor", { planDraft: null });
     patchStrategicOverlayEditorState(state, "operationGraphicsEditor", {
       active: false,
       mode: state.operationGraphicsEditor.selectedId ? "edit" : "idle",
@@ -137,6 +146,7 @@ export function createOperationGraphicsRuntimeDomain({
     ensureOperationGraphicCounter();
     const before = captureCollection("operationGraphics");
     const id = `opg_${state.operationGraphicsEditor.counter}`;
+    const forcePlan = state.divisionEditor?.active && state.divisionEditor.planDraft;
     commitStrategicOverlayCollectionsState(state, {
       operationGraphics: [...Array.from(state.operationGraphics), {
         id,
@@ -145,6 +155,7 @@ export function createOperationGraphicsRuntimeDomain({
         labelSize: normalizeOperationLabelSize(state.operationGraphicsEditor.labelSize),
         labelOnPath: state.operationGraphicsEditor.labelOnPath === true,
         points: [...points],
+        ...(forcePlan ? { forcePlan } : {}),
         stylePreset: normalizeOperationGraphicStylePreset(state.operationGraphicsEditor.stylePreset, kind),
         stroke: normalizeOperationGraphicStroke(state.operationGraphicsEditor.stroke) || null,
         width: normalizeOperationGraphicWidth(state.operationGraphicsEditor.width),
@@ -159,6 +170,12 @@ export function createOperationGraphicsRuntimeDomain({
       points: [...points],
       selectedVertexIndex: -1,
     });
+    if (forcePlan) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", {
+        ...planSelection(state, { id, forcePlan }), planDraft: null, editingPlan: false,
+      });
+      setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
+    }
     commitHistoryEntry({
       kind: "finish-operation-graphic",
       before,
@@ -193,6 +210,12 @@ export function createOperationGraphicsRuntimeDomain({
       Object.assign(editorPatch, { points: [], mode: "idle" });
     }
     patchStrategicOverlayEditorState(state, "operationGraphicsEditor", editorPatch);
+    if (state.divisionEditor?.active) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", {
+        ...planSelection(state, graphic), editingFront: false, editingPlan: false, planDraft: null,
+      });
+      setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
+    }
     setStrategicOverlayDirtyState(state, "operationGraphicsDirty", true);
     updateStrategicOverlayUi();
     renderNow();
@@ -206,6 +229,10 @@ export function createOperationGraphicsRuntimeDomain({
     const nextGraphics = (state.operationGraphics || []).filter((entry) => String(entry?.id || "") !== selectedId);
     if (nextGraphics.length === (state.operationGraphics || []).length) return false;
     commitStrategicOverlayCollectionsState(state, { operationGraphics: nextGraphics });
+    if (state.divisionEditor?.planId === selectedId) {
+      patchStrategicOverlayEditorState(state, "divisionEditor", { planId: "", editingPlan: false, planHighlightIds: [] });
+      setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
+    }
     patchStrategicOverlayEditorState(state, "operationGraphicsEditor", { selectedId: null, points: [], selectedVertexIndex: -1, mode: "idle" });
     commitHistoryEntry({
       kind: "delete-operation-graphic",
@@ -270,8 +297,13 @@ export function createOperationGraphicsRuntimeDomain({
   }
 
   function setVertexPoints(collection, entity, points, selectedVertexIndex) {
-    patchStrategicOverlayEntityState(state, collection, entity.id, { points });
-    patchStrategicOverlayEditorState(state, vertexCollections[collection].editorKey, { points, selectedVertexIndex });
+    const section = entity.editingSection;
+    const patch = section ? { additionalPaths: entity.additionalPaths.map((path, index) =>
+      index === section - 1 ? points : path) } : { points };
+    patchStrategicOverlayEntityState(state, collection, entity.id, patch);
+    patchStrategicOverlayEditorState(state, vertexCollections[collection].editorKey, {
+      ...(!section ? { points } : {}), selectedVertexIndex,
+    });
     if (collection === "operationalLines" && entity.attachedCounterIds?.length) {
       setStrategicOverlayDirtyState(state, "unitCountersDirty", true);
     }
@@ -303,9 +335,7 @@ export function createOperationGraphicsRuntimeDomain({
   }
 
   function insertOperationGraphicVertex(insertIndex = -1, coord = null, collection = "operationGraphics") {
-    const tools = vertexCollections[collection];
-    tools.ensureEditor();
-    const entity = tools.getById(state[tools.editorKey].selectedId);
+    const entity = getEditableEntity(collection);
     const index = Number(insertIndex);
     if (!Array.isArray(entity?.points) || !Number.isInteger(index) || index < 0 || index > entity.points.length) return false;
     if (!Array.isArray(coord) || coord.length < 2) return false;
@@ -320,21 +350,24 @@ export function createOperationGraphicsRuntimeDomain({
   }
 
   function beginOperationGraphicVertexDrag(vertexIndex = -1, collection = "operationGraphics") {
+    if (vertexDragSession) finishOperationGraphicVertexDrag(vertexDragSession.index, vertexDragSession.collection);
     const index = Number(vertexIndex);
     const entity = getVertexTarget(collection, index);
     if (!entity) {
       vertexDragSession = null;
       return false;
     }
-    vertexDragSession = { collection, id: entity.id, index, before: captureCollection(collection), moved: false };
+    vertexDragSession = { collection, id: entity.id, index, section: entity.editingSection, live: state[collection],
+      before: captureCollection(collection), moved: false };
     selectVertex(collection, index);
     return true;
   }
 
   function getDragTarget(collection, index) {
-    if (vertexDragSession?.collection !== collection || vertexDragSession.index !== index) return null;
+    if (vertexDragSession?.collection !== collection || vertexDragSession.index !== index
+      || vertexDragSession.live !== state[collection]) return null;
     const entity = getVertexTarget(collection, index);
-    return entity?.id === vertexDragSession.id ? entity : null;
+    return entity?.id === vertexDragSession.id && entity.editingSection === vertexDragSession.section ? entity : null;
   }
 
   function moveOperationGraphicVertexDrag(vertexIndex = -1, coord = null, collection = "operationGraphics") {
@@ -347,18 +380,26 @@ export function createOperationGraphicsRuntimeDomain({
     points[index] = point;
     setVertexPoints(collection, entity, points, index);
     vertexDragSession.moved = true;
+    vertexDragSession.live = state[collection];
     vertexCollections[collection].render();
     return true;
   }
 
   function finishOperationGraphicVertexDrag(vertexIndex = -1, collection = "operationGraphics") {
-    const moved = !!getDragTarget(collection, Number(vertexIndex)) && vertexDragSession.moved;
-    if (moved) commitVertexChange(collection, "move", vertexDragSession.before);
+    const session = vertexDragSession;
+    if (!session || session.collection !== collection || session.index !== Number(vertexIndex)) return false;
     vertexDragSession = null;
-    return moved;
+    // A section or selection change stops further movement but the last point
+    // was already drawn into this collection. A replaced project must not inherit it.
+    if (!session.moved || session.live !== state[collection]) return false;
+    commitVertexChange(collection, "move", session.before);
+    return true;
   }
 
   return {
+    finishPendingVertexDrag() {
+      if (vertexDragSession) finishOperationGraphicVertexDrag(vertexDragSession.index, vertexDragSession.collection);
+    },
     appendOperationGraphicVertexFromEvent,
     beginOperationGraphicVertexDrag,
     cancelOperationGraphicDraw,

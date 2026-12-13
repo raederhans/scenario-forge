@@ -1,15 +1,17 @@
 import { normalizeCountryCodeAlias as normalizeCountryCode } from "../../core/country_code_aliases.js";
 import { getLocalizedScenarioCountryName } from "../../core/scenario/scenario_country_display.js";
+import { paintManualCounter } from "../../core/renderer/force_symbols.js";
 import {
   DEFAULT_UNIT_COUNTER_PRESET_ID,
   getUnitCounterCatalogCategories,
+  getUnitCounterIconPathById,
   getUnitCounterPresetById,
   UNIT_COUNTER_ECHELONS,
   UNIT_COUNTER_PRESETS,
 } from "../../core/unit_counter_presets.js";
 
 export function createUnitCounterPreview({
-  runtimeState, countryNames, t, getDirectGeoLabel, getScenarioCountryMeta,
+  getUnitCounterPreviewData, runtimeState, countryNames, t, getDirectGeoLabel, getScenarioCountryMeta,
   ensureCountryPaletteColor, getDynamicCountryEntries, resolveUnitCounterCombatState,
 }) {
   const unitCounterPresets = Object.freeze(UNIT_COUNTER_PRESETS.map((preset) => ({
@@ -59,6 +61,7 @@ export function createUnitCounterPreview({
       const haystacks = [
         preset.id,
         preset.label,
+        t(preset.label, "ui"),
         preset.shortCode,
         preset.unitType,
         preset.category,
@@ -114,60 +117,19 @@ export function createUnitCounterPreview({
   });
   const getUnitCounterEchelonLabel = (value = "") => {
     const normalizedValue = String(value || "").trim().toUpperCase();
-    return unitCounterEchelons.find(([code]) => code === normalizedValue)?.[1] || normalizedValue || t("Auto", "ui");
+    return t(unitCounterEchelons.find(([code]) => code === normalizedValue)?.[1] || normalizedValue || "Auto", "ui");
   };
   const formatUnitCounterListLabel = (counter = {}) => {
     const presetMeta = getUnitCounterPresetMeta(inferUnitCounterPresetId(counter));
     const nationMeta = getUnitCounterNationMeta(counter.nationTag);
-    const primaryLabel = String(counter.label || "").trim() || presetMeta.label;
+    const primaryLabel = String(counter.label || "").trim() || t(presetMeta.label, "ui");
     const rendererLabel = String(counter.renderer || "game").trim().toUpperCase();
     const detailTokens = [
       presetMeta.shortCode,
       String(counter.echelon || "").trim() ? getUnitCounterEchelonLabel(counter.echelon) : "",
       rendererLabel,
     ].filter(Boolean);
-    return [`${nationMeta.tag || "AUTO"} · ${primaryLabel}`, detailTokens.join(" · ")].filter(Boolean).join(" · ");
-  };
-  const UNIT_COUNTER_PREVIEW_SVG_CACHE_LIMIT = 48;
-  const UNIT_COUNTER_MILSTD_SIDC_PATTERN = /^[A-Z0-9*-]{10,40}$/;
-  const unitCounterPreviewSvgCache = new Map();
-  const normalizeUnitCounterMilstdSidc = (sidc = "") => {
-    const token = String(sidc || "").trim().toUpperCase();
-    return UNIT_COUNTER_MILSTD_SIDC_PATTERN.test(token) ? token : "";
-  };
-  const getUnitCounterPreviewSvg = (sidc = "") => {
-    const normalizedSidc = normalizeUnitCounterMilstdSidc(sidc);
-    if (!normalizedSidc || !globalThis.ms?.Symbol) {
-      return null;
-    }
-    if (unitCounterPreviewSvgCache.has(normalizedSidc)) {
-      const cachedNode = unitCounterPreviewSvgCache.get(normalizedSidc);
-      unitCounterPreviewSvgCache.delete(normalizedSidc);
-      unitCounterPreviewSvgCache.set(normalizedSidc, cachedNode);
-      return cachedNode.cloneNode(true);
-    }
-    try {
-      const markup = new globalThis.ms.Symbol(normalizedSidc, {
-        size: 18,
-        fill: true,
-        monoColor: "#0f172a",
-        outlineColor: "#f8f5eb",
-        outlineWidth: 3,
-      }).asSVG();
-      const parsed = new globalThis.DOMParser().parseFromString(markup, "image/svg+xml");
-      const svg = parsed?.documentElement;
-      if (!(svg instanceof SVGElement)) {
-        return null;
-      }
-      unitCounterPreviewSvgCache.set(normalizedSidc, svg);
-      if (unitCounterPreviewSvgCache.size > UNIT_COUNTER_PREVIEW_SVG_CACHE_LIMIT) {
-        const oldestKey = unitCounterPreviewSvgCache.keys().next().value;
-        unitCounterPreviewSvgCache.delete(oldestKey);
-      }
-      return svg.cloneNode(true);
-    } catch (_error) {
-      return null;
-    }
+    return [`${nationMeta.tag || t("AUTO", "ui")} · ${primaryLabel}`, detailTokens.join(" · ")].filter(Boolean).join(" · ");
   };
   const buildUnitCounterPreviewStat = (kind, label) => {
     const stat = document.createElement("div");
@@ -210,6 +172,12 @@ export function createUnitCounterPreview({
     body.className = "unit-counter-preview-body";
     const symbolShell = document.createElement("div");
     symbolShell.className = "unit-counter-preview-symbol";
+    const symbol = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    symbol.setAttribute("viewBox", "-36 -22 72 44");
+    symbol.setAttribute("aria-hidden", "true");
+    const symbolArt = document.createElementNS(symbol.namespaceURI, "g");
+    symbol.appendChild(symbolArt);
+    symbolShell.appendChild(symbol);
 
     const content = document.createElement("div");
     content.className = "unit-counter-preview-copy";
@@ -255,7 +223,7 @@ export function createUnitCounterPreview({
       footer,
       echelonBadge,
       strengthBadge,
-      symbolKey: "",
+      symbolArt,
     };
     return container._previewNodes;
   };
@@ -286,23 +254,22 @@ export function createUnitCounterPreview({
       equipmentPct,
       baseFillColor,
     });
-    const previewLabel = String(label || "").trim() || presetMeta.label;
+    const previewLabel = String(label || "").trim() || t(presetMeta.label, "ui");
     const previewSubLabel = String(subLabel || "").trim() || `${nationMeta.displayName} · ${getUnitCounterEchelonLabel(echelon || presetMeta.defaultEchelon)}`;
     const previewStrength = String(strengthText || "").trim();
     const previewRenderer = String(renderer || presetMeta.defaultRenderer || "game").trim().toLowerCase();
-    const previewSidc = normalizeUnitCounterMilstdSidc(sidc);
-    const previewSymbolToken = String(symbolCode || sidc || presetMeta.shortCode || "").trim().toUpperCase() || presetMeta.shortCode;
-    const previewSymbolKey = previewRenderer === "milstd"
-      ? `milstd:${previewSidc}`
-      : `game:${previewSymbolToken || presetMeta.shortCode}`;
+    const plate = getUnitCounterPreviewData({
+      renderer: previewRenderer, size, nationTag, presetId: presetMeta.id,
+      unitType: presetMeta.unitType, echelon: echelon || presetMeta.defaultEchelon,
+      sidc, symbolCode, strengthText: previewStrength, ...combatState,
+    });
     const nodes = ensureUnitCounterPreviewNodes(container);
 
     container.classList.toggle("is-detail", !!detailMode);
     container.classList.toggle("is-compact", !!compactMode);
     container.classList.toggle("is-milstd", previewRenderer === "milstd");
     container.classList.toggle("is-game", previewRenderer !== "milstd");
-    container.style.setProperty("--unit-counter-accent", nationMeta.color || "#64748b");
-    container.style.setProperty("--unit-counter-fill", combatState.baseFillColor || "#f4f0e6");
+    container.style.setProperty("--unit-counter-accent", plate.nation.color || nationMeta.color || "#64748b");
     container.style.setProperty("--unit-counter-org-ratio", `${combatState.organizationPct}%`);
     container.style.setProperty("--unit-counter-equip-ratio", `${combatState.equipmentPct}%`);
 
@@ -325,20 +292,8 @@ export function createUnitCounterPreview({
     nodes.equipmentStat.stat.style.setProperty("--unit-counter-stat-ratio", `${combatState.equipmentPct}%`);
     nodes.equipmentStat.value.textContent = String(combatState.equipmentPct);
 
-    if (nodes.symbolKey !== previewSymbolKey) {
-      nodes.symbolShell.replaceChildren();
-      if (previewRenderer === "milstd" && previewSidc) {
-        const svg = getUnitCounterPreviewSvg(previewSidc);
-        if (svg) {
-          nodes.symbolShell.appendChild(svg);
-        } else {
-          nodes.symbolShell.textContent = presetMeta.shortCode;
-        }
-      } else {
-        nodes.symbolShell.textContent = previewSymbolToken || presetMeta.shortCode;
-      }
-      nodes.symbolKey = previewSymbolKey;
-    }
+    paintManualCounter(nodes.symbolArt, plate, getUnitCounterIconPathById(plate.iconId));
+    nodes.symbolShell.title = t(presetMeta.label, "ui") + " · " + plate.shortCode;
   };
 
   return {

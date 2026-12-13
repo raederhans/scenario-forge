@@ -21,6 +21,9 @@ import {
   EXPORT_MAIN_LAYER_IDS,
   EXPORT_MAIN_LAYER_MODEL_BY_ID,
   EXPORT_TEXT_LAYER_IDS,
+  EXPORT_SVG_ANNOTATION_MARKER_SELECTOR,
+  EXPORT_SVG_TRANSIENT_SELECTOR,
+  isExportSvgNodeVisible,
   resolveExportPassSequence,
 } from "./export_workbench_controller.js";
 
@@ -112,9 +115,25 @@ export function createExportBakeRuntime({
       ];
     }
     const legendDependency = exportUi.textVisibility?.legend ? JSON.stringify(getPoliticalExportLegend(runtimeState)) : "";
+    const strategicVisibility = exportUi.textVisibility?.["svg-annotations"] ? JSON.stringify([
+      runtimeState.annotationView?.showOperationalLines !== false,
+      runtimeState.annotationView?.showOperationGraphics !== false,
+      runtimeState.annotationView?.showUnitCounters !== false,
+    ]) : "";
+    const divisionView = runtimeState.divisions?.length || runtimeState.headquarters?.length ? JSON.stringify([
+      runtimeState.annotationView?.showDivisions !== false,
+      runtimeState.annotationView?.divisionMapLevel, runtimeState.annotationView?.divisionNames,
+      runtimeState.annotationView?.showDivisionHQ, runtimeState.currentLanguage,
+      runtimeState.annotationView?.showUnitLabels !== false,
+      runtimeState.divisionEditor?.active ? runtimeState.divisionEditor.mapFilter : "",
+      runtimeState.divisionEditor?.active ? runtimeState.divisionEditor.frontId : "",
+      runtimeState.divisionEditor?.active ? runtimeState.divisionEditor.selectedIds : [],
+    ]) : "";
     if (layerId === "text") {
       return [
         legendDependency,
+        divisionView,
+        strategicVisibility,
         JSON.stringify(exportUi.mapTitles),
         getExportBakeVisibilitySignature(exportUi),
         `topologyRevision:${Number(runtimeState.topologyRevision) || 0}`,
@@ -125,6 +144,8 @@ export function createExportBakeRuntime({
     }
     return [
       legendDependency,
+      divisionView,
+      strategicVisibility,
       JSON.stringify(exportUi.mapTitles),
       ...thematicDependencies,
       getExportBakeVisibilitySignature(exportUi),
@@ -150,11 +171,13 @@ export function createExportBakeRuntime({
     ".operational-lines-layer",
     ".operation-graphics-layer",
     ".unit-counters-layer",
+    ".division-layer",
   ].join(", ");
   const cloneSvgForExport = ({ onlyViewportSelector = "", removeSelectors = [] } = {}) => {
     const mapSvg = document.getElementById("map-svg");
     if (!mapSvg) return null;
     const clone = mapSvg.cloneNode(true);
+    clone.querySelectorAll(EXPORT_SVG_TRANSIENT_SELECTOR).forEach(node => node.remove());
     removeSelectors.forEach((selector) => {
       clone.querySelectorAll(selector).forEach((node) => node.remove());
     });
@@ -162,12 +185,17 @@ export function createExportBakeRuntime({
       const viewport = clone.querySelector(".viewport-layer");
       if (viewport) {
         Array.from(viewport.children).forEach((child) => {
-          if (!child.matches(onlyViewportSelector)) child.remove();
+          if (!child.matches(onlyViewportSelector) || !isExportSvgNodeVisible(child, clone)) child.remove();
         });
       }
       Array.from(clone.children).forEach((child) => {
         const tagName = String(child.tagName || "").toLowerCase();
         if (child !== viewport && tagName !== "defs") child.remove();
+      });
+    }
+    if (onlyViewportSelector === SVG_ANNOTATION_VIEWPORT_SELECTOR) {
+      clone.querySelectorAll(EXPORT_SVG_ANNOTATION_MARKER_SELECTOR).forEach(node => {
+        if (!isExportSvgNodeVisible(node, clone)) node.remove();
       });
     }
     return clone;

@@ -1,5 +1,6 @@
 import { resolveTransportScenarioProfile } from "../../transport_scenario_profile.js";
 import { commitUiVisibilityState } from "./ui_visibility_actions.js";
+import { setStrategicOverlayDirtyState, toImmutableForceCollection } from "./strategic_overlay_actions.js";
 import { restoreScenarioFields, validateScenarioSnapshot } from "./scenario_snapshot.js";
 import { applyFeaturePaintState } from "../color_state.js";
 import { createReadonlyReferenceAssignments } from "../../map_data_boundary.js";
@@ -189,6 +190,10 @@ export const SCENARIO_ACTIVATION_STATE_KEYS = Object.freeze([
   "politicalOverrides",
   "politicalAlliances",
   "projectCities",
+  "divisions",
+  "headquarters",
+  "divisionEditor",
+  "operationGraphics",
   "cityNameOverrides",
   "scenarioGeneratedColorTags",
   "scenarioFixedOwnerColors",
@@ -409,6 +414,8 @@ export function captureScenarioActivationState(target) {
 export function commitScenarioActivationState(target, patch) {
   assertStateTarget(target);
   validateCompletePatch(patch);
+  const divisions = toImmutableForceCollection(patch.divisions);
+  const headquarters = toImmutableForceCollection(patch.headquarters);
   if (target.activeScenarioId !== patch.activeScenarioId && resolveTransportScenarioProfile(patch.activeScenarioId) === "historical") {
     commitUiVisibilityState(target, { showRoad: false, showAirports: false });
   }
@@ -473,6 +480,16 @@ export function commitScenarioActivationState(target, patch) {
   target.politicalOverrides = patch.politicalOverrides;
   target.politicalAlliances = patch.politicalAlliances;
   target.projectCities = patch.projectCities;
+  if (target.divisions !== divisions || target.headquarters !== headquarters) {
+    setStrategicOverlayDirtyState(target, "unitCountersDirty");
+  }
+  target.divisions = divisions;
+  target.headquarters = headquarters;
+  target.divisionEditor = patch.divisionEditor;
+  if (target.operationGraphics !== patch.operationGraphics) {
+    target.operationGraphics = patch.operationGraphics;
+    setStrategicOverlayDirtyState(target, "operationGraphicsDirty");
+  }
   target.cityNameOverrides = patch.cityNameOverrides;
   target.scenarioGeneratedColorTags =
     Array.isArray(patch.scenarioGeneratedColorTags)
@@ -517,12 +534,19 @@ function restoreScenarioActivationBeforeColorDirtyStateFromValidated(
   target,
   { values, presentKeys },
 ) {
+  if (target.divisions !== values.divisions || target.headquarters !== values.headquarters) {
+    setStrategicOverlayDirtyState(target, "unitCountersDirty");
+  }
+  if (target.operationGraphics !== values.operationGraphics) {
+    setStrategicOverlayDirtyState(target, "operationGraphicsDirty");
+  }
   restoreScenarioFields(target, values, presentKeys, [
     "mapSemanticMode", "scenarioImportAudit", "scenarioBaselineHash",
     "scenarioBaselineOwnersByFeatureId", "scenarioAutoShellOwnerByFeatureId",
     "scenarioBaselineCoresByFeatureId", "scenarioShellOverlayRevision", "countryNames",
     "sovereigntyByFeatureId", "sovereigntyInitialized", "capitalOverrides", "atlantropaLayers",
     "countryProfileOverrides", "politicalOverrides", "politicalAlliances", "projectCities", "cityNameOverrides",
+    "divisions", "headquarters", "divisionEditor", "operationGraphics",
     "visualOverrides", "sovereignBaseColors",
   ]);
 }
