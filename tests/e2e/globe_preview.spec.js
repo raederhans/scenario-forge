@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const {
-  collectPageErrors, colorShareInPng, fillAt, openApp, pixelChangeShare,
+  closeScenarioGuide, collectPageErrors, colorShareInPng, fillAt, GOLDEN_APP_PATH, openApp, pixelChangeShare,
   screenPoint, selectFillTool, waitForSettled, zoomTo,
 } = require("./golden/golden-support");
 
@@ -52,6 +52,12 @@ test("Bake Globe keeps edits and camera local to the preview and rebakes after u
     await trigger.click();
     await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
     await expect(canvas).toBeFocused();
+    // Match the literal paint swatch in map colours, independently of the
+    // scenario's season, the solar clock, and relief at this parcel.
+    await preview.locator("#globeEnvironmentBtn").click();
+    await preview.locator('#globeEnvironment button[value="atlas"]').click();
+    await page.keyboard.press("Escape");
+    await expect(preview.locator("#globeEnvironment")).toBeHidden();
     return canvas.screenshot();
   };
   await trigger.click();
@@ -90,6 +96,8 @@ test("Bake Globe keeps edits and camera local to the preview and rebakes after u
   await page.keyboard.press("Control+z");
   await page.keyboard.press("Home");
   await expect(preview.locator(".globe-percent")).toHaveText("100%");
+  for (let i = 0; i < 3; i++) await preview.locator("#globeZoomOut").click();
+  await expect(preview.locator(".globe-percent")).toHaveText("60%");
   await expect(preview.locator("#globeZoomOut")).toBeDisabled();
   await labels.click();
   await page.locator("#globeBackBtn").click();
@@ -383,5 +391,494 @@ test("globe brush previews each drag, commits once, samples pending paint and su
   expect((await editorState(page)).colors).toEqual(erased.colors);
   await page.keyboard.press("Control+z");
   expect((await editorState(page)).colors).toEqual(painted.colors);
+  expect(errors).toEqual([]);
+});
+
+test("globe environment controls change the rendered world without touching the project", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors = collectPageErrors(page);
+  // Retain the scenario's opening longitude so midnight is over Europe.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(GOLDEN_APP_PATH + "&default_scenario=tno_1962", { waitUntil: "domcontentloaded" });
+  await waitForSettled(page, { scenarioId: "tno_1962" });
+  await closeScenarioGuide(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const before = await editorState(page);
+  await page.locator("#workspaceGlobeBtn").click();
+  const preview = page.locator("#globePreview");
+  await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
+  const canvas = preview.locator("#globeCanvas");
+  const panel = preview.locator("#globeEnvironment");
+  const time = panel.locator("#globeTime");
+  const mode = value => panel.locator('button[value="' + value + '"]');
+  const toggle = name => panel.locator('input[name="' + name + '"]');
+  await preview.locator("#globeLabelsBtn").click();
+  await preview.locator("#globeEnvironmentBtn").click();
+  await expect(toggle("motion")).not.toBeChecked();
+  await mode("scenario").click();
+  await expect(time).toHaveValue("720");
+  const seasons = panel.locator("#globeSeasonSettings summary");
+  const date = panel.locator("#globeYearDay");
+  await seasons.click();
+  await expect(date).toHaveAttribute("aria-valuetext", "1962-01-01");
+  await date.fill("213");
+  await expect(date).toHaveAttribute("aria-valuetext", "1962-08-01");
+  await toggle("annual").check();
+  await expect.poll(() => date.inputValue()).not.toBe("213");
+  await mode("utc").click();
+  await expect(date).toBeDisabled();
+  await expect(toggle("annual")).not.toBeChecked();
+  await mode("scenario").click();
+  await expect(date).toHaveValue("1");
+  await seasons.click();
+  // Exclude sliders, readouts and toggle states from the pixel comparisons.
+  const surfaceShot = () => canvas.screenshot({ style: "#globeEnvironment { visibility: hidden !important; }" });
+  const density = panel.locator("#globeCloudDensity");
+  await expect(toggle("cloudMotion")).not.toBeChecked();
+  await panel.locator("#globeWeatherSettings summary").click();
+  const skySpeed = panel.locator("#globeSkySpeed");
+  await expect(skySpeed).toBeDisabled();
+  await toggle("cloudMotion").check();
+  await skySpeed.fill("175");
+  await expect(skySpeed).toHaveAttribute("aria-valuetext", "175%");
+  await toggle("cloudMotion").uncheck();
+  await panel.locator("#globeWeatherSettings summary").click();
+  await density.fill("80");
+  const cloudy = await surfaceShot();
+  await toggle("clouds").uncheck();
+  await expect(density).toBeDisabled();
+  await expect(toggle("storms")).toBeDisabled();
+  const land = panel.locator("#globeLandBlend");
+  await land.fill("0");
+  const noon = await surfaceShot();
+  expect(await pixelChangeShare(page, cloudy, noon)).toBeGreaterThan(.01);
+  await land.fill("100");
+  await expect(land).toHaveAttribute("aria-valuetext", "100%");
+  await expect.poll(async () => pixelChangeShare(page, noon, await surfaceShot())).toBeGreaterThan(.005);
+  await land.fill("0");
+  await time.fill("0");
+  await expect(mode("manual")).toHaveAttribute("aria-pressed", "true");
+  const midnight = await surfaceShot();
+  expect(await pixelChangeShare(page, noon, midnight)).toBeGreaterThan(.05);
+  const brightness = panel.locator("#globeLightBrightness");
+  expect(Number(await brightness.inputValue())).toBeLessThan(100);
+  await brightness.fill("0");
+  const dark = await surfaceShot();
+  await brightness.fill("125");
+  const bright = await surfaceShot();
+  expect(await pixelChangeShare(page, dark, bright)).toBeGreaterThan(.0005);
+
+  const lightSettings = panel.locator("#globeLightSettings");
+  const openLights = lightSettings.locator("summary");
+  const style = panel.locator("#globeCityLightsStyle");
+  const texture = panel.locator("#globeCityLightsTextureOpacity");
+  const core = panel.locator("#globeCityLightsCoreSharpness");
+  const halo = panel.locator("#globeLightHalo");
+  const historical = panel.locator("#globeHistoricalCityLightsDensity");
+  const boost = panel.locator("#globeCityLightsPopulationBoostEnabled");
+  const boostStrength = panel.locator("#globeCityLightsPopulationBoostStrength");
+  await expect(style).toBeHidden();
+  await openLights.click();
+  await style.selectOption("historical_1930s");
+  await expect(texture).toBeHidden();
+  await expect(core).toBeEnabled();
+  await halo.fill("40");
+  await historical.fill("175");
+  await style.selectOption("modern");
+  await expect(historical).toBeHidden();
+  await expect(texture).toBeEnabled();
+  await expect(halo).toHaveValue("40");
+  await boost.uncheck();
+  await expect(boostStrength).toBeDisabled();
+  await boost.check();
+  await boostStrength.fill("90");
+  await style.selectOption("historical_1930s");
+  await expect(historical).toHaveValue("175");
+  await toggle("lights").uncheck();
+  await expect(brightness).toBeDisabled();
+  await expect(style).toBeDisabled();
+  await expect(historical).toBeDisabled();
+  await openLights.click();
+  expect(await pixelChangeShare(page, midnight, dark)).toBeGreaterThan(.0005);
+  await toggle("ocean").uncheck();
+  await expect(toggle("motion")).toBeDisabled();
+  await expect(panel.locator("#globeWindStrength")).toBeDisabled();
+  await mode("cycle").click();
+  await panel.locator("#globeDayLength").fill("30");
+  const start = await time.inputValue();
+  await expect.poll(() => time.inputValue()).not.toBe(start);
+  await time.fill("720");
+  await expect(panel.locator("#globeDayLength")).toBeHidden();
+  await page.setViewportSize({ width: 375, height: 740 });
+  await expect(panel).toBeInViewport({ ratio: .99 });
+  await expect(preview.locator("#globeResetBtn")).toBeInViewport({ ratio: .99 });
+  await toggle("lights").check();
+  await openLights.click();
+  await style.selectOption("modern");
+  await boostStrength.scrollIntoViewIfNeeded();
+  await expect(boostStrength).toBeInViewport({ ratio: .99 });
+  await expect(panel).toBeInViewport({ ratio: .99 });
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(preview).toBeVisible();
+  await preview.locator("#globeBackBtn").click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const after = await editorState(page);
+  expect(after.history).toEqual(before.history);
+  expect(after.colors).toEqual(before.colors);
+  expect(after.dirty).toEqual(before.dirty);
+  expect(errors).toEqual([]);
+});
+
+test("coastal light, cloud scatter and valley fog respond independently in terrain view", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors = collectPageErrors(page);
+  const scenarioId = "tno_1962";
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(GOLDEN_APP_PATH + "&default_scenario=" + scenarioId, { waitUntil: "domcontentloaded" });
+  await waitForSettled(page, { scenarioId });
+  await closeScenarioGuide(page);
+  await page.locator("#workspaceGlobeBtn").click();
+  const preview = page.locator("#globePreview");
+  await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
+  const panel = preview.locator("#globeEnvironment");
+  const toggle = name => panel.locator('input[name="' + name + '"]');
+  const bounce = panel.locator("#globeCloudBounce");
+  const reflection = panel.locator("#globeCoastalReflection");
+  const fog = panel.locator("#globeValleyFog");
+  const environment = preview.locator("#globeEnvironmentBtn");
+  await environment.click();
+  await panel.locator("#globeAtmosphereSettings summary").click();
+  await expect(fog).toBeDisabled();
+  await toggle("clouds").uncheck();
+  await expect(bounce).toBeDisabled();
+  await toggle("clouds").check();
+  await toggle("ocean").uncheck();
+  await expect(reflection).toBeDisabled();
+  await toggle("ocean").check();
+  await panel.locator("#globeLightSettings summary").click();
+  await panel.locator("#globeCityLightsStyle").selectOption("modern");
+  await panel.locator("#globeLightBrightness").fill("0");
+  await expect(reflection).toBeDisabled();
+  await expect(bounce).toBeDisabled();
+  await panel.locator("#globeLightBrightness").fill("100");
+  await environment.click();
+  await preview.locator("#globeTerrainBtn").click();
+  await expect(preview.locator("#globeTerrainPanel")).toHaveAttribute("data-status", "ready", { timeout: 15_000 });
+  const preset = preview.locator("#globeTerrainPreset");
+  // Keep controls interactive without repeatedly changing focus or scroll
+  // when the captured frame is composited on a software WebGL backend.
+  const veil = await page.addStyleTag({ content: "#globeTerrainPanel, #globeEnvironment { opacity: 0 !important; }" });
+  const clip = await preview.locator("#globeCanvas").boundingBox();
+  const shot = async () => {
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    return page.screenshot({ clip });
+  };
+  // A reversible change excludes tile arrivals and refinement fades from
+  // the comparison, even when the effect covers just a narrow waterfront.
+  async function compare(control, minimum) {
+    await expect.poll(async () => {
+      await control.fill("0");
+      const off = await shot();
+      await control.fill("200");
+      const on = await shot();
+      await control.fill("0");
+      const reset = await shot();
+      const delta = await pixelChangeShare(page, off, on, { tolerance: 4 });
+      const drift = await pixelChangeShare(page, off, reset, { tolerance: 4 });
+      return drift < minimum / 2 ? delta : 0;
+    }, { timeout: 20_000 }).toBeGreaterThan(minimum);
+  }
+  await preset.selectOption("tokyo");
+  await environment.click();
+  await fog.fill("0");
+  await bounce.fill("0");
+  await compare(reflection, .0001);
+  await compare(bounce, .001);
+  await environment.click();
+  await preset.selectOption("alps");
+  await environment.click();
+  await compare(fog, .005);
+  await environment.click();
+  await preset.selectOption("auroraNorth");
+  await environment.click();
+  await panel.locator("#globeWeatherSettings summary").click();
+  await compare(panel.locator("#globeAurora"), .002);
+  await environment.click();
+  await preset.selectOption("pacific");
+  await environment.click();
+  await compare(panel.locator("#globeWindStrength"), .001);
+  await environment.click();
+  await preset.selectOption("baikal");
+  await environment.click();
+  await panel.locator("#globeSeasonSettings summary").click();
+  await compare(panel.locator("#globeLakeIce"), .001);
+  await compare(panel.locator("#globeSnow"), .01);
+  await environment.click();
+  await preset.selectOption("yangtzePlume");
+  await environment.click();
+  await panel.locator("#globeYearDay").fill("190");
+  await compare(panel.locator("#globeSedimentStrength"), .001);
+  await veil.evaluate(node => node.remove());
+  await preview.locator("#globeBackBtn").click();
+  expect(errors).toEqual([]);
+});
+
+test("estuary banks replace the river strokes and release the terrain overlay on exit", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors = collectPageErrors(page);
+  const scenarioId = "tno_1962";
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(GOLDEN_APP_PATH + "&default_scenario=" + scenarioId, { waitUntil: "domcontentloaded" });
+  await waitForSettled(page, { scenarioId });
+  await closeScenarioGuide(page);
+  const before = await editorState(page);
+  await page.locator("#workspaceGlobeBtn").click();
+  const preview = page.locator("#globePreview");
+  await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
+  const terrain = preview.locator("#globeTerrainBtn");
+  const transport = preview.locator("#globeTransportBtn");
+  const transportState = await transport.getAttribute("aria-pressed");
+  await terrain.click();
+  await expect(preview.locator("#globeTerrainPanel")).toHaveAttribute("data-status", "ready", { timeout: 15_000 });
+  const water = preview.locator("#globeRiverSurface");
+  await expect(water).toBeChecked();
+  await expect(transport).toBeDisabled();
+  const viewpoint = preview.locator("#globeTerrainPreset");
+  // The same menu must honor both the scenario's engineering works and
+  // its landmark timeline before optional city assets have loaded.
+  for (const id of ["ravenna", "congo", "kariba", "site-shanghai-customs-house"]) {
+    await expect(viewpoint.locator(`option[value="${id}"]`)).toHaveCount(1);
+  }
+  for (const id of ["nasser", "site-oriental-pearl-tower", "site-moscow-kremlin-spasskaya"]) {
+    await expect(viewpoint.locator(`option[value="${id}"]`)).toHaveCount(0);
+  }
+  await viewpoint.selectOption("site-shanghai-customs-house");
+  await expect(preview.locator(".globe-percent")).toHaveText("30000%");
+  for (let step = 0; step < 3; step++) await preview.locator("#globeCanvas").press("=");
+  await expect(preview.locator(".globe-percent")).toHaveText("48000%");
+  await expect(preview.locator("#globeZoomIn")).toBeDisabled();
+  const landmarks = preview.locator("#globeTerrainLandmarks");
+  await landmarks.uncheck();
+  await expect(preview.locator("#globeTerrainBuildings")).toBeChecked();
+  const trees = preview.locator("#globeTerrainVegetation");
+  await trees.uncheck();
+  await expect(preview.locator("#globeTerrainBuildings")).toBeChecked();
+  await trees.check();
+  await landmarks.check();
+  await viewpoint.selectOption("amazon");
+  await viewpoint.selectOption("yangtze");
+  const shot = () => preview.locator("#globeCanvas").screenshot({
+    style: "#globeTerrainPanel { visibility: hidden !important; }",
+  });
+  // Compare a complete off/on/off cycle. Ongoing tile refinement cannot
+  // reproduce both the visible change and its reversal.
+  const difference = async reference => pixelChangeShare(page, reference, await shot(), { tolerance: 6 });
+  await water.uncheck();
+  let lines = await shot();
+  let matches = 0;
+  await expect.poll(async () => {
+    const previous = lines;
+    lines = await shot();
+    const drift = await pixelChangeShare(page, previous, lines, { tolerance: 6 });
+    matches = drift < .0001 ? matches + 1 : 0;
+    return matches;
+  }, { timeout: 15_000, intervals: [500, 800, 1200] }).toBeGreaterThanOrEqual(3);
+  await water.check();
+  await expect.poll(() => difference(lines), { timeout: 15_000 }).toBeGreaterThan(.001);
+  await water.uncheck();
+  await expect.poll(() => difference(lines), { timeout: 15_000 }).toBeLessThan(.0005);
+  const shore = preview.locator("#globeDetailedShore");
+  if (await shore.isVisible()) {
+    await expect(shore).toBeChecked();
+    // Coastline detail is independent of river lighting. Disabling and
+    // restoring it should reproduce the same shoreline with strokes on.
+    await shore.uncheck();
+    await expect.poll(() => difference(lines), { timeout: 15_000 }).toBeGreaterThan(.005);
+    await shore.check();
+    await expect.poll(() => difference(lines), { timeout: 15_000 }).toBeLessThan(.0005);
+  }
+  await water.check();
+  await viewpoint.selectOption("nile");
+  await terrain.click();
+  await expect(transport).toBeEnabled();
+  await expect(transport).toHaveAttribute("aria-pressed", transportState);
+  await preview.locator("#globeBackBtn").click();
+  expect(await editorState(page)).toEqual(before);
+  expect(errors).toEqual([]);
+});
+
+test("cinema playback pauses for manual navigation and restores the globe controls on exit", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors = collectPageErrors(page);
+  const scenarioId = "tno_1962";
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(GOLDEN_APP_PATH + "&default_scenario=" + scenarioId, { waitUntil: "domcontentloaded" });
+  await waitForSettled(page, { scenarioId });
+  await closeScenarioGuide(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const before = await editorState(page);
+  const trigger = page.locator("#workspaceGlobeBtn");
+  await trigger.click();
+  const preview = page.locator("#globePreview");
+  await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
+  const canvas = preview.locator("#globeCanvas");
+  const labels = preview.locator("#globeLabelsBtn");
+  const transport = preview.locator("#globeTransportBtn");
+  const enter = preview.locator("#globeCinemaBtn");
+  const play = preview.locator("#globeCinemaPlay");
+  const settings = preview.locator("#globeCinemaSettingsBtn");
+  const exposure = preview.locator("#globeExposure");
+  const flare = preview.locator("#globeFlare");
+  const addWaypoint = preview.locator("#globeAddWaypoint");
+  const mode = preview.locator("#globeCinemaMode");
+  const speed = preview.locator("#globeCinemaSpeed");
+
+  await labels.click();
+  await expect(labels).toHaveAttribute("aria-pressed", "false");
+  await expect(transport).toHaveAttribute("aria-pressed", "true");
+  await enter.click();
+  await expect(preview).toHaveAttribute("data-cinema", "true");
+  await expect(preview.locator("#globePaintBtn")).toBeHidden();
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  await expect(mode).toHaveValue("rotation");
+  const skyPatch = () => page.screenshot({ clip: { x: 32, y: 125, width: 205, height: 295 } });
+  const sky = await skyPatch();
+  const earth = () => page.screenshot({ clip: { x: 530, y: 270, width: 380, height: 300 } });
+  const beforeTurn = await earth();
+  await play.click();
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  // Stop at a fully presented pose. A continuous high-resolution WebGL
+  // animation can otherwise starve screenshot composition on software GPUs.
+  const sampleMotion = () => play.evaluate(async button => {
+    const start = performance.now();
+    let frames = 0;
+    while (frames < 5 || performance.now() - start < 650) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      frames++;
+    }
+    button.click();
+  });
+  await sampleMotion();
+  expect(await pixelChangeShare(page, beforeTurn, await earth())).toBeGreaterThan(.08);
+  expect(await pixelChangeShare(page, sky, await skyPatch(), { tolerance: 3 })).toBeLessThan(.001);
+  await mode.selectOption("spin");
+  await play.click();
+  await sampleMotion();
+  expect(await pixelChangeShare(page, sky, await skyPatch(), { tolerance: 3 })).toBeGreaterThan(.005);
+  await play.click();
+  await canvas.press("ArrowRight");
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+
+  await settings.click();
+  await expect(exposure).toBeVisible();
+  await expect(exposure).toHaveAttribute("type", "range");
+  await expect(flare).toHaveAttribute("type", "range");
+  await exposure.press("End");
+  await flare.press("Home");
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+  await addWaypoint.click();
+  await page.keyboard.press("Escape");
+  await expect(exposure).toBeHidden();
+  await expect(preview).toHaveAttribute("data-cinema", "true");
+  await canvas.press("ArrowUp");
+  await canvas.press("ArrowRight");
+  await settings.click();
+  await addWaypoint.click();
+  await mode.selectOption("tour");
+  await speed.selectOption("2");
+  await expect(mode).toHaveValue("tour");
+  await expect(speed).toHaveValue("2");
+  await expect(play).toHaveAttribute("aria-pressed", "false");
+
+  await page.keyboard.press("Escape");
+  await expect(exposure).toBeHidden();
+  await expect(preview).toHaveAttribute("data-cinema", "true");
+  await canvas.press("Space");
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  await expect(play).toHaveAttribute("aria-pressed", "false", { timeout: 12_000 });
+  await page.keyboard.press("Escape");
+  await expect(preview).not.toHaveAttribute("data-cinema", "true");
+  await expect(preview.locator("#globePaintBtn")).toBeVisible();
+  await expect(preview.locator("#globeEnvironmentBtn")).toBeVisible();
+  await expect(labels).toBeVisible();
+  await expect(labels).toHaveAttribute("aria-pressed", "false");
+  await expect(transport).toBeVisible();
+  await expect(transport).toHaveAttribute("aria-pressed", "true");
+  await preview.locator("#globeBackBtn").click();
+  await expect(trigger).toBeFocused();
+  expect(await editorState(page)).toEqual(before);
+  expect(errors).toEqual([]);
+});
+
+test("terrain view displaces the Himalayas, retains its angles through cinema and restores the globe", async ({ page }) => {
+  test.setTimeout(150_000);
+  const errors = collectPageErrors(page);
+  const scenarioId = "tno_1962";
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(GOLDEN_APP_PATH + "&default_scenario=" + scenarioId, { waitUntil: "domcontentloaded" });
+  await waitForSettled(page, { scenarioId });
+  await closeScenarioGuide(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const before = await editorState(page);
+  await page.locator("#workspaceGlobeBtn").click();
+  const preview = page.locator("#globePreview");
+  await expect(preview).toHaveAttribute("data-stage", "ready", { timeout: 30_000 });
+  const canvas = preview.locator("#globeCanvas");
+  const zoom = preview.locator(".globe-percent");
+  const labels = preview.locator("#globeLabelsBtn");
+  const terrain = preview.locator("#globeTerrainBtn");
+  const panel = preview.locator("#globeTerrainPanel");
+  const pitch = panel.locator("#globePitch");
+  const bearing = panel.locator("#globeBearing");
+  const height = panel.locator("#globeExaggeration");
+
+  await preview.locator("#globeZoomIn").click();
+  await expect(zoom).toHaveText("125%");
+  await expect(labels).toHaveAttribute("aria-pressed", "true");
+  await terrain.click();
+  await expect(panel).toHaveAttribute("data-status", "ready", { timeout: 15_000 });
+  await expect(labels).toHaveAttribute("aria-pressed", "false");
+  await panel.locator("#globeTerrainPreset").selectOption("himalaya");
+  await expect(zoom).not.toHaveText("125%");
+  await pitch.fill("72");
+  await bearing.fill("12");
+  const surfaceShot = () => canvas.screenshot({ style: "#globeTerrainPanel { visibility: hidden !important; }" });
+  await height.fill("1");
+  const natural = await surfaceShot();
+  await height.fill("15");
+  const raised = await surfaceShot();
+  expect(await pixelChangeShare(page, natural, raised)).toBeGreaterThan(.01);
+
+  const box = await canvas.boundingBox();
+  const x = box.x + box.width / 2, y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.keyboard.down("Shift");
+  await page.mouse.down();
+  await page.mouse.move(x + 90, y + 45, { steps: 6 });
+  await page.mouse.up();
+  await page.keyboard.up("Shift");
+  await expect(pitch).not.toHaveValue("72");
+  await expect(bearing).not.toHaveValue("12");
+  const finalPitch = await pitch.inputValue(), finalBearing = await bearing.inputValue();
+
+  await preview.locator("#globeCinemaBtn").click();
+  await expect(preview).toHaveAttribute("data-cinema", "true");
+  await expect(panel).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeVisible();
+  await expect(terrain).toHaveAttribute("aria-pressed", "true");
+  await expect(pitch).toHaveValue(finalPitch);
+  await expect(bearing).toHaveValue(finalBearing);
+  await expect(height).toHaveValue("15");
+  await page.keyboard.press("Escape");
+  await expect(terrain).toHaveAttribute("aria-pressed", "false");
+  await expect(zoom).toHaveText("125%");
+  await expect(labels).toBeEnabled();
+  await expect(labels).toHaveAttribute("aria-pressed", "true");
+  await preview.locator("#globeBackBtn").click();
+  expect(await editorState(page)).toEqual(before);
   expect(errors).toEqual([]);
 });

@@ -74,11 +74,13 @@ test("24x viewport stays inside the sharp patch through both poles and the datel
   }
 });
 
-test("zoom bursts refine only the settled view and reuse the sharper ground until it arrives", async t => {
+function detailHarness(t, rivers) {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   class Surface {
     constructor(width, height) { Object.assign(this, { width, height }); }
-    getContext() { return { beginPath() {} }; }
+    getContext() {
+      return { canvas: this, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fillRect() {}, drawImage() {} };
+    }
   }
   for (const [key, value] of Object.entries({ d3, OffscreenCanvas: Surface, scheduler: { postTask: async fn => fn() } })) {
     const original = Object.getOwnPropertyDescriptor(globalThis, key);
@@ -95,22 +97,28 @@ test("zoom bursts refine only the settled view and reuse the sharper ground unti
     NO_ERROR: 0, getError: () => 0, isContextLost: () => false,
     createTexture: () => ({}), getUniformLocation: (_, name) => name,
     uniform1f(name, strength) { strengths[name] = strength; },
+    uniform1i(name, value) { strengths[name] = value; },
     texImage2D() { uploads++; },
   }, { get: (obj, key) => obj[key] ?? noop });
   const detail = createGlobeDetail(gl, {}, {
-    snapshot: { entries: [], transport: [{ alpha: 0 }] }, maxSize: 4096, onChange: noop,
-    ocean: { async refine(_, zoom) { refinements.push(zoom); } },
+    snapshot: { entries: [], landCount: 0, transport: [{ alpha: 0 }], rivers }, maxSize: 4096, onChange: noop,
+    ocean: { async refine(_, zoom) { refinements.push(zoom); }, releaseCloseUp() {} },
   });
   t.after(() => detail.dispose());
-  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
-  const schedule = zoom => detail.schedule(matrix, 1440, 770, 365 * zoom, zoom);
   async function advance(ms) {
     t.mock.timers.tick(ms);
     await new Promise(resolve => setImmediate(resolve));
   }
+  return { detail, strengths, refinements, advance, countUploads: () => uploads };
+}
+
+test("zoom bursts refine only the settled view and reuse the sharper ground until it arrives", async t => {
+  const { detail, strengths, refinements, advance, countUploads } = detailHarness(t);
+  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
+  const schedule = zoom => detail.schedule(matrix, 1440, 770, 365 * zoom, zoom);
   schedule(5);
   await advance(160);
-  assert.equal(uploads, 2);
+  assert.equal(countUploads(), 2);
   for (const zoom of [6, 8, 12, 18, 24]) {
     schedule(zoom);
     await advance(80);
@@ -118,22 +126,65 @@ test("zoom bursts refine only the settled view and reuse the sharper ground unti
   detail.bind(24);
   assert.equal(strengths.fineStrength, 1);
   assert.equal(strengths.routeStrength, 0);
-  assert.equal(uploads, 2);
+  assert.equal(countUploads(), 2);
   schedule(24);
   await advance(80);
-  assert.equal(uploads, 4);
+  assert.equal(countUploads(), 4);
   detail.bind(24);
   assert.equal(strengths.routeStrength, 1);
   schedule(24);
   await advance(160);
-  assert.equal(uploads, 4);
+  assert.equal(countUploads(), 4);
   assert.deepEqual(refinements, [5, 24]);
   detail.bind(5);
   assert.equal(strengths.fineStrength, 0);
   schedule(4);
   detail.dispose();
   await advance(160);
-  assert.equal(uploads, 4);
+  assert.equal(countUploads(), 4);
+});
+
+test("river fields replace transport only in close terrain and release both water textures on exit", async t => {
+  const { detail, strengths, advance } = detailHarness(t, {
+    style: { color: "#3366ff", width: .5, alpha: .9, outlineWidth: 0, dash: [] },
+    lines: [{ coordinates: [[-1, 0], [1, 0]], minZoom: 1, classKind: "river", scalerank: 1,
+      widthFactor: 1, opacityFactor: 1, outlineFactor: 1 }],
+  });
+  const matrix = createGlobeCamera([0, 0]).writeMatrix(new Float32Array(9));
+  const schedule = (zoom, terrain) => detail.schedule(matrix, 128, 80, 150 * zoom, zoom, terrain);
+  detail.setTransportVisible(false);
+  schedule(13, true);
+  await advance(160);
+  detail.bind(13, true);
+  assert.equal(strengths.riverPatch, false);
+  const lineBytes = detail.bytes;
+  assert.ok(lineBytes > 0);
+  schedule(14, true);
+  await advance(160);
+  detail.bind(14, true);
+  assert.equal(strengths.riverPatch, true);
+  assert.equal(strengths.localShore, !(globalThis.navigator?.deviceMemory <= 4));
+  assert.ok(detail.bytes > 2 * lineBytes);
+  detail.setTransportVisible(true);
+  schedule(14, false);
+  detail.bind(14, false);
+  assert.equal(strengths.riverPatch, false);
+  assert.equal(strengths.routeStrength, 0);
+  await advance(160);
+  detail.bind(14, false);
+  assert.equal(strengths.routeStrength, 1);
+  assert.equal(strengths.fineStrength, 1);
+  assert.equal(detail.bytes, 2 * lineBytes);
+  detail.setTransportVisible(false);
+  schedule(14, true);
+  await advance(160);
+  schedule(15, true);
+  detail.releaseCloseUp();
+  await advance(160);
+  detail.bind(1, false);
+  assert.equal(detail.bytes, 0);
+  assert.equal(strengths.localShore, false);
+  assert.equal(strengths.routeStrength, 0);
 });
 
 test("local soundings wrap at longitude 180 and never request tiles beyond the poles or cache capacity", () => {

@@ -32,6 +32,63 @@ test("globe starts at the requested longitude and latitude with north up and eas
   close(frontOf(createGlobeCamera([-180, 20])), frontOf(createGlobeCamera([180, 20])));
 });
 
+test("terrain angles preserve the geographic matrix and zoom target and survive mode switches", () => {
+  const camera = createGlobeCamera([86, 28]);
+  const flat = camera.capturePose();
+  assert.deepEqual(flat, { longitude: 86, tilt: 28, zoom: 1 });
+  const target = matrixOf(camera);
+  assert.equal(camera.terrain, false);
+  assert.ok(camera.setTerrain(true));
+  assert.equal(camera.setTerrain(true), false);
+  close([camera.pitch, camera.bearing], [65, 0]);
+  assert.ok(camera.setAngles(90, 535));
+  assert.equal(camera.setAngles(82, 175), false);
+  close([camera.pitch, camera.bearing], [82, 175]);
+  camera.zoomTo(16, [.45, -.27]);
+  close(matrixOf(camera), target);
+  const saved = camera.capturePose();
+  assert.ok(camera.setTerrain(false));
+  close([camera.pitch, camera.bearing], [0, 0]);
+  camera.reset();
+  assert.deepEqual(camera.capturePose(), flat);
+  camera.setTerrain(true);
+  close([camera.pitch, camera.bearing], [82, 175]);
+  camera.nudge(4, 1);
+  camera.reset();
+  assert.deepEqual(camera.capturePose(), { ...flat, pitch: 0, bearing: 0 });
+  assert.ok(camera.setPose(saved));
+  assert.deepEqual(camera.capturePose(), saved);
+  assert.equal(camera.setPose({ ...saved, longitude: 42, bearing: NaN }), false);
+  assert.equal(camera.setAngles(Infinity, 90), false);
+  assert.deepEqual(camera.capturePose(), saved);
+  assert.ok(camera.setAngles(-15, -547));
+  close([camera.pitch, camera.bearing], [0, 173]);
+});
+
+test("terrain navigation follows the screen axes through cardinal and oblique bearings", () => {
+  const step = .0001;
+  for (const bearing of [0, 45, 90, 180, -90, -125]) {
+    const camera = createGlobeCamera([179.999, 60]);
+    camera.setTerrain(true);
+    camera.setAngles(60, bearing);
+    const local = matrixOf(camera);
+    const sin = Math.sin(radians(bearing)), cos = Math.cos(radians(bearing));
+    for (const [right, forward] of [[step, 0], [0, step]]) {
+      const origin = camera.capturePose();
+      const expected = [right * cos + forward * sin, forward * cos - right * sin];
+      for (const move of [
+        () => camera.nudge(right / radians(1), forward / radians(1)),
+        () => camera.drag([0, 0], [-right, -.5 * forward]),
+      ]) {
+        assert.ok(move());
+        const front = frontOf(camera);
+        close([dot(front, local.slice(0, 3)), dot(front, local.slice(3, 6))], expected, 1e-8);
+        assert.ok(camera.setPose(origin));
+      }
+    }
+  }
+});
+
 test("horizontal and vertical drags move the globe with the pointer and keep the horizon level", () => {
   const camera = createGlobeCamera([23, 39]);
   const start = matrixOf(camera);
@@ -119,7 +176,7 @@ test("rotation remains an orthonormal basis after many small drags", () => {
 test("zoom is bounded and reset restores the initial orientation and zoom", () => {
   const camera = createGlobeCamera([21, -37]);
   const initial = matrixOf(camera);
-  assert.equal(camera.zoom, GLOBE_MIN_ZOOM);
+  assert.equal(camera.zoom, 1);
   assert.ok(camera.zoomBy(1.25));
   assert.equal(camera.zoom, 1.25);
   assert.ok(camera.zoomBy(100));
@@ -129,12 +186,13 @@ test("zoom is bounded and reset restores the initial orientation and zoom", () =
   assert.equal(camera.zoomBy(0), false);
   assert.ok(camera.zoomBy(0.01));
   assert.equal(camera.zoom, GLOBE_MIN_ZOOM);
+  assert.equal(camera.zoom, .6);
   assert.ok(camera.nudge(20, -15));
   assert.notDeepEqual(matrixOf(camera), initial);
   assert.ok(camera.zoomBy(2));
   camera.reset();
   close(matrixOf(camera), initial);
-  assert.equal(camera.zoom, GLOBE_MIN_ZOOM);
+  assert.equal(camera.zoom, 1);
 });
 
 test("zooming to 24x holds an off-center parcel at the cursor without introducing roll", () => {

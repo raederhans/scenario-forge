@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
 import { collectGlobeBorders } from "../js/core/globe/globe_borders.js";
+import { collectGlobeRivers, riverStrokes } from "../js/core/globe/globe_rivers.js";
 import { createPackedLineMesh } from "../js/core/renderer/packed_line_mesh.js";
 import { pageResourceBudget } from "../js/core/runtime_resource_budget.js";
 
@@ -105,7 +106,7 @@ test("preserves true shores and crossings while suppressing dateline and polar c
       trueCrossing,
       [[28, -78], [29, -89.9825]], [[30, -89.9825], [35, -80]],
     ]),
-    color: "#113355", width: 1.6, alpha: 0.4 * 0.875,
+    coastline: true, color: "#113355", width: 1.6, alpha: 0.4 * 0.875,
   }]);
   assert.deepEqual(await collectGlobeBorders({ ...state, styleConfig: { coastlines: { opacity: 0 } } }, []), []);
 });
@@ -218,7 +219,10 @@ test("globe rivers share flat-map river tiers, outlines, dash style and lake cen
     showRivers: true, riversData: { features },
     styleConfig: { rivers: { color: "#337799", opacity: 0.7, width: 1, outlineColor: "#e1ffff", dashStyle: "dashed" } },
   };
-  const draw = () => collectGlobeBorders(state, [], { getDashPattern: style => style === "dashed" ? [4, 2] : [] });
+  const draw = async (zoom = 5) => riverStrokes(await collectGlobeRivers(state, {
+    getDashPattern: style => style === "dashed" ? [4, 2] : [],
+  }), zoom);
+  assert.deepEqual(await collectGlobeBorders(state, []), []);
   const layers = await draw();
   const cores = layers.filter(line => line.color === "#337799");
   assert.deepEqual(cores.map(line => line.minZoom), [undefined, 1.4, 2.5, 5]);
@@ -226,6 +230,11 @@ test("globe rivers share flat-map river tiers, outlines, dash style and lake cen
   assert.ok(cores[0].width > cores[1].width && cores[0].alpha <= 0.7);
   assert.ok(layers[0].color === "#e1ffff" && layers[0].width > cores[0].width);
   assert.ok(layers.every(line => line.dash.join() === "4,2"));
+  const low = await draw(1);
+  assert.equal(low.length, 2);
+  assert.ok(low[1].width < cores[0].width && low[1].alpha < cores[0].alpha);
+  assert.equal((await draw(1.4)).length, 4);
+  assert.equal((await draw(2.5)).length, 6);
   state.styleConfig.rivers.outlineWidth = 0;
   assert.deepEqual(await draw(), cores);
   state.showRivers = false;

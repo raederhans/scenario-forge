@@ -133,10 +133,12 @@ function indexShoreEdges({ coordinates, ringOffsets }) {
 
 function shoreCrossings(a, dx, dy, cells, coords) {
   const cuts = [0, 1];
+  const low = Math.min(a[1], a[1] + dy), high = Math.max(a[1], a[1] + dy);
   visitEdgeCells(a[0], a[1], a[0] + dx, a[1] + dy, key => {
     for (const i of cells.get(key) || []) {
-      const y = coords[i + 1];
-      const sx = coords[i + 2] - coords[i], sy = coords[i + 3] - y;
+      const y = coords[i + 1], endY = coords[i + 3];
+      if (Math.max(y, endY) < low || Math.min(y, endY) > high) continue;
+      const sx = coords[i + 2] - coords[i], sy = endY - y;
       const x = unwrapNear(coords[i], a[0] + (dx - sx) / 2);
       const cross = dx * sy - dy * sx;
       if (!cross) continue;
@@ -148,33 +150,43 @@ function shoreCrossings(a, dx, dy, cells, coords) {
   return cuts.sort((left, right) => left - right);
 }
 
-export function buildRegionalMemberCoastline(state) {
-  const topology = state.scenarioRuntimeTopologyData;
-  const political = topology?.objects?.political;
-  const land = getRegionalOceanLandMask(state)?.collection;
-  if (!political || !land) return null;
+// Split before selecting intervals so even a two-point line crossing a
+// narrow island or an interior lake gets the same cuts in both globe passes.
+export function createRegionalLineClip(land, { coastline = false, bounds } = {}) {
   const packed = packContourPolygons(land);
   if (packed.polygonOffsets.length === 1) return null;
   const onLand = createContourPolygonQuery(packed);
   const cells = indexShoreEdges(packed);
-  const boundary = globalThis.topojson.mesh(topology, political, (left, right) => left === right);
-  const coordinates = [];
-  for (const line of boundary.coordinates) {
+  const [west, south, east, north] = bounds || [-180, -90, 180, 90];
+  const right = east < west ? east + 360 : east;
+  return function clip(line, coordinates = []) {
     let run = null;
     for (let i = 1; i < line.length; i++) {
       const a = line[i - 1], b = line[i];
       const dx = unwrapNear(b[0], a[0]) - a[0], dy = b[1] - a[1];
       if (!dx && !dy) continue;
+      if (bounds) {
+        const x = unwrapNear(a[0], (west + right - dx) / 2);
+        if (Math.max(a[1], b[1]) < south || Math.min(a[1], b[1]) > north
+          || Math.max(x, x + dx) < west || Math.min(x, x + dx) > right) {
+          run = null;
+          continue;
+        }
+      }
       const cuts = shoreCrossings(a, dx, dy, cells, packed.coordinates);
       const pointAt = t => t === 0 ? a : t === 1 ? b : [unwrapNear(a[0] + t * dx, 0), a[1] + t * dy];
-      // Both sides are land at a cut border. Probe on either side so an edge
-      // coincident with the primary shoreline is independent of ring winding.
+      // A river on a member boundary belongs to the region. A coastline
+      // coincident with a political cut survives only if one side is water.
       const offset = 1e-9 / Math.hypot(dx, dy);
       for (let j = 1; j < cuts.length; j++) {
         const from = cuts[j - 1], to = cuts[j];
         if (from === to) continue;
         const [x, y] = pointAt((from + to) / 2);
-        if (onLand(x + dy * offset, y - dx * offset) && onLand(x - dy * offset, y + dx * offset)) {
+        const left = onLand(x + dy * offset, y - dx * offset);
+        const keep = coastline
+          ? !left || !onLand(x - dy * offset, y + dx * offset)
+          : left || onLand(x - dy * offset, y + dx * offset);
+        if (!keep) {
           run = null;
         } else {
           if (!run) {
@@ -185,6 +197,19 @@ export function buildRegionalMemberCoastline(state) {
         }
       }
     }
-  }
+    return coordinates;
+  };
+}
+
+export function buildRegionalMemberCoastline(state) {
+  const topology = state.scenarioRuntimeTopologyData;
+  const political = topology?.objects?.political;
+  const land = getRegionalOceanLandMask(state)?.collection;
+  if (!political || !land) return null;
+  const clip = createRegionalLineClip(land, { coastline: true });
+  if (!clip) return null;
+  const boundary = globalThis.topojson.mesh(topology, political, (left, right) => left === right);
+  const coordinates = [];
+  for (const line of boundary.coordinates) clip(line, coordinates);
   return { type: "MultiLineString", coordinates };
 }

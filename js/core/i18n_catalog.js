@@ -4469,6 +4469,296 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "拖动恢复地块 · 空格拖动旋转 · Esc 退出",
     "en": "Drag to restore parcels · Space-drag to rotate · Esc to exit"
   },
+  "Terrain view": {
+    "zh": "地形视角",
+    "en": "Terrain view"
+  },
+  "Mountain viewpoints": {
+    "zh": "山脉取景点",
+    "en": "Mountain viewpoints"
+  },
+  "Jump to a mountain range": {
+    "zh": "跳转到山脉",
+    "en": "Jump to a mountain range"
+  },
+  "Himalayas": {
+    "zh": "喜马拉雅山脉",
+    "en": "Himalayas"
+  },
+  "Andes": {
+    "zh": "安第斯山脉",
+    "en": "Andes"
+  },
+  "Alps": {
+    "zh": "阿尔卑斯山脉",
+    "en": "Alps"
+  },
+  "Views open in local afternoon light.": {
+    "zh": "选择山脉后，光照会切换到当地下午。",
+    "en": "Views open in local afternoon light."
+  },
+  "Tilt": {
+    "zh": "倾角",
+    "en": "Tilt"
+  },
+  "Bearing": {
+    "zh": "方位角",
+    "en": "Bearing"
+  },
+  "Height scale": {
+    "zh": "高程倍率",
+    "en": "Height scale"
+  },
+  "Loading elevation…": {
+    "zh": "正在加载高程数据…",
+    "en": "Loading elevation…"
+  },
+  "Elevation unavailable. Exit terrain view to return to the globe.": {
+    "zh": "高程数据不可用。再次点击“地形视角”可返回地球仪。",
+    "en": "Elevation unavailable. Exit terrain view to return to the globe."
+  },
+  "Shift-drag to tilt and rotate · Esc to exit terrain view": {
+    "zh": "按住 Shift 拖动调整倾角和方位 · Esc 退出地形视角",
+    "en": "Shift-drag to tilt and rotate · Esc to exit terrain view"
+  },
+  "Cinema mode": {
+    "zh": "电影模式",
+    "en": "Cinema mode"
+  },
+  "Exit cinema mode": {
+    "zh": "退出电影模式",
+    "en": "Exit cinema mode"
+  },
+  "Play": {
+    "zh": "播放",
+    "en": "Play"
+  },
+  "Pause": {
+    "zh": "暂停",
+    "en": "Pause"
+  },
+  "Camera motion": {
+    "zh": "运镜方式",
+    "en": "Camera motion"
+  },
+  "Earth rotation": { "zh": "地球自转", "en": "Earth rotation" },
+  "Longitude sweep": { "zh": "经向巡航", "en": "Longitude sweep" },
+  "Camera orbit": { "zh": "镜头环绕", "en": "Camera orbit" },
+  "Mont Blanc · Ridges": { "zh": "勃朗峰 · 冰岩山脊", "en": "Mont Blanc · Ridges" },
+  "Sahara · Sand sea": { "zh": "撒哈拉 · 沙海", "en": "Sahara · Sand sea" },
+  "Mongolia · Steppe": { "zh": "蒙古 · 草原", "en": "Mongolia · Steppe" },
+  "Siberia · Taiga": { "zh": "西伯利亚 · 针叶林", "en": "Siberia · Taiga" },
+  "Amazon · Floodplain": { "zh": "亚马孙 · 洪泛平原", "en": "Amazon · Floodplain" },
+  "Ganges · Tidal flats": { "zh": "恒河 · 潮滩", "en": "Ganges · Tidal flats" },
+  "Seasons and currents": { "zh": "季节与洋流", "en": "Seasons and currents" },
+  "Preview date": { "zh": "预览日期", "en": "Preview date" },
+  "Play seasons": { "zh": "四季循环", "en": "Play seasons" },
+  "Year duration": { "zh": "一年时长", "en": "Year duration" },
+  "Snow cover": { "zh": "地表积雪", "en": "Snow cover" },
+  "Sea ice": { "zh": "海冰", "en": "Sea ice" },
+  "Lake ice": { "zh": "湖冰", "en": "Lake ice" },
+  "Ocean currents": { "zh": "海洋环流", "en": "Ocean currents" },
+  "Estuary sediment": { "zh": "河口泥沙", "en": "Estuary sediment" },
+  "Labrador Sea · Ice margin": { "zh": "拉布拉多海 · 浮冰边缘", "en": "Labrador Sea · Ice margin" },
+  "North Atlantic · Gulf Stream": { "zh": "北大西洋 · 湾流", "en": "North Atlantic · Gulf Stream" },
+  "Amazon · Sediment plume": { "zh": "亚马孙 · 入海泥沙", "en": "Amazon · Sediment plume" },
+  "Yangtze · Sediment plume": { "zh": "长江 · 入海泥沙", "en": "Yangtze · Sediment plume" },
+  "Spin": {
+    "zh": "自转",
+    "en": "Spin"
+  },
+  "Orbit": {
+    "zh": "环绕",
+    "en": "Orbit"
+  },
+  "Tour": {
+    "zh": "巡游",
+    "en": "Tour"
+  },
+  "Playback speed": {
+    "zh": "播放速度",
+    "en": "Playback speed"
+  },
+  "Camera settings": {
+    "zh": "镜头设置",
+    "en": "Camera settings"
+  },
+  "Exposure": {
+    "zh": "曝光",
+    "en": "Exposure"
+  },
+  "Lens flare": {
+    "zh": "镜头光晕",
+    "en": "Lens flare"
+  },
+  "Save view": {
+    "zh": "记录视角",
+    "en": "Save view"
+  },
+  "Saved views": {
+    "zh": "已记录视角",
+    "en": "Saved views"
+  },
+  "Drag or zoom, then save at least two views to play a tour.": {
+    "zh": "拖动或缩放地球，记录至少两个视角后即可选择巡游。",
+    "en": "Drag or zoom, then save at least two views to play a tour."
+  },
+  "City brightness": {
+    "zh": "城市灯光亮度",
+    "en": "City brightness"
+  },
+  "Lighting settings": {
+    "zh": "灯光设置",
+    "en": "Lighting settings"
+  },
+  "Light halo": {
+    "zh": "光晕强度",
+    "en": "Light halo"
+  },
+  "Core Sharpness": {
+    "zh": "亮点锐度",
+    "en": "Core Sharpness"
+  },
+  "Natural surface": {
+    "zh": "自然地表",
+    "en": "Natural surface"
+  },
+  "Tokyo Bay at night": {
+    "zh": "东京湾夜景",
+    "en": "Tokyo Bay at night"
+  },
+  "Yangtze estuary": {
+    "zh": "长江口",
+    "en": "Yangtze estuary"
+  },
+  "Nile Delta": {
+    "zh": "尼罗河三角洲",
+    "en": "Nile Delta"
+  },
+  "Amazon estuary": {
+    "zh": "亚马孙河口",
+    "en": "Amazon estuary"
+  },
+  "City blocks": { "zh": "城镇街区", "en": "City blocks" },
+  "Town names": { "zh": "城镇名称", "en": "Town names" },
+  "Landmarks": { "zh": "地标", "en": "Landmarks" },
+  "Vegetation": { "zh": "植被", "en": "Vegetation" },
+  "Named landmarks appear up close from 32×, depending on the scenario.": {
+    "zh": "32× 起，近处可见符合剧本年代的具名地标。",
+    "en": "Named landmarks appear up close from 32×, depending on the scenario."
+  },
+  "Shanghai · The Bund": { "zh": "上海 · 外滩", "en": "Shanghai · The Bund" },
+  "Tokyo · Central districts": { "zh": "东京 · 城区", "en": "Tokyo · Central districts" },
+  "Paris · Seine": { "zh": "巴黎 · 塞纳河", "en": "Paris · Seine" },
+  "Moscow · City centre": { "zh": "莫斯科 · 市中心", "en": "Moscow · City centre" },
+  "Ravenna Lagoon": { "zh": "拉文纳潟湖", "en": "Ravenna Lagoon" },
+  "Lake Kariba": { "zh": "卡里巴水库", "en": "Lake Kariba" },
+  "Lake Nasser": { "zh": "纳赛尔湖", "en": "Lake Nasser" },
+  "Lake Baikal": { "zh": "贝加尔湖", "en": "Lake Baikal" },
+  "Detailed shores (14×+)": {
+    "zh": "精细岸线（14× 起）",
+    "en": "Detailed shores (14×+)"
+  },
+  "Yangtze, Amazon, Manaus, Ganges, Nile, Tokyo, Sydney and New York": {
+    "zh": "长江口、亚马孙河口、马瑙斯、恒河三角洲、尼罗河三角洲、东京湾、悉尼港和纽约港",
+    "en": "Yangtze, Amazon, Manaus, Ganges, Nile, Tokyo, Sydney and New York"
+  },
+  "River surfaces (14×+)": {
+    "zh": "近景河面与河岸（14× 起）",
+    "en": "River surfaces (14×+)"
+  },
+  "South Pacific at dusk": {
+    "zh": "南太平洋暮色",
+    "en": "South Pacific at dusk"
+  },
+  "Reflections and fog": {
+    "zh": "反光与雾效",
+    "en": "Reflections and fog"
+  },
+  "City glow on clouds": {
+    "zh": "云底漫反射",
+    "en": "City glow on clouds"
+  },
+  "Coastal light reflections": {
+    "zh": "沿岸灯光倒影",
+    "en": "Coastal light reflections"
+  },
+  "Valley fog · Terrain view": {
+    "zh": "山谷雾浓度 · 地形视角",
+    "en": "Valley fog · Terrain view"
+  },
+  "Jump to a viewpoint": {
+    "zh": "跳转到观景点",
+    "en": "Jump to a viewpoint"
+  },
+  "Choose a viewpoint to set the camera and local time.": {
+    "zh": "选择观景点会调整视角和当地时间。",
+    "en": "Choose a viewpoint to set the camera and local time."
+  },
+  "Viewpoints": {
+    "zh": "观景点",
+    "en": "Viewpoints"
+  },
+  "Cloud opacity": {
+    "zh": "云层不透明度",
+    "en": "Cloud opacity"
+  },
+  "Clouds and shadows": {
+    "zh": "云层与云影",
+    "en": "Clouds and shadows"
+  },
+  "Cloud and aurora motion": { "zh": "云层与极光流动", "en": "Cloud and aurora motion" },
+  "Cloud and aurora speed": { "zh": "云层与极光速度", "en": "Cloud and aurora speed" },
+  "Wind on water": { "zh": "水面风力", "en": "Wind on water" },
+  "Polar lights": { "zh": "极光亮度", "en": "Polar lights" },
+  "Weather and water": { "zh": "天气与水面", "en": "Weather and water" },
+  "North Atlantic · Storm track": { "zh": "北大西洋 · 气旋路径", "en": "North Atlantic · Storm track" },
+  "Hudson Bay · Northern lights": { "zh": "哈德孙湾 · 北极光", "en": "Hudson Bay · Northern lights" },
+  "Southern Ocean · Southern lights": { "zh": "南大洋 · 南极光", "en": "Southern Ocean · Southern lights" },
+  "Cyclones": {
+    "zh": "气旋",
+    "en": "Cyclones"
+  },
+  "Environment": {
+    "zh": "环境",
+    "en": "Environment"
+  },
+  "Map colors": {
+    "zh": "制图原色",
+    "en": "Map colors"
+  },
+  "Realistic": {
+    "zh": "写实",
+    "en": "Realistic"
+  },
+  "Cycle": {
+    "zh": "循环",
+    "en": "Cycle"
+  },
+  "Live UTC": {
+    "zh": "实时",
+    "en": "Live UTC"
+  },
+  "Scenario time": {
+    "zh": "剧本时间",
+    "en": "Scenario time"
+  },
+  "Day length": {
+    "zh": "昼夜周期",
+    "en": "Day length"
+  },
+  "Stars and sun": {
+    "zh": "星空与太阳",
+    "en": "Stars and sun"
+  },
+  "Ocean reflections": {
+    "zh": "海面反光",
+    "en": "Ocean reflections"
+  },
+  "Wave motion": {
+    "zh": "动态波纹",
+    "en": "Wave motion"
+  },
   "Bake Globe": {
     "zh": "生成地球仪",
     "en": "Bake Globe"

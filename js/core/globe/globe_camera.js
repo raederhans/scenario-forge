@@ -1,7 +1,9 @@
 const DEGREES = Math.PI / 180;
 const POLAR_EASE_COSINE = Math.sin(12 * DEGREES);
-export const GLOBE_MIN_ZOOM = 1;
+export const GLOBE_MIN_ZOOM = 0.6;
 export const GLOBE_MAX_ZOOM = 24;
+export const GLOBE_TERRAIN_MAX_ZOOM = 480;
+export const GLOBE_MAX_PITCH = 82;
 export const GLOBE_DIAMETER_RATIO = 0.95;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -12,13 +14,44 @@ export function createGlobeCamera(center = [0, 20]) {
   const initialTilt = Number.isFinite(requestedLat) ? clamp(requestedLat, -90, 90) : 20;
   let longitude = initialLongitude;
   let tilt = initialTilt;
-  let zoom = GLOBE_MIN_ZOOM;
+  let zoom = 1;
+  // The geographic basis stays independent of the local terrain camera.
+  // Keep its last angles when switching back to the orthographic globe.
+  let terrain = false, pitch = 65, bearing = 0;
+
+  function setTerrain(enabled) {
+    if (terrain === Boolean(enabled)) return false;
+    terrain = Boolean(enabled);
+    if (!terrain) zoom = Math.min(zoom, GLOBE_MAX_ZOOM);
+    return true;
+  }
+
+  function setAngles(nextPitch, nextBearing) {
+    if (!terrain || !Number.isFinite(nextPitch) || !Number.isFinite(nextBearing)) return false;
+    nextPitch = clamp(nextPitch, 0, GLOBE_MAX_PITCH);
+    nextBearing %= 360;
+    if (nextBearing > 180) nextBearing -= 360;
+    if (nextBearing < -180) nextBearing += 360;
+    if (pitch === nextPitch && bearing === nextBearing) return false;
+    pitch = nextPitch;
+    bearing = nextBearing;
+    return true;
+  }
 
   function drag(from, to) {
     // The view supplies points in globe radii, with Y pointing up.
     const longitudeDelta = (from[0] - to[0]) / DEGREES;
     const tiltDelta = (from[1] - to[1]) / DEGREES;
     if (!Number.isFinite(longitudeDelta) || !Number.isFinite(tiltDelta)) return false;
+    if (terrain) {
+      // Ground distances appear compressed along the viewing direction.
+      // Bound the gain at grazing angles to avoid flying past the target.
+      return nudge(longitudeDelta, tiltDelta / Math.max(.4, Math.cos(pitch * DEGREES)));
+    }
+    return rotate(longitudeDelta * longitudeGain(tiltDelta), tiltDelta);
+  }
+
+  function longitudeGain(tiltDelta) {
     // After crossing a pole, yaw has the opposite screen direction. Ease
     // through the polar region where yaw mainly spins around the screen center.
     const facing = Math.cos((tilt + tiltDelta / 2) * DEGREES);
@@ -27,12 +60,21 @@ export function createGlobeCamera(center = [0, 20]) {
     // At high zoom a degree of longitude covers progressively less
     // screen space towards a pole. Blend in compensation without spinning
     // through the pole or changing the familiar whole-globe drag.
-    const closeUp = clamp((zoom - 1) / 2, 0, 1);
+    const closeUp = terrain ? 1 : clamp((zoom - 1) / 2, 0, 1);
     const correction = 1 + closeUp * (1 / Math.max(.25, Math.abs(facing)) - 1);
-    return nudge(longitudeDelta * gain * correction, tiltDelta);
+    return gain * correction;
   }
 
-  function nudge(lonDelta, tiltDelta) {
+  function nudge(right, forward) {
+    if (!terrain) return rotate(right, forward);
+    if (!Number.isFinite(right) || !Number.isFinite(forward)) return false;
+    const sin = Math.sin(bearing * DEGREES), cos = Math.cos(bearing * DEGREES);
+    const east = right * cos + forward * sin;
+    const north = forward * cos - right * sin;
+    return rotate(east * longitudeGain(north), north);
+  }
+
+  function rotate(lonDelta, tiltDelta) {
     if (!Number.isFinite(lonDelta) || !Number.isFinite(tiltDelta)) return false;
     const nextLongitude = (longitude + lonDelta % 360) % 360;
     const nextTilt = (tilt + tiltDelta % 360) % 360;
@@ -64,19 +106,19 @@ export function createGlobeCamera(center = [0, 20]) {
     const z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
     const nextForward = (forward < 0 ? -1 : 1) * Math.sqrt(Math.max(0, horizontal * horizontal - x * x));
     const yaw = Math.atan2(u * nextForward - x * forward, u * x + forward * nextForward);
-    const pitch = Math.atan2(north * (forward - nextForward), north * north + forward * nextForward)
+    const meridian = Math.atan2(north * (forward - nextForward), north * north + forward * nextForward)
       + Math.atan2(v * z - y * w, v * y + w * z);
     // Near a tangent the exact solution can spin rapidly. Bound angular
     // speed relative to the zoom step, independently of the frame rate.
     const limit = 2.5 * Math.abs(Math.log(ratio));
-    nudge(clamp(yaw, -limit, limit) / DEGREES, clamp(pitch, -limit, limit) / DEGREES);
+    rotate(clamp(yaw, -limit, limit) / DEGREES, clamp(meridian, -limit, limit) / DEGREES);
   }
 
   function zoomTo(value, anchor) {
     if (!Number.isFinite(value) || value <= 0) return false;
-    const nextZoom = clamp(value, GLOBE_MIN_ZOOM, GLOBE_MAX_ZOOM);
+    const nextZoom = clamp(value, GLOBE_MIN_ZOOM, terrain ? GLOBE_TERRAIN_MAX_ZOOM : GLOBE_MAX_ZOOM);
     if (zoom === nextZoom) return false;
-    if (anchor) followAnchor(anchor, zoom / nextZoom);
+    if (!terrain && anchor) followAnchor(anchor, zoom / nextZoom);
     zoom = nextZoom;
     return true;
   }
@@ -86,9 +128,27 @@ export function createGlobeCamera(center = [0, 20]) {
   }
 
   function reset() {
-    zoom = GLOBE_MIN_ZOOM;
+    zoom = 1;
     longitude = initialLongitude;
     tilt = initialTilt;
+    if (terrain) setAngles(0, 0);
+  }
+
+  function capturePose() {
+    return terrain ? { longitude, tilt, zoom, pitch, bearing } : { longitude, tilt, zoom };
+  }
+
+  function setPose({ longitude: lon, tilt: lat, zoom: scale, pitch: nextPitch = pitch, bearing: nextBearing = bearing }) {
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) || !Number.isFinite(scale) || scale <= 0
+      || !Number.isFinite(nextPitch) || !Number.isFinite(nextBearing)) return false;
+    const nextLongitude = lon % 360;
+    const nextTilt = lat % 360;
+    const nextZoom = clamp(scale, GLOBE_MIN_ZOOM, terrain ? GLOBE_TERRAIN_MAX_ZOOM : GLOBE_MAX_ZOOM);
+    const changed = nextLongitude !== longitude || nextTilt !== tilt || nextZoom !== zoom;
+    longitude = nextLongitude;
+    tilt = nextTilt;
+    zoom = nextZoom;
+    return setAngles(nextPitch, nextBearing) || changed;
   }
 
   // Column-major inverse view rotation, from local right/up/front to the globe.
@@ -111,6 +171,9 @@ export function createGlobeCamera(center = [0, 20]) {
 
   return Object.freeze({
     get zoom() { return zoom; },
-    drag, nudge, zoomBy, zoomTo, reset, writeMatrix,
+    get terrain() { return terrain; },
+    get pitch() { return terrain ? pitch : 0; },
+    get bearing() { return terrain ? bearing : 0; },
+    drag, nudge, zoomBy, zoomTo, reset, setTerrain, setAngles, capturePose, setPose, writeMatrix,
   });
 }

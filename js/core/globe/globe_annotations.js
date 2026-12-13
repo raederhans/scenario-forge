@@ -143,7 +143,7 @@ export function createGlobeAnnotations(canvas, state) {
     return widths.get(key);
   }
 
-  function draw(matrix, width, height, radius, zoom, pixelWidth, pixelHeight, { labels = true, transport: routes = true } = {}) {
+  function draw(matrix, width, height, radius, zoom, pixelWidth, pixelHeight, { labels = true, transport: routes = true, lit = false } = {}) {
     cityMarks.length = 0;
     if (!ctx || canvas.hidden) return;
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -155,6 +155,10 @@ export function createGlobeAnnotations(canvas, state) {
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
+    // A light face and dark halo stay legible on both hemispheres without
+    // re-laying out country and city names on each tick of the solar clock.
+    const lightText = lit && "#fff8ea";
+    const darkHalo = lit && "rgba(7,16,28,.82)";
     const hierarchy = getMapLabelHierarchy(zoom, state, preferCountries);
     preferCountries = hierarchy.preferCountries;
     const styleZoom = Math.min(zoom, MAX_ANNOTATION_STYLE_ZOOM);
@@ -203,7 +207,7 @@ export function createGlobeAnnotations(canvas, state) {
         const w = Math.max(...lines.map(line => measure(line, size, "country")));
         const h = size * lines.length * 1.1;
         if (w > maxWidth * 1.14 || h > span * .86 || !reserve(p.x, p.y, w, h, 5)) continue;
-        drawText(ctx, lines, p.x, p.y, size, item.color, item.haloColor, alpha);
+        drawText(ctx, lines, p.x, p.y, size, lightText || item.color, darkHalo || item.haloColor, alpha);
       }
     }
 
@@ -252,8 +256,8 @@ export function createGlobeAnnotations(canvas, state) {
         const offset = r + 4 + w / 2;
         for (const x of [p.x + offset, p.x - offset]) {
           if (!reserve(x, p.y, w, size + 2, 3)) continue;
-          drawText(ctx, [item.label], x, p.y, size, item.labelColor || "#f5f0e3",
-            item.labelStroke || "rgba(20,28,36,.85)", opacity);
+          drawText(ctx, [item.label], x, p.y, size, lightText || item.labelColor || "#f5f0e3",
+            darkHalo || item.labelStroke || "rgba(20,28,36,.85)", opacity);
           if (cityLayer) cityMarks.push({ item, x, y: p.y, w, h: size + 2 });
           budget--;
           break;

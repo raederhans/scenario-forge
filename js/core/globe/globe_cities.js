@@ -102,7 +102,7 @@ export async function collectGlobeCities(state, { labelsRuntime } = {}, { signal
     };
     const first = phases.find(phase => Number.isFinite(getCityRevealBucket(entry, phase.id)));
     if (!first) continue;
-    const minZoom = Math.max(first.minScale, isCapital ? GLOBE_MIN_ZOOM : entry.minZoom);
+    const minZoom = Math.max(first.minScale, isCapital ? 1 : entry.minZoom);
     if (minZoom > GLOBE_MAX_ZOOM) continue;
     const firstLabel = config.showLabels && phases.find(phase => isCityLabelEligibleForPhase(entry, phase.id));
     // A suppressed star reverts to its ordinary marker without losing the
