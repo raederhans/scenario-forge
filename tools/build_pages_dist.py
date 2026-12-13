@@ -700,7 +700,12 @@ PAGES_PRODUCT_INVENTORY_RULES = (
         "id": "editor-styles",
         "category": "on-demand-product",
         "owner": "editor-startup",
-        "paths": ("app/css/style.css", "app/css/editor-workspace.css"),
+        "paths": (
+            "app/css/style.css",
+            "app/css/editor-workspace.css",
+            "app/css/art/compass.svg",
+            "app/css/art/atlas-plate.svg",
+        ),
     },
     {
         "id": "pages-release-files",

@@ -30,7 +30,7 @@ export function updateHistoryButton(button, direction, entry) {
 }
 
 function setLocalizedText(element, localizedText) {
-  const semanticChild = element.querySelector?.(":scope > .sidebar-anchor-title, :scope > .sidebar-section-title, :scope > .sidebar-support-title, :scope > .sidebar-appendix-title, :scope > .sidebar-tool-title");
+  const semanticChild = element.querySelector?.(":scope > .ui-label, :scope > .sidebar-anchor-title, :scope > .sidebar-section-title, :scope > .sidebar-support-title, :scope > .sidebar-appendix-title, :scope > .sidebar-tool-title");
   const target = semanticChild || element;
   if (target.textContent !== localizedText) target.textContent = localizedText;
 }

@@ -1,4 +1,4 @@
-/* 文本输入：唯一的外观规则（高 36，侧栏密集区 32，触屏最小 44；聚焦 --accent 描边 + 3px 外环）。
+/* 文本输入：唯一的外观规则（高 36，侧栏密集区 32，触屏最小 44；聚焦 --accent 描边和外环）。
    基础类 .input，.input--sm 为 32 高；下面列出的选择器是现有别名。
    与 button.css 同理暂放 overrides 层、保留原特异性，面板迁移时清掉被压住的声明后再降到 components 层。 */
 @layer overrides {
@@ -10,28 +10,84 @@ body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input
   min-height: var(--control-md);
   border: 1px solid var(--line-1);
   border-radius: var(--radius-sm);
-
+  background-color: var(--surface-sunken);
+  color: var(--ink-900);
   padding-block: 0;
   font-size: var(--fs-sm);
   font-weight: 400;
   padding-inline: var(--input-padding-start, var(--space-3)) var(--space-3);
-  box-shadow: none;
+  box-shadow: var(--inset);
+}
+body.editor-workspace :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):hover:not(:where(:disabled, [aria-disabled="true"])),
+body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):hover:not(:where(:disabled, [aria-disabled="true"])) {
+  border-color: var(--line-2);
+  background-color: color-mix(in srgb, var(--surface-sunken) 84%, var(--surface-raised));
 }
 body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch),
 /* 基础选择器里的 #countrySearch 让整条规则有 ID 级特异性；这里用 :is() 带一个同类的 ID 分支，
    匹配范围仍只是 .input--sm，特异性高过基础规则。 */
 body.editor-workspace :is(.input--sm, #countrySearch.input--sm) { height: var(--control-compact); min-height: var(--control-compact); }
-body.editor-workspace :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):focus,
-body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):focus {
+body.editor-workspace :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):is(:focus, .app-select-button[aria-expanded="true"]),
+body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):is(:focus, .app-select-button[aria-expanded="true"]) {
   border-color: var(--accent);
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+  box-shadow: var(--inset);
+}
+body.editor-workspace :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):is(:disabled, [aria-disabled="true"]),
+body.editor-workspace :is(#leftSidebar, #rightSidebar) :is(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search, .special-zone-member-drawer-search input, .special-zone-workbench-field input[type="text"], .special-zone-workbench-field input[type="number"], .transport-workbench-edit-overlay-input, #countrySearch):is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--line-1);
+  background-color: var(--surface-app);
+  color: var(--ink-400);
   box-shadow: none;
+  cursor: not-allowed;
 }
 
+:is(.app-select-menu, .scenario-select-menu) {
+  border-color: var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-panel);
+  box-shadow: var(--shadow-2);
+}
+
+:is(.app-select-option, .scenario-select-option) {
+  border-radius: var(--radius-xs);
+}
+
+:is(.app-select-option, .scenario-select-option):hover:not(:is(:disabled, [aria-disabled="true"])) {
+  background: var(--surface-raised);
+}
+
+:is(.app-select-option, .scenario-select-option):hover:not(:focus-visible) {
+  outline: none;
+}
+
+:is(.app-select-option, .scenario-select-option):is(.is-selected, [aria-selected="true"]):not(:is(:disabled, [aria-disabled="true"])) {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 var(--accent);
+  color: var(--accent);
+}
+
+:is(.app-select-option, .scenario-select-option):is(:disabled, [aria-disabled="true"]) {
+  background: transparent;
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
 
 } /* end @layer overrides */
 
 @layer components {
-:where(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search) { background: var(--surface-raised); color: var(--ink-900); }
+:where(.input, .select-input, .app-select-button, .app-select-search, input[type="search"], .transport-workbench-data-search) {
+  background-color: var(--surface-sunken);
+  color: var(--ink-900);
+  box-shadow: var(--inset);
+}
+:where(.input, .select-input, .text-input, .app-select-search, .legend-input, input[type="search"])::placeholder {
+  color: var(--ink-500);
+  opacity: 1;
+}
+:where(.input, .select-input, .text-input, input[type="search"]):disabled::placeholder { color: var(--ink-400); }
+:where(.app-select-button[aria-expanded="true"]) .app-select-chevron {
+  color: var(--accent);
+}
 }

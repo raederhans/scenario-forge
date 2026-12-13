@@ -141,7 +141,9 @@ export function createPaletteCountryEditor({ state, host, applyColor }) {
   row.append(picker, hex);
   const check = doc.createElement("button");
   check.type = "button";
+  check.className = "btn--secondary";
   const results = doc.createElement("div");
+  results.className = "palette-health-results";
   check.addEventListener("click", () => {
     results.replaceChildren();
     const issues = checkColorHealth(state);
@@ -153,6 +155,7 @@ export function createPaletteCountryEditor({ state, host, applyColor }) {
         : t("{color} · disconnected fragment ({count} regions)", "ui", { color: issue.color, count: issue.featureIds.length });
       const locate = doc.createElement("button");
       locate.type = "button";
+      locate.className = "btn--secondary";
       locate.textContent = t("Locate", "ui");
       locate.addEventListener("click", () => {
         if (!locateRegions(state, issue.featureIds)) hint.textContent = t("Region is not loaded yet.", "ui");
@@ -196,6 +199,7 @@ export function createPaletteCountryEditor({ state, host, applyColor }) {
       if (!match.exact) {
         const useColor = doc.createElement("button");
         useColor.type = "button";
+        useColor.className = "btn--secondary";
         useColor.textContent = actionLabel;
         useColor.addEventListener("click", () => commit(match.color));
         hint.append(" ", useColor);

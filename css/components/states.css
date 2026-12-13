@@ -4,7 +4,8 @@
 }
 :where(button, input, select, summary, [role="tab"]):is(:disabled, [aria-disabled="true"]) {
   color: var(--ink-400);
-  background: var(--surface-sunken);
+  background-color: var(--surface-sunken);
+  border-color: var(--line-1);
   cursor: not-allowed;
 }
 :where(button, input, select, textarea, summary, [role="tab"]):focus-visible {
@@ -14,8 +15,7 @@
 :where([role="menuitem"], [role="option"], .list-row, .list-row button, .app-select-option):focus-visible {
   outline-offset: -2px;
 }
-:where(.app-select-button:hover:not(:disabled):not([aria-disabled="true"])) { background: var(--surface-sunken); border-color: var(--line-2); }
-:where(summary:hover:not([aria-disabled="true"])) { background: var(--surface-sunken); }
+:where(summary:hover:not([aria-disabled="true"])) { background: var(--surface-raised); }
 :where(input[type="checkbox"], input[type="radio"]) {
   width: 16px;
   height: 16px;

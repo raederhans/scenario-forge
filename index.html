@@ -24,8 +24,8 @@
     <link rel="stylesheet" href="css/components/button.css" />
     <link rel="stylesheet" href="css/components/text-input.css" />
     <link rel="stylesheet" href="css/components/list-row.css" />
-  <link rel="stylesheet" href="css/components/segmented.css" />
-  <link rel="stylesheet" href="css/components/states.css" />
+    <link rel="stylesheet" href="css/components/segmented.css" />
+    <link rel="stylesheet" href="css/components/states.css" />
     <link rel="stylesheet" href="css/map-label-fonts.css" />
     <link rel="stylesheet" href="css/editor-workspace.css" />
     <link rel="stylesheet" href="css/editor-shell.css" />
@@ -61,8 +61,14 @@
               </div>
             </div>
             <div class="workspace-file-actions">
-              <button id="workspaceSaveBtn" type="button" class="btn-primary" data-i18n="Save project">Save project</button>
-              <button id="workspaceExportBtn" type="button" class="btn-secondary" data-i18n="Export image">Export image</button>
+              <button id="workspaceSaveBtn" type="button" class="btn-primary" data-i18n-title="Save project" title="Save project">
+                <svg viewBox="0 0 24 24" width="16" height="16" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12l5 5v13H3V3zM7 3v6h9V3M7 21v-8h10v8"/></svg>
+                <span data-i18n="Save project">Save project</span>
+              </button>
+              <button id="workspaceExportBtn" type="button" class="btn-secondary" data-i18n-title="Export image" title="Export image">
+                <svg viewBox="0 0 24 24" width="16" height="16" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></svg>
+                <span data-i18n="Export image">Export image</span>
+              </button>
               <button id="developerModeBtn" hidden class="hidden" type="button" role="menuitemcheckbox" aria-checked="false" data-i18n="Developer mode">Developer mode</button>
               <a id="workspaceGithubLink" class="btn-secondary" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" aria-label="Star Scenario Forge on GitHub" data-i18n-aria-label="Star Scenario Forge on GitHub" title="Star Scenario Forge on GitHub" data-i18n-title="Star Scenario Forge on GitHub">
                 <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
@@ -72,7 +78,7 @@
           </div>
 
           <details class="card sidebar-details-card" aria-labelledby="lblScenario">
-            <summary id="lblScenario" class="section-header" data-i18n="Scenario">Scenario</summary>
+            <summary id="lblScenario" class="section-header" data-i18n="Scenario"><span class="ui-label">Scenario</span></summary>
             <div class="sidebar-details-body">
               <div id="scenarioStatus" class="body-text visually-hidden">No scenario active</div>
               <label id="lblScenarioSelect" class="visually-hidden" for="scenarioSelect" data-i18n="Scenario">Scenario</label>
@@ -2360,7 +2366,9 @@
                       </svg>
                     </button>
                     <details id="historyDropdown">
-                      <summary class="dock-icon-btn" aria-label="History" data-i18n-aria-label="History" title="History" data-i18n-title="History">▾</summary>
+                      <summary class="dock-icon-btn" aria-label="History" data-i18n-aria-label="History" title="History" data-i18n-title="History">
+                        <svg viewBox="0 0 24 24" width="16" height="16" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
+                      </summary>
                       <div id="historyPanel" class="dock-utility-popover" role="group" aria-labelledby="lblHistory"></div>
                     </details>
                   </div>
@@ -2370,11 +2378,10 @@
                   <span id="lblQuickPalette" class="visually-hidden" data-i18n="Current Color">Current Color</span>
                   <div class="dock-color-stack">
                     <div class="dock-color-row dock-cluster-row">
-                      <button id="selectedColorPreview" class="selected-color-preview" type="button" aria-label="Selected color preview" data-i18n-aria-label="Selected color preview"></button>
-                      <div class="dock-color-current-copy">
-                        <div id="selectedColorValue" class="dock-color-value">#1f3a5f</div>
-                      </div>
-                      <input id="customColor" type="color" value="#1f3a5f" class="color-input dock-custom-color" aria-label="Custom color" data-i18n-aria-label="Custom color" />
+                      <label id="selectedColorPreview" class="dock-color-picker" for="customColor">
+                        <input id="customColor" type="color" value="#1f3a5f" class="color-input dock-custom-color" aria-label="Custom color" data-i18n-aria-label="Custom color" aria-describedby="selectedColorValue" />
+                        <span id="selectedColorValue" class="dock-color-value dock-color-current-copy">#1f3a5f</span>
+                      </label>
                       <div id="recentColors" class="dock-recent-swatches hidden" aria-label="Recent colors" data-i18n-aria-label="Recent colors"></div>
                     </div>
                     <div id="paletteGrid" class="color-grid dock-inline-swatches"></div>
@@ -2605,7 +2612,8 @@
               aria-selected="false"
               aria-controls="projectSidebarPanel"
             >
-              Project
+              <svg viewBox="0 0 24 24" width="16" height="16" class="ui-icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5V5a1 1 0 0 1 1-1H9l2.5 3h9a1 1 0 0 1 1 1v11.5zM3 10h18"/></svg>
+              <span class="ui-label">Project</span>
             </button>
           </div>
           <section
@@ -2976,13 +2984,13 @@
               <div id="projectManagementStack" class="inspector-panel-body inspector-stack">
                 <label class="project-file-option" for="projectName">
                   <span class="sidebar-field-label" data-i18n="Project name (optional)">Project name (optional)</span>
-                  <input id="projectName" type="text" class="text-input">
+                  <input id="projectName" type="text" class="text-input input">
                 </label>
                 <details id="localHistory">
                   <summary data-i18n="Local history">Local history</summary>
                   <label>
                     <span class="sidebar-field-label" data-i18n="Snapshot note (optional)">Snapshot note (optional)</span>
-                    <input type="text" id="snapshotNote" class="text-input">
+                    <input type="text" id="snapshotNote" class="text-input input">
                   </label>
                   <button type="button" id="saveSnapshot" class="btn-secondary" data-i18n="Save a snapshot now">Save a snapshot now</button>
                   <ul id="localHistoryList"></ul>
@@ -3317,9 +3325,9 @@
         aria-modal="true"
         aria-labelledby="exportWorkbenchTitle"
       >
-        <h2 id="exportWorkbenchTitle" class="visually-hidden" data-i18n="Export workbench">Export workbench</h2>
         <div class="export-workbench-shell">
           <div class="export-workbench-topbar">
+            <h2 id="exportWorkbenchTitle" class="export-workbench-topbar-title" data-i18n="Export workbench">Export workbench</h2>
             <button id="exportWorkbenchAdvancedBtn" type="button" class="btn-secondary export-workbench-advanced-btn" aria-expanded="false" aria-controls="exportWorkbenchParams exportWorkbenchLayers" data-i18n="Advanced settings">Advanced settings</button>
             <button
               id="exportWorkbenchCloseBtn"

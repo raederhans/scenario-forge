@@ -48,13 +48,19 @@ for (const scenarioId of ["hoi4_1936", "tno_1962"]) {
     await waitForSettled(page, { scenarioId });
     await expect(page.locator("#undoBtn")).toBeDisabled();
     const box = await page.locator("#undoBtn").boundingBox();
+    const dock = await page.locator("#bottomDock").boundingBox();
     const x = box.x + box.width / 2;
     let dragIndex = 0;
 
     async function dragTo(point, expectedTarget, passes = []) {
       const hit = await page.evaluate(({ x, y }) => {
         const element = document.elementFromPoint(x, y);
-        return { tag: element.tagName, id: element.id, undo: !!element.closest("#undoBtn") };
+        return {
+          tag: element.tagName,
+          id: element.id,
+          undo: !!element.closest("#undoBtn"),
+          dockPadding: !!element.closest("#bottomDock") && !element.closest("button, input, label, summary"),
+        };
       }, point);
       expectedTarget(hit);
       const before = await renderState(page);
@@ -89,12 +95,15 @@ for (const scenarioId of ["hoi4_1936", "tno_1962"]) {
       evidence.push({ point, hit, phase: after.phase, settled: after.settled, passes });
     }
 
-    for (const y of [750, 790, 830, 850, 870]) {
-      await dragTo({ x, y }, hit => {
-        if (y === 830 || y === 850) expect(hit.undo).toBe(true);
-        else expect(hit.tag.toLowerCase()).toBe(y === 870 ? "div" : "rect");
-      });
+    // Sample the map, both edges of the disabled button and the dock padding.
+    // The dock can occupy one or two rows depending on the available map width.
+    for (const y of [dock.y - 60, dock.y - 14]) {
+      await dragTo({ x, y }, hit => expect(hit.tag.toLowerCase()).toBe("rect"));
     }
+    for (const y of [box.y + 3, box.y + box.height - 3]) {
+      await dragTo({ x, y }, hit => expect(hit.undo).toBe(true));
+    }
+    await dragTo({ x, y: dock.y + dock.height - 4 }, hit => expect(hit.dockPadding).toBe(true));
     const svgBox = await page.locator("#undoBtn svg").boundingBox();
     const svgPoint = { x: svgBox.x + svgBox.width / 2, y: svgBox.y + svgBox.height / 2 };
     const expectUndoIcon = hit => {

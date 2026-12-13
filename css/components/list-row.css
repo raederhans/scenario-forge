@@ -7,10 +7,13 @@
   border-bottom: 1px solid var(--line-1);
   border-radius: 0;
   background: transparent;
+  color: var(--ink-900);
   box-shadow: none;
 }
-:where(.list-row:hover) { background: var(--surface-sunken); }
-:where(.list-row.is-selected, .list-row.is-active, .list-row[aria-selected="true"], .list-row[aria-pressed="true"], .list-row:has(> .editor-layer-trigger.is-active)) {
+:where(.list-row:hover:not(:disabled):not([aria-disabled="true"])) {
+  background: var(--surface-raised);
+}
+:where(.list-row:is(.is-selected, .is-active, [aria-selected="true"], [aria-pressed="true"], :has(> .editor-layer-trigger.is-active)):not(:disabled):not([aria-disabled="true"])) {
   background: var(--accent-soft);
   box-shadow: inset 2px 0 0 var(--accent);
 }

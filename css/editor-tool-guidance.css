@@ -8,13 +8,21 @@
   max-width: calc(100vw - 16px);
   padding: 8px 10px;
   border-radius: var(--radius-md);
-  background: var(--ink-900);
-  color: var(--surface-raised);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--line-brass);
+  background: var(--surface-panel);
+  color: var(--ink-900);
+  box-shadow: var(--bevel), var(--shadow-2);
   font: var(--fs-xs)/1.5 var(--font-body, sans-serif);
   pointer-events: none;
 }
 .editor-tool-tooltip[hidden], .editor-brush-pan-hint[hidden] { display: none; }
-.editor-tool-tooltip kbd { border: 1px solid color-mix(in srgb, var(--surface-raised) 33%, transparent); border-radius: var(--radius-xs); padding: 0 5px; font: inherit; }
+.editor-tool-tooltip kbd {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-xs);
+  padding: 0 var(--space-1h);
+  background: var(--surface-sunken);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
 .editor-brush-pan-hint { flex: 0 0 100%; box-sizing: border-box; margin: 0; padding: 0 4px 2px; color: var(--text-secondary); font-size: var(--fs-xs); line-height: 1.5; text-align: center; }
 } /* end @layer overrides */

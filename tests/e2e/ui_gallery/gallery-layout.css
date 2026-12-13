@@ -16,7 +16,7 @@ html body.gallery-page .gallery-intro p { margin: 0; font-size: 13px; color: var
 html body.gallery-page .gallery-section {
   margin: 0 0 24px;
   padding: 12px;
-  border: 1px dashed #b9b0a0;
+  border: 1px dashed var(--line-brass);
   background: var(--surface-panel);
 }
 html body.gallery-page .gallery-heading { margin: 0 0 12px; font-size: 15px; }
@@ -27,7 +27,7 @@ html body.gallery-page .gallery-row {
   align-items: flex-start;
   gap: 12px;
   padding: 8px 0;
-  border-top: 1px dotted #d6cfc2;
+  border-top: 1px dotted var(--line-2);
 }
 html body.gallery-page .gallery-row-name {
   flex: 0 0 200px;

@@ -222,7 +222,6 @@ function initToolbar({ render } = {}) {
   const dockHandleChevron = document.getElementById("dockHandleChevron");
   const dockHandleLabel = document.getElementById("dockHandleLabel");
   const mapContainer = document.getElementById("mapContainer");
-  const selectedColorPreview = document.getElementById("selectedColorPreview");
   const selectedColorValue = document.getElementById("selectedColorValue");
   const undoBtn = document.getElementById("undoBtn");
   const redoBtn = document.getElementById("redoBtn");
@@ -1417,12 +1416,9 @@ function initToolbar({ render } = {}) {
     libraryRows.forEach((row) => {
       row.classList.toggle("is-selected", row.dataset.color === runtimeState.selectedColor);
     });
-    if (document.getElementById("customColor")) {
+    if (customColor) {
       customColor.value = runtimeState.selectedColor;
-    }
-    if (selectedColorPreview) {
-      selectedColorPreview.style.backgroundColor = runtimeState.selectedColor;
-      selectedColorPreview.setAttribute("aria-label", `${t("Selected color", "ui")}: ${runtimeState.selectedColor}`);
+      customColor.title = `${t("Custom color", "ui")} · ${customColor.value.toUpperCase()}`;
     }
     if (selectedColorValue) {
       selectedColorValue.textContent = String(runtimeState.selectedColor || "").toUpperCase();
@@ -1728,17 +1724,6 @@ function initToolbar({ render } = {}) {
       runBrushModeToggle();
     });
     brushModeBtn.dataset.bound = "true";
-  }
-
-  if (selectedColorPreview && customColor && !selectedColorPreview.dataset.bound) {
-    selectedColorPreview.addEventListener("click", () => {
-      if (typeof customColor.showPicker === "function") {
-        customColor.showPicker();
-        return;
-      }
-      customColor.click();
-    });
-    selectedColorPreview.dataset.bound = "true";
   }
 
   if (undoBtn && !undoBtn.dataset.bound) {
