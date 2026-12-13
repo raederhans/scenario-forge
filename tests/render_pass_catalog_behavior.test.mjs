@@ -24,3 +24,10 @@ test("enabled loading layers remain required and contour-only keeps its contour 
   assert.deepEqual(filterEnabledRenderPassNames(["effects", "lineEffects", "textureLabels"], { textureMode: "paper" }), ["effects"]);
   assert.deepEqual(filterEnabledRenderPassNames(["effects", "lineEffects", "textureLabels"], { textureMode: "draft_grid" }), ["lineEffects"]);
 });
+
+test("independent paper and geographic grid passes can coexist", () => {
+  const passes = ["effects", "lineEffects", "textureLabels"];
+  assert.deepEqual(filterEnabledRenderPassNames(passes, { textureSurfaceEnabled: true, textureGridMode: "graticule" }), passes);
+  assert.deepEqual(filterEnabledRenderPassNames(passes, { textureSurfaceEnabled: true, textureGridMode: "draft_grid" }), ["effects", "lineEffects"]);
+  assert.deepEqual(filterEnabledRenderPassNames(passes, { textureSurfaceEnabled: false, textureGridMode: "none" }), []);
+});

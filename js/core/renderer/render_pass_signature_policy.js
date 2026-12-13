@@ -240,17 +240,19 @@ export function createRenderPassSignaturePolicy(runtimeState, {
       ].join("::");
     }
     if (passName === "effects") {
+      const cfg = normalizeTextureStyleConfig(runtimeState.styleConfig?.texture);
       return [
         transformSignature,
         getPassTopologyRevision(passName),
-        stableJson(normalizeTextureStyleConfig(runtimeState.styleConfig?.texture || {})),
+        stableJson({ material: cfg.surfaceMaterial, opacity: cfg.surfaceOpacity, sphereClip: cfg.sphereClip, paper: cfg.paper }),
       ].join("::");
     }
     if (passName === "lineEffects") {
+      const cfg = normalizeTextureStyleConfig(runtimeState.styleConfig?.texture);
       return [
         transformSignature,
         getPassTopologyRevision(passName),
-        stableJson(normalizeTextureStyleConfig(runtimeState.styleConfig?.texture || {})),
+        stableJson({ mode: cfg.gridMode, opacity: cfg.gridOpacity, sphereClip: cfg.sphereClip, grid: cfg.gridMode === "draft_grid" ? cfg.draftGrid : cfg.graticule }),
       ].join("::");
     }
     if (passName === "contextBase") {
@@ -368,10 +370,11 @@ export function createRenderPassSignaturePolicy(runtimeState, {
       ].join("::");
     }
     if (passName === "textureLabels") {
+      const cfg = normalizeTextureStyleConfig(runtimeState.styleConfig?.texture);
       return [
         transformSignature,
         getPassTopologyRevision(passName),
-        stableJson(normalizeTextureStyleConfig(runtimeState.styleConfig?.texture || {})),
+        stableJson({ mode: cfg.gridMode, opacity: cfg.gridOpacity, sphereClip: cfg.sphereClip, graticule: cfg.graticule }),
       ].join("::");
     }
     if (passName === "dayNight") {
