@@ -1,3 +1,4 @@
+import { getUtcDayOfYear as dayOfYear, getSolarDeclinationRadians as solarDeclination, subsolarLongitudeAt } from "./solar_geometry.js";
 import { requireFunctionFrom } from "./require_function.js";
 import { createDayNightMask } from "./day_night_mask.js";
 
@@ -66,12 +67,6 @@ export function createDayNightRuntimeOwner({
     return `${year}-${month}-${day}`;
   }
 
-  function getUtcDayOfYear(date = createDate()) {
-    const yearStart = Date.UTC(date.getUTCFullYear(), 0, 1);
-    const todayUtc = Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
-    return Math.max(1, Math.floor((todayUtc - yearStart) / 86_400_000) + 1);
-  }
-
   function getCurrentUtcMinutesFromDate(date = createDate()) {
     return date.getUTCHours() * 60 + date.getUTCMinutes();
   }
@@ -108,21 +103,12 @@ export function createDayNightRuntimeOwner({
     return `${dayKey}|manual-day`;
   }
 
-  function getSolarDeclinationRadians(
-    date = createDate(),
-    utcMinutes = getCurrentUtcMinutesFromDate(date),
-  ) {
-    const dayOfYear = getUtcDayOfYear(date);
-    const gamma = (2 * Math.PI / 365) * (dayOfYear - 1 + ((utcMinutes / 60) - 12) / 24);
-    return (
-      0.006918
-      - 0.399912 * Math.cos(gamma)
-      + 0.070257 * Math.sin(gamma)
-      - 0.006758 * Math.cos(2 * gamma)
-      + 0.000907 * Math.sin(2 * gamma)
-      - 0.002697 * Math.cos(3 * gamma)
-      + 0.00148 * Math.sin(3 * gamma)
-    );
+  function getUtcDayOfYear(date = createDate()) {
+    return dayOfYear(date);
+  }
+
+  function getSolarDeclinationRadians(date = createDate(), utcMinutes = getCurrentUtcMinutesFromDate(date)) {
+    return solarDeclination(date, utcMinutes);
   }
 
   function getCurrentSolarState(config = getDayNightStyleConfig(), now = createDate()) {
@@ -133,7 +119,7 @@ export function createDayNightRuntimeOwner({
         ? getCycleUtcMinutes(config, now)
         : clamp(Math.round(Number(config.manualUtcMinutes) || 0), 0, 24 * 60 - 1);
     const declinationDeg = getSolarDeclinationRadians(now, utcMinutes) * (180 / Math.PI);
-    const subsolarLongitude = normalizeLongitude(180 - (utcMinutes / 4));
+    const subsolarLongitude = normalizeLongitude(subsolarLongitudeAt(utcMinutes));
     return {
       now,
       utcMinutes,

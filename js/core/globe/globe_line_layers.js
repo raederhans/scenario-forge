@@ -1,8 +1,3 @@
-import { isRegionalScenario } from "../scenario/scenario_region.js";
-import {
-  getRiverVisibilityProfile, getRiverZoomStyleFactors, RIVER_MIN_ZOOM,
-} from "../renderer/river_layer_render_owner.js";
-
 function finiteNumber(value, fallback) {
   const number = Number(value);
   return Number.isFinite(number) ? number : fallback;
@@ -79,48 +74,4 @@ export function createGlobeSubdivisions(state, getInternalBorderStrokeColor) {
       .filter(stroke => stroke.geometry.coordinates.length);
   }
   return { enabled, forCountry, addClassified, strokes };
-}
-
-export async function collectGlobeRivers(state, { getDashPattern, collect, checkSlice }) {
-  // Regional maps require a member polygon clip; the global river collection
-  // alone would draw across their ocean-only backdrop.
-  if (!state.showRivers || isRegionalScenario(state.activeScenarioManifest)) return [];
-  const features = state.riversData?.features || state.contextLayerExternalDataByName?.rivers?.features;
-  if (!features?.length) return [];
-  const style = state.styleConfig?.rivers || {};
-  const core = readStroke(style, "#3b82f6", 0.88, 0.5);
-  if (!core.width || !core.alpha) return [];
-  const halo = safeColor(style.outlineColor, "#e2efff");
-  const haloWidth = Math.min(3, Math.max(0, finiteNumber(style.outlineWidth, 0.25)));
-  const dash = getDashPattern?.(style.dashStyle, core.width);
-  const groups = new Map();
-  for (let i = 0; i < features.length; i++) {
-    if ((i & 255) === 0) await checkSlice();
-    const feature = features[i];
-    const profile = getRiverVisibilityProfile(feature);
-    if (!profile.firstBucket || !feature.geometry) continue;
-    const key = [profile.firstBucket, profile.classKind, profile.widthFactor].join("/");
-    if (!groups.has(key)) groups.set(key, { profile, meshes: [] });
-    groups.get(key).meshes.push(feature.geometry);
-  }
-  const outlines = [], cores = [];
-  for (const { profile, meshes } of groups.values()) {
-    const coordinates = await collect(meshes);
-    if (!coordinates.length) continue;
-    const minZoom = RIVER_MIN_ZOOM[profile.firstBucket];
-    const zoom = getRiverZoomStyleFactors(minZoom);
-    const line = {
-      geometry: { type: "MultiLineString", coordinates },
-      ...(minZoom > 1 ? { minZoom } : {}),
-      ...(dash?.length ? { dash } : {}),
-    };
-    const width = Math.min(core.width, 4) * profile.widthFactor * zoom.coreWidthFactor;
-    const alpha = core.alpha * profile.opacityFactor;
-    const outline = haloWidth * profile.outlineFactor * zoom.outlineWidthFactor;
-    if (outline > 0) outlines.push({
-      ...line, color: halo, width: width + 2 * outline, alpha: alpha * zoom.outlineAlphaFactor,
-    });
-    cores.push({ ...line, color: core.color, width, alpha: alpha * zoom.coreAlphaFactor });
-  }
-  return [...outlines, ...cores];
 }

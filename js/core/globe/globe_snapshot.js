@@ -3,10 +3,15 @@ import { getMapDataBoundary } from "../map_data_boundary.js";
 import { BLANK_OWNERLESS_FEATURE_FILL_COLOR } from "../renderer/color_resolution_strategy.js";
 import { PHYSICAL_ATLAS_DETAIL_LAYER } from "../renderer/physical_atlas_lod_policy.js";
 import { getScenarioRegion } from "../scenario/scenario_region.js";
+import { getScenarioWaterYear, isLakeRegion, isLakeVisibleInScenarioYear } from "../renderer/effective_water_regions.js";
 import { collectGlobeBorders } from "./globe_borders.js";
+import { collectGlobeRivers } from "./globe_rivers.js";
+import { associateGlobeLagoons, lakeViewId, lakeViewIds, loadGlobeLagoons } from "./globe_lakes.js";
+import { connectRiverOutlets } from "./globe_river_outlets.js";
 import { createGlobePhysicalLayer } from "./globe_physical.js";
 import { collectGlobeCountryLabels } from "./globe_country_labels.js";
 import { collectGlobeCities } from "./globe_cities.js";
+import { globeMonuments, loadGlobeSettlements } from "./globe_settlements.js";
 import { collectGlobeTransport, ensureGlobeTransport } from "./globe_transport.js";
 
 function layerFeatures(payloads) {
@@ -35,10 +40,10 @@ function captureAnnotations(state, helpers, countries, cities, points) {
   };
 }
 
-async function loadVisibleLayers(state) {
+async function loadVisibleLayers(state, signal) {
   if (!state.ensureContextLayerDataFn) return;
-  const layers = [];
-  if (state.showRivers && !state.riversData?.features && !getScenarioRegion(state.activeScenarioManifest)) {
+  const layers = ["lakes"];
+  if (state.showRivers && !state.riversData?.features) {
     layers.push("rivers");
   }
   const physical = state.styleConfig?.physical;
@@ -47,7 +52,7 @@ async function loadVisibleLayers(state) {
     if (physical.hillshadeOpacity > 0) layers.push("physical_hillshade");
   }
   const missing = layers.filter(key => !state.contextLayerExternalDataByName?.[key]?.features);
-  if (missing.length) await state.ensureContextLayerDataFn(missing, { reason: "globe-preview", renderNow: false });
+  if (missing.length) await state.ensureContextLayerDataFn(missing, { reason: "globe-preview", renderNow: false, signal });
 }
 
 // Chunk promotion can leave the editor holding only a viewport. Read the
@@ -66,17 +71,22 @@ async function loadSources(state, helpers) {
   };
 }
 
-function waterEntry(feature, helpers) {
-  const { opacity } = helpers.getWaterRegionDefaultStyle(feature);
-  if (!(opacity > 0)) return null;
+function waterGeometry(feature, helpers) {
   const geometries = helpers.collectSafeWaterRegionGeometryParts(feature)
     .map((part) => part.type === "Feature" ? part.geometry : part);
   if (!geometries.length) return null;
-  const id = helpers.getFeatureId(feature);
+  return { type: "Feature", geometry: { type: "GeometryCollection", geometries } };
+}
+
+function waterEntry(feature, geometry, id, inlandWater, helpers) {
+  const { opacity } = helpers.getWaterRegionDefaultStyle(feature);
+  if (!(opacity > 0)) return null;
   return {
-    feature: { type: "Feature", geometry: { type: "GeometryCollection", geometries } },
+    id,
+    feature: geometry,
     fillColor: helpers.getWaterRegionColor(id, feature),
-    oceanSurface: helpers.useGlobeOceanSurface?.(feature, id),
+    oceanSurface: inlandWater ? false : helpers.useGlobeOceanSurface?.(feature, id),
+    ...(inlandWater ? { inlandWater } : {}),
     alpha: opacity,
   };
 }
@@ -91,10 +101,11 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
   checkScene();
   const center = helpers.captureProjectView()?.center;
   const oceanColor = helpers.getOceanBaseFillColor();
-  const [sources, bathymetry] = await Promise.all([
+  const [sources, bathymetry, lagoons] = await Promise.all([
     loadSources(state, helpers),
     helpers.getGlobeBathymetry?.(oceanColor),
-    loadVisibleLayers(state),
+    loadGlobeLagoons(state, signal),
+    loadVisibleLayers(state, signal),
     ensureGlobeTransport(state, { signal }),
   ]);
   checkScene();
@@ -143,30 +154,77 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
   const landCount = entries.length;
   await pause();
   const { classification, coastMesh } = helpers.getReadyContours();
-  const [borders, countries, cities, transport] = await Promise.all([
+  const [borders, countries, cities, transport, rivers] = await Promise.all([
     collectGlobeBorders(state, entries, {
       signal, coastMesh, classification: neutralizedShell ? null : classification,
       resolveClassifiedBorderFeature: helpers.resolveClassifiedBorderFeature,
       getInternalBorderStrokeColor: helpers.getInternalBorderStrokeColor,
-      getDashPattern: helpers.getDashPattern,
     }),
     helpers.getGlobeCountrySource ? collectGlobeCountryLabels(state, helpers, entries, { signal }) : [],
     collectGlobeCities(state, helpers, { signal }),
     collectGlobeTransport(state, helpers, { signal }),
+    collectGlobeRivers(state, { signal, getDashPattern: helpers.getDashPattern }),
   ]);
   checkScene();
   const annotations = captureAnnotations(state, helpers, countries, cities, transport.points);
 
+  const hiddenSurfaceWater = [];
+  const inlandWaterEntries = [];
+  const scenarioYear = getScenarioWaterYear(state);
   const lakeIds = new Set((state.contextLayerExternalDataByName?.lakes?.features || []).map(helpers.getFeatureId));
-  for (const feature of helpers.getEffectiveWaterRegionFeatures(atlantropa, sources.water)) {
+  const water = helpers.getEffectiveWaterRegionFeatures(atlantropa, sources.water);
+  const bankColor = entries.find(entry => entry.id === "ATLPRV_18238")?.fillColor || helpers.landFill;
+  for (const [feature, lagoon] of associateGlobeLagoons(water, lagoons, helpers.getFeatureId)) {
     if (performance.now() - sliceStart >= 6) await pause();
-    if ((!state.showWaterRegions && !lakeIds.has(helpers.getFeatureId(feature))) || !helpers.isWaterRegionRenderable(feature)) continue;
-    const entry = waterEntry(feature, helpers);
-    if (entry) entries.push(entry);
+    const inlandWater = !!lagoon || isLakeRegion(feature);
+    if (inlandWater && !isLakeVisibleInScenarioYear(feature, scenarioYear)) continue;
+    const geometry = waterGeometry(feature, helpers);
+    if (!geometry) continue;
+    const id = helpers.getFeatureId(feature);
+    const baseLake = inlandWater && (lagoon || lakeIds.has(id) || feature.properties?.render_as_base_geography === true);
+    const visible = (state.showWaterRegions || baseLake) && helpers.isWaterRegionRenderable(feature);
+    // The source polygon supplies geometry and the original id carries
+    // saved paint. Apply the lagoon's lake style to its default color.
+    const styleFeature = lagoon || feature;
+    const entry = visible && waterEntry(styleFeature, geometry, id, inlandWater, helpers);
+    if (entry && inlandWater) {
+      entry.lakeView = lakeViewId(lagoon ? helpers.getFeatureId(lagoon) : id);
+      if (entry.lakeView === "ravenna") {
+        entry.bankSupport = { widthKm: 5, color: bankColor };
+        entry.shoreAnchor = lagoon?.properties.shoreAnchor;
+      }
+      if (entry.lakeView === "congo") entry.bankSupport = { widthKm: 6, color: helpers.landFill };
+      inlandWaterEntries.push(entry);
+    } else if (entry) entries.push(entry);
+    else hiddenSurfaceWater.push(geometry);
   }
+  // Inland basin geometry can overlap the edge of a broad marine overlay.
+  for (const entry of inlandWaterEntries) entries.push(entry);
   checkScene();
+  let settlements;
   return {
-    oceanColor, entries, borders, center, bathymetry, landCount, annotations, transport: transport.strokes,
+    oceanColor, entries, borders, rivers: connectRiverOutlets(rivers, borders),
+    center, bathymetry, landCount, annotations, transport: transport.strokes,
+    hiddenSurfaceWater, scenarioId: activeScenarioId,
+    hasInlandWater: inlandWaterEntries.length > 0,
+    waterViews: lakeViewIds(inlandWaterEntries),
+    monuments: globeMonuments(state),
+    loadSettlements: async ({ signal: viewSignal } = {}) => {
+      viewSignal?.throwIfAborted();
+      checkScene();
+      // The annotations and terrain bake share one city index. A camera
+      // change can abandon its own result without resetting the source.
+      settlements ??= loadGlobeSettlements(state, helpers, { signal }).catch(error => {
+        settlements = null;
+        throw error;
+      });
+      const result = await settlements;
+      viewSignal?.throwIfAborted();
+      checkScene();
+      return result;
+    },
+    bookmarkDate: state.activeScenarioManifest?.bookmark_date,
+    dayNight: { ...state.styleConfig?.dayNight },
     drawPhysical: createGlobePhysicalLayer(state, helpers),
     regional: !!getScenarioRegion(state.activeScenarioManifest),
     scenarioName: state.activeScenarioManifest?.display_name || activeScenarioId,

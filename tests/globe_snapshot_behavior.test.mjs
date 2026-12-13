@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { collectGlobeSnapshot } from "../js/core/globe/globe_snapshot.js";
 
@@ -122,14 +123,64 @@ test("globe preserves water overrides and requests only visible, missing geograp
   helpers.getGlobeBathymetry = async (color) => color === "#335566" ? bathymetry : null;
   helpers.useGlobeOceanSurface = (_, id) => id === "sea";
   const shot = await collectGlobeSnapshot(state, helpers);
-  assert.deepEqual(requests, [[["rivers"], false]]);
+  assert.deepEqual(requests, [[["lakes", "rivers"], false]]);
   assert.equal(shot.bathymetry, bathymetry);
   assert.deepEqual(shot.entries.slice(shot.landCount).map(w => w.oceanSurface), [false, false, true]);
   state.showRivers = false;
   state.showPhysical = false;
-  state.contextLayerExternalDataByName = {};
+  state.contextLayerExternalDataByName = { lakes: { features: [] } };
   await collectGlobeSnapshot(state, helpers);
   assert.equal(requests.length, 1);
+});
+
+test("the lakes snapshot respects reservoir dates and keeps the engineering lagoon independent of river ink", async t => {
+  const { state, helpers, sources } = harness();
+  const geo = JSON.parse(readFileSync(new URL("../data/scenarios/tno_1962/atlantropa_geography.geojson", import.meta.url)));
+  const load = t.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => geo }));
+  state.activeScenarioId = "tno_1962";
+  state.activeScenarioManifest.bookmark_date = "1962.1.1";
+  state.showWaterRegions = false;
+  state.showRivers = false;
+  state.atlantropaLayers = { hydrology: false };
+  state.styleConfig.rivers = { width: 0 };
+  const named = (id, properties) => Object.assign(feature(id), { properties: { id, water_type: "lake", ...properties } });
+  const lagoon = geo.features.find(f => f.properties.id === "ravenna");
+  sources.water[0].features = [
+    named("congo_lake", { render_as_base_geography: true }),
+    named("ne_lake_1159125055", { render_as_base_geography: true, water_type: "reservoir", year_built: 1959 }),
+    named("ne_lake_1159125095", { render_as_base_geography: true, water_type: "reservoir", year_built: 1970 }),
+    { ...lagoon, properties: { id: lagoon.properties.surface_id, water_type: "sea" } },
+  ];
+  helpers.useGlobeOceanSurface = () => true;
+  helpers.getWaterRegionColor = (id) => id === "congo_lake" ? "#aabbcc" : "#3299ee";
+  const before = structuredClone(state);
+  const snap = await collectGlobeSnapshot(state, helpers);
+  assert.deepEqual(state, before);
+  assert.ok(snap.hasInlandWater);
+  assert.deepEqual(snap.waterViews, ["congo", "kariba", "ravenna"]);
+  const waters = snap.entries.slice(snap.landCount);
+  assert.equal(waters.length, 3);
+  assert.ok(waters.every(entry => entry.inlandWater && !entry.oceanSurface));
+  assert.equal(waters[0].fillColor, "#aabbcc");
+  assert.equal(waters[2].id, lagoon.properties.surface_id);
+  assert.deepEqual(waters[2].feature.geometry.geometries, [lagoon.geometry]);
+  assert.ok(waters[2].bankSupport.widthKm > 0);
+  assert.equal(snap.rivers, null);
+  state.showScenarioAtlantropa = false;
+  const withoutEngineering = await collectGlobeSnapshot(state, helpers);
+  assert.deepEqual(withoutEngineering.waterViews, ["congo", "kariba"]);
+  assert.equal(load.mock.callCount(), 1);
+});
+
+test("terrain annotations and historical habitat share one settled city query", async () => {
+  const { state, helpers } = harness();
+  const snapshot = await collectGlobeSnapshot(state, helpers);
+  const [markers, footprints] = await Promise.all([snapshot.loadSettlements(), snapshot.loadSettlements()]);
+  assert.equal(markers, footprints);
+  assert.deepEqual(markers.query({ zoom: 30, center: [0, 0] }), { cities: [], landmarks: [] });
+  await assert.rejects(snapshot.loadSettlements({ signal: AbortSignal.abort() }), { name: "AbortError" });
+  state.sceneGeneration++;
+  await assert.rejects(snapshot.loadSettlements(), /changed/);
 });
 
 test("blank maps ignore inferred shell colors and contours but keep actual paint and assignments", async () => {

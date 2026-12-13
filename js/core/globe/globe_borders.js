@@ -7,7 +7,7 @@ import { buildGlobalCoastlineMesh } from "../renderer/border_mesh_source_selecti
 import { getPackedLineMesh } from "../renderer/packed_line_mesh.js";
 import { isPoliticalBorderEnabled, separatesPoliticalBorders } from "../renderer/political_border_policy.js";
 import { buildRegionalMemberCoastline } from "../renderer/regional_backdrop.js";
-import { collectGlobeRivers, createGlobeSubdivisions, readStroke } from "./globe_line_layers.js";
+import { createGlobeSubdivisions, readStroke } from "./globe_line_layers.js";
 
 const COORD_SCALE = 1e7;
 const DATELINE = 180 * COORD_SCALE;
@@ -253,12 +253,12 @@ function getCoastMeshes(state, coastMesh) {
 }
 
 export async function collectGlobeBorders(state, entries, {
-  signal, classification, coastMesh, resolveClassifiedBorderFeature, getInternalBorderStrokeColor, getDashPattern,
+  signal, classification, coastMesh, resolveClassifiedBorderFeature, getInternalBorderStrokeColor,
 } = {}) {
   signal?.throwIfAborted();
   const checkSlice = createSliceCheck(signal);
   const collect = meshes => collectLines(meshes, checkSlice);
-  const borders = await collectGlobeRivers(state, { getDashPattern, collect, checkSlice });
+  const borders = [];
   const subdivisions = createGlobeSubdivisions(state, getInternalBorderStrokeColor);
   const boundary = readStroke(state.styleConfig?.empireBorders, "#4b5563", 0.9);
   const coast = readStroke(state.styleConfig?.coastlines, "#333333", 0.8);
@@ -268,11 +268,12 @@ export async function collectGlobeBorders(state, entries, {
   const separated = separatesPoliticalBorders(state);
   const hasCompleteClassification = !state.activeScenarioManifest?.detail_chunk_manifest_url
     || state.scenarioPoliticalChunkData?.globalCoverage === true;
-  const meshes = coast.alpha && coast.width
+  // Outlet placement still needs the physical coast when its ink is hidden.
+  const meshes = (coast.alpha && coast.width) || state.showRivers
     ? getCoastMeshes(state, hasCompleteClassification ? coastMesh : null) : [];
-  const add = (coordinates, style, widthScale, opacityScale) => {
+  const add = (coordinates, style, widthScale, opacityScale, coastline = false) => {
     if (coordinates.length) borders.push({
-      geometry: { type: "MultiLineString", coordinates },
+      geometry: { type: "MultiLineString", coordinates }, ...(coastline ? { coastline: true } : {}),
       color: style.color, width: style.width * widthScale, alpha: style.alpha * opacityScale,
     });
   };
@@ -295,7 +296,7 @@ export async function collectGlobeBorders(state, entries, {
     add(paint, boundary, separated ? 0.65 : 0.95, separated ? 0.5 : 1);
     add(country, boundary, 0.6, 0.68);
   }
-  if (meshes.length) add(await collect(meshes), coast, 0.8, 0.875);
+  if (meshes.length) add(await collect(meshes), coast, 0.8, 0.875, true);
   signal?.throwIfAborted();
   return borders;
 }

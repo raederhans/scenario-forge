@@ -3,9 +3,12 @@ import { captureGlobeSnapshot, ensurePaintContoursReady } from "../../core/map_r
 import { createTerritoryTools, describeTerritory } from "../territory_tools.js";
 import { pageResourceBudget } from "../../core/runtime_resource_budget.js";
 import { bakeGlobe } from "../../core/globe/globe_baker.js";
-import { GLOBE_MAX_ZOOM, GLOBE_MIN_ZOOM } from "../../core/globe/globe_camera.js";
+import { GLOBE_MAX_ZOOM, GLOBE_MIN_ZOOM, GLOBE_TERRAIN_MAX_ZOOM } from "../../core/globe/globe_camera.js";
 import { createGlobeView } from "../../core/globe/globe_view.js";
 import { createGlobeBrush } from "../../core/globe/globe_brush.js";
+import { createGlobeCinemaPanel } from "./globe_cinema_panel.js";
+import { createGlobeEnvironmentPanel } from "./globe_environment_panel.js";
+import { createGlobeTerrainPanel } from "./globe_terrain_panel.js";
 import { createGlobeBrushPanel } from "./globe_brush_panel.js";
 import { createButton } from "../components/button.js";
 import { createUiIcon } from "../components/ui_icons.js";
@@ -38,9 +41,12 @@ function buildPreview() {
   const paintBtn = control("globePaintBtn", "Paint parcels", "paint", true);
   paintBtn.setAttribute("aria-pressed", "false");
   const editing = element("div", "globe-actions");
-  editing.append(paintBtn, badge);
+  const terrainBtn = control("globeTerrainBtn", "Terrain view", "physical", true);
+  terrainBtn.setAttribute("aria-pressed", "false");
+  const cinemaBtn = control("globeCinemaBtn", "Cinema mode", "film", true);
+  editing.append(terrainBtn, cinemaBtn, paintBtn, badge);
   badge.setAttribute("aria-expanded", "false");
-  badge.disabled = paintBtn.disabled = true;
+  terrainBtn.disabled = cinemaBtn.disabled = badge.disabled = paintBtn.disabled = true;
   header.append(back, title, editing);
 
   const stage = element("div", "globe-stage");
@@ -68,6 +74,7 @@ function buildPreview() {
   const footer = element("footer", "globe-footer");
   const help = element("span", "globe-hint", t("Click a country for details · Drag to rotate · Scroll to zoom", "ui"));
   const controls = element("div", "globe-controls");
+  const environmentBtn = control("globeEnvironmentBtn", "Environment", "daynight", true);
   const labels = control("globeLabelsBtn", "Labels", "country-names", true);
   const transport = control("globeTransportBtn", "Transport", "transport", true);
   transport.setAttribute("aria-controls", canvas.id + " " + overlay.id);
@@ -79,11 +86,11 @@ function buildPreview() {
   const percent = element("span", "globe-percent");
   const plus = control("globeZoomIn", "Zoom in", "plus");
   const reset = control("globeResetBtn", "Reset View", "reset-view", true);
-  controls.append(labels, transport, minus, percent, plus, reset);
+  controls.append(environmentBtn, labels, transport, minus, percent, plus, reset);
   footer.append(help, controls);
   footer.hidden = true;
   dialog.append(header, stage, footer);
-  return { dialog, stage, title, badge, paintBtn, back, canvas, overlay, hover, help, labels, transport, notice, status, progress, footer, minus, percent, plus, reset };
+  return { dialog, stage, title, badge, paintBtn, terrainBtn, cinemaBtn, back, canvas, overlay, hover, help, environmentBtn, labels, transport, notice, status, progress, footer, minus, percent, plus, reset };
 }
 
 function textureWidth(view) {
@@ -100,13 +107,17 @@ async function uploadSnapshot(snapshot, view, signal, onProgress, refresh = fals
     let surface;
     try {
       pageResourceBudget.update(resource, { bitmaps: width * width * 2 });
-      surface = await bakeGlobe(snapshot, { width, signal, onProgress, depth: view.depth });
+      surface = await bakeGlobe(snapshot, {
+        width, signal, onProgress, depth: view.depth,
+        onSurfaceMask: refresh ? undefined : view.environment.setMask,
+      });
       signal.throwIfAborted();
       if (refresh) await view.refresh(snapshot, surface, signal);
       else view.setTexture(surface);
       return;
     } catch (error) {
       if (signal.aborted || width <= 2048 || !surface) throw error;
+      if (!refresh) view.environment.compact();
       width = 2048;
     } finally {
       if (surface) surface.width = surface.height = 0;
@@ -121,7 +132,7 @@ export function openGlobePreview(trigger) {
   const controller = new AbortController();
   const { signal } = controller;
   const ownEdits = new WeakSet();
-  let view, snapshot, tools, brush, brushPanel, refreshJob, refreshTimer;
+  let view, snapshot, tools, brush, brushPanel, environmentPanel, terrainPanel, cinemaPanel, refreshJob, refreshTimer;
   function stopRefresh() {
     clearTimeout(refreshTimer);
     refreshJob?.abort();
@@ -143,7 +154,7 @@ export function openGlobePreview(trigger) {
     if (signal.aborted) return;
     release();
     console.warn("[globe]", error);
-    ui.paintBtn.disabled = ui.badge.disabled = true;
+    ui.terrainBtn.disabled = ui.cinemaBtn.disabled = ui.paintBtn.disabled = ui.badge.disabled = true;
     ui.stage.querySelector(".globe-brush")?.remove();
     ui.dialog.dataset.stage = "error";
     ui.canvas.hidden = ui.overlay.hidden = ui.footer.hidden = ui.progress.hidden = true;
@@ -155,15 +166,28 @@ export function openGlobePreview(trigger) {
     fail(error, "Globe preview requires WebGL 2. Check hardware acceleration and try again.");
   }
   ui.back.addEventListener("click", close);
+  ui.dialog.addEventListener("close", () => {
+    if (ui.dialog.isConnected) close();
+  }, { once: true });
+  function dismissPreviewLayer() {
+    return cinemaPanel?.escape() || environmentPanel?.hide(true) || terrainPanel?.leave();
+  }
   ui.dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     if (event.target !== ui.dialog) return;
+    if (dismissPreviewLayer()) return;
     if (view?.cancelStroke()) return;
     if (view?.cancelArea() && (tools?.selectionShape || !tools?.mode)) return;
     if (brush?.tool) brush.useTool("");
     else if (tools?.mode) tools.escape();
     else close();
   });
+  function syncEditing() {
+    const editing = !!brush?.tool || tools?.mode === "edit";
+    if (editing) environmentPanel?.hide();
+    ui.terrainBtn.disabled = ui.cinemaBtn.disabled = ui.environmentBtn.disabled = editing;
+    view?.environment.setEditing(editing);
+  }
   function switchBrush(tool) {
     if (!brush || tools?.busy || signal.aborted) return;
     view.cancelArea();
@@ -175,7 +199,23 @@ export function openGlobePreview(trigger) {
   // out of the preview as well, including undo, save and pending tool actions.
   ui.dialog.addEventListener("keydown", event => {
     event.stopPropagation();
-    if (event.defaultPrevented || event.target.closest("input,select") || event.isComposing) return;
+    if (event.defaultPrevented || event.isComposing) return;
+    // Handle nested exits before a native dialog cancel, which may no longer
+    // be cancelable after consecutive Escape presses.
+    if (event.key === "Escape" && (cinemaPanel?.active || terrainPanel?.active)) {
+      event.preventDefault();
+      if (!event.repeat) dismissPreviewLayer();
+      return;
+    }
+    if (event.target.closest("input,select")) return;
+    if (cinemaPanel?.active) {
+      if (event.key === " " && event.target === ui.canvas) {
+        event.preventDefault();
+        if (!event.repeat) cinemaPanel.toggle();
+      }
+      return;
+    }
+    if (terrainPanel?.active) return;
     const key = event.key.toLowerCase();
     if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.repeat && event.target === ui.canvas) {
       const tool = { b: "paint", e: "erase", i: "sample" }[key];
@@ -281,7 +321,7 @@ export function openGlobePreview(trigger) {
     const hasOverlay = !ui.labels.hidden || points.length > 0;
     brush = createGlobeBrush({
       ownEdits, getSnapshot: () => snapshot, onColors: colors => view?.setBrushColors(colors),
-      onChange: scheduleRefresh, onState: () => brushPanel.render(),
+      onChange: scheduleRefresh, onState: () => { brushPanel.render(); syncEditing(); },
     });
     try {
       view = createGlobeView(ui.canvas, {
@@ -296,7 +336,8 @@ export function openGlobePreview(trigger) {
         onZoom(zoom) {
           ui.percent.textContent = Math.round(zoom * 100) + "%";
           ui.minus.disabled = zoom <= GLOBE_MIN_ZOOM;
-          ui.plus.disabled = zoom >= GLOBE_MAX_ZOOM;
+          // The first zoom notification precedes createGlobeView's return.
+          ui.plus.disabled = zoom >= (view?.terrain.active ? GLOBE_TERRAIN_MAX_ZOOM : GLOBE_MAX_ZOOM);
         },
       });
     } catch (error) {
@@ -307,20 +348,31 @@ export function openGlobePreview(trigger) {
     ui.status.textContent = t("Baking globe…", "ui");
     await uploadSnapshot(snapshot, view, signal, (value) => { ui.progress.value = value; });
     signal.throwIfAborted();
+    environmentPanel = createGlobeEnvironmentPanel(ui, view.environment, signal);
     brushPanel = createGlobeBrushPanel(ui, brush);
     tools = createTerritoryTools({
       mount: ui.stage, trigger: ui.badge, focus: ui.canvas, host: ui.dialog, ownEdits,
       cancelArea: () => view?.cancelArea(),
       getSnapshot: () => snapshot, onSelection: (ids, preview) => view.setSelection(ids, preview), onChange: refreshGlobe,
       onMode: (mode, previewing, shape) => {
-        if (brush.tool) return;
+        syncEditing();
+        if (brush.tool || terrainPanel?.active) return;
         ui.help.textContent = t(shape ? "Parcels are selected by their center · Scroll to zoom"
           : previewing ? "Drag to rotate · Scroll to zoom · Esc cancel preview"
           : mode === "edit" ? "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools"
           : "Click a country for details · Drag to rotate · Scroll to zoom", "ui");
       },
     });
-    ui.badge.disabled = ui.paintBtn.disabled = false;
+    function prepareViewingMode() {
+      environmentPanel.hide();
+      view.cancelArea();
+      // A country dossier can still be loading while tools.mode is empty.
+      // Invalidate its request and clear any selection before changing views.
+      if (!terrainPanel?.active) tools.close();
+    }
+    terrainPanel = createGlobeTerrainPanel(ui, view, signal, prepareViewingMode);
+    cinemaPanel = createGlobeCinemaPanel(ui, view, signal, prepareViewingMode);
+    ui.terrainBtn.disabled = ui.cinemaBtn.disabled = ui.badge.disabled = ui.paintBtn.disabled = false;
     ui.canvas.hidden = ui.footer.hidden = false;
     ui.overlay.hidden = !hasOverlay;
     ui.notice.hidden = true;

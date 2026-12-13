@@ -127,17 +127,20 @@ function viewHarness(t, snapshot, brush, getSelectionShape) {
   const noop = () => {};
   const frames = new Set();
   const win = Object.assign(new EventTarget(), {
+    setTimeout: noop, clearTimeout: noop, matchMedia: () => new EventTarget(),
     requestAnimationFrame(fn) { frames.add(fn); return fn; },
     cancelAnimationFrame(fn) { frames.delete(fn); },
   });
   const tick = time => { for (const fn of [...frames]) if (frames.delete(fn)) fn(time); };
   const flush = () => { while (frames.size) tick(); };
-  const uploads = [], colors = [], disposals = [], fills = [];
+  const volumes = [], uploads = [], colors = [], disposals = [], fills = [];
   const gl = new Proxy({
     MAX_TEXTURE_SIZE: 1, NO_ERROR: 0, getError: () => 0, isContextLost: () => false,
     getParameter: key => key === 1 ? 4096 : [4096, 4096], getProgramParameter: () => true,
     createShader: () => ({}), createProgram: () => ({}), createTexture: () => ({}),
-    uniform4f(_, ...color) { colors.push(color); },
+    getUniformLocation: (_, name) => name,
+    uniform4f(name, ...color) { if (name === "previewColor") colors.push(color); },
+    texImage3D(...args) { volumes.push(args.at(-1)); },
     texImage2D(...args) { uploads.push(args.at(-1)); },
     deleteTexture(texture) { disposals.push(texture); },
   }, { get: (obj, key) => obj[key] ?? noop });
@@ -162,6 +165,8 @@ function viewHarness(t, snapshot, brush, getSelectionShape) {
     clientWidth: 600, clientHeight: 500, getContext: () => gl, setPointerCapture: noop,
     getBoundingClientRect: () => ({ left: 30, top: 40, width: 600, height: 500 }),
   });
+  gl.canvas = canvas;
+  canvas.ownerDocument = Object.assign(new EventTarget(), canvas.ownerDocument);
   const pointer = (type, x, id = 1, options = {}) => canvas.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), {
     pointerId: id, clientX: 30 + x, clientY: 290, button: 0, ...options,
   }));
@@ -180,7 +185,7 @@ function viewHarness(t, snapshot, brush, getSelectionShape) {
   view.setTexture(source);
   flush();
   return { view, source, pointer, flush, tick, layer, marquee, lasso, picked, hovered, areas, areaModifiers, initial,
-    uploads, colors, disposals, fills, canvas, win, zooms };
+    volumes, uploads, colors, disposals, fills, canvas, win, zooms };
 }
 
 test("fractional pointer positions retain the same small parcel under integer wheel events", t => {
@@ -560,7 +565,7 @@ test("large transfers reuse masks across colors and rotation and drop superseded
   installSurface(t);
   const entries = Array.from({ length: 80 }, (_, i) => parcel(String(i), box(i - 40, 0, .5)));
   const ids = entries.map(e => e.id);
-  const { view, source, layer, flush, pointer, colors, disposals, uploads, initial } = viewHarness(t, { entries });
+  const { view, source, layer, flush, pointer, colors, disposals, uploads, volumes, initial } = viewHarness(t, { entries });
   const readyOwners = pageResourceBudget.snapshot().ownerCount;
   async function settle() {
     if (pageResourceBudget.snapshot().ownerCount > readyOwners) {
@@ -617,6 +622,6 @@ test("large transfers reuse masks across colors and rotation and drop superseded
   view.setSelection(["island"]);
   assert.equal(layer.hidden, false);
   view.dispose();
-  assert.equal(disposals.length, uploads.length);
+  assert.equal(disposals.length, uploads.length + volumes.length);
   assert.equal(pageResourceBudget.snapshot().ownerCount, initial);
 });
