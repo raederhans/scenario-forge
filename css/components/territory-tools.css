@@ -189,6 +189,73 @@
     background: #58bfff30;
     z-index: 2;
   }
+  .map-stage > .territory-tools {
+    --tt-muted: var(--ink-500);
+    --tt-contrast: var(--on-accent);
+    border-radius: var(--radius-md);
+    background-image: var(--metal-sheen);
+    box-shadow: var(--bevel), var(--shadow-2);
+  }
+  .map-stage > .territory-tools .tt-modes {
+    border-radius: var(--radius-xs);
+    box-shadow: var(--inset);
+  }
+  .map-stage > .territory-tools :is(.tt-button, .tt-color) {
+    background: var(--surface-raised) var(--metal-sheen);
+    box-shadow: var(--bevel);
+  }
+  .map-stage > .territory-tools :is(.tt-header, .tt-modes) .tt-button {
+    background: transparent;
+    box-shadow: none;
+  }
+  .map-stage > .territory-tools .tt-button:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--surface-raised) 90%, var(--ink-900));
+    border-color: var(--line-2);
+  }
+  .map-stage > .territory-tools .tt-button[aria-pressed="true"]:not(:disabled) {
+    background: var(--accent-soft) var(--metal-sheen);
+    color: var(--accent);
+    border-color: var(--line-brass);
+    box-shadow: var(--bevel);
+  }
+  .map-stage > .territory-tools .tt-primary:not(:disabled) {
+    background: var(--accent) var(--brass-face);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+  .map-stage > .territory-tools .tt-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    filter: none;
+  }
+  .map-stage > .territory-tools select.tt-target {
+    color-scheme: dark;
+    box-shadow: var(--inset);
+  }
+  .map-stage > .territory-tools select.tt-target:hover:not(:disabled) {
+    border-color: var(--line-2);
+  }
+  .map-stage > .territory-tools select.tt-target:focus-visible {
+    border-color: var(--line-brass);
+  }
+  @supports (appearance: base-select) {
+    .map-stage > .territory-tools .tt-target::picker(select) {
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-2);
+    }
+    .map-stage > .territory-tools .tt-target option:not(:checked):is(:hover, :focus-visible) {
+      background-color: var(--surface-raised);
+    }
+  }
+  .map-stage > .territory-tools :is(.tt-button, .tt-color, .tt-target):disabled {
+    background: var(--surface-sunken);
+    border-color: var(--line-1);
+    color: var(--ink-400);
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 1;
+  }
+  .map-stage > .territory-tools .tt-error { color: var(--danger); }
   @media (max-width: 365px) {
     .tt-shapes .ui-icon { display: none; }
   }

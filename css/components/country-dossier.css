@@ -1,16 +1,16 @@
 /* 国家档案弹层：打开时才加载。 */
 .country-dossier-overlay {
-  --cd-brass: #c8a56a;
-  --cd-ink: #ece5d3;
-  --cd-muted: #a9a595;
-  --cd-line: #c8a56a38;
+  --cd-brass: var(--accent);
+  --cd-ink: var(--ink-900);
+  --cd-muted: var(--ink-500);
+  --cd-line: color-mix(in srgb, var(--line-brass) 55%, transparent);
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-toast) + 30);
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgb(10 14 15 / 62%);
+  background: var(--scrim);
 }
 
 dialog.country-dossier-overlay {
@@ -38,23 +38,22 @@ dialog.country-dossier-overlay::backdrop {
   overflow: hidden auto;
   overscroll-behavior: contain;
   color: var(--cd-ink);
-  font-size: 13.5px;
-  line-height: 1.35;
+  font: var(--type-body-weight) var(--type-body)/var(--type-body-leading) var(--font-ui);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' fill='none' stroke='%23d9c49a' stroke-opacity='.05'%3E%3Cpath d='M0 6C40-8 80-8 120 6S200 20 240 6M0 18C40 4 80 4 120 18S200 32 240 18'/%3E%3C/svg%3E"),
-    linear-gradient(#182024, #101513 420px);
-  border: 1px solid #000;
-  border-radius: 6px;
-  outline: 1px solid #c8a56a66;
+    linear-gradient(var(--surface-panel), var(--surface-app) 420px);
+  border: 1px solid var(--surface-app);
+  border-radius: var(--radius-lg);
+  outline: 1px solid var(--line-brass);
   outline-offset: -5px;
-  box-shadow: 0 18px 50px rgb(0 0 0 / 45%);
-  scrollbar-color: #4a5350 transparent;
+  box-shadow: var(--shadow-3);
+  scrollbar-color: var(--line-2) transparent;
 }
 
 .country-dossier small {
   display: block;
   color: var(--cd-muted);
-  font-size: 11.5px;
+  font-size: var(--type-meta);
 }
 
 .country-dossier h2,
@@ -87,9 +86,9 @@ dialog.country-dossier-overlay::backdrop {
   flex: none;
   width: 186px;
   height: 118px;
-  border: 3px solid #0d1110;
+  border: 3px solid var(--surface-app);
   outline: 1px solid var(--cd-brass);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 65%);
+  box-shadow: var(--shadow-2);
 }
 
 .cd-heading {
@@ -100,7 +99,7 @@ dialog.country-dossier-overlay::backdrop {
 
 .cd-heading h2 {
   color: inherit;
-  font: 600 34px/1.15 Georgia, "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  font: 600 34px/1.15 var(--font-brand);
   text-shadow: 0 2px 8px #000, 0 0 2px #000;
   overflow-wrap: anywhere;
 }
@@ -114,7 +113,7 @@ dialog.country-dossier-overlay::backdrop {
 
 .cd-facts span {
   padding: 4px 10px;
-  background: rgb(12 17 16 / 82%);
+  background: color-mix(in srgb, var(--surface-app) 88%, transparent);
   border: 1px solid var(--cd-line);
   border-left: 3px solid var(--cd-nation);
 }
@@ -125,16 +124,20 @@ dialog.country-dossier-overlay::backdrop {
   right: 14px;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: var(--control-compact);
+  height: var(--control-compact);
   color: var(--cd-ink);
-  background: rgb(12 17 16 / 70%);
-  border: 1px solid var(--cd-line);
-  border-radius: 3px;
+  background: var(--metal-sheen), var(--surface-sunken);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--bevel);
   cursor: pointer;
 }
 
-.cd-close:hover {
+.cd-close:hover,
+.cd-reset-all:hover {
+  color: var(--accent-hover);
+  background-color: var(--accent-soft);
   border-color: var(--cd-brass);
 }
 
@@ -165,10 +168,10 @@ dialog.country-dossier-overlay::backdrop {
   position: relative;
   min-width: 0;
   padding: 14px;
-  background: linear-gradient(rgb(35 44 47 / 91%), rgb(23 29 31 / 93%));
-  border: 1px solid #000;
-  border-radius: 3px;
-  box-shadow: inset 0 0 0 1px var(--cd-line), inset 0 1px 0 1px rgb(255 255 255 / 7%);
+  background: var(--metal-sheen), var(--surface-panel);
+  border: 1px solid var(--cd-line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--bevel);
 }
 
 .cd-panel > h3 {
@@ -179,16 +182,17 @@ dialog.country-dossier-overlay::backdrop {
   justify-content: space-between;
   margin: -14px -14px 12px;
   padding: 7px 14px;
-  color: #f0dfb8;
-  font-size: 13px;
-  font-weight: 600;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--cd-nation) 36%, transparent), color-mix(in srgb, var(--cd-nation) 8%, transparent) 60%, transparent);
+  min-height: var(--control-md);
+  color: var(--accent-hover);
+  font-size: var(--type-section-title);
+  font-weight: var(--type-section-title-weight);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--cd-nation) 20%, transparent), transparent 74%);
   border-bottom: 1px solid var(--cd-line);
 }
 
 .cd-note {
   color: var(--cd-muted);
-  font-size: 11.5px;
+  font-size: var(--type-help);
   font-weight: 400;
 }
 
@@ -213,7 +217,7 @@ dialog.country-dossier-overlay::backdrop {
   width: 156px;
   height: 210px;
   margin: auto;
-  border: 1px solid #000;
+  border: 1px solid var(--surface-app);
   outline: 1px solid var(--cd-brass);
   outline-offset: 2px;
 }
@@ -221,15 +225,15 @@ dialog.country-dossier-overlay::backdrop {
 .cd-leader > b {
   display: block;
   margin-top: 12px;
-  font-size: 16px;
+  font: 600 var(--fs-lg)/var(--lh-title) var(--font-brand);
 }
 
 .cd-no-portrait {
   display: grid;
   place-items: center;
-  color: #66706b;
-  font: 600 28px/1 Georgia, serif;
-  background: #0d1211;
+  color: var(--ink-400);
+  font: 600 28px/1 var(--font-brand);
+  background: var(--surface-sunken);
 }
 
 .cd-leader > .cd-no-portrait {
@@ -277,7 +281,7 @@ dialog.country-dossier-overlay::backdrop {
   gap: 10px;
   align-items: center;
   padding: 5px 8px;
-  border-bottom: 1px solid rgb(255 255 255 / 6%);
+  border-bottom: 1px solid var(--line-1);
 }
 
 .cd-parties li.is-ruling {
@@ -308,8 +312,8 @@ dialog.country-dossier-overlay::backdrop {
 .cd-people > div,
 .cd-spirits > div,
 .cd-policy {
-  background: rgb(13 18 17 / 69%);
-  border: 1px solid rgb(255 255 255 / 7%);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line-1);
 }
 
 .cd-economy > div {
@@ -390,16 +394,44 @@ dialog.country-dossier-overlay::backdrop {
 }
 
 .cd-policy-group summary {
-  padding: 2px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-compact);
+  padding: var(--space-1);
   color: var(--cd-brass);
-  font-size: 12.5px;
+  font-size: var(--type-section-title);
   font-weight: 600;
   list-style: none;
+  cursor: pointer;
+}
+
+.cd-policy-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.cd-policy-group summary:hover {
+  color: var(--accent-hover);
+  background: var(--accent-soft);
+}
+
+.cd-policy-group summary::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  background: currentColor;
+  mask: var(--icon-chevron-right) center / contain no-repeat;
+}
+
+.cd-policy-group[open] summary::after {
+  transform: rotate(90deg);
 }
 
 .cd-policy {
   display: flex;
-  gap: 9px;
+  gap: var(--space-1h);
   align-items: center;
   margin-bottom: 5px;
   padding: 5px 8px 5px 5px;
@@ -416,23 +448,24 @@ dialog.country-dossier-overlay::backdrop {
 }
 
 .cd-policy em {
-  color: #d8cfb8;
-  font-size: 13px;
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
 }
 
 .cd-policy-copy {
   flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cd-icon {
   flex: none;
-  width: 42px;
-  height: 42px;
-  padding: 3px;
-  background: radial-gradient(#26343a, #0a0e0e);
-  border: 1px solid #000;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 8%);
+  width: 38px;
+  height: 38px;
+  padding: 2px;
+  background: radial-gradient(var(--surface-raised), var(--surface-app));
+  border: 1px solid var(--line-1);
+  box-shadow: var(--inset);
 }
 
 .cd-steps {
@@ -444,7 +477,7 @@ dialog.country-dossier-overlay::backdrop {
 .cd-steps i {
   flex: 1;
   height: 3px;
-  background: rgb(255 255 255 / 12%);
+  background: var(--line-2);
 }
 
 .cd-steps .is-on {
@@ -453,32 +486,37 @@ dialog.country-dossier-overlay::backdrop {
 
 /* 档位调整：每张卡右侧的上一档/下一档；调过的卡描金边。 */
 .cd-adjust {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, var(--hit-min));
   flex: none;
   gap: 2px;
-  align-self: stretch;
   align-items: center;
 }
 
 .cd-step {
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 24px;
+  width: 100%;
+  height: var(--hit-min);
   padding: 0;
   color: var(--cd-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--fs-lg);
   line-height: 1;
-  background: rgb(255 255 255 / 6%);
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 3px;
+  background: var(--metal-sheen), var(--surface-raised);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--bevel);
   cursor: pointer;
 }
 
 .cd-step:hover:not(:disabled) {
-  color: #14110b;
-  background: var(--cd-brass);
+  color: var(--on-accent);
+  background: var(--brass-face), var(--cd-brass);
+}
+
+.cd-step:active:not(:disabled) {
+  box-shadow: var(--inset);
 }
 
 .cd-step:focus-visible,
@@ -488,16 +526,20 @@ dialog.country-dossier-overlay::backdrop {
 }
 
 .cd-step:disabled {
-  opacity: 0.28;
+  color: var(--ink-400);
+  background: var(--surface-app);
+  box-shadow: none;
+  border-color: var(--line-1);
   cursor: default;
 }
 
 .cd-reset {
-  font-size: 13px;
+  grid-column: 1 / -1;
+  font-size: var(--fs-md);
 }
 
 .cd-policy.is-adjusted {
-  border-color: rgb(200 165 106 / 70%);
+  border-color: var(--line-brass);
   box-shadow: inset 2px 0 0 var(--cd-brass);
 }
 
@@ -508,17 +550,22 @@ dialog.country-dossier-overlay::backdrop {
   white-space: nowrap;
 }
 
+.cd-panel:has(> .cd-reset-all:not([hidden])) > h3 {
+  padding-right: 13rem;
+}
+
 .cd-reset-all {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: var(--space-1);
+  right: var(--space-2);
+  min-height: var(--hit-min);
   padding: 2px 8px;
   color: var(--cd-brass);
   font: inherit;
-  font-size: 11.5px;
-  background: none;
-  border: 1px solid var(--cd-line);
-  border-radius: 3px;
+  font-size: var(--type-help);
+  background: var(--metal-sheen), var(--surface-raised);
+  border: 1px solid var(--line-brass);
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
@@ -607,13 +654,6 @@ dialog.country-dossier-overlay::backdrop {
   }
 
   .cd-policy-group summary {
-    display: list-item;
     padding: 8px 0;
-    list-style: inside disclosure-closed;
-    cursor: pointer;
-  }
-
-  .cd-policy-group[open] summary {
-    list-style-type: disclosure-open;
   }
 }

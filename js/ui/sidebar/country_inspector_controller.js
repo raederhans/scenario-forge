@@ -23,7 +23,7 @@ import {
   getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
-import { setUiIcon } from "../components/ui_icons.js";
+import { createUiIcon, setUiIcon } from "../components/ui_icons.js";
 import { formatModernPlaceName } from "../../core/renderer/modern_place_name.js";
 import { createCountryInspectorModel } from "./country_inspector_model.js";
 import { focusLandFeatures } from "./region_search_controller.js";
@@ -449,7 +449,7 @@ export function createCountryInspectorController({
     if (!countryState) {
       const hint = document.createElement("p");
       hint.className = "selected-land-country-quick-empty";
-      hint.textContent = t("Click a country on the map to show it here.", "ui");
+      hint.append(createUiIcon("pointer", { size: 18 }), t("Click a country on the map to show it here.", "ui"));
       tab.appendChild(hint);
       return;
     }
@@ -1201,13 +1201,17 @@ export function createCountryInspectorController({
 
       const title = document.createElement("div");
       title.className = "country-row-title";
-      title.textContent = `${continent.displayLabel} (${countries.length})`;
+      title.textContent = continent.displayLabel;
+      const count = document.createElement("span");
+      count.className = "country-explorer-count";
+      count.textContent = String(countries.length);
 
       const chevron = document.createElement("span");
       chevron.className = "inspector-mini-label";
       setUiIcon(chevron, isOpen ? "chevron-down" : "chevron-right");
 
       heading.appendChild(title);
+      heading.appendChild(count);
       header.appendChild(heading);
       header.appendChild(chevron);
       group.appendChild(header);

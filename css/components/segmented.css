@@ -5,8 +5,9 @@
   gap: var(--space-1);
   padding: var(--space-1);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   background: var(--surface-sunken);
+  box-shadow: var(--inset);
 }
 :where(.segmented > button, .segmented--tabs > button) {
   box-sizing: border-box;
@@ -18,7 +19,7 @@
   height: var(--control-compact);
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--ink-500);
   font-family: inherit;
@@ -32,9 +33,10 @@
 :where(.segmented > button:hover:not(:disabled):not([aria-disabled="true"])) {
   background: var(--surface-raised);
 }
-:where(.segmented > button:is(.is-active, [aria-pressed="true"], [aria-selected="true"])) {
-  background: var(--surface-raised);
+:where(.segmented > button:is(.is-active, [aria-pressed="true"], [aria-selected="true"]):not(:disabled):not([aria-disabled="true"])) {
+  background: var(--accent-soft) var(--metal-sheen);
   color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line-brass);
   font-weight: 600;
 }
 :where(.bottom-dock .segmented > button) { height: var(--control-md); flex: 0 0 auto; }
@@ -54,9 +56,9 @@
   border-radius: 0;
 }
 :where(.segmented--tabs > button:hover:not(:disabled):not([aria-disabled="true"])) {
-  background: var(--surface-sunken);
+  background: var(--surface-raised);
 }
-:where(.segmented--tabs > button:is(.is-active, [aria-pressed="true"], [aria-selected="true"])) {
+:where(.segmented--tabs > button:is(.is-active, [aria-pressed="true"], [aria-selected="true"]):not(:disabled):not([aria-disabled="true"])) {
   color: var(--accent);
   border-bottom-color: var(--accent);
   font-weight: 600;

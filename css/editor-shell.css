@@ -1,6 +1,71 @@
 @layer overrides {
-.editor-task-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.editor-project-bar { gap: var(--space-3); }
+.editor-project-bar :is(#inspectorSidebarTabProject, #lblScenario, .editor-project-actions > button, #editorHelpBtn) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1h);
+  padding-inline: var(--space-2h);
+  color: var(--ink-700);
+  background: transparent;
+  box-shadow: none;
+}
+.editor-project-bar :is(#lblScenario, #inspectorSidebarTabProject, #workspaceGlobeBtn, #workspaceTerritoryBtn, #workspaceExportBtn) .ui-icon {
+  color: var(--accent);
+}
+.editor-project-bar :is(#inspectorSidebarTabProject, #lblScenario, .editor-project-actions > button, #editorHelpBtn):hover:not(:disabled) {
+  background: var(--metal-sheen), var(--surface-raised);
+  box-shadow: var(--bevel);
+  color: var(--ink-900);
+}
+.editor-project-bar :is(#inspectorSidebarTabProject[aria-pressed="true"], .editor-scenario-menu[open] #lblScenario, .editor-project-actions button[aria-expanded="true"]) {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  box-shadow: inset 0 0 0 1px var(--line-brass);
+}
+.editor-scenario-menu[open] > summary .ui-icon-chevron-down { transform: rotate(180deg); }
+.editor-project-bar .editor-project-actions #workspaceSaveBtn {
+  padding-inline: var(--space-4);
+  color: var(--on-accent);
+  background: var(--brass-face), var(--accent);
+  box-shadow: var(--bevel), var(--shadow-1);
+  font-weight: 600;
+}
+.editor-project-bar .editor-project-actions #workspaceSaveBtn:hover:not(:disabled) {
+  color: var(--on-accent);
+  background: var(--brass-face), var(--accent-hover);
+}
+.editor-project-bar .editor-project-actions #workspaceSaveBtn:disabled {
+  background: var(--surface-sunken);
+  color: var(--ink-400);
+  box-shadow: none;
+}
+.editor-project-bar :is(#editorInspectorToggleBtn, #editorHelpBtn, #btnToggleLang) { padding: 0; }
+.editor-project-bar #btnToggleLang { font: 600 var(--fs-sm)/1 var(--font-mono); }
+.editor-project-bar .editor-project-actions > button:active:not(:disabled) { box-shadow: var(--inset); }
+.editor-scenario-menu :is(.sidebar-equal-actions button, .scenario-intro-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--control-md);
+  height: auto;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-sm);
+  color: var(--ink-900);
+  font: 500 var(--type-control)/var(--lh-control) var(--font-body);
+  cursor: pointer;
+  white-space: normal;
+  background: var(--metal-sheen), var(--surface-raised);
+  box-shadow: var(--bevel);
+}
+.editor-scenario-menu .sidebar-equal-actions button { padding: var(--space-2); }
+.editor-scenario-menu :is(.sidebar-equal-actions button, .scenario-intro-button):hover:not(:disabled) { border-color: var(--line-brass); }
+.editor-scenario-menu :is(.sidebar-equal-actions button, .scenario-intro-button):disabled { background: var(--surface-sunken); color: var(--ink-400); box-shadow: none; cursor: not-allowed; }
+.editor-scenario-menu .scenario-select-button { background: var(--surface-sunken); color: var(--ink-900); box-shadow: var(--inset); }
+.editor-scenario-menu .scenario-select-button[aria-expanded="true"] .scenario-select-chevron { transform: rotate(180deg); }
+.editor-scenario-menu .scenario-select-menu { max-height: min(390px, 54vh); }
+.editor-scenario-menu .scenario-select-option + .scenario-select-option { border-top: 1px solid var(--line-1); }
+.editor-scenario-menu .scenario-select-tagline { font-weight: 400; line-height: var(--lh-body); }
+.editor-scenario-menu .sidebar-equal-actions #applyScenarioBtn:enabled { background: var(--brass-face), var(--accent); color: var(--on-accent); }
 .mobile-editing-hint {
   position: fixed;
   /* 顶部紧贴项目栏处是面板、缩放等地图入口；放在折叠工具坞（54px，距底 16px）上方，展开的工具坞会盖在提示之上。 */
@@ -36,12 +101,34 @@
 @media (max-width: 767px) {
   .mobile-editing-hint { display: flex; }
 }
-.editor-project-actions { gap: var(--space-2); }
-.editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) { display: inline-flex; align-items: center; gap: var(--space-2); }
-.editor-project-bar #workspaceTerritoryBtn[aria-expanded="true"] { background: var(--accent); color: white; }
-@media (max-width: 1240px) {
+.editor-project-actions { gap: var(--space-1); }
+@media (max-width: 1279px) {
   .editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) { width: var(--control-md); padding: 0; justify-content: center; flex-shrink: 0; }
   .editor-project-bar :is(#workspaceGlobeBtn, #workspaceTerritoryBtn) span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media (max-width: 1120px) {
+  .editor-project-bar { gap: var(--space-1); padding-inline: var(--space-2); }
+  .editor-brand { --emblem-size: 30px; font-size: var(--fs-xl); padding-inline-end: var(--space-2); }
+}
+@media (max-width: 1023px) {
+  .editor-project-bar .editor-project-actions :is(#workspaceExportBtn, #workspaceSaveBtn) {
+    width: var(--control-md);
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .editor-project-bar :is(#workspaceExportBtn, #workspaceSaveBtn) span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (min-width: 768px) and (max-width: 855px) {
+  .editor-project-bar .editor-project-actions { gap: 0; }
+  .editor-project-bar :is(#lblScenario, #inspectorSidebarTabProject, #scenarioGuideBtn) { padding-inline: var(--space-1); }
+  .editor-project-bar #workspaceSaveStatus { padding-inline-start: var(--space-1); }
+  .editor-project-bar .editor-project-divider { margin-inline: var(--space-1); }
 }
 .editor-project-divider {
   width: 1px;
@@ -55,6 +142,25 @@
 /* 手机宽度由浮动的"检查器"按钮负责开右栏，顶栏图标按钮让位，避免两个入口同时出现。 */
 @media (max-width: 767px) {
   .editor-project-bar #editorInspectorToggleBtn { display: none; }
+  .editor-project-bar .editor-project-actions {
+    margin-left: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .editor-project-bar .editor-project-divider { margin-inline: var(--space-1); }
+  .editor-project-bar :is(#lblScenario, #inspectorSidebarTabProject) { padding-inline: var(--space-1h); }
+  .editor-project-bar #workspaceSaveStatus { min-width: 0; flex: 1 1 0; padding-left: var(--space-1h); }
+}
+@media (max-width: 480px) {
+  .editor-project-bar #workspaceSaveStatus { display: none; }
+  .editor-brand { margin-right: auto; padding: 0; border: 0; gap: var(--space-1); }
+}
+@media (max-width: 359px) {
+  .editor-project-bar { padding-inline: var(--space-1); }
+  .editor-brand { --emblem-size: 22px; font-size: var(--fs-lg); }
+  .editor-project-bar #inspectorSidebarTabProject .ui-icon { display: none; }
+  .editor-project-bar .editor-project-divider { display: none; }
+  .editor-project-bar #scenarioGuideBtn { padding-inline: var(--space-1); }
 }
 .editor-scenario-link {
   display: flex;
@@ -84,6 +190,11 @@
 #scenarioContextBar .scenario-context-item.hidden { display: none; }
 #scenarioContextBar .is-current { color: var(--ink-900); font-weight: 600; }
 #scenarioContextBar .scenario-context-separator { color: var(--ink-500); flex-shrink: 0; }
+#scenarioContextBar #scenarioContextScenarioText {
+  color: var(--accent);
+  font: 600 var(--fs-sm)/var(--lh-title) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
 #scenarioContextBar #scenarioContextModeItem {
   margin-left: auto;
   padding: var(--space-1) var(--space-2);
@@ -117,9 +228,9 @@
   min-width: 220px;
   padding: var(--space-2);
   background: var(--surface-panel);
-  border: 1px solid var(--line-1);
+  border: 1px solid var(--surface-app);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--panel-edge), var(--shadow-2);
 }
 .editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]) {
   display: flex;
@@ -141,10 +252,22 @@
 .editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]):hover,
 .editor-project-bar .editor-help-menu [role^="menuitem"]:not([hidden]):focus-visible { background: var(--accent-soft); }
 .editor-help-menu [aria-checked="true"]::after { content: "✓" / ""; }
-.editor-country-empty { padding: var(--space-5) var(--space-2); text-align: center; }
-.editor-country-empty > svg { color: var(--ink-500); }
-.editor-country-empty h3 { margin: var(--space-3) 0 var(--space-2); color: var(--ink-900); font-size: var(--fs-sm); }
-.editor-country-empty p { margin: 0 0 var(--space-4); color: var(--ink-500); line-height: 1.6; }
+.editor-country-empty {
+  padding: clamp(12px, 5vh, 60px) var(--space-2) var(--space-5);
+  text-align: center;
+  text-wrap: balance;
+}
+.editor-country-empty::before {
+  content: "";
+  display: block;
+  margin-inline: auto;
+  width: min(84%, 200px, 30vh);
+  aspect-ratio: 300 / 196;
+  background: url("art/atlas-plate.svg") center / contain no-repeat;
+}
+.editor-country-empty h3 { margin: var(--space-4) 0 var(--space-2); color: var(--ink-900); font: 600 var(--fs-xl)/var(--lh-title) var(--font-brand); }
+.editor-country-empty p { margin: 0 auto var(--space-5); max-width: 34ch; color: var(--ink-500); font-size: var(--fs-sm); line-height: 1.6; }
+#rightSidebar .editor-country-empty #editorSearchCountriesBtn { width: auto; padding-inline: var(--space-4); }
 .editor-command-overlay {
   position: fixed;
   inset: 0;
@@ -152,7 +275,7 @@
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: rgb(0 0 0 / 32%);
+  background: var(--scrim);
 }
 .editor-command-overlay[hidden], .editor-help-menu[hidden], .editor-country-empty[hidden] { display: none; }
 .editor-command-dialog {
@@ -160,7 +283,7 @@
   max-height: calc(100dvh - 32px);
   overflow: hidden;
   background: var(--surface-panel);
-  border: 1px solid var(--line-1);
+  border: 1px solid var(--line-brass);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-3);
   color: var(--ink-900);
@@ -172,16 +295,16 @@
   padding: var(--space-4);
   border: 0;
   border-bottom: 1px solid var(--line-1);
-  background: transparent;
+  background: var(--surface-sunken);
   color: inherit;
   font: inherit;
 }
 .editor-command-results { max-height: min(400px, calc(100dvh - 140px)); overflow-y: auto; padding: var(--space-2); }
-.editor-command-heading { padding: var(--space-3) var(--space-2) var(--space-2); color: var(--ink-500); font-size: var(--fs-xs); }
+.editor-command-heading { padding: var(--space-3) var(--space-2) var(--space-2); color: var(--accent); font-size: var(--fs-xs); font-weight: 600; }
 .editor-command-option { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 36px; padding: var(--space-2); border-radius: var(--radius-sm); cursor: pointer; font-size: var(--fs-sm); }
 .editor-command-option:hover, .editor-command-option[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
 .editor-command-empty { padding: var(--space-4); text-align: center; color: var(--ink-500); }
-.editor-help-menu kbd, .editor-command-option kbd { color: var(--ink-500); font-size: var(--fs-xs); }
+.editor-help-menu kbd, .editor-command-option kbd { color: var(--ink-700); font: var(--fs-xs)/1.4 var(--font-mono); background: var(--surface-sunken); border: 1px solid var(--line-2); border-radius: var(--radius-xs); padding: 1px var(--space-1); }
 .editor-help-menu [role^="menuitem"]:not([hidden]):focus-visible, .editor-country-empty button:focus-visible, .editor-command-search:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 /* GitHub 链接移进帮助菜单后，压过它在顶栏时的旧 ID 规则（含窄屏隐藏）。 */
 .editor-project-bar .editor-help-menu #workspaceGithubLink { display: flex; min-height: var(--control-compact); padding: var(--space-2); font-size: var(--fs-sm); font-weight: 400; }

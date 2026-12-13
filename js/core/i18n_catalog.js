@@ -6071,6 +6071,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "要复制成员的来源图层",
     "en": "Layer to copy members from"
   },
+  "Layer-based special zone fills, patterns, and outlines": {
+    "zh": "特殊区填色、图案和轮廓",
+    "en": "Zone fills, patterns and outlines"
+  },
   "Layer-based special zones": {
     "zh": "分层特殊区域",
     "en": "Layer-based special zones"
@@ -8180,7 +8184,7 @@ export const UI_COPY_CATALOG = Object.freeze({
   },
   "Paint only unpainted regions": {
     "zh": "仅涂未上色地块",
-    "en": "Paint only unpainted regions"
+    "en": "Unpainted regions only"
   },
   "Paint regions to generate a legend.": {
     "zh": "为区域上色以生成图例。",

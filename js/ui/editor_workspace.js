@@ -36,8 +36,13 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   const setHidden = (node, hidden) => {
     if (node.hidden !== hidden) node.hidden = hidden;
   };
-  const button = (key, id, action) => {
-    const node = createButton({ className: "editor-nav-button", id, i18nKey: key, label: t(key, "ui"), documentRef });
+  const button = (key, id, action, icon = "") => {
+    const node = createButton({ className: "editor-nav-button", id, i18nKey: key, label: icon ? "" : t(key, "ui"), documentRef });
+    if (icon) {
+      const label = make("span", "ui-label");
+      label.textContent = t(key, "ui");
+      node.append(createUiIcon(icon, { doc: documentRef }), label);
+    }
     node.addEventListener("click", action);
     return node;
   };
@@ -57,7 +62,7 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       navigatingBack = false;
     }
     title.focus({ preventScroll: true });
-  });
+  }, "chevron-left");
   backButton.hidden = true;
   backButton.setAttribute("aria-label", t("Back", "ui"));
   backButton.dataset.i18nAriaLabel = "Back";
@@ -65,16 +70,16 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
   segments.setAttribute("role", "tablist");
   const segmentButtons = new Map();
   const segmentProperties = new Map();
-  for (const [key, label, id] of [
-    ["inspector", "Inspector", "editorSegmentInspector"],
-    ["layers", "Layer settings", "editorSegmentLayers"],
+  for (const [key, label, id, icon] of [
+    ["inspector", "Inspector", "editorSegmentInspector", "target"],
+    ["layers", "Layer settings", "editorSegmentLayers", "presets"],
   ]) {
     const btn = button(label, id, () => {
       const propertyKey = segmentProperties.get(key);
       const trigger = propertyEntries.get(propertyKey)?.trigger;
       if (trigger) trigger.click();
       else showProperty(propertyKey);
-    });
+    }, icon);
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", "false");
     btn.setAttribute("tabindex", key === "inspector" ? "0" : "-1");
@@ -269,9 +274,9 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
       restoringTaskProperty = false;
     }
   };
-  for (const [key, label] of [["objects", "Objects"], ["layers", "Layers"], ["palette", "Palette"]]) {
+  for (const [key, label, icon] of [["objects", "Objects", "reference"], ["layers", "Layers", "presets"], ["palette", "Palette", "paint"]]) {
     const host = make("section", "editor-task-panel", "", `editorTask-${key}`);
-    const btn = button(label, `editorTask${key[0].toUpperCase()}${key.slice(1)}Btn`, () => selectTask(key, { restoreProperty: true }));
+    const btn = button(label, `editorTask${key[0].toUpperCase()}${key.slice(1)}Btn`, () => selectTask(key, { restoreProperty: true }), icon);
     btn.setAttribute("aria-controls", host.id);
     nav.append(btn);
     taskBody.append(host);
@@ -330,10 +335,9 @@ export function initEditorWorkspace({ documentRef = document, initialSearch = gl
         focusSearch();
         // 抽屉打开时会把焦点交给抽屉起点，下一帧再落到搜索框。
         globalThis.requestAnimationFrame?.(focusSearch);
-      });
+      }, "citypoints");
       searchCountry.className = "btn-secondary";
       hint.append(
-        createUiIcon("citypoints", { size: 20, doc: documentRef }),
         make("h3", "", "No country selected"),
         make("p", "", "Click a parcel on the map, or search for a country on the left."),
         searchCountry,
