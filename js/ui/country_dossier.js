@@ -1,13 +1,16 @@
+import { createDossierLibrary } from "./country_dossier_library.js";
+import { getCountryNameOverride } from "../core/country_name_overrides.js";
 import { state } from "../core/state.js";
 import { subscribeChanges } from "../core/state/changes.js";
 import { callRuntimeHook, on, off, STATE_BUS_EVENTS } from "../core/state/index.js";
 import { getDossierHeader, getDossierPartyIdeology, getScenarioSubjectKindLabel } from "./country_dossier_terms.js";
 import {
   getCountryProfileImagePath, getEffectivePolicies, getLoadedCountryProfiles, getRulingParty,
-  getUnificationFlag, loadCountryProfiles, setDataImageSource,
+  getUnificationFlag, loadCountryLibrary, loadCountryProfiles, setDataImageSource,
 } from "../core/country_profiles.js";
 import { estimateCountryFigures } from "../core/country_profile_estimates.js";
 import {
+  canUndoCountryProfileChange, canRedoCountryProfileChange,
   redoCountryPolicyChange, resetCountryPolicyLevel, resetCountryPolicyLevels, setCountryPolicyLevel, undoCountryPolicyChange,
 } from "../core/country_profile_override_commands.js";
 import { getCityOverrideId } from "../core/city_name_overrides.js";
@@ -55,6 +58,42 @@ function el(tag, className = "", text = "") {
   if (className) node.className = className;
   if (text) node.textContent = text;
   return node;
+}
+
+function portraitCredits(profile, text, zh) {
+  const people = [profile.leader, ...profile.cabinet || [], ...profile.military || []]
+    .filter(person => person?.portrait_credits?.length);
+  if (!people.length) return null;
+  const details = el("details", "cd-archive cd-credits");
+  details.appendChild(el("summary", "", zh ? "开局肖像来源与许可" : "Opening portrait credits"));
+  const link = (url, caption) => {
+    if (!url?.startsWith("https://")) return el("span", "", caption);
+    const anchor = el("a", "", caption);
+    anchor.href = url;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    return anchor;
+  };
+  for (const person of people) {
+    const item = el("div");
+    item.appendChild(el("b", "", text(person.name)));
+    for (const credit of person.portrait_credits) {
+      const line = el("div");
+      if (credit.illustration) {
+        line.appendChild(link(credit.source, zh ? "绘制肖像 · 参考照片" : "Illustration · reference photo"));
+      } else if (credit.license) {
+        const kind = credit.emblem ? (zh ? "机构标识" : "Emblem") : (zh ? "照片裁切" : "Cropped photo");
+        line.append(kind, " · ", link(credit.source, credit.author), " · ", link(credit.license_url, credit.license));
+      } else {
+        const mod = credit.source.match(/^workshop\/394360\/(\d+)\//);
+        const origin = mod ? `Steam Workshop ${mod[1]}` : (zh ? "剧本素材" : "Scenario asset");
+        line.textContent = `${origin} · ${credit.source.split("/").pop()}`;
+      }
+      item.appendChild(line);
+    }
+    details.appendChild(item);
+  }
+  return details;
 }
 
 let stylesReady = null;
@@ -106,8 +145,8 @@ const FIGURE_FORMATS = {
   military_factories: (value) => [formatFactories(value), ""],
 };
 
-function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor = null, readOnly = false }) {
-  const text = (value) => value?.[zh ? "zh" : "en"] || "";
+function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab }) {
+  const text = (value) => value?.[zh ? "zh" : "en"] || value?.en || value?.zh || "";
   const tr = (key) => t(key, "ui");
   const currentPolicies = () => editor?.getPolicies() || profile.policies;
 
@@ -137,15 +176,6 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   const panel = (title, className = "") => {
     const node = el("section", `cd-panel ${className}`.trim());
     if (title) node.appendChild(el("h3", "", tr(title)));
-    return node;
-  };
-
-  const leader = () => {
-    const node = panel("", "cd-leader");
-    node.appendChild(profile.leader.portrait ? image(profile.leader.portrait) : el("span", "cd-no-portrait", "?"));
-    node.appendChild(el("b", "", text(profile.leader.name)));
-    const title = profile.leader.title || doc.subtypes[profile.leader.subtype]?.name;
-    node.appendChild(el("small", "", title ? text(title) : tr("National Leader")));
     return node;
   };
 
@@ -247,20 +277,6 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
     return node;
   };
 
-  const spirits = () => {
-    const node = panel("National Spirits");
-    const grid = el("div", "cd-spirits");
-    profile.spirits.forEach((id) => {
-      const card = el("div");
-      const spirit = doc.spirits[id];
-      if (spirit.image) card.appendChild(image(spirit.image));
-      card.append(text(spirit.name));
-      grid.appendChild(card);
-    });
-    node.appendChild(grid);
-    return node;
-  };
-
   const source = profile.policies_source;
   const inferred = source?.kind === "manual" ? source.inferred : undefined;
   const button = (className, iconText, label, action) => {
@@ -306,7 +322,19 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
     options.forEach((_, index) => steps.appendChild(el("i", (filled ? index <= position : index === position) ? "is-on" : "")));
     const label = el("small", "", text(name));
     if (adjusted) label.appendChild(el("b", "cd-adjusted-mark", tr("Adjusted")));
-    copy.append(label, text(options[position].name), steps);
+    if (editor?.set && !readOnly && options.length > 1) {
+      const select = el("select", "cd-policy-select");
+      select.dataset.action = "select";
+      select.setAttribute("aria-label", text(name));
+      options.forEach((entry, index) => {
+        const option = el("option", "", text(entry.name));
+        option.value = String(index);
+        select.appendChild(option);
+      });
+      select.value = String(position);
+      select.addEventListener("change", () => editor.set(category, Number(select.value)));
+      copy.append(label, select, steps);
+    } else copy.append(label, text(options[position].name), steps);
     card.append(icon(options[position].icon), copy);
     if (effectiveness !== undefined && !filled) {
       const enforcement = typeof effectiveness === "string" ? text(doc.enforcement[effectiveness]) : `${effectiveness}%`;
@@ -373,8 +401,71 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   };
 
   const body = el("div", "cd-body");
+  const tabs = el("div", "cd-tabs");
+  const nav = el("div", "cd-nav");
+  nav.setAttribute("role", "tablist");
+  nav.setAttribute("aria-label", tr("Country details"));
+  tabs.appendChild(nav);
+  const pages = new Map();
+  let activeTab;
+  function navigate(key, focus = true) {
+    if (!pages.has(key)) key = "overview";
+    activeTab = key;
+    for (const [id, { tab, page }] of pages) {
+      tab.setAttribute("aria-selected", String(id === key));
+      tab.tabIndex = id === key ? 0 : -1;
+      page.hidden = id !== key;
+    }
+    body.scrollTop = 0;
+    if (focus) pages.get(key).tab.focus({ preventScroll: true });
+  }
+  const addTab = (id, title) => {
+    const tab = el("button", "cd-tab", title);
+    tab.type = "button";
+    tab.id = `cd-tab-${id}`;
+    tab.dataset.tab = id;
+    tab.setAttribute("role", "tab");
+    const page = el("section", "cd-page");
+    page.id = `cd-page-${id}`;
+    page.setAttribute("role", "tabpanel");
+    page.setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", page.id);
+    tab.addEventListener("click", () => navigate(id));
+    tab.addEventListener("keydown", event => {
+      const keys = [...pages.keys()];
+      const index = keys.indexOf(id);
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: keys.length - 1 }[event.key];
+      if (Number.isInteger(next)) {
+        event.preventDefault();
+        navigate(keys[(next + keys.length) % keys.length]);
+      }
+    });
+    pages.set(id, { tab, page });
+    nav.appendChild(tab);
+    body.appendChild(page);
+    return page;
+  };
+  const overview = addTab("overview", zh ? "概览" : "Overview");
+  const officials = addTab("people", zh ? "人物与内阁" : "People & cabinet");
+  const spiritTab = addTab("spirits", tr("National Spirits"));
+  const policyTab = profile.policies ? addTab("policies", tr("Policies")) : null;
+  const libraryView = createDossierLibrary({ el, text, image, panel, profile, doc, code, library, zh,
+    readOnly, getOverrides: () => state.countryProfileOverrides, navigate });
+  const historyButtons = [];
+  if (editor && !readOnly && code) {
+    for (const [kind, symbol, caption, available] of [
+      ["undo", "↶", zh ? "撤销" : "Undo", canUndoCountryProfileChange],
+      ["redo", "↷", zh ? "重做" : "Redo", canRedoCountryProfileChange],
+    ]) {
+      const control = button("cd-action cd-history", symbol, caption, kind);
+      control.addEventListener("click", () => editor[kind]());
+      control.disabled = !available();
+      historyButtons.push({ control, available });
+      tabs.appendChild(control);
+    }
+  }
   const top = el("div", "cd-top");
-  top.appendChild(leader());
+  top.appendChild(libraryView.leaderCard);
   if (profile.parties) top.appendChild(parties());
   // 开局没有经济数据的国家先放一个隐藏占位，获得有数据的领土后在同一位置换成经济栏。
   const economySlot = (estimate = null) => {
@@ -389,25 +480,71 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   top.appendChild(economyPanel);
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
   const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
-  body.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
-  if (profile.summary) body.appendChild(el("p", "cd-opening-summary", text(profile.summary)));
-  body.appendChild(top);
+  overview.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
+  const story = library?.stories?.[code];
+  const lead = text(profile.summary) || text(story?.intro);
+  if (lead) overview.appendChild(el("p", "cd-opening-summary", lead));
+  const chapters = (story?.chapters || []).filter(item => text(item?.title) && text(item?.body));
+  if (text(profile.summary) && text(story?.intro)) {
+    chapters.unshift({ title: { zh: "局势与背景", en: "The situation at home" }, body: story.intro });
+  }
+  if (chapters.length) {
+    const archive = el("details", "cd-archive");
+    const count = chapters.length;
+    const caption = zh ? (count > 1 ? `阅读国家背景 · ${count} 篇` : "阅读国家背景")
+      : (count > 1 ? `Read country background · ${count} chapters` : "Read country background");
+    archive.appendChild(el("summary", "", caption));
+    const article = el("article", "cd-prose", text(chapters[0].body));
+    if (count > 1) {
+      const controls = el("div", "cd-chapters");
+      const picker = el("select", "cd-chapter-picker");
+      picker.setAttribute("aria-label", zh ? "选择章节" : "Choose a chapter");
+      chapters.forEach((item, i) => {
+        const option = el("option", "", `${i + 1} · ${text(item.title)}`);
+        option.value = String(i);
+        picker.appendChild(option);
+      });
+      const previous = button("cd-action", "‹", zh ? "上一篇" : "Previous chapter", "previous");
+      const next = button("cd-action", "›", zh ? "下一篇" : "Next chapter", "next");
+      const show = index => {
+        picker.value = String(index);
+        previous.disabled = index === 0;
+        next.disabled = index === count - 1;
+        article.textContent = text(chapters[index].body);
+      };
+      picker.addEventListener("change", () => show(Number(picker.value)));
+      previous.addEventListener("click", () => show(Number(picker.value) - 1));
+      next.addEventListener("click", () => show(Number(picker.value) + 1));
+      controls.append(previous, picker, next);
+      archive.appendChild(controls);
+      show(0);
+    }
+    archive.appendChild(article);
+    overview.appendChild(archive);
+  }
+  overview.append(top, libraryView.summary);
+  officials.appendChild(libraryView.roster);
+  spiritTab.appendChild(libraryView.spiritPage);
   const staff = [["Cabinet", profile.cabinet], ["Armed Forces", profile.military]].filter(([, members]) => members);
   if (staff.length) {
     const stacked = staff.length === 1 || staff.some(([, members]) => members.length > 4);
     const row = el("div", `cd-staff${stacked ? " is-single" : ""}`);
     staff.forEach(([title, members]) => row.appendChild(people(title, members)));
-    body.appendChild(row);
+    officials.appendChild(row);
   }
-  if (profile.spirits) body.appendChild(spirits());
-  if (doc.policy_groups.laws) body.append(policyRow("Policies", "laws", false));
+  const credits = portraitCredits(profile, text, zh);
+  if (credits) officials.appendChild(credits);
+  if (policyTab && doc.policy_groups.laws) policyTab.append(policyRow("Policies", "laws", false));
   else if (profile.policies) {
-    if (!doc.enforcement || adopted("development").length) body.appendChild(policyRow("National Development", "development", true));
-    body.appendChild(policies());
+    if (!doc.enforcement || adopted("development").length) policyTab.appendChild(policyRow("National Development", "development", true));
+    policyTab.appendChild(policies());
   }
 
   // 就地替换政策卡，保留分组展开状态、滚动位置和按钮焦点。
-  const refreshPolicies = () => {
+  navigate(initialTab, false);
+  const refresh = () => {
+    libraryView.refresh();
+    for (const { control, available } of historyButtons) control.disabled = !available();
     const focused = globalThis.document?.activeElement;
     for (const [category, { card, filled }] of [...policyCards]) {
       if (!card.isConnected) continue;
@@ -430,7 +567,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
     economyPanel = next;
   };
 
-  return { body, refreshPolicies, setEstimate };
+  return { body, tabs, refresh, setEstimate, currentTab: () => activeTab };
 }
 
 function getRings(geometry) {
@@ -533,13 +670,14 @@ function getCountryTerritory(code) {
 }
 
 function getDossierPolicyEditor(code, doc, profile) {
-  if (!profile.policies) return null;
+
   const opening = getEffectivePolicies(profile, {}, code, doc);
   const getPolicies = () => getEffectivePolicies(profile, state.countryProfileOverrides, code, doc);
   return {
     getPolicies,
     isAdjusted: category => getPolicies()[category]?.[0] !== opening[category]?.[0],
     hasAdjustments: () => Object.entries(getPolicies()).some(([category, value]) => value[0] !== opening[category]?.[0]),
+    set: (category, position) => setCountryPolicyLevel(code, category, position),
     step(category, delta) {
       const position = getPolicies()[category]?.[0];
       if (Number.isInteger(position)) setCountryPolicyLevel(code, category, position + delta);
@@ -564,8 +702,13 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
   if (request !== dossierRequest || !canOpen() || scenarioId !== state.activeScenarioId
     || projectFileBinding !== state.projectFileBinding) return null;
   const profile = doc?.countries?.[code] || null;
+  const library = profile ? await loadCountryLibrary(scenarioId) : null;
+  if (request !== dossierRequest || !canOpen() || scenarioId !== state.activeScenarioId
+    || projectFileBinding !== state.projectFileBinding) return null;
   const country = state.scenarioCountriesByTag?.[code];
-  const name = (typeof options.name === "function" ? options.name() : options.name) || getOwnershipDisplayName(code);
+  const localized = library?.stories?.[code]?.name?.[state.currentLanguage];
+  const name = (typeof options.name === "function" ? options.name(localized) : options.name)
+    || getCountryNameOverride(state, code) || localized || getOwnershipDisplayName(code);
   const flagUrl = options.flagUrl || getUnificationFlag(state, code) || getCountryProfileImagePath(scenarioId, profile?.flag);
   const rawColor = options.color || state.sovereignBaseColors?.[code] || state.countryPalette?.[code] || country?.color_hex
     || (code.startsWith("color:") && code.slice(6)) || "#9daaaa";
@@ -580,10 +723,10 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
     }
   }
   return openCountryDossier({
-    scenarioId, doc, profile, name, flagUrl, host, trigger, signal, readOnly,
+    scenarioId, doc, profile, name, flagUrl, host, trigger, signal, readOnly, code, library, initialTab: options.initialTab,
     zh: state.currentLanguage === "zh", color: lightColor?.formatHex() || rawColor,
     ...header,
-    reopen: () => openCountryDossierForCode(code, options),
+    reopen: initialTab => openCountryDossierForCode(code, { ...options, initialTab }),
     getTerritory: options.getTerritory || (() => getCountryTerritory(code)),
     editor: profile ? getDossierPolicyEditor(code, doc, profile) : null,
     estimateFigures: profile ? () => estimateCountryFigures(state, { scenarioId, doc, code }) : null,
@@ -592,7 +735,7 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
 
 export function openCountryDossier({
   scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory,
-  editor = null, estimateFigures = null, host = null, trigger = null, signal, readOnly = !!host,
+  editor = null, estimateFigures = null, host = null, trigger = null, signal, readOnly = !!host, code, library, initialTab,
 }) {
   if (signal?.aborted || (host && (!host.open || !host.isConnected))) return null;
   activeDossier?.close();
@@ -625,9 +768,9 @@ export function openCountryDossier({
   closeButton.setAttribute("aria-label", t("Close", "ui"));
   setUiIcon(closeButton, "close");
   header.append(copy, closeButton);
-  const view = profile ? createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly }) : null;
+  const view = profile ? createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab }) : null;
   dialog.appendChild(header);
-  if (view) dialog.appendChild(view.body);
+  if (view) dialog.append(view.tabs, view.body);
   overlay.appendChild(dialog);
   (host || document.body).appendChild(overlay);
 
@@ -653,7 +796,7 @@ export function openCountryDossier({
     globalThis.requestAnimationFrame(() => {
       refreshQueued = false;
       if (activeDossier?.dialog !== dialog) return;
-      view?.refreshPolicies();
+      view?.refresh();
       refreshEstimate();
     });
   });
@@ -661,7 +804,7 @@ export function openCountryDossier({
     if (state.activeScenarioId !== scenarioId) close();
     else if ((state.currentLanguage === "zh") !== zh) {
       close();
-      reopen?.();
+      reopen?.(view?.currentTab());
     }
   };
   on(STATE_BUS_EVENTS.RENDER_COUNTRY_LIST, refreshContext);
@@ -698,7 +841,7 @@ export function openCountryDossier({
       return;
     }
     // 全局快捷键在弹层打开时整体让出；档案能调档，撤销与重做在这里接上。
-    const chord = editor && !readOnly ? keyboardChord(event) : "";
+    const chord = editor && !readOnly && event.target?.tagName !== "INPUT" ? keyboardChord(event) : "";
     if (chord === "Mod+Z" || chord === "Mod+Shift+Z" || chord === "Mod+Y") {
       event.preventDefault();
       if (chord === "Mod+Z") editor.undo();

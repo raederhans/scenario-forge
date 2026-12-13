@@ -2,10 +2,78 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 
-import { COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getRulingParty } from "../js/core/country_profiles.js";
+import {
+  COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectiveLeader, getEffectiveSpiritIds, getRulingParty,
+  getLoadedCountryLibrary, loadCountryLibrary, normalizeCountryProfileOverrides,
+} from "../js/core/country_profiles.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const bilingual = (name) => !!name?.zh && !!name?.en;
+
+test("国家资料库分开并行加载，失败资源单独重试，成功内容缓存", async (t) => {
+  let leaderCalls = 0;
+  let spiritCalls = 0;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.includes("modern_world.leaders.json")) {
+      leaderCalls++;
+      return { ok: true, json: async () => ({ countries: { AA: [{ id: "a", name: { en: "A" } }] }, openingBios: { AA: { en: "bio" } } }) };
+    }
+    spiritCalls++;
+    if (spiritCalls === 1) return { ok: false, status: 503 };
+    return { ok: true, json: async () => ({ spirits: { one: { name: { en: "One" } } } }) };
+  });
+  const first = await loadCountryLibrary("modern_world");
+  assert.equal(first.leadersAvailable, true);
+  assert.equal(first.spiritsAvailable, false);
+  assert.deepEqual(getLoadedCountryLibrary("modern_world"), first);
+  const second = await loadCountryLibrary("modern_world");
+  assert.equal(second.leadersAvailable, true);
+  assert.equal(second.spiritsAvailable, true);
+  assert.deepEqual(second.openingBios.AA, { en: "bio" });
+  assert.equal(leaderCalls, 1);
+  assert.equal(spiritCalls, 2);
+  assert.equal(await loadCountryLibrary("modern_world"), second);
+  assert.equal(leaderCalls, 1);
+  assert.equal(spiritCalls, 2);
+});
+
+test("资料库包装无效时重新请求该资源", async (t) => {
+  let leaderCalls = 0;
+  let spiritCalls = 0;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.includes("hoi4_1936.leaders.json")) {
+      leaderCalls++;
+      return { ok: true, json: async () => leaderCalls === 1 ? { people: {} } : { countries: {} } };
+    }
+    spiritCalls++;
+    return { ok: true, json: async () => ({ spirits: {} }) };
+  });
+  assert.equal((await loadCountryLibrary("hoi4_1936")).leadersAvailable, false);
+  assert.equal((await loadCountryLibrary("hoi4_1936")).leadersAvailable, true);
+  assert.equal(leaderCalls, 2);
+  assert.equal(spiritCalls, 1);
+});
+
+test("人物和精神覆盖只接受有效资料库编号，失效项回退到剧本开局", () => {
+  const baseline = { leader: { id: "base", name: { en: "Base" } }, spirits: ["open"] };
+  const library = {
+    countries: { AA: [{ id: "other", name: { en: "Other" } }] },
+    openingBios: { AA: { en: "Opening biography" } }, spirits: { open: {}, extra: {} },
+  };
+  assert.equal(getEffectiveLeader(baseline, { AA: { leaderId: "other" } }, "AA", library).id, "other");
+  assert.deepEqual(getEffectiveLeader(baseline, {}, "AA", library).bio, { en: "Opening biography" });
+  assert.equal(getEffectiveLeader(baseline, { AA: { leaderId: "missing" } }, "AA", library).id, "base");
+  assert.deepEqual(getEffectiveSpiritIds(baseline, { AA: { spirits: ["extra"] } }, "AA", library), ["extra"]);
+  assert.deepEqual(getEffectiveSpiritIds(baseline, { AA: { spirits: ["missing"] } }, "AA", library), ["open"]);
+  assert.deepEqual(getEffectiveSpiritIds(baseline, { AA: { spirits: ["a", "b"] } }, "AA",
+    { spirits: { a: { group: "one" }, b: { group: "one" } } }), ["open"]);
+  assert.deepEqual(getEffectiveSpiritIds(baseline, {}, "AA", null), ["open"]);
+  assert.deepEqual(getEffectiveSpiritIds(baseline, { AA: { spirits: [] } }, "AA", { spirits: {} }), ["open"]);
+  assert.deepEqual(normalizeCountryProfileOverrides({ AA: { leaderId: "../secret", spirits: ["good", "../secret", 2] } }),
+    { AA: { spirits: ["good"] } });
+  assert.deepEqual(normalizeCountryProfileOverrides({ AA: { spirits: ["../secret", 2] } }), {});
+  assert.deepEqual(normalizeCountryProfileOverrides({ AA: { spirits: [] } }), { AA: { spirits: [] } });
+});
 
 test("1939 年西班牙保留剧本政体，开局执政党取手写指定的统一党", () => {
   const profile = readJson("data/country_profiles/v1/hoi4_1939.json").countries.SPR;

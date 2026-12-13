@@ -236,7 +236,16 @@ class ModernProfiles:
         result = {"name": row["name"]}
         if "title" in row:
             result["title"] = row["title"]
-        if "portrait" in row:
+        # Curated portraits live alongside the candidate library, outside the regenerated mod images.
+        if "portrait_asset" in row:
+            asset = row["portrait_asset"]
+            if not re.fullmatch(r"portraits/[a-z0-9_]+", asset):
+                raise ValueError(asset)
+            if not (OUTPUT / SCENARIO / f"{asset}.webp").is_file():
+                raise FileNotFoundError(asset)
+            result["portrait"] = asset
+            result["portrait_credits"] = row["portrait_credits"]
+        elif "portrait" in row:
             path = self.image_path(row["portrait"])
             if path is None:
                 raise FileNotFoundError(row["portrait"])

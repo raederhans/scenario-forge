@@ -179,9 +179,17 @@ test("球面打开完整档案，保留已调整的政策档位，退出回到�
   assert.ok(adjustedCard.classList.contains("is-adjusted"));
   assert.equal(adjustedCard.querySelector(".cd-steps").children[position].classList.contains("is-on"), true);
   assert.equal(doc.querySelector(".cd-step"), null);
+  assert.equal(doc.querySelector(".cd-policy-select"), null);
+  assert.equal(doc.querySelector(".cd-catalogue"), null);
+  assert.equal(doc.querySelector(".cd-history"), null);
   const closeButton = doc.querySelector(".cd-close");
   assert.equal(doc.activeElement, closeButton);
-  const escape = closeButton.fire("keydown", { key: "Escape" });
+  const peopleTab = doc.querySelector('[data-tab="people"]');
+  peopleTab.click();
+  assert.equal(doc.querySelector("#cd-page-people").hidden, false);
+  assert.equal(doc.querySelector("#cd-page-overview").hidden, true);
+  assert.ok(doc.activeElement === peopleTab);
+  const escape = peopleTab.fire("keydown", { key: "Escape" });
   assert.equal(escape.defaultPrevented, true);
   assert.equal(host.open, true);
   assert.equal(host.querySelector(".country-dossier-overlay"), null);

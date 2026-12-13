@@ -36,6 +36,8 @@ const actionNames = {
   "replace-color": "Replace color",
   "reset-country-overrides": "Reset country overrides",
   "country-override-reset": "Reset country overrides",
+  "set-country-leader": "Change country leader",
+  "set-country-spirits": "Edit national spirits",
   "auto-fill": "Auto-fill map",
   "auto-fill-political": "Auto-Fill Countries",
   "auto-fill-region": "Auto-fill regions",

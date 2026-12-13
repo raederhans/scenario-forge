@@ -77,16 +77,27 @@ def test_policy_and_image_references(dossier):
         assert all(m["post"] in {"army_chief", "navy_chief", "air_chief", "high_command"}
                    for m in profile.get("military", []))
         for person in [profile["leader"], *profile.get("cabinet", []), *profile.get("military", [])]:
-            if "portrait" in person:
-                files.add(person["portrait"])
+            assert person.get("portrait"), (code, person["name"])
+            files.add(person["portrait"])
+            if person["portrait"].startswith("portraits/"):
+                assert person["portrait_credits"]
+                for credit in person["portrait_credits"]:
+                    assert credit["source"].startswith(("https://", "data/", "workshop/"))
+                    if credit["source"].startswith("https://") and not credit.get("illustration"):
+                        assert credit["author"] and credit["license"]
+                    if credit.get("license", "").startswith("CC"):
+                        assert credit["license_url"].startswith("https://creativecommons.org/")
             if "subtype" in person:
                 assert person["subtype"] in dossier["subtypes"]
         for category, positions in profile.get("policies", {}).items():
             assert len(positions) == 1 and 0 <= positions[0] < len(dossier["policies"][category]["options"]), code
-    assert {p.stem for p in images.glob("*.webp")} == {"icons", *files}
+    packaged = {p.stem for p in images.glob("*.webp")}
+    packaged.update(f"portraits/{p.stem}" for p in (images / "portraits").glob("*.webp"))
+    assert packaged == {"icons", *files}
     for name in files:
         with Image.open(images / f"{name}.webp") as image:
             assert image.format == "WEBP"
+            image.load()
 
 
 def test_economic_allocation(dossier):
