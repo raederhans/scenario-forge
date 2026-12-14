@@ -248,9 +248,19 @@ test("the entire opening roster can be filtered, organized and saved in a Chines
   await page.locator("#divisionLocate").click();
   await waitForSettled(page);
   const saved = await saveProjectFile(page, testInfo.outputPath("divisions.project.json"));
-  await openApp(page, { scenarioId, query: "lang=zh" });
-  expect((await forces(page)).units).toHaveLength(0);
+  // The golden project flow owns the cold reload. Reset through the UI
+  // and prove this roster is empty before importing the downloaded file.
+  await expect(page.locator("#downloadProjectBtn")).toBeEnabled();
+  const reset = page.locator("#resetScenarioBtn");
+  if (!await reset.isVisible()) await page.locator("#lblScenario").click();
+  await reset.click();
+  await waitForSettled(page, { scenarioId });
+  const empty = await forces(page);
+  expect(empty.units).toHaveLength(0);
+  expect(empty.headquarters).toBe(0);
+  expect(empty.selected).toBe(0);
   await page.locator("#projectFileInput").setInputFiles(saved);
+  await page.locator("[data-app-dialog-overlay] [data-dialog-confirm]").click();
   await expect.poll(async () => (await forces(page)).units.length, { timeout: 20_000 }).toBe(pack.divisions.length);
   await waitForSettled(page, { scenarioId });
   const restored = await forces(page);
