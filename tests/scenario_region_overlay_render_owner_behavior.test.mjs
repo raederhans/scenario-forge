@@ -5,7 +5,7 @@ import { createRenderCacheOwner } from "../js/core/renderer/render_cache_owner.j
 import { readFileSync } from "node:fs";
 import { createScenarioRegionOverlayRenderOwner } from "../js/core/renderer/scenario_region_overlay_render_owner.js";
 
-function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget } = {}) {
+function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, visible = () => true } = {}) {
   const events = [];
   const context = (name) => {
     const target = Object.fromEntries(
@@ -74,8 +74,8 @@ function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget } 
     isWaterRegionRenderable: () => true,
     getWaterRegionDefaultStyle: () => ({ opacity: 0.6 }),
     collectSafeWaterRegionGeometryParts: (feature) => feature.parts,
-    projectedGeoBoundsInScreen: () => true,
-    computeProjectedGeoBounds: () => ({ minX: 0, minY: 0, maxX: 10, maxY: 10 }),
+    projectedGeoBoundsInScreen: bounds => visible(bounds.id),
+    computeProjectedGeoBounds: part => ({ id: part.id, minX: 0, minY: 0, maxX: 10, maxY: 10 }),
     getWaterRegionColor: () => "#123456",
     getScenarioWaterVisualRevisionToken: () => revision,
     isWaterRegionEnabled: () => true,
@@ -156,11 +156,37 @@ test("a water repaint just above the path budget reuses geometry without changin
     assert.deepEqual(paths, expected);
     const draw = h.events.find(e => e[0] === "waterDraw")[1];
     assert.equal(draw.pathCacheBudget.overBudgetBytes, 0);
-    if (i > 0) assert.ok(draw.buildCount <= 2, "cache misses should not displace the next path in sequence");
+    if (i > 0) assert.equal(draw.buildCount, 1, "cache misses should not displace the next path in sequence");
   }
   h.owner.resetWaterPathCaches();
   h.events.length = 0;
   h.setRevision("new-projection");
   h.draw();
   assert.equal(h.events.filter(e => e[0] === "pathSvg").length, waterFeatures.length);
+});
+
+test("a partially visible archipelago cannot evict another visible water path during a repaint", t => {
+  const waterFeatures = [
+    { id: "islands", parts: [{ id: "a" }, { id: "b" }, { id: "c" }] },
+    { id: "lake", parts: [{ id: "lake" }] },
+  ];
+  let outside = "c";
+  const h = harness(t, { waterFeatures, waterPathCacheBudget: 256 + 264, visible: id => id !== outside });
+  function repaint(revision) {
+    h.events.length = 0;
+    h.setRevision(revision);
+    h.draw();
+    const draw = h.events.find(e => e[0] === "waterDraw")[1];
+    assert.equal(draw.pathCacheBudget.overBudgetBytes, 0);
+    const paths = h.events.filter(e => e[0] === "layer" && e[1] === "fill").map(e => e[2].path);
+    assert.deepEqual(paths, ["a", "b", "c", "lake"].filter(id => id !== outside).map(id => "projection-1:" + id));
+    return draw;
+  }
+  const first = repaint("initial");
+  const second = repaint("recolor");
+  assert.equal(second.buildCount, 1);
+  assert.equal(second.pathCacheBudget.evictions, first.pathCacheBudget.evictions);
+  outside = "b";
+  repaint("pan");
+  assert.equal(repaint("settle").buildCount, 1);
 });
