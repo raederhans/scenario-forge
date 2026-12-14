@@ -679,7 +679,7 @@ export function createStartupDataPipelineOwner({
    * 位置：base-data 入口，早于基础拓扑注入与场景 apply。
    * 状态副作用字段：返回启动 promise 组合，驱动后续 scenarioBundle/source 选择与 fallback 路径。
    */
-  function resolveStartupScenarioBootstrap({ d3Client } = {}) {
+  function resolveStartupScenarioBootstrap({ d3Client, onManifest } = {}) {
     // 启动场景有两条来源：
     // 1) 优先走 startup bundle worker，尽量把首屏所需数据一次带齐；
     // 2) 若 bundle 缺失或 contract 不达标，则回退到 legacy bootstrap bundle。
@@ -715,6 +715,7 @@ export function createStartupDataPipelineOwner({
           scenarioRegistryPromise,
           scenarioId: defaultScenarioId,
         });
+        onManifest?.(defaultScenarioId, startupScenarioManifest);
         const startupBundleUrl = getStartupBundleUrl(
           defaultScenarioId,
           startupBundleLanguage,

@@ -1,3 +1,4 @@
+import { beginLayerToggle, loadCityPointLayers, loadContextLayers, loadStrategicValues } from "./appearance_layer_refresh.js";
 import { createStrategicValuesOwner } from "./strategic_values_owner.js";
 import { createPoliticalDisplayModeOwner } from "./political_display_mode_owner.js";
 import { createThematicWgiOwner } from "./thematic_wgi_owner.js";
@@ -268,17 +269,10 @@ export function createAppearanceControlsController({
   };
   const ensureAppearancePresetLayerData = () => {
     if (runtimeState.showCityPoints) {
-      const loadOptions = { reason: "appearance-preset-apply", renderNow: true };
-      void callRuntimeHook(runtimeState, "ensureBaseCityDataFn", loadOptions);
-      if (typeof ensureActiveScenarioOptionalLayerLoaded === "function") {
-        void ensureActiveScenarioOptionalLayerLoaded("cities", loadOptions);
-      }
+      loadCityPointLayers(runtimeState, ensureActiveScenarioOptionalLayerLoaded, "appearance-preset-apply");
     }
     if (runtimeState.showStrategicResourceMarkers || runtimeState.strategicChoroplethMetric) {
-      void ensureActiveScenarioOptionalLayerLoaded("strategicvalues", {
-        reason: "appearance-preset-apply",
-        renderNow: true,
-      });
+      loadStrategicValues(runtimeState, ensureActiveScenarioOptionalLayerLoaded);
     }
     if (typeof runtimeState.ensureContextLayerDataFn !== "function") return;
     const requests = [];
@@ -297,10 +291,7 @@ export function createAppearanceControlsController({
     // request groups. The loader already settles and invalidates a batch once.
     const layerNames = [...new Set(requests.flat(Infinity).filter(Boolean))];
     if (layerNames.length) {
-      void runtimeState.ensureContextLayerDataFn(layerNames, {
-        reason: "appearance-preset-apply",
-        renderNow: true,
-      });
+      loadContextLayers(runtimeState, layerNames, null, "appearance-preset-apply");
     }
   };
   const appearancePresetsOwner = createAppearancePresetsOwner({
@@ -735,11 +726,13 @@ export function createAppearanceControlsController({
     if (toggleUrban && toggleUrban.dataset.bound !== "true") {
       toggleUrban.checked = !!runtimeState.showUrban;
       toggleUrban.addEventListener("change", (event) => {
+        const finish = beginLayerToggle(runtimeState, "showUrban", event.target.checked);
         setAppearanceVisibilityState(runtimeState, "showUrban", event.target.checked);
         if (runtimeState.showUrban) {
-          void callRuntimeHook(runtimeState, "ensureContextLayerDataFn", "urban", { reason: "toolbar-toggle", renderNow: true });
+          loadContextLayers(runtimeState, "urban", "showUrban");
         }
         scheduleLayerRenderDirty("toggle-urban");
+        finish({}, true);
       });
       toggleUrban.dataset.bound = "true";
     }

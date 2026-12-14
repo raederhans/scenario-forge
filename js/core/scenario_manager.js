@@ -124,6 +124,7 @@ function getCurrentScenarioApplyRequestId() {
 }
 
 function createScenarioApplyRequest(scenarioId, {
+  deferInitialDraw = false,
   renderNow = true,
   markDirtyReason = "scenario-apply",
   showToastOnComplete = false,
@@ -132,6 +133,7 @@ function createScenarioApplyRequest(scenarioId, {
   scenarioApplyRequestSequence += 1;
   return {
     requestId: scenarioApplyRequestSequence,
+    deferInitialDraw,
     scenarioId: normalizeScenarioId(scenarioId),
     renderNow: !!renderNow,
     markDirtyReason,
@@ -780,6 +782,14 @@ async function applyScenarioBundle(
       }
       return;
     }
+    // A failed mandatory world base cannot be shown. Fail inside the
+    // transaction, while the previous project can still be restored.
+    if (transactionScenarioApplyRequestId > 0 && suppressRender && prewarmFailed) {
+      const failures = runtimeState.runtimeChunkLoadState?.errorByChunkId;
+      const failedBase = bundle.chunkRegistry?.byLayer?.political?.find(chunk =>
+        chunk.globalCoverage && chunk.lod === "coarse" && failures?.[chunk.id]);
+      if (failedBase) throw new Error("Unable to load the political base for " + staged.scenarioId);
+    }
     recordRenderTransactionSnapshot(runtimeState, {
       phase: "scenario-post-apply-complete",
       reason: markDirtyReason,
@@ -1123,6 +1133,9 @@ async function runScenarioApplyRequest(request) {
     });
     await applyScenarioBundle(bundle, {
       renderNow: request.renderNow,
+      // Only the UI handoff owns a guaranteed later draw. Keep import,
+      // startup, direct callers and non-chunked cooperative refresh unchanged.
+      suppressRender: !!request.deferInitialDraw && !request.renderNow && scenarioSupportsChunkedRuntime(bundle),
       markDirtyReason: request.markDirtyReason,
       showToastOnComplete: request.showToastOnComplete,
       scenarioApplyEpoch: request.scenarioApplyEpoch,
@@ -1278,6 +1291,7 @@ function drainQueuedScenarioApplyRequests() {
 async function applyScenarioById(
   scenarioId,
   {
+    deferInitialDraw = false,
     renderNow = true,
     markDirtyReason = "scenario-apply",
     showToastOnComplete = false,
@@ -1312,6 +1326,7 @@ async function applyScenarioById(
         reason: markDirtyReason,
       });
   const request = createScenarioApplyRequest(normalizedScenarioId, {
+    deferInitialDraw,
     renderNow,
     markDirtyReason,
     showToastOnComplete,

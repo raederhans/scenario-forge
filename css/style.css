@@ -335,9 +335,10 @@ body.transport-workbench-open.right-drawer-open::after {
   justify-content: center;
   padding: 24px;
   background:
-    radial-gradient(circle at top, color-mix(in srgb, var(--surface-raised) 72%, transparent), transparent 44%),
-    color-mix(in srgb, var(--surface-app) 84%, transparent);
-  backdrop-filter: blur(10px);
+    linear-gradient(var(--preview-tint), var(--preview-tint)),
+    var(--scenario-preview, none) center / cover no-repeat,
+    var(--surface-app);
+  --preview-tint: color-mix(in srgb, var(--surface-app) 66%, transparent);
   pointer-events: auto;
   opacity: 1;
   visibility: visible;
@@ -352,10 +353,30 @@ body.transport-workbench-open.right-drawer-open::after {
 }
 
 .boot-overlay.is-peek {
-  background:
-    radial-gradient(circle at top, color-mix(in srgb, var(--surface-raised) 58%, transparent), transparent 40%),
-    color-mix(in srgb, var(--surface-app) 68%, transparent);
-  backdrop-filter: blur(8px);
+  --preview-tint: color-mix(in srgb, var(--surface-app) 48%, transparent);
+}
+
+.scenario-switch-cover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: var(--surface-app);
+  color: var(--ink-900);
+  overflow: hidden;
+}
+.scenario-switch-cover[open] { display: grid; place-items: center; }
+.scenario-switch-cover::backdrop { background: rgb(0 0 0 / 22%); }
+.scenario-switch-cover canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .66; }
+.scenario-switch-cover span {
+  position: relative;
+  background: var(--surface-raised);
+  padding: 14px 22px;
+  border: 1px solid var(--line-1);
+  border-radius: var(--radius-md);
 }
 
 .boot-overlay__panel {

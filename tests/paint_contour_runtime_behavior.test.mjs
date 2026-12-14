@@ -86,3 +86,51 @@ test('coverage-only shell fills close inland gaps without becoming coast or bord
   h.runtime.getMeshes(); await h.flush(); await h.finish();
   assert.deepEqual(h.runtime.getMeshes(), [], 'shell paint never draws a contour against its neighbours');
 });
+
+test('idle contour preparation is cancelled on replacement and reused on demand', async () => {
+  const jobs = [], cancelled = [];
+  let resolves = 0;
+  const h = harness({
+    idle: run => jobs.push(run), cancelIdle: id => cancelled.push(id),
+    resolveSourceFeatureId: (_, id) => { resolves++; return id; },
+  });
+  h.runtime.getMeshes();
+  await h.flush(); await h.finish();
+  jobs[0]({ timeRemaining: () => 0 });
+  assert.equal(resolves, 0);
+  h.state.land = [h.a, rect('B', 3)];
+  h.state.topologyRevision = 1;
+  h.runtime.getMeshes();
+  assert.deepEqual(cancelled, [2]);
+  jobs[1]({ timeRemaining: () => 5 });
+  assert.equal(resolves, 0);
+  await h.flush(); await h.finish();
+  jobs[2]({ timeRemaining: () => 5 });
+  assert.equal(resolves, 2);
+  h.runtime.getSelectionBoundary(new Set(['A']));
+  assert.equal(resolves, 2);
+});
+
+test('a large idle index yields and a selection finishes the same partial build', async () => {
+  const jobs = [], cancelled = [];
+  let resolves = 0;
+  const h = harness({
+    idle: run => jobs.push(run), cancelIdle: id => cancelled.push(id),
+    resolveSourceFeatureId: (_, id) => { resolves++; return id; },
+  });
+  h.state.land = Array.from({ length: 640 }, (_, i) => {
+    const feature = rect('parcel' + i, (i % 160) - 80);
+    for (const point of feature.geometry.coordinates[0]) point[1] += Math.floor(i / 160);
+    return feature;
+  });
+  h.runtime.getMeshes();
+  await h.flush(); await h.finish();
+  let budget = 2;
+  jobs[0]({ timeRemaining: () => budget-- });
+  assert.ok(resolves > 0 && resolves < h.state.land.length);
+  h.runtime.getSelectionBoundary(new Set(['parcel0']));
+  assert.equal(resolves, h.state.land.length);
+  assert.deepEqual(cancelled, [2]);
+  jobs[1]({ timeRemaining: () => 5 });
+  assert.equal(resolves, h.state.land.length);
+});

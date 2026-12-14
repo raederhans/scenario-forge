@@ -68,7 +68,14 @@ for (const scenarioId of SCENARIO_IDS) {
     test.setTimeout(240_000);
     const errors = collectPageErrors(page);
     await openApp(page);
+    const previous = (await readStatus(page)).scenarioId;
     await switchScenario(page, scenarioId);
+    if (previous !== scenarioId) {
+      const timings = await page.evaluate(() => globalThis.__scenarioForgeTestApi.editorTimings());
+      const handoff = timings.find(entry => entry.name === "scenario-forge:switch-visible" && entry.scenarioId === scenarioId);
+      expect(handoff?.status).toBe("ready");
+      console.log("Scenario handoff", JSON.stringify(timings.filter(entry => entry.name.includes("switch-"))));
+    }
     expect(await mapColorVariety(page)).toBeGreaterThan(5);
     await paintProbe(page, scenarioId);
     expect(errors).toEqual([]);
@@ -79,6 +86,8 @@ test("the regional scenario opens directly with its introduction available", asy
   test.setTimeout(180_000);
   await page.goto("/app/?default_scenario=rcw_1919", { waitUntil: "domcontentloaded" });
   await waitForSettled(page, { scenarioId: "rcw_1919" });
+  const preview = await page.locator("#bootOverlay").evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(preview).toContain("/app/css/art/scenarios/rcw_1919.webp");
   await expect(page.locator("#scenarioSelect")).toHaveValue("rcw_1919");
   await expect(page.locator("#scenarioIntroButton")).toBeEnabled();
 });

@@ -6,6 +6,7 @@ import { trimScenarioBundleCacheState } from "../state/actions/scenario_activati
 import { setStartupScenarioBootstrapCacheStatus } from "../state/actions/boot_actions.js";
 
 function createScenarioBundleRuntimeController({
+  switchPrefetch,
   state,
   STARTUP_CACHE_KINDS,
   normalizeScenarioId,
@@ -317,12 +318,19 @@ function createScenarioBundleRuntimeController({
       if (!d3Client || typeof d3Client.json !== "function") {
         throw new Error("d3.json is not available for scenario loading.");
       }
-      const manifestResult = await loadScenarioJsonResourceWithTimeout(d3Client, meta.manifest_url, {
+      const prepared = !forceReload && requestedBundleLevel === "full"
+        ? await switchPrefetch?.take(targetId, meta.manifest_url, d3Client) : null;
+      const manifestResult = prepared || await loadScenarioJsonResourceWithTimeout(d3Client, meta.manifest_url, {
         scenarioId: targetId,
         resourceLabel: "manifest",
       });
       const manifest = manifestResult.payload;
       const priorBundle = !forceReload && cachedBundle ? cachedBundle : null;
+      // Overlap the mandatory base with bundle assembly even on immediate Apply.
+      if (!prepared && !forceReload && requestedBundleLevel === "full" && !priorBundle?.chunkRegistry
+        && !globalThis.navigator?.connection?.saveData) {
+        switchPrefetch?.start(manifest, new AbortController(), d3Client);
+      }
       const geoLocalePatchDescriptor = getScenarioGeoLocalePatchDescriptor(manifest);
       const runtimeShell = normalizeScenarioRuntimeShell(manifest);
       // Chunked runtime scenarios keep the apply/startup political topology on the

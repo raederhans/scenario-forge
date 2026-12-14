@@ -1,3 +1,4 @@
+import { startEditorTiming } from "../../core/perf/editor_feedback.js";
 import { ensureHgoIdentitySettings } from "./hgo_identity_state.js";
 import { getCountryNameOverride, setCountryNameOverride } from "../../core/country_name_overrides.js";
 import { isProjectCountry } from "../../core/project_countries.js";
@@ -549,6 +550,7 @@ export function createCountryInspectorController({
   const selectInspectorCountry = (code) => {
     const normalized = normalizeCountryCode(code);
     if (!normalized) return;
+    const finish = startEditorTiming("country-select", { code: normalized, scenarioId: runtimeState.activeScenarioId });
     const latestCountryStatesByCode = getLatestCountryStatesByCode();
     const previousSelectedCode = normalizeCountryCode(runtimeState.selectedInspectorCountryCode);
     const countryState = latestCountryStatesByCode.get(normalized);
@@ -573,12 +575,14 @@ export function createCountryInspectorController({
     flushSidebarRender(`sidebar-inspector-country:${normalized}`);
     if (requiresListRebuild) {
       renderList();
+      finish({ rebuilt: true }, true);
       return;
     }
     refreshCountryRows({
       countryCodes: [previousSelectedCode, normalized],
       refreshInspector: true,
     });
+    finish({ rebuilt: false }, true);
   };
 
   const renderCountrySelectRow = (

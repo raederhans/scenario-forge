@@ -145,11 +145,12 @@ function loadScenarioJsonResourceWithTimeout(
   loadMeasuredJsonResourceFn,
   d3Client,
   url,
-  { scenarioId = "", resourceLabel = "resource" } = {}
+  { scenarioId = "", resourceLabel = "resource", signal = null } = {}
 ) {
   return withScenarioLoadTimeout(
     loadMeasuredJsonResourceFn(cacheBust(url), {
       d3Client,
+      ...(signal ? { signal } : {}),
       label: `scenario:${resourceLabel}`,
     }),
     SCENARIO_LOAD_TIMEOUT_MS,

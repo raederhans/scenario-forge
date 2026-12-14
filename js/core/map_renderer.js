@@ -37,6 +37,7 @@ import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { clearInspectorSelectionState, pushRecentColorState, selectInspectorCountryState, selectInspectorGroupState, selectInspectorFeatureState } from "./state/actions/editor_input_actions.js";
 import { commitChange } from "./state/changes.js";
+import { createSelectionFeedback } from "./renderer/selection_feedback.js";
 import { scheduleAfterPaint } from "./after_paint.js";
 import { normalizeStrategicValuesStyle } from "./thematic/strategic_values_view_model.js";
 import { createPoliticalPatchPreview, orderPoliticalPatchFeatures } from "./renderer/political_patch_single_target.js";
@@ -3857,6 +3858,14 @@ const getDrawCanvasOrchestrationOwner = lazyOwner(() => createDrawCanvasOrchestr
     commitLastFrame: ({ phase, totalMs, timings, transform, frameMode, presented = true }) => {
       const cache = getRenderPassCacheState();
       cache.lastFrame = {
+        scenarioId: runtimeState.activeScenarioId,
+        requestId: runtimeState.latestScenarioApplyRequestId,
+        sceneGeneration: runtimeState.sceneGeneration,
+        scenarioDataGeneration: runtimeState.scenarioDataGeneration,
+        colorRevision: runtimeState.colorRevision,
+        selectionVersion: runtimeState.runtimeChunkLoadState?.selectionVersion,
+        politicalReady: frameMode === "exact" && !!runtimeState.scenarioPoliticalChunkData?.features?.length
+          && getResolvedColorCountForSceneSnapshot() > 0,
         phase,
         totalMs,
         timings,
@@ -12329,7 +12338,24 @@ function refreshSidebarAfterPaint({
   });
 }
 
+function canPresentEditorFeedback() {
+  return runtimeState.firstVisibleFramePainted && runtimeState.renderPhase === RENDER_PHASE_IDLE
+    && !runtimeState.scenarioApplyInFlight && !runtimeState.scenarioChunkPromotionRenderLocked
+    && !scenarioRefreshRuntime?.isPreparingScenarioFrame();
+}
+
+const selectionFeedback = createSelectionFeedback(runtimeState, {
+  canDraw: () => canPresentEditorFeedback() && rendererSurfaceHost.getDevSelectionGroup()
+    && rendererSurfaceHost.getPathSvg(),
+  draw: renderDevSelectionOverlayIfNeeded,
+  requestFull: reason => getRenderRequestBoundaryOwner().requestInteractionRenderBoundary(reason).completed,
+  refreshPanels: refreshDevSelectionPanels,
+});
+
 function requestInteractionRender(reason = "interaction") {
+  if (reason === "territory-selection" || reason.startsWith("dev-selection-")) {
+    return selectionFeedback.request(reason);
+  }
   return getRenderRequestBoundaryOwner().requestInteractionRenderBoundary(reason).completed;
 }
 
@@ -12394,6 +12420,10 @@ function isDevSelectionEligibleFeature(feature, featureId = null) {
 
 function notifyDevSelectionChanged() {
   notifyDevWorkspace();
+  selectionFeedback.refreshPanels();
+}
+
+function refreshDevSelectionPanels() {
   refreshSpecialZonesWorkbenchUi();
   if (typeof runtimeState.refreshCountryListRowsFn === "function") {
     const selectedCode = canonicalCountryCode(runtimeState.selectedInspectorCountryCode);
@@ -12805,6 +12835,12 @@ function composeBrushInteractionSessionOwner() {
     refreshSidebarAfterPaint,
     requestRendererRender,
     flushBrushPatchPreview: flushScheduledBrushPatchPreview,
+    canQueueBrushCommit: session => canPresentEditorFeedback()
+      && !politicalPatchPreviewBudget.isDeferred()
+      && (!hasPendingPoliticalColorEdit() || (
+        session.previewRevision != null && session.previewRevision === runtimeState.colorRevision
+        && getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature === getTransformSignature()
+      )),
     cancelBrushPatchPreview: cancelScheduledBrushPatchPreview,
     refreshColorState,
     noteRenderAction,

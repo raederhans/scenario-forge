@@ -19,7 +19,9 @@ import {
   formatScenarioFatalRecoveryMessage,
   getScenarioFatalRecoveryState,
 } from "../core/scenario/scenario_recovery.js";
-import { loadScenarioRegistry } from "../core/scenario/scenario_resources.js";
+import { startEditorTiming } from "../core/perf/editor_feedback.js";
+import { showScenarioSwitchCover, waitForScenarioFrame } from "./scenario_switch_cover.js";
+import { loadScenarioRegistry, prepareScenarioSwitch } from "../core/scenario/scenario_resources.js";
 import { t } from "./i18n.js";
 import { bindSelectKeyboard, focusSelectedSelectOption } from "./styled_selects.js";
 import { showToast } from "./components/toast.js";
@@ -38,7 +40,11 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
   const events = new AbortController();
   const eventOptions = { signal: events.signal };
   let releaseHook = () => {};
+  let prefetchTimer;
+  let switching = false;
   const dispose = () => {
+    clearTimeout(prefetchTimer);
+    prepareScenarioSwitch("");
     events.abort();
     releaseHook();
     introCard?.dispose();
@@ -202,6 +208,10 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
 
   if (scenarioSelect) {
     scenarioSelect.addEventListener("change", () => {
+      clearTimeout(prefetchTimer);
+      prepareScenarioSwitch("");
+      const choice = normalizeScenarioId(scenarioSelect.value);
+      if (choice) prefetchTimer = setTimeout(() => prepareScenarioSwitch(choice), 150);
       pendingScenarioId = normalizeScenarioId(scenarioSelect.value);
       renderScenarioControls();
     }, eventOptions);
@@ -261,16 +271,39 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
   if (applyScenarioBtn) {
     applyScenarioBtn.addEventListener("click", async () => {
       const scenarioId = pendingScenarioId || normalizeScenarioId(scenarioSelect?.value);
-      if (!scenarioId) return;
+      if (!scenarioId || switching) return;
+      switching = true;
+      let closeCover;
       try {
         if (state.isDirty && !(await confirmScenarioAction("Apply Scenario"))) return;
-        await applyScenario(scenarioId, {
+        if (events.signal.aborted) return;
+        clearTimeout(prefetchTimer);
+        const details = { scenarioId, from: state.activeScenarioId,
+          cached: state.scenarioBundleCacheById?.[scenarioId]?.bundleLevel === "full" };
+        const applied = startEditorTiming("switch-apply", details);
+        const visible = startEditorTiming("switch-visible", details);
+        closeCover = showScenarioSwitchCover(scenarioSelect?.selectedOptions?.[0]?.textContent || scenarioId, events.signal);
+        const operation = applyScenario(scenarioId, {
+          deferInitialDraw: !!closeCover,
           renderMode: "request",
           markDirtyReason: "scenario-apply",
           showToastOnComplete: true,
         });
-        if (normalizeScenarioId(state.activeScenarioId) === scenarioId) clearPreviousProject();
-        applyGlobalScenarioOpeningView(runtimeState.activeScenarioManifest, { animate: true });
+        const requestId = state.latestScenarioApplyRequestId;
+        await operation;
+        if (events.signal.aborted || state.latestScenarioApplyRequestId !== requestId
+          || normalizeScenarioId(state.activeScenarioId) !== scenarioId) return;
+        applied();
+        clearPreviousProject();
+        applyGlobalScenarioOpeningView(runtimeState.activeScenarioManifest, { animate: false });
+        if (closeCover) {
+          const status = await waitForScenarioFrame(state, scenarioId, requestId, events.signal);
+          if (status === "superseded") return;
+          visible({ status }, true);
+          if (status === "timeout") throw new Error("Scenario presentation timed out: " + scenarioId);
+          closeCover();
+          closeCover = null;
+        }
         pendingScenarioId = normalizeScenarioId(runtimeState.activeScenarioId);
         renderScenarioControls();
         if (!events.signal.aborted && pendingScenarioId === scenarioId) showActiveIntroduction();
@@ -282,6 +315,11 @@ export function initScenarioControls({ applyScenario = applyScenarioByIdCommand 
           tone: "error",
           duration: 5200,
         });
+      } finally {
+        closeCover?.();
+        switching = false;
+        clearTimeout(prefetchTimer);
+        if (!events.signal.aborted) prepareScenarioSwitch("");
       }
     }, eventOptions);
   }

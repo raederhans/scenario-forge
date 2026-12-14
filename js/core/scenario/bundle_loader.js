@@ -406,6 +406,7 @@ async function loadScenarioChunkFile(
 }
 
 function createScenarioChunkRegistryEnsurer({
+  readManifest = (_manifest, url, options) => loadScenarioChunkFile(url, options),
   patchRuntimeChunkLoadState,
 } = {}) {
   const inFlightResourceGroups = new Map();
@@ -442,7 +443,7 @@ function createScenarioChunkRegistryEnsurer({
     let resourceGroupPromise = inFlightResourceGroups.get(resourceGroupKey);
     if (!resourceGroupPromise) {
       resourceGroupPromise = Promise.all([
-        loadScenarioChunkFile(runtimeShell.detailChunkManifestUrl, {
+        readManifest(bundle.manifest, runtimeShell.detailChunkManifestUrl, {
           d3Client,
           scenarioId: runtimeShell.scenarioId,
           resourceLabel: "detail_chunk_manifest",

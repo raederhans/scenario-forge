@@ -1,4 +1,4 @@
-import { callRuntimeHook } from "../../core/state/index.js";
+import { beginLayerToggle, loadContextLayers } from "./appearance_layer_refresh.js";
 import { normalizeRiversStyleConfig } from "../../core/state.js";
 import {
   patchAppearanceStyleGroupState,
@@ -57,11 +57,13 @@ export function createAppearanceRiversOwner({
     if (nodes.toggle && nodes.toggle.dataset.bound !== "true") {
       nodes.toggle.checked = !!runtimeState.showRivers;
       nodes.toggle.addEventListener("change", (event) => {
+        const finish = beginLayerToggle(runtimeState, "showRivers", event.target.checked);
         setAppearanceVisibilityState(runtimeState, "showRivers", event.target.checked);
         if (runtimeState.showRivers) {
-          void callRuntimeHook(runtimeState, "ensureContextLayerDataFn", "rivers", { reason: "toolbar-toggle", renderNow: true });
+          loadContextLayers(runtimeState, "rivers", "showRivers");
         }
         renderDirty("toggle-rivers");
+        finish({}, true);
       });
       nodes.toggle.dataset.bound = "true";
     }

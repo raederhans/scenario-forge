@@ -1,3 +1,5 @@
+import { startEditorTiming } from "../perf/editor_feedback.js";
+
 function spacedLassoPoints(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1]) >= 3;
 }
@@ -118,6 +120,7 @@ export function createSelectionMarqueeOwner({
   function end(event) {
     if (!session || session.id !== event.pointerId) return false;
     if (event.type !== "pointerup" || !isSessionCurrent()) return cancel(event);
+    const finish = startEditorTiming("selection-release", { scenarioId: state.activeScenarioId });
     update(event);
     const { points, type, dragging, territory, division, subtract, transform } = session;
     release();
@@ -128,6 +131,8 @@ export function createSelectionMarqueeOwner({
       const ids = query(shape, division ? { territory: null, division } : { territory });
       if (ids === null) warnIndexUnavailable();
       else add(ids, division ? { subtract, territory: null, division } : { subtract });
+      finish({ shape: type, points: points.length, hits: ids?.length ?? null, subtract,
+        scope: division ? "division" : territory ? "territory" : "land" }, true);
     }
     return true;
   }
