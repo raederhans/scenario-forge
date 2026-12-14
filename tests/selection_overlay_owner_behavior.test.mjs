@@ -12,12 +12,54 @@ const parcel = (id, x) => ({ id, type: "Feature", geometry: { type: "Polygon", c
   [[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]],
 ] } });
 
-test("a membership change redraws a fixed selection, and shell-only territory draws no path", ctx => {
+function makeOverlayGroup(ctx) {
   const { add } = harness(ctx);
   const group = add("g");
   group.querySelectorAll = () => group.children.slice();
   group.insertBefore = node => { node.parentNode = group; return group.appendChild(node); };
   group.removeChild = node => node.remove();
+  return group;
+}
+
+for (const mode of ["inspector group", "large selection"]) {
+  test(`${mode} projects one boundary for both strokes and follows projection changes`, ctx => {
+    const group = makeOverlayGroup(ctx);
+    const svgGroup = d3.select(group);
+    const features = Array.from({ length: 51 }, (_, i) => parcel(String(i), i));
+    const ids = features.map(f => f.id);
+    const landIndex = new Map(features.map(f => [f.id, f]));
+    const boundary = { type: "MultiLineString", coordinates: [[[0, 0], [51, 0], [51, 1]]] };
+    let revision = 0, scale = 1, projected = 0;
+    const path = d3.geoPath(d3.geoTransform({
+      point(x, y) { projected++; this.stream.point(x * scale, y * scale); },
+    }));
+    const owner = createSelectionOverlayOwner({
+      getOverlayProjectionSignature: () => scale, getTopologyRevision: () => 1,
+      getSelectionBoundaryRevision: () => revision, getSelectionBoundary: () => revision ? boundary : null,
+      getDevSelectionIds: () => ids, getInspectorSelection: () => ({ featureIds: ids, groupMode: true }),
+      getLandFeatures: () => features, getLandIndex: () => landIndex, getFeatureId: f => f.id,
+      getTopojson: () => null, getRuntimeTopology: () => null,
+      getDevGroup: () => svgGroup, getInspectorGroup: () => svgGroup, getPath: () => path,
+      isDevDirty: () => false, isInspectorDirty: () => false, markDevClean() {}, markInspectorClean() {},
+    });
+    const draw = mode === "inspector group" ? owner.renderInspectorHighlightOverlayIfNeeded
+      : owner.renderDevSelectionOverlayIfNeeded;
+    draw();
+    assert.equal(group.children.length, mode === "inspector group" ? features.length : 1);
+    revision++;
+    for (scale of [1, 3]) {
+      projected = 0;
+      draw();
+      const expected = d3.geoPath(d3.geoIdentity().scale(scale))(boundary);
+      assert.deepEqual(group.children.map(node => node.getAttribute("d")), [expected, expected]);
+      assert.notEqual(group.children[0].getAttribute("stroke"), group.children[1].getAttribute("stroke"));
+      assert.equal(projected, boundary.coordinates[0].length);
+    }
+  });
+}
+
+test("a membership change redraws a fixed selection, and shell-only territory draws no path", ctx => {
+  const group = makeOverlayGroup(ctx);
   const svgGroup = d3.select(group), path = d3.geoPath();
   const features = [parcel("home", 0), parcel("island", 5), parcel("AAA_FB_1", 1)];
   const landIndex = new Map(features.map(item => [item.id, item]));
@@ -74,11 +116,7 @@ test("a membership change redraws a fixed selection, and shell-only territory dr
 });
 
 test("a territory transfer previews only changed parcels and clears back to the normal selection", ctx => {
-  const { add } = harness(ctx);
-  const group = add("g");
-  group.querySelectorAll = () => group.children.slice();
-  group.insertBefore = node => { node.parentNode = group; return group.appendChild(node); };
-  group.removeChild = node => node.remove();
+  const group = makeOverlayGroup(ctx);
   const svgGroup = d3.select(group);
   const features = [parcel("west", 0), parcel("east", 1), parcel("unchanged", 5)];
   const ids = Object.freeze(features.map(feature => feature.id));
