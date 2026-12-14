@@ -3,10 +3,10 @@ import test from "node:test";
 import { createMapInteractionEventBindingOwner } from "../js/core/renderer/map_interaction_event_binding_owner.js";
 import { createBrushInteractionSessionOwner } from "../js/core/renderer/brush_interaction_session_owner.js";
 import { state } from "../js/core/state.js";
-import { captureHistoryState, clearHistory, pushHistoryEntry } from "../js/core/history_manager.js";
+import { captureHistoryState, clearHistory, pushHistoryEntry, undoHistory, redoHistory } from "../js/core/history_manager.js";
 import { applyFeaturePaintState } from "../js/core/state/color_state.js";
 
-function harness() {
+function harness(effects = {}) {
   clearHistory();
   Object.assign(state, { brushModeEnabled: true, currentTool: "fill", selectedColor: "#abcdef",
     visualOverrides: {}, waterRegionOverrides: {}, startupReadonly: false });
@@ -33,7 +33,7 @@ function harness() {
       applyFeaturePaintState(state, [hit.id], state.selectedColor);
       session.changed = true;
       return true;
-    }, requestInteractionRender: noop,
+    }, requestInteractionRender: noop, ...effects,
   });
   const owner = createMapInteractionEventBindingOwner({
     getters: { getInteractionRect: () => rect,
@@ -86,4 +86,38 @@ test("pointercancel restores paint, clears the session and permits a fresh strok
   assert.equal(state.historyPast.length, 0);
   h.down(h.event()); h.end(h.event());
   assert.equal(state.historyPast.length, 1);
+});
+
+test("previewed land strokes commit independently before the shared frame and undo in order", () => {
+  const renders = [];
+  const h = harness({
+    flushBrushPatchPreview: session => { session.previewReady = true; },
+    canQueueBrushCommit: session => session.previewReady,
+    requestRendererRender: (reason, options) => renders.push([reason, options.flush]),
+  });
+  h.down(h.event()); h.end(h.event());
+  assert.equal(h.getSession(), null);
+  assert.equal(state.historyPast.length, 1);
+  h.down(h.event(1, "c")); h.end(h.event(1, "c"));
+  assert.equal(state.historyPast.length, 2);
+  assert.deepEqual(renders, [["brush-stroke", false], ["brush-stroke", false]]);
+  assert.equal(undoHistory(), true);
+  assert.deepEqual(Object.keys(state.visualOverrides), ["a"]);
+  assert.equal(redoHistory(), true);
+  assert.deepEqual(Object.keys(state.visualOverrides).sort(), ["a", "c"]);
+});
+
+test("a missing preview, unavailable scheduler or mixed stroke keeps the immediate render", () => {
+  for (const mode of ["missing", "unavailable", "mixed"]) {
+    const renders = [];
+    const h = harness({
+      canQueueBrushCommit: () => mode !== "missing",
+      requestRendererRender: (_, options) => { renders.push(options.flush); return false; },
+    });
+    h.down(h.event());
+    if (mode === "mixed") h.getSession().affectedWaterRegionIds.add("lake");
+    h.end(h.event());
+    assert.deepEqual(renders, mode === "unavailable" ? [false, true] : [true]);
+    assert.equal(state.historyPast.length, 1);
+  }
 });

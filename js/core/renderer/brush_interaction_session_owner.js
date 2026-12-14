@@ -1,3 +1,4 @@
+import { startEditorTiming } from "../perf/editor_feedback.js";
 import { isMapPointPickActive } from "../map_point_picker.js";
 import { applyFeaturePaintState } from "../state/color_state.js";
 
@@ -18,6 +19,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   refreshSidebarAfterPaint,
   requestRendererRender,
   flushBrushPatchPreview,
+  canQueueBrushCommit,
   cancelBrushPatchPreview,
   refreshColorState,
   noteRenderAction,
@@ -85,6 +87,8 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     const actionStart = nowMs();
     const current = getBrushSession();
     if (!current) return;
+    const finish = current.dragging && current.changed
+      ? startEditorTiming("brush-release", { scenarioId: runtimeState.activeScenarioId }) : null;
     flushBrushPatchPreview?.(current);
     setBrushSession(null);
     if (current.dragging) {
@@ -112,7 +116,12 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       waterRegionIds,
       specialRegionIds,
     });
-    requestRendererRender("brush-stroke", { flush: true });
+    // Commit history synchronously. Only a fully previewed land stroke
+    // may share the pending renderer frame with another edit.
+    const queued = !!(featureIds.length && !waterRegionIds.length && !specialRegionIds.length
+      && canQueueBrushCommit?.(current) && requestRendererRender("brush-stroke", { flush: false }));
+    if (!queued) requestRendererRender("brush-stroke", { flush: true });
+    finish?.({ count: featureIds.length + waterRegionIds.length + specialRegionIds.length, queued }, true);
     noteRenderAction("brush-stroke", actionStart);
   }
 

@@ -1,3 +1,4 @@
+import { beginLayerToggle, loadCityPointLayers } from "./appearance_layer_refresh.js";
 import { callRuntimeHook } from "../../core/state/index.js";
 import { normalizeCityLayerStyleConfig } from "../../core/state.js";
 import {
@@ -176,15 +177,16 @@ export function createAppearanceCityPointsOwner({
     if (nodes.toggleCityPoints && nodes.toggleCityPoints.dataset.bound !== "true") {
       nodes.toggleCityPoints.checked = !!runtimeState.showCityPoints;
       nodes.toggleCityPoints.addEventListener("change", (event) => {
+        const finish = beginLayerToggle(runtimeState, "showCityPoints", event.target.checked);
         setAppearanceVisibilityState(runtimeState, "showCityPoints", event.target.checked);
         if (runtimeState.showCityPoints) {
           // 城市点开关同时触发基础城市数据和 scenario optional layer；
           // 前者给普通城市标记，后者给剧本覆盖和首都提示。
-          void callRuntimeHook(runtimeState, "ensureBaseCityDataFn", { reason: "toolbar-toggle", renderNow: true });
-          void ensureActiveScenarioOptionalLayerLoaded("cities", { renderNow: true });
+          loadCityPointLayers(runtimeState, ensureActiveScenarioOptionalLayerLoaded);
         }
         persistCityViewSettings();
         renderDirty("toggle-city-points");
+        finish({}, true);
       });
       nodes.toggleCityPoints.dataset.bound = "true";
     }

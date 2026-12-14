@@ -24,8 +24,11 @@ export function createSelectionBoundaryBuilder(graph, options) {
 
 function* buildIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () => false } = {}) {
   const sourceIds = [];
+  const passiveFlags = new Uint8Array(graph.featureIds.length);
   for (let i = 0; i < graph.featureIds.length; i++) {
-    sourceIds.push(resolveSourceFeatureId(graph.featureIds[i], i, graph.featureIds));
+    const id = resolveSourceFeatureId(graph.featureIds[i], i, graph.featureIds);
+    sourceIds.push(id);
+    if (id !== undefined && isPassive(id)) passiveFlags[i] = 1;
     if ((i & 511) === 511) yield;
   }
   const gapNeighbours = new Map();
@@ -50,9 +53,27 @@ function* buildIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () 
     if (list) list.push(index);
     else incident.set(id, [index]);
   }
+  // Prepare shell adjacency in the same bounded slices as the incident
+  // index. A first marquee no longer walks every arc on pointer-up.
+  const passive = new Map();
+  function linkShell(id, other, length, otherPassive) {
+    if (!passive.has(id)) passive.set(id, []);
+    passive.get(id).push([other, length, otherPassive]);
+  }
   for (let arc = 0; arc < graph.offsets.length - 1; arc++) {
     if ((arc & 511) === 511) yield;
-    add(graph, arc, sourceIds[graph.owners[arc * 2]], sourceIds[graph.owners[arc * 2 + 1]]);
+    const a = graph.owners[arc * 2], b = graph.owners[arc * 2 + 1];
+    const left = sourceIds[a], right = sourceIds[b];
+    add(graph, arc, left, right);
+    if (left !== right && (passiveFlags[a] || passiveFlags[b])) {
+      let length = 0;
+      for (let point = graph.offsets[arc] + 1; point < graph.offsets[arc + 1]; point++) {
+        length += Math.hypot(graph.coordinates[point * 2] - graph.coordinates[point * 2 - 2],
+          graph.coordinates[point * 2 + 1] - graph.coordinates[point * 2 - 1]);
+      }
+      if (passiveFlags[a]) linkShell(left, right, length, passiveFlags[b]);
+      if (passiveFlags[b]) linkShell(right, left, length, passiveFlags[a]);
+    }
   }
   if (graph.coast) for (let arc = 0; arc < graph.coast.offsets.length - 1; arc++) {
     if ((arc & 511) === 511) yield;
@@ -62,32 +83,10 @@ function* buildIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () 
     if ((arc & 511) === 511) yield;
     add(graph.overlap, arc, sourceIds[graph.overlap.overlapOwners[arc]], sourceIds[graph.overlap.overlapCoverers[arc]], true);
   }
-  let passive = null;
-  function passiveNeighbours() {
-    if (passive) return passive;
-    passive = new Map();
-    const flags = new Map();
-    const check = id => { if (!flags.has(id)) flags.set(id, id !== undefined && !!isPassive(id)); return flags.get(id); };
-    for (let arc = 0; arc < graph.offsets.length - 1; arc++) {
-      const { left, right } = arcs[arc];
-      if (left === right || (!check(left) && !check(right))) continue;
-      let length = 0;
-      for (let point = graph.offsets[arc] + 1; point < graph.offsets[arc + 1]; point++) {
-        length += Math.hypot(graph.coordinates[point * 2] - graph.coordinates[point * 2 - 2],
-          graph.coordinates[point * 2 + 1] - graph.coordinates[point * 2 - 1]);
-      }
-      for (const [id, other] of [[left, right], [right, left]]) {
-        if (!check(id)) continue;
-        if (!passive.has(id)) passive.set(id, []);
-        passive.get(id).push([other, length, check(other)]);
-      }
-    }
-    return passive;
-  }
   function adopt(members) {
     for (let changed = true; changed;) {
       changed = false;
-      for (const [id, neighbours] of passiveNeighbours()) {
+      for (const [id, neighbours] of passive) {
         if (members.has(id)) continue;
         let inside = 0, outside = 0;
         for (const [other, length, otherPassive] of neighbours) {
