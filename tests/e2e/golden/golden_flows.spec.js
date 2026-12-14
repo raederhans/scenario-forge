@@ -86,6 +86,8 @@ test("the regional scenario opens directly with its introduction available", asy
   test.setTimeout(180_000);
   await page.goto("/app/?default_scenario=rcw_1919", { waitUntil: "domcontentloaded" });
   await waitForSettled(page, { scenarioId: "rcw_1919" });
+  const preview = await page.locator("#bootOverlay").evaluate(element => getComputedStyle(element).backgroundImage);
+  expect(preview).toContain("/app/css/art/scenarios/rcw_1919.webp");
   await expect(page.locator("#scenarioSelect")).toHaveValue("rcw_1919");
   await expect(page.locator("#scenarioIntroButton")).toBeEnabled();
 });

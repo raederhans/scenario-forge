@@ -782,6 +782,14 @@ async function applyScenarioBundle(
       }
       return;
     }
+    // A failed mandatory world base cannot be shown. Fail inside the
+    // transaction, while the previous project can still be restored.
+    if (transactionScenarioApplyRequestId > 0 && suppressRender && prewarmFailed) {
+      const failures = runtimeState.runtimeChunkLoadState?.errorByChunkId;
+      const failedBase = bundle.chunkRegistry?.byLayer?.political?.find(chunk =>
+        chunk.globalCoverage && chunk.lod === "coarse" && failures?.[chunk.id]);
+      if (failedBase) throw new Error("Unable to load the political base for " + staged.scenarioId);
+    }
     recordRenderTransactionSnapshot(runtimeState, {
       phase: "scenario-post-apply-complete",
       reason: markDirtyReason,

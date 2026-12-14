@@ -1,5 +1,4 @@
 import { flushRenderBoundary, requestRender } from "../core/render_boundary.js";
-
 import { getPoliticalIdRasterDiagnostics } from "../core/map_renderer/public.js";
 
 // A frame can be presented before the target's political data is installed.
@@ -45,7 +44,10 @@ export function waitForScenarioFrame(state, id, requestId, signal, timeoutMs = 2
       resolve(result);
     };
     const abort = () => stop("superseded");
-    const timer = setTimeout(() => stop("timeout"), timeoutMs);
+    const timer = setTimeout(() => {
+      if (signal.aborted || state.latestScenarioApplyRequestId !== requestId || state.activeScenarioId !== id) abort();
+      else stop("timeout");
+    }, timeoutMs);
     signal.addEventListener("abort", abort, { once: true });
     function check() {
       if (signal.aborted || state.latestScenarioApplyRequestId !== requestId || state.activeScenarioId !== id) {
@@ -94,13 +96,22 @@ export function showScenarioSwitchCover(label, signal) {
       const scale = Math.min(1, Math.sqrt(2400000 / (source.width * source.height)));
       canvas.width = Math.round(source.width * scale);
       canvas.height = Math.round(source.height * scale);
-      canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+      const context = canvas.getContext("2d");
+      context.drawImage(source, 0, 0, canvas.width, canvas.height);
       dialog.append(canvas);
+      for (const id of ["lineCanvas", "mapTitleCanvas"]) {
+        const layer = document.getElementById(id);
+        if (!layer?.width || !layer.height || layer.hidden || layer.style.display === "none") continue;
+        context.drawImage(layer, 0, 0, canvas.width, canvas.height);
+      }
     }
   } catch { /* A lost surface leaves the opaque neutral background. */ }
   dialog.append(status);
   document.body.append(dialog);
+  let closed = false;
   const close = () => {
+    if (closed) return;
+    closed = true;
     signal.removeEventListener("abort", close);
     window.removeEventListener("resize", fit);
     dialog.close();

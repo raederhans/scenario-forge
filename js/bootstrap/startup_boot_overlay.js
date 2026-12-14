@@ -17,9 +17,13 @@ let previewTarget = "";
 export function setStartupPreview(id = "", manifest = null) {
   const overlay = globalThis.document?.getElementById?.("bootOverlay");
   previewTarget = manifest?.scenario_id === id ? id : "";
+  if (!overlay) return;
   if (previewTarget && Object.hasOwn(previewKeys, id) && previewKeys[id] === manifest.baseline_hash) {
-    overlay?.style?.setProperty?.("--scenario-preview",
-      'url("css/art/scenarios/' + id + '.webp?v=' + previewKeys[id].slice(0, 12) + '")');
+    // Resolve against the editor document even when the variable is consumed
+    // by a nested stylesheet or Pages serves the editor below a repo prefix.
+    const path = "css/art/scenarios/" + id + ".webp?v=" + previewKeys[id].slice(0, 12);
+    const url = document.baseURI ? new URL(path, document.baseURI).href : path;
+    overlay?.style?.setProperty?.("--scenario-preview", 'url("' + url + '")');
   } else {
     overlay?.style?.removeProperty?.("--scenario-preview");
   }

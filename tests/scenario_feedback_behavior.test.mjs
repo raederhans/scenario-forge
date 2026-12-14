@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createSwitchPrefetch } from "../js/core/scenario/switch_prefetch.js";
-import { isScenarioFrameReady, waitForScenarioFrame, hasPublishedView } from "../js/ui/scenario_switch_cover.js";
+import { isScenarioFrameReady, waitForScenarioFrame, hasPublishedView, showScenarioSwitchCover } from "../js/ui/scenario_switch_cover.js";
 import { setStartupPreview } from "../js/bootstrap/startup_boot_overlay.js";
 import { previewKeys } from "../js/bootstrap/scenario_preview_keys.js";
 import { createSpecialZonesWorkbenchController } from "../js/ui/toolbar/special_zones_workbench_controller.js";
@@ -10,6 +10,7 @@ import { harness } from "./helpers/toolbar_document_fixture.mjs";
 
 test("boot preview is removed for a different ID, changed baseline or shared project", ctx => {
   const { add } = harness(ctx);
+  document.baseURI = "https://example.test/repo/app/?default_scenario=rcw_1919";
   const overlay = add("div", document.body, "bootOverlay");
   const properties = new Map();
   overlay.style.setProperty = (name, value) => properties.set(name, value);
@@ -17,7 +18,7 @@ test("boot preview is removed for a different ID, changed baseline or shared pro
   for (const [id, hash] of Object.entries(previewKeys)) {
     const manifest = { scenario_id: id, baseline_hash: hash };
     setStartupPreview(id, manifest);
-    assert.ok(properties.get("--scenario-preview").includes(id + ".webp"));
+    assert.ok(properties.get("--scenario-preview").startsWith('url("https://example.test/repo/app/css/art/scenarios/' + id + ".webp"));
     setStartupPreview("other", manifest);
     assert.equal(properties.size, 0);
     setStartupPreview(id, { ...manifest, baseline_hash: "changed" });
@@ -152,4 +153,43 @@ test("unpublished or displaced raster views do not uncover the map", () => {
   assert.ok(!hasPublishedView(raster, { ...view, x: 30 }));
   assert.ok(!hasPublishedView({ ...raster, scene: { view, publicationPending: true } }, view));
   assert.ok(hasPublishedView({ selected: false }, view));
+});
+
+test("the switch cover copies visible surfaces once, blocks dismissal and releases pixels on abort", ctx => {
+  const { add, doc } = harness(ctx);
+  const copied = [];
+  const map = add("div", doc.body, "mapContainer");
+  map.getBoundingClientRect = () => ({ width: 900, height: 600, left: 20, top: 40 });
+  for (const id of ["colorCanvas", "lineCanvas", "mapTitleCanvas"]) {
+    const source = add("canvas", map, id);
+    source.width = 3600;
+    source.height = 2400;
+    if (id === "mapTitleCanvas") source.style.display = "none";
+  }
+  const create = doc.createElement.bind(doc);
+  doc.createElement = tag => {
+    const element = create(tag);
+    if (tag === "canvas") element.getContext = () => ({ drawImage: source => copied.push(source.id) });
+    if (tag === "dialog") {
+      element.showModal = () => { element.open = true; };
+      element.close = () => { element.open = false; };
+    }
+    return element;
+  };
+  const controller = new AbortController();
+  const close = showScenarioSwitchCover("1919", controller.signal);
+  const dialog = doc.querySelector(".scenario-switch-cover");
+  const pixels = dialog.children[0];
+  assert.equal(dialog.open, true);
+  assert.equal(dialog.style.left, "20px");
+  assert.deepEqual(copied, ["colorCanvas", "lineCanvas"]);
+  assert.ok(pixels.width * pixels.height < 2500000);
+  let blocked = false;
+  dialog.fire("cancel", { preventDefault() { blocked = true; } });
+  assert.equal(blocked, true);
+  controller.abort();
+  close();
+  assert.equal(pixels.width, 0);
+  assert.equal(dialog.open, false);
+  assert.equal(doc.querySelector(".scenario-switch-cover"), null);
 });
