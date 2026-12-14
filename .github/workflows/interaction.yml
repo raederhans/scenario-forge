@@ -54,14 +54,52 @@ jobs:
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
           test_case='tests/e2e/division_deployment.spec.js:225'
+          git fetch --depth=1 --no-tags --filter=blob:none origin 50ae11186bde2c6f9878bdbc7cce8b5203d97b04
           failed=0
-          for build in candidate main; do
+          for build in main candidate; do
             if [ "$build" = main ]; then
-              git fetch --depth=1 --no-tags --filter=blob:none origin 50ae11186bde2c6f9878bdbc7cce8b5203d97b04
               git restore --source=FETCH_HEAD --worktree -- js
+              export MAPCREATOR_DEV_PORT=8823
+            else
+              git restore --source=HEAD --worktree -- js
+              export MAPCREATOR_DEV_PORT=8824
             fi
             echo "Testing $build"
             PLAYWRIGHT_TIMING_OUTPUT_FILE=".runtime/reports/generated/perf-interaction/$build.ndjson" node node_modules/@playwright/test/cli.js test "$test_case" --workers=1 --retries=0 || failed=1
+            if [ "$build" = candidate ]; then
+              file=$(find .runtime/tests/playwright -name 'divisions.project.json' | head -1)
+              if [ -n "$file" ]; then
+                echo "Separate saved file restore check"
+                python tools/dev_server.py --port 8830 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
+                server=$!
+                trap 'kill "$server" 2>/dev/null || true' EXIT
+                curl --silent --fail --retry-connrefused --retry 20 --retry-delay 1 http://127.0.0.1:8830/app/ >/dev/null
+                SAVED="$file" node <<'NODE'
+          const { chromium,expect }=require('@playwright/test');
+          const { openApp,waitForSettled }=require('./tests/e2e/golden/golden-support');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              const page=await browser.newPage({baseURL:'http://127.0.0.1:8830'});
+              const errors=[];
+              page.on("pageerror",e=>errors.push(e.message));
+              const scenarioId="tno_1962";
+              await openApp(page,{scenarioId,query:"lang=zh"});
+              const forces=()=>page.evaluate(async()=>{const {state}=await globalThis.__scenarioForgeTestApi.internals();return [state.divisions.length,state.headquarters.length,state.divisionEditor.selectedIds.length]});
+              console.log("Before import",await forces());
+              const start=Date.now();
+              await page.locator("#projectFileInput").setInputFiles(process.env.SAVED);
+              await expect.poll(async()=>(await forces())[0],{timeout:20000}).toBe(1700);
+              console.log("Restored in ms",Date.now()-start,await forces());
+              await waitForSettled(page,{scenarioId});
+              expect((await forces())[2]).toBe(0);
+              expect(errors).toEqual([]);
+              console.log("Restored and settled",await forces());
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
+              fi
+            fi
           done
           exit "$failed"
       - name: Retain raw samples and diagnostics
