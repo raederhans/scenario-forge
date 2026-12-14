@@ -1,0 +1,128 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseArgs, distribution, aggregateRoutes, aggregateScenario } from "../tools/perf/interaction_probe.mjs";
+import { invalidReasons } from "../tools/perf/interaction_routes.mjs";
+import { installInteractionSampler } from "../tools/perf/interaction_sampler.mjs";
+
+test("full interaction runs accept warmups and reject missing or fractional counts", () => {
+  assert.equal(parseArgs([]).suite, "basic");
+  const options = parseArgs(["--suite", "full", "--warmups", "1", "--runs", "5"]);
+  assert.equal(options.clicks, 30);
+  assert.equal(options.warmups, 1);
+  assert.throws(() => parseArgs(["--clicks", "0"]));
+  assert.throws(() => parseArgs(["--runs", "1.2"]));
+  assert.throws(() => parseArgs(["--suite", "other"]));
+});
+
+test("pool individual intervals and keep missing, invalid and warmup observations out of the distributions", () => {
+  const empty = distribution([null, undefined, NaN]);
+  assert.equal(empty.count, 0);
+  assert.equal(empty.p95, null);
+  assert.equal(empty.over50Rate, null);
+  const sample = { route: "pan", invalid: [], unchangedView: 1, frameGapsMs: [12, 16, 33],
+    ledgers: [{ totalFrames: 4, presentedFrames: 3, frameModes: { "previous-pixels": 1 } }] };
+  const { pan } = aggregateRoutes([sample, { ...sample, frameGapsMs: [50, 70] },
+    { ...sample, invalid: ["stationary-pan"], frameGapsMs: [999] }]);
+  assert.deepEqual(pan.frameGapsMs, { count: 5, p50: 33, p95: 70, p99: 70, over33Rate: 0.4, over50Rate: 0.2 });
+  assert.equal(pan.invalid, 1);
+  assert.equal(pan.previousPixels, 2);
+  assert.equal(pan.unpresentedFrames, 2);
+  const run = { samples: [sample], drag: {}, tail: {}, zoomSettledMs: [] };
+  const result = aggregateScenario([run, { ...run, warmup: true }, { ...run, pageErrors: ["failed"] }]);
+  assert.equal(result.routes.pan.valid, 1);
+  assert.equal(result.drag.longestFrameMs, null);
+});
+
+test("a fast sample must still change the intended view, highlight or edit exactly once", () => {
+  const base = { scenarioId: "a", start: 10, end: 20, firstFeedbackMs: 10, frameGapsMs: [18],
+    historyDelta: 0, missing: [], camera: { x: 0, y: 0 }, startCamera: { x: 0, y: 0 } };
+  assert.deepEqual(invalidReasons({ ...base, kind: "pan" }, "a"), ["stationary-pan"]);
+  assert.deepEqual(invalidReasons({ ...base, kind: "click", selectedId: "a", expectedId: "b", country: "FR",
+    hitMs: 2, sidebarMs: 32 }, "a"), ["unexpected-hit"]);
+  assert.deepEqual(invalidReasons({ ...base, kind: "brush", editedIds: ["a"], dirty: true, historyDelta: 2 }, "a"),
+    ["unexpected-history"]);
+  assert.deepEqual(invalidReasons({ ...base, kind: "lasso", ids: ["a", "a"], knownIds: true,
+    releaseToSelectionMs: 1 }, "a"), ["invalid-selection"]);
+  assert.deepEqual(invalidReasons({ ...base, kind: "hover", hoveredId: "a", expectedBackend: "raster",
+    backend: "vector", firstFeedbackMs: null }, "b"), ["wrong-scenario", "backend-mismatch", "missing-feedback"]);
+});
+
+async function samplerFixture(t) {
+  const callbacks = new Map();
+  const nodes = new Map();
+  const state = { activeScenarioId: "a", zoomTransform: { k: 1, x: 0, y: 0 },
+    selectedInspectorCountryCode: "FR", renderPerfMetrics: {}, landIndex: new Map() };
+  let clock = 0;
+  let frame;
+  const globals = {
+    __interactionSampler: null,
+    __scenarioForgeTestApi: {
+      internals: async () => ({ state, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
+      politicalBackend: () => "vector", history: () => ({ undo: 0 }), isDirty: () => false,
+    },
+    document: { querySelector: key => nodes.get(key) },
+    requestAnimationFrame: callback => { frame = callback; return 1; },
+    cancelAnimationFrame: () => { frame = null; },
+    addEventListener: (type, callback) => callbacks.set(type, callback),
+    removeEventListener: type => callbacks.delete(type),
+  };
+  for (const [key, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, key);
+    Object.defineProperty(globalThis, key, { configurable: true, writable: true, value });
+    t.after(() => { if (original) Object.defineProperty(globalThis, key, original); else delete globalThis[key]; });
+  }
+  t.mock.method(performance, "now", () => clock);
+  await installInteractionSampler();
+  return { probe: globalThis.__interactionSampler, state, nodes, callbacks,
+    event(type, timeStamp) { callbacks.get(type)({ type, timeStamp }); },
+    tick(time) { clock = time; frame(); } };
+}
+
+test("sample camera movement separately from new pixels, without including idle frames or stale metrics", async t => {
+  const { probe, state, nodes, event, tick, callbacks } = await samplerFixture(t);
+  let view = "initial";
+  nodes.set("g.viewport-layer", { getAttribute: () => view });
+  state.renderPerfMetrics.gestureFrameLedger = { totalFrames: 90 };
+  probe.begin("pan");
+  tick(5);
+  event("pointerdown", 10);
+  state.zoomTransform.x = 10;
+  tick(20);
+  assert.equal(probe.feedback, false);
+  view = "translated";
+  tick(36);
+  tick(70);
+  event("pointerup", 71);
+  tick(170);
+  const result = probe.finish();
+  assert.equal(result.firstFeedbackMs, 26);
+  assert.equal(result.unchangedView, 1);
+  assert.deepEqual(result.frameGapsMs, [16, 34]);
+  assert.deepEqual(result.ledgers, []);
+  assert.equal(result.settledMs, 99);
+  assert.equal(callbacks.size, 0);
+});
+
+test("separate hit, changed nonempty highlight and inspector readiness", async t => {
+  const { probe, state, nodes, event, tick } = await samplerFixture(t);
+  let d = "old";
+  nodes.set("path.inspector-highlight", { getAttribute: () => d });
+  probe.begin("click");
+  event("click", 10);
+  state.devSelectedHit = { id: "b", targetType: "land" };
+  state.selectedInspectorCountryCode = "DE";
+  state.renderPerfMetrics.interactionHitResolvedPath = { eventType: "click", recordedAt: 14 };
+  tick(15);
+  d = "";
+  tick(20);
+  d = "new";
+  tick(30);
+  assert.equal(probe.feedback, false);
+  nodes.set("#countryNameOverride", { dataset: { code: "DE" } });
+  tick(60);
+  const sample = probe.finish();
+  assert.equal(sample.hitMs, 4);
+  assert.equal(sample.firstFeedbackMs, 20);
+  assert.equal(sample.sidebarMs, 50);
+  assert.deepEqual(invalidReasons({ ...sample, expectedId: "b" }, "a"), []);
+});
