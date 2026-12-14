@@ -8,12 +8,12 @@ on:
         options: [vector, auto]
         default: vector
   push:
-    branches: ['verify/weekly-576']
+    branches: ['perf/interaction/**']
 
 permissions:
   contents: read
 concurrency:
-  group: brush-final-${{ github.ref }}
+  group: interaction-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,107 +50,14 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: brush-final
+      - name: Measure two world scenarios in a fresh Chromium context
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
           python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
-          git fetch --depth=1 --no-tags --filter=blob:none origin c10ddc4e037e6f6cd35e4cc7a4c2e1faac21155a
-          node --input-type=module <<'NODE'
-          import assert from "node:assert/strict";
-          import { writeFileSync,readFileSync } from "node:fs";
-          import { chromium } from "playwright";
-          import { installInteractionSampler } from "./tools/perf/interaction_sampler.mjs";
-          import { waitUntilSettled,invalidReasons } from "./tools/perf/interaction_routes.mjs";
-          import {createHash} from 'node:crypto';
-          import {execFileSync} from 'node:child_process';
-          const paths=["js/core/map_renderer.js","js/core/renderer/brush_interaction_session_owner.js","js/core/renderer/scenario_region_overlay_render_owner.js","js/core/renderer/bathymetry_texture_renderer.js","js/core/renderer/paint_contour_assembly.js"];
-          const bodies = new Map(paths.map(path=>[path,[execFileSync("git",["show","FETCH_HEAD:"+path],{encoding:"utf8"}),readFileSync(path,'utf8')]]));
-          const browser = await chromium.launch({ headless:true,args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"] });
-          const results=[];
-          async function launch(sid, version) {
-            const context = await browser.newContext({viewport:{width:1600,height:900},deviceScaleFactor:1});
-            const loaded=new Set();
-            for(const path of paths)await context.route(url=>url.pathname.endsWith('/'+path),route=>{
-              loaded.add(path);
-              return route.fulfill({body:bodies.get(path)[version],contentType:'application/javascript'});
-            });
-            const page=await context.newPage();
-            const errors=[];
-            page.on("pageerror",e=>errors.push(e.message));
-            await page.goto("http://127.0.0.1:8810/app/?default_scenario="+sid+"&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full&political_render_mode=vector",{waitUntil:'domcontentloaded'});
-            await waitUntilSettled(page,sid);
-            assert.equal(loaded.size,paths.length);
-            if(await page.locator("#scenarioGuidePopover").isVisible()) await page.locator("#scenarioGuideCloseBtn").click();
-            const intro=page.locator(".scenario-intro-card .scenario-intro-close");
-            if(await intro.isVisible())await intro.click();
-            await page.evaluate(installInteractionSampler);
-            await page.keyboard.press("0");
-            await waitUntilSettled(page,sid);
-            await page.locator("#toolSelectBtn").click();
-            return {context,page,version,sid,errors};
-          }
-          async function measure(sid,version){
-           const {page,context,errors}=await launch(sid,version);
-           const dir=".runtime/reports/generated/perf-interaction/";
-           try{
-             const p=await page.evaluate(()=>globalThis.__scenarioForgeTestApi.screenPointForLonLat(10,50));
-             for(const selector of ["#paintModeVisualBtn","#toolFillBtn"])await page.locator(selector).click();
-             await page.locator("#customColor").fill("#e226a3");
-             await page.locator("#brushModeBtn").click();
-             await waitUntilSettled(page,sid);
-             const colors=()=>page.evaluate(async()=>{const api=globalThis.__scenarioForgeTestApi,{state}=await api.internals();return {land:api.editedFeatureColors(),water:state.waterRegionOverrides}});
-             const before=await colors();
-             const snap=async name=>{
-               await page.mouse.move(1,1);
-               await waitUntilSettled(page,sid);
-               const png=await page.locator("#mapContainer").screenshot({animations:"disabled"});
-               writeFileSync(dir+sid+"-"+version+"-"+name+".png",png);
-               return createHash("sha256").update(png).digest("hex");
-             };
-             await page.mouse.move(p.x-40,p.y);
-             await page.evaluate(()=>globalThis.__interactionSampler.begin("brush"));
-             await page.mouse.down();
-             for(let i=1;i<=48;i++)await page.mouse.move(p.x-40+120*i/48,p.y-8*i/48);
-             const feedbackBeforeUp=await page.evaluate(()=>globalThis.__interactionSampler.feedback);
-             await page.mouse.up();
-             await waitUntilSettled(page,sid);
-             const sample=await page.evaluate(()=>globalThis.__interactionSampler.finish());
-             const invalid=invalidReasons(sample,sid);
-             const stroke=await colors();
-             const hash=await snap("stroke");
-             const record={sid,version,hash,sample,invalid,feedbackBeforeUp,errors};
-             results.push(record);
-             const save=()=>writeFileSync(dir+"brush.json",JSON.stringify(results));
-             save();
-             console.log(sid,version,sample.firstFeedbackMs,sample.inputMs,sample.settledMs,sample.editedIds.length,sample.metrics.drawScenarioWaterFillLayer,hash,invalid);
-             assert.deepEqual(invalid,[]);
-             assert(feedbackBeforeUp);
-             await page.locator("#undoBtn").click();
-             await waitUntilSettled(page,sid);
-             assert.deepEqual(await colors(),before);
-             await page.locator("#redoBtn").click();
-             await waitUntilSettled(page,sid);
-             assert.deepEqual(await colors(),stroke);
-             record.redoHash=await snap("redo");
-             record.undoRedo=true;
-             save();
-             assert.deepEqual(errors,[]);
-             return {hash,stroke,redoHash:record.redoHash,history:sample.historyDelta};
-           }finally{await context.close()}
-          }
-          try{
-           let equal=true;
-           for (const sid of ["tno_1962","hoi4_1939"]) {
-             const base=await measure(sid,0);
-             const next=await measure(sid,1);
-             try{assert.deepEqual(next,base)}catch(e){console.log(sid,e.message.slice(0,600));equal=false}
-           }
-           assert(equal);
-          }finally{await browser.close()}
-          NODE
+          npm run perf:interaction -- --scenarios hoi4_1939,tno_1962 --suite full --clicks 30 --tail-ms 2000 --url-query "political_render_mode=$BACKEND" --gpu false
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

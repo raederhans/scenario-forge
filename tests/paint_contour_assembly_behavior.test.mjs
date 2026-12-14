@@ -7,7 +7,7 @@ function rectangle(id, x, owner = "AAA", country = "AA") {
     geometry: { type: "Polygon", coordinates: [[[x, 0], [x + 1, 0], [x + 1, 1], [x, 1], [x, 0]]] } };
 }
 
-function harness(features = []) {
+function harness(features = [], effects = {}) {
   const state = {
     activeScenarioId: "test", sceneGeneration: 1, colorRevision: 0, sovereigntyRevision: 0,
     landData: { features }, landDataFull: { features }, landIndex: new Map(features.map(feature => [feature.id, feature])),
@@ -31,6 +31,7 @@ function harness(features = []) {
     LAND_FILL_COLOR: "#aaaaaa",
     invalidateRenderPasses() {},
     requestRendererRender() {},
+    ...effects,
   });
   return { state, assembly, owners };
 }
@@ -61,4 +62,31 @@ test("full-collection shells remain coverage-only", async () => {
   assert.equal(h.assembly.getPaintContourRuntimeOwner().diagnostics().sentFeatures, 2);
   assert.ok(!h.owners.includes("shell"));
   h.assembly.disposePaintContoursIfCreated();
+});
+
+test("a brush can own repaint while contour classification and graph completion remain live", async t => {
+  const requests = [], invalidations = [];
+  let brushing = true;
+  const h = harness([rectangle("a", 0), rectangle("b", 1, "BBB", "BB")], {
+    brushOwnsPaintRender: () => brushing,
+    requestRendererRender: reason => requests.push(reason),
+    invalidateRenderPasses: pass => invalidations.push(pass),
+  });
+  t.after(() => h.assembly.disposePaintContoursIfCreated());
+  await h.assembly.ensurePaintContoursReady();
+  assert.ok(requests.includes("paint-contours-ready"));
+  assert.equal(h.assembly.getClassifiedBorderMeshes().country.length, 1);
+  invalidations.length = requests.length = 0;
+  h.state.visualOverrides.b = "#ff0000";
+  h.state.colorRevision++;
+  h.assembly.notifyPaintContourColorsChanged(["b"]);
+  assert.equal(h.assembly.getClassifiedBorderMeshes().country.length, 0);
+  assert.ok(invalidations.includes("borders"));
+  assert.deepEqual(requests, []);
+  brushing = false;
+  delete h.state.visualOverrides.b;
+  h.state.colorRevision++;
+  h.assembly.notifyPaintContourColorsChanged(["b"]);
+  assert.equal(h.assembly.getClassifiedBorderMeshes().country.length, 1);
+  assert.deepEqual(requests, ["paint-contours-colors"]);
 });
