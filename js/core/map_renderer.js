@@ -2071,6 +2071,7 @@ const {
   LAND_FILL_COLOR,
   invalidateRenderPasses,
   requestRendererRender,
+  brushOwnsPaintRender: () => !!brushSession?.affectedFeatureIds.size,
 });
 
 registerRuntimeHook(runtimeState, "resolveBorderIdentityFn", resolveBorderIdentity);
