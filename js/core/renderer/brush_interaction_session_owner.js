@@ -30,6 +30,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   handlePhysicalIntensityPointerMove,
   isBrushNavigationModifier,
   applyBrushHit,
+  hasLandPreview = () => false,
   requestInteractionRender,
 }) {
   function ensureBrushSession(event) {
@@ -205,6 +206,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       const beyondThreshold = point => Math.hypot(point.clientX - brushSession.startX, point.clientY - brushSession.startY) > 3;
       if (!beyondThreshold(event) && !samples.some(beyondThreshold)) return;
     }
+    const waterCount = brushSession.affectedWaterRegionIds.size;
     let remaining = 64;
     let changed = false;
     function paint(point) {
@@ -227,7 +229,12 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       brushSession.lastX = point.clientX;
       brushSession.lastY = point.clientY;
     }
-    if (changed && getContext()) requestInteractionRender("brush-preview");
+    // A land preview can carry the stroke until pointerup. Water changes
+    // still require the scenario layer, including mixed coalesced events.
+    if (changed && getContext()
+      && (waterCount !== brushSession.affectedWaterRegionIds.size || !hasLandPreview(brushSession))) {
+      requestInteractionRender("brush-preview");
+    }
   }
 
   return Object.freeze({
