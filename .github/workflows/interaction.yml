@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: compare-depth-${{ github.ref }}
+  group: exact-zoom-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,63 +50,144 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: compare-depth
+      - name: exact-zoom
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
           python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
+          export PLAYWRIGHT_TEST_BASE_URL=http://127.0.0.1:8810
+          export PLAYWRIGHT_TIMING_OUTPUT_FILE=.runtime/reports/generated/perf-interaction/depth.ndjson
+          node node_modules/@playwright/test/cli.js test tests/e2e/bathymetry_texture.spec.js --workers=1 --retries=0
           git fetch --depth=1 --no-tags --filter=blob:none origin c10ddc4e037e6f6cd35e4cc7a4c2e1faac21155a
-          git show FETCH_HEAD:js/core/renderer/bathymetry_texture_renderer.js > js/core/renderer/direct.js
+          git show FETCH_HEAD:js/core/renderer/bathymetry_texture_renderer.js > js/core/renderer/previous_bathymetry_texture_renderer.js
           python - <<'PY'
           from pathlib import Path
-          p=Path('js/core/renderer/bathymetry_texture_renderer.js')
-          s=p.read_text()
-          a=s.index('  float d=useGrid')
-          b=s.index('  return d<0.',a)
-          fetch=s.split('float d=useGrid')[1].split('? ')[1].split('\n')[0]
-          src=['float d; if(useGrid){ d='+fetch+'; }else{ d=depthAt(pixel+vec2(offset)); }', 'float d='+fetch+';']
-          for name,fragment in zip(['branch','static'],src):
-           p.with_name(name+'.js').write_text(s[:a]+fragment+'\n'+s[b:])
+          p=Path('tests/e2e/bathymetry_texture.spec.js')
+          s=p.read_text().replace('const createCanvas =','const old = await import("./js/core/renderer/previous_bathymetry_texture_renderer.js");\n    const createCanvas =').replace('const renderer = createBathymetryTextureRenderer({','const renderer = (failAllocation ? old.createBathymetryTextureRenderer : createBathymetryTextureRenderer)({').replace('if (failAllocation) gl.createFramebuffer = () => null;', '')
+          p.write_text(s)
           PY
+          export PLAYWRIGHT_TEST_BASE_URL=http://127.0.0.1:8810
+          export PLAYWRIGHT_TIMING_OUTPUT_FILE=.runtime/reports/generated/perf-interaction/previous.ndjson
+          node node_modules/@playwright/test/cli.js test tests/e2e/bathymetry_texture.spec.js --workers=1 --retries=0
+          git fetch --depth=1 --no-tags --filter=blob:none origin c10ddc4e037e6f6cd35e4cc7a4c2e1faac21155a
           node --input-type=module <<'NODE'
-          import {chromium} from "playwright";
-          const b=await chromium.launch({headless:true});
-          const page=await b.newPage();
-          await page.route("**/app/",r=>r.fulfill({contentType:"text/html",body:"<!doctype html>"}));
-          await page.goto("http://127.0.0.1:8810/app/");
-          page.on("console",v=>console.log(v.text().slice(0,350)));
+          import assert from "node:assert/strict";
+          import { writeFileSync,readFileSync } from "node:fs";
+          import { chromium } from "playwright";
+          import { installInteractionSampler } from "./tools/perf/interaction_sampler.mjs";
+          import { waitUntilSettled,invalidReasons } from "./tools/perf/interaction_routes.mjs";
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const paths=["js/core/map_renderer.js","js/core/renderer/brush_interaction_session_owner.js","js/core/renderer/scenario_region_overlay_render_owner.js","js/core/renderer/bathymetry_texture_renderer.js"];
+          const bodies = new Map(paths.map(path=>[path,[execFileSync("git",["show","FETCH_HEAD:"+path],{encoding:"utf8"}),readFileSync(path,'utf8')]]));
+          for(let i=0;i<2;i++){
+           const b=bodies.get("js/core/renderer/bathymetry_texture_renderer.js");
+           b[i]=b[i].replace("  function drawGpu(options, inverse, tiles, tileSize, overlayImage, output) {",a=>a+'const started=performance.now();')
+            .replace("ctx.drawImage(canvas, x, y);",a=>a+'(globalThis.gpuTimes ||= []).push([options.preset,performance.now()-started]);');
+          }
+          const browser = await chromium.launch({ headless:true,args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"] });
+          const results=[];
+          async function launch(sid, version) {
+            const context = await browser.newContext({viewport:{width:1600,height:900},deviceScaleFactor:1});
+            const loaded=new Set();
+            for(const path of paths)await context.route(url=>url.pathname.endsWith('/'+path),route=>{
+              loaded.add(path);
+              return route.fulfill({body:bodies.get(path)[version],contentType:'application/javascript'});
+            });
+            const page=await context.newPage();
+            const errors=[];
+            page.on("console",m=>{if(/GL_INVALID|WebGL:|GL_ERROR/.test(m.text()))errors.push(m.text())});
+            page.on("pageerror",e=>errors.push(e.message));
+            await page.goto("http://127.0.0.1:8810/app/?default_scenario="+sid+"&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full&political_render_mode=vector",{waitUntil:'domcontentloaded'});
+            await waitUntilSettled(page,sid);
+            assert.equal(loaded.size,paths.length);
+            if(await page.locator("#scenarioGuidePopover").isVisible()) await page.locator("#scenarioGuideCloseBtn").click();
+            const intro=page.locator(".scenario-intro-card .scenario-intro-close");
+            if(await intro.isVisible())await intro.click();
+            await page.evaluate(installInteractionSampler);
+            await page.keyboard.press("0");
+            await waitUntilSettled(page,sid);
+            await page.locator("#toolSelectBtn").click();
+            return {context,page,version,sid,errors};
+          }
+          async function measure(sid,version) {
+           const {page,context,errors}=await launch(sid,version);
+           const dir=".runtime/reports/generated/perf-interaction/";
+           const scenarioId=sid, samples=[];
+           try {
+            const point = async (lon, lat) => {
+              const xy = await page.evaluate(([x, y]) => globalThis.__scenarioForgeTestApi.screenPointForLonLat(x, y), [lon, lat]);
+              if (!xy) throw new Error(`Cannot project ${lon},${lat}`);
+              return xy;
+            };
+            const move = ({ x, y }) => page.mouse.move(x, y);
+            const reset = async () => {
+              await page.mouse.move(1, 1);
+              await page.keyboard.press("0");
+              await page.waitForFunction(() => Math.abs(globalThis.__interactionSampler.camera().k - 1) < 0.01, null, { timeout: 10000 });
+              await waitUntilSettled(page, scenarioId);
+            };
+            const begin = kind => page.evaluate(value => globalThis.__interactionSampler.begin(value), kind);
+            const finish = async (route, extra = {}) => {
+              // Hover and deferred inspector work may not be pending yet at dispatch.
+              // On timeout retain the observation as invalid and continue other routes.
+              await page.waitForFunction(() => globalThis.__interactionSampler.feedback, null, { timeout: 3000 })
+                .catch(error => { if (error.name !== "TimeoutError") throw error; });
+              await waitUntilSettled(page, scenarioId);
+              const sample = { route, ...extra, ...await page.evaluate(() => globalThis.__interactionSampler.finish()) };
+              sample.invalid = invalidReasons(sample, scenarioId);
+              samples.push(sample);
+              return sample;
+            };
+            const wheelTo = async target => {
+              const { k, step } = await page.evaluate(() => ({
+                k: globalThis.__interactionSampler.camera().k, step: globalThis.__interactionSampler.wheelCount,
+              }));
+              await page.mouse.wheel(0, -500 * Math.log2(target / k));
+              await page.waitForFunction(({ target, step }) => {
+                const probe = globalThis.__interactionSampler;
+                return probe.wheelCount > step && Math.abs(probe.camera().k - target) < 0.02 && probe.lastWheelPresented;
+              }, { target, step }, { timeout: 10000 });
+            };
+            const zoom = async (route, target) => {
+              await move(await point(10, 50));
+              await begin("zoom");
+              await wheelTo(target);
+              return finish(route, { target });
+            };
+          
+             for (const [index,k] of [2.8,2.45,2.8,3.2,2.8].entries()) {
+                const sample=await zoom("k"+k,k);
+                if (k===3.2) {
+                  const first=await page.locator("#mapContainer").screenshot({animations:"disabled"});
+                  writeFileSync(dir+sid+"-"+version+"-immediate.png",first);
+                  await page.waitForTimeout(1250);
+                  await waitUntilSettled(page,sid);
+                }
+                const png=await page.locator("#mapContainer").screenshot({animations:"disabled"});
+                const hash=createHash("sha256").update(png).digest("hex");
+                writeFileSync(dir+sid+"-"+version+"-"+index+".png",png);
+                const stats=await page.evaluate(async()=>{
+                  const {state}=await globalThis.__scenarioForgeTestApi.internals();
+                  return Object.fromEntries(Object.entries(state.renderPerfMetrics).filter(([k,v])=>v?.durationMs>8||/bathymetry/i.test(k)).map(([k,v])=>[k,/bathymetry/i.test(k)?v:Math.round(v.durationMs)]));
+                });
+                results.push({sid,version,index,k,hash,sample,stats,errors,times:await page.evaluate(()=>globalThis.gpuTimes?.splice(0))});
+                writeFileSync(dir+"zoom.json",JSON.stringify(results));
+                console.log(sid,version,index,k,sample.settledMs,sample.invalid,hash);
+             }
+             return results.filter(r=>r.sid===sid&&r.version===version).map(({hash,sample})=>({hash,camera:sample.camera,backend:sample.backend,invalid:sample.invalid}));
+           }finally{await context.close()}
+          }
           try{
-          await page.evaluate(async ()=>{
-           const createCanvas=(width,height)=>Object.assign(document.createElement("canvas"),{width,height});
-           const {buildBathymetryColorRamp}=await import("./js/core/renderer/bathymetry_texture_palette.js");
-           const img={width:4320,height:2160,data:Uint8Array.from({length:4320*2160},(_,i)=>(i*47)%251)};
-           const source={getOverview:()=>img,getLoadedTiles:()=>new Map(),getCapacity:()=>1,getManifest:()=>({encoding:{max_depth_m:11000},tiles:{tile_size:2,present:[]}})};
-           const ramp=buildBathymetryColorRamp({baseRgb:{r:170,g:218,b:255},scale:1});
-           const renderers=[];
-           for(const variant of ['direct','bathymetry_texture_renderer','branch','static']){
-              const m=await import('./js/core/renderer/'+variant+'.js');
-              const renderer=m.createBathymetryTextureRenderer({createCanvas});
-              renderer.prewarm();renderers.push({variant,renderer});
+           for (const sid of ["hoi4_1939","tno_1962"]) {
+              const base=await measure(sid,0);
+              const next=await measure(sid,1);
+              try{assert.deepEqual(next,base)}catch(e){console.log(sid,e.message.slice(0,400))}
            }
-           const width=1120,height=992;
-           for(let step=0;step<7;step++){
-              let prev;
-              for(const {variant,renderer} of renderers){
-                const start=performance.now();
-                const {canvas,backend}=renderer.render({source,ramp,width,height,detail:false,preset:'bathymetry_soft',waitForGpu:true,projectionParams:{scale:153,offsetX:480,offsetY:381,rotation:.18},transform:{a:2.8-step/10,b:0,c:0,d:2.8-step/10,e:-810,f:-418},overlay:step>3?{bitmap:img,bounds:[-50,-10,100,60]}:null});
-                const pixels=canvas.getContext("2d").getImageData(0,0,width,height).data;
-                const ms=Math.round(performance.now()-start);
-                let diff=0;
-                if(prev){for(let i=0;i<prev.length;i++)if(pixels[i]!==prev[i])diff++;}
-                else prev=pixels;
-                console.log('draw',step,variant,backend,ms,diff);
-                if(backend!=="webgl2")throw Error("no webgl2");
-              }
-           }
-          });
-          }finally{await b.close()}
+           for (const r of results) {assert.deepEqual(r.sample.invalid,[]);assert.deepEqual(r.errors,[])}
+          }finally{await browser.close()}
           NODE
       - name: Retain raw samples and diagnostics
         if: always()

@@ -148,14 +148,13 @@ void main() {
   depthBits=floatBitsToUint(depthAt(pixel));
 }`;
 
-export const BATHYMETRY_FRAGMENT_SHADER = `${DEPTH_COMMON}
+// Specialize at link time. A uniform branch can still evaluate the inverse
+// projection and four texture lookups for each neighbour on software WebGL.
+const colorShader = readDepth => `${DEPTH_COMMON}
 uniform usampler2D depthGrid;
-uniform bool useGrid;
 out vec4 color;
 float sampleDepth(vec2 pixel, ivec2 offset, float outside) {
-  float d=useGrid
-    ? uintBitsToFloat(texelFetch(depthGrid,ivec2(gl_FragCoord.xy)+1+ivec2(offset.x,-offset.y),0).r)
-    : depthAt(pixel+vec2(offset));
+  float d=${readDepth};
   return d<0. ? outside : d;
 }
 int toneIndex(float depth) {
@@ -190,6 +189,11 @@ void main() {
   }
   color=vec4(rgb,1.);
 }`;
+
+export const BATHYMETRY_FRAGMENT_SHADER = colorShader('depthAt(pixel+vec2(offset))');
+// Texture rows run bottom-up, while the shading offsets run top-down.
+const GRID_FRAGMENT_SHADER = colorShader(
+  'uintBitsToFloat(texelFetch(depthGrid,ivec2(gl_FragCoord.xy)+1+ivec2(offset.x,-offset.y),0).r)');
 
 export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context = (canvas) => canvas.getContext('webgl2', { premultipliedAlpha: false }) }) {
   let pixels = new WeakMap(), gpu = null, unavailable = false, outputCanvas = null;
@@ -227,6 +231,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       gl.deleteFramebuffer(gpu.grid.framebuffer);
     }
     if (depthProgram) gl.deleteProgram(depthProgram);
+    if (gpu.gridProgram) gl.deleteProgram(gpu.gridProgram);
     for (const texture of textures) gl.deleteTexture(texture);
     gl.deleteProgram(program);
     gpu = null;
@@ -254,9 +259,14 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       return program;
     }
     const program = link(BATHYMETRY_FRAGMENT_SHADER);
-    let depthProgram;
-    try { depthProgram = link(DEPTH_FRAGMENT_SHADER); }
-    catch { depthProgram = null; }
+    let depthProgram = null, gridProgram = null;
+    try {
+      depthProgram = link(DEPTH_FRAGMENT_SHADER);
+      gridProgram = link(GRID_FRAGMENT_SHADER);
+    } catch {
+      if (depthProgram) gl.deleteProgram(depthProgram);
+      depthProgram = null;
+    }
     // getParameter forces a round trip that waits for every queued GPU command;
     // read these constants once instead of stalling each frame behind raster work.
     const limits = {
@@ -264,7 +274,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       maxLayers: gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS),
       viewport: gl.getParameter(gl.MAX_VIEWPORT_DIMS),
     };
-    const state = { gl, canvas, program, depthProgram, pending, limits, textures: Array.from({ length: 5 }, () => gl.createTexture()),
+    const state = { gl, canvas, program, depthProgram, gridProgram, pending, limits, textures: Array.from({ length: 5 }, () => gl.createTexture()),
       source: null, overview: null, overlay: undefined, ramp: null, capacity: 0,
       layers: new Map(), tileImages: new Map(), index: null };
     canvas.addEventListener?.('webglcontextlost', (event) => {
@@ -283,13 +293,15 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     if (gpu?.pending) {
       const { gl, pending } = gpu;
       try {
-        for (const program of [gpu.program, gpu.depthProgram]) {
+        for (const program of [gpu.program, gpu.depthProgram, gpu.gridProgram]) {
           if (!program) continue;
           if (!wait && !gl.getProgramParameter(program, pending.COMPLETION_STATUS_KHR)) return false;
           if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
             if (program === gpu.program) throw new Error(gl.getProgramInfoLog(program));
-            gl.deleteProgram(program);
-            gpu.depthProgram = null;
+            gl.deleteProgram(gpu.depthProgram);
+            gl.deleteProgram(gpu.gridProgram);
+            gpu.depthProgram = gpu.gridProgram = null;
+            break;
           }
         }
         gpu.pending = null;
@@ -331,7 +343,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
   }
 
   function drawGpu(options, inverse, tiles, tileSize, overlayImage, output) {
-    const { gl, canvas, program, textures } = gpu;
+    const { gl, canvas, textures } = gpu;
     const { width, height, source, projectionParams: p, ramp, overlay, detail, preset, contourStrength,
       hillshadeStrength, hillshadeExaggeration } = options;
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -437,11 +449,10 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     const limitX = Math.min(limit, maxTexture, viewport[0]) - (soft ? 2 : 0);
     const limitY = Math.min(limit, maxTexture, viewport[1]) - (soft ? 2 : 0);
     const grid = soft && prepareGrid(Math.min(width, limitX) + 2, Math.min(height, limitY) + 2);
+    const program = grid ? gpu.gridProgram : gpu.program;
     if (grid) configure(gpu.depthProgram);
     configure(program);
-    gl.uniform1i(uniform(program, 'useGrid'), grid ? 1 : 0);
-    // When bypassing the grid, the unsigned sampler can share the tile index.
-    gl.uniform1i(uniform(program, 'depthGrid'), grid ? 5 : 2);
+    if (grid) gl.uniform1i(uniform(program, 'depthGrid'), 5);
     const ctx = output.getContext('2d');
     ctx.clearRect(0, 0, width, height);
     for (let y = 0; y < height; y += limitY) for (let x = 0; x < width; x += limitX) {
