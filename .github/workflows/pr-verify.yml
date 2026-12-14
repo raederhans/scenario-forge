@@ -55,23 +55,15 @@ jobs:
         run: node tools/run_all_tests.mjs python
 
   golden:
-    # Golden user flows (tests/e2e/golden): the behavior safety net. Each editor flow
-    # cold-starts the app and software rendering already uses every core, so a second
-    # worker only makes each flow slower. The flows are split by hand into three
-    # groups of similar length instead.
+    # Balance by historical test duration. Keep a single worker and an
+    # isolated context per flow on the software-rendering runners.
     name: golden (${{ matrix.group }})
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - group: scenarios
-            args: tests/e2e/golden/golden_flows.spec.js --grep "startup reaches|first map click|switching scenario then filling|starting on blank_base"
-          - group: editing
-            args: tests/e2e/golden/golden_flows.spec.js --grep-invert "startup reaches|first map click|switching scenario then filling|starting on blank_base"
-          - group: panels
-            args: tests/e2e/golden/golden_ui_flows.spec.js tests/e2e/golden/landing_flows.spec.js
+        group: [1, 2, 3]
     env:
       PLAYWRIGHT_BROWSERS_PATH: .runtime/browser/ms-playwright
     steps:
@@ -101,7 +93,17 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install chromium
       - name: Run golden flows
-        run: node node_modules/@playwright/test/cli.js test ${{ matrix.args }} --workers=1
+        run: |
+          node tools/plan_golden.mjs ${{ matrix.group }}
+          node node_modules/@playwright/test/cli.js test tests/e2e/golden --test-list ".runtime/tmp/golden-${{ matrix.group }}.txt" --workers=1
+      - name: Retain golden timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: golden-timings-${{ matrix.group }}
+          path: .runtime/reports/test-timings.ndjson
+          retention-days: 14
+          if-no-files-found: warn
       - name: Upload golden failure context
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

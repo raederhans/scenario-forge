@@ -48,7 +48,12 @@ jobs:
         run: node tools/run_all_tests.mjs ${{ matrix.suite }}
 
   browser-specs:
-    # The specs outside tests/e2e/golden: sample guide, map drag release and globe editor.
+    # Discover all ordinary browser specs. PR golden flows, the release
+    # gate and the Windows-only screenshot gallery have separate owners.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -71,7 +76,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - name: Run the remaining browser specs
-        run: node node_modules/@playwright/test/cli.js test tests/e2e/sample_guide_deeplink.spec.js tests/e2e/map_drag_release.spec.js tests/e2e/globe_preview.spec.js --workers=1 --retries=0
+        run: node node_modules/@playwright/test/cli.js test 'tests/e2e/(?!golden/|release/|ui_gallery/)' --shard=${{ matrix.shard }}/2 --workers=1 --retries=0
 
   data-verify:
     uses: ./.github/workflows/data-verify.yml
