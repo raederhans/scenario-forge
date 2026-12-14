@@ -150,6 +150,7 @@ test("brush feedback requires a fresh brush draw with visible features", async t
   probe.begin("brush");
   event("pointerdown", 10);
   state.visualOverrides = { a: "#ffee00" };
+  state.waterRegionOverrides = { lake: "#ffee00" };
   metrics.politicalPatchOverlayPaint = { ...pixel, renderedCount: 0 };
   tick(20);
   metrics.politicalPatchOverlayPaint = { ...pixel, inputLabel: "click" };
@@ -162,4 +163,5 @@ test("brush feedback requires a fresh brush draw with visible features", async t
   assert.equal(sample.firstFeedbackMs, 30);
   assert.equal(sample.feedbackSource, "politicalPatchOverlayPaint");
   assert.deepEqual(sample.editedIds, ["a"]);
+  assert.deepEqual(sample.editedWaterIds, ["lake"]);
 });
