@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: roster-${{ github.ref }}
+  group: water-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,58 +50,61 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: Compare full TNO project restore in current and base builds
+      - name: Measure two world scenarios in a fresh Chromium context
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
-          test_case='tests/e2e/division_deployment.spec.js:225'
-          git fetch --depth=1 --no-tags --filter=blob:none origin 50ae11186bde2c6f9878bdbc7cce8b5203d97b04
-          failed=0
-          for build in main candidate; do
-            if [ "$build" = main ]; then
-              git restore --source=FETCH_HEAD --worktree -- js
-              export MAPCREATOR_DEV_PORT=8823
-            else
-              git restore --source=HEAD --worktree -- js
-              export MAPCREATOR_DEV_PORT=8824
-            fi
-            echo "Testing $build"
-            PLAYWRIGHT_TIMING_OUTPUT_FILE=".runtime/reports/generated/perf-interaction/$build.ndjson" node node_modules/@playwright/test/cli.js test "$test_case" --workers=1 --retries=0 || failed=1
-            if [ "$build" = candidate ]; then
-              file=$(find .runtime/tests/playwright -name 'divisions.project.json' | head -1)
-              if [ -n "$file" ]; then
-                echo "Separate saved file restore check"
-                python tools/dev_server.py --port 8830 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
-                server=$!
-                trap 'kill "$server" 2>/dev/null || true' EXIT
-                curl --silent --fail --retry-connrefused --retry 20 --retry-delay 1 http://127.0.0.1:8830/app/ >/dev/null
-                SAVED="$file" node <<'NODE'
-          const { chromium,expect }=require('@playwright/test');
-          const { openApp,waitForSettled }=require('./tests/e2e/golden/golden-support');
-          (async()=>{
-            const browser=await chromium.launch();
-            try {
-              const page=await browser.newPage({baseURL:'http://127.0.0.1:8830'});
-              const errors=[];
-              page.on("pageerror",e=>errors.push(e.message));
-              const scenarioId="tno_1962";
-              await openApp(page,{scenarioId,query:"lang=zh"});
-              const forces=()=>page.evaluate(async()=>{const {state}=await globalThis.__scenarioForgeTestApi.internals();return [state.divisions.length,state.headquarters.length,state.divisionEditor.selectedIds.length]});
-              console.log("Before import",await forces());
-              const start=Date.now();
-              await page.locator("#projectFileInput").setInputFiles(process.env.SAVED);
-              await expect.poll(async()=>(await forces())[0],{timeout:20000}).toBe(1700);
-              console.log("Restored in ms",Date.now()-start,await forces());
-              await waitForSettled(page,{scenarioId});
-              expect((await forces())[2]).toBe(0);
-              expect(errors).toEqual([]);
-              console.log("Restored and settled",await forces());
-            } finally {await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
+          python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { writeFileSync,readFileSync } from "node:fs";
+          import { chromium } from "playwright";
+          import { installInteractionSampler } from "./tools/perf/interaction_sampler.mjs";
+          import { waitUntilSettled,invalidReasons } from "./tools/perf/interaction_routes.mjs";
+          import {createHash} from 'node:crypto';
+          const current=readFileSync("js/core/renderer/scenario_region_overlay_render_owner.js","utf8");
+          const versions=[current.replace("    // A repeated forward scan just above the LRU budget can evict the next\n    // path on every miss. Touch resident paths in reverse order so the next\n    // draws have priority. Do not build paths or hold evicted objects here.\n    if (!maskOnly && !partsOverride && scenarioWaterPathCache.size && scenarioWaterPathCache.evictions) {\n      for (let i = waterFeatures.length - 1; i >= 0; i--) {\n        const feature = waterFeatures[i];\n        if (!isWaterRegionRenderable(feature)) continue;\n        const parts = collectSafeWaterRegionGeometryParts(feature);\n        if (!parts.length || findCachedWaterFeaturePath(parts)) continue;\n        for (let j = parts.length - 1; j >= 0; j--) scenarioWaterPathCache.get(parts[j]);\n      }\n    }\n",""),current];
+          assert.notEqual(...versions);
+          async function draw(sid,version) {
+           const {context,page,errors}=await launch(sid,version);
+           try {
+             const p=await page.evaluate(()=>globalThis.__scenarioForgeTestApi.screenPointForLonLat(10,50));
+             await page.locator("#paintModeVisualBtn").click();
+             await page.locator("#toolFillBtn").click();
+             await page.locator("#customColor").fill("#e226a3");
+             await page.locator("#brushModeBtn").click();
+             await waitUntilSettled(page,sid);
+             await page.mouse.move(p.x-40,p.y);
+             await page.evaluate(()=>globalThis.__interactionSampler.begin("brush"));
+             await page.mouse.down();
+             for(let i=1;i<=48;i++)await page.mouse.move(p.x-40+120*i/48,p.y-8*i/48);
+             await page.mouse.up();
+             await page.waitForFunction(()=>globalThis.__interactionSampler.feedback);
+             await waitUntilSettled(page,sid);
+             const sample=await page.evaluate(()=>globalThis.__interactionSampler.finish());
+             const invalid=invalidReasons(sample,sid);
+             await page.mouse.move(1,1);
+             await waitUntilSettled(page,sid);
+             const png=await page.locator("#mapContainer").screenshot({animations:"disabled"});
+             const hash=createHash('sha256').update(png).digest('hex');
+             const dir=".runtime/reports/generated/perf-interaction/";
+             writeFileSync(dir+"canvas-"+version+".png",png);
+             results.push({sid,version,hash,sample,invalid,errors});
+             writeFileSync(dir+"water.json",JSON.stringify(results));
+             console.log("brush",version,hash,sample.firstFeedbackMs,sample.inputMs,sample.editedWaterIds,sample.metrics.drawScenarioWaterFillLayer,invalid,errors);
+             assert.deepEqual(errors,[]);
+             assert.deepEqual(invalid,[]);
+             return {hash,land:sample.editedIds,water:sample.editedWaterIds,history:sample.historyDelta};
+           } finally {await context.close();}
+          }
+          try{
+           const sid="tno_1962";
+           const before=await draw(sid,0),after=await draw(sid,1);
+           assert.deepEqual(before,after);
+          } finally {await browser.close();}
           NODE
-              fi
-            fi
-          done
-          exit "$failed"
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

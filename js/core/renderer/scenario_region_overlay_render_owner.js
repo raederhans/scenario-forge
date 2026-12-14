@@ -423,6 +423,18 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       });
       return 0;
     }
+    // A repeated forward scan just above the LRU budget can evict the next
+    // path on every miss. Touch resident paths in reverse order so the next
+    // draws have priority. Do not build paths or hold evicted objects here.
+    if (!maskOnly && !partsOverride && scenarioWaterPathCache.size && scenarioWaterPathCache.evictions) {
+      for (let i = waterFeatures.length - 1; i >= 0; i--) {
+        const feature = waterFeatures[i];
+        if (!isWaterRegionRenderable(feature)) continue;
+        const parts = collectSafeWaterRegionGeometryParts(feature);
+        if (!parts.length || findCachedWaterFeaturePath(parts)) continue;
+        for (let j = parts.length - 1; j >= 0; j--) scenarioWaterPathCache.get(parts[j]);
+      }
+    }
     const oceanSurfacePattern = maskOnly ? null : getOceanSurfacePattern();
     waterFeatures.forEach((feature, index) => {
       if (!isWaterRegionRenderable(feature)) return;
