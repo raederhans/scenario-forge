@@ -601,6 +601,15 @@ PAGES_PRODUCT_INVENTORY_RULES = (
         "category": "scenario-specific",
         "owner": "scenario-runtime",
         "override_reachability": True,
+        # Startup requests only the matching, baseline-validated preview.
+        "paths": (
+            "app/css/art/scenarios/blank_base.webp",
+            "app/css/art/scenarios/hoi4_1936.webp",
+            "app/css/art/scenarios/hoi4_1939.webp",
+            "app/css/art/scenarios/modern_world.webp",
+            "app/css/art/scenarios/rcw_1919.webp",
+            "app/css/art/scenarios/tno_1962.webp",
+        ),
         "prefixes": (
             "app/data/scenario-rules/",
             "app/data/scenarios/",
