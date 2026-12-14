@@ -7067,18 +7067,13 @@ function flushScheduledBrushPatchPreview(session = brushSession) {
   if (brushPatchPreviewFrame === null || session !== brushPatchPreviewSession) return false;
   const transformSignature = brushPatchPreviewTransformSignature;
   cancelScheduledBrushPatchPreview();
-  if (session !== brushSession || !hasPendingPoliticalColorEdit()) return false;
-  if (getTransformSignature() !== transformSignature) {
-    requestInteractionRender("brush-preview-transform-changed");
-    return false;
-  }
+  if (session !== brushSession || !hasPendingPoliticalColorEdit()
+    || getTransformSignature() !== transformSignature) return false;
   const cache = getRenderPassCacheState();
   const painted = paintPoliticalPatchOverlayForIds(cache.pendingPoliticalColorEditIds, {
     inputLabel: cache.pendingPoliticalColorEditInputLabel || "brush-preview",
   });
-  if (!painted || politicalPatchPreviewBudget.isDeferred() || session?.previewRevision !== runtimeState.colorRevision) {
-    requestInteractionRender("brush-preview-deferred");
-  }
+  if (politicalPatchPreviewBudget.isDeferred()) requestRendererRender("brush-preview-deferred");
   return painted;
 }
 
@@ -7159,9 +7154,6 @@ function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = "refresh-co
     inputLabel, requestedFeatureCount: ids.length, candidateFeatureCount: features.length, renderedCount,
   });
   if (renderedCount > 0) {
-    if (brushSession && inputLabel.startsWith("brush-") && ids.every(id => metricsCollector.renderedIds.has(id))) {
-      brushSession.previewRevision = runtimeState.colorRevision;
-    }
     getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature = transformSignature;
     recordFillPatchFirstPixelMetric({ renderedCount, renderedIds: metricsCollector.renderedIds, paintSource: "political-patch-overlay" });
   }
@@ -12816,13 +12808,6 @@ function composeBrushInteractionSessionOwner() {
     handlePhysicalIntensityPointerMove,
     isBrushNavigationModifier,
     applyBrushHit,
-    hasLandPreview: (session) => {
-      if (isPoliticalIdRasterSelected() || !hasPendingPoliticalColorEdit()) return false;
-      if (brushPatchPreviewFrame !== null && session === brushPatchPreviewSession) return true;
-      return !politicalPatchPreviewBudget.isDeferred()
-        && session.previewRevision === runtimeState.colorRevision
-        && getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature === getTransformSignature();
-    },
     requestInteractionRender,
   });
   return owner;
