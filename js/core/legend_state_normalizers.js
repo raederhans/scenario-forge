@@ -125,7 +125,7 @@ export function getLegendPaintColors(appState) {
   return colors;
 }
 
-function rankLegendEditorColors(appState, getFeatureArea) {
+function rankLegendEditorColors(appState, getFeatureArea, areas) {
   const tags = getScenarioCountryTags(appState.scenarioCountriesByTag);
   const resolveOwner = createBorderIdentityResolver({
     sovereignBaseColors: appState.sovereignBaseColors,
@@ -140,7 +140,11 @@ function rankLegendEditorColors(appState, getFeatureArea) {
     if (!color) continue;
     const geometry = appState.landIndex?.get(id)?.geometry;
     if (!geometry) useArea = false;
-    const area = geometry ? getFeatureArea({ type: "Feature", geometry }) : 0;
+    let area = areas?.get(geometry);
+    if (area === undefined) {
+      area = geometry ? getFeatureArea({ type: "Feature", geometry }) : 0;
+      if (geometry && typeof geometry === "object") areas?.set(geometry, area);
+    }
     const owner = resolveOwner(id, color);
     const entry = totals.get(color) || { color, area: 0, count: 0, owners: new Map() };
     entry.area += area;
@@ -166,19 +170,25 @@ const editorRankings = new WeakMap();
 export function getLegendEditorEntries(appState, getFeatureArea, getCountryName) {
   let ranking;
   if (Number.isFinite(appState.colorRevision)) {
-    const inputs = [
-      appState.colorRevision, appState.colors, appState.sovereignBaseColors, appState.visualOverrides,
+    // Repaint changes the color totals, but not the area of each parcel.
+    // Weak keys let streamed geometry leave the cache when its chunk unloads.
+    const areaInputs = [
       appState.sceneGeneration, appState.scenarioDataGeneration, appState.activeScenarioId,
-      appState.topologyRevision, appState.landIndex, appState.mapSemanticMode,
-      appState.scenarioCountriesByTag, appState.scenarioBaselineOwnersByFeatureId, appState.scenarioAutoShellOwnerByFeatureId,
-      getFeatureArea,
+      appState.topologyRevision, appState.landIndex, getFeatureArea, globalThis.d3?.geoArea,
+    ];
+    const inputs = [
+      ...areaInputs, appState.colorRevision, appState.colors, appState.sovereignBaseColors,
+      appState.visualOverrides, appState.mapSemanticMode, appState.scenarioCountriesByTag,
+      appState.scenarioBaselineOwnersByFeatureId, appState.scenarioAutoShellOwnerByFeatureId,
     ];
     const cached = editorRankings.get(appState);
     if (cached && inputs.every((value, index) => value === cached.inputs[index])) {
       ranking = cached.ranking;
     } else {
-      ranking = rankLegendEditorColors(appState, getFeatureArea);
-      editorRankings.set(appState, { inputs, ranking });
+      const areas = cached && areaInputs.every((value, index) => value === cached.areaInputs[index])
+        ? cached.areas : new WeakMap();
+      ranking = rankLegendEditorColors(appState, getFeatureArea, areas);
+      editorRankings.set(appState, { inputs, ranking, areaInputs, areas });
     }
   } else {
     ranking = rankLegendEditorColors(appState, getFeatureArea);
