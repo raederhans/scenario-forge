@@ -2552,6 +2552,12 @@ function createScenarioChunkRuntimeController({
       refreshContinuationState.loadStateGeneration;
     const refreshScenarioApplyRequestId =
       refreshContinuationState.continuationScenarioApplyRequestId;
+    const normalizedReason = String(reason || "refresh").trim().toLowerCase();
+    // A new gesture gets its own start transform before it has a selection
+    // version. That interval can outlast the old viewport's network requests.
+    const gesture = runtimeState.zoomGestureStartTransform;
+    const superseded = () => normalizedReason === "zoom-end"
+      && gesture !== runtimeState.zoomGestureStartTransform;
     const allowZoomEndSettling = shouldZoomEndPromoteImmediately(bundle, reason);
     if (shouldDeferScenarioChunkRefreshFor({ allowZoomEndSettling, allowStartupInitialVisual })) {
       markPendingScenarioChunkRefresh(reason, null, {
@@ -2581,7 +2587,7 @@ function createScenarioChunkRuntimeController({
         });
         return null;
       }
-      if (!scenarioBundleUsesChunkedLayer(bundle)) return null;
+      if (superseded() || !scenarioBundleUsesChunkedLayer(bundle)) return null;
     }
     // The registry loads the full-source border pack into the bundle after the
     // bootstrap apply. Publish it only after the active continuation is valid;
@@ -2620,6 +2626,12 @@ function createScenarioChunkRuntimeController({
     const chunkState = runtimeState.activeScenarioChunks;
     setScenarioChunkShellStatus("loading", loadState);
     const focusCountry = resolveScenarioChunkFocusCountry(bundle, loadState, { viewportBbox });
+    if (normalizedReason === "zoom-end" && loadState.zoomEndChunkVisibleMetric) {
+      patchScenarioChunkLoadState(runtimeState, {
+        zoomEndChunkVisibleMetric: { ...loadState.zoomEndChunkVisibleMetric, focusCountry },
+      });
+    }
+    const zoomMetric = loadState.zoomEndChunkVisibleMetric;
     const selectionStartedAt = globalThis.performance?.now ? globalThis.performance.now() : Date.now();
     const selection = selectScenarioChunks({
       scenarioId,
@@ -2634,7 +2646,6 @@ function createScenarioChunkRuntimeController({
       requireDetail,
     });
     const previousSelection = loadState.lastSelection;
-    const normalizedReason = String(reason || "refresh").trim().toLowerCase();
     if (normalizedReason === "zoom-end") {
       // Semantic layers define the scenario geography and must survive detail promotion.
       const protectedLayers = new Set(["political", "scenario_atlantropa", ...requiredSemanticLayers]);
@@ -2884,6 +2895,21 @@ function createScenarioChunkRuntimeController({
           currentSelectionVersion: Math.max(0, Number(loadState.selectionVersion || 0)),
           requiredChunkCount: nextRequiredChunkIds.length,
         },
+      });
+      return null;
+    }
+    if (superseded()) {
+      // The shared download stays warm. Do not merge, evict, or promote for
+      // the abandoned view. Compare the next selection to the displayed one.
+      if (loadState.lastSelection === lastSelection) {
+        patchScenarioChunkLoadState(runtimeState, {
+          lastSelection: previousSelection,
+          ...(zoomMetric === loadState.zoomEndChunkVisibleMetric ? { zoomEndChunkVisibleMetric: null } : {}),
+          ...(chunkState.loadedChunkIds.length ? { shellStatus: "ready" } : {}),
+        });
+      }
+      recordScenarioChunkRuntimeMetric("staleRefreshDiscardedCount", 1, {
+        scenarioId, reason, selectionVersion: nextSelectionVersion, source: "gesture-during-load",
       });
       return null;
     }
@@ -3428,25 +3454,6 @@ function createScenarioChunkRuntimeController({
       return "stale-post-apply-after-zoom-end";
     }
     const zoomEndPriorityEnabled = shouldZoomEndPromoteImmediately(bundle, nextReason);
-    if (zoomEndPriorityEnabled) {
-      const hints = normalizeScenarioRenderBudgetHints(
-        bundle.runtimeShell?.renderBudgetHints || bundle.manifest?.render_budget_hints || {}
-      );
-      const viewportBbox = typeof runtimeState.getViewportGeoBoundsFn === "function"
-        ? runtimeState.getViewportGeoBoundsFn()
-        : null;
-      patchScenarioChunkLoadState(runtimeState, { zoomEndChunkVisibleMetric: {
-        startedAt: globalThis.performance?.now ? globalThis.performance.now() : Date.now(),
-        scenarioId,
-        zoom: Number(runtimeState.zoomTransform?.k || 1),
-        threshold: Number(hints.detail_zoom_threshold || 0),
-        focusCountry: resolveScenarioChunkFocusCountry(
-          bundle,
-          undefined,
-          { viewportBbox },
-        ),
-      } });
-    }
     if (loadState.refreshTimerId) {
       globalThis.clearTimeout(loadState.refreshTimerId);
       patchScenarioChunkLoadState(runtimeState, {
@@ -3454,7 +3461,11 @@ function createScenarioChunkRuntimeController({
         refreshScheduled: false,
       });
     }
-    if (loadState.promotionCommitInFlight && !flushPending) {
+    // A queued promotion owns the next timer just like an in-flight commit.
+    // Otherwise executeScenarioChunkRefreshNow consumes the zoom request by
+    // servicing that promotion and never selects the new viewport.
+    const zoomBehindPromotion = nextReason === "zoom-end" && !!loadState.pendingPromotion;
+    if ((loadState.promotionCommitInFlight || zoomBehindPromotion) && !flushPending) {
       // promotion 进行中时，不并发起第二条刷新链。
       // 这里只保留“最新一条待重放请求”，等 commit 收尾后再按最新 selectionVersion 重放。
       patchScenarioChunkLoadState(runtimeState, { pendingPostCommitRefresh: {
@@ -3478,7 +3489,27 @@ function createScenarioChunkRuntimeController({
           scenarioApplyRequestId: transactionScenarioApplyRequestId,
         },
       });
+      if (!loadState.promotionCommitInFlight) {
+        if (!loadState.promotionScheduled) schedulePendingScenarioChunkPromotionCommit({ delayMs: 0 });
+        return "promotion-scheduled";
+      }
       return "promotion-commit-in-flight";
+    }
+    if (zoomEndPriorityEnabled && !loadState.pendingPromotion) {
+      const hints = normalizeScenarioRenderBudgetHints(
+        bundle.runtimeShell?.renderBudgetHints || bundle.manifest?.render_budget_hints || {}
+      );
+      // Resolve focus once, with the actual selection's viewport, off the
+      // input stack. Keep the clock anchored to the end of the gesture.
+      patchScenarioChunkLoadState(runtimeState, { zoomEndChunkVisibleMetric: {
+        startedAt: Number(runtimeState.zoomGestureEndedAt) || (globalThis.performance?.now?.() ?? Date.now()),
+        scenarioId,
+        zoom: Number(runtimeState.zoomTransform?.k || 1),
+        threshold: Number(hints.detail_zoom_threshold || 0),
+        focusCountry: "",
+      } });
+    } else if (nextReason === "zoom-end" && !loadState.pendingPromotion && loadState.zoomEndChunkVisibleMetric) {
+      patchScenarioChunkLoadState(runtimeState, { zoomEndChunkVisibleMetric: null });
     }
     if (shouldDeferScenarioChunkRefreshFor({ allowZoomEndSettling: zoomEndPriorityEnabled })) {
       markPendingScenarioChunkRefresh(nextReason, nextDelayMs, {

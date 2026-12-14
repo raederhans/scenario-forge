@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { createExactAfterSettleScheduler } from "../js/core/map_renderer/exact_after_settle_scheduler.js";
 
-test("rejected speculative deferred preparation cannot abort a replacement generation", async t => {
+function fixture(t) {
   let rejectDeferred;
   const deferred = new Promise((_, reject) => { rejectDeferred = reject; });
   const runtimeState = {
@@ -14,6 +14,7 @@ test("rejected speculative deferred preparation cannot abort a replacement gener
   const passNames = ["political", "borders", "labels", "textureLabels"];
   const cache = { dirty: {} };
   const frames = [];
+  const canceled = [];
   const events = [];
   let runTimer;
   t.mock.method(globalThis, "setTimeout", callback => { runTimer = callback; return 1; });
@@ -40,12 +41,54 @@ test("rejected speculative deferred preparation cannot abort a replacement gener
     rebuildResolvedColors() {}, requestRendererRender: () => true, render() {},
     recordRenderPerfMetric: name => events.push(name),
     readRenderPerfMetricDuration: () => 0, nowMs: () => 100,
-    enqueueFrameTask(callback) { frames.push(callback); return { cancel() {} }; },
+    enqueueFrameTask(callback, { label }) {
+      frames.push(callback);
+      return { cancel() { canceled.push(label); } };
+    },
     scheduleDeferredWork: () => ({ cancel() {} }), cancelDeferredWork() {},
     flushPendingScenarioChunkRefreshAfterExact() {},
   });
 
+  return { scheduler, profile, frames, canceled, events, runtimeState, rejectDeferred, timer: () => runTimer };
+}
+
+test("a late quiet timer cannot clear the replacement timer", t => {
+  const { scheduler, profile, frames, timer, runtimeState } = fixture(t);
   scheduler.scheduleExactAfterSettleRefresh(profile);
+  const oldTimer = timer();
+  scheduler.scheduleExactAfterSettleRefresh(profile);
+  const replacement = runtimeState.exactAfterSettleHandle;
+  oldTimer();
+  assert.ok(replacement);
+  assert.equal(runtimeState.exactAfterSettleHandle, replacement);
+  assert.equal(frames.length, 0);
+  timer()();
+  assert.equal(frames.length, 1);
+});
+
+for (const [index, phase] of ["Prepare", "Apply", "pass-political"].entries()) {
+  test(`a new gesture cancels the queued ${phase} task before the next drain`, t => {
+    const { scheduler, profile, frames, timer, canceled, runtimeState } = fixture(t);
+    scheduler.scheduleExactAfterSettleRefresh(profile);
+    timer()();
+    for (let i = 0; i < index; i++) frames.shift()();
+    const stale = frames.shift();
+    scheduler.cancelExactAfterSettleRefresh();
+    assert.deepEqual(canceled, [`exact-after-settle-${phase}`]);
+    runtimeState.deferExactAfterSettle = true;
+    scheduler.scheduleExactAfterSettleRefresh(profile);
+    timer()();
+    stale(); // Simulate a task that was already dispatched.
+    assert.equal(frames.length, 1);
+    scheduler.cancelExactAfterSettleRefresh();
+    assert.equal(canceled.at(-1), "exact-after-settle-Prepare");
+  });
+}
+
+test("rejected speculative deferred preparation cannot abort a replacement generation", async t => {
+  const { scheduler, profile, frames, events, runtimeState, rejectDeferred, timer } = fixture(t);
+  scheduler.scheduleExactAfterSettleRefresh(profile);
+  const runTimer = timer();
   runTimer();
   frames.shift()();
   frames.shift()();

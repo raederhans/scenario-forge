@@ -40,6 +40,9 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
   let commandTimer;
   let commandLinksActive = false;
   let obstacles = [];
+  // D3 returns a fresh selection on each call. Track the actual SVG layer
+  // so a replacement surface at the same zoom still gets initialized.
+  const appliedScale = new WeakMap();
   const editor = () => state.divisionEditor || {};
   const showDivisions = () => state.annotationView?.showDivisions !== false;
   const editReady = () => editor().active && !editor().borderPicking && !state.mapPointPicker?.active
@@ -167,10 +170,16 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
   }
   function syncScale() {
     if (!editor().preview && (!showDivisions() || !(state.divisions?.length || displaySettings().showHQ))) return;
+    const group = getGroup();
+    const layer = group?.node?.();
     const k = state.zoomTransform?.k || 1;
-    getGroup()?.selectAll("g.division-marker, g.division-hq-marker, g.division-symbol-leader, g.division-move-target")
+    // Translation belongs to the parent viewport. Layout and drag joins
+    // already write the current local transform for every new or moved node.
+    if (!layer || appliedScale.get(layer) === k) return;
+    group.selectAll("g.division-marker, g.division-hq-marker, g.division-symbol-leader, g.division-move-target")
       .attr("transform", d => symbolTransform(d, k));
-    getGroup()?.selectAll(".division-preview circle").attr("r", 4.5 / k);
+    group.selectAll(".division-preview circle").attr("r", 4.5 / k);
+    appliedScale.set(layer, k);
   }
 
   function click(event, d) {
@@ -400,7 +409,9 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
 
   function render() {
     const group = getGroup();
-    if (!group?.node?.()) return;
+    const layer = group?.node?.();
+    if (!layer) return;
+    appliedScale.delete(layer);
     group.selectAll("g.division-hover").remove();
     const view = editor();
     const settings = displaySettings();
@@ -417,6 +428,7 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
         positionFrontLabels();
       }
       renderPreview(group, preview);
+      if (preview) appliedScale.set(layer, state.zoomTransform?.k || 1);
       return;
     }
     const zoom = state.zoomTransform || { k: 1 };
@@ -434,7 +446,7 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
       displayName, deferLabelLayout: true,
       showLabels: state.annotationView?.showUnitLabels !== false,
     });
-    const reserved = view.active ? mapControlBoxes(group.node()) : [];
+    const reserved = view.active ? mapControlBoxes(layer) : [];
     if (state.unitCounters?.length && state.annotationView?.showUnitCounters !== false) {
       getCounterGroup?.()?.selectAll("g.unit-counter").each(({ projected, slotOffset, counter, stackCount, scaleModel }) => {
         if (scaleModel.hidden) return;
@@ -492,6 +504,7 @@ export function createDivisionOverlay(state, { getGroup, getFrontGroup, getPlanG
     updateCommandLinks(group, command, view.active ? view.selectedHqId || "" : "", zoom);
     positionFrontLabels();
     renderPreview(group, preview);
+    appliedScale.set(layer, zoom.k || 1);
   }
   function hoverUnit(unit) {
     const group = getGroup();

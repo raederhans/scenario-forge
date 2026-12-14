@@ -56,25 +56,37 @@ function collectSpatialGridCandidates({
     }
   }
 
-  const seen = new Set();
-  const candidates = [];
-  const strict = radius <= 0;
-  const maybePush = (item) => {
-    if (!item?.id || seen.has(item.id) || !shouldIncludeItem(item)) return;
-    seen.add(item.id);
-    const distanceProj = getBBoxDistanceToPoint(item, px, py);
-    if (strict) {
-      if (distanceProj > 0) return;
-    } else if (distanceProj > radius) {
+  if (globals) buckets.push(globals);
+
+  // Cull whole IDs before running layer eligibility rules on dense buckets.
+  // Different entries can share an ID. The first eligible one in traversal
+  // order still owns it, even if only a later entry is within the radius.
+  const nearbyIds = new Set();
+  const markNearby = (item) => {
+    if (!item?.id) return;
+    if (radius === 0) {
+      if (px < item.minX || px > item.maxX || py < item.minY || py > item.maxY) return;
+    } else if (getBBoxDistanceToPoint(item, px, py) > radius) {
       return;
     }
+    nearbyIds.add(item.id);
+  };
+  for (const bucket of buckets) bucket.forEach(markNearby);
+  if (!nearbyIds.size) return [];
+
+  const candidates = [];
+  const maybePush = (item) => {
+    if (!nearbyIds.has(item?.id) || !shouldIncludeItem(item)) return;
+    nearbyIds.delete(item.id);
+    const distanceProj = getBBoxDistanceToPoint(item, px, py);
+    if (distanceProj > radius) return;
     candidates.push({ item, distanceProj });
   };
 
-  buckets.forEach((bucket) => {
+  for (const bucket of buckets) {
     bucket.forEach(maybePush);
-  });
-  globals?.forEach(maybePush);
+    if (!nearbyIds.size) break;
+  }
 
   return candidates;
 }

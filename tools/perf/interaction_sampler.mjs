@@ -1,0 +1,160 @@
+// Serialized by Playwright. Keep all browser-side bindings inside this function.
+// Sample the renderer and SVG at animation callbacks, never poll status() on the
+// animation path (status computes geographic bounds and raster diagnostics).
+export async function installInteractionSampler() {
+  const api = globalThis.__scenarioForgeTestApi;
+  const { state, renderer, rasterTrial } = await api.internals();
+  const policy = rasterTrial.readPoliticalRenderPolicy({ scenarioId: state.activeScenarioId });
+  const viewport = () => document.querySelector("g.viewport-layer")?.getAttribute("transform");
+  const camera = () => {
+    const { x, y, k } = state.zoomTransform;
+    return { x, y, k };
+  };
+  const path = selector => document.querySelector(selector)?.getAttribute("d") || "";
+  const metricNames = [
+    "interactionHitResolvedPath", "interactionHitRankDuration", "interactionActionDuration",
+    "fillPatchInputToFirstPixelMs", "gestureFrameLedger", "settleExactRefreshPhaseBreakdown",
+    "zoomEndToChunkVisibleMs", "chunkLoadMs", "chunkMergeMs", "staleRefreshDiscardedCount",
+    "postCommitReplayCount", "settleExactRefreshAbortBeforePaint",
+  ];
+  const metrics = () => state.renderPerfMetrics || {};
+  const getIds = () => [...(state.devSelectionOrder || [])];
+  const chunks = () => state.runtimeChunkLoadState || {};
+  let active = null;
+
+  function begin(kind) {
+    const before = Object.fromEntries(metricNames.map(name => [name, metrics()[name]]));
+    const startView = viewport();
+    const startCountry = state.selectedInspectorCountryCode;
+    const startHover = state.hoveredId;
+    const startHoverPath = path("path.hovered-feature");
+    const startHighlight = path("path.inspector-highlight");
+    const startCamera = camera();
+    const startColors = kind === "brush" ? api.editedFeatureColors() : null;
+    const history = api.history();
+    const first = {};
+    const frames = [];
+    const presentations = [];
+    const wheel = [];
+    const ledgers = [];
+    let previousLedger = before.gestureFrameLedger;
+    let previousView = startView;
+    let previousCamera = startCamera;
+    let unchangedView = 0;
+    let overflow = false;
+    let raf;
+    let start = null;
+    let end = null;
+    const cameraGesture = kind === "zoom" || kind === "pan";
+    const eventType = { zoom: "wheel", click: "click", hover: "pointermove" }[kind] || "pointerdown";
+    const input = event => {
+      start ??= event.timeStamp;
+      if (event.type === "wheel") wheel.push({ time: event.timeStamp, view: viewport() });
+      if (event.type !== "pointerdown") end = event.timeStamp;
+    };
+    const release = event => { if (start !== null) end = event.timeStamp; };
+    globalThis.addEventListener(eventType, input, true);
+    if (eventType === "pointerdown") globalThis.addEventListener("pointerup", release, true);
+
+    function sample() {
+      raf = requestAnimationFrame(sample);
+      if (start === null) return;
+      const time = performance.now();
+      if (frames.length < 8192) frames.push(time);
+      else overflow = true;
+      if (cameraGesture) {
+        const view = viewport();
+        const current = camera();
+        const changed = current.x !== previousCamera.x || current.y !== previousCamera.y || current.k !== previousCamera.k;
+        if (changed && view === previousView) unchangedView++;
+        if (view && view !== previousView) {
+          first.feedback ??= time;
+          if (presentations.length < 8192) presentations.push(time);
+          const step = wheel.at(-1);
+          if (step && view !== step.view) step.feedback ??= time;
+        }
+        previousCamera = current;
+        previousView = view;
+        const ledger = metrics().gestureFrameLedger;
+        if (ledger && ledger !== previousLedger) {
+          ledgers.push(ledger);
+          previousLedger = ledger;
+        }
+      } else if (kind === "click") {
+        const code = state.selectedInspectorCountryCode;
+        if (code && code !== startCountry && state.devSelectedHit?.targetType === "land") {
+          const d = path("path.inspector-highlight");
+          if (d && d !== startHighlight && !state.inspectorOverlayDirty) first.feedback ??= time;
+          if (document.querySelector("#countryNameOverride")?.dataset.code === code
+            || document.querySelector(".country-select-row.is-selected")?.dataset.countryCode === code) {
+            first.sidebar ??= time;
+          }
+        }
+      } else if (kind === "hover") {
+        const d = path("path.hovered-feature");
+        if (state.hoveredId && state.hoveredId !== startHover && d && d !== startHoverPath) first.feedback ??= time;
+      } else if (kind === "brush") {
+        const pixel = metrics().fillPatchInputToFirstPixelMs;
+        if (pixel && pixel !== before.fillPatchInputToFirstPixelMs) first.feedback ??= time;
+      } else {
+        if (path("g.selection-marquee-layer path")) first.feedback ??= time;
+        if (end !== null && state.devSelectionOrder?.length && path("path.dev-selected-feature")) first.selection ??= time;
+      }
+    }
+    raf = requestAnimationFrame(sample);
+
+    function finish() {
+      cancelAnimationFrame(raf);
+      globalThis.removeEventListener(eventType, input, true);
+      globalThis.removeEventListener("pointerup", release, true);
+      const elapsed = (time, origin = start) => time == null || origin == null ? null : time - origin;
+      const gaps = times => {
+        const during = times.filter(t => t >= start && t <= end);
+        return during.slice(1).map((t, i) => t - during[i]);
+      };
+      const fresh = Object.fromEntries(metricNames.map(name => {
+        const entry = metrics()[name];
+        return [name, entry && entry !== before[name] ? entry : null];
+      }));
+      const hit = fresh.interactionHitResolvedPath;
+      const ids = getIds();
+      const colors = startColors && api.editedFeatureColors();
+      const required = chunks().lastSelection?.requiredChunkIds || [];
+      const ledger = fresh.gestureFrameLedger;
+      if (ledger && ledger !== previousLedger) ledgers.push(ledger);
+      return {
+        kind, start, end, overflow, firstFeedbackMs: elapsed(first.feedback),
+        inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
+        hitMs: hit?.eventType === "click" ? elapsed(hit.recordedAt) : null,
+        sidebarMs: elapsed(first.sidebar), releaseToSelectionMs: elapsed(first.selection, end),
+        frameGapsMs: gaps(frames), presentationGapsMs: gaps(presentations), unchangedView,
+        wheelFeedbackMs: wheel.map(step => elapsed(step.feedback, step.time)),
+        ledgers, metrics: fresh, startCamera, camera: camera(),
+        selectedId: state.devSelectedHit?.id || null, country: state.selectedInspectorCountryCode || null,
+        hoveredId: state.hoveredId || null, ids, knownIds: ids.every(id => state.landIndex.has(id)),
+        historyDelta: api.history().undo - history.undo, dirty: api.isDirty(),
+        editedIds: colors ? Object.keys(colors).filter(id => colors[id] !== startColors[id]) : [],
+        required, missing: required.filter(id => !state.activeScenarioChunks?.payloadByChunkId?.[id]),
+        scenarioId: state.activeScenarioId, backend: api.politicalBackend(), expectedBackend: policy.effectiveMode,
+      };
+    }
+    active = { finish, first, wheel, kind };
+  }
+  globalThis.__interactionSampler = {
+    begin, finish: () => active.finish(), camera,
+    clearSelection: () => renderer.clearDevSelection(),
+    get feedback() {
+      return active?.first.feedback != null
+        && (active.kind !== "click" || active.first.sidebar != null)
+        && (!["rect", "lasso"].includes(active.kind) || active.first.selection != null);
+    },
+    get wheelCount() { return active?.wheel.length || 0; },
+    get lastWheelPresented() { return active?.wheel.at(-1)?.feedback != null; },
+    get phase() { return state.renderPhase; },
+    get chunksPending() {
+      const load = chunks();
+      return !!load.pendingPostCommitRefresh || (load.lastSelection?.requiredChunkIds || [])
+        .some(id => !!load.inFlightByChunkId?.[id]);
+    },
+  };
+}

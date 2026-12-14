@@ -1,7 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { chromium } from "playwright";
+import { installInteractionSampler } from "./interaction_sampler.mjs";
+import { exerciseRoutes, waitUntilSettled } from "./interaction_routes.mjs";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -11,6 +12,9 @@ export function parseArgs(argv) {
     baseUrl: process.env.MAPCREATOR_BASE_URL || `http://127.0.0.1:${process.env.MAPCREATOR_DEV_PORT || 8810}`,
     scenarios: ["blank_base", "modern_world", "hoi4_1936", "hoi4_1939", "tno_1962"],
     runs: 1,
+    warmups: 0,
+    suite: "basic",
+    clicks: 30,
     tailMs: 30000,
     urlQuery: "",
     gpu: true,
@@ -19,6 +23,9 @@ export function parseArgs(argv) {
   const parameters = {
     "--base-url": ["baseUrl", String],
     "--scenarios": ["scenarios", (value) => value.split(",")],
+    "--suite": ["suite", String],
+    "--clicks": ["clicks", Number],
+    "--warmups": ["warmups", Number],
     "--runs": ["runs", Number],
     "--tail-ms": ["tailMs", Number],
     "--url-query": ["urlQuery", String],
@@ -29,6 +36,12 @@ export function parseArgs(argv) {
     const parameter = parameters[argv[i]];
     if (!parameter) throw new Error(`未知参数：${argv[i]}`);
     options[parameter[0]] = parameter[1](argv[i + 1]);
+  }
+  if (!["basic", "full"].includes(options.suite)) throw new Error("Invalid --suite");
+  for (const key of ["runs", "warmups", "clicks", "tailMs"]) {
+    if (!Number.isInteger(options[key]) || options[key] < (["runs", "clicks"].includes(key) ? 1 : 0)) {
+      throw new Error("Invalid " + key);
+    }
   }
   return options;
 }
@@ -52,7 +65,38 @@ function median(values) {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
+export function distribution(values) {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  const count = sorted.length;
+  const quantile = fraction => sorted[Math.ceil(count * fraction) - 1] ?? null;
+  const rate = limit => count ? sorted.filter(value => value > limit).length / count : null;
+  return { count, p50: quantile(0.50), p95: quantile(0.95), p99: quantile(0.99),
+    over33Rate: rate(33), over50Rate: rate(50) };
+}
+
+export function aggregateRoutes(samples) {
+  const results = {};
+  for (const route of new Set(samples.map(sample => sample.route))) {
+    const all = samples.filter(sample => sample.route === route);
+    const valid = all.filter(sample => !sample.invalid.length);
+    const stats = { valid: valid.length, invalid: all.length - valid.length };
+    for (const key of ["firstFeedbackMs", "hitMs", "sidebarMs", "settledMs", "releaseToSelectionMs",
+      "frameGapsMs", "presentationGapsMs", "wheelFeedbackMs"]) {
+      stats[key] = distribution(valid.flatMap(sample => sample[key]));
+    }
+    const ledgers = valid.flatMap(sample => sample.ledgers);
+    stats.unpresentedFrames = ledgers.length
+      ? ledgers.reduce((sum, entry) => sum + entry.totalFrames - entry.presentedFrames, 0) : null;
+    stats.previousPixels = ledgers.length
+      ? ledgers.reduce((sum, entry) => sum + (entry.frameModes["previous-pixels"] || 0), 0) : null;
+    stats.cameraChangesWithoutViewUpdate = valid.reduce((sum, sample) => sum + sample.unchangedView, 0);
+    results[route] = stats;
+  }
+  return results;
+}
+
 export function aggregateScenario(runs) {
+  runs = runs.filter(run => !run.error && !run.pageErrors?.length && !run.warmup);
   const aggregate = {};
   for (const key of ["firstFrameMs", "viewableMs", "editableMs", "settledMs", "panSettledMs"]) {
     aggregate[key] = median(runs.map((run) => run[key]));
@@ -67,6 +111,7 @@ export function aggregateScenario(runs) {
   }
   aggregate.politicalBackend = [...new Set(runs.map((run) => run.politicalBackend).filter(Boolean))].join("/") || null;
   aggregate.zoomSettledMs = [0, 1, 2].map((step) => median(runs.map((run) => run.zoomSettledMs[step])));
+  aggregate.routes = aggregateRoutes(runs.flatMap(run => run.samples || []));
   return aggregate;
 }
 
@@ -74,12 +119,19 @@ export function buildMarkdownTable(report) {
   const time = (ms, frame = false) => ms == null ? "—"
     : frame && ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
   const lines = [
-    "| 剧本 | 真实首帧 | API 可见 | settled | 尾巴（个数/合计 ms） | 拖拽最长帧 | 平移 settled | 缩放 settled |",
+    "| 剧本 | 真实首帧 | API 可见 | settled | 尾巴（个数/合计 ms） | 拖拽最长 LoAF | 平移 settled | 缩放 settled |",
     "| --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
   for (const [id, value] of Object.entries(report.scenarios)) {
     const backend = value.politicalBackend ? `（${value.politicalBackend}）` : "";
     lines.push(`| ${id}${backend} | ${time(value.firstFrameMs)} | ${time(value.viewableMs)} | ${time(value.settledMs)} | ${value.tail.count ?? "—"}/${value.tail.totalMs == null ? "—" : Math.round(value.tail.totalMs)} | ${time(value.drag.longestFrameMs, true)} | ${time(value.panSettledMs)} | ${value.zoomSettledMs.map((ms) => time(ms)).join(" / ")} |`);
+  }
+  lines.push("", "| 剧本 | 操作 | 有效 / 无效 | 首反馈 P95 | 帧间隔 P95 | 松手后稳定 P95 |",
+    "| --- | --- | --- | --- | --- | --- |");
+  for (const [id, value] of Object.entries(report.scenarios)) {
+    for (const [route, stats] of Object.entries(value.routes || {})) {
+      lines.push(`| ${id} | ${route} | ${stats.valid} / ${stats.invalid} | ${time(stats.firstFeedbackMs.p95, true)} | ${time(stats.frameGapsMs.p95, true)} | ${time(stats.settledMs.p95, true)} |`);
+    }
   }
   return lines.join("\n");
 }
@@ -88,7 +140,8 @@ function installProbe() {
   const probe = globalThis.__interactionProbe = {
     loafs: [], firstFramePainted: null, viewable: null, editable: null, settled: null,
   };
-  new PerformanceObserver((list) => {
+  probe.loafSupported = PerformanceObserver.supportedEntryTypes.includes("long-animation-frame");
+  if (probe.loafSupported) new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
       const scripts = [...entry.scripts].sort((a, b) => b.duration - a.duration);
       const top = scripts[0];
@@ -106,73 +159,46 @@ function installProbe() {
     for (const key of ["firstFramePainted", "viewable", "editable", "settled"]) {
       if (status?.[key] && probe[key] === null) probe[key] = Math.round(performance.now());
     }
-    setTimeout(poll, 50);
+    if (probe.settled === null) setTimeout(poll, 50);
   }
   setTimeout(poll, 50);
 }
 
-async function waitUntilSettled(page) {
-  await page.waitForFunction(() => {
-    const status = globalThis.__scenarioForgeTestApi?.status();
-    return status?.settled && status?.editable;
-  }, null, { polling: 100, timeout: 300000 });
-}
-
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
-  const context = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  const context = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
   try {
     await context.addInitScript(installProbe);
     const page = await context.newPage();
     page.on("pageerror", (error) => pageErrors.push(error.message));
     const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
-    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${scenarioId}&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
-    await waitUntilSettled(page);
+    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${encodeURIComponent(scenarioId)}&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
+    await waitUntilSettled(page, scenarioId);
     if (await page.locator("#scenarioGuidePopover").isVisible()) {
       await page.locator("#scenarioGuideCloseBtn").click();
     }
+    const introClose = page.locator(".scenario-intro-card .scenario-intro-close");
+    if (await introClose.isVisible()) await introClose.click();
     const tailStart = await page.evaluate(() => performance.now());
     await page.waitForTimeout(options.tailMs);
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
-    const zoomSettledMs = [];
-    for (let step = 0; step < 3; step += 1) {
-      const point = await page.evaluate(() => globalThis.__scenarioForgeTestApi.screenPointForLonLat(10, 50));
-      await page.mouse.move(point.x, point.y);
-      const start = await page.evaluate(() => performance.now());
-      const previousScale = await page.evaluate(() => globalThis.__scenarioForgeTestApi.status().viewport.k);
-      await page.mouse.wheel(0, -400);
-      // 派发滚轮不代表应用已处理：先等缩放比例变化，否则会读到上一次的 settled
-      await page.waitForFunction((scale) => globalThis.__scenarioForgeTestApi.status().viewport.k !== scale,
-        previousScale, { polling: 16, timeout: 10000 });
-      await waitUntilSettled(page);
-      zoomSettledMs.push(await page.evaluate(() => performance.now()) - start);
-    }
-    await page.mouse.move(800, 450);
-    const dragStart = await page.evaluate(() => performance.now());
-    await page.mouse.down();
-    for (let j = 1; j <= 20; j += 1) {
-      await page.mouse.move(800 - j * 20, 450 + j * 4);
-      await page.waitForTimeout(16);
-    }
-    await page.mouse.up();
-    const dragEnd = await page.evaluate(() => performance.now());
-    await waitUntilSettled(page);
-    const panSettledMs = await page.evaluate(() => performance.now()) - dragEnd;
+    await page.evaluate(installInteractionSampler);
+    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
-    // 实际政区渲染后端（raster / vector），用于确认 A/B 的分组真的生效
-    const politicalBackend = await page.evaluate(async () => {
-      const { renderer } = await globalThis.__scenarioForgeTestApi.internals();
-      const raster = renderer.getPoliticalIdRasterDiagnostics?.();
-      return raster?.selected && raster.actualBackend === "raster" ? "raster" : "vector";
-    });
-    const drag = summarizeLoafWindow(probe.loafs, dragStart, dragEnd + 0.001);
+    const politicalBackend = [...new Set(samples.map(sample => sample.backend))].join("/");
+    const drag = summarizeLoafWindow(probe.loafs, pan.start, pan.end + 0.001);
+    const panSettledMs = pan.invalid.length ? null : pan.settledMs;
+    const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
+    const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
+    if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
     return {
       scenarioId, run, politicalBackend,
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,
       settledMs: probe.settled,
-      tail, zoomSettledMs,
-      drag: { longestFrameMs: drag.maxMs, longFrameCount: drag.count, wallMs: dragEnd - dragStart },
+      tail: probe.loafSupported ? tail : {}, zoomSettledMs, samples, invalid,
+      drag: { longestFrameMs: pan.invalid.length || !drag.count ? null : drag.maxMs,
+        longFrameCount: pan.invalid.length || !probe.loafSupported ? null : drag.count, wallMs: pan.inputMs },
       panSettledMs, pageErrors,
     };
   } finally {
@@ -187,6 +213,9 @@ async function main() {
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
   --base-url <地址>      默认 MAPCREATOR_BASE_URL 或 http://127.0.0.1:<MAPCREATOR_DEV_PORT 或 8810>
   --scenarios <列表>    默认 blank_base,modern_world,hoi4_1936,hoi4_1939,tno_1962
+  --suite basic|full   默认 basic，full 增加反向缩放、悬停、点选、框选、套索和画笔
+  --clicks <次数>       完整模式点选次数，默认 30
+  --warmups <次数>      每剧本丢弃的预热轮次，默认 0
   --runs <次数>         默认 1
   --tail-ms <毫秒>      默认 30000
   --url-query <查询串>  默认空，例如 political_render_mode=raster
@@ -200,23 +229,28 @@ async function main() {
     args.push("--enable-gpu", "--ignore-gpu-blocklist");
     if (process.platform === "win32") args.push("--use-angle=d3d11");
   }
+  const { chromium } = await import("playwright");
   const browser = await chromium.launch({ headless: true, args });
   const report = {
     generatedAt: new Date().toISOString(), baseUrl: options.baseUrl,
     urlQuery: options.urlQuery, gpu: options.gpu, tailMs: options.tailMs,
+    browser: browser.version(), viewport: [1600, 900], deviceScaleFactor: 1,
+    suite: options.suite, clicks: options.clicks, warmups: options.warmups,
     runs: [], scenarios: {},
   };
   try {
     for (const scenarioId of options.scenarios) {
       const successfulRuns = [];
-      for (let run = 1; run <= options.runs; run += 1) {
+      for (let run = 1 - options.warmups; run <= options.runs; run += 1) {
         const pageErrors = [];
         try {
           const result = await measureRun(browser, options, scenarioId, run, pageErrors);
+          result.warmup = run <= 0;
+          if (result.invalid.length || pageErrors.length) process.exitCode = 1;
           report.runs.push(result);
           successfulRuns.push(result);
         } catch (error) {
-          report.runs.push({ scenarioId, run, error: error.message, pageErrors });
+          report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
           process.exitCode = 1;
         }
       }

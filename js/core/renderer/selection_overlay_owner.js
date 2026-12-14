@@ -143,10 +143,11 @@ export function createSelectionOverlayOwner({
       .filter(Boolean);
     const outlineOnly = orderedIds.length > 50;
     let overlayData;
+    let geometry = null;
     if (previewColor) {
       overlayData = buildTerritoryPreviewData(orderedIds, data, path);
     } else if (outlineOnly) {
-      const geometry = getSelectionBoundary(new Set(orderedIds), { adoptPassive: true });
+      geometry = getSelectionBoundary(new Set(orderedIds), { adoptPassive: true });
       if (geometry) {
         overlayData = [true, false].map(halo => ({ type: "Feature", geometry, halo,
           devSelectionKey: halo ? "boundary-halo" : "boundary" }));
@@ -170,7 +171,8 @@ export function createSelectionOverlayOwner({
       .attr("vector-effect", "non-scaling-stroke")
       .merge(selection)
       .attr("class", d => d.previewPart ? `dev-selected-feature territory-preview-${d.previewPart}` : "dev-selected-feature")
-      .attr("d", d => d.path ?? path(d))
+      // Pass D3 a single projected path for the halo and stroke of a shared boundary.
+      .attr("d", geometry ? path(geometry) : d => d.path ?? path(d))
       .attr("fill", d => d.previewPart === "fill" ? previewColor
         : previewColor || outlineOnly ? "none" : "rgba(14, 165, 233, 0.14)")
       .attr("fill-opacity", previewColor ? 0.78 : null)
@@ -187,15 +189,18 @@ export function createSelectionOverlayOwner({
   }
 
   function renderInspectorHighlightOverlay() {
-    if (!getInspectorGroup() || !getPath()) return;
+    const group = getInspectorGroup();
+    if (!group) return;
+    const path = getPath();
+    if (!path) return;
     const selectionState = getInspectorSelection();
     const featureIds = Array.isArray(selectionState.featureIds)
       ? Array.from(new Set(selectionState.featureIds.map((id) => String(id || "").trim()).filter(Boolean)))
       : [];
     const code = String(selectionState.countryCode || "").trim().toUpperCase();
     if (!featureIds.length && !code) {
-      getInspectorGroup().selectAll("path.inspector-highlight").remove();
-      getInspectorGroup().attr("aria-hidden", "true");
+      group.selectAll("path.inspector-highlight").remove();
+      group.attr("aria-hidden", "true");
       return;
     }
     const landFeatures = getLandFeatures() || [];
@@ -223,7 +228,7 @@ export function createSelectionOverlayOwner({
       ? [true, false].map(halo => ({ type: "Feature", geometry, halo,
         inspectorHighlightKey: halo ? "boundary-halo" : "boundary" }))
       : data;
-    const selection = getInspectorGroup()
+    const selection = group
       .selectAll("path.inspector-highlight")
       .data(overlayData, (d, index) => d?.inspectorHighlightKey || getFeatureId(d) || `${code}-${index}`);
 
@@ -235,14 +240,14 @@ export function createSelectionOverlayOwner({
       .attr("aria-hidden", "true")
       .attr("vector-effect", "non-scaling-stroke")
       .merge(selection)
-      .attr("d", getPath())
+      .attr("d", geometry ? path(geometry) : path)
       .attr("fill", "none")
       .attr("stroke", d => d.halo ? "#ffffff" : "#1d64f2")
       .attr("stroke-opacity", d => d.halo ? 0.55 : 1);
 
     selection.exit().remove();
     updateInspectorWidth();
-    getInspectorGroup()
+    group
       .attr("aria-hidden", overlayData.length ? "false" : "true")
       .attr("aria-label", overlayData.length
         ? `Inspector highlight overlay for ${selectionState.label || code || "feature group"}`
