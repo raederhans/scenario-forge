@@ -226,7 +226,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       gl.deleteTexture(gpu.grid.texture);
       gl.deleteFramebuffer(gpu.grid.framebuffer);
     }
-    gl.deleteProgram(depthProgram);
+    if (depthProgram) gl.deleteProgram(depthProgram);
     for (const texture of textures) gl.deleteTexture(texture);
     gl.deleteProgram(program);
     gpu = null;
@@ -256,7 +256,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     const program = link(BATHYMETRY_FRAGMENT_SHADER);
     let depthProgram;
     try { depthProgram = link(DEPTH_FRAGMENT_SHADER); }
-    catch (error) { gl.deleteProgram(program); throw error; }
+    catch { depthProgram = null; }
     // getParameter forces a round trip that waits for every queued GPU command;
     // read these constants once instead of stalling each frame behind raster work.
     const limits = {
@@ -284,8 +284,13 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       const { gl, pending } = gpu;
       try {
         for (const program of [gpu.program, gpu.depthProgram]) {
+          if (!program) continue;
           if (!wait && !gl.getProgramParameter(program, pending.COMPLETION_STATUS_KHR)) return false;
-          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            if (program === gpu.program) throw new Error(gl.getProgramInfoLog(program));
+            gl.deleteProgram(program);
+            gpu.depthProgram = null;
+          }
         }
         gpu.pending = null;
       } catch { release(); unavailable = true; }
@@ -295,23 +300,27 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
   // At most 16 MiB of scratch storage. Keep the direct shader path if the
   // driver cannot allocate the temporary surface.
   function prepareGrid(width, height) {
-    if (gpu.grid === null) return null;
+    if (!gpu.depthProgram || gpu.grid === null) return null;
+    if (gpu.grid?.width === width && gpu.grid.height === height) return gpu.grid;
     const { gl } = gpu;
-    const grid = gpu.grid ||= { texture: gl.createTexture(), framebuffer: gl.createFramebuffer() };
-    if (grid.width === width && grid.height === height) return grid;
+    if (gpu.grid) {
+      // A failed resize must not leave a complete but undersized attachment.
+      gl.deleteTexture(gpu.grid.texture);
+      gl.deleteFramebuffer(gpu.grid.framebuffer);
+    }
+    const grid = { texture: gl.createTexture(), framebuffer: gl.createFramebuffer(), width, height };
     if (grid.texture && grid.framebuffer) {
       gl.activeTexture(gl.TEXTURE0 + 5);
       gl.bindTexture(gl.TEXTURE_2D, grid.texture);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32UI, width, height, 0, gl.RED_INTEGER, gl.UNSIGNED_INT, null);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R32UI, width, height);
       gl.bindFramebuffer(gl.FRAMEBUFFER, grid.framebuffer);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, grid.texture, 0);
       const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       if (complete) {
-        grid.width = width;
-        grid.height = height;
+        gpu.grid = grid;
         return grid;
       }
     }
