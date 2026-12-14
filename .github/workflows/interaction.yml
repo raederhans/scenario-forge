@@ -67,6 +67,30 @@ jobs:
           const current=readFileSync("js/core/renderer/scenario_region_overlay_render_owner.js","utf8");
           const versions=[current.replace("    // A repeated forward scan just above the LRU budget can evict the next\n    // path on every miss. Touch resident paths in reverse order so the next\n    // draws have priority. Do not build paths or hold evicted objects here.\n    if (!maskOnly && !partsOverride && scenarioWaterPathCache.size && scenarioWaterPathCache.evictions) {\n      for (let i = waterFeatures.length - 1; i >= 0; i--) {\n        const feature = waterFeatures[i];\n        if (!isWaterRegionRenderable(feature)) continue;\n        const parts = collectSafeWaterRegionGeometryParts(feature);\n        if (!parts.length || findCachedWaterFeaturePath(parts)) continue;\n        for (let j = parts.length - 1; j >= 0; j--) scenarioWaterPathCache.get(parts[j]);\n      }\n    }\n",""),current];
           assert.notEqual(...versions);
+          const browser = await chromium.launch({ headless:true,args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"] });
+          const results=[];
+          async function launch(sid, version) {
+            const context = await browser.newContext({viewport:{width:1600,height:900},deviceScaleFactor:1});
+            let loaded=0;
+            await context.route(/\/scenario_region_overlay_render_owner\.js(?:\?.*)?$/, route=>{
+              loaded++;
+              return route.fulfill({body:versions[version],contentType:'application/javascript'});
+            });
+            const page=await context.newPage();
+            const errors=[];
+            page.on("pageerror",e=>errors.push(e.message));
+            await page.goto("http://127.0.0.1:8810/app/?default_scenario="+sid+"&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full&political_render_mode=vector",{waitUntil:'domcontentloaded'});
+            await waitUntilSettled(page,sid);
+            assert(loaded>0);
+            if(await page.locator("#scenarioGuidePopover").isVisible()) await page.locator("#scenarioGuideCloseBtn").click();
+            const intro=page.locator(".scenario-intro-card .scenario-intro-close");
+            if(await intro.isVisible())await intro.click();
+            await page.evaluate(installInteractionSampler);
+            await page.keyboard.press("0");
+            await waitUntilSettled(page,sid);
+            await page.locator("#toolSelectBtn").click();
+            return {context,page,version,sid,errors};
+          }
           async function draw(sid,version) {
            const {context,page,errors}=await launch(sid,version);
            try {
