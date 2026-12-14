@@ -8,12 +8,12 @@ on:
         options: [vector, auto]
         default: vector
   push:
-    branches: ['perf/interaction/**']
+    branches: ['verify/weekly-576']
 
 permissions:
   contents: read
 concurrency:
-  group: interaction-${{ github.ref }}
+  group: zoom-profile-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,14 +50,41 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: Measure two world scenarios in a fresh Chromium context
+      - name: zoom-profile
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
           python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
-          npm run perf:interaction -- --scenarios hoi4_1939,tno_1962 --suite full --clicks 30 --tail-ms 2000 --url-query "political_render_mode=$BACKEND" --gpu false
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const file='tools/perf/interaction_routes.mjs';
+          const src=readFileSync(file,'utf8');
+          writeFileSync(file,src.slice(0,src.indexOf('  const zoomSteps = []'))+`
+            const zoomSteps=[];
+            const pan={start:1,end:1,inputMs:0,invalid:[]};
+            const cdp=await page.context().newCDPSession(page);
+            await cdp.send("Profiler.enable");
+            await cdp.send("Profiler.start");
+            for(const k of [2.8,2.45,2.8,3.2,2.8]){
+              const sample=await zoom("k"+k,k);
+              zoomSteps.push(sample);
+              const stats=await page.evaluate(async()=>{
+                const {state}=await globalThis.__scenarioForgeTestApi.internals();
+                return Object.fromEntries(Object.entries(state.renderPerfMetrics).filter(([k,v])=>v?.durationMs>8).map(([k,v])=>[k,Math.round(v.durationMs)]));
+              });
+              console.log(scenarioId,k,sample.settledMs,JSON.stringify(stats));
+            }
+            const {profile}=await cdp.send("Profiler.stop");
+            const {writeFileSync}=await import("node:fs");
+            writeFileSync(".runtime/reports/generated/perf-interaction/zoom-"+scenarioId+".json",JSON.stringify({profile,samples}));
+            return {samples,pan,zoomSteps};
+          }
+          `);
+          execFileSync(process.execPath,['tools/perf/interaction_probe.mjs','--scenarios','tno_1962,hoi4_1939','--suite','full','--tail-ms','2000','--gpu','false','--url-query','political_render_mode=vector'],{stdio:'inherit'});
+          NODE
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
