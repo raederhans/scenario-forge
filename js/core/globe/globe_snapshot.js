@@ -40,14 +40,14 @@ function captureAnnotations(state, helpers, countries, cities, points) {
   };
 }
 
-async function loadVisibleLayers(state, signal) {
+async function loadVisibleLayers(state, signal, lightweight) {
   if (!state.ensureContextLayerDataFn) return;
   const layers = ["lakes"];
   if (state.showRivers && !state.riversData?.features) {
     layers.push("rivers");
   }
   const physical = state.styleConfig?.physical;
-  if (state.showPhysical && physical?.mode !== "contours_only" && physical?.opacity > 0) {
+  if (!lightweight && state.showPhysical && physical?.mode !== "contours_only" && physical?.opacity > 0) {
     if (physical.atlasOpacity > 0) layers.push(PHYSICAL_ATLAS_DETAIL_LAYER);
     if (physical.hillshadeOpacity > 0) layers.push("physical_hillshade");
   }
@@ -91,7 +91,7 @@ function waterEntry(feature, geometry, id, inlandWater, helpers) {
   };
 }
 
-export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
+export async function collectGlobeSnapshot(state, helpers, { signal, lightweight = false } = {}) {
   const { activeScenarioId, sceneGeneration } = state;
   function checkScene() {
     signal?.throwIfAborted();
@@ -103,10 +103,10 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
   const oceanColor = helpers.getOceanBaseFillColor();
   const [sources, bathymetry, lagoons] = await Promise.all([
     loadSources(state, helpers),
-    helpers.getGlobeBathymetry?.(oceanColor),
+    lightweight ? null : helpers.getGlobeBathymetry?.(oceanColor),
     loadGlobeLagoons(state, signal),
-    loadVisibleLayers(state, signal),
-    ensureGlobeTransport(state, { signal }),
+    loadVisibleLayers(state, signal, lightweight),
+    lightweight ? null : ensureGlobeTransport(state, { signal }),
   ]);
   checkScene();
   if (!sources.land?.length) throw new Error("Missing complete globe source.");
@@ -162,7 +162,7 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
     }),
     helpers.getGlobeCountrySource ? collectGlobeCountryLabels(state, helpers, entries, { signal }) : [],
     collectGlobeCities(state, helpers, { signal }),
-    collectGlobeTransport(state, helpers, { signal }),
+    lightweight ? { points: [], strokes: [] } : collectGlobeTransport(state, helpers, { signal }),
     collectGlobeRivers(state, { signal, getDashPattern: helpers.getDashPattern }),
   ]);
   checkScene();
@@ -208,7 +208,7 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
     hiddenSurfaceWater, scenarioId: activeScenarioId,
     hasInlandWater: inlandWaterEntries.length > 0,
     waterViews: lakeViewIds(inlandWaterEntries),
-    monuments: globeMonuments(state),
+    monuments: lightweight ? [] : globeMonuments(state),
     loadSettlements: async ({ signal: viewSignal } = {}) => {
       viewSignal?.throwIfAborted();
       checkScene();
@@ -225,7 +225,7 @@ export async function collectGlobeSnapshot(state, helpers, { signal } = {}) {
     },
     bookmarkDate: state.activeScenarioManifest?.bookmark_date,
     dayNight: { ...state.styleConfig?.dayNight },
-    drawPhysical: createGlobePhysicalLayer(state, helpers),
+    drawPhysical: lightweight ? undefined : createGlobePhysicalLayer(state, helpers),
     regional: !!getScenarioRegion(state.activeScenarioManifest),
     scenarioName: state.activeScenarioManifest?.display_name || activeScenarioId,
   };

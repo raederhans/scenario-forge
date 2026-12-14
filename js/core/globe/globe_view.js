@@ -304,14 +304,26 @@ function getGesture(pointers) {
   return { point: [(ax + bx) / 2, (ay + by) / 2], distance: Math.hypot(ax - bx, ay - by) };
 }
 
+// Use the actual preview canvas once. A disposable probe would take a
+// second context on machines that already have very little GPU headroom.
+export function acquireGlobeContext(canvas) {
+  try {
+    const gl = canvas.getContext("webgl2", {
+      alpha: true, antialias: false, premultipliedAlpha: true, depth: true, stencil: false,
+      preserveDrawingBuffer: false,
+    });
+    return gl && !gl.isContextLost() ? gl : null;
+  } catch {
+    return null;
+  }
+}
+
 export function createGlobeView(canvas, {
+  context = acquireGlobeContext(canvas),
   onError = () => {}, onZoom = () => {}, onHover, onPick, onSelectArea, getSelectionShape, center, snapshot, overlay, brush,
 } = {}) {
   const view = canvas.ownerDocument.defaultView;
-  const gl = canvas.getContext("webgl2", {
-    alpha: true, antialias: false, premultipliedAlpha: true, depth: true, stencil: false,
-    preserveDrawingBuffer: false,
-  });
+  const gl = context;
   if (!gl || gl.isContextLost()) throw new Error("Globe preview requires an available WebGL2 context.");
 
   const camera = createGlobeCamera(center);
@@ -322,6 +334,7 @@ export function createGlobeView(canvas, {
   let zoomMotion = null;
   const orientation = new Float32Array(9);
   const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const compactDisplay = view.navigator?.deviceMemory <= 4 || maxTextureSize < 4096;
   const [maxViewportWidth, maxViewportHeight] = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
   const program = createProgram(gl);
   const terrainUniform = gl.getUniformLocation(program, "terrainView");
@@ -633,7 +646,7 @@ export function createGlobeView(canvas, {
     // Supersample thin silhouettes on 1x displays. Do not raise the pixel
     // budget on high DPI or compact devices.
     const minDpr = camera.terrain && !mountain.compact ? 1.5 : 1;
-    const dpr = Math.min(Math.max(minDpr, view.devicePixelRatio || 1), MAX_DEVICE_PIXEL_RATIO,
+    const dpr = Math.min(Math.max(minDpr, view.devicePixelRatio || 1), compactDisplay ? 1 : MAX_DEVICE_PIXEL_RATIO,
       maxViewportWidth / width, maxViewportHeight / height, Math.sqrt(MAX_VIEWPORT_PIXELS / (width * height)));
     const pixelWidth = Math.max(1, Math.floor(width * dpr));
     const pixelHeight = Math.max(1, Math.floor(height * dpr));

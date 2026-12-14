@@ -27,7 +27,7 @@ export function describeTerritory(hit) {
   return { code, name, place, color };
 }
 
-function worldTerritory(snapshot, code) {
+export function worldTerritory(snapshot, code) {
   const features = [], owned = [];
   for (let i = 0; i < snapshot.landCount; i++) {
     const { feature, id, selectable } = snapshot.entries[i];

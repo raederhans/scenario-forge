@@ -4607,7 +4607,7 @@ function getWorldMapHelpers() {
   };
 }
 
-export async function captureGlobeSnapshot({ signal } = {}) {
+export async function captureGlobeSnapshot({ signal, lightweight = false } = {}) {
   const { collectGlobeSnapshot } = await import("./globe/globe_snapshot.js");
   return collectGlobeSnapshot(runtimeState, {
     ...getWorldMapHelpers(),
@@ -4643,7 +4643,7 @@ export async function captureGlobeSnapshot({ signal } = {}) {
       if (contours.diagnostics().status !== "ready") return {};
       return { classification: contours.getClassification(), coastMesh: contours.getCoastMesh() };
     },
-  }, { signal });
+  }, { signal, lightweight });
 }
 
 function getNavigationSceneOwner() {
