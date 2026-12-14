@@ -53,6 +53,7 @@ export function createRenderPhaseLifecycleOwner({ state = {}, effects = {}, gett
   );
   const needsNavigationRecovery = typeof getters.needsNavigationRecovery === "function"
     ? getters.needsNavigationRecovery : () => false;
+  let idleGeneration = 0;
 
   function runEffect(name, ...args) {
     return effectApi[name](...args);
@@ -63,6 +64,7 @@ export function createRenderPhaseLifecycleOwner({ state = {}, effects = {}, gett
   }
 
   function clearRenderPhaseTimerCore() {
+    idleGeneration++;
     const timerId = runGetter("getRenderPhaseTimerId");
     if (!timerId) return false;
     runEffect("clearTimeout", timerId);
@@ -111,7 +113,9 @@ export function createRenderPhaseLifecycleOwner({ state = {}, effects = {}, gett
     const settleProfile = runGetter("getAdaptiveSettleProfile");
 
     runEffect("setAdaptiveSettleProfile", settleProfile);
+    const generation = idleGeneration;
     const timerId = runEffect("setTimeout", () => {
+      if (generation !== idleGeneration) return;
       runEffect("setRenderPhaseTimerId", null);
       setRenderPhase(renderPhaseIdle);
       const pendingChunkRefreshStatus = runEffect("scheduleScenarioChunkRefresh", {

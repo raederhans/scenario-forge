@@ -68,6 +68,21 @@ function createExactAfterSettleScheduler({
   let deferredExactContextRefreshHandle = null;
   let deferredExactContextRefreshVersion = 0;
   const deferredExactContextRefreshTaskHandles = new Set();
+  // Prepare, Apply and the pass slices form one serial chain. Cancel the
+  // queued link on interruption, retaining generation checks for work in flight.
+  let pendingExactTask = null;
+
+  function enqueueExactTask(task, options) {
+    if (!isExactAfterSettleGenerationCurrent(options.generation)) return null;
+    const pending = {};
+    pendingExactTask = pending;
+    pending.handle = enqueueFrameTask(() => {
+      if (pendingExactTask !== pending) return;
+      pendingExactTask = null;
+      task();
+    }, options);
+    return pending.handle;
+  }
 
   function getExactAfterSettleControllerState() {
     ensureExactAfterSettleControllerState(runtimeState);
@@ -113,7 +128,13 @@ function createExactAfterSettleScheduler({
   }
 
   function resetExactAfterSettleController(reason = "reset", generation = null) {
-    return resetExactAfterSettleControllerState(runtimeState, { reason, generation });
+    const reset = resetExactAfterSettleControllerState(runtimeState, { reason, generation });
+    if (reset && pendingExactTask) {
+      const { handle } = pendingExactTask;
+      pendingExactTask = null;
+      handle?.cancel?.();
+    }
+    return reset;
   }
 
   function abortInterruptedExactAfterSettleRefresh(reason = "interrupted", generation = null) {
@@ -262,7 +283,7 @@ function createExactAfterSettleScheduler({
     }) === null) return false;
 
     prepareExactRenderPassesInSlices({
-      definitions, generation, enqueueFrameTask, canPreparePass, nowMs,
+      definitions, generation, enqueueFrameTask: enqueueExactTask, canPreparePass, nowMs,
       prepareRenderPassAsync: passName => getActiveRenderPassNames().includes(passName)
         ? prepareRenderPassAsync(passName) : null,
       isGenerationCurrent: () => isExactAfterSettleGenerationCurrent(generation, "applying"),
@@ -682,7 +703,7 @@ function createExactAfterSettleScheduler({
   }
 
   function enqueueExactAfterSettleSegment(generation, label, task) {
-    return enqueueFrameTask(() => {
+    return enqueueExactTask(() => {
       const startedAt = nowMs();
       if (!isExactAfterSettleGenerationCurrent(generation, "scheduled")) return;
       if (!runtimeState.deferExactAfterSettle) return;
@@ -721,8 +742,8 @@ function createExactAfterSettleScheduler({
     setExactAfterSettleHandleState(runtimeState, {
       type: "timeout",
       id: globalThis.setTimeout(() => {
-        setExactAfterSettleHandleState(runtimeState, null);
         if (!isExactAfterSettleGenerationCurrent(generation, "scheduled")) return;
+        setExactAfterSettleHandleState(runtimeState, null);
         if (!runtimeState.deferExactAfterSettle) {
           resetExactAfterSettleController("defer-cleared", generation);
           return;
