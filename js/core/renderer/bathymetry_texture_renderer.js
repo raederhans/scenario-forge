@@ -43,7 +43,7 @@ void main() {
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
-export const BATHYMETRY_FRAGMENT_SHADER = `#version 300 es
+const DEPTH_COMMON = `#version 300 es
 precision highp float;
 precision highp int;
 precision highp sampler2DArray;
@@ -58,7 +58,7 @@ uniform vec2 blockOrigin, blockSize;
 uniform float maxDepth, toneScale, contourStrength;
 uniform float hillshadeStrength, hillshadeExaggeration;
 uniform int detail, hasOverlay, preset;
-out vec4 color;
+
 const float PI = 3.141592653589793;
 const float M = 0.8660254037844386;
 const float A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796;
@@ -131,11 +131,32 @@ float encoded(vec2 ll) {
   }
   return value;
 }
-float depthAt(vec2 pixel, float otherwise) {
+float depthAt(vec2 pixel) {
   vec2 ll;
-  if(!geographic(pixel,ll)) return otherwise;
+  if(!geographic(pixel,ll)) return -1.;
   float v=encoded(ll);
   return maxDepth*pow(max(0.,v-1.)/254.,2.);
+}`;
+
+// A one-pixel halo keeps the four neighbours exact even at export block
+// boundaries. Integer storage preserves every float bit without a float
+// color-buffer extension. Negative depth denotes points outside the globe.
+const DEPTH_FRAGMENT_SHADER = `${DEPTH_COMMON}
+out uint depthBits;
+void main() {
+  vec2 pixel=blockOrigin+vec2(gl_FragCoord.x,blockSize.y-gl_FragCoord.y);
+  depthBits=floatBitsToUint(depthAt(pixel));
+}`;
+
+export const BATHYMETRY_FRAGMENT_SHADER = `${DEPTH_COMMON}
+uniform usampler2D depthGrid;
+uniform bool useGrid;
+out vec4 color;
+float sampleDepth(vec2 pixel, ivec2 offset, float outside) {
+  float d=useGrid
+    ? uintBitsToFloat(texelFetch(depthGrid,ivec2(gl_FragCoord.xy)+1+ivec2(offset.x,-offset.y),0).r)
+    : depthAt(pixel+vec2(offset));
+  return d<0. ? outside : d;
 }
 int toneIndex(float depth) {
   float d=clamp(depth,0.,6000.), t=0.;
@@ -146,15 +167,15 @@ int toneIndex(float depth) {
 }
 void main() {
   vec2 pixel=blockOrigin+vec2(gl_FragCoord.x,blockSize.y-gl_FragCoord.y);
-  vec2 ll;
-  bool inside=geographic(pixel,ll);
-  float depth=inside ? depthAt(pixel,0.) : 0.;
+  float value=sampleDepth(pixel,ivec2(0),-1.);
+  bool inside=value>=0.;
+  float depth=inside ? value : 0.;
   float derivative=fwidth(depth);
   if(!inside) { color=vec4(0.); return; }
   vec3 rgb=texelFetch(rampTex,ivec2(toneIndex(depth),0),0).rgb;
   if(preset==1) {
-    float dx=(sqrt(depthAt(pixel+vec2(1,0),depth))-sqrt(depthAt(pixel-vec2(1,0),depth)))*.5;
-    float dy=(sqrt(depthAt(pixel+vec2(0,1),depth))-sqrt(depthAt(pixel-vec2(0,1),depth)))*.5;
+    float dx=(sqrt(sampleDepth(pixel,ivec2(1,0),depth))-sqrt(sampleDepth(pixel,ivec2(-1,0),depth)))*.5;
+    float dy=(sqrt(sampleDepth(pixel,ivec2(0,1),depth))-sqrt(sampleDepth(pixel,ivec2(0,-1),depth)))*.5;
     float light=dot(normalize(vec3(-dx*hillshadeExaggeration,-dy*hillshadeExaggeration,1.)),vec3(-.5,-.5,.7071067811865476));
     float brightness=1.+clamp(light-.7071067811865476,-hillshadeStrength,hillshadeStrength);
     ivec2 q=ivec2(floor(pixel));
@@ -200,7 +221,12 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
   }
   function release() {
     if (!gpu) return;
-    const { gl, program, textures } = gpu;
+    const { gl, program, depthProgram, textures } = gpu;
+    if (gpu.grid) {
+      gl.deleteTexture(gpu.grid.texture);
+      gl.deleteFramebuffer(gpu.grid.framebuffer);
+    }
+    gl.deleteProgram(depthProgram);
     for (const texture of textures) gl.deleteTexture(texture);
     gl.deleteProgram(program);
     gpu = null;
@@ -210,20 +236,27 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     const gl = getWebGL2Context(canvas);
     if (!gl) return null;
     const pending = prewarm ? gl.getExtension('KHR_parallel_shader_compile') : null;
-    const program = gl.createProgram();
-    for (const [type, code] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, BATHYMETRY_FRAGMENT_SHADER]]) {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, code); gl.compileShader(shader);
-      if (!pending && !gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        const message = gl.getShaderInfoLog(shader);
-        gl.deleteShader(shader); gl.deleteProgram(program); throw new Error(message);
+    function link(fragment) {
+      const program = gl.createProgram();
+      for (const [type, code] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, fragment]]) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, code); gl.compileShader(shader);
+        if (!pending && !gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const message = gl.getShaderInfoLog(shader);
+          gl.deleteShader(shader); gl.deleteProgram(program); throw new Error(message);
+        }
+        gl.attachShader(program, shader); gl.deleteShader(shader);
       }
-      gl.attachShader(program, shader); gl.deleteShader(shader);
+      gl.linkProgram(program);
+      if (!pending && !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const message = gl.getProgramInfoLog(program); gl.deleteProgram(program); throw new Error(message);
+      }
+      return program;
     }
-    gl.linkProgram(program);
-    if (!pending && !gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const message = gl.getProgramInfoLog(program); gl.deleteProgram(program); throw new Error(message);
-    }
+    const program = link(BATHYMETRY_FRAGMENT_SHADER);
+    let depthProgram;
+    try { depthProgram = link(DEPTH_FRAGMENT_SHADER); }
+    catch (error) { gl.deleteProgram(program); throw error; }
     // getParameter forces a round trip that waits for every queued GPU command;
     // read these constants once instead of stalling each frame behind raster work.
     const limits = {
@@ -231,7 +264,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       maxLayers: gl.getParameter(gl.MAX_ARRAY_TEXTURE_LAYERS),
       viewport: gl.getParameter(gl.MAX_VIEWPORT_DIMS),
     };
-    const state = { gl, canvas, program, pending, limits, textures: Array.from({ length: 5 }, () => gl.createTexture()),
+    const state = { gl, canvas, program, depthProgram, pending, limits, textures: Array.from({ length: 5 }, () => gl.createTexture()),
       source: null, overview: null, overlay: undefined, ramp: null, capacity: 0,
       layers: new Map(), tileImages: new Map(), index: null };
     canvas.addEventListener?.('webglcontextlost', (event) => {
@@ -248,25 +281,54 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
   // depth texture; frames keep polling COMPLETION_STATUS_KHR instead.
   function isReady({ wait = false } = {}) {
     if (gpu?.pending) {
-      const { gl, program, pending } = gpu;
+      const { gl, pending } = gpu;
       try {
-        if (!wait && !gl.getProgramParameter(program, pending.COMPLETION_STATUS_KHR)) return false;
-        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+        for (const program of [gpu.program, gpu.depthProgram]) {
+          if (!wait && !gl.getProgramParameter(program, pending.COMPLETION_STATUS_KHR)) return false;
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+        }
         gpu.pending = null;
       } catch { release(); unavailable = true; }
     }
     return !!gpu || unavailable;
   }
+  // At most 16 MiB of scratch storage. Keep the direct shader path if the
+  // driver cannot allocate the temporary surface.
+  function prepareGrid(width, height) {
+    if (gpu.grid === null) return null;
+    const { gl } = gpu;
+    const grid = gpu.grid ||= { texture: gl.createTexture(), framebuffer: gl.createFramebuffer() };
+    if (grid.width === width && grid.height === height) return grid;
+    if (grid.texture && grid.framebuffer) {
+      gl.activeTexture(gl.TEXTURE0 + 5);
+      gl.bindTexture(gl.TEXTURE_2D, grid.texture);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32UI, width, height, 0, gl.RED_INTEGER, gl.UNSIGNED_INT, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, grid.framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, grid.texture, 0);
+      const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (complete) {
+        grid.width = width;
+        grid.height = height;
+        return grid;
+      }
+    }
+    gl.deleteTexture(grid.texture);
+    gl.deleteFramebuffer(grid.framebuffer);
+    gpu.grid = null;
+    return null;
+  }
+
   function drawGpu(options, inverse, tiles, tileSize, overlayImage, output) {
     const { gl, canvas, program, textures } = gpu;
     const { width, height, source, projectionParams: p, ramp, overlay, detail, preset, contourStrength,
       hillshadeStrength, hillshadeExaggeration } = options;
-    gl.useProgram(program);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    const uniform = (name) => gl.getUniformLocation(program, name);
     function bind(unit, target) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(target, textures[unit]); }
     function parameters(target) {
       gl.texParameteri(target, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(target, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -336,29 +398,53 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, ramp);
       gpu.ramp = ramp;
     }
-    ['overviewTex', 'tileTex', 'indexTex', 'overlayTex', 'rampTex'].forEach((name, i) => {
-      bind(i, i === 1 ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D); gl.uniform1i(uniform(name), i);
-    });
-    gl.uniformMatrix3fv(uniform('inverseTransform'), false, new Float32Array([inverse.a, inverse.b, 0, inverse.c, inverse.d, 0, inverse.e, inverse.f, 1]));
-    gl.uniform4f(uniform('projection'), p.scale, p.offsetX, p.offsetY, p.rotation);
-    gl.uniform4fv(uniform('overlayBounds'), overlay?.bounds || [-180, -90, 180, 90]);
-    gl.uniform1f(uniform('maxDepth'), source.getManifest().encoding.max_depth_m);
-    gl.uniform1f(uniform('toneScale'), Math.max(.6, Math.min(2.4, Number(ramp.scale) || 1)));
-    gl.uniform1f(uniform('contourStrength'), contourStrength);
-    gl.uniform1f(uniform('hillshadeStrength'), hillshadeStrength);
-    gl.uniform1f(uniform('hillshadeExaggeration'), hillshadeExaggeration);
-    gl.uniform1i(uniform('detail'), detail ? 1 : 0); gl.uniform1i(uniform('hasOverlay'), overlay ? 1 : 0);
-    gl.uniform1i(uniform('preset'), preset === 'bathymetry_soft' ? 1 : preset === 'bathymetry_contours' ? 2 : 0);
+    const uniform = (pass, name) => gl.getUniformLocation(pass, name);
+    function configure(pass) {
+      gl.useProgram(pass);
+      ['overviewTex', 'tileTex', 'indexTex', 'overlayTex', 'rampTex'].forEach((name, i) => {
+        bind(i, i === 1 ? gl.TEXTURE_2D_ARRAY : gl.TEXTURE_2D); gl.uniform1i(uniform(pass, name), i);
+      });
+      gl.uniformMatrix3fv(uniform(pass, 'inverseTransform'), false, new Float32Array([inverse.a, inverse.b, 0, inverse.c, inverse.d, 0, inverse.e, inverse.f, 1]));
+      gl.uniform4f(uniform(pass, 'projection'), p.scale, p.offsetX, p.offsetY, p.rotation);
+      gl.uniform4fv(uniform(pass, 'overlayBounds'), overlay?.bounds || [-180, -90, 180, 90]);
+      gl.uniform1f(uniform(pass, 'maxDepth'), source.getManifest().encoding.max_depth_m);
+      gl.uniform1f(uniform(pass, 'toneScale'), Math.max(.6, Math.min(2.4, Number(ramp.scale) || 1)));
+      gl.uniform1f(uniform(pass, 'contourStrength'), contourStrength);
+      gl.uniform1f(uniform(pass, 'hillshadeStrength'), hillshadeStrength);
+      gl.uniform1f(uniform(pass, 'hillshadeExaggeration'), hillshadeExaggeration);
+      gl.uniform1i(uniform(pass, 'detail'), detail ? 1 : 0); gl.uniform1i(uniform(pass, 'hasOverlay'), overlay ? 1 : 0);
+      gl.uniform1i(uniform(pass, 'preset'), preset === 'bathymetry_soft' ? 1 : preset === 'bathymetry_contours' ? 2 : 0);
+    }
+    function drawBlock(pass, x, y, w, h) {
+      gl.useProgram(pass);
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(uniform(pass, 'blockOrigin'), x, y);
+      gl.uniform2f(uniform(pass, 'blockSize'), w, h);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
     const viewport = gpu.limits.viewport;
-    const limitX = Math.min(4096, maxTexture, viewport[0]), limitY = Math.min(4096, maxTexture, viewport[1]);
+    const soft = preset === 'bathymetry_soft';
+    const limit = soft ? 2048 : 4096;
+    const limitX = Math.min(limit, maxTexture, viewport[0]) - (soft ? 2 : 0);
+    const limitY = Math.min(limit, maxTexture, viewport[1]) - (soft ? 2 : 0);
+    const grid = soft && prepareGrid(Math.min(width, limitX) + 2, Math.min(height, limitY) + 2);
+    if (grid) configure(gpu.depthProgram);
+    configure(program);
+    gl.uniform1i(uniform(program, 'useGrid'), grid ? 1 : 0);
+    // When bypassing the grid, the unsigned sampler can share the tile index.
+    gl.uniform1i(uniform(program, 'depthGrid'), grid ? 5 : 2);
     const ctx = output.getContext('2d');
     ctx.clearRect(0, 0, width, height);
     for (let y = 0; y < height; y += limitY) for (let x = 0; x < width; x += limitX) {
       const w = Math.min(limitX, width - x), h = Math.min(limitY, height - y);
-      canvas.width = w; canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(uniform('blockOrigin'), x, y); gl.uniform2f(uniform('blockSize'), w, h);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      if (grid) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, grid.framebuffer);
+        drawBlock(gpu.depthProgram, x - 1, y - 1, w + 2, h + 2);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+      drawBlock(program, x, y, w, h);
       ctx.drawImage(canvas, x, y);
     }
   }
