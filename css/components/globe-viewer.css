@@ -283,6 +283,17 @@
   @media (prefers-reduced-motion: no-preference) {
     .gc-bar { transition: opacity .25s; }
   }
+  @media (orientation: landscape) and (min-width: 900px) and (max-height: 800px) {
+    .globe-header, .globe-footer { padding: 6px 12px; gap: 8px; }
+    .globe-actions, .globe-controls { gap: 2px; flex: none; }
+    .globe-control { padding-inline: 7px; }
+    .globe-hint { font-size: var(--fs-xs); min-width: 0; }
+    .globe-mode { min-width: auto; }
+  }
+  @media (orientation: landscape) and (min-width: 821px) and (max-width: 1100px) {
+    .globe-actions .globe-control span, .globe-footer #globeTransportBtn span { display: none; }
+    .globe-controls { flex: none; }
+  }
   @media (max-width: 820px) {
     .globe-environment.gc-settings { right: auto; }
     .globe-actions .globe-control span { display: none; }

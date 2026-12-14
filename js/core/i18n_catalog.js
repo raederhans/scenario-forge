@@ -4803,6 +4803,18 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "无法打开地球仪，请重试。",
     "en": "Could not open the globe. Try again."
   },
+  "Lightweight globe · View only": {
+    "zh": "轻量地球仪 · 只读",
+    "en": "Lightweight globe · View only"
+  },
+  "Open lightweight globe": {
+    "zh": "打开轻量地球仪",
+    "en": "Open lightweight globe"
+  },
+  "The 3D preview stopped. You can continue in view-only mode.": {
+    "zh": "三维预览已停止，可以切换到只读模式继续查看。",
+    "en": "The 3D preview stopped. You can continue in view-only mode."
+  },
   "Globe preview requires WebGL 2. Check hardware acceleration and try again.": {
     "zh": "地球仪需要 WebGL 2，请检查浏览器的硬件加速设置后重试。",
     "en": "Globe preview requires WebGL 2. Check hardware acceleration and try again."

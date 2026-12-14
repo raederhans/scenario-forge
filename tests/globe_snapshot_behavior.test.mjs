@@ -200,3 +200,18 @@ test("blank maps ignore inferred shell colors and contours but keep actual paint
   assert.deepEqual(shot.entries.map(entry => entry.fillColor), ["#d7d3c7", "#123456", "#224466"]);
   assert.deepEqual(shot.borders, []);
 });
+
+test("lightweight preview retains project geography and paint without loading GPU-only resources", async () => {
+  const { state, helpers } = harness();
+  state.showPhysical = true;
+  state.styleConfig.physical = { opacity: 1, atlasOpacity: 1, hillshadeOpacity: 1 };
+  const requests = [];
+  state.ensureContextLayerDataFn = keys => requests.push(...keys);
+  helpers.getGlobeBathymetry = () => assert.fail("unexpected bathymetry request");
+  const shot = await collectGlobeSnapshot(state, helpers, { lightweight: true });
+  assert.deepEqual(requests, ["lakes"]);
+  assert.deepEqual(shot.entries.map(entry => entry.fillColor), ["#12ab34", "#abcdef", "#eeeeee", "#d4bb99", "#3299ee"]);
+  assert.deepEqual(shot.center, [146, -25]);
+  assert.deepEqual(shot.transport, []);
+  assert.equal(shot.drawPhysical, undefined);
+});

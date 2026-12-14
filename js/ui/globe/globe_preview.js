@@ -1,10 +1,10 @@
 import { t } from "../../core/i18n.js";
 import { captureGlobeSnapshot, ensurePaintContoursReady } from "../../core/map_renderer/public.js";
-import { createTerritoryTools, describeTerritory } from "../territory_tools.js";
+import { createTerritoryTools, describeTerritory, worldTerritory } from "../territory_tools.js";
 import { pageResourceBudget } from "../../core/runtime_resource_budget.js";
 import { bakeGlobe } from "../../core/globe/globe_baker.js";
 import { GLOBE_MAX_ZOOM, GLOBE_MIN_ZOOM, GLOBE_TERRAIN_MAX_ZOOM } from "../../core/globe/globe_camera.js";
-import { createGlobeView } from "../../core/globe/globe_view.js";
+import { acquireGlobeContext, createGlobeView } from "../../core/globe/globe_view.js";
 import { createGlobeBrush } from "../../core/globe/globe_brush.js";
 import { createGlobeCinemaPanel } from "./globe_cinema_panel.js";
 import { createGlobeEnvironmentPanel } from "./globe_environment_panel.js";
@@ -126,7 +126,7 @@ async function uploadSnapshot(snapshot, view, signal, onProgress, refresh = fals
   }
 }
 
-export function openGlobePreview(trigger) {
+export function openGlobePreview(trigger, { lightweight = false } = {}) {
   if (document.getElementById("globePreview")) return;
   const ui = buildPreview();
   const controller = new AbortController();
@@ -163,7 +163,14 @@ export function openGlobePreview(trigger) {
     ui.back.focus({ preventScroll: true });
   }
   function displayError(error) {
-    fail(error, "Globe preview requires WebGL 2. Check hardware acceleration and try again.");
+    if (signal.aborted) return;
+    fail(error, "The 3D preview stopped. You can continue in view-only mode.");
+    const retry = control("globeLiteBtn", "Open lightweight globe", "globe", true);
+    retry.addEventListener("click", () => {
+      close();
+      openGlobePreview(trigger, { lightweight: true });
+    }, { once: true });
+    ui.notice.append(retry);
   }
   ui.back.addEventListener("click", close);
   ui.dialog.addEventListener("close", () => {
@@ -176,8 +183,8 @@ export function openGlobePreview(trigger) {
     event.preventDefault();
     if (event.target !== ui.dialog) return;
     if (dismissPreviewLayer()) return;
-    if (view?.cancelStroke()) return;
-    if (view?.cancelArea() && (tools?.selectionShape || !tools?.mode)) return;
+    if (view?.cancelStroke?.()) return;
+    if (view?.cancelArea?.() && (tools?.selectionShape || !tools?.mode)) return;
     if (brush?.tool) brush.useTool("");
     else if (tools?.mode) tools.escape();
     else close();
@@ -310,14 +317,76 @@ export function openGlobePreview(trigger) {
     }
   }
 
+  function onZoom(zoom) {
+    ui.percent.textContent = Math.round(zoom * 100) + "%";
+    ui.minus.disabled = zoom <= GLOBE_MIN_ZOOM;
+    ui.plus.disabled = zoom >= (view?.terrain?.active ? GLOBE_TERRAIN_MAX_ZOOM : GLOBE_MAX_ZOOM);
+  }
+
+  async function prepareCanvas() {
+    brush = null;
+    // An acquired WebGL canvas cannot change context type, including after
+    // driver or shader initialization failure. Retain its keyboard/ARIA contract.
+    const replacement = ui.canvas.cloneNode(false);
+    ui.canvas.replaceWith(replacement);
+    ui.canvas = replacement;
+    for (const control of [ui.environmentBtn, ui.transport]) {
+      control.hidden = true;
+    }
+    ui.dialog.dataset.renderer = "canvas";
+    ui.dialog.dataset.stage = "baking";
+    ui.status.textContent = t("Baking globe…", "ui");
+    ui.badge.parentElement.replaceChildren(element("span", "globe-mode", t("Lightweight globe · View only", "ui")));
+    const { createCanvasGlobeView } = await import("../../core/globe/globe_canvas_view.js");
+    signal.throwIfAborted();
+    const resource = Symbol("canvas-globe-bake");
+    let surface, pick = 0;
+    try {
+      const width = globalThis.navigator?.deviceMemory <= 4 ? 1536 : 2048;
+      pageResourceBudget.update(resource, { bitmaps: width * width * 2 });
+      surface = await bakeGlobe(snapshot, { width, signal, onProgress: value => { ui.progress.value = value; } });
+      signal.throwIfAborted();
+      ui.canvas.hidden = ui.footer.hidden = false;
+      ui.overlay.hidden = ui.labels.hidden;
+      ui.notice.hidden = true;
+      view = createCanvasGlobeView(ui.canvas, {
+        snapshot, surface, overlay: ui.overlay, onHover, onZoom,
+        onError: error => fail(error, "Could not open the globe. Try again."),
+        async onPick(hit) {
+          const request = ++pick;
+          const code = describeTerritory(hit)?.code;
+          if (!code) return;
+          try {
+            const { openCountryDossierForCode } = await import("../country_dossier.js");
+            if (signal.aborted || request !== pick) return;
+            await openCountryDossierForCode(code, {
+              host: ui.dialog, trigger: ui.canvas, signal, readOnly: true,
+              isCurrent: () => request === pick,
+              getTerritory: () => worldTerritory(snapshot, code),
+            });
+          } catch (error) {
+            if (!signal.aborted && request === pick) console.warn("[globe] Dossier unavailable", error);
+          }
+        },
+      });
+      ui.dialog.dataset.stage = "ready";
+      ui.canvas.focus({ preventScroll: true });
+    } finally {
+      if (surface) surface.width = surface.height = 0;
+      pageResourceBudget.release(resource);
+    }
+  }
+
   async function prepare() {
-    snapshot = await captureGlobeSnapshot({ signal });
+    const context = lightweight ? null : acquireGlobeContext(ui.canvas);
+    snapshot = await captureGlobeSnapshot({ signal, lightweight: !context });
     signal.throwIfAborted();
     if (snapshot.scenarioName) ui.title.textContent = t(snapshot.scenarioName, "geo");
     if (snapshot.regional) ui.title.textContent += " · " + t("Regional map", "ui");
     const { countries, cities, points, mapLabels } = snapshot.annotations;
     ui.labels.hidden = !(countries.length || cities.length || mapLabels.length || points.some(point => point.label));
     ui.transport.hidden = !(snapshot.transport.length || points.length);
+    if (!context) return prepareCanvas();
     const hasOverlay = !ui.labels.hidden || points.length > 0;
     brush = createGlobeBrush({
       ownEdits, getSnapshot: () => snapshot, onColors: colors => view?.setBrushColors(colors),
@@ -325,7 +394,7 @@ export function openGlobePreview(trigger) {
     });
     try {
       view = createGlobeView(ui.canvas, {
-        snapshot, brush,
+        context, snapshot, brush,
         overlay: ui.overlay,
         onHover,
         onPick: (hit, modifiers) => tools?.pick(hit, modifiers),
@@ -333,17 +402,12 @@ export function openGlobePreview(trigger) {
         onSelectArea: (ids, options) => tools?.add(ids, options),
         center: snapshot.center,
         onError: displayError,
-        onZoom(zoom) {
-          ui.percent.textContent = Math.round(zoom * 100) + "%";
-          ui.minus.disabled = zoom <= GLOBE_MIN_ZOOM;
-          // The first zoom notification precedes createGlobeView's return.
-          ui.plus.disabled = zoom >= (view?.terrain.active ? GLOBE_TERRAIN_MAX_ZOOM : GLOBE_MAX_ZOOM);
-        },
+        onZoom,
       });
-    } catch (error) {
-      displayError(error);
-      return;
+    } catch {
+      return prepareCanvas();
     }
+    ui.dialog.dataset.renderer = "webgl2";
     ui.dialog.dataset.stage = "baking";
     ui.status.textContent = t("Baking globe…", "ui");
     await uploadSnapshot(snapshot, view, signal, (value) => { ui.progress.value = value; });
