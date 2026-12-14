@@ -1,0 +1,68 @@
+name: Interaction measurements
+on:
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: Political layer policy
+        type: choice
+        options: [vector, auto]
+        default: vector
+  push:
+    branches: ['perf/interaction/**']
+
+permissions:
+  contents: read
+concurrency:
+  group: interaction-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  interaction:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: .runtime/browser/ms-playwright
+      MAPCREATOR_OPEN_BROWSER: '0'
+      BACKEND: ${{ inputs.backend || 'vector' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.lock.txt
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install dependencies
+        # The Playwright web server is tools/dev_server.py, which imports map_builder.
+        run: |
+          python -m pip install -r requirements-dev.lock.txt
+          npm ci
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ env.PLAYWRIGHT_BROWSERS_PATH }}
+          key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+      - name: Measure two world scenarios in a fresh Chromium context
+        run: |
+          mkdir -p .runtime/reports/generated/perf-interaction
+          python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
+          npm run perf:interaction -- --scenarios hoi4_1939,tno_1962 --suite full --clicks 30 --tail-ms 2000 --url-query "political_render_mode=$BACKEND" --gpu false
+      - name: Retain raw samples and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: interaction-${{ github.sha }}
+          path: .runtime/reports/generated/perf-interaction/
+          retention-days: 14
+          if-no-files-found: warn
