@@ -53,6 +53,39 @@ test("collectSpatialGridCandidates dedupes bucket and global items inside radius
   assert.deepEqual(candidates.map((candidate) => candidate.item.id), ["local"]);
 });
 
+test("hit eligibility is only needed for IDs within the circular snap radius", () => {
+  const edge = { id: "edge", minX: 1, minY: 1, maxX: 5, maxY: 5 };
+  const snap = { id: "snap", minX: 8, minY: 9, maxX: 10, maxY: 10 };
+  const corner = { ...snap, id: "corner", minX: 9 };
+  const query = radiusProj => {
+    const checked = new Set();
+    const result = collectSpatialGridCandidates({
+      grid: new Map([[0, [edge, snap, corner]]]),
+      gridMeta: { cellSize: 20, cols: 1, rows: 1, globals: [corner] },
+      px: 5, py: 5, radiusProj, getSpatialBucketKey: () => 0,
+      shouldIncludeItem(item) { checked.add(item.id); return true; },
+    });
+    assert.deepEqual(checked, new Set(result.map(({ item }) => item.id)));
+    return result;
+  };
+  assert.deepEqual(query(0), [{ item: edge, distanceProj: 0 }]);
+  assert.deepEqual(query(5), [{ item: edge, distanceProj: 0 }, { item: snap, distanceProj: 5 }]);
+});
+
+test("the first eligible occurrence owns an ID even when a later copy is closer", () => {
+  const far = { id: "a", minX: 0, minY: 0, maxX: 2, maxY: 2 };
+  const near = { id: "a", minX: 10, minY: 0, maxX: 12, maxY: 2 };
+  const other = { ...near, id: "b" };
+  const grid = new Map([[0, [far]], [1, [other, near]]]);
+  const query = enabled => collectSpatialGridCandidates({
+    grid, gridMeta: { cellSize: 10, cols: 2, rows: 1, globals: [near, other] },
+    px: 11, py: 1, radiusProj: 2, getSpatialBucketKey: col => col,
+    shouldIncludeItem: item => enabled || item !== far,
+  });
+  assert.deepEqual(query(true), [{ item: other, distanceProj: 0 }]);
+  assert.deepEqual(query(false), [{ item: other, distanceProj: 0 }, { item: near, distanceProj: 0 }]);
+});
+
 test("strict lake hits take priority over land", () => {
   const landHit = { id: "land", bboxArea: 100 };
   const lakeHit = { id: "lake", feature: { properties: { type: "lake" } }, bboxArea: 90, strict: true };
