@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: brush-${{ github.ref }}
+  group: roster-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,34 +50,20 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: Measure two world scenarios in a fresh Chromium context
+      - name: Compare full TNO project restore in current and base builds
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
-          python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
-          node --input-type=module <<'NODE'
-          import { readFileSync,writeFileSync } from 'node:fs';
-          import { execFileSync } from "node:child_process";
-          const file="tools/perf/interaction_routes.mjs";
-          const replacement = `
-              const cdp=await page.context().newCDPSession(page);
-              await cdp.send("Profiler.enable");
-              await cdp.send("Profiler.start");
-              await drag("brush", line({ x: p.x - 40, y: p.y }, 120, -8, 48));
-              const {profile}=await cdp.send("Profiler.stop");
-              await cdp.detach();
-              const lo=await page.evaluate(start=>globalThis.__interactionProbe.loafs.filter(x=>x.start>start-50),samples.at(-1).start);
-              const {writeFileSync}=await import("node:fs");
-              writeFileSync(".runtime/reports/generated/perf-interaction/profile-"+scenarioId+".json",JSON.stringify({profile,lo,sample:samples.at(-1)}));
-          `;
-          const raw=readFileSync(file,'utf8');
-          const patched=raw.replace(/    await drag\("brush".+;/,replacement);
-          if(patched===raw)throw new Error("missing brush");
-          writeFileSync(file,patched);
-          execFileSync(process.execPath,["tools/perf/interaction_probe.mjs","--scenarios","tno_1962,hoi4_1939","--suite","full","--clicks","30","--tail-ms","2000","--url-query","political_render_mode=vector","--gpu","false"],{stdio:"inherit"});
-          NODE
+          test_case='tests/e2e/division_deployment.spec.js:225'
+          failed=0
+          for build in candidate main; do
+            if [ "$build" = main ]; then
+              git fetch --depth=1 --no-tags --filter=blob:none origin 50ae11186bde2c6f9878bdbc7cce8b5203d97b04
+              git restore --source=FETCH_HEAD --worktree -- js
+            fi
+            echo "Testing $build"
+            PLAYWRIGHT_TIMING_OUTPUT_FILE=".runtime/reports/generated/perf-interaction/$build.ndjson" node node_modules/@playwright/test/cli.js test "$test_case" --workers=1 --retries=0 || failed=1
+          done
+          exit "$failed"
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

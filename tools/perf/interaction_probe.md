@@ -21,3 +21,5 @@ npm run perf:interaction -- --suite full --scenarios hoi4_1939,tno_1962 --warmup
 在 Actions 里手动运行 Interaction measurements 并选择 vector 或 auto，也可以推送到 `perf/interaction/**` 分支触发一次 vector 采样。任务使用 Chromium 软件渲染，两个世界剧本各跑一轮，保存 14 天的原始数据和服务日志。它独立于 PR 必需检查。单轮适合发现漏测和行为变化，不能用来推断桌面帧率提升。严谨比较仍按上面的预热和多轮配对方式进行。
 
 点击优先使用与浏览器事件相同的单调时钟。旧版时间戳会减去页面时间原点并检查是否在采样区间内。画笔的 `feedbackSource` 标明首像素记录或实际绘制了地块的预览覆盖层，只有颜色状态变化不算反馈。`selectionQueryMs` 单独记录矩形或套索的几何查询耗时，完整选区延迟仍看 `releaseToSelectionMs`。查询返回的地块数可能大于应用选区上限后的最终数量。
+
+画笔轨迹可能同时经过水面和陆地。首反馈计到本笔首次绘制陆地预览，`editedIds` 和 `editedWaterIds` 分开列出最终改色的陆地与水域。查看 `longFrames` 定位笔画期间开始的长动画帧，并结合 `metrics.drawScenarioWaterFillLayer` 查看该次操作最新一轮水面绘制、路径生成及缓存预算。该项不是所有水面绘制累加的耗时。

@@ -14,6 +14,7 @@ export async function installInteractionSampler() {
   const metricNames = [
     "interactionHitResolvedPath", "interactionHitRankDuration", "interactionActionDuration",
     "fillPatchInputToFirstPixelMs", "politicalPatchOverlayPaint", "selectionShapeQueryMs",
+    "drawScenarioWaterFillLayer",
     "gestureFrameLedger", "settleExactRefreshPhaseBreakdown",
     "zoomEndToChunkVisibleMs", "chunkLoadMs", "chunkMergeMs", "staleRefreshDiscardedCount",
     "postCommitReplayCount", "settleExactRefreshAbortBeforePaint",
@@ -32,6 +33,7 @@ export async function installInteractionSampler() {
     const startHighlight = path("path.inspector-highlight");
     const startCamera = camera();
     const startColors = kind === "brush" ? api.editedFeatureColors() : null;
+    const startWater = kind === "brush" ? { ...state.waterRegionOverrides } : null;
     const history = api.history();
     const first = {};
     const frames = [];
@@ -151,6 +153,8 @@ export async function installInteractionSampler() {
         hoveredId: state.hoveredId || null, ids, knownIds: ids.every(id => state.landIndex.has(id)),
         historyDelta: api.history().undo - history.undo, dirty: api.isDirty(),
         editedIds: colors ? Object.keys(colors).filter(id => colors[id] !== startColors[id]) : [],
+        editedWaterIds: startWater ? Object.keys(state.waterRegionOverrides || {})
+          .filter(id => state.waterRegionOverrides[id] !== startWater[id]) : [],
         required, missing: required.filter(id => !state.activeScenarioChunks?.payloadByChunkId?.[id]),
         scenarioId: state.activeScenarioId, backend: api.politicalBackend(), expectedBackend: policy.effectiveMode,
       };
