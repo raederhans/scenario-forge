@@ -10,7 +10,20 @@ import {
 import { on, off } from "../core/state/bus.js";
 import { callRuntimeHook } from "../core/state/index.js";
 import { getBootLanguage, nowMs } from "./startup_bootstrap_support.js";
+import { previewKeys } from "./scenario_preview_keys.js";
 const state = runtimeState;
+
+let previewTarget = "";
+export function setStartupPreview(id = "", manifest = null) {
+  const overlay = globalThis.document?.getElementById?.("bootOverlay");
+  previewTarget = manifest?.scenario_id === id ? id : "";
+  if (previewTarget && Object.hasOwn(previewKeys, id) && previewKeys[id] === manifest.baseline_hash) {
+    overlay?.style?.setProperty?.("--scenario-preview",
+      'url("css/art/scenarios/' + id + '.webp?v=' + previewKeys[id].slice(0, 12) + '")');
+  } else {
+    overlay?.style?.removeProperty?.("--scenario-preview");
+  }
+}
 
 const BOOT_PHASE_WINDOWS = {
   shell: { min: 0, max: 3 },
@@ -117,7 +130,7 @@ const BOOT_COPY = {
 function getBootCopy(phase = runtimeState.bootPhase) {
   const language = getBootLanguage();
   const copy = BOOT_COPY[language]?.[phase] || BOOT_COPY.en[phase] || BOOT_COPY.en.shell;
-  const scenarioId = runtimeState.activeScenarioId || runtimeState.scenarioRegistry?.default_scenario_id || "";
+  const scenarioId = previewTarget || runtimeState.activeScenarioId || runtimeState.scenarioRegistry?.default_scenario_id || "";
   const scenario = runtimeState.scenarioRegistry?.scenarios?.find((entry) => entry.scenario_id === scenarioId);
   return { ...copy, message: copy.message?.replace("{scenario}", scenario?.display_name || scenarioId) };
 }

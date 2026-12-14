@@ -1,11 +1,37 @@
 // isPassive marks coverage-only parcels (shell fallbacks) that no selection can name.
 // With adoptPassive, such a parcel joins the selection when more of its shared
 // boundary lies on members than on other parcels, so it does not get its own outline.
-export function createSelectionBoundaryIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () => false } = {}) {
-  const sourceIds = graph.featureIds.map(resolveSourceFeatureId);
+export function createSelectionBoundaryIndex(graph, options) {
+  return createSelectionBoundaryBuilder(graph, options).finish();
+}
+
+// Synchronous callers can finish the same partially prepared index on demand.
+export function createSelectionBoundaryBuilder(graph, options) {
+  const steps = buildIndex(graph, options);
+  let index = null;
+  function advance(more) {
+    do {
+      const step = steps.next();
+      if (step.done) index = step.value;
+    } while (!index && more());
+    return index;
+  }
+  return {
+    advance: more => index || advance(more),
+    finish: () => index || advance(() => true),
+  };
+}
+
+function* buildIndex(graph, { resolveSourceFeatureId = id => id, isPassive = () => false } = {}) {
+  const sourceIds = [];
+  for (let i = 0; i < graph.featureIds.length; i++) {
+    sourceIds.push(resolveSourceFeatureId(graph.featureIds[i], i, graph.featureIds));
+    if ((i & 511) === 511) yield;
+  }
   const gapNeighbours = new Map();
   const gaps = graph.coast?.selectionGaps || [];
   for (let i = 0; i < gaps.length; i += 2) {
+    if ((i & 1023) === 1022) yield;
     const point = gaps[i];
     if (!gapNeighbours.has(point)) gapNeighbours.set(point, []);
     gapNeighbours.get(point).push(sourceIds[gaps[i + 1]]);
@@ -15,19 +41,25 @@ export function createSelectionBoundaryIndex(graph, { resolveSourceFeatureId = i
   function add(mesh, arc, left, right, overlap = false) {
     const index = arcs.length;
     arcs.push({ mesh, arc, left, right, overlap });
-    for (const id of new Set([left, right])) {
-      if (id === undefined) continue;
-      if (!incident.has(id)) incident.set(id, []);
-      incident.get(id).push(index);
-    }
+    link(left, index);
+    if (left !== right) link(right, index);
+  }
+  function link(id, index) {
+    if (id === undefined) return;
+    const list = incident.get(id);
+    if (list) list.push(index);
+    else incident.set(id, [index]);
   }
   for (let arc = 0; arc < graph.offsets.length - 1; arc++) {
+    if ((arc & 511) === 511) yield;
     add(graph, arc, sourceIds[graph.owners[arc * 2]], sourceIds[graph.owners[arc * 2 + 1]]);
   }
   if (graph.coast) for (let arc = 0; arc < graph.coast.offsets.length - 1; arc++) {
+    if ((arc & 511) === 511) yield;
     add(graph.coast, arc, sourceIds[graph.coast.coastOwners[arc]], undefined);
   }
   if (graph.overlap) for (let arc = 0; arc < graph.overlap.offsets.length - 1; arc++) {
+    if ((arc & 511) === 511) yield;
     add(graph.overlap, arc, sourceIds[graph.overlap.overlapOwners[arc]], sourceIds[graph.overlap.overlapCoverers[arc]], true);
   }
   let passive = null;

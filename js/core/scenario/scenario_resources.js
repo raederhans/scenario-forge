@@ -1,3 +1,4 @@
+import { createSwitchPrefetch } from "./switch_prefetch.js";
 import { commitScenarioOptionalLayerPayloadState } from "../state/actions/scenario_activation_actions.js";
 import { commitSpecialZoneLayersState } from "../state/actions/special_zone_actions.js";
 import {
@@ -532,6 +533,19 @@ function scenarioBundleUsesChunkedLayer(bundle, layerKey = "") {
     && bundle.chunkRegistry.byLayer[normalizedLayerKey].length > 0;
 }
 
+const switchPrefetch = createSwitchPrefetch({
+  loadManifest: loadScenarioJsonResourceWithTimeout, loadChunk: loadScenarioChunkFile,
+});
+
+export function prepareScenarioSwitch(scenarioId) {
+  const id = normalizeScenarioId(scenarioId);
+  switchPrefetch.discard();
+  if (!id || state.activeScenarioId === id || state.scenarioApplyInFlight
+    || globalThis.navigator?.connection?.saveData
+    || (state.scenarioBundleCacheById?.[id] && scenarioBundleSatisfiesLevel(state.scenarioBundleCacheById[id], "full"))) return;
+  switchPrefetch.prepare(id, getScenarioMetaById(id)?.manifest_url, globalThis.d3);
+}
+
 let ensureScenarioChunkRegistryLoaded = null;
 
 const {
@@ -565,7 +579,7 @@ const {
   mergeScenarioChunkPayloads,
   mergeScenarioChunkPayloadsForViewport,
   normalizeScenarioRenderBudgetHints,
-  loadScenarioChunkFile,
+  loadScenarioChunkFile: (url, options, manifest) => switchPrefetch.read(manifest, url, options),
   scenarioSupportsChunkedRuntime,
   scenarioBundleUsesChunkedLayer,
   getScenarioOptionalLayerConfig,
@@ -582,6 +596,7 @@ const {
 });
 
 ensureScenarioChunkRegistryLoaded = createScenarioChunkRegistryEnsurer({
+  readManifest: switchPrefetch.read,
   patchRuntimeChunkLoadState: (patch, options) =>
     patchScenarioChunkLoadState(state, patch, options),
 });
@@ -966,6 +981,7 @@ const {
   loadScenarioBundle,
   trimScenarioBundleCaches,
 } = createScenarioBundleRuntimeController({
+  switchPrefetch,
   // bundle_runtime 拥有 bundle 事务、startup cache 读写和 registry 解析；
   // scenario_resources 保留的职责只是把 facade 暴露给上层，并补齐 optional layer / deferred metadata 这些共享接线。
   state,

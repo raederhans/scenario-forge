@@ -1,3 +1,4 @@
+import { startEditorTiming } from "../perf/editor_feedback.js";
 import { t } from "../i18n.js";
 import { normalizeHexColor } from "../color_hex_utils.js";
 
@@ -34,6 +35,44 @@ export function createSelectionOverlayOwner({
   let lastInspectorPath = null;
   let lastInspectorWidth = null;
   let inspectorFallback = false;
+  // Country paths only. Explicit groups and temporary brush previews have
+  // different shell-adoption rules and can change on every pointer move.
+  const countries = new Map();
+  let countryBytes = 0, countryPath = null, countryVersion = "";
+  function projectedCountry(code, ids, path) {
+    const version = JSON.stringify([getOverlayProjectionSignature(), getTopologyRevision(),
+      getSelectionBoundaryRevision(), getCountryMembershipRevision?.()]);
+    if (countryPath !== path || countryVersion !== version) {
+      countries.clear();
+      countryBytes = 0;
+      countryPath = path;
+      countryVersion = version;
+    }
+    const key = JSON.stringify([code, ids]);
+    const cached = countries.get(key);
+    if (cached) {
+      countries.delete(key);
+      countries.set(key, cached);
+      return { ...cached, hit: true };
+    }
+    const boundary = getSelectionBoundary(new Set(ids), { adoptPassive: false, countryOutline: true });
+    if (!boundary) return null;
+    const d = path(boundary);
+    if (!d) return null;
+    const bytes = (d.length + key.length) * 2;
+    const limit = 4 * 1024 * 1024;
+    if (bytes <= limit) {
+      while (countries.size >= 8 || countryBytes + bytes > limit) {
+        const oldest = countries.keys().next().value;
+        countryBytes -= countries.get(oldest).bytes;
+        countries.delete(oldest);
+      }
+      // Keep only the projected path, not the full geographic point arrays.
+      countries.set(key, { d, bytes });
+      countryBytes += bytes;
+    }
+    return { d };
+  }
 
   function normalizeIds(ids) {
     return Array.isArray(ids) ? ids.map((id) => String(id || "").trim()).filter(Boolean) : [];
@@ -203,28 +242,28 @@ export function createSelectionOverlayOwner({
       group.attr("aria-hidden", "true");
       return;
     }
-    const landFeatures = getLandFeatures() || [];
-    const featureLookup = getLandIndex() instanceof Map && getLandIndex().size
-      ? getLandIndex()
-      : new Map(landFeatures.map((feature) => [getFeatureId(feature), feature]).filter(([featureId]) => featureId));
+    const finish = startEditorTiming("selection-highlight", { code });
     const { memberIds, outlineIds } = featureIds.length
       ? { memberIds: featureIds, outlineIds: featureIds } : getCountryMembership(code);
-    const data = memberIds
-      .map((featureId) => featureLookup.get(featureId))
-      .filter(Boolean);
+    const country = !featureIds.length && memberIds.length
+      ? projectedCountry(code, outlineIds, path) : null;
+    const landIndex = getLandIndex();
+    const featureLookup = country || landIndex?.size ? landIndex
+      : new Map((getLandFeatures() || []).map(feature => [getFeatureId(feature), feature]).filter(([id]) => id));
+    const data = country ? [] : memberIds.map(id => featureLookup.get(id)).filter(Boolean);
     const renderAsGroup = featureIds.length !== 1 || selectionState.groupMode === true;
     // A country outline also spans its non-interactive shell parcels: by owner for
     // a country, by surrounding members for an explicit group.
-    let geometry = renderAsGroup && memberIds.length
+    let geometry = !country && featureIds.length && renderAsGroup && memberIds.length
       ? getSelectionBoundary(new Set(outlineIds), {
         adoptPassive: featureIds.length > 0, countryOutline: !featureIds.length,
       }) : null;
-    if (renderAsGroup && memberIds.length && !geometry) {
+    if (!country && renderAsGroup && memberIds.length && !geometry) {
       const merged = buildDevSelectionOverlayData(outlineIds, data, true);
       if (merged !== data) geometry = merged[0].geometry;
     }
-    inspectorFallback = renderAsGroup && !geometry;
-    const overlayData = geometry
+    inspectorFallback = renderAsGroup && !country && !geometry;
+    const overlayData = country || geometry
       ? [true, false].map(halo => ({ type: "Feature", geometry, halo,
         inspectorHighlightKey: halo ? "boundary-halo" : "boundary" }))
       : data;
@@ -240,7 +279,7 @@ export function createSelectionOverlayOwner({
       .attr("aria-hidden", "true")
       .attr("vector-effect", "non-scaling-stroke")
       .merge(selection)
-      .attr("d", geometry ? path(geometry) : path)
+      .attr("d", country?.d ?? (geometry ? path(geometry) : path))
       .attr("fill", "none")
       .attr("stroke", d => d.halo ? "#ffffff" : "#1d64f2")
       .attr("stroke-opacity", d => d.halo ? 0.55 : 1);
@@ -252,6 +291,7 @@ export function createSelectionOverlayOwner({
       .attr("aria-label", overlayData.length
         ? `Inspector highlight overlay for ${selectionState.label || code || "feature group"}`
         : "Inspector highlight overlay");
+    finish({ count: memberIds.length, cached: !!country?.hit });
   }
 
   function updateInspectorWidth() {

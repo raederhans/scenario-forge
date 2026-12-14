@@ -1,5 +1,5 @@
 import { createPackedLineMesh } from './packed_line_mesh.js';
-import { createSelectionBoundaryIndex } from './selection_boundary.js';
+import { createSelectionBoundaryBuilder } from './selection_boundary.js';
 import { getContourCoordinatePrecision } from '../paint_contour_source.js';
 import { createPaintContourWorkerClient } from '../paint_contour_worker_client.js';
 import { createPaintContourMesh } from './paint_contour_mesh.js';
@@ -61,6 +61,8 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
     state.contextLayerExternalDataByName?.lakes, state.scenarioAtlantropaData, state.showScenarioAtlantropa],
   getWaterMaskSources = () => ({}),
   client = createPaintContourWorkerClient(),
+  idle = globalThis.requestIdleCallback?.bind(globalThis),
+  cancelIdle = globalThis.cancelIdleCallback?.bind(globalThis),
   schedule = callback => setTimeout(callback, 0),
   yieldControl = () => new Promise(resolve => setTimeout(resolve, 0)),
   nowMs = () => globalThis.performance?.now?.() ?? Date.now(),
@@ -71,7 +73,35 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
   let topologyRevision = -1, geometryEpoch = 0, registeredEpoch = -1;
   let featuresById = new Map(), precisionById = new Map(), registered = null, registeredPrecision = null, view = null;
   let acknowledgedGraph = null, coastMesh = null, lastCoastMesh = null;
-  let selectionGraph = null, selectionIndex = null;
+  let selectionGraph = null, selectionIndex = null, builder = null, idleHandle = null;
+  function resetSelection() {
+    if (idleHandle != null) cancelIdle?.(idleHandle);
+    idleHandle = selectionGraph = selectionIndex = builder = null;
+  }
+  function prepareSelection() {
+    if (selectionGraph !== acknowledgedGraph) {
+      resetSelection();
+      selectionGraph = acknowledgedGraph;
+      builder = createSelectionBoundaryBuilder(selectionGraph, {
+        resolveSourceFeatureId: id => resolveSourceFeatureId(featuresById.get(id), id),
+        isPassive: id => isCoverageOnly(featuresById.get(id), id),
+      });
+    }
+    if (!idle || idleHandle != null || selectionIndex) return;
+    const job = builder;
+    const run = deadline => {
+      if (job !== builder) return;
+      idleHandle = null;
+      if (status !== 'ready' || selectionIndex || selectionGraph !== acknowledgedGraph) return;
+      const end = nowMs() + 4;
+      if (deadline.timeRemaining() > 1) {
+        selectionIndex = job.advance(() => nowMs() < end && deadline.timeRemaining() > 1);
+      }
+      if (selectionIndex) builder = null;
+      else idleHandle = idle(run);
+    };
+    idleHandle = idle(run);
+  }
   let inFlight = null, scheduled = false, revision = 0, paintRevision = -1;
   let boundaryRevision = null, bordersSeparated = false;
   // A geometry rebuild within one scene keeps the last paint-aware borders;
@@ -86,7 +116,7 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
   function clear() {
     generation += 1; client.dispose(); registered = null; registeredPrecision = null; view = null; inFlight = null;
     acknowledgedGraph = null; lastClassification = null; coastMesh = null; lastCoastMesh = null;
-    selectionGraph = null; selectionIndex = null;
+    resetSelection();
     registeredWaterRevision = null;
     status = 'idle'; error = ''; graphDiagnostics = null; revision += 1;
   }
@@ -138,6 +168,7 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
     const geometryChanged = next.size !== featuresById.size || [...next].some(([id, feature]) => featuresById.get(id)?.geometry !== feature.geometry || precisionById.get(id) !== nextPrecision.get(id));
     featuresById = next; precisionById = nextPrecision;
     if (geometryChanged || forcedGeometryRefresh || waterChanged || status === 'idle') {
+      resetSelection();
       sourceVersion += 1; view = null; revision += 1; status = next.size ? 'building' : 'empty';
       if (!next.size) { clear(); featuresById = next; status = 'empty'; }
       else queue();
@@ -277,6 +308,7 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
         bordersSeparated = !!separatePoliticalBorders();
         classificationRevision = getClassificationRevision();
         status = 'ready'; revision += 1;
+        prepareSelection();
         onChange('paint-contours-ready');
       } catch (failure) {
         if (!owned()) return;
@@ -311,12 +343,12 @@ export function createPaintContourRuntime({ state, getFeatures, getFeatureId,
     getSelectionBoundary(memberIds, options) {
       syncSource();
       if (status !== 'ready' || !acknowledgedGraph) return null;
-      if (selectionGraph !== acknowledgedGraph) {
-        selectionGraph = acknowledgedGraph;
-        selectionIndex = createSelectionBoundaryIndex(selectionGraph, {
-          resolveSourceFeatureId: id => resolveSourceFeatureId(featuresById.get(id), id),
-          isPassive: id => isCoverageOnly(featuresById.get(id), id),
-        });
+      if (!selectionIndex) {
+        if (!builder) prepareSelection();
+        selectionIndex = builder.finish();
+        builder = null;
+        if (idleHandle != null) cancelIdle?.(idleHandle);
+        idleHandle = null;
       }
       return selectionIndex.getBoundaryLines(memberIds, options);
     },

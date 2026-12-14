@@ -86,3 +86,27 @@ test('coverage-only shell fills close inland gaps without becoming coast or bord
   h.runtime.getMeshes(); await h.flush(); await h.finish();
   assert.deepEqual(h.runtime.getMeshes(), [], 'shell paint never draws a contour against its neighbours');
 });
+
+test('idle contour preparation is cancelled on replacement and reused on demand', async () => {
+  const jobs = [], cancelled = [];
+  let resolves = 0;
+  const h = harness({
+    idle: run => jobs.push(run), cancelIdle: id => cancelled.push(id),
+    resolveSourceFeatureId: (_, id) => { resolves++; return id; },
+  });
+  h.runtime.getMeshes();
+  await h.flush(); await h.finish();
+  jobs[0]({ timeRemaining: () => 0 });
+  assert.equal(resolves, 0);
+  h.state.land = [h.a, rect('B', 3)];
+  h.state.topologyRevision = 1;
+  h.runtime.getMeshes();
+  assert.deepEqual(cancelled, [2]);
+  jobs[1]({ timeRemaining: () => 5 });
+  assert.equal(resolves, 0);
+  await h.flush(); await h.finish();
+  jobs[2]({ timeRemaining: () => 5 });
+  assert.equal(resolves, 2);
+  h.runtime.getSelectionBoundary(new Set(['A']));
+  assert.equal(resolves, 2);
+});

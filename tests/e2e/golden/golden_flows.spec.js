@@ -68,7 +68,14 @@ for (const scenarioId of SCENARIO_IDS) {
     test.setTimeout(240_000);
     const errors = collectPageErrors(page);
     await openApp(page);
+    const previous = (await readStatus(page)).scenarioId;
     await switchScenario(page, scenarioId);
+    if (previous !== scenarioId) {
+      const timings = await page.evaluate(() => globalThis.__scenarioForgeTestApi.editorTimings());
+      const handoff = timings.find(entry => entry.name === "scenario-forge:switch-visible" && entry.scenarioId === scenarioId);
+      expect(handoff?.status).toBe("ready");
+      console.log("Scenario handoff", JSON.stringify(timings.filter(entry => entry.name.includes("switch-"))));
+    }
     expect(await mapColorVariety(page)).toBeGreaterThan(5);
     await paintProbe(page, scenarioId);
     expect(errors).toEqual([]);

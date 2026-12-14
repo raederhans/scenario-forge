@@ -12,7 +12,8 @@ import {
 } from "./core/state/actions/boot_actions.js";
 import { getSampleProjectIdFromUrl } from "./core/sample_project_url.js";
 import { initializeSharedProjectLink, openStartupSharedProject } from "./bootstrap/startup_shared_project_link.js";
-import { createStartupBootOverlayController } from "./bootstrap/startup_boot_overlay.js";
+import { startEditorTiming } from "./core/perf/editor_feedback.js";
+import { setStartupPreview, createStartupBootOverlayController } from "./bootstrap/startup_boot_overlay.js";
 import { createStartupDataPipelineOwner } from "./bootstrap/startup_data_pipeline.js";
 import { createDeferredDetailPromotionOwner } from "./bootstrap/deferred_detail_promotion.js";
 import { createPostReadyScheduler } from "./bootstrap/post_ready_scheduler.js";
@@ -467,6 +468,9 @@ async function finalizeReadyState(renderDispatcher) {
 }
 
 async function bootstrap() {
+  const firstMap = startEditorTiming("startup-map");
+  const ready = startEditorTiming("startup-handoff");
+  setStartupPreview();
   // 语言要在遮罩第一次同步前就绪，否则 initializeBootOverlay() 会先按默认 "en" 写一次英文文案。
   hydrateLanguage();
   initializeBootOverlay();
@@ -566,7 +570,10 @@ async function bootstrap() {
       requestedDefaultScenarioIdPromise,
       scenarioBundlePromise,
       startupBundleResultPromise,
-    } = startupDataPipeline.resolveStartupScenarioBootstrap({ d3Client });
+    } = startupDataPipeline.resolveStartupScenarioBootstrap({
+      d3Client,
+      onManifest: startupSharedProject === null && !startupSampleProjectId ? setStartupPreview : undefined,
+    });
     const startupFallbackScenarioId = await requestedDefaultScenarioIdPromise;
     const startupBaseData = await startupDataPipeline.loadStartupBaseData({
       d3Client,
@@ -662,9 +669,11 @@ async function bootstrap() {
       renderSettled: !!startupRenderSettled,
     });
     assertStartupFirstVisibleFrameAccepted("bootstrap-first-political-frame");
+    firstMap({ scenarioId: runtimeState.activeScenarioId }, true);
 
     // Phase: 触发 detail promotion | Input: 当前 scenario/state/renderDispatcher | Output: ready state 或 readonly 解锁调度。
     await finalizeReadyState(renderDispatcher);
+    ready({ scenarioId: runtimeState.activeScenarioId, readonly: !!runtimeState.startupReadonly }, true);
     void observeUiHydration();
     void postStartupSupportKeyUsageReport({
       scenarioId: String(runtimeState.activeScenarioId || defaultScenarioBundle?.manifest?.scenario_id || "").trim(),
@@ -672,6 +681,7 @@ async function bootstrap() {
     });
   } catch (error) {
     void observeUiHydration();
+    setStartupPreview();
     await handleStartupFailure({
       error,
       targetState: runtimeState,

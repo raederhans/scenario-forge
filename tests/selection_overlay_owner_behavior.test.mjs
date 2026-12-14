@@ -174,3 +174,35 @@ test("a territory transfer previews only changed parcels and clears back to the 
   assert.deepEqual(group.children.map(node => node.getAttribute("d")), features.map(path));
   assert.ok(group.children.every(node => node.getAttribute("fill") === "rgba(14, 165, 233, 0.14)"));
 });
+
+test("alternating countries reuse paths until membership, camera or geometry changes", ctx => {
+  const group = makeOverlayGroup(ctx), svgGroup = d3.select(group);
+  let code = "A", projections = 0, scale = 1, revision = 0, members = 0;
+  const path = () => "M" + (++projections) + ",0L1,1";
+  const owner = createSelectionOverlayOwner({
+    getOverlayProjectionSignature: () => scale, getTopologyRevision: () => 1,
+    getSelectionBoundaryRevision: () => revision, getSelectionBoundary: () => ({}),
+    getInspectorSelection: () => ({ countryCode: code }),
+    getCountryMembership: id => ({ memberIds: [id], outlineIds: [id] }),
+    getCountryMembershipRevision: () => members,
+    getLandFeatures: () => [], getLandIndex: () => new Map(), getFeatureId: f => f.id,
+    getInspectorGroup: () => svgGroup, getPath: () => path,
+    isInspectorDirty: () => false, markInspectorClean() {},
+  });
+  const draw = id => {
+    code = id;
+    owner.renderInspectorHighlightOverlayIfNeeded();
+    return group.children[0].getAttribute("d");
+  };
+  const first = draw("A");
+  assert.notEqual(draw("B"), first);
+  assert.equal(draw("A"), first);
+  assert.equal(projections, 2);
+  members++; draw("A");
+  scale++; draw("A");
+  revision++; draw("A");
+  assert.equal(projections, 5);
+  for (const id of "BCDEFGHI") draw(id);
+  draw("A");
+  assert.equal(projections, 14);
+});

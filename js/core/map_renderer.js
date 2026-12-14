@@ -3845,6 +3845,14 @@ const getDrawCanvasOrchestrationOwner = lazyOwner(() => createDrawCanvasOrchestr
     commitLastFrame: ({ phase, totalMs, timings, transform, frameMode, presented = true }) => {
       const cache = getRenderPassCacheState();
       cache.lastFrame = {
+        scenarioId: runtimeState.activeScenarioId,
+        requestId: runtimeState.latestScenarioApplyRequestId,
+        sceneGeneration: runtimeState.sceneGeneration,
+        scenarioDataGeneration: runtimeState.scenarioDataGeneration,
+        colorRevision: runtimeState.colorRevision,
+        selectionVersion: runtimeState.runtimeChunkLoadState?.selectionVersion,
+        politicalReady: frameMode === "exact" && !!runtimeState.scenarioPoliticalChunkData?.features?.length
+          && getResolvedColorCountForSceneSnapshot() > 0,
         phase,
         totalMs,
         timings,

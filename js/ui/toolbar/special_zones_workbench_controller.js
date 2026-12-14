@@ -1,3 +1,4 @@
+import { startEditorTiming } from "../../core/perf/editor_feedback.js";
 import { createUiIcon } from "../components/ui_icons.js";
 import { getGeoFeatureDisplayLabel } from "../../core/i18n.js";
 // Layer-based Special Zones workbench controller.
@@ -132,8 +133,7 @@ function createSpecialZonesWorkbenchController({
     );
   };
 
-  const activeLayer = () => {
-    const state = normalizeState();
+  const activeLayer = (state = normalizeState()) => {
     return state.layers.find((layer) => layer.id === state.activeLayerId) || state.layers[0] || null;
   };
 
@@ -329,17 +329,31 @@ function createSpecialZonesWorkbenchController({
   };
 
   const updateState = (mutation, label = "special-zone-layers") => {
+    const current = runtimeState.specialZoneLayers;
+    const selecting = mutation.action === "setActiveLayer";
+    const selected = selecting ? current?.layers?.find(layer => layer.id === mutation.layerId) : null;
+    if (selecting && (!selected || selected.id === current.activeLayerId)) return;
+    const finish = startEditorTiming("zone-change", {
+      action: mutation.action, scenarioId: runtimeState.activeScenarioId,
+      count: selected?.memberFeatureIds?.length,
+    });
     const before = typeof captureHistoryState === "function"
       ? captureHistoryState({ strategicOverlay: true })
       : null;
-    const nextState = mutateSpecialZoneLayersState(normalizeState({
-      validFeatureIds: getValidFeatureIds(),
-    }), mutation);
-    commitSpecialZoneLayersState(runtimeState, nextState, {
-      defaultSource: runtimeState.activeScenarioId ? "scenario" : "project",
-      topologyFingerprint: resolveSpecialZoneTopologyFingerprint(runtimeState),
-      validFeatureIds: getValidFeatureIds(),
-    });
+    if (selecting) {
+      // Rows reference the canonical, already validated collection. Selection
+      // changes only its cursor. Keep immutable before/after history snapshots.
+      commitSpecialZoneLayersState(runtimeState, { ...current, activeLayerId: selected.id },
+        {}, { preserveIdentity: true });
+    } else {
+      const validFeatureIds = getValidFeatureIds();
+      const nextState = mutateSpecialZoneLayersState(normalizeState({ validFeatureIds }), mutation);
+      commitSpecialZoneLayersState(runtimeState, nextState, {
+        defaultSource: runtimeState.activeScenarioId ? "scenario" : "project",
+        topologyFingerprint: resolveSpecialZoneTopologyFingerprint(runtimeState),
+        validFeatureIds,
+      });
+    }
     if (mutation?.action === "addLayer") {
       setSpecialZonesVisibilityState(runtimeState, true);
     }
@@ -351,9 +365,24 @@ function createSpecialZonesWorkbenchController({
         after: typeof captureHistoryState === "function" ? captureHistoryState({ strategicOverlay: true }) : null,
       });
     }
-    render?.();
-    updateToolUI?.();
-    renderSpecialZonesWorkbenchUi();
+    if (selecting) {
+      // Only visible active outlines have different stroke widths.
+      if (runtimeState.showSpecialZones && (selected.visible || activeLayer(current)?.visible)) render?.();
+      if (runtimeState.currentTool === "special-zone-membership") updateToolUI?.();
+      for (const row of root.querySelectorAll(".special-zone-layer-row")) {
+        const active = row.dataset.layerId === selected.id;
+        row.classList.toggle("is-active", active);
+        row.querySelector(".special-zone-layer-select")?.setAttribute("aria-pressed", String(active));
+      }
+      renderProperties(selected);
+      renderActions(runtimeState.specialZoneLayers, selected);
+      callRuntimeHook(runtimeState, "renderScenarioAuditPanelFn");
+    } else {
+      render?.();
+      updateToolUI?.();
+      renderSpecialZonesWorkbenchUi();
+    }
+    finish({}, true);
   };
 
   const ensureRoot = () => {
@@ -1005,7 +1034,7 @@ function createSpecialZonesWorkbenchController({
     const toggleTextNode = overlayToggleNode?.nextElementSibling;
     if (toggleTextNode) toggleTextNode.textContent = translate("Show special zones overlay");
     const state = normalizeState();
-    const layer = activeLayer();
+    const layer = activeLayer(state);
     if (overlayToggleNode) {
       overlayToggleNode.checked = !!runtimeState.showSpecialZones;
     }

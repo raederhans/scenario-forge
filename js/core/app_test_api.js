@@ -71,7 +71,8 @@ function rasterPresented() {
 
 function status() {
   const loadState = state.runtimeChunkLoadState || {};
-  const interactive = state.bootBlocking === false
+  const switching = !!globalThis.document?.querySelector?.(".scenario-switch-cover[open]");
+  const interactive = !switching && state.bootBlocking === false
     && !state.scenarioApplyInFlight
     && !state.startupReadonlyUnlockInFlight;
   // A blank base map has land but no assigned colors, so colors are not required.
@@ -85,7 +86,7 @@ function status() {
     startupReadonly: !!state.startupReadonly,
     // The first map frame is on screen (startup may still be blocking input).
     firstFramePainted: !!state.firstVisibleFramePainted,
-    viewable: !!state.firstVisibleFramePainted && state.bootBlocking === false,
+    viewable: !switching && !!state.firstVisibleFramePainted && state.bootBlocking === false,
     // Editing is allowed (startup may open read-only until full data arrives).
     editable: interactive && !state.startupReadonly,
     interactive,
@@ -185,6 +186,9 @@ export function installAppTestApi(target = globalThis) {
   target.__scenarioForgeTestApi = Object.freeze({
     version: API_VERSION,
     status,
+    editorTimings: () => globalThis.performance.getEntriesByType("measure")
+      .filter(entry => entry.name.startsWith("scenario-forge:"))
+      .map(({ name, duration, detail }) => ({ name, duration, ...detail })),
     screenPointForLonLat,
     editedFeatureColors,
     history,

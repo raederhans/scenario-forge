@@ -142,7 +142,7 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
           scenarioId: getScenarioBundleId(bundle),
           resourceLabel: `chunk:${chunkMeta.layer}:${chunkId}`,
           signal: request.controller.signal,
-        });
+        }, bundle.manifest);
         request.controller.signal.throwIfAborted();
         const data = decodePoliticalDetailDelta(result?.payload || null, chunkMeta, base?.payload);
         const payload = { layerKey: chunkMeta.layer, payload: data };

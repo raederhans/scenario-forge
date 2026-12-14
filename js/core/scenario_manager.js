@@ -124,6 +124,7 @@ function getCurrentScenarioApplyRequestId() {
 }
 
 function createScenarioApplyRequest(scenarioId, {
+  deferInitialDraw = false,
   renderNow = true,
   markDirtyReason = "scenario-apply",
   showToastOnComplete = false,
@@ -132,6 +133,7 @@ function createScenarioApplyRequest(scenarioId, {
   scenarioApplyRequestSequence += 1;
   return {
     requestId: scenarioApplyRequestSequence,
+    deferInitialDraw,
     scenarioId: normalizeScenarioId(scenarioId),
     renderNow: !!renderNow,
     markDirtyReason,
@@ -1123,6 +1125,9 @@ async function runScenarioApplyRequest(request) {
     });
     await applyScenarioBundle(bundle, {
       renderNow: request.renderNow,
+      // Only the UI handoff owns a guaranteed later draw. Keep import,
+      // startup, direct callers and non-chunked cooperative refresh unchanged.
+      suppressRender: !!request.deferInitialDraw && !request.renderNow && scenarioSupportsChunkedRuntime(bundle),
       markDirtyReason: request.markDirtyReason,
       showToastOnComplete: request.showToastOnComplete,
       scenarioApplyEpoch: request.scenarioApplyEpoch,
@@ -1278,6 +1283,7 @@ function drainQueuedScenarioApplyRequests() {
 async function applyScenarioById(
   scenarioId,
   {
+    deferInitialDraw = false,
     renderNow = true,
     markDirtyReason = "scenario-apply",
     showToastOnComplete = false,
@@ -1312,6 +1318,7 @@ async function applyScenarioById(
         reason: markDirtyReason,
       });
   const request = createScenarioApplyRequest(normalizedScenarioId, {
+    deferInitialDraw,
     renderNow,
     markDirtyReason,
     showToastOnComplete,
