@@ -38,6 +38,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     brushSession = {
       active: true,
       pointerId: event.pointerId,
+      inputStartedAt: nowMs(),
       dragging: false,
       startX: Number(event?.clientX || 0),
       startY: Number(event?.clientY || 0),

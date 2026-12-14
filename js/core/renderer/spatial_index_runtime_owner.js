@@ -47,6 +47,7 @@ export function createSpatialIndexRuntimeOwner({
     shouldSkipFeature = () => false,
     queueIndexUiRefresh = () => {},
     finalizeIndexBuildEffects = () => {},
+    revalidateSelection = () => {},
     getFeatureId = () => "",
     getFeatureCountryCodeNormalized = () => "",
     getFeatureBorderMeshCountryCodeNormalized = () => "",
@@ -75,7 +76,10 @@ export function createSpatialIndexRuntimeOwner({
     helpers: { getLogicalCanvasDimensions, getFeatureId, computeProjectedFeatureBounds,
       shouldExcludePoliticalInteractionFeature, shouldExcludePoliticalVisualFeature, shouldSkipFeature,
       getFeatureCountryCodeNormalized, getFeatureBorderMeshCountryCodeNormalized, nowMs, yieldToMain },
-    publish: (candidate) => applyPrimarySpatialCandidate(state, candidate),
+    publish: (candidate) => {
+      applyPrimarySpatialCandidate(state, candidate);
+      revalidateSelection();
+    },
   });
 
   // buildIndex 负责主索引映射层（landIndex/countryToFeatureIds/idToKey/keyToId），
@@ -86,6 +90,7 @@ export function createSpatialIndexRuntimeOwner({
     rebuildAuxiliaryRegionIndexes();
 
     if (!state.landData || !state.landData.features) {
+      revalidateSelection();
       queueIndexUiRefresh({
         renderWaterRegionList: true,
         renderSpecialRegionList: true,
@@ -100,6 +105,7 @@ export function createSpatialIndexRuntimeOwner({
       getFeatureCountryCodeNormalized,
     });
 
+    revalidateSelection({ refreshQueued: true });
     queueIndexUiRefresh({
       renderCountryList: true,
       renderWaterRegionList: true,
@@ -157,6 +163,7 @@ export function createSpatialIndexRuntimeOwner({
         projectedBoundsCache.set(featureId, bounds);
       });
     }
+    revalidateSelection();
   }
 
   function reconcileRuntimePrimaryIndex({ projectedBoundsCache = null, incrementalDelta = null } = {}) {
@@ -228,6 +235,7 @@ export function createSpatialIndexRuntimeOwner({
       const bounds = getProjectedFeatureBounds(feature, { featureId: id, allowCompute: true });
       if (bounds) projectedBoundsCache?.set(id, bounds);
     }
+    revalidateSelection();
   }
 
   function buildSecondarySpatialIndexes({
@@ -477,6 +485,7 @@ export function createSpatialIndexRuntimeOwner({
 
     const features = Array.isArray(state.landData?.features) ? state.landData.features : [];
     if (!features.length) {
+      revalidateSelection({ refreshQueued: true });
       queueIndexUiRefresh({
         renderCountryList: true,
         renderWaterRegionList: true,
@@ -504,6 +513,7 @@ export function createSpatialIndexRuntimeOwner({
       }
     }
 
+    revalidateSelection({ refreshQueued: true });
     queueIndexUiRefresh({
       renderCountryList: true,
       renderWaterRegionList: true,

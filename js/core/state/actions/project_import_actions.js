@@ -1,3 +1,5 @@
+import { restoreDevSelectionSnapshot } from "./dev_selection_actions.js";
+
 // This action owns only project fields without a pre-existing domain owner.
 // Cross-domain coordination lives in the import workflow.
 export function captureProjectImportState(target) {
@@ -117,8 +119,7 @@ export function applyProjectImportPatch(target, patch) {
   if (Object.hasOwn(patch, "devClipboardPreviewFormat")) target.devClipboardPreviewFormat = patch.devClipboardPreviewFormat;
   if (Object.hasOwn(patch, "devHoverHit")) target.devHoverHit = patch.devHoverHit;
   if (Object.hasOwn(patch, "devSelectedHit")) target.devSelectedHit = patch.devSelectedHit;
-  if (Object.hasOwn(patch, "devSelectionFeatureIds")) target.devSelectionFeatureIds = patch.devSelectionFeatureIds;
-  if (Object.hasOwn(patch, "devSelectionOrder")) target.devSelectionOrder = patch.devSelectionOrder;
+  restoreDevSelectionSnapshot(target, patch);
   if (Object.hasOwn(patch, "recentColors")) target.recentColors = patch.recentColors;
   if (Object.hasOwn(patch, "releasableBoundaryVariantByTag")) target.releasableBoundaryVariantByTag = patch.releasableBoundaryVariantByTag;
   if (Object.hasOwn(patch, "specialRegionOverrides")) target.specialRegionOverrides = patch.specialRegionOverrides;
