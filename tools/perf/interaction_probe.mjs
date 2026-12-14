@@ -81,7 +81,7 @@ export function aggregateRoutes(samples) {
     const valid = all.filter(sample => !sample.invalid.length);
     const stats = { valid: valid.length, invalid: all.length - valid.length };
     for (const key of ["firstFeedbackMs", "hitMs", "sidebarMs", "settledMs", "releaseToSelectionMs",
-      "frameGapsMs", "presentationGapsMs", "wheelFeedbackMs"]) {
+      "selectionQueryMs", "frameGapsMs", "presentationGapsMs", "wheelFeedbackMs"]) {
       stats[key] = distribution(valid.flatMap(sample => sample[key]));
     }
     const ledgers = valid.flatMap(sample => sample.ledgers);

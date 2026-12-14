@@ -13,7 +13,8 @@ export async function installInteractionSampler() {
   const path = selector => document.querySelector(selector)?.getAttribute("d") || "";
   const metricNames = [
     "interactionHitResolvedPath", "interactionHitRankDuration", "interactionActionDuration",
-    "fillPatchInputToFirstPixelMs", "gestureFrameLedger", "settleExactRefreshPhaseBreakdown",
+    "fillPatchInputToFirstPixelMs", "politicalPatchOverlayPaint", "selectionShapeQueryMs",
+    "gestureFrameLedger", "settleExactRefreshPhaseBreakdown",
     "zoomEndToChunkVisibleMs", "chunkLoadMs", "chunkMergeMs", "staleRefreshDiscardedCount",
     "postCommitReplayCount", "settleExactRefreshAbortBeforePaint",
   ];
@@ -94,8 +95,17 @@ export async function installInteractionSampler() {
         const d = path("path.hovered-feature");
         if (state.hoveredId && state.hoveredId !== startHover && d && d !== startHoverPath) first.feedback ??= time;
       } else if (kind === "brush") {
-        const pixel = metrics().fillPatchInputToFirstPixelMs;
-        if (pixel && pixel !== before.fillPatchInputToFirstPixelMs) first.feedback ??= time;
+        if (first.feedback != null) return;
+        // Pre-instrumentation builds also publish the overlay draw count.
+        for (const key of ["fillPatchInputToFirstPixelMs", "politicalPatchOverlayPaint"]) {
+          const paint = metrics()[key];
+          if (paint && paint !== before[key] && paint.inputLabel?.startsWith("brush-")
+            && (paint.renderedCount > 0 || paint.renderedIdCount > 0)) {
+            first.feedback = time;
+            first.source = key;
+            break;
+          }
+        }
       } else {
         if (path("g.selection-marquee-layer path")) first.feedback ??= time;
         if (end !== null && state.devSelectionOrder?.length && path("path.dev-selected-feature")) first.selection ??= time;
@@ -117,6 +127,12 @@ export async function installInteractionSampler() {
         return [name, entry && entry !== before[name] ? entry : null];
       }));
       const hit = fresh.interactionHitResolvedPath;
+      // Event.timeStamp is monotonic. Older renderers store integer Date.now()
+      // timestamps, with up to 1 ms of rounding at the origin.
+      const at = hit?.resolvedAtMs ?? (hit?.recordedAt > 1e12
+        ? hit.recordedAt - performance.timeOrigin : hit?.recordedAt);
+      const hitMs = hit?.eventType === "click" && start != null && at >= start - 1 && at <= performance.now() + 1
+        ? Math.max(0, at - start) : null;
       const ids = getIds();
       const colors = startColors && api.editedFeatureColors();
       const required = chunks().lastSelection?.requiredChunkIds || [];
@@ -125,7 +141,8 @@ export async function installInteractionSampler() {
       return {
         kind, start, end, overflow, firstFeedbackMs: elapsed(first.feedback),
         inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
-        hitMs: hit?.eventType === "click" ? elapsed(hit.recordedAt) : null,
+        hitMs, feedbackSource: first.source ?? null,
+        selectionQueryMs: fresh.selectionShapeQueryMs?.durationMs ?? null,
         sidebarMs: elapsed(first.sidebar), releaseToSelectionMs: elapsed(first.selection, end),
         frameGapsMs: gaps(frames), presentationGapsMs: gaps(presentations), unchangedView,
         wheelFeedbackMs: wheel.map(step => elapsed(step.feedback, step.time)),
