@@ -1,3 +1,4 @@
+import { beginLayerToggle, loadContextLayers } from "./appearance_layer_refresh.js";
 import {
   createPhysicalStyleConfigForPreset,
   normalizePhysicalPreset,
@@ -280,7 +281,7 @@ export function createAppearancePhysicalOwner({
       }
       if ((reason === "physical-mode" || reason === "physical-region-labels") && runtimeState.showPhysical
         && typeof runtimeState.ensureContextLayerDataFn === "function") {
-        void callCompatRuntimeHook(runtimeState, "ensureContextLayerDataFn", getPhysicalContextLayerRequests(runtimeState.styleConfig.physical), { reason, renderNow: true });
+        loadContextLayers(runtimeState, getPhysicalContextLayerRequests(runtimeState.styleConfig.physical), "showPhysical", reason);
       }
       if (reason === "physical-mode" || reason === "physical-region-labels") renderPhysicalUi();
       renderDirty(reason);
@@ -292,11 +293,13 @@ export function createAppearancePhysicalOwner({
     if (nodes.togglePhysical && nodes.togglePhysical.dataset.bound !== "true") {
       nodes.togglePhysical.checked = !!runtimeState.showPhysical;
       nodes.togglePhysical.addEventListener("change", (event) => {
+        const finish = beginLayerToggle(runtimeState, "showPhysical", event.target.checked);
         setAppearanceVisibilityState(runtimeState, "showPhysical", event.target.checked);
         if (runtimeState.showPhysical && typeof runtimeState.ensureContextLayerDataFn === "function") {
-          void callCompatRuntimeHook(runtimeState, "ensureContextLayerDataFn", getPhysicalContextLayerRequests(runtimeState.styleConfig?.physical), { reason: "toolbar-toggle", renderNow: true });
+          loadContextLayers(runtimeState, getPhysicalContextLayerRequests(runtimeState.styleConfig?.physical), "showPhysical", "toolbar-toggle");
         }
         renderDirty("toggle-physical");
+        finish({}, true);
       });
       nodes.togglePhysical.dataset.bound = "true";
     }
@@ -308,7 +311,7 @@ export function createAppearancePhysicalOwner({
         applyPhysicalPresetConfig(event.target.value || "balanced", { preserveMode: false });
         renderPhysicalUi();
         if (runtimeState.showPhysical && typeof runtimeState.ensureContextLayerDataFn === "function") {
-          void callCompatRuntimeHook(runtimeState, "ensureContextLayerDataFn", getPhysicalContextLayerRequests(runtimeState.styleConfig.physical), { reason: "physical-preset-select", renderNow: true });
+          loadContextLayers(runtimeState, getPhysicalContextLayerRequests(runtimeState.styleConfig.physical), "showPhysical", "physical-preset-select");
         }
         renderDirty("physical-preset-select");
       });
@@ -328,7 +331,7 @@ export function createAppearancePhysicalOwner({
     if (nodes.physicalHillshadeOpacity && nodes.physicalHillshadeOpacity.dataset.loadBound !== "true") {
       nodes.physicalHillshadeOpacity.addEventListener("change", () => {
       if (runtimeState.showPhysical && typeof runtimeState.ensureContextLayerDataFn === "function") {
-        void callCompatRuntimeHook(runtimeState, "ensureContextLayerDataFn", ["physical-set"], { reason: "physical-hillshade", renderNow: true });
+        loadContextLayers(runtimeState, ["physical-set"], "showPhysical", "physical-hillshade");
       }
       });
       nodes.physicalHillshadeOpacity.dataset.loadBound = "true";
@@ -391,4 +394,3 @@ export function createAppearancePhysicalOwner({
     syncPhysicalConfig,
   };
 }
-import { callCompatRuntimeHook } from "../../core/state/index.js";
