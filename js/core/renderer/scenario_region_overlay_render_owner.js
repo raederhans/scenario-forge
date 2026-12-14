@@ -423,22 +423,16 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       });
       return 0;
     }
-    // Reserve resident visible paths first. When the working set is larger
-    // than the cache, draw excess paths without admitting them. A scan must
-    // not evict the next draw or retain transient parts of a combined path.
-    let available = Infinity;
+    // A repeated forward scan just above the LRU budget can evict the next
+    // path on every miss. Touch resident paths in reverse order so the next
+    // draws have priority. Do not build paths or hold evicted objects here.
     if (!maskOnly && !partsOverride && scenarioWaterPathCache.size && scenarioWaterPathCache.evictions) {
-      available = waterPathCacheBudget;
-      for (const feature of waterFeatures) {
+      for (let i = waterFeatures.length - 1; i >= 0; i--) {
+        const feature = waterFeatures[i];
         if (!isWaterRegionRenderable(feature)) continue;
         const parts = collectSafeWaterRegionGeometryParts(feature);
-        const visible = parts.filter(part => projectedGeoBoundsInScreen(getScenarioWaterPartBounds(part)));
-        if (!visible.length) continue;
-        const cached = findCachedWaterFeatureEntry(parts);
-        if (cached) available -= cached.estimatedBytes;
-        else if (visible.length < parts.length) {
-          for (const part of visible) available -= scenarioWaterPathCache.get(part)?.estimatedBytes || 0;
-        }
+        if (!parts.length || findCachedWaterFeaturePath(parts)) continue;
+        for (let j = parts.length - 1; j >= 0; j--) scenarioWaterPathCache.get(parts[j]);
       }
     }
     const oceanSurfacePattern = maskOnly ? null : getOceanSurfacePattern();
@@ -485,22 +479,16 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       };
       // A retained whole-feature path is already projected. Offscreen parts
       // are clipped by the canvas, so a subset view can reuse that exact path.
-      let waterPath = partsOverride ? null : getCachedWaterFeaturePath(feature, parts);
-      if (!waterPath && !partsOverride && visibleParts.length === parts.length) {
-        const bytes = wholePathBytes(parts);
-        waterPath = getScenarioWaterFeaturePath(feature, parts, bytes, available);
-        if (waterPath && bytes <= available) available -= bytes;
-      }
+      const waterPath = partsOverride ? null : getCachedWaterFeaturePath(feature, parts)
+        || (visibleParts.length === parts.length ? getScenarioWaterFeaturePath(feature, parts) : null);
       let didFill = false;
       if (waterPath) {
         fillWaterPath(waterPath);
         didFill = true;
       } else if (globalThis.Path2D) {
         visibleParts.forEach((part) => {
-          const cached = scenarioWaterPathCache.has(part);
-          const partPath = getScenarioWaterPartPath(part, available);
+          const partPath = getScenarioWaterPartPath(part);
           if (partPath) {
-            if (!cached) available -= scenarioWaterPathCache.get(part)?.estimatedBytes || 0;
             fillWaterPath(partPath);
             didFill = true;
           } else if (rendererSurfaceHost.getPathCanvas()) {
@@ -600,7 +588,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     });
   }
 
-  function getScenarioWaterPartPath(part, available = Infinity) {
+  function getScenarioWaterPartPath(part) {
     if (!part || typeof part !== "object" || !globalThis.Path2D || typeof rendererSurfaceHost.getPathSvg !== "function") {
       return null;
     }
@@ -616,10 +604,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     } catch (_error) {
       path = null;
     }
-    if (path && trackBuild) {
-      const estimatedBytes = getGeometryRetentionWeights(part).path;
-      if (estimatedBytes <= available) scenarioWaterPathCache.set(part, { path, estimatedBytes });
-    }
+    if (path) scenarioWaterPathCache.set(part, { path, estimatedBytes: getGeometryRetentionWeights(part).path });
     if (trackBuild) {
       waterPathBuildCount += 1;
       waterPathBuildMs += Math.max(0, nowMs() - buildStartedAt);
@@ -632,26 +617,22 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       && left.every((part, index) => part === right[index]);
   }
 
-  function findCachedWaterFeatureEntry(parts) {
+  function findCachedWaterFeaturePath(parts) {
     if (!Array.isArray(parts) || !parts.length) return null;
     const cacheKey = scenarioWaterFeaturePathKeyByPart.get(parts[0]);
     if (!cacheKey) return null;
     const cached = scenarioWaterPathCache.get(cacheKey);
     return cached?.path && sameWaterPathParts(cached.parts, parts)
       && cached.projectionGeneration === getProjectionGeometryGeneration(rendererSurfaceHost.getProjection())
-      ? cached : null;
+      ? cached.path : null;
   }
 
   function getCachedWaterFeaturePath(feature, parts) {
     if (!feature || !Array.isArray(parts)) return null;
-    return findCachedWaterFeatureEntry(parts)?.path || null;
+    return findCachedWaterFeaturePath(parts);
   }
 
-  function wholePathBytes(parts) {
-    return 256 + parts.reduce((sum, part) => sum + getGeometryRetentionWeights(part).path - 256 + 8, 0);
-  }
-
-  function getScenarioWaterFeaturePath(feature, parts, estimatedBytes = wholePathBytes(parts), available = Infinity) {
+  function getScenarioWaterFeaturePath(feature, parts) {
     if (!feature || typeof feature !== "object" || !globalThis.Path2D) {
       return null;
     }
@@ -675,10 +656,11 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
         added = true;
       });
       const path = added ? (combinedPath || singlePath) : null;
+      const estimatedBytes = 256 + parts.reduce((sum, part) => sum + getGeometryRetentionWeights(part).path - 256 + 8, 0);
       // A whole-feature path contains the same commands as its component paths.
       // When retaining the combined path, release those duplicate native paths
       // before admission so they cannot evict unrelated visible-water entries.
-      if (path && estimatedBytes <= available) {
+      if (path) {
         if (estimatedBytes <= waterPathCacheBudget) for (const part of parts) scenarioWaterPathCache.delete(part);
         const cacheKey = Symbol("scenario-water-path");
         scenarioWaterPathCache.set(cacheKey, { path, parts: [...parts], estimatedBytes });
@@ -797,7 +779,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       if (!visibleParts.length || !(getWaterRegionDefaultStyle(feature).opacity > 0)) continue;
       const allPartsVisible = visibleParts.length === parts.length;
       visiblePathBytes += allPartsVisible
-        ? wholePathBytes(parts)
+        ? 256 + parts.reduce((sum, part) => sum + getGeometryRetentionWeights(part).path - 256 + 8, 0)
         : visibleParts.reduce((sum, part) => sum + getGeometryRetentionWeights(part).path, 0);
       if (getCachedWaterFeaturePath(feature, parts)
         || (!allPartsVisible && visibleParts.every((part) => scenarioWaterPathCache.has(part)))) continue;
