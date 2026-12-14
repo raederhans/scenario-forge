@@ -8,12 +8,12 @@ on:
         options: [vector, auto]
         default: vector
   push:
-    branches: ['verify/weekly-576']
+    branches: ['perf/interaction/**']
 
 permissions:
   contents: read
 concurrency:
-  group: roster-${{ github.ref }}
+  group: interaction-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,48 +50,14 @@ jobs:
           key: playwright-browsers-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Playwright Chromium
         run: npx playwright install chromium
-      - name: Check restored TNO project separately from the double startup flow
+      - name: Measure two world scenarios in a fresh Chromium context
         run: |
           mkdir -p .runtime/reports/generated/perf-interaction
-          export MAPCREATOR_DEV_PORT=8830
-          export PLAYWRIGHT_TEST_BASE_URL=http://127.0.0.1:8830
-          python tools/dev_server.py --port 8830 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
+          python tools/dev_server.py --port 8810 > .runtime/reports/generated/perf-interaction/server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          curl --silent --fail --retry-connrefused --retry 20 --retry-delay 1 http://127.0.0.1:8830/app/ >/dev/null
-          if node node_modules/@playwright/test/cli.js test tests/e2e/division_deployment.spec.js:225 --workers=1 --retries=0; then
-            echo "Original round trip passed within the test budget"
-            exit 0
-          fi
-          echo "Check the saved project independently of the double startup test"
-          file=$(find .runtime/tests/playwright -name 'divisions.project.json' | head -1)
-          test -n "$file"
-                SAVED="$file" node <<'NODE'
-          const { chromium,expect }=require('@playwright/test');
-          const { openApp,waitForSettled }=require('./tests/e2e/golden/golden-support');
-          (async()=>{
-            const browser=await chromium.launch();
-            try {
-              const page=await browser.newPage({baseURL:'http://127.0.0.1:8830'});
-              const errors=[];
-              page.on("pageerror",e=>errors.push(e.message));
-              const scenarioId="tno_1962";
-              await openApp(page,{scenarioId,query:"lang=zh"});
-              const forces=()=>page.evaluate(async()=>{const {state}=await globalThis.__scenarioForgeTestApi.internals();return [state.divisions.length,state.headquarters.length,state.divisionEditor.selectedIds.length]});
-              console.log("Before import",await forces());
-              const start=Date.now();
-              await page.locator("#projectFileInput").setInputFiles(process.env.SAVED);
-              await expect.poll(async()=>(await forces())[0],{timeout:20000}).toBe(1700);
-              console.log("Restored in ms",Date.now()-start,await forces());
-              await waitForSettled(page,{scenarioId});
-              expect((await forces())[2]).toBe(0);
-              expect(errors).toEqual([]);
-              console.log("Restored and settled",await forces());
-            } finally {await browser.close()}
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          NODE
-          echo "Standalone restore passed. The original full scenario timed out."
-          exit 1
+          curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
+          npm run perf:interaction -- --scenarios hoi4_1939,tno_1962 --suite full --clicks 30 --tail-ms 2000 --url-query "political_render_mode=$BACKEND" --gpu false
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
