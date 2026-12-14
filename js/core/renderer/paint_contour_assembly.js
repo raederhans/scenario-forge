@@ -26,6 +26,7 @@ export function createPaintContourAssembly({
   LAND_FILL_COLOR,
   invalidateRenderPasses,
   requestRendererRender,
+  brushOwnsPaintRender = () => false,
 }) {
   let paintContourRuntimeOwner = null;
   let borderPaletteSource = null, borderPaletteColorRevision = -1, borderPaletteRevision = '';
@@ -170,6 +171,10 @@ export function createPaintContourAssembly({
           invalidateRenderPasses("borders", reason);
           // 特殊区域外轮廓依赖边图；边图异步就绪后让特殊区域重绘，不再停留在回退轮廓。
           runtimeState.specialZonesOverlayDirty = true;
+          // A brush hit updates the border classification synchronously.
+          // Its preview, fallback or release owns the render. Independent
+          // graph completion still needs its own frame during a stroke.
+          if (reason === "paint-contours-colors" && brushOwnsPaintRender()) return;
           requestRendererRender(reason, { flush: false });
         },
       });

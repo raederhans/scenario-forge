@@ -45,3 +45,25 @@ test("missing index is distinguishable from an empty selection", () => {
   assert.equal(querySelectionShape({ shape: rect, grid: null, gridMeta: null, items: [] }), null);
   assert.deepEqual(query(rect, []), []);
 });
+
+test("indexed long lassos match individual unindexed queries at seams, concavities and crossings", () => {
+  const entries = Array.from({ length: 256 }, (_, i) => {
+    const x = i % 16, y = Math.floor(i / 16);
+    const size = i % 9 === 0 ? 6 : i % 3;
+    return item("parcel-" + i, [x, y, x + size, y + size], 255 - i, [x + size * 0.8, y + size * 0.2]);
+  });
+  for (const vertices of [
+    [[0, 0], [16, 0], [16, 16], [10, 16], [10, 4], [6, 4], [6, 16], [0, 16]],
+    [[0, 0], [16, 16], [0, 16], [16, 0]],
+    [[0, 0], [16, 0], [16, 16], [0, 16], [0, 0]],
+  ]) {
+    const points = vertices.flatMap(([x, y], i) => {
+      const [u, v] = vertices[(i + 1) % vertices.length];
+      return Array.from({ length: 16 }, (_, j) => [x + (u - x) * j / 16, y + (v - y) * j / 16]);
+    });
+    const shape = { type: "lasso", points };
+    const expected = entries.slice().reverse().flatMap(entry => query(shape, [entry]));
+    assert.ok(expected.length);
+    assert.deepEqual(query(shape, entries), expected);
+  }
+});

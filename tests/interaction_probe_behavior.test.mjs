@@ -59,6 +59,7 @@ async function samplerFixture(t) {
     __scenarioForgeTestApi: {
       internals: async () => ({ state, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
       politicalBackend: () => "vector", history: () => ({ undo: 0 }), isDirty: () => false,
+      editedFeatureColors: () => ({ ...state.visualOverrides }),
     },
     document: { querySelector: key => nodes.get(key) },
     requestAnimationFrame: callback => { frame = callback; return 1; },
@@ -125,4 +126,42 @@ test("separate hit, changed nonempty highlight and inspector readiness", async t
   assert.equal(sample.firstFeedbackMs, 20);
   assert.equal(sample.sidebarMs, 50);
   assert.deepEqual(invalidReasons({ ...sample, expectedId: "b" }, "a"), []);
+});
+
+test("click hit time uses the event clock and rejects implausible samples", async t => {
+  const { probe, state, event, tick } = await samplerFixture(t);
+  function measure(entry) {
+    probe.begin("click");
+    event("click", 10);
+    state.renderPerfMetrics.interactionHitResolvedPath = { eventType: "click", ...entry };
+    tick(20);
+    return probe.finish().hitMs;
+  }
+  assert.equal(measure({ recordedAt: performance.timeOrigin + 16 }), 6);
+  assert.equal(measure({ recordedAt: performance.timeOrigin + 16, resolvedAtMs: 14 }), 4);
+  assert.equal(measure({ recordedAt: performance.timeOrigin + 15000 }), null);
+});
+
+test("brush feedback requires a fresh brush draw with visible features", async t => {
+  const { probe, state, event, tick } = await samplerFixture(t);
+  const metrics = state.renderPerfMetrics;
+  const pixel = { inputLabel: "brush-fill-feature-color", renderedCount: 1 };
+  metrics.fillPatchInputToFirstPixelMs = pixel;
+  probe.begin("brush");
+  event("pointerdown", 10);
+  state.visualOverrides = { a: "#ffee00" };
+  state.waterRegionOverrides = { lake: "#ffee00" };
+  metrics.politicalPatchOverlayPaint = { ...pixel, renderedCount: 0 };
+  tick(20);
+  metrics.politicalPatchOverlayPaint = { ...pixel, inputLabel: "click" };
+  tick(30);
+  assert.equal(probe.feedback, false);
+  metrics.politicalPatchOverlayPaint = { ...pixel };
+  tick(40);
+  event("pointerup", 45);
+  const sample = probe.finish();
+  assert.equal(sample.firstFeedbackMs, 30);
+  assert.equal(sample.feedbackSource, "politicalPatchOverlayPaint");
+  assert.deepEqual(sample.editedIds, ["a"]);
+  assert.deepEqual(sample.editedWaterIds, ["lake"]);
 });

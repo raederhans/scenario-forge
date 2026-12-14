@@ -742,6 +742,7 @@ export function createHitTestingOwner({ state: runtimeState, deps }) {
     });
     recordRenderPerfMetric("interactionHitResolvedPath", 0, {
       ...details,
+      resolvedAtMs: nowMs(),
       hitSource: String(options.resolvedHit?.hitSource || "none"),
       viaSnap: !!options.resolvedHit?.viaSnap,
       strict: !!options.resolvedHit?.strict,

@@ -1,3 +1,4 @@
+import { readDevSelectionIds } from "../core/state/actions/dev_selection_actions.js";
 import { state as runtimeState } from "../core/state.js";
 import { callRuntimeHook, registerRuntimeHook } from "../core/state/index.js";
 import {
@@ -85,33 +86,8 @@ function resolveNeighborCount(featureId) {
   return Array.isArray(neighbors) ? String(neighbors.filter((value) => Number.isInteger(value)).length) : "";
 }
 
-function sanitizeSelectionState() {
-  const rawIds = Array.isArray(runtimeState.devSelectionOrder)
-    ? runtimeState.devSelectionOrder.map((value) => String(value || "").trim()).filter(Boolean)
-    : [];
-  const nextIds = [];
-  const seen = new Set();
-  rawIds.forEach((id) => {
-    if (!id || seen.has(id)) return;
-    const feature = runtimeState.landIndex?.get(id);
-    if (!feature) return;
-    seen.add(id);
-    nextIds.push(id);
-  });
-  const changed = rawIds.length !== nextIds.length || rawIds.some((id, index) => id !== nextIds[index]);
-  if (changed) {
-    runtimeState.devSelectionOrder = nextIds;
-    runtimeState.devSelectionFeatureIds = new Set(nextIds);
-    runtimeState.devClipboardFallbackText = "";
-    runtimeState.devSelectionOverlayDirty = true;
-  } else if (!(runtimeState.devSelectionFeatureIds instanceof Set)) {
-    runtimeState.devSelectionFeatureIds = new Set(nextIds);
-  }
-  return nextIds;
-}
-
 function resolveSelectionEntries() {
-  return sanitizeSelectionState()
+  return readDevSelectionIds(runtimeState)
     .map((featureId, index) => {
       const feature = runtimeState.landIndex?.get(featureId);
       if (!feature) return null;
@@ -157,7 +133,7 @@ function getSelectionClipboard(format = "names_with_ids") {
 }
 
 function resolveOwnershipTargetIds() {
-  const selectedIds = filterEditableOwnershipFeatureIds(sanitizeSelectionState()).matchedIds;
+  const selectedIds = filterEditableOwnershipFeatureIds(readDevSelectionIds(runtimeState)).matchedIds;
   if (selectedIds.length > 0) {
     return selectedIds;
   }

@@ -1,3 +1,4 @@
+import { changeDevSelection, readDevSelectionIds, resetDevSelectionState } from "./state/actions/dev_selection_actions.js";
 import { clamp } from "./value_normalization.js";
 import { renderViewportMapTitles } from "./renderer/map_title_render_owner.js";
 import { requiresPublicLeafDetail, resolvePoliticalCollectionSource } from "./renderer/political_collection_source.js";
@@ -1298,8 +1299,7 @@ const getRendererTransactionResetOwner = lazyOwner(() => createRendererTransacti
     resetDevInteractionState: () => {
       runtimeState.devHoverHit = null;
       runtimeState.devSelectedHit = null;
-      runtimeState.devSelectionFeatureIds = new Set();
-      runtimeState.devSelectionOrder = [];
+      resetDevSelectionState(runtimeState);
     },
     resetDevClipboardState: () => {
       runtimeState.devClipboardFallbackText = "";
@@ -2071,6 +2071,7 @@ const {
   LAND_FILL_COLOR,
   invalidateRenderPasses,
   requestRendererRender,
+  brushOwnsPaintRender: () => !!brushSession?.affectedFeatureIds.size,
 });
 
 registerRuntimeHook(runtimeState, "resolveBorderIdentityFn", resolveBorderIdentity);
@@ -2377,6 +2378,11 @@ const getSpatialIndexRuntimeOwner = lazyOwner(() => createSpatialIndexRuntimeOwn
     getProjectedFeatureBounds,
     shouldSkipFeature,
     queueIndexUiRefresh,
+    revalidateSelection: ({ refreshQueued = false } = {}) => {
+      if (!runtimeState.devSelectionOrder?.length && !runtimeState.devSelectionFeatureIds?.size) return;
+      const { changed } = changeDevSelection(runtimeState, "revalidate");
+      if (changed && !refreshQueued) queueIndexUiRefresh({ renderDevWorkspace: true }, "deferred");
+    },
     finalizeIndexBuildEffects,
     getFeatureId,
     getFeatureCountryCodeNormalized,
@@ -2982,16 +2988,22 @@ const selectionMarquee = createSelectionMarqueeOwner({
   isPointPickActive: target => isMapPointPickActive(target) || !!target.divisionEditor?.borderPicking,
   getDivisionInteraction: () => runtimeState.divisionEditor?.active ? runtimeState.divisionEditor : null,
   getTerritoryInteraction: () => territoryInteraction,
-  query: (shape, { territory, division }) => division
-    ? queryDivisionSelection(runtimeState.divisions, getProjectedPoint, shape, division.mapFilter || division.nationTag)
-    : querySelectionShape({
-    shape, grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta, items: runtimeState.spatialItems,
-    isEligible: territory ? (feature, id) => canEditTerritory(id, feature) : isDevSelectionEligibleFeature,
-    getCentroid: feature => {
-      const point = labelsRuntime.getFeatureGeoCentroid(feature);
-      return point && rendererSurfaceHost.getProjection()(point);
-    },
-  }),
+  query: (shape, { territory, division }) => {
+    if (division) return queryDivisionSelection(runtimeState.divisions, getProjectedPoint, shape, division.mapFilter || division.nationTag);
+    const startedAt = nowMs();
+    const ids = querySelectionShape({
+      shape, grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta, items: runtimeState.spatialItems,
+      isEligible: territory ? (feature, id) => canEditTerritory(id, feature) : isDevSelectionEligibleFeature,
+      getCentroid: feature => {
+        const point = labelsRuntime.getFeatureGeoCentroid(feature);
+        return point && rendererSurfaceHost.getProjection()(point);
+      },
+    });
+    recordRenderPerfMetric("selectionShapeQueryMs", nowMs() - startedAt, {
+      shapeType: shape.type, pointCount: shape.points.length, resultCount: ids?.length ?? null,
+    });
+    return ids;
+  },
   add: (ids, modifiers) => {
     if (!modifiers.division) return territoryInteraction ? territoryInteraction.add(ids, modifiers) : addFeaturesToDevSelection(ids);
     const selected = new Set(modifiers.division.selectedIds);
@@ -7056,13 +7068,18 @@ function flushScheduledBrushPatchPreview(session = brushSession) {
   if (brushPatchPreviewFrame === null || session !== brushPatchPreviewSession) return false;
   const transformSignature = brushPatchPreviewTransformSignature;
   cancelScheduledBrushPatchPreview();
-  if (session !== brushSession || !hasPendingPoliticalColorEdit()
-    || getTransformSignature() !== transformSignature) return false;
+  if (session !== brushSession || !hasPendingPoliticalColorEdit()) return false;
+  if (getTransformSignature() !== transformSignature) {
+    requestInteractionRender("brush-preview-transform-changed");
+    return false;
+  }
   const cache = getRenderPassCacheState();
   const painted = paintPoliticalPatchOverlayForIds(cache.pendingPoliticalColorEditIds, {
     inputLabel: cache.pendingPoliticalColorEditInputLabel || "brush-preview",
   });
-  if (politicalPatchPreviewBudget.isDeferred()) requestRendererRender("brush-preview-deferred");
+  if (!painted || politicalPatchPreviewBudget.isDeferred() || session?.previewRevision !== runtimeState.colorRevision) {
+    requestInteractionRender("brush-preview-deferred");
+  }
   return painted;
 }
 
@@ -7143,6 +7160,9 @@ function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = "refresh-co
     inputLabel, requestedFeatureCount: ids.length, candidateFeatureCount: features.length, renderedCount,
   });
   if (renderedCount > 0) {
+    if (brushSession && inputLabel.startsWith("brush-") && ids.every(id => metricsCollector.renderedIds.has(id))) {
+      brushSession.previewRevision = runtimeState.colorRevision;
+    }
     getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature = transformSignature;
     recordFillPatchFirstPixelMetric({ renderedCount, renderedIds: metricsCollector.renderedIds, paintSource: "political-patch-overlay" });
   }
@@ -12372,9 +12392,7 @@ function isDevSelectionEligibleFeature(feature, featureId = null) {
     && !isAtlantropaSeaFeature(feature);
 }
 
-function setDevSelectionDirty() {
-  runtimeState.devSelectionOverlayDirty = true;
-  runtimeState.devClipboardFallbackText = "";
+function notifyDevSelectionChanged() {
   notifyDevWorkspace();
   refreshSpecialZonesWorkbenchUi();
   if (typeof runtimeState.refreshCountryListRowsFn === "function") {
@@ -12411,49 +12429,23 @@ function updateDevSelectedHit(hit = null) {
 }
 
 function getDevSelectionIds() {
-  const rawIds = Array.isArray(runtimeState.devSelectionOrder)
-    ? runtimeState.devSelectionOrder.map((value) => String(value || "").trim()).filter(Boolean)
-    : [];
-  const nextIds = [];
-  const seen = new Set();
-  rawIds.forEach((id) => {
-    if (!id || seen.has(id)) return;
-    const feature = runtimeState.landIndex?.get(id);
-    if (!isDevSelectionEligibleFeature(feature, id)) return;
-    seen.add(id);
-    nextIds.push(id);
-  });
-  const changed = rawIds.length !== nextIds.length || rawIds.some((id, index) => id !== nextIds[index]);
-  if (changed) {
-    runtimeState.devSelectionOrder = nextIds;
-    runtimeState.devSelectionFeatureIds = new Set(nextIds);
-    runtimeState.devClipboardFallbackText = "";
-    runtimeState.devSelectionOverlayDirty = true;
-  } else if (!(runtimeState.devSelectionFeatureIds instanceof Set)) {
-    runtimeState.devSelectionFeatureIds = new Set(nextIds);
+  return readDevSelectionIds(runtimeState, isDevSelectionEligibleFeature);
+}
+
+function editDevSelection(operation, values) {
+  const result = changeDevSelection(runtimeState, operation, values, isDevSelectionEligibleFeature);
+  if (result.limitReached) {
+    showToast(t("Selection limit reached ({limit}).", "ui", { limit: result.limitReached }), { tone: "warning", duration: 3600 });
   }
-  return nextIds;
+  if (result.changed) {
+    notifyDevSelectionChanged();
+    requestInteractionRender("dev-selection-" + operation);
+  }
+  return result;
 }
 
 function addFeaturesToDevSelection(featureIds) {
-  const selected = new Set(getDevSelectionIds());
-  const previousSize = selected.size;
-  const limit = Math.max(1, Number(runtimeState.devSelectionLimit) || 2000);
-  for (const value of featureIds) {
-    const id = String(value || "").trim();
-    if (selected.has(id) || !isDevSelectionEligibleFeature(runtimeState.landIndex?.get(id), id)) continue;
-    if (selected.size >= limit) {
-      showToast(t("Selection limit reached ({limit}).", "ui", { limit }), { tone: "warning", duration: 3600 });
-      break;
-    }
-    selected.add(id);
-  }
-  if (selected.size === previousSize) return 0;
-  runtimeState.devSelectionFeatureIds = selected;
-  runtimeState.devSelectionOrder = [...selected];
-  setDevSelectionDirty();
-  requestInteractionRender("dev-selection-add");
-  return selected.size - previousSize;
+  return editDevSelection("add", featureIds).added;
 }
 
 function addFeatureToDevSelection(featureId) {
@@ -12462,44 +12454,16 @@ function addFeatureToDevSelection(featureId) {
 
 function toggleFeatureInDevSelection(featureId) {
   const id = String(featureId || "").trim();
-  const feature = id ? runtimeState.landIndex?.get(id) : null;
-  if (!isDevSelectionEligibleFeature(feature, id)) return false;
-  runtimeState.devSelectionFeatureIds = runtimeState.devSelectionFeatureIds instanceof Set
-    ? runtimeState.devSelectionFeatureIds
-    : new Set();
-  runtimeState.devSelectionOrder = getDevSelectionIds();
-  if (runtimeState.devSelectionFeatureIds.has(id)) {
-    runtimeState.devSelectionFeatureIds.delete(id);
-    runtimeState.devSelectionOrder = runtimeState.devSelectionOrder.filter((value) => value !== id);
-    setDevSelectionDirty();
-    requestInteractionRender("dev-selection-toggle");
-    return true;
-  }
-  return addFeatureToDevSelection(id);
+  if (!id || !isDevSelectionEligibleFeature(runtimeState.landIndex?.get(id), id)) return false;
+  return editDevSelection("toggle", [id]).changed;
 }
 
 function removeLastDevSelection() {
-  const ids = getDevSelectionIds();
-  if (!ids.length) return false;
-  const lastId = ids[ids.length - 1];
-  runtimeState.devSelectionFeatureIds.delete(lastId);
-  runtimeState.devSelectionOrder = ids.slice(0, -1);
-  setDevSelectionDirty();
-  requestInteractionRender("dev-selection-remove-last");
-  return true;
+  return editDevSelection("remove-last").changed;
 }
 
 function clearDevSelection() {
-  const hadEntries = getDevSelectionIds().length > 0;
-  runtimeState.devSelectionFeatureIds = new Set();
-  runtimeState.devSelectionOrder = [];
-  if (hadEntries) {
-    setDevSelectionDirty();
-    requestInteractionRender("dev-selection-clear");
-  } else {
-    notifyDevWorkspace();
-  }
-  return hadEntries;
+  return editDevSelection("clear").changed;
 }
 
 function getDevWorkspaceActiveLandContext() {
@@ -12853,6 +12817,13 @@ function composeBrushInteractionSessionOwner() {
     handlePhysicalIntensityPointerMove,
     isBrushNavigationModifier,
     applyBrushHit,
+    hasLandPreview: (session) => {
+      if (isPoliticalIdRasterSelected() || !hasPendingPoliticalColorEdit()) return false;
+      if (brushPatchPreviewFrame !== null && session === brushPatchPreviewSession) return true;
+      return !politicalPatchPreviewBudget.isDeferred()
+        && session.previewRevision === runtimeState.colorRevision
+        && getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature === getTransformSignature();
+    },
     requestInteractionRender,
   });
   return owner;
@@ -12926,6 +12897,7 @@ function applyBrushHit(hit) {
   const remove = runtimeState.currentTool === "eraser";
   applyFeatureVisualOverrideTransaction(freshIds, remove ? null : selectedColor, {
     remove,
+    inputStartedAt: brushSession.patchPreviewStarted ? 0 : brushSession.inputStartedAt,
     inputLabel: remove ? "brush-erase-feature-color" : "brush-fill-feature-color",
     coalescePatchPreview: brushSession.patchPreviewStarted === true,
   });
