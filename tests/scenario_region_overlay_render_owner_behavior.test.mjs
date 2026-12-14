@@ -5,7 +5,7 @@ import { createRenderCacheOwner } from "../js/core/renderer/render_cache_owner.j
 import { readFileSync } from "node:fs";
 import { createScenarioRegionOverlayRenderOwner } from "../js/core/renderer/scenario_region_overlay_render_owner.js";
 
-function harness(t, { waterWorker = null } = {}) {
+function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget } = {}) {
   const events = [];
   const context = (name) => {
     const target = Object.fromEntries(
@@ -50,7 +50,10 @@ function harness(t, { waterWorker = null } = {}) {
   });
   const owner = createScenarioRegionOverlayRenderOwner(state, {
     nowMs: () => 0,
-    collectContextMetric() {},
+    waterPathCacheBudget,
+    collectContextMetric(name, _duration, entry) {
+      if (name === "drawScenarioWaterFillLayer") events.push(["waterDraw", entry]);
+    },
     getEffectiveAtlantropaFeatures: () => ({ land: [], shoal: [], relief: [] }),
     isScenarioAtlantropaVisible: () => false,
     getScenarioSpecialVisualRevisionToken: () => "special",
@@ -78,7 +81,7 @@ function harness(t, { waterWorker = null } = {}) {
     isWaterRegionEnabled: () => true,
     isMacroOceanWaterRegion: (feature) => !!feature.macro,
     isBaseGeographyScenarioFeature: () => false,
-    getEffectiveWaterRegionFeatures: () => [water],
+    getEffectiveWaterRegionFeatures: () => waterFeatures || [water],
     getEffectiveSpecialRegionFeatures: () => [],
     getForcedScenarioWaterCacheMode: () => ({ mode: "reuse", source: "test" }),
     shouldEnableContextScenarioTransformReuse: () => true,
@@ -139,4 +142,25 @@ test("selected marine highlight uses simplified display geometry while fill keep
   assert.ok(h.events.some((event) => event[0] === "main" && event[1] === "stroke"));
   assert.equal(h.events.filter((event) => event[0] === "pathCanvas").length, 0);
   assert.equal(JSON.stringify(geometry), original, "display generation leaves source coordinates intact");
+});
+
+test("a water repaint just above the path budget reuses geometry without changing draw order", t => {
+  const waterFeatures = Array.from({ length: 12 }, (_, i) => ({ id: String(i), parts: [{ id: "p" + i }] }));
+  const h = harness(t, { waterFeatures, waterPathCacheBudget: 11 * 264 });
+  const expected = waterFeatures.map(f => "projection-1:" + f.parts[0].id);
+  for (let i = 0; i < 4; i++) {
+    h.events.length = 0;
+    h.setRevision("paint-" + i);
+    h.draw();
+    const paths = h.events.filter(e => e[0] === "layer" && e[1] === "fill").map(e => e[2].path);
+    assert.deepEqual(paths, expected);
+    const draw = h.events.find(e => e[0] === "waterDraw")[1];
+    assert.equal(draw.pathCacheBudget.overBudgetBytes, 0);
+    if (i > 0) assert.ok(draw.buildCount <= 2, "cache misses should not displace the next path in sequence");
+  }
+  h.owner.resetWaterPathCaches();
+  h.events.length = 0;
+  h.setRevision("new-projection");
+  h.draw();
+  assert.equal(h.events.filter(e => e[0] === "pathSvg").length, waterFeatures.length);
 });
