@@ -7071,9 +7071,6 @@ function flushScheduledBrushPatchPreview(session = brushSession) {
   const painted = paintPoliticalPatchOverlayForIds(cache.pendingPoliticalColorEditIds, {
     inputLabel: cache.pendingPoliticalColorEditInputLabel || "brush-preview",
   });
-  if (painted && !politicalPatchPreviewBudget.isDeferred()) {
-    session.paintedColorRevision = runtimeState.colorRevision;
-  }
   if (politicalPatchPreviewBudget.isDeferred()) requestRendererRender("brush-preview-deferred");
   return painted;
 }
@@ -7155,6 +7152,9 @@ function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = "refresh-co
     inputLabel, requestedFeatureCount: ids.length, candidateFeatureCount: features.length, renderedCount,
   });
   if (renderedCount > 0) {
+    if (brushSession && inputLabel.startsWith("brush-") && ids.every(id => metricsCollector.renderedIds.has(id))) {
+      brushSession.previewRevision = runtimeState.colorRevision;
+    }
     getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature = transformSignature;
     recordFillPatchFirstPixelMetric({ renderedCount, renderedIds: metricsCollector.renderedIds, paintSource: "political-patch-overlay" });
   }
@@ -12877,7 +12877,7 @@ function composeBrushInteractionSessionOwner() {
     canQueueBrushCommit: session => canPresentEditorFeedback()
       && !politicalPatchPreviewBudget.isDeferred()
       && (!hasPendingPoliticalColorEdit() || (
-        session.paintedColorRevision != null && session.paintedColorRevision === runtimeState.colorRevision
+        session.previewRevision != null && session.previewRevision === runtimeState.colorRevision
         && getRenderPassCacheState().pendingPoliticalPatchOverlayTransformSignature === getTransformSignature()
       )),
     cancelBrushPatchPreview: cancelScheduledBrushPatchPreview,
