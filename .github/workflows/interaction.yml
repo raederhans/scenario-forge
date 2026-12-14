@@ -8,7 +8,7 @@ on:
         options: [vector, auto]
         default: vector
   push:
-    branches: ['perf/interaction/**']
+    branches: ['verify/weekly-576']
 
 permissions:
   contents: read
@@ -57,7 +57,81 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --silent --show-error --retry 25 --retry-delay 1 --retry-connrefused http://127.0.0.1:8810/app/ >/dev/null
-          npm run perf:interaction -- --scenarios hoi4_1939,tno_1962 --suite full --clicks 30 --tail-ms 2000 --url-query "political_render_mode=$BACKEND" --gpu false
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { writeFileSync,readFileSync } from "node:fs";
+          import { chromium } from "playwright";
+          import { installInteractionSampler } from "./tools/perf/interaction_sampler.mjs";
+          import { waitUntilSettled,invalidReasons } from "./tools/perf/interaction_routes.mjs";
+          const versions = ["import { collectSpatialItemsForProjectedRects } from \"./spatial_query_index.js\";\n\n// Clip the segment to the open box. An edge along the perimeter does not cut the box.\nfunction edgeEntersBox(a, b, box) {\n  if (Math.max(a[0], b[0]) <= box.minX || Math.min(a[0], b[0]) >= box.maxX\n    || Math.max(a[1], b[1]) <= box.minY || Math.min(a[1], b[1]) >= box.maxY) return false;\n  let enter = 0;\n  let leave = 1;\n  for (const [axis, min, max] of [[0, box.minX, box.maxX], [1, box.minY, box.maxY]]) {\n    const delta = b[axis] - a[axis];\n    if (!delta) {\n      if (a[axis] <= min || a[axis] >= max) return false;\n      continue;\n    }\n    const t0 = (min - a[axis]) / delta;\n    const t1 = (max - a[axis]) / delta;\n    enter = Math.max(enter, Math.min(t0, t1));\n    leave = Math.min(leave, Math.max(t0, t1));\n    if (enter >= leave) return false;\n  }\n  return true;\n}\n\nexport function querySelectionShape({ shape, grid, gridMeta, items, isEligible, getCentroid }) {\n  const { points } = shape;\n  const xs = points.map(p => p[0]);\n  const ys = points.map(p => p[1]);\n  const bounds = { minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };\n  const lasso = shape.type === \"lasso\";\n  const candidates = collectSpatialItemsForProjectedRects({\n    grid, gridMeta, items, projectedRects: [bounds],\n    shouldIncludeItem: item => item.interactive && isEligible(item.feature, item.id),\n  });\n  if (!candidates) return null;\n  if (lasso && points.length < 3) return [];\n  const contains = ([x, y]) => x >= bounds.minX && x <= bounds.maxX && y >= bounds.minY && y <= bounds.maxY;\n  return candidates.items.filter(item => {\n    if (lasso) {\n      // If no edge enters the box, one interior point classifies the whole box.\n      if (!points.some((p, i) => edgeEntersBox(p, points[(i + 1) % points.length], item))) {\n        return d3.polygonContains(points, [(item.minX + item.maxX) / 2, (item.minY + item.maxY) / 2]);\n      }\n    } else if (contains([item.minX, item.minY]) && contains([item.maxX, item.maxY])) {\n      return true;\n    }\n    const centroid = getCentroid(item.feature);\n    return centroid && (lasso ? d3.polygonContains(points, centroid) : contains(centroid));\n  }).map(item => item.id);\n}\n",readFileSync("js/core/renderer/selection_shape_query.js","utf8")];
+          const browser = await chromium.launch({ headless:true,args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"] });
+          const results=[];
+          async function launch(sid, version) {
+            const context = await browser.newContext({viewport:{width:1600,height:900},deviceScaleFactor:1});
+            let loaded=0;
+            await context.route(/\/selection_shape_query\.js(?:\?.*)?$/, route=>{
+              loaded++;
+              return route.fulfill({body:versions[version],contentType:'application/javascript'});
+            });
+            const page=await context.newPage();
+            const errors=[];
+            page.on("pageerror",e=>errors.push(e.message));
+            await page.goto("http://127.0.0.1:8810/app/?default_scenario="+sid+"&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full&political_render_mode=vector",{waitUntil:'domcontentloaded'});
+            await waitUntilSettled(page,sid);
+            assert(loaded>0);
+            if(await page.locator("#scenarioGuidePopover").isVisible()) await page.locator("#scenarioGuideCloseBtn").click();
+            const intro=page.locator(".scenario-intro-card .scenario-intro-close");
+            if(await intro.isVisible())await intro.click();
+            await page.evaluate(installInteractionSampler);
+            await page.keyboard.press("0");
+            await waitUntilSettled(page,sid);
+            await page.locator("#toolSelectBtn").click();
+            return {context,page,version,sid,errors};
+          }
+          async function measure({page,version,sid,errors},round){
+            await page.bringToFront();
+            await page.evaluate(()=>globalThis.__interactionSampler.clearSelection());
+            await waitUntilSettled(page,sid);
+            await page.waitForFunction(()=>!document.querySelector("path.dev-selected-feature")?.getAttribute("d"));
+            const box=await page.locator("#mapContainer").boundingBox();
+            const rx=Math.min(540,.45*box.width),ry=Math.min(270,.42*box.height);
+            const move=i=>page.mouse.move(box.x+box.width/2+rx*Math.cos(i*Math.PI/256),box.y+box.height/2+ry*Math.sin(i*Math.PI/256));
+            await move(0);
+            await page.keyboard.down("ControlOrMeta");
+            await page.keyboard.down("Shift");
+            await page.evaluate(()=>globalThis.__interactionSampler.begin("lasso"));
+            await page.mouse.down();
+            for(let i=1;i<=512;i++)await move(i);
+            await page.mouse.up();
+            await page.keyboard.up("Shift");
+            await page.keyboard.up("ControlOrMeta");
+            await page.waitForFunction(()=>globalThis.__interactionSampler.feedback);
+            await waitUntilSettled(page,sid);
+            const sample=await page.evaluate(()=>globalThis.__interactionSampler.finish());
+            const invalid=invalidReasons(sample,sid);
+            const query=sample.metrics.selectionShapeQueryMs;
+            results.push({sid,round,version,invalid,sample});
+            writeFileSync(".runtime/reports/generated/perf-interaction/paired.json",JSON.stringify(results));
+            console.log("paired",sid,round,version,query,sample.releaseToSelectionMs,sample.ids.length,invalid,errors);
+            assert.deepEqual(errors,[]);
+            assert.deepEqual(invalid,[]);
+            assert.equal(query.shapeType,"lasso");
+            return sample;
+          }
+          try {
+            for(const sid of ["hoi4_1939","tno_1962"]) {
+              const pair=[await launch(sid,0),await launch(sid,1)];
+              for(let round=0;round<=5;round++){
+                let first=await measure(pair[round%2],round),second=await measure(pair[1-round%2],round);
+                assert.deepEqual(first.ids,second.ids);
+                assert.equal(first.backend,second.backend);
+                assert.equal(first.metrics.selectionShapeQueryMs.resultCount,second.metrics.selectionShapeQueryMs.resultCount);
+                assert.equal(first.metrics.selectionShapeQueryMs.pointCount,second.metrics.selectionShapeQueryMs.pointCount);
+              }
+              for(const {context} of pair) await context.close();
+            }
+          }finally {await browser.close()}
+          NODE
       - name: Retain raw samples and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
