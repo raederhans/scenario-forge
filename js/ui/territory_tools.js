@@ -24,7 +24,7 @@ export function describeTerritory(hit) {
   const place = [...new Set([city?.name || city?.label, region].filter(Boolean))].join(" · ");
   const name = code ? getOwnershipDisplayName(code) : tr("Unassigned");
   const color = state.visualOverrides?.[id] || state.sovereignBaseColors?.[code] || state.colors?.[id];
-  return { code, name, place, color };
+  return { code, name, place, color, parcel: id && canEditTerritory(id, feature) ? id : "" };
 }
 
 export function worldTerritory(snapshot, code) {
@@ -54,7 +54,7 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
   const controller = new AbortController();
   const { signal } = controller;
   const selected = new Set();
-  // Each ring contains only newly selected IDs. Selection changes never
+  // Each expansion contains only newly selected IDs. Selection changes never
   // enter the project history or consume an edit undo.
   const rings = [];
   let shape = "";
@@ -300,33 +300,44 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
     publish();
   }
 
-  async function growSelection(expand) {
-    const { code } = describeTerritory(lastHit) || {};
-    if (expand ? !selected.size : !code) return;
+  async function growSelection(kind) {
+    const { code, parcel } = describeTerritory(lastHit) || {};
+    const connected = kind === "connected";
+    if (kind === "entire" ? !code : connected ? !code || !parcel : !selected.size) return;
+    const revision = state.colorRevision;
     busy = true;
     report(tr("Finding parcels…"));
     try {
-      await ensureSources();
+      const [neighbors] = await Promise.all([
+        kind === "entire" ? null : import("../core/territory_neighbors.js"), ensureSources(),
+      ]);
       if (!isCurrent()) return;
       const entries = getSnapshot?.().entries;
       let ids;
-      if (expand) {
-        const { getAdjacentTerritoryIds } = await import("../core/territory_neighbors.js");
-        ids = await getAdjacentTerritoryIds([...selected], { entries, signal });
-        if (!isCurrent()) return;
-        if (!ids.length) return report(tr("No more adjacent land parcels."));
-        rings.push(ids);
-      } else {
+      if (kind !== "expand" && revision !== state.colorRevision) return report(tr("The map changed. Try the selection again."));
+      if (kind === "entire") {
         ids = getTerritoryIds(code, { entries });
         rings.length = 0;
+      } else {
+        ids = connected
+          ? (await neighbors.getContiguousTerritoryIds(parcel, {
+            entries, signal, coordinates: lastHit.coordinates,
+          })).filter(id => !selected.has(id))
+          : await neighbors.getAdjacentTerritoryIds(selected, { entries, signal, sameOwner: kind === "domestic" });
+        if (!isCurrent()) return;
+        if (entries && getSnapshot().entries !== entries) return report(tr("The map changed. Try the selection again."));
+        if (!ids.length) return report(tr(connected ? "All connected parcels are already selected."
+          : kind === "domestic" ? "No more adjacent parcels inside these borders." : "No more adjacent land parcels."));
+        rings.push(ids);
       }
       sampling = false;
       for (const id of ids) selected.add(id);
       publish();
     } catch (err) {
       if (!isCurrent()) return;
+      if (err?.name === "AbortError") return report(tr("The map changed. Try the selection again."));
       console.warn("[territory] Parcel geometry unavailable.", err);
-      report(tr(expand ? "Could not load adjacent parcels." : "Could not load the entire country."), true);
+      report(tr(kind === "entire" ? "Could not load the entire country." : "Could not load adjacent parcels."), true);
     } finally {
       busy = false;
       if (isCurrent()) render();
@@ -394,7 +405,7 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
       focus.focus({ preventScroll: true });
       return;
     }
-    if (key === "entire" || key === "expand") return void growSelection(key === "expand");
+    if (["entire", "expand", "domestic", "connected"].includes(key)) return void growSelection(key);
     if (key === "shrink") {
       if (!rings.length) return;
       for (const id of rings.pop()) selected.delete(id);

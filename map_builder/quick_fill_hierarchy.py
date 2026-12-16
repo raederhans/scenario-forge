@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 
 from map_builder.political_feature_merge_plans import ordered_plans
+from map_builder.quick_fill_regional_series import build_regional_series
+from map_builder.quick_fill_macroregions import add_macroregions
+from map_builder.quick_fill_regions import build_blank_region_groups, build_region_levels, load_region_keys
 
 ALIASES = {
     "CN": ("province", "Province"), "FR": ("region", "Region"),
@@ -21,6 +24,35 @@ GB_NAMES = dict(zip(
     "C D E F G H I J K L M N".split(),
     ["North East England", "North West England", "Yorkshire and the Humber", "East Midlands", "West Midlands", "East of England", "London", "South East England", "South West England", "Wales", "Scotland", "Northern Ireland"],
 ))
+
+
+# GISCO 2021 NUTS-3 series that have no existing subdivision hierarchy for
+# these leaves. Only project replacements with an explicit source identity.
+NUTS2_COUNTRIES = "AL AT BG CH DK ES FI GR HR HU IE IT LT NO PT RO RS SE SI TR".split()
+
+
+def build_nuts2_groups(country: str, rows: list[dict]) -> dict:
+    prefix = "EL" if country == "GR" else country
+    groups = {}
+    for row in rows:
+        feature_id = str(row.get("id", ""))
+        if country == "GR" and feature_id.startswith("GR_ADM1_"):
+            # The separate Greek admin-1 overlay already has its own groups.
+            continue
+        if country == "NO" and row.get("detail_tier") == "primary_gap":
+            continue
+        if country == "DK" and feature_id in {"DK_HIST_NORTH_SCHLESWIG", "DK_SJY_REMAINDER"}:
+            # denmark_border_detail explicitly replaces DK032 with these two.
+            region = "DK03"
+        elif re.fullmatch(prefix + r"[0-9A-Z]{3}", feature_id):
+            region = feature_id[:4]
+        else:
+            return {}  # A replacement may span two regions. Never publish a subset.
+        group = groups.setdefault(f"{country}_NUTS2_{region}", {
+            "label": f"NUTS 2 · {region}", "feature_ids": [],
+        })
+        group["feature_ids"].append(feature_id)
+    return groups if len(groups) > 1 else {}
 
 
 def derive_fr_department(feature_id: str) -> str | None:
@@ -87,7 +119,7 @@ def resolve_fr_department(feature_id: str, merged_members: dict[str, list[str]] 
 
 def build_quick_fill_metadata(
     hierarchy: dict, properties: list[dict], crosswalk: dict | None = None,
-    merged_members: dict[str, list[str]] | None = None,
+    merged_members: dict[str, list[str]] | None = None, *, data_dir: Path | None = None,
 ) -> dict:
     groups = hierarchy.get("groups", {})
     countries = {}
@@ -117,13 +149,51 @@ def build_quick_fill_metadata(
     if departments:
         countries["FR"]["levels"]["department"] = {"label": "Department", "status": "complete", "groups": departments}
 
+    if data_dir is not None:
+        region_keys = load_region_keys(data_dir)
+        countries.update(build_region_levels(by_country, region_keys, merged_members or {}))
+
+    countries.update(build_regional_series(by_country))
+    add_macroregions(countries, groups)
+
+    for country in NUTS2_COUNTRIES:
+        regions = build_nuts2_groups(country, by_country.get(country, []))
+        if regions:
+            countries[country] = {"default_level": "nuts2", "levels": {
+                "nuts2": {"label": "Statistical region (NUTS 2)", "groups": regions},
+            }}
+
+    # Preserve direct administrative membership even on the blank map,
+    # whose topology deliberately strips all admin1_group attributes.
+    for country in ("SK", "DK"):
+        districts = {}
+        for row in by_country.get(country, []):
+            name = str(row.get("admin1_group") or "").strip()
+            if name:
+                group = districts.setdefault(f"{country}_ADM1_{name}", {"label": name, "feature_ids": []})
+                group["feature_ids"].append(row["id"])
+            elif country == "SK":
+                raise ValueError(f"Missing Slovak regional membership: {row['id']}")
+        if districts:
+            spec = countries.setdefault(country, {"default_level": "admin1", "levels": {}})
+            spec["levels"]["admin1"] = {"label": "Region", "groups": districts,
+                                         "status": "partial" if country == "DK" else "complete"}
+
     # UK NUTS1 presentation stays at its current regional scale, not all of England.
     gb_groups: dict[str, dict] = {}
     for row in by_country.get("GB", []):
         feature_id = str(row.get("id", ""))
-        match = re.fullmatch(r"UK([C-N])[A-Z0-9]{2}", feature_id) or re.fullmatch(r"GB_NUTS1_UK([C-N])", feature_id)
-        if not match: continue
-        letter = match.group(1)
+        # A merged district can span multiple NUTS-2 areas but still have
+        # one unambiguous NUTS-1 region. Require agreement of every source.
+        members = (merged_members or {}).get(feature_id, [feature_id])
+        matches = [re.fullmatch(r"UK([C-N])[A-Z0-9]{2}", member)
+                   or re.fullmatch(r"GB_NUTS1_UK([C-N])", member) for member in members]
+        if not matches or not all(matches):
+            continue
+        letters = {match.group(1) for match in matches}
+        if len(letters) != 1:
+            continue
+        letter = letters.pop()
         record = gb_groups.setdefault("GB_REGION_UK" + letter, {"label": GB_NAMES[letter], "feature_ids": [], "complete": True})
         record["feature_ids"].append(feature_id)
     if gb_groups:
@@ -159,7 +229,10 @@ def build_quick_fill_metadata(
     for country, rows in by_country.items():
         if len(rows) == 1 and country not in countries and not any(key.startswith(country + "_") for key in groups):
             countries[country] = {"parent_available": False, "levels": {}}
-    return {"version": 1, "semantics": "geographic_editing_groups_not_historical_administration", "countries": countries}
+    result = {"version": 1, "semantics": "geographic_editing_groups_not_historical_administration", "countries": countries}
+    if data_dir is not None:
+        result["blank_base_groups"] = build_blank_region_groups(region_keys, groups)
+    return result
 
 
 def load_feature_merge_members(data_dir: Path, through: str | None = None) -> dict[str, list[str]]:

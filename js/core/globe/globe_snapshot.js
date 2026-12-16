@@ -1,4 +1,5 @@
 import { yieldToBackground } from "../background_yield.js";
+import { getPoliticalAggregateIds } from "../renderer/political_aggregate_tiers.js";
 import { getMapDataBoundary } from "../map_data_boundary.js";
 import { BLANK_OWNERLESS_FEATURE_FILL_COLOR } from "../renderer/color_resolution_strategy.js";
 import { PHYSICAL_ATLAS_DETAIL_LAYER } from "../renderer/physical_atlas_lod_policy.js";
@@ -123,6 +124,8 @@ export async function collectGlobeSnapshot(state, helpers, { signal, lightweight
   const reference = getMapDataBoundary(state).reference;
   let neutralizedShell = false;
   const additional = [...atlantropa.land, ...atlantropa.shoal, ...atlantropa.relief];
+  const aggregateIds = getPoliticalAggregateIds(sources.land);
+  const support = [];
   for (const feature of sources.land.concat(additional)) {
     if (performance.now() - sliceStart >= 6) await pause();
     const id = helpers.getFeatureId(feature);
@@ -137,10 +140,11 @@ export async function collectGlobeSnapshot(state, helpers, { signal, lightweight
       && !state.visualOverrides?.[id] && !reference.getScenarioGroupCode(id);
     neutralizedShell ||= neutralShell;
     drawn.add(id);
-    const selectable = !neutralIce && !shell && helpers.isSelectable?.(feature, id) !== false;
-    land.push({
+    const aggregate = aggregateIds.has(id);
+    const selectable = !aggregate && !neutralIce && !shell && helpers.isSelectable?.(feature, id) !== false;
+    (aggregate ? support : land).push({
       id, feature, stroke: true,
-      borders: !neutralIce && !shell,
+      borders: !aggregate && !neutralIce && !shell,
       selectable,
       paintGroupCode: selectable ? helpers.getDisplayOwnerCode?.(feature, id) : undefined,
       landFallback: helpers.landFill,
@@ -150,7 +154,10 @@ export async function collectGlobeSnapshot(state, helpers, { signal, lightweight
     });
   }
   if (!land.length) throw new Error("Empty globe scene.");
+  // Keep unmatched coastline coverage underneath the actual editing units.
+  // An old project can have painted the support feature independently.
   const entries = helpers.orderPoliticalShellUnderlayFirst(land);
+  if (support.length) entries.unshift(...support);
   const landCount = entries.length;
   await pause();
   const { classification, coastMesh } = helpers.getReadyContours();

@@ -4278,16 +4278,48 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "沿共边向外扩选一圈，可跨国界。",
     "en": "Add one ring of parcels sharing a border, including across countries."
   },
-  "Remove last ring": {
-    "zh": "撤回一圈",
-    "en": "Remove last ring"
+  "Inside borders": {
+    "zh": "境内扩一圈",
+    "en": "Inside borders"
+  },
+  "Connected": {
+    "zh": "选同国连片",
+    "en": "Connected"
+  },
+  "Add one ring without crossing any current country border.": {
+    "zh": "从各个已选地块沿共边扩一圈，遇到当前国界就停止。",
+    "en": "Add one ring without crossing any current country border."
+  },
+  "Add all parcels connected to the last pick within its current country.": {
+    "zh": "从最后点选的地块出发，选中当前同属一国且沿共边连通的所有地块。",
+    "en": "Add all parcels connected to the last pick within its current country."
+  },
+  "Extend selection": {
+    "zh": "扩展选区",
+    "en": "Extend selection"
+  },
+  "Undo expansion": {
+    "zh": "撤回扩选",
+    "en": "Undo expansion"
+  },
+  "All connected parcels are already selected.": {
+    "zh": "这片相连的地块已全部选中。",
+    "en": "All connected parcels are already selected."
+  },
+  "No more adjacent parcels inside these borders.": {
+    "zh": "境内没有更多共边地块。",
+    "en": "No more adjacent parcels inside these borders."
+  },
+  "The map changed. Try the selection again.": {
+    "zh": "地图已更新，请重新选择。",
+    "en": "The map changed. Try the selection again."
   },
   "Select parcels": {
     "zh": "选择地块",
     "en": "Select parcels"
   },
   "Added {count} parcels": {
-    "zh": "本圈新增 {count} 块",
+    "zh": "本次新增 {count} 块",
     "en": {
       "one": "Added {count} parcel",
       "other": "Added {count} parcels"
@@ -4424,6 +4456,10 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Select by region": {
     "zh": "按行政区选择",
     "en": "Select by region"
+  },
+  "Original parcel": {
+    "zh": "切分前地块",
+    "en": "Original parcel"
   },
   "{region} · {count} parcels": {
     "zh": "{region} · {count} 块",

@@ -446,13 +446,18 @@ export async function loadLocalizationData({
       };
     }),
   ]);
+  // A successful HTTP response can still contain JSON null or a broken schema.
+  // Keep the usable half and flag every placeholder so callers can retry.
+  const isDictionary = value => !!value && typeof value === "object" && !Array.isArray(value);
+  const validLocales = isDictionary(localeResult.payload?.ui) && isDictionary(localeResult.payload?.geo);
+  const validAliases = isDictionary(geoAliasResult.payload?.alias_to_stable_key);
   return {
     localeLevel: resolved.localeLevel,
-    locales: localeResult.payload || { ui: {}, geo: {} },
-    geoAliases: geoAliasResult.payload || { alias_to_stable_key: {} },
+    locales: validLocales ? localeResult.payload : { ui: {}, geo: {} },
+    geoAliases: validAliases ? geoAliasResult.payload : { alias_to_stable_key: {} },
     resourceMetrics: {
-      locales: localeResult.metrics || null,
-      geoAliases: geoAliasResult.metrics || null,
+      locales: validLocales ? localeResult.metrics || null : { ...localeResult.metrics, failed: true },
+      geoAliases: validAliases ? geoAliasResult.metrics || null : { ...geoAliasResult.metrics, failed: true },
     },
   };
 }

@@ -15,7 +15,7 @@ from shapely.ops import unary_union
 
 from map_builder import config as cfg
 from map_builder.geo.utils import sanitize_polygon_layer as _sanitize_polygon_layer
-from map_builder.geo.utils import ensure_crs, pick_column, smart_island_cull
+from map_builder.geo.utils import ensure_crs, pick_column, simplify_polygon_coverage, smart_island_cull
 from map_builder.io.fetch import fetch_ne_zip, fetch_or_load_geojson
 
 
@@ -193,10 +193,8 @@ def _build_union_feature(
 
 
 def _simplify_output(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
-    out = gdf.copy()
-    out["geometry"] = out.geometry.simplify(
-        cfg.SIMPLIFY_BLR_HYBRID,
-        preserve_topology=True,
+    out = simplify_polygon_coverage(
+        gdf, cfg.SIMPLIFY_BLR_HYBRID, label="Belarus hybrid", simplify_boundary=False, snap_grid=1e-12
     )
     out = _sanitize_polygon_layer(out)
     if out.empty:

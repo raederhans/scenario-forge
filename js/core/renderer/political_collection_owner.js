@@ -2,16 +2,8 @@ import { fragmentCamouflageRules as defaultFragmentCamouflageRules } from "../co
 import { inheritContourCoordinatePrecision } from "../paint_contour_source.js";
 import { getPoliticalGeometrySnapshot, registerPoliticalGeometrySnapshot } from "../political_geometry_store.js";
 
-export const INTERACTIVE_AGGREGATE_TIER_FILTERS = {
-  GB: new Set(["nuts1_basic"]),
-  GR: new Set(["adm1_basic"]),
-};
-
-export function getDetailTier(entity) {
-  const value = entity?.properties?.detail_tier;
-  if (value === null || value === undefined) return "";
-  return String(value).trim();
-}
+import { createAggregateTierFilter, getDetailTier, INTERACTIVE_AGGREGATE_TIER_FILTERS } from "./political_aggregate_tiers.js";
+export { getDetailTier, INTERACTIVE_AGGREGATE_TIER_FILTERS };
 
 export function createPoliticalCollectionOwner({
   state,
@@ -788,23 +780,15 @@ export function createPoliticalCollectionOwner({
     if (!sourceFeatures.length) return finish(fullCollection);
 
     const explicitFeatures = [];
-    const filterStateByCountry = new Map();
+    const aggregates = createAggregateTierFilter({
+      tiers: interactiveAggregateTierFilters, countryOf: getFeatureCountryCodeNormalized,
+      tierOf: readDetailTier, idOf: getFeatureId,
+    });
     for (const feature of sourceFeatures) {
       coverage?.add(feature);
       if (isPoliticalInteractionRenderableFeature(feature, getFeatureId(feature))) {
         explicitFeatures.push(feature);
-        const countryCode = getFeatureCountryCodeNormalized(feature);
-        const blockedTiers = interactiveAggregateTierFilters[countryCode];
-        if (countryCode && blockedTiers?.size) {
-          const tier = readDetailTier(feature).toLowerCase();
-          let entry = filterStateByCountry.get(countryCode);
-          if (!entry) {
-            entry = { blockedTiers, hasLeaf: false, hasBlocked: false };
-            filterStateByCountry.set(countryCode, entry);
-          }
-          if (blockedTiers.has(tier)) entry.hasBlocked = true;
-          else if (String(feature?.properties?.__source || "primary") === "detail") entry.hasLeaf = true;
-        }
+        aggregates.add(feature);
       }
       yield;
     }
@@ -813,18 +797,13 @@ export function createPoliticalCollectionOwner({
       : { type: "FeatureCollection", features: explicitFeatures };
     if (!explicitFeatures.length) return finish(explicitCollection);
 
-    const activeFilters = new Map();
-    for (const [code, entry] of filterStateByCountry) {
-      if (entry.hasLeaf && entry.hasBlocked) activeFilters.set(code, entry);
-      yield;
-    }
-    if (!activeFilters.size && !fragmentCamouflageRuleEntries.length) return finish(explicitCollection);
+    const aggregateIds = aggregates.finish();
+    if (!aggregateIds.size && !fragmentCamouflageRuleEntries.length) return finish(explicitCollection);
     const features = [];
     let changed = false;
     let filtered = false;
     for (const feature of explicitFeatures) {
-      const entry = activeFilters.size ? activeFilters.get(getFeatureCountryCodeNormalized(feature)) : null;
-      if (entry?.blockedTiers.has(readDetailTier(feature).toLowerCase())) {
+      if (aggregateIds.size && aggregateIds.has(getFeatureId(feature))) {
         changed = true;
         filtered = true;
       } else {

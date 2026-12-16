@@ -26,16 +26,34 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
   function pack(value, { minCoordinateCount = 16_384, includeTopologyArcs = false, shareReferences = false } = {}) {
     let coordinateCount = 0, lengthCount = 0, valid = true;
     const counted = new Map();
+    // Both passes visit arrays in wire order. Record [reference offset, target]
+    // pairs on the first pass so writing needs no second identity map.
+    const references = [];
     function count(array, depth, record = true) {
       if (!Array.isArray(array)) { valid = false; return; }
-      const previousDepths = shareReferences ? (counted.get(array) || 0) : 0;
-      if (record) lengthCount += previousDepths ? 2 : 1;
-      if (previousDepths & (1 << depth)) return;
-      if (shareReferences) counted.set(array, previousDepths | (1 << depth));
-      const firstWrite = record && !previousDepths;
+      if (shareReferences) {
+        // Four low bits track validated depths (1–4). Keep the first length
+        // offset above those bits without truncating it to a signed int32.
+        const entry = counted.get(array);
+        const bit = 1 << (depth - 1);
+        if (entry !== undefined) {
+          if (record) {
+            references.push(lengthCount, Math.floor(entry / 16));
+            lengthCount += 2;
+          }
+          if (entry & bit) return;
+          // Revalidate a shared array used at a different depth, without
+          // counting its children again or emitting nested references.
+          counted.set(array, entry + bit);
+          record = false;
+        } else {
+          counted.set(array, lengthCount * 16 + bit);
+        }
+      }
+      if (record) lengthCount += 1;
       for (let index = 0; index < array.length; index += 1) {
-        if (depth > 1) count(array[index], depth - 1, firstWrite);
-        else if (typeof array[index] === "number") { if (firstWrite) coordinateCount += 1; }
+        if (depth > 1) count(array[index], depth - 1, record);
+        else if (typeof array[index] === "number") { if (record) coordinateCount += 1; }
         else valid = false;
       }
     }
@@ -47,15 +65,14 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
     const coordinates = new Float64Array(coordinateCount);
     const lengths = new Uint32Array(lengthCount);
     counted.clear();
-    const written = new Map();
-    let coordinateOffset = 0, lengthOffset = 0;
+    let coordinateOffset = 0, lengthOffset = 0, ref = 0;
     function write(array, depth) {
-      if (shareReferences && written.has(array)) {
+      if (shareReferences && references[ref] === lengthOffset) {
         lengths[lengthOffset++] = referenceLength;
-        lengths[lengthOffset++] = written.get(array);
+        lengths[lengthOffset++] = references[ref + 1];
+        ref += 2;
         return;
       }
-      if (shareReferences) written.set(array, lengthOffset);
       lengths[lengthOffset++] = array.length;
       if (depth === 1) {
         for (let i = 0; i < array.length; i += 1) coordinates[coordinateOffset++] = array[i];
@@ -73,20 +90,33 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
       transferables: [coordinates.buffer, lengths.buffer],
     };
   }
-  function unpack(payload) {
+  function createReader(payload) {
     if (payload?.encoding !== "geo-f64-v1" && payload?.encoding !== "geo-f64-v2" && payload?.encoding !== "geo-f64-v3") throw new Error("Unsupported geometry transport encoding.");
     const { coordinates, lengths } = payload;
     const shared = payload.encoding === "geo-f64-v3";
-    const arrays = new Map();
+    // v3 targets are dense indices into lengths, not object identities.
+    // Preserve root placeholders created before asynchronous traversal.
+    const arrays = shared ? new Array(lengths.length) : null;
     function read(depth, cursor) {
       const offset = cursor[1];
       const length = lengths[cursor[1]++];
-      if (shared && length === referenceLength) return arrays.get(lengths[cursor[1]++]);
-      const array = new Array(length);
-      if (shared) arrays.set(offset, array);
+      if (shared && length === referenceLength) return arrays[lengths[cursor[1]++]];
+      const existing = shared && arrays[offset];
+      if (!existing && depth === 1 && length === 2) {
+        const point = [coordinates[cursor[0]++], coordinates[cursor[0]++]];
+        if (shared) arrays[offset] = point;
+        return point;
+      }
+      const array = existing || new Array(length);
+      if (existing) array.length = length;
+      if (shared) arrays[offset] = array;
       for (let i = 0; i < array.length; i += 1) array[i] = depth === 1 ? coordinates[cursor[0]++] : read(depth - 1, cursor);
       return array;
     }
+    return { shared, arrays, read };
+  }
+  function unpack(payload) {
+    const { shared, read } = createReader(payload);
     return mapGeometry(payload.value, (geometry, depth) => ({ ...geometry, coordinates: read(depth, [...geometry.coordinates]) }), shared ? payload.includeTopologyArcs : payload.encoding === "geo-f64-v2");
   }
   function yieldToBackground() {
@@ -96,10 +126,8 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
     return new Promise((resolve) => setTimeout(resolve, 0));
   }
   async function unpackAsync(payload, { yieldControl = yieldToBackground, nowMs = () => performance.now(), sliceBudgetMs = 6 } = {}) {
-    if (payload?.encoding !== "geo-f64-v1" && payload?.encoding !== "geo-f64-v2" && payload?.encoding !== "geo-f64-v3") throw new Error("Unsupported geometry transport encoding.");
-    const { coordinates, lengths } = payload;
-    const shared = payload.encoding === "geo-f64-v3";
-    const arrays = new Map();
+    const { shared, arrays, read } = createReader(payload);
+    const { lengths } = payload;
     const tasks = [];
     let sliceStartedAt = nowMs();
     const result = mapGeometry(payload.value, (geometry, depth) => {
@@ -107,22 +135,12 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
       if (shared) {
         const start = geometry.coordinates[1];
         const offset = lengths[start] === referenceLength ? lengths[start + 1] : start;
-        if (!arrays.has(offset)) arrays.set(offset, decoded.coordinates);
-        decoded.coordinates = arrays.get(offset);
+        arrays[offset] ??= decoded.coordinates;
+        decoded.coordinates = arrays[offset];
       }
       tasks.push({ decoded, depth, cursor: [...geometry.coordinates] });
       return decoded;
     }, shared ? payload.includeTopologyArcs : payload.encoding === "geo-f64-v2");
-    function read(depth, cursor) {
-      const offset = cursor[1];
-      const length = lengths[cursor[1]++];
-      if (shared && length === referenceLength) return arrays.get(lengths[cursor[1]++]);
-      const array = (shared && arrays.get(offset)) || new Array(length);
-      array.length = length;
-      if (shared) arrays.set(offset, array);
-      for (let i = 0; i < array.length; i += 1) array[i] = depth === 1 ? coordinates[cursor[0]++] : read(depth - 1, cursor);
-      return array;
-    }
     for (const { decoded, depth, cursor } of tasks) {
       if (decoded.type === "MultiLineString") {
         const lines = decoded.coordinates;
@@ -130,8 +148,8 @@ var SCENARIO_FORGE_GEOMETRY_TRANSFER_CODEC_SHARED = globalThis.__scenarioForgeGe
         const reference = shared && length === referenceLength;
         if (reference) cursor[1] += 1;
         else lines.length = length;
-        for (let i = 0; i < lines.length; i += 1) {
-          if (!reference) lines[i] = read(depth - 1, cursor);
+        for (let i = 0; !reference && i < lines.length; i += 1) {
+          lines[i] = read(depth - 1, cursor);
           if (nowMs() - sliceStartedAt >= sliceBudgetMs) {
             await yieldControl();
             sliceStartedAt = nowMs();

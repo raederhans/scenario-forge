@@ -232,7 +232,7 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
       const hit = getHitFromEvent(event, { enableSnap: false, snapPx: 0, eventType: "click" });
       const feature = hit?.targetType === "land" && state.landIndex.get(hit.id);
       queueTooltipUpdate({ visible: false });
-      territory.pick(feature ? { id: hit.id, feature } : null, event);
+      territory.pick(feature ? { id: hit.id, feature, coordinates: services.getMapLonLatFromEvent(event) } : null, event);
       return;
     }
     const facilityHit = getHoveredFacilityEntryFromEvent(event);

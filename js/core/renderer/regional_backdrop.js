@@ -1,6 +1,7 @@
 import { getScenarioRegion, hidesRegionalBackdrop, isRegionalScenario } from "../scenario/scenario_region.js";
 import { getContextTopologyObjectStamp, getStartupContextCollection } from "../state/context_layer_revision.js";
 import { getDefaultBorderWorkerSources } from "./border_mesh_queries.js";
+import { usesScenarioPoliticalBorders } from "../scenario/political_detail.js";
 import { createContourPolygonQuery, packContourPolygons } from "./paint_contour_water_mask.js";
 import { isLakeRegion } from "./effective_water_regions.js";
 
@@ -89,11 +90,11 @@ export function clipRegionalLakeOutline(state, surface, clipLand, path, parts) {
 }
 
 export function selectPoliticalBorderTopology(state, globalTopology) {
-  return isRegionalScenario(state.activeScenarioManifest) ? state.scenarioRuntimeTopologyData : globalTopology;
+  return usesScenarioPoliticalBorders(state) ? state.scenarioRuntimeTopologyData : globalTopology;
 }
 
 export function getPoliticalBorderSources(state) {
-  return isRegionalScenario(state.activeScenarioManifest)
+  return usesScenarioPoliticalBorders(state)
     ? [{ key: "detail", topology: state.scenarioRuntimeTopologyData }]
     : getDefaultBorderWorkerSources(state);
 }

@@ -506,7 +506,7 @@ def apply_quick_fill(through: str | None = None) -> None:
 
     def transform(hierarchy: dict) -> dict:
         return {**hierarchy, "quick_fill": build_quick_fill_metadata(
-            hierarchy, properties, load_crosswalk(DATA), load_feature_merge_members(DATA, through))}
+            hierarchy, properties, load_crosswalk(DATA), load_feature_merge_members(DATA, through), data_dir=DATA)}
 
     rewrite(DATA / "hierarchy.json", transform)
 

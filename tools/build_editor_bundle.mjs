@@ -49,8 +49,8 @@ const rebaseMetaUrlPlugin = (stats) => ({
   },
 });
 
-const publishedPopulationTilesPlugin = (appRoot) => ({
-  name: "published-population-tiles",
+const publishedRuntimeAssetsPlugin = (appRoot) => ({
+  name: "published-runtime-assets",
   setup(build) {
     build.onLoad({ filter: /[/\\](?:CATALOG|runtime_asset_registry)\.json$/ }, async ({ path: sourcePath }) => {
       const name = path.basename(sourcePath);
@@ -65,6 +65,9 @@ const publishedPopulationTilesPlugin = (appRoot) => ({
         source.entries = source.entries.map((entry) => entry.role === "population_spatial_tile"
           ? bySourceUrl.get(entry.url) : entry);
       } else {
+        // The shared geometry URLs are generated after the source registry
+        // is checked in. Ship the same verified choices as the raw modules.
+        if (published.topology_delivery_v2) source.topology_delivery_v2 = published.topology_delivery_v2;
         for (const [key, asset] of Object.entries(source.assets)) {
           if (asset.role === "population_spatial_tile") source.assets[key] = published.assets[key];
         }
@@ -94,7 +97,7 @@ export async function buildEditorBundle({ appRoot, minify = true, sourcemap = fa
     logLevel: "warning",
     // data_service.js loads its data modules (city lights) through a computed import()
     // specifier, which esbuild leaves alone; they load from the raw js/ tree at runtime.
-    plugins: [rebaseMetaUrlPlugin(stats), publishedPopulationTilesPlugin(appRoot)],
+    plugins: [rebaseMetaUrlPlugin(stats), publishedRuntimeAssetsPlugin(appRoot)],
   });
   const outputs = Object.entries(result.metafile.outputs)
     .filter(([file]) => file.endsWith(".js"))

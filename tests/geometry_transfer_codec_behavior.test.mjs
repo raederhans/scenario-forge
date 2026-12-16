@@ -77,3 +77,53 @@ test("v3 preserves shared rings, lines and geometry roots without merging equal 
     assert.notEqual(result.line.coordinates[0], result.line.coordinates[1]);
   }
 });
+
+test("v3 wire offsets target the first array across mixed references and dimensions", async () => {
+  const point = [1.0000000000000002, -0];
+  const line = [point, [3, 4, 5], point];
+  const input = [
+    { type: "LineString", coordinates: line },
+    { type: "MultiLineString", coordinates: [line, [point, [6, 7]]] },
+    { type: "Point", coordinates: point },
+    { type: "LineString", coordinates: line },
+  ];
+  const { payload, transferables } = pack(input, { shareReferences: true, minCoordinateCount: 0 });
+  const wire = structuredClone(payload, { transfer: transferables });
+  const ref = 0xFFFFFFFF;
+  assert.deepEqual(wire.lengths, new Uint32Array([
+    3, 2, 3, ref, 1,
+    2, ref, 0, 2, ref, 1, 2,
+    ref, 1, ref, 0,
+  ]));
+  assert.deepEqual(wire.coordinates, new Float64Array([...point, 3, 4, 5, 6, 7]));
+  assert.deepEqual(wire.value.map(g => g.coordinates), [[0, 0], [5, 5], [7, 12], [7, 14]]);
+  for (const output of [unpack(wire), await unpackAsync(wire, { sliceBudgetMs: 0, yieldControl: () => {} })]) {
+    assert.deepEqual(output, input);
+    assert.equal(output[0].coordinates, output[1].coordinates[0]);
+    assert.equal(output[0].coordinates, output[3].coordinates);
+    assert.equal(output[0].coordinates[0], output[2].coordinates);
+    assert.equal(output[1].coordinates[1][0], output[2].coordinates);
+    assert.notEqual(output[2].coordinates, point);
+  }
+});
+
+test("v3 revalidates shared arrays at each depth before choosing binary transport", async () => {
+  const options = { shareReferences: true, minCoordinateCount: 0 };
+  const shared = [[]];
+  const input = [
+    { type: "MultiLineString", coordinates: shared },
+    { type: "LineString", coordinates: shared },
+    { type: "Point", coordinates: [1, 2] },
+    { type: "Polygon", coordinates: shared },
+  ];
+  const { payload } = pack(input, options);
+  for (const output of [unpack(payload), await unpackAsync(payload)]) {
+    assert.deepEqual(output, input);
+    assert.equal(output[0].coordinates, output[1].coordinates);
+    assert.equal(output[0].coordinates, output[3].coordinates);
+  }
+  shared[0].push([3, 4]);
+  const fallback = pack(input, options);
+  assert.equal(fallback.payload, input);
+  assert.deepEqual(fallback.transferables, []);
+});

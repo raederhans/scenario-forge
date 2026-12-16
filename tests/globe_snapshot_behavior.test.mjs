@@ -59,6 +59,27 @@ test("globe combines global sources and resolved paints instead of the current v
   assert.equal((await collectGlobeSnapshot(state, helpers)).entries[0].fillColor, "#ff00aa");
 });
 
+test("complete navigation keeps supporting regions beneath their editable leaves and preserves Mount Athos", async () => {
+  const { state, helpers, sources } = harness();
+  const detail = (id, code, tier = "") => {
+    const f = feature(id);
+    Object.assign(f.properties, { cntr_code: code, detail_tier: tier, __source: "detail" });
+    return f;
+  };
+  const athos = detail("GR_ADM1_GRC-2992", "GR", "adm1_basic");
+  const county = detail("UKD35", "UK");
+  const region = detail("GB_NUTS1_UKD", "GB", "nuts1_basic");
+  const province = detail("GR_ADM1_GRC-2991", "GR", "adm1_basic");
+  const greekLeaf = detail("EL524", "EL");
+  sources.political = [{ features: [county, greekLeaf, region, province, athos] }];
+  const view = await collectGlobeSnapshot(state, helpers);
+  assert.deepEqual(view.entries.slice(0, 2).map(e => e.id), ["GB_NUTS1_UKD", "GR_ADM1_GRC-2991"]);
+  assert.ok(view.entries.slice(0, 2).every(entry => !entry.selectable && !entry.borders));
+  assert.deepEqual(view.entries.filter(e => e.selectable).map(e => e.id), ["UKD35", "EL524", "GR_ADM1_GRC-2992", "shelf"]);
+  sources.political = [{ features: [athos, region, province] }];
+  assert.ok((await collectGlobeSnapshot(state, helpers)).entries.slice(0, 3).every(entry => entry.selectable));
+});
+
 test("missing, cancelled and stale worlds are never returned as successful bakes", async () => {
   const { state, helpers, sources } = harness();
   const run = signal => collectGlobeSnapshot(state, helpers, { signal });

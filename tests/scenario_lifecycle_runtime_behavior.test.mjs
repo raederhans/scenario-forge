@@ -5,6 +5,8 @@ import { createScenarioApplyPipeline } from "../js/core/scenario/scenario_apply_
 import { captureScenarioReadinessState } from "../js/core/state/actions/scenario_readiness_actions.js";
 import { state as appState } from "../js/core/state.js";
 import { resolveScenarioShellOwnerCode } from "../js/core/scenario/scenario_shell_overlay.js";
+import { getPoliticalBorderSources, selectPoliticalBorderTopology } from "../js/core/renderer/regional_backdrop.js";
+import { createDeferredDetailPromotionOwner } from "../js/bootstrap/deferred_detail_promotion.js";
 
 test("scenario shell explicit hints outrank inferred neighbor majority", () => {
   const ownerVotes = new Map([
@@ -166,6 +168,121 @@ function createScenarioApplyBundleForRuntimeTest(scenarioId = "sample") {
     runtimeTopologyPayload: createRenderableScenarioTopology(),
   };
 }
+
+function completeWorldBundle() {
+  const bundle = createScenarioApplyBundleForRuntimeTest("modern_world");
+  bundle.manifest.runtime_topology_url = "data/scenarios/modern_world/runtime_topology.topo.pgeom.gz";
+  bundle.manifest.summary = { feature_count: 1000 };
+  bundle.runtimeTopologyPayload.arcs = [[[0, 0], [0, 1], [1, 0], [0, 0]]];
+  bundle.runtimeTopologyPayload.objects.political.geometries = Array.from({ length: 1000 }, (_, index) =>
+    ({ type: "Polygon", properties: { id: "AAA-" + (index + 1) }, arcs: [[0]] }));
+  return bundle;
+}
+
+test("complete standalone maps supply their own detail and borders without replacing the base map", async () => {
+  for (const mapMode of ["blank", "political"]) {
+    const model = createBaseState({ topologyBundleMode: "single", topologyDetail: null, detailDeferred: true });
+    const bundle = completeWorldBundle();
+    const pipeline = createApplyPipelineForRuntimeTest(model, {
+      getScenarioMapSemanticMode: () => mapMode,
+      prepareScenarioDetailTopologyState: () => assert.fail("downloaded an unused global topology"),
+      hasUsablePoliticalTopology: () => false, scenarioNeedsDetailTopology: () => true,
+    });
+    const staged = await pipeline.prepareScenarioApplyState(bundle, { syncPalette: false });
+    const patch = staged.scenarioReadinessPatch;
+    assert.equal(patch.topologyBundleMode, "composite");
+    assert.equal(patch.topologyDetail, null);
+    assert.equal(patch.detailPromotionCompleted, true);
+    assert.equal(patch.detailDeferred, false);
+    assert.equal(model.topologyBundleMode, "single");
+    const state = { ...model, ...patch, activeScenarioId: bundle.manifest.scenario_id,
+      activeScenarioManifest: bundle.manifest, scenarioRuntimeTopologyData: bundle.runtimeTopologyPayload };
+    const primary = createRenderableScenarioTopology();
+    assert.equal(selectPoliticalBorderTopology(state, primary), bundle.runtimeTopologyPayload);
+    const sources = getPoliticalBorderSources(state);
+    assert.equal(sources.length, 1);
+    assert.equal(sources[0].topology, bundle.runtimeTopologyPayload);
+    state.activeScenarioId = "";
+    assert.equal(selectPoliticalBorderTopology(state, primary), primary);
+  }
+});
+
+test("partial and explicitly sourced scenarios retain the detail loading fallback", async () => {
+  for (const change of [
+    bundle => { bundle.manifest.summary.feature_count++; },
+    bundle => { bundle.manifest.detail_source = "na_v1"; },
+    bundle => { bundle.runtimeTopologyPayload.arcs = []; },
+    bundle => { delete bundle.manifest.runtime_topology_url; },
+  ]) {
+    const bundle = completeWorldBundle();
+    change(bundle);
+    const model = createBaseState();
+    let calls = 0;
+    const pipeline = createApplyPipelineForRuntimeTest(model, {
+      prepareScenarioDetailTopologyState: async () => {
+        calls++;
+        return { detailPromoted: true, scenarioReadinessPatch: captureScenarioReadinessState(model).values };
+      },
+    });
+    await pipeline.prepareScenarioApplyState(bundle, { syncPalette: false });
+    assert.equal(calls, 1);
+  }
+});
+
+test("clearing a standalone scene drops its decoded parcels before rebuilding the base map", () => {
+  const bundle = completeWorldBundle();
+  const baseline = createRenderableScenarioTopology();
+  const model = createBaseState({
+    activeScenarioId: bundle.manifest.scenario_id, activeScenarioManifest: bundle.manifest,
+    topologyBundleMode: "composite", topologyDetail: null, detailPromotionCompleted: true,
+    runtimePoliticalTopology: bundle.runtimeTopologyPayload, scenarioRuntimeTopologyData: bundle.runtimeTopologyPayload,
+    defaultRuntimePoliticalTopology: baseline,
+    runtimePoliticalFeatureCollectionSeed: { features: [{ id: "previous" }] },
+    runtimePoliticalMetaSeed: { featureIds: ["previous"] },
+  });
+  let refreshed = false;
+  createLifecycleRuntime(model, { runPostScenarioClearEffects() {
+    refreshed = true;
+    assert.equal(model.runtimePoliticalTopology, baseline);
+    assert.equal(model.runtimePoliticalFeatureCollectionSeed, null);
+    assert.equal(model.runtimePoliticalMetaSeed, null);
+  } }).clearActiveScenario();
+  assert.equal(refreshed, true);
+  assert.equal(model.detailDeferred, true);
+});
+
+test("deferred promotion accepts a complete active scenario but restores independent detail on exit", async t => {
+  const bundle = completeWorldBundle();
+  const model = createBaseState({
+    activeScenarioId: bundle.manifest.scenario_id, activeScenarioManifest: bundle.manifest,
+    topologyBundleMode: "single", topologyDetail: null, detailDeferred: true,
+    runtimePoliticalTopology: bundle.runtimeTopologyPayload, scenarioRuntimeTopologyData: bundle.runtimeTopologyPayload,
+  });
+  const previous = appState.scenarioDataHealth;
+  t.after(() => { appState.scenarioDataHealth = previous; });
+  const detail = createRenderableScenarioTopology();
+  const base = createRenderableScenarioTopology();
+  let loads = 0;
+  const owner = createDeferredDetailPromotionOwner({ runtimeState: model, helpers: {
+    loadDetailBundle: async ({ includeRuntimePolitical }) => {
+      loads++;
+      return { topologyDetail: detail, runtimePoliticalTopology: includeRuntimePolitical ? base : null };
+    },
+    yieldToInput: async () => {},
+  } });
+  assert.equal(await owner.ensureDetailTopologyReady({ applyMapData: false }), true);
+  assert.equal(model.topologyBundleMode, "composite");
+  assert.equal(model.detailPromotionCompleted, true);
+  assert.equal(loads, 0);
+  Object.assign(model, { activeScenarioId: "", activeScenarioManifest: null, topologyBundleMode: "single",
+    topologyDetail: null, runtimePoliticalTopology: null, scenarioRuntimeTopologyData: null,
+    detailDeferred: true, detailPromotionCompleted: false });
+  assert.equal(await owner.ensureDetailTopologyReady({ applyMapData: false }), true);
+  assert.equal(model.topologyDetail, detail);
+  assert.equal(model.runtimePoliticalTopology, base, "exiting after a skipped load must restore the same base parcels");
+  assert.equal(model.defaultRuntimePoliticalTopology, base);
+  assert.equal(loads, 1);
+});
 
 test("default activation rollback restores localization, audit, and blank defaults with absent-key semantics", async () => {
   const model = createBaseState({

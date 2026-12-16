@@ -7,6 +7,7 @@ import geopandas as gpd
 import pandas as pd
 
 from map_builder import config as cfg
+from map_builder.geo.utils import simplify_polygon_coverage
 from map_builder.io.fetch import fetch_or_load_geojson
 
 
@@ -68,8 +69,8 @@ def apply_poland_replacement(main_gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     print(f"   [Poland Clean] Removed {before_count - after_count} oversized artifact(s).")
     pl_gdf = pl_gdf.drop(columns=["temp_area_km2"])
     pl_gdf = pl_gdf[["id", "name", "cntr_code", "geometry"]].copy()
-    pl_gdf["geometry"] = pl_gdf.geometry.simplify(
-        tolerance=cfg.SIMPLIFY_NUTS3, preserve_topology=True
+    pl_gdf = simplify_polygon_coverage(
+        pl_gdf, cfg.SIMPLIFY_NUTS3, label="Poland counties", simplify_boundary=False
     )
 
     combined = pd.concat([base, pl_gdf], ignore_index=True)

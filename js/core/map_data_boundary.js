@@ -1,4 +1,4 @@
-import { getCountryCode, getFeatureId } from "./feature_identity.js";
+import { getCountryCode, getFeatureId, isFallbackParcelId } from "./feature_identity.js";
 import { normalizeCountryCodeAlias } from "./country_code_aliases.js";
 
 // P2 boundary, not a second store. Reference queries expose only detached scalar
@@ -78,7 +78,7 @@ export function getMapDataBoundary(source) {
       const props = feature?.properties || {};
       if (text(props.detail_tier).toLowerCase() === "antarctic_sector") return "";
       const direct = getScenarioGroupCode(id);
-      const shell = id.toUpperCase().includes("_FB_")
+      const shell = isFallbackParcelId(id)
         || text(props.name).toLowerCase().includes("shell fallback");
       const shellCode = normalizeCode(ownValue(source.scenarioAutoShellOwnerByFeatureId, id)
         || props.scenario_shell_owner_hint || props.scenario_shell_controller_hint);

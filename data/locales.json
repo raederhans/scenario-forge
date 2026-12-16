@@ -293986,6 +293986,10 @@
       "en": "Add Hovered",
       "zh": "添加悬停项"
     },
+    "Add all parcels connected to the last pick within its current country.": {
+      "en": "Add all parcels connected to the last pick within its current country.",
+      "zh": "从最后点选的地块出发，选中当前同属一国且沿共边连通的所有地块。"
+    },
     "Add brush": {
       "en": "Add brush",
       "zh": "添加笔刷"
@@ -294017,6 +294021,10 @@
     "Add one ring of parcels sharing a border, including across countries.": {
       "en": "Add one ring of parcels sharing a border, including across countries.",
       "zh": "沿共边向外扩选一圈，可跨国界。"
+    },
+    "Add one ring without crossing any current country border.": {
+      "en": "Add one ring without crossing any current country border.",
+      "zh": "从各个已选地块沿共边扩一圈，遇到当前国界就停止。"
     },
     "Add parent group": {
       "en": "Add parent group",
@@ -294077,7 +294085,7 @@
         "one": "Added {count} parcel",
         "other": "Added {count} parcels"
       },
-      "zh": "本圈新增 {count} 块"
+      "zh": "本次新增 {count} 块"
     },
     "Added {count} units.": {
       "en": {
@@ -294253,6 +294261,10 @@
     "All caps": {
       "en": "All caps",
       "zh": "全大写"
+    },
+    "All connected parcels are already selected.": {
+      "en": "All connected parcels are already selected.",
+      "zh": "这片相连的地块已全部选中。"
     },
     "All divisions": {
       "en": "All divisions",
@@ -296371,6 +296383,10 @@
       "en": "Congo Lake",
       "zh": "刚果湖"
     },
+    "Connected": {
+      "en": "Connected",
+      "zh": "选同国连片"
+    },
     "Connected parcels of the same color": {
       "en": "Connected parcels of the same color",
       "zh": "当前颜色相同且相连的地块"
@@ -298414,6 +298430,10 @@
       "en": "Expose port names only when the current zoom can carry them cleanly.",
       "zh": "仅在当前缩放能清晰承载时显示港口名称。"
     },
+    "Extend selection": {
+      "en": "Extend selection",
+      "zh": "扩展选区"
+    },
     "Extra": {
       "en": "Extra",
       "zh": "额外"
@@ -299503,6 +299523,10 @@
     "Insert graphic vertex": {
       "en": "Insert graphic vertex",
       "zh": "插入作战图形顶点"
+    },
+    "Inside borders": {
+      "en": "Inside borders",
+      "zh": "境内扩一圈"
     },
     "Inspect": {
       "en": "Inspect",
@@ -301575,6 +301599,10 @@
       "en": "No more adjacent land parcels.",
       "zh": "没有更多共边的陆地地块。"
     },
+    "No more adjacent parcels inside these borders.": {
+      "en": "No more adjacent parcels inside these borders.",
+      "zh": "境内没有更多共边地块。"
+    },
     "No new annotations.": {
       "en": "No new annotations.",
       "zh": "没有新增标注。"
@@ -302158,6 +302186,10 @@
     "Original names": {
       "en": "Original names",
       "zh": "原文名称"
+    },
+    "Original parcel": {
+      "en": "Original parcel",
+      "zh": "切分前地块"
     },
     "Other": {
       "en": "Other",
@@ -303692,10 +303724,6 @@
     "Remove divisions": {
       "en": "Remove divisions",
       "zh": "移除部队"
-    },
-    "Remove last ring": {
-      "en": "Remove last ring",
-      "zh": "撤回一圈"
     },
     "Remove member": {
       "en": "Remove member",
@@ -306388,6 +306416,10 @@
       "en": "The map changed. Review the updated merge report.",
       "zh": "地图已更改，请重新核对合并报告。"
     },
+    "The map changed. Try the selection again.": {
+      "en": "The map changed. Try the selection again.",
+      "zh": "地图已更新，请重新选择。"
+    },
     "The map is not ready. Wait for it to load and try again.": {
       "en": "The map is not ready. Wait for it to load and try again.",
       "zh": "地图数据尚未就绪，请在加载完成后重试。"
@@ -307099,6 +307131,10 @@
     "Undo applied": {
       "en": "Undo applied",
       "zh": "已撤销"
+    },
+    "Undo expansion": {
+      "en": "Undo expansion",
+      "zh": "撤回扩选"
     },
     "Undo pick": {
       "en": "Undo pick",

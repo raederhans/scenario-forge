@@ -189,12 +189,22 @@ class PagesDistStartupShellTest(unittest.TestCase):
                         self.assertIn(f"app/{value}", dist_paths)
                 detail_manifest_url = manifest.get("detail_chunk_manifest_url")
                 if isinstance(detail_manifest_url, str) and detail_manifest_url:
-                    detail_manifest = json.loads((PAGES_DIST_ROOT / "app" / detail_manifest_url).read_text(encoding="utf-8"))
+                    detail_path = PAGES_DIST_ROOT / "app" / detail_manifest_url
+                    raw = detail_path.read_bytes()
+                    detail_manifest = json.loads(gzip.decompress(raw) if detail_path.suffix == ".gz" else raw)
                     for chunk in detail_manifest.get("chunks", []):
                         chunk_url = chunk.get("url") if isinstance(chunk, dict) else ""
                         if isinstance(chunk_url, str) and chunk_url:
                             checked_urls += 1
                             self.assertIn(f"app/{chunk_url}", dist_paths)
+                            alternative = chunk.get("political_topology_v2")
+                            if alternative:
+                                checked_urls += 1
+                                self.assertIn(f"app/{alternative['url']}", dist_paths)
+                                self.assertEqual(alternative["base_sha256"], chunk["sha256"])
+                                compressed = (PAGES_DIST_ROOT / "app" / alternative["url"]).read_bytes()
+                                self.assertEqual(len(compressed), alternative["byte_size"])
+                                self.assertEqual(hashlib.sha256(compressed).hexdigest(), alternative["sha256"])
                 if manifest.get("startup_bundle_url_en"):
                     self.assertEqual(manifest["startup_bundle_url_en"], manifest["startup_bundle_url_zh"])
                     bundles = list((PAGES_DIST_ROOT / manifest_path).parent.glob("startup.bundle.*"))

@@ -21,7 +21,9 @@ import {
   loadDetailTopologyViaWorker,
   shouldUseStartupWorker,
 } from "./startup_worker_client.js";
+import "./political_chunk_binary_shared.js";
 import {
+  RUNTIME_ASSET_REGISTRY,
   resolveDataAssetUrl,
 } from "./runtime_asset_registry.js";
 export {
@@ -178,6 +180,49 @@ function shouldDeferDetailLoad(renderProfile) {
   return false;
 }
 
+// These sidecars are opt-in at the Pages boundary. Keep source checkouts,
+// custom URLs and clients with stale registries on their original JSON paths.
+function sharedTopologyVariant(url) {
+  const variant = RUNTIME_ASSET_REGISTRY.topology_delivery_v2?.[url];
+  if (!variant || (url !== DETAIL_SOURCES.na_v2 && url !== "data/europe_topology.runtime_political_v1.json")
+      || !globalThis.__scenarioForgePoliticalChunkBinaryShared?.supportsGrid
+      || !globalThis.__scenarioForgeJsonResourceDecoderShared?.verifiesSharedTopology
+      || typeof globalThis.fetch !== "function" || typeof globalThis.DecompressionStream !== "function"
+      || !globalThis.crypto?.subtle || variant.data_format !== "political-topology-v2"
+      || variant.encoding !== "gzip" || !/^[a-f0-9]{64}$/.test(variant.decoded_sha256)
+      || !/^[a-f0-9]{64}$/.test(variant.sha256) || !/^[a-f0-9]{64}$/.test(variant.base_sha256)
+      || !Number.isSafeInteger(variant.byte_size) || variant.byte_size <= 0
+      || !Number.isSafeInteger(variant.decoded_byte_size) || variant.decoded_byte_size <= 0
+      || variant.url !== url.slice(0, -".json".length) + "." + variant.decoded_sha256 + ".v2.pgeom.gz") return null;
+  return variant;
+}
+
+async function loadSharedTopology(url, label, d3Client, useWorker = false) {
+  const variant = sharedTopologyVariant(url);
+  if (!variant) return null;
+  try {
+    if (useWorker) {
+      const result = await loadDetailTopologyViaWorker({ topologyUrl: variant.url });
+      // A cached worker can understand PGT2 but predate integrity checks.
+      if (result.metrics?.verifiedSha256 !== variant.decoded_sha256) throw new Error("Unverified worker topology.");
+      return { topology: result.topology, metrics: { ...result.metrics, worker: true } };
+    }
+    const { payload, metrics } = await loadMeasuredJsonResource(variant.url, {
+      d3Client, label, decodeBinary: globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(variant.url),
+    });
+    return { topology: payload, metrics: { ...metrics, featureCount: getPoliticalGeometryCount(payload) } };
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    console.warn(`[data_loader] Shared topology unavailable, using ${url}.`, error);
+    return null;
+  }
+}
+
+async function loadRuntimePolitical(d3Client, url) {
+  const result = await loadSharedTopology(url, "runtime_political", d3Client);
+  return result ? result.topology : d3Client.json(resolveDataUrl(url));
+}
+
 async function loadTopologyUrlWithMetrics(d3Client, url, label) {
   const { payload: topology, metrics } = await loadMeasuredJsonResource(url, {
     d3Client,
@@ -199,12 +244,15 @@ async function loadTopologyUrlWithMetrics(d3Client, url, label) {
 // parses it and transfers the arcs as buffers. Any worker failure falls back to
 // the main-thread load, so the worker only changes where the work happens.
 async function loadDetailTopologyUrl(d3Client, url, label) {
+  const shared = await loadSharedTopology(url, label, d3Client, shouldUseStartupWorker());
+  if (shared) return shared;
   if (shouldUseStartupWorker()) {
     try {
       const { topology, metrics } = await loadDetailTopologyViaWorker({ topologyUrl: url });
       console.info(`[data_loader] Loaded ${label} topology ${url} in a worker (${getPoliticalGeometryCount(topology)} features).`);
       return { topology, metrics: { ...(metrics || {}), worker: true } };
     } catch (error) {
+      if (error?.name === "AbortError") throw error;
       console.warn(`[data_loader] Worker load of ${label} topology failed; loading on the main thread.`, error);
     }
   }
@@ -244,8 +292,10 @@ async function loadExplicitVariant({
   for (const url of candidates) {
     attempted.push(url);
     try {
-      return await loadTopologyUrlWithMetrics(d3Client, url, "single");
+      const shared = await loadSharedTopology(url, "single_topology", d3Client);
+      return shared || await loadTopologyUrlWithMetrics(d3Client, url, "single");
     } catch (error) {
+      if (error?.name === "AbortError") throw error;
       console.warn(`[data_loader] Failed loading topology ${url}:`, error);
     }
   }
@@ -289,6 +339,7 @@ async function loadDetailTopologyWithFallback({
       }
       return { topology, sourceKey: candidate.key, metrics };
     } catch (error) {
+      if (error?.name === "AbortError") throw error;
       firstError = firstError || error;
       console.warn(
         `[data_loader] Detail topology (${candidate.key}) unavailable at ${candidate.url}.`,
@@ -418,6 +469,7 @@ export async function loadDeferredDetailBundle({
   detailSourceKeys = null,
   runtimePoliticalUrl = RUNTIME_POLITICAL_URL,
   includeRuntimePolitical = true,
+  canUseDetailAlone = null,
 } = {}) {
   if (!d3Client || typeof d3Client.json !== "function") {
     throw new Error("d3.json is not available. Ensure D3 is loaded before calling loadDeferredDetailBundle().");
@@ -438,31 +490,39 @@ export async function loadDeferredDetailBundle({
     ...DETAIL_SOURCE_FALLBACK_ORDER,
   ].filter((key) => key && Object.prototype.hasOwnProperty.call(DETAIL_SOURCES, key))));
 
-  // deferred bundle 是启动后补细节的第二阶段：
-  // 补 detail topology；只有调用方需要时才并行补 global runtime overlay。
-  // 两者都允许单独失败，省略 runtime 的结果只满足本次显式需求。
-  const [{ topology: topologyDetail, sourceKey: detailSourceUsed }, runtimePoliticalTopology] =
-    await Promise.all([
-      loadDetailTopologyWithFallback({
-        d3Client,
-        detailSource,
-        candidateKeys: orderedDetailSourceKeys,
-      }),
-      includeRuntimePolitical
-        ? d3Client.json(resolveDataUrl(runtimePoliticalUrl)).catch((err) => {
-          console.warn("Runtime political topology missing or invalid during deferred load.", err);
-          return null;
-        })
-        : Promise.resolve(null),
-    ]);
+  // A base-map promotion can need both layers. Scenario staging only needs
+  // one usable source, with its own definition of sufficient coverage.
+  const detail = loadDetailTopologyWithFallback({
+    d3Client, detailSource, candidateKeys: orderedDetailSourceKeys,
+  });
+  const runtimePoliticalRequested = includeRuntimePolitical
+    && !(canUseDetailAlone && canUseDetailAlone((await detail).topology));
+  const [{ topology: topologyDetail, sourceKey: detailSourceUsed }, runtimePoliticalTopology] = await Promise.all([
+    detail,
+    runtimePoliticalRequested
+      ? loadRuntimePolitical(d3Client, runtimePoliticalUrl).catch((err) => {
+        if (err?.name === "AbortError") throw err;
+        console.warn("Runtime political topology missing or invalid during deferred load.", err);
+        return null;
+      })
+      : null,
+  ]);
 
   return {
     topologyDetail,
     runtimePoliticalTopology,
-    runtimePoliticalRequested: includeRuntimePolitical,
+    runtimePoliticalRequested,
     topologyBundleMode: topologyDetail ? "composite" : "single",
     detailSourceUsed: detailSourceUsed || resolvedKey,
   };
+}
+
+// Failed dictionary requests deliberately resolve with empty placeholders so
+// startup can still render. Only a complete pair can replace published names.
+export function incompleteLocalizationResource(result) {
+  if (result.resourceMetrics.locales?.failed) return "locales";
+  if (result.resourceMetrics.geoAliases?.failed) return "geo_aliases";
+  return "";
 }
 
 export async function loadMapData({
@@ -608,9 +668,11 @@ export async function loadMapData({
 
   // 完整加载链把 startup boot 产物当成 warm cache：
   // 能复用的就直接复用，缺的部分再走完整 loader，避免首屏和全量链各自重复解析同一批资源。
-  const localizationPromise = startupBootArtifactsPromise.then((startupBootArtifacts) => (
-    startupBootArtifacts && startupBootArtifacts.locales && startupBootArtifacts.geoAliases
-      ? {
+  const usesGlobalLocalization = artifacts => !!(artifacts?.regionalScenario || artifacts?.standaloneScenario);
+  const hasScenarioDetail = artifacts => !!artifacts?.hasScenarioRuntimeBootstrap || usesGlobalLocalization(artifacts);
+  const localizationPromise = startupBootArtifactsPromise.then(async (startupBootArtifacts) => {
+    if (startupBootArtifacts?.locales && startupBootArtifacts.geoAliases) {
+      return {
         localeLevel: startupBootArtifacts.localeLevel || localizationUrls.localeLevel,
         locales: startupBootArtifacts.locales,
         geoAliases: startupBootArtifacts.geoAliases,
@@ -618,14 +680,21 @@ export async function loadMapData({
           locales: startupBootArtifacts.resourceMetrics?.locales || null,
           geoAliases: startupBootArtifacts.resourceMetrics?.geoAliases || null,
         },
-      }
-      : loadLocalizationData({
-        d3Client,
-        localeLevel: localizationUrls.localeLevel,
-        localesUrl: startupBootArtifacts?.regionalScenario ? null : localizationUrls.localesUrl,
-        geoAliasesUrl: startupBootArtifacts?.regionalScenario ? null : localizationUrls.geoAliasesUrl,
-      })
-  ));
+      };
+    }
+    // Standalone and regional maps ship without a scenario startup dictionary.
+    // A successful read already contains the full names and aliases. Keep
+    // partial state on either failure so the post-ready retry can repair it.
+    const global = usesGlobalLocalization(startupBootArtifacts);
+    const result = await loadLocalizationData({
+      d3Client,
+      localeLevel: global ? "full" : localizationUrls.localeLevel,
+      localesUrl: global ? null : localizationUrls.localesUrl,
+      geoAliasesUrl: global ? null : localizationUrls.geoAliasesUrl,
+    });
+    if (global && incompleteLocalizationResource(result)) result.localeLevel = "startup";
+    return result;
+  });
   const topologyBundlePromise = startupBootArtifactsPromise.then((startupBootArtifacts) => (
     loadTopologyBundle({
       topologyUrl,
@@ -635,17 +704,18 @@ export async function loadMapData({
       prefetchedPrimaryMetrics: startupBootArtifacts?.resourceMetrics?.topologyPrimary || null,
       // A scenario bootstrap brings its own political runtime, so the detail
       // topology must not hold startup back; the deferred promotion decides later.
-      deferDetail: !!startupBootArtifacts?.hasScenarioRuntimeBootstrap || !!startupBootArtifacts?.regionalScenario,
+      deferDetail: hasScenarioDetail(startupBootArtifacts),
     })
   ));
   const runtimePoliticalPromise = Promise.all([startupBootArtifactsPromise, topologyBundlePromise]).then(
     ([startupBootArtifacts, topologyBundle]) => {
       // 启动已经带了 scenario bootstrap，或者当前明确走 deferred detail，
       // 就不要在首轮完整加载里再抢跑 runtime political。
-      if (startupBootArtifacts?.hasScenarioRuntimeBootstrap || startupBootArtifacts?.regionalScenario || topologyBundle.detailDeferred) {
+      if (hasScenarioDetail(startupBootArtifacts) || topologyBundle.detailDeferred) {
         return null;
       }
-      return d3Client.json(resolveDataUrl(runtimePoliticalUrl)).catch((err) => {
+      return loadRuntimePolitical(d3Client, runtimePoliticalUrl).catch((err) => {
+        if (err?.name === "AbortError") throw err;
         console.warn("Runtime political topology missing or invalid, continuing without dynamic sovereignty.", err);
         return null;
       });

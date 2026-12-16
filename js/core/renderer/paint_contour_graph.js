@@ -1157,7 +1157,28 @@ function packChains(groups, featureIds, diagnostics, coast, overlap = false) {
     diagnostics: { ...diagnostics, arcCount: paths.length, pointCount, packedBytes: coordinates.byteLength + offsets.byteLength + owners.byteLength } };
 }
 
-export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMask = null } = {}) {
+// Selection only needs the pairs that share a real arc. Keep the same order
+// as packChains, without walking chains or deriving coasts and overlaps.
+function packAdjacency(shared, featureIds) {
+  const neighbors = new Map();
+  let count = 0;
+  for (const { pair: [a, b] } of shared) {
+    let row = neighbors.get(a);
+    if (!row) neighbors.set(a, row = new Set());
+    if (!row.has(b)) { row.add(b); count++; }
+  }
+  const owners = new Uint32Array(count * 2);
+  let cursor = 0;
+  for (const a of [...neighbors.keys()].sort((x, y) => x - y)) {
+    for (const b of [...neighbors.get(a)].sort((x, y) => x - y)) {
+      owners[cursor++] = a;
+      owners[cursor++] = b;
+    }
+  }
+  return { featureIds: [...featureIds], owners };
+}
+
+export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMask = null, adjacencyOnly = false } = {}) {
   const edges = createCompactEdges(), idToIndex = new Map(), featureIds = [], featureEdges = new Map();
   const invalidRingsById = new Map(), precisions = new Map();
   const polygons = new Map();
@@ -1431,7 +1452,7 @@ export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMas
           snapped = [...snapped.slice(0, -1), snapped[0]];
         }
         const side = ringSide(ring, ringIndex > 0);
-        validRings.push(ring);
+        if (!adjacencyOnly) validRings.push(ring);
         for (let i = 0; i < snapped.length - 1; i += 1) {
           const order = compare(snapped[i], snapped[i + 1]);
           if (!order) continue;
@@ -1450,8 +1471,9 @@ export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMas
       else if (value?.type === 'GeometryCollection') (value.geometries || []).forEach(visit);
     }
     visit(geometry);
-    const packed = packContourPolygons({ type: 'MultiPolygon', coordinates: containmentPolygons });
-    polygons.set(id, packed);
+    if (!adjacencyOnly) {
+      polygons.set(id, packContourPolygons({ type: 'MultiPolygon', coordinates: containmentPolygons }));
+    }
     // Indexed when an incremental finish needs it; a bulk patch never does.
     if (geometryCache) pendingBounds.push(id);
     const owned = Uint32Array.from(touched);
@@ -1490,6 +1512,12 @@ export function createPaintContourGraphBuilder({ nearSeamTolerance = 0, waterMas
       let segments, neighborMs = 0;
       const options = { nearSeamTolerance, land };
       try {
+        if (adjacencyOnly) {
+          edges.dropViews();
+          const geometry = geometrySegments(edges, diagnostics, precisions, null, null);
+          const { shared } = quantizedSegments(geometry, diagnostics, precisions);
+          return packAdjacency(shared, featureIds);
+        }
         let fullFallback = !(geometryCache && dirty.size && dirty.size <= featureEdges.size * INCREMENTAL_FEATURE_RATIO && !waterChanged);
         if (!fullFallback) local: {
           for (const id of pendingBounds) if (polygons.has(id) && !bounds.has(id)) indexBounds(id, polygons.get(id));

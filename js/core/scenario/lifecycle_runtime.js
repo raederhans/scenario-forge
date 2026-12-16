@@ -1,5 +1,4 @@
 import { baseCityNameOverrides } from "../capital_overrides.js";
-import { isRegionalScenario } from "./scenario_region.js";
 import { serializeProjectCountries, unregisterProjectCountryState } from "../project_countries.js";
 import { callRuntimeHook } from "../state/index.js";
 import { normalizePaintMode } from "../map_editing_policy.js";
@@ -218,10 +217,9 @@ function createScenarioLifecycleRuntime({
     } = {}
   ) {
     const previousScenarioId = normalizeScenarioId(runtimeState.activeScenarioId);
-    const clearingRegionalScenario = isRegionalScenario(runtimeState.activeScenarioManifest);
     const hasBaselineRuntimeTopology = !!runtimeState.defaultRuntimePoliticalTopology?.objects?.political;
     const hasBaselineDetailTopology = !!runtimeState.topologyDetail?.objects?.political;
-    // Only a chunked scenario completes the promotion without the detail topology.
+    // A scenario can supply its own detail without loading the base map's.
     const skippedDetailTopology = !!runtimeState.detailPromotionCompleted && !hasBaselineDetailTopology;
     if (runtimeState.runtimeChunkLoadState?.refreshTimerId) {
       globalThis.clearTimeout(runtimeState.runtimeChunkLoadState.refreshTimerId);
@@ -243,7 +241,10 @@ function createScenarioLifecycleRuntime({
     runtimeState.scenarioContextLandMaskVersionTag = "";
     runtimeState.mapSemanticMode = "blank";
     runtimeState.runtimePoliticalTopology = runtimeState.defaultRuntimePoliticalTopology || null;
-    if (clearingRegionalScenario) runtimeState.runtimePoliticalFeatureCollectionSeed = null;
+    // The decoded collection belongs to the outgoing topology. A deferred
+    // base load must not seed its collection cache with scenario parcels.
+    runtimeState.runtimePoliticalFeatureCollectionSeed = null;
+    runtimeState.runtimePoliticalMetaSeed = null;
     // 清空 scenario 后回到 startup baseline；coarse topology 可见时仍允许 detail promotion 延后完成。
     runtimeState.topologyBundleMode = hasBaselineDetailTopology ? "composite" : "single";
     runtimeState.detailDeferred = (hasBaselineRuntimeTopology || skippedDetailTopology) && !hasBaselineDetailTopology;
@@ -314,7 +315,7 @@ function createScenarioLifecycleRuntime({
         tone: "success",
       });
     }
-    // Chunked scenarios never load the default detail topology; the base map does need it.
+    // A scenario may have skipped the base map's own detail topology.
     if (runtimeState.detailDeferred) void callRuntimeHook(runtimeState, "ensureDetailTopologyFn");
   }
 

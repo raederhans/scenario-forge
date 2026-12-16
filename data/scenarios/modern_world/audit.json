@@ -645,13 +645,13 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "ee3560144784b54414736cfd256083373cc951c8a15ef45bf02f54648a08aa3b",
+  "snapshot_fingerprint": "e078e5912f5ae466b9853fb874620d635e51dbbd1171cee7cbabf91ca96d7394",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "a9da26a4c2cdb30c67bbc14b246f4c3fb2932f387774ee00522c11176b0a447f",
+    "build_snapshot_sha256": "4af344485433f268569d70406e541faf1e39b6f710ed57d4ed5568f3547c1597",
     "canonical_runtime_topology_sha256": "e4a9046db2c70895427a9d190cba67bfe4e7dd7a853eefaaaefb2b083ff3208f",
     "reviewed_island_source_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
-    "runtime_topology_sha256": "f112ae3580fcedffb2b61d5b441e491668578c6819adc9ac8ec0616f3216dddf",
+    "runtime_topology_sha256": "2c0fff9f7be9c929eac4b163addb0dcdccbda91080995521035f4d03403d1b48",
     "unquantized_country_source_sha256": "8dcc3f2137b3e25c323eba84baf2cc24495c9bb61eb0f10c727fbd3b7786870a"
   },
   "summary": {

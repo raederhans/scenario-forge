@@ -14,7 +14,7 @@ from topojson.utils import serialize_as_geodataframe, serialize_as_geojson
 
 from map_builder import config as cfg
 from map_builder.geo.utils import sanitize_polygon_layer as _sanitize_polygon_layer
-from map_builder.geo.utils import ensure_crs, pick_column, smart_island_cull
+from map_builder.geo.utils import ensure_crs, pick_column, simplify_polygon_coverage, smart_island_cull
 from map_builder.io.fetch import fetch_ne_zip, fetch_or_load_geojson
 
 
@@ -119,9 +119,11 @@ def _clip_features_to_shell(
     if clipped.empty:
         raise SystemExit(f"[Africa] {iso_code} culling removed all geometries.")
 
-    clipped["geometry"] = clipped.geometry.simplify(
-        cfg.SIMPLIFY_AFRICA_ADMIN1,
-        preserve_topology=True,
+    # Keep the clipped outline aligned with independently built neighbors.
+    clipped = simplify_polygon_coverage(
+        clipped, cfg.SIMPLIFY_AFRICA_ADMIN1, label=f"{iso_code} ADM1",
+        snap_grid=1e-12,  # Intersections can differ at the last decimal place.
+        simplify_boundary=False,
     )
     clipped = _sanitize_polygon_layer(clipped)
     if clipped.empty:

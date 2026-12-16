@@ -2505,7 +2505,15 @@
         "min_zoom": 99.0,
         "max_zoom": 99.0,
         "chunk_ids": [
-          "political.detail.country.usa"
+          "political.detail.country.usa.part.0"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 99.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
+          "political.detail.country.usa.part.1"
         ]
       },
       {

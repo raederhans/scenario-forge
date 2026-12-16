@@ -118,7 +118,11 @@ test("scenario merges and splits determine the geographic group without changing
       feature_merges: { a: ["oldA1", "oldA2"] }, feature_splits: { oldBC: ["b", "c"] },
     } },
   });
-  assert.deepEqual(getTerritoryRegions("c", { entries }).map(group => group.ids), [["a", "b", "c"]]);
+  const regions = getTerritoryRegions("c", { entries });
+  assert.deepEqual(regions.map(group => [group.key, group.ids]), [
+    ["original:oldBC", ["b", "c"]],
+    ["geographic:FR:parent:FR_north", ["a", "b", "c"]],
+  ]);
   assert.deepEqual(groups.FR_north, ["oldA1", "oldA2", "oldBC"]);
 });
 
@@ -139,4 +143,79 @@ test("the TNO Western Australia scenario district and geographic state have diff
     new Set([id, "AU_REMOTE_INDIAN_OCEAN_TERRITORIES"]), new Set([id, "AU_CITY_PERTH"]),
   ]);
   assert.notEqual(groups[0].key, groups[1].key);
+});
+
+test("blank maps allow geographic selection in both views without mixing arbitrary paint or loading a subset", t => {
+  const entries = ["a", "b", "c"].map(id => ({ id, feature: land(id, { cntr_code: "" }) }));
+  prepare(t, {
+    activeScenarioId: "blank_base", mapSemanticMode: "blank", scenarioBaselineOwnersByFeatureId: {},
+    hierarchyData: { groups: { FR_west: ["a", "b", "c"] } },
+    landIndex: new Map(entries.map(({ id, feature }) => [id, feature])),
+  });
+  assert.deepEqual(getTerritoryRegions("a").map(group => group.ids), [["a", "b", "c"]]);
+  assert.deepEqual(getTerritoryRegions("a", { entries }), getTerritoryRegions("a"));
+  state.visualOverrides = { b: "#abcdef" };
+  assert.deepEqual(getTerritoryRegions("a").map(group => group.ids), [["a", "c"]]);
+  assert.deepEqual(getTerritoryRegions("b"), []);
+  state.landIndex.delete("c");
+  assert.deepEqual(getTerritoryRegions("a"), []);
+});
+
+test("Northern Ireland has the same selectable district in both views after its shells and support areas are removed", t => {
+  const read = path => JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
+  const manifest = read("data/scenarios/hoi4_1936/manifest.json");
+  const owners = read(manifest.owners_url).owners;
+  const districts = read(manifest.district_groups_url);
+  const members = districts.tags.ENG.districts.state_119.feature_ids;
+  const fineIds = members.filter(id => !id.includes("_FB_") && !id.startsWith("GB_NUTS1_"));
+  assert.ok(fineIds.includes("UKN06") && fineIds.length < members.length);
+  const outside = Object.keys(owners).find(id => owners[id] === "ENG" && id.startsWith("UKC"));
+  const detailed = [...fineIds, outside].map(id => land(id, { cntr_code: "GB", __source: "detail" }));
+  const support = members.filter(id => id.startsWith("GB_NUTS1_")).map(id => land(id, {
+    cntr_code: "GB", detail_tier: "nuts1_basic",
+  }));
+  prepare(t, {
+    activeScenarioId: "hoi4_1936", activeScenarioManifest: manifest,
+    scenarioBaselineOwnersByFeatureId: Object.freeze(owners), scenarioDistrictGroupsData: districts,
+    landDataFull: { features: [...detailed, ...support] },
+    landIndex: new Map(detailed.map(feature => [feature.properties.id, feature])),
+  });
+  const entries = detailed.map(feature => ({ id: feature.properties.id, feature }));
+  for (const options of [{}, { entries }]) {
+    const [district] = getTerritoryRegions("UKN06", options);
+    assert.equal(district.key, "district:ENG:state_119");
+    assert.deepEqual(new Set(district.ids), new Set(fineIds));
+  }
+});
+
+test("blank source parishes form two named islands, with the same boundaries in both views", t => {
+  const hierarchyData = JSON.parse(readFileSync(new URL("../data/hierarchy.json", import.meta.url), "utf8"));
+  const entries = Array.from({ length: 14 }, (_, offset) => {
+    const id = "BLANK_SOURCE_NE_KNA-" + (5099 + offset);
+    return { id, feature: land(id, { cntr_code: "" }) };
+  });
+  prepare(t, {
+    activeScenarioId: "blank_base", mapSemanticMode: "blank", scenarioBaselineOwnersByFeatureId: {},
+    hierarchyData, landIndex: new Map(entries.map(({ id, feature }) => [id, feature])),
+  });
+  const [kitts] = getTerritoryRegions("BLANK_SOURCE_NE_KNA-5107");
+  const [nevis] = getTerritoryRegions("BLANK_SOURCE_NE_KNA-5108", { entries });
+  assert.deepEqual([kitts.name, kitts.ids.length, nevis.name, nevis.ids.length], ["圣基茨岛", 9, "尼维斯岛", 5]);
+  assert.deepEqual(new Set([...kitts.ids, ...nevis.ids]), new Set(state.landIndex.keys()));
+  state.currentLanguage = "en";
+  assert.equal(getTerritoryRegions(nevis.ids[0])[0].name, "Nevis");
+  assert.equal(getTerritoryRegions(kitts.ids[0], { entries })[0].name, "Saint Kitts");
+});
+
+test("absent globe siblings block a partial original parcel unless excluded or transferred", t => {
+  prepare(t, { activeScenarioManifest: { hierarchy_overrides: { feature_splits: { root: ["a", "b", "c"] } } } });
+  const entries = ["a", "b", "d"].map(id => ({ id, feature: land(id) }));
+  assert.deepEqual(getTerritoryRegions("a", { entries }), []);
+  const disabled = [...entries, { id: "c", feature: land("c"), selectable: false }];
+  assert.deepEqual(getTerritoryRegions("a", { entries: disabled }).map(region => region.ids), [["a", "b"]]);
+  state.visualOverrides.c = "#557799";
+  assert.deepEqual(getTerritoryRegions("a", { entries }).map(region => region.ids), [["a", "b"]]);
+  state.visualOverrides = {};
+  state.landIndex.set("c", land("c", { interactive: false }));
+  assert.deepEqual(getTerritoryRegions("a", { entries }).map(region => region.ids), [["a", "b"]]);
 });

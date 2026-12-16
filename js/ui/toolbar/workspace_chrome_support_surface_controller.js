@@ -254,7 +254,7 @@ export function createWorkspaceChromeSupportSurfaceController({
       );
     }
     if (quickFillCountryBtn) {
-      quickFillCountryBtn.textContent = isScenarioMode
+      quickFillCountryBtn.textContent = isScenarioMode && state.mapSemanticMode !== "blank"
         ? (String(state.currentLanguage || "en").startsWith("zh") ? "当前剧本国家" : "Current scenario owner")
         : t("By Country", "ui");
       quickFillCountryBtn.disabled = !countryEnabled;

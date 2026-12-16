@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 
 from shapely import STRtree, maximum_inscribed_circle, segmentize, union_all
 from shapely.affinity import scale
-from shapely.geometry import Polygon, box, shape
+from shapely.geometry import LineString, Polygon, box, shape
 
 from map_builder.io.writers import write_json_atomic
 from map_builder.json_source import read_json_source, resolve_json_source_path
@@ -27,7 +27,7 @@ from map_builder.regional_geometry import _absolute_topology
 from tools.absorb_shell_fragments import geographic_country
 from tools.apply_political_feature_merges import BASE_TOPOLOGIES, feature_id
 from tools.fill_political_coverage_gaps import (
-    AREA_TOLERANCE, DATA, GEOD, area_km2, boundary_length, decode_political,
+    AREA_TOLERANCE, DATA, GEOD, boundary_length, decode_political,
     effective_water, physical_land, polygonal, polygons,
 )
 
@@ -49,7 +49,15 @@ def absolute(topology):
 def geographic_area(geometry):
     # Densify before geodesic measurement. Otherwise nearly parallel straight
     # lines of longitude/latitude can bow differently across a long corridor.
-    return area_km2(segmentize(geometry, 0.05))
+    # GEOS can re-polygonize a densified polygon and drop a thin face when
+    # almost collinear edges round across each other. Integrate each ring as
+    # linework so inserting points cannot discard a piece of the surface.
+    def ring_area(ring):
+        line = segmentize(LineString(ring.coords), 0.05)
+        return abs(GEOD.polygon_area_perimeter(*line.xy)[0])
+
+    return sum(ring_area(p.exterior) - sum(ring_area(r) for r in p.interiors)
+               for p in polygons(geometry)) / 1e6
 
 
 def overlap(geometry, surfaces, tree):

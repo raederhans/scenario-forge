@@ -18,13 +18,13 @@
       ],
       "priority": 100,
       "feature_count": 10260,
-      "byte_size": 38362289,
-      "sha256": "eacc09ea6de090ece559f54431c91e6a1f10cfb2f134cb60cb36f40c9cb8a696",
-      "decoded_byte_size": 38362289,
-      "coord_count": 1531160,
+      "byte_size": 38372577,
+      "sha256": "1e4f03d84aa6b05293f23feb713f0fc466306d32f2c31ab01932ce01a396b304",
+      "decoded_byte_size": 38372577,
+      "coord_count": 1531723,
       "part_count": 22439,
-      "estimated_path_cost": 1741452,
-      "cache_byte_size": 56218927,
+      "estimated_path_cost": 1742015,
+      "cache_byte_size": 56236497,
       "data_format": "topojson",
       "global_coverage": true,
       "country_codes": [
@@ -33815,7 +33815,7 @@
         [
           13.62433624336245,
           13.171430285302847,
-          16.669966699667015,
+          16.671201904643222,
           16.90521859418594
         ],
         [
@@ -33924,7 +33924,7 @@
           15.589955899559016,
           13.048185761857624,
           17.991179911799122,
-          16.341071127711274
+          16.341560494974818
         ],
         [
           19.819998199981995,
@@ -35453,7 +35453,7 @@
         [
           28.60408604086041,
           5.700381990819906,
-          31.67131671316713,
+          31.67148318919783,
           7.819840626406261
         ],
         [
@@ -48966,7 +48966,7 @@
           -106.19206192061921,
           39.56658836288362,
           -102.65322653226532,
-          41.002126685266845
+          41.002533793888844
         ],
         [
           -105.33165331653316,
@@ -48984,7 +48984,7 @@
           -103.7080370803708,
           39.03715766357662,
           -102.04482044820448,
-          41.002126685266845
+          41.002597
         ],
         [
           -73.72693726937268,
@@ -50794,7 +50794,7 @@
         ],
         [
           -111.05571055710557,
-          44.99802658626585,
+          44.997605,
           -104.03924039240393,
           47.98193272432725
         ],
@@ -50944,7 +50944,7 @@
         ],
         [
           -104.05364053640537,
-          41.002126685266845,
+          41.001387,
           -100.16920169201691,
           43.00007663576635
         ],
@@ -51150,7 +51150,7 @@
           -106.05886058860588,
           35.04125776257763,
           -103.6360363603636,
-          36.99581175411754
+          36.996239
         ],
         [
           -105.31365313653136,
@@ -51174,7 +51174,7 @@
           -120.00540005400055,
           39.16560970209703,
           -117.30177301773017,
-          41.99329038790388
+          41.99517858315978
         ],
         [
           -120.00180001800018,
@@ -51198,7 +51198,7 @@
           -119.33219332193322,
           40.11684912249122,
           -114.04014040140402,
-          41.99329038790388
+          41.998497902979025
         ],
         [
           -118.19458194581946,
@@ -51879,7 +51879,7 @@
           34.80691958419584
         ],
         [
-          -104.05364053640537,
+          -104.057879,
           42.99834079740798,
           -99.89199891998919,
           45.9457943299433
@@ -53494,8 +53494,8 @@
         ],
         [
           -106.32166321663216,
-          41.00039084690847,
-          -104.05364053640537,
+          40.998655008550074,
+          -104.05324474078732,
           44.99976242462425
         ],
         [
@@ -61842,16 +61842,16 @@
         "fr_shared_coverage_applied": false,
         "source_feature_count": 10260,
         "optimized_feature_count": 10260,
-        "source_coord_count": 1941266,
-        "optimized_coord_count": 1531160,
+        "source_coord_count": 1941829,
+        "optimized_coord_count": 1531723,
         "source_part_count": 22439,
         "optimized_part_count": 22439,
-        "source_byte_size": 68948359,
-        "optimized_byte_size": 38362289,
-        "source_estimated_path_cost": 2151558,
-        "optimized_estimated_path_cost": 1741452,
+        "source_byte_size": 68965929,
+        "optimized_byte_size": 38372577,
+        "source_estimated_path_cost": 2152121,
+        "optimized_estimated_path_cost": 1742015,
         "coord_reduction": 410106,
-        "byte_size_reduction": 30586070,
+        "byte_size_reduction": 30593352,
         "estimated_path_cost_reduction": 410106,
         "precision_source_countries": [
           "AT",
@@ -65160,29 +65160,29 @@
         "global_shard_coverage_applied": true,
         "shared_coverage_eligible_count": 2311,
         "shared_coverage_retained_count": 7949,
-        "expanded_geojson_byte_size": 56218927,
-        "wire_byte_size": 38362289,
+        "expanded_geojson_byte_size": 56236497,
+        "wire_byte_size": 38372577,
         "world_display_stage": {
           "tier": "tno-world-shared-interiors-v1",
           "tolerance": 0.02,
           "status": "simplified",
           "before": {
             "feature_count": 10260,
-            "coord_count": 1586252,
+            "coord_count": 1586815,
             "part_count": 22439,
-            "estimated_path_cost": 1796544,
-            "byte_size": 39323004,
-            "wire_byte_size": 39323004,
-            "expanded_geojson_byte_size": 58133492
+            "estimated_path_cost": 1797107,
+            "byte_size": 39333292,
+            "wire_byte_size": 39333292,
+            "expanded_geojson_byte_size": 58151062
           },
           "after": {
             "feature_count": 10260,
-            "coord_count": 1531160,
+            "coord_count": 1531723,
             "part_count": 22439,
-            "estimated_path_cost": 1741452,
-            "byte_size": 38362289,
-            "wire_byte_size": 38362289,
-            "expanded_geojson_byte_size": 56218927
+            "estimated_path_cost": 1742015,
+            "byte_size": 38372577,
+            "wire_byte_size": 38372577,
+            "expanded_geojson_byte_size": 56236497
           },
           "processed_group_count": 239,
           "fallback_group_count": 54,
@@ -65197,16 +65197,16 @@
             "fr_shared_coverage_applied": false,
             "source_feature_count": 10260,
             "optimized_feature_count": 10260,
-            "source_coord_count": 1941266,
-            "optimized_coord_count": 1586252,
+            "source_coord_count": 1941829,
+            "optimized_coord_count": 1586815,
             "source_part_count": 22439,
             "optimized_part_count": 22439,
-            "source_byte_size": 68948359,
-            "optimized_byte_size": 39323004,
-            "source_estimated_path_cost": 2151558,
-            "optimized_estimated_path_cost": 1796544,
+            "source_byte_size": 68965929,
+            "optimized_byte_size": 39333292,
+            "source_estimated_path_cost": 2152121,
+            "optimized_estimated_path_cost": 1797107,
             "coord_reduction": 355014,
-            "byte_size_reduction": 29625355,
+            "byte_size_reduction": 29632637,
             "estimated_path_cost_reduction": 355014,
             "precision_source_countries": [
               "AT",
@@ -68515,8 +68515,8 @@
             "global_shard_coverage_applied": true,
             "shared_coverage_eligible_count": 2311,
             "shared_coverage_retained_count": 7949,
-            "expanded_geojson_byte_size": 58133492,
-            "wire_byte_size": 39323004
+            "expanded_geojson_byte_size": 58151062,
+            "wire_byte_size": 39333292
           }
         }
       }
@@ -69616,12 +69616,12 @@
       ],
       "priority": 95,
       "feature_count": 24,
-      "byte_size": 223822,
-      "sha256": "89e084b3d5e42264a52aac5803c60fa593feeae1c5a31c47f83bfe947256e174",
-      "decoded_byte_size": 223822,
-      "coord_count": 2133,
+      "byte_size": 228322,
+      "sha256": "7a78732b76200225543e2c33ff2b4591774fef9499c871a7fa31b77442aa7d9c",
+      "decoded_byte_size": 228322,
+      "coord_count": 2178,
       "part_count": 47,
-      "estimated_path_cost": 2581,
+      "estimated_path_cost": 2626,
       "data_format": "geojson",
       "global_coverage": false,
       "owner_code": "ARG",
@@ -75892,12 +75892,12 @@
       ],
       "priority": 95,
       "feature_count": 6,
-      "byte_size": 25676,
-      "sha256": "83e728e84924ee23de7ad75877b97c91abd4b804a417d37d7b8ef17ddaf16c89",
-      "decoded_byte_size": 25676,
-      "coord_count": 230,
+      "byte_size": 27297,
+      "sha256": "eab64c6858d094ed953927938948f5e2aec12d2163ce5bf8b041b980d7c66f59",
+      "decoded_byte_size": 27297,
+      "coord_count": 246,
       "part_count": 10,
-      "estimated_path_cost": 328,
+      "estimated_path_cost": 344,
       "data_format": "geojson",
       "global_coverage": false,
       "owner_code": "CHD",
@@ -75908,7 +75908,7 @@
         [
           13.62433624336245,
           13.171430285302847,
-          16.669966699667015,
+          16.671201904643222,
           16.90521859418594
         ],
         [
@@ -75939,7 +75939,7 @@
           15.589955899559016,
           13.048185761857624,
           17.991179911799122,
-          16.341071127711274
+          16.341560494974818
         ]
       ]
     },
@@ -81760,12 +81760,12 @@
       ],
       "priority": 95,
       "feature_count": 71,
-      "byte_size": 328840,
-      "sha256": "9d38131fee9a219b2329adbda69701afff470a356816e00adde04a1c3e7f0947",
-      "decoded_byte_size": 328840,
-      "coord_count": 3069,
+      "byte_size": 330429,
+      "sha256": "c1e4e661bf79f36e0701161d57de8b209f16d9b629074e8a3c018dee8b38e606",
+      "decoded_byte_size": 330429,
+      "coord_count": 3085,
       "part_count": 96,
-      "estimated_path_cost": 4050,
+      "estimated_path_cost": 4066,
       "data_format": "geojson",
       "global_coverage": false,
       "owner_code": "EGY",
@@ -81908,7 +81908,7 @@
         [
           28.60408604086041,
           5.700381990819906,
-          31.67131671316713,
+          31.67148318919783,
           7.819840626406261
         ],
         [
@@ -128494,12 +128494,12 @@
       ],
       "priority": 95,
       "feature_count": 431,
-      "byte_size": 3376462,
-      "sha256": "62c38c6bd52eb09953df21a9b981938fb47d84337645b0b649e0fa9ba94d12ba",
-      "decoded_byte_size": 3376462,
-      "coord_count": 31145,
+      "byte_size": 3419090,
+      "sha256": "b5a3ca24b66a3eff3fcb52e6b5a0e8d056c7b83952559dec612e046b3298de73",
+      "decoded_byte_size": 3419090,
+      "coord_count": 31631,
       "part_count": 1265,
-      "estimated_path_cost": 42558,
+      "estimated_path_cost": 43044,
       "data_format": "geojson",
       "global_coverage": false,
       "owner_code": "USA",
@@ -129075,7 +129075,7 @@
           -106.19206192061921,
           39.56658836288362,
           -102.65322653226532,
-          41.002126685266845
+          41.002533793888844
         ],
         [
           -105.33165331653316,
@@ -129093,7 +129093,7 @@
           -103.7080370803708,
           39.03715766357662,
           -102.04482044820448,
-          41.002126685266845
+          41.002597
         ],
         [
           -96.63756637566375,
@@ -129511,7 +129511,7 @@
         ],
         [
           -111.05571055710557,
-          44.99802658626585,
+          44.997605,
           -104.03924039240393,
           47.98193272432725
         ],
@@ -129547,7 +129547,7 @@
         ],
         [
           -104.05364053640537,
-          41.002126685266845,
+          41.001387,
           -100.16920169201691,
           43.00007663576635
         ],
@@ -129615,7 +129615,7 @@
           -106.05886058860588,
           35.04125776257763,
           -103.6360363603636,
-          36.99581175411754
+          36.996239
         ],
         [
           -105.31365313653136,
@@ -129639,7 +129639,7 @@
           -120.00540005400055,
           39.16560970209703,
           -117.30177301773017,
-          41.99329038790388
+          41.99517858315978
         ],
         [
           -120.00180001800018,
@@ -129663,7 +129663,7 @@
           -119.33219332193322,
           40.11684912249122,
           -114.04014040140402,
-          41.99329038790388
+          41.998497902979025
         ],
         [
           -118.19458194581946,
@@ -129810,7 +129810,7 @@
           46.001341157411574
         ],
         [
-          -104.05364053640537,
+          -104.057879,
           42.99834079740798,
           -99.89199891998919,
           45.9457943299433
@@ -131059,8 +131059,8 @@
         ],
         [
           -106.32166321663216,
-          41.00039084690847,
-          -104.05364053640537,
+          40.998655008550074,
+          -104.05324474078732,
           44.99976242462425
         ],
         [

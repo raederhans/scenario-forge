@@ -7,7 +7,7 @@ import geopandas as gpd
 import pandas as pd
 
 from map_builder import config as cfg
-from map_builder.geo.utils import clip_to_map_bounds
+from map_builder.geo.utils import clip_to_map_bounds, simplify_polygon_coverage
 from map_builder.io.fetch import fetch_or_load_geojson
 
 
@@ -91,9 +91,8 @@ def apply_china_replacement(main_gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     except Exception as exc:
         print(f"   [China] make_valid failed before simplify; continuing: {exc}")
 
-    # Aggressive simplification for geoBoundaries (high-res) to avoid huge files.
-    cn_gdf["geometry"] = cn_gdf.geometry.simplify(
-        tolerance=cfg.SIMPLIFY_CHINA, preserve_topology=True
+    cn_gdf = simplify_polygon_coverage(
+        cn_gdf, cfg.SIMPLIFY_CHINA, label="China ADM2", simplify_boundary=False
     )
     cn_gdf["id"] = "CN_CITY_" + cn_gdf[id_col].astype(str)
     cn_gdf["name"] = cn_gdf[name_col].astype(str)

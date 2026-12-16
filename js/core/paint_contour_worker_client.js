@@ -25,7 +25,8 @@ export function createPaintContourWorkerClient({
   let fallback = null, fallbackFinished = false, fallbackDirty = true, generation = 0, controller = new AbortController();
   const abort = () => new DOMException('Stale paint contour request', 'AbortError');
   async function build(features, removedIds, { reset = false, reuse = false, certifiedEquivalent = false,
-    waterMask = undefined, nearSeamTolerance = 0.05 } = {}) {
+    waterMask = undefined, nearSeamTolerance = 0.05, adjacencyOnly = false } = {}) {
+    if (adjacencyOnly && !reset) throw new TypeError('Adjacency requires a fresh contour source');
     if (reuse && (reset || removedIds.length || (features.length && !certifiedEquivalent))) throw new TypeError('Contour reuse cannot mutate source');
     if (certifiedEquivalent && (!reuse || reset || removedIds.length || !features.length)) throw new TypeError('Invalid certified contour reuse');
     const current = generation;
@@ -59,7 +60,7 @@ export function createPaintContourWorkerClient({
         await yieldToHost();
         if (current !== generation) throw abort();
         if (type === 'BEGIN') {
-          fallback = createPaintContourGraphBuilder({ nearSeamTolerance }); fallbackFinished = false; fallbackDirty = true;
+          fallback = createPaintContourGraphBuilder({ nearSeamTolerance, adjacencyOnly }); fallbackFinished = false; fallbackDirty = true;
         } else if (type === 'WATER') {
           fallback.setWaterMask(payload.waterMask); fallbackDirty = true;
         } else if (type === 'CONFIRM') {
@@ -80,7 +81,7 @@ export function createPaintContourWorkerClient({
       if (current !== generation) throw abort();
       return result;
     };
-    if (reset) await dispatch('BEGIN', { nearSeamTolerance });
+    if (reset) await dispatch('BEGIN', { nearSeamTolerance, adjacencyOnly });
     if (waterMask !== undefined) await dispatch('WATER', { waterMask });
     if (removedIds.length) await dispatch('PATCH', { features: [], removedIds });
     let batch = [], points = 0;

@@ -59,12 +59,12 @@
   .tt-swatch { width: 6px; height: 32px; border-radius: 3px; }
   .tt-editing { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--tt-edge); }
   .tt-editing > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
-  .tt-shapes.tt-row {
+  .tt-shapes.tt-row, .tt-growth.tt-row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1.2fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
   }
-  .tt-shapes .tt-button {
+  .tt-shapes .tt-button, .tt-growth .tt-button {
     padding-inline: 3px;
     gap: 4px;
     font-size: 12px;
@@ -257,7 +257,7 @@
   }
   .map-stage > .territory-tools .tt-error { color: var(--danger); }
   @media (max-width: 365px) {
-    .tt-shapes .ui-icon { display: none; }
+    .tt-shapes .ui-icon, .tt-growth .ui-icon { display: none; }
   }
   @media (max-width: 900px) {
     .globe-hint { max-width: 38%; }

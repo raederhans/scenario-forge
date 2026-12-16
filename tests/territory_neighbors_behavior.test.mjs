@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createRequire } from "node:module";
 import { state } from "../js/core/state.js";
-import { getAdjacentTerritoryIds } from "../js/core/territory_neighbors.js";
+import { getAdjacentTerritoryIds, getContiguousTerritoryIds } from "../js/core/territory_neighbors.js";
 
 const box = (x, y, w = 1, h = 1) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
 const parcel = (id, ring, properties = {}) => ({
@@ -46,6 +47,88 @@ test("expansion recognizes a split border, a hole, and multipolygon islands on t
     parcel("overlap", box(.5, 2.5, 1, 1)),
   ].map(entry);
   assert.deepEqual((await getAdjacentTerritoryIds(["main"], { entries })).sort(), ["east", "enclave", "lower", "upper"]);
+});
+
+test("a domestic ring checks the owner on each shared edge, including after a transfer", async t => {
+  const entries = ["a", "b", "c", "d", "e", "f"].map((id, x) => entry(parcel(id, box(x, 0))));
+  const owners = { a: "A", b: "A", c: "B", d: "A", e: "A", f: "B" };
+  setState(t, { resolveBorderIdentityFn: id => owners[id] });
+  const options = { entries, sameOwner: true };
+  const seeds = ["b", "f"];
+  const first = await getAdjacentTerritoryIds(seeds, options);
+  assert.deepEqual(first, ["a"]);
+  first.push("polluted");
+  assert.deepEqual((await getAdjacentTerritoryIds(seeds, { entries })).sort(), ["a", "c", "e"]);
+  owners.c = "A";
+  owners.e = "B";
+  assert.deepEqual((await getAdjacentTerritoryIds(seeds, options)).sort(), ["a", "c", "e"]);
+  owners.e = owners.f = "color:#abc123";
+  assert.deepEqual((await getAdjacentTerritoryIds(seeds, options)).sort(), ["a", "c"]);
+});
+
+test("connected selection stays on the seed's current side of a border and never crosses a corner or gap", async t => {
+  const entries = [
+    parcel("a", box(0, 0)), parcel("b", box(1, 0)), parcel("c", box(2, 0)),
+    parcel("border", box(3, 0)), parcel("exclave", box(4, 0)), parcel("corner", box(0, 1.00001)),
+    parcel("tip", box(3, -1)), parcel("island", box(-4, 0)),
+    parcel("sea", box(-1, 0), { water_type: "lake" }),
+  ].map(entry);
+  const owners = { border: "B" };
+  setState(t, { resolveBorderIdentityFn: id => owners[id] || "A" });
+  const select = id => getContiguousTerritoryIds(id, { entries });
+  assert.deepEqual(await select("a"), ["a", "b", "c"]);
+  assert.deepEqual(await select("b"), ["b", "a", "c"]);
+  assert.deepEqual(await select("island"), ["island"]);
+  assert.deepEqual(await select("sea"), []);
+  assert.deepEqual(await select("unknown"), []);
+  owners.border = "A";
+  assert.deepEqual((await select("c")).sort(), ["a", "b", "border", "c", "exclave", "tip"]);
+  owners.a = "color:#dfe";
+  assert.deepEqual(await select("a"), []);
+});
+
+test("connected selection keeps foreign edges in the ambiguity check", async t => {
+  const entries = [parcel("a", box(0, 0)), parcel("b", box(1, 0)), parcel("overlap", box(1, 0))].map(entry);
+  setState(t, { resolveBorderIdentityFn: id => id === "overlap" ? "B" : "A" });
+  assert.deepEqual(await getContiguousTerritoryIds("a", { entries }), ["a"]);
+});
+
+test("a parcel on both sides of a strait cannot carry a connected selection across the water", async t => {
+  const previous = globalThis.d3;
+  globalThis.d3 = createRequire(import.meta.url)("../vendor/d3.v7.min.js");
+  t.after(() => { globalThis.d3 = previous; });
+  setState(t, { resolveBorderIdentityFn: () => "A" });
+  const strait = parcel("strait", box(1, 0));
+  strait.geometry = { type: "MultiPolygon", coordinates: [
+    [box(1, 0).reverse()], [box(5, 0).reverse()], [box(10, 0).reverse()],
+  ] };
+  const entries = [parcel("west", box(0, 0)), strait, parcel("east", box(6, 0))].map(entry);
+  const select = (id, coordinates) => getContiguousTerritoryIds(id, { entries, coordinates });
+  assert.deepEqual(await select("west"), ["west", "strait"]);
+  assert.deepEqual(await select("strait", [1.5, .5]), ["strait", "west"]);
+  assert.deepEqual(await select("strait", [5.5, .5]), ["strait", "east"]);
+  assert.deepEqual(await select("strait", [10.5, .5]), ["strait"]);
+  assert.deepEqual(await select("east"), ["east", "strait"]);
+  // One-ring operations deliberately start from every selected parcel in full.
+  assert.deepEqual((await getAdjacentTerritoryIds(["strait"], { entries })).sort(), ["east", "west"]);
+});
+
+test("scene source and ownership changes cancel pending selection even on a cached graph", async t => {
+  const entries = [entry(parcel("a", box(0, 0))), entry(parcel("b", box(1, 0)))];
+  setState(t, {
+    colorRevision: 1, resolveBorderIdentityFn: () => "A", landData: null, landDataFull: null,
+    scenarioBundleCacheById: {}, landIndex: new Map(entries.map(({ id, feature }) => [id, feature])),
+  });
+  assert.deepEqual(await getContiguousTerritoryIds("a"), ["a", "b"]);
+  const cached = getContiguousTerritoryIds("a");
+  state.colorRevision++;
+  await assert.rejects(cached, { name: "AbortError" });
+  const stale = getAdjacentTerritoryIds(["a"]);
+  state.landIndex = new Map([["a", entries[0].feature]]);
+  await assert.rejects(stale, { name: "AbortError" });
+  assert.deepEqual(await getAdjacentTerritoryIds(["a"]), []);
+  state.landIndex.set("b", entries[1].feature);
+  assert.deepEqual(await getAdjacentTerritoryIds(["a"]), ["b"]);
 });
 
 test("unselectable coverage, water and disabled entries cannot add neighbors or seed an expansion", async () => {

@@ -406,6 +406,15 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
     const rawText = decodeBinary ? "" : decodeUtf8Bytes(buffer);
     throwIfAborted(signal);
     const parseStartedAt = nowMs();
+    // Only the two content-addressed shared map sidecars use a full
+    // decoded SHA in their name. Validate after possible transport gunzip.
+    const expected = decodeBinary && /(?:^|\/)europe_topology\.(?:na_v2|runtime_political_v1)\.([a-f0-9]{64})\.v2\.pgeom\.gz(?:[?#]|$)/.exec(url)?.[1];
+    if (expected) {
+      const digest = await globalThis.crypto.subtle.digest("SHA-256", buffer);
+      throwIfAborted(signal);
+      const actual = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (actual !== expected) throw new Error("Shared topology digest mismatch.");
+    }
     const payload = decodeBinary ? decodeBinary(buffer) : (rawText ? JSON.parse(rawText) : null);
     const parseCompletedAt = nowMs();
     throwIfAborted(signal);
@@ -417,6 +426,7 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
       decompressMs,
       jsonParseMs: parseCompletedAt - parseStartedAt,
       encodedBytes,
+      ...(expected ? { verifiedSha256: expected } : {}),
       decodedBytes: buffer.byteLength,
       compressedBytes: isGzip ? encodedBytes : 0,
       compressed: isGzip,
@@ -424,6 +434,7 @@ var SCENARIO_FORGE_JSON_RESOURCE_DECODER_SHARED = globalThis.__scenarioForgeJson
   }
 
   return Object.freeze({
+    verifiesSharedTopology: true,
     EXPLICIT_GZIP_EXTENSIONS,
     GZIP_MAGIC_BYTE_0,
     GZIP_MAGIC_BYTE_1,

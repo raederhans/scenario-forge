@@ -1,3 +1,4 @@
+import { preferredPoliticalDelivery } from "./scenario/political_delivery.js";
 import { normalizeLayerKeyList as normalizeRequiredSemanticLayerList } from "./renderer/string_list_normalizers.js";
 import { getPoliticalLodRank, selectPoliticalLodFamilies } from "./scenario/political_lod_policy.js";
 import { getFeatureId } from "./feature_identity.js";
@@ -148,13 +149,15 @@ function measureChunkInViewport(chunk, viewport) {
 }
 
 function normalizeChunkEntry(rawChunk = {}) {
+  const variant = preferredPoliticalDelivery(rawChunk);
+  const delivery = variant || rawChunk;
   const chunkId = String(rawChunk.id || rawChunk.chunk_id || "").trim();
-  const chunkUrl = String(rawChunk.url || rawChunk.chunk_url || "").trim();
+  const chunkUrl = String(delivery.url || rawChunk.chunk_url || "").trim();
   const layerKey = String(rawChunk.layer || rawChunk.layer_key || "").trim().toLowerCase();
   if (!chunkId || !chunkUrl || !layerKey) return null;
   const featureCount = Math.floor(clampNonNegativeNumber(rawChunk.feature_count ?? rawChunk.featureCount, 0));
   const byteSize = Math.floor(clampNonNegativeNumber(
-    rawChunk.byte_size ?? rawChunk.byteSize ?? rawChunk.byte_count ?? rawChunk.byteCount ?? rawChunk.bytes,
+    delivery.byte_size ?? rawChunk.byteSize ?? rawChunk.byte_count ?? rawChunk.byteCount ?? rawChunk.bytes,
     0,
   ));
   const coordCount = Math.floor(clampNonNegativeNumber(
@@ -169,6 +172,7 @@ function normalizeChunkEntry(rawChunk = {}) {
   return {
     id: chunkId,
     url: chunkUrl,
+    ...(variant ? { fallbackUrl: rawChunk.url, baseSha256: rawChunk.sha256 } : {}),
     layer: layerKey,
     lod: String(rawChunk.lod || "detail").trim().toLowerCase(),
     lodGroupId: String(rawChunk.lod_group_id || rawChunk.lodGroupId || "").trim(),
@@ -180,7 +184,7 @@ function normalizeChunkEntry(rawChunk = {}) {
     priority: clampNumber(rawChunk.priority, -999, 999, 0),
     featureCount,
     byteSize,
-    decodedByteSize: Math.floor(clampNonNegativeNumber(rawChunk.decoded_byte_size ?? rawChunk.decodedByteSize, byteSize)),
+    decodedByteSize: Math.floor(clampNonNegativeNumber(delivery.decoded_byte_size ?? rawChunk.decodedByteSize, byteSize)),
     cacheByteSize: Math.floor(clampNonNegativeNumber(
       rawChunk.cache_byte_size ?? rawChunk.cacheByteSize,
       rawChunk.decoded_byte_size ?? rawChunk.decodedByteSize ?? byteSize,
@@ -189,8 +193,8 @@ function normalizeChunkEntry(rawChunk = {}) {
     coordCount,
     partCount,
     estimatedPathCost,
-    dataFormat: String(rawChunk.data_format || rawChunk.dataFormat || "geojson").trim().toLowerCase(),
-    sha256: String(rawChunk.sha256 || rawChunk.content_sha256 || rawChunk.contentHash || "").trim(),
+    dataFormat: String(delivery.data_format || rawChunk.dataFormat || "geojson").trim().toLowerCase(),
+    sha256: String(delivery.sha256 || rawChunk.content_sha256 || rawChunk.contentHash || "").trim(),
     featureBounds: normalizeFeatureBoundsList(rawChunk.feature_bounds || rawChunk.featureBounds),
     countryCodes: Array.isArray(rawChunk.country_codes || rawChunk.countryCodes)
       ? rawChunk.country_codes || rawChunk.countryCodes
