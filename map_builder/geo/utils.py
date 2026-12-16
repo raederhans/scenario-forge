@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Iterable
 
 import geopandas as gpd
+import numpy as np
 import shapely
 from shapely.geometry import Point, box
 from shapely.ops import transform
@@ -28,20 +29,61 @@ def pick_column(df: gpd.GeoDataFrame, candidates: Iterable[str]) -> str | None:
     return None
 
 
+def _align_coverage_vertices(polygons, snap_grid: float, error: str):
+    # Use the grid only to find coincident vertices. Rounding the entire
+    # layer would also move unrelated borders shared with other countries.
+    def align_vertices(coords):
+        _, first, inverse = np.unique(
+            np.rint(coords / snap_grid), axis=0, return_index=True, return_inverse=True
+        )
+        return coords[first[inverse.reshape(-1)]]
+
+    aligned = shapely.transform(polygons, align_vertices)
+    # Coincident clip intersections can leave a zero-width spike. Remove
+    # those only if all original islands and holes survive the repair.
+    invalid = ~shapely.is_valid(aligned)
+    if invalid.any():
+        repaired = shapely.make_valid(aligned[invalid], method="structure", keep_collapsed=False)
+        original = polygons[invalid]
+        if (shapely.is_empty(repaired).any()
+                or (shapely.get_num_geometries(repaired) != shapely.get_num_geometries(original)).any()
+                or (shapely.get_num_interior_rings(shapely.get_parts(repaired))
+                    != shapely.get_num_interior_rings(shapely.get_parts(original))).any()):
+            raise ValueError(error)
+        aligned[invalid] = repaired
+    return shapely.remove_repeated_points(aligned)
+
+
 def simplify_polygon_coverage(
-    frame: gpd.GeoDataFrame, tolerance: float, *, label: str
+    frame: gpd.GeoDataFrame,
+    tolerance: float,
+    *,
+    label: str,
+    simplify_boundary: bool = True,
+    snap_grid: float | None = None,
 ) -> gpd.GeoDataFrame:
-    """Simplify neighboring polygons together so they retain shared edges."""
+    """Simplify shared edges once, optionally reconciling known source precision noise."""
     if frame.empty:
         return frame
     geometry = frame.geometry
+    error = f"{label} source is not a valid polygon coverage."
     if (not geometry.geom_type.isin(["Polygon", "MultiPolygon"]).all()
-            or geometry.is_empty.any() or not geometry.is_valid.all()
-            or not shapely.coverage_is_valid(geometry.array)):
-        raise ValueError(f"{label} source is not a valid polygon coverage.")
-    # Simplify the outline along with the shared edges to keep dense coastlines
-    # at the source layer's configured level of detail.
-    simplified = shapely.coverage_simplify(geometry.array, tolerance, simplify_boundary=True)
+            or geometry.is_empty.any() or not geometry.is_valid.all()):
+        raise ValueError(error)
+
+    polygons = geometry.array
+    if not shapely.coverage_is_valid(polygons):
+        if snap_grid is None or not (0 < snap_grid < float("inf")):
+            raise ValueError(error)
+        polygons = _align_coverage_vertices(polygons, snap_grid, error)
+        if not shapely.coverage_is_valid(polygons):
+            raise ValueError(error)
+
+    # Lock outlines shared with other layers. Standalone high-resolution sources
+    # can also simplify their dense coastlines in the same pass.
+    simplified = shapely.coverage_simplify(
+        polygons, tolerance, simplify_boundary=simplify_boundary
+    )
     return frame.set_geometry(simplified)
 
 

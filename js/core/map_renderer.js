@@ -369,6 +369,7 @@ import { createZoomInteractionLifecycleOwner } from "./renderer/zoom_interaction
 import { createMapInteractionEventBindingOwner } from "./renderer/map_interaction_event_binding_owner.js";
 import { createSelectionMarqueeOwner } from "./renderer/selection_marquee_owner.js";
 import { querySelectionShape } from "./renderer/selection_shape_query.js";
+import { getParcelAnchor } from "./renderer/parcel_anchor.js";
 import { canEditTerritory } from "./territory_edit.js";
 import { createRendererSurfaceHost } from "./renderer/renderer_surface_host.js";
 import { createRendererSurfaceLifecycleOwner } from "./renderer/renderer_surface_lifecycle_owner.js";
@@ -2397,14 +2398,14 @@ const getSpatialIndexRuntimeOwner = lazyOwner(() => createSpatialIndexRuntimeOwn
     getEffectiveWaterRegionFeatures,
     getEffectiveSpecialRegionFeatures,
     collectFeatureHitGeometries: collectSafeWaterRegionGeometryParts,
+    // Only measurements of identical, immutable water geometry can cross a
+    // scene change. The candidate's sources still guard publication below.
     getSecondarySpatialCacheIdentity: () => [
-      runtimeState.activeScenarioId, runtimeState.sceneGeneration,
       getProjectionGeometryGeneration(rendererSurfaceHost.getProjection()),
-      getObjectIdentityToken(rendererSurfaceHost.getPathSvg()),
-      getObjectIdentityToken(rendererSurfaceHost.getPathCanvas()),
-      runtimeState.contextLayerRevision,
+      getObjectIdentityToken(rendererSurfaceHost.getPathSvg() || rendererSurfaceHost.getPathCanvas()),
     ].join(":"),
     getSecondarySpatialSourceIdentity: () => [
+      runtimeState.activeScenarioId, runtimeState.sceneGeneration,
       runtimeState.waterRegionsData?.features, runtimeState.scenarioWaterRegionsData?.features,
       runtimeState.scenarioAtlantropaData?.features, runtimeState.scenarioSpecialRegionsData?.features,
       runtimeState.contextLayerExternalDataByName?.lakes?.features, runtimeState.activeScenarioManifest,
@@ -2996,7 +2997,7 @@ const selectionMarquee = createSelectionMarqueeOwner({
       shape, grid: runtimeState.spatialGrid, gridMeta: runtimeState.spatialGridMeta, items: runtimeState.spatialItems,
       isEligible: territory ? (feature, id) => canEditTerritory(id, feature) : isDevSelectionEligibleFeature,
       getCentroid: feature => {
-        const point = labelsRuntime.getFeatureGeoCentroid(feature);
+        const point = getParcelAnchor(feature);
         return point && rendererSurfaceHost.getProjection()(point);
       },
     });
@@ -12709,8 +12710,15 @@ function resolveSpecialZoneParentGroupTargetIds(featureId) {
   return getFillTargetPolicy().resolveSpecialZoneParentGroupTargetIds(featureId);
 }
 
+function originalSeedForGesture(featureId, event) {
+  const click = lastQuickFillLeafClick;
+  if (!click || click.featureId !== featureId || click.scenarioId !== String(runtimeState.activeScenarioId || "")
+    || !(click.timeStamp > 0) || !(Number(event?.timeStamp) >= click.timeStamp)) return undefined;
+  return click.originalSeed;
+}
+
 function isDoubleClickBatchEligible(hit, feature, event) {
-  return getFillTargetPolicy().isDoubleClickBatchEligible(hit, feature, event);
+  return getFillTargetPolicy().isDoubleClickBatchEligible(hit, feature, event, originalSeedForGesture(hit?.id, event));
 }
 
 let lastQuickFillLeafClick = null;
@@ -12728,6 +12736,9 @@ function fillResolvedSubdivisions(resolvedIds, selectedColor, { kind = "fill-fea
   if (historyGesture?.type === "leaf-click") {
     lastQuickFillLeafClick = {
       ...historyGesture,
+      // The first click immediately repaints the seed. Both eligibility
+      // and the final double-click must use its pre-paint territory.
+      originalSeed: getFillTargetPolicy().captureOriginalSeed(gesture.featureId),
       seedColor: runtimeState.batchFillScope === "color" ? getFeaturePaintColor(gesture.featureId) : undefined,
     };
   }
@@ -12778,16 +12789,17 @@ function applyWaterRegionFill(targetId, selectedColor, { kind = "fill-water-regi
 
 function executeDoubleClickBatchFill(feature, featureId, event, scope) {
   if (!feature || !featureId) return false;
+  const originalSeed = originalSeedForGesture(featureId, event);
   const leadingClick = lastQuickFillLeafClick;
   lastQuickFillLeafClick = null;
   const seedColor = leadingClick?.featureId === featureId && leadingClick.scenarioId === String(runtimeState.activeScenarioId || "")
     ? leadingClick.seedColor : undefined;
   const policy = getFillTargetPolicy();
-  const plan = policy.buildDoubleClickBatchPlan(feature, featureId, scope, seedColor);
+  const plan = policy.buildDoubleClickBatchPlan(feature, featureId, scope, seedColor, originalSeed);
   if (!plan) {
     if (runtimeState.currentTool === "fill"
         && runtimeState.interactionGranularity === "subdivision" && !runtimeState.brushModeEnabled) {
-      const resolution = policy.resolveQuickFillPlan(feature, featureId, scope, seedColor);
+      const resolution = policy.resolveQuickFillPlan(feature, featureId, scope, seedColor, originalSeed);
       const zh = String(runtimeState.currentLanguage || "en").startsWith("zh");
       const message = resolution.status === "loading"
         ? (zh ? "分组成员尚未完整加载，批量填色未执行。请启用细节层后重试。" : "Group members are not fully loaded. Batch fill was not applied; enable the detail layer and retry.")

@@ -1,7 +1,9 @@
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { isRegionalScenario } from "../core/scenario/scenario_region.js";
+import { usesStandalonePoliticalTopology } from "../core/scenario/political_detail.js";
 import {
   buildCityLocalizationPatchSteps,
+  incompleteLocalizationResource,
   loadCitySupportData,
   loadContextLayerPack,
   loadLocalizationData,
@@ -324,6 +326,17 @@ export function createStartupDataPipelineOwner({
       localeLevel: "full",
     })
       .then(async (result) => {
+        if (!canCommit()) return null;
+        const missing = incompleteLocalizationResource(result);
+        if (missing) {
+          // Keep the previous snapshot intact, even if the other half of the
+          // pair succeeded this time. A later caller can retry both resources.
+          const errorMessage = failFullLocalizationLoad(state, new Error("Incomplete localization: " + missing));
+          finishBootMetric?.("localization:full:load", {
+            reason, failed: true, errorMessage, resourceMetrics: result.resourceMetrics,
+          });
+          return null;
+        }
         while (canCommit()) {
           // The resource is page scoped, but every private scenario candidate is
           // tied to the exact apply request and presentation used to prepare it.
@@ -809,7 +822,10 @@ export function createStartupDataPipelineOwner({
         }
         const bundle = await loadScenarioBundle(defaultScenarioId, {
           d3Client,
-          bundleLevel: isRegionalScenario(startupBundleResult.manifest) ? "full" : "bootstrap",
+          // A standalone scenario already loads its entire topology. Let the
+          // post-ready hydration reuse this bundle through the full cache.
+          bundleLevel: isRegionalScenario(startupBundleResult.manifest)
+            || usesStandalonePoliticalTopology(startupBundleResult.manifest) ? "full" : "bootstrap",
         });
         return {
           ok: true,
@@ -845,6 +861,9 @@ export function createStartupDataPipelineOwner({
     const startupBootArtifactsOverride = Promise.resolve(startupBundleResultPromise).then(
       (startupBundleResult) => {
         if (isRegionalScenario(startupBundleResult?.manifest)) return { regionalScenario: true };
+        if (startupBundleResult?.skipped && usesStandalonePoliticalTopology(startupBundleResult.manifest)) {
+          return { standaloneScenario: true };
+        }
         return startupBundleResult?.ok ? startupBundleResult.startupBootArtifactsOverride : null;
       }
     );

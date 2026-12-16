@@ -10,7 +10,7 @@ from pathlib import Path
 from map_builder.json_source import portable_gzip_bytes
 from tools.published_geometry_normalization import normalize_published_geometry, round_published_political_chunks
 from tools.scenario_chunk_format import decode_political_chunk
-from tools.political_chunk_binary import pack_political_base_chunks, pack_standalone_political_topologies
+from tools.political_chunk_binary import pack_political_base_chunks, pack_shared_topologies, pack_standalone_political_topologies
 from tools.political_detail_delta import pack_political_detail_deltas
 from tools.political_detail_partition import (
     feature_bounds, geometry_coordinates, geometry_part_count,
@@ -292,6 +292,44 @@ def _update_chunk_references(folder: Path, chunks: list[dict], replacements: dic
         _write_json(context_path, context)
 
 
+def _pack_scenario_support(app_root: Path, excluded: set[Path]) -> tuple[int, int]:
+    """Compress only chunked scenarios' registered, gzip-aware JSON inputs."""
+    files = {
+        "mesh_pack_url": "mesh_pack.json",
+        "detail_chunk_manifest_url": "detail_chunks.manifest.json",
+        "runtime_bootstrap_topology_url": "runtime_topology.bootstrap.topo.json",
+        "startup_topology_url": "runtime_topology.bootstrap.topo.json",
+    }
+    count = savings = 0
+    for manifest_path in sorted((app_root / "data/scenarios").glob("*/manifest.json")):
+        manifest = json.loads(manifest_path.read_bytes())
+        if not manifest.get("detail_chunk_manifest_url"):
+            continue
+        folder = manifest_path.parent
+        references = [manifest_path, *sorted(folder.glob("startup.bundle.*.json"))]
+        if any(path.resolve() in excluded for path in references):
+            continue
+        replacements = {}
+        for field, filename in files.items():
+            path = folder / filename
+            url = path.relative_to(app_root).as_posix()
+            if manifest.get(field) != url or not path.is_file() or path.resolve() in excluded:
+                continue
+            decoded_size, encoded = gzip_published_json(path)
+            count += 1
+            savings += decoded_size - len(encoded)
+            replacements[json.dumps(url).encode()] = json.dumps(url + ".gz").encode()
+        # Both languages embed the same manifest subset. Only replace complete
+        # URL tokens, retaining the original coordinate and source numbers.
+        if replacements:
+            for path in references:
+                raw = path.read_bytes()
+                for original, packed in replacements.items():
+                    raw = raw.replace(original, packed)
+                path.write_bytes(raw)
+    return count, savings
+
+
 def _refresh_scenario_source_hashes(app_root: Path) -> None:
     for manifest_path in sorted((app_root / "data/scenarios").glob("*/manifest.json")):
         manifest = json.loads(manifest_path.read_bytes())
@@ -306,6 +344,14 @@ def _refresh_scenario_source_hashes(app_root: Path) -> None:
             "owners_sha256": manifest_path.parent / "owners.by_feature.json",
             "cores_sha256": manifest_path.parent / "cores.by_feature.json",
         }
+        for field, key in [
+            ("detail_chunk_manifest_url", "detail_chunk_manifest_sha256"),
+            ("runtime_bootstrap_topology_url", "runtime_bootstrap_topology_sha256"),
+            ("startup_topology_url", "runtime_bootstrap_topology_sha256"),
+        ]:
+            url = str(manifest.get(field) or "")
+            if url.endswith(".json.gz") and url.removesuffix(".gz") == paths[key].relative_to(app_root).as_posix():
+                paths[key] = _local_data_path(app_root, url)
         runtime_url = str(manifest.get("runtime_topology_url") or "").strip()
         if runtime_url and not runtime_url.endswith(".pgeom.gz"):
             paths["runtime_topology_sha256"] = _local_data_path(app_root, runtime_url)
@@ -396,6 +442,7 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
                 path.unlink()
 
     standalone = pack_standalone_political_topologies(app_root, excluded)
+    support_count, support_saved = _pack_scenario_support(app_root, excluded)
     _refresh_scenario_source_hashes(app_root)
 
     # Existing startup sidecars must exactly match any newly compacted plain
@@ -410,9 +457,13 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
 
     packed_urls = _pack_population_detail_tiles(app_root)
     registry_path = data_root / "runtime_asset_registry.json"
-    if packed_urls and registry_path.is_file():
+    shared = pack_shared_topologies(app_root, excluded) if registry_path.is_file() else {}
+    if (packed_urls or shared) and registry_path.is_file():
         registry = json.loads(registry_path.read_bytes())
-        _update_population_registry_urls(registry, packed_urls)
+        if shared:
+            registry["topology_delivery_v2"] = shared
+        if packed_urls:
+            _update_population_registry_urls(registry, packed_urls)
         _write_json(registry_path, registry)
 
     catalog_path = data_root / "CATALOG.json"
@@ -429,6 +480,13 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
     manifest_path = data_root / "manifest.json"
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_bytes())
+        if shared:
+            manifest.setdefault("runtime_asset_registry", {})["topology_delivery_v2"] = shared
+            for variant in shared.values():
+                manifest.setdefault("outputs", {})[variant["url"].removeprefix("data/")] = {
+                    "type": "topology", "role": "shared_topology_delivery", "encoding": "gzip",
+                    "data_format": variant["data_format"],
+                }
         if packed_urls:
             _update_population_registry_urls(manifest.get("runtime_asset_registry", {}), packed_urls)
             outputs = manifest.get("outputs", {})
@@ -444,7 +502,8 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
             record.update(size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
         _write_json(manifest_path, manifest)
     return {"compacted_files": compacted_count, "whitespace_saved_bytes": whitespace_saved,
+            "gzip_support_count": support_count, "gzip_support_saved_bytes": support_saved,
             "gzip_chunk_count": chunk_count, "gzip_saved_bytes": gzip_saved,
             "geometry_normalization": geometry_normalization,
             "folded_chunk_count": folded_count, "political_detail_deltas": delta_stats,
-            "standalone_political_topologies": standalone}
+            "standalone_political_topologies": standalone, "shared_topologies": shared}

@@ -14,6 +14,61 @@ function bounds(seed) {
   };
 }
 
+test("water hit testing reuses unchanged parts across scenes and drops departed geometry", async () => {
+  const state = { ...createDefaultSpatialIndexState(), activeScenarioId: "1936", sceneGeneration: 1 };
+  const sea = { id: "sea", geometry: { offset: 4 } };
+  const oldLake = { id: "lake", geometry: { offset: 37 } };
+  const newLake = { id: "lake", geometry: { offset: 57 } };
+  const oldBay = { id: "bay", geometry: { offset: 88 } };
+  let water = [sea, oldLake, oldBay], projection = 1;
+  const projected = [];
+  const owner = createSpatialIndexRuntimeOwner({
+    state,
+    helpers: {
+      getFeatureId: feature => feature.id,
+      getEffectiveWaterRegionFeatures: () => water,
+      getLogicalCanvasDimensions: () => [600, 400],
+      getSecondarySpatialCacheIdentity: () => projection,
+      getSecondarySpatialSourceIdentity: () => [water, state.activeScenarioId, state.sceneGeneration],
+      collectFeatureHitGeometries: feature => [feature.geometry],
+      computeProjectedGeoBounds: part => {
+        projected.push(part.offset);
+        return bounds(part.offset * projection);
+      },
+    },
+  });
+  owner.buildSecondarySpatialIndexes();
+  const previous = state.waterSpatialItems;
+  assert.deepEqual(projected.splice(0), [4, 37, 88]);
+  // A new feature wrapper and draw order should retain only the measurement.
+  state.activeScenarioId = "modern";
+  state.sceneGeneration++;
+  water = [newLake, { ...sea, label: "renamed" }];
+  const result = await owner.buildSecondarySpatialIndexesChunked();
+  assert.equal(result.status, "published");
+  assert.deepEqual(projected.splice(0), [57]);
+  assert.deepEqual(state.waterSpatialItems.map(item => [item.featureId, item.minX, item.drawOrder]),
+    [["lake", 57, 0], ["sea", 4, 1]]);
+  assert.equal(state.waterSpatialItems[1].feature, water[1]);
+  assert.equal(state.waterSpatialItemsById.get("sea::part:0").feature, water[1]);
+  assert.equal(state.waterSpatialItemsById.has("bay::part:0"), false);
+  assert.equal(previous[0].feature, sea);
+  water = [...water, oldBay];
+  owner.buildSecondarySpatialIndexes();
+  assert.deepEqual(projected.splice(0), [88], "the older, larger scene was evicted");
+
+  projection++;
+  owner.buildSecondarySpatialIndexes();
+  assert.deepEqual(projected.splice(0), [57, 4, 88]);
+  assert.equal(state.waterSpatialItems[1].minX, 8);
+  const committed = state.waterSpatialItems;
+  const cancelled = await owner.buildSecondarySpatialIndexesChunked({
+    yieldControl: async () => { state.sceneGeneration++; },
+  });
+  assert.equal(cancelled.status, "cancelled");
+  assert.equal(state.waterSpatialItems, committed);
+});
+
 test("chunked primary index cancellation at its first yield preserves the existing index", async () => {
   let current = true;
   const { owner, state } = createOwnerHarness({

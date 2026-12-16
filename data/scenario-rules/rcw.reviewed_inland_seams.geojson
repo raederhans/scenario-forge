@@ -1,0 +1,559 @@
+{
+  "type": "FeatureCollection",
+  "description": "Former HOI4 shell footprints within the 1897 districts. Only original ADM2 parcels can receive land.",
+  "water_screen": "EC JRC/Google Global Surface Water v1.4, 1984-2021 occurrence at 30 m. All touched pixels in every listed tile have value 0. Water and unclassified pixels veto a footprint.",
+  "water_source": "https://storage.googleapis.com/global-surface-water/downloads2021/occurrence/",
+  "water_method": "Download each dry_pixels filename from water_source. Use band 1 on the native WGS84 grid. Intersect each footprint with every listed tile, rasterize with all_touched=True and reject nonzero values, missing coverage or any changed pixel count. Modern observations serve only as a veto.",
+  "water_reference": "Pekel et al., High-resolution mapping of global surface water and its long-term changes, Nature 540 (2016), https://doi.org/10.1038/nature20584.",
+  "adm2_provenance": [
+    "data/geoBoundaries-RUS-ADM2.provenance.json",
+    "data/geoBoundaries-UKR-ADM2.provenance.json"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "SOV",
+        "contacts": [
+          "RU_MRG_bc039a5db22c",
+          "RU_MRG_d8734f51fbf8",
+          "RU_MRG_e212c64d0aec"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_1705",
+        "districts": [
+          "Vladimir governorate/Melenkovskii"
+        ],
+        "dry_pixels": {
+          "occurrence_40E_60Nv1_4_2021.tif": 72010
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              41.549815498155,
+              55.607470632706324
+            ],
+            [
+              41.8018180181802,
+              55.59531976419764
+            ],
+            [
+              41.78381783817838,
+              55.59705560255601
+            ],
+            [
+              41.81981819818199,
+              55.59531976419764
+            ],
+            [
+              41.71181711817118,
+              55.612678147781466
+            ],
+            [
+              41.747817478174795,
+              55.62656485464855
+            ],
+            [
+              41.722617226172275,
+              55.62135733957341
+            ],
+            [
+              41.71901719017191,
+              55.61962150121501
+            ],
+            [
+              41.67941679416796,
+              55.60573479434795
+            ],
+            [
+              41.46701467014671,
+              55.647394914949146
+            ],
+            [
+              41.48141481414814,
+              55.63871572315723
+            ],
+            [
+              41.46701467014671,
+              55.642187399874004
+            ],
+            [
+              41.45981459814598,
+              55.643923238232375
+            ],
+            [
+              41.463414634146346,
+              55.640451561515604
+            ],
+            [
+              41.53181531815318,
+              55.612678147781466
+            ],
+            [
+              41.54261542615427,
+              55.610942309423095
+            ],
+            [
+              41.549815498155,
+              55.607470632706324
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "SOV",
+        "contacts": [
+          "RU_MRG_5abc4d494d63",
+          "RU_MRG_a2baa07b60af"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_1230",
+        "districts": [
+          "Ryazan governorate/Egorevskii"
+        ],
+        "dry_pixels": {
+          "occurrence_30E_60Nv1_4_2021.tif": 30734
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              39.24375765496783,
+              55.520527772321195
+            ],
+            [
+              39.368193681936816,
+              55.508527846278454
+            ],
+            [
+              39.368193681936816,
+              55.510263684636854
+            ],
+            [
+              39.37899378993791,
+              55.510263684636854
+            ],
+            [
+              39.38259382593827,
+              55.52588622986231
+            ],
+            [
+              39.368193681936816,
+              55.52935790657905
+            ],
+            [
+              39.35739357393575,
+              55.53282958329582
+            ],
+            [
+              39.33219332193323,
+              55.53803709837099
+            ],
+            [
+              39.33219332193323,
+              55.52935790657905
+            ],
+            [
+              39.23859238592388,
+              55.52067871478714
+            ],
+            [
+              39.242192421924216,
+              55.52067871478714
+            ],
+            [
+              39.24579245792458,
+              55.52067871478714
+            ],
+            [
+              39.24375765496783,
+              55.520527772321195
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "TERC",
+        "contacts": [
+          "RU_MRG_1aa982125dc7",
+          "RU_MRG_3e81642c622c",
+          "RU_RAY_50074027B2409044975158",
+          "RU_RAY_50074027B67233354681594"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_2287",
+        "districts": [
+          "Terek region/Sunzhenskii",
+          "Terek region/Vladikavkazskii"
+        ],
+        "dry_pixels": {
+          "occurrence_40E_50Nv1_4_2021.tif": 20316
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              44.48384483844839,
+              43.40973448834488
+            ],
+            [
+              44.49104491044912,
+              43.40799864998651
+            ],
+            [
+              44.49104491044912,
+              43.398017579425805
+            ],
+            [
+              44.49351552339055,
+              43.39652850240268
+            ],
+            [
+              44.514194337843065,
+              43.40222607706645
+            ],
+            [
+              44.536660556478985,
+              43.408416130098004
+            ],
+            [
+              44.51624516245164,
+              43.40626281162811
+            ],
+            [
+              44.49473457390177,
+              43.470222332883075
+            ],
+            [
+              44.49464494644948,
+              43.46875299252993
+            ],
+            [
+              44.49464494644948,
+              43.46528131581316
+            ],
+            [
+              44.49426264174148,
+              43.46666384193931
+            ],
+            [
+              44.48384483844839,
+              43.40973448834488
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "REF",
+        "contacts": [
+          "RU_MRG_780f218076e4",
+          "RU_MRG_d7a2203edffa__SPLIT_REST"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_3651",
+        "districts": [
+          "Perm governorate/Cherdynskii"
+        ],
+        "dry_pixels": {
+          "occurrence_50E_60Nv1_4_2021.tif": 23253
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              53.69993699937001,
+              59.23016528665288
+            ],
+            [
+              53.70713707137071,
+              59.219750256502564
+            ],
+            [
+              53.70975527937098,
+              59.215962972811546
+            ],
+            [
+              53.710737107371074,
+              59.216278579785794
+            ],
+            [
+              53.710737107371074,
+              59.21454274142742
+            ],
+            [
+              53.710737107371074,
+              59.21280690306902
+            ],
+            [
+              53.74313743137432,
+              59.22842944829448
+            ],
+            [
+              53.822338223382246,
+              59.256202862028616
+            ],
+            [
+              53.77553775537757,
+              59.24578783187833
+            ],
+            [
+              53.80793807938079,
+              59.26314621546216
+            ],
+            [
+              53.69993699937001,
+              59.23016528665288
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "SOV",
+        "contacts": [
+          "RU_MRG_8a04555b8e14",
+          "RU_MRG_f20be3848fae"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_3349",
+        "districts": [
+          "Viatka governorate/Malmyzhskii"
+        ],
+        "dry_pixels": {
+          "occurrence_50E_60Nv1_4_2021.tif": 19089
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51.14391143911439,
+              56.48927651876518
+            ],
+            [
+              51.14391143911439,
+              56.49101235712358
+            ],
+            [
+              51.144155509351705,
+              56.49074756822145
+            ],
+            [
+              51.15111151111512,
+              56.53267247772477
+            ],
+            [
+              51.147511475114754,
+              56.5309366393664
+            ],
+            [
+              51.107911079110806,
+              56.51184241742418
+            ],
+            [
+              51.15471154711548,
+              56.46323894338944
+            ],
+            [
+              51.14391143911439,
+              56.48059732697327
+            ],
+            [
+              51.14391143911439,
+              56.48927651876518
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "RSOF",
+        "contacts": [
+          "RU_MRG_5c904ad92372"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_407",
+        "districts": [
+          "Chernigov governorate/Mglinskii",
+          "Orel governorate/Trubchevskii"
+        ],
+        "dry_pixels": {
+          "occurrence_30E_60Nv1_4_2021.tif": 12821
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              33.84933849338495,
+              52.962052974529755
+            ],
+            [
+              33.84933849338495,
+              52.963788812888126
+            ],
+            [
+              33.86013860138601,
+              52.960317136171355
+            ],
+            [
+              33.82413824138243,
+              52.993298064980635
+            ],
+            [
+              33.820538205382064,
+              52.993298064980635
+            ],
+            [
+              33.8169381693817,
+              52.995033903339035
+            ],
+            [
+              33.78776443366093,
+              52.993470928551595
+            ],
+            [
+              33.788137881378816,
+              52.993298064980635
+            ],
+            [
+              33.78453784537845,
+              52.993298064980635
+            ],
+            [
+              33.78093780937809,
+              52.993298064980635
+            ],
+            [
+              33.83493834938349,
+              52.97073216632167
+            ],
+            [
+              33.84933849338495,
+              52.962052974529755
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "RU",
+        "owner": "TERC",
+        "contacts": [
+          "RU_MRG_8b0c0a06cfbe"
+        ],
+        "dropped_shell": "RU_ARCTIC_FB_2807",
+        "districts": [
+          "Dagestan region/Temir-Khan-Shurinskii"
+        ],
+        "dry_pixels": {
+          "occurrence_40E_50Nv1_4_2021.tif": 10617
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.16838489139601,
+              42.98936684061189
+            ],
+            [
+              47.11187111871121,
+              43.06430265502654
+            ],
+            [
+              47.11187111871121,
+              43.04868010980108
+            ],
+            [
+              47.10467104671048,
+              43.055623463234625
+            ],
+            [
+              47.10804371201608,
+              43.03610898568988
+            ],
+            [
+              47.11547115471154,
+              43.04173675636757
+            ],
+            [
+              47.16838489139601,
+              42.98936684061189
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "country": "UA",
+        "owner": "ROM",
+        "contacts": [
+          "UA_RAY_74538382B34887074672752",
+          "UA_RAY_74538382B97641778556925",
+          "UA_SHELL_FB_187"
+        ],
+        "dropped_shell": "UA_SHELL_FB_532",
+        "districts": [
+          "Bessarabia governorate/Akkermanskii"
+        ],
+        "dry_pixels": {
+          "occurrence_20E_50Nv1_4_2021.tif": 790,
+          "occurrence_30E_50Nv1_4_2021.tif": 240
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              29.925488143770213,
+              46.25791842537877
+            ],
+            [
+              30.033300333003325,
+              46.19922673026731
+            ],
+            [
+              29.92213509579033,
+              46.26013675338104
+            ],
+            [
+              29.925488143770213,
+              46.25791842537877
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

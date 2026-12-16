@@ -20,12 +20,12 @@ def main() -> None:
     hierarchy = json.loads(path.read_text(encoding="utf-8"))
     topology = json.loads((data / "europe_topology.runtime_political_v1.json").read_text(encoding="utf-8"))
     properties = [row.get("properties", {}) for row in topology["objects"]["political"]["geometries"]]
-    metadata = build_quick_fill_metadata(hierarchy, properties, load_crosswalk(data), load_feature_merge_members(data))
+    metadata = build_quick_fill_metadata(hierarchy, properties, load_crosswalk(data), load_feature_merge_members(data), data_dir=data)
     if args.check:
         if hierarchy.get("quick_fill") != metadata: raise SystemExit("Quick-fill metadata is stale. Run tools/build_quick_fill_hierarchy.py")
     else:
         hierarchy["quick_fill"] = metadata
-        path.write_text(json.dumps(hierarchy, indent=2, ensure_ascii=True), encoding="utf-8")
+        path.write_text(json.dumps(hierarchy, indent=2, ensure_ascii=True), encoding="utf-8", newline="\n")
     print(json.dumps({country: list(record["levels"]) for country, record in metadata["countries"].items()}))
 
 

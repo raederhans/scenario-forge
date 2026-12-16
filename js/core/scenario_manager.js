@@ -430,6 +430,7 @@ async function prepareScenarioDetailTopologyState({
       detailSourceKey:
         detailSourceKeys[0] || targetState.detailSourceRequested,
       detailSourceKeys,
+      canUseDetailAlone: hasUsableTopology,
     });
     const runtimeFallback =
       runtimePoliticalTopology

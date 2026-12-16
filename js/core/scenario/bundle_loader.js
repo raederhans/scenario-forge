@@ -27,7 +27,7 @@ import {
   normalizeScenarioId as sharedNormalizeScenarioId,
 } from "./shared.js";
 import "../scenario_chunk_format_shared.js";
-import "../political_chunk_binary_shared.js";
+import { preferredPoliticalDelivery } from "./political_delivery.js";
 
 const SCENARIO_RUNTIME_SHELL_REQUIRED_OBJECTS = Object.freeze([
   "land_mask",
@@ -786,7 +786,19 @@ async function createStartupScenarioBundleFromPayload({
   return bundle;
 }
 
-async function loadScenarioRuntimeTopologyForBundle({
+async function loadScenarioRuntimeTopologyForBundle(options = {}) {
+  const { manifest, runtimeTopologyUrl } = options;
+  const variant = preferredPoliticalDelivery(manifest);
+  if (variant && (runtimeTopologyUrl === manifest.runtime_topology_url || runtimeTopologyUrl === variant.url)) {
+    const preferred = await loadRuntimeTopology({ ...options, runtimeTopologyUrl: variant.url });
+    if (preferred.ok) return { ...preferred, url: variant.url };
+    const compatibility = await loadRuntimeTopology({ ...options, runtimeTopologyUrl: manifest.runtime_topology_url });
+    return { ...compatibility, url: manifest.runtime_topology_url };
+  }
+  return loadRuntimeTopology(options);
+}
+
+async function loadRuntimeTopology({
   d3Client,
   scenarioId,
   requestedBundleLevel,
@@ -876,6 +888,7 @@ function createScenarioBundleAssembler({
         requiredField: "cores",
       }),
       loadScenarioRuntimeTopologyForBundle({
+        manifest,
         d3Client,
         scenarioId: targetId,
         requestedBundleLevel,
@@ -963,7 +976,7 @@ function createScenarioBundleAssembler({
             reason: runtimeTopologyResult.reason,
             errorMessage: runtimeTopologyResult.errorMessage,
             metrics: runtimeTopologyResult.metrics || null,
-            url: runtimeTopologyUrl,
+            url: runtimeTopologyResult.url || runtimeTopologyUrl,
             topologyLevel: runtimeTopologyLevel === "bootstrap" ? "bootstrap" : "full",
           },
           geo_locale_patch: {

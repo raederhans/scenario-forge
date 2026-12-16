@@ -67,3 +67,19 @@ test("deferred detail remains single-topology when every candidate lacks politic
     assert.deepEqual(calls.filter((url) => url !== "runtime-political"), Object.values(sources));
   });
 });
+
+test("scenario staging loads the global fallback only if the selected detail lacks coverage", async () => {
+  const detail = { type: "Topology", objects: { political: { type: "GeometryCollection", geometries: [{}] } } };
+  const fallback = { ...detail, source: "fallback" };
+  for (const sufficient of [true, false]) {
+    await withFakeLoader({ [sources.na_v2]: detail, runtime: fallback }, async (d3Client, calls) => {
+      const result = await loadDeferredDetailBundle({
+        d3Client, runtimePoliticalUrl: "runtime",
+        canUseDetailAlone: candidate => candidate === detail && sufficient,
+      });
+      assert.deepEqual(calls, sufficient ? [sources.na_v2] : [sources.na_v2, "runtime"]);
+      assert.equal(result.runtimePoliticalRequested, !sufficient);
+      assert.equal(result.runtimePoliticalTopology, sufficient ? null : fallback);
+    });
+  }
+});

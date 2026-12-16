@@ -45,3 +45,35 @@ test("reused request settles the current generation after the original failure c
   assert.equal(f.state.runtimeChunkLoadState.errorByChunkId[f.meta.id], "network");
   assert.equal(f.bundle.chunkPayloadPromisesById[f.meta.id], undefined);
 });
+
+test("political delivery retries only the compatible base and invalidates a reused chunk id on digest change", async () => {
+  const runtimeState = { activeScenarioId: "a" };
+  resetScenarioChunkRuntimeState(runtimeState, { scenarioId: "a" });
+  const calls = [];
+  const bundle = { id: "a" };
+  const loader = createScenarioChunkPayloadLoader({
+    runtimeState,
+    normalizeScenarioId: String,
+    getScenarioBundleId: value => value.id,
+    loadScenarioChunkFile: async url => {
+      calls.push(url);
+      if (url === "abort") throw new DOMException("cancelled", "AbortError");
+      if (url === "missing") throw new Error("404");
+      return { payload: { type: "FeatureCollection", features: [], geometry_set_id: "v", source: url } };
+    },
+  });
+  const meta = { id: "base", layer: "political", dataFormat: "political-topology-v2", geometrySetId: "v",
+    url: "missing", fallbackUrl: "legacy", baseSha256: "A" };
+  const first = await loader.loadScenarioChunkPayload(bundle, meta);
+  assert.equal(first.payload.source, "legacy");
+  const legacy = { id: meta.id, layer: meta.layer, geometrySetId: "v",
+    dataFormat: "political-topology-v1", url: "legacy", sha256: "A" };
+  assert.equal(await loader.loadScenarioChunkPayload(bundle, legacy), first);
+  assert.deepEqual(calls, ["missing", "legacy"]);
+  const next = await loader.loadScenarioChunkPayload(bundle, { ...meta, baseSha256: "B", url: "fresh" });
+  assert.equal(next.payload.source, "fresh");
+  await assert.rejects(loader.loadScenarioChunkPayload(bundle, { ...meta, baseSha256: "C", url: "abort" }),
+    { name: "AbortError" });
+  assert.deepEqual(calls, ["missing", "legacy", "fresh", "abort"]);
+  assert.equal(bundle.chunkPayloadCacheById.base, undefined);
+});

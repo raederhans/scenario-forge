@@ -2,6 +2,7 @@ import { replacesCountryLabel } from "../state/strategic_overlay_state.js";
 import { lazyOwner } from "./lazy_owner.js";
 import { getCountryNameOverride } from "../country_name_overrides.js";
 import { claimScreenLabelPlacement } from "../renderer/screen_label_placement.js";
+import { getParcelAnchor } from "../renderer/parcel_anchor.js";
 import { getMapLabelHierarchy } from "../renderer/map_label_hierarchy.js";
 import { getProjectionGeometryGeneration } from "../renderer/projection_geometry_identity.js";
 import { createMarineLabelOwner, shouldShowMarineRegionNames } from "../renderer/marine_label_owner.js";
@@ -404,6 +405,7 @@ export function createLabelsRuntime({
     if (String(runtimeState.activeScenarioId || "") !== "blank_base") return;
     if (!runtimeState.showBlankFeatureLabels) return;
     const context = rendererSurfaceHost.getContext();
+    const projection = rendererSurfaceHost.getProjection();
     const path = rendererSurfaceHost.getPathCanvas();
     if (!runtimeState.landData?.features?.length || !context || !path) return;
     const visibleItems = collectVisibleLandSpatialItems();
@@ -439,7 +441,8 @@ export function createLabelsRuntime({
       if (!label) continue;
       const width = context.measureText(label).width + context.lineWidth;
       if (width > bounds.maxX - bounds.minX) continue;
-      const [x, y] = path.centroid(feature);
+      const point = projection && getParcelAnchor(feature);
+      const [x, y] = point ? projection(point) : path.centroid(feature);
       if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
       const left = x - width / 2;
       const top = y - height / 2;

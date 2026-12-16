@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.rasterize_landing_assets import ALL_RASTER_TARGETS
+from tools.political_chunk_binary import SHARED_TOPOLOGIES
 from tools.runtime_json_packing import gzip_published_json, pack_published_runtime_data
 from apps.hgo.tools.build_app import build_app as build_hgo_app
 from tools.app_entry_resolver import (
@@ -1290,7 +1291,11 @@ def validate_dist_political_id_raster_manifest(url: str, scenario_id: str) -> No
 
 def _validate_political_topology_delivery(url: str, digest: str, *, chunk: dict | None = None) -> None:
     is_binary = url.endswith(".pgeom.gz")
-    if chunk is not None and is_binary != (chunk.get("data_format") == "political-topology-v1"):
+    version = 2 if url.endswith(".v2.pgeom.gz") else 1
+    if chunk is not None and (
+        chunk.get("data_format") != f"political-topology-v{version}" if is_binary
+        else str(chunk.get("data_format", "")).startswith("political-topology-")
+    ):
         raise ValueError(f"Political topology format and URL disagree: {url}")
     if not is_binary:
         return
@@ -1302,8 +1307,56 @@ def _validate_political_topology_delivery(url: str, digest: str, *, chunk: dict 
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise ValueError(f"Political topology digest mismatch: {url}")
     with gzip.open(path, "rb") as stream:
-        if stream.read(4) != b"PGT1":
+        if stream.read(4) != (b"PGT2" if version == 2 else b"PGT1"):
             raise ValueError(f"Invalid political topology header: {url}")
+        if chunk is not None and 4 + len(stream.read()) != chunk.get("decoded_byte_size"):
+            raise ValueError(f"Political topology decoded size mismatch: {url}")
+
+
+def _validate_political_topology_options(entry: dict, *, standalone=False) -> None:
+    url = str(entry.get("runtime_topology_url" if standalone else "url") or "").strip()
+    digest = entry.get("runtime_topology_delivery_sha256" if standalone else "sha256")
+    if url.endswith(".v2.pgeom.gz"):
+        raise ValueError(f"Missing compatible political topology URL: {url}")
+    _validate_political_topology_delivery(url, digest, chunk=None if standalone else entry)
+    if "political_topology_v2" not in entry:
+        return
+    variant = entry["political_topology_v2"]
+    if not isinstance(variant, dict) or not url.endswith(".pgeom.gz"):
+        raise ValueError(f"Invalid political topology alternative: {url}")
+    sha = variant.get("sha256")
+    if (not isinstance(sha, str) or not re.fullmatch("[a-f0-9]{64}", sha)
+            or variant.get("url") != url.removesuffix(".pgeom.gz") + f".{sha[:16]}.v2.pgeom.gz"
+            or variant.get("base_sha256") != digest
+            or variant.get("geometry_set_id") != entry.get("geometry_set_id")
+            or not isinstance(variant.get("byte_size"), int)
+            or variant["byte_size"] >= _dist_path_for_app_url(url).stat().st_size
+            or (not standalone and (entry.get("layer") != "political" or entry.get("lod") != "coarse"
+                                    or not entry.get("global_coverage")))):
+        raise ValueError(f"Political topology alternative does not match its base: {url}")
+    _validate_political_topology_delivery(variant["url"], sha, chunk=variant)
+
+
+def validate_shared_topology_delivery() -> None:
+    root = APP_DIST_ROOT / "data"
+    registry_path = root / "runtime_asset_registry.json"
+    manifest_path = root / "manifest.json"
+    registry = json.loads(registry_path.read_bytes()) if registry_path.is_file() else {}
+    variants = registry.get("topology_delivery_v2", {})
+    manifest = json.loads(manifest_path.read_bytes()) if manifest_path.is_file() else {}
+    if variants != manifest.get("runtime_asset_registry", {}).get("topology_delivery_v2", {}):
+        raise ValueError("Shared topology registries disagree")
+    for url, variant in variants.items():
+        digest = variant.get("decoded_sha256", "")
+        if (url not in SHARED_TOPOLOGIES or not re.fullmatch("[a-f0-9]{64}", digest)
+                or variant["url"] != url.removesuffix(".json") + f".{digest}.v2.pgeom.gz"
+                or variant["base_sha256"] != hashlib.sha256((APP_DIST_ROOT / url).read_bytes()).hexdigest()):
+            raise ValueError(f"Invalid shared topology variant: {url}")
+        _validate_political_topology_delivery(variant["url"], variant["sha256"], chunk=variant)
+        output = manifest["outputs"].get(variant["url"].removeprefix("data/"), {})
+        if (output.get("sha256") != variant["sha256"] or output.get("size_bytes") != variant["byte_size"]
+                or hashlib.sha256(gzip.decompress((APP_DIST_ROOT / variant["url"]).read_bytes())).hexdigest() != digest):
+            raise ValueError(f"Invalid shared topology integrity record: {url}")
 
 
 def validate_dist_scenario_startup_urls() -> None:
@@ -1344,10 +1397,7 @@ def validate_dist_scenario_startup_urls() -> None:
             if (field_name.endswith("_url") or field_name in {"startup_bundle_url_en", "startup_bundle_url_zh"}) and isinstance(value, str) and value.startswith("data/scenarios/"):
                 _require_dist_url(value, source=f"{scenario_id}.manifest.{field_name}", missing=missing,
                                   startup_bundle=field_name in {"startup_bundle_url_en", "startup_bundle_url_zh"})
-        _validate_political_topology_delivery(
-            str(manifest.get("runtime_topology_url") or "").strip(),
-            manifest.get("runtime_topology_delivery_sha256"),
-        )
+        _validate_political_topology_options(manifest, standalone=True)
         raster_manifest_url = str(manifest.get("political_id_raster_manifest_url") or "").strip()
         if raster_manifest_url and _dist_path_for_app_url(raster_manifest_url).is_file():
             validate_dist_political_id_raster_manifest(raster_manifest_url, scenario_id)
@@ -1355,7 +1405,8 @@ def validate_dist_scenario_startup_urls() -> None:
         detail_manifest_path = _dist_path_for_app_url(detail_manifest_url)
         if detail_manifest_path.is_file():
             # manifest 自己存在还不够，chunk manifest 里列出来的每个 chunk URL 也要真的能在 dist 里找到。
-            detail_manifest = json.loads(detail_manifest_path.read_text(encoding="utf-8"))
+            raw = detail_manifest_path.read_bytes()
+            detail_manifest = json.loads(gzip.decompress(raw) if detail_manifest_path.suffix == ".gz" else raw)
             chunks = detail_manifest.get("chunks") if isinstance(detail_manifest, dict) else []
             if isinstance(detail_manifest, dict) and "detail_attributes" in detail_manifest:
                 _require_dist_url(
@@ -1365,9 +1416,7 @@ def validate_dist_scenario_startup_urls() -> None:
             if isinstance(chunks, list):
                 for chunk in chunks:
                     if isinstance(chunk, dict):
-                        _validate_political_topology_delivery(
-                            str(chunk.get("url") or "").strip(), chunk.get("sha256"), chunk=chunk,
-                        )
+                        _validate_political_topology_options(chunk)
                         _require_dist_url(
                             str(chunk.get("url") or "").strip(),
                             source=f"{scenario_id}.detail_chunk[{chunk.get('id', '')}]",
@@ -1943,6 +1992,7 @@ def copy_runtime_data() -> None:
     prune_dist_catalog_to_published_files()
     prune_dist_runtime_asset_registry_to_published_files()
     prune_dist_data_manifest_to_published_files()
+    validate_shared_topology_delivery()
     validate_dist_scenario_startup_urls()
 
 

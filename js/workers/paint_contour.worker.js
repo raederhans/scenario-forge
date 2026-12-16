@@ -7,7 +7,10 @@ self.onmessage = ({ data }) => {
   if (type === 'CANCEL_TASK') return;
   try {
     let result = null;
-    if (type === 'BEGIN') { builder = createPaintContourGraphBuilder({ nearSeamTolerance: data.nearSeamTolerance }); finished = false; dirty = true; }
+    if (type === 'BEGIN') {
+      builder = createPaintContourGraphBuilder({ nearSeamTolerance: data.nearSeamTolerance, adjacencyOnly: data.adjacencyOnly });
+      finished = false; dirty = true;
+    }
     else if (!builder) throw new Error('Paint contour source is not registered');
     else if (type === 'WATER') { builder.setWaterMask(data.waterMask); dirty = true; }
     else if (type === 'PATCH') {
@@ -33,7 +36,8 @@ self.onmessage = ({ data }) => {
     }
     else if (type === 'FINISH') result = builder.finish();
     else throw new Error('Unknown paint contour request');
-    const transfer = result && !result.unchanged ? [result.coordinates.buffer, result.offsets.buffer, result.owners.buffer] : [];
+    const transfer = result?.owners ? [result.owners.buffer] : [];
+    if (result?.coordinates) transfer.push(result.coordinates.buffer, result.offsets.buffer);
     if (result?.coast) transfer.push(result.coast.coordinates.buffer, result.coast.offsets.buffer, result.coast.arcs.buffer);
     self.postMessage({ type: 'RESULT', taskId, result }, transfer);
     if (type === 'FINISH') { finished = true; dirty = false; }

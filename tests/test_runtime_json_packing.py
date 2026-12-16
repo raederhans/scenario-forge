@@ -171,6 +171,48 @@ class RuntimeJsonPackingTests(unittest.TestCase):
             pack_published_runtime_data(app)
             self.assertEqual(json.loads(bundle.read_bytes())["source"]["runtime_topology_sha256"], expected)
 
+    def test_scenario_support_uses_the_same_compressed_urls_and_digests_in_both_languages(self):
+        runtime = Path(__file__).resolve().parents[1] / ".runtime/tmp"
+        runtime.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=runtime) as temporary:
+            app = Path(temporary)
+            folder = app / "data/scenarios/demo"
+            folder.mkdir(parents=True)
+            detail = folder / "detail_chunks.manifest.json"
+            boot = folder / "runtime_topology.bootstrap.topo.json"
+            mesh = folder / "mesh_pack.json"
+            detail.write_bytes(b'{"scenario_id":"demo","chunks":[]}')
+            boot.write_bytes(b'{"objects":{},"arcs":[],"sample":1.234567890123456789}')
+            mesh.write_bytes(b'{"meshes":{"opening_owner_borders":[[1.234567890123456789,2]]}}')
+            expected = {path: path.read_bytes() for path in (detail, boot, mesh)}
+            files = {"detail_chunk_manifest_url": detail, "runtime_bootstrap_topology_url": boot,
+                     "startup_topology_url": boot, "mesh_pack_url": mesh}
+            source = {"detail_chunk_manifest_sha256": "1" * 64, "runtime_bootstrap_topology_sha256": "2" * 64}
+            manifest = {key: path.relative_to(app).as_posix() for key, path in files.items()}
+            manifest["source"] = source
+            (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            bundles = [folder / f"startup.bundle.{language}.json" for language in ("zh", "en")]
+            for path in bundles:
+                path.write_text(json.dumps({"manifest_subset": manifest, "source": source}), encoding="utf-8")
+                path.with_suffix(".json.gz").write_bytes(gzip.compress(path.read_bytes()))
+            result = pack_published_runtime_data(app)
+            self.assertEqual(result["gzip_support_count"], 3)
+            published = json.loads((folder / "manifest.json").read_bytes())
+            for key, path in files.items():
+                self.assertFalse(path.exists())
+                self.assertEqual(published[key], manifest[key] + ".gz")
+                packed = (app / published[key]).read_bytes()
+                self.assertEqual(gzip.decompress(packed), expected[path])
+                digest = key.removesuffix("_url") + "_sha256"
+                if digest in source:
+                    self.assertEqual(published["source"][digest], hashlib.sha256(packed).hexdigest())
+            for path in bundles:
+                nested = json.loads(gzip.decompress(path.with_suffix(".json.gz").read_bytes()))
+                self.assertEqual(nested["manifest_subset"], published)
+                self.assertEqual(nested["source"], published["source"])
+            self.assertEqual(pack_published_runtime_data(app)["gzip_support_count"], 0)
+            self.assertEqual(json.loads((folder / "manifest.json").read_bytes()), published)
+
     def test_packed_manifest_decodes_identically_and_retains_cache_weight(self):
         runtime = Path(__file__).resolve().parents[1] / '.runtime' / 'tmp'
         runtime.mkdir(parents=True, exist_ok=True)

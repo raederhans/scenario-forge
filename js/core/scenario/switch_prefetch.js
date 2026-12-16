@@ -1,3 +1,5 @@
+import { preferredPoliticalDelivery } from "./political_delivery.js";
+
 // Only one pending dropdown choice. Keep speculative work out of the active
 // scenario's scheduler, generation counters, undo state and bundle LRU.
 export function createSwitchPrefetch({ loadManifest, loadChunk, now = Date.now }) {
@@ -23,9 +25,13 @@ export function createSwitchPrefetch({ loadManifest, loadChunk, now = Date.now }
       const registry = result?.payload;
       if (controller.signal.aborted || registry?.scenario_id !== scenarioId || !Array.isArray(registry.chunks)) return;
       // Only the single global political base, never detail, deltas or optional layers.
-      const base = registry.chunks.find(c => c?.layer === "political" && c.lod === "coarse"
-        && c.global_coverage === true && c.url && c.byte_size > 0 && c.byte_size <= 6 * 1024 * 1024);
-      if (base) warm(base.url, "chunk:political:" + base.id);
+      for (const chunk of registry.chunks) {
+        if (chunk?.layer !== "political" || chunk.lod !== "coarse" || chunk.global_coverage !== true) continue;
+        const base = preferredPoliticalDelivery(chunk) || chunk;
+        if (!base.url || !(base.byte_size > 0 && base.byte_size <= 6 * 1024 * 1024)) continue;
+        warm(base.url, "chunk:political:" + chunk.id);
+        break;
+      }
     });
   }
   function prepare(scenarioId, url, d3Client) {

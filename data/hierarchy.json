@@ -16905,6 +16905,198 @@
           "state": {
             "label": "State",
             "alias": "parent"
+          },
+          "census_division": {
+            "label": "Census division",
+            "label_zh": "\u4eba\u53e3\u666e\u67e5\u5206\u533a",
+            "groups": {
+              "US_census_division_New_England": {
+                "label": "New England",
+                "label_zh": "\u65b0\u82f1\u683c\u5170",
+                "parent_groups": [
+                  "US_Connecticut",
+                  "US_Maine",
+                  "US_Massachusetts",
+                  "US_New_Hampshire",
+                  "US_Rhode_Island",
+                  "US_Vermont"
+                ]
+              },
+              "US_census_division_Middle_Atlantic": {
+                "label": "Middle Atlantic",
+                "label_zh": "\u4e2d\u5927\u897f\u6d0b",
+                "parent_groups": [
+                  "US_New_Jersey",
+                  "US_New_York",
+                  "US_Pennsylvania"
+                ]
+              },
+              "US_census_division_East_North_Central": {
+                "label": "East North Central",
+                "label_zh": "\u4e1c\u5317\u4e2d\u90e8",
+                "parent_groups": [
+                  "US_Illinois",
+                  "US_Indiana",
+                  "US_Michigan",
+                  "US_Ohio",
+                  "US_Wisconsin"
+                ]
+              },
+              "US_census_division_West_North_Central": {
+                "label": "West North Central",
+                "label_zh": "\u897f\u5317\u4e2d\u90e8",
+                "parent_groups": [
+                  "US_Iowa",
+                  "US_Kansas",
+                  "US_Minnesota",
+                  "US_Missouri",
+                  "US_Nebraska",
+                  "US_North_Dakota",
+                  "US_South_Dakota"
+                ]
+              },
+              "US_census_division_South_Atlantic": {
+                "label": "South Atlantic",
+                "label_zh": "\u5357\u5927\u897f\u6d0b",
+                "parent_groups": [
+                  "US_Delaware",
+                  "US_District_of_Columbia",
+                  "US_Florida",
+                  "US_Georgia",
+                  "US_Maryland",
+                  "US_North_Carolina",
+                  "US_South_Carolina",
+                  "US_Virginia",
+                  "US_West_Virginia"
+                ]
+              },
+              "US_census_division_East_South_Central": {
+                "label": "East South Central",
+                "label_zh": "\u4e1c\u5357\u4e2d\u90e8",
+                "parent_groups": [
+                  "US_Alabama",
+                  "US_Kentucky",
+                  "US_Mississippi",
+                  "US_Tennessee"
+                ]
+              },
+              "US_census_division_West_South_Central": {
+                "label": "West South Central",
+                "label_zh": "\u897f\u5357\u4e2d\u90e8",
+                "parent_groups": [
+                  "US_Arkansas",
+                  "US_Louisiana",
+                  "US_Oklahoma",
+                  "US_Texas"
+                ]
+              },
+              "US_census_division_Mountain": {
+                "label": "Mountain",
+                "label_zh": "\u5c71\u5730",
+                "parent_groups": [
+                  "US_Arizona",
+                  "US_Colorado",
+                  "US_Idaho",
+                  "US_Montana",
+                  "US_Nevada",
+                  "US_New_Mexico",
+                  "US_Utah",
+                  "US_Wyoming"
+                ]
+              },
+              "US_census_division_Pacific": {
+                "label": "Pacific",
+                "label_zh": "\u592a\u5e73\u6d0b",
+                "parent_groups": [
+                  "US_Alaska",
+                  "US_California",
+                  "US_Hawaii",
+                  "US_Oregon",
+                  "US_Washington"
+                ]
+              }
+            }
+          },
+          "census_region": {
+            "label": "Census region",
+            "label_zh": "\u4eba\u53e3\u666e\u67e5\u5927\u533a",
+            "groups": {
+              "US_census_region_Northeast": {
+                "label": "Northeast",
+                "label_zh": "\u4e1c\u5317\u90e8",
+                "parent_groups": [
+                  "US_Connecticut",
+                  "US_Maine",
+                  "US_Massachusetts",
+                  "US_New_Hampshire",
+                  "US_Rhode_Island",
+                  "US_Vermont",
+                  "US_New_Jersey",
+                  "US_New_York",
+                  "US_Pennsylvania"
+                ]
+              },
+              "US_census_region_Midwest": {
+                "label": "Midwest",
+                "label_zh": "\u4e2d\u897f\u90e8",
+                "parent_groups": [
+                  "US_Illinois",
+                  "US_Indiana",
+                  "US_Michigan",
+                  "US_Ohio",
+                  "US_Wisconsin",
+                  "US_Iowa",
+                  "US_Kansas",
+                  "US_Minnesota",
+                  "US_Missouri",
+                  "US_Nebraska",
+                  "US_North_Dakota",
+                  "US_South_Dakota"
+                ]
+              },
+              "US_census_region_South": {
+                "label": "South",
+                "label_zh": "\u5357\u90e8",
+                "parent_groups": [
+                  "US_Delaware",
+                  "US_District_of_Columbia",
+                  "US_Florida",
+                  "US_Georgia",
+                  "US_Maryland",
+                  "US_North_Carolina",
+                  "US_South_Carolina",
+                  "US_Virginia",
+                  "US_West_Virginia",
+                  "US_Alabama",
+                  "US_Kentucky",
+                  "US_Mississippi",
+                  "US_Tennessee",
+                  "US_Arkansas",
+                  "US_Louisiana",
+                  "US_Oklahoma",
+                  "US_Texas"
+                ]
+              },
+              "US_census_region_West": {
+                "label": "West",
+                "label_zh": "\u897f\u90e8",
+                "parent_groups": [
+                  "US_Arizona",
+                  "US_Colorado",
+                  "US_Idaho",
+                  "US_Montana",
+                  "US_Nevada",
+                  "US_New_Mexico",
+                  "US_Utah",
+                  "US_Wyoming",
+                  "US_Alaska",
+                  "US_California",
+                  "US_Hawaii",
+                  "US_Oregon",
+                  "US_Washington"
+                ]
+              }
+            }
           }
         }
       },
@@ -16914,6 +17106,61 @@
           "province": {
             "label": "Province / territory",
             "alias": "parent"
+          },
+          "sgc_region": {
+            "label": "Geographical region (SGC 2021)",
+            "label_zh": "\u5730\u7406\u5206\u533a\uff082021\uff09",
+            "groups": {
+              "CA_sgc_region_Atlantic": {
+                "label": "Atlantic",
+                "label_zh": "\u5927\u897f\u6d0b\u5730\u533a",
+                "parent_groups": [
+                  "CA_Newfoundland_and_Labrador",
+                  "CA_Prince_Edward_Island",
+                  "CA_Nova_Scotia",
+                  "CA_New_Brunswick"
+                ]
+              },
+              "CA_sgc_region_Quebec": {
+                "label": "Quebec",
+                "label_zh": "\u9b41\u5317\u514b",
+                "parent_groups": [
+                  "CA_Quebec"
+                ]
+              },
+              "CA_sgc_region_Ontario": {
+                "label": "Ontario",
+                "label_zh": "\u5b89\u5927\u7565",
+                "parent_groups": [
+                  "CA_Ontario"
+                ]
+              },
+              "CA_sgc_region_Prairies": {
+                "label": "Prairies",
+                "label_zh": "\u8349\u539f\u5730\u533a",
+                "parent_groups": [
+                  "CA_Manitoba",
+                  "CA_Saskatchewan",
+                  "CA_Alberta"
+                ]
+              },
+              "CA_sgc_region_British_Columbia": {
+                "label": "British Columbia",
+                "label_zh": "\u4e0d\u5217\u98a0\u54e5\u4f26\u6bd4\u4e9a",
+                "parent_groups": [
+                  "CA_British_Columbia"
+                ]
+              },
+              "CA_sgc_region_Territories": {
+                "label": "Territories",
+                "label_zh": "\u5317\u90e8\u5730\u533a",
+                "parent_groups": [
+                  "CA_Yukon",
+                  "CA_Northwest_Territories",
+                  "CA_Nunavut"
+                ]
+              }
+            }
           }
         }
       },
@@ -16968,6 +17215,107 @@
           "prefecture": {
             "label": "Prefecture",
             "alias": "parent"
+          },
+          "geographic_region": {
+            "label": "Geographic region",
+            "label_zh": "\u5730\u65b9",
+            "groups": {
+              "JP_geographic_region_Hokkaido": {
+                "label": "Hokkaido",
+                "label_zh": "\u5317\u6d77\u9053",
+                "parent_groups": [
+                  "JP_Hokkaid"
+                ]
+              },
+              "JP_geographic_region_Tohoku": {
+                "label": "Tohoku",
+                "label_zh": "\u4e1c\u5317\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Aomori",
+                  "JP_Akita",
+                  "JP_Iwate",
+                  "JP_Yamagata",
+                  "JP_Miyagi",
+                  "JP_Fukushima"
+                ]
+              },
+              "JP_geographic_region_Kanto": {
+                "label": "Kanto",
+                "label_zh": "\u5173\u4e1c\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Tokyo",
+                  "JP_Ibaraki",
+                  "JP_Kanagawa",
+                  "JP_Gunma",
+                  "JP_Saitama",
+                  "JP_Chiba",
+                  "JP_Tochigi"
+                ]
+              },
+              "JP_geographic_region_Chubu": {
+                "label": "Chubu",
+                "label_zh": "\u4e2d\u90e8\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Niigata",
+                  "JP_Toyama",
+                  "JP_Ishikawa",
+                  "JP_Fukui",
+                  "JP_Yamanashi",
+                  "JP_Nagano",
+                  "JP_Gifu",
+                  "JP_Shizuoka",
+                  "JP_Aichi"
+                ]
+              },
+              "JP_geographic_region_Kinki": {
+                "label": "Kinki",
+                "label_zh": "\u8fd1\u757f\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Mie",
+                  "JP_Shiga",
+                  "JP_Ky_to",
+                  "JP_saka",
+                  "JP_Hy_go",
+                  "JP_Nara",
+                  "JP_Wakayama"
+                ]
+              },
+              "JP_geographic_region_Chugoku": {
+                "label": "Chugoku",
+                "label_zh": "\u4e2d\u56fd\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Hiroshima",
+                  "JP_Okayama",
+                  "JP_Yamaguchi",
+                  "JP_Tottori",
+                  "JP_Shimane"
+                ]
+              },
+              "JP_geographic_region_Shikoku": {
+                "label": "Shikoku",
+                "label_zh": "\u56db\u56fd\u5730\u65b9",
+                "parent_groups": [
+                  "JP_Tokushima",
+                  "JP_Ehime",
+                  "JP_Kagawa",
+                  "JP_K_chi"
+                ]
+              },
+              "JP_geographic_region_Kyushu_Okinawa": {
+                "label": "Kyushu / Okinawa",
+                "label_zh": "\u4e5d\u5dde\u53ca\u51b2\u7ef3",
+                "parent_groups": [
+                  "JP_Fukuoka",
+                  "JP_Saga",
+                  "JP_Nagasaki",
+                  "JP_Kumamoto",
+                  "JP_ita",
+                  "JP_Miyazaki",
+                  "JP_Kagoshima",
+                  "JP_Okinawa"
+                ]
+              }
+            }
           }
         }
       },
@@ -16977,6 +17325,69 @@
           "state": {
             "label": "State",
             "alias": "parent"
+          },
+          "major_region": {
+            "label": "Major region (IBGE)",
+            "label_zh": "\u5730\u7406\u5927\u533a\uff08IBGE\uff09",
+            "groups": {
+              "BR_major_region_North": {
+                "label": "North",
+                "label_zh": "\u5317\u90e8",
+                "parent_groups": [
+                  "BR_Rond_nia",
+                  "BR_Acre",
+                  "BR_Amazonas",
+                  "BR_Roraima",
+                  "BR_Par",
+                  "BR_Amap",
+                  "BR_Tocantins"
+                ]
+              },
+              "BR_major_region_Northeast": {
+                "label": "Northeast",
+                "label_zh": "\u4e1c\u5317\u90e8",
+                "parent_groups": [
+                  "BR_Maranh_o",
+                  "BR_Piau",
+                  "BR_Cear",
+                  "BR_Rio_Grande_do_Norte",
+                  "BR_Para_ba",
+                  "BR_Pernambuco",
+                  "BR_Alagoas",
+                  "BR_Sergipe",
+                  "BR_Bahia"
+                ]
+              },
+              "BR_major_region_Southeast": {
+                "label": "Southeast",
+                "label_zh": "\u4e1c\u5357\u90e8",
+                "parent_groups": [
+                  "BR_Minas_Gerais",
+                  "BR_Esp_rito_Santo",
+                  "BR_Rio_de_Janeiro",
+                  "BR_S_o_Paulo"
+                ]
+              },
+              "BR_major_region_South": {
+                "label": "South",
+                "label_zh": "\u5357\u90e8",
+                "parent_groups": [
+                  "BR_Paran",
+                  "BR_Santa_Catarina",
+                  "BR_Rio_Grande_do_Sul"
+                ]
+              },
+              "BR_major_region_Central-West": {
+                "label": "Central-West",
+                "label_zh": "\u4e2d\u897f\u90e8",
+                "parent_groups": [
+                  "BR_Mato_Grosso_do_Sul",
+                  "BR_Mato_Grosso",
+                  "BR_Goi_s",
+                  "BR_Federal"
+                ]
+              }
+            }
           }
         }
       },
@@ -16989,6 +17400,3277 @@
           }
         }
       },
+      "TH": {
+        "default_level": "ne_region",
+        "levels": {
+          "ne_region": {
+            "label": "Geographic region (Natural Earth)",
+            "groups": {
+              "TH_NE_Northern": {
+                "label": "Northern Thailand",
+                "label_zh": "\u6cf0\u56fd\u5317\u90e8",
+                "feature_ids": [
+                  "THA-374",
+                  "THA-389",
+                  "THA-390",
+                  "THA-391",
+                  "THA-392",
+                  "THA-393",
+                  "THA-394",
+                  "THA-395",
+                  "THA-398"
+                ]
+              },
+              "TH_NE_Southern": {
+                "label": "Southern Thailand",
+                "label_zh": "\u6cf0\u56fd\u5357\u90e8",
+                "feature_ids": [
+                  "THA-375",
+                  "THA-376",
+                  "THA-377",
+                  "THA-378",
+                  "THA-379",
+                  "THA-380",
+                  "THA-382",
+                  "THA-383",
+                  "THA-385",
+                  "THA-386",
+                  "THA-387",
+                  "THA-388",
+                  "THA-493",
+                  "THA-494"
+                ]
+              },
+              "TH_NE_Central": {
+                "label": "Central Thailand",
+                "label_zh": "\u6cf0\u56fd\u4e2d\u90e8",
+                "feature_ids": [
+                  "THA-396",
+                  "THA-397",
+                  "THA-400",
+                  "THA-401",
+                  "THA-402",
+                  "THA-403",
+                  "THA-405",
+                  "THA-406",
+                  "THA-407",
+                  "THA-408",
+                  "THA-411",
+                  "THA-412",
+                  "THA-413",
+                  "THA-414",
+                  "THA-415",
+                  "THA-416",
+                  "THA-417",
+                  "THA-418",
+                  "THA-422",
+                  "THA-423",
+                  "THA-424"
+                ]
+              },
+              "TH_NE_Western": {
+                "label": "Western Thailand",
+                "label_zh": "\u6cf0\u56fd\u897f\u90e8",
+                "feature_ids": [
+                  "THA-399",
+                  "THA-404",
+                  "THA-419",
+                  "THA-420",
+                  "THA-421"
+                ]
+              },
+              "TH_NE_Eastern": {
+                "label": "Eastern Thailand",
+                "label_zh": "\u6cf0\u56fd\u4e1c\u90e8",
+                "feature_ids": [
+                  "THA-409",
+                  "THA-410",
+                  "THA-430",
+                  "THA-431",
+                  "THA-432",
+                  "THA-433",
+                  "THA-434",
+                  "THA-435"
+                ]
+              },
+              "TH_NE_Northeastern": {
+                "label": "Northeastern Thailand",
+                "label_zh": "\u6cf0\u56fd\u4e1c\u5317\u90e8",
+                "feature_ids": [
+                  "THA-425",
+                  "THA-426",
+                  "THA-427",
+                  "THA-428",
+                  "THA-436",
+                  "THA-437",
+                  "THA-438",
+                  "THA-439",
+                  "THA-440",
+                  "THA-441",
+                  "THA-442",
+                  "THA-443",
+                  "THA-445",
+                  "THA-446",
+                  "THA-447",
+                  "THA-448",
+                  "THA-449",
+                  "THA-472",
+                  "THA-473",
+                  "THA-5499"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "NP": {
+        "default_level": "ne_region",
+        "levels": {
+          "ne_region": {
+            "label": "Geographic region (Natural Earth)",
+            "groups": {
+              "NP_NE_West": {
+                "label": "Western Nepal",
+                "label_zh": "\u5c3c\u6cca\u5c14\u897f\u90e8",
+                "feature_ids": [
+                  "NPL-1095",
+                  "NPL-1125",
+                  "NPL-1127"
+                ]
+              },
+              "NP_NE_Mid-Western": {
+                "label": "Mid-Western Nepal",
+                "label_zh": "\u5c3c\u6cca\u5c14\u4e2d\u897f\u90e8",
+                "feature_ids": [
+                  "NPL-1124",
+                  "NPL-1126",
+                  "NPL-373"
+                ]
+              },
+              "NP_NE_Far-Western": {
+                "label": "Far-Western Nepal",
+                "label_zh": "\u5c3c\u6cca\u5c14\u8fdc\u897f\u90e8",
+                "feature_ids": [
+                  "NPL-1128",
+                  "NPL-1129"
+                ]
+              },
+              "NP_NE_Central": {
+                "label": "Central Nepal",
+                "label_zh": "\u5c3c\u6cca\u5c14\u4e2d\u90e8",
+                "feature_ids": [
+                  "NPL-1130",
+                  "NPL-1131",
+                  "NPL-1132"
+                ]
+              },
+              "NP_NE_East": {
+                "label": "Eastern Nepal",
+                "label_zh": "\u5c3c\u6cca\u5c14\u4e1c\u90e8",
+                "feature_ids": [
+                  "NPL-1133",
+                  "NPL-1134",
+                  "NPL-1135"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "LK": {
+        "default_level": "ne_region",
+        "levels": {
+          "ne_region": {
+            "label": "Geographic region (Natural Earth)",
+            "groups": {
+              "LK_NE_LK-2": {
+                "label": "Central Province",
+                "label_zh": "\u4e2d\u592e\u7701",
+                "feature_ids": [
+                  "LKA-2448",
+                  "LKA-2449",
+                  "LKA-2450"
+                ]
+              },
+              "LK_NE_LK-5": {
+                "label": "Eastern Province",
+                "label_zh": "\u4e1c\u90e8\u7701",
+                "feature_ids": [
+                  "LKA-2451",
+                  "LKA-2452",
+                  "LKA-2454"
+                ]
+              },
+              "LK_NE_LK-7": {
+                "label": "North Central Province",
+                "label_zh": "\u5317\u4e2d\u7701",
+                "feature_ids": [
+                  "LKA-2453",
+                  "LKA-2455"
+                ]
+              },
+              "LK_NE_LK-4": {
+                "label": "Northern Province",
+                "label_zh": "\u5317\u90e8\u7701",
+                "feature_ids": [
+                  "LKA-2456",
+                  "LKA-2457",
+                  "LKA-2458",
+                  "LKA-2459",
+                  "LKA-2460"
+                ]
+              },
+              "LK_NE_LK-6": {
+                "label": "North Western Province",
+                "label_zh": "\u897f\u5317\u7701",
+                "feature_ids": [
+                  "LKA-2461",
+                  "LKA-2462"
+                ]
+              },
+              "LK_NE_LK-9": {
+                "label": "Sabaragamuwa Province",
+                "label_zh": "\u8428\u4f2f\u52d2\u683c\u7a46\u6c83\u7701",
+                "feature_ids": [
+                  "LKA-2463",
+                  "LKA-2469"
+                ]
+              },
+              "LK_NE_LK-3": {
+                "label": "Southern Province",
+                "label_zh": "\u5357\u90e8\u7701",
+                "feature_ids": [
+                  "LKA-2464",
+                  "LKA-2465",
+                  "LKA-2466"
+                ]
+              },
+              "LK_NE_LK-8": {
+                "label": "Uva Province",
+                "label_zh": "\u4e4c\u74e6\u7701",
+                "feature_ids": [
+                  "LKA-2467",
+                  "LKA-2468"
+                ]
+              },
+              "LK_NE_LK-1": {
+                "label": "Western Province",
+                "label_zh": "\u897f\u90e8\u7701",
+                "feature_ids": [
+                  "LKA-2470",
+                  "LKA-2471",
+                  "LKA-2472"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "PH": {
+        "default_level": "ne_region",
+        "levels": {
+          "ne_region": {
+            "label": "Geographic region (Natural Earth)",
+            "groups": {
+              "PH_NE_PH-14": {
+                "label": "Autonomous Region in Muslim Mindanao",
+                "label_zh": "\u68c9\u5170\u8001\u7a46\u65af\u6797\u81ea\u6cbb\u533a",
+                "feature_ids": [
+                  "PHL-2511",
+                  "PHL-2519",
+                  "PHL-2524",
+                  "PHL-2574",
+                  "PHL-2576",
+                  "PHL-5527"
+                ]
+              },
+              "PH_NE_PH-07": {
+                "label": "Central Visayas",
+                "label_zh": "\u4e2d\u7c73\u6c99\u9122\u533a",
+                "feature_ids": [
+                  "PHL-2513",
+                  "PHL-2514",
+                  "PHL-2516",
+                  "PHL-2517",
+                  "PHL-5522",
+                  "PHL-5523",
+                  "PHL-5524"
+                ]
+              },
+              "PH_NE_PH-06": {
+                "label": "Western Visayas",
+                "label_zh": "\u897f\u7c73\u6c99\u9122\u533a",
+                "feature_ids": [
+                  "PHL-2518",
+                  "PHL-2525",
+                  "PHL-2526",
+                  "PHL-2528",
+                  "PHL-2529",
+                  "PHL-2530",
+                  "PHL-5525",
+                  "PHL-5526"
+                ]
+              },
+              "PH_NE_PH-09": {
+                "label": "Zamboanga Peninsula",
+                "label_zh": "\u4e09\u5b9d\u989c\u534a\u5c9b\u533a",
+                "feature_ids": [
+                  "PHL-2520",
+                  "PHL-2521",
+                  "PHL-2522",
+                  "PHL-4932"
+                ]
+              },
+              "PH_NE_PH-10": {
+                "label": "Northern Mindanao",
+                "label_zh": "\u5317\u68c9\u5170\u8001\u533a",
+                "feature_ids": [
+                  "PHL-2523",
+                  "PHL-2573",
+                  "PHL-2589",
+                  "PHL-2590",
+                  "PHL-2595",
+                  "PHL-5530",
+                  "PHL-5531"
+                ]
+              },
+              "PH_NE_PH-41": {
+                "label": "MIMAROPA",
+                "label_zh": "\u6c11\u9a6c\u7f57\u5df4\u533a",
+                "feature_ids": [
+                  "PHL-2534",
+                  "PHL-2535",
+                  "PHL-2569",
+                  "PHL-2570",
+                  "PHL-2571",
+                  "PHL-5533"
+                ]
+              },
+              "PH_NE_PH-05": {
+                "label": "Bicol",
+                "label_zh": "\u6bd4\u79d1\u5c14\u533a",
+                "feature_ids": [
+                  "PHL-2536",
+                  "PHL-2537",
+                  "PHL-2538",
+                  "PHL-2539",
+                  "PHL-2540",
+                  "PHL-2541",
+                  "PHL-5536"
+                ]
+              },
+              "PH_NE_PH-15": {
+                "label": "Cordillera Administrative Region",
+                "label_zh": "\u79d1\u8fea\u52d2\u62c9\u884c\u653f\u533a",
+                "feature_ids": [
+                  "PHL-2542",
+                  "PHL-2546",
+                  "PHL-2551",
+                  "PHL-2552",
+                  "PHL-2559",
+                  "PHL-4931",
+                  "PHL-5539"
+                ]
+              },
+              "PH_NE_PH-02": {
+                "label": "Cagayan Valley",
+                "label_zh": "\u5361\u52a0\u5ef6\u6cb3\u8c37\u533a",
+                "feature_ids": [
+                  "PHL-2543",
+                  "PHL-2545",
+                  "PHL-2550",
+                  "PHL-2553",
+                  "PHL-2554",
+                  "PHL-5537"
+                ]
+              },
+              "PH_NE_PH-01": {
+                "label": "Ilocos",
+                "label_zh": "\u4f0a\u7f57\u6208\u533a",
+                "feature_ids": [
+                  "PHL-2547",
+                  "PHL-2548",
+                  "PHL-2561",
+                  "PHL-2562",
+                  "PHL-5541"
+                ]
+              },
+              "PH_NE_PH-03": {
+                "label": "Central Luzon",
+                "label_zh": "\u4e2d\u5415\u5b8b\u533a",
+                "feature_ids": [
+                  "PHL-2549",
+                  "PHL-2555",
+                  "PHL-2556",
+                  "PHL-2557",
+                  "PHL-2558",
+                  "PHL-2560",
+                  "PHL-2565",
+                  "PHL-5538",
+                  "PHL-5540"
+                ]
+              },
+              "PH_NE_PH-40": {
+                "label": "CALABARZON",
+                "label_zh": "\u5361\u62c9\u5df4\u677e\u533a",
+                "feature_ids": [
+                  "PHL-2563",
+                  "PHL-2564",
+                  "PHL-2566",
+                  "PHL-2567",
+                  "PHL-2572",
+                  "PHL-5560"
+                ]
+              },
+              "PH_NE_PH-12": {
+                "label": "SOCCSKSARGEN",
+                "label_zh": "\u7d22\u79d1\u65af\u514b\u8428\u5c14\u6839\u533a",
+                "feature_ids": [
+                  "PHL-2579",
+                  "PHL-2580",
+                  "PHL-2598",
+                  "PHL-2599",
+                  "PHL-5529"
+                ]
+              },
+              "PH_NE_PH-08": {
+                "label": "Eastern Visayas",
+                "label_zh": "\u4e1c\u7c73\u6c99\u9122\u533a",
+                "feature_ids": [
+                  "PHL-2581",
+                  "PHL-2582",
+                  "PHL-2583",
+                  "PHL-2584",
+                  "PHL-2585",
+                  "PHL-2586",
+                  "PHL-5534",
+                  "PHL-5535"
+                ]
+              },
+              "PH_NE_PH-13": {
+                "label": "Region XIII",
+                "label_zh": "\u7b2c\u5341\u4e09\u533a",
+                "feature_ids": [
+                  "PHL-2587",
+                  "PHL-2588",
+                  "PHL-2593",
+                  "PHL-2594",
+                  "PHL-5532"
+                ]
+              },
+              "PH_NE_PH-11": {
+                "label": "Davao",
+                "label_zh": "\u8fbe\u6c83\u533a",
+                "feature_ids": [
+                  "PHL-2591",
+                  "PHL-2592",
+                  "PHL-2596",
+                  "PHL-2597",
+                  "PHL-5528"
+                ]
+              },
+              "PH_NE_PH-00": {
+                "label": "National Capital Region",
+                "label_zh": "\u56fd\u5bb6\u9996\u90fd\u533a",
+                "feature_ids": [
+                  "PHL-5542",
+                  "PHL-5543",
+                  "PHL-5544",
+                  "PHL-5545",
+                  "PHL-5546",
+                  "PHL-5547",
+                  "PHL-5549",
+                  "PHL-5550",
+                  "PHL-5552",
+                  "PHL-5553",
+                  "PHL-5554",
+                  "PHL-5555",
+                  "PHL-5556",
+                  "PHL-5557",
+                  "PHL-5558",
+                  "PHL-5559"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AZ": {
+        "default_level": "ne_region",
+        "levels": {
+          "ne_region": {
+            "label": "Geographic region (Natural Earth)",
+            "groups": {
+              "AZ_NE_AZ-02": {
+                "label": "Ganja\u2013Gazakh",
+                "label_zh": "\u5360\u8d3e\uff0d\u52a0\u624e\u8d6b",
+                "feature_ids": [
+                  "AZE-1676",
+                  "AZE-1677",
+                  "AZE-1678",
+                  "AZE-1679",
+                  "AZE-1680",
+                  "AZE-1681",
+                  "AZE-1684",
+                  "AZE-1685",
+                  "AZE-1686",
+                  "AZE-1687"
+                ]
+              },
+              "AZ_NE_AZ-08": {
+                "label": "Kalbajar\u2013Lachin",
+                "label_zh": "\u514b\u5c14\u5df4\u8d3e\u5c14\uff0d\u62c9\u94a6",
+                "feature_ids": [
+                  "AZE-1682",
+                  "AZE-1735",
+                  "AZE-1736",
+                  "AZE-1740"
+                ]
+              },
+              "AZ_NE_AZ-06": {
+                "label": "Aran",
+                "label_zh": "\u963f\u5170",
+                "feature_ids": [
+                  "AZE-1683",
+                  "AZE-1688",
+                  "AZE-1692",
+                  "AZE-1694",
+                  "AZE-1696",
+                  "AZE-1697",
+                  "AZE-1698",
+                  "AZE-1703",
+                  "AZE-1704",
+                  "AZE-1706",
+                  "AZE-1710",
+                  "AZE-1713",
+                  "AZE-1714",
+                  "AZE-1715",
+                  "AZE-1718",
+                  "AZE-1721",
+                  "AZE-1722",
+                  "AZE-5563",
+                  "AZE-5566"
+                ]
+              },
+              "AZ_NE_AZ-01": {
+                "label": "Absheron",
+                "label_zh": "\u963f\u5e03\u6b47\u9686",
+                "feature_ids": [
+                  "AZE-1689",
+                  "AZE-1690",
+                  "AZE-1717",
+                  "AZE-1719"
+                ]
+              },
+              "AZ_NE_AZ-07": {
+                "label": "Yukhari Garabakh",
+                "label_zh": "\u4e0a\u5361\u62c9\u5df4\u8d6b",
+                "feature_ids": [
+                  "AZE-1691",
+                  "AZE-1699",
+                  "AZE-1702",
+                  "AZE-1734",
+                  "AZE-1737",
+                  "AZE-1738",
+                  "AZE-1739",
+                  "AZE-4838",
+                  "AZE-5565"
+                ]
+              },
+              "AZ_NE_AZ-09": {
+                "label": "Daghlig Shirvan",
+                "label_zh": "\u5c71\u5730\u5e0c\u5c14\u4e07",
+                "feature_ids": [
+                  "AZE-1693",
+                  "AZE-1705",
+                  "AZE-1711",
+                  "AZE-1716"
+                ]
+              },
+              "AZ_NE_AZ-04": {
+                "label": "Lankaran",
+                "label_zh": "\u8fde\u79d1\u5170",
+                "feature_ids": [
+                  "AZE-1695",
+                  "AZE-1700",
+                  "AZE-1707",
+                  "AZE-1708",
+                  "AZE-1709",
+                  "AZE-1720"
+                ]
+              },
+              "AZ_NE_AZ-05": {
+                "label": "Guba\u2013Khachmaz",
+                "label_zh": "\u5e93\u5df4\uff0d\u54c8\u5947\u9a6c\u65af",
+                "feature_ids": [
+                  "AZE-1701",
+                  "AZE-1712",
+                  "AZE-1728",
+                  "AZE-1729",
+                  "AZE-1730"
+                ]
+              },
+              "AZ_NE_AZ-03": {
+                "label": "Shaki\u2013Zaqatala",
+                "label_zh": "\u820d\u57fa\uff0d\u624e\u52a0\u5854\u62c9",
+                "feature_ids": [
+                  "AZE-1723",
+                  "AZE-1724",
+                  "AZE-1725",
+                  "AZE-1726",
+                  "AZE-1727",
+                  "AZE-1731",
+                  "AZE-5564"
+                ]
+              },
+              "AZ_NE_AZ-10": {
+                "label": "Nakhchivan",
+                "label_zh": "\u7eb3\u5e0c\u5207\u4e07",
+                "feature_ids": [
+                  "AZE-2415",
+                  "AZE-2418",
+                  "AZE-2419",
+                  "AZE-2420",
+                  "AZE-2421",
+                  "AZE-2422",
+                  "AZE-2423",
+                  "AZE-5567"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "DZ": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2019 MICS planning area",
+            "label_zh": "2019 \u5e74 MICS \u89c4\u5212\u533a",
+            "groups": {
+              "DZ_region_North_Central": {
+                "label": "North Central \u00b7 2019 MICS planning area",
+                "label_zh": "\u5317\u90e8\u4e2d\u533a \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2195",
+                  "DZA-2209",
+                  "DZA-2196",
+                  "DZA-2198",
+                  "DZA-2210",
+                  "DZA-2213",
+                  "DZA-2197",
+                  "DZA-2208",
+                  "DZA-2200",
+                  "DZA-2199"
+                ]
+              },
+              "DZ_region_Northeast": {
+                "label": "Northeast \u00b7 2019 MICS planning area",
+                "label_zh": "\u4e1c\u5317\u90e8 \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2163",
+                  "DZA-2217",
+                  "DZA-2166",
+                  "DZA-2165",
+                  "DZA-2220",
+                  "DZA-2222",
+                  "DZA-2164",
+                  "DZA-2218"
+                ]
+              },
+              "DZ_region_Northwest": {
+                "label": "Northwest \u00b7 2019 MICS planning area",
+                "label_zh": "\u897f\u5317\u90e8 \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2145",
+                  "DZA-2147",
+                  "DZA-2202",
+                  "DZA-2144",
+                  "DZA-2203",
+                  "DZA-2146",
+                  "DZA-2201"
+                ]
+              },
+              "DZ_region_Central_High_Plateaus": {
+                "label": "Central High Plateaus \u00b7 2019 MICS planning area",
+                "label_zh": "\u4e2d\u90e8\u9ad8\u539f \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2212",
+                  "DZA-2193",
+                  "DZA-2214"
+                ]
+              },
+              "DZ_region_Eastern_High_Plateaus": {
+                "label": "Eastern High Plateaus \u00b7 2019 MICS planning area",
+                "label_zh": "\u4e1c\u90e8\u9ad8\u539f \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2215",
+                  "DZA-2216",
+                  "DZA-2219",
+                  "DZA-2207",
+                  "DZA-2221",
+                  "DZA-2223"
+                ]
+              },
+              "DZ_region_Western_High_Plateaus": {
+                "label": "Western High Plateaus \u00b7 2019 MICS planning area",
+                "label_zh": "\u897f\u90e8\u9ad8\u539f \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2205",
+                  "DZA-2204",
+                  "DZA-2206",
+                  "DZA-2149",
+                  "DZA-2190"
+                ]
+              },
+              "DZ_region_Southwest": {
+                "label": "Southwest \u00b7 2019 MICS planning area",
+                "label_zh": "\u897f\u5357\u90e8 \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2148",
+                  "DZA-2150",
+                  "DZA-2143"
+                ]
+              },
+              "DZ_region_Southeast": {
+                "label": "Southeast \u00b7 2019 MICS planning area",
+                "label_zh": "\u4e1c\u5357\u90e8 \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2192",
+                  "DZA-2211",
+                  "DZA-2191",
+                  "DZA-2194"
+                ]
+              },
+              "DZ_region_Deep_South": {
+                "label": "Deep South \u00b7 2019 MICS planning area",
+                "label_zh": "\u6781\u5357\u90e8 \u00b7 2019 \u5e74 MICS \u89c4\u5212\u533a",
+                "feature_ids": [
+                  "DZA-2189",
+                  "DZA-2188"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "EG": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2000 DHS region",
+            "label_zh": "2000 \u5e74\u4eba\u53e3\u5065\u5eb7\u8c03\u67e5\u533a",
+            "groups": {
+              "EG_region_Urban_governorates": {
+                "label": "Urban governorates \u00b7 2000 DHS region",
+                "label_zh": "\u57ce\u5e02\u7701 \u00b7 2000 \u5e74\u4eba\u53e3\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "EGY-1533",
+                  "EGY-1543",
+                  "EGY-1538",
+                  "EGY-1536"
+                ]
+              },
+              "EG_region_Lower_Egypt": {
+                "label": "Lower Egypt \u00b7 2000 DHS region",
+                "label_zh": "\u4e0b\u57c3\u53ca \u00b7 2000 \u5e74\u4eba\u53e3\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "EGY-1539",
+                  "EGY-1537",
+                  "EGY-1535",
+                  "EGY-1534",
+                  "EGY-1547",
+                  "EGY-1530",
+                  "EGY-1532",
+                  "EGY-1541",
+                  "EGY-1531"
+                ]
+              },
+              "EG_region_Upper_Egypt": {
+                "label": "Upper Egypt \u00b7 2000 DHS region",
+                "label_zh": "\u4e0a\u57c3\u53ca \u00b7 2000 \u5e74\u4eba\u53e3\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "EGY-1544",
+                  "EGY-1546",
+                  "EGY-1542",
+                  "EGY-1545",
+                  "EGY-1549",
+                  "EGY-1552",
+                  "EGY-1551",
+                  "EGY-1548"
+                ]
+              },
+              "EG_region_Frontier_governorates": {
+                "label": "Frontier governorates \u00b7 2000 DHS region",
+                "label_zh": "\u8fb9\u5883\u7701 \u00b7 2000 \u5e74\u4eba\u53e3\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "EGY-1550",
+                  "EGY-1540",
+                  "EGY-1558",
+                  "EGY-1557",
+                  "EGY-1556"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "TN": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2021 regional accounts area",
+            "label_zh": "2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+            "groups": {
+              "TN_region_Greater_Tunis": {
+                "label": "Greater Tunis \u00b7 2021 regional accounts area",
+                "label_zh": "\u5927\u7a81\u5c3c\u65af \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-108",
+                  "TUN-104",
+                  "TUN-102"
+                ]
+              },
+              "TN_region_Northeast": {
+                "label": "Northeast \u00b7 2021 regional accounts area",
+                "label_zh": "\u4e1c\u5317\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-107",
+                  "TUN-105",
+                  "TUN-120"
+                ]
+              },
+              "TN_region_Northwest": {
+                "label": "Northwest \u00b7 2021 regional accounts area",
+                "label_zh": "\u897f\u5317\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-103",
+                  "TUN-106",
+                  "TUN-109",
+                  "TUN-115"
+                ]
+              },
+              "TN_region_East_Central": {
+                "label": "East Central \u00b7 2021 regional accounts area",
+                "label_zh": "\u4e2d\u4e1c\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-119",
+                  "TUN-117",
+                  "TUN-116",
+                  "TUN-114"
+                ]
+              },
+              "TN_region_West_Central": {
+                "label": "West Central \u00b7 2021 regional accounts area",
+                "label_zh": "\u4e2d\u897f\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-118",
+                  "TUN-110",
+                  "TUN-113"
+                ]
+              },
+              "TN_region_Southeast": {
+                "label": "Southeast \u00b7 2021 regional accounts area",
+                "label_zh": "\u4e1c\u5357\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-111",
+                  "TUN-96",
+                  "TUN-98"
+                ]
+              },
+              "TN_region_Southwest": {
+                "label": "Southwest \u00b7 2021 regional accounts area",
+                "label_zh": "\u897f\u5357\u90e8 \u00b7 2021 \u5e74\u5730\u533a\u6838\u7b97\u533a",
+                "feature_ids": [
+                  "TUN-112",
+                  "TUN-101",
+                  "TUN-97"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "BT": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2025 migration study region",
+            "label_zh": "2025 \u5e74\u8fc1\u79fb\u8c03\u67e5\u533a",
+            "groups": {
+              "BT_region_Eastern": {
+                "label": "Eastern \u00b7 2025 migration study region",
+                "label_zh": "\u4e1c\u90e8 \u00b7 2025 \u5e74\u8fc1\u79fb\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "BTN-2483",
+                  "BTN-2490",
+                  "BTN-2491",
+                  "BTN-2492",
+                  "BTN-2493",
+                  "BTN-2484"
+                ]
+              },
+              "BT_region_Central_Eastern": {
+                "label": "Central Eastern \u00b7 2025 migration study region",
+                "label_zh": "\u4e2d\u4e1c\u90e8 \u00b7 2025 \u5e74\u8fc1\u79fb\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "BTN-2480",
+                  "BTN-2482",
+                  "BTN-2486",
+                  "BTN-2485"
+                ]
+              },
+              "BT_region_Central_Western": {
+                "label": "Central Western \u00b7 2025 migration study region",
+                "label_zh": "\u4e2d\u897f\u90e8 \u00b7 2025 \u5e74\u8fc1\u79fb\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "BTN-2434",
+                  "BTN-2437",
+                  "BTN-2440",
+                  "BTN-2481",
+                  "BTN-2487"
+                ]
+              },
+              "BT_region_Western": {
+                "label": "Western \u00b7 2025 migration study region",
+                "label_zh": "\u897f\u90e8 \u00b7 2025 \u5e74\u8fc1\u79fb\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "BTN-2433",
+                  "BTN-2435",
+                  "BTN-2436",
+                  "BTN-2438",
+                  "BTN-2439"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "IQ": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2017 World Bank study area",
+            "label_zh": "2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+            "groups": {
+              "IQ_region_Kurdistan": {
+                "label": "Kurdistan \u00b7 2017 World Bank study area",
+                "label_zh": "\u5e93\u5c14\u5fb7\u65af\u5766 \u00b7 2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+                "feature_ids": [
+                  "IRQ-3046",
+                  "IRQ-3050",
+                  "IRQ-3242"
+                ]
+              },
+              "IQ_region_North": {
+                "label": "North \u00b7 2017 World Bank study area",
+                "label_zh": "\u5317\u90e8 \u00b7 2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+                "feature_ids": [
+                  "IRQ-3051",
+                  "IRQ-3049",
+                  "IRQ-3052"
+                ]
+              },
+              "IQ_region_Baghdad": {
+                "label": "Baghdad \u00b7 2017 World Bank study area",
+                "label_zh": "\u5df4\u683c\u8fbe \u00b7 2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+                "feature_ids": [
+                  "IRQ-3063"
+                ]
+              },
+              "IQ_region_Central": {
+                "label": "Central \u00b7 2017 World Bank study area",
+                "label_zh": "\u4e2d\u90e8 \u00b7 2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+                "feature_ids": [
+                  "IRQ-3471",
+                  "IRQ-3243",
+                  "IRQ-3061",
+                  "IRQ-3062",
+                  "IRQ-3227",
+                  "IRQ-3472"
+                ]
+              },
+              "IQ_region_South": {
+                "label": "South \u00b7 2017 World Bank study area",
+                "label_zh": "\u5357\u90e8 \u00b7 2017 \u5e74\u4e16\u754c\u94f6\u884c\u7814\u7a76\u5206\u533a",
+                "feature_ids": [
+                  "IRQ-3224",
+                  "IRQ-3225",
+                  "IRQ-3223",
+                  "IRQ-3226",
+                  "IRQ-3222"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "JO": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2007 JPFHS region",
+            "label_zh": "2007 \u5e74\u4eba\u53e3\u4e0e\u5bb6\u5ead\u5065\u5eb7\u8c03\u67e5\u533a",
+            "groups": {
+              "JO_region_North": {
+                "label": "North \u00b7 2007 JPFHS region",
+                "label_zh": "\u5317\u90e8 \u00b7 2007 \u5e74\u4eba\u53e3\u4e0e\u5bb6\u5ead\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "JOR-854",
+                  "JOR-856",
+                  "JOR-855",
+                  "JOR-850"
+                ]
+              },
+              "JO_region_Central": {
+                "label": "Central \u00b7 2007 JPFHS region",
+                "label_zh": "\u4e2d\u90e8 \u00b7 2007 \u5e74\u4eba\u53e3\u4e0e\u5bb6\u5ead\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "JOR-851",
+                  "JOR-860",
+                  "JOR-857",
+                  "JOR-858"
+                ]
+              },
+              "JO_region_South": {
+                "label": "South \u00b7 2007 JPFHS region",
+                "label_zh": "\u5357\u90e8 \u00b7 2007 \u5e74\u4eba\u53e3\u4e0e\u5bb6\u5ead\u5065\u5eb7\u8c03\u67e5\u533a",
+                "feature_ids": [
+                  "JOR-859",
+                  "JOR-852",
+                  "JOR-853",
+                  "JOR-849"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "VN": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2023 socioeconomic planning region",
+            "label_zh": "2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+            "groups": {
+              "VN_region_Northern_Midlands_and_Mountains": {
+                "label": "Northern Midlands and Mountains \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u5317\u90e8\u4e18\u9675\u548c\u5c71\u533a \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-512",
+                  "VNM-511",
+                  "VNM-454",
+                  "VNM-470",
+                  "VNM-469",
+                  "VNM-452",
+                  "VNM-451",
+                  "VNM-457",
+                  "VNM-5483",
+                  "VNM-458",
+                  "VNM-453",
+                  "VNM-455",
+                  "VNM-450",
+                  "VNM-459"
+                ]
+              },
+              "VN_region_Red_River_Delta": {
+                "label": "Red River Delta \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u7ea2\u6cb3\u4e09\u89d2\u6d32 \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-462",
+                  "VNM-4600",
+                  "VNM-460",
+                  "VNM-461",
+                  "VNM-464",
+                  "VNM-463",
+                  "VNM-471",
+                  "VNM-468",
+                  "VNM-467",
+                  "VNM-466",
+                  "VNM-429"
+                ]
+              },
+              "VN_region_North_Central_and_Central_Coast": {
+                "label": "North Central and Central Coast \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u5317\u4e2d\u90e8\u548c\u4e2d\u90e8\u6cbf\u6d77 \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-456",
+                  "VNM-475",
+                  "VNM-474",
+                  "VNM-476",
+                  "VNM-489",
+                  "VNM-490",
+                  "VNM-491",
+                  "VNM-487",
+                  "VNM-488",
+                  "VNM-485",
+                  "VNM-482",
+                  "VNM-479",
+                  "VNM-481",
+                  "VNM-496"
+                ]
+              },
+              "VN_region_Central_Highlands": {
+                "label": "Central Highlands \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u897f\u539f \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-486",
+                  "VNM-478",
+                  "VNM-477",
+                  "VNM-4835",
+                  "VNM-480"
+                ]
+              },
+              "VN_region_Southeast": {
+                "label": "Southeast \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u4e1c\u5357\u90e8 \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-501",
+                  "VNM-497",
+                  "VNM-495",
+                  "VNM-483",
+                  "VNM-484",
+                  "VNM-444"
+                ]
+              },
+              "VN_region_Mekong_Delta": {
+                "label": "Mekong Delta \u00b7 2023 socioeconomic planning region",
+                "label_zh": "\u6e44\u516c\u6cb3\u4e09\u89d2\u6d32 \u00b7 2023 \u5e74\u7ecf\u6d4e\u793e\u4f1a\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "VNM-499",
+                  "VNM-503",
+                  "VNM-4834",
+                  "VNM-504",
+                  "VNM-509",
+                  "VNM-510",
+                  "VNM-498",
+                  "VNM-500",
+                  "VNM-502",
+                  "VNM-505",
+                  "VNM-508",
+                  "VNM-506",
+                  "VNM-507"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AF": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2016\u201317 ALCS statistical region",
+            "label_zh": "2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+            "groups": {
+              "AF_region_Central": {
+                "label": "Central \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u4e2d\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1767",
+                  "AFG-1768",
+                  "AFG-1771",
+                  "AFG-1769",
+                  "AFG-1772",
+                  "AFG-1774"
+                ]
+              },
+              "AF_region_South": {
+                "label": "South \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u5357\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1757",
+                  "AFG-1758",
+                  "AFG-1759",
+                  "AFG-3413"
+                ]
+              },
+              "AF_region_East": {
+                "label": "East \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u4e1c\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1762",
+                  "AFG-1770",
+                  "AFG-1764",
+                  "AFG-1761"
+                ]
+              },
+              "AF_region_Northeast": {
+                "label": "Northeast \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u4e1c\u5317\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1760",
+                  "AFG-1766",
+                  "AFG-1763",
+                  "AFG-1765"
+                ]
+              },
+              "AF_region_North": {
+                "label": "North \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u5317\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1744",
+                  "AFG-1745",
+                  "AFG-1746",
+                  "AFG-1773",
+                  "AFG-1748"
+                ]
+              },
+              "AF_region_West": {
+                "label": "West \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u897f\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1741",
+                  "AFG-1749",
+                  "AFG-1742"
+                ]
+              },
+              "AF_region_Southwest": {
+                "label": "Southwest \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u897f\u5357\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1750",
+                  "AFG-1754",
+                  "AFG-1751",
+                  "AFG-1752",
+                  "AFG-1755"
+                ]
+              },
+              "AF_region_West_Central": {
+                "label": "West Central \u00b7 2016\u201317 ALCS statistical region",
+                "label_zh": "\u4e2d\u897f\u90e8 \u00b7 2016\u201317 \u5e74\u751f\u6d3b\u72b6\u51b5\u8c03\u67e5\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "AFG-1743",
+                  "AFG-1753",
+                  "AFG-1747"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "KR": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2024 Bank of Korea economic region",
+            "label_zh": "2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+            "groups": {
+              "KR_region_Capital": {
+                "label": "Capital \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u9996\u90fd\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2497",
+                  "KOR-2495",
+                  "KOR-2498"
+                ]
+              },
+              "KR_region_Southeast": {
+                "label": "Southeast \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u4e1c\u5357\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2507",
+                  "KOR-2508",
+                  "KOR-2505"
+                ]
+              },
+              "KR_region_Chungcheong": {
+                "label": "Chungcheong \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u5fe0\u6e05\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2503",
+                  "KOR-5129",
+                  "KOR-2494",
+                  "KOR-2502"
+                ]
+              },
+              "KR_region_Honam": {
+                "label": "Honam \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u6e56\u5357\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2500",
+                  "KOR-2499",
+                  "KOR-2506"
+                ]
+              },
+              "KR_region_Daegyeong": {
+                "label": "Daegyeong \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u5927\u90b1\u5e86\u5317\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2504",
+                  "KOR-2509"
+                ]
+              },
+              "KR_region_Gangwon": {
+                "label": "Gangwon \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u6c5f\u539f\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2496"
+                ]
+              },
+              "KR_region_Jeju": {
+                "label": "Jeju \u00b7 2024 Bank of Korea economic region",
+                "label_zh": "\u6d4e\u5dde\u5708 \u00b7 2024 \u5e74\u97e9\u56fd\u94f6\u884c\u7ecf\u6d4e\u5206\u533a",
+                "feature_ids": [
+                  "KOR-2510"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "LA": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2023 Yearbook statistical region",
+            "label_zh": "2023 \u5e74\u9274\u7edf\u8ba1\u533a",
+            "groups": {
+              "LA_region_North": {
+                "label": "North \u00b7 2023 Yearbook statistical region",
+                "label_zh": "\u5317\u90e8 \u00b7 2023 \u5e74\u9274\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "LAO-3291",
+                  "LAO-3272",
+                  "LAO-3290",
+                  "LAO-3271",
+                  "LAO-3289",
+                  "LAO-3288",
+                  "LAO-3278"
+                ]
+              },
+              "LA_region_Central": {
+                "label": "Central \u00b7 2023 Yearbook statistical region",
+                "label_zh": "\u4e2d\u90e8 \u00b7 2023 \u5e74\u9274\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "LAO-3283",
+                  "LAO-3286",
+                  "LAO-3284",
+                  "LAO-3292",
+                  "LAO-3293",
+                  "LAO-3282"
+                ]
+              },
+              "LA_region_South": {
+                "label": "South \u00b7 2023 Yearbook statistical region",
+                "label_zh": "\u5357\u90e8 \u00b7 2023 \u5e74\u9274\u7edf\u8ba1\u533a",
+                "feature_ids": [
+                  "LAO-3281",
+                  "LAO-3295",
+                  "LAO-3280",
+                  "LAO-3294"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MN": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2024 development planning region",
+            "label_zh": "2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+            "groups": {
+              "MN_region_Western": {
+                "label": "Western \u00b7 2024 development planning region",
+                "label_zh": "\u897f\u90e8 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3208",
+                  "MNG-3319",
+                  "MNG-3318",
+                  "MNG-3322",
+                  "MNG-3320"
+                ]
+              },
+              "MN_region_Khangai": {
+                "label": "Khangai \u00b7 2024 development planning region",
+                "label_zh": "\u676d\u7231 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3316",
+                  "MNG-3317",
+                  "MNG-3327"
+                ]
+              },
+              "MN_region_Northern": {
+                "label": "Northern \u00b7 2024 development planning region",
+                "label_zh": "\u5317\u90e8 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3323",
+                  "MNG-3324",
+                  "MNG-3321"
+                ]
+              },
+              "MN_region_Central": {
+                "label": "Central \u00b7 2024 development planning region",
+                "label_zh": "\u4e2d\u90e8 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3328",
+                  "MNG-3326",
+                  "MNG-3329"
+                ]
+              },
+              "MN_region_Eastern": {
+                "label": "Eastern \u00b7 2024 development planning region",
+                "label_zh": "\u4e1c\u90e8 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3332",
+                  "MNG-3333",
+                  "MNG-3315"
+                ]
+              },
+              "MN_region_Gobi": {
+                "label": "Gobi \u00b7 2024 development planning region",
+                "label_zh": "\u6208\u58c1 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3330",
+                  "MNG-3297",
+                  "MNG-3325",
+                  "MNG-3298"
+                ]
+              },
+              "MN_region_Ulaanbaatar": {
+                "label": "Ulaanbaatar \u00b7 2024 development planning region",
+                "label_zh": "\u4e4c\u5170\u5df4\u6258 \u00b7 2024 \u5e74\u53d1\u5c55\u89c4\u5212\u533a",
+                "feature_ids": [
+                  "MNG-3331"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "KH": {
+        "default_level": "regional_series",
+        "levels": {
+          "regional_series": {
+            "label": "2013 agricultural census geographic zone",
+            "label_zh": "2013 \u5e74\u519c\u4e1a\u666e\u67e5\u81ea\u7136\u5730\u7406\u533a",
+            "groups": {
+              "KH_region_Tonle_Sap_Lake": {
+                "label": "Tonle Sap Lake \u00b7 2013 agricultural census geographic zone",
+                "label_zh": "\u6d1e\u91cc\u8428\u6e56\u533a \u00b7 2013 \u5e74\u519c\u4e1a\u666e\u67e5\u81ea\u7136\u5730\u7406\u533a",
+                "feature_ids": [
+                  "KHM-1777",
+                  "KHM-1778",
+                  "KHM-1783",
+                  "KHM-1781",
+                  "KHM-1782",
+                  "KHM-1788",
+                  "KHM-1785",
+                  "KHM-1780"
+                ]
+              },
+              "KH_region_Plains": {
+                "label": "Plains \u00b7 2013 agricultural census geographic zone",
+                "label_zh": "\u5e73\u539f\u533a \u00b7 2013 \u5e74\u519c\u4e1a\u666e\u67e5\u81ea\u7136\u5730\u7406\u533a",
+                "feature_ids": [
+                  "KHM-1784",
+                  "KHM-1786",
+                  "KHM-1789",
+                  "KHM-1790",
+                  "KHM-1801",
+                  "KHM-1802"
+                ]
+              },
+              "KH_region_Plateau_and_Mountainous": {
+                "label": "Plateau and Mountainous \u00b7 2013 agricultural census geographic zone",
+                "label_zh": "\u9ad8\u539f\u548c\u5c71\u533a \u00b7 2013 \u5e74\u519c\u4e1a\u666e\u67e5\u81ea\u7136\u5730\u7406\u533a",
+                "feature_ids": [
+                  "KHM-1787",
+                  "KHM-1791",
+                  "KHM-1795",
+                  "KHM-1794",
+                  "KHM-1793",
+                  "KHM-1792"
+                ]
+              },
+              "KH_region_Coastal": {
+                "label": "Coastal \u00b7 2013 agricultural census geographic zone",
+                "label_zh": "\u6cbf\u6d77\u533a \u00b7 2013 \u5e74\u519c\u4e1a\u666e\u67e5\u81ea\u7136\u5730\u7406\u533a",
+                "feature_ids": [
+                  "KHM-1797",
+                  "KHM-1779",
+                  "KHM-1800",
+                  "KHM-1798"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AL": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "AL_NUTS2_AL01": {
+                "label": "NUTS 2 \u00b7 AL01",
+                "feature_ids": [
+                  "AL011",
+                  "AL012",
+                  "AL013",
+                  "AL014",
+                  "AL015"
+                ]
+              },
+              "AL_NUTS2_AL02": {
+                "label": "NUTS 2 \u00b7 AL02",
+                "feature_ids": [
+                  "AL021",
+                  "AL022"
+                ]
+              },
+              "AL_NUTS2_AL03": {
+                "label": "NUTS 2 \u00b7 AL03",
+                "feature_ids": [
+                  "AL031",
+                  "AL032",
+                  "AL033",
+                  "AL034",
+                  "AL035"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "AT": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "AT_NUTS2_AT11": {
+                "label": "NUTS 2 \u00b7 AT11",
+                "feature_ids": [
+                  "AT111",
+                  "AT112",
+                  "AT113"
+                ]
+              },
+              "AT_NUTS2_AT12": {
+                "label": "NUTS 2 \u00b7 AT12",
+                "feature_ids": [
+                  "AT121",
+                  "AT122",
+                  "AT123",
+                  "AT124",
+                  "AT125",
+                  "AT126",
+                  "AT127"
+                ]
+              },
+              "AT_NUTS2_AT13": {
+                "label": "NUTS 2 \u00b7 AT13",
+                "feature_ids": [
+                  "AT130"
+                ]
+              },
+              "AT_NUTS2_AT21": {
+                "label": "NUTS 2 \u00b7 AT21",
+                "feature_ids": [
+                  "AT211",
+                  "AT212",
+                  "AT213"
+                ]
+              },
+              "AT_NUTS2_AT22": {
+                "label": "NUTS 2 \u00b7 AT22",
+                "feature_ids": [
+                  "AT221",
+                  "AT222",
+                  "AT223",
+                  "AT224",
+                  "AT225",
+                  "AT226"
+                ]
+              },
+              "AT_NUTS2_AT31": {
+                "label": "NUTS 2 \u00b7 AT31",
+                "feature_ids": [
+                  "AT311",
+                  "AT312",
+                  "AT313",
+                  "AT314",
+                  "AT315"
+                ]
+              },
+              "AT_NUTS2_AT32": {
+                "label": "NUTS 2 \u00b7 AT32",
+                "feature_ids": [
+                  "AT321",
+                  "AT322",
+                  "AT323"
+                ]
+              },
+              "AT_NUTS2_AT33": {
+                "label": "NUTS 2 \u00b7 AT33",
+                "feature_ids": [
+                  "AT331",
+                  "AT332",
+                  "AT333",
+                  "AT334",
+                  "AT335"
+                ]
+              },
+              "AT_NUTS2_AT34": {
+                "label": "NUTS 2 \u00b7 AT34",
+                "feature_ids": [
+                  "AT341",
+                  "AT342"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "BG": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "BG_NUTS2_BG31": {
+                "label": "NUTS 2 \u00b7 BG31",
+                "feature_ids": [
+                  "BG311",
+                  "BG312",
+                  "BG313",
+                  "BG314",
+                  "BG315"
+                ]
+              },
+              "BG_NUTS2_BG32": {
+                "label": "NUTS 2 \u00b7 BG32",
+                "feature_ids": [
+                  "BG321",
+                  "BG322",
+                  "BG323",
+                  "BG324",
+                  "BG325"
+                ]
+              },
+              "BG_NUTS2_BG33": {
+                "label": "NUTS 2 \u00b7 BG33",
+                "feature_ids": [
+                  "BG331",
+                  "BG332",
+                  "BG333",
+                  "BG334"
+                ]
+              },
+              "BG_NUTS2_BG34": {
+                "label": "NUTS 2 \u00b7 BG34",
+                "feature_ids": [
+                  "BG341",
+                  "BG342",
+                  "BG343",
+                  "BG344"
+                ]
+              },
+              "BG_NUTS2_BG41": {
+                "label": "NUTS 2 \u00b7 BG41",
+                "feature_ids": [
+                  "BG411",
+                  "BG412",
+                  "BG413",
+                  "BG414",
+                  "BG415"
+                ]
+              },
+              "BG_NUTS2_BG42": {
+                "label": "NUTS 2 \u00b7 BG42",
+                "feature_ids": [
+                  "BG421",
+                  "BG422",
+                  "BG423",
+                  "BG424",
+                  "BG425"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "CH": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "CH_NUTS2_CH01": {
+                "label": "NUTS 2 \u00b7 CH01",
+                "feature_ids": [
+                  "CH011",
+                  "CH012",
+                  "CH013"
+                ]
+              },
+              "CH_NUTS2_CH02": {
+                "label": "NUTS 2 \u00b7 CH02",
+                "feature_ids": [
+                  "CH021",
+                  "CH022",
+                  "CH023",
+                  "CH024",
+                  "CH025"
+                ]
+              },
+              "CH_NUTS2_CH03": {
+                "label": "NUTS 2 \u00b7 CH03",
+                "feature_ids": [
+                  "CH031",
+                  "CH032",
+                  "CH033"
+                ]
+              },
+              "CH_NUTS2_CH04": {
+                "label": "NUTS 2 \u00b7 CH04",
+                "feature_ids": [
+                  "CH040"
+                ]
+              },
+              "CH_NUTS2_CH05": {
+                "label": "NUTS 2 \u00b7 CH05",
+                "feature_ids": [
+                  "CH051",
+                  "CH052",
+                  "CH053",
+                  "CH054",
+                  "CH055",
+                  "CH056",
+                  "CH057"
+                ]
+              },
+              "CH_NUTS2_CH06": {
+                "label": "NUTS 2 \u00b7 CH06",
+                "feature_ids": [
+                  "CH061",
+                  "CH062",
+                  "CH063",
+                  "CH064",
+                  "CH065",
+                  "CH066"
+                ]
+              },
+              "CH_NUTS2_CH07": {
+                "label": "NUTS 2 \u00b7 CH07",
+                "feature_ids": [
+                  "CH070"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "DK": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "DK_NUTS2_DK01": {
+                "label": "NUTS 2 \u00b7 DK01",
+                "feature_ids": [
+                  "DK011",
+                  "DK012",
+                  "DK013",
+                  "DK014"
+                ]
+              },
+              "DK_NUTS2_DK02": {
+                "label": "NUTS 2 \u00b7 DK02",
+                "feature_ids": [
+                  "DK021",
+                  "DK022"
+                ]
+              },
+              "DK_NUTS2_DK03": {
+                "label": "NUTS 2 \u00b7 DK03",
+                "feature_ids": [
+                  "DK031",
+                  "DK_HIST_NORTH_SCHLESWIG",
+                  "DK_SJY_REMAINDER"
+                ]
+              },
+              "DK_NUTS2_DK04": {
+                "label": "NUTS 2 \u00b7 DK04",
+                "feature_ids": [
+                  "DK041",
+                  "DK042"
+                ]
+              },
+              "DK_NUTS2_DK05": {
+                "label": "NUTS 2 \u00b7 DK05",
+                "feature_ids": [
+                  "DK050"
+                ]
+              }
+            }
+          },
+          "admin1": {
+            "label": "Region",
+            "groups": {
+              "DK_ADM1_Sydjylland": {
+                "label": "Sydjylland",
+                "feature_ids": [
+                  "DK_HIST_NORTH_SCHLESWIG",
+                  "DK_SJY_REMAINDER"
+                ]
+              }
+            },
+            "status": "partial"
+          }
+        }
+      },
+      "ES": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "ES_NUTS2_ES11": {
+                "label": "NUTS 2 \u00b7 ES11",
+                "feature_ids": [
+                  "ES111",
+                  "ES112",
+                  "ES113",
+                  "ES114"
+                ]
+              },
+              "ES_NUTS2_ES12": {
+                "label": "NUTS 2 \u00b7 ES12",
+                "feature_ids": [
+                  "ES120"
+                ]
+              },
+              "ES_NUTS2_ES13": {
+                "label": "NUTS 2 \u00b7 ES13",
+                "feature_ids": [
+                  "ES130"
+                ]
+              },
+              "ES_NUTS2_ES21": {
+                "label": "NUTS 2 \u00b7 ES21",
+                "feature_ids": [
+                  "ES211",
+                  "ES212",
+                  "ES213"
+                ]
+              },
+              "ES_NUTS2_ES22": {
+                "label": "NUTS 2 \u00b7 ES22",
+                "feature_ids": [
+                  "ES220"
+                ]
+              },
+              "ES_NUTS2_ES23": {
+                "label": "NUTS 2 \u00b7 ES23",
+                "feature_ids": [
+                  "ES230"
+                ]
+              },
+              "ES_NUTS2_ES24": {
+                "label": "NUTS 2 \u00b7 ES24",
+                "feature_ids": [
+                  "ES241",
+                  "ES242",
+                  "ES243"
+                ]
+              },
+              "ES_NUTS2_ES30": {
+                "label": "NUTS 2 \u00b7 ES30",
+                "feature_ids": [
+                  "ES300"
+                ]
+              },
+              "ES_NUTS2_ES41": {
+                "label": "NUTS 2 \u00b7 ES41",
+                "feature_ids": [
+                  "ES411",
+                  "ES412",
+                  "ES413",
+                  "ES414",
+                  "ES415",
+                  "ES416",
+                  "ES417",
+                  "ES418",
+                  "ES419"
+                ]
+              },
+              "ES_NUTS2_ES42": {
+                "label": "NUTS 2 \u00b7 ES42",
+                "feature_ids": [
+                  "ES421",
+                  "ES422",
+                  "ES423",
+                  "ES424",
+                  "ES425"
+                ]
+              },
+              "ES_NUTS2_ES43": {
+                "label": "NUTS 2 \u00b7 ES43",
+                "feature_ids": [
+                  "ES431",
+                  "ES432"
+                ]
+              },
+              "ES_NUTS2_ES51": {
+                "label": "NUTS 2 \u00b7 ES51",
+                "feature_ids": [
+                  "ES511",
+                  "ES512",
+                  "ES513",
+                  "ES514"
+                ]
+              },
+              "ES_NUTS2_ES52": {
+                "label": "NUTS 2 \u00b7 ES52",
+                "feature_ids": [
+                  "ES521",
+                  "ES522",
+                  "ES523"
+                ]
+              },
+              "ES_NUTS2_ES53": {
+                "label": "NUTS 2 \u00b7 ES53",
+                "feature_ids": [
+                  "ES531",
+                  "ES532",
+                  "ES533"
+                ]
+              },
+              "ES_NUTS2_ES61": {
+                "label": "NUTS 2 \u00b7 ES61",
+                "feature_ids": [
+                  "ES611",
+                  "ES612",
+                  "ES613",
+                  "ES614",
+                  "ES615",
+                  "ES616",
+                  "ES617",
+                  "ES618"
+                ]
+              },
+              "ES_NUTS2_ES62": {
+                "label": "NUTS 2 \u00b7 ES62",
+                "feature_ids": [
+                  "ES620"
+                ]
+              },
+              "ES_NUTS2_ES63": {
+                "label": "NUTS 2 \u00b7 ES63",
+                "feature_ids": [
+                  "ES630"
+                ]
+              },
+              "ES_NUTS2_ES64": {
+                "label": "NUTS 2 \u00b7 ES64",
+                "feature_ids": [
+                  "ES640"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "FI": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "FI_NUTS2_FI19": {
+                "label": "NUTS 2 \u00b7 FI19",
+                "feature_ids": [
+                  "FI193",
+                  "FI194",
+                  "FI195",
+                  "FI196",
+                  "FI197"
+                ]
+              },
+              "FI_NUTS2_FI1B": {
+                "label": "NUTS 2 \u00b7 FI1B",
+                "feature_ids": [
+                  "FI1B1"
+                ]
+              },
+              "FI_NUTS2_FI1C": {
+                "label": "NUTS 2 \u00b7 FI1C",
+                "feature_ids": [
+                  "FI1C1",
+                  "FI1C2",
+                  "FI1C3",
+                  "FI1C4",
+                  "FI1C5"
+                ]
+              },
+              "FI_NUTS2_FI1D": {
+                "label": "NUTS 2 \u00b7 FI1D",
+                "feature_ids": [
+                  "FI1D1",
+                  "FI1D2",
+                  "FI1D3",
+                  "FI1D5",
+                  "FI1D7",
+                  "FI1D8",
+                  "FI1D9"
+                ]
+              },
+              "FI_NUTS2_FI20": {
+                "label": "NUTS 2 \u00b7 FI20",
+                "feature_ids": [
+                  "FI200"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "GR": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "GR_NUTS2_EL30": {
+                "label": "NUTS 2 \u00b7 EL30",
+                "feature_ids": [
+                  "EL301",
+                  "EL302",
+                  "EL303",
+                  "EL304",
+                  "EL305",
+                  "EL306",
+                  "EL307"
+                ]
+              },
+              "GR_NUTS2_EL41": {
+                "label": "NUTS 2 \u00b7 EL41",
+                "feature_ids": [
+                  "EL411",
+                  "EL412",
+                  "EL413"
+                ]
+              },
+              "GR_NUTS2_EL42": {
+                "label": "NUTS 2 \u00b7 EL42",
+                "feature_ids": [
+                  "EL421",
+                  "EL422"
+                ]
+              },
+              "GR_NUTS2_EL43": {
+                "label": "NUTS 2 \u00b7 EL43",
+                "feature_ids": [
+                  "EL431",
+                  "EL432",
+                  "EL433",
+                  "EL434"
+                ]
+              },
+              "GR_NUTS2_EL51": {
+                "label": "NUTS 2 \u00b7 EL51",
+                "feature_ids": [
+                  "EL511",
+                  "EL512",
+                  "EL513",
+                  "EL514",
+                  "EL515"
+                ]
+              },
+              "GR_NUTS2_EL52": {
+                "label": "NUTS 2 \u00b7 EL52",
+                "feature_ids": [
+                  "EL521",
+                  "EL522",
+                  "EL523",
+                  "EL524",
+                  "EL525",
+                  "EL526",
+                  "EL527"
+                ]
+              },
+              "GR_NUTS2_EL53": {
+                "label": "NUTS 2 \u00b7 EL53",
+                "feature_ids": [
+                  "EL531",
+                  "EL532",
+                  "EL533"
+                ]
+              },
+              "GR_NUTS2_EL54": {
+                "label": "NUTS 2 \u00b7 EL54",
+                "feature_ids": [
+                  "EL541",
+                  "EL542",
+                  "EL543"
+                ]
+              },
+              "GR_NUTS2_EL61": {
+                "label": "NUTS 2 \u00b7 EL61",
+                "feature_ids": [
+                  "EL611",
+                  "EL612",
+                  "EL613"
+                ]
+              },
+              "GR_NUTS2_EL62": {
+                "label": "NUTS 2 \u00b7 EL62",
+                "feature_ids": [
+                  "EL621",
+                  "EL622",
+                  "EL623",
+                  "EL624"
+                ]
+              },
+              "GR_NUTS2_EL63": {
+                "label": "NUTS 2 \u00b7 EL63",
+                "feature_ids": [
+                  "EL631",
+                  "EL632",
+                  "EL633"
+                ]
+              },
+              "GR_NUTS2_EL64": {
+                "label": "NUTS 2 \u00b7 EL64",
+                "feature_ids": [
+                  "EL641",
+                  "EL642",
+                  "EL643",
+                  "EL644",
+                  "EL645"
+                ]
+              },
+              "GR_NUTS2_EL65": {
+                "label": "NUTS 2 \u00b7 EL65",
+                "feature_ids": [
+                  "EL651",
+                  "EL652",
+                  "EL653"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "HR": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "HR_NUTS2_HR02": {
+                "label": "NUTS 2 \u00b7 HR02",
+                "feature_ids": [
+                  "HR021",
+                  "HR022",
+                  "HR023",
+                  "HR024",
+                  "HR025",
+                  "HR026",
+                  "HR027",
+                  "HR028"
+                ]
+              },
+              "HR_NUTS2_HR03": {
+                "label": "NUTS 2 \u00b7 HR03",
+                "feature_ids": [
+                  "HR031",
+                  "HR032",
+                  "HR033",
+                  "HR034",
+                  "HR035",
+                  "HR036",
+                  "HR037"
+                ]
+              },
+              "HR_NUTS2_HR05": {
+                "label": "NUTS 2 \u00b7 HR05",
+                "feature_ids": [
+                  "HR050"
+                ]
+              },
+              "HR_NUTS2_HR06": {
+                "label": "NUTS 2 \u00b7 HR06",
+                "feature_ids": [
+                  "HR061",
+                  "HR062",
+                  "HR063",
+                  "HR064",
+                  "HR065"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "HU": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "HU_NUTS2_HU11": {
+                "label": "NUTS 2 \u00b7 HU11",
+                "feature_ids": [
+                  "HU110"
+                ]
+              },
+              "HU_NUTS2_HU12": {
+                "label": "NUTS 2 \u00b7 HU12",
+                "feature_ids": [
+                  "HU120"
+                ]
+              },
+              "HU_NUTS2_HU21": {
+                "label": "NUTS 2 \u00b7 HU21",
+                "feature_ids": [
+                  "HU211",
+                  "HU212",
+                  "HU213"
+                ]
+              },
+              "HU_NUTS2_HU22": {
+                "label": "NUTS 2 \u00b7 HU22",
+                "feature_ids": [
+                  "HU221",
+                  "HU222",
+                  "HU223"
+                ]
+              },
+              "HU_NUTS2_HU23": {
+                "label": "NUTS 2 \u00b7 HU23",
+                "feature_ids": [
+                  "HU231",
+                  "HU232",
+                  "HU233"
+                ]
+              },
+              "HU_NUTS2_HU31": {
+                "label": "NUTS 2 \u00b7 HU31",
+                "feature_ids": [
+                  "HU311",
+                  "HU312",
+                  "HU313"
+                ]
+              },
+              "HU_NUTS2_HU32": {
+                "label": "NUTS 2 \u00b7 HU32",
+                "feature_ids": [
+                  "HU321",
+                  "HU322",
+                  "HU323"
+                ]
+              },
+              "HU_NUTS2_HU33": {
+                "label": "NUTS 2 \u00b7 HU33",
+                "feature_ids": [
+                  "HU331",
+                  "HU332",
+                  "HU333"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "IE": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "IE_NUTS2_IE04": {
+                "label": "NUTS 2 \u00b7 IE04",
+                "feature_ids": [
+                  "IE041",
+                  "IE042"
+                ]
+              },
+              "IE_NUTS2_IE05": {
+                "label": "NUTS 2 \u00b7 IE05",
+                "feature_ids": [
+                  "IE051",
+                  "IE052",
+                  "IE053"
+                ]
+              },
+              "IE_NUTS2_IE06": {
+                "label": "NUTS 2 \u00b7 IE06",
+                "feature_ids": [
+                  "IE061",
+                  "IE062",
+                  "IE063"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "IT": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "IT_NUTS2_ITC1": {
+                "label": "NUTS 2 \u00b7 ITC1",
+                "feature_ids": [
+                  "ITC11",
+                  "ITC12",
+                  "ITC13",
+                  "ITC14",
+                  "ITC15",
+                  "ITC16",
+                  "ITC17",
+                  "ITC18"
+                ]
+              },
+              "IT_NUTS2_ITC2": {
+                "label": "NUTS 2 \u00b7 ITC2",
+                "feature_ids": [
+                  "ITC20"
+                ]
+              },
+              "IT_NUTS2_ITC3": {
+                "label": "NUTS 2 \u00b7 ITC3",
+                "feature_ids": [
+                  "ITC31",
+                  "ITC32",
+                  "ITC33",
+                  "ITC34"
+                ]
+              },
+              "IT_NUTS2_ITC4": {
+                "label": "NUTS 2 \u00b7 ITC4",
+                "feature_ids": [
+                  "ITC41",
+                  "ITC42",
+                  "ITC43",
+                  "ITC44",
+                  "ITC46",
+                  "ITC47",
+                  "ITC48",
+                  "ITC49",
+                  "ITC4A",
+                  "ITC4B",
+                  "ITC4C",
+                  "ITC4D"
+                ]
+              },
+              "IT_NUTS2_ITF1": {
+                "label": "NUTS 2 \u00b7 ITF1",
+                "feature_ids": [
+                  "ITF11",
+                  "ITF12",
+                  "ITF13",
+                  "ITF14"
+                ]
+              },
+              "IT_NUTS2_ITF2": {
+                "label": "NUTS 2 \u00b7 ITF2",
+                "feature_ids": [
+                  "ITF21",
+                  "ITF22"
+                ]
+              },
+              "IT_NUTS2_ITF3": {
+                "label": "NUTS 2 \u00b7 ITF3",
+                "feature_ids": [
+                  "ITF31",
+                  "ITF32",
+                  "ITF33",
+                  "ITF34",
+                  "ITF35"
+                ]
+              },
+              "IT_NUTS2_ITF4": {
+                "label": "NUTS 2 \u00b7 ITF4",
+                "feature_ids": [
+                  "ITF43",
+                  "ITF44",
+                  "ITF45",
+                  "ITF46",
+                  "ITF47",
+                  "ITF48"
+                ]
+              },
+              "IT_NUTS2_ITF5": {
+                "label": "NUTS 2 \u00b7 ITF5",
+                "feature_ids": [
+                  "ITF51",
+                  "ITF52"
+                ]
+              },
+              "IT_NUTS2_ITF6": {
+                "label": "NUTS 2 \u00b7 ITF6",
+                "feature_ids": [
+                  "ITF61",
+                  "ITF62",
+                  "ITF63",
+                  "ITF64",
+                  "ITF65"
+                ]
+              },
+              "IT_NUTS2_ITG1": {
+                "label": "NUTS 2 \u00b7 ITG1",
+                "feature_ids": [
+                  "ITG11",
+                  "ITG12",
+                  "ITG13",
+                  "ITG14",
+                  "ITG15",
+                  "ITG16",
+                  "ITG17",
+                  "ITG18",
+                  "ITG19"
+                ]
+              },
+              "IT_NUTS2_ITG2": {
+                "label": "NUTS 2 \u00b7 ITG2",
+                "feature_ids": [
+                  "ITG2D",
+                  "ITG2E",
+                  "ITG2F",
+                  "ITG2G",
+                  "ITG2H"
+                ]
+              },
+              "IT_NUTS2_ITH1": {
+                "label": "NUTS 2 \u00b7 ITH1",
+                "feature_ids": [
+                  "ITH10"
+                ]
+              },
+              "IT_NUTS2_ITH2": {
+                "label": "NUTS 2 \u00b7 ITH2",
+                "feature_ids": [
+                  "ITH20"
+                ]
+              },
+              "IT_NUTS2_ITH3": {
+                "label": "NUTS 2 \u00b7 ITH3",
+                "feature_ids": [
+                  "ITH31",
+                  "ITH32",
+                  "ITH33",
+                  "ITH34",
+                  "ITH35",
+                  "ITH36",
+                  "ITH37"
+                ]
+              },
+              "IT_NUTS2_ITH4": {
+                "label": "NUTS 2 \u00b7 ITH4",
+                "feature_ids": [
+                  "ITH41",
+                  "ITH42",
+                  "ITH43",
+                  "ITH44"
+                ]
+              },
+              "IT_NUTS2_ITH5": {
+                "label": "NUTS 2 \u00b7 ITH5",
+                "feature_ids": [
+                  "ITH51",
+                  "ITH52",
+                  "ITH53",
+                  "ITH54",
+                  "ITH55",
+                  "ITH56",
+                  "ITH57",
+                  "ITH58",
+                  "ITH59"
+                ]
+              },
+              "IT_NUTS2_ITI1": {
+                "label": "NUTS 2 \u00b7 ITI1",
+                "feature_ids": [
+                  "ITI11",
+                  "ITI12",
+                  "ITI13",
+                  "ITI14",
+                  "ITI15",
+                  "ITI16",
+                  "ITI17",
+                  "ITI18",
+                  "ITI19",
+                  "ITI1A"
+                ]
+              },
+              "IT_NUTS2_ITI2": {
+                "label": "NUTS 2 \u00b7 ITI2",
+                "feature_ids": [
+                  "ITI21",
+                  "ITI22"
+                ]
+              },
+              "IT_NUTS2_ITI3": {
+                "label": "NUTS 2 \u00b7 ITI3",
+                "feature_ids": [
+                  "ITI31",
+                  "ITI32",
+                  "ITI33",
+                  "ITI34",
+                  "ITI35"
+                ]
+              },
+              "IT_NUTS2_ITI4": {
+                "label": "NUTS 2 \u00b7 ITI4",
+                "feature_ids": [
+                  "ITI41",
+                  "ITI42",
+                  "ITI43",
+                  "ITI44",
+                  "ITI45"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "LT": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "LT_NUTS2_LT01": {
+                "label": "NUTS 2 \u00b7 LT01",
+                "feature_ids": [
+                  "LT011"
+                ]
+              },
+              "LT_NUTS2_LT02": {
+                "label": "NUTS 2 \u00b7 LT02",
+                "feature_ids": [
+                  "LT021",
+                  "LT022",
+                  "LT023",
+                  "LT024",
+                  "LT025",
+                  "LT026",
+                  "LT027",
+                  "LT028",
+                  "LT029"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "NO": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "NO_NUTS2_NO02": {
+                "label": "NUTS 2 \u00b7 NO02",
+                "feature_ids": [
+                  "NO020"
+                ]
+              },
+              "NO_NUTS2_NO06": {
+                "label": "NUTS 2 \u00b7 NO06",
+                "feature_ids": [
+                  "NO060"
+                ]
+              },
+              "NO_NUTS2_NO07": {
+                "label": "NUTS 2 \u00b7 NO07",
+                "feature_ids": [
+                  "NO071",
+                  "NO074"
+                ]
+              },
+              "NO_NUTS2_NO08": {
+                "label": "NUTS 2 \u00b7 NO08",
+                "feature_ids": [
+                  "NO081",
+                  "NO082"
+                ]
+              },
+              "NO_NUTS2_NO09": {
+                "label": "NUTS 2 \u00b7 NO09",
+                "feature_ids": [
+                  "NO091",
+                  "NO092"
+                ]
+              },
+              "NO_NUTS2_NO0A": {
+                "label": "NUTS 2 \u00b7 NO0A",
+                "feature_ids": [
+                  "NO0A1",
+                  "NO0A2",
+                  "NO0A3"
+                ]
+              },
+              "NO_NUTS2_NO0B": {
+                "label": "NUTS 2 \u00b7 NO0B",
+                "feature_ids": [
+                  "NO0B1"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "PT": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "PT_NUTS2_PT11": {
+                "label": "NUTS 2 \u00b7 PT11",
+                "feature_ids": [
+                  "PT111",
+                  "PT112",
+                  "PT119",
+                  "PT11A",
+                  "PT11B",
+                  "PT11C",
+                  "PT11D",
+                  "PT11E"
+                ]
+              },
+              "PT_NUTS2_PT15": {
+                "label": "NUTS 2 \u00b7 PT15",
+                "feature_ids": [
+                  "PT150"
+                ]
+              },
+              "PT_NUTS2_PT16": {
+                "label": "NUTS 2 \u00b7 PT16",
+                "feature_ids": [
+                  "PT16B",
+                  "PT16D",
+                  "PT16E",
+                  "PT16F",
+                  "PT16G",
+                  "PT16H",
+                  "PT16I",
+                  "PT16J"
+                ]
+              },
+              "PT_NUTS2_PT17": {
+                "label": "NUTS 2 \u00b7 PT17",
+                "feature_ids": [
+                  "PT170"
+                ]
+              },
+              "PT_NUTS2_PT18": {
+                "label": "NUTS 2 \u00b7 PT18",
+                "feature_ids": [
+                  "PT181",
+                  "PT184",
+                  "PT185",
+                  "PT186",
+                  "PT187"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "RO": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "RO_NUTS2_RO11": {
+                "label": "NUTS 2 \u00b7 RO11",
+                "feature_ids": [
+                  "RO111",
+                  "RO112",
+                  "RO113",
+                  "RO114",
+                  "RO115",
+                  "RO116"
+                ]
+              },
+              "RO_NUTS2_RO12": {
+                "label": "NUTS 2 \u00b7 RO12",
+                "feature_ids": [
+                  "RO121",
+                  "RO122",
+                  "RO123",
+                  "RO124",
+                  "RO125",
+                  "RO126"
+                ]
+              },
+              "RO_NUTS2_RO21": {
+                "label": "NUTS 2 \u00b7 RO21",
+                "feature_ids": [
+                  "RO211",
+                  "RO212",
+                  "RO213",
+                  "RO214",
+                  "RO215",
+                  "RO216"
+                ]
+              },
+              "RO_NUTS2_RO22": {
+                "label": "NUTS 2 \u00b7 RO22",
+                "feature_ids": [
+                  "RO221",
+                  "RO222",
+                  "RO223",
+                  "RO224",
+                  "RO225",
+                  "RO226"
+                ]
+              },
+              "RO_NUTS2_RO31": {
+                "label": "NUTS 2 \u00b7 RO31",
+                "feature_ids": [
+                  "RO311",
+                  "RO312",
+                  "RO313",
+                  "RO314",
+                  "RO315",
+                  "RO316",
+                  "RO317"
+                ]
+              },
+              "RO_NUTS2_RO32": {
+                "label": "NUTS 2 \u00b7 RO32",
+                "feature_ids": [
+                  "RO321",
+                  "RO322"
+                ]
+              },
+              "RO_NUTS2_RO41": {
+                "label": "NUTS 2 \u00b7 RO41",
+                "feature_ids": [
+                  "RO411",
+                  "RO412",
+                  "RO413",
+                  "RO414",
+                  "RO415"
+                ]
+              },
+              "RO_NUTS2_RO42": {
+                "label": "NUTS 2 \u00b7 RO42",
+                "feature_ids": [
+                  "RO421",
+                  "RO422",
+                  "RO423",
+                  "RO424"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "RS": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "RS_NUTS2_RS11": {
+                "label": "NUTS 2 \u00b7 RS11",
+                "feature_ids": [
+                  "RS110"
+                ]
+              },
+              "RS_NUTS2_RS12": {
+                "label": "NUTS 2 \u00b7 RS12",
+                "feature_ids": [
+                  "RS121",
+                  "RS122",
+                  "RS123",
+                  "RS124",
+                  "RS125",
+                  "RS126",
+                  "RS127"
+                ]
+              },
+              "RS_NUTS2_RS21": {
+                "label": "NUTS 2 \u00b7 RS21",
+                "feature_ids": [
+                  "RS211",
+                  "RS212",
+                  "RS213",
+                  "RS214",
+                  "RS215",
+                  "RS216",
+                  "RS217",
+                  "RS218"
+                ]
+              },
+              "RS_NUTS2_RS22": {
+                "label": "NUTS 2 \u00b7 RS22",
+                "feature_ids": [
+                  "RS221",
+                  "RS222",
+                  "RS223",
+                  "RS224",
+                  "RS225",
+                  "RS226",
+                  "RS227",
+                  "RS228",
+                  "RS229"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SE": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "SE_NUTS2_SE11": {
+                "label": "NUTS 2 \u00b7 SE11",
+                "feature_ids": [
+                  "SE110"
+                ]
+              },
+              "SE_NUTS2_SE12": {
+                "label": "NUTS 2 \u00b7 SE12",
+                "feature_ids": [
+                  "SE121",
+                  "SE122",
+                  "SE123",
+                  "SE124",
+                  "SE125"
+                ]
+              },
+              "SE_NUTS2_SE21": {
+                "label": "NUTS 2 \u00b7 SE21",
+                "feature_ids": [
+                  "SE211",
+                  "SE212",
+                  "SE213",
+                  "SE214"
+                ]
+              },
+              "SE_NUTS2_SE22": {
+                "label": "NUTS 2 \u00b7 SE22",
+                "feature_ids": [
+                  "SE221",
+                  "SE224"
+                ]
+              },
+              "SE_NUTS2_SE23": {
+                "label": "NUTS 2 \u00b7 SE23",
+                "feature_ids": [
+                  "SE231",
+                  "SE232"
+                ]
+              },
+              "SE_NUTS2_SE31": {
+                "label": "NUTS 2 \u00b7 SE31",
+                "feature_ids": [
+                  "SE311",
+                  "SE312",
+                  "SE313"
+                ]
+              },
+              "SE_NUTS2_SE32": {
+                "label": "NUTS 2 \u00b7 SE32",
+                "feature_ids": [
+                  "SE321",
+                  "SE322"
+                ]
+              },
+              "SE_NUTS2_SE33": {
+                "label": "NUTS 2 \u00b7 SE33",
+                "feature_ids": [
+                  "SE331",
+                  "SE332"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SI": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "SI_NUTS2_SI03": {
+                "label": "NUTS 2 \u00b7 SI03",
+                "feature_ids": [
+                  "SI031",
+                  "SI032",
+                  "SI033",
+                  "SI034",
+                  "SI035",
+                  "SI036",
+                  "SI037",
+                  "SI038"
+                ]
+              },
+              "SI_NUTS2_SI04": {
+                "label": "NUTS 2 \u00b7 SI04",
+                "feature_ids": [
+                  "SI041",
+                  "SI042",
+                  "SI043",
+                  "SI044"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "TR": {
+        "default_level": "nuts2",
+        "levels": {
+          "nuts2": {
+            "label": "Statistical region (NUTS 2)",
+            "groups": {
+              "TR_NUTS2_TR10": {
+                "label": "NUTS 2 \u00b7 TR10",
+                "feature_ids": [
+                  "TR100"
+                ]
+              },
+              "TR_NUTS2_TR21": {
+                "label": "NUTS 2 \u00b7 TR21",
+                "feature_ids": [
+                  "TR211",
+                  "TR212",
+                  "TR213"
+                ]
+              },
+              "TR_NUTS2_TR22": {
+                "label": "NUTS 2 \u00b7 TR22",
+                "feature_ids": [
+                  "TR221",
+                  "TR222"
+                ]
+              },
+              "TR_NUTS2_TR31": {
+                "label": "NUTS 2 \u00b7 TR31",
+                "feature_ids": [
+                  "TR310"
+                ]
+              },
+              "TR_NUTS2_TR32": {
+                "label": "NUTS 2 \u00b7 TR32",
+                "feature_ids": [
+                  "TR321",
+                  "TR322",
+                  "TR323"
+                ]
+              },
+              "TR_NUTS2_TR33": {
+                "label": "NUTS 2 \u00b7 TR33",
+                "feature_ids": [
+                  "TR331",
+                  "TR332",
+                  "TR333",
+                  "TR334"
+                ]
+              },
+              "TR_NUTS2_TR41": {
+                "label": "NUTS 2 \u00b7 TR41",
+                "feature_ids": [
+                  "TR411",
+                  "TR412",
+                  "TR413"
+                ]
+              },
+              "TR_NUTS2_TR42": {
+                "label": "NUTS 2 \u00b7 TR42",
+                "feature_ids": [
+                  "TR421",
+                  "TR422",
+                  "TR423",
+                  "TR424",
+                  "TR425"
+                ]
+              },
+              "TR_NUTS2_TR51": {
+                "label": "NUTS 2 \u00b7 TR51",
+                "feature_ids": [
+                  "TR510"
+                ]
+              },
+              "TR_NUTS2_TR52": {
+                "label": "NUTS 2 \u00b7 TR52",
+                "feature_ids": [
+                  "TR521",
+                  "TR522"
+                ]
+              },
+              "TR_NUTS2_TR61": {
+                "label": "NUTS 2 \u00b7 TR61",
+                "feature_ids": [
+                  "TR611",
+                  "TR612",
+                  "TR613"
+                ]
+              },
+              "TR_NUTS2_TR62": {
+                "label": "NUTS 2 \u00b7 TR62",
+                "feature_ids": [
+                  "TR621",
+                  "TR622"
+                ]
+              },
+              "TR_NUTS2_TR63": {
+                "label": "NUTS 2 \u00b7 TR63",
+                "feature_ids": [
+                  "TR631",
+                  "TR632",
+                  "TR633"
+                ]
+              },
+              "TR_NUTS2_TR71": {
+                "label": "NUTS 2 \u00b7 TR71",
+                "feature_ids": [
+                  "TR711",
+                  "TR712",
+                  "TR713",
+                  "TR714",
+                  "TR715"
+                ]
+              },
+              "TR_NUTS2_TR72": {
+                "label": "NUTS 2 \u00b7 TR72",
+                "feature_ids": [
+                  "TR721",
+                  "TR722",
+                  "TR723"
+                ]
+              },
+              "TR_NUTS2_TR81": {
+                "label": "NUTS 2 \u00b7 TR81",
+                "feature_ids": [
+                  "TR811",
+                  "TR812",
+                  "TR813"
+                ]
+              },
+              "TR_NUTS2_TR82": {
+                "label": "NUTS 2 \u00b7 TR82",
+                "feature_ids": [
+                  "TR821",
+                  "TR822",
+                  "TR823"
+                ]
+              },
+              "TR_NUTS2_TR83": {
+                "label": "NUTS 2 \u00b7 TR83",
+                "feature_ids": [
+                  "TR831",
+                  "TR832",
+                  "TR833",
+                  "TR834"
+                ]
+              },
+              "TR_NUTS2_TR90": {
+                "label": "NUTS 2 \u00b7 TR90",
+                "feature_ids": [
+                  "TR901",
+                  "TR902",
+                  "TR903",
+                  "TR904",
+                  "TR905",
+                  "TR906"
+                ]
+              },
+              "TR_NUTS2_TRA1": {
+                "label": "NUTS 2 \u00b7 TRA1",
+                "feature_ids": [
+                  "TRA11",
+                  "TRA12",
+                  "TRA13"
+                ]
+              },
+              "TR_NUTS2_TRA2": {
+                "label": "NUTS 2 \u00b7 TRA2",
+                "feature_ids": [
+                  "TRA21",
+                  "TRA22",
+                  "TRA23",
+                  "TRA24"
+                ]
+              },
+              "TR_NUTS2_TRB1": {
+                "label": "NUTS 2 \u00b7 TRB1",
+                "feature_ids": [
+                  "TRB11",
+                  "TRB12",
+                  "TRB13",
+                  "TRB14"
+                ]
+              },
+              "TR_NUTS2_TRB2": {
+                "label": "NUTS 2 \u00b7 TRB2",
+                "feature_ids": [
+                  "TRB21",
+                  "TRB22",
+                  "TRB23",
+                  "TRB24"
+                ]
+              },
+              "TR_NUTS2_TRC1": {
+                "label": "NUTS 2 \u00b7 TRC1",
+                "feature_ids": [
+                  "TRC11",
+                  "TRC12",
+                  "TRC13"
+                ]
+              },
+              "TR_NUTS2_TRC2": {
+                "label": "NUTS 2 \u00b7 TRC2",
+                "feature_ids": [
+                  "TRC21",
+                  "TRC22"
+                ]
+              },
+              "TR_NUTS2_TRC3": {
+                "label": "NUTS 2 \u00b7 TRC3",
+                "feature_ids": [
+                  "TRC31",
+                  "TRC32",
+                  "TRC33",
+                  "TRC34"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "SK": {
+        "default_level": "admin1",
+        "levels": {
+          "admin1": {
+            "label": "Region",
+            "groups": {
+              "SK_ADM1_Pre\u0161ovsk\u00fd kraj": {
+                "label": "Pre\u0161ovsk\u00fd kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B18200948818921",
+                  "SK_ADM2_56367889B67356758961124",
+                  "SK_ADM2_56367889B97071895480744",
+                  "SK_ADM2_56367889B89309998682201",
+                  "SK_ADM2_56367889B68595341554064",
+                  "SK_ADM2_56367889B24002183790147",
+                  "SK_ADM2_56367889B14569056094647",
+                  "SK_MRG_e93604b4f2a5",
+                  "SK_ADM2_56367889B99469568447767",
+                  "SK_ADM2_56367889B94927774956455",
+                  "SK_ADM2_56367889B45513137004516",
+                  "SK_ADM2_56367889B51496625279666"
+                ]
+              },
+              "SK_ADM1_\u017dilinsk\u00fd kraj": {
+                "label": "\u017dilinsk\u00fd kraj",
+                "feature_ids": [
+                  "SK_MRG_6ddeb377aab6",
+                  "SK_ADM2_56367889B62817588919968",
+                  "SK_ADM2_56367889B50353875052402",
+                  "SK_MRG_dac05b35b387",
+                  "SK_ADM2_56367889B36066360363210",
+                  "SK_ADM2_56367889B83569782265262",
+                  "SK_ADM2_56367889B31819457643233",
+                  "SK_ADM2_56367889B25974753894430"
+                ]
+              },
+              "SK_ADM1_Ko\u0161ick\u00fd kraj": {
+                "label": "Ko\u0161ick\u00fd kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B65708067786299",
+                  "SK_ADM2_56367889B47622109691322",
+                  "SK_ADM2_56367889B97606993013938",
+                  "SK_ADM2_56367889B50490339994693",
+                  "SK_ADM2_56367889B66923754975257",
+                  "SK_ADM2_56367889B1447043738985",
+                  "SK_ADM2_56367889B57985107422825",
+                  "SK_ADM2_56367889B7741755639355",
+                  "SK_ADM2_56367889B46930466225258",
+                  "SK_ADM2_56367889B16879144707830",
+                  "SK_ADM2_56367889B37832117679378"
+                ]
+              },
+              "SK_ADM1_Trnavsk\u00fd kraj": {
+                "label": "Trnavsk\u00fd kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B94951233476884",
+                  "SK_MRG_951b03682e38",
+                  "SK_ADM2_56367889B65848289259275",
+                  "SK_ADM2_56367889B62739535395269",
+                  "SK_ADM2_56367889B34538662559621",
+                  "SK_ADM2_56367889B78366861694162"
+                ]
+              },
+              "SK_ADM1_Banskobystrick\u00fd kraj": {
+                "label": "Banskobystrick\u00fd kraj",
+                "feature_ids": [
+                  "SK_MRG_da1e3ec3eef0",
+                  "SK_ADM2_56367889B81133001321420",
+                  "SK_ADM2_56367889B13739678014174",
+                  "SK_ADM2_56367889B15205076567490",
+                  "SK_ADM2_56367889B96980961358907",
+                  "SK_ADM2_56367889B9282010334294",
+                  "SK_ADM2_56367889B31823009041462",
+                  "SK_ADM2_56367889B59585277732331",
+                  "SK_ADM2_56367889B72151249658777",
+                  "SK_ADM2_56367889B57285771161703",
+                  "SK_ADM2_56367889B87068302757109",
+                  "SK_ADM2_56367889B53553144532917"
+                ]
+              },
+              "SK_ADM1_Nitriansky kraj": {
+                "label": "Nitriansky kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B62553648042075",
+                  "SK_ADM2_56367889B51514564384482",
+                  "SK_ADM2_56367889B42847558326348",
+                  "SK_ADM2_56367889B4918056975771",
+                  "SK_ADM2_56367889B79782640664984",
+                  "SK_ADM2_56367889B27848609458937",
+                  "SK_ADM2_56367889B15407569919112"
+                ]
+              },
+              "SK_ADM1_Bratislavsk\u00fd kraj": {
+                "label": "Bratislavsk\u00fd kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B690835779632",
+                  "SK_MRG_b87a765e2485",
+                  "SK_ADM2_56367889B58167623425022",
+                  "SK_ADM2_56367889B62094256812316",
+                  "SK_ADM2_56367889B40480781512108",
+                  "SK_ADM2_56367889B61252856682831",
+                  "SK_ADM2_56367889B51237059400968"
+                ]
+              },
+              "SK_ADM1_Tren\u010diansky kraj": {
+                "label": "Tren\u010diansky kraj",
+                "feature_ids": [
+                  "SK_ADM2_56367889B2947656286883",
+                  "SK_MRG_351edc5a6c69",
+                  "SK_ADM2_56367889B17286119603144",
+                  "SK_ADM2_56367889B75362220391655",
+                  "SK_ADM2_56367889B98399677297130",
+                  "SK_ADM2_56367889B91036256885729",
+                  "SK_ADM2_56367889B79509103276820"
+                ]
+              }
+            },
+            "status": "complete"
+          }
+        }
+      },
       "GB": {
         "default_level": "region",
         "levels": {
@@ -16998,6 +20680,7 @@
               "GB_REGION_UKC": {
                 "label": "North East England",
                 "feature_ids": [
+                  "UK_MRG_5b67c89ee498",
                   "UKC12",
                   "UKC14",
                   "UKC21",
@@ -17022,6 +20705,7 @@
                   "UKD44",
                   "UKD45",
                   "UKD46",
+                  "UK_MRG_5adcc0eef3cd",
                   "UKD61",
                   "UKD62",
                   "UKD63",
@@ -17036,6 +20720,7 @@
                 "label": "Yorkshire and the Humber",
                 "feature_ids": [
                   "UKE11",
+                  "UK_MRG_117d6a6890fd",
                   "UKE13",
                   "UKE21",
                   "UKE31",
@@ -17056,6 +20741,7 @@
                   "UKF13",
                   "UKF14",
                   "UKF15",
+                  "UK_MRG_2f7c06fdd74c",
                   "UKF21",
                   "UKF24",
                   "UKF25",
@@ -17092,6 +20778,7 @@
                   "UKH12",
                   "UKH14",
                   "UKH15",
+                  "UK_MRG_2f501f921535",
                   "UKH21",
                   "UKH23",
                   "UKH24",
@@ -17109,7 +20796,11 @@
               "GB_REGION_UKI": {
                 "label": "London",
                 "feature_ids": [
+                  "UK_MRG_0c7e7a67089e",
                   "UKI32",
+                  "UK_MRG_b630eccadfbe",
+                  "UK_MRG_05f15fd7e833",
+                  "UK_MRG_7443877c7a21",
                   "UKI43",
                   "UKI51",
                   "UKI52",
@@ -17144,6 +20835,7 @@
                   "UKJ36",
                   "UKJ37",
                   "UKJ41",
+                  "UK_MRG_b91d40f3e558",
                   "UKJ44",
                   "UKJ45",
                   "GB_NUTS1_UKJ"
@@ -17172,7 +20864,9 @@
               "GB_REGION_UKL": {
                 "label": "Wales",
                 "feature_ids": [
+                  "UK_MRG_5e86e440be06",
                   "UKL14",
+                  "UK_MRG_e60d28324bee",
                   "UKL17",
                   "UKL18",
                   "UKL21",
@@ -17187,16 +20881,20 @@
                 "label": "Scotland",
                 "feature_ids": [
                   "UKM50",
+                  "UK_MRG_32be8ff42d1d",
                   "UKM63",
                   "UKM64",
                   "UKM65",
                   "UKM66",
                   "UKM71",
+                  "UK_MRG_6b5533cccee5",
                   "UKM73",
                   "UKM75",
+                  "UK_MRG_a36fda7ab641",
                   "UKM78",
                   "UKM81",
                   "UKM82",
+                  "UK_MRG_3af31571b83c",
                   "UKM91",
                   "UKM92",
                   "GB_NUTS1_UKM"
@@ -17213,6 +20911,7 @@
                   "UKN0A",
                   "UKN0B",
                   "UKN0C",
+                  "UK_MRG_4bda76985a93",
                   "UKN0G",
                   "GB_NUTS1_UKN"
                 ],
@@ -17341,6 +21040,51 @@
       "TT": {
         "parent_available": false,
         "levels": {}
+      }
+    },
+    "blank_base_groups": {
+      "KN_Saint_Kitts": {
+        "label": "Saint Kitts",
+        "label_zh": "\u5723\u57fa\u8328\u5c9b",
+        "feature_ids": [
+          "BLANK_SOURCE_NE_KNA-5099",
+          "BLANK_SOURCE_NE_KNA-5100",
+          "BLANK_SOURCE_NE_KNA-5101",
+          "BLANK_SOURCE_NE_KNA-5104",
+          "BLANK_SOURCE_NE_KNA-5106",
+          "BLANK_SOURCE_NE_KNA-5107",
+          "BLANK_SOURCE_NE_KNA-5109",
+          "BLANK_SOURCE_NE_KNA-5111",
+          "BLANK_SOURCE_NE_KNA-5112"
+        ]
+      },
+      "KN_Nevis": {
+        "label": "Nevis",
+        "label_zh": "\u5c3c\u7ef4\u65af\u5c9b",
+        "feature_ids": [
+          "BLANK_SOURCE_NE_KNA-5102",
+          "BLANK_SOURCE_NE_KNA-5103",
+          "BLANK_SOURCE_NE_KNA-5105",
+          "BLANK_SOURCE_NE_KNA-5108",
+          "BLANK_SOURCE_NE_KNA-5110"
+        ]
+      },
+      "UG_Central_Region": {
+        "label_zh": "\u4e2d\u90e8\u533a",
+        "feature_ids": [
+          "BLANK_SOURCE_NE_UGA-2631",
+          "BLANK_SOURCE_NE_UGA-5598"
+        ]
+      },
+      "IN_Assam": {
+        "feature_ids": [
+          "IN_ADM2_76128533B17968019348564"
+        ]
+      },
+      "IN_Karnataka": {
+        "feature_ids": [
+          "IN_ADM2_76128533B4839184447445"
+        ]
       }
     }
   }

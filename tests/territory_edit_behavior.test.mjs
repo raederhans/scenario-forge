@@ -34,6 +34,43 @@ function prepare(t) {
   return { entries, calls };
 }
 
+test("named shore splits are editable under their own owners while the original shell is not", t => {
+  prepare(t);
+  const shell = "UA_SHELL_FB_204";
+  const west = shell + "__SPLIT_AKKERMAN", east = shell + "__SPLIT_OVIDIOPOL";
+  state.landIndex = new Map([shell, west, east].map(id => [id, feature(id, { cntr_code: "UA" })]));
+  state.landDataFull = { features: [...state.landIndex.values()] };
+  state.scenarioBaselineOwnersByFeatureId = Object.freeze({ [west]: "FRA", [east]: "GER", [shell]: "FRA" });
+  assert.equal(canEditTerritory(shell), false);
+  assert.equal(canEditTerritory(west, feature(west, { scenario_helper_kind: "shell_fallback" })), false);
+  assert.equal(canEditTerritory(west), true);
+  assert.equal(canEditTerritory(east), true);
+  assert.deepEqual(getTerritoryIds("FRA"), [west]);
+  assert.deepEqual(getEffectiveCountryMembership(state, "GER").memberIds, [east]);
+  assert.equal(applyTerritoryEdit([east], { action: "transfer", tag: "FRA" }).changed, 1);
+  assert.deepEqual(new Set(getTerritoryIds("FRA")), new Set([west, east]));
+  assert.equal(undoHistory(), true);
+  assert.deepEqual(getTerritoryIds("GER"), [east]);
+});
+
+test("whole-country selection and edits exclude backing regions only while fine coverage exists", t => {
+  prepare(t);
+  const leaf = feature("a", { cntr_code: "GB", __source: "detail" });
+  const parent = feature("b", { cntr_code: "GB", __source: "detail", detail_tier: "nuts1_basic" });
+  state.landIndex = new Map([["a", leaf]]);
+  state.landDataFull = { features: [parent, leaf] };
+  assert.deepEqual(getTerritoryIds("FRA"), ["a"]);
+  assert.equal(applyTerritoryEdit(["a", "b"], { action: "paint", color: "#ffaabb" }).changed, 1);
+  assert.deepEqual(state.visualOverrides, { a: "#ffaabb" });
+  state.landDataFull = { features: [parent] };
+  assert.equal(canEditTerritory("b", parent), true);
+  state.scenarioBundleCacheById = { hoi4_1936: {
+    chunkRegistry: { byLayer: { political: [{ id: "all", globalCoverage: true, lod: "coarse" }] } },
+    chunkPayloadCacheById: { all: { payload: { features: [parent, leaf] } } },
+  } };
+  assert.equal(canEditTerritory("b", parent), false);
+});
+
 test("one globe transfer updates effective membership, refreshes the flat map and survives save and undo", t => {
   const { entries, calls } = prepare(t);
   assert.deepEqual(getTerritoryIds("FRA", { entries }), ["a", "b"]);

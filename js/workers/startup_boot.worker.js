@@ -204,6 +204,7 @@ async function fetchJsonResource(url, label, { signal = null } = {}) {
       jsonParseMs: decoded.jsonParseMs,
       totalMs: parsedAt - startedAt,
       bytes: decoded.decodedBytes,
+      ...(decoded.verifiedSha256 ? { verifiedSha256: decoded.verifiedSha256 } : {}),
       encodedBytes: decoded.encodedBytes,
       decodedBytes: decoded.decodedBytes,
       compressedBytes: decoded.compressedBytes,
@@ -683,6 +684,24 @@ async function handleLoadScenarioRuntimeBootstrap(message) {
   });
 }
 
+// An absolute political topology can be sent once, regardless of whether it
+// arrived as JSON or binary. Keep malformed and mixed-layer inputs on the older
+// worker decoder, which tolerates a missing collection.
+function canExpandPoliticalTopology(topology, url) {
+  const political = topology?.objects?.political;
+  if (topology?.type !== "Topology" || topology.transform || !Array.isArray(topology.arcs)
+      || political?.type !== "GeometryCollection" || !Array.isArray(political.geometries)
+      || Object.keys(topology.objects).length !== 1) return false;
+  if (globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(url)) return true;
+  if (!topology.arcs.every((arc) => Array.isArray(arc) && arc.length >= 2)) return false;
+  const validArc = (id) => Number.isSafeInteger(id) && id >= -topology.arcs.length && id < topology.arcs.length;
+  const validRing = (ring) => Array.isArray(ring) && ring.length > 0 && ring.every(validArc);
+  const validPolygon = (polygon) => Array.isArray(polygon) && polygon.every(validRing);
+  return political.geometries.every((geometry) => geometry?.type === "Polygon"
+    ? validPolygon(geometry.arcs)
+    : geometry?.type === "MultiPolygon" && Array.isArray(geometry.arcs) && geometry.arcs.every(validPolygon));
+}
+
 async function handleDecodeRuntimeChunk(message, { signal = null } = {}) {
   const taskId = String(message?.taskId || "").trim();
   const runtimeTopologyUrl = String(message?.runtimeTopologyUrl || "").trim();
@@ -709,20 +728,15 @@ async function handleDecodeRuntimeChunk(message, { signal = null } = {}) {
     return;
   }
   const runtimeTopologyResult = await fetchJsonResource(runtimeTopologyUrl, "runtimePoliticalTopology", { signal });
+  const expandPoliticalTopology = message.canExpandPoliticalTopology === true
+    && canExpandPoliticalTopology(runtimeTopologyResult.payload, runtimeTopologyUrl);
   runtimeTopologyResult.payload = dequantizeTopology(runtimeTopologyResult.payload, self.topojson);
   const metaStartedAt = nowMs();
   const runtimePoliticalMeta = buildRuntimePoliticalMeta(runtimeTopologyResult.payload);
   const metaCompletedAt = nowMs();
 
   throwIfAborted(signal);
-  // Standalone PGT1 contains absolute arcs. Sending its GeoJSON separately
-  // would duplicate every shared point on the receiving side. Older clients
-  // and topologies with other layers still need the full worker result.
   const topology = runtimeTopologyResult.payload;
-  const expandPoliticalTopology = message.canExpandPoliticalTopology === true
-    && !!globalThis.__scenarioForgePoliticalChunkBinaryShared?.decoderFor(runtimeTopologyUrl)
-    && topology?.objects?.political?.type === "GeometryCollection"
-    && Object.keys(topology.objects).length === 1 && !topology.transform;
   postWorkerMessage(MESSAGE_TYPES.RUNTIME_CHUNK_READY, {
     taskId,
     runtimePoliticalTopology: topology,

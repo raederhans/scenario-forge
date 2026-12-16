@@ -13,6 +13,7 @@ import {
   createPoliticalCollectionOwner, getDetailTier, INTERACTIVE_AGGREGATE_TIER_FILTERS,
 } from "../renderer/political_collection_owner.js";
 import { isRegionalScenario } from "./scenario_region.js";
+import { DETAIL_POLITICAL_MIN_FEATURES } from "./political_detail.js";
 import { callRuntimeHook } from "../state/index.js";
 const state = runtimeState;
 
@@ -20,7 +21,6 @@ function showToast(message, options = {}) {
   callRuntimeHook(null, "showToastFn", message, options);
 }
 
-const DETAIL_POLITICAL_MIN_FEATURES = 1000;
 const SCENARIO_DETAIL_MIN_RATIO_STRICT = 0.7;
 const SCENARIO_DETAIL_ABSOLUTE_DROP_THRESHOLD = 1000;
 

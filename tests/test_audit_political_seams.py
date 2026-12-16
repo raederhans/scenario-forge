@@ -2,11 +2,11 @@ from copy import deepcopy
 
 import pytest
 from shapely import STRtree
-from shapely.geometry import Point, box
+from shapely.geometry import Point, Polygon, box
 
 from map_builder.regional_geometry import _encode_exact_coverage
 from tools.audit_political_seams import (
-    CONTACT_TOLERANCE_DEGREES, adjoining_parcels, audit_topology,
+    CONTACT_TOLERANCE_DEGREES, adjoining_parcels, audit_topology, geographic_area,
 )
 
 
@@ -105,3 +105,15 @@ def test_contact_tolerance_recovers_near_collinear_border_without_counting_corne
     assert [contact["feature_id"] for contact in contacts] == ["border"]
     assert contacts[0]["boundary_contact_m"] > 100_000
     assert coverage == pytest.approx(0.25, abs=0.005)
+
+
+def test_area_keeps_long_thin_face_with_nearly_coincident_tail():
+    # Actual difference along the Colorado / Wyoming boundary. Densifying
+    # the polygon as a surface can retain only a 90 m² sliver on GEOS.
+    gap = Polygon([
+        (-108.0216733791308, 40.99976607697701), (-106.36158838843336, 41.00037617402745),
+        (-106.321165, 40.999123), (-106.29073082103518, 40.99871492722814),
+        (-106.19206192061921, 40.998655008550074), (-109.05049050490504, 41.00039084690847),
+    ])
+    assert gap.is_valid
+    assert geographic_area(gap) == pytest.approx(12.984, abs=0.001)

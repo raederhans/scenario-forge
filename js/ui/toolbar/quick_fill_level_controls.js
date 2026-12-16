@@ -1,5 +1,4 @@
-import { getEffectiveScenarioHierarchy } from "../../core/scenario/scenario_hierarchy.js";
-import { getQuickFillLevels, normalizeQuickFillScope } from "../../core/quick_fill_hierarchy.js";
+import { getOriginalParcel, getQuickFillGeography, getQuickFillHierarchy, getQuickFillLevels, normalizeQuickFillScope } from "../../core/quick_fill_hierarchy.js";
 import { t } from "../../core/i18n.js";
 import { getCountryCode } from "../../core/feature_identity.js";
 
@@ -8,14 +7,15 @@ const ZH = {
   "Province / territory": "省／地区", "State / union territory": "邦／联邦属地",
   "Federal subject": "联邦主体", Voivodeship: "省", Oblast: "州", Prefecture: "都道府县",
   "Prefecture / city": "地级／直辖市", "State / territory": "州／领地",
-  "Region / constituent country": "大区／构成国",
+  "Region / constituent country": "大区／构成国", "Statistical region (NUTS 2)": "统计区（NUTS 2）",
+  "Geographic region (Natural Earth)": "地理分区（Natural Earth）",
 };
 
 export function getQuickFillUiCountry(state) {
   const selected = String(state.selectedInspectorCountryCode || state.inspectorHighlightCountryCode || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
   const hit = state.devSelectedHit?.targetType === "land" ? state.devSelectedHit : null;
   const feature = hit?.id ? state.landIndex?.get(hit.id) : null;
-  const geographical = feature ? getCountryCode(feature) : "";
+  const geographical = feature ? getQuickFillGeography(state, hit.id, getCountryCode(feature)) : "";
   if (state.activeScenarioId && geographical) return geographical;
   return selected || geographical;
 }
@@ -23,14 +23,17 @@ export function getQuickFillUiCountry(state) {
 export function getQuickFillLevelModel(state) {
   const zh = String(state.currentLanguage || "en").startsWith("zh");
   const countryCode = getQuickFillUiCountry(state);
-  const levels = getQuickFillLevels(getEffectiveScenarioHierarchy(state), countryCode);
+  const levels = getQuickFillLevels(getQuickFillHierarchy(state), countryCode);
   const options = [{ value: "parent", label: zh ? "默认上级" : "Default parent" }];
   for (const level of levels) {
-    let label = zh ? ZH[level.label] || level.label : level.label;
+    let label = zh ? level.labelZh || ZH[level.label] || level.label : level.label;
     if (level.status === "partial") label += zh ? "（部分覆盖）" : " (partial coverage)";
     options.push({ value: `level:${level.id}`, label, status: level.status });
   }
-  options.push({ value: "country", label: state.activeScenarioId ? (zh ? "当前剧本国家" : "Current scenario owner") : (zh ? "全国" : "Country") });
+  if (state.devSelectedHit?.targetType === "land" && getOriginalParcel(state, state.devSelectedHit.id)) {
+    options.push({ value: "level:original", label: t("Original parcel", "ui") });
+  }
+  options.push({ value: "country", label: state.activeScenarioId && state.mapSemanticMode !== "blank" ? (zh ? "当前剧本国家" : "Current scenario owner") : (zh ? "全国" : "Country") });
   options.push({ value: "color", label: t("Connected parcels of the same color", "ui") });
   const selected = normalizeQuickFillScope(state.batchFillScope);
   if (!options.some((option) => option.value === selected)) {

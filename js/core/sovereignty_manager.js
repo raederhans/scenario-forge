@@ -10,6 +10,7 @@ import { normalizeCountryCodeAlias, migrateTnoProjectTags } from "./country_code
 import {
   getCountryCode as getSharedFeatureCountryCode,
   getFeatureId as getSharedFeatureId,
+  isFallbackParcelId,
 } from "./feature_identity.js";
 import { resolveDataUrl } from "./data_base_url.js";
 import { resolveDataAssetUrl } from "./runtime_asset_registry.js";
@@ -54,7 +55,7 @@ function getCanonicalCountryCodeForFeature(feature) {
 function isScenarioShellLikeFeature(feature, featureId = "") {
   const candidate = getFeatureId(feature) || String(featureId || "").trim();
   if (!candidate) return false;
-  if (String(candidate).toUpperCase().includes("_FB_")) return true;
+  if (isFallbackParcelId(candidate)) return true;
   return String(feature?.properties?.name || "").toLowerCase().includes("shell fallback");
 }
 
@@ -357,7 +358,7 @@ function shouldIgnoreInvalidFeatureScopedId(featureId) {
   const id = String(featureId || "").trim();
   if (!id) return true;
   const upper = id.toUpperCase();
-  if (upper.includes("_FB_")) return true;
+  if (isFallbackParcelId(upper)) return true;
   if (upper.startsWith("AQ_")) return true;
   return false;
 }

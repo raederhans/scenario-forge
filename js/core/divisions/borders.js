@@ -1,5 +1,5 @@
 import { normalizeCountryCodeAlias } from "../country_code_aliases.js";
-import { getFeatureId } from "../feature_identity.js";
+import { getFeatureId, isFallbackParcelId } from "../feature_identity.js";
 import { getEffectiveBorderResolver } from "../effective_country_membership.js";
 import { buildPaintContourGraph } from "../renderer/paint_contour_graph.js";
 import { createContourWaterQuery, packContourWaterMask } from "../renderer/paint_contour_water_mask.js";
@@ -82,7 +82,7 @@ function isEligibleLand(feature, id) {
   return properties.interactive !== false
     && properties.scenario_helper_kind !== "shell_fallback"
     && properties.detail_tier !== "antarctic_sector"
-    && !id.toUpperCase().includes("_FB_")
+    && !isFallbackParcelId(id)
     && properties.atl_surface_kind !== "sea"
     && properties.atl_color_rule !== "atlantropa_sea"
     && !isScenarioWaterLikeFeature(feature, id);

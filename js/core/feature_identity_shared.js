@@ -64,9 +64,37 @@ var SCENARIO_FORGE_FEATURE_IDENTITY_SHARED = (() => {
     return /^[A-Z]{2,3}$/.test(value);
   }
 
+  // Natural Earth admin IDs in blank_base. Use published cntr_code for
+  // retained parcels and source iso_a2 for restorations, never owner tags.
+  const ADMIN_COUNTRIES = Object.freeze({
+    AFG: "AF", ARE: "AE", ARM: "AM", AZE: "AZ", BGD: "BD", BHR: "BH", BTN: "BT",
+    DZA: "DZ", EGY: "EG", GAZ: "PS", GEO: "GE", IRN: "IR", IRQ: "IQ", ISR: "IL",
+    JOR: "JO", JPN: "JP", KAZ: "KZ", KGZ: "KG", KHM: "KH", KOR: "KR", KWT: "KW",
+    LAO: "LA", LBN: "LB", LBY: "LY", LKA: "LK", MAR: "MA", MDA: "MD", MMR: "MM",
+    MNG: "MN", MYS: "MY", NPL: "NP", OMN: "OM", PAK: "PK", PHL: "PH", PRK: "KP",
+    QAT: "QA", SAU: "SA", SGP: "SG", SYR: "SY", THA: "TH", TJK: "TJ", TKM: "TM",
+    TUN: "TN", TWN: "TW", UZB: "UZ", VNM: "VN", WEB: "PS", YEM: "YE",
+    ABW: "AW", AIA: "AI", ASM: "AS", ATG: "AG", BHS: "BS", BMU: "BM", BRB: "BB",
+    CUW: "CW", CYM: "KY", DMA: "DM", FJI: "FJ", FSM: "FM", GIB: "GI", GRD: "GD",
+    GUM: "GU", KIR: "KI", KNA: "KN", LCA: "LC", MAF: "MF", MEX: "MX", MHL: "MH",
+    MNP: "MP", MSR: "MS", MUS: "MU", NCL: "NC", NIU: "NU", NZL: "NZ", PLW: "PW",
+    PYF: "PF", SHN: "SH", SLB: "SB", SXM: "SX", SYC: "SC", TCA: "TC", TON: "TO",
+    UGA: "UG", VCT: "VC", VGB: "VG", VIR: "VI", VUT: "VU", WLF: "WF", WSM: "WS",
+  });
+
   function extractCountryCodeFromId(value) {
     const text = normalizeText(value).toUpperCase();
     if (!text) return "";
+    // Blank-map recovery preserves the original Natural Earth admin-1 code.
+    // The recovery namespace itself cannot identify a geographic country.
+    const recovered = text.startsWith("BLANK_SOURCE_NE_");
+    const source = recovered ? text.slice("BLANK_SOURCE_NE_".length) : text.split("__SPLIT_", 1)[0];
+    const admin = source.match(/^([A-Z]{3})(?:-\d+|\+\d{2}\?)$/)?.[1];
+    if (admin) return ADMIN_COUNTRIES[admin] || admin;
+    if (recovered) return "";
+    // These GISCO NUTS-3 series use a letter in the third position. Keep
+    // their region code out of the country key, including after a split.
+    if (/^(?:UK[C-N]|IT[CF-I]|DE[A-G]|TR[A-C])[0-9][A-Z0-9](?:__|$)/.test(text)) return text.slice(0, 2);
     const prefix = text.split(/[-_]/)[0];
     if (isDerivedCountryCodeLike(prefix)) return prefix;
     const match = prefix.match(/^[A-Z]{2,3}/)?.[0] || "";

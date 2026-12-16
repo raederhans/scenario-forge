@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import { getQuickFillGroupLabel } from "../quick_fill_labels.js";
 import { getMapDataBoundary } from "../map_data_boundary.js";
 import { createQuickFillHierarchyResolver, normalizeQuickFillScope } from "../quick_fill_hierarchy.js";
 
@@ -56,8 +57,8 @@ export function createFillTargetPolicy(runtimeState, {
     return true;
   }
 
-  function resolveQuickFillPlan(feature, featureId, scope = runtimeState.batchFillScope, seedColor) {
-    return hierarchy.resolve(feature, featureId, scope, seedColor);
+  function resolveQuickFillPlan(feature, featureId, scope = runtimeState.batchFillScope, seedColor, originalSeed) {
+    return hierarchy.resolve(feature, featureId, scope, seedColor, originalSeed);
   }
 
   function unprotectedIds(ids) {
@@ -76,9 +77,9 @@ export function createFillTargetPolicy(runtimeState, {
     return normalizeQuickFillScope(runtimeState.batchFillScope);
   }
 
-  function buildDoubleClickBatchPlan(feature, featureId, requestedScope = normalizeQuickFillScope(runtimeState.batchFillScope), seedColor) {
+  function buildDoubleClickBatchPlan(feature, featureId, requestedScope = normalizeQuickFillScope(runtimeState.batchFillScope), seedColor, originalSeed) {
     if (!isBatchFillDoubleClickBaseEligible({ id: featureId }, feature)) return null;
-    let resolution = resolveQuickFillPlan(feature, featureId, requestedScope, seedColor);
+    let resolution = resolveQuickFillPlan(feature, featureId, requestedScope, seedColor, originalSeed);
     let fallbackToCountry = false;
     if (requestedScope === "parent" && resolution.status === "no_parent_level") {
       resolution = resolveQuickFillPlan(feature, featureId, "country");
@@ -97,14 +98,16 @@ export function createFillTargetPolicy(runtimeState, {
       fallbackToCountry,
       groupLabel: requestedScope === "color"
         ? t(resolution.visibleColorFallback ? "Matching parcels in view" : "Connected parcels of the same color", "ui")
-        : requestedScope.startsWith("level:") ? resolution.label : null,
+        : requestedScope.startsWith("level:") ? getQuickFillGroupLabel(
+          resolution.level, resolution.label, targetIds, id => runtimeState.landIndex.get(id), runtimeState.currentLanguage,
+        ) : null,
     };
   }
 
-  function isDoubleClickBatchEligible(hit, feature, event) {
+  function isDoubleClickBatchEligible(hit, feature, event, originalSeed) {
     if (!isBatchFillDoubleClickBaseEligible(hit, feature)) return false;
-    return !!buildDoubleClickBatchPlan(feature, hit.id, getGestureScope(event));
+    return !!buildDoubleClickBatchPlan(feature, hit.id, getGestureScope(event), undefined, originalSeed);
   }
 
-  return Object.freeze({ getGestureScope, unprotectedIds, usesVisibleColorFallback, resolveQuickFillPlan, getCountryFeatureIds, resolveInteractionTargetIds, resolveParentGroupTargetIds, resolveSpecialZoneParentGroupTargetIds, buildDoubleClickBatchPlan, isBatchFillDoubleClickBaseEligible, isDoubleClickBatchEligible });
+  return Object.freeze({ captureOriginalSeed: hierarchy.captureOriginalSeed, getGestureScope, unprotectedIds, usesVisibleColorFallback, resolveQuickFillPlan, getCountryFeatureIds, resolveInteractionTargetIds, resolveParentGroupTargetIds, resolveSpecialZoneParentGroupTargetIds, buildDoubleClickBatchPlan, isBatchFillDoubleClickBaseEligible, isDoubleClickBatchEligible });
 }

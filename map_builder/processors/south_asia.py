@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import geopandas as gpd
 import pandas as pd
+import shapely
 
 from map_builder import config as cfg
-from map_builder.geo.utils import pick_column
+from map_builder.geo.utils import pick_column, simplify_polygon_coverage
 from map_builder.io.fetch import fetch_ne_zip, fetch_or_load_geojson
 
 
@@ -100,20 +101,21 @@ def apply_south_asia_replacement(hybrid_gdf: gpd.GeoDataFrame, land_gdf: gpd.Geo
     try:
         china = hybrid_gdf[hybrid_gdf["cntr_code"].astype(str).str.upper() == "CN"]
         if not china.empty:
-            china_geom = china.unary_union
+            china_geom = shapely.union_all(china.geometry.array)
     except Exception:
         china_geom = None
 
     if china_geom is not None and not china_geom.is_empty:
         try:
-            ind_gdf["geometry"] = ind_gdf.geometry.apply(lambda geom: geom.difference(china_geom))
+            ind_gdf["geometry"] = shapely.difference(ind_gdf.geometry.array, china_geom)
         except Exception as exc:
             print(f"[South Asia] China clip failed; continuing without: {exc}")
 
-    # Simplify India ADM2
-    ind_gdf = ind_gdf[ind_gdf.geometry.notna() & ~ind_gdf.geometry.is_empty].copy()
-    ind_gdf["geometry"] = ind_gdf.geometry.simplify(
-        tolerance=cfg.SIMPLIFY_INDIA, preserve_topology=True
+    ind_gdf = ind_gdf[~ind_gdf.geometry.is_empty & ~ind_gdf.geometry.isna()].copy()
+
+    # Preserve both the cut along China and the remaining international borders.
+    ind_gdf = simplify_polygon_coverage(
+        ind_gdf, cfg.SIMPLIFY_INDIA, label="India ADM2", simplify_boundary=False, snap_grid=1e-12
     )
 
     ind_gdf["id"] = "IN_ADM2_" + ind_gdf["shapeID"].astype(str)

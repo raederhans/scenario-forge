@@ -3,6 +3,7 @@ import test from "node:test";
 import { createRequire } from "node:module";
 import { createGlobeCamera } from "../js/core/globe/globe_camera.js";
 import { createGlobePicker, globeCoordinates } from "../js/core/globe/globe_picking.js";
+import { getParcelAnchor } from "../js/core/renderer/parcel_anchor.js";
 import { createGlobeView } from "../js/core/globe/globe_view.js";
 import { pageResourceBudget } from "../js/core/runtime_resource_budget.js";
 
@@ -59,6 +60,48 @@ test("geographic indexing accepts polar caps, wrapped islands and bulging great-
   assert.equal(index.at([-179, 0]).id, "wrap");
   assert.equal(index.at([0, 53]).id, "arc");
   assert.equal(index.at([0, 0]), null);
+});
+
+test("marquee anchors fall on dry land for holed, concave and multipart parcels", async () => {
+  const entries = [
+    parcel("ring", box(0, 0, 5), box(0, 0, 4).reverse()),
+    parcel("open", [[10, -4], [10, 4], [18, 4], [18, 3], [11, 3], [11, -3], [18, -3], [18, -4], [10, -4]]),
+    { id: "isles", feature: feature({ type: "MultiPolygon", coordinates: [[box(-20, 0, 1.5)], [box(-10, 0, 2)]] }) },
+    parcel("wet", box(0, 14, 4)), parcel("sea", box(0, 14, 2)),
+  ];
+  const picker = createGlobePicker({ entries, landCount: 4 }, d3);
+  for (const { id, feature: shape } of entries.slice(0, 3)) {
+    assert.equal(d3.geoContains(shape, d3.geoCentroid(shape)), false);
+    const anchor = getParcelAnchor(shape, d3);
+    assert.equal(picker.at(anchor)?.id, id);
+    assert.equal(getParcelAnchor(shape, d3), anchor);
+  }
+  const scene = { matrix: createGlobeCamera([0, 0]).writeMatrix(new Float32Array(9)), width: 600, height: 600, radius: 500 };
+  const area = points => picker.selectArea({ type: "rect", points }, scene);
+  assert.deepEqual((await area([[80, 75], [510, 480]])).sort(), ["isles", "open", "ring", "wet"]);
+  assert.deepEqual(await area([[290, 290], [310, 310]]), []);
+  assert.deepEqual(await area([[290, 170], [310, 190]]), []);
+});
+
+test("marquee finds a visible side when all scanline centers are covered", async () => {
+  const entries = [
+    parcel("west", box(0, 0, 5)), parcel("hidden", box(0, 0, 2)),
+    parcel("sea", box(1, 0, 5.5)),
+  ];
+  const picker = createGlobePicker({ entries, landCount: 2 }, d3);
+  const scene = { matrix: createGlobeCamera([0, 0]).writeMatrix(new Float32Array(9)), width: 600, height: 600, radius: 500 };
+  assert.equal(picker.at([0, 0]), null);
+  assert.deepEqual(await picker.selectArea({ type: "rect", points: [[250, 250], [262, 350]] }, scene), ["west"]);
+  assert.deepEqual(await picker.selectArea({ type: "rect", points: [[0, 0], [600, 600]] }, scene), ["west"]);
+});
+
+test("an anchor crossing the date line avoids the enclosed lagoon and follows replacement geometry", () => {
+  const wrap = ring => ring.map(([x, y]) => [x > 180 ? x - 360 : x, y]);
+  const shape = parcel("wrapped", wrap(box(180, 4, 3)), wrap(box(180, 4, 2)).reverse()).feature;
+  const anchor = getParcelAnchor(shape, d3);
+  assert.ok(Math.abs(anchor[0]) > 176 && d3.geoContains(shape, anchor));
+  shape.geometry = parcel("other", box(40, 10, 1)).feature.geometry;
+  assert.deepEqual(getParcelAnchor(shape, d3), d3.geoCentroid(shape));
 });
 
 test("an island in a sea with many holes remains pickable", () => {

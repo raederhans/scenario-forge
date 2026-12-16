@@ -224,8 +224,8 @@ def apply_russia_ukraine_replacement(main_gdf: gpd.GeoDataFrame) -> gpd.GeoDataF
     ua_gdf["name"] = ua_gdf["shapeName"].astype(str)
     ua_gdf["cntr_code"] = "UA"
     ua_gdf = ua_gdf[["id", "name", "cntr_code", "geometry"]].copy()
-    ua_gdf["geometry"] = ua_gdf.geometry.simplify(
-        tolerance=cfg.SIMPLIFY_RU_UA, preserve_topology=True
+    ua_gdf = simplify_polygon_coverage(
+        ua_gdf, cfg.SIMPLIFY_RU_UA, label="Ukraine ADM2", simplify_boundary=False
     )
 
     combined = pd.concat([base, ru_combined, ua_gdf], ignore_index=True)

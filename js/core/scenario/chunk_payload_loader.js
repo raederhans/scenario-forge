@@ -16,6 +16,13 @@ import {
 
 const geometrySetByEntry = new WeakMap();
 
+function chunkVersion(meta) {
+  // Both encodings carry the same topology. Invalidate when a new manifest
+  // reuses a chunk id but points to a different political base.
+  const digest = meta.baseSha256 || (meta.dataFormat === "political-topology-v1" && meta.sha256);
+  return digest ? (meta.geometrySetId || "") + ":" + digest : meta.geometrySetId || undefined;
+}
+
 function ensureScenarioChunkPayloadCache(bundle) {
   if (!bundle || typeof bundle !== "object") return {};
   bundle.chunkPayloadCacheById = bundle.chunkPayloadCacheById && typeof bundle.chunkPayloadCacheById === "object"
@@ -91,7 +98,7 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
     const chunkId = String(chunkMeta?.id || "").trim();
     if (!bundle || !chunkId) return null;
     const payloadCache = ensureScenarioChunkPayloadCache(bundle);
-    if (payloadCache[chunkId] && geometrySetByEntry.get(payloadCache[chunkId]) !== (chunkMeta.geometrySetId || undefined)) {
+    if (payloadCache[chunkId] && geometrySetByEntry.get(payloadCache[chunkId]) !== chunkVersion(chunkMeta)) {
       delete payloadCache[chunkId];
     }
     if (payloadCache[chunkId]) {
@@ -115,7 +122,7 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
       }
       try {
         const payload = await promiseCache[chunkId];
-        if (geometrySetByEntry.get(payload) !== (chunkMeta.geometrySetId || undefined)) {
+        if (geometrySetByEntry.get(payload) !== chunkVersion(chunkMeta)) {
           throw new Error(`Political geometry version changed while loading ${chunkId}.`);
         }
         completeScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });
@@ -137,16 +144,24 @@ export function createScenarioChunkPayloadLoader({ runtimeState, normalizeScenar
     const scheduleLoad = (base) => scheduler.schedule(async () => {
       loadStarted = true;
       try {
-        const result = await loadScenarioChunkFile(chunkMeta.url, {
+        const options = {
           d3Client,
           scenarioId: getScenarioBundleId(bundle),
           resourceLabel: `chunk:${chunkMeta.layer}:${chunkId}`,
           signal: request.controller.signal,
-        }, bundle.manifest);
+        };
+        let result;
+        try {
+          result = await loadScenarioChunkFile(chunkMeta.url, options, bundle.manifest);
+        } catch (error) {
+          if (!chunkMeta.fallbackUrl || error?.name === "AbortError") throw error;
+          options.signal.throwIfAborted();
+          result = await loadScenarioChunkFile(chunkMeta.fallbackUrl, options, bundle.manifest);
+        }
         request.controller.signal.throwIfAborted();
         const data = decodePoliticalDetailDelta(result?.payload || null, chunkMeta, base?.payload);
         const payload = { layerKey: chunkMeta.layer, payload: data };
-        if (chunkMeta.geometrySetId) geometrySetByEntry.set(payload, chunkMeta.geometrySetId);
+        if (chunkVersion(chunkMeta)) geometrySetByEntry.set(payload, chunkVersion(chunkMeta));
         recordScenarioChunkPayloadSourceBytes(payload, chunkMeta);
         payloadCache[chunkId] = payload;
         completeScenarioChunkLoadState(runtimeState, chunkId, { expectedLoadStateGeneration: generation });

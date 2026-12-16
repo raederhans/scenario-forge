@@ -5,9 +5,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
-import { createQuickFillHierarchyResolver, getQuickFillHierarchyIndex } from "../js/core/quick_fill_hierarchy.js";
-import { createPoliticalFeaturePolicy } from "../js/core/renderer/political_feature_policy.js";
-import { normalizeCountryCodeAlias } from "../js/core/country_code_aliases.js";
+import { createQuickFillHierarchyResolver, getQuickFillHierarchy, getQuickFillHierarchyIndex } from "../js/core/quick_fill_hierarchy.js";
+import { createPoliticalCollectionOwner } from "../js/core/renderer/political_collection_owner.js";
+import { createRuntimePoliticalFeaturePolicy, getAtlantropaRenderLayer } from "../js/core/renderer/political_feature_policy.js";
+import { getCountryCode as countryOf, getFeatureId as idOf } from "../js/core/feature_identity.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const actualPath = (relative) => {
@@ -21,45 +22,52 @@ const read = (relative) => {
   return JSON.parse(source.endsWith(".gz") ? gunzipSync(bytes).toString("utf8") : bytes.toString("utf8"));
 };
 const hash = (relative) => createHash("sha256").update(readFileSync(actualPath(relative))).digest("hex");
-const idOf = (feature) => String(feature?.properties?.id || feature?.id || "").trim();
-const countryOf = (feature) => normalizeCountryCodeAlias(String(feature?.properties?.cntr_code || "").trim().toUpperCase());
 const hierarchy = read("data/hierarchy.json");
-const hierarchyIndex = getQuickFillHierarchyIndex(hierarchy);
 
 function loadSnapshot(scenarioId) {
-  if (!scenarioId) {
-    const source = "data/europe_topology.runtime_political_v1.json";
-    return { source, features: read(source).objects.political.geometries.map((geometry) => ({ properties: geometry.properties })), owners: {}, districts: null };
-  }
-  const base = `data/scenarios/${scenarioId}`;
-  const manifest = read(`${base}/manifest.json`);
-  const chunks = read(`${base}/detail_chunks.manifest.json`).chunks;
-  const coarse = chunks.find((chunk) => chunk.layer === "political" && chunk.lod === "coarse" && chunk.global_coverage);
-  const source = coarse?.url || `${base}/runtime_topology.topo.json`;
-  const data = read(source);
-  const features = data.features || data.objects?.political?.geometries?.map((geometry) => ({ properties: geometry.properties }));
-  if (!Array.isArray(features)) throw new Error(`Unsupported political metadata source: ${source}`);
-  return { source, features: features.map((feature) => ({ properties: feature.properties })),
-    owners: read(`${base}/owners.by_feature.json`).owners || {},
-    districts: manifest.district_groups_url && existsSync(path.join(root, manifest.district_groups_url)) ? read(manifest.district_groups_url) : null };
+  const manifest = scenarioId ? read(`data/scenarios/${scenarioId}/manifest.json`) : {};
+  const source = manifest.runtime_topology_url || "data/europe_topology.runtime_political_v1.json";
+  const { political, scenario_atlantropa } = read(source).objects;
+  const compact = ({ properties, id }) => ({ properties, id });
+  const atlantropa = (scenario_atlantropa?.geometries || []).map(compact);
+  const features = political.geometries.map(compact);
+  return { source, features, atlantropa, manifest,
+    owners: manifest.owners_url ? read(manifest.owners_url).owners : {},
+    districts: manifest.district_groups_url ? read(manifest.district_groups_url) : null };
 }
 
-function auditSnapshot(scenarioId = "") {
+function auditSnapshot(scenarioId = "", showScenarioAtlantropa = true) {
   const snapshot = loadSnapshot(scenarioId);
-  const state = { activeScenarioId: scenarioId, hierarchyData: hierarchy, landIndex: new Map(), countryToFeatureIds: new Map(),
-    scenarioBaselineOwnersByFeatureId: Object.freeze({ ...snapshot.owners }), scenarioDistrictGroupsData: snapshot.districts, mapSemanticMode: "political" };
-  const visibility = createPoliticalFeaturePolicy(state, {
+  if (showScenarioAtlantropa) {
+    snapshot.features.push(...snapshot.atlantropa.filter(feature =>
+      ["land", "shoal", "relief"].includes(getAtlantropaRenderLayer(feature))));
+  }
+  const state = { showScenarioAtlantropa, scenarioAtlantropaData: { features: snapshot.atlantropa },
+    activeScenarioId: scenarioId, hierarchyData: hierarchy, landIndex: new Map(), countryToFeatureIds: new Map(),
+    scenarioBaselineOwnersByFeatureId: Object.freeze({ ...snapshot.owners }), scenarioDistrictGroupsData: snapshot.districts, activeScenarioManifest: snapshot.manifest,
+    mapSemanticMode: snapshot.manifest.map_mode || "political" };
+  const visibility = createRuntimePoliticalFeaturePolicy(state);
+  const effectiveHierarchy = getQuickFillHierarchy(state);
+  const hierarchyIndex = getQuickFillHierarchyIndex(effectiveHierarchy);
+  const collection = createPoliticalCollectionOwner({ state, helpers: {
     getFeatureId: idOf, getFeatureCountryCodeNormalized: countryOf,
-    isAtlantropaFieldDrivenFeature: (feature) => !!(feature.properties?.atl_render_layer || feature.properties?.atl_color_rule),
-    isInteractiveAtlantropaBooleanWeldIslandFeature: (feature) => idOf(feature).startsWith("ATLISL_") && feature.properties?.atl_geometry_role === "donor_island" && feature.properties?.atl_join_mode === "boolean_weld",
-    isScenarioAtlantropaVisible: () => true,
-    isBaseGeographyScenarioFeature: (feature) => feature.properties?.render_as_base_geography === true,
-  });
+    isPoliticalInteractionRenderableFeature: visibility.isPoliticalInteractionRenderableFeature,
+  } });
+  state.landDataFull = { type: "FeatureCollection", features: snapshot.features.filter(feature =>
+    !visibility.shouldExcludeRuntimeOnlyShellFallbackPoliticalFeature(feature, idOf(feature))) };
+  state.landData = collection.buildInteractiveLandData(state.landDataFull);
+  const fullIds = new Set();
+  const rawByCountry = new Map();
   let duplicateIds = 0;
   for (const feature of snapshot.features) {
     const id = idOf(feature); const country = countryOf(feature);
     if (!id) continue;
-    if (state.landIndex.has(id)) duplicateIds++;
+    if (fullIds.has(id)) duplicateIds++;
+    fullIds.add(id);
+    rawByCountry.set(country, (rawByCountry.get(country) || 0) + 1);
+  }
+  for (const feature of state.landData.features) {
+    const id = idOf(feature); const country = countryOf(feature);
     state.landIndex.set(id, feature);
     if (!state.countryToFeatureIds.has(country)) state.countryToFeatureIds.set(country, []);
     state.countryToFeatureIds.get(country).push(id);
@@ -67,22 +75,41 @@ function auditSnapshot(scenarioId = "") {
   const resolver = createQuickFillHierarchyResolver(state, {
     getAdmin1Group: (feature) => String(feature?.properties?.admin1_group || "").trim(),
     getFeatureCountryCodeNormalized: countryOf,
-    getFeatureInteractionCountryCodeNormalized: (feature, id) => state.scenarioBaselineOwnersByFeatureId[id] || countryOf(feature),
     shouldExcludePoliticalInteractionFeature: visibility.shouldExcludePoliticalInteractionFeature,
   });
   const countries = [];
-  for (const [country, rawIds] of state.countryToFeatureIds) {
-    const ids = rawIds.filter((id) => !visibility.shouldExcludePoliticalInteractionFeature(state.landIndex.get(id), id));
+  const checkedOwners = new Set();
+  const readyByLevel = {};
+  const countryFailures = [];
+  for (const [country, rawCount] of rawByCountry) {
+    const ids = state.countryToFeatureIds.get(country) || [];
     const levels = ["parent", ...Array.from(hierarchyIndex.countries.get(country)?.levels.keys() || []).filter((level) => level !== "parent").map((level) => `level:${level}`)];
+    if (scenarioId && state.mapSemanticMode !== "blank") {
+      for (const id of ids) {
+        const tag = state.scenarioBaselineOwnersByFeatureId[id];
+        if (!tag || checkedOwners.has(tag)) continue;
+        checkedOwners.add(tag);
+        const resolution = resolver.resolve(state.landIndex.get(id), id, "country");
+        if (resolution.status !== "ready") {
+          countryFailures.push({ tag, status: resolution.status, missing: resolution.missingIds?.slice(0, 5) });
+        }
+      }
+    }
     const countsByLevel = {};
     const examples = {};
     for (const scope of levels) {
       const counts = {};
       for (const id of ids) {
         const resolution = resolver.resolve(state.landIndex.get(id), id, scope);
+        if (scope === "parent" && resolution.status === "ready") {
+          readyByLevel[resolution.level] = (readyByLevel[resolution.level] || 0) + 1;
+        }
         counts[resolution.status] = (counts[resolution.status] || 0) + 1;
         if (resolution.status === "ready" && resolution.singleton) counts.singleton = (counts.singleton || 0) + 1;
-        if (resolution.status !== "ready" && !examples[resolution.status]) examples[resolution.status] = id;
+        if (resolution.status !== "ready" && !examples[resolution.status]) {
+          examples[resolution.status] = id;
+          if (resolution.missingIds) examples.missing_ids = resolution.missingIds.slice(0, 5);
+        }
       }
       countsByLevel[scope] = counts;
     }
@@ -91,23 +118,39 @@ function auditSnapshot(scenarioId = "") {
       : counts.ready === ids.length ? (counts.singleton === ids.length ? "singleton_parents" : "usable_parent")
         : counts.scenario_level_unavailable === ids.length ? "scenario_policy_disabled"
           : counts.no_parent_level === ids.length ? "no_parent_level" : "partial_or_broken";
-    countries.push({ country, category, raw_features: rawIds.length, interactive_leaves: ids.length,
-      excluded_helpers: rawIds.length - ids.length, levels: countsByLevel, examples });
+    countries.push({ country, category, raw_features: rawCount, interactive_leaves: ids.length,
+      excluded_helpers: rawCount - ids.length, levels: countsByLevel, examples });
   }
-  const fullIds = new Set(state.landIndex.keys());
-  const hierarchyOrphans = Object.entries(hierarchy.groups || {}).flatMap(([group, members]) => members.filter((id) => !fullIds.has(id)).map((id) => ({ group, id })));
-  return { scenario: scenarioId || "default", source: snapshot.source, source_sha256: hash(snapshot.source),
+  const hierarchyOrphans = Object.entries(effectiveHierarchy.groups || {}).flatMap(([group, members]) => members.filter((id) => !fullIds.has(id)).map((id) => ({ group, id })));
+  const totals = { interactive_leaves: 0, ready: 0, singleton: 0 };
+  for (const row of countries) {
+    totals.interactive_leaves += row.interactive_leaves;
+    for (const [key, count] of Object.entries(row.levels.parent)) totals[key] = (totals[key] || 0) + count;
+  }
+  return { totals, ready_by_level: readyByLevel, owner_groups_checked: checkedOwners.size, owner_group_failures: countryFailures, scenario: scenarioId || "default", source: snapshot.source, source_sha256: hash(snapshot.source),
     duplicate_feature_ids: duplicateIds, hierarchy_orphan_count: hierarchyOrphans.length,
     hierarchy_orphan_examples: hierarchyOrphans.slice(0, 20), countries: countries.sort((a, b) => a.country.localeCompare(b.country)) };
 }
 
-const snapshots = ["", "hoi4_1936", "hoi4_1939", "tno_1962"].map(auditSnapshot);
-const report = { version: 1, audit_kind: "metadata_and_resolver_not_browser_replay", hierarchy_sha256: hash("data/hierarchy.json"), snapshots };
+const snapshots = ["", ...read("data/scenarios/index.json").public_baseline_ids].map(id => auditSnapshot(id));
+const hidden = auditSnapshot("tno_1962", false);
+const report = { version: 1, audit_kind: "metadata_and_resolver_not_browser_replay", hierarchy_sha256: hash("data/hierarchy.json"), snapshots, atlantropa_hidden: hidden };
 const outputDir = path.join(root, ".runtime/reports/generated");
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(path.join(outputDir, "quick-fill-support.json"), JSON.stringify(report, null, 2) + "\n");
 const majors = ["CN", "FR", "DE", "US", "GB", "IN", "RU", "CA", "MX", "JP", "BR", "AU", "PL", "UA"];
-const lines = ["# Quick-fill support audit", "", "Metadata/resolver audit. Not a claim that browser interactions were replayed.", "", "| Snapshot | Country | Interactive leaves | Ready parent | Excluded helpers | Status |", "|---|---|---:|---:|---:|---|"];
+const lines = ["# Quick-fill support audit", "",
+  "Full metadata and resolver results with scenario splits, merges and visible Atlantropa. No browser replay.", "",
+  "| Snapshot | Interactive leaves | Ready parent | Of which singleton | Missing membership | Waiting for data |",
+  "|---|---:|---:|---:|---:|---:|"];
+for (const { scenario, totals } of snapshots) {
+  lines.push(`| ${scenario} | ${totals.interactive_leaves} | ${totals.ready} | ${totals.singleton} | ${totals.missing_membership || 0} | ${totals.loading || 0} |`);
+}
+lines.push("", "| Snapshot | Owners with editable parcels | Failed country fills |", "|---|---:|---:|");
+for (const snapshot of [...snapshots, { ...hidden, scenario: "tno_1962 (Atlantropa hidden)" }].filter(item => item.owner_groups_checked)) {
+  lines.push(`| ${snapshot.scenario} | ${snapshot.owner_groups_checked} | ${snapshot.owner_group_failures.length} |`);
+}
+lines.push("", "| Snapshot | Country | Interactive leaves | Ready parent | Excluded helpers | Status |", "|---|---|---:|---:|---:|---|");
 for (const snapshot of snapshots) {
   for (const row of snapshot.countries.filter((row) => majors.includes(row.country))) {
     lines.push(`| ${snapshot.scenario} | ${row.country} | ${row.interactive_leaves} | ${row.levels.parent.ready || 0} | ${row.excluded_helpers} | ${row.category} |`);
@@ -120,4 +163,6 @@ for (const country of ["FR", "CN"]) {
 }
 writeFileSync(path.join(outputDir, "quick-fill-support.md"), lines.join("\n") + "\n");
 console.log(lines.join("\n"));
-if (snapshots.some((snapshot) => snapshot.duplicate_feature_ids)) process.exitCode = 1;
+if ([...snapshots, hidden].some((snapshot) => snapshot.duplicate_feature_ids || snapshot.totals.loading || snapshot.owner_group_failures.length)) {
+  process.exitCode = 1;
+}

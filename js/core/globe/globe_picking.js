@@ -1,4 +1,5 @@
 import { yieldToBackground } from "../background_yield.js";
+import { findParcelAnchor } from "../renderer/parcel_anchor.js";
 
 const DEG = 180 / Math.PI;
 const CELL = 2;
@@ -175,12 +176,11 @@ export function createGlobePicker({ entries, landCount = entries.length }, d3 = 
         }
         if (signal?.aborted) return [];
         seen.add(id);
-        if (!centers.has(id)) centers.set(id, { point: d3.geoCentroid(feature) });
-        const center = centers.get(id);
-        if (!insideFrame(center.point[0], center.point[1], 0, lasso)) continue;
-        // Never select an obscured parcel through a lake or another fill.
-        center.visible ??= at(center.point)?.id === id;
-        if (center.visible) ids.push(id);
+        // Check against the actual topmost fill and water masks. A partially
+        // submerged parcel can still have a selectable point on dry land.
+        if (!centers.has(id)) centers.set(id, findParcelAnchor(feature, d3, point => at(point)?.id === id));
+        const point = centers.get(id);
+        if (point && insideFrame(point[0], point[1], 0, lasso)) ids.push(id);
       }
     }
     return ids;

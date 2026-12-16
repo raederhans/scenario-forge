@@ -24,3 +24,28 @@ test("feature identity prefers NUTS_ID over the feature id and fallback", () => 
   assert.equal(featureIdentity.getFeatureId(feature, { fallback: "fallback-id" }), "GB-ALT");
   assert.equal(featureIdentity.getCountryCode(feature), "GB");
 });
+
+test("blank recovery and NUTS splits preserve country identity without changing parcel IDs", () => {
+  const country = id => featureIdentity.getCountryCode({ properties: { id } });
+  for (const id of ["AIA-5114", "ABW-5150", "CYM+00?", "MEX+99?"]) {
+    const recovered = "BLANK_SOURCE_NE_" + id;
+    assert.equal(country(recovered), country(id));
+    assert.equal(featureIdentity.getFeatureId({ properties: { id: recovered } }), recovered);
+  }
+  assert.notEqual(country("BLANK_SOURCE_NE_ABW-5150"), country("BLANK_SOURCE_NE_AIA-5114"));
+  assert.equal(country("BLANK_SOURCE_NE_ABW-other"), "");
+  assert.equal(country("BLANK_SOURCE_NE_UGA-2631"), "UG");
+  assert.equal(country("BLANK_SOURCE_NE_KAB+00?"), "KAB");
+  assert.equal(country("BLANK_SOURCE_NE_UGA-2631__SPLIT_X"), "");
+  assert.equal(country("JPN-1837"), "JP");
+  assert.equal(country("VNM-1234__SPLIT_WEST"), "VN");
+  assert.equal(country("UGA_TAG"), "UGA");
+  assert.equal(featureIdentity.getCountryCode({ properties: { id: "UGA-2631", cntr_code: "UGA" } }), "UGA");
+  assert.equal(country("UKC12"), "GB");
+  assert.equal(country("DEA1A"), "DE");
+  assert.equal(country("ITC11__SPLIT_EAST"), "IT");
+  assert.equal(country("TRB21"), "TR");
+  assert.equal(country("ITA-1234"), "ITA");
+  assert.equal(country("ABC11"), "ABC");
+  assert.equal(featureIdentity.getCountryCode({ properties: { id: "ITC11", cntr_code: "GB" } }), "GB");
+});

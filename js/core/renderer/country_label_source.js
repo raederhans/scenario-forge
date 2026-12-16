@@ -1,6 +1,6 @@
 import { getMapDataBoundary } from '../map_data_boundary.js';
 import { getCountryNameOverride } from '../country_name_overrides.js';
-import { getFeatureId } from '../feature_identity.js';
+import { getFeatureId, isFallbackParcelId } from '../feature_identity.js';
 import { getObjectIdentityToken } from './object_identity.js';
 import { getParentMergedParents } from './parent_merged_presentation.js';
 import { createWorkerTaskClient } from '../worker_task_client.js';
@@ -24,7 +24,7 @@ export function isCountryLabelFeatureEligible(feature) {
   const props = feature?.properties || {}, id = getFeatureId(feature);
   return !props.water_type && !/water|ocean|marine|sea/.test(text(props.geometry_role).toLowerCase())
     && text(props.detail_tier).toLowerCase() !== 'antarctic_sector'
-    && !id.toUpperCase().includes('_FB_') && !/shell fallback/i.test(text(props.name))
+    && !isFallbackParcelId(id) && !/shell fallback/i.test(text(props.name))
     && props.render_as_base_geography !== true;
 }
 

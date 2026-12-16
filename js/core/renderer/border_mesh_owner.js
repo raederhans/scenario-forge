@@ -24,7 +24,8 @@ import {
 
 import { getBorderCountryAssignmentRevision, isAtlantropaCoastlineLandVisible } from "./border_mesh_queries.js";
 import { buildRegionalMemberCoastline, getRegionalCoastlineDecision, selectPoliticalBorderTopology } from "./regional_backdrop.js";
-import { hidesRegionalBackdrop, isRegionalScenario } from "../scenario/scenario_region.js";
+import { hidesRegionalBackdrop } from "../scenario/scenario_region.js";
+import { usesScenarioPoliticalBorders } from "../scenario/political_detail.js";
 
 export function createBorderMeshOwner({
   state,
@@ -221,7 +222,7 @@ export function createBorderMeshOwner({
     });
 
   function resolveSourceCountrySets(sets) {
-    return isRegionalScenario(state.activeScenarioManifest)
+    return usesScenarioPoliticalBorders(state)
       ? { primary: new Set(), detail: new Set([...sets.primary, ...sets.detail]) }
       : sets;
   }

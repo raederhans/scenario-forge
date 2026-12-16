@@ -304,6 +304,18 @@ test("territory area selection adds, subtracts and reverses rings in both views 
     await button("shrink").click();
     await expect(button("shrink")).toBeHidden();
     expect(await preview()).toBe(1);
+    await button("domestic").click();
+    await expect.poll(count).toBeGreaterThan(1);
+    const domestic = await count();
+    expect(domestic).toBeLessThanOrEqual(first);
+    await button("shrink").click();
+    await expect.poll(count).toBe(1);
+    await button("connected").click();
+    await expect.poll(count).toBeGreaterThanOrEqual(domestic);
+    expect(await preview()).toBe(await count());
+    await button("shrink").click();
+    await expect.poll(count).toBe(1);
+    await expect(button("shrink")).toBeHidden();
     await button("cancel-preview").click();
     expect(await editorState(page)).toEqual(before);
     await page.keyboard.down("Space");

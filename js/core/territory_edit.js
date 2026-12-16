@@ -1,12 +1,13 @@
 import { normalizeHexColor } from "./color_hex_utils.js";
 import { isShellFragment } from "./effective_country_membership.js";
-import { getFeatureId } from "./feature_identity.js";
+import { getCountryCode, getFeatureId } from "./feature_identity.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { getPoliticalGeometrySnapshot } from "./political_geometry_store.js";
 import { flushRenderBoundary } from "./render_boundary.js";
-import { createBorderIdentityResolver } from "./renderer/border_identity.js";
+import { createTerritoryOwnerResolver } from "./territory_owner.js";
 import { isColorResolutionOceanFeature } from "./renderer/color_resolution_strategy.js";
+import { getDetailTier, getPoliticalAggregateIds, INTERACTIVE_AGGREGATE_TIER_FILTERS } from "./renderer/political_aggregate_tiers.js";
 import { createRuntimePoliticalFeaturePolicy, getAtlantropaColorRule } from "./renderer/political_feature_policy.js";
 import { state } from "./state.js";
 import { getScenarioCountryTags } from "./state/actions/scenario_activation_actions.js";
@@ -25,14 +26,21 @@ function indexOf(items) {
   if (!indexes.has(items)) {
     const index = new Map();
     for (const entry of items) {
-      if (!entry || entry.selectable === false) continue;
+      if (!entry) continue;
       const feature = entry.feature || entry;
       const id = getFeatureId(feature);
-      if (id && !index.has(id)) index.set(id, feature);
+      if (!id || index.get(id)) continue;
+      // An explicit non-selectable entry is known geometry, unlike an
+      // absent (possibly not yet loaded) parcel. Selectable duplicates win.
+      index.set(id, entry.selectable === false ? null : feature);
     }
     indexes.set(items, index);
   }
   return indexes.get(items);
+}
+
+export function isNonSelectableEntry(id, entries) {
+  return !!entries && indexOf(entries).get(id) === null;
 }
 
 export function lookupFeature(id, entries) {
@@ -65,36 +73,33 @@ function isAtlantropaSea(feature) {
     || text(feature.properties?.atl_surface_kind).toLowerCase() === "sea";
 }
 
+// Looking up a parcel outside the hydrated land index can also find a
+// regional backing polygon. Apply the same resolution rule as map picking.
+function isAggregate(id, feature) {
+  if (!feature.properties?.detail_tier
+    || !INTERACTIVE_AGGREGATE_TIER_FILTERS[getCountryCode(feature)]?.has(getDetailTier(feature).toLowerCase())) return false;
+  const bundle = state.scenarioBundleCacheById?.[state.activeScenarioId];
+  for (const chunk of bundle?.chunkRegistry?.byLayer?.political || []) {
+    if (!chunk.globalCoverage || chunk.lod !== "coarse") continue;
+    const payload = bundle.chunkPayloadCacheById?.[chunk.id]?.payload
+      || state.activeScenarioChunks?.payloadByChunkId?.[chunk.id]?.payload;
+    if (payload?.features?.length) return getPoliticalAggregateIds(payload.features).has(id);
+  }
+  const source = state.landDataFull?.features
+    || (state.scenarioRuntimeTopologyData || state.runtimePoliticalTopology)?.objects?.political?.geometries
+    || state.landData?.features;
+  return getPoliticalAggregateIds(source).has(id);
+}
+
 export function canEditTerritory(id, feature = lookupFeature(id)) {
   if (typeof id !== "string" || !id || invalidIds.has(id) || getFeatureId(feature) !== id) return false;
   const geometry = feature.geometry || feature;
   if (geometry.type !== "Polygon" && geometry.type !== "MultiPolygon") return false;
-  return !isShellFragment(id, feature) && policy.isPoliticalInteractionRenderableFeature(feature, id)
+  return !isShellFragment(id, feature) && !isAggregate(id, feature) && policy.isPoliticalInteractionRenderableFeature(feature, id)
     && !isColorResolutionOceanFeature(feature, id, { isAtlantropaSeaFeature: isAtlantropaSea });
 }
 
-// The live renderer owns the colour-to-country index. The same resolver is
-// usable before a renderer is attached, including project-level commands.
-let previousCountries, tags;
-const fallbackOwner = createBorderIdentityResolver({
-  sovereignBaseColors: () => state.sovereignBaseColors,
-  getCountryTags() {
-    if (state.scenarioCountriesByTag !== previousCountries) {
-      previousCountries = state.scenarioCountriesByTag;
-      tags = getScenarioCountryTags(previousCountries);
-    }
-    return tags;
-  },
-  getRevision: () => state.colorRevision,
-  getReferenceOwner: (id, feature) => reference.getBaseGroupCode(feature || id),
-  getOverrideColor: id => state.visualOverrides?.[id],
-});
-
-export function getTerritoryOwner(id, feature = state.landIndex?.get(id)) {
-  if (!id || invalidIds.has(id)) return "";
-  const owner = (state.resolveBorderIdentityFn || fallbackOwner)(id, feature);
-  return owner && !owner.startsWith("color:") ? owner : "";
-}
+export const getTerritoryOwner = createTerritoryOwnerResolver(state);
 
 export function getTerritoryIds(code, { entries } = {}) {
   if (!code || code.startsWith("color:")) return [];

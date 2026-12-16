@@ -4030,13 +4030,13 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "rcw_1919",
-  "snapshot_fingerprint": "77e9e7c02bd9bd69edde764faa53f72363d4c1cb4d6a45075cfd6a4896416258",
+  "snapshot_fingerprint": "a9daf7a30e3fb94162a99af9375849fb983c02aac4746918f11af4f3b1982702",
   "source": {
     "base_scenario": "hoi4_1936",
     "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "f40ca8820dfcfda0b3b7b5a1cde0ba1f81ceef6360951fbdcc06d2e453e7311d",
-    "runtime_topology_sha256": "7d6ba14c4ca7075467f9018ab59cfcde35ea49fa042351c98d0d5b472d4161b7"
+    "build_snapshot_sha256": "20cd11083b3af46be29221b65d86f0fadc6c3725abb60ceb95a5f489d22c1db2",
+    "runtime_topology_sha256": "1fa040952e176aa2423a4ac25ec7a072df92f48e437bbf17a5cd72a5b084322f"
   },
   "summary": {
     "controller_count": 64,

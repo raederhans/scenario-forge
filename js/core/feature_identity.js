@@ -13,6 +13,15 @@ const {
   getStableKey,
 } = shared;
 
+// The akkerman_liman refinement promoted both shores to named parcels with
+// separate owners. Only their original unsplit ID still describes a shell.
+export function isFallbackParcelId(id) {
+  const key = String(id || "").toUpperCase();
+  return key.includes("_FB_")
+    && key !== "UA_SHELL_FB_204__SPLIT_AKKERMAN"
+    && key !== "UA_SHELL_FB_204__SPLIT_OVIDIOPOL";
+}
+
 function normalizeFeatureCountryCode(rawCode, { allowReserved = false } = {}) {
   return shared.normalizeFeatureCountryCode(rawCode, {
     allowReserved,

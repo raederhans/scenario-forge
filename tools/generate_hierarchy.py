@@ -1156,9 +1156,9 @@ def main():
         authoritative_topology = json.loads(authoritative_path.read_text(encoding="utf-8"))
         properties = [row.get("properties", {}) for row in authoritative_topology.get("objects", {}).get("political", {}).get("geometries", [])]
         output["quick_fill"] = build_quick_fill_metadata(
-            output, properties, load_crosswalk(DATA_DIR), load_feature_merge_members(DATA_DIR))
+            output, properties, load_crosswalk(DATA_DIR), load_feature_merge_members(DATA_DIR), data_dir=DATA_DIR)
     output_path = DATA_DIR / "hierarchy.json"
-    output_path.write_text(json.dumps(output, indent=2, ensure_ascii=True), encoding="utf-8")
+    output_path.write_text(json.dumps(output, indent=2, ensure_ascii=True), encoding="utf-8", newline="\n")
 
     print(f"Wrote {output_path}")
     print(f"Groups: {len(groups)}")

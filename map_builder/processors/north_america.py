@@ -788,7 +788,10 @@ def _build_canada_fed() -> gpd.GeoDataFrame:
     ca["cntr_code"] = "CA"
     ca["admin1_group"] = ca["fed_num"].str[:2].map(_PROVINCE_BY_FED_PREFIX).fillna("Canada")
     ca["detail_tier"] = "standard"
-    ca["geometry"] = ca.geometry.simplify(cfg.SIMPLIFY_CANADA_FED, preserve_topology=True)
+    # FED 2023 has sub-millimeter differences between shared vertices in WGS84.
+    ca = simplify_polygon_coverage(
+        ca, cfg.SIMPLIFY_CANADA_FED, label="Canada FED", simplify_boundary=False, snap_grid=1e-8
+    )
     ca = ca[ca.geometry.notna() & ~ca.geometry.is_empty].copy()
     return ca[["id", "name", "cntr_code", "admin1_group", "detail_tier", "geometry"]].copy()
 
@@ -872,8 +875,8 @@ def _build_mexico_zones() -> gpd.GeoDataFrame:
 
     mx_out = gpd.GeoDataFrame(records, crs="EPSG:4326")
     mx_out = mx_out[mx_out.geometry.notna() & ~mx_out.geometry.is_empty].copy()
-    mx_out["geometry"] = mx_out.geometry.simplify(
-        cfg.SIMPLIFY_MEXICO_ZONES, preserve_topology=True
+    mx_out = simplify_polygon_coverage(
+        mx_out, cfg.SIMPLIFY_MEXICO_ZONES, label="Mexico zones", simplify_boundary=False
     )
     return mx_out
 

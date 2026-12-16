@@ -24,26 +24,34 @@ function createSelectionControls() {
   const rect = button("rect", "Box", "box-select");
   const lasso = button("lasso", "Lasso", "lasso");
   const expand = button("expand", "Add ring", "expand-selection");
+  const domestic = button("domestic", "Inside borders");
+  const connected = button("connected", "Connected");
   rect.title = tr("Box") + " · Ctrl/⌘";
   lasso.title = tr("Lasso") + " · Ctrl/⌘ + Shift";
   expand.title = tr("Add one ring of parcels sharing a border, including across countries.");
-  const row = element("div", "tt-row tt-shapes", point, rect, lasso, expand);
+  domestic.title = tr("Add one ring without crossing any current country border.");
+  connected.title = tr("Add all parcels connected to the last pick within its current country.");
+  const row = element("div", "tt-row tt-shapes", point, rect, lasso);
   row.setAttribute("role", "group");
   row.setAttribute("aria-label", tr("Select parcels"));
+  const growth = element("div", "tt-row tt-growth", expand, domestic, connected);
+  growth.setAttribute("role", "group");
+  growth.setAttribute("aria-label", tr("Extend selection"));
   const lastRing = element("span", "tt-ring-count");
-  const shrink = button("shrink", "Remove last ring", "minus");
+  const shrink = button("shrink", "Undo expansion", "minus");
   const ring = element("div", "tt-row tt-ring", lastRing, shrink);
-  function render(shape, ringSize, size, busy) {
+  function render(shape, ringSize, size, busy, canConnect) {
     for (const control of [point, rect, lasso]) {
       control.disabled = busy;
       control.setAttribute("aria-pressed", String(control.dataset.action === (shape || "point")));
     }
-    expand.disabled = !size || busy;
+    expand.disabled = domestic.disabled = !size || busy;
+    connected.disabled = !canConnect || busy;
     ring.hidden = !ringSize;
     shrink.disabled = busy;
     lastRing.textContent = ringSize ? t("Added {count} parcels", "ui", { count: ringSize }) : "";
   }
-  return { row, ring, render };
+  return { row, growth, ring, render };
 }
 
 function createRegionChoices() {
@@ -126,7 +134,7 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
   const undo = button("undo", "Undo", "undo", true);
   const redo = button("redo", "Redo", "redo", true);
   const actions = element("div", "tt-row", color, paint, reset, undo, redo);
-  const editing = element("div", "tt-editing", shapes.row, shapes.ring, selection, regionChoices.root, destination, approval, actions);
+  const editing = element("div", "tt-editing", shapes.row, shapes.growth, shapes.ring, selection, regionChoices.root, destination, approval, actions);
   const status = element("div", "tt-status");
   status.setAttribute("role", "status");
   root.append(header, modes, hint, picked, editing, status);
@@ -169,7 +177,7 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
     }
     editing.hidden = !batch;
     const size = selected.size;
-    shapes.render(shape, ringSize, size, busy);
+    shapes.render(shape, ringSize, size, busy, !!hit?.code && !!hit?.parcel);
     regionChoices.render(regions, selected, busy);
     count.textContent = t("{count} parcels selected", "ui", { count: size });
     entire.disabled = busy || !hit?.code;

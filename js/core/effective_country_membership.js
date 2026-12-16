@@ -1,5 +1,5 @@
 import { normalizeCountryCodeAlias } from "./country_code_aliases.js";
-import { getCountryCode, getFeatureId } from "./feature_identity.js";
+import { getCountryCode, getFeatureId, isFallbackParcelId } from "./feature_identity.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { createBorderIdentityResolver } from "./renderer/border_identity.js";
 import { getObjectIdentityToken } from "./renderer/object_identity.js";
@@ -23,7 +23,7 @@ export function getEffectiveCountryMembershipRevision(state) {
 // 外壳碎块画轮廓但不算国家成员，地块统计与领土估算共用这条判定。
 export function isShellFragment(id, feature) {
   const props = feature?.properties;
-  return id.toUpperCase().includes("_FB_") || /shell fallback/i.test(props?.name)
+  return isFallbackParcelId(id) || /shell fallback/i.test(props?.name)
     || props?.scenario_helper_kind === "shell_fallback";
 }
 

@@ -6,6 +6,25 @@ import { createPaintContourMesh } from '../js/core/renderer/paint_contour_mesh.j
 const polygon = (id, rings) => ({ id, geometry: { type: 'Polygon', coordinates: rings } });
 const rect = (id, x0, y0, x1, y1) => polygon(id, [[[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]]);
 
+test('selection adjacency returns each real owner pair once in full contour order', () => {
+  const main = rect('main', 0, 0, 3, 3);
+  const enclave = rect('enclave', 1, 1, 2, 2);
+  main.geometry.coordinates.push(enclave.geometry.coordinates[0]);
+  const features = [
+    main, enclave, rect('lower', 3, 0, 4, 1), rect('upper', 3, 1, 4, 3),
+    rect('corner', 4, 3, 5, 4), rect('channel', -1, 0, -.00001, 3),
+    { ...rect('coarse', 10, 0, 11, 1), coordinatePrecision: 4 }, rect('fine', 11.00001, 0, 12, 1),
+    rect('left', 20, 0, 21, 1), rect('right', 21, 0, 22, 1), rect('duplicate', 21, 0, 22, 1),
+    rect('west', 179, 0, 180, 1), rect('east', -180, 0, -179, 1),
+  ];
+  const full = buildPaintContourGraph(features);
+  const pairs = graph => Array.from({ length: graph.owners.length / 2 }, (_, i) =>
+    graph.featureIds[graph.owners[i*2]] + '-' + graph.featureIds[graph.owners[i*2+1]]);
+  const compact = buildPaintContourGraph(features, { adjacencyOnly: true });
+  assert.deepEqual(pairs(compact), [...new Set(pairs(full))]);
+  assert.deepEqual(pairs(compact), ['main-enclave', 'main-lower', 'main-upper', 'lower-upper', 'coarse-fine', 'west-east']);
+});
+
 function segments(graph) {
   const result = [];
   for (let i=0; i<graph.offsets.length-1; i++) {

@@ -4,6 +4,7 @@ import {
   normalizeScenarioLocaleLanguage,
 } from "./locale_asset_contract.js";
 import { createScenarioCoreArrayNormalizer } from "./core_value_normalizer.js";
+import { usesStandalonePoliticalTopology } from "./political_detail.js";
 
 const SCENARIO_BUNDLE_LEVELS = new Set(["bootstrap", "full"]);
 const SCENARIO_LOAD_TIMEOUT_MS = 60_000;
@@ -42,6 +43,12 @@ function getScenarioBundleHydrationRank(bundleLevel) {
 }
 
 function scenarioBundleSatisfiesLevel(bundle, requestedLevel) {
+  // Full startup may still have recovered from a transient topology failure.
+  // Keep that fallback usable now, but let the next opening retry the source.
+  if (usesStandalonePoliticalTopology(bundle?.manifest)) {
+    const topology = bundle.runtimeTopologyPayload;
+    if (!topology?.objects?.political?.geometries?.length || !topology.arcs?.length) return false;
+  }
   return getScenarioBundleHydrationRank(bundle?.bundleLevel) >= getScenarioBundleHydrationRank(requestedLevel);
 }
 

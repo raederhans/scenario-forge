@@ -15,6 +15,7 @@ import { setDefaultRuntimePoliticalTopologyState } from "../core/state/actions/s
 import { isScenarioRefreshSceneCurrent } from "../core/map_renderer/scenario_refresh_scope.js";
 import { scenarioSupportsChunkedRuntime } from "../core/scenario/bundle_loader.js";
 import { isRegionalScenario } from "../core/scenario/scenario_region.js";
+import { hasCompleteScenarioDetail } from "../core/scenario/political_detail.js";
 import { getDeferredPromotionDelay } from "./startup_bootstrap_support.js";
 
 const MAX_FORCED_STARTUP_INFRA_RETRIES = 2;
@@ -59,7 +60,6 @@ export function createDeferredDetailPromotionOwner({
 
   let deferredPromotionHandle = null;
   let forcedStartupReadonlyInfraRetryCount = 0;
-  let detailSkippedForScenario = false;
 
   function hasDetailTopologyLoaded() {
     return !!runtimeState.topologyDetail?.objects?.political;
@@ -126,31 +126,27 @@ export function createDeferredDetailPromotionOwner({
   }
 
   function shouldAdoptDeferredRuntimePoliticalTopology() {
-    // Booting into a scenario never loads the default runtime topology, and the
-    // base map after leaving it composes from the detail topology instead.
-    if (detailSkippedForScenario) return false;
-    if (!String(runtimeState.activeScenarioId || "").trim()) {
-      return true;
-    }
+    // The base runtime includes parcel refinements missing from the context
+    // topology. A previous scenario's skipped load cannot decide this scene.
     return !runtimeState.runtimePoliticalTopology?.objects?.political;
   }
 
-  // A chunked scenario draws political features from its own runtime topology and
-  // chunks. The default detail topology would add nothing to the map, so it can
-  // reach the composite state without the download. Leaving the scenario for one
-  // that needs it loads it again: at apply time or from clearActiveScenario.
+  // Chunked and complete standalone scenarios both supply their own detail.
+  // Returning to the base map can still load its independent topology.
   function activeScenarioOwnsPoliticalDetail() {
+    const manifest = runtimeState.activeScenarioManifest;
     if (!String(runtimeState.activeScenarioId || "").trim()
       || !runtimeState.runtimePoliticalTopology?.objects?.political
-      || !scenarioSupportsChunkedRuntime(runtimeState.activeScenarioManifest)) return false;
-    detailSkippedForScenario = true;
+      || !(scenarioSupportsChunkedRuntime(manifest)
+        || (runtimeState.activeScenarioId === manifest?.scenario_id
+          && hasCompleteScenarioDetail(manifest, runtimeState.scenarioRuntimeTopologyData)))) return false;
     return true;
   }
 
   /**
    * 事务：detail topology 准备。
    * 成功路径：加载 detail bundle -> 写入 topology/detail/runtime runtimeState -> 刷新 map data -> 标记 detailPromotionCompleted。
-   * 分片剧本：政治要素来自剧本自己的 runtime 与分片，不下载 detail bundle，直接走同一提交。
+   * 分片剧本及政治面完整的独立剧本可直接使用自身细节。
    * 恢复路径：加载失败或无 topologyDetail 时保留当前可运行状态并返回 false，调用方按既有启动路径继续。
    */
   async function ensureDetailTopologyReady({

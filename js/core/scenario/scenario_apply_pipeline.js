@@ -1,6 +1,7 @@
 import { commitUiVisibilityState } from "../state/actions/ui_visibility_actions.js";
 import { baseCityNameOverrides } from "../capital_overrides.js";
 import { isRegionalScenario } from "./scenario_region.js";
+import { hasCompleteScenarioDetail } from "./political_detail.js";
 import { createDefaultDivisionEditorState } from "../state/strategic_overlay_state.js";
 import { clearPlanReferences } from "../divisions/plans.js";
 // Scenario apply pipeline.
@@ -307,16 +308,19 @@ function createScenarioApplyPipeline({
   async function stageScenarioReadinessPatch({
     startupReadonly,
     supportsChunkedPoliticalRuntime,
+    standaloneDetail,
     regional,
   }) {
-    if (regional || startupReadonly || supportsChunkedPoliticalRuntime) {
+    if (regional || startupReadonly || supportsChunkedPoliticalRuntime || standaloneDetail) {
       const patch = { ...captureScenarioReadinessState(runtimeState).values };
       const enteringChunkedFromRegion = !regional && supportsChunkedPoliticalRuntime
         && isRegionalScenario(runtimeState.activeScenarioManifest);
-      if (regional || enteringChunkedFromRegion) {
+      if (regional || enteringChunkedFromRegion || standaloneDetail) {
         patch.detailDeferred = false;
         patch.detailPromotionCompleted = true;
-        if (enteringChunkedFromRegion) patch.topologyBundleMode = "composite";
+        // Keep topologyDetail reserved for the base map. Clearing a scenario
+        // can then restore it lazily without reusing the outgoing parcels.
+        if (enteringChunkedFromRegion || standaloneDetail) patch.topologyBundleMode = "composite";
       }
       return {
         detailPromoted: false,
@@ -755,12 +759,15 @@ function createScenarioApplyPipeline({
     const regional = isRegionalScenario(bundle);
     const supportsChunkedPoliticalRuntime = scenarioSupportsChunkedRuntime(bundle)
       && (!!bundle?.manifest?.detail_chunk_manifest_url || !!bundle?.manifest?.runtime_meta_url);
+    const standaloneDetail = hasCompleteScenarioDetail(bundle.manifest, bundle.runtimeTopologyPayload)
+      && hasRenderableScenarioPoliticalTopology(bundle.runtimeTopologyPayload, bundle);
     const {
       detailPromoted,
       scenarioReadinessPatch,
     } = await stageScenarioReadinessPatch({
       startupReadonly,
       supportsChunkedPoliticalRuntime,
+      standaloneDetail,
       regional,
     });
     const politicalChunkedReady =
@@ -770,7 +777,7 @@ function createScenarioApplyPipeline({
     const detailReady = (
       scenarioReadinessPatch.topologyBundleMode === "composite"
       && hasUsablePoliticalTopology(scenarioReadinessPatch.topologyDetail)
-    ) || !!detailPromoted || politicalChunkedReady || regional;
+    ) || !!detailPromoted || politicalChunkedReady || standaloneDetail || regional;
     // detailReady 只表示“允许进入 apply 的最低入场条件已经满足”。
     // 后续的 hydration health gate、chunk 接管和 post-commit 细化仍可能继续补齐更多 runtime 面。
     // 所以 coarse 路径能继续，不等于场景已经完全稳定；真正 ready 还要看后续 owner 是否把细节面接管完整。

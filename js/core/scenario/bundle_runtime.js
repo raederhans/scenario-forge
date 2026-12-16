@@ -1,3 +1,4 @@
+import { preferredPoliticalDelivery } from "./political_delivery.js";
 // Scenario bundle runtime controller.
 // 这个模块负责 loadScenarioBundle 主交易、startup bootstrap cache probe/write、bundle assemble 与 cache-hit 恢复。
 // scenario_resources.js 继续保留 facade、startup hydration、optional layer 与对外 export 面。
@@ -339,11 +340,13 @@ function createScenarioBundleRuntimeController({
       const runtimeTopologyLevel = requestedBundleLevel === "bootstrap" || runtimeShell?.detailChunkManifestUrl
         ? "bootstrap"
         : "full";
-      const runtimeTopologyUrl = String(
+      const canonicalTopologyUrl = String(
         runtimeTopologyLevel === "bootstrap"
           ? runtimeShell?.startupTopologyUrl || manifest.runtime_bootstrap_topology_url || manifest.runtime_topology_url || ""
           : manifest.runtime_topology_url || runtimeShell?.startupTopologyUrl || manifest.runtime_bootstrap_topology_url || ""
       ).trim();
+      const runtimeTopologyUrl = canonicalTopologyUrl === manifest.runtime_topology_url
+        ? preferredPoliticalDelivery(manifest)?.url || canonicalTopologyUrl : canonicalTopologyUrl;
       const scenarioBootstrapCoreCacheKey =
         requestedBundleLevel === "bootstrap" && isStartupCacheEnabled()
           ? createStartupScenarioBootstrapCoreCacheKey({
@@ -435,7 +438,9 @@ function createScenarioBundleRuntimeController({
         requestedBundleLevel,
         manifest,
         bundle,
-        scenarioBootstrapCoreCacheKey,
+        // A transient fallback must not populate the versioned PGT2 cache.
+        scenarioBootstrapCoreCacheKey: runtimeTopologyResult.url && runtimeTopologyResult.url !== runtimeTopologyUrl
+          ? "" : scenarioBootstrapCoreCacheKey,
         scenarioBootstrapLocaleCacheKey,
       });
       recordScenarioPerfMetric("loadScenarioBundle", (globalThis.performance?.now ? globalThis.performance.now() : Date.now()) - loadStartedAt, {

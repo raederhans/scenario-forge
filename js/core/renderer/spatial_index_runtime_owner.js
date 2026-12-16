@@ -71,6 +71,24 @@ export function createSpatialIndexRuntimeOwner({
   // than one detail subset before returning to the larger overview set.
   let waterSnapshots = [];
   let secondaryBuildGeneration = 0;
+
+  function rememberWaterSnapshot(snapshot, exactSnapshot) {
+    if (snapshot.identity == null) {
+      waterSnapshots = [];
+      return;
+    }
+    // Never pin a prior scene's large ocean or lake collection just because
+    // the new scene has fewer parts. Only shared geometry survives the swap.
+    const { activeScenarioId, sceneGeneration, contextLayerRevision } = state;
+    const priorLargest = waterSnapshots
+      .filter((entry) => entry !== exactSnapshot && entry.identity === snapshot.identity
+        && entry.activeScenarioId === activeScenarioId && entry.sceneGeneration === sceneGeneration
+        && entry.contextLayerRevision === contextLayerRevision)
+      .sort((a, b) => b.items.length - a.items.length)[0];
+    waterSnapshots = [{ ...snapshot, activeScenarioId, sceneGeneration, contextLayerRevision }];
+    if (priorLargest) waterSnapshots.push(priorLargest);
+  }
+
   const primaryCandidateBuilder = createPrimarySpatialCandidateBuilder({ state, getPathSvg,
     gridConstants: { hitGridTargetCols, hitGridMinCellPx, hitGridMaxCellPx, hitMaxCellsPerItem },
     helpers: { getLogicalCanvasDimensions, getFeatureId, computeProjectedFeatureBounds,
@@ -243,8 +261,8 @@ export function createSpatialIndexRuntimeOwner({
   } = {}) {
     secondaryBuildGeneration += 1;
     const [canvasWidth, canvasHeight] = getLogicalCanvasDimensions();
-    // The caller's identity must change with projection, scenario, water
-    // sanitization and any in-place water edits. No identity means no reuse.
+    // The identity covers projection and sanitization. Each reused entry also
+    // requires the same geometry reference, feature ID and source.
     const cacheIdentity = getSecondarySpatialCacheIdentity();
     const reusableSnapshots = cacheIdentity == null ? []
       : waterSnapshots.filter((snapshot) => snapshot.identity === cacheIdentity);
@@ -318,11 +336,7 @@ export function createSpatialIndexRuntimeOwner({
       canvasWidth,
       canvasHeight,
     };
-    const priorLargest = waterSnapshots
-      .filter((snapshot) => snapshot.identity === cacheIdentity && snapshot !== exactSnapshot)
-      .sort((a, b) => b.items.length - a.items.length)[0];
-    waterSnapshots = cacheIdentity == null ? []
-      : [nextWaterSnapshot, ...(priorLargest ? [priorLargest] : [])];
+    rememberWaterSnapshot(nextWaterSnapshot, exactSnapshot);
   }
 
   async function buildSecondarySpatialIndexesChunked({
@@ -352,11 +366,7 @@ export function createSpatialIndexRuntimeOwner({
     const { snapshot, validate, ...metrics } = prepared;
     if (!snapshot || !validate()) return { ...metrics, status: "cancelled" };
     applySecondarySpatialSnapshot(state, { ...snapshot, reason: "secondary-spatial-chunked-build" });
-    const priorLargest = waterSnapshots
-      .filter((entry) => entry.identity === cacheIdentity && entry !== snapshot.exactSnapshot)
-      .sort((a, b) => b.items.length - a.items.length)[0];
-    waterSnapshots = cacheIdentity == null ? []
-      : [snapshot.waterSnapshot, ...(priorLargest ? [priorLargest] : [])];
+    rememberWaterSnapshot(snapshot.waterSnapshot, snapshot.exactSnapshot);
     return { ...metrics, status: "published",
       waterItems: snapshot.water.items.length, specialItems: snapshot.special.items.length };
   }
