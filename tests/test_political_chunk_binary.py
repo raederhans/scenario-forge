@@ -43,7 +43,8 @@ class PoliticalChunkBinaryTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((app / url).read_bytes()).hexdigest(), variant["base_sha256"])
                 self.assertFalse((app / url).with_suffix(".pgeom.gz").exists())
             with patch.object(build_pages_dist, "APP_DIST_ROOT", app):
-                build_pages_dist.validate_shared_topology_delivery()
+                self.assertEqual(build_pages_dist.validate_shared_topology_delivery(),
+                                 {"app/" + item["url"] for item in packed.values()})
                 subprocess.run(["node", "tests/helpers/shared_topology_delivery.mjs", str(app)],
                                cwd=ROOT, check=True)
                 (app / variant["url"]).write_bytes(b"broken")

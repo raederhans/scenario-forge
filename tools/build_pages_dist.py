@@ -1337,7 +1337,7 @@ def _validate_political_topology_options(entry: dict, *, standalone=False) -> No
     _validate_political_topology_delivery(variant["url"], sha, chunk=variant)
 
 
-def validate_shared_topology_delivery() -> None:
+def validate_shared_topology_delivery() -> set[str]:
     root = APP_DIST_ROOT / "data"
     registry_path = root / "runtime_asset_registry.json"
     manifest_path = root / "manifest.json"
@@ -1357,6 +1357,7 @@ def validate_shared_topology_delivery() -> None:
         if (output.get("sha256") != variant["sha256"] or output.get("size_bytes") != variant["byte_size"]
                 or hashlib.sha256(gzip.decompress((APP_DIST_ROOT / variant["url"]).read_bytes())).hexdigest() != digest):
             raise ValueError(f"Invalid shared topology integrity record: {url}")
+    return {"app/" + variant["url"] for variant in variants.values()}
 
 
 def validate_dist_scenario_startup_urls() -> None:
@@ -2282,6 +2283,7 @@ def _walk_module_graph(
 def build_pages_module_graph(
     *,
     dist_root: Path | None = None,
+    deferred_registry_paths: set[str] | None = None,
     available_paths: set[str] | None = None,
     dynamic_import_registry: tuple[dict, ...] | list[dict] | None = None,
     source_texts: dict[str, str] | None = None,
@@ -2635,6 +2637,9 @@ def build_pages_module_graph(
             for target in node[edge_name]
             if target not in nodes_by_path
         )
+    # Only content-addressed variants validated against both registries
+    # and their published bytes are reachable via deferred base-map loading.
+    deferred_resource_paths.update(deferred_registry_paths or ())
     deferred_resource_paths -= initial_resource_paths
 
     graph_nodes = []
@@ -3161,7 +3166,7 @@ def build_dist_manifest_payload(
 def write_dist_manifest() -> int:
     DIST_MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     last_manifest_text = ""
-    module_graph = build_pages_module_graph()
+    module_graph = build_pages_module_graph(deferred_registry_paths=validate_shared_topology_delivery())
     # manifest 会记录自己；首次写入会改变自身大小，所以要迭代到文本稳定。
     for _ in range(20):
         records, total_bytes = get_dist_file_records()
