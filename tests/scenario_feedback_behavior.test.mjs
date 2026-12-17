@@ -1,31 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createSwitchPrefetch } from "../js/core/scenario/switch_prefetch.js";
 import { isScenarioFrameReady, waitForScenarioFrame, hasPublishedView, showScenarioSwitchCover } from "../js/ui/scenario_switch_cover.js";
 import { setStartupPreview } from "../js/bootstrap/startup_boot_overlay.js";
-import { previewKeys } from "../js/bootstrap/scenario_preview_keys.js";
 import { createSpecialZonesWorkbenchController } from "../js/ui/toolbar/special_zones_workbench_controller.js";
 import { serializeSpecialZoneLayersState } from "../js/core/special_zone_layers.js";
 import { harness } from "./helpers/toolbar_document_fixture.mjs";
 
-test("boot preview is removed for a different ID, changed baseline or shared project", ctx => {
+test("every registered scenario shows its current boot preview and clears it on a mismatch or shared project", ctx => {
   const { add } = harness(ctx);
   document.baseURI = "https://example.test/repo/app/?default_scenario=rcw_1919";
   const overlay = add("div", document.body, "bootOverlay");
   const properties = new Map();
   overlay.style.setProperty = (name, value) => properties.set(name, value);
   overlay.style.removeProperty = name => properties.delete(name);
-  for (const [id, hash] of Object.entries(previewKeys)) {
-    const manifest = { scenario_id: id, baseline_hash: hash };
+  const read = path => JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
+  for (const { scenario_id: id, manifest_url } of read("data/scenarios/index.json").scenarios) {
+    const manifest = read(manifest_url);
     setStartupPreview(id, manifest);
-    assert.ok(properties.get("--scenario-preview").startsWith('url("https://example.test/repo/app/css/art/scenarios/' + id + ".webp"));
+    const preview = properties.get("--scenario-preview");
+    assert.ok(preview?.startsWith(`url("https://example.test/repo/app/css/art/scenarios/${id}.webp`),
+      `Missing or outdated preview for ${id}. Run tools/build_scenario_previews.mjs on the latest Pages app.`);
     setStartupPreview("other", manifest);
     assert.equal(properties.size, 0);
     setStartupPreview(id, { ...manifest, baseline_hash: "changed" });
     assert.equal(properties.size, 0);
+    setStartupPreview(id, manifest);
+    setStartupPreview();
+    assert.equal(properties.size, 0);
   }
-  setStartupPreview();
-  assert.equal(properties.size, 0);
 });
 
 test("a switch accepts only current exact pixels and waits for chunk promotion", async ctx => {

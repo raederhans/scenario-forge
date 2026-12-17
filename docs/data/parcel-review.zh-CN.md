@@ -110,4 +110,6 @@ python tools/repair_scenario_capitals.py --scenario-id tno_1962 --dry-run
 
 新增子地块后依次运行 `apportion_subdivided_population.py --write`、`register_population_spatial_assets.py`、`build_country_profile_weights.py` 和 `build_scenario_country_stats.py`。这些脚本都在 `tools/` 下。最后按[下游刷新工具](../../tools/refresh_political_feature_merge_downstream.py)逐个重建受影响剧本的拾取栅格、示例工程和首页插图，再检查数据目录及剧本契约。
 
+更新剧本地图后，启动预览也要与新地图匹配。用最新数据构建一次 Pages 产物，再从仓库根目录运行 `node tools/build_scenario_previews.mjs .runtime/pages-test/dist/app`。若产物放在其他目录，请传入其中的 `app` 目录。将生成的 WebP 图片和 `js/bootstrap/scenario_preview_keys.js` 一起提交。最终发布包会在构建时收录它们。
+
 [点选测试](../../tests/e2e/tno_paint_parcels.spec.js)用鼠标分别涂明斯克市区及五个邻区、彼得大帝湾的五个地块，逐次核对改变的地块编号。[勃艮第测试](../../tests/e2e/tno_burgundy_borders.spec.js)在国家界面切换方案，检查两侧配色和撤销。
