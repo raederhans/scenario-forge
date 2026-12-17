@@ -110,20 +110,22 @@ export function createProjectedGeometryBoundsOwner({
     return computeCoordinateBounds(getProjection(), geoObject);
   }
 
-  function computeProjectedGeoBounds(geoObject, { allowCoordinateFallback = true } = {}) {
+  function computeProjectedGeoBounds(geoObject, { allowCoordinateFallback = true, measureBounds = null } = {}) {
     const pathRef = getBoundsPath();
     if (!pathRef || !geoObject) return null;
     ensureGeometryBoundsIdentity();
-    return measureGeoBounds(geoObject, pathRef, projectedPartBounds, allowCoordinateFallback);
+    return measureGeoBounds(geoObject, pathRef, projectedPartBounds, allowCoordinateFallback, measureBounds);
   }
 
-  function measureGeoBounds(geoObject, pathRef, parts, allowCoordinateFallback) {
+  function measureGeoBounds(geoObject, pathRef, parts, allowCoordinateFallback, measureBounds) {
     const geometry = geoObject.type === "Feature" ? geoObject.geometry : geoObject;
     const cached = geometry && parts.get(geometry);
     if (cached?.pathRef === pathRef) return cached.bounds;
     let bounds = null;
     try {
-      bounds = pathRef.bounds(geoObject);
+      // A cold renderer can collect the same unrounded extrema while tracing
+      // its path. Keep cache identity and coordinate fallback in this owner.
+      bounds = measureBounds?.(pathRef) ?? pathRef.bounds(geoObject);
     } catch (_error) {
       return allowCoordinateFallback ? computeProjectedCoordinateBounds(geoObject) : null;
     }

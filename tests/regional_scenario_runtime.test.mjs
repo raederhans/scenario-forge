@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createRequire } from "node:module";
 import { state } from "../js/core/state.js";
-import { applyScenarioBundle } from "../js/core/scenario_manager.js";
+import { applyScenarioBundle, applyScenarioById } from "../js/core/scenario_manager.js";
 import { addFeaturesToDevSelection, fillSelectedParcels, selectLandFeatureById } from "../js/core/map_renderer.js";
 
 const region = { bounds: [170, 10, -170, 60], central_meridian: 180 };
@@ -81,11 +81,11 @@ const apply = (bundle, options) => applyScenarioBundle(bundle, {
   renderNow: false, suppressRender: true, rememberScenario: false, syncPalette: false, markDirtyReason: "", ...options,
 });
 
-async function failAfterCommit(bundle) {
+async function failAfterCommit(switchScenario) {
   const previous = globalThis.__scenarioTestHooks;
   try {
     globalThis.__scenarioTestHooks = { forceApplyConsistencyFailureOnce: true };
-    await assert.rejects(apply(bundle), /Injected apply consistency failure/);
+    await assert.rejects(switchScenario(), /Injected apply consistency failure/);
   } finally {
     globalThis.__scenarioTestHooks = previous;
   }
@@ -113,8 +113,42 @@ test("failed scenario switch restores the region, edits and land index", async t
   await activateRegion(t, "composite");
   assert.equal(addFeaturesToDevSelection([inside[0], outside]), 1);
   assert.deepEqual(fillSelectedParcels({ color: "#123abc" }), { changed: 1, skipped: 0 });
-  await failAfterCommit(globalBundle);
+  const before = state.runtimePoliticalTopology;
+  await failAfterCommit(() => apply(globalBundle));
+  assert.notEqual(state.runtimePoliticalTopology.arcs, before.arcs);
   assert.equal(state.activeScenarioId, local.manifest.scenario_id);
   assertMembership(inside);
   assert.equal(state.visualOverrides[inside[0]], "#123abc");
+});
+
+async function prepareSwitch(t) {
+  await activateRegion(t, "composite");
+  Object.assign(state, { bootBlocking: false, activePaletteId: "hoi4_vanilla", activePalettePack: {}, activePaletteMap: {} });
+  state.scenarioBundleCacheById = { [globalBundle.manifest.scenario_id]: globalBundle };
+  assert.equal(addFeaturesToDevSelection([inside[0], outside]), 1);
+  assert.deepEqual(fillSelectedParcels({ color: "#123abc" }), { changed: 1, skipped: 0 });
+  return state.runtimePoliticalTopology;
+}
+
+function assertSwitchRestored(before) {
+  assert.equal(state.activeScenarioId, local.manifest.scenario_id);
+  assertMembership(inside);
+  assert.equal(state.visualOverrides[inside[0]], "#123abc");
+  assert.notEqual(state.runtimePoliticalTopology, before);
+  assert.equal(state.runtimePoliticalTopology.arcs, before.arcs);
+}
+
+test("switch by id restores published geometry and edits after a failed commit", async t => {
+  const before = await prepareSwitch(t);
+  await failAfterCommit(() => applyScenarioById(globalBundle.manifest.scenario_id, { renderNow: false }));
+  assertSwitchRestored(before);
+});
+
+test("a superseded switch restores the current region when the next request cannot load", async t => {
+  const before = await prepareSwitch(t);
+  state.scenarioRegistry = { scenarios: [] };
+  const first = applyScenarioById(globalBundle.manifest.scenario_id, { renderNow: false });
+  const latest = applyScenarioById("unavailable_fixture", { renderNow: false });
+  await Promise.all([first, assert.rejects(latest, /Unknown scenario id: unavailable_fixture/)]);
+  assertSwitchRestored(before);
 });

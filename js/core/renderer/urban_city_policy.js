@@ -109,11 +109,11 @@ export function createUrbanCityPolicyOwner({
   const cityCountryProfileCache = new WeakMap();
   let cityCandidateGrid = null;
 
-  function* getCityViewportCandidates(cityCollection, transform, padding, projection) {
+  function* getCityViewportCandidateMask(cityCollection, transform, padding, projection) {
     const features = cityCollection.features;
     const generation = getProjectionGeometryGeneration(projection);
     const revision = Number(state?.cityLayerRevision || 0);
-    const cellSize = 128;
+    const cellSize = 32;
     if (!cityCandidateGrid || cityCandidateGrid.collection !== cityCollection
       || cityCandidateGrid.features !== features || cityCandidateGrid.length !== features.length
       || cityCandidateGrid.revision !== revision || cityCandidateGrid.projection !== projection
@@ -145,17 +145,23 @@ export function createUrbanCityPolicyOwner({
     const right = Math.min(grid.maxX, Math.floor((state.width + padding - tx) / k / cellSize) + 1);
     const top = Math.max(grid.minY, Math.floor((-padding - ty) / k / cellSize) - 1);
     const bottom = Math.min(grid.maxY, Math.floor((state.height + padding - ty) / k / cellSize) + 1);
-    const indices = [];
+    if (left > right || top > bottom) return new Uint32Array(0);
+    if (left === grid.minX && right === grid.maxX && top === grid.minY && bottom === grid.maxY) {
+      return null; // A world view can visit the feature array directly.
+    }
+    // Preserve source order for stable ties without merge-sorting every
+    // selected index. One bit per array position (never keyed by city ID).
+    const selected = new Uint32Array(Math.ceil(features.length / 32));
     for (let x = left; x <= right; x += 1) {
       for (let y = top; y <= bottom; y += 1) {
         for (const index of grid.cells.get(`${x}:${y}`) || []) {
-          indices.push(index);
+          selected[index >>> 5] |= 1 << (index & 31);
           yield;
         }
         yield;
       }
     }
-    return yield* stableSortCityEntries(indices, (left, right) => left - right);
+    return selected;
   }
 
   function getCityCountryGroupKey(feature) {
@@ -513,12 +519,17 @@ export function createUrbanCityPolicyOwner({
 
     const paintOverscanPx = getCityPaintOverscanPx();
     const createCandidateEntry = (feature) => {
-        const cityId = getCityCanonicalId(feature) || getCityFeatureKey(feature);
-        if (state?.cityNameOverrides?.[cityId]?.hidden) return null;
         const anchor = getCityAnchor(feature);
         if (!anchor || !isCityAnchorInViewport(anchor, { padding: paintOverscanPx, transform })) {
           return null;
         }
+        const isCapital = !!feature?.properties?.__city_is_capital;
+        const minZoom = getCityEffectiveMinZoom(feature);
+        if (!isCapital && scale < minZoom) return null;
+        const settlementRank = getCitySettlementRank(feature, state?.activeScenarioId);
+        if (!isCapital && minimumRankWeight > 0 && getCitySettlementRankWeight(settlementRank) < minimumRankWeight) return null;
+        const cityId = getCityCanonicalId(feature) || getCityFeatureKey(feature);
+        if (state?.cityNameOverrides?.[cityId]?.hidden) return null;
         const profile = countryProfiles.get(getCityCountryGroupKey(feature)) || {
           scenarioTag: getCityScenarioTag(feature),
           countryTier: "D",
@@ -538,13 +549,6 @@ export function createUrbanCityPolicyOwner({
         };
         const scenarioTag = String(profile.scenarioTag || getCityScenarioTag(feature) || "").trim().toUpperCase();
         if (isCityScenarioTagExcludedFromReveal(scenarioTag)) {
-          return null;
-        }
-        const isCapital = !!feature?.properties?.__city_is_capital;
-        const settlementRank = getCitySettlementRank(feature, state?.activeScenarioId);
-        if (!isCapital && getCitySettlementRankWeight(settlementRank) < minimumRankWeight) return null;
-        const minZoom = getCityEffectiveMinZoom(feature);
-        if (!isCapital && scale < minZoom) {
           return null;
         }
         const cityTier = getCityTier(feature);
@@ -593,17 +597,31 @@ export function createUrbanCityPolicyOwner({
       };
     const unsortedCandidates = [];
     const features = cityCollection.features;
-    const candidateIndices = projection
-      ? yield* getCityViewportCandidates(cityCollection, transform, paintOverscanPx, projection)
+    const selected = projection
+      ? yield* getCityViewportCandidateMask(cityCollection, transform, paintOverscanPx, projection)
       : null;
-    const visitedCandidateCount = candidateIndices ? candidateIndices.length : features.length;
-    for (let offset = 0; offset < visitedCandidateCount; offset += 1) {
-      const index = candidateIndices ? candidateIndices[offset] : offset;
+    let visitedCandidateCount = 0;
+    const visit = (index) => {
+      visitedCandidateCount++;
       if (index in features) {
         const entry = createCandidateEntry(features[index]);
         if (entry) unsortedCandidates.push(entry);
       }
-      yield;
+    };
+    if (selected) {
+      for (let word = 0; word < selected.length; word++) {
+        // Visit and clear the lowest set bit, including position 31.
+        for (let bits = selected[word]; bits; bits &= bits - 1) {
+          visit(word * 32 + 31 - Math.clz32(bits & -bits));
+          yield;
+        }
+        yield;
+      }
+    } else {
+      for (let index = 0; index < features.length; index++) {
+        visit(index);
+        yield;
+      }
     }
     const candidateEntries = yield* stableSortCityEntries(unsortedCandidates,
       (left, right) => compareCityRevealEntries(left, right, phase.id));

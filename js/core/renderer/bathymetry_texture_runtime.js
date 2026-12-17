@@ -1,23 +1,34 @@
 import { resolveDataUrl } from "../data_base_url.js";
+import { yieldToBackground } from "../background_yield.js";
 import { createProjectionInverseParams, decodeBathymetryDepth, invertProjectedPoint } from './bathymetry_texture_math.js';
 import { buildBathymetryColorRamp, depthToToneIndex } from './bathymetry_texture_palette.js';
 import { createBathymetryTextureSource } from './bathymetry_texture_source.js';
 import { createBathymetryTextureRenderer, estimateGeographicBounds } from './bathymetry_texture_renderer.js';
 
 const LOAD_RETRY_COOLDOWN_MS = 10_000;
+const CPU_SLICE_MS = 8;
 
 export function createBathymetryTextureRuntime({
   globalManifestUrl, fetchJson, loadImageBitmap, createCanvas,
   getProjection, getProjectionGeneration, onAssetsChanged = () => {}, now = Date.now,
+  onCpuSurfaceReady = () => {}, yieldControl = yieldToBackground,
   createRenderer = createBathymetryTextureRenderer, maxCachedTiles = 64,
 }) {
   const slot = () => ({ value: null, pending: null, error: null, retryAt: 0 });
   const global = slot();
   let scenario = slot(), scenarioUrl = null, renderer = null, disposed = false;
   let status = 'off', projectionGeneration, projectionParams, rampKey, ramp;
-  let tileBatch = null, detailPending = false;
+  let tileBatch = null;
+  // The screen and each export may need different detail tiles. Associate
+  // readiness with the actual background pass without retaining old canvases.
+  const missingDetail = new WeakSet();
+  function markDetail(canvas, pending) {
+    if (pending) missingDetail.add(canvas);
+    else missingDetail.delete(canvas);
+  }
   let gpuReadyTimer = null;
   let lastOutput = null;
+  let cpuSurface = null;
   let toneSurface = null, toneRevision = 0;
 
   const matrixOf = (transform) => ({ a: transform.a, b: transform.b, c: transform.c, d: transform.d, e: transform.e, f: transform.f });
@@ -119,6 +130,7 @@ export function createBathymetryTextureRuntime({
   function setScenarioOverlayUrl(url) {
     const next = url || null;
     if (next === scenarioUrl) return;
+    cpuSurface = null;
     scenario.value?.bitmap.close?.();
     scenario = slot();
     scenarioUrl = next;
@@ -217,12 +229,96 @@ export function createBathymetryTextureRuntime({
     return toneSurface;
   }
 
+  function surfaceOptions(width, height, transform, oceanStyle, preset) {
+    return {
+      width, height, transform, projectionParams, source: global.value, ramp, preset,
+      detail: !!resolveDetailTileKeys(width, height, transform),
+      contourStrength: oceanStyle.contourStrength, overlay: scenario.value,
+      hillshadeStrength: oceanStyle.hillshadeStrength, hillshadeExaggeration: oceanStyle.hillshadeExaggeration,
+    };
+  }
+
+  function cpuIdentity({ width, height, transform, source, overlay, detail, contourStrength,
+    hillshadeStrength, hillshadeExaggeration }, opacity) {
+    const { a, b, c, d, e, f } = transform;
+    return { source, overlay, projectionParams, revision: source.getRevision(),
+      values: [width, height, a, b, c, d, e, f, rampKey, opacity,
+        detail, contourStrength, hillshadeStrength, hillshadeExaggeration] };
+  }
+
+  function matches(identity, other) {
+    return !!identity && identity.source === other.source && identity.overlay === other.overlay
+      && identity.projectionParams === other.projectionParams && identity.revision === other.revision
+      && identity.values.every((value, i) => value === other.values[i] || Object.is(value, other.values[i]));
+  }
+
+  // The only pending job owns private pixels. Replacing the slot cancels the
+  // previous job at its next yield, without touching the last displayed image.
+  function prepareCpuSurface({ width, height, transform, oceanStyle, baseRgb,
+    preset = oceanStyle?.preset, isCurrent = () => true }) {
+    if (!renderer?.isCpu?.()) return null;
+    if (status !== 'ready' || !oceanStyle || !isStyleActive(oceanStyle, preset) || !syncProjectionParams()
+      || !isCurrent() || !(width > 0 && height > 0)) {
+      cpuSurface = null;
+      return null;
+    }
+    syncRamp(oceanStyle, baseRgb, preset);
+    const options = surfaceOptions(width, height, matrixOf(transform), oceanStyle, preset);
+    const identity = cpuIdentity(options, oceanStyle.opacity);
+    if (matches(lastOutput?.identity, identity)) {
+      cpuSurface = null;
+      return null;
+    }
+    if (matches(cpuSurface?.identity, identity)) {
+      if (cpuSurface.ready || cpuSurface.failed) return null;
+      if (cpuSurface.isCurrent()) return cpuSurface.promise;
+    }
+    const generation = projectionGeneration;
+    const entry = { identity, isCurrent, ready: null, failed: false };
+    cpuSurface = entry;
+    const valid = () => cpuSurface === entry && !disposed && isCurrent()
+      && generation === getProjectionGeneration() && identity.source.getRevision() === identity.revision
+      && identity.overlay === scenario.value;
+    entry.promise = (async () => {
+      let job;
+      try {
+        do {
+          await yieldControl();
+          if (!valid()) return false;
+          const deadline = performance.now() + CPU_SLICE_MS;
+          job ||= renderer.beginCpuSurface(options);
+          if (!job) throw new Error('CPU bathymetry is unavailable');
+          if (job.advance(deadline)) break;
+        } while (true);
+        if (!valid()) return false;
+        entry.ready = job;
+      } catch (error) {
+        if (!valid()) return false;
+        // Let the next draw fall back to synchronous rendering. The failed
+        // identity must survive preflight so it cannot start a retry loop.
+        entry.failed = true;
+        console.warn('Bathymetry preparation failed, using synchronous draw', error);
+      } finally {
+        if (!entry.ready && !entry.failed && cpuSurface === entry) cpuSurface = null;
+      }
+      try {
+        await onCpuSurfaceReady();
+      } catch (error) {
+        console.warn('Could not schedule the prepared bathymetry draw', error);
+      }
+      return !!entry.ready;
+    })();
+    return entry.promise;
+  }
+
   function draw(context, { oceanStyle, baseRgb, preset = oceanStyle.preset, isExport = false, reuseLastOutput = false }) {
     if (!isStyleActive(oceanStyle, preset)) {
+      if (!isExport) cpuSurface = null;
       status = 'off';
       return getState();
     }
     if (!syncProjectionParams()) {
+      if (!isExport) cpuSurface = null;
       status = 'unsupported-projection';
       return getState();
     }
@@ -239,40 +335,49 @@ export function createBathymetryTextureRuntime({
       && lastOutput.overlay === scenario.value && lastOutput.source === global.value) {
       const delta = deltaTransform(matrixOf(transform), lastOutput.transform);
       if (delta) {
+        cpuSurface = null;
         context.save();
         context.setTransform(delta.a, delta.b, delta.c, delta.d, delta.e, delta.f);
         context.globalAlpha = Math.max(0, Math.min(1, oceanStyle.opacity));
         context.drawImage(lastOutput.canvas, 0, 0);
         context.restore();
+        markDetail(context.canvas, lastOutput.detail && lastOutput.missingTileCount > 0);
         return { ...getState(), backend: lastOutput.backend, detail: lastOutput.detail, reused: true,
           missingTileCount: lastOutput.missingTileCount, coveredBounds: lastOutput.coveredBounds };
       }
     }
-    const detail = !!resolveDetailTileKeys(context.canvas.width, context.canvas.height, transform);
-    const output = renderer.render({
-      width: context.canvas.width, height: context.canvas.height, transform,
-      projectionParams, source: global.value, ramp, preset, detail,
-      contourStrength: oceanStyle.contourStrength, overlay: scenario.value,
-      hillshadeStrength: oceanStyle.hillshadeStrength,
-      hillshadeExaggeration: oceanStyle.hillshadeExaggeration,
-      // An export must not finish without the depth texture: block on the link.
-      waitForGpu: isExport,
-    });
+    const options = surfaceOptions(context.canvas.width, context.canvas.height, transform, oceanStyle, preset);
+    const { detail } = options;
+    const identity = renderer.isCpu?.() ? cpuIdentity(options, oceanStyle.opacity) : null;
+    let output;
+    // An export can run between CPU slices. Its private target must neither
+    // cancel the visible job nor replace the image used for the next gesture.
+    if (isExport) output = renderer.render({ ...options, waitForGpu: true, transient: true });
+    else if (identity && matches(cpuSurface?.identity, identity) && cpuSurface.ready) output = cpuSurface.ready.publish();
+    else if (identity && matches(lastOutput?.identity, identity)) output = lastOutput;
+    else output = renderer.render({ ...options, waitForGpu: false });
+    if (!isExport) cpuSurface = null;
     if (output.backend === 'pending') {
       if (gpuReadyTimer === null) gpuReadyTimer = setTimeout(checkGpuReady, 50);
       return { ...getState(), backend: 'pending' };
     }
     context.save();
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.globalAlpha = Math.max(0, Math.min(1, oceanStyle.opacity));
-    context.drawImage(output.canvas, 0, 0);
-    context.restore();
-    lastOutput = { canvas: output.canvas, transform: matrixOf(transform), width: context.canvas.width,
+    try {
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.globalAlpha = Math.max(0, Math.min(1, oceanStyle.opacity));
+      context.drawImage(output.canvas, 0, 0);
+    } finally {
+      context.restore();
+      if (output.transient) output.canvas.width = output.canvas.height = 0;
+    }
+    if (!isExport) lastOutput = { canvas: output.canvas, transform: matrixOf(transform), width: context.canvas.width,
       height: context.canvas.height, projectionGeneration, rampKey: key, overlay: scenario.value, source: global.value,
-      backend: output.backend, detail, missingTileCount: output.missingTileKeys.length, coveredBounds: output.coveredBounds };
+      backend: output.backend, detail, identity, missingTileKeys: output.missingTileKeys,
+      missingTileCount: output.missingTileKeys.length, coveredBounds: output.coveredBounds };
     // One repaint per batch: every arriving tile would otherwise rebuild the background pass.
-    detailPending = detail && output.missingTileKeys.length > 0;
-    if (detailPending && !tileBatch) {
+    const needsTiles = detail && output.missingTileKeys.length > 0;
+    markDetail(context.canvas, needsTiles);
+    if (needsTiles && !tileBatch) {
       const source = global.value, revision = source.getRevision();
       tileBatch = source.requestTiles(output.missingTileKeys).then(() => {
         tileBatch = null;
@@ -292,6 +397,7 @@ export function createBathymetryTextureRuntime({
 
   function dispose() {
     disposed = true;
+    cpuSurface = null;
     lastOutput = null;
     toneSurface = null;
     clearTimeout(gpuReadyTimer);
@@ -304,6 +410,8 @@ export function createBathymetryTextureRuntime({
     status = 'off';
   }
 
-  return { ensure, draw, getToneSurface, prepareForSurface, setScenarioOverlayUrl, getState, dispose,
-    hasPendingDetail: () => detailPending };
+  return { ensure, draw, getToneSurface, prepareForSurface, prepareCpuSurface, setScenarioOverlayUrl, getState, dispose,
+    cancelCpuPreparation() { cpuSurface = null; },
+    hasCpuSurfacePending: () => !!cpuSurface && cpuSurface.isCurrent(),
+    isCpu: () => !!renderer?.isCpu?.(), hasPendingDetail: canvas => missingDetail.has(canvas) };
 }

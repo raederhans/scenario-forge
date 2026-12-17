@@ -33,6 +33,27 @@ test("explicit settlement rank wins over population", () => {
   assert.equal(cityPolicy.getCitySettlementRank(explicit), "medium");
 });
 
+test("large city promotion changes only legacy defaults and respects explicit zoom overrides", () => {
+  const base = { settlement_rank: " LARGE ", min_zoom: 2.9 };
+  assert.equal(cityPolicy.getCityEffectiveMinZoom(city("legacy", 0, base)), 2.45);
+  assert.equal(cityPolicy.getCityEffectiveMinZoom(city("explicit", 0, { ...base, __city_min_zoom: 2.9 })), 2.9);
+  assert.equal(cityPolicy.getCityEffectiveMinZoom(city("camel", 0, { ...base, minZoom: 2.9 })), 2.9);
+  assert.equal(cityPolicy.getCityEffectiveMinZoom(city("zero", 0, { ...base, __city_min_zoom: 0 })), 0);
+  assert.equal(cityPolicy.getCitySettlementRankWeight(" LARGE "), cityPolicy.getCitySettlementRankWeight("large"));
+});
+
+test("capital, country and local priorities break equal reveal buckets in their own phases", () => {
+  const local = { cityId: "a", revealBucket: 0, countryTierRank: 3, countryClassRank: 5, settlementRank: "town" };
+  const national = { ...local, cityId: "b", countryTierRank: 4, countryClassRank: 1 };
+  const capital = { ...local, cityId: "c", isCapital: true };
+  const featured = { ...local, cityId: "d", isPriorityCountry: true };
+  const order = phase => [local, national, capital, featured]
+    .sort((a, b) => cityPolicy.compareCityRevealEntries(a, b, phase)).map(entry => entry.cityId);
+  assert.deepEqual(order("P0"), ["d", "b", "c", "a"]);
+  assert.deepEqual(order("P3"), ["c", "b", "d", "a"]);
+  assert.deepEqual(order("P5"), ["c", "d", "a", "b"]);
+});
+
 test("historical scenario ignores modern population inference without an explicit rank", () => {
   const feature = city("historic", 0, { __city_base_tier: "major", __city_population: 9_000_000 });
   assert.equal(cityPolicy.getCitySettlementRank(feature, "hoi4_alt"), "large");

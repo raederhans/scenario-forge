@@ -228,12 +228,18 @@ export function createPoliticalIdRasterCache({ maxBytes = 48 * 1024 * 1024 } = {
 
   function compact(payload) {
     if (!payload?.codes || !payload.compressible) return false;
+    // A failed reservation can recur on every insertion and LRU eviction.
+    // Remember only the space needed to retry, never an encoding plan: a
+    // caller can still hold the original typed array and change its codes.
+    const available = maxBytes - Math.max(payload.rawBytes, cpuBytes + transientBytes);
+    if (available < payload.retryBytes) return false;
     compressionAttempts++;
     const plan = planCodeCompression(payload.codes);
     if (!plan) { payload.compressible = false; return false; }
-    // Encoding and decoding briefly need both representations. Reserve that
-    // overlap inside the same cap, rather than hiding a second allocation.
-    if (payload.rawBytes + plan.bytes > maxBytes || cpuBytes + transientBytes + plan.bytes > maxBytes) return false;
+    if (plan.bytes > available) {
+      payload.retryBytes = plan.bytes;
+      return false;
+    }
     const release = chargeTransient(plan.bytes);
     const packed = compressCodes(payload.codes, plan);
     payload.codes = null;
@@ -287,6 +293,9 @@ export function createPoliticalIdRasterCache({ maxBytes = 48 * 1024 * 1024 } = {
   }
 
   function materialize(payload) {
+    // A read hands out writable storage. Re-evaluate its compressibility on
+    // the next attempt, even when the previous contents did not fit.
+    payload.retryBytes = 4;
     if (payload.codes) return payload.codes;
     const packed = payload.packed;
     // A tile object held by the caller can outlive LRU residency, just as it
@@ -309,7 +318,7 @@ export function createPoliticalIdRasterCache({ maxBytes = 48 * 1024 * 1024 } = {
     if (!(property?.value instanceof Uint32Array) || !property.configurable || !property.writable) return null;
     const payload = { codes: property.value, packed: null, length: property.value.length,
       codeBytes: property.value.byteLength, edgeBytes: bytes - property.value.byteLength,
-      rawBytes: bytes, compressible: true, keys: new Set() };
+      rawBytes: bytes, compressible: true, retryBytes: 4, keys: new Set() };
     // Keep the original tile object, including all WeakMap/GPU identity and
     // metadata. Existence probes and entries() do not touch this lazy property.
     Object.defineProperty(tile, "codes", { configurable: true, enumerable: property.enumerable,

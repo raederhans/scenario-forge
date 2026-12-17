@@ -4,7 +4,7 @@ import { createTerritoryTools, describeTerritory, worldTerritory } from "../terr
 import { pageResourceBudget } from "../../core/runtime_resource_budget.js";
 import { bakeGlobe } from "../../core/globe/globe_baker.js";
 import { GLOBE_MAX_ZOOM, GLOBE_MIN_ZOOM, GLOBE_TERRAIN_MAX_ZOOM } from "../../core/globe/globe_camera.js";
-import { acquireGlobeContext, createGlobeView } from "../../core/globe/globe_view.js";
+import { acquireGlobeContext, createGlobeView, startGlobeProgram } from "../../core/globe/globe_view.js";
 import { createGlobeBrush } from "../../core/globe/globe_brush.js";
 import { createGlobeCinemaPanel } from "./globe_cinema_panel.js";
 import { createGlobeEnvironmentPanel } from "./globe_environment_panel.js";
@@ -126,6 +126,30 @@ async function uploadSnapshot(snapshot, view, signal, onProgress, refresh = fals
   }
 }
 
+let closingContext = null;
+
+function releaseUnusedContext(context) {
+  if (context.isContextLost()) return;
+  context.canvas.width = context.canvas.height = 1;
+  context.getExtension("WEBGL_lose_context")?.loseContext();
+}
+
+// Resizing or explicitly losing a context while its driver is linking waits
+// synchronously for the compiler. Detach the dialog immediately and retire
+// this small, unused context before allowing a new WebGL preview to start.
+async function retireCompilingContext(context, program) {
+  try {
+    await program.wait();
+  } catch {
+    // If a driver never signals completion, drop the handles without a
+    // blocking resize or loss call. The detached canvas can be collected.
+    return;
+  } finally {
+    program.dispose();
+  }
+  releaseUnusedContext(context);
+}
+
 export function openGlobePreview(trigger, { lightweight = false } = {}) {
   if (document.getElementById("globePreview")) return;
   const ui = buildPreview();
@@ -133,13 +157,26 @@ export function openGlobePreview(trigger, { lightweight = false } = {}) {
   const { signal } = controller;
   const ownEdits = new WeakSet();
   let view, snapshot, tools, brush, brushPanel, environmentPanel, terrainPanel, cinemaPanel, refreshJob, refreshTimer;
+  let pendingContext, pendingProgram;
   function stopRefresh() {
     clearTimeout(refreshTimer);
     refreshJob?.abort();
   }
+  function releasePendingContext() {
+    const program = pendingProgram;
+    pendingProgram = null;
+    const context = pendingContext;
+    pendingContext = null;
+    if (!context) return;
+    if (!program) return releaseUnusedContext(context);
+    const closing = retireCompilingContext(context, program).catch(error => console.warn("[globe] Context release failed.", error));
+    closingContext = closing;
+    closing.then(() => { if (closingContext === closing) closingContext = null; });
+  }
   function release() {
     controller.abort();
     stopRefresh();
+    releasePendingContext();
     tools?.dispose();
     view?.dispose();
     view = null;
@@ -324,6 +361,7 @@ export function openGlobePreview(trigger, { lightweight = false } = {}) {
   }
 
   async function prepareCanvas() {
+    releasePendingContext();
     brush = null;
     // An acquired WebGL canvas cannot change context type, including after
     // driver or shader initialization failure. Retain its keyboard/ARIA contract.
@@ -378,7 +416,19 @@ export function openGlobePreview(trigger, { lightweight = false } = {}) {
   }
 
   async function prepare() {
-    const context = lightweight ? null : acquireGlobeContext(ui.canvas);
+    if (!lightweight && closingContext) {
+      await closingContext;
+      signal.throwIfAborted();
+    }
+    let context = pendingContext = lightweight ? null : acquireGlobeContext(ui.canvas);
+    if (context) {
+      try {
+        pendingProgram = startGlobeProgram(context);
+      } catch {
+        releasePendingContext();
+        context = null;
+      }
+    }
     snapshot = await captureGlobeSnapshot({ signal, lightweight: !context });
     signal.throwIfAborted();
     if (snapshot.scenarioName) ui.title.textContent = t(snapshot.scenarioName, "geo");
@@ -393,8 +443,10 @@ export function openGlobePreview(trigger, { lightweight = false } = {}) {
       onChange: scheduleRefresh, onState: () => { brushPanel.render(); syncEditing(); },
     });
     try {
+      if (pendingProgram) await pendingProgram.wait(signal);
+      signal.throwIfAborted();
       view = createGlobeView(ui.canvas, {
-        context, snapshot, brush,
+        context, snapshot, brush, preparedProgram: pendingProgram,
         overlay: ui.overlay,
         onHover,
         onPick: (hit, modifiers) => tools?.pick(hit, modifiers),
@@ -404,7 +456,10 @@ export function openGlobePreview(trigger, { lightweight = false } = {}) {
         onError: displayError,
         onZoom,
       });
+      pendingContext = null;
+      pendingProgram = null;
     } catch {
+      if (signal.aborted) return;
       return prepareCanvas();
     }
     ui.dialog.dataset.renderer = "webgl2";

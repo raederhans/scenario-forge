@@ -5,10 +5,12 @@ import { preferredPoliticalDelivery } from "./political_delivery.js";
 
 import { trimScenarioBundleCacheState } from "../state/actions/scenario_activation_actions.js";
 import { setStartupScenarioBootstrapCacheStatus } from "../state/actions/boot_actions.js";
+import { pageResourceBudget } from "../runtime_resource_budget.js";
 
 function createScenarioBundleRuntimeController({
   switchPrefetch,
   state,
+  underMemoryPressure = () => globalThis.navigator?.deviceMemory <= 4 || pageResourceBudget.snapshot().pressure,
   STARTUP_CACHE_KINDS,
   normalizeScenarioId,
   normalizeScenarioBundleLevel,
@@ -56,8 +58,13 @@ function createScenarioBundleRuntimeController({
     return Object.keys(normalizedLeft).every((key) => normalizedLeft[key] === normalizedRight[key]);
   };
 
+  let pressureDuringApply = false;
   function retainBundleInCache(targetId) {
-    const retainedIds = trimScenarioBundleCacheState(state, Array.from(bundleCacheRecency.keys()), targetId);
+    // The outgoing scene can release its textures before the apply lock is
+    // lifted. Remember its pressure until inactive bundles are safe to drop.
+    const pressure = pressureDuringApply || underMemoryPressure();
+    pressureDuringApply = !!state.scenarioApplyInFlight && pressure;
+    const retainedIds = trimScenarioBundleCacheState(state, Array.from(bundleCacheRecency.keys()), targetId, { pressure });
     bundleCacheRecency.clear();
     for (const id of retainedIds) bundleCacheRecency.set(id, true);
   }

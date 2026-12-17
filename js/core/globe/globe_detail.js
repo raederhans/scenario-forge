@@ -8,6 +8,9 @@ import { pageResourceBudget } from "../runtime_resource_budget.js";
 // room for small movements. The padding shares the existing pixel budget.
 const PATCH_PADDING = 1.1;
 const WORLD_TEXELS_PER_RADIAN = 4096 / (2 * Math.PI);
+const MIN_FINE_ZOOM = 1.35;
+const REFINE_DELAY_MS = 160;
+const HIDDEN_TEXTURE_GRACE_MS = 1500;
 
 // An orthographic patch has a fixed screen-space resolution at the requested
 // zoom. Reproject it while moving so a small drag keeps the previous detail.
@@ -57,6 +60,7 @@ export function detailView(matrix, width, height, radius, zoom, maxSize, lowMemo
 function sameView(a, b) {
   return a?.width === b.width && a.height === b.height && a.radius === b.radius && a.zoom === b.zoom
     && a.riverSurface === b.riverSurface
+    && a.hasTransport === b.hasTransport
     && a.inset === b.inset
     && a.lakes === b.lakes && a.urban === b.urban
     && a.matrix.every((v, i) => v === b.matrix[i]);
@@ -69,25 +73,76 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
   const fine = { name: "fine", unit: 1, source: snapshot, bytes: 0, strength: uniform("fineStrength") };
   // Keep transport independent of the land and depth textures. Only allocate
   // a viewport-sized overlay when the scenario actually supplies linework.
+  const transportStrokes = (snapshot.transport || []).filter(({ alpha = 1, width }) => alpha > 0 && width > 0);
   const route = { name: "route", unit: 6, bytes: 0, strength: uniform("routeStrength"),
-    source: snapshot.transport?.length ? { entries: [], borders: snapshot.transport } : null };
+    source: { entries: [], borders: transportStrokes } };
   const riverMode = uniform("riverPatch");
   const shoreMode = uniform("localShore"), shoreMap = uniform("selectedMap");
   const insetRect = uniform("shoreRect");
   const shore = { bytes: 0 };
   const riverPaint = uniform("riverPaint"), style = snapshot.rivers?.style;
   const tint = style && globalThis.d3.rgb(style.color);
-  let timer, pending, lastView, transportVisible = true;
+  let timer = null, pending, lastView, routeJob;
+  let fineReleaseTimer = null, routeReleaseTimer = null;
+  let transportVisible = true, transportInRange = true;
+  function cancelRoute() {
+    routeJob?.abort();
+    routeJob = null;
+  }
+
   function cancel() {
     clearTimeout(timer);
+    timer = null;
     pending?.abort();
     pending = null;
+    cancelRoute();
   }
 
   function release(layer) {
     if (layer.texture && !gl.isContextLost()) gl.deleteTexture(layer.texture);
     layer.texture = layer.patch = null;
     layer.bytes = 0;
+  }
+
+  function releaseFine() {
+    clearTimeout(fineReleaseTimer);
+    fineReleaseTimer = null;
+    const reclaimed = fine.bytes + shore.bytes + (route.patch?.riverSurface ? route.bytes : 0);
+    release(fine);
+    fine.needsRiver = false;
+    release(shore);
+    shore.region = null;
+    if (route.patch?.riverSurface) release(route);
+    return reclaimed;
+  }
+
+  function retainFine(needed) {
+    if (needed) {
+      clearTimeout(fineReleaseTimer);
+      fineReleaseTimer = null;
+    } else if (fineReleaseTimer === null && (fine.bytes || shore.bytes || route.patch?.riverSurface)) {
+      // Fine colour, its shore coverage and the matching river field retire
+      // together. Local ocean soundings are still sampled at world zoom.
+      fineReleaseTimer = setTimeout(() => {
+        if (releaseFine()) onChange();
+      }, HIDDEN_TEXTURE_GRACE_MS);
+    }
+  }
+
+  function retainTransport(needed) {
+    if (needed) {
+      clearTimeout(routeReleaseTimer);
+      routeReleaseTimer = null;
+    } else if (routeReleaseTimer === null && route.texture && !route.patch?.riverSurface) {
+      routeReleaseTimer = setTimeout(() => {
+        routeReleaseTimer = null;
+        // Terrain may have reused this unit for a river patch in the meantime.
+        if (route.texture && !route.patch?.riverSurface) {
+          release(route);
+          onChange();
+        }
+      }, HIDDEN_TEXTURE_GRACE_MS);
+    }
   }
 
   // The global land mask can be coarser than the entire estuary. The
@@ -248,26 +303,36 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
   }
 
   function updateRoutes() {
-    if (!route.source || !transportVisible || !pending || lastView.riverSurface
-        || sameView(route.patch, lastView) || route.loading === lastView) return;
-    const view = route.loading = lastView;
-    const { signal } = pending;
+    if (!transportVisible || !lastView?.hasTransport || timer !== null
+        || sameView(route.patch, lastView) || routeJob) return;
+    const view = lastView;
+    const job = routeJob = new AbortController();
+    const { signal } = job;
     refine(route, view, signal).catch(error => {
       if (!signal.aborted) console.warn("[globe] Transport lines unavailable.", error);
     }).finally(() => {
-      if (route.loading === view) route.loading = null;
+      if (routeJob === job) routeJob = null;
     });
   }
 
   function schedule(matrix, width, height, radius, zoom, riverSurface = false, detailedShore = false,
     terrain = false, urban = false) {
-    if (zoom < 1.35 && !route.source) {
+    const needsFine = zoom >= MIN_FINE_ZOOM;
+    const needsRivers = !!(riverSurface && zoom >= 14 && snapshot.rivers?.lines.length);
+    // Match the line filters in the baker, including the exclusive upper bound.
+    const hasTransport = !terrain && !needsRivers && transportStrokes.some(
+      ({ minZoom = 0, maxZoom = Infinity }) => zoom >= minZoom && zoom < maxZoom,
+    );
+    retainFine(needsFine || terrain);
+    if (transportVisible && hasTransport) retainTransport(true);
+    if (!needsFine && !hasTransport && !route.texture) {
       cancel();
       lastView = null;
       return;
     }
     const view = detailView(matrix, width, height, radius, zoom, maxSize, lowMemory);
-    view.riverSurface = !!(riverSurface && zoom >= 14 && snapshot.rivers?.lines.length);
+    view.riverSurface = needsRivers;
+    view.hasTransport = hasTransport;
     view.inset = detailedShore && !lowMemory && !snapshot.regional
       ? chooseShore(view, maxSize) : null;
     view.lakes = !!(terrain && !lowMemory && snapshot.hasInlandWater && zoom >= 7);
@@ -276,9 +341,14 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
     cancel();
     lastView = view;
     timer = setTimeout(() => {
-      const { signal } = pending = new AbortController();
+      timer = null;
+      const transportChanged = transportInRange !== hasTransport;
+      transportInRange = hasTransport;
+      retainTransport(transportVisible && hasTransport);
+      if (transportChanged && transportVisible && route.texture && !route.patch?.riverSurface) onChange();
       updateRoutes();
-      if (zoom < 1.35) return;
+      if (!needsFine) return;
+      const { signal } = pending = new AbortController();
       const warn = error => {
         if (!signal.aborted) console.warn("[globe] Detail unavailable, retaining the world texture.", error);
       };
@@ -286,7 +356,7 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
       // A paint refresh can already have prepared this precise camera view.
       if (sameView(fine.patch, view)) return;
       refine(fine, view, signal).catch(warn);
-    }, 160);
+    }, REFINE_DELAY_MS);
   }
 
   function bindLayer(layer, zoom, visible) {
@@ -320,8 +390,8 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
       gl.uniform1i(shoreMap, 7);
       gl.activeTexture(gl.TEXTURE0);
     }
-    bindLayer(fine, zoom, zoom >= 1.35 && (!fine.needsRiver || (paired && terrain)));
-    bindLayer(route, zoom, !river && transportVisible && !terrain);
+    bindLayer(fine, zoom, zoom >= MIN_FINE_ZOOM && (!fine.needsRiver || (paired && terrain)));
+    bindLayer(route, zoom, !river && transportVisible && transportInRange && !terrain);
     if (terrain) return {
       shoreRect: geographic ? shoreRect(geographic) : [0, 0, 0, 0],
       localShore: local, riverPatch: paired,
@@ -332,29 +402,30 @@ export function createGlobeDetail(gl, program, { snapshot, ocean, maxSize, onCha
 
   function setTransportVisible(visible) {
     transportVisible = visible;
+    if (!visible) cancelRoute();
+    retainTransport(visible && lastView?.hasTransport);
     if (visible) updateRoutes();
   }
 
   function releaseCloseUp() {
     cancel();
     lastView = null;
-    release(fine);
-    release(shore);
-    shore.region = null;
-    if (route.patch?.riverSurface) release(route);
+    releaseFine();
     ocean?.releaseCloseUp();
   }
 
   function dispose() {
     cancel();
-    for (const layer of [fine, route, shore]) {
-      if (layer.texture && !gl.isContextLost()) gl.deleteTexture(layer.texture);
-    }
+    clearTimeout(routeReleaseTimer);
+    routeReleaseTimer = null;
+    lastView = null;
+    releaseFine();
+    release(route);
   }
   return {
     schedule, bind, setTransportVisible, releaseCloseUp, dispose,
     get bytes() { return fine.bytes + route.bytes + shore.bytes; },
-    get readyView() { return fine.patch && lastView?.zoom >= 1.35 ? lastView : null; },
+    get readyView() { return fine.patch && lastView?.zoom >= MIN_FINE_ZOOM ? lastView : null; },
     prepare: (view, signal) => refine(fine, view, signal),
   };
 }

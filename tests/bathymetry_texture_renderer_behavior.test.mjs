@@ -97,3 +97,102 @@ test('detail interpolates across ordinary tile boundaries', () => {
   const source = sourceOf(image(8, 4, 200), tiles);
   assert.deepEqual(rgba(at(0, 0, { source, detail: true })), colorOf(120));
 });
+
+test('incremental CPU shading yields between rows and publishes the entire resized image atomically', t => {
+  let time = 0;
+  t.mock.method(performance, 'now', () => ++time);
+  const renderer = createBathymetryTextureRenderer({ createCanvas });
+  const projection = d3.geoEqualEarth().scale(8).translate([8, 4]);
+  const options = { width: 16, height: 8, transform: identity, preset: 'bathymetry_soft', detail: false,
+    projectionParams: createProjectionInverseParams(projection), source: sourceOf(), ramp };
+  const previous = renderer.render({ ...options, width: 2, height: 2 });
+  const pixels = previous.canvas.image;
+  const job = renderer.beginCpuSurface(options);
+  assert.equal(job.advance(time + 4), false);
+  assert.equal(previous.canvas.image, pixels);
+  assert.equal(previous.canvas.width, 2);
+  assert.equal(job.advance(Infinity), true);
+  assert.equal(previous.canvas.image, pixels);
+  const published = job.publish();
+  assert.equal(published.canvas.width, 16);
+  assert.deepEqual(rgba(published), rgba(createBathymetryTextureRenderer({ createCanvas }).render(options)));
+});
+
+test('CPU readback handles a short final stripe and reuses only complete depth data', () => {
+  const width = 1024, height = 513;
+  const bitmap = { width, height };
+  const data = Uint8Array.from({ length: width * height }, (_, i) => (i * 7 + Math.floor(i / width)) % 256);
+  const reads = [];
+  const renderer = createBathymetryTextureRenderer({ createCanvas(w, h) {
+    if (w !== width) return createCanvas(w, h);
+    let top;
+    return { getContext: () => ({
+      drawImage(_image, _x, y) { top = y; },
+      getImageData(_x, _y, cols, rows) {
+        reads.push(rows);
+        const rgba = new Uint8ClampedArray(cols * rows * 4);
+        for (let i = 0; i < cols * rows; i++) rgba[4 * i] = data[top * width + i];
+        return { data: rgba };
+      },
+    }) };
+  } });
+  renderer.prewarm();
+  const projection = d3.geoEqualEarth().fitSize([32, 16], { type: 'Sphere' });
+  const options = { width: 32, height: 16, transform: identity, preset: 'bathymetry_soft', detail: false,
+    projectionParams: createProjectionInverseParams(projection), source: sourceOf(bitmap), ramp };
+  const reference = createBathymetryTextureRenderer({ createCanvas }).render({
+    ...options, source: sourceOf({ width, height, data }),
+  });
+  for (let pass = 0; pass < 2; pass++) {
+    const job = renderer.beginCpuSurface(options);
+    assert.equal(job.advance(Infinity), true);
+    assert.deepEqual(rgba(job.publish()), rgba(reference));
+    assert.equal(reads.reduce((a, b) => a + b), height);
+    assert.ok(reads.length > 1);
+  }
+});
+
+test('only visible samples and required shading neighbors request missing tiles, in sampling order', () => {
+  const projection = d3.geoEqualEarth().scale(4.2).translate([0, 0]);
+  const [px, py] = projection([10, 0]);
+  const present = Array.from({ length: 162 }, (_, i) => `${i % 18}_${Math.floor(i / 18)}`);
+  const options = { width: 1, height: 1, transform: { ...identity, e: .5 - px, f: .5 - py },
+    projectionParams: createProjectionInverseParams(projection), source: sourceOf(image(8, 4, 128), new Map(), present),
+    ramp, detail: true };
+  const renderer = createBathymetryTextureRenderer({ createCanvas });
+  const plain = renderer.render(options);
+  assert.deepEqual(plain.missingTileKeys, ['9_4']);
+  assert.deepEqual(rgba(plain), colorOf(128));
+  for (const preset of ['bathymetry_soft', 'bathymetry_contours']) {
+    const shaded = renderer.render({ ...options, preset });
+    assert.deepEqual(shaded.missingTileKeys, ['9_4', '8_4', '10_4', '9_3', '9_5']);
+    const outside = renderer.render({ ...options, preset, transform: { ...identity, e: 50 } });
+    assert.deepEqual(outside.missingTileKeys, []);
+    assert.deepEqual(rgba(outside), [0, 0, 0, 0]);
+  }
+});
+
+test('shaded rows match independent crops through projection edges, detail seams and wrapped overlays', () => {
+  const projection = d3.geoEqualEarth().fitSize([29, 14], { type: 'Sphere' }).translate([16, 8]).rotate([155, 0]);
+  const source = sourceOf(image(8, 4, Array.from({ length: 32 }, (_, i) => (i * 37) % 255)),
+    new Map([['0_4', image(2, 2, [100, 120, 140, 160])], ['17_4', image(2, 2, [70, 15, 75, 10])]]),
+    ['0_4', '17_4', '1_4', '16_4']);
+  const overlay = { bitmap: image(2, 2, [255, 0, 0, 255, 0, 0, 0, 255, 70, 0, 0, 255, 130, 0, 0, 255]),
+    bounds: [145, -50, -145, 40] };
+  const renderer = createBathymetryTextureRenderer({ createCanvas });
+  for (const preset of ['bathymetry_soft', 'bathymetry_contours']) for (const b of [0, .125]) {
+    const options = { projectionParams: createProjectionInverseParams(projection), source, ramp, preset,
+      detail: true, contourStrength: .7, overlay };
+    const transform = { ...identity, b };
+    const full = rgba(renderer.render({ ...options, width: 32, height: 16, transform }));
+    assert.ok(full.some((v) => v > 0));
+    // Use multiples of four to preserve the phase of the dithering pattern.
+    for (let y = 0; y < 16; y += 4) for (let x = 0; x < 32; x += 4) {
+      const crop = rgba(renderer.render({ ...options, width: 4, height: 4, transform: { ...transform, e: -x, f: -y } }));
+      for (let row = 0; row < 4; row++) {
+        const start = ((y + row) * 32 + x) * 4;
+        assert.deepEqual(crop.slice(row * 16, row * 16 + 16), full.slice(start, start + 16));
+      }
+    }
+  }
+});

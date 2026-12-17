@@ -17,6 +17,18 @@ const feature = (seed, count = 5) => ({ type: "Feature", geometry: { type: "Poly
   Array.from({ length: count }, (_, index) => [seed + index, index % 2]),
 ] } });
 const weight = (value) => getGeometryRetentionWeights(value).path;
+test("geometry retention counts original positions, extra dimensions and untyped members", () => {
+  const geometry = { type: "GeometryCollection", geometries: [
+    { type: "Point", coordinates: [3, 5, 7] },
+    { type: "MultiPoint", coordinates: [[11, 9], [8, 3]] },
+    { type: "MultiPolygon", coordinates: [[[[1, 2], [2, 3], [1, 2]]]] },
+    { type: "LineString", coordinates: [] },
+    { coordinates: [[8, 9]] },
+  ] };
+  assert.deepEqual(getGeometryRetentionWeights(geometry), {
+    decoded: 256 + 13 * 32 + 15 * 8, path: 256 + 7 * 32, points: 7,
+  });
+});
 function harness(budget) {
   const draws = [];
   const kernel = createGeometryRasterWorkerKernel({

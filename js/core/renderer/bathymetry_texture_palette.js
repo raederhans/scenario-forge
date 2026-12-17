@@ -5,9 +5,13 @@ const BATHYMETRY_DEPTH_STOPS = [
 
 export function depthToToneIndex(depth, scale = 1) {
   const bounded = Math.max(0, Math.min(6000, depth));
-  const index = BATHYMETRY_DEPTH_STOPS.findIndex(([stop]) => stop >= bounded);
-  const [endDepth, endTone] = BATHYMETRY_DEPTH_STOPS[index];
-  const [startDepth, startTone] = BATHYMETRY_DEPTH_STOPS[Math.max(0, index - 1)];
+  // This lookup also runs once per pixel in the software renderer.
+  let index = 0;
+  for (; index < BATHYMETRY_DEPTH_STOPS.length; index++) {
+    if (BATHYMETRY_DEPTH_STOPS[index][0] >= bounded) break;
+  }
+  const end = BATHYMETRY_DEPTH_STOPS[index], start = BATHYMETRY_DEPTH_STOPS[Math.max(0, index - 1)];
+  const endDepth = end[0], endTone = end[1], startDepth = start[0], startTone = start[1];
   const tone = endDepth === startDepth ? endTone
     : startTone + (endTone - startTone) * (bounded - startDepth) / (endDepth - startDepth);
   return Math.round(255 * Math.max(0, Math.min(1, 0.5 + (tone - 0.5) * Math.max(0.6, Math.min(2.4, Number(scale) || 1)))));

@@ -74,7 +74,7 @@ test("24x viewport stays inside the sharp patch through both poles and the datel
   }
 });
 
-function detailHarness(t, rivers) {
+function detailHarness(t, rivers, { postTask = async fn => fn() } = {}) {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   class Surface {
     constructor(width, height) { Object.assign(this, { width, height }); }
@@ -82,7 +82,7 @@ function detailHarness(t, rivers) {
       return { canvas: this, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {}, fillRect() {}, drawImage() {} };
     }
   }
-  for (const [key, value] of Object.entries({ d3, OffscreenCanvas: Surface, scheduler: { postTask: async fn => fn() } })) {
+  for (const [key, value] of Object.entries({ d3, OffscreenCanvas: Surface, scheduler: { postTask } })) {
     const original = Object.getOwnPropertyDescriptor(globalThis, key);
     Object.defineProperty(globalThis, key, { configurable: true, value });
     t.after(() => {
@@ -92,24 +92,33 @@ function detailHarness(t, rivers) {
   }
   const noop = () => {};
   const strengths = {}, refinements = [];
-  let uploads = 0;
+  let uploads = 0, deleted = 0, changes = 0, depthReleases = 0;
   const gl = new Proxy({
     NO_ERROR: 0, getError: () => 0, isContextLost: () => false,
     createTexture: () => ({}), getUniformLocation: (_, name) => name,
+    deleteTexture() { deleted++; },
     uniform1f(name, strength) { strengths[name] = strength; },
     uniform1i(name, value) { strengths[name] = value; },
     texImage2D() { uploads++; },
   }, { get: (obj, key) => obj[key] ?? noop });
   const detail = createGlobeDetail(gl, {}, {
-    snapshot: { entries: [], landCount: 0, transport: [{ alpha: 0 }], rivers }, maxSize: 4096, onChange: noop,
-    ocean: { async refine(_, zoom) { refinements.push(zoom); }, releaseCloseUp() {} },
+    snapshot: { entries: [], landCount: 0, transport: [
+      { geometry: { type: "LineString", coordinates: [[-1, 0], [1, 0]] }, color: "#fff", width: 1, minZoom: 1 },
+    ], rivers },
+    maxSize: 4096,
+    onChange() { changes++; },
+    ocean: {
+      async refine(_, zoom) { refinements.push(zoom); },
+      releaseCloseUp() { depthReleases++; },
+    },
   });
   t.after(() => detail.dispose());
   async function advance(ms) {
     t.mock.timers.tick(ms);
     await new Promise(resolve => setImmediate(resolve));
   }
-  return { detail, strengths, refinements, advance, countUploads: () => uploads };
+  return { detail, strengths, refinements, advance, countUploads: () => uploads,
+    countDeleted: () => deleted, countChanges: () => changes, countDepthReleases: () => depthReleases };
 }
 
 test("zoom bursts refine only the settled view and reuse the sharper ground until it arrives", async t => {
@@ -151,20 +160,26 @@ test("river fields replace transport only in close terrain and release both wate
       widthFactor: 1, opacityFactor: 1, outlineFactor: 1 }],
   });
   const matrix = createGlobeCamera([0, 0]).writeMatrix(new Float32Array(9));
-  const schedule = (zoom, terrain) => detail.schedule(matrix, 128, 80, 150 * zoom, zoom, terrain);
+  const schedule = (zoom, terrain) => detail.schedule(matrix, 128, 80, 150 * zoom, zoom, terrain, false, terrain);
+  schedule(5, false);
+  await advance(160);
+  const layerBytes = detail.bytes / 2;
+  assert.ok(layerBytes > 0);
   detail.setTransportVisible(false);
   schedule(13, true);
   await advance(160);
   detail.bind(13, true);
   assert.equal(strengths.riverPatch, false);
-  const lineBytes = detail.bytes;
-  assert.ok(lineBytes > 0);
+  assert.equal(detail.bytes, 2 * layerBytes);
   schedule(14, true);
   await advance(160);
   detail.bind(14, true);
   assert.equal(strengths.riverPatch, true);
   assert.equal(strengths.localShore, !(globalThis.navigator?.deviceMemory <= 4));
-  assert.ok(detail.bytes > 2 * lineBytes);
+  assert.ok(detail.bytes > 2 * layerBytes);
+  const riverBytes = detail.bytes;
+  await advance(1500);
+  assert.equal(detail.bytes, riverBytes);
   detail.setTransportVisible(true);
   schedule(14, false);
   detail.bind(14, false);
@@ -174,7 +189,7 @@ test("river fields replace transport only in close terrain and release both wate
   detail.bind(14, false);
   assert.equal(strengths.routeStrength, 1);
   assert.equal(strengths.fineStrength, 1);
-  assert.equal(detail.bytes, 2 * lineBytes);
+  assert.equal(detail.bytes, 2 * layerBytes);
   detail.setTransportVisible(false);
   schedule(14, true);
   await advance(160);
@@ -185,6 +200,125 @@ test("river fields replace transport only in close terrain and release both wate
   assert.equal(detail.bytes, 0);
   assert.equal(strengths.localShore, false);
   assert.equal(strengths.routeStrength, 0);
+});
+
+test("world zoom and hidden transport release their large textures after a short grace", async t => {
+  const { detail, strengths, advance, countUploads, countDeleted, countChanges, countDepthReleases } = detailHarness(t);
+  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
+  const schedule = zoom => detail.schedule(matrix, 1920, 1080, 500 * zoom, zoom);
+  const patch = detailView(matrix, 1920, 1080, 2500, 5, 4096, globalThis.navigator?.deviceMemory <= 4);
+  const layerBytes = patch.width * patch.height * 4;
+  schedule(5);
+  await advance(160);
+  assert.equal(detail.bytes, 2 * layerBytes);
+
+  schedule(1);
+  await advance(160);
+  detail.bind(1);
+  assert.equal(strengths.fineStrength, 0);
+  assert.equal(strengths.routeStrength, 1);
+  detail.setTransportVisible(false);
+  detail.bind(1);
+  assert.equal(strengths.routeStrength, 0);
+  assert.equal(detail.bytes, 2 * layerBytes);
+  const changes = countChanges();
+  await advance(1500);
+  assert.equal(detail.bytes, 0);
+  assert.equal(countDeleted(), 2);
+  assert.equal(countChanges(), changes + 2);
+  assert.equal(countDepthReleases(), 0);
+
+  const uploads = countUploads();
+  detail.setTransportVisible(true);
+  schedule(.6);
+  await advance(160);
+  detail.bind(.6);
+  assert.equal(strengths.routeStrength, 0);
+  assert.equal(countUploads(), uploads);
+  assert.equal(detail.bytes, 0);
+});
+
+test("transport outside its zoom range fades out without an empty upload and reuses a retained patch", async t => {
+  const { detail, strengths, advance, countUploads } = detailHarness(t);
+  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
+  const schedule = zoom => detail.schedule(matrix, 640, 480, 230 * zoom, zoom);
+  schedule(1);
+  await advance(160);
+  const bytes = detail.bytes;
+  assert.ok(bytes > 0);
+  schedule(.9);
+  detail.bind(.9);
+  assert.equal(strengths.routeStrength, 1);
+  await advance(160);
+  detail.bind(.9);
+  assert.equal(strengths.routeStrength, 0);
+  assert.equal(countUploads(), 1);
+  assert.equal(detail.bytes, bytes);
+  await advance(800);
+  schedule(1);
+  await advance(160);
+  await advance(1000);
+  detail.bind(1);
+  assert.equal(strengths.routeStrength, 1);
+  assert.equal(countUploads(), 1);
+  assert.equal(detail.bytes, bytes);
+
+  detail.setTransportVisible(false);
+  await advance(800);
+  detail.setTransportVisible(true);
+  await advance(1000);
+  detail.bind(1);
+  assert.equal(strengths.routeStrength, 1);
+  assert.equal(countUploads(), 1);
+});
+
+test("short excursions to world zoom reuse the fine patch on the way back", async t => {
+  const { detail, strengths, advance, countUploads, countDeleted } = detailHarness(t);
+  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
+  const schedule = zoom => detail.schedule(matrix, 640, 480, 230 * zoom, zoom);
+  detail.setTransportVisible(false);
+  schedule(5);
+  await advance(160);
+  const bytes = detail.bytes;
+  assert.ok(bytes > 0);
+
+  schedule(1);
+  await advance(900);
+  detail.bind(1);
+  assert.equal(strengths.fineStrength, 0);
+  schedule(5);
+  await advance(1700);
+  detail.bind(5);
+  assert.equal(strengths.fineStrength, 1);
+  assert.equal(countUploads(), 1);
+  assert.equal(countDeleted(), 0);
+  assert.equal(detail.bytes, bytes);
+});
+
+test("hiding transport cancels its pending bake without interrupting the fine map", async t => {
+  const queued = [];
+  const { detail, strengths, advance, countUploads } = detailHarness(t, undefined, {
+    postTask: fn => new Promise(resolve => queued.push(() => resolve(fn()))),
+  });
+  const matrix = createGlobeCamera().writeMatrix(new Float32Array(9));
+  detail.schedule(matrix, 640, 480, 1600, 5);
+  await advance(160);
+  assert.equal(queued.length, 2);
+  detail.setTransportVisible(false);
+  queued.splice(0).forEach(run => run());
+  await advance(0);
+  detail.bind(5);
+  assert.equal(countUploads(), 1);
+  assert.equal(strengths.fineStrength, 1);
+  assert.equal(strengths.routeStrength, 0);
+
+  detail.setTransportVisible(true);
+  assert.equal(queued.length, 1);
+  queued.shift()();
+  await advance(0);
+  detail.bind(5);
+  assert.equal(countUploads(), 2);
+  assert.equal(strengths.routeStrength, 1);
 });
 
 test("local soundings wrap at longitude 180 and never request tiles beyond the poles or cache capacity", () => {

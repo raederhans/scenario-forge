@@ -1,4 +1,4 @@
-import { decodeBathymetryDepth, invertProjectedPoint } from './bathymetry_texture_math.js';
+import { decodeBathymetryDepth, invertProjectedPoint, invertProjectedRow } from './bathymetry_texture_math.js';
 import { depthToToneIndex } from './bathymetry_texture_palette.js';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -199,30 +199,100 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
   let pixels = new WeakMap(), gpu = null, unavailable = false, outputCanvas = null;
   function read(image) {
     if (pixels.has(image)) return pixels.get(image);
-    let result;
-    if (image.data) {
-      if (image.data.length === image.width * image.height) result = image;
-      else result = { width: image.width, height: image.height, data: Uint8Array.from({ length: image.width * image.height }, (_, i) => image.data[i * 4]) };
-    } else {
+    let rgba = image.data;
+    if (rgba?.length === image.width * image.height) return image;
+    if (!rgba) {
       const canvas = createCanvas(image.width, image.height);
       canvas.width = image.width; canvas.height = image.height;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(image, 0, 0);
-      const rgba = ctx.getImageData(0, 0, image.width, image.height).data;
-      result = { width: image.width, height: image.height, data: Uint8Array.from({ length: image.width * image.height }, (_, i) => rgba[i * 4]) };
+      rgba = ctx.getImageData(0, 0, image.width, image.height).data;
     }
+    const data = new Uint8Array(image.width * image.height);
+    for (let i = 0; i < data.length; i++) data[i] = rgba[4 * i];
+    const result = { width: image.width, height: image.height, data };
     pixels.set(image, result);
     return result;
+  }
+  // A full overview readback would allocate two extra 4320×2160 RGBA
+  // buffers. Bound the scratch canvas and readback to 1 MiB each and make
+  // the conversion interruptible. Only cache complete single-channel data.
+  function* primeCpuImages({ source, overlay }) {
+    for (const image of [source.getOverview(), overlay?.bitmap || overlay]) {
+      if (!image || pixels.has(image)) continue;
+      const { width, height } = image;
+      const count = width * height;
+      if (image.data?.length === count || count <= 262144) continue;
+      const stripeHeight = Math.max(1, Math.floor(262144 / width));
+      const ctx = image.data ? null : createCanvas(width, stripeHeight).getContext('2d', { willReadFrequently: true });
+      const data = new Uint8Array(count);
+      for (let y = 0; y < height; y += stripeHeight) {
+        const rows = Math.min(height - y, stripeHeight);
+        const start = y * width, end = start + rows * width;
+        if (ctx) {
+          ctx.globalCompositeOperation = 'copy';
+          ctx.drawImage(image, 0, y, width, rows, 0, 0, width, rows);
+        }
+        const rgba = ctx ? ctx.getImageData(0, 0, width, rows).data : image.data;
+        for (let i = start, j = ctx ? 0 : start * 4; i < end; i++, j += 4) data[i] = rgba[j];
+        yield;
+      }
+      pixels.set(image, { width, height, data });
+    }
   }
   const wrap = (n, size) => ((n % size) + size) % size;
   function bilinear(image, u, v, wrapX) {
     const x = u * image.width - 0.5, y = v * image.height - 0.5;
     const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
-    const at = (xx, yy) => image.data[Math.max(0, Math.min(image.height - 1, yy)) * image.width
-      + (wrapX ? wrap(xx, image.width) : Math.max(0, Math.min(image.width - 1, xx)))];
-    return (at(ix, iy) * (1 - fx) + at(ix + 1, iy) * fx) * (1 - fy)
-      + (at(ix, iy + 1) * (1 - fx) + at(ix + 1, iy + 1) * fx) * fy;
+    const x0 = wrapX ? wrap(ix, image.width) : Math.max(0, Math.min(image.width - 1, ix));
+    const x1 = wrapX ? wrap(ix + 1, image.width) : Math.max(0, Math.min(image.width - 1, ix + 1));
+    const y0 = Math.max(0, Math.min(image.height - 1, iy)) * image.width;
+    const y1 = Math.max(0, Math.min(image.height - 1, iy + 1)) * image.width;
+    const data = image.data;
+    return (data[y0 + x0] * (1 - fx) + data[y0 + x1] * fx) * (1 - fy)
+      + (data[y1 + x0] * (1 - fx) + data[y1 + x1] * fx) * fy;
   }
+  function createDetailSampler(tiles, present, tileSize, missing) {
+    const worldWidth = 18 * tileSize, worldHeight = 9 * tileSize;
+    // Resolve each tile once, on first use. null is dry land and undefined
+    // means we requested detail but must use the overview until it arrives.
+    const grid = new Array(18 * 9);
+    function tileAt(col, row) {
+      const index = row * 18 + col;
+      if (index in grid) return grid[index];
+      const key = `${col}_${row}`, bitmap = tiles.get(key);
+      if (bitmap) grid[index] = read(bitmap).data;
+      else if (present.has(key)) {
+        missing.add(key);
+        grid[index] = undefined;
+      } else grid[index] = null;
+      return grid[index];
+    }
+    function sample(x, y) {
+      const xx = wrap(x, worldWidth), yy = Math.max(0, Math.min(worldHeight - 1, y));
+      const data = tileAt(Math.floor(xx / tileSize), Math.floor(yy / tileSize));
+      return data ? data[(yy % tileSize) * tileSize + xx % tileSize] : data === null ? 0 : -1;
+    }
+    return function tileSamples(lon, lat) {
+      const x = (lon + 180) / 360 * worldWidth - .5, y = (90 - lat) / 180 * worldHeight - .5;
+      const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+      const col = Math.floor(ix / tileSize), row = Math.floor(iy / tileSize);
+      const tx = ix - col * tileSize, ty = iy - row * tileSize;
+      if (tx < tileSize - 1 && ty < tileSize - 1) {
+        const data = tileAt(col, row);
+        if (!data) return data === null ? 0 : null;
+        const offset = ty * tileSize + tx;
+        return (data[offset] * (1 - fx) + data[offset + 1] * fx) * (1 - fy)
+          + (data[offset + tileSize] * (1 - fx) + data[offset + tileSize + 1] * fx) * fy;
+      }
+      // At a seam, collect all missing keys even if the first sample is absent.
+      const a = sample(ix, iy), b = sample(ix + 1, iy);
+      const c = sample(ix, iy + 1), d = sample(ix + 1, iy + 1);
+      if (a < 0 || b < 0 || c < 0 || d < 0) return null;
+      return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy;
+    };
+  }
+
   function release() {
     if (!gpu) return;
     const { gl, program, depthProgram, textures } = gpu;
@@ -469,16 +539,20 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     }
   }
 
+  function sizeOutput(width, height) {
+    const canvas = outputCanvas ||= createCanvas(width, height);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    return canvas;
+  }
+
   function render({ width, height, transform, projectionParams, source, ramp, preset,
     contourStrength = 0, overlay = null, detail = true, hillshadeStrength = .12, hillshadeExaggeration = 4,
-    waitForGpu = false }) {
+    waitForGpu = false, transient = false }, deferred = false) {
     if (!gpu && !unavailable) {
       try { gpu = initialize(); unavailable = !gpu; } catch { unavailable = true; }
     }
     if (!isReady({ wait: waitForGpu })) return { canvas: null, backend: 'pending', coveredBounds: null, missingTileKeys: [] };
-    const canvas = outputCanvas ||= createCanvas(width, height);
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
     const determinant = transform.a * transform.d - transform.b * transform.c;
     const inverse = { a: transform.d / determinant, b: -transform.b / determinant,
       c: -transform.c / determinant, d: transform.a / determinant,
@@ -486,42 +560,25 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       f: (transform.b * transform.e - transform.a * transform.f) / determinant };
     const geographic = (x, y) => invertProjectedPoint(projectionParams,
       inverse.a * x + inverse.c * y + inverse.e, inverse.b * x + inverse.d * y + inverse.f);
-    const manifest = source.getManifest(), present = new Set(manifest.tiles.present);
+    const manifest = source.getManifest();
     const layerLimit = gpu ? Math.min(254, gpu.limits.maxLayers, source.getCapacity()) : Infinity;
     const tiles = new Map([...source.getLoadedTiles()].slice(-layerLimit));
     const tileSize = tiles.values().next().value?.width ?? manifest.tiles.tile_size ?? 600;
     const coveredBounds = estimateGeographicBounds(width, height, geographic);
     const overlayBitmap = overlay ? overlay.bitmap || overlay : null;
     if (gpu) {
+      const canvas = transient ? createCanvas(width, height) : sizeOutput(width, height);
       const missingTileKeys = detail && coveredBounds
         ? source.getTileKeysForBounds(coveredBounds).filter((key) => !tiles.has(key)) : [];
       drawGpu({ width, height, source, projectionParams, ramp, overlay, detail, preset, contourStrength,
         hillshadeStrength, hillshadeExaggeration }, inverse, tiles, tileSize, overlayBitmap, canvas);
-      return { canvas, backend: 'webgl2', coveredBounds, missingTileKeys };
+      return { canvas, backend: 'webgl2', coveredBounds, missingTileKeys, transient };
     }
     const overview = read(source.getOverview());
     const overlayImage = overlayBitmap ? read(overlayBitmap) : null;
     const missing = new Set();
-    function tileSamples(lon, lat) {
-      const worldWidth = 18 * tileSize, worldHeight = 9 * tileSize;
-      const x = (lon + 180) / 360 * worldWidth - .5, y = (90 - lat) / 180 * worldHeight - .5;
-      const ix = Math.floor(x), iy = Math.floor(y), values = [];
-      let absent = false;
-      for (let i = 0; i < 4; i++) {
-        const xx = wrap(ix + i % 2, worldWidth), yy = Math.max(0, Math.min(worldHeight - 1, iy + Math.floor(i / 2)));
-        const key = `${Math.floor(xx / tileSize)}_${Math.floor(yy / tileSize)}`;
-        const bitmap = tiles.get(key);
-        if (!bitmap && present.has(key)) { missing.add(key); absent = true; }
-        values.push(bitmap ? read(bitmap).data[(yy % tileSize) * tileSize + xx % tileSize] : 0);
-      }
-      if (absent) return null;
-      const fx = x - ix, fy = y - iy;
-      return (values[0] * (1 - fx) + values[1] * fx) * (1 - fy) + (values[2] * (1 - fx) + values[3] * fx) * fy;
-    }
-    function depthAt(x, y, otherwise = 0) {
-      const ll = geographic(x, y);
-      if (!ll) return otherwise;
-      const [lon, lat] = ll;
+    const tileSamples = detail ? createDetailSampler(tiles, new Set(manifest.tiles.present), tileSize, missing) : null;
+    function sampleDepth(lon, lat) {
       let value = detail ? tileSamples(lon, lat) : null;
       if (value === null) value = bilinear(overview, (lon + 180) / 360, (90 - lat) / 180, true);
       if (overlay) {
@@ -535,38 +592,111 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       }
       return decodeBathymetryDepth(value, manifest.encoding);
     }
-    const ctx = canvas.getContext('2d');
-    const image = ctx.createImageData(width, height);
-    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
-      const ll = geographic(x + .5, y + .5);
-      if (!ll) continue;
-      const depth = depthAt(x + .5, y + .5), index = depthToToneIndex(depth, ramp.scale);
-      const rgb = Array.from(ramp.slice(index * 4, index * 4 + 3));
-      if (preset === 'bathymetry_soft' || preset === 'bathymetry_contours') {
-        const left = depthAt(x - .5, y + .5, depth), right = depthAt(x + 1.5, y + .5, depth);
-        const top = depthAt(x + .5, y - .5, depth), bottom = depthAt(x + .5, y + 1.5, depth);
-        if (preset === 'bathymetry_soft') {
-          const dx = (Math.sqrt(right) - Math.sqrt(left)) * .5 * hillshadeExaggeration;
-          const dy = (Math.sqrt(bottom) - Math.sqrt(top)) * .5 * hillshadeExaggeration;
-          const light = (.5 * dx + .5 * dy + Math.SQRT1_2) / Math.hypot(dx, dy, 1);
-          const brightness = 1 + Math.max(-hillshadeStrength, Math.min(hillshadeStrength, light - Math.SQRT1_2));
-          const dither = (BAYER[(y % 4) * 4 + x % 4] + .5) / 16 - .5;
-          for (let c = 0; c < 3; c++) rgb[c] = rgb[c] * brightness + dither;
+    // Evaluate the shading stencil lazily in its original order. This avoids
+    // requesting unused corner tiles and keeps tile loading priority stable.
+    const UNSAMPLED = -2, OUTSIDE = -1;
+    function resetRow(row, y) {
+      row.y = y + .5;
+      row.projection = inverse.b === 0 ? invertProjectedRow(projectionParams, inverse.d * row.y + inverse.f) : null;
+      row.depths.fill(UNSAMPLED);
+      return row;
+    }
+    function newRow(y) {
+      return resetRow({ depths: new Float64Array(width + 2) }, y);
+    }
+    function depthAt(row, x, otherwise = OUTSIDE) {
+      let depth = row.depths[x + 1];
+      if (depth === UNSAMPLED) {
+        if (inverse.b === 0) {
+          const lon = row.projection?.longitudeAt(inverse.a * (x + .5) + inverse.c * row.y + inverse.e);
+          depth = lon == null ? OUTSIDE : sampleDepth(lon, row.projection.latitude);
         } else {
-          const derivative = Math.max(1e-6, (Math.abs(right - left) + Math.abs(bottom - top)) * .5);
-          for (const contour of CONTOURS) {
-            const alpha = Math.max(0, 1 - Math.abs(depth - contour) / derivative) * contourStrength;
-            const lineIndex = depthToToneIndex(contour, ramp.scale);
-            for (let c = 0; c < 3; c++) rgb[c] += (ramp[lineIndex * 4 + c] * .65 - rgb[c]) * alpha;
+          const ll = geographic(x + .5, row.y);
+          depth = ll ? sampleDepth(ll[0], ll[1]) : OUTSIDE;
+        }
+        row.depths[x + 1] = depth;
+      }
+      return depth === OUTSIDE ? otherwise : depth;
+    }
+    // Keep the last visible output intact until all rows are ready, even
+    // when a resize changes the dimensions of the next surface.
+    const canvas = transient ? createCanvas(width, height) : (outputCanvas ||= createCanvas(width, height));
+    const image = canvas.getContext('2d').createImageData(width, height);
+    const shaded = preset === 'bathymetry_soft' || preset === 'bathymetry_contours';
+    const lineOffsets = CONTOURS.map((depth) => depthToToneIndex(depth, ramp.scale) * 4);
+    const rgb = new Float64Array(3);
+    let above = shaded && newRow(-1), current = newRow(0), below = shaded && newRow(1);
+    function paintRow(y) {
+      if (y > 0) {
+        if (shaded) {
+          const recycled = above;
+          above = current;
+          current = below;
+          below = resetRow(recycled, y + 1);
+        } else resetRow(current, y);
+      }
+      if (inverse.b === 0 && !current.projection) return;
+      for (let x = 0; x < width; x++) {
+        const depth = depthAt(current, x);
+        if (depth === OUTSIDE) continue;
+        const tone = depthToToneIndex(depth, ramp.scale) * 4;
+        for (let c = 0; c < 3; c++) rgb[c] = ramp[tone + c];
+        if (shaded) {
+          const left = depthAt(current, x - 1, depth), right = depthAt(current, x + 1, depth);
+          const top = depthAt(above, x, depth), bottom = depthAt(below, x, depth);
+          if (preset === 'bathymetry_soft') {
+            const dx = (Math.sqrt(right) - Math.sqrt(left)) * .5 * hillshadeExaggeration;
+            const dy = (Math.sqrt(bottom) - Math.sqrt(top)) * .5 * hillshadeExaggeration;
+            const light = (.5 * dx + .5 * dy + Math.SQRT1_2) / Math.hypot(dx, dy, 1);
+            const brightness = 1 + Math.max(-hillshadeStrength, Math.min(hillshadeStrength, light - Math.SQRT1_2));
+            const dither = (BAYER[(y % 4) * 4 + x % 4] + .5) / 16 - .5;
+            for (let c = 0; c < 3; c++) rgb[c] = rgb[c] * brightness + dither;
+          } else {
+            const derivative = Math.max(1e-6, (Math.abs(right - left) + Math.abs(bottom - top)) * .5);
+            for (let i = 0; i < CONTOURS.length; i++) {
+              const alpha = Math.max(0, 1 - Math.abs(depth - CONTOURS[i]) / derivative) * contourStrength;
+              for (let c = 0; c < 3; c++) rgb[c] += (ramp[lineOffsets[i] + c] * .65 - rgb[c]) * alpha;
+            }
           }
         }
+        const offset = (y * width + x) * 4;
+        for (let c = 0; c < 3; c++) image.data[offset + c] = Math.round(rgb[c]);
+        image.data[offset + 3] = 255;
       }
-      const offset = (y * width + x) * 4;
-      for (let c = 0; c < 3; c++) image.data[offset + c] = Math.round(rgb[c]);
-      image.data[offset + 3] = 255;
     }
-    ctx.putImageData(image, 0, 0);
-    return { canvas, backend: 'cpu', coveredBounds, missingTileKeys: [...missing] };
+    let nextRow = 0;
+    function advance(deadline = Infinity) {
+      while (nextRow < height) {
+        if (deadline !== Infinity && performance.now() >= deadline) return false;
+        paintRow(nextRow++);
+      }
+      return true;
+    }
+    function publish() {
+      if (nextRow < height) throw new Error('Bathymetry surface is not ready');
+      if (!transient) sizeOutput(width, height);
+      canvas.getContext('2d').putImageData(image, 0, 0);
+      return { canvas, backend: 'cpu', coveredBounds, missingTileKeys: [...missing], transient };
+    }
+    if (deferred) return { advance, publish };
+    advance();
+    return publish();
   }
-  return { prewarm, isReady, render, dispose() { release(); pixels = new WeakMap(); unavailable = false; outputCanvas = null; } };
+  function beginCpuSurface(options) {
+    if (!unavailable) return null;
+    const images = primeCpuImages(options);
+    let job = null;
+    return {
+      advance(deadline) {
+        while (!job) {
+          if (performance.now() >= deadline) return false;
+          if (images.next().done) job = render(options, true);
+        }
+        return job.advance(deadline);
+      },
+      publish: () => job.publish(),
+    };
+  }
+  return { prewarm, isReady, render, isCpu: () => unavailable, beginCpuSurface,
+    dispose() { release(); pixels = new WeakMap(); unavailable = false; outputCanvas = null; } };
 }

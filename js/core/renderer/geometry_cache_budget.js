@@ -1,3 +1,5 @@
+import { visitGeometryPositions } from "./geometry_positions.js";
+
 // Retention estimates, not measurements of browser/native heap allocation.
 // Keep decoded geometry and projected-path weights separate: Path2D is opaque.
 export const PROJECTED_PATH_CACHE_BUDGET = 32 * 1024 * 1024;
@@ -8,18 +10,11 @@ export function getGeometryRetentionWeights(feature) {
   const geometry = feature?.type === "Feature" || feature?.geometry ? feature.geometry : feature;
   if (!geometry || typeof geometry !== "object") return { decoded: 256, path: 256, points: 0 };
   if (complexityByGeometry.has(geometry)) return complexityByGeometry.get(geometry);
-  let arrays = 0, scalars = 0, points = 0;
-  function coordinates(value) {
-    if (!Array.isArray(value)) return;
-    arrays++;
-    if (typeof value[0] === "number") { points++; scalars += value.length; }
-    else for (const item of value) coordinates(item);
-  }
-  function visit(value) {
-    if (value?.type === "GeometryCollection") for (const part of value.geometries || []) visit(part);
-    else coordinates(value?.coordinates);
-  }
-  visit(geometry);
+  let scalars = 0, points = 0;
+  const arrays = visitGeometryPositions(geometry, position => {
+    points++;
+    scalars += position.length;
+  });
   const weight = { decoded: 256 + arrays * 32 + scalars * 8, path: 256 + points * 32, points };
   complexityByGeometry.set(geometry, weight);
   return weight;

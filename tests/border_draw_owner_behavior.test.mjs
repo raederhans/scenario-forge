@@ -4,6 +4,8 @@ import { createRequire } from "node:module";
 import { createBorderDrawOwner } from "../js/core/renderer/border_draw_owner.js";
 import { sanitizePolyline } from "../js/core/renderer/polyline_simplification_helpers.js";
 import { createPaintContourMesh, getPackedPaintContourMesh } from "../js/core/renderer/paint_contour_mesh.js";
+import { createPackedLineMesh, isUsableLineMesh } from "../js/core/renderer/packed_line_mesh.js";
+import { markProjectionGeometryChanged } from "../js/core/renderer/projection_geometry_identity.js";
 
 const d3 = createRequire(import.meta.url)("../vendor/d3.v7.min.js");
 
@@ -119,6 +121,80 @@ function createContextRecorder() {
     restore() { Object.assign(this, stack.pop()); },
   };
 }
+
+function packedLines(lines) {
+  const offsets = new Uint32Array(lines.length + 1);
+  lines.forEach((line, index) => { offsets[index + 1] = offsets[index] + line.length; });
+  return createPackedLineMesh({ coordinates: Float64Array.from(lines.flat(2)), offsets,
+    arcs: Uint32Array.from(lines.keys()) });
+}
+
+test("packed zoom levels retain exact sanitized coordinates, including empty and filtered arcs", () => {
+  const lines = [[], [[1, 0]], [[1, 1], [1, 1]], [[5, 4], [NaN, 1], [5, 4], [6, 3]],
+    [[0, 0], [0.01, 0], [0.03, 0], [5, 2], [50, 2]], [[0, 0], [0, 0.02], [0, 0]]];
+  const source = packedLines(lines);
+  const projection = d3.geoEqualEarth().scale(210);
+  const owner = createBorderDrawOwner({ getters: { getProjection: () => projection },
+    helpers: { sanitizePolyline, isUsableMesh: isUsableLineMesh } });
+  for (const options of [{}, { k: 2, simplifyDistancePx: 1.7 }, { minLengthPx: 6, minSpanPx: 5 },
+    { minAreaPx: 1e6 }]) {
+    const normal = owner.buildRenderableBoundaryMesh({ type: "MultiLineString", coordinates: lines }, options);
+    const compact = owner.buildRenderableBoundaryMesh(source, options);
+    if (normal) assert.ok(getPackedPaintContourMesh(compact));
+    assert.deepEqual(compact?.coordinates, normal?.coordinates);
+  }
+});
+
+test("coastline levels survive a zoom round trip, but a changed projection rebuilds both stages", async t => {
+  installBoundaryPath(t);
+  const lines = [[[170, 12], [179, 12], [-171, 22]],
+    Array.from({ length: 620 }, (_, i) => [-35 + i / 9, 14 + Math.cos(i / 22)])];
+  const source = packedLines(lines);
+  const raw = { type: "MultiLineString", coordinates: lines };
+  const earth = d3.geoEqualEarth().scale(170).precision(0.08);
+  let calls = 0;
+  const projection = point => { calls++; return earth(point); };
+  projection.stream = sink => earth.stream(sink);
+  const state = { zoomTransform: { k: 1 } };
+  const paths = [];
+  const context = { stroke: path => paths.push(path.commands) };
+  const owner = createBorderDrawOwner({ state, getters: {
+    getContext: () => context, getProjection: () => projection, getPathCanvas: () => () => {},
+  }, helpers: { getCoastlineCollectionForZoom: () => [source], sanitizePolyline, isUsableMesh: isUsableLineMesh } });
+  const draw = async k => {
+    state.zoomTransform.k = k;
+    calls = 0;
+    assert.equal(await owner.prepareHierarchicalBorders(k, { yieldControl: async () => {} }), true);
+    owner.drawHierarchicalBorders(k);
+    const plain = createBorderDrawOwner({ getters: { getProjection: () => earth },
+      helpers: { sanitizePolyline, isUsableMesh: isUsableLineMesh } });
+    const [coast] = plain.getViewportAwareCoastlineCollection([raw], k);
+    const transform = plain.getBoundaryMeshTransform("coastline", k);
+    const path = new RecordingBoundaryPath();
+    d3.geoPath(earth).context(path)(transform ? transform(coast) : coast);
+    assert.deepEqual(paths.pop(), path.commands);
+  };
+  await draw(1);
+  assert.ok(calls > 0);
+  await draw(2.8);
+  await draw(4.3);
+  await draw(1);
+  assert.equal(calls, 0);
+  earth.scale(250);
+  markProjectionGeometryChanged(projection);
+  await draw(1);
+  assert.ok(calls > 0);
+  state.zoomTransform.k = 2.6;
+  let yields = 0;
+  const cancelled = await owner.prepareHierarchicalBorders(2.6, { sliceBudgetMs: 0,
+    yieldControl: async () => { if (++yields === 3) owner.cancelHierarchicalBordersPreparation(); } });
+  assert.equal(cancelled, false);
+  await draw(1);
+  assert.equal(calls, 0, "cancelled preparation keeps the accepted coastline");
+  owner.clearHierarchicalBordersPreparation();
+  await draw(1);
+  assert.ok(calls > 0);
+});
 
 test("packed paint arcs draw the same paths as GeoJSON", async t => {
   installBoundaryPath(t);

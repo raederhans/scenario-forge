@@ -116,10 +116,10 @@ export function createTnoRasterSceneOwner({
     fallbackReason = reason;
     return false;
   }
-  function contextLost() {
+  function contextLost(reason = "webgl-context-lost") {
     cancelPublicationPreparation();
-    hide("context-lost");
-    onContextLost();
+    hide(reason === "webgl-context-lost" ? "context-lost" : reason);
+    onContextLost(reason);
   }
   function releaseSurface() {
     cancelPublicationPreparation();
@@ -156,7 +156,8 @@ export function createTnoRasterSceneOwner({
     canvas.height = mapCanvas.height;
     mapCanvas.parentNode.insertBefore(canvas, mapCanvas.nextSibling);
     try {
-      compositor = createCompositor({ canvas, maxTextureBytes: sceneTextureBudget(), onContextLost: contextLost });
+      compositor = createCompositor({ canvas, maxTextureBytes: sceneTextureBudget(), onContextLost: contextLost,
+        onAllocationFailure: () => contextLost("gpu-out-of-memory") });
       account();
       return compositor;
     } catch (error) {
@@ -164,6 +165,16 @@ export function createTnoRasterSceneOwner({
       canvas = null;
       throw error;
     }
+  }
+  // Probe the real presentation surface once, before preparing geometry and
+  // tiles. A separate WebGL probe would consume another context on laptops.
+  function prepareSurface() {
+    try {
+      if (ensureSurface().isAvailable()) return true;
+    } catch {
+      // Context creation and shader linking may be denied by the browser.
+    }
+    return hide("gpu-unavailable");
   }
   function viewportBudget(base) {
     return scaleRasterViewportBudget(base, mapCanvas.width, mapCanvas.height);
@@ -517,6 +528,7 @@ export function createTnoRasterSceneOwner({
         }
       }
       setVisible(transform, dpr);
+      if (!navigation && !retain) compositor.scheduleMemoryCheck?.();
       partialPasses = uncoveredPass;
       fallbackReason = "";
       account();
@@ -572,7 +584,8 @@ export function createTnoRasterSceneOwner({
       privateTextureBytes: stats.privateTextureBytes || 0, maxUploadTaskMs: stats.maxUploadTaskMs || 0,
     };
   }
-  return { ensureGpu, createWorldBaseGpu, preparePublication, cancelPublicationPreparation, present,
+  return { prepareSurface, ensureGpu, createWorldBaseGpu, preparePublication, cancelPublicationPreparation, present,
+    scheduleMemoryCheck: () => compositor?.scheduleMemoryCheck?.(),
     presentNavigation: (transform, navigationSnapshot, options) => present(transform, { ...options, navigationSnapshot }),
     notePassCommit, clear, dispose, getPresentationState, getDiagnostics, isActive: () => active };
 }

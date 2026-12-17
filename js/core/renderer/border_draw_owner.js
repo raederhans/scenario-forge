@@ -1,6 +1,16 @@
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
 import { getPackedPaintContourMesh } from "./paint_contour_mesh.js";
+import { createPackedLineMesh } from "./packed_line_mesh.js";
 import { yieldToBackground } from "../background_yield.js";
+import { sanitizePolyline as sanitizeCoordinates } from "./polyline_simplification_helpers.js";
+
+const MAX_PACKED_LEVELS = 3;
+const rememberGeometry = (mesh, entries, key, result) => {
+  const limit = getPackedPaintContourMesh(mesh) ? MAX_PACKED_LEVELS : 12;
+  if (!entries.delete(key) && entries.size >= limit) entries.delete(entries.keys().next().value);
+  entries.set(key, result);
+  return result;
+};
 
 export function createBorderDrawOwner({
   state,
@@ -164,13 +174,11 @@ export function createBorderDrawOwner({
       meshGeometryCache.set(mesh, entries);
       meshCoordinateSources.set(mesh, coordinateSource(mesh));
     }
-    if (entries.has(key)) return entries.get(key);
+    if (entries.has(key)) return rememberGeometry(mesh, entries, key, entries.get(key));
     const result = build();
     // Current callers use a few fixed LOD parameter tuples. Bound future custom
     // styles too; replaced source meshes are naturally released by the WeakMap.
-    if (entries.size >= 12) entries.delete(entries.keys().next().value);
-    entries.set(key, result);
-    return result;
+    return rememberGeometry(mesh, entries, key, result);
   }
 
   function getProjectionScale(k = 1) {
@@ -178,13 +186,12 @@ export function createBorderDrawOwner({
     return Number.isFinite(scale) && scale > 0 ? scale : 1;
   }
 
-  function getScreenSpaceTurnAngleDeg(previousPoint, currentPoint, nextPoint) {
+  function getScreenSpaceTurnAngleDeg(previousPoint, currentPoint, nextPoint, aLength) {
     if (!previousPoint || !currentPoint || !nextPoint) return 180;
     const ax = currentPoint[0] - previousPoint[0];
     const ay = currentPoint[1] - previousPoint[1];
     const bx = nextPoint[0] - currentPoint[0];
     const by = nextPoint[1] - currentPoint[1];
-    const aLength = Math.hypot(ax, ay);
     const bLength = Math.hypot(bx, by);
     if (!(aLength > 0) || !(bLength > 0)) return 180;
     const cosine = clamp((ax * bx + ay * by) / (aLength * bLength), -1, 1);
@@ -270,13 +277,19 @@ export function createBorderDrawOwner({
     return finishSteps(declutterPolylineSteps(sanitized, projected, minDistanceProjected, angleThresholdDeg));
   }
 
-  function* expandPackedBoundaryLineSteps(packed, arc) {
+  function* readPackedBoundaryLineSteps(packed, arc) {
     const line = [];
+    const clean = sanitizePolyline === sanitizeCoordinates;
     for (let index = packed.offsets[arc]; index < packed.offsets[arc + 1]; index++) {
-      line.push([packed.coordinates[index * 2], packed.coordinates[index * 2 + 1]]);
       if ((index + 1) % 256 === 0) yield;
+      const x = packed.coordinates[index * 2], y = packed.coordinates[index * 2 + 1];
+      // Packed points are already numeric pairs. Apply the same finite and
+      // adjacent duplicate checks during expansion instead of copying twice.
+      const last = line[line.length - 1];
+      if (clean && (!Number.isFinite(x) || !Number.isFinite(y) || (last && last[0] === x && last[1] === y))) continue;
+      line.push([x, y]);
     }
-    return line;
+    return clean ? line : sanitizePolyline(line);
   }
 
   function* projectPolylineSteps(line, projection) {
@@ -304,8 +317,8 @@ export function createBorderDrawOwner({
         projectedPoint[0] - previousKeptProjected[0],
         projectedPoint[1] - previousKeptProjected[1],
       );
-      const turnAngleDeg = getScreenSpaceTurnAngleDeg(previousKeptProjected, projectedPoint, nextProjected);
-      if (distancePx < minDistanceProjected && turnAngleDeg < angleThresholdDeg) {
+      if (distancePx < minDistanceProjected
+        && getScreenSpaceTurnAngleDeg(previousKeptProjected, projectedPoint, nextProjected, distancePx) < angleThresholdDeg) {
         continue;
       }
       keptIndices.push(index);
@@ -412,16 +425,59 @@ export function createBorderDrawOwner({
       simplifyDistanceProjected, minLengthProjected, minSpanProjected, minAreaProjected };
   }
 
+  // Keep each derived level of a packed mesh compact. A zoom slider can
+  // produce many distinct simplification distances for the same source.
+  function* createLineCollector(packed) {
+    // Custom sanitizers can add vertices or retain extra ordinates. Only
+    // the standard sanitizer guarantees the input point count is an upper bound.
+    if (!packed || sanitizePolyline !== sanitizeCoordinates) {
+      const coordinates = [];
+      return { *add(line) { coordinates.push(line); },
+        finish: () => coordinates.length ? { type: "MultiLineString", coordinates } : null };
+    }
+    let points = 0;
+    for (let i = 0; i < packed.arcs.length; i++) {
+      const arc = packed.arcs[i];
+      points += packed.offsets[arc + 1] - packed.offsets[arc];
+      if (i % 256 === 255) yield;
+    }
+    const coordinates = new Float64Array(points * 2);
+    const offsets = new Uint32Array(packed.arcs.length + 1);
+    const arcs = new Uint32Array(packed.arcs.length);
+    let count = 0, cursor = 0;
+    return {
+      *add(line) {
+        for (let i = 0; i < line.length; i++) {
+          if (i % 256 === 255) yield;
+          const point = line[i];
+          coordinates[cursor++] = point[0];
+          coordinates[cursor++] = point[1];
+        }
+        arcs[count] = count;
+        offsets[++count] = cursor / 2;
+      },
+      finish() {
+        const trim = (values, size) => size * 2 < values.length ? values.slice(0, size) : values.subarray(0, size);
+        return count ? createPackedLineMesh({ coordinates: trim(coordinates, cursor),
+          offsets: trim(offsets, count + 1), arcs: trim(arcs, count) }) : null;
+      },
+    };
+  }
+
   function* buildRenderableBoundaryMeshSteps(mesh, options) {
     const { simplifyDistancePx, minLengthPx, minSpanPx, minAreaPx, angleThresholdDeg,
       simplifyDistanceProjected, minLengthProjected, minSpanProjected, minAreaProjected } = boundaryParameters(options);
-    const nextCoordinates = [];
     const packed = getPackedPaintContourMesh(mesh);
+    const collector = yield* createLineCollector(packed);
+    const measure = minLengthPx > 0 || minSpanPx > 0 || minAreaPx > 0;
     for (const entry of packed ? packed.arcs : mesh.coordinates) {
       yield;
-      const line = packed ? yield* expandPackedBoundaryLineSteps(packed, entry) : entry;
-      const sanitized = sanitizePolyline(line);
+      const sanitized = packed ? yield* readPackedBoundaryLineSteps(packed, entry) : sanitizePolyline(entry);
       if (sanitized.length < 2) continue;
+      if (!measure && (!(simplifyDistancePx > 0) || sanitized.length === 2)) {
+        yield* collector.add(sanitized);
+        continue;
+      }
       const projection = getProjection();
       const projected = projection ? yield* projectPolylineSteps(sanitized, projection) : [];
       // Simplification and filtering share this projection, including any
@@ -429,13 +485,15 @@ export function createBorderDrawOwner({
       const result = simplifyDistancePx > 0 && sanitized.length > 2 && projection
         ? yield* declutterPolylineSteps(sanitized, projected, simplifyDistanceProjected, angleThresholdDeg)
         : { line: sanitized, projected };
-      const metrics = yield* measureProjectedPolylineSteps(result.projected);
-      if (minLengthPx > 0 && metrics.lengthPx < minLengthProjected) continue;
-      if (minSpanPx > 0 && metrics.maxSpanPx < minSpanProjected) continue;
-      if (minAreaPx > 0 && metrics.bboxAreaPx < minAreaProjected) continue;
-      if (Array.isArray(result.line) && result.line.length >= 2) nextCoordinates.push(result.line);
+      if (measure) {
+        const metrics = yield* measureProjectedPolylineSteps(result.projected);
+        if (minLengthPx > 0 && metrics.lengthPx < minLengthProjected) continue;
+        if (minSpanPx > 0 && metrics.maxSpanPx < minSpanProjected) continue;
+        if (minAreaPx > 0 && metrics.bboxAreaPx < minAreaProjected) continue;
+      }
+      if (Array.isArray(result.line) && result.line.length >= 2) yield* collector.add(result.line);
     }
-    return nextCoordinates.length ? { type: "MultiLineString", coordinates: nextCoordinates } : null;
+    return collector.finish();
   }
 
   function buildRenderableBoundaryMesh(mesh, options = {}) {
@@ -445,19 +503,18 @@ export function createBorderDrawOwner({
   }
 
   function* buildViewportCoastMeshSteps(mesh, minDistancePx, k) {
-    const nextCoordinates = [];
     const projection = getProjection();
     const packed = getPackedPaintContourMesh(mesh);
+    const collector = yield* createLineCollector(packed);
     for (const entry of packed ? packed.arcs : mesh.coordinates) {
       yield;
-      const line = packed ? yield* expandPackedBoundaryLineSteps(packed, entry) : entry;
-      const sanitized = sanitizePolyline(line);
+      const sanitized = packed ? yield* readPackedBoundaryLineSteps(packed, entry) : sanitizePolyline(entry);
       const result = sanitized.length <= 2 || !projection ? sanitized
         : (yield* declutterPolylineSteps(sanitized, yield* projectPolylineSteps(sanitized, projection),
           minDistancePx / getProjectionScale(k), coastlineViewSimplifyCollinearAngleDeg)).line;
-      if (Array.isArray(result) && result.length >= 2) nextCoordinates.push(result);
+      if (Array.isArray(result) && result.length >= 2) yield* collector.add(result);
     }
-    return nextCoordinates.length ? { type: "MultiLineString", coordinates: nextCoordinates } : mesh;
+    return collector.finish() || mesh;
   }
 
   function getViewportAwareCoastlineCollection(collection, k) {
@@ -792,18 +849,20 @@ export function createBorderDrawOwner({
           if (job.activeIterator === iterator) job.activeIterator = null;
         }
       }
-      async function geometry(mesh, cacheKey, iterator) {
+      function candidateEntries(mesh) {
         let entries = candidateGeometry.get(mesh);
         if (!entries) {
           entries = meshProjectionGeneration === job.snapshot.generation && meshCoordinateSources.get(mesh) === coordinateSource(mesh)
             ? new Map(meshGeometryCache.get(mesh)) : new Map();
           candidateGeometry.set(mesh, entries); candidateSources.set(mesh, coordinateSource(mesh));
         }
-        if (entries.has(cacheKey)) return entries.get(cacheKey);
+        return entries;
+      }
+      async function geometry(mesh, cacheKey, iterator) {
+        const entries = candidateEntries(mesh);
+        if (entries.has(cacheKey)) return rememberGeometry(mesh, entries, cacheKey, entries.get(cacheKey));
         const result = await runSteps(iterator);
-        if (entries.size >= 12) entries.delete(entries.keys().next().value);
-        entries.set(cacheKey, result);
-        return result;
+        return rememberGeometry(mesh, entries, cacheKey, result);
       }
       try {
         // Prepare complete coast paths first. A mesh shared with another role
@@ -814,6 +873,14 @@ export function createBorderDrawOwner({
         for (const request of orderedRequests) {
           let mesh = request.mesh;
           if (request.coast && !interactive) {
+            // Switching to the unsimplified coastline used to discard both
+            // simplification stages. Carry only the bounded packed levels
+            // for a still-requested source, never old Path2D objects.
+            if (getPackedPaintContourMesh(mesh)) {
+              for (const level of candidateEntries(mesh).values()) {
+                if (level && meshGeometryCache.has(level)) candidateEntries(level);
+              }
+            }
             const distance = k < coastlineLodLowZoomMax ? coastlineViewSimplifyLowMinDistancePx
               : k < coastlineLodMidZoomMax ? coastlineViewSimplifyMidMinDistancePx : 0;
             if (distance > 0) mesh = await geometry(mesh,
