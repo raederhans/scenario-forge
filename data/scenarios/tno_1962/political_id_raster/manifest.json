@@ -15,7 +15,7 @@
         ],
         "zoom": 100,
         "level": -3,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 1,
@@ -25,7 +25,7 @@
         ],
         "zoom": 130,
         "level": -1,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 2,
@@ -35,7 +35,7 @@
         ],
         "zoom": 100,
         "level": 1,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 2,
@@ -45,7 +45,7 @@
         ],
         "zoom": 130,
         "level": 3,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 1.25,
@@ -55,7 +55,7 @@
         ],
         "zoom": 100,
         "level": -1,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 1.25,
@@ -65,7 +65,7 @@
         ],
         "zoom": 130,
         "level": 1,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 1.5,
@@ -75,7 +75,7 @@
         ],
         "zoom": 100,
         "level": 0,
-        "featureCount": 10451
+        "featureCount": 10458
       },
       {
         "dpr": 1.5,
@@ -85,7 +85,7 @@
         ],
         "zoom": 130,
         "level": 2,
-        "featureCount": 10451
+        "featureCount": 10458
       }
     ]
   },
@@ -195,6 +195,14 @@
       "sha256": "6193dee2a4ff43834be32489e29587be681f520081b8d2d266a9aefbb99a39a8"
     },
     {
+      "identity": "political-id-raster:v1:1396d3e39c3e7b132aba50f9f3234078526a49b8c765cc84efb9e6f353c23de8",
+      "url": "./96dc6fac9d1ac78fdb580766d2a9a781fd2745c703b4b4b852c4b201ea9eeb60.pidr.gz",
+      "byteLength": 2326508,
+      "compression": "gzip",
+      "compressedByteLength": 601125,
+      "sha256": "96dc6fac9d1ac78fdb580766d2a9a781fd2745c703b4b4b852c4b201ea9eeb60"
+    },
+    {
       "identity": "political-id-raster:v1:14110d4aac40c61c789a12119da5e817a672e1742e4e56e1b2fb8444d8054dc8",
       "url": "./54348a7a6e4c889f8ba73d3eb998ff2325d05ae77c9278caadb6779852fd5a49.pidr.gz",
       "byteLength": 1048744,
@@ -265,14 +273,6 @@
       "compression": "gzip",
       "compressedByteLength": 1197,
       "sha256": "6b90d356f55510a3f3442e7f03067b8725f70ca14bbae422d78510875eb650a7"
-    },
-    {
-      "identity": "political-id-raster:v1:1faac388dd31d383b8f4b7c98c4c457ba1078df4dbcfbd6af53814d9474b0d5c",
-      "url": "./ba7e692352d84b06c25224f0e0523f121e222d859442d51f4d828523e4c939a0.pidr.gz",
-      "byteLength": 1211144,
-      "compression": "gzip",
-      "compressedByteLength": 70640,
-      "sha256": "ba7e692352d84b06c25224f0e0523f121e222d859442d51f4d828523e4c939a0"
     },
     {
       "identity": "political-id-raster:v1:219e81a54fb1d6d1f4602fe9008265c54c7b29e71071e382a097ba7ad39ff536",
@@ -355,22 +355,6 @@
       "sha256": "2e0a91aef2e8735bb5d8cf01bd2bfa7ed5253fe9cdcfd64a599d1276183e3e03"
     },
     {
-      "identity": "political-id-raster:v1:324534969addceb4447b5e6d96b43143f87747bd4d623a01109423fd6ccf42b1",
-      "url": "./536eb68c9d6a37d41ab32f91f5c8408843f1d3f2828726ce9cd1c0c518adce12.pidr.gz",
-      "byteLength": 2846464,
-      "compression": "gzip",
-      "compressedByteLength": 740635,
-      "sha256": "536eb68c9d6a37d41ab32f91f5c8408843f1d3f2828726ce9cd1c0c518adce12"
-    },
-    {
-      "identity": "political-id-raster:v1:324786473077f8662af326128083f134872e16ae89164f776f091c27bef5b0eb",
-      "url": "./c216c2c4b740cd1da437c80874b5adb989796c485d3c3e088cf87d8e8f05f111.pidr.gz",
-      "byteLength": 2801244,
-      "compression": "gzip",
-      "compressedByteLength": 789579,
-      "sha256": "c216c2c4b740cd1da437c80874b5adb989796c485d3c3e088cf87d8e8f05f111"
-    },
-    {
       "identity": "political-id-raster:v1:3250be65ea6888d2d7496fb8fb4aae7d2a648ed8d6bc9ada2d686c947a730202",
       "url": "./f81365fe5acc55975ae3be24f248a03d3f03e900e98d2fa61b0aac0b5e0fdf2a.pidr.gz",
       "byteLength": 1048744,
@@ -433,14 +417,6 @@
       "compression": "gzip",
       "compressedByteLength": 1201,
       "sha256": "06bd81de2cbf9125851f61d6bcc11ef64e8f58407240d2a5f40d264076d99e3c"
-    },
-    {
-      "identity": "political-id-raster:v1:3aa40951194cc50f4255a272f9521e2aa71c925aa778098f41676fd1378864de",
-      "url": "./1c91f080d5ddf1669e9c58ca72675a5b55b0b4b8a9ea45d9fa2c902d866a156e.pidr.gz",
-      "byteLength": 2325652,
-      "compression": "gzip",
-      "compressedByteLength": 600676,
-      "sha256": "1c91f080d5ddf1669e9c58ca72675a5b55b0b4b8a9ea45d9fa2c902d866a156e"
     },
     {
       "identity": "political-id-raster:v1:3b0422c0b10d60b5494d2bc9eb77048f1d684b8a2311a98e63a5ad1e8d5a7b40",
@@ -571,6 +547,14 @@
       "sha256": "d3fe0b07f11c79d2a80a43df1fed956f44c8a2dac7dbb15841ed0bae010d156e"
     },
     {
+      "identity": "political-id-raster:v1:4cdcace0c0d695960b281d56b6738acdfadaacd0bc9ba7838b8053282a06808e",
+      "url": "./72e12133b3b935d8884770f570ff5a57f050805376d05306b435b498f88ea870.pidr.gz",
+      "byteLength": 2099184,
+      "compression": "gzip",
+      "compressedByteLength": 417648,
+      "sha256": "72e12133b3b935d8884770f570ff5a57f050805376d05306b435b498f88ea870"
+    },
+    {
       "identity": "political-id-raster:v1:508836f3f33986f33165fc402a2169b88bc712a587a96e6edd5006cec8fdb6f9",
       "url": "./7b2eb5854330149ab126d48acbb7b44b64c54996e04d28903961e6ecd1571d11.pidr.gz",
       "byteLength": 1295356,
@@ -635,6 +619,22 @@
       "sha256": "755336779334fbd19e373e7f5f5fa1b83953f81005b363e1ed50f8037ddd4052"
     },
     {
+      "identity": "political-id-raster:v1:5b904cdcfadb65c8b96bbc80d3b4cf8fcc75d47f6bd9c9f46b902068fc6c999a",
+      "url": "./12fe9db98ad7accc46fb5cc30e2eecda428287bcb7891a66c021ed7d4284949f.pidr.gz",
+      "byteLength": 2802364,
+      "compression": "gzip",
+      "compressedByteLength": 790245,
+      "sha256": "12fe9db98ad7accc46fb5cc30e2eecda428287bcb7891a66c021ed7d4284949f"
+    },
+    {
+      "identity": "political-id-raster:v1:5be23ca4394f6c00d1770e0631254b99eae777fa63825ba421e884f0a74dbcc5",
+      "url": "./137413268caf0846d5639b0248102af59d594ed08f0a3fe8586c3335cf2b9c3c.pidr.gz",
+      "byteLength": 1185096,
+      "compression": "gzip",
+      "compressedByteLength": 59662,
+      "sha256": "137413268caf0846d5639b0248102af59d594ed08f0a3fe8586c3335cf2b9c3c"
+    },
+    {
       "identity": "political-id-raster:v1:5c5d5023a5eb95010500259bb9ee3669a850878b32cbb37726c32e0159f94cdc",
       "url": "./106f953d73a2238479629973e03b68ce6622a25fca0ff7f0abd535b87262a490.pidr.gz",
       "byteLength": 1058072,
@@ -697,6 +697,14 @@
       "compression": "gzip",
       "compressedByteLength": 304220,
       "sha256": "0d86e531a30debdcc3c0d7e5ea465eb6c54a556a53b9497d9c79daeab096b9b7"
+    },
+    {
+      "identity": "political-id-raster:v1:63f3d1792e00c0aa0b771ca094464adc950e63273b8a00341c721c99bf23f413",
+      "url": "./fc47f566d49c81b175cdf39905058af02bc21773964f7e95ca4bd075b7cc65ec.pidr.gz",
+      "byteLength": 2794404,
+      "compression": "gzip",
+      "compressedByteLength": 787028,
+      "sha256": "fc47f566d49c81b175cdf39905058af02bc21773964f7e95ca4bd075b7cc65ec"
     },
     {
       "identity": "political-id-raster:v1:66c5266ca1b20f12a5e173618d1c894e002483833fb28cc9dfc28dfee6e522f9",
@@ -987,14 +995,6 @@
       "sha256": "151e87aaddf2559112ee2c35a59332db0db433e709b3ae5dfd137feada5a70e5"
     },
     {
-      "identity": "political-id-raster:v1:93ad57683f8e9de1580ce8bf7479cc67f09f63286d71f01203243f1d03aeab99",
-      "url": "./d667521c58fdc270905812715a1c02ed04b5daf9ac840acdf9aecf0eb3f9b5df.pidr.gz",
-      "byteLength": 2097272,
-      "compression": "gzip",
-      "compressedByteLength": 416659,
-      "sha256": "d667521c58fdc270905812715a1c02ed04b5daf9ac840acdf9aecf0eb3f9b5df"
-    },
-    {
       "identity": "political-id-raster:v1:948d9e05323c978b7f30a4e0c36a72c9fb7fad2ef0e8d947b8b56f5ccd12b35d",
       "url": "./abb30198ae70d08a039b35c449b83f2a182220fd12524b9139daa8ea47b18d3f.pidr.gz",
       "byteLength": 1049176,
@@ -1017,6 +1017,14 @@
       "compression": "gzip",
       "compressedByteLength": 1198,
       "sha256": "805a08664182ea750001e2274f04f32845ac73bdd00b7507e125c25dca05d37a"
+    },
+    {
+      "identity": "political-id-raster:v1:986b43826b88935cc02f5495162b10132f88dda1bc8469739359285b652b7bdb",
+      "url": "./d97ad69e0d23c4cc767a8ee864c6324a2666b31e891704c1fbd73c0cf3352229.pidr.gz",
+      "byteLength": 1822576,
+      "compression": "gzip",
+      "compressedByteLength": 330909,
+      "sha256": "d97ad69e0d23c4cc767a8ee864c6324a2666b31e891704c1fbd73c0cf3352229"
     },
     {
       "identity": "political-id-raster:v1:98980e5a6e7f0133e93cf7091664145f325c5282542a56ee8e0b5f1c96c46938",
@@ -1147,6 +1155,14 @@
       "sha256": "2d8ebb7167af16801b34bd9a968474bdd1f6208f6e561ddf2c0bc3a59fc128ba"
     },
     {
+      "identity": "political-id-raster:v1:b79d14be24691b2b1aac29ab9074f51690c81548abf2c8733aeecc08166a4f43",
+      "url": "./a95b084431f27450264d99cc9e8dfbec4b53268df19bccb268b01bd6706babc8.pidr.gz",
+      "byteLength": 2887516,
+      "compression": "gzip",
+      "compressedByteLength": 795001,
+      "sha256": "a95b084431f27450264d99cc9e8dfbec4b53268df19bccb268b01bd6706babc8"
+    },
+    {
       "identity": "political-id-raster:v1:b9d76ce69f60dfad0e386339258b5c748d6bc3b58eb2feab2da9437f863c209e",
       "url": "./33499c1a6938e671920e55b7888d45400cbd1e284942a4f4b336a548ad2b47c1.pidr.gz",
       "byteLength": 1048744,
@@ -1235,14 +1251,6 @@
       "sha256": "b0e537c7c447952e180758bd469eb5711ab1df32f7282cf9603ea18d1a647a24"
     },
     {
-      "identity": "political-id-raster:v1:c5798c04e145a847d6991dc604528ac3deb2f8e4e080a5008f65772dee99f60a",
-      "url": "./1ee7ef51dc092e193a8bfac54ccdc5b78d7193802d395974e019b5f25b9f89fa.pidr.gz",
-      "byteLength": 1820732,
-      "compression": "gzip",
-      "compressedByteLength": 330024,
-      "sha256": "1ee7ef51dc092e193a8bfac54ccdc5b78d7193802d395974e019b5f25b9f89fa"
-    },
-    {
       "identity": "political-id-raster:v1:c67fb803327e215603e393d2305442f60e67d35167fd8f5fb95db4717bf3c3a9",
       "url": "./cb4b48a79f65d6c3d992b42f29a863e0ccfb9ee212903a0fcf4c15b084bb0f35.pidr.gz",
       "byteLength": 1214448,
@@ -1273,14 +1281,6 @@
       "compression": "gzip",
       "compressedByteLength": 1202,
       "sha256": "e5d5148c6b18708dbff4168e1912b26f5753cb8235f9f63620dd12ee11af567f"
-    },
-    {
-      "identity": "political-id-raster:v1:c9c15ecc8b3ea7557b050a6e62635e869eb74ce655cf6ae826fa62ee365d35f9",
-      "url": "./3d8b31946c27110314236d691acf0949220dc0a2452fa209672b443b2fa69969.pidr.gz",
-      "byteLength": 2886204,
-      "compression": "gzip",
-      "compressedByteLength": 794382,
-      "sha256": "3d8b31946c27110314236d691acf0949220dc0a2452fa209672b443b2fa69969"
     },
     {
       "identity": "political-id-raster:v1:ccb544c177cc0d70b9c0b3caa391e4aed307be674d445bb1edcb1c7b12bd0c8b",
@@ -1339,6 +1339,14 @@
       "sha256": "293e00fd261b3d841710b7bbf4d49588f38761950fafbc6514a948b44092e6a5"
     },
     {
+      "identity": "political-id-raster:v1:dbec0164b6f4c985c0d1ae7027561c4f7e481159ba16fb15600c1151e09f39ce",
+      "url": "./8827dc5b1af924d979fc623f3f3ede81668fe0cfbbcdb03026009135406fe0d3.pidr.gz",
+      "byteLength": 2846464,
+      "compression": "gzip",
+      "compressedByteLength": 740639,
+      "sha256": "8827dc5b1af924d979fc623f3f3ede81668fe0cfbbcdb03026009135406fe0d3"
+    },
+    {
       "identity": "political-id-raster:v1:de383269614296bf2e68dfa61c68976d6ec393770c9394ac5634a3224f9c4725",
       "url": "./32580396248648db4b6c07cc09b9d1944daaf4c65965633390ac26371c213720.pidr.gz",
       "byteLength": 1048744,
@@ -1377,14 +1385,6 @@
       "compression": "gzip",
       "compressedByteLength": 1198,
       "sha256": "4469be1c3a27211c58ae0d6e82356342f48aeadb801ca8327322df30d5200022"
-    },
-    {
-      "identity": "political-id-raster:v1:e29fbc3d72389f885bafd544deaa146823059d5a77069a7f561a024d5eb25eb8",
-      "url": "./7cdf30b99e3e32bc1419b037113b9ed39ce27a6b7bcbc93ebf0ffceb72961567.pidr.gz",
-      "byteLength": 1183712,
-      "compression": "gzip",
-      "compressedByteLength": 58984,
-      "sha256": "7cdf30b99e3e32bc1419b037113b9ed39ce27a6b7bcbc93ebf0ffceb72961567"
     },
     {
       "identity": "political-id-raster:v1:e311808dd871526784f996ea8fd3a5ecc7b2f584c35b276d332cc7e544c18fa3",
@@ -1451,14 +1451,6 @@
       "sha256": "ac973bdcc404248215118077b0fd5a96726b16bd80a6f695fc2011ae5c361186"
     },
     {
-      "identity": "political-id-raster:v1:ec153405e4db1010f9ab75208e7da93f9684de19432ba1da8c0633e5b1d2fce6",
-      "url": "./991c4c660935bb1b498f686003291bc07c228d8e44fe3d838c48c53294ef89d7.pidr.gz",
-      "byteLength": 2793268,
-      "compression": "gzip",
-      "compressedByteLength": 786479,
-      "sha256": "991c4c660935bb1b498f686003291bc07c228d8e44fe3d838c48c53294ef89d7"
-    },
-    {
       "identity": "political-id-raster:v1:ef838876cc3bb03922714fdd7426b6bc56cf8b7e5a9356ea5144779faacc2af6",
       "url": "./08c654352bc4267a20897913926b9f406fde0ec1e722d661144cd155cb7d7a14.pidr.gz",
       "byteLength": 1048744,
@@ -1523,6 +1515,14 @@
       "sha256": "6db13f1d1613163342bd22307884f716d2e78c1cd53b1e7ca376f25794caa683"
     },
     {
+      "identity": "political-id-raster:v1:f7fb5371d4e8dadfc54e920cb877006dde20e12728361a354dcd86d3dc88935d",
+      "url": "./d291dd17da608d036ded16bc7078a74b8d869dcfc57a9e3bdfe53a426536348b.pidr.gz",
+      "byteLength": 1212720,
+      "compression": "gzip",
+      "compressedByteLength": 71376,
+      "sha256": "d291dd17da608d036ded16bc7078a74b8d869dcfc57a9e3bdfe53a426536348b"
+    },
+    {
       "identity": "political-id-raster:v1:fa52c1dc750c6bfca916b933e67712336047e806bcfb1bc7570f66ba906eecd7",
       "url": "./f1ad5ac740346f0e6a3a3817b3f0d8c1bea5ff2f29db49c7dc12f85d9aa517ef.pidr.gz",
       "byteLength": 1094140,
@@ -1566,11 +1566,11 @@
   "sources": [
     {
       "path": "data/scenarios/tno_1962/manifest.json",
-      "sha256": "0db689f02093871897817246914d9b9a693836188d4b8f98310a1e58ab828886"
+      "sha256": "abd19de05b44c0155104a39dbe7f6bf9a6395f6950229faad3e1758709ffafd4"
     },
     {
       "path": "data/scenarios/tno_1962/detail_chunks.manifest.json",
-      "sha256": "67c0c2dfb0405eb200d0ac8dd41d6d213d95db33c8377e4a26aa979347ab5c45"
+      "sha256": "a727343d97f9781d081a6f154b0923245c4babb3e38d8a17581deb2b6eca3db5"
     },
     {
       "path": "data/scenarios/tno_1962/runtime_topology.bootstrap.topo.json",
