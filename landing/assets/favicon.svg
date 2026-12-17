@@ -1,15 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <title>Scenario Forge</title>
-  <desc>Scenario Forge favicon</desc>
-  <defs>
-    <linearGradient id="g" x1="12" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#234d83" />
-      <stop offset="1" stop-color="#9a5d31" />
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="112" height="112" rx="30" fill="#f5f1ea" />
-  <rect x="22" y="22" width="84" height="84" rx="24" fill="#101928" />
-  <circle cx="46" cy="46" r="11" fill="url(#g)" />
-  <path d="M37 81c11-11 28-18 54-20" fill="none" stroke="#f4ede4" stroke-width="8" stroke-linecap="round" />
-  <path d="M37 81c11-11 28-18 54-20" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" />
+  <circle cx="24" cy="24" r="17.5" stroke="#ebb76e" stroke-width="1.7"/>
+  <path d="M10 10l14 9 14-9-9 14 9 14-14-9-14 9 9-14Z" fill="#bf8744"/>
+  <path d="M24 0l5.2 18.8L48 24l-18.8 5.2L24 48l-5.2-18.8L0 24l18.8-5.2Z" fill="#ffd891"/>
+  <path d="M24 0v24l5.2-5.2ZM48 24H24l5.2 5.2ZM24 48V24l-5.2 5.2ZM0 24h24l-5.2-5.2Z" fill="#c48742"/>
+  <path d="M24 19l5 5-5 5-5-5Z" fill="#0b131a"/>
 </svg>

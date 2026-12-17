@@ -224,6 +224,7 @@ DISPOSABLE_DIST_SUFFIXES = {".pyc", ".pyo"}
 LF_NORMALIZED_ROOT_DIST_PATHS = {
     Path("index.html"),
     Path("app.js"),
+    Path("globe.js"),
     Path("i18n.js"),
     Path("styles.css"),
 }
@@ -477,6 +478,15 @@ LANDING_PRODUCT_ASSET_PATHS = (
     "assets/favicon.png",
     "assets/favicon.svg",
     "assets/logo-mark.png",
+    "assets/fonts/dm-sans-OFL.txt",
+    "assets/fonts/dm-sans-latin-wght-normal.woff2",
+    "assets/fonts/newsreader-OFL.txt",
+    "assets/fonts/newsreader-latin-wght-italic.woff2",
+    "assets/fonts/newsreader-latin-wght-normal.woff2",
+    "assets/product-dossier.webp",
+    "assets/product-front.webp",
+    "assets/product-globe.webp",
+    "assets/product-terrain.webp",
     "assets/product-workspace.webp",
     "assets/sample-runs.json",
     "assets/social-preview.png",
@@ -738,6 +748,7 @@ PAGES_PRODUCT_INVENTORY_RULES = (
         "paths": (
             ".nojekyll",
             "app.js",
+            "globe.js",
             "i18n.js",
             "pages-dist-manifest.json",
             "styles.css",

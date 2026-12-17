@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Scenario Forge — Political map studio for alternate history</title>
-    <meta name="description" content="Redraw borders and compose political maps for alternate history and strategy games. Two browser editors: Scenario Forge and HGO Atlas." />
+    <meta name="description" content="Create political maps in your browser. Paint borders, build nations and explore six scenarios in Scenario Forge or edit the native pixel map in HGO Atlas." />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#0b100f" />
+    <meta name="theme-color" content="#080f16" />
     <link rel="canonical" href="https://raederhans.github.io/scenario-forge/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Scenario Forge" />
@@ -18,265 +18,449 @@
     <meta name="twitter:image" content="https://raederhans.github.io/scenario-forge/assets/social-preview.png" />
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="./assets/favicon.png" type="image/png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="preload" href="./assets/history-scrubber.json" as="fetch" crossorigin />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Scenario Forge, an illustrated globe with the borders of 1936" />
+    <link rel="preload" href="./assets/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/hero-atlas-poster.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/history-scrubber.json" as="fetch" fetchpriority="low" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+        <symbol id="i-cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M3 12h5m8 0h5M12 3v5m0 8v5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 12h.01"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM2.5 12h19M12 2.5q-8 9.5 0 19 8-9.5 0-19Z"/></symbol>
+        <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5.5 8.5 3l7 2.5L22 3v15.5L15.5 21l-7-2.5L2 21ZM8.5 3v15.5m7-13V21"/></symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 10l-3 3-1-4m1 4C0 8 6 5 12 5s11 3 11 7-5 7-11 7c-3 0-5-.4-7-2"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></symbol>
+        <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 5l6 6-6 6m6-6H10q-7 0-7 8"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M8 9l-3 3a5 5 0 0 0 7 7l3-3M16 15l3-3a5 5 0 0 0-7-7L9 8"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm0 4 10 5 10-5M2 16l10 5 10-5"/></symbol>
+        <symbol id="i-language" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3m3 0c0 6-4 10-9 12M4 9c2 4 4 6 7 7m1 5 5-13 5 13m-8-4h6"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.25 7L12 18l-6.25 3.5L7 14.5l-5-5 7-1Z"/></symbol>
+      </defs>
+    </svg>
     <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
 
     <header class="nav">
-      <a class="nav__brand" href="#atlas" aria-label="Scenario Forge home" data-i18n-aria-label="brandHomeLabel">
-        <img src="./assets/favicon.svg" alt="" width="22" height="22" />
-        <span>Scenario Forge</span>
+      <a class="brand" href="#atlas" aria-label="Scenario Forge home" data-i18n-aria-label="brandHomeLabel">
+        <img src="./assets/favicon.svg" width="36" height="36" alt="" />Scenario Forge
       </a>
-      <nav class="nav__products" aria-label="Products" data-i18n-aria-label="productsLabel">
-        <a href="./app/?view=guide" data-i18n="navEditor">Editor</a>
-        <a href="./hgo/" data-i18n="navHgo">HGO Atlas</a>
+      <nav class="nav__products" id="sections" aria-label="Explore" data-i18n-aria-label="productsLabel">
+        <a href="./app/?view=guide" class="nav__editor" data-i18n="navEditor">Editor</a>
+        <a href="#edit" data-i18n="navLab">Map lab</a>
+        <a href="#worlds" data-i18n="navWorlds">Scenarios</a>
+        <a href="#hgo" data-i18n="navHgo">HGO Atlas</a>
+        <a href="#showcase" data-i18n="navShowcase">Gallery</a>
       </nav>
-      <a class="nav__github" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" aria-label="Star Scenario Forge on GitHub" data-i18n-aria-label="navGithubLabel">
-        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        <span data-i18n="navGithub">Star on GitHub</span>
-      </a>
-      <button class="nav__lang" type="button" data-lang-toggle aria-label="Switch to Chinese" data-i18n-aria-label="langToggleLabel" data-i18n="langToggle">中文</button>
-      <a class="btn btn--copper btn--small nav__cta" href="./app/?view=guide" data-i18n="headerCta">Open editor</a>
+      <div class="nav__tools">
+        <button class="nav__lang" type="button" data-lang-toggle aria-label="Switch to Chinese" data-i18n-aria-label="langToggleLabel">
+          <svg class="icon icon--language" aria-hidden="true"><use href="#i-language"/></svg><span data-i18n="langToggle">中文</span>
+        </button>
+        <a class="nav__github" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" aria-label="View Scenario Forge on GitHub" data-i18n-aria-label="navGithubLabel">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+        <button type="button" class="nav__menu" data-menu aria-expanded="false" aria-controls="sections" aria-label="Menu" data-i18n-aria-label="menu"><svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon--cross" aria-hidden="true"><use href="#i-cross"/></svg></button>
+      </div>
     </header>
 
-    <main id="main">
-      <!-- One map, many states: the stage stays put while the chapters scroll over it. -->
-      <section id="atlas" class="story" data-story data-mode="history" data-style="game">
+    <main id="main" tabindex="-1">
+      <section id="atlas" class="story" data-story data-mode="history" data-style="game" data-projection="globe">
         <div class="stage" data-stage>
           <div class="stage__sea stage__sea--dark" aria-hidden="true"></div>
           <div class="stage__sea stage__sea--light" aria-hidden="true"></div>
           <div class="stage__lens" data-lens>
-          <canvas class="stage__fills" data-fills aria-hidden="true"></canvas>
-          <svg class="stage__map" data-map viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Political map of Europe, redrawn as you scroll" data-i18n-aria-label="mapLabel">
-            <defs>
-              <radialGradient id="cityGlow">
-                <stop offset="0" stop-color="#f3c690" stop-opacity=".55" />
-                <stop offset="1" stop-color="#f3c690" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <!-- Atlantropa, borders, labels, rail and cities are added as their own SVG layers by app.js. -->
-            <path class="map-coast" data-coast />
-          </svg>
+            <canvas class="stage__fills" data-fills aria-hidden="true"></canvas>
+            <svg class="stage__map" data-map viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Political map of Europe" data-i18n-aria-label="mapLabel">
+              <defs>
+                <radialGradient id="cityGlow">
+                  <stop offset="0" stop-color="#f3c690" stop-opacity=".55" />
+                  <stop offset="1" stop-color="#f3c690" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Atlantropa, borders, labels, rail and cities are added as their own SVG layers by app.js. -->
+              <path class="map-coast" data-coast />
+            </svg>
           </div>
-          <img class="stage__rcw stage__layer" src="./assets/world-rcw-1919.webp" width="1600" height="1000" alt="" />
+          <img decoding="async" fetchpriority="low" class="stage__region stage__rcw stage__layer" src="./assets/world-rcw-1919.webp" width="1600" height="1000" alt="The Russian Civil War in October 1919" data-i18n-alt="rcwAlt" />
+          <img decoding="async" fetchpriority="low" class="stage__region stage__japan stage__layer" src="./assets/hero-japan-night.webp" width="1440" height="1440" alt="Japan at night, with the roads and railways between Osaka, Nagoya and Tokyo" data-i18n-alt="japanAlt" />
           <div class="stage__vignette" aria-hidden="true"></div>
-          <div class="stage-mark stage-mark--tl" aria-hidden="true"><span>Scenario Forge</span><span data-i18n="stageMark">Europe · LAEA 52°N 10°E</span></div>
-          <div class="stage-mark stage-mark--tr" aria-hidden="true"><span data-state-family>HOI4</span><span data-state-date>1 January 1936</span></div>
-          <div class="stage__year" aria-hidden="true" data-year-numeral>1936</div>
-          <div class="stage__tip" data-paint-tip hidden></div>
-
-          <div class="scrubber" data-scrubber>
-            <button class="scrubber__play" type="button" data-play aria-label="Pause scenario comparison">
-              <span class="scrubber__icon" aria-hidden="true"></span>
-            </button>
-            <div class="scrubber__track" data-track role="slider" tabindex="0" aria-label="Year" data-i18n-aria-label="yearLabel" aria-valuemin="1936" aria-valuemax="1962" aria-valuenow="1936" aria-valuetext="1936">
-              <div class="scrubber__rail"><div class="scrubber__fill" data-fill></div></div>
-              <div class="scrubber__thumb" data-thumb></div>
-              <button type="button" class="scrubber__tick" data-tick="0" style="--at:0"><b>1936</b><small>HOI4</small></button>
-              <button type="button" class="scrubber__tick" data-tick="1" style="--at:.5"><b>1939</b><small>HOI4</small></button>
-              <button type="button" class="scrubber__tick" data-tick="2" style="--at:1"><b>1962</b><small>TNO</small></button>
-            </div>
+          <div class="stage-mark">
+            <span data-state-family>HOI4</span>
+            <span data-state-date>1 January 1936</span>
           </div>
-          <div class="stage__veil" data-stage-veil aria-hidden="true"></div>
+          <div class="stage__tip" data-paint-tip hidden></div>
         </div>
 
         <div class="chapters">
-          <article class="chapter chapter--hero" data-chapter="history">
-            <div class="caption caption--hero">
-              <h1>
-                <span data-i18n="heroTitle">Every world</span>
-                <em data-i18n="heroAccent">starts with a map.</em>
-              </h1>
-              <p data-i18n="heroBody">Drag the year slider to compare Europe’s borders at three scenario starts. Scroll down to try painting the map.</p>
-              <div class="actions">
-                <a class="btn btn--copper" href="./app/?view=guide" data-i18n="heroCta">Start creating</a>
-                <a class="btn btn--ghost" href="#edit" data-i18n="heroScroll">Scroll to explore ↓</a>
+          <article class="hero" data-chapter="history">
+            <div class="hero__space" aria-hidden="true">
+              <canvas data-sky></canvas>
+            </div>
+            <div class="hero__inner">
+              <div class="caption--hero">
+                <p class="eyebrow" data-i18n="heroKicker">Political map studio</p>
+                <h1><span data-i18n="heroTitle">Redraw</span> <em data-i18n="heroAccent">the world.</em></h1>
+                <p class="hero__intro" data-i18n="heroBody">Paint borders, build nations and explore alternate histories on a living globe. All in your browser.</p>
+                <div class="actions">
+                  <a class="btn btn--gold" href="./app/?view=guide"><span data-i18n="heroCta">Open editor</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+                  <a class="btn btn--line" href="#worlds"><svg class="icon icon--layers" aria-hidden="true"><use href="#i-layers"/></svg><span data-i18n="heroScroll">Explore scenarios</span></a>
+                </div>
+              </div>
+
+              <div class="planet">
+                <div class="planet__halo" aria-hidden="true"></div>
+                <svg class="planet__dial" viewBox="-400 -400 800 800" aria-hidden="true">
+                  <circle r="360" stroke-opacity=".42"/>
+                  <circle r="367" stroke-opacity=".55" stroke-width="6" stroke-dasharray="1 8.008"/>
+                  <circle r="370" stroke-width="13" stroke-dasharray="1 95.866"/>
+                  <circle r="390" stroke-opacity=".16" />
+                  <path d="M0-396v42M0 354v42M-396 0h42M354 0h42" stroke-opacity=".75"/>
+                  <path d="M-5-377 0-395 5-377 0-380Z" fill="currentColor" stroke="none"/>
+                </svg>
+                <canvas class="planet__globe" data-globe tabindex="0" role="img" aria-label="Globe. Drag or use the arrow keys to rotate. Home resets the view." data-i18n-aria-label="globeLabel"></canvas>
+                <div class="planet__orbit" aria-hidden="true"><i></i></div>
+                <div class="planet__tools">
+                  <button class="round" type="button" data-explore aria-haspopup="dialog" aria-label="Explore the globe" data-i18n-aria-label="exploreGlobe"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                  <button class="round" data-night type="button" aria-label="Night view" data-i18n-aria-label="night" aria-pressed="false"><svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+                  <button class="round" data-recentre type="button" aria-label="Recenter globe" data-i18n-aria-label="recenter"><svg class="icon icon--pin" aria-hidden="true"><use href="#i-pin"/></svg></button>
+                </div>
+                <div class="planet__hint">
+                  <svg class="icon icon--rotate" aria-hidden="true"><use href="#i-rotate"/></svg><span data-i18n="rotate">Drag to rotate</span>
+                  <span data-coordinates>36.0° N  /  23.0° E</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scrubber" data-scrubber>
+              <a class="scenario" data-current-project href="./app/?sample=hoi4-1936-europe-briefing&amp;view=guide">
+                <span class="scenario__index" data-i18n="currentScenario">Current scenario</span>
+                <span class="scenario__title"><span data-current-name>The Gathering Storm</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></span>
+              </a>
+              <div class="scrubber__controls">
+                <button class="scrubber__play round" type="button" data-play aria-label="Pause scenario comparison">
+                  <span class="scrubber__icon" aria-hidden="true"></span>
+                </button>
+                <div class="scrubber__line">
+                  <div class="scrubber__track" data-track role="slider" tabindex="0" aria-label="Scenario year" data-i18n-aria-label="yearLabel" aria-valuemin="1936" aria-valuemax="1962" aria-valuenow="1936" aria-valuetext="1936 HOI4">
+                    <div class="scrubber__rail"><div class="scrubber__fill" data-fill></div></div>
+                    <div class="scrubber__thumb" data-thumb></div>
+                  </div>
+                  <button type="button" class="scrubber__tick is-current" data-tick="0" style="--at:0"><b>1936</b> <small>HOI4</small></button>
+                  <button type="button" class="scrubber__tick" data-tick="1" style="--at:.5"><b>1939</b> <small>HOI4</small></button>
+                  <button type="button" class="scrubber__tick" data-tick="2" style="--at:1"><b>1962</b> <small>TNO</small></button>
+                </div>
+              </div>
+              <div class="projections" data-projections role="group" aria-label="Map view" data-i18n-aria-label="projection">
+                <button type="button" data-projection-option="globe" aria-pressed="true"><svg class="icon icon--globe" aria-hidden="true"><use href="#i-globe"/></svg><span data-i18n="globe">Globe</span></button>
+                <button type="button" data-projection-option="map" aria-pressed="false"><svg class="icon icon--map" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="flat">Map</span></button>
               </div>
             </div>
           </article>
-
-          <article id="edit" class="chapter" data-chapter="edit">
+          <article class="chapter" id="edit" data-chapter="edit">
             <div class="caption">
-              <p class="caption__index" data-i18n="editIndex">01 · Borders &amp; ownership</p>
-              <h2 data-i18n="editTitle">Paint it. Right here.</h2>
-              <p data-i18n="editBody">Pick a colour and click a country. In the editor, paint individual provinces to change ownership. You can undo and redo your edits.</p>
-              <div class="palette" role="radiogroup" aria-label="Paint colours" data-i18n-aria-label="paintPalette" data-swatches></div>
-              <div class="paint-tools">
-                <button type="button" class="chip-button" data-paint-undo disabled data-i18n="paintUndo">Undo</button>
-                <button type="button" class="chip-button" data-paint-reset disabled data-i18n="paintReset">Reset</button>
-                <span class="paint-count" data-paint-count aria-live="polite">0 countries repainted</span>
+              <p class="eyebrow" data-i18n="editIndex">01 / Map lab</p>
+              <h2 data-i18n="editTitle">Make it yours.</h2>
+              <p data-i18n="editBody">Choose a colour, then paint a country on the 1936 map. Take your colours into the editor with a project file.</p>
+              <p role="status" data-map-status data-i18n="mapUnavailable" hidden>The interactive map couldn’t load. The editor and projects are still available.</p>
+              <div class="paint" data-interactive>
+                <div class="palette" role="radiogroup" aria-label="Paint colours" data-i18n-aria-label="paintPalette" data-swatches></div>
+                <div class="paint__row">
+                  <select data-country aria-label="Country to paint" data-i18n-aria-label="paintCountry"></select>
+                  <button class="round" type="button" data-paint-undo disabled aria-label="Undo" data-i18n-aria-label="paintUndo"><svg class="icon icon--undo" aria-hidden="true"><use href="#i-undo"/></svg></button>
+                  <button class="round" type="button" data-paint-redo disabled aria-label="Redo" data-i18n-aria-label="paintRedo"><svg class="icon icon--redo" aria-hidden="true"><use href="#i-redo"/></svg></button>
+                  <button class="round" type="button" data-paint-reset disabled aria-label="Reset" data-i18n-aria-label="paintReset"><svg class="icon icon--reset" aria-hidden="true"><use href="#i-reset"/></svg></button>
+                </div>
+                <div class="paint__styles" role="radiogroup" aria-label="Preview style" data-i18n-aria-label="stylePicker">
+                  <button type="button" role="radio" aria-checked="true" data-style-option="game" data-i18n="styleGame">Political</button>
+                  <button type="button" role="radio" aria-checked="false" data-style-option="atlas" data-i18n="styleAtlas">Paper atlas</button>
+                  <button type="button" role="radio" aria-checked="false" data-style-option="ink" data-i18n="styleInk">Night ink</button>
+                </div>
+                <div class="paint__actions">
+                  <button class="btn btn--gold" type="button" data-save-paint><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="savePaint">Save project</span></button>
+                  <span data-paint-count aria-live="polite"></span>
+                </div>
+                <div class="paint__status" role="status" data-save-status hidden>
+                  <span></span>
+                  <a class="text-link" href="./app/?view=guide" data-i18n="heroCta">Open editor</a>
+                </div>
               </div>
-              <ul class="feature-list" data-i18n-list="editItems"><li>Province ownership</li><li>Quick fill by admin level</li><li>Register new countries and capitals</li><li>Releasable country borders</li><li>Preset defensive lines</li><li>Box and lasso selection</li></ul>
+              <a class="text-link map-fallback" href="./app/?sample=hoi4-1936-europe-briefing&amp;view=guide"><span data-i18n="open1936">Open the 1936 sample</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
             </div>
           </article>
 
-          <article class="chapter chapter--steps" data-chapter="style" style="--steps:3">
-            <div class="caption caption--sticky">
-              <p class="caption__index" data-i18n="styleIndex">02 · Cartography</p>
-              <h2 data-i18n="styleTitle">Same borders. A different atlas.</h2>
-              <p data-i18n="styleBody">Swap palettes, borders, labels and relief, and the whole map changes character at once.</p>
-              <div class="segmented" role="radiogroup" aria-label="Map style" data-i18n-aria-label="stylePicker">
-                <button type="button" role="radio" aria-checked="true" data-style-option="game" data-i18n="styleGame">Game colours</button>
-                <button type="button" role="radio" aria-checked="false" data-style-option="atlas" data-i18n="styleAtlas">Printed atlas</button>
-                <button type="button" role="radio" aria-checked="false" data-style-option="ink" data-i18n="styleInk">Night ink</button>
+          <article class="chapter" id="layers" data-chapter="context">
+            <div class="caption">
+              <p class="eyebrow" data-i18n="contextIndex">02 / Data layers</p>
+              <h2 data-i18n="contextTitle">Follow the rails.</h2>
+              <p data-i18n="contextBody">Trace the lines between European cities. In the editor, layer roads and ports over the terrain or colour regions by population, factories and resources.</p>
+              <div class="layer-toggles" data-interactive>
+                <button type="button" data-layer="rail" aria-pressed="true"><i></i><span data-i18n="rail">Railways</span></button>
+                <button type="button" data-layer="cities" aria-pressed="true"><i></i><span data-i18n="cities">Cities</span></button>
               </div>
-              <ul class="feature-list" data-i18n-list="styleItems"><li>Palettes and borders</li><li>Map text and curved text</li><li>Labels along lines</li><li>Historical and modern place names</li><li>Automatic country names</li><li>Terrain and legends</li></ul>
+              <a class="text-link" href="./app/?sample=modern-world-japan-corridor&amp;view=guide"><span data-i18n="openJapan">Explore Japan’s transport network</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
             </div>
           </article>
 
-          <article class="chapter chapter--steps" data-chapter="context" style="--steps:2">
-            <div class="caption caption--sticky">
-              <p class="caption__index" data-i18n="contextIndex">03 · Context &amp; data</p>
-              <h2 data-i18n="contextTitle">Real networks under your story.</h2>
-              <p data-i18n="contextBody">Explore roads, rail and resources in China, France, Germany, India, Japan, Russia, the UK and the US. In historical scenarios, colour the map by starting population, factories or resources.</p>
-              <ul class="feature-list" data-i18n-list="contextItems"><li>Roads</li><li>Rail</li><li>Airports</li><li>Ports</li><li>Energy</li><li>Industrial zones</li><li>Logistics hubs</li><li>Mineral resources</li><li>Population heatmap</li><li>Human development</li><li>Governance indicators</li><li>Night lights, 1930s and 2016</li><li>Ocean depth</li></ul>
-              <p class="caption__note" data-i18n="contextNote">Shown here: Europe's main railways and largest cities.</p>
-            </div>
-          </article>
-
-          <article class="chapter chapter--steps" data-chapter="worlds" style="--steps:6">
-            <div class="caption caption--sticky">
-              <p class="caption__index" data-i18n="worldsIndex">04 · Starting worlds</p>
-              <h2 data-i18n="worldsTitle">Start with these six sample projects.</h2>
-              <p data-i18n="worldsBody">Each one opens as a ready project: keep editing, or export PNG or JPG at up to 4× resolution.</p>
-              <ol class="worlds" aria-label="Starting worlds" data-i18n-aria-label="worldsPicker">
+          <article class="chapter chapter--worlds" id="worlds" data-chapter="worlds">
+            <div class="caption">
+              <p class="eyebrow" data-i18n="worldsIndex">03 / Scenario library</p>
+              <h2 data-i18n="worldsTitle">Choose a starting point.</h2>
+              <p data-i18n="worldsBody">Preview a map, open it in the editor or download the project.</p>
+              <ol class="worlds" aria-label="Sample projects" data-i18n-aria-label="worldsPicker">
                 <li class="world" data-world="blank" data-sample-project-id="blank-base-starter" data-sample-scenario="blank_base">
                   <button type="button" class="world__pick"><span class="world__index">01</span><b data-i18n="worldBlankName">Blank Map</b><small data-i18n="worldBlankBody">Every subdivision drawn, none yet claimed.</small></button>
-                  <span class="world__links"><a href="./app/?sample=blank-base-starter&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/blank-base-starter.project.json" download data-sample-project-list-link data-sample-scenario="blank_base" data-i18n="worldDownload">Download</a></span>
+                  <span class="world__links"><a href="./app/?sample=blank-base-starter&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/blank-base-starter.project.json" download data-sample-project-list-link data-sample-scenario="blank_base" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
                 <li class="world" data-world="modern" data-sample-project-id="modern-world-japan-corridor" data-sample-scenario="modern_world">
-                  <button type="button" class="world__pick"><span class="world__index">02</span><b data-i18n="worldModernName">Modern World · 2026</b><small data-i18n="worldModernBody">Today's borders, with a sample transport corridor in Japan.</small></button>
-                  <span class="world__links"><a href="./app/?sample=modern-world-japan-corridor&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/modern-world-japan-corridor.project.json" download data-sample-project-list-link data-sample-scenario="modern_world" data-i18n="worldDownload">Download</a></span>
+                  <button type="button" class="world__pick"><span class="world__index">02</span><b data-i18n="worldModernName">Modern World · 2026</b><small data-i18n="worldModernBody">Today's borders and a transport corridor in Japan.</small></button>
+                  <span class="world__links"><a href="./app/?sample=modern-world-japan-corridor&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/modern-world-japan-corridor.project.json" download data-sample-project-list-link data-sample-scenario="modern_world" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
                 <li class="world" data-world="1936" data-sample-project-id="hoi4-1936-europe-briefing" data-sample-scenario="hoi4_1936">
-                  <button type="button" class="world__pick"><span class="world__index">03</span><b data-i18n="world1936Name">HOI4 · 1936</b><small data-i18n="world1936Body">Europe on the first day of the game.</small></button>
-                  <span class="world__links"><a href="./app/?sample=hoi4-1936-europe-briefing&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/hoi4-1936-europe-briefing.project.json" download data-sample-project-list-link data-sample-scenario="hoi4_1936" data-i18n="worldDownload">Download</a></span>
+                  <button type="button" class="world__pick"><span class="world__index">03</span><b data-i18n="world1936Name">HOI4 · 1936</b><small data-i18n="world1936Body">Europe on 1 January, three years before the war.</small></button>
+                  <span class="world__links"><a href="./app/?sample=hoi4-1936-europe-briefing&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/hoi4-1936-europe-briefing.project.json" download data-sample-project-list-link data-sample-scenario="hoi4_1936" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
                 <li class="world" data-world="1939" data-sample-project-id="hoi4-1939-europe-switch" data-sample-scenario="hoi4_1939">
-                  <button type="button" class="world__pick"><span class="world__index">04</span><b data-i18n="world1939Name">HOI4 · 1939</b><small data-i18n="world1939Body">14 August 1939, on the eve of war.</small></button>
-                  <span class="world__links"><a href="./app/?sample=hoi4-1939-europe-switch&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/hoi4-1939-europe-switch.project.json" download data-sample-project-list-link data-sample-scenario="hoi4_1939" data-i18n="worldDownload">Download</a></span>
+                  <button type="button" class="world__pick"><span class="world__index">04</span><b data-i18n="world1939Name">HOI4 · 1939</b><small data-i18n="world1939Body">Europe on 14 August, on the eve of war.</small></button>
+                  <span class="world__links"><a href="./app/?sample=hoi4-1939-europe-switch&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/hoi4-1939-europe-switch.project.json" download data-sample-project-list-link data-sample-scenario="hoi4_1939" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
                 <li class="world" data-world="1962" data-sample-project-id="tno-1962-atlantropa-briefing" data-sample-scenario="tno_1962">
-                  <button type="button" class="world__pick"><span class="world__index">05</span><b data-i18n="world1962Name">TNO · 1962</b><small data-i18n="world1962Body">The New Order, and a Mediterranean half drained by Atlantropa.</small></button>
-                  <span class="world__links"><a href="./app/?sample=tno-1962-atlantropa-briefing&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/tno-1962-atlantropa-briefing.project.json" download data-sample-project-list-link data-sample-scenario="tno_1962" data-i18n="worldDownload">Download</a></span>
+                  <button type="button" class="world__pick"><span class="world__index">05</span><b data-i18n="world1962Name">TNO · 1962</b><small data-i18n="world1962Body">An alternate Europe with a half-drained Mediterranean.</small></button>
+                  <span class="world__links"><a href="./app/?sample=tno-1962-atlantropa-briefing&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/tno-1962-atlantropa-briefing.project.json" download data-sample-project-list-link data-sample-scenario="tno_1962" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
                 <li class="world" data-world="rcw" data-sample-project-id="rcw-1919-civil-war-briefing" data-sample-scenario="rcw_1919">
-                  <button type="button" class="world__pick"><span class="world__index">06</span><b data-i18n="worldRcwName">Russian Civil War · 1919</b><small data-i18n="worldRcwBody">At the height of the White advance in October 1919, this regional scenario covers only the former Russian Empire and its neighbours.</small></button>
-                  <span class="world__links"><a href="./app/?sample=rcw-1919-civil-war-briefing&view=guide" data-sample-project-open-link data-i18n="worldOpen">Open</a><a href="./assets/sample-projects/rcw-1919-civil-war-briefing.project.json" download data-sample-project-list-link data-sample-scenario="rcw_1919" data-i18n="worldDownload">Download</a></span>
+                  <button type="button" class="world__pick"><span class="world__index">06</span><b data-i18n="worldRcwName">Russian Civil War · 1919</b><small data-i18n="worldRcwBody">The former Russian Empire and its neighbours, October 1919.</small></button>
+                  <span class="world__links"><a href="./app/?sample=rcw-1919-civil-war-briefing&amp;view=guide" data-sample-project-open-link><span data-i18n="worldOpen">Open</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a><a href="./assets/sample-projects/rcw-1919-civil-war-briefing.project.json" download data-sample-project-list-link data-sample-scenario="rcw_1919" data-i18n-aria-label="worldDownload" aria-label="Download project"><svg class="icon icon--download" aria-hidden="true"><use href="#i-download"/></svg></a></span>
                 </li>
               </ol>
             </div>
           </article>
-          <div class="chapter chapter--outro" data-chapter="outro" aria-hidden="true"></div>
         </div>
+
+        <dialog class="globe-viewer" data-globe-viewer aria-label="Explore the globe" data-i18n-aria-label="exploreGlobe">
+          <header>
+            <div class="brand"><img src="./assets/favicon.svg" width="32" height="32" alt="" /><span>Scenario Forge</span></div>
+            <div class="destinations" role="group" aria-label="Fly to a region" data-i18n-aria-label="destinations">
+              <button type="button" data-lon="18" data-lat="49" data-i18n="europe">Europe</button>
+              <button type="button" data-lon="114" data-lat="32" data-i18n="eastAsia">East Asia</button>
+              <button type="button" data-lon="147" data-lat="-22" data-i18n="oceania">Oceania</button>
+              <button type="button" data-lon="-100" data-lat="42" data-i18n="northAmerica">North America</button>
+              <button type="button" data-lon="-60" data-lat="-18" data-i18n="southAmerica">South America</button>
+              <button type="button" data-lon="22" data-lat="2" data-i18n="africa">Africa</button>
+            </div>
+            <form method="dialog">
+              <button type="button" class="round" data-share-view aria-label="Copy link to this view" data-i18n-aria-label="shareView"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+              <button type="submit" class="round" aria-label="Close" data-i18n-aria-label="close"><svg class="icon icon--cross" aria-hidden="true"><use href="#i-cross"/></svg></button>
+            </form>
+          </header>
+          <div class="globe-viewer__stage">
+            <div class="globe-viewer__share" role="status">
+              <span hidden data-i18n="viewCopied">Link copied</span>
+              <input hidden type="text" readonly aria-label="Link to this view" data-i18n-aria-label="viewLink" />
+            </div>
+          </div>
+        </dialog>
       </section>
 
-      <!-- HGO Atlas: the vector stage hands over to the native pixel map. -->
       <section id="hgo" class="hgo" data-hgo>
-        <div class="hgo__stage">
-          <div class="hgo__camera" data-camera>
-            <img class="hgo__world" data-hgo-world alt="" decoding="async" />
-            <img class="hgo__detail" data-hgo-detail alt="" decoding="async" />
-          </div>
-          <div class="hgo__shade" aria-hidden="true"></div>
-          <div class="stage-mark stage-mark--tl" aria-hidden="true"><span data-i18n="hgoEyebrow">HGO Atlas</span><span data-i18n="hgoMark">Also in the studio</span></div>
-          <div class="hgo__readout" aria-hidden="true">
-            <span><span data-i18n="hgoZoom">zoom</span> <b data-zoom>×0.31</b></span>
-            <span>x <b data-px>2560</b> · y <b data-py>1280</b></span>
-          </div>
+        <div class="hgo__inner">
           <div class="hgo__copy">
-            <article class="hgo__step is-active" data-step="0">
-              <h2 data-i18n="hgoTitle1">One mod. One enormous map.</h2>
-              <p data-i18n="hgoBody1">A dedicated editor for the 1936 world of the Historic Geographical Overhaul mod: repaint states, shift ownership and cores, rename regions, export the full map.</p>
-            </article>
-            <article class="hgo__step" data-step="1">
-              <h2 data-i18n="hgoTitle2">Down to the pixel.</h2>
-              <p data-i18n="hgoBody2">Provinces stay exactly as the mod draws them — 5120 × 2560, pixel for pixel.</p>
-              <a class="btn btn--copper" href="./hgo/" data-i18n="hgoCta">Open HGO Atlas</a>
-            </article>
+            <p class="eyebrow" data-i18n="hgoMark">04 / Pixel editor</p>
+            <h2 data-i18n="navHgo">HGO Atlas</h2>
+            <p data-i18n="hgoBody">Edit the 1936 world of the Historic Geographical Overhaul mod at its native 5120 × 2560 resolution. Repaint states, shift ownership and cores, then export the whole map as a PNG.</p>
+            <dl class="hgo__counters">
+              <div><dt data-i18n="hgoStates">states</dt><dd data-count="states">11,894</dd></div>
+              <div><dt data-i18n="hgoSea">sea states</dt><dd data-count="water_states">924</dd></div>
+              <div><dt data-i18n="hgoProvinces">provinces</dt><dd data-count="provinces">20,782</dd></div>
+            </dl>
+            <a class="btn btn--gold" href="./hgo/"><span data-i18n="hgoCta">Open HGO Atlas</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <p class="fine" data-i18n="hgoRequirement">Requires WebGL 2. Uses its own project files.</p>
           </div>
-          <dl class="hgo__counters">
-            <div><dt data-i18n="hgoStates">states</dt><dd data-count="states">11,894</dd></div>
-            <div><dt data-i18n="hgoSea">sea states</dt><dd data-count="water_states">924</dd></div>
-            <div><dt data-i18n="hgoProvinces">provinces</dt><dd data-count="provinces">20,782</dd></div>
-          </dl>
-          <div class="hgo__veil" data-hgo-veil aria-hidden="true"></div>
+          <div class="hgo__preview">
+            <div class="hgo__stage">
+              <div class="hgo__camera" data-camera>
+                <img class="hgo__world" src="./assets/hgo-world.webp" data-hgo-world alt="" loading="lazy" decoding="async" />
+                <img class="hgo__detail" src="./assets/hgo-europe.webp" data-hgo-detail alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="hgo__readout" aria-hidden="true"><span>HGO / 1936</span><span data-zoom></span></div>
+              <div class="reticle" aria-hidden="true"></div>
+            </div>
+            <div class="hgo__controls" hidden>
+              <button type="button" data-zoom-stop="0" data-i18n="hgoWorld">World</button>
+              <input type="range" min="0" max="100" step="1" value="50" aria-label="Map zoom" data-i18n-aria-label="hgoZoom" />
+              <button type="button" data-zoom-stop="100" data-i18n="hgoDetail">Pixels</button>
+            </div>
+          </div>
         </div>
       </section>
 
       <section id="showcase" class="showcase">
+        <p class="eyebrow" data-i18n="showcaseIndex">05 / Gallery</p>
         <h2 data-i18n="showcaseTitle">Inside the editor</h2>
         <div class="showcase__grid">
           <figure>
-            <img src="./assets/showcase-map-modes.webp" width="2000" height="760" loading="lazy" alt="Two views of the same part of Europe in HOI4 1939, coloured by country and by faction." data-i18n-alt="mapModesAlt" />
+            <div class="compare" data-compare>
+              <img src="./assets/showcase-map-modes.webp" width="2000" height="760" loading="lazy" alt="Two views of the same part of Europe in HOI4 1939, coloured by country and by faction." data-i18n-alt="mapModesAlt" />
+              <div class="compare__controls">
+                <input type="range" min="0" max="100" value="50" aria-label="Country view, percent" data-i18n-aria-label="compareLabel" />
+                <i aria-hidden="true"><svg viewBox="0 0 32 20"><path d="m10 4-6 6 6 6M22 4l6 6-6 6"/></svg></i>
+                <button type="button" data-split="100" data-i18n="countries">Countries</button>
+                <button type="button" data-split="0" data-i18n="factions">Factions</button>
+                <button type="button" class="round" data-expand aria-label="Expand both maps" data-i18n-aria-label="expandBoth"><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></button>
+              </div>
+            </div>
             <figcaption>
-              <span data-i18n="mapModesCaption">Switch between countries and factions in HOI4 1939. Only the display changes.</span>
-              <a href="./app/?sample=hoi4-1939-europe-switch&amp;view=guide" data-i18n="open1939">Open the 1939 sample</a>
+              <span data-i18n="mapModesCaption">Drag the divider to compare countries and factions in HOI4 1939.</span>
+              <a class="text-link" href="./app/?sample=hoi4-1939-europe-switch&amp;view=guide"><span data-i18n="open1939">Open the 1939 sample</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
             </figcaption>
           </figure>
           <figure>
-            <img src="./assets/showcase-labels-lines.webp" width="1600" height="1000" loading="lazy" alt="Europe on the eve of war in HOI4 1939, with the Maginot and Stalin lines and curved map lettering." data-i18n-alt="labelsLinesAlt" />
+            <button type="button" class="shot" data-expand><img src="./assets/showcase-labels-lines.webp" width="1600" height="1000" loading="lazy" alt="Europe on the eve of war in HOI4 1939, with the Maginot and Stalin lines and curved map lettering." data-i18n-alt="labelsLinesAlt" /><span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
             <figcaption>
               <span data-i18n="labelsLinesCaption">Add the scenario’s preset defensive lines, then letter the map with your own curved text.</span>
-              <a href="./app/?sample=hoi4-1939-europe-switch&amp;view=guide" data-i18n="open1939">Open the 1939 sample</a>
+              <a class="text-link" href="./app/?sample=hoi4-1939-europe-switch&amp;view=guide"><span data-i18n="open1939">Open the 1939 sample</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
             </figcaption>
           </figure>
           <figure>
-            <img src="./assets/showcase-scenario-data.webp" width="1600" height="1000" loading="lazy" alt="A HOI4 1936 map shaded by starting factory count, with a legend for the colour scale." data-i18n-alt="scenarioDataAlt" />
+            <button type="button" class="shot" data-expand><img src="./assets/showcase-scenario-data.webp" width="1600" height="1000" loading="lazy" alt="A HOI4 1936 map shaded by starting factory count, with a legend for the colour scale." data-i18n-alt="scenarioDataAlt" /><span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
             <figcaption>
               <span data-i18n="scenarioDataCaption">Compare factory counts at the start of HOI4 1936 using the colours in the legend.</span>
-              <a href="./app/?sample=hoi4-1936-europe-briefing&amp;view=guide" data-i18n="open1936">Open the 1936 sample</a>
+              <a class="text-link" href="./app/?sample=hoi4-1936-europe-briefing&amp;view=guide"><span data-i18n="open1936">Open the 1936 sample</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="faq" class="closing">
-        <div class="closing__inner">
-          <div class="closing__lead" data-reveal>
-            <h2 data-i18n="ctaTitle">Your next world is waiting.</h2>
-            <div class="actions">
-              <a class="btn btn--copper" href="./app/?view=guide" data-i18n="ctaPrimary">Start creating</a>
-              <a class="btn btn--ghost" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer" data-i18n="ctaGithub">View on GitHub</a>
-            </div>
+      <section class="guides" id="guides">
+        <div class="guides__copy">
+          <p class="eyebrow" data-i18n="guidesIndex">06 / Editor tour</p>
+          <h2 id="guides-title" data-i18n="guidesTitle">Beyond borders.</h2>
+          <p data-i18n="guidesBody">Five views of one 1936 project, from the first brushstroke to the top of the Himalayas.</p>
+          <div class="guide-list" role="tablist" aria-labelledby="guides-title">
+            <button type="button" role="tab" id="tab-workspace" aria-controls="tour-workspace" data-i18n="tabWorkspace" aria-selected="true">Map</button>
+            <button type="button" role="tab" id="tab-globe" aria-controls="tour-globe" data-i18n="tabGlobe" aria-selected="false">Globe</button>
+            <button type="button" role="tab" id="tab-terrain" aria-controls="tour-terrain" data-i18n="tabTerrain" aria-selected="false">Terrain</button>
+            <button type="button" role="tab" id="tab-dossier" aria-controls="tour-dossier" data-i18n="tabDossier" aria-selected="false">Dossier</button>
+            <button type="button" role="tab" id="tab-front" aria-controls="tour-front" data-i18n="tabFront" aria-selected="false">Forces</button>
           </div>
-          <figure class="closing__window" data-reveal>
-            <img src="./assets/product-workspace.webp" width="3200" height="1800" loading="lazy" decoding="async" alt="The Scenario Forge editor: TNO 1962 Europe with the colour library and paint tools" data-i18n-alt="ctaShotAlt" />
+        </div>
+        <div class="guide-views">
+          <figure id="tour-workspace" role="tabpanel" aria-labelledby="tab-workspace">
+            <button type="button" class="shot" data-expand>
+              <img src="./assets/product-workspace.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The 1936 project in the editor, with France selected and its country inspector open." data-i18n-alt="shotWorkspace" />
+              <span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
+            <figcaption>
+              <span data-i18n="tourWorkspace">France in teal, Germany in red. Both colours came from a project saved in the map lab.</span>
+              <a class="text-link" href="./app/?view=guide"><span data-i18n="heroCta">Open editor</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </figcaption>
           </figure>
-          <div class="closing__faq" data-reveal>
-            <h2 data-i18n="faqTitle">Good to know.</h2>
-            <article>
-              <h3 data-i18n="faqOneQuestion">Where are my projects saved?</h3>
+          <figure id="tour-globe" role="tabpanel" aria-labelledby="tab-globe">
+            <button type="button" class="shot" data-expand>
+              <img src="./assets/product-globe.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The same project in cinema mode with a storm over the Atlantic and city lights in Asia." data-i18n-alt="shotGlobe" />
+              <span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
+            <figcaption>
+              <span data-i18n="tourGlobe">Choose Bake Globe, then enter cinema mode to watch the sun set over your map.</span>
+              <a class="text-link" href="https://github.com/raederhans/scenario-forge/blob/main/docs/globe_terrain_features.zh-CN.md"><span data-i18n="globeGuide">Globe guide (中文)</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure id="tour-terrain" role="tabpanel" aria-labelledby="tab-terrain">
+            <button type="button" class="shot" data-expand>
+              <img src="./assets/product-terrain.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The terrain camera looking over the Himalayas in the 1936 scenario." data-i18n-alt="shotTerrain" />
+              <span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
+            <figcaption>
+              <span data-i18n="tourTerrain">Jump to the Himalayas in terrain view. Change the tilt and height scale to follow the ridgeline.</span>
+              <a class="text-link" href="https://github.com/raederhans/scenario-forge/blob/main/docs/globe_terrain_features.zh-CN.md"><span data-i18n="terrainGuide">Terrain guide (中文)</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure id="tour-dossier" role="tabpanel" aria-labelledby="tab-dossier">
+            <button type="button" class="shot" data-expand>
+              <img src="./assets/product-dossier.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The French Republic’s country dossier, with party support and starting industry." data-i18n-alt="shotDossier" />
+              <span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
+            <figcaption>
+              <span data-i18n="tourDossier">Open France’s dossier to read its history, appoint a leader or adjust national policies.</span>
+              <a class="text-link" href="https://github.com/raederhans/scenario-forge/blob/main/docs/country-dossier.zh-CN.md"><span data-i18n="dossierGuide">Dossier guide (中文)</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </figcaption>
+          </figure>
+          <figure id="tour-front" role="tabpanel" aria-labelledby="tab-front">
+            <button type="button" class="shot" data-expand>
+              <img src="./assets/product-front.webp" width="1600" height="900" loading="lazy" decoding="async" alt="France’s opening divisions with the command chain and a front on the German border." data-i18n-alt="shotFront" />
+              <span><svg class="icon icon--expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </button>
+            <figcaption>
+              <span data-i18n="tourFront">Load the opening roster, trace the French–German border and select divisions to assign to the front.</span>
+              <a class="text-link" href="https://github.com/raederhans/scenario-forge/blob/main/docs/divisions-and-frontlines.zh-CN.md"><span data-i18n="frontGuide">Forces guide (中文)</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2 data-i18n="faqTitle">Good to know.</h2>
+        <div>
+            <details>
+              <summary data-i18n="faqOneQuestion">Where are my projects saved?</summary>
               <p data-i18n="faqOneAnswer">Project files are saved on your computer. You can also recover an autosaved draft in your browser.</p>
-            </article>
-            <article>
-              <h3 data-i18n="faqThreeQuestion">How do I share a map or project?</h3>
+            </details>
+            <details>
+              <summary data-i18n="faqThreeQuestion">How do I share a map or project?</summary>
               <p><span data-i18n="faqThreeAnswer">Export a PNG or JPG at up to 4× resolution. To share an editable project, host its file at a public HTTPS address, then generate a share link. Map data comes from open sources including Natural Earth, geoBoundaries and OpenStreetMap. Credit them as their licences require. Mod assets follow their respective terms.</span>
                 <a href="https://github.com/raederhans/scenario-forge/blob/main/data/source_ledger.json" target="_blank" rel="noreferrer" data-i18n="faqSourcesLink">See all data sources</a></p>
-            </article>
-            <article>
-              <h3 data-i18n="faqTwoQuestion">How are the two editors different?</h3>
+            </details>
+            <details>
+              <summary data-i18n="faqTwoQuestion">How are the two editors different?</summary>
               <p data-i18n="faqTwoAnswer">Scenario Forge edits maps across different scenarios. HGO Atlas edits the mod’s pixel map state by state and requires a browser with WebGL 2 support. Each editor uses its own project file format.</p>
-            </article>
-          </div>
+            </details>
+        </div>
+      </section>
+      <section class="closing">
+        <picture>
+          <source media="(max-width: 1100px)" srcset="./assets/hero-atlas-1962-small.webp" />
+          <img class="closing__map" src="./assets/hero-atlas-1962.webp" alt="" loading="lazy" decoding="async" />
+        </picture>
+        <img src="./assets/favicon.svg" width="56" height="56" alt="" />
+        <h2 data-i18n="ctaTitle">Your turn to draw.</h2>
+        <div class="actions">
+          <a class="btn btn--gold" href="./app/?view=guide"><span data-i18n="heroCta">Open editor</span><svg class="icon icon--external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a class="btn btn--line" href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer"><svg class="icon icon--star" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="ctaGithub">Star on GitHub</span></a>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Scenario Forge</span>
-      <span data-i18n="footerNote">A political map studio for alternate history and worldbuilding.</span>
+      <a href="#atlas" class="brand">Scenario Forge <svg class="icon icon--up" aria-hidden="true"><use href="#i-up"/></svg></a>
       <nav>
         <a href="./app/?view=guide" data-i18n="navEditor">Editor</a>
         <a href="./hgo/" data-i18n="navHgo">HGO Atlas</a>
-        <a href="https://github.com/raederhans/scenario-forge" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#guides" data-i18n="tourLink">Editor tour</a>
+        <a href="#faq" data-i18n="faqLink">FAQ</a>
+        <a href="https://github.com/raederhans/scenario-forge">GitHub</a>
       </nav>
     </footer>
+    <dialog class="viewer" data-viewer aria-labelledby="viewerCaption">
+      <form method="dialog"><button type="submit" class="round" aria-label="Close" data-i18n-aria-label="close"><svg class="icon icon--cross" aria-hidden="true"><use href="#i-cross"/></svg></button></form>
+      <figure>
+        <div data-picture></div>
+        <figcaption id="viewerCaption"></figcaption>
+      </figure>
+    </dialog>
   </body>
 </html>
