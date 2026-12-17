@@ -15,7 +15,7 @@ function resolveFeatureGeoCountryCode(feature) {
 
 function normalizeScenarioDistrictTag(rawValue) {
   const normalized = String(rawValue || "").trim().toUpperCase();
-  return /^[A-Z]{2,4}$/.test(normalized) ? normalized : "";
+  return /^(?:[A-Z]{2,4}|[A-Z]{2}[0-9]{2})$/.test(normalized) ? normalized : "";
 }
 
 function normalizeFeatureIdList(values = []) {
@@ -156,12 +156,19 @@ function getScenarioDistrictGroupingIndex(normalized) {
   if (cached) return cached;
   const byFeatureId = new Map();
   const legacyByCountry = new Map();
+  const conflicts = new Set();
   let order = 0;
   const indexDistricts = (districts, target, tag = "") => {
     for (const [districtId, district] of Object.entries(districts)) {
       for (const id of district.feature_ids) {
         const candidates = target.get(id) || [];
-        candidates.push({ id, tag, key: tag ? `${tag}::${districtId}` : districtId, order: order++ });
+        for (const candidate of candidates) {
+          if (candidate.tag === tag && candidate.district !== district) {
+            conflicts.add(candidate.district);
+            conflicts.add(district);
+          }
+        }
+        candidates.push({ id, tag, district, key: tag ? `${tag}::${districtId}` : districtId, order: order++ });
         target.set(id, candidates);
       }
     }
@@ -174,9 +181,28 @@ function getScenarioDistrictGroupingIndex(normalized) {
     indexDistricts(record.districts, byId);
     legacyByCountry.set(country, byId);
   }
-  const index = { byFeatureId, legacyByCountry };
+  const index = { byFeatureId, legacyByCountry, conflicts };
   groupingIndexCache.set(normalized, index);
   return index;
+}
+
+// Resolve against the opening assignment. An overlapping member invalidates
+// the whole district, even for an unambiguous neighbour. A missing record
+// permits a geographic fallback, a hole in a declared record does not.
+export function lookupScenarioDistrict(state, id, countryCode, tag = state.scenarioBaselineOwnersByFeatureId?.[id]) {
+  const payload = state.scenarioDistrictGroupsData;
+  if (!state.activeScenarioId || state.mapSemanticMode === "blank" || !payload) return null;
+  const normalized = normalizeScenarioDistrictGroupsPayload(payload);
+  if (normalized.scenario_id && normalized.scenario_id !== state.activeScenarioId) return { status: "stale_scenario" };
+  const owner = normalizeScenarioDistrictTag(tag);
+  const legacy = !normalized.tags[owner];
+  if (legacy && !normalized.legacy_countries[countryCode]) return null;
+  const index = getScenarioDistrictGroupingIndex(normalized);
+  const candidate = legacy ? index.legacyByCountry.get(countryCode)?.get(id)?.[0]
+    : index.byFeatureId.get(id)?.find(item => item.tag === owner);
+  if (!candidate) return { status: "missing_membership" };
+  if (index.conflicts.has(candidate.district)) return { status: "conflict" };
+  return { status: "ready", district: candidate.district };
 }
 
 // Shared normalized adapter for border presentation. Paint uses the same records,

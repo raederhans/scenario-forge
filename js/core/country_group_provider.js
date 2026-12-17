@@ -57,7 +57,8 @@ export function getCountryGroupSystems({ runtimeState, ownerCode, groupingCode, 
     return [{ id: "geographic", groups: geographic }];
   }
   const payload = normalizeScenarioDistrictGroupsPayload(runtimeState.scenarioDistrictGroupsData);
-  const record = payload.tags[ownerCode] || payload.legacy_countries[groupingCode];
+  const record = payload.scenario_id && payload.scenario_id !== runtimeState.activeScenarioId
+    ? null : payload.tags[ownerCode] || payload.legacy_countries[groupingCode];
   const districts = Object.values(record?.districts || {}).map((district) => ({
     id: `district:${ownerCode}:${district.id}`,
     systemId: "scenario_districts",

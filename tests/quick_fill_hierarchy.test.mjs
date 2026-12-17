@@ -5,6 +5,7 @@ import { createQuickFillHierarchyResolver } from "../js/core/quick_fill_hierarch
 import { getCountryCode } from "../js/core/feature_identity.js";
 import { createRuntimePoliticalFeaturePolicy } from "../js/core/renderer/political_feature_policy.js";
 import { createFillTargetPolicy } from "../js/core/renderer/fill_target_policy.js";
+import { getPoliticalAggregateIds } from "../js/core/renderer/political_aggregate_tiers.js";
 
 function fixture() {
   const features = ["a", "b", "c"].map((id) => ({ properties: { id, cntr_code: "CN", admin1_group: "direct" } }));
@@ -70,6 +71,46 @@ test("parent fill is intersected with the read-only scenario group", () => {
   f.state.scenarioBaselineOwnersByFeatureId.b = "CHI";
 
   assert.deepEqual(f.resolve("a", "country").targetIds, ["a", "b", "c"]);
+});
+
+test("numeric opening tags use localized districts and reject overlapping or stale editions", () => {
+  const { state, resolve } = fixture();
+  state.activeScenarioId = "tno_1962";
+  state.currentLanguage = "zh";
+  state.scenarioBaselineOwnersByFeatureId = { a: "OE03", b: "OE03", c: "OE03" };
+  const north = { name_en: "Minsk", name_zh: "明斯克", feature_ids: ["c", "a"] };
+  const setDistricts = (districts, scenario_id = "tno_1962") => {
+    state.scenarioDistrictGroupsData = { scenario_id, tags: { OE03: { districts } } };
+  };
+  setDistricts({ north });
+  assert.deepEqual(resolve().targetIds, ["a", "c"]);
+  assert.equal(resolve().label, "明斯克");
+  assert.equal(resolve().level, "scenario_district");
+  state.currentLanguage = "en";
+  assert.equal(resolve("c").label, "Minsk");
+  assert.equal(resolve("b").status, "missing_membership");
+  setDistricts({ north, east: { feature_ids: ["b", "c"] } });
+  for (const id of ["a", "b", "c"]) {
+    assert.equal(resolve(id).status, "conflict");
+    assert.deepEqual(resolve(id).targetIds, []);
+  }
+  setDistricts({ north }, "hoi4_1936");
+  assert.equal(resolve().status, "stale_scenario");
+});
+
+test("overlapping island and port coverage waits for each complete editable layer", () => {
+  const island = "CN_CITY_17275852B14733597733322";
+  const port = "CN_CITY_17275852B66204891178522";
+  const base = [island, port, "CN_CITY_17275852B29365851049062"];
+  const hk = Array.from({ length: 18 }, (_, i) => "HK_ADM1_HKG-" + (5153 + i));
+  const tw = [1156, 1158, ...Array.from({ length: 15 }, (_, i) => 1160 + i), 1176, 1177].map(i => "TWN-" + i);
+  const excluded = (detail, disabled = "") => getPoliticalAggregateIds(
+    [...base, ...detail].map(id => ({ properties: { id, interactive: id !== disabled } })),
+  );
+  assert.deepEqual(excluded([...tw.slice(1), ...hk.slice(1)]), new Set());
+  assert.deepEqual(excluded([...tw, ...hk], hk[4]), new Set([island]));
+  assert.deepEqual(excluded([...hk, ...tw.slice(1)]), new Set([port]));
+  assert.deepEqual(excluded([...hk, ...tw]), new Set([island, port]));
 });
 
 test("unloaded scenario members prevent partial fill, absent scenario IDs do not", () => {

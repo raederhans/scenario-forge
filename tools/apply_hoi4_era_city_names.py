@@ -7,15 +7,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIOS = ("hoi4_1936", "hoi4_1939")
 
-# 人工审定，2026-11
+# An alias shared with a smaller namesake must not select whichever city
+# happens to have the higher population in a future world-cities release.
+PINNED_CITIES = {
+    ("RU", "Kaliningrad"): "CITY::ne::1159149527",
+    ("KP", "Pyongyang"): "CITY::ne::1159151303",
+    ("TW", "Kaohsiung"): "CITY::ne::1159151213",
+    ("CN", "Huicheng"): "CITY::gn::1806880",
+    ("UA", "Khmelnytskyi"): "CITY::ne::1159126729",
+}
+
+# 人工审定。只按剧本日期覆盖显示名，现代名保留为搜索别名。
 # country | modern names | era English | era Chinese | scenario | admin1
 ERA_CITY_NAMES = """UA|Donetsk|Stalino|斯大林诺
+UA|Khmelnytskyi|Proskurov|普罗斯库罗夫
 UA|Luhansk|Voroshilovgrad|伏罗希洛夫格勒
 UA|Dnipro|Dnepropetrovsk|第聂伯罗彼得罗夫斯克
 UA|Zaporizhzhia|Zaporozhye|扎波罗热
 UA|Kharkiv|Kharkov|哈尔科夫
 UA|Kyiv|Kiev|基辅
 UA|Chernihiv|Chernigov|切尔尼戈夫
+RU|Khanty-Mansiysk|Ostyako-Vogulsk|奥斯佳科-沃古利斯克
 RU|Tver|Kalinin|加里宁
 RU|Samara|Kuybyshev|古比雪夫
 RU|Stavropol|Voroshilovsk|伏罗希洛夫斯克
@@ -26,6 +38,15 @@ RU|Marks|Marxstadt|马克思施塔特
 RU|Orenburg|Chkalov|契卡洛夫|hoi4_1939
 KG|Bishkek|Frunze|伏龙芝
 TJ|Dushanbe|Stalinabad|斯大林纳巴德
+KZ|Taraz|Aulie-Ata|奥利埃阿塔|hoi4_1936
+KZ|Taraz|Dzhambul|江布尔|hoi4_1939
+KZ|Atyrau|Guryev|古里耶夫
+KZ|Aktobe|Aktyubinsk|阿克纠宾斯克
+KZ|Shymkent|Chimkent|奇姆肯特
+KZ|Kostanay|Kustanay|库斯塔奈
+KZ|Kokshetau|Kokchetav|科克切塔夫
+KZ|Oskemen|Ust-Kamenogorsk|乌斯季卡缅诺戈尔斯克
+KZ|Petropavl|Petropavlovsk|彼得罗巴甫洛夫斯克
 KZ|Almaty|Alma-Ata|阿拉木图
 TM|Ashgabat|Ashkhabad|阿什哈巴德
 KZ|Semey|Semipalatinsk|塞米巴拉金斯克
@@ -71,7 +92,6 @@ UA|Chernivtsi|Cernăuți|切尔诺夫策
 UA|Bilhorod-Dnistrovskyi|Cetatea Albă|白堡
 RO|Cluj-Napoca|Cluj|克卢日
 RU|Vyborg|Viipuri|维普里
-RU|Pechenga|Petsamo|佩察莫
 HR|Rijeka|Fiume|阜姆
 HR|Zadar|Zara|扎拉
 HR|Pula|Pola|波拉
@@ -109,9 +129,17 @@ VN|Ho Chi Minh City|Saigon|西贡
 VN|Da Nang|Tourane|岘港
 CN|Beijing|Peiping|北平|hoi4_1936
 CN|Beijing|Peking|北京|hoi4_1939
+CN|Shijiazhuang|Shihmen|石门
+CN|Hohhot|Kweisui|归绥|hoi4_1936
+CN|Hohhot|Hohhot|厚和浩特|hoi4_1939
+CN|Sanya|Yahsien|崖县
+CN|Weihai|Weihaiwei|威海卫
+CN|Huicheng|Shehsien|歙县
+CN|Hefei|Hofei|合肥
+CN|Fuzhou|Foochow|福州||Fujian
+CN|Suzhou|Soochow|苏州||Jiangsu
 CN|Changchun|Hsinking|新京
 CN|Shenyang|Mukden|奉天
-CN|Lüshunkou;Lushun|Port Arthur|旅顺
 CN|Dalian|Dairen|大连
 CN|Guangzhou|Canton|广州
 CN|Nanjing|Nanking|南京
@@ -128,6 +156,10 @@ CN|Chengdu|Chengtu|成都
 CN|Jinan|Tsinan|济南||Shandong
 CN|Hangzhou|Hangchow|杭州
 CN|Lanzhou|Lanchow|兰州
+JP|Kitakyūshū|Kokura|小仓
+KR|Daejeon|Taiden|大田
+KR|Gwangju|Kōshū|光州
+KR|Jeonju|Zenshū|全州
 KR|Busan|Fusan|釜山
 KP|Pyongyang|Heijō|平壤
 KR|Incheon|Jinsen|仁川
@@ -157,6 +189,9 @@ DZ|Chlef|Orléansville|奥尔良维尔
 SO|Mogadishu|Mogadiscio|摩加迪休
 ER|Massawa|Massaua|马萨瓦
 LY|Benghazi|Bengasi|班加西
+VE|Ciudad Guayana|San Félix|圣费利克斯
+KH|Sihanoukville|Kompong Saom|磅逊
+IN|Panaji|Nova Goa|新果阿
 DO|Santo Domingo|Ciudad Trujillo|特鲁希略城"""
 
 
@@ -167,11 +202,7 @@ def normalize(value):
     )
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--check", action="store_true")
-    args = parser.parse_args()
-    world = json.loads((ROOT / "data/world_cities.geojson").read_text(encoding="utf-8"))
+def build_alias_index(world):
     index = {}
     for feature in world["features"]:
         city = feature["properties"]
@@ -179,44 +210,60 @@ def main():
         names.extend(city.get("aliases", []))
         for name in {normalize(name) for name in names if name}:
             index.setdefault((city["country_code"], name), {})[city["city_id"]] = city
+    return index
+
+
+def apply_era_names(data, scenario, index):
+    result = {key: [] for key in ("matched", "created", "modified", "not_found", "multiple_candidates")}
+    for line in ERA_CITY_NAMES.splitlines():
+        country, modern, en, zh, only, admin1 = (line + "|" * (6 - len(line.split("|")))).split("|")
+        if only and only != scenario:
+            continue
+        row = {"country_code": country, "modern_name": modern, "era_name": en}
+        candidates = {}
+        for name in modern.split(";"):
+            candidates.update(index.get((country, normalize(name)), {}))
+        choices = [city for city in candidates.values()
+                   if not admin1 or normalize(city["admin1_name"]) == normalize(admin1)]
+        pinned = PINNED_CITIES.get((country, modern))
+        if pinned:
+            choices = [city for city in choices if city["city_id"] == pinned]
+        if not choices:
+            result["not_found"].append(row)
+            continue
+        choices.sort(key=lambda city: (city["population"], {"minor": 0, "regional": 1, "major": 2}[city["base_tier"]]), reverse=True)
+        city = choices[0]
+        city_id = city["city_id"]
+        row = {**row, "city_id": city_id}
+        if len(choices) > 1:
+            result["multiple_candidates"].append({**row, "candidates": [
+                {key: candidate[key] for key in ("city_id", "name_en", "population", "base_tier", "admin1_name")}
+                for candidate in choices
+            ]})
+        result["matched"].append(row)
+        existing = data["cities"].get(city_id)
+        entry = dict(existing) if existing is not None else {"city_id": city_id, "stable_key": city["stable_key"]}
+        entry["display_name"] = {"en": en, "zh": zh}
+        entry["aliases"] = list(dict.fromkeys([en, city["name_en"], *entry.get("aliases", [])]))
+        if existing != entry:
+            result["created" if existing is None else "modified"].append(row)
+            data["cities"][city_id] = entry
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    world = json.loads((ROOT / "data/world_cities.geojson").read_text(encoding="utf-8"))
+    index = build_alias_index(world)
     report = {}
     different = False
     for scenario in SCENARIOS:
         path = ROOT / "data/scenarios" / scenario / "city_overrides.json"
         original = path.read_text(encoding="utf-8")
         data = json.loads(original)
-        result = {key: [] for key in ("matched", "created", "modified", "not_found", "multiple_candidates")}
-        report[scenario] = result
-        for line in ERA_CITY_NAMES.splitlines():
-            country, modern, en, zh, only, admin1 = (line + "|" * (6 - len(line.split("|")))).split("|")
-            if only and only != scenario:
-                continue
-            row = {"country_code": country, "modern_name": modern, "era_name": en}
-            candidates = {}
-            for name in modern.split(";"):
-                candidates.update(index.get((country, normalize(name)), {}))
-            choices = [city for city in candidates.values()
-                       if not admin1 or normalize(city["admin1_name"]) == normalize(admin1)]
-            if not choices:
-                result["not_found"].append(row)
-                continue
-            choices.sort(key=lambda city: (city["population"], {"minor": 0, "regional": 1, "major": 2}[city["base_tier"]]), reverse=True)
-            city = choices[0]
-            city_id = city["city_id"]
-            row = {**row, "city_id": city_id}
-            if len(choices) > 1:
-                result["multiple_candidates"].append({**row, "candidates": [
-                    {key: candidate[key] for key in ("city_id", "name_en", "population", "base_tier", "admin1_name")}
-                    for candidate in choices
-                ]})
-            result["matched"].append(row)
-            existing = data["cities"].get(city_id)
-            entry = dict(existing) if existing is not None else {"city_id": city_id, "stable_key": city["stable_key"]}
-            entry["display_name"] = {"en": en, "zh": zh}
-            entry["aliases"] = list(dict.fromkeys([en, city["name_en"], *entry.get("aliases", [])]))
-            if existing != entry:
-                result["created" if existing is None else "modified"].append(row)
-                data["cities"][city_id] = entry
+        result = report[scenario] = apply_era_names(data, scenario, index)
         updated = json.dumps(data, ensure_ascii=False, indent=2) + ("\n" if original.endswith("\n") else "")
         if updated != original:
             different = True

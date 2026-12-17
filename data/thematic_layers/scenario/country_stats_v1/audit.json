@@ -63,8 +63,8 @@
           "unallocated_total": 0
         },
         "land_area_km2": {
-          "source_total": 145388096.76306215,
-          "allocated_total": 145388096.7630628,
+          "source_total": 145391095.25691852,
+          "allocated_total": 145391095.25691918,
           "unallocated_total": 0
         }
       },
@@ -80,9 +80,9 @@
           "manpower": 180000.0
         }
       ],
-      "cross_country_buckets": 255,
+      "cross_country_buckets": 215,
       "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "11b155210ed3fa9cd5211f1fb5e567f28b00ef1bffbc5d363fe43be50ca0d811"
+      "geometry_version": "0b610fb43c816b58a5de46a2e53b5c7d1f4a0b7b8447a5836ba0b6e1297c6af7"
     },
     "hoi4_1939": {
       "metrics": {
@@ -147,8 +147,8 @@
           "unallocated_total": 0
         },
         "land_area_km2": {
-          "source_total": 145388096.7665191,
-          "allocated_total": 145388096.76651976,
+          "source_total": 145391095.2603754,
+          "allocated_total": 145391095.26037613,
           "unallocated_total": 0
         }
       },
@@ -164,16 +164,16 @@
           "manpower": 180000.0
         }
       ],
-      "cross_country_buckets": 272,
+      "cross_country_buckets": 237,
       "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "f9ff21afe254a3f78c2a5072e2797c427620fb748747b4eb717b3cd97ef1007e"
+      "geometry_version": "805584216d9e9d6d7f8180440c1965c0f2286b122f748c9f31cdcc7af6a01d0a"
     },
     "tno_1962": {
       "metrics": {
         "manpower": {
           "source_total": 3110913022.0,
-          "allocated_total": 3099474839.0,
-          "unallocated_total": 11438183.0
+          "allocated_total": 3099498089.0,
+          "unallocated_total": 11414933.0
         },
         "factories_total": {
           "source_total": 0.0,
@@ -231,8 +231,8 @@
           "unallocated_total": 0.0
         },
         "land_area_km2": {
-          "source_total": 144481739.95935038,
-          "allocated_total": 144481739.95935035,
+          "source_total": 144484738.2461824,
+          "allocated_total": 144484738.2461824,
           "unallocated_total": 0
         }
       },
@@ -406,21 +406,11 @@
           "id": "pool:ZZZ",
           "owner_tag": "ZZZ",
           "manpower": 104.0
-        },
-        {
-          "id": "s1377",
-          "owner_tag": "MOC",
-          "manpower": 22500.0
-        },
-        {
-          "id": "s1379",
-          "owner_tag": "VAC",
-          "manpower": 750.0
         }
       ],
-      "cross_country_buckets": 321,
+      "cross_country_buckets": 263,
       "unallocated_manpower_zero_population_weight": 9927988.0,
-      "geometry_version": "76ffd08cad614d668a01661a8445867a6b9e8645c612a53665a1e23655c9fbb8"
+      "geometry_version": "34a20167b542caf7c91d79ca978b790c1385166d6ef95960cb69d9e6a938643f"
     }
   }
 }

@@ -1,0 +1,980 @@
+{
+  "province_tags": [
+    "ARM",
+    "AZR",
+    "CAUA",
+    "DON",
+    "EST",
+    "FIN",
+    "GEO",
+    "KAZ",
+    "KIEV",
+    "KTHR",
+    "LAT",
+    "LIT",
+    "MAKF",
+    "MILL",
+    "NCEM",
+    "NOVR",
+    "POL",
+    "REF",
+    "ROM",
+    "RSEF",
+    "RSIX",
+    "RSOF",
+    "RTKF",
+    "RUS",
+    "RWF",
+    "SOV",
+    "TERC",
+    "TSAR",
+    "UNRP",
+    "VOLR",
+    "WRVA",
+    "ZBAI"
+  ],
+  "district_tags": [
+    "FRGN",
+    "KONE",
+    "KTWO",
+    "KUB",
+    "LSSR",
+    "ORN",
+    "RALT",
+    "SEMR",
+    "TUC",
+    "URAL",
+    "USSU",
+    "YDNC"
+  ],
+  "provinces": {
+    "Abo-Björneborg governorate": [
+      "Åbo and Björneborg Governorate",
+      "图尔库和波里省"
+    ],
+    "Akmola region": [
+      "Akmolinsk Oblast",
+      "阿克莫林斯克州"
+    ],
+    "Amur region": [
+      "Amur Oblast",
+      "阿穆尔州"
+    ],
+    "Arkhangelsk governorate": [
+      "Arkhangelsk Governorate",
+      "阿尔汉格尔斯克省"
+    ],
+    "Astrakhan governorate": [
+      "Astrakhan Governorate",
+      "阿斯特拉罕省"
+    ],
+    "Baku governorate": [
+      "Baku Governorate",
+      "巴库省"
+    ],
+    "Bessarabia governorate": [
+      "Bessarabia Governorate",
+      "比萨拉比亚省"
+    ],
+    "Black Sea governorate": [
+      "Black Sea Governorate",
+      "黑海省"
+    ],
+    "Bukhara": [
+      "Bukhara",
+      "布哈拉"
+    ],
+    "Chernigov governorate": [
+      "Chernigov Governorate",
+      "切尔尼戈夫省"
+    ],
+    "Dagestan region": [
+      "Dagestan Oblast",
+      "达吉斯坦州"
+    ],
+    "Don Cossack host lands": [
+      "Don Host Oblast",
+      "顿河军区"
+    ],
+    "Ekaterinoslav governorate": [
+      "Yekaterinoslav Governorate",
+      "叶卡捷琳诺斯拉夫省"
+    ],
+    "Elisabethpol governorate": [
+      "Elisabethpol Governorate",
+      "伊丽莎白波尔省"
+    ],
+    "Enisei governorate": [
+      "Yenisei Governorate",
+      "叶尼塞省"
+    ],
+    "Erevan governorate": [
+      "Erivan Governorate",
+      "埃里温省"
+    ],
+    "Estonia governorate": [
+      "Estland Governorate",
+      "爱斯特兰省"
+    ],
+    "Fergana region": [
+      "Fergana Oblast",
+      "费尔干纳州"
+    ],
+    "Grodno governorate": [
+      "Grodno Governorate",
+      "格罗德诺省"
+    ],
+    "Häme governorate": [
+      "Häme Governorate",
+      "海梅省"
+    ],
+    "Irkutsk governorate": [
+      "Irkutsk Governorate",
+      "伊尔库茨克省"
+    ],
+    "Kalisz governorate": [
+      "Kalisz Governorate",
+      "卡利什省"
+    ],
+    "Kaluga governorate": [
+      "Kaluga Governorate",
+      "卡卢加省"
+    ],
+    "Kars governorate": [
+      "Kars Governorate",
+      "卡尔斯省"
+    ],
+    "Kazan governorate": [
+      "Kazan Governorate",
+      "喀山省"
+    ],
+    "Kharkov governorate": [
+      "Kharkov Governorate",
+      "哈尔科夫省"
+    ],
+    "Kherson governorate": [
+      "Kherson Governorate",
+      "赫尔松省"
+    ],
+    "Khiva": [
+      "Khiva",
+      "希瓦"
+    ],
+    "Kielce governorate": [
+      "Kielce Governorate",
+      "凯尔采省"
+    ],
+    "Kiev governorate": [
+      "Kiev Governorate",
+      "基辅省"
+    ],
+    "Kostroma governorate": [
+      "Kostroma Governorate",
+      "科斯特罗马省"
+    ],
+    "Kovno governorate": [
+      "Kovno Governorate",
+      "科夫诺省"
+    ],
+    "Kuban region": [
+      "Kuban Oblast",
+      "库班州"
+    ],
+    "Kuopio governorate": [
+      "Kuopio Governorate",
+      "库奥皮奥省"
+    ],
+    "Kurland governorate": [
+      "Courland Governorate",
+      "库尔兰省"
+    ],
+    "Kursk governorate": [
+      "Kursk Governorate",
+      "库尔斯克省"
+    ],
+    "Kutaisi governorate incl. Sukhumi district": [
+      "Kutais and Sukhum",
+      "库塔伊斯和苏呼米"
+    ],
+    "Livonia governorate": [
+      "Livonia Governorate",
+      "利沃尼亚省"
+    ],
+    "Lublin governorate": [
+      "Lublin Governorate",
+      "卢布林省"
+    ],
+    "Mikkeli governorate": [
+      "Mikkeli Governorate",
+      "米凯利省"
+    ],
+    "Minsk governorate": [
+      "Minsk Governorate",
+      "明斯克省"
+    ],
+    "Mogilev governorate": [
+      "Mogilev Governorate",
+      "莫吉廖夫省"
+    ],
+    "Moscow governorate": [
+      "Moscow Governorate",
+      "莫斯科省"
+    ],
+    "Nizhny Novgorod governorate": [
+      "Nizhny Novgorod Governorate",
+      "下诺夫哥罗德省"
+    ],
+    "Novgorod governorate": [
+      "Novgorod Governorate",
+      "诺夫哥罗德省"
+    ],
+    "Olonets governorate": [
+      "Olonets Governorate",
+      "奥洛涅茨省"
+    ],
+    "Orel governorate": [
+      "Orel Governorate",
+      "奥廖尔省"
+    ],
+    "Orenburg governorate": [
+      "Orenburg Governorate",
+      "奥伦堡省"
+    ],
+    "Oulu governorate": [
+      "Oulu Governorate",
+      "奥卢省"
+    ],
+    "Penza governorate": [
+      "Penza Governorate",
+      "奔萨省"
+    ],
+    "Perm governorate": [
+      "Perm Governorate",
+      "彼尔姆省"
+    ],
+    "Piotrków governorate": [
+      "Piotrków Governorate",
+      "彼得库夫省"
+    ],
+    "Podolsk governorate": [
+      "Podolia Governorate",
+      "波多利亚省"
+    ],
+    "Poltava governorate": [
+      "Poltava Governorate",
+      "波尔塔瓦省"
+    ],
+    "Primorskaya region": [
+      "Maritime Oblast",
+      "滨海州"
+    ],
+    "Pskov governorate": [
+      "Pskov Governorate",
+      "普斯科夫省"
+    ],
+    "Płock governorate": [
+      "Płock Governorate",
+      "普沃茨克省"
+    ],
+    "Radom governorate": [
+      "Radom Governorate",
+      "拉多姆省"
+    ],
+    "Ryazan governorate": [
+      "Ryazan Governorate",
+      "梁赞省"
+    ],
+    "Sakhalin island": [
+      "Northern Sakhalin",
+      "北萨哈林"
+    ],
+    "Samara governorate": [
+      "Samara Governorate",
+      "萨马拉省"
+    ],
+    "Samarkand region": [
+      "Samarkand Oblast",
+      "撒马尔罕州"
+    ],
+    "Saratov governorate": [
+      "Saratov Governorate",
+      "萨拉托夫省"
+    ],
+    "Semipalatinsk region": [
+      "Semipalatinsk Oblast",
+      "塞米巴拉金斯克州"
+    ],
+    "Semirechye region": [
+      "Semirechye Oblast",
+      "七河州"
+    ],
+    "Siedlce governorate": [
+      "Siedlce Governorate",
+      "谢德尔采省"
+    ],
+    "Simbirsk governorate": [
+      "Simbirsk Governorate",
+      "辛比尔斯克省"
+    ],
+    "Smolensk governorate": [
+      "Smolensk Governorate",
+      "斯摩棱斯克省"
+    ],
+    "St. Petersburg governorate": [
+      "Petrograd Governorate",
+      "彼得格勒省"
+    ],
+    "Stavropol governorate": [
+      "Stavropol Governorate",
+      "斯塔夫罗波尔省"
+    ],
+    "Suwałki governorate": [
+      "Suwałki Governorate",
+      "苏瓦乌基省"
+    ],
+    "Syr-Darya region": [
+      "Syr Darya Oblast",
+      "锡尔河州"
+    ],
+    "Tambov governorate": [
+      "Tambov Governorate",
+      "坦波夫省"
+    ],
+    "Taurida governorate": [
+      "Taurida Governorate",
+      "塔夫利达省"
+    ],
+    "Terek region": [
+      "Terek Oblast",
+      "捷列克州"
+    ],
+    "Tiflis governorate incl. Zakatalskii district": [
+      "Tiflis and Zakatala",
+      "梯弗里斯和扎卡塔雷"
+    ],
+    "Tobolsk governorate": [
+      "Tobolsk Governorate",
+      "托博尔斯克省"
+    ],
+    "Tomsk governorate": [
+      "Tomsk Governorate",
+      "托木斯克省"
+    ],
+    "Transbaikal region": [
+      "Transbaikal Oblast",
+      "外贝加尔州"
+    ],
+    "Transcaspian region": [
+      "Transcaspian Oblast",
+      "外里海州"
+    ],
+    "Tula governorate": [
+      "Tula Governorate",
+      "图拉省"
+    ],
+    "Turgay region": [
+      "Turgay Oblast",
+      "图尔盖州"
+    ],
+    "Tver governorate": [
+      "Tver Governorate",
+      "特维尔省"
+    ],
+    "Ufa governorate": [
+      "Ufa Governorate",
+      "乌法省"
+    ],
+    "Ural region": [
+      "Uralsk Oblast",
+      "乌拉尔斯克州"
+    ],
+    "Uusimaa governorate": [
+      "Uusimaa Governorate",
+      "新地省"
+    ],
+    "Vaasa governorate": [
+      "Vaasa Governorate",
+      "瓦萨省"
+    ],
+    "Viatka governorate": [
+      "Vyatka Governorate",
+      "维亚特卡省"
+    ],
+    "Vilna governorate": [
+      "Vilna Governorate",
+      "维尔纳省"
+    ],
+    "Vitebsk governorate": [
+      "Vitebsk Governorate",
+      "维捷布斯克省"
+    ],
+    "Vladimir governorate": [
+      "Vladimir Governorate",
+      "弗拉基米尔省"
+    ],
+    "Volhynian governorate": [
+      "Volhynia Governorate",
+      "沃里尼亚省"
+    ],
+    "Vologda governorate": [
+      "Vologda Governorate",
+      "沃洛格达省"
+    ],
+    "Voronezh governorate": [
+      "Voronezh Governorate",
+      "沃罗涅日省"
+    ],
+    "Vyborg governorate": [
+      "Vyborg Governorate",
+      "维堡省"
+    ],
+    "Warsaw governorate": [
+      "Warsaw Governorate",
+      "华沙省"
+    ],
+    "Yakutsk region": [
+      "Yakutsk Oblast",
+      "雅库茨克州"
+    ],
+    "Yaroslavl governorate": [
+      "Yaroslavl Governorate",
+      "雅罗斯拉夫尔省"
+    ],
+    "Łomża governorate": [
+      "Łomża Governorate",
+      "沃姆扎省"
+    ]
+  },
+  "districts": {
+    "Akmola region/Atbasarskii": [
+      "Atbasar",
+      "阿特巴萨尔"
+    ],
+    "Akmola region/Kokchetavskii": [
+      "Kokchetav",
+      "科克切塔夫"
+    ],
+    "Fergana region/Andizhanskii": [
+      "Andizhan",
+      "安集延"
+    ],
+    "Fergana region/Oshskii": [
+      "Osh",
+      "奥什"
+    ],
+    "Kuban region/Batalpashinskii": [
+      "Batalpashinsk",
+      "巴塔尔帕申斯克"
+    ],
+    "Kuban region/Eiskii": [
+      "Yeisk",
+      "叶伊斯克"
+    ],
+    "Kuban region/Ekaterinodarskii": [
+      "Yekaterinodar",
+      "叶卡捷琳诺达尔"
+    ],
+    "Kuban region/Kavkazskii": [
+      "Kavkazskaya",
+      "卡夫卡兹斯卡亚"
+    ],
+    "Kuban region/Labinskii": [
+      "Labinsk",
+      "拉宾斯克"
+    ],
+    "Kuban region/Maikopskii": [
+      "Maikop",
+      "迈科普"
+    ],
+    "Kuban region/Temriukskii": [
+      "Temryuk",
+      "捷姆留克"
+    ],
+    "Primorskaya region/Khabarovskaia": [
+      "Khabarovsk",
+      "哈巴罗夫斯克"
+    ],
+    "Primorskaya region/Ussuriiskaia": [
+      "Ussuri",
+      "乌苏里"
+    ],
+    "Semirechye region/Kopalskii": [
+      "Kopal",
+      "科帕尔"
+    ],
+    "Semirechye region/Lepsinskii": [
+      "Lepsinsk",
+      "列普辛斯克"
+    ],
+    "St. Petersburg governorate/Gdovskii": [
+      "Gdov",
+      "格多夫"
+    ],
+    "St. Petersburg governorate/Iamburgskii": [
+      "Yamburg",
+      "扬堡"
+    ],
+    "St. Petersburg governorate/Luzhskii": [
+      "Luga",
+      "卢加"
+    ],
+    "St. Petersburg governorate/Petergofskii": [
+      "Peterhof",
+      "彼得霍夫"
+    ],
+    "St. Petersburg governorate/Tsarskoselskii": [
+      "Tsarskoye Selo",
+      "皇村"
+    ],
+    "Tobolsk governorate/Ialutorovskii": [
+      "Yalutorovsk",
+      "亚卢托罗夫斯克"
+    ],
+    "Tobolsk governorate/Ishimskii": [
+      "Ishim",
+      "伊希姆"
+    ],
+    "Tobolsk governorate/Tarskii": [
+      "Tara",
+      "塔拉"
+    ],
+    "Tobolsk governorate/Tobolskii": [
+      "Tobolsk",
+      "托博尔斯克"
+    ],
+    "Tomsk governorate/Barnaulskii": [
+      "Barnaul",
+      "巴尔瑙尔"
+    ],
+    "Tomsk governorate/Zmeinogorskii": [
+      "Zmeinogorsk",
+      "兹梅伊诺戈尔斯克"
+    ],
+    "Transcaspian region/Krasnovodskii": [
+      "Krasnovodsk",
+      "克拉斯诺沃茨克"
+    ],
+    "Transcaspian region/Mangyshlakskii": [
+      "Mangyshlak",
+      "曼格什拉克"
+    ],
+    "Ural region/Gurevskii": [
+      "Guryev",
+      "古里耶夫"
+    ],
+    "Ural region/Lbishchenskii": [
+      "Lbishchensk",
+      "勒比申斯克"
+    ],
+    "Vitebsk governorate/Dvinskii": [
+      "Dvinsk",
+      "德文斯克"
+    ],
+    "Vitebsk governorate/Liutsinskii": [
+      "Lyutsin",
+      "柳钦"
+    ],
+    "Vitebsk governorate/Rezhitskii": [
+      "Rezhitsa",
+      "列日察"
+    ]
+  },
+  "regions": {
+    "aland": [
+      "Åland Islands",
+      "奥兰群岛"
+    ],
+    "memel": [
+      "Memel and the Lower Niemen",
+      "梅梅尔与涅曼河下游"
+    ],
+    "hiaa": [
+      "Dagö Island",
+      "达戈岛"
+    ],
+    "arctic": [
+      "Franz Josef Land",
+      "法兰士约瑟夫地群岛"
+    ],
+    "pechora": [
+      "Pechora Coast",
+      "伯朝拉河口沿岸"
+    ],
+    "pamir": [
+      "Pamirs",
+      "帕米尔"
+    ],
+    "galicia": [
+      "Galicia",
+      "加利西亚"
+    ],
+    "silesia": [
+      "Upper Silesia and Cieszyn",
+      "上西里西亚与切申"
+    ],
+    "posen": [
+      "Greater Poland",
+      "大波兰"
+    ],
+    "pomerelia": [
+      "Pomerelia and Kuyavia",
+      "东波美拉尼亚与库亚维"
+    ],
+    "bukovina": [
+      "Bukovina",
+      "布科维纳"
+    ],
+    "dobruja": [
+      "Dobruja",
+      "多布罗加"
+    ],
+    "moldavia": [
+      "Moldavia",
+      "摩尔达维亚"
+    ],
+    "wallachia": [
+      "Wallachia",
+      "瓦拉几亚"
+    ],
+    "banat": [
+      "Banat and Arad",
+      "巴纳特与阿拉德"
+    ],
+    "transylvania": [
+      "Transylvania and the Northwest",
+      "特兰西瓦尼亚与西北部"
+    ]
+  },
+  "uncovered": {
+    "EST": {
+      "hiaa": [
+        "EE004__RCW_REMAINDER"
+      ]
+    },
+    "FIN": {
+      "aland": [
+        "AX",
+        "FI200"
+      ]
+    },
+    "FRGN": {
+      "pamir": [
+        "TJK-366__RCW_TJK_16282066B11451591144202__REMAINDER",
+        "TJK-366__RCW_TJK_16282066B70033230103640__REMAINDER",
+        "TJK-366__RCW_TJK_16282066B75905457590964__REMAINDER",
+        "TJK-366__RCW_TJK_16282066B84799714594258__REMAINDER"
+      ]
+    },
+    "LIT": {
+      "memel": [
+        "LT023__SPLIT_MEMEL",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B31614015316933",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B64747782270187",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B72227806621488__REMAINDER",
+        "LT023__SPLIT_REST__RCW_LTU_59024439B73828057326517__REMAINDER",
+        "LT023__SPLIT_REST__RCW_REMAINDER",
+        "LT027__SPLIT_POGEGEN",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B31614015316933",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B45555642099427__REMAINDER",
+        "LT027__SPLIT_REST__RCW_LTU_59024439B72227806621488",
+        "LT027__SPLIT_REST__RCW_REMAINDER"
+      ]
+    },
+    "MILL": {
+      "Arkhangelsk governorate": [
+        "RU_MRG_8ec2184da20a__RCW_REMAINDER",
+        "RU_RAY_50074027B18455261144282__RCW_REMAINDER",
+        "RU_RAY_50074027B24281986961151__RCW_REMAINDER",
+        "RU_RAY_50074027B9218213171589__RCW_REMAINDER",
+        "RU_RAY_50074027B94330276236622__RCW_REMAINDER"
+      ],
+      "arctic": [
+        "RU_RAY_50074027B6686274683844__RCW_REMAINDER"
+      ]
+    },
+    "POL": {
+      "galicia": [
+        "PL_MRG_28fa0ad78ed7",
+        "PL_MRG_8eb255b99121",
+        "PL_MRG_a40b880dd29e",
+        "PL_MRG_d8ea546338a5",
+        "PL_MRG_f9d904f8526d",
+        "PL_POW_1205",
+        "PL_POW_1210",
+        "PL_POW_1211",
+        "PL_POW_1215",
+        "PL_POW_1217",
+        "PL_POW_1261__SPLIT_NORTH",
+        "PL_POW_1261__SPLIT_SOUTH",
+        "PL_POW_1262",
+        "PL_POW_1801",
+        "PL_POW_1802",
+        "PL_POW_1804",
+        "PL_POW_1805",
+        "PL_POW_1807",
+        "PL_POW_1809",
+        "PL_POW_1813",
+        "PL_POW_1817",
+        "PL_POW_1821",
+        "PL_POW_1861",
+        "PL_POW_1862",
+        "PL_POW_1863",
+        "PL_POW_2417",
+        "PL_POW_2468",
+        "UA_MRG_0d6137080058",
+        "UA_MRG_35715f97812f",
+        "UA_MRG_72c94a3ccd70",
+        "UA_MRG_9c6077315d06",
+        "UA_MRG_ab85624a51f5",
+        "UA_MRG_d4f151f823ef",
+        "UA_RAY_74538382B10043952621964",
+        "UA_RAY_74538382B11484774081003",
+        "UA_RAY_74538382B1294553244801",
+        "UA_RAY_74538382B19184608500024",
+        "UA_RAY_74538382B20694939957091__SPLIT_GALICIA",
+        "UA_RAY_74538382B20988283989287",
+        "UA_RAY_74538382B27410242056643",
+        "UA_RAY_74538382B29269701893700",
+        "UA_RAY_74538382B30474831618663",
+        "UA_RAY_74538382B36952464312213__SPLIT_GALICIA",
+        "UA_RAY_74538382B3900479393084",
+        "UA_RAY_74538382B41206945038645",
+        "UA_RAY_74538382B43402639614828",
+        "UA_RAY_74538382B46794704390703",
+        "UA_RAY_74538382B46853229377150",
+        "UA_RAY_74538382B47122589681539",
+        "UA_RAY_74538382B48347776111848",
+        "UA_RAY_74538382B49623999622134",
+        "UA_RAY_74538382B50426750850815",
+        "UA_RAY_74538382B52096657726601",
+        "UA_RAY_74538382B56277130334747",
+        "UA_RAY_74538382B63824501838973",
+        "UA_RAY_74538382B65631972109498",
+        "UA_RAY_74538382B70043309892570",
+        "UA_RAY_74538382B78037249212092",
+        "UA_RAY_74538382B79038092338263",
+        "UA_RAY_74538382B80134977422421",
+        "UA_RAY_74538382B85427402456891",
+        "UA_RAY_74538382B88125912704040",
+        "UA_RAY_74538382B88282912225835",
+        "UA_RAY_74538382B89403854124425",
+        "UA_RAY_74538382B95195670192940",
+        "UA_RAY_74538382B97249439308301"
+      ],
+      "pomerelia": [
+        "PL_MRG_00a3d762301a",
+        "PL_MRG_727dd6268093__SPLIT_REST__SPLIT_REST",
+        "PL_MRG_9e4e875a7bcd__SPLIT_DANZIG",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_GNIEW",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_KARTUZY",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_NORTH_KUYAVIA",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_POMORZE_GDANSKIE",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_SOUTH_KARTUZY",
+        "PL_MRG_9e4e875a7bcd__SPLIT_REST__SPLIT_SUSZ",
+        "PL_MRG_c93ffd9ad4b7__SPLIT_GRUZIADZ",
+        "PL_MRG_c93ffd9ad4b7__SPLIT_KISIELICE",
+        "PL_MRG_c93ffd9ad4b7__SPLIT_NORTH_KUYAVIA",
+        "PL_POW_0402",
+        "PL_POW_0403",
+        "PL_POW_0406",
+        "PL_POW_0413",
+        "PL_POW_0415",
+        "PL_POW_0461",
+        "PL_POW_0463",
+        "PL_POW_2262",
+        "PL_POW_2803",
+        "PL_POW_2807__SPLIT_LUBAWA",
+        "PL_POW_2812"
+      ],
+      "posen": [
+        "PL_MRG_7d57be806a08",
+        "PL_MRG_be82540e6cf0",
+        "PL_POW_3002",
+        "PL_POW_3008",
+        "PL_POW_3012",
+        "PL_POW_3013",
+        "PL_POW_3014",
+        "PL_POW_3015",
+        "PL_POW_3017",
+        "PL_POW_3018",
+        "PL_POW_3019",
+        "PL_POW_3022",
+        "PL_POW_3029",
+        "PL_POW_3063",
+        "PL_POW_3064"
+      ],
+      "silesia": [
+        "PL_MRG_ccb2f83ec3cf",
+        "PL_MRG_ec568da59ac7",
+        "PL_POW_2402",
+        "PL_POW_2403",
+        "PL_POW_2405__SPLIT_POLISH",
+        "PL_POW_2407",
+        "PL_POW_2410",
+        "PL_POW_2413",
+        "PL_POW_2414",
+        "PL_POW_2415",
+        "PL_POW_2461",
+        "PL_POW_2463",
+        "PL_POW_2467",
+        "PL_POW_2469",
+        "PL_POW_2470",
+        "PL_POW_2472",
+        "PL_POW_2473",
+        "PL_POW_2476",
+        "PL_POW_2477",
+        "PL_POW_2478__SPLIT_POLISH"
+      ]
+    },
+    "ROM": {
+      "banat": [
+        "RO421__SPLIT_BELUS",
+        "RO421__SPLIT_CRISANA",
+        "RO421__SPLIT_DEVA",
+        "RO421__SPLIT_OTELU_ROSU",
+        "RO422__SPLIT_BANAT",
+        "RO422__SPLIT_PASUL_VALCAN",
+        "RO422__SPLIT_PORTILE_DE_FIER",
+        "RO422__SPLIT_SOUTH_BANAT",
+        "RO424__SPLIT_CARANSEBES",
+        "RO424__SPLIT_DEVA",
+        "RO424__SPLIT_FIBIS",
+        "RO424__SPLIT_OTELU_ROSU",
+        "RO424__SPLIT_PECICA",
+        "RO424__SPLIT_RADNA",
+        "RO424__SPLIT_SATCHINEZ",
+        "RO424__SPLIT_TIMISORA"
+      ],
+      "bukovina": [
+        "RO215__SPLIT_SOUTHERN_BUCOVINA",
+        "RO215__SPLIT_SUCEAVA",
+        "UA_RAY_74538382B19402975726216",
+        "UA_RAY_74538382B20694939957091__SPLIT_BUKOVINA",
+        "UA_RAY_74538382B32943992723151",
+        "UA_RAY_74538382B36952464312213__SPLIT_BUKOVINA",
+        "UA_RAY_74538382B46813680897661",
+        "UA_RAY_74538382B50216081867244",
+        "UA_RAY_74538382B84300639272242",
+        "UA_RAY_74538382B92550814183987",
+        "UA_RAY_74538382B95854535176158"
+      ],
+      "dobruja": [
+        "BG325",
+        "BG332",
+        "RO223",
+        "RO225"
+      ],
+      "moldavia": [
+        "RO211",
+        "RO212",
+        "RO213",
+        "RO214",
+        "RO215__SPLIT_INNER_MOLDOVA",
+        "RO216",
+        "RO224",
+        "RO226",
+        "UA_RAY_74538382B90476934992990"
+      ],
+      "transylvania": [
+        "RO111__SPLIT_ALESD",
+        "RO111__SPLIT_BELUS",
+        "RO111__SPLIT_CAREI",
+        "RO111__SPLIT_HUEDEIN",
+        "RO111__SPLIT_ORADEA_COUNTY",
+        "RO111__SPLIT_TURDA",
+        "RO112__SPLIT_BORCA",
+        "RO112__SPLIT_NORTH_TRANSILVANIA",
+        "RO112__SPLIT_SOUTH_BORSA",
+        "RO112__SPLIT_VISEUL_DE_SUS",
+        "RO113__SPLIT_APUSENI_MOUNTAINS",
+        "RO113__SPLIT_CLUJ",
+        "RO113__SPLIT_NAPOCA",
+        "RO113__SPLIT_NORTH_TRANSILVANIA",
+        "RO114__SPLIT_BORSA",
+        "RO114__SPLIT_CAVNIC",
+        "RO114__SPLIT_IEUD",
+        "RO114__SPLIT_MARAMURES",
+        "RO114__SPLIT_NORTH_IEUD",
+        "RO114__SPLIT_ROHIA",
+        "RO114__SPLIT_VISEUL_DE_SUS",
+        "RO115__SPLIT_BOGDAND",
+        "RO115__SPLIT_DOBA",
+        "RO115__SPLIT_MARMARATIEI",
+        "RO115__SPLIT_SATU_MARE",
+        "RO115__SPLIT_ZALAU",
+        "RO116__SPLIT_ALESD",
+        "RO116__SPLIT_CAVNIC",
+        "RO116__SPLIT_NAPOCA",
+        "RO116__SPLIT_ZALAU",
+        "RO121",
+        "RO122",
+        "RO123__SPLIT_COVASNA",
+        "RO123__SPLIT_PASUL_TULGHES",
+        "RO124__SPLIT_MOINESTI",
+        "RO124__SPLIT_NORTH_PASUL_TULGHES",
+        "RO124__SPLIT_ROZNOV",
+        "RO125",
+        "RO126",
+        "RO423"
+      ],
+      "wallachia": [
+        "RO221",
+        "RO222",
+        "RO311",
+        "RO312",
+        "RO313",
+        "RO314",
+        "RO315",
+        "RO316",
+        "RO317",
+        "RO321",
+        "RO322",
+        "RO411",
+        "RO412",
+        "RO413",
+        "RO414",
+        "RO415"
+      ]
+    },
+    "RUS": {
+      "pechora": [
+        "RU_RAY_50074027B96103137717036__RCW_REMAINDER"
+      ]
+    },
+    "TSAR": {
+      "Bukhara": [
+        "TKM-359__RCW_TKM_10190150B64529450546528__REMAINDER"
+      ],
+      "Semirechye region": [
+        "KGZ-1118__RCW_KGZ_92254566B65067062849500__REMAINDER"
+      ],
+      "Transcaspian region": [
+        "TKM-352__RCW_TKM_10190150B40000077655635__REMAINDER",
+        "TKM-352__RCW_TKM_10190150B73322470423680__REMAINDER",
+        "TKM-352__RCW_TKM_10190150B850620817547__REMAINDER",
+        "TKM-352__RCW_TKM_10190150B96789976776616__REMAINDER"
+      ]
+    },
+    "TUC": {
+      "Transcaspian region/Krasnovodskii": [
+        "TKM-351__RCW_REMAINDER",
+        "TKM-351__RCW_TKM_10190150B33098588070062__REMAINDER",
+        "TKM-351__RCW_TKM_10190150B87050240782827__REMAINDER"
+      ],
+      "Transcaspian region/Mangyshlakskii": [
+        "KAZ-3236__RCW_KAZ_9891525B2667021511617__REMAINDER",
+        "KAZ-3236__RCW_KAZ_9891525B61118581798100__REMAINDER",
+        "KAZ-3236__RCW_KAZ_9891525B91607639772284__REMAINDER"
+      ]
+    },
+    "URAL": {
+      "Ural region/Gurevskii": [
+        "KAZ-3198__RCW_KAZ_9891525B14689860230406__REMAINDER",
+        "KAZ-3198__RCW_KAZ_9891525B35609562121842__REMAINDER",
+        "KAZ-3198__RCW_KAZ_9891525B40189279728767__REMAINDER",
+        "KAZ-3198__RCW_KAZ_9891525B53075937326736__REMAINDER",
+        "KAZ-3198__RCW_KAZ_9891525B83767949590461__REMAINDER"
+      ]
+    }
+  }
+}

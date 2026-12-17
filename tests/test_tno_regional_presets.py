@@ -1,6 +1,7 @@
 import json
 import unittest
 
+from tools.apply_scenario_politics import replace_bundle
 from tools.apply_tno_regional_presets import (
     RULES_PATH,
     SCENARIO_DIR,
@@ -8,7 +9,23 @@ from tools.apply_tno_regional_presets import (
     resolve_presets,
 )
 
-OWN_TAGS = {"RKO": {"OE00", "OE01", "OE02", "OE03"}}
+OWN_TAGS = {"RKO": {"OE00", "OE01", "OE02", "OE03"}, "OUR": {"ORN", "URL"}}
+
+
+class CountryBundleTest(unittest.TestCase):
+    def test_replaces_sorted_or_appended_fields_but_never_a_stale_payload(self):
+        old = {"countries": {"BRG": {"tag": "BRG", "boundary_variants": [{"id": "a"}]}}}
+        new = {"countries": {"BRG": {"tag": "BRG", "boundary_variants": [{"id": "b"}]}}}
+        source = {"scenario": {"countries": old}, "source": {"countries_sha256": "first"}}
+        for sorted_keys in (True, False):
+            text = json.dumps(source, sort_keys=sorted_keys, separators=(",", ":"))
+            result = json.loads(replace_bundle(text, old, new, "first", "second"))
+            self.assertEqual(result["scenario"]["countries"], new)
+            self.assertEqual(result["source"]["countries_sha256"], "second")
+            with self.assertRaises(AssertionError):
+                replace_bundle(text, new, old, "first", "second")
+            with self.assertRaises(AssertionError):
+                replace_bundle(text, old, new, "unrelated", "second")
 
 
 class TnoRegionalPresetsTest(unittest.TestCase):

@@ -589,6 +589,22 @@
       "en": "Central",
       "zh": "中央"
     },
+    "id::BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA": {
+      "en": "Maladzyechna & Vileyka",
+      "zh": "莫洛杰奇诺与维列伊卡"
+    },
+    "id::BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY": {
+      "en": "Stowbtsy & Nyasvizh",
+      "zh": "斯托尔布齐与涅斯维日"
+    },
+    "id::BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY": {
+      "en": "Dokshytsy",
+      "zh": "多克希齐"
+    },
+    "id::BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE": {
+      "en": "Hlybokaye",
+      "zh": "格卢博科耶"
+    },
     "id::BY_INT_BREST__SPLIT_CHERNYANY": {
       "en": "Chernyany",
       "zh": "切尔尼亚内"
@@ -648,6 +664,26 @@
     "id::BY_INT_BREST__SPLIT_VYGONOSCHI": {
       "en": "Vygonoschi",
       "zh": "维戈诺希"
+    },
+    "id::BY_INT_GOMEL__SPLIT_HOMIEL": {
+      "en": "Homiel",
+      "zh": "戈梅利"
+    },
+    "id::BY_INT_GOMEL__SPLIT_MAZYR": {
+      "en": "Mazyr & Kalinkavichy",
+      "zh": "莫济里与卡林科维奇"
+    },
+    "id::BY_INT_GOMEL__SPLIT_RECHYTSA": {
+      "en": "Rechytsa",
+      "zh": "列奇察"
+    },
+    "id::BY_INT_GOMEL__SPLIT_ZHLOBIN": {
+      "en": "Zhlobin & Rahachow",
+      "zh": "日洛宾与罗加乔夫"
+    },
+    "id::BY_INT_GOMEL__SPLIT_ZHYTKAVICHY": {
+      "en": "Zhytkavichy & Pietrykaw",
+      "zh": "日特科维奇与彼得里科夫"
     },
     "id::BY_INT_GRODNO__SPLIT_BAKSHTY": {
       "en": "Bakshty",
@@ -720,6 +756,50 @@
     "id::BY_INT_GRODNO__SPLIT_ZELWA": {
       "en": "Zelwa",
       "zh": "泽尔瓦"
+    },
+    "id::BY_INT_MINSK__SPLIT_BARYSAW": {
+      "en": "Barysaw & Zhodzina",
+      "zh": "鲍里索夫与若季诺"
+    },
+    "id::BY_INT_MINSK__SPLIT_CHERVYEN": {
+      "en": "Chervyen & Maryina Horka",
+      "zh": "切尔文与马里纳戈尔卡"
+    },
+    "id::BY_INT_MINSK__SPLIT_DZYARZHYNSK": {
+      "en": "Dzyarzhynsk",
+      "zh": "捷尔任斯克"
+    },
+    "id::BY_INT_MINSK__SPLIT_LAHOYSK": {
+      "en": "Lahoysk",
+      "zh": "洛戈伊斯克"
+    },
+    "id::BY_INT_MINSK__SPLIT_SLUTSK": {
+      "en": "Slutsk",
+      "zh": "斯卢茨克"
+    },
+    "id::BY_INT_MOGILEV__SPLIT_BABRUYSK": {
+      "en": "Babruysk & Asipovichy",
+      "zh": "博布鲁伊斯克与奥西波维奇"
+    },
+    "id::BY_INT_MOGILEV__SPLIT_BYKHAW": {
+      "en": "Bykhaw",
+      "zh": "贝霍夫"
+    },
+    "id::BY_INT_MOGILEV__SPLIT_KRYCHAW": {
+      "en": "Krychaw",
+      "zh": "克里切夫"
+    },
+    "id::BY_INT_MOGILEV__SPLIT_MAHILYOW": {
+      "en": "Mahilyow",
+      "zh": "莫吉廖夫"
+    },
+    "id::BY_INT_VITEBSK__SPLIT_LEPEL": {
+      "en": "Lepel",
+      "zh": "列佩利"
+    },
+    "id::BY_INT_VITEBSK__SPLIT_ORSHA": {
+      "en": "Orsha",
+      "zh": "奥尔沙"
     },
     "id::BY_RAY_67162791B13547290723272__SPLIT_CENTRAL_KOROBCHITSY": {
       "en": "Central Korobchitsy",
@@ -941,6 +1021,10 @@
       "en": "Yichang · West bank",
       "zh": "宜昌 · 西岸"
     },
+    "id::CN_CITY_17275852B40522342172572": {
+      "en": "Peiping",
+      "zh": "北平"
+    },
     "id::CN_CITY_17275852B45149819427590__SPLIT_NORTH": {
       "en": "Nanjing · North bank",
       "zh": "南京 · 北岸"
@@ -948,6 +1032,10 @@
     "id::CN_CITY_17275852B45149819427590__SPLIT_SOUTH": {
       "en": "Nanjing · South bank",
       "zh": "南京 · 南岸"
+    },
+    "id::CN_CITY_17275852B45836875085514": {
+      "en": "Haichow",
+      "zh": "海州"
     },
     "id::CN_CITY_17275852B47086513907411__SPLIT_NORTH": {
       "en": "Zhaoqing · North bank",
@@ -970,12 +1058,16 @@
       "zh": "若羌县"
     },
     "id::CN_CITY_17275852B52250123531455__SPLIT_EAST": {
-      "en": "Wuhan · East bank",
-      "zh": "武汉 · 东岸"
+      "en": "Wuchang",
+      "zh": "武昌"
     },
     "id::CN_CITY_17275852B52250123531455__SPLIT_WEST": {
-      "en": "Wuhan · West bank",
-      "zh": "武汉 · 西岸"
+      "en": "Hankow and Hanyang",
+      "zh": "汉口与汉阳"
+    },
+    "id::CN_CITY_17275852B60855200621799": {
+      "en": "Mienyang",
+      "zh": "沔阳"
     },
     "id::CN_CITY_17275852B61145215456285__SPLIT_NORTH": {
       "en": "Congqing · North bank",
@@ -992,6 +1084,10 @@
     "id::CN_CITY_17275852B62742745762805__SPLIT_SOUTH": {
       "en": "Haerbin · South bank",
       "zh": "哈尔滨 · 南岸"
+    },
+    "id::CN_CITY_17275852B64529865795141": {
+      "en": "Hsinking",
+      "zh": "新京"
     },
     "id::CN_CITY_17275852B82973388541806__SPLIT_PLAYA_SALT_FLAT_70": {
       "en": "Tulufan · Salt flat",
@@ -1128,6 +1224,10 @@
     "id::CZ_MRG_9096ecd76bb9__SPLIT_SCHONHENGST": {
       "en": "Zwittau and Mährisch Trübau",
       "zh": "斯维塔维与摩拉维亚特热博瓦"
+    },
+    "id::DE138": {
+      "en": "Konstanz",
+      "zh": "康斯坦茨"
     },
     "id::DE300__SPLIT_EAST": {
       "en": "Berlin · East Berlin",
@@ -4138,12 +4238,12 @@
       "zh": "北库亚维"
     },
     "id::PL_POW_0264__SPLIT_EAST": {
-      "en": "Wrocław · East bank",
-      "zh": "弗罗茨瓦夫 · 东岸"
+      "en": "Breslau · East bank",
+      "zh": "布雷斯劳 · 东岸"
     },
     "id::PL_POW_0264__SPLIT_WEST": {
-      "en": "Wrocław · West bank",
-      "zh": "弗罗茨瓦夫 · 西岸"
+      "en": "Breslau · West bank",
+      "zh": "布雷斯劳 · 西岸"
     },
     "id::PL_POW_0601__SPLIT_EAST_OKUNINKA": {
       "en": "Terespol",
@@ -4183,7 +4283,7 @@
     },
     "id::PL_POW_1465__SPLIT_PRAGA": {
       "en": "Warsaw · Praga (right bank)",
-      "zh": "华沙 · 布拉加（右岸）"
+      "zh": "华沙 · 普拉加（右岸）"
     },
     "id::PL_POW_2001__SPLIT_MONKI": {
       "en": "Monki",
@@ -4665,6 +4765,10 @@
       "en": "Russia Shell Fallback 3024 · Saratov Reservoir site",
       "zh": "Russia Shell Fallback 3024 · 萨拉托夫水库库址"
     },
+    "id::RU_CITY_ARKHANGELSK": {
+      "en": "Arkhangelsk",
+      "zh": "阿尔汉格尔斯克"
+    },
     "id::RU_CITY_MOSCOW__SPLIT_CITY": {
       "en": "Moscow · City",
       "zh": "莫斯科 · 市区"
@@ -4674,20 +4778,28 @@
       "zh": "莫斯科 · 西南部（特罗伊茨克）"
     },
     "id::RU_CITY_SAINT_PETERSBURG__SPLIT_REST": {
-      "en": "Saint Petersburg",
-      "zh": "圣彼得堡"
+      "en": "Leningrad",
+      "zh": "列宁格勒"
     },
     "id::RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI": {
       "en": "Terijoki and Kuokkala coast",
       "zh": "泰里约基与库奥卡拉沿岸"
     },
     "id::RU_CITY_VOLGOGRAD__SPLIT_EAST": {
-      "en": "Volgograd · East bank",
-      "zh": "伏尔加格勒 · 东岸"
+      "en": "Stalingrad · East bank",
+      "zh": "斯大林格勒 · 东岸"
     },
     "id::RU_CITY_VOLGOGRAD__SPLIT_WEST": {
-      "en": "Volgograd · West bank",
-      "zh": "伏尔加格勒 · 西岸"
+      "en": "Stalingrad · West bank",
+      "zh": "斯大林格勒 · 西岸"
+    },
+    "id::RU_MRG_04ecf80cba32__SPLIT_N": {
+      "en": "Central Kuzbass · North",
+      "zh": "库兹巴斯中部 · 北部"
+    },
+    "id::RU_MRG_04ecf80cba32__SPLIT_S": {
+      "en": "Central Kuzbass · South",
+      "zh": "库兹巴斯中部 · 南部"
     },
     "id::RU_MRG_06348d287b63__SPLIT_REST": {
       "en": "Vologda · Southwest 1",
@@ -4696,6 +4808,14 @@
     "id::RU_MRG_06348d287b63__SPLIT_RYBINSK_RESERVOIR": {
       "en": "Vologda · Southwest 1 · Rybinsk Reservoir site",
       "zh": "沃洛格达州·西南部1 · 雷宾斯克水库库址"
+    },
+    "id::RU_MRG_156fc7a0f469__SPLIT_E": {
+      "en": "Omsk District · East",
+      "zh": "鄂木斯克地区 · 东部"
+    },
+    "id::RU_MRG_156fc7a0f469__SPLIT_W": {
+      "en": "Omsk District · West",
+      "zh": "鄂木斯克地区 · 西部"
     },
     "id::RU_MRG_17e4b5e02ee0__SPLIT_REST": {
       "en": "Udmurtia · South",
@@ -4713,6 +4833,14 @@
       "en": "Puchezhsky District + Sokolsky District",
       "zh": "普切日斯基区、索科尔区"
     },
+    "id::RU_MRG_1eaf8a737333__SPLIT_E": {
+      "en": "Ingoda Valley · East",
+      "zh": "音果达河谷 · 东部"
+    },
+    "id::RU_MRG_1eaf8a737333__SPLIT_W": {
+      "en": "Ingoda Valley · West",
+      "zh": "音果达河谷 · 西部"
+    },
     "id::RU_MRG_21bf4048bc4e__SPLIT_REST": {
       "en": "Tatarstan · Central",
       "zh": "鞑靼斯坦共和国·中部"
@@ -4720,6 +4848,26 @@
     "id::RU_MRG_21bf4048bc4e__SPLIT_SAMARA_RESERVOIR": {
       "en": "Tatarstan · Central · Samara Reservoir site",
       "zh": "鞑靼斯坦共和国·中部 · 古比雪夫水库库址"
+    },
+    "id::RU_MRG_24eed519d802__SPLIT_N": {
+      "en": "Tyumen District · North",
+      "zh": "秋明地区 · 北部"
+    },
+    "id::RU_MRG_24eed519d802__SPLIT_S": {
+      "en": "Tyumen District · South",
+      "zh": "秋明地区 · 南部"
+    },
+    "id::RU_MRG_2ba0ef54920c__SPLIT_E": {
+      "en": "Pyshma Valley · East",
+      "zh": "皮什马河谷 · 东部"
+    },
+    "id::RU_MRG_2ba0ef54920c__SPLIT_NW": {
+      "en": "Pyshma Valley · Northwest",
+      "zh": "皮什马河谷 · 西北部"
+    },
+    "id::RU_MRG_2ba0ef54920c__SPLIT_S": {
+      "en": "Pyshma Valley · South",
+      "zh": "皮什马河谷 · 南部"
     },
     "id::RU_MRG_333dbd033786__SPLIT_KAMA_RESERVOIR": {
       "en": "Perm Krai · Central 2 · Kama Reservoir site",
@@ -4752,6 +4900,38 @@
     "id::RU_MRG_3ec7b40d49ee__SPLIT_VOLGOGRAD_RESERVOIR": {
       "en": "Saratov · West 1 · Volgograd Reservoir site",
       "zh": "萨拉托夫州·西部1 · 伏尔加格勒水库库址"
+    },
+    "id::RU_MRG_4141b3936e66__SPLIT_E": {
+      "en": "Khemchik Valley · East",
+      "zh": "赫姆奇克河谷 · 东部"
+    },
+    "id::RU_MRG_4141b3936e66__SPLIT_W": {
+      "en": "Khemchik Valley · West",
+      "zh": "赫姆奇克河谷 · 西部"
+    },
+    "id::RU_MRG_44b128054175__SPLIT_N": {
+      "en": "Chita District · North",
+      "zh": "赤塔地区 · 北部"
+    },
+    "id::RU_MRG_44b128054175__SPLIT_SE": {
+      "en": "Chita District · Southeast",
+      "zh": "赤塔地区 · 东南部"
+    },
+    "id::RU_MRG_44b128054175__SPLIT_W": {
+      "en": "Chita District · West",
+      "zh": "赤塔地区 · 西部"
+    },
+    "id::RU_MRG_44ea1332b6c4__SPLIT_E": {
+      "en": "Tom Valley · East",
+      "zh": "托木河谷 · 东部"
+    },
+    "id::RU_MRG_44ea1332b6c4__SPLIT_S": {
+      "en": "Tom Valley · South",
+      "zh": "托木河谷 · 南部"
+    },
+    "id::RU_MRG_44ea1332b6c4__SPLIT_W": {
+      "en": "Tom Valley · West",
+      "zh": "托木河谷 · 西部"
     },
     "id::RU_MRG_465e54ee3c98__SPLIT_REST": {
       "en": "Yaroslavl · North",
@@ -4821,9 +5001,13 @@
       "en": "Altai Krai · North 1 · Novosibirsk Reservoir site",
       "zh": "阿尔泰边疆区·北部1 · 新西伯利亚水库库址"
     },
-    "id::RU_MRG_7973a5d85acb__SPLIT_REST": {
-      "en": "Altai Krai · North 1",
-      "zh": "阿尔泰边疆区·北部1"
+    "id::RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_E": {
+      "en": "Upper Ob · East",
+      "zh": "鄂毕河上游 · 东部"
+    },
+    "id::RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W": {
+      "en": "Upper Ob · West",
+      "zh": "鄂毕河上游 · 西部"
     },
     "id::RU_MRG_8392a1282904__SPLIT_REST": {
       "en": "Tatarstan · Northwest",
@@ -4857,6 +5041,14 @@
       "en": "Khakassia · North",
       "zh": "哈卡斯共和国·北部"
     },
+    "id::RU_MRG_96d5d41fcae2__SPLIT_NE": {
+      "en": "Lower Tom · Northeast",
+      "zh": "托木河下游 · 东北部"
+    },
+    "id::RU_MRG_96d5d41fcae2__SPLIT_SW": {
+      "en": "Lower Tom · Southwest",
+      "zh": "托木河下游 · 西南部"
+    },
     "id::RU_MRG_9ce979430f48__SPLIT_KAMA_RESERVOIR": {
       "en": "Perm Krai · South 1 · Kama Reservoir site",
       "zh": "彼尔姆边疆区·南部1 · 卡马水库库址"
@@ -4877,13 +5069,29 @@
       "en": "Perm Krai · Southwest 1",
       "zh": "彼尔姆边疆区·西南部1"
     },
+    "id::RU_MRG_a27d346b2a79__SPLIT_E": {
+      "en": "Iset Valley · East",
+      "zh": "伊塞季河谷 · 东部"
+    },
+    "id::RU_MRG_a27d346b2a79__SPLIT_N": {
+      "en": "Iset Valley · North",
+      "zh": "伊塞季河谷 · 北部"
+    },
+    "id::RU_MRG_a27d346b2a79__SPLIT_S": {
+      "en": "Iset Valley · South",
+      "zh": "伊塞季河谷 · 南部"
+    },
     "id::RU_MRG_aa1c4ed50e09__SPLIT_BRATSK_RESERVOIR": {
       "en": "Irkutsk · Southwest 4 · Bratsk Reservoir site",
       "zh": "伊尔库茨克州·西南部4 · 布拉茨克水库库址"
     },
-    "id::RU_MRG_aa1c4ed50e09__SPLIT_REST": {
-      "en": "Irkutsk · Southwest 4",
-      "zh": "伊尔库茨克州·西南部4"
+    "id::RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_E": {
+      "en": "Zima District · East",
+      "zh": "济马地区 · 东部"
+    },
+    "id::RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_W": {
+      "en": "Zima District · West",
+      "zh": "济马地区 · 西部"
     },
     "id::RU_MRG_adcc83649ef9__SPLIT_NOVOSIBIRSK_RESERVOIR": {
       "en": "Novosibirsk · East 2 · Novosibirsk Reservoir site",
@@ -4892,6 +5100,30 @@
     "id::RU_MRG_adcc83649ef9__SPLIT_REST": {
       "en": "Novosibirsk · East 2",
       "zh": "新西伯利亚州·东部2"
+    },
+    "id::RU_MRG_b01e724ae967__SPLIT_E": {
+      "en": "Kansk Basin · East",
+      "zh": "坎斯克盆地 · 东部"
+    },
+    "id::RU_MRG_b01e724ae967__SPLIT_W": {
+      "en": "Kansk Basin · West",
+      "zh": "坎斯克盆地 · 西部"
+    },
+    "id::RU_MRG_bb039ce19fe3__SPLIT_NW": {
+      "en": "Chumysh Valley · Northwest",
+      "zh": "丘梅什河谷 · 西北部"
+    },
+    "id::RU_MRG_bb039ce19fe3__SPLIT_SE": {
+      "en": "Chumysh Valley · Southeast",
+      "zh": "丘梅什河谷 · 东南部"
+    },
+    "id::RU_MRG_c2644f4a34d5__SPLIT_N": {
+      "en": "Chelyabinsk District · North",
+      "zh": "车里雅宾斯克地区 · 北部"
+    },
+    "id::RU_MRG_c2644f4a34d5__SPLIT_S": {
+      "en": "Chelyabinsk District · South",
+      "zh": "车里雅宾斯克地区 · 南部"
     },
     "id::RU_MRG_c4615cedcd6d__SPLIT_REST": {
       "en": "Некоузский район",
@@ -4916,6 +5148,18 @@
     "id::RU_MRG_d3e6d3f9aa41__SPLIT_REST": {
       "en": "Krasnoyarsk Krai · South 2",
       "zh": "克拉斯诺亚尔斯克边疆区·南部2"
+    },
+    "id::RU_MRG_d6355d5ae5b0__SPLIT_NE": {
+      "en": "Krasnoyarsk District · Northeast",
+      "zh": "克拉斯诺亚尔斯克地区 · 东北部"
+    },
+    "id::RU_MRG_d6355d5ae5b0__SPLIT_NW": {
+      "en": "Krasnoyarsk District · Northwest",
+      "zh": "克拉斯诺亚尔斯克地区 · 西北部"
+    },
+    "id::RU_MRG_d6355d5ae5b0__SPLIT_S": {
+      "en": "Krasnoyarsk District · South",
+      "zh": "克拉斯诺亚尔斯克地区 · 南部"
     },
     "id::RU_MRG_d7a2203edffa__SPLIT_KAMA_RESERVOIR": {
       "en": "Perm Krai · Central 1 · Kama Reservoir site",
@@ -4949,6 +5193,14 @@
       "en": "Sakhalin · Central · North of 50°N",
       "zh": "萨哈林州·中部 · 北纬50°以北"
     },
+    "id::RU_MRG_f59762cc8677__SPLIT_E": {
+      "en": "Zeya–Bureya Plain · East",
+      "zh": "结雅布列亚平原 · 东部"
+    },
+    "id::RU_MRG_f59762cc8677__SPLIT_W": {
+      "en": "Zeya–Bureya Plain · West",
+      "zh": "结雅布列亚平原 · 西部"
+    },
     "id::RU_MRG_ffd24a81e81e__SPLIT_REST": {
       "en": "Saratov · South",
       "zh": "萨拉托夫州·南部"
@@ -4957,13 +5209,17 @@
       "en": "Saratov · South · Volgograd Reservoir site",
       "zh": "萨拉托夫州·南部 · 伏尔加格勒水库库址"
     },
+    "id::RU_RAY_50074027B10637268431448": {
+      "en": "Megion",
+      "zh": "梅吉翁"
+    },
     "id::RU_RAY_50074027B12201890066789__SPLIT_NORTH": {
-      "en": "Samara · North bank",
-      "zh": "萨马拉 · 北岸"
+      "en": "Kuybyshev · North bank",
+      "zh": "古比雪夫 · 北岸"
     },
     "id::RU_RAY_50074027B12201890066789__SPLIT_SOUTH": {
-      "en": "Samara · South bank",
-      "zh": "萨马拉 · 南岸"
+      "en": "Kuybyshev · South bank",
+      "zh": "古比雪夫 · 南岸"
     },
     "id::RU_RAY_50074027B14040427045082__SPLIT_NOVOSIBIRSK_RESERVOIR": {
       "en": "Krutikhinsky District · Novosibirsk Reservoir site",
@@ -4973,6 +5229,18 @@
       "en": "Krutikhinsky District",
       "zh": "克鲁季欣斯基区"
     },
+    "id::RU_RAY_50074027B1492213945391": {
+      "en": "Polysayevo",
+      "zh": "波雷萨耶沃"
+    },
+    "id::RU_RAY_50074027B15083426907231": {
+      "en": "Zhatay",
+      "zh": "扎泰"
+    },
+    "id::RU_RAY_50074027B15921204725831": {
+      "en": "Ulan-Ude",
+      "zh": "乌兰乌德"
+    },
     "id::RU_RAY_50074027B15993714165206__SPLIT_REST": {
       "en": "Surovikinsky District",
       "zh": "苏罗维金斯基区"
@@ -4981,12 +5249,24 @@
       "en": "Surovikinsky District · Tsimlyansk Reservoir site",
       "zh": "苏罗维金斯基区 · 齐姆良斯克水库库址"
     },
+    "id::RU_RAY_50074027B16195915824724": {
+      "en": "Kamyshlov",
+      "zh": "卡梅什洛夫"
+    },
+    "id::RU_RAY_50074027B16256502753972": {
+      "en": "Troitsk",
+      "zh": "特罗伊茨克"
+    },
+    "id::RU_RAY_50074027B1644674550414": {
+      "en": "Labytnangi",
+      "zh": "拉贝特南吉"
+    },
     "id::RU_RAY_50074027B16590534350990__SPLIT_EAST": {
-      "en": "городской округ Иркутск · East bank",
+      "en": "Irkutsk · East bank",
       "zh": "伊尔库茨克 · 东岸"
     },
     "id::RU_RAY_50074027B16590534350990__SPLIT_WEST": {
-      "en": "городской округ Иркутск · West bank",
+      "en": "Irkutsk · West bank",
       "zh": "伊尔库茨克 · 西岸"
     },
     "id::RU_RAY_50074027B16961904381699__SPLIT_CHEBOKSARY_RESERVOIR": {
@@ -4997,6 +5277,14 @@
       "en": "Cheboksarsky District",
       "zh": "切博克萨尔斯基区"
     },
+    "id::RU_RAY_50074027B17917543280875": {
+      "en": "Yevo-Yakha basin",
+      "zh": "叶沃亚哈河流域"
+    },
+    "id::RU_RAY_50074027B18065649680617": {
+      "en": "Stalinsk",
+      "zh": "斯大林斯克"
+    },
     "id::RU_RAY_50074027B18253095483754__SPLIT_EAST": {
       "en": "Novosibirsk · East bank",
       "zh": "新西伯利亚 · 东岸"
@@ -5004,6 +5292,14 @@
     "id::RU_RAY_50074027B18253095483754__SPLIT_WEST": {
       "en": "Novosibirsk · West bank",
       "zh": "新西伯利亚 · 西岸"
+    },
+    "id::RU_RAY_50074027B18749905524628": {
+      "en": "Shimanovsk",
+      "zh": "希马诺夫斯克"
+    },
+    "id::RU_RAY_50074027B18760987875066": {
+      "en": "Tomsk",
+      "zh": "托木斯克"
     },
     "id::RU_RAY_50074027B18920333631541__SPLIT_REST": {
       "en": "Stavropolsky District",
@@ -5021,6 +5317,10 @@
       "en": "Palkinsky District",
       "zh": "帕尔金斯基区"
     },
+    "id::RU_RAY_50074027B19808785107388": {
+      "en": "Berdsk",
+      "zh": "别尔茨克"
+    },
     "id::RU_RAY_50074027B20716795967188__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Morgaushsky District · Cheboksary Reservoir site",
       "zh": "莫尔高什斯基区 · 切博克萨雷水库库址"
@@ -5028,6 +5328,14 @@
     "id::RU_RAY_50074027B20716795967188__SPLIT_REST": {
       "en": "Morgaushsky District",
       "zh": "莫尔高什斯基区"
+    },
+    "id::RU_RAY_50074027B21335467742043__SPLIT_N": {
+      "en": "Surgut District · North",
+      "zh": "苏尔古特地区 · 北部"
+    },
+    "id::RU_RAY_50074027B21335467742043__SPLIT_S": {
+      "en": "Surgut District · South",
+      "zh": "苏尔古特地区 · 南部"
     },
     "id::RU_RAY_50074027B22241988675108__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Vorotynsky District · Cheboksary Reservoir site",
@@ -5053,6 +5361,74 @@
       "en": "Engelssky District · Volgograd Reservoir site",
       "zh": "恩格尔斯基区 · 伏尔加格勒水库库址"
     },
+    "id::RU_RAY_50074027B23262720042196": {
+      "en": "Upper Pyakupur",
+      "zh": "皮亚库普尔河上游"
+    },
+    "id::RU_RAY_50074027B23799547406598__SPLIT_E": {
+      "en": "Middle Ob · East",
+      "zh": "鄂毕河中游 · 东部"
+    },
+    "id::RU_RAY_50074027B23799547406598__SPLIT_N": {
+      "en": "Middle Ob · North",
+      "zh": "鄂毕河中游 · 北部"
+    },
+    "id::RU_RAY_50074027B23799547406598__SPLIT_S": {
+      "en": "Middle Ob · South",
+      "zh": "鄂毕河中游 · 南部"
+    },
+    "id::RU_RAY_50074027B23914902368646": {
+      "en": "Kansk",
+      "zh": "坎斯克"
+    },
+    "id::RU_RAY_50074027B25917769136183": {
+      "en": "Chesnokovka",
+      "zh": "切斯诺科夫卡"
+    },
+    "id::RU_RAY_50074027B26230494769673": {
+      "en": "Chita uplands",
+      "zh": "赤塔高地"
+    },
+    "id::RU_RAY_50074027B26247941998925": {
+      "en": "Mechka",
+      "zh": "梅奇卡"
+    },
+    "id::RU_RAY_50074027B27229100203359": {
+      "en": "Abakan",
+      "zh": "阿巴坎"
+    },
+    "id::RU_RAY_50074027B27944222822029": {
+      "en": "Nazarovo",
+      "zh": "纳扎罗沃"
+    },
+    "id::RU_RAY_50074027B28906813018549__SPLIT_NW": {
+      "en": "Upper Konda · Northwest",
+      "zh": "孔达河上游 · 西北部"
+    },
+    "id::RU_RAY_50074027B28906813018549__SPLIT_SE": {
+      "en": "Upper Konda · Southeast",
+      "zh": "孔达河上游 · 东南部"
+    },
+    "id::RU_RAY_50074027B28971786615675": {
+      "en": "Yuganskaya Ob",
+      "zh": "尤甘鄂毕河"
+    },
+    "id::RU_RAY_50074027B29183274260449": {
+      "en": "Isakogorka",
+      "zh": "伊萨科戈尔卡"
+    },
+    "id::RU_RAY_50074027B29329231814048": {
+      "en": "Nizhnevartovsk",
+      "zh": "下瓦尔托夫斯克"
+    },
+    "id::RU_RAY_50074027B29341937409288": {
+      "en": "Tolmachyovo",
+      "zh": "托尔马乔沃"
+    },
+    "id::RU_RAY_50074027B31496942337081": {
+      "en": "Upper Konda",
+      "zh": "孔达河上游"
+    },
     "id::RU_RAY_50074027B31803957515687__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Kilemarsky District · Cheboksary Reservoir site",
       "zh": "基勒马斯基区 · 切博克萨雷水库库址"
@@ -5062,12 +5438,20 @@
       "zh": "基勒马斯基区"
     },
     "id::RU_RAY_50074027B32234523409019__SPLIT_EAST": {
-      "en": "городской округ Оренбург · East bank",
+      "en": "Orenburg · East bank",
       "zh": "奥伦堡 · 东岸"
     },
     "id::RU_RAY_50074027B32234523409019__SPLIT_WEST": {
-      "en": "городской округ Оренбург · West bank",
+      "en": "Orenburg · West bank",
       "zh": "奥伦堡 · 西岸"
+    },
+    "id::RU_RAY_50074027B32599021943629": {
+      "en": "Chelyabinsk",
+      "zh": "车里雅宾斯克"
+    },
+    "id::RU_RAY_50074027B32928249448726": {
+      "en": "Zapadnaya Litsa",
+      "zh": "西利察湾"
     },
     "id::RU_RAY_50074027B33581045729564__SPLIT_BRATSK_RESERVOIR": {
       "en": "Нижнеилимский район · Bratsk Reservoir site",
@@ -5097,6 +5481,18 @@
       "en": "Staropoltavsky District · Volgograd Reservoir site",
       "zh": "旧波尔塔夫斯基区 · 伏尔加格勒水库库址"
     },
+    "id::RU_RAY_50074027B34626679799477": {
+      "en": "Polyarnoye",
+      "zh": "波利亚尔诺耶"
+    },
+    "id::RU_RAY_50074027B3624981658238__SPLIT_E": {
+      "en": "Tynda District · East",
+      "zh": "滕达地区 · 东部"
+    },
+    "id::RU_RAY_50074027B3624981658238__SPLIT_W": {
+      "en": "Tynda District · West",
+      "zh": "滕达地区 · 西部"
+    },
     "id::RU_RAY_50074027B3691210145247__SPLIT_REST": {
       "en": "Ilovlinsky District",
       "zh": "伊洛夫林斯基区"
@@ -5105,6 +5501,10 @@
       "en": "Ilovlinsky District · Tsimlyansk Reservoir site",
       "zh": "伊洛夫林斯基区 · 齐姆良斯克水库库址"
     },
+    "id::RU_RAY_50074027B37999402407739": {
+      "en": "Semyonovka",
+      "zh": "谢苗诺夫卡"
+    },
     "id::RU_RAY_50074027B38321108376859__SPLIT_REST": {
       "en": "Дубовский район",
       "zh": "杜博夫斯基区"
@@ -5112,6 +5512,14 @@
     "id::RU_RAY_50074027B38321108376859__SPLIT_TSIMLYANSK_RESERVOIR": {
       "en": "Дубовский район · Tsimlyansk Reservoir site",
       "zh": "杜博夫斯基区 · 齐姆良斯克水库库址"
+    },
+    "id::RU_RAY_50074027B38623141020563": {
+      "en": "Krasnobrodsky",
+      "zh": "克拉斯诺布罗德斯基"
+    },
+    "id::RU_RAY_50074027B39292814865227": {
+      "en": "Pyakupur",
+      "zh": "皮亚库普尔河"
     },
     "id::RU_RAY_50074027B3936819954606__SPLIT_REST": {
       "en": "городской округ Новоульяно",
@@ -5139,11 +5547,11 @@
     },
     "id::RU_RAY_50074027B41842513634160__SPLIT_EAST": {
       "en": "Perm · East bank",
-      "zh": "烫发 · 东岸"
+      "zh": "彼尔姆 · 东岸"
     },
     "id::RU_RAY_50074027B41842513634160__SPLIT_WEST": {
       "en": "Perm · West bank",
-      "zh": "烫发 · 西岸"
+      "zh": "彼尔姆 · 西岸"
     },
     "id::RU_RAY_50074027B42465403886102__SPLIT_REST": {
       "en": "Vesyegonsky District",
@@ -5153,6 +5561,10 @@
       "en": "Vesyegonsky District · Rybinsk Reservoir site",
       "zh": "维谢贡斯基区 · 雷宾斯克水库库址"
     },
+    "id::RU_RAY_50074027B42769338425370": {
+      "en": "Maklakovo",
+      "zh": "马克拉科沃"
+    },
     "id::RU_RAY_50074027B43084003717333__SPLIT_REST": {
       "en": "Balakovsky District",
       "zh": "巴拉科夫斯基区"
@@ -5161,13 +5573,21 @@
       "en": "Balakovsky District · Saratov Reservoir site",
       "zh": "巴拉科夫斯基区 · 萨拉托夫水库库址"
     },
+    "id::RU_RAY_50074027B44152060141244": {
+      "en": "Agan",
+      "zh": "阿甘河"
+    },
+    "id::RU_RAY_50074027B44344912803329": {
+      "en": "Murmansk",
+      "zh": "摩尔曼斯克"
+    },
     "id::RU_RAY_50074027B44365109797977__SPLIT_EAST": {
-      "en": "Nizhny Novgorod · East bank",
-      "zh": "下诺夫哥罗德 · 东岸"
+      "en": "Gorky · East bank",
+      "zh": "高尔基 · 东岸"
     },
     "id::RU_RAY_50074027B44365109797977__SPLIT_WEST": {
-      "en": "Nizhny Novgorod · West bank",
-      "zh": "下诺夫哥罗德 · 西岸"
+      "en": "Gorky · West bank",
+      "zh": "高尔基 · 西岸"
     },
     "id::RU_RAY_50074027B44960058886802__SPLIT_REST": {
       "en": "Syzransky District",
@@ -5176,6 +5596,14 @@
     "id::RU_RAY_50074027B44960058886802__SPLIT_SARATOV_RESERVOIR": {
       "en": "Syzransky District · Saratov Reservoir site",
       "zh": "塞兹兰斯基区 · 萨拉托夫水库库址"
+    },
+    "id::RU_RAY_50074027B45586328769605": {
+      "en": "Irbit",
+      "zh": "伊尔比特"
+    },
+    "id::RU_RAY_50074027B46854326262553": {
+      "en": "Uralsky",
+      "zh": "乌拉尔斯基"
     },
     "id::RU_RAY_50074027B47970821426630__SPLIT_REST": {
       "en": "Tetyushsky District",
@@ -5201,6 +5629,14 @@
       "en": "Kadyysky District",
       "zh": "卡德斯基区"
     },
+    "id::RU_RAY_50074027B51538172041047": {
+      "en": "Leninsk-Kuznetsky",
+      "zh": "列宁斯克-库兹涅茨基"
+    },
+    "id::RU_RAY_50074027B52095363621144": {
+      "en": "Chita",
+      "zh": "赤塔"
+    },
     "id::RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE": {
       "en": "Narvataguse (Slantsy part)",
       "zh": "纳尔瓦河外地区（斯兰齐区部分）"
@@ -5209,13 +5645,49 @@
       "en": "Slantsevsky District",
       "zh": "斯兰齐区"
     },
+    "id::RU_RAY_50074027B52464361757597__SPLIT_NE": {
+      "en": "Spassk District · Northeast",
+      "zh": "斯帕斯克地区 · 东北部"
+    },
+    "id::RU_RAY_50074027B52464361757597__SPLIT_SW": {
+      "en": "Spassk District · Southwest",
+      "zh": "斯帕斯克地区 · 西南部"
+    },
+    "id::RU_RAY_50074027B52636391168845": {
+      "en": "Ilim mouth",
+      "zh": "伊利姆河口"
+    },
+    "id::RU_RAY_50074027B52838111466804__SPLIT_E": {
+      "en": "Vakh Basin · East",
+      "zh": "瓦赫河流域 · 东部"
+    },
+    "id::RU_RAY_50074027B52838111466804__SPLIT_N": {
+      "en": "Vakh Basin · North",
+      "zh": "瓦赫河流域 · 北部"
+    },
+    "id::RU_RAY_50074027B52838111466804__SPLIT_S": {
+      "en": "Vakh Basin · South",
+      "zh": "瓦赫河流域 · 南部"
+    },
+    "id::RU_RAY_50074027B52838111466804__SPLIT_SW": {
+      "en": "Vakh Basin · Southwest",
+      "zh": "瓦赫河流域 · 西南部"
+    },
+    "id::RU_RAY_50074027B52838111466804__SPLIT_W": {
+      "en": "Vakh Basin · West",
+      "zh": "瓦赫河流域 · 西部"
+    },
     "id::RU_RAY_50074027B53792659884597__SPLIT_EAST": {
-      "en": "городской округ Омск · East bank",
+      "en": "Omsk · East bank",
       "zh": "鄂木斯克 · 东岸"
     },
     "id::RU_RAY_50074027B53792659884597__SPLIT_WEST": {
-      "en": "городской округ Омск · West bank",
+      "en": "Omsk · West bank",
       "zh": "鄂木斯克 · 西岸"
+    },
+    "id::RU_RAY_50074027B54038498434692": {
+      "en": "Kemerovo",
+      "zh": "克麦罗沃"
     },
     "id::RU_RAY_50074027B54461280140401__SPLIT_EAST": {
       "en": "Khabarovsk · East bank",
@@ -5224,6 +5696,10 @@
     "id::RU_RAY_50074027B54461280140401__SPLIT_WEST": {
       "en": "Khabarovsk · West bank",
       "zh": "哈巴罗夫斯克 · 西岸"
+    },
+    "id::RU_RAY_50074027B54524544237793": {
+      "en": "Surgut",
+      "zh": "苏尔古特"
     },
     "id::RU_RAY_50074027B54726203316693__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Gornomariysky District · Cheboksary Reservoir site",
@@ -5249,6 +5725,18 @@
       "en": "Old Salla (Kuolajärvi)",
       "zh": "旧萨拉（库奥拉耶尔维）"
     },
+    "id::RU_RAY_50074027B55944525718876": {
+      "en": "Tyumen",
+      "zh": "秋明"
+    },
+    "id::RU_RAY_50074027B5650924989435": {
+      "en": "Svirsk",
+      "zh": "斯维尔斯克"
+    },
+    "id::RU_RAY_50074027B56747088904047": {
+      "en": "Kirov",
+      "zh": "基洛夫"
+    },
     "id::RU_RAY_50074027B57067541625780__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "городской округ Чебоксары · Cheboksary Reservoir site",
       "zh": "切博克萨雷 · 切博克萨雷水库库址"
@@ -5265,6 +5753,18 @@
       "en": "Yaroslavl · West bank",
       "zh": "雅罗斯拉夫尔 · 西岸"
     },
+    "id::RU_RAY_50074027B57723797898160__SPLIT_N": {
+      "en": "North Baikal · North",
+      "zh": "北贝加尔 · 北部"
+    },
+    "id::RU_RAY_50074027B57723797898160__SPLIT_S": {
+      "en": "North Baikal · South",
+      "zh": "北贝加尔 · 南部"
+    },
+    "id::RU_RAY_50074027B58297077135629": {
+      "en": "Vladivostok",
+      "zh": "海参崴"
+    },
     "id::RU_RAY_50074027B58494309327601__SPLIT_REST": {
       "en": "Tolyatti",
       "zh": "陶里亚蒂"
@@ -5273,13 +5773,37 @@
       "en": "Tolyatti · Samara Reservoir site",
       "zh": "陶里亚蒂 · 古比雪夫水库库址"
     },
+    "id::RU_RAY_50074027B5850936607294__SPLIT_N": {
+      "en": "Irtysh Confluence · North",
+      "zh": "额尔齐斯河口 · 北部"
+    },
+    "id::RU_RAY_50074027B5850936607294__SPLIT_S": {
+      "en": "Irtysh Confluence · South",
+      "zh": "额尔齐斯河口 · 南部"
+    },
+    "id::RU_RAY_50074027B5869388987158__SPLIT_E": {
+      "en": "Yeniseysk District · East",
+      "zh": "叶尼塞斯克地区 · 东部"
+    },
+    "id::RU_RAY_50074027B5869388987158__SPLIT_NW": {
+      "en": "Yeniseysk District · Northwest",
+      "zh": "叶尼塞斯克地区 · 西北部"
+    },
+    "id::RU_RAY_50074027B5869388987158__SPLIT_S": {
+      "en": "Yeniseysk District · South",
+      "zh": "叶尼塞斯克地区 · 南部"
+    },
     "id::RU_RAY_50074027B59422198546785__SPLIT_NORTH": {
-      "en": "городской округ Барнаул · North bank",
+      "en": "Barnaul · North bank",
       "zh": "巴尔瑙尔 · 北岸"
     },
     "id::RU_RAY_50074027B59422198546785__SPLIT_SOUTH": {
-      "en": "городской округ Барнаул · South bank",
+      "en": "Barnaul · South bank",
       "zh": "巴尔瑙尔 · 南岸"
+    },
+    "id::RU_RAY_50074027B59835640460134": {
+      "en": "Zeya",
+      "zh": "结雅"
     },
     "id::RU_RAY_50074027B60091493242386__SPLIT_KAMA_RESERVOIR": {
       "en": "Чусовской район · Kama Reservoir site",
@@ -5296,6 +5820,10 @@
     "id::RU_RAY_50074027B6068395788556__SPLIT_TSIMLYANSK_RESERVOIR": {
       "en": "Чернышковский район · Tsimlyansk Reservoir site",
       "zh": "车尔尼什科夫斯基区 · 齐姆良斯克水库库址"
+    },
+    "id::RU_RAY_50074027B61219657375498": {
+      "en": "Ingu-Yagun",
+      "zh": "英古亚贡河"
     },
     "id::RU_RAY_50074027B61241799946425__SPLIT_EAST": {
       "en": "Volgograd · East bank",
@@ -5321,6 +5849,34 @@
       "en": "Katangsky Rayon · Vilyuy Reservoir site",
       "zh": "加丹斯基区 · 维尔尤伊水库库址"
     },
+    "id::RU_RAY_50074027B62501748698742__SPLIT_N": {
+      "en": "Pur Basin · North",
+      "zh": "普尔河流域 · 北部"
+    },
+    "id::RU_RAY_50074027B62501748698742__SPLIT_S": {
+      "en": "Pur Basin · South",
+      "zh": "普尔河流域 · 南部"
+    },
+    "id::RU_RAY_50074027B62501748698742__SPLIT_SW": {
+      "en": "Pur Basin · Southwest",
+      "zh": "普尔河流域 · 西南部"
+    },
+    "id::RU_RAY_50074027B62563831900502": {
+      "en": "Naryan-Mar",
+      "zh": "纳里扬马尔"
+    },
+    "id::RU_RAY_50074027B63812451412712": {
+      "en": "Reft",
+      "zh": "列夫特河"
+    },
+    "id::RU_RAY_50074027B63935727212307": {
+      "en": "Lake Khanto",
+      "zh": "汉托湖"
+    },
+    "id::RU_RAY_50074027B64035112017093": {
+      "en": "Zima",
+      "zh": "济马"
+    },
     "id::RU_RAY_50074027B64412298842231__SPLIT_REST": {
       "en": "Cherdaklinsky District",
       "zh": "切尔达克林斯基区"
@@ -5337,6 +5893,10 @@
       "en": "Borzinsky District",
       "zh": "博尔津斯基区"
     },
+    "id::RU_RAY_50074027B65704335571669": {
+      "en": "Oka–Zima",
+      "zh": "奥卡河与济马河"
+    },
     "id::RU_RAY_50074027B65758721423350__SPLIT_REST": {
       "en": "Voskresensky District",
       "zh": "Voskresensky District"
@@ -5344,6 +5904,18 @@
     "id::RU_RAY_50074027B65758721423350__SPLIT_VOLGOGRAD_RESERVOIR": {
       "en": "Voskresensky District · Volgograd Reservoir site",
       "zh": "Voskresensky District · 伏尔加格勒水库库址"
+    },
+    "id::RU_RAY_50074027B65962797819795": {
+      "en": "Sorokino",
+      "zh": "索罗基诺"
+    },
+    "id::RU_RAY_50074027B66496080811175": {
+      "en": "Northern Baikal",
+      "zh": "贝加尔湖北岸"
+    },
+    "id::RU_RAY_50074027B66597444347097": {
+      "en": "Khemchik Valley",
+      "zh": "赫姆奇克河谷"
     },
     "id::RU_RAY_50074027B66849950652275__SPLIT_KHANTAYSKOYE_RESERVOIR": {
       "en": "Taymyrsky Dolgano-Nenetsky District · Khantayskoye Reservoir site",
@@ -5377,6 +5949,14 @@
       "en": "городской округ Ульяновск · Samara Reservoir site",
       "zh": "乌里扬诺夫斯克 · 古比雪夫水库库址"
     },
+    "id::RU_RAY_50074027B679557218720": {
+      "en": "Anadyr",
+      "zh": "阿纳德尔"
+    },
+    "id::RU_RAY_50074027B68127795941955": {
+      "en": "Kotlas",
+      "zh": "科特拉斯"
+    },
     "id::RU_RAY_50074027B68349842384732__SPLIT_REST": {
       "en": "Volsky District",
       "zh": "沃尔斯基区"
@@ -5392,6 +5972,22 @@
     "id::RU_RAY_50074027B68460090008050__SPLIT_SAMARA_RESERVOIR": {
       "en": "Sengileyevsky District · Samara Reservoir site",
       "zh": "森吉列夫斯基区 · 古比雪夫水库库址"
+    },
+    "id::RU_RAY_50074027B68599046641011": {
+      "en": "Rubtsovsk",
+      "zh": "鲁布佐夫斯克"
+    },
+    "id::RU_RAY_50074027B69870482204976": {
+      "en": "Petropavlovsk-Kamchatsky",
+      "zh": "堪察加彼得巴甫洛夫斯克"
+    },
+    "id::RU_RAY_50074027B71551288540526": {
+      "en": "Syktyvkar",
+      "zh": "瑟克特夫卡尔"
+    },
+    "id::RU_RAY_50074027B71591309638211": {
+      "en": "Koryazhma",
+      "zh": "科里亚日马"
     },
     "id::RU_RAY_50074027B71829249339229__SPLIT_EAST": {
       "en": "Astrakhan · East bank",
@@ -5409,6 +6005,22 @@
       "en": "Privolzhsky District · Saratov Reservoir site",
       "zh": "Privolzhsky District · 萨拉托夫水库库址"
     },
+    "id::RU_RAY_50074027B74690038503000": {
+      "en": "Spassk-Dalny",
+      "zh": "远东斯帕斯克"
+    },
+    "id::RU_RAY_50074027B75983799969403": {
+      "en": "Ostyako-Vogulsk",
+      "zh": "奥斯佳科-沃古利斯克"
+    },
+    "id::RU_RAY_50074027B76835864360350": {
+      "en": "Sverdlovsk",
+      "zh": "斯维尔德洛夫斯克"
+    },
+    "id::RU_RAY_50074027B78184598260115": {
+      "en": "Petrozavodsk",
+      "zh": "彼得罗扎沃茨克"
+    },
     "id::RU_RAY_50074027B81093411628760__SPLIT_GORKY_RESERVOIR": {
       "en": "Yuryevetsky District · Gorky Reservoir site",
       "zh": "尤里耶维茨基区 · 高尔基水库库址"
@@ -5416,6 +6028,14 @@
     "id::RU_RAY_50074027B81093411628760__SPLIT_REST": {
       "en": "Yuryevetsky District",
       "zh": "尤里耶维茨基区"
+    },
+    "id::RU_RAY_50074027B81556625456237": {
+      "en": "Kuybyshevka-Vostochnaya",
+      "zh": "东古比雪夫卡"
+    },
+    "id::RU_RAY_50074027B82563298264185": {
+      "en": "Kyzyl",
+      "zh": "克孜勒"
     },
     "id::RU_RAY_50074027B84391084656620__SPLIT_REST": {
       "en": "Shigonsky District",
@@ -5425,6 +6045,10 @@
       "en": "Shigonsky District · Samara Reservoir site",
       "zh": "希贡斯基区 · 古比雪夫水库库址"
     },
+    "id::RU_RAY_50074027B84839917007639": {
+      "en": "Ura Bay",
+      "zh": "乌拉湾"
+    },
     "id::RU_RAY_50074027B85030315682895__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Yurinsky District · Cheboksary Reservoir site",
       "zh": "尤林斯基区 · 切博克萨雷水库库址"
@@ -5433,6 +6057,26 @@
       "en": "Yurinsky District",
       "zh": "尤林斯基区"
     },
+    "id::RU_RAY_50074027B8567553383469": {
+      "en": "Svobodny",
+      "zh": "斯沃博德内"
+    },
+    "id::RU_RAY_50074027B86003485610467": {
+      "en": "Bolshoy Balyk",
+      "zh": "大巴雷克河"
+    },
+    "id::RU_RAY_50074027B86083656262946": {
+      "en": "Nizhneuvelskaya",
+      "zh": "下乌韦利斯卡亚"
+    },
+    "id::RU_RAY_50074027B86573453113564": {
+      "en": "Krasnoyarsk",
+      "zh": "克拉斯诺亚尔斯克"
+    },
+    "id::RU_RAY_50074027B86870758219567": {
+      "en": "Tyndinskoye",
+      "zh": "滕达村"
+    },
     "id::RU_RAY_50074027B87542455562769__SPLIT_REST": {
       "en": "Spassky District",
       "zh": "Spassky District"
@@ -5440,6 +6084,14 @@
     "id::RU_RAY_50074027B87542455562769__SPLIT_SAMARA_RESERVOIR": {
       "en": "Spassky District · Samara Reservoir site",
       "zh": "Spassky District · 古比雪夫水库库址"
+    },
+    "id::RU_RAY_50074027B87665702460834": {
+      "en": "Yeniseysk",
+      "zh": "叶尼塞斯克"
+    },
+    "id::RU_RAY_50074027B88266732999715": {
+      "en": "Iman",
+      "zh": "伊曼"
     },
     "id::RU_RAY_50074027B88274438285408__SPLIT_ABRENE": {
       "en": "Abrene (Pytalovo)",
@@ -5457,6 +6109,14 @@
       "en": "Kamyshinsky District · Volgograd Reservoir site",
       "zh": "卡梅辛斯基区 · 伏尔加格勒水库库址"
     },
+    "id::RU_RAY_50074027B88724749460683__SPLIT_E": {
+      "en": "Shimanovsk District · East",
+      "zh": "希马诺夫斯克地区 · 东部"
+    },
+    "id::RU_RAY_50074027B88724749460683__SPLIT_W": {
+      "en": "Shimanovsk District · West",
+      "zh": "希马诺夫斯克地区 · 西部"
+    },
     "id::RU_RAY_50074027B88958089507858__SPLIT_REST": {
       "en": "Gorodishchensky District",
       "zh": "Gorodishchensky District"
@@ -5473,9 +6133,13 @@
       "en": "Ust-Ilimsky · Ust-Ilimsk Reservoir site",
       "zh": "乌斯季伊利姆斯基 · 乌斯特伊利姆斯克水库库址"
     },
-    "id::RU_RAY_50074027B90244452662579__SPLIT_REST": {
-      "en": "Zeysky District",
-      "zh": "泽斯基区"
+    "id::RU_RAY_50074027B90244452662579__SPLIT_REST__SPLIT_E": {
+      "en": "Zeya District · East",
+      "zh": "结雅地区 · 东部"
+    },
+    "id::RU_RAY_50074027B90244452662579__SPLIT_REST__SPLIT_W": {
+      "en": "Zeya District · West",
+      "zh": "结雅地区 · 西部"
     },
     "id::RU_RAY_50074027B90244452662579__SPLIT_ZEYA_RESERVOIR": {
       "en": "Zeysky District · Zeya Reservoir site",
@@ -5497,6 +6161,18 @@
       "en": "Рыбинский район · Rybinsk Reservoir site",
       "zh": "雷宾斯克区 · 雷宾斯克水库库址"
     },
+    "id::RU_RAY_50074027B9218213171589": {
+      "en": "Yokanga",
+      "zh": "约坎加"
+    },
+    "id::RU_RAY_50074027B9338747963556": {
+      "en": "Palana",
+      "zh": "帕拉纳"
+    },
+    "id::RU_RAY_50074027B93515874590251": {
+      "en": "Upper Ob",
+      "zh": "鄂毕河上游"
+    },
     "id::RU_RAY_50074027B94286516956529__SPLIT_NORTH": {
       "en": "городской округ Рязань · North bank",
       "zh": "梁赞 · 北岸"
@@ -5512,6 +6188,34 @@
     "id::RU_RAY_50074027B94816741297533__SPLIT_VOLGOGRAD_RESERVOIR": {
       "en": "Nikolayevsky District · Volgograd Reservoir site",
       "zh": "Nikolayevsky District · 伏尔加格勒水库库址"
+    },
+    "id::RU_RAY_50074027B95202300265125": {
+      "en": "Vatyegan",
+      "zh": "瓦季约甘河"
+    },
+    "id::RU_RAY_50074027B95632257634540__SPLIT_E": {
+      "en": "Rubtsovsk District · East",
+      "zh": "鲁布佐夫斯克地区 · 东部"
+    },
+    "id::RU_RAY_50074027B95632257634540__SPLIT_W": {
+      "en": "Rubtsovsk District · West",
+      "zh": "鲁布佐夫斯克地区 · 西部"
+    },
+    "id::RU_RAY_50074027B96103137717036__SPLIT_E": {
+      "en": "Lower Pechora · East",
+      "zh": "伯朝拉河下游 · 东部"
+    },
+    "id::RU_RAY_50074027B96103137717036__SPLIT_W": {
+      "en": "Lower Pechora · West",
+      "zh": "伯朝拉河下游 · 西部"
+    },
+    "id::RU_RAY_50074027B9623133340795": {
+      "en": "Yenisei right bank",
+      "zh": "叶尼塞河右岸"
+    },
+    "id::RU_RAY_50074027B96751570188026": {
+      "en": "Cheremkhovo",
+      "zh": "切列姆霍沃"
     },
     "id::RU_RAY_50074027B97493150269350__SPLIT_REST": {
       "en": "Ulyanovsky District",
@@ -5544,6 +6248,10 @@
     "id::RU_RAY_50074027B99227036451137__SPLIT_REST": {
       "en": "Kingisepp District",
       "zh": "金吉谢普区"
+    },
+    "id::RU_RAY_50074027B99284789446769": {
+      "en": "Yurga",
+      "zh": "尤尔加"
     },
     "id::RU_RAY_50074027B99457892446306__SPLIT_CHEBOKSARY_RESERVOIR": {
       "en": "Lyskovsky District · Cheboksary Reservoir site",

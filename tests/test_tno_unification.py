@@ -73,10 +73,13 @@ class TnoUnificationTest(unittest.TestCase):
         self.assertIn("RU_RAY_50074027B59329255842991", r["kola"])  # Petsamo
         self.assertIn("RU_RAY_50074027B13545966526097", r["karelia"])  # Vyborg
         self.assertEqual(r["kola"] | r["karelia"], self.territory("FIN") & r["ussr_1991"])
-        self.assertEqual(r["sakhalin_kurils"], self.territory("JAP") & r["ussr_1991"])
+        self.assertEqual(r["urajio"], {"RU_MRG_79a4de3821cf__SPLIT_URAJIO"})
+        self.assertEqual(r["urajio"], self.district("JAP", "urajio"))
+        self.assertTrue(r["urajio"].isdisjoint(r["sakhalin_kurils"] | r["outer_manchuria"]))
+        self.assertEqual(r["sakhalin_kurils"] | r["urajio"], self.territory("JAP") & r["ussr_1991"])
         self.assertEqual(r["amur_frontier"], self.district("MAN", "hailanpao_amur"))
         self.assertEqual(r["outer_manchuria"], r["amur_frontier"] | self.district("MAN", "lower_amur")
-                         | self.district("MAN", "ussuri"))
+                         | self.district("MAN", "ussuri") | self.district("MAN", "southern_primorye"))
         self.assertTrue(r["amur_frontier"] < r["outer_manchuria"] < self.territory("MAN"))
         self.assertTrue(r["russia"] | r["onega"] < r["ussr_1991"])
         self.assertTrue(self.territory("ARM", "OE00", "OE01", "OE02", "OE03", "RKU", "TNS", "CRI",

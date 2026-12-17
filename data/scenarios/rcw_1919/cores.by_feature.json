@@ -1,5 +1,5 @@
 {
-  "baseline_hash": "c83962f9da6fe12e1183be3a7cc2a5386cbf08233aaf9065a977c568cad6acdc",
+  "baseline_hash": "3d6b5f836e6fe5275f8561ad38719ba6826a01a91704cd10bd67214d20383a3e",
   "cores": {
     "ARM-1553": [
       "ARM"
@@ -283,10 +283,16 @@
     "BY_CITY_MINSK": [
       "POL"
     ],
-    "BY_HIST_POL_MINSK_WEST": [
+    "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA": [
       "POL"
     ],
-    "BY_HIST_POL_VITEBSK_WEST": [
+    "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY": [
+      "POL"
+    ],
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY": [
+      "POL"
+    ],
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE": [
       "POL"
     ],
     "BY_INT_BREST__SPLIT_CHERNYANY": [
@@ -334,7 +340,19 @@
     "BY_INT_BREST__SPLIT_VYGONOSCHI": [
       "POL"
     ],
-    "BY_INT_GOMEL": [
+    "BY_INT_GOMEL__SPLIT_HOMIEL": [
+      "RWF"
+    ],
+    "BY_INT_GOMEL__SPLIT_MAZYR": [
+      "RWF"
+    ],
+    "BY_INT_GOMEL__SPLIT_RECHYTSA": [
+      "RWF"
+    ],
+    "BY_INT_GOMEL__SPLIT_ZHLOBIN": [
+      "RWF"
+    ],
+    "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY": [
       "RWF"
     ],
     "BY_INT_GRODNO__SPLIT_BAKSHTY": [
@@ -391,13 +409,37 @@
     "BY_INT_GRODNO__SPLIT_ZELWA": [
       "POL"
     ],
-    "BY_INT_MINSK": [
+    "BY_INT_MINSK__SPLIT_BARYSAW": [
       "POL"
     ],
-    "BY_INT_MOGILEV": [
+    "BY_INT_MINSK__SPLIT_CHERVYEN": [
       "POL"
     ],
-    "BY_INT_VITEBSK": [
+    "BY_INT_MINSK__SPLIT_DZYARZHYNSK": [
+      "POL"
+    ],
+    "BY_INT_MINSK__SPLIT_LAHOYSK": [
+      "POL"
+    ],
+    "BY_INT_MINSK__SPLIT_SLUTSK": [
+      "POL"
+    ],
+    "BY_INT_MOGILEV__SPLIT_BABRUYSK": [
+      "POL"
+    ],
+    "BY_INT_MOGILEV__SPLIT_BYKHAW": [
+      "POL"
+    ],
+    "BY_INT_MOGILEV__SPLIT_KRYCHAW": [
+      "POL"
+    ],
+    "BY_INT_MOGILEV__SPLIT_MAHILYOW": [
+      "POL"
+    ],
+    "BY_INT_VITEBSK__SPLIT_LEPEL": [
+      "RWF"
+    ],
+    "BY_INT_VITEBSK__SPLIT_ORSHA": [
       "RWF"
     ],
     "BY_RAY_67162791B10713618148259": [
@@ -10462,7 +10504,10 @@
     "RU_MRG_043001ab389c": [
       "RSOF"
     ],
-    "RU_MRG_04ecf80cba32": [
+    "RU_MRG_04ecf80cba32__SPLIT_N": [
+      "RUS"
+    ],
+    "RU_MRG_04ecf80cba32__SPLIT_S": [
       "RUS"
     ],
     "RU_MRG_04f6e9aa1398": [
@@ -10570,7 +10615,10 @@
     "RU_MRG_1cab462b85a7": [
       "SOV"
     ],
-    "RU_MRG_1eaf8a737333": [
+    "RU_MRG_1eaf8a737333__SPLIT_E": [
+      "ZBAI"
+    ],
+    "RU_MRG_1eaf8a737333__SPLIT_W": [
       "ZBAI"
     ],
     "RU_MRG_1ff20bc12a63": [
@@ -10588,7 +10636,10 @@
     "RU_MRG_2411b96a17b5": [
       "TERC"
     ],
-    "RU_MRG_24eed519d802": [
+    "RU_MRG_24eed519d802__SPLIT_N": [
+      "REF"
+    ],
+    "RU_MRG_24eed519d802__SPLIT_S": [
       "REF"
     ],
     "RU_MRG_26381cddc895": [
@@ -10606,7 +10657,13 @@
     "RU_MRG_2b1beade3bbf": [
       "SOV"
     ],
-    "RU_MRG_2ba0ef54920c": [
+    "RU_MRG_2ba0ef54920c__SPLIT_E": [
+      "REF"
+    ],
+    "RU_MRG_2ba0ef54920c__SPLIT_NW": [
+      "REF"
+    ],
+    "RU_MRG_2ba0ef54920c__SPLIT_S": [
       "REF"
     ],
     "RU_MRG_2bd67c323af3": [
@@ -10705,7 +10762,10 @@
     "RU_MRG_3ec7b40d49ee__SPLIT_VOLGOGRAD_RESERVOIR": [
       "RSEF"
     ],
-    "RU_MRG_4141b3936e66": [
+    "RU_MRG_4141b3936e66__SPLIT_E": [
+      "TAN"
+    ],
+    "RU_MRG_4141b3936e66__SPLIT_W": [
       "TAN"
     ],
     "RU_MRG_432dec4fa2d3": [
@@ -10714,10 +10774,22 @@
     "RU_MRG_4364046a7ca4": [
       "BSH"
     ],
-    "RU_MRG_44b128054175": [
+    "RU_MRG_44b128054175__SPLIT_N": [
       "ZBAI"
     ],
-    "RU_MRG_44ea1332b6c4": [
+    "RU_MRG_44b128054175__SPLIT_SE": [
+      "ZBAI"
+    ],
+    "RU_MRG_44b128054175__SPLIT_W": [
+      "ZBAI"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_S": [
+      "RUS"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_W": [
       "RUS"
     ],
     "RU_MRG_465e54ee3c98__SPLIT_REST": [
@@ -10927,7 +10999,10 @@
     "RU_MRG_7973a5d85acb__SPLIT_NOVOSIBIRSK_RESERVOIR": [
       "RUS"
     ],
-    "RU_MRG_7973a5d85acb__SPLIT_REST": [
+    "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W": [
       "RUS"
     ],
     "RU_MRG_7a7536733086": [
@@ -11056,7 +11131,10 @@
     "RU_MRG_960210b5e244": [
       "RSOF"
     ],
-    "RU_MRG_96d5d41fcae2": [
+    "RU_MRG_96d5d41fcae2__SPLIT_NE": [
+      "RUS"
+    ],
+    "RU_MRG_96d5d41fcae2__SPLIT_SW": [
       "RUS"
     ],
     "RU_MRG_9822ceedcb81": [
@@ -11107,7 +11185,13 @@
     "RU_MRG_a1f39ea34970__SPLIT_REST": [
       "REF"
     ],
-    "RU_MRG_a27d346b2a79": [
+    "RU_MRG_a27d346b2a79__SPLIT_E": [
+      "REF"
+    ],
+    "RU_MRG_a27d346b2a79__SPLIT_N": [
+      "REF"
+    ],
+    "RU_MRG_a27d346b2a79__SPLIT_S": [
       "REF"
     ],
     "RU_MRG_a2baa07b60af": [
@@ -11152,7 +11236,10 @@
     "RU_MRG_aa1c4ed50e09__SPLIT_BRATSK_RESERVOIR": [
       "RUS"
     ],
-    "RU_MRG_aa1c4ed50e09__SPLIT_REST": [
+    "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_W": [
       "RUS"
     ],
     "RU_MRG_aa3ae65083fb": [
@@ -11188,7 +11275,10 @@
     "RU_MRG_af4de1ed4f9c": [
       "KONE"
     ],
-    "RU_MRG_b01e724ae967": [
+    "RU_MRG_b01e724ae967__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_MRG_b01e724ae967__SPLIT_W": [
       "RUS"
     ],
     "RU_MRG_b189a2d24487": [
@@ -11221,7 +11311,10 @@
     "RU_MRG_baef030e052d": [
       "RSOF"
     ],
-    "RU_MRG_bb039ce19fe3": [
+    "RU_MRG_bb039ce19fe3__SPLIT_NW": [
+      "RUS"
+    ],
+    "RU_MRG_bb039ce19fe3__SPLIT_SE": [
       "RUS"
     ],
     "RU_MRG_bb517d694577": [
@@ -11254,7 +11347,10 @@
     "RU_MRG_c0a0f661e63e": [
       "RWF"
     ],
-    "RU_MRG_c2644f4a34d5": [
+    "RU_MRG_c2644f4a34d5__SPLIT_N": [
+      "REF"
+    ],
+    "RU_MRG_c2644f4a34d5__SPLIT_S": [
       "REF"
     ],
     "RU_MRG_c28154cdec34": [
@@ -11335,7 +11431,13 @@
     "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Petrozavodskii": [
       "RSIX"
     ],
-    "RU_MRG_d6355d5ae5b0": [
+    "RU_MRG_d6355d5ae5b0__SPLIT_NE": [
+      "RUS"
+    ],
+    "RU_MRG_d6355d5ae5b0__SPLIT_NW": [
+      "RUS"
+    ],
+    "RU_MRG_d6355d5ae5b0__SPLIT_S": [
       "RUS"
     ],
     "RU_MRG_d665fd9ba683": [
@@ -11476,7 +11578,10 @@
     "RU_MRG_f4a93d25d960": [
       "SOV"
     ],
-    "RU_MRG_f59762cc8677": [
+    "RU_MRG_f59762cc8677__SPLIT_E": [
+      "AMRW"
+    ],
+    "RU_MRG_f59762cc8677__SPLIT_W": [
       "AMRW"
     ],
     "RU_MRG_f6312a148f5b": [
@@ -11905,7 +12010,10 @@
     "RU_RAY_50074027B21233041988666": [
       "DON"
     ],
-    "RU_RAY_50074027B21335467742043": [
+    "RU_RAY_50074027B21335467742043__SPLIT_N": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B21335467742043__SPLIT_S": [
       "RUS"
     ],
     "RU_RAY_50074027B21430544456221": [
@@ -11980,7 +12088,13 @@
     "RU_RAY_50074027B23731895824617": [
       "VOLR"
     ],
-    "RU_RAY_50074027B23799547406598": [
+    "RU_RAY_50074027B23799547406598__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B23799547406598__SPLIT_N": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B23799547406598__SPLIT_S": [
       "RUS"
     ],
     "RU_RAY_50074027B23914902368646": [
@@ -12145,7 +12259,10 @@
     "RU_RAY_50074027B288807250684": [
       "RWF"
     ],
-    "RU_RAY_50074027B28906813018549": [
+    "RU_RAY_50074027B28906813018549__SPLIT_NW": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B28906813018549__SPLIT_SE": [
       "RUS"
     ],
     "RU_RAY_50074027B28971786615675": [
@@ -12421,7 +12538,10 @@
     "RU_RAY_50074027B36238165021619": [
       "SOV"
     ],
-    "RU_RAY_50074027B3624981658238": [
+    "RU_RAY_50074027B3624981658238__SPLIT_E": [
+      "AMRW"
+    ],
+    "RU_RAY_50074027B3624981658238__SPLIT_W": [
       "AMRW"
     ],
     "RU_RAY_50074027B36318854676634": [
@@ -12964,7 +13084,10 @@
     "RU_RAY_50074027B5244237471572": [
       "BSH"
     ],
-    "RU_RAY_50074027B52464361757597": [
+    "RU_RAY_50074027B52464361757597__SPLIT_NE": [
+      "VLA"
+    ],
+    "RU_RAY_50074027B52464361757597__SPLIT_SW": [
       "VLA"
     ],
     "RU_RAY_50074027B52521252875752": [
@@ -12976,7 +13099,19 @@
     "RU_RAY_50074027B52636391168845": [
       "RUS"
     ],
-    "RU_RAY_50074027B52838111466804": [
+    "RU_RAY_50074027B52838111466804__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_N": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_S": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_SW": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_W": [
       "RUS"
     ],
     "RU_RAY_50074027B5291843877359": [
@@ -13237,7 +13372,13 @@
     "RU_RAY_50074027B58618273203869": [
       "REF"
     ],
-    "RU_RAY_50074027B5869388987158": [
+    "RU_RAY_50074027B5869388987158__SPLIT_E": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B5869388987158__SPLIT_NW": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B5869388987158__SPLIT_S": [
       "RUS"
     ],
     "RU_RAY_50074027B59094736613024": [
@@ -13357,7 +13498,13 @@
     "RU_RAY_50074027B62444978689922": [
       "SOV"
     ],
-    "RU_RAY_50074027B62501748698742": [
+    "RU_RAY_50074027B62501748698742__SPLIT_N": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B62501748698742__SPLIT_S": [
+      "RUS"
+    ],
+    "RU_RAY_50074027B62501748698742__SPLIT_SW": [
       "RUS"
     ],
     "RU_RAY_50074027B62555187301125": [
@@ -14173,7 +14320,10 @@
     "RU_RAY_50074027B884948676219__SPLIT_VOLGOGRAD_RESERVOIR": [
       "RSEF"
     ],
-    "RU_RAY_50074027B88724749460683": [
+    "RU_RAY_50074027B88724749460683__SPLIT_E": [
+      "AMRW"
+    ],
+    "RU_RAY_50074027B88724749460683__SPLIT_W": [
       "AMRW"
     ],
     "RU_RAY_50074027B88958089507858__SPLIT_REST": [
@@ -14395,7 +14545,10 @@
     "RU_RAY_50074027B95387741431040": [
       "RUS"
     ],
-    "RU_RAY_50074027B95632257634540": [
+    "RU_RAY_50074027B95632257634540__SPLIT_E": [
+      "RALT"
+    ],
+    "RU_RAY_50074027B95632257634540__SPLIT_W": [
       "RALT"
     ],
     "RU_RAY_50074027B95740998867041": [
@@ -14410,7 +14563,10 @@
     "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Mezenskii": [
       "MILL"
     ],
-    "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii": [
+    "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_E": [
+      "MILL"
+    ],
+    "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_W": [
       "MILL"
     ],
     "RU_RAY_50074027B96103137717036__RCW_REMAINDER": [

@@ -79,6 +79,22 @@
         { "name": "内战派系（推演）·戈林：北部与东普鲁士", "districts": ["Gau Schleswig-Holstein & Hamburg", "Gau Hanover & Weser-Ems", "Gau Pomerania", "Gau East Prussia", "Reichsgau Danzig-West Prussia"] },
         { "name": "内战派系（推演）·国防军：南德与奥地利", "districts": ["Gau Munich-Upper Bavaria & Swabia", "Gau Bayreuth (Bavarian Ostmark)", "Gau Franconia & Main-Franconia", "Reichsgau Upper Danube", "Reichsgau Vienna & Lower Danube", "Reichsgau Salzburg", "Reichsgau Styria", "Reichsgau Tyrol-Vorarlberg", "Reichsgau Carinthia & Carniola", "Protectorate of Bohemia and Moravia", "Reichsgau Sudetenland"] }
       ]
+    },
+    "OUR": {
+      "own_preset_key": true,
+      "presets": [
+        { "name": "奥伦堡－乌拉尔联盟", "owner_tags": ["ORN", "URL"] }
+      ]
+    },
+    "RKP": {
+      "own_preset_key": true,
+      "presets": [
+        { "name": "瓦尔绍行政区", "districts": ["Warschau", "Siedlitz", "Warschau Land"] },
+        { "name": "拉多姆行政区", "districts": ["Tschenstochau", "Petrikau", "Radom", "Kieltz"] },
+        { "name": "卢布林行政区", "districts": ["Biala Podlaska", "Lublin"] },
+        { "name": "克拉考行政区", "districts": ["Krakau", "Reichshof"] },
+        { "name": "加利西亚行政区", "districts": ["Lemberg", "Drohobitsch", "Tarnopol", "Stanislau"] }
+      ]
     }
   }
 }

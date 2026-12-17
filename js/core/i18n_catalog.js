@@ -1024,6 +1024,10 @@ export const UI_COPY_CATALOG = Object.freeze({
     "zh": "确认文字内容",
     "en": "Apply label text"
   },
+  "Apply both countries' colors in one undoable edit. Opening ownership stays unchanged.": {
+    "zh": "按两国当前颜色同时涂色，可一步撤销。剧本开局归属保持不变。",
+    "en": "Apply both countries' colors in one undoable edit. Opening ownership stays unchanged."
+  },
   "Apply territory": {
     "zh": "应用领土",
     "en": "Apply territory"

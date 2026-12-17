@@ -1,3 +1,4 @@
+import { lookupScenarioDistrict } from "../../core/scenario/scenario_districts.js";
 import { getOriginalParcel, getQuickFillGeography, getQuickFillHierarchy, getQuickFillLevels, normalizeQuickFillScope } from "../../core/quick_fill_hierarchy.js";
 import { t } from "../../core/i18n.js";
 import { getCountryCode } from "../../core/feature_identity.js";
@@ -12,7 +13,7 @@ const ZH = {
 };
 
 export function getQuickFillUiCountry(state) {
-  const selected = String(state.selectedInspectorCountryCode || state.inspectorHighlightCountryCode || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+  const selected = String(state.selectedInspectorCountryCode || state.inspectorHighlightCountryCode || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   const hit = state.devSelectedHit?.targetType === "land" ? state.devSelectedHit : null;
   const feature = hit?.id ? state.landIndex?.get(hit.id) : null;
   const geographical = feature ? getQuickFillGeography(state, hit.id, getCountryCode(feature)) : "";
@@ -24,13 +25,19 @@ export function getQuickFillLevelModel(state) {
   const zh = String(state.currentLanguage || "en").startsWith("zh");
   const countryCode = getQuickFillUiCountry(state);
   const levels = getQuickFillLevels(getQuickFillHierarchy(state), countryCode);
-  const options = [{ value: "parent", label: zh ? "默认上级" : "Default parent" }];
+  const selectedId = state.devSelectedHit?.targetType === "land" ? state.devSelectedHit.id : "";
+  const district = selectedId && lookupScenarioDistrict(state, selectedId, countryCode)?.district;
+  const districtName = district && ((zh && district.name_zh) || district.name_en || district.name_zh);
+  const parentLabel = districtName
+    ? (zh ? "剧本大区 · " : "Scenario district · ") + districtName
+    : (zh ? "默认上级" : "Default parent");
+  const options = [{ value: "parent", label: parentLabel }];
   for (const level of levels) {
     let label = zh ? level.labelZh || ZH[level.label] || level.label : level.label;
     if (level.status === "partial") label += zh ? "（部分覆盖）" : " (partial coverage)";
     options.push({ value: `level:${level.id}`, label, status: level.status });
   }
-  if (state.devSelectedHit?.targetType === "land" && getOriginalParcel(state, state.devSelectedHit.id)) {
+  if (selectedId && getOriginalParcel(state, selectedId)) {
     options.push({ value: "level:original", label: t("Original parcel", "ui") });
   }
   options.push({ value: "country", label: state.activeScenarioId && state.mapSemanticMode !== "blank" ? (zh ? "当前剧本国家" : "Current scenario owner") : (zh ? "全国" : "Country") });

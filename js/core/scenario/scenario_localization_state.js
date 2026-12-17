@@ -133,9 +133,11 @@ function* prepareScenarioCityNameSyncPatch({ baseGeoLocales = {}, scenarioGeoPat
   const overrideEntries = Object.values(target.scenarioCityOverridesData?.cities || {});
   let sourceCityIndex;
   const centroidCache = new Map();
+  const hostNames = new Map();
 
   for (const overrideEntry of overrideEntries) {
     yield;
+    if (overrideEntry?.hidden) continue;
     const localeEntry = getScenarioOverrideLocaleEntry(overrideEntry);
     if (!localeEntry?.en && !localeEntry?.zh) continue;
     sourceCityIndex ||= yield* buildScenarioOverrideSourceCityIndex(overrideEntries, target);
@@ -143,42 +145,43 @@ function* prepareScenarioCityNameSyncPatch({ baseGeoLocales = {}, scenarioGeoPat
     if (!sourceFeature) continue;
 
     const sourceProps = sourceFeature?.properties || {};
-    const targetIds = new Set([
+    // A reviewed host replaces the base polygon. Otherwise the city may
+    // have a separate local Russian overlay as well as its gazetteer host.
+    const reviewed = normalizeCityText(overrideEntry.host_feature_id);
+    const targets = reviewed ? [reviewed] : new Set([
       normalizeCityText(sourceProps.__city_host_feature_id || sourceProps.host_feature_id),
       yield* resolveScenarioGeoFeatureIdForCityFeature(sourceFeature, target, centroidCache),
-    ].filter(Boolean));
-
-    targetIds.forEach((targetId) => {
-      const explicitPatchEntry = scenarioGeoPatch[targetId] || null;
+    ]);
+    for (const targetId of targets) {
+      if (!targetId) continue;
+      const explicitPatchEntry = scenarioGeoPatch[targetId] || scenarioGeoPatch[`id::${targetId}`];
       if (explicitPatchEntry) {
-        const explicitEn = normalizeCityText(explicitPatchEntry?.en || "");
-        const explicitZh = normalizeCityText(explicitPatchEntry?.zh || "");
-        if (explicitEn !== localeEntry.en || explicitZh !== localeEntry.zh) {
+        if (normalizeCityText(explicitPatchEntry.en) !== localeEntry.en
+          || normalizeCityText(explicitPatchEntry.zh) !== localeEntry.zh) {
           preservedExplicitPatchCount += 1;
         }
-        return;
+        continue;
       }
+      // Distinct settlements in a single district must not rename it in load order.
+      const previous = hostNames.get(targetId);
+      if (previous === null) continue;
+      if (previous && (previous.en !== localeEntry.en || previous.zh !== localeEntry.zh)) {
+        hostNames.set(targetId, null);
+      } else {
+        hostNames.set(targetId, localeEntry);
+      }
+    }
+  }
 
-      const existingEntry = baseGeoLocales[targetId] || null;
-      const existingEn = normalizeCityText(existingEntry?.en || "");
-      const existingZh = normalizeCityText(existingEntry?.zh || "");
-      const nextEntry = {
-        ...(existingEntry && typeof existingEntry === "object" ? existingEntry : {}),
-        ...(localeEntry.en ? { en: localeEntry.en } : {}),
-        ...(localeEntry.zh ? { zh: localeEntry.zh } : {}),
-      };
-      const nextEn = normalizeCityText(nextEntry.en || "");
-      const nextZh = normalizeCityText(nextEntry.zh || "");
-      if (existingEn === nextEn && existingZh === nextZh) {
-        return;
-      }
-      geo[targetId] = nextEntry;
-      conflicts.push({
-        targetId,
-        previous: existingEntry,
-        next: nextEntry,
-      });
-    });
+  for (const [targetId, localeEntry] of hostNames) {
+    yield;
+    if (!localeEntry) continue;
+    const existingEntry = baseGeoLocales[targetId] || baseGeoLocales[`id::${targetId}`] || null;
+    const nextEntry = { ...existingEntry, ...localeEntry };
+    if (normalizeCityText(existingEntry?.en) === normalizeCityText(nextEntry.en)
+      && normalizeCityText(existingEntry?.zh) === normalizeCityText(nextEntry.zh)) continue;
+    geo[targetId] = nextEntry;
+    conflicts.push({ targetId, previous: existingEntry, next: nextEntry });
   }
 
   return { geo, conflicts, preservedExplicitPatchCount };

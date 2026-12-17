@@ -9884,6 +9884,7 @@ def patch_tno_europe_baseline(
         brg_selected_variant.get("description") or ""
     ).strip()
     countries["BRG"]["boundary_variants"] = copy.deepcopy(brg_source_entry.get("boundary_variants", []))
+    countries["BRG"]["boundary_remainder_tag"] = brg_source_entry.get("boundary_remainder_tag", "")
     countries["BRG"]["companion_actions"] = copy.deepcopy(brg_source_entry.get("companion_actions", []))
     countries.pop("RKB", None)
 

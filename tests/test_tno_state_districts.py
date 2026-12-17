@@ -16,7 +16,8 @@ def published():
 def test_new_tags_have_named_disjoint_owned_members_and_explicit_coverage():
     owners = builder.read_json(builder.SCENARIO / 'owners.by_feature.json')['owners']
     spec = builder.read_json(builder.districts.DEFAULT_SPEC)['tags']
-    added = {tag: record for tag, record in published().items() if tag not in builder.MANUAL_TAGS}
+    manual = builder.manual_tags(spec)
+    added = {tag: record for tag, record in published().items() if tag not in manual}
     assert added
     for tag, record in added.items():
         assert len(record['districts']) >= 2
@@ -34,6 +35,23 @@ def test_new_tags_have_named_disjoint_owned_members_and_explicit_coverage():
         explicit = {fid for group in spec[tag]['districts'] for clause in group['match'] for fid in clause['id']}
         assert explicit == set(assigned)
     assert not {'OE00', 'OE01', 'OE02', 'OE03'} & added.keys()
+
+
+def test_reviewed_districts_preserve_their_named_groups_and_cover_each_parcel_once():
+    owners = builder.read_json(builder.SCENARIO / 'owners.by_feature.json')['owners']
+    spec = builder.read_json(builder.districts.DEFAULT_SPEC)['tags']
+    reviewed = {tag for tag, row in spec.items() if row.get('require_complete_match')}
+    assert {'FAV', 'OE00', 'OE01', 'OE02', 'OE03', 'MAN', 'JAP'} <= reviewed <= builder.manual_tags(spec)
+    groups = published()
+    assert set(groups['FAV']['districts']) == {'state_579'}
+    for tag in reviewed:
+        districts = groups[tag]['districts']
+        assert set(districts) == {row['id'] for row in spec[tag]['districts']}
+        assigned = Counter()
+        for row in districts.values():
+            assert row['name_en'].strip() and row['name_zh'].strip() and row['feature_ids']
+            assigned.update(row['feature_ids'])
+        assert assigned == Counter(fid for fid, owner in owners.items() if owner == tag)
 
 
 def test_votes_count_only_mapped_land():

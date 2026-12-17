@@ -1,0 +1,59 @@
+{
+  "scenario_id": "tno_1962",
+  "boundary_remainder_tag": "FRA",
+  "default_boundary_variant_id": "tno_1962_opening",
+  "notes": "Opening from the published 1962 owners. Other editions reconstruct the older northern and maximum presets and the Franco-Burgundian War on present-day scenario IDs.",
+  "references": [
+    "https://tno.wiki.gg/wiki/SS_State_of_Burgundy",
+    "https://tno.wiki.gg/wiki/Franco-Burgundian_War",
+    "https://the-new-order-last-days-of-europe.fandom.com/wiki/Franco-Burgundian_War"
+  ],
+  "variants": [
+    {
+      "id": "tno_1962_opening",
+      "label": "1962 · Scenario opening",
+      "label_zh": "1962 · 剧本开局",
+      "basis": "tno_1962_opening_owners",
+      "description": "Restore the opening border through Champagne, Nancy and Besançon. Both banks of Paris stay French.",
+      "description_zh": "恢复剧本开局线，勃艮第控制香槟、南锡和贝桑松。巴黎两岸归法国。",
+      "owners": ["BRG"]
+    },
+    {
+      "id": "current_tno_initial",
+      "label": "Northern Burgundy · Legacy start",
+      "label_zh": "北部勃艮第 · 旧版开局",
+      "basis": "legacy_northern_reconstruction",
+      "description": "Reconstruction of the northern start in Belgium, Nord–Pas-de-Calais and the Somme. The eastern districts return to France.",
+      "description_zh": "按旧版北部方案复原，保留比利时、北部－加来海峡和索姆河一带。东部各区归法国。",
+      "districts": {"BRG": ["state_6", "state_29", "state_34", "state_1626", "state_1734"]}
+    },
+    {
+      "id": "fbw_expanded",
+      "label": "Franco-Burgundian War · Burgundy wins",
+      "label_zh": "法勃战争 · 勃艮第胜利",
+      "basis": "franco_burgundian_war_reconstruction",
+      "description": "Reconstructed postwar border through eastern Normandy, the right bank of Paris and eastern France. The left bank and Rouen's south bank stay French.",
+      "description_zh": "复原战后边界，勃艮第取得诺曼底东部、巴黎右岸及法国东部部分地区。巴黎左岸和鲁昂南岸留在法国。",
+      "extends": "tno_1962_opening",
+      "districts": {"FRA": ["nord_est"]},
+      "features": [
+        "FR_ARR_76001", "FR_ARR_76002", "FR_ARR_76003__SPLIT_NORTH", "FR_ARR_27001",
+        "FR_ARR_95001", "FR_ARR_95002", "FR_ARR_95003",
+        "FR_ARR_93001", "FR_ARR_93002", "FR_ARR_93003", "FR_ARR_75001__SPLIT_RIVE_DROITE",
+        "FR_ARR_77001", "FR_ARR_77005",
+        "FR_ARR_21002", "FR_ARR_21003", "FR_ARR_39001", "FR_ARR_39002", "FR_ARR_39003"
+      ]
+    },
+    {
+      "id": "early_maximum",
+      "label": "Early Burgundy · Maximum extent",
+      "label_zh": "早期版本 · 最大勃艮第",
+      "basis": "legacy_maximum_reconstruction",
+      "description": "The largest reconstruction adds the rest of the Burgundy district and the Ain, as far as Mâcon and Bourg-en-Bresse.",
+      "description_zh": "在战后线以南补齐勃艮第地区和安省，最远延伸到马孔、布雷斯地区布尔格一带。这是按旧方案复原的最大范围。",
+      "extends": "fbw_expanded",
+      "districts": {"FRA": ["bourgogne"]},
+      "features": ["FR_ARR_01001", "FR_ARR_01002", "FR_ARR_01003", "FR_ARR_01004"]
+    }
+  ]
+}

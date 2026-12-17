@@ -487,18 +487,280 @@
       ]
     },
     "RKP": {
-      "source": "TNO 中 RKP 对应波兰总督府（Generalgouvernement），沿用五个 Distrikt。",
+      "source": "tno_1962.vistula",
+      "require_complete_match": true,
       "districts": [
         {
-          "id": "generalgouvernement",
-          "name_en": "General Government",
-          "name_zh": "波兰总督区",
+          "id": "state_10",
+          "name_en": "Warschau",
+          "name_zh": "华沙",
           "match": [
             {
-              "prov": [
-                "PL_Lesser_Poland",
-                "PL_Silesian",
-                "PL_Subcarpathian"
+              "id": [
+                "PL_POW_1465__SPLIT_LEFT",
+                "PL_POW_1465__SPLIT_PRAGA"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1380",
+          "name_en": "Siedlitz",
+          "name_zh": "谢德尔采",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_81a04ac05a78__SPLIT_SIEDLCE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1381",
+          "name_en": "Warschau Land",
+          "name_zh": "华沙近郊",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_328be0e18e73",
+                "PL_MRG_3692a96e99b1__SPLIT_LOWICZ",
+                "PL_MRG_81a04ac05a78__SPLIT_MINSK",
+                "PL_MRG_81a04ac05a78__SPLIT_WYSZKOW"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1382",
+          "name_en": "Tschenstochau",
+          "name_zh": "琴斯托霍瓦",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_6143971238b3__SPLIT_CZESTOCHOWA",
+                "PL_POW_2464"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1383",
+          "name_en": "Petrikau",
+          "name_zh": "彼得库夫",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_3692a96e99b1__SPLIT_PIOTRKOW",
+                "PL_MRG_3692a96e99b1__SPLIT_RADOMSKO",
+                "PL_MRG_4762ef33a34f",
+                "PL_MRG_f3a4768ac693__SPLIT_KONSKIE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_2261",
+          "name_en": "Radom",
+          "name_zh": "拉多姆",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_4a7fdf2f215b__SPLIT_ILZA",
+                "PL_MRG_4a7fdf2f215b__SPLIT_KOZIENICE",
+                "PL_MRG_4a7fdf2f215b__SPLIT_PRZYSUCHA",
+                "PL_POW_1463"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_90",
+          "name_en": "Kieltz",
+          "name_zh": "凯尔采",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_f3a4768ac693__SPLIT_CHMIELNIK",
+                "PL_MRG_f3a4768ac693__SPLIT_JEDRZEJOW",
+                "PL_POW_2661"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1384",
+          "name_en": "Biala Podlaska",
+          "name_zh": "比亚瓦-波德拉斯卡",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_c5cfb391c06f__SPLIT_JANOWKA",
+                "PL_MRG_c5cfb391c06f__SPLIT_LUKOW",
+                "PL_POW_0601__SPLIT_EAST_OKUNINKA",
+                "PL_POW_0601__SPLIT_JANOWKA",
+                "PL_POW_0601__SPLIT_KOROLOWKA",
+                "PL_POW_0601__SPLIT_OKUNINKA",
+                "PL_POW_0601__SPLIT_WEST_CHELM",
+                "PL_POW_0601__SPLIT_WLODAWA",
+                "PL_POW_0661"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_92",
+          "name_en": "Lublin",
+          "name_zh": "卢布林",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_4df6ad2dc703",
+                "PL_MRG_c5cfb391c06f__SPLIT_LUBLIN",
+                "PL_MRG_c5cfb391c06f__SPLIT_WEST_CHELM",
+                "PL_MRG_cb41a08029c6__SPLIT_KRASNIK",
+                "PL_MRG_cb41a08029c6__SPLIT_SWIDNIK",
+                "PL_POW_0603",
+                "PL_POW_0604",
+                "PL_POW_0618",
+                "PL_POW_0619",
+                "PL_POW_0662",
+                "PL_POW_0663"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_88",
+          "name_en": "Krakau",
+          "name_zh": "克拉科夫",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_05f1ad6eedaa__SPLIT_KRAKOW",
+                "PL_MRG_05f1ad6eedaa__SPLIT_WADOWICE",
+                "PL_MRG_6143971238b3__SPLIT_OLKUSZ",
+                "PL_POW_1215",
+                "PL_POW_1261__SPLIT_NORTH",
+                "PL_POW_1261__SPLIT_SOUTH"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1386",
+          "name_en": "Reichshof",
+          "name_zh": "热舒夫",
+          "match": [
+            {
+              "id": [
+                "PL_MRG_05f1ad6eedaa__SPLIT_TARNOW",
+                "PL_MRG_7e3204328b62__SPLIT_LANCUT",
+                "PL_MRG_7e3204328b62__SPLIT_MIELEC",
+                "PL_MRG_7e3204328b62__SPLIT_TARNOBRZEG",
+                "PL_POW_1205",
+                "PL_POW_1210",
+                "PL_POW_1211",
+                "PL_POW_1217",
+                "PL_POW_1262",
+                "PL_POW_1801",
+                "PL_POW_1804",
+                "PL_POW_1805",
+                "PL_POW_1807",
+                "PL_POW_1809",
+                "PL_POW_1813",
+                "PL_POW_1817",
+                "PL_POW_1821",
+                "PL_POW_1861",
+                "PL_POW_1862",
+                "PL_POW_1863"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1391",
+          "name_en": "Lemberg",
+          "name_zh": "利沃夫",
+          "match": [
+            {
+              "id": [
+                "UA_MRG_ab85624a51f5",
+                "UA_MRG_d4f151f823ef",
+                "UA_RAY_74538382B29269701893700",
+                "UA_RAY_74538382B46794704390703",
+                "UA_RAY_74538382B46853229377150",
+                "UA_RAY_74538382B49623999622134",
+                "UA_RAY_74538382B52096657726601",
+                "UA_RAY_74538382B79038092338263",
+                "UA_RAY_74538382B85427402456891",
+                "UA_RAY_74538382B97249439308301"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1387",
+          "name_en": "Drohobitsch",
+          "name_zh": "德罗霍贝奇",
+          "match": [
+            {
+              "id": [
+                "UA_RAY_74538382B10043952621964",
+                "UA_RAY_74538382B27410242056643",
+                "UA_RAY_74538382B48347776111848",
+                "UA_RAY_74538382B50426750850815",
+                "UA_RAY_74538382B78037249212092",
+                "UA_RAY_74538382B88125912704040"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_91",
+          "name_en": "Tarnopol",
+          "name_zh": "捷尔诺波尔",
+          "match": [
+            {
+              "id": [
+                "UA_MRG_9c6077315d06",
+                "UA_RAY_74538382B11484774081003",
+                "UA_RAY_74538382B1294553244801",
+                "UA_RAY_74538382B23242546961479",
+                "UA_RAY_74538382B3075345491126",
+                "UA_RAY_74538382B43402639614828",
+                "UA_RAY_74538382B47122589681539",
+                "UA_RAY_74538382B56277130334747",
+                "UA_RAY_74538382B70043309892570",
+                "UA_RAY_74538382B74407255776409",
+                "UA_RAY_74538382B80134977422421",
+                "UA_RAY_74538382B88282912225835",
+                "UA_RAY_74538382B95195670192940"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_89",
+          "name_en": "Stanislau",
+          "name_zh": "斯坦尼斯劳",
+          "match": [
+            {
+              "id": [
+                "UA_MRG_0d6137080058",
+                "UA_MRG_35715f97812f",
+                "UA_MRG_72c94a3ccd70",
+                "UA_RAY_74538382B19184608500024",
+                "UA_RAY_74538382B20694939957091__SPLIT_BUKOVINA",
+                "UA_RAY_74538382B20694939957091__SPLIT_GALICIA",
+                "UA_RAY_74538382B20988283989287",
+                "UA_RAY_74538382B30474831618663",
+                "UA_RAY_74538382B36952464312213__SPLIT_BUKOVINA",
+                "UA_RAY_74538382B36952464312213__SPLIT_GALICIA",
+                "UA_RAY_74538382B3900479393084",
+                "UA_RAY_74538382B41206945038645",
+                "UA_RAY_74538382B63824501838973",
+                "UA_RAY_74538382B65631972109498",
+                "UA_RAY_74538382B89403854124425"
               ]
             }
           ]
@@ -729,11 +991,58 @@
             {
               "id": [
                 "LBY-2964",
-                "LBY-2967__SPLIT_AWBARI", "LBY-2967__SPLIT_CENTRAL_AWBARI", "LBY-2967__SPLIT_EAST_ARBARI", "LBY-2967__SPLIT_INNER_EAST_AWBARI", "LBY-2967__SPLIT_INNER_SABHA", "LBY-2967__SPLIT_NORTH_GERMA", "LBY-2967__SPLIT_OUTER_WADDAN", "LBY-2967__SPLIT_WADDAN", "LBY-2967__SPLIT_WEST_AL_FUQAHA",
-                "LBY-2969__SPLIT_CENTRAL_GHAT", "LBY-2969__SPLIT_CENTRAL_QATRUN", "LBY-2969__SPLIT_CENTRAL_SABHA", "LBY-2969__SPLIT_EAST_GHAT", "LBY-2969__SPLIT_EAST_QATRUN", "LBY-2969__SPLIT_EAST_SABHA", "LBY-2969__SPLIT_GHAT", "LBY-2969__SPLIT_INNER_CENTRAL_SABHA", "LBY-2969__SPLIT_INNER_LIBYAN_SAHARA", "LBY-2969__SPLIT_INNER_SABHA", "LBY-2969__SPLIT_NORTHEAST_QATRUN", "LBY-2969__SPLIT_QATRUN", "LBY-2969__SPLIT_SABHA", "LBY-2969__SPLIT_WEST_AL_FUQAHA", "LBY-2969__SPLIT_WEST_TAZIRBU", "LBY-2969__SPLIT_WATH",
+                "LBY-2967__SPLIT_AWBARI",
+                "LBY-2967__SPLIT_CENTRAL_AWBARI",
+                "LBY-2967__SPLIT_EAST_ARBARI",
+                "LBY-2967__SPLIT_INNER_EAST_AWBARI",
+                "LBY-2967__SPLIT_INNER_SABHA",
+                "LBY-2967__SPLIT_NORTH_GERMA",
+                "LBY-2967__SPLIT_OUTER_WADDAN",
+                "LBY-2967__SPLIT_WADDAN",
+                "LBY-2967__SPLIT_WEST_AL_FUQAHA",
+                "LBY-2969__SPLIT_CENTRAL_GHAT",
+                "LBY-2969__SPLIT_CENTRAL_QATRUN",
+                "LBY-2969__SPLIT_CENTRAL_SABHA",
+                "LBY-2969__SPLIT_EAST_GHAT",
+                "LBY-2969__SPLIT_EAST_QATRUN",
+                "LBY-2969__SPLIT_EAST_SABHA",
+                "LBY-2969__SPLIT_GHAT",
+                "LBY-2969__SPLIT_INNER_CENTRAL_SABHA",
+                "LBY-2969__SPLIT_INNER_LIBYAN_SAHARA",
+                "LBY-2969__SPLIT_INNER_SABHA",
+                "LBY-2969__SPLIT_NORTHEAST_QATRUN",
+                "LBY-2969__SPLIT_QATRUN",
+                "LBY-2969__SPLIT_SABHA",
+                "LBY-2969__SPLIT_WEST_AL_FUQAHA",
+                "LBY-2969__SPLIT_WEST_TAZIRBU",
+                "LBY-2969__SPLIT_WATH",
                 "LBY-2971",
                 "LBY-2976",
-                "LBY-2983__SPLIT_AJDABIYA", "LBY-2983__SPLIT_AJDABIYA_7267", "LBY-2983__SPLIT_AWJILAH", "LBY-2983__SPLIT_CENTRAL_JALU", "LBY-2983__SPLIT_CENTRAL_MECHILI", "LBY-2983__SPLIT_EAST_AJDABIYA", "LBY-2983__SPLIT_EAST_MARADAH", "LBY-2983__SPLIT_EAST_ZILLAH", "LBY-2983__SPLIT_INNER_AWJILAH", "LBY-2983__SPLIT_JAKHARRAD", "LBY-2983__SPLIT_JALU", "LBY-2983__SPLIT_MARADAH", "LBY-2983__SPLIT_MECHILI", "LBY-2983__SPLIT_NORTHEAST_ADJABIA", "LBY-2983__SPLIT_NORTHEAST_KUFRAH", "LBY-2983__SPLIT_NORTH_KUFRAH", "LBY-2983__SPLIT_NORTH_MECHILI", "LBY-2983__SPLIT_OUTER_MECHILI", "LBY-2983__SPLIT_RAS_LANUF", "LBY-2983__SPLIT_SOUTH_AJDABIYA", "LBY-2983__SPLIT_SOUTH_JAKHARRAD", "LBY-2983__SPLIT_WEST_CENTRAL_MECHILI", "LBY-2983__SPLIT_WEST_MECHILI", "LBY-2983__SPLIT_ZALTAN", "LBY-2983__SPLIT_EAST_JALU",
+                "LBY-2983__SPLIT_AJDABIYA",
+                "LBY-2983__SPLIT_AJDABIYA_7267",
+                "LBY-2983__SPLIT_AWJILAH",
+                "LBY-2983__SPLIT_CENTRAL_JALU",
+                "LBY-2983__SPLIT_CENTRAL_MECHILI",
+                "LBY-2983__SPLIT_EAST_AJDABIYA",
+                "LBY-2983__SPLIT_EAST_MARADAH",
+                "LBY-2983__SPLIT_EAST_ZILLAH",
+                "LBY-2983__SPLIT_INNER_AWJILAH",
+                "LBY-2983__SPLIT_JAKHARRAD",
+                "LBY-2983__SPLIT_JALU",
+                "LBY-2983__SPLIT_MARADAH",
+                "LBY-2983__SPLIT_MECHILI",
+                "LBY-2983__SPLIT_NORTHEAST_ADJABIA",
+                "LBY-2983__SPLIT_NORTHEAST_KUFRAH",
+                "LBY-2983__SPLIT_NORTH_KUFRAH",
+                "LBY-2983__SPLIT_NORTH_MECHILI",
+                "LBY-2983__SPLIT_OUTER_MECHILI",
+                "LBY-2983__SPLIT_RAS_LANUF",
+                "LBY-2983__SPLIT_SOUTH_AJDABIYA",
+                "LBY-2983__SPLIT_SOUTH_JAKHARRAD",
+                "LBY-2983__SPLIT_WEST_CENTRAL_MECHILI",
+                "LBY-2983__SPLIT_WEST_MECHILI",
+                "LBY-2983__SPLIT_ZALTAN",
+                "LBY-2983__SPLIT_EAST_JALU",
                 "LBY-5488"
               ]
             }
@@ -822,9 +1131,18 @@
                 "ATLSHL_adriatica_7",
                 "ATLSHL_adriatica_8",
                 "ATLSHL_adriatica_9",
-                "HR031__SPLIT_ABBAZIA", "HR031__SPLIT_CHERSO", "HR031__SPLIT_FIUME", "HR031__SPLIT_REST",
-                "HR034__SPLIT_BRUSKA", "HR034__SPLIT_MURVICA", "HR034__SPLIT_CETINA",
-                "HR036__SPLIT_CANFANARO", "HR036__SPLIT_GIMINO", "HR036__SPLIT_MEDOLINO", "HR036__SPLIT_VALDARSA", "HR036__SPLIT_POLA",
+                "HR031__SPLIT_ABBAZIA",
+                "HR031__SPLIT_CHERSO",
+                "HR031__SPLIT_FIUME",
+                "HR031__SPLIT_REST",
+                "HR034__SPLIT_BRUSKA",
+                "HR034__SPLIT_MURVICA",
+                "HR034__SPLIT_CETINA",
+                "HR036__SPLIT_CANFANARO",
+                "HR036__SPLIT_GIMINO",
+                "HR036__SPLIT_MEDOLINO",
+                "HR036__SPLIT_VALDARSA",
+                "HR036__SPLIT_POLA",
                 "ME_ADM1_MNE-1506",
                 "ME_ADM1_MNE-1507",
                 "ME_ADM1_MNE-1518"
@@ -2205,7 +2523,9 @@
               "id": [
                 "GEO-3027",
                 "GEO-3028",
-                "GEO-3038__SPLIT_JAVAKH", "GEO-3038__SPLIT_SAMTSKHE", "GEO-3038__SPLIT_TURKGOZU"
+                "GEO-3038__SPLIT_JAVAKH",
+                "GEO-3038__SPLIT_SAMTSKHE",
+                "GEO-3038__SPLIT_TURKGOZU"
               ]
             }
           ]
@@ -2217,13 +2537,58 @@
           "match": [
             {
               "id": [
-                "SYR-134__SPLIT_KESSAB", "SYR-134__SPLIT_REST",
-                "SYR-136__SPLIT_AL_TABQAH", "SYR-136__SPLIT_EAST_MANBIJ", "SYR-136__SPLIT_KOBANE", "SYR-136__SPLIT_MADAN", "SYR-136__SPLIT_MANBIJ", "SYR-136__SPLIT_MARKADAH", "SYR-136__SPLIT_RESAFA", "SYR-136__SPLIT_SOUTHERN_RAQQA", "SYR-136__SPLIT_SOUTH_MADAN", "SYR-136__SPLIT_SOUTH_MANBIJ", "SYR-136__SPLIT_RAQQA",
-                "SYR-137__SPLIT_ALEPPO", "SYR-137__SPLIT_AL_SAFIRAH", "SYR-137__SPLIT_AL_TABQAH", "SYR-137__SPLIT_ANADAN", "SYR-137__SPLIT_DABIQ", "SYR-137__SPLIT_KOBANE", "SYR-137__SPLIT_MANBIJ", "SYR-137__SPLIT_RESAFA", "SYR-137__SPLIT_SOUTH_AL_BAB", "SYR-137__SPLIT_SOUTH_ANADAN", "SYR-137__SPLIT_SOUTH_MANBIJ", "SYR-137__SPLIT_AL_BAB",
+                "SYR-134__SPLIT_KESSAB",
+                "SYR-134__SPLIT_REST",
+                "SYR-136__SPLIT_AL_TABQAH",
+                "SYR-136__SPLIT_EAST_MANBIJ",
+                "SYR-136__SPLIT_KOBANE",
+                "SYR-136__SPLIT_MADAN",
+                "SYR-136__SPLIT_MANBIJ",
+                "SYR-136__SPLIT_MARKADAH",
+                "SYR-136__SPLIT_RESAFA",
+                "SYR-136__SPLIT_SOUTHERN_RAQQA",
+                "SYR-136__SPLIT_SOUTH_MADAN",
+                "SYR-136__SPLIT_SOUTH_MANBIJ",
+                "SYR-136__SPLIT_RAQQA",
+                "SYR-137__SPLIT_ALEPPO",
+                "SYR-137__SPLIT_AL_SAFIRAH",
+                "SYR-137__SPLIT_AL_TABQAH",
+                "SYR-137__SPLIT_ANADAN",
+                "SYR-137__SPLIT_DABIQ",
+                "SYR-137__SPLIT_KOBANE",
+                "SYR-137__SPLIT_MANBIJ",
+                "SYR-137__SPLIT_RESAFA",
+                "SYR-137__SPLIT_SOUTH_AL_BAB",
+                "SYR-137__SPLIT_SOUTH_ANADAN",
+                "SYR-137__SPLIT_SOUTH_MANBIJ",
+                "SYR-137__SPLIT_AL_BAB",
                 "SYR-138",
                 "SYR-140",
-                "SYR-141__SPLIT_AALOUA", "SYR-141__SPLIT_AL_HASEKE", "SYR-141__SPLIT_AL_MNAJEER", "SYR-141__SPLIT_DEIR_EZ_ZOR", "SYR-141__SPLIT_NORTH_DEIR_EZ_ZOR", "SYR-141__SPLIT_RAQQA", "SYR-141__SPLIT_SOUTH_AALOUA", "SYR-141__SPLIT_TALL_TAMR", "SYR-141__SPLIT_TAL_ERPHAN", "SYR-141__SPLIT_GER_ZERO",
-                "SYR-142__SPLIT_ABU_HAMAN", "SYR-142__SPLIT_AL_MAYADIN", "SYR-142__SPLIT_AL_MNAJEER", "SYR-142__SPLIT_AL_TABQAH", "SYR-142__SPLIT_DEIR_EZ_ZOR", "SYR-142__SPLIT_EAST_MANBIJ", "SYR-142__SPLIT_HAJIN", "SYR-142__SPLIT_MARKADAH", "SYR-142__SPLIT_NORTH_DEIR_EZ_ZOR", "SYR-142__SPLIT_RAQQA", "SYR-142__SPLIT_SOUTHERN_RAQQA", "SYR-142__SPLIT_SOUTH_AL_BUKAMAL", "SYR-142__SPLIT_SOUTH_AL_MAYADIN", "SYR-142__SPLIT_SOUTH_MADAN", "SYR-142__SPLIT_AL_BUKAMAL"
+                "SYR-141__SPLIT_AALOUA",
+                "SYR-141__SPLIT_AL_HASEKE",
+                "SYR-141__SPLIT_AL_MNAJEER",
+                "SYR-141__SPLIT_DEIR_EZ_ZOR",
+                "SYR-141__SPLIT_NORTH_DEIR_EZ_ZOR",
+                "SYR-141__SPLIT_RAQQA",
+                "SYR-141__SPLIT_SOUTH_AALOUA",
+                "SYR-141__SPLIT_TALL_TAMR",
+                "SYR-141__SPLIT_TAL_ERPHAN",
+                "SYR-141__SPLIT_GER_ZERO",
+                "SYR-142__SPLIT_ABU_HAMAN",
+                "SYR-142__SPLIT_AL_MAYADIN",
+                "SYR-142__SPLIT_AL_MNAJEER",
+                "SYR-142__SPLIT_AL_TABQAH",
+                "SYR-142__SPLIT_DEIR_EZ_ZOR",
+                "SYR-142__SPLIT_EAST_MANBIJ",
+                "SYR-142__SPLIT_HAJIN",
+                "SYR-142__SPLIT_MARKADAH",
+                "SYR-142__SPLIT_NORTH_DEIR_EZ_ZOR",
+                "SYR-142__SPLIT_RAQQA",
+                "SYR-142__SPLIT_SOUTHERN_RAQQA",
+                "SYR-142__SPLIT_SOUTH_AL_BUKAMAL",
+                "SYR-142__SPLIT_SOUTH_AL_MAYADIN",
+                "SYR-142__SPLIT_SOUTH_MADAN",
+                "SYR-142__SPLIT_AL_BUKAMAL"
               ]
             }
           ]
@@ -2231,7 +2596,7 @@
       ]
     },
     "JAP": {
-      "source": "TNO 设定：本机 history/states 的日本府县、台湾、桦太、关东州与夏威夷等州名；八地方合并及千岛归北海道为历史地理归组。项目设定决定当前直属领土；北桦太、山东沿海扩大行政区、金门归台湾总督府及夏威夷行政区组织为推断。朝鲜殖民地在项目中为独立 owner KOR，另按 KOR 道制分区。",
+      "source": "TNO 设定：本机 history/states 的日本府县、台湾、桦太、关东州与夏威夷等州名；八地方合并及千岛归北海道为历史地理归组。项目设定决定当前直属领土；北桦太、山东沿海扩大行政区、金门归台湾总督府及夏威夷行政区组织为推断。朝鲜殖民地在项目中为独立 owner KOR，另按 KOR 道制分区。 海参崴港按第 809 州、第 957 省单列，含俄罗斯岛。",
       "districts": [
         {
           "id": "hokkaido_chishima",
@@ -2246,8 +2611,7 @@
             {
               "id": [
                 "RU_RAY_50074027B16974547320790",
-                "RU_RAY_50074027B75924608914452",
-                "RU_RAY_50074027B80044850298489"
+                "RU_RAY_50074027B75924608914452"
               ]
             }
           ]
@@ -2410,11 +2774,25 @@
               ]
             }
           ]
+        },
+        {
+          "id": "urajio",
+          "name_en": "Urajio",
+          "name_zh": "海参崴港",
+          "state_id": 809,
+          "match": [
+            {
+              "id": [
+                "RU_MRG_79a4de3821cf__SPLIT_URAJIO"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "require_complete_match": true
     },
     "MAN": {
-      "source": "TNO 设定：本机 history/states 的 716 奉天、1640 锦州、1636 安东、717 吉林、1637 间岛、610 热河、715/1641–1643 兴安、1638 滨江、1645 牡丹江、714 龙江、1647 北安、149 黑河、1639 三江、146 东安；以州文件胜利点名称与项目县级名称对照。项目设定决定满洲及俄远东的当前领土。历史推断：将历史省份合并为十个展示大区，按县名与县级 ID 映射；毗邻边区及俄远东行政归组不声称是上游正式官制，也不声称精确复原历史省界。",
+      "source": "TNO 设定：本机 history/states 的 716 奉天、1640 锦州、1636 安东、717 吉林、1637 间岛、610 热河、715/1641–1643 兴安、1638 滨江、1645 牡丹江、714 龙江、1647 北安、149 黑河、1639 三江、146 东安；以州文件胜利点名称与项目县级名称对照。项目设定决定满洲及俄远东的当前领土。历史推断：将历史省份合并为十一个展示大区，按县名与县级 ID 映射；毗邻边区及俄远东行政归组不声称是上游正式官制，也不声称精确复原历史省界。 南滨海以第 408 州南部城镇为中心，合入相邻的哈桑沿海，海参崴港另归日本。",
       "districts": [
         {
           "id": "fengtian_jinzhou_andong",
@@ -2522,7 +2900,8 @@
                 "CN_CITY_17275852B54331232099508",
                 "CN_CITY_17275852B55723809295301",
                 "CN_CITY_17275852B60315017226408",
-                "CN_CITY_17275852B62742745762805__SPLIT_NORTH", "CN_CITY_17275852B62742745762805__SPLIT_SOUTH",
+                "CN_CITY_17275852B62742745762805__SPLIT_NORTH",
+                "CN_CITY_17275852B62742745762805__SPLIT_SOUTH",
                 "CN_CITY_17275852B71134370106008",
                 "CN_CITY_17275852B73485451464780",
                 "CN_CITY_17275852B74399116610803",
@@ -2660,8 +3039,8 @@
         },
         {
           "id": "ussuri",
-          "name_en": "Ussuri Administration",
-          "name_zh": "乌苏里行政区",
+          "name_en": "Central and Northern Ussuri",
+          "name_zh": "乌苏里中北部",
           "match": [
             {
               "prov": [
@@ -2669,8 +3048,25 @@
               ]
             }
           ]
+        },
+        {
+          "id": "southern_primorye",
+          "name_en": "Southern Primorye",
+          "name_zh": "南滨海与乌苏里湾",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_79a4de3821cf__SPLIT_LANGOUWAI",
+                "RU_MRG_79a4de3821cf__SPLIT_MAIKHA",
+                "RU_MRG_79a4de3821cf__SPLIT_SHUANGCHENGZI",
+                "RU_MRG_79a4de3821cf__SPLIT_SUCHAN",
+                "RU_RAY_50074027B15761543307374"
+              ]
+            }
+          ]
         }
-      ]
+      ],
+      "require_complete_match": true
     },
     "RAJ": {
       "source": "项目设定：RAJ 为英国附属树之外的独立宏观国家，领土按当前 owner。历史推断：以英属印度省份与土邦联合的行政遗产构成十四区，不主张上游 TNO 明定延续殖民官制。使用县级名称、ID 及合并迁移的叶子成员映射旧辖区；跨历史边界且不能拆分的合并块按叶子成员数量最多的历史辖区整块归组，具体成员见各区 note；现代语言邦只作选取几何的键。",
@@ -2773,7 +3169,8 @@
                 "IN_ADM2_76128533B67326016655833",
                 "IN_ADM2_76128533B71380851181380",
                 "IN_ADM2_76128533B74859418903113",
-                "IN_ADM2_76128533B9892158671522__SPLIT_DECCAN_STATES", "IN_ADM2_76128533B9892158671522__SPLIT_REST"
+                "IN_ADM2_76128533B9892158671522__SPLIT_DECCAN_STATES",
+                "IN_ADM2_76128533B9892158671522__SPLIT_REST"
               ]
             },
             {
@@ -2786,7 +3183,9 @@
               "id": [
                 "IN_MRG_795568efe4e3",
                 "IN_MRG_8835ef71e194",
-                "IN_MRG_1acfce2cdace__SPLIT_RAICHUR", "IN_MRG_1acfce2cdace__SPLIT_REST", "IN_MRG_1acfce2cdace__SPLIT_REST_2",
+                "IN_MRG_1acfce2cdace__SPLIT_RAICHUR",
+                "IN_MRG_1acfce2cdace__SPLIT_REST",
+                "IN_MRG_1acfce2cdace__SPLIT_REST_2",
                 "IN_MRG_e6a1c49f03e8"
               ]
             }
@@ -2847,7 +3246,8 @@
               "id": [
                 "IN_MRG_0002559134aa",
                 "IN_MRG_0d3b03a56cac",
-                "IN_MRG_16da719e5c4e__SPLIT_PARBHANI", "IN_MRG_16da719e5c4e__SPLIT_REST",
+                "IN_MRG_16da719e5c4e__SPLIT_PARBHANI",
+                "IN_MRG_16da719e5c4e__SPLIT_REST",
                 "IN_MRG_63ee40e30267",
                 "IN_MRG_cba921b13656"
               ]
@@ -2895,7 +3295,9 @@
             {
               "id": [
                 "IN_MRG_20593aed5942",
-                "IN_MRG_7bdc9fb12bc4__SPLIT_JALNA", "IN_MRG_7bdc9fb12bc4__SPLIT_REST", "IN_MRG_7bdc9fb12bc4__SPLIT_REST_2"
+                "IN_MRG_7bdc9fb12bc4__SPLIT_JALNA",
+                "IN_MRG_7bdc9fb12bc4__SPLIT_REST",
+                "IN_MRG_7bdc9fb12bc4__SPLIT_REST_2"
               ]
             }
           ],
@@ -2925,7 +3327,8 @@
             },
             {
               "id": [
-                "IN_MRG_886776fba38b__SPLIT_COCHIN", "IN_MRG_886776fba38b__SPLIT_REST",
+                "IN_MRG_886776fba38b__SPLIT_COCHIN",
+                "IN_MRG_886776fba38b__SPLIT_REST",
                 "IN_MRG_bcb41c4f14e5"
               ]
             }
@@ -2948,7 +3351,9 @@
             {
               "id": [
                 "IN_MRG_c2a8b7b28b23",
-                "IN_MRG_d11bffed2078__SPLIT_HASSAN", "IN_MRG_d11bffed2078__SPLIT_REST", "IN_MRG_d11bffed2078__SPLIT_REST_2"
+                "IN_MRG_d11bffed2078__SPLIT_HASSAN",
+                "IN_MRG_d11bffed2078__SPLIT_REST",
+                "IN_MRG_d11bffed2078__SPLIT_REST_2"
               ]
             }
           ],
@@ -3482,7 +3887,8 @@
           "match": [
             {
               "id": [
-                "RU_CITY_MOSCOW__SPLIT_SOUTHWEST", "RU_CITY_MOSCOW__SPLIT_CITY",
+                "RU_CITY_MOSCOW__SPLIT_SOUTHWEST",
+                "RU_CITY_MOSCOW__SPLIT_CITY",
                 "RU_MRG_049b9f6aad55",
                 "RU_MRG_0c1434a780d8",
                 "RU_MRG_0c628fcdf9bb",
@@ -3517,7 +3923,8 @@
           "match": [
             {
               "id": [
-                "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI", "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
+                "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI",
+                "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
                 "RU_MRG_4543c51c6bdd",
                 "RU_MRG_54feb62370de",
                 "RU_MRG_57d8687f784e",
@@ -3572,7 +3979,8 @@
                 "RU_RAY_50074027B19694965074272",
                 "RU_RAY_50074027B39707070787955",
                 "RU_RAY_50074027B75388563802215",
-                "RU_RAY_50074027B94286516956529__SPLIT_NORTH", "RU_RAY_50074027B94286516956529__SPLIT_SOUTH",
+                "RU_RAY_50074027B94286516956529__SPLIT_NORTH",
+                "RU_RAY_50074027B94286516956529__SPLIT_SOUTH",
                 "RU_RAY_50074027B9527926275896"
               ]
             }
@@ -3623,7 +4031,8 @@
                 "RU_MRG_c3cc17c29955",
                 "RU_RAY_50074027B20500956922329",
                 "RU_RAY_50074027B55270503343274",
-                "RU_RAY_50074027B57358126207690__SPLIT_EAST", "RU_RAY_50074027B57358126207690__SPLIT_WEST",
+                "RU_RAY_50074027B57358126207690__SPLIT_EAST",
+                "RU_RAY_50074027B57358126207690__SPLIT_WEST",
                 "RU_RAY_50074027B6686274683844__tno1962_2",
                 "RU_RAY_50074027B84622469833682"
               ]
@@ -3682,7 +4091,8 @@
           "match": [
             {
               "id": [
-                "RU_CITY_VOLGOGRAD__SPLIT_EAST", "RU_CITY_VOLGOGRAD__SPLIT_WEST",
+                "RU_CITY_VOLGOGRAD__SPLIT_EAST",
+                "RU_CITY_VOLGOGRAD__SPLIT_WEST",
                 "RU_MRG_2cfe9a40e9b7",
                 "RU_MRG_2d748058088f",
                 "RU_MRG_451862161429",
@@ -3960,7 +4370,8 @@
                 "RU_RAY_50074027B55774221715414",
                 "RU_RAY_50074027B5810919802918__tno1962_1",
                 "RU_RAY_50074027B5810919802918__tno1962_2",
-                "RU_RAY_50074027B71829249339229__SPLIT_WEST", "RU_RAY_50074027B71829249339229__SPLIT_EAST",
+                "RU_RAY_50074027B71829249339229__SPLIT_WEST",
+                "RU_RAY_50074027B71829249339229__SPLIT_EAST",
                 "RU_RAY_50074027B85852796728949"
               ]
             }
@@ -4614,7 +5025,8 @@
                 "CN_CITY_17275852B1257312703969",
                 "CN_CITY_17275852B12709041219637",
                 "CN_CITY_17275852B14406992988019",
-                "CN_CITY_17275852B1441354643708__SPLIT_NORTH", "CN_CITY_17275852B1441354643708__SPLIT_SOUTH",
+                "CN_CITY_17275852B1441354643708__SPLIT_NORTH",
+                "CN_CITY_17275852B1441354643708__SPLIT_SOUTH",
                 "CN_CITY_17275852B164157278498",
                 "CN_CITY_17275852B27089130196720",
                 "CN_CITY_17275852B27690331557972",
@@ -4637,7 +5049,8 @@
                 "CN_CITY_17275852B74942656401526",
                 "CN_CITY_17275852B76307888558924",
                 "CN_CITY_17275852B77495779356693",
-                "CN_CITY_17275852B84765963113471__SPLIT_SOUTH", "CN_CITY_17275852B84765963113471__SPLIT_NORTH",
+                "CN_CITY_17275852B84765963113471__SPLIT_SOUTH",
+                "CN_CITY_17275852B84765963113471__SPLIT_NORTH",
                 "CN_CITY_17275852B86197176876529",
                 "CN_CITY_17275852B92176345134366",
                 "CN_CITY_17275852B99445234563649",
@@ -4751,7 +5164,8 @@
                 "CN_CITY_17275852B58286340999894",
                 "CN_CITY_17275852B5895567339665",
                 "CN_CITY_17275852B60229538345984",
-                "CN_CITY_17275852B61145215456285__SPLIT_SOUTH", "CN_CITY_17275852B61145215456285__SPLIT_NORTH",
+                "CN_CITY_17275852B61145215456285__SPLIT_SOUTH",
+                "CN_CITY_17275852B61145215456285__SPLIT_NORTH",
                 "CN_CITY_17275852B61211668117026",
                 "CN_CITY_17275852B65163116968784",
                 "CN_CITY_17275852B66120266655814",
@@ -4769,7 +5183,8 @@
                 "CN_CITY_17275852B81470372710272",
                 "CN_CITY_17275852B81616373786388",
                 "CN_CITY_17275852B81852782211215",
-                "CN_CITY_17275852B84087342889910__SPLIT_EAST", "CN_CITY_17275852B84087342889910__SPLIT_WEST",
+                "CN_CITY_17275852B84087342889910__SPLIT_EAST",
+                "CN_CITY_17275852B84087342889910__SPLIT_WEST",
                 "CN_CITY_17275852B86211507455330",
                 "CN_CITY_17275852B86424375422592",
                 "CN_CITY_17275852B87295171942618",
@@ -5330,7 +5745,8 @@
                 "CN_CITY_17275852B38988280096574",
                 "CN_CITY_17275852B41676374519260",
                 "CN_CITY_17275852B44304898110438",
-                "CN_CITY_17275852B47086513907411__SPLIT_SOUTH", "CN_CITY_17275852B47086513907411__SPLIT_NORTH",
+                "CN_CITY_17275852B47086513907411__SPLIT_SOUTH",
+                "CN_CITY_17275852B47086513907411__SPLIT_NORTH",
                 "CN_CITY_17275852B47587357578303",
                 "CN_CITY_17275852B47923210823500",
                 "CN_CITY_17275852B52216203262250",
@@ -5350,7 +5766,8 @@
                 "CN_CITY_17275852B8583677209878",
                 "CN_CITY_17275852B86267588373141",
                 "CN_CITY_17275852B88884426413746",
-                "CN_CITY_17275852B90337226463204__SPLIT_NORTH", "CN_CITY_17275852B90337226463204__SPLIT_SOUTH",
+                "CN_CITY_17275852B90337226463204__SPLIT_NORTH",
+                "CN_CITY_17275852B90337226463204__SPLIT_SOUTH",
                 "CN_CITY_17275852B90712148595772",
                 "CN_CITY_17275852B92305935351425",
                 "CN_CITY_17275852B93697739867414"
@@ -5700,9 +6117,12 @@
                 "CN_CITY_17275852B84693836922329",
                 "CN_CITY_17275852B85236269968714",
                 "CN_CITY_17275852B85962848339274",
-                "CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN", "CN_CITY_17275852B86000242921086__SPLIT_REST",
-                "CN_CITY_17275852B89468905887192__SPLIT_GUANGZHOUWAN", "CN_CITY_17275852B89468905887192__SPLIT_REST",
-                "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN", "CN_CITY_17275852B90470795224142__SPLIT_REST",
+                "CN_CITY_17275852B86000242921086__SPLIT_GUANGZHOUWAN",
+                "CN_CITY_17275852B86000242921086__SPLIT_REST",
+                "CN_CITY_17275852B89468905887192__SPLIT_GUANGZHOUWAN",
+                "CN_CITY_17275852B89468905887192__SPLIT_REST",
+                "CN_CITY_17275852B90470795224142__SPLIT_GUANGZHOUWAN",
+                "CN_CITY_17275852B90470795224142__SPLIT_REST",
                 "CN_CITY_17275852B94869101817355",
                 "CN_MRG_371d5c1ed7c0",
                 "CN_MRG_54a435d63591",
@@ -6005,7 +6425,8 @@
                 "CN_CITY_17275852B7825306449652",
                 "CN_CITY_17275852B79906989503311",
                 "CN_CITY_17275852B80752541263523",
-                "CN_CITY_17275852B84192730453130__SPLIT_WEST", "CN_CITY_17275852B84192730453130__SPLIT_EAST",
+                "CN_CITY_17275852B84192730453130__SPLIT_WEST",
+                "CN_CITY_17275852B84192730453130__SPLIT_EAST",
                 "CN_CITY_17275852B84304770006930",
                 "CN_CITY_17275852B84419043562143",
                 "CN_CITY_17275852B84815587420543",
@@ -6876,7 +7297,9 @@
                 "RO212",
                 "RO213",
                 "RO214",
-                "RO215__SPLIT_INNER_MOLDOVA", "RO215__SPLIT_SOUTHERN_BUCOVINA", "RO215__SPLIT_SUCEAVA",
+                "RO215__SPLIT_INNER_MOLDOVA",
+                "RO215__SPLIT_SOUTHERN_BUCOVINA",
+                "RO215__SPLIT_SUCEAVA",
                 "RO216",
                 "RO224",
                 "RO226",
@@ -6889,8 +7312,10 @@
                 "UA_RAY_74538382B66987741978303",
                 "UA_RAY_74538382B84300639272242",
                 "UA_RAY_74538382B90476934992990",
-                "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA", "UA_RAY_74538382B92550814183987__SPLIT_REST",
-                "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA", "UA_RAY_74538382B95854535176158__SPLIT_REST"
+                "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA",
+                "UA_RAY_74538382B92550814183987__SPLIT_REST",
+                "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA",
+                "UA_RAY_74538382B95854535176158__SPLIT_REST"
               ]
             }
           ]
@@ -6950,22 +7375,62 @@
           "match": [
             {
               "id": [
-                "RO111__SPLIT_ALESD", "RO111__SPLIT_BELUS", "RO111__SPLIT_CAREI", "RO111__SPLIT_HUEDEIN", "RO111__SPLIT_TURDA", "RO111__SPLIT_ORADEA_COUNTY",
-                "RO112__SPLIT_BORCA", "RO112__SPLIT_SOUTH_BORSA", "RO112__SPLIT_VISEUL_DE_SUS", "RO112__SPLIT_NORTH_TRANSILVANIA",
-                "RO113__SPLIT_APUSENI_MOUNTAINS", "RO113__SPLIT_CLUJ", "RO113__SPLIT_NAPOCA", "RO113__SPLIT_NORTH_TRANSILVANIA",
-                "RO114__SPLIT_BORSA", "RO114__SPLIT_CAVNIC", "RO114__SPLIT_MARAMURES", "RO114__SPLIT_NORTH_IEUD", "RO114__SPLIT_ROHIA", "RO114__SPLIT_VISEUL_DE_SUS", "RO114__SPLIT_IEUD",
-                "RO115__SPLIT_BOGDAND", "RO115__SPLIT_DOBA", "RO115__SPLIT_MARMARATIEI", "RO115__SPLIT_ZALAU", "RO115__SPLIT_SATU_MARE",
-                "RO116__SPLIT_ALESD", "RO116__SPLIT_CAVNIC", "RO116__SPLIT_NAPOCA", "RO116__SPLIT_ZALAU",
+                "RO111__SPLIT_ALESD",
+                "RO111__SPLIT_BELUS",
+                "RO111__SPLIT_CAREI",
+                "RO111__SPLIT_HUEDEIN",
+                "RO111__SPLIT_TURDA",
+                "RO111__SPLIT_ORADEA_COUNTY",
+                "RO112__SPLIT_BORCA",
+                "RO112__SPLIT_SOUTH_BORSA",
+                "RO112__SPLIT_VISEUL_DE_SUS",
+                "RO112__SPLIT_NORTH_TRANSILVANIA",
+                "RO113__SPLIT_APUSENI_MOUNTAINS",
+                "RO113__SPLIT_CLUJ",
+                "RO113__SPLIT_NAPOCA",
+                "RO113__SPLIT_NORTH_TRANSILVANIA",
+                "RO114__SPLIT_BORSA",
+                "RO114__SPLIT_CAVNIC",
+                "RO114__SPLIT_MARAMURES",
+                "RO114__SPLIT_NORTH_IEUD",
+                "RO114__SPLIT_ROHIA",
+                "RO114__SPLIT_VISEUL_DE_SUS",
+                "RO114__SPLIT_IEUD",
+                "RO115__SPLIT_BOGDAND",
+                "RO115__SPLIT_DOBA",
+                "RO115__SPLIT_MARMARATIEI",
+                "RO115__SPLIT_ZALAU",
+                "RO115__SPLIT_SATU_MARE",
+                "RO116__SPLIT_ALESD",
+                "RO116__SPLIT_CAVNIC",
+                "RO116__SPLIT_NAPOCA",
+                "RO116__SPLIT_ZALAU",
                 "RO121",
                 "RO122",
-                "RO123__SPLIT_COVASNA", "RO123__SPLIT_PASUL_TULGHES",
-                "RO124__SPLIT_NORTH_PASUL_TULGHES", "RO124__SPLIT_ROZNOV", "RO124__SPLIT_MOINESTI",
+                "RO123__SPLIT_COVASNA",
+                "RO123__SPLIT_PASUL_TULGHES",
+                "RO124__SPLIT_NORTH_PASUL_TULGHES",
+                "RO124__SPLIT_ROZNOV",
+                "RO124__SPLIT_MOINESTI",
                 "RO125",
                 "RO126",
-                "RO421__SPLIT_CRISANA", "RO421__SPLIT_DEVA", "RO421__SPLIT_OTELU_ROSU", "RO421__SPLIT_BELUS",
-                "RO422__SPLIT_PASUL_VALCAN", "RO422__SPLIT_PORTILE_DE_FIER", "RO422__SPLIT_SOUTH_BANAT", "RO422__SPLIT_BANAT",
+                "RO421__SPLIT_CRISANA",
+                "RO421__SPLIT_DEVA",
+                "RO421__SPLIT_OTELU_ROSU",
+                "RO421__SPLIT_BELUS",
+                "RO422__SPLIT_PASUL_VALCAN",
+                "RO422__SPLIT_PORTILE_DE_FIER",
+                "RO422__SPLIT_SOUTH_BANAT",
+                "RO422__SPLIT_BANAT",
                 "RO423",
-                "RO424__SPLIT_CARANSEBES", "RO424__SPLIT_DEVA", "RO424__SPLIT_FIBIS", "RO424__SPLIT_OTELU_ROSU", "RO424__SPLIT_PECICA", "RO424__SPLIT_RADNA", "RO424__SPLIT_SATCHINEZ", "RO424__SPLIT_TIMISORA"
+                "RO424__SPLIT_CARANSEBES",
+                "RO424__SPLIT_DEVA",
+                "RO424__SPLIT_FIBIS",
+                "RO424__SPLIT_OTELU_ROSU",
+                "RO424__SPLIT_PECICA",
+                "RO424__SPLIT_RADNA",
+                "RO424__SPLIT_SATCHINEZ",
+                "RO424__SPLIT_TIMISORA"
               ]
             }
           ]
@@ -7035,7 +7500,8 @@
                 "MDA-1647",
                 "MDA-1648",
                 "MDA-1649",
-                "MDA-1650__SPLIT_BENDER", "MDA-1650__SPLIT_LEFT",
+                "MDA-1650__SPLIT_BENDER",
+                "MDA-1650__SPLIT_LEFT",
                 "MDA-1651",
                 "MDA-1653",
                 "UA_RAY_74538382B34820599431847"
@@ -7120,11 +7586,35 @@
                 "ATLSHL_aegean_28",
                 "ATLSHL_aegean_29",
                 "ATLWLD_aegean_88",
-                "EL541__SPLIT_PARGA", "EL541__SPLIT_PREVEZA", "EL541__SPLIT_WEST_IOANNINA", "EL541__SPLIT_ARTA",
+                "EL541__SPLIT_PARGA",
+                "EL541__SPLIT_PREVEZA",
+                "EL541__SPLIT_WEST_IOANNINA",
+                "EL541__SPLIT_ARTA",
                 "EL542",
-                "EL543__SPLIT_CENTRAL_EPIRUS", "EL543__SPLIT_ERSEKE", "EL543__SPLIT_KONITSA", "EL543__SPLIT_NORTH_EPIRUS", "EL543__SPLIT_PARGA", "EL543__SPLIT_SARANDE", "EL543__SPLIT_CENTRAL_EPIRUS_2", "EL543__SPLIT_METSOVO", "EL543__SPLIT_METSOVO_2",
+                "EL543__SPLIT_CENTRAL_EPIRUS",
+                "EL543__SPLIT_ERSEKE",
+                "EL543__SPLIT_KONITSA",
+                "EL543__SPLIT_NORTH_EPIRUS",
+                "EL543__SPLIT_PARGA",
+                "EL543__SPLIT_SARANDE",
+                "EL543__SPLIT_CENTRAL_EPIRUS_2",
+                "EL543__SPLIT_METSOVO",
+                "EL543__SPLIT_METSOVO_2",
                 "EL624",
-                "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS", "GR_ADM1_GRC-2949__SPLIT_ERSEKE", "GR_ADM1_GRC-2949__SPLIT_KONITSA", "GR_ADM1_GRC-2949__SPLIT_METSOVO", "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS", "GR_ADM1_GRC-2949__SPLIT_PARGA", "GR_ADM1_GRC-2949__SPLIT_ARTA", "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS_2", "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS_2", "GR_ADM1_GRC-2949__SPLIT_PARGA_2", "GR_ADM1_GRC-2949__SPLIT_PREVEZA", "GR_ADM1_GRC-2949__SPLIT_SARANDE", "GR_ADM1_GRC-2949__SPLIT_WEST_IOANNINA", "GR_ADM1_GRC-2949__SPLIT_METSOVO_2"
+                "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS",
+                "GR_ADM1_GRC-2949__SPLIT_ERSEKE",
+                "GR_ADM1_GRC-2949__SPLIT_KONITSA",
+                "GR_ADM1_GRC-2949__SPLIT_METSOVO",
+                "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS",
+                "GR_ADM1_GRC-2949__SPLIT_PARGA",
+                "GR_ADM1_GRC-2949__SPLIT_ARTA",
+                "GR_ADM1_GRC-2949__SPLIT_CENTRAL_EPIRUS_2",
+                "GR_ADM1_GRC-2949__SPLIT_NORTH_EPIRUS_2",
+                "GR_ADM1_GRC-2949__SPLIT_PARGA_2",
+                "GR_ADM1_GRC-2949__SPLIT_PREVEZA",
+                "GR_ADM1_GRC-2949__SPLIT_SARANDE",
+                "GR_ADM1_GRC-2949__SPLIT_WEST_IOANNINA",
+                "GR_ADM1_GRC-2949__SPLIT_METSOVO_2"
               ]
             }
           ]
@@ -7216,7 +7706,16 @@
           "match": [
             {
               "id": [
-                "GR_ADM1_GRC-2892__SPLIT_ERSEKE", "GR_ADM1_GRC-2892__SPLIT_NORTH_EPIRUS", "GR_ADM1_GRC-2892__SPLIT_SARANDE", "GR_ADM1_GRC-2892__SPLIT_DISPILLO", "GR_ADM1_GRC-2892__SPLIT_EAST_KASTORIA", "GR_ADM1_GRC-2892__SPLIT_KASTORIA", "GR_ADM1_GRC-2892__SPLIT_KOZANI", "GR_ADM1_GRC-2892__SPLIT_PRESPA", "GR_ADM1_GRC-2892__SPLIT_SIMANTRO", "GR_ADM1_GRC-2892__SPLIT_PTOLEMAIDA"
+                "GR_ADM1_GRC-2892__SPLIT_ERSEKE",
+                "GR_ADM1_GRC-2892__SPLIT_NORTH_EPIRUS",
+                "GR_ADM1_GRC-2892__SPLIT_SARANDE",
+                "GR_ADM1_GRC-2892__SPLIT_DISPILLO",
+                "GR_ADM1_GRC-2892__SPLIT_EAST_KASTORIA",
+                "GR_ADM1_GRC-2892__SPLIT_KASTORIA",
+                "GR_ADM1_GRC-2892__SPLIT_KOZANI",
+                "GR_ADM1_GRC-2892__SPLIT_PRESPA",
+                "GR_ADM1_GRC-2892__SPLIT_SIMANTRO",
+                "GR_ADM1_GRC-2892__SPLIT_PTOLEMAIDA"
               ]
             }
           ]
@@ -7265,16 +7764,28 @@
                 "ATLSHL_aegean_11",
                 "ATLSHL_aegean_12",
                 "ATLSHL_aegean_8",
-                "EL521__SPLIT_KATERINI", "EL521__SPLIT_CENTRAL_MACEDONIA",
-                "EL522__SPLIT_CHALKIDIKI", "EL522__SPLIT_CENTRAL_MACEDONIA",
+                "EL521__SPLIT_KATERINI",
+                "EL521__SPLIT_CENTRAL_MACEDONIA",
+                "EL522__SPLIT_CHALKIDIKI",
+                "EL522__SPLIT_CENTRAL_MACEDONIA",
                 "EL523",
                 "EL524",
                 "EL525",
                 "EL527",
-                "EL531__SPLIT_DISPILLO", "EL531__SPLIT_EAST_KASTORIA", "EL531__SPLIT_KOZANI", "EL531__SPLIT_SIMANTRO", "EL531__SPLIT_PTOLEMAIDA",
-                "EL532__SPLIT_EAST_KASTORIA", "EL532__SPLIT_PRESPA", "EL532__SPLIT_SIMANTRO", "EL532__SPLIT_KASTORIA",
-                "EL533__SPLIT_KASTORIA", "EL533__SPLIT_EAST_KASTORIA",
-                "GR_ADM1_GRC-2991__SPLIT_CHALKIDIKI", "GR_ADM1_GRC-2991__SPLIT_KATERINI", "GR_ADM1_GRC-2991__SPLIT_CENTRAL_MACEDONIA",
+                "EL531__SPLIT_DISPILLO",
+                "EL531__SPLIT_EAST_KASTORIA",
+                "EL531__SPLIT_KOZANI",
+                "EL531__SPLIT_SIMANTRO",
+                "EL531__SPLIT_PTOLEMAIDA",
+                "EL532__SPLIT_EAST_KASTORIA",
+                "EL532__SPLIT_PRESPA",
+                "EL532__SPLIT_SIMANTRO",
+                "EL532__SPLIT_KASTORIA",
+                "EL533__SPLIT_KASTORIA",
+                "EL533__SPLIT_EAST_KASTORIA",
+                "GR_ADM1_GRC-2991__SPLIT_CHALKIDIKI",
+                "GR_ADM1_GRC-2991__SPLIT_KATERINI",
+                "GR_ADM1_GRC-2991__SPLIT_CENTRAL_MACEDONIA",
                 "GR_ADM1_GRC-2992"
               ]
             }
@@ -8045,7 +8556,15 @@
                 "BE343",
                 "BE351",
                 "BE_MRG_15f4aef6c612",
-                "BE_MRG_49096f4ef44b__SPLIT_EUPEN_MALMEDY", "BE_MRG_49096f4ef44b__SPLIT_KELMIS", "BE_MRG_49096f4ef44b__SPLIT_LIEGE", "BE_MRG_49096f4ef44b__SPLIT_MALDINGEN", "BE_MRG_49096f4ef44b__SPLIT_REINARTZHOF", "BE_MRG_49096f4ef44b__SPLIT_SPA", "BE_MRG_49096f4ef44b__SPLIT_VERVIERS", "BE_MRG_49096f4ef44b__SPLIT_VOEREN", "BE_MRG_49096f4ef44b__SPLIT_HASSELT",
+                "BE_MRG_49096f4ef44b__SPLIT_EUPEN_MALMEDY",
+                "BE_MRG_49096f4ef44b__SPLIT_KELMIS",
+                "BE_MRG_49096f4ef44b__SPLIT_LIEGE",
+                "BE_MRG_49096f4ef44b__SPLIT_MALDINGEN",
+                "BE_MRG_49096f4ef44b__SPLIT_REINARTZHOF",
+                "BE_MRG_49096f4ef44b__SPLIT_SPA",
+                "BE_MRG_49096f4ef44b__SPLIT_VERVIERS",
+                "BE_MRG_49096f4ef44b__SPLIT_VOEREN",
+                "BE_MRG_49096f4ef44b__SPLIT_HASSELT",
                 "BE_MRG_6a92ca76474d",
                 "BE_MRG_d49081148862",
                 "BE_MRG_f7a8cd5ecd9e"
@@ -8255,7 +8774,18 @@
               "id": [
                 "ATLPRV_18138",
                 "ATLSHL_libya_suez_1",
-                "EGY-1540__SPLIT_BORG_EL_ARAB", "EGY-1540__SPLIT_CARA", "EGY-1540__SPLIT_EAST_QATTARA", "EGY-1540__SPLIT_EL_SALLOUM", "EGY-1540__SPLIT_MARSA_MATRUH", "EGY-1540__SPLIT_NORTH_CARA", "EGY-1540__SPLIT_QATTARA_CANAL_SITE", "EGY-1540__SPLIT_SIDI_BARRANI", "EGY-1540__SPLIT_SOUTH_EL_SALLOUM", "EGY-1540__SPLIT_SOUTH_QATTARA", "EGY-1540__SPLIT_WEST_SIWA", "EGY-1540__SPLIT_SIWA_OASIS",
+                "EGY-1540__SPLIT_BORG_EL_ARAB",
+                "EGY-1540__SPLIT_CARA",
+                "EGY-1540__SPLIT_EAST_QATTARA",
+                "EGY-1540__SPLIT_EL_SALLOUM",
+                "EGY-1540__SPLIT_MARSA_MATRUH",
+                "EGY-1540__SPLIT_NORTH_CARA",
+                "EGY-1540__SPLIT_QATTARA_CANAL_SITE",
+                "EGY-1540__SPLIT_SIDI_BARRANI",
+                "EGY-1540__SPLIT_SOUTH_EL_SALLOUM",
+                "EGY-1540__SPLIT_SOUTH_QATTARA",
+                "EGY-1540__SPLIT_WEST_SIWA",
+                "EGY-1540__SPLIT_SIWA_OASIS",
                 "EGY-1541",
                 "EGY-1543",
                 "EGY-1544"
@@ -8272,7 +8802,15 @@
               "id": [
                 "EGY-1538",
                 "EGY-1557",
-                "EGY-1558__SPLIT_BIR_AL_ABED", "EGY-1558__SPLIT_EAST_BIR_AL_ABED", "EGY-1558__SPLIT_HASNA", "EGY-1558__SPLIT_NORTH_SINAI", "EGY-1558__SPLIT_RAFAH", "EGY-1558__SPLIT_SOUTH_ARISH", "EGY-1558__SPLIT_WEST_RAFAH", "EGY-1558__SPLIT_ZARANIK", "EGY-1558__SPLIT_NEKHEL"
+                "EGY-1558__SPLIT_BIR_AL_ABED",
+                "EGY-1558__SPLIT_EAST_BIR_AL_ABED",
+                "EGY-1558__SPLIT_HASNA",
+                "EGY-1558__SPLIT_NORTH_SINAI",
+                "EGY-1558__SPLIT_RAFAH",
+                "EGY-1558__SPLIT_SOUTH_ARISH",
+                "EGY-1558__SPLIT_WEST_RAFAH",
+                "EGY-1558__SPLIT_ZARANIK",
+                "EGY-1558__SPLIT_NEKHEL"
               ]
             }
           ]
@@ -8365,7 +8903,8 @@
             {
               "id": [
                 "EGY-1548",
-                "EGY-1556__SPLIT_HALAIB", "EGY-1556__SPLIT_REST"
+                "EGY-1556__SPLIT_HALAIB",
+                "EGY-1556__SPLIT_REST"
               ]
             }
           ]
@@ -8638,13 +9177,16 @@
               "id": [
                 "SK_ADM2_56367889B34538662559621",
                 "SK_ADM2_56367889B40480781512108",
-                "SK_ADM2_56367889B51237059400968__SPLIT_DEVIN", "SK_ADM2_56367889B51237059400968__SPLIT_REST",
+                "SK_ADM2_56367889B51237059400968__SPLIT_DEVIN",
+                "SK_ADM2_56367889B51237059400968__SPLIT_REST",
                 "SK_ADM2_56367889B58167623425022",
                 "SK_ADM2_56367889B61252856682831",
-                "SK_ADM2_56367889B62094256812316__SPLIT_HU", "SK_ADM2_56367889B62094256812316__SPLIT_REST",
+                "SK_ADM2_56367889B62094256812316__SPLIT_HU",
+                "SK_ADM2_56367889B62094256812316__SPLIT_REST",
                 "SK_ADM2_56367889B62739535395269",
                 "SK_ADM2_56367889B65848289259275",
-                "SK_ADM2_56367889B94951233476884__SPLIT_HU", "SK_ADM2_56367889B94951233476884__SPLIT_REST",
+                "SK_ADM2_56367889B94951233476884__SPLIT_HU",
+                "SK_ADM2_56367889B94951233476884__SPLIT_REST",
                 "SK_MRG_b87a765e2485"
               ]
             }
@@ -8657,16 +9199,19 @@
           "match": [
             {
               "id": [
-                "SK_ADM2_56367889B14569056094647__SPLIT_HU", "SK_ADM2_56367889B14569056094647__SPLIT_REST",
+                "SK_ADM2_56367889B14569056094647__SPLIT_HU",
+                "SK_ADM2_56367889B14569056094647__SPLIT_REST",
                 "SK_ADM2_56367889B18200948818921",
                 "SK_ADM2_56367889B24002183790147",
                 "SK_ADM2_56367889B45513137004516",
-                "SK_ADM2_56367889B66923754975257__SPLIT_HU", "SK_ADM2_56367889B66923754975257__SPLIT_REST",
+                "SK_ADM2_56367889B66923754975257__SPLIT_HU",
+                "SK_ADM2_56367889B66923754975257__SPLIT_REST",
                 "SK_ADM2_56367889B67356758961124",
                 "SK_ADM2_56367889B68595341554064",
                 "SK_ADM2_56367889B89309998682201",
                 "SK_ADM2_56367889B97071895480744",
-                "SK_ADM2_56367889B97606993013938__SPLIT_HU", "SK_ADM2_56367889B97606993013938__SPLIT_REST",
+                "SK_ADM2_56367889B97606993013938__SPLIT_HU",
+                "SK_ADM2_56367889B97606993013938__SPLIT_REST",
                 "SK_ADM2_56367889B99469568447767",
                 "SK_MRG_e93604b4f2a5"
               ]
@@ -8700,8 +9245,10 @@
                 "SK_ADM2_56367889B37832117679378",
                 "SK_ADM2_56367889B47622109691322",
                 "SK_ADM2_56367889B51496625279666",
-                "SK_ADM2_56367889B83569782265262__SPLIT_ORAVA", "SK_ADM2_56367889B83569782265262__SPLIT_REST",
-                "SK_ADM2_56367889B94927774956455__SPLIT_JAVORINA", "SK_ADM2_56367889B94927774956455__SPLIT_REST",
+                "SK_ADM2_56367889B83569782265262__SPLIT_ORAVA",
+                "SK_ADM2_56367889B83569782265262__SPLIT_REST",
+                "SK_ADM2_56367889B94927774956455__SPLIT_JAVORINA",
+                "SK_ADM2_56367889B94927774956455__SPLIT_REST",
                 "SK_MRG_6ddeb377aab6"
               ]
             }
@@ -8755,7 +9302,10 @@
               "id": [
                 "SK_ADM2_56367889B13739678014174",
                 "SK_ADM2_56367889B42847558326348",
-                "SK_ADM2_56367889B4918056975771__SPLIT_GALANTA", "SK_ADM2_56367889B4918056975771__SPLIT_SAFA", "SK_ADM2_56367889B4918056975771__SPLIT_SOUTH_NYITRA", "SK_ADM2_56367889B4918056975771__SPLIT_WESTERN_SLOVAKIA",
+                "SK_ADM2_56367889B4918056975771__SPLIT_GALANTA",
+                "SK_ADM2_56367889B4918056975771__SPLIT_SAFA",
+                "SK_ADM2_56367889B4918056975771__SPLIT_SOUTH_NYITRA",
+                "SK_ADM2_56367889B4918056975771__SPLIT_WESTERN_SLOVAKIA",
                 "SK_ADM2_56367889B51514564384482",
                 "SK_ADM2_56367889B79782640664984",
                 "SK_MRG_351edc5a6c69",
@@ -8895,7 +9445,8 @@
             {
               "id": [
                 "CM_ADM1_CMR-1477",
-                "NG_ADM1_NGA-2848__SPLIT_NCM", "NG_ADM1_NGA-2848__SPLIT_REST",
+                "NG_ADM1_NGA-2848__SPLIT_NCM",
+                "NG_ADM1_NGA-2848__SPLIT_REST",
                 "NG_ADM1_NGA-2866"
               ]
             }
@@ -9001,8 +9552,10 @@
             {
               "id": [
                 "CM_ADM1_CMR-1462",
-                "NG_ADM1_NGA-2839__SPLIT_NCM", "NG_ADM1_NGA-2839__SPLIT_REST",
-                "NG_ADM1_NGA-2881__SPLIT_NCM", "NG_ADM1_NGA-2881__SPLIT_REST",
+                "NG_ADM1_NGA-2839__SPLIT_NCM",
+                "NG_ADM1_NGA-2839__SPLIT_REST",
+                "NG_ADM1_NGA-2881__SPLIT_NCM",
+                "NG_ADM1_NGA-2881__SPLIT_REST",
                 "TD_ADM1_TCD-1486",
                 "TD_ADM1_TCD-4857",
                 "TD_ADM1_TCD-5580"
@@ -9820,7 +10373,12 @@
           "match": [
             {
               "id": [
-                "GR_ADM1_GRC-3001__SPLIT_IPSALA", "GR_ADM1_GRC-3001__SPLIT_KESAN", "GR_ADM1_GRC-3001__SPLIT_LULEBURGAZ", "GR_ADM1_GRC-3001__SPLIT_MERIC", "GR_ADM1_GRC-3001__SPLIT_UZUMKOPRU", "GR_ADM1_GRC-3001__SPLIT_ALEXANDROUPOLI"
+                "GR_ADM1_GRC-3001__SPLIT_IPSALA",
+                "GR_ADM1_GRC-3001__SPLIT_KESAN",
+                "GR_ADM1_GRC-3001__SPLIT_LULEBURGAZ",
+                "GR_ADM1_GRC-3001__SPLIT_MERIC",
+                "GR_ADM1_GRC-3001__SPLIT_UZUMKOPRU",
+                "GR_ADM1_GRC-3001__SPLIT_ALEXANDROUPOLI"
               ]
             }
           ]
@@ -9846,15 +10404,21 @@
           "match": [
             {
               "id": [
-                "BG413__SPLIT_BANSKO", "BG413__SPLIT_DOSPAT", "BG413__SPLIT_SANDANSKI",
+                "BG413__SPLIT_BANSKO",
+                "BG413__SPLIT_DOSPAT",
+                "BG413__SPLIT_SANDANSKI",
                 "BG421",
                 "BG423",
                 "BG424",
                 "EL512",
-                "EL513__SPLIT_IPSALA", "EL513__SPLIT_MERIC", "EL513__SPLIT_UZUMKOPRU", "EL513__SPLIT_ALEXANDROUPOLI",
+                "EL513__SPLIT_IPSALA",
+                "EL513__SPLIT_MERIC",
+                "EL513__SPLIT_UZUMKOPRU",
+                "EL513__SPLIT_ALEXANDROUPOLI",
                 "EL514",
                 "EL515",
-                "EL526__SPLIT_CHALKIDIKI", "EL526__SPLIT_CENTRAL_MACEDONIA"
+                "EL526__SPLIT_CHALKIDIKI",
+                "EL526__SPLIT_CENTRAL_MACEDONIA"
               ]
             }
           ]
@@ -9869,7 +10433,10 @@
                 "ATLPRV_18220",
                 "ATLSHL_aegean_13",
                 "ATLWLD_aegean_51",
-                "EL511__SPLIT_IPSALA", "EL511__SPLIT_KESAN", "EL511__SPLIT_UZUMKOPRU", "EL511__SPLIT_LULEBURGAZ"
+                "EL511__SPLIT_IPSALA",
+                "EL511__SPLIT_KESAN",
+                "EL511__SPLIT_UZUMKOPRU",
+                "EL511__SPLIT_LULEBURGAZ"
               ]
             }
           ]
@@ -9897,7 +10464,13 @@
             {
               "id": [
                 "BG344",
-                "BG422__SPLIT_HUHLA", "BG422__SPLIT_KEMAL", "BG422__SPLIT_MERIC", "BG422__SPLIT_ORESTIADA", "BG422__SPLIT_ORMENIO", "BG422__SPLIT_SVILENGRAD", "BG422__SPLIT_EDIRNE"
+                "BG422__SPLIT_HUHLA",
+                "BG422__SPLIT_KEMAL",
+                "BG422__SPLIT_MERIC",
+                "BG422__SPLIT_ORESTIADA",
+                "BG422__SPLIT_ORMENIO",
+                "BG422__SPLIT_SVILENGRAD",
+                "BG422__SPLIT_EDIRNE"
               ]
             }
           ]
@@ -9926,7 +10499,9 @@
                 "MK001",
                 "MK002",
                 "MK004",
-                "MK007__SPLIT_DIMITROVERAD", "MK007__SPLIT_KRIVE_PALANKA", "MK007__SPLIT_MACEDONIA",
+                "MK007__SPLIT_DIMITROVERAD",
+                "MK007__SPLIT_KRIVE_PALANKA",
+                "MK007__SPLIT_MACEDONIA",
                 "MK008",
                 "XK_ADM1_KOS-5914",
                 "XK_ADM1_KOS-5915"
@@ -9994,7 +10569,9 @@
           "match": [
             {
               "id": [
-                "MK003__SPLIT_BOJANE", "MK003__SPLIT_PCINJA", "MK003__SPLIT_WEST_MACEDONIA",
+                "MK003__SPLIT_BOJANE",
+                "MK003__SPLIT_PCINJA",
+                "MK003__SPLIT_WEST_MACEDONIA",
                 "MK005"
               ]
             }
@@ -10176,11 +10753,15 @@
           "match": [
             {
               "id": [
-                "HU311__SPLIT_CIGAND", "HU311__SPLIT_HRAN", "HU311__SPLIT_MISKOLC", "HU311__SPLIT_MEZOKOVESD",
+                "HU311__SPLIT_CIGAND",
+                "HU311__SPLIT_HRAN",
+                "HU311__SPLIT_MISKOLC",
+                "HU311__SPLIT_MEZOKOVESD",
                 "HU312",
                 "HU313",
                 "SK_ADM2_56367889B1447043738985",
-                "SK_ADM2_56367889B65708067786299__SPLIT_SK", "SK_ADM2_56367889B65708067786299__SPLIT_REST",
+                "SK_ADM2_56367889B65708067786299__SPLIT_SK",
+                "SK_ADM2_56367889B65708067786299__SPLIT_REST",
                 "SK_ADM2_56367889B96980961358907"
               ]
             }
@@ -10193,8 +10774,14 @@
           "match": [
             {
               "id": [
-                "RS121__SPLIT_KULA", "RS121__SPLIT_OSIJEK", "RS121__SPLIT_SOMBOR",
-                "RS123__SPLIT_ILOK", "RS123__SPLIT_KULA", "RS123__SPLIT_SYRMIA", "RS123__SPLIT_TEMERIN", "RS123__SPLIT_BECEJ",
+                "RS121__SPLIT_KULA",
+                "RS121__SPLIT_OSIJEK",
+                "RS121__SPLIT_SOMBOR",
+                "RS123__SPLIT_ILOK",
+                "RS123__SPLIT_KULA",
+                "RS123__SPLIT_SYRMIA",
+                "RS123__SPLIT_TEMERIN",
+                "RS123__SPLIT_BECEJ",
                 "RS125"
               ]
             }
@@ -10209,15 +10796,18 @@
               "id": [
                 "UA_MRG_049fbd166854",
                 "UA_RAY_74538382B15580280288408",
-                "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES", "UA_RAY_74538382B22557738225705__SPLIT_REST",
+                "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES",
+                "UA_RAY_74538382B22557738225705__SPLIT_REST",
                 "UA_RAY_74538382B28282753236246",
                 "UA_RAY_74538382B40204965193592",
-                "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE", "UA_RAY_74538382B49148069101278__SPLIT_REST",
+                "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE",
+                "UA_RAY_74538382B49148069101278__SPLIT_REST",
                 "UA_RAY_74538382B51879903679765",
                 "UA_RAY_74538382B62918888567345",
                 "UA_RAY_74538382B77535249747568",
                 "UA_RAY_74538382B83702656309397",
-                "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE", "UA_RAY_74538382B96313823976943__SPLIT_REST"
+                "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE",
+                "UA_RAY_74538382B96313823976943__SPLIT_REST"
               ]
             }
           ]
@@ -10230,7 +10820,9 @@
             {
               "id": [
                 "HU321",
-                "HU323__SPLIT_CIGAND", "HU323__SPLIT_NYIREGYHAZA", "HU323__SPLIT_SZATMARCSEKE"
+                "HU323__SPLIT_CIGAND",
+                "HU323__SPLIT_NYIREGYHAZA",
+                "HU323__SPLIT_SZATMARCSEKE"
               ]
             }
           ]
@@ -10256,7 +10848,9 @@
           "match": [
             {
               "id": [
-                "SK_ADM2_56367889B15407569919112__SPLIT_PODHAJSKA", "SK_ADM2_56367889B15407569919112__SPLIT_SURANY", "SK_ADM2_56367889B15407569919112__SPLIT_LEVICE",
+                "SK_ADM2_56367889B15407569919112__SPLIT_PODHAJSKA",
+                "SK_ADM2_56367889B15407569919112__SPLIT_SURANY",
+                "SK_ADM2_56367889B15407569919112__SPLIT_LEVICE",
                 "SK_ADM2_56367889B27848609458937",
                 "SK_ADM2_56367889B62553648042075",
                 "SK_ADM2_56367889B78366861694162"
@@ -10285,9 +10879,13 @@
           "match": [
             {
               "id": [
-                "HU110__SPLIT_BUDA", "HU110__SPLIT_PEST",
+                "HU110__SPLIT_BUDA",
+                "HU110__SPLIT_PEST",
                 "HU120",
-                "HU331__SPLIT_BACS_KISKUN", "HU331__SPLIT_BAJA", "HU331__SPLIT_REM", "HU331__SPLIT_KECSKEMET"
+                "HU331__SPLIT_BACS_KISKUN",
+                "HU331__SPLIT_BAJA",
+                "HU331__SPLIT_REM",
+                "HU331__SPLIT_KECSKEMET"
               ]
             }
           ]
@@ -10314,11 +10912,19 @@
             {
               "id": [
                 "HR061",
-                "HU221__SPLIT_ABDA", "HU221__SPLIT_SOPRON", "HU221__SPLIT_TET", "HU221__SPLIT_VAMOSSZABADI", "HU221__SPLIT_FERTOD",
-                "HU222__SPLIT_KAM", "HU222__SPLIT_SZOMBATHELY", "HU222__SPLIT_ZALALOVO", "HU222__SPLIT_VASVAR",
+                "HU221__SPLIT_ABDA",
+                "HU221__SPLIT_SOPRON",
+                "HU221__SPLIT_TET",
+                "HU221__SPLIT_VAMOSSZABADI",
+                "HU221__SPLIT_FERTOD",
+                "HU222__SPLIT_KAM",
+                "HU222__SPLIT_SZOMBATHELY",
+                "HU222__SPLIT_ZALALOVO",
+                "HU222__SPLIT_VASVAR",
                 "HU223",
                 "SI031",
-                "SK_ADM2_56367889B690835779632__SPLIT_PETRZALKA", "SK_ADM2_56367889B690835779632__SPLIT_REST"
+                "SK_ADM2_56367889B690835779632__SPLIT_PETRZALKA",
+                "SK_ADM2_56367889B690835779632__SPLIT_REST"
               ]
             }
           ]
@@ -10420,7 +11026,10 @@
             {
               "id": [
                 "AL033",
-                "AL034__SPLIT_GALICHITSA", "AL034__SPLIT_OUTER_VLORE", "AL034__SPLIT_PRESPA", "AL034__SPLIT_POGRADEC"
+                "AL034__SPLIT_GALICHITSA",
+                "AL034__SPLIT_OUTER_VLORE",
+                "AL034__SPLIT_PRESPA",
+                "AL034__SPLIT_POGRADEC"
               ]
             }
           ]
@@ -10447,7 +11056,9 @@
           "match": [
             {
               "id": [
-                "MK006__SPLIT_BOJANE", "MK006__SPLIT_ELEZ_HAN", "MK006__SPLIT_TETOVO",
+                "MK006__SPLIT_BOJANE",
+                "MK006__SPLIT_ELEZ_HAN",
+                "MK006__SPLIT_TETOVO",
                 "XK_ADM1_KOS-5908",
                 "XK_ADM1_KOS-5909"
               ]
@@ -10504,7 +11115,20 @@
           "match": [
             {
               "id": [
-                "FI1D7__SPLIT_AJOS", "FI1D7__SPLIT_ENONTEKIO", "FI1D7__SPLIT_INARI", "FI1D7__SPLIT_KITTILA", "FI1D7__SPLIT_KURSU", "FI1D7__SPLIT_LAPPI", "FI1D7__SPLIT_LOUE", "FI1D7__SPLIT_LUOSTO", "FI1D7__SPLIT_NARKAUS", "FI1D7__SPLIT_NORTH_KEMPELE", "FI1D7__SPLIT_NORTH_LI", "FI1D7__SPLIT_NORTH_VAALA", "FI1D7__SPLIT_POKKA", "FI1D7__SPLIT_VUOTSO",
+                "FI1D7__SPLIT_AJOS",
+                "FI1D7__SPLIT_ENONTEKIO",
+                "FI1D7__SPLIT_INARI",
+                "FI1D7__SPLIT_KITTILA",
+                "FI1D7__SPLIT_KURSU",
+                "FI1D7__SPLIT_LAPPI",
+                "FI1D7__SPLIT_LOUE",
+                "FI1D7__SPLIT_LUOSTO",
+                "FI1D7__SPLIT_NARKAUS",
+                "FI1D7__SPLIT_NORTH_KEMPELE",
+                "FI1D7__SPLIT_NORTH_LI",
+                "FI1D7__SPLIT_NORTH_VAALA",
+                "FI1D7__SPLIT_POKKA",
+                "FI1D7__SPLIT_VUOTSO",
                 "RU_RAY_50074027B59329255842991"
               ]
             }
@@ -10581,7 +11205,8 @@
                 "RU_RAY_50074027B34626679799477",
                 "RU_RAY_50074027B44344912803329",
                 "RU_RAY_50074027B47892582969199",
-                "RU_RAY_50074027B55571784565288__SPLIT_SALLA", "RU_RAY_50074027B55571784565288__SPLIT_REST",
+                "RU_RAY_50074027B55571784565288__SPLIT_SALLA",
+                "RU_RAY_50074027B55571784565288__SPLIT_REST",
                 "RU_RAY_50074027B9218213171589"
               ]
             }
@@ -10598,7 +11223,8 @@
                 "FI1C5",
                 "RU_RAY_50074027B13545966526097",
                 "RU_RAY_50074027B28012955245015",
-                "RU_RAY_50074027B39999494546000__SPLIT_SOVIET", "RU_RAY_50074027B39999494546000__SPLIT_REST",
+                "RU_RAY_50074027B39999494546000__SPLIT_SOVIET",
+                "RU_RAY_50074027B39999494546000__SPLIT_REST",
                 "RU_RAY_50074027B59818225076566",
                 "RU_RAY_50074027B665779401805"
               ]
@@ -10817,7 +11443,14 @@
             {
               "id": [
                 "IRN-3230",
-                "IRN-3238__SPLIT_MARAND", "IRN-3238__SPLIT_NORTH_MARAND", "IRN-3238__SPLIT_NORTH_TIBRIZ", "IRN-3238__SPLIT_SAHAND", "IRN-3238__SPLIT_SOUTH_MARAND", "IRN-3238__SPLIT_SOUTH_TIBRIZ", "IRN-3238__SPLIT_WEST_AZERBAIJAN", "IRN-3238__SPLIT_TIBRIZ"
+                "IRN-3238__SPLIT_MARAND",
+                "IRN-3238__SPLIT_NORTH_MARAND",
+                "IRN-3238__SPLIT_NORTH_TIBRIZ",
+                "IRN-3238__SPLIT_SAHAND",
+                "IRN-3238__SPLIT_SOUTH_MARAND",
+                "IRN-3238__SPLIT_SOUTH_TIBRIZ",
+                "IRN-3238__SPLIT_WEST_AZERBAIJAN",
+                "IRN-3238__SPLIT_TIBRIZ"
               ]
             }
           ]
@@ -10877,7 +11510,21 @@
           "match": [
             {
               "id": [
-                "IRN-3237__SPLIT_AVACIQ", "IRN-3237__SPLIT_DUSTAN", "IRN-3237__SPLIT_KAPUT", "IRN-3237__SPLIT_KHOY", "IRN-3237__SPLIT_MAKU", "IRN-3237__SPLIT_NANAS", "IRN-3237__SPLIT_NORTH_TIBRIZ", "IRN-3237__SPLIT_OSHNAVIEH", "IRN-3237__SPLIT_RAVYAN", "IRN-3237__SPLIT_SAHAND", "IRN-3237__SPLIT_SHOWT", "IRN-3237__SPLIT_SOUTH_MARAND", "IRN-3237__SPLIT_SOUTH_TIBRIZ", "IRN-3237__SPLIT_WESTERN_NANAS", "IRN-3237__SPLIT_WEST_AZERBAIJAN"
+                "IRN-3237__SPLIT_AVACIQ",
+                "IRN-3237__SPLIT_DUSTAN",
+                "IRN-3237__SPLIT_KAPUT",
+                "IRN-3237__SPLIT_KHOY",
+                "IRN-3237__SPLIT_MAKU",
+                "IRN-3237__SPLIT_NANAS",
+                "IRN-3237__SPLIT_NORTH_TIBRIZ",
+                "IRN-3237__SPLIT_OSHNAVIEH",
+                "IRN-3237__SPLIT_RAVYAN",
+                "IRN-3237__SPLIT_SAHAND",
+                "IRN-3237__SPLIT_SHOWT",
+                "IRN-3237__SPLIT_SOUTH_MARAND",
+                "IRN-3237__SPLIT_SOUTH_TIBRIZ",
+                "IRN-3237__SPLIT_WESTERN_NANAS",
+                "IRN-3237__SPLIT_WEST_AZERBAIJAN"
               ]
             }
           ]
@@ -11486,7 +12133,8 @@
             {
               "id": [
                 "CH011",
-                "CH013__SPLIT_WEST", "CH013__SPLIT_EAST",
+                "CH013__SPLIT_WEST",
+                "CH013__SPLIT_EAST",
                 "CH022",
                 "CH024"
               ]
@@ -11500,7 +12148,8 @@
           "match": [
             {
               "id": [
-                "CH070__SPLIT_CAMPIONE", "CH070__SPLIT_REST"
+                "CH070__SPLIT_CAMPIONE",
+                "CH070__SPLIT_REST"
               ]
             }
           ]
@@ -11569,7 +12218,13 @@
           "match": [
             {
               "id": [
-                "DZA-2188__SPLIT_CENTRAL_IN_AMENAS", "DZA-2188__SPLIT_EAST_AIN_SALAH", "DZA-2188__SPLIT_IN_AMENAS", "DZA-2188__SPLIT_OUTER_IN_DAMENAS", "DZA-2188__SPLIT_SOUTH_AIN_SALAH", "DZA-2188__SPLIT_SOUTH_IN_DAMENAS", "DZA-2188__SPLIT_EAST_IN_DAMENAS"
+                "DZA-2188__SPLIT_CENTRAL_IN_AMENAS",
+                "DZA-2188__SPLIT_EAST_AIN_SALAH",
+                "DZA-2188__SPLIT_IN_AMENAS",
+                "DZA-2188__SPLIT_OUTER_IN_DAMENAS",
+                "DZA-2188__SPLIT_SOUTH_AIN_SALAH",
+                "DZA-2188__SPLIT_SOUTH_IN_DAMENAS",
+                "DZA-2188__SPLIT_EAST_IN_DAMENAS"
               ]
             }
           ]
@@ -11827,11 +12482,13 @@
           "match": [
             {
               "id": [
-                "RU_MRG_0a65d5f58393",
+                "RU_MRG_0a65d5f58393__SPLIT_E",
+                "RU_MRG_0a65d5f58393__SPLIT_W",
                 "RU_MRG_252059f2380f",
                 "RU_MRG_45cb6d83fff3",
                 "RU_MRG_6be12ffb1d4d",
-                "RU_MRG_79d73fa9760d",
+                "RU_MRG_79d73fa9760d__SPLIT_NW",
+                "RU_MRG_79d73fa9760d__SPLIT_SE",
                 "RU_MRG_84a69ede33b5",
                 "RU_MRG_ca213480791c",
                 "RU_RAY_50074027B10943489160103",
@@ -11840,13 +12497,15 @@
                 "RU_RAY_50074027B45476358417172",
                 "RU_RAY_50074027B52368021684741",
                 "RU_RAY_50074027B55370730174848",
-                "RU_RAY_50074027B59422198546785__SPLIT_NORTH", "RU_RAY_50074027B59422198546785__SPLIT_SOUTH",
+                "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
+                "RU_RAY_50074027B59422198546785__SPLIT_SOUTH",
                 "RU_RAY_50074027B68599046641011",
                 "RU_RAY_50074027B76413707909035",
                 "RU_RAY_50074027B92064145614684",
                 "RU_RAY_50074027B92925758050684",
                 "RU_RAY_50074027B93515874590251",
-                "RU_RAY_50074027B95632257634540"
+                "RU_RAY_50074027B95632257634540__SPLIT_E",
+                "RU_RAY_50074027B95632257634540__SPLIT_W"
               ]
             }
           ]
@@ -11861,11 +12520,13 @@
                 "RU_MRG_070e676051d2",
                 "RU_MRG_5cb2fb3991d9",
                 "RU_MRG_5d719442f15d",
-                "RU_MRG_639caddb97b7",
+                "RU_MRG_639caddb97b7__SPLIT_N",
+                "RU_MRG_639caddb97b7__SPLIT_S",
                 "RU_MRG_69fe24997bd8",
                 "RU_MRG_9604e71e10fc",
                 "RU_MRG_ef463885ab7b",
-                "RU_RAY_50074027B18253095483754__SPLIT_WEST", "RU_RAY_50074027B18253095483754__SPLIT_EAST",
+                "RU_RAY_50074027B18253095483754__SPLIT_WEST",
+                "RU_RAY_50074027B18253095483754__SPLIT_EAST",
                 "RU_RAY_50074027B31680341094146",
                 "RU_RAY_50074027B3453987182776",
                 "RU_RAY_50074027B38208689781366",
@@ -11889,7 +12550,8 @@
       ]
     },
     "WRS": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_214",
@@ -11919,7 +12581,8 @@
                 "RU_RAY_50074027B62563831900502",
                 "RU_RAY_50074027B76249175703521",
                 "RU_RAY_50074027B88418643135218",
-                "RU_RAY_50074027B96103137717036"
+                "RU_RAY_50074027B96103137717036__SPLIT_E",
+                "RU_RAY_50074027B96103137717036__SPLIT_W"
               ]
             }
           ]
@@ -11946,6 +12609,7 @@
             {
               "id": [
                 "RU_RAY_50074027B66121314478788",
+                "RU_RAY_50074027B72539224473791",
                 "RU_RAY_50074027B87884382763880"
               ]
             }
@@ -11961,7 +12625,6 @@
                 "RU_RAY_50074027B32782787425978",
                 "RU_RAY_50074027B39041476138502",
                 "RU_RAY_50074027B41643930675404",
-                "RU_RAY_50074027B45493241507504",
                 "RU_RAY_50074027B5291843877359",
                 "RU_RAY_50074027B66770935409727"
               ]
@@ -11985,18 +12648,6 @@
           ]
         },
         {
-          "id": "state_863",
-          "name_en": "Vorkuta",
-          "name_zh": "沃尔库塔",
-          "match": [
-            {
-              "id": [
-                "RU_RAY_50074027B82590027772677"
-              ]
-            }
-          ]
-        },
-        {
           "id": "state_869",
           "name_en": "Ukhta",
           "name_zh": "乌赫塔",
@@ -12004,6 +12655,7 @@
             {
               "id": [
                 "RU_RAY_50074027B26939350351836",
+                "RU_RAY_50074027B41291210718921",
                 "RU_RAY_50074027B78981709111612"
               ]
             }
@@ -12066,7 +12718,8 @@
                 "MDA-1638",
                 "MDA-1645",
                 "UA_MRG_2b67cdceafd7",
-                "UA_RAY_74538382B19464931464269__SPLIT_LEFT", "UA_RAY_74538382B19464931464269__SPLIT_REST",
+                "UA_RAY_74538382B19464931464269__SPLIT_LEFT",
+                "UA_RAY_74538382B19464931464269__SPLIT_REST",
                 "UA_RAY_74538382B21863106612225",
                 "UA_RAY_74538382B26202854770966",
                 "UA_RAY_74538382B42144983760497",
@@ -12086,7 +12739,8 @@
           "match": [
             {
               "id": [
-                "MDA-1652__SPLIT_LEFT", "MDA-1652__SPLIT_RIGHT"
+                "MDA-1652__SPLIT_LEFT",
+                "MDA-1652__SPLIT_RIGHT"
               ]
             }
           ]
@@ -12151,7 +12805,11 @@
           "match": [
             {
               "id": [
-                "RS127__SPLIT_IRIG", "RS127__SPLIT_JAMENA", "RS127__SPLIT_KUSMIN", "RS127__SPLIT_SREMSKA_MITROVICA", "RS127__SPLIT_SYRMIA"
+                "RS127__SPLIT_IRIG",
+                "RS127__SPLIT_JAMENA",
+                "RS127__SPLIT_KUSMIN",
+                "RS127__SPLIT_SREMSKA_MITROVICA",
+                "RS127__SPLIT_SYRMIA"
               ]
             }
           ]
@@ -12182,13 +12840,56 @@
                 "ATLISL_adriatica_source_a0eedb2a11dd70d7457c077c692b02548258e559ccc58cf8ab19b2c7144dc7cf",
                 "ATLISL_adriatica_source_a282019b69d82d874a525940168b347a2dc3c6b6a7b41a7c5c332b0b8e21d09d",
                 "ATLISL_adriatica_source_d902aaac9565fba9dd07ecbcf069a2b6fdfb7a48adb44638f6e13bd6630dc971",
-                "BA_ADM1_54001226B17629474923252__SPLIT_BOSNIA", "BA_ADM1_54001226B17629474923252__SPLIT_CAZIN", "BA_ADM1_54001226B17629474923252__SPLIT_DRVAR", "BA_ADM1_54001226B17629474923252__SPLIT_HERZEGOVINA", "BA_ADM1_54001226B17629474923252__SPLIT_ILIDZA", "BA_ADM1_54001226B17629474923252__SPLIT_LIVNO", "BA_ADM1_54001226B17629474923252__SPLIT_MOSKO", "BA_ADM1_54001226B17629474923252__SPLIT_MOSTAR", "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_BUGOJNO", "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_SOKOLAC", "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_STOLAC", "BA_ADM1_54001226B17629474923252__SPLIT_NOVI_GRAD", "BA_ADM1_54001226B17629474923252__SPLIT_PODOVI", "BA_ADM1_54001226B17629474923252__SPLIT_POSAVINA", "BA_ADM1_54001226B17629474923252__SPLIT_SOKOLAC", "BA_ADM1_54001226B17629474923252__SPLIT_STOLAC", "BA_ADM1_54001226B17629474923252__SPLIT_WEST_DRVAR", "BA_ADM1_54001226B17629474923252__SPLIT_ZALOM", "BA_ADM1_54001226B17629474923252__SPLIT_ZEBE", "BA_ADM1_54001226B17629474923252__SPLIT_BUGOJNO",
-                "BA_ADM1_54001226B66267900922909__SPLIT_BIJELJINA", "BA_ADM1_54001226B66267900922909__SPLIT_BRCKO", "BA_ADM1_54001226B66267900922909__SPLIT_BUGOJNO", "BA_ADM1_54001226B66267900922909__SPLIT_DRVAR", "BA_ADM1_54001226B66267900922909__SPLIT_ILIDZA", "BA_ADM1_54001226B66267900922909__SPLIT_MOSKO", "BA_ADM1_54001226B66267900922909__SPLIT_MOSTAR", "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_BUGOJNO", "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_SOKOLAC", "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STEPEN", "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STOLAC", "BA_ADM1_54001226B66267900922909__SPLIT_NOVI_GRAD", "BA_ADM1_54001226B66267900922909__SPLIT_PODOVI", "BA_ADM1_54001226B66267900922909__SPLIT_POSAVINA", "BA_ADM1_54001226B66267900922909__SPLIT_RIJEKA", "BA_ADM1_54001226B66267900922909__SPLIT_SOKOLAC", "BA_ADM1_54001226B66267900922909__SPLIT_SRPSKA", "BA_ADM1_54001226B66267900922909__SPLIT_STEPEN", "BA_ADM1_54001226B66267900922909__SPLIT_STOLAC", "BA_ADM1_54001226B66267900922909__SPLIT_ZALOM", "BA_ADM1_54001226B66267900922909__SPLIT_BOSNIA",
+                "BA_ADM1_54001226B17629474923252__SPLIT_BOSNIA",
+                "BA_ADM1_54001226B17629474923252__SPLIT_CAZIN",
+                "BA_ADM1_54001226B17629474923252__SPLIT_DRVAR",
+                "BA_ADM1_54001226B17629474923252__SPLIT_HERZEGOVINA",
+                "BA_ADM1_54001226B17629474923252__SPLIT_ILIDZA",
+                "BA_ADM1_54001226B17629474923252__SPLIT_LIVNO",
+                "BA_ADM1_54001226B17629474923252__SPLIT_MOSKO",
+                "BA_ADM1_54001226B17629474923252__SPLIT_MOSTAR",
+                "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_BUGOJNO",
+                "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_SOKOLAC",
+                "BA_ADM1_54001226B17629474923252__SPLIT_NORTH_STOLAC",
+                "BA_ADM1_54001226B17629474923252__SPLIT_NOVI_GRAD",
+                "BA_ADM1_54001226B17629474923252__SPLIT_PODOVI",
+                "BA_ADM1_54001226B17629474923252__SPLIT_POSAVINA",
+                "BA_ADM1_54001226B17629474923252__SPLIT_SOKOLAC",
+                "BA_ADM1_54001226B17629474923252__SPLIT_STOLAC",
+                "BA_ADM1_54001226B17629474923252__SPLIT_WEST_DRVAR",
+                "BA_ADM1_54001226B17629474923252__SPLIT_ZALOM",
+                "BA_ADM1_54001226B17629474923252__SPLIT_ZEBE",
+                "BA_ADM1_54001226B17629474923252__SPLIT_BUGOJNO",
+                "BA_ADM1_54001226B66267900922909__SPLIT_BIJELJINA",
+                "BA_ADM1_54001226B66267900922909__SPLIT_BRCKO",
+                "BA_ADM1_54001226B66267900922909__SPLIT_BUGOJNO",
+                "BA_ADM1_54001226B66267900922909__SPLIT_DRVAR",
+                "BA_ADM1_54001226B66267900922909__SPLIT_ILIDZA",
+                "BA_ADM1_54001226B66267900922909__SPLIT_MOSKO",
+                "BA_ADM1_54001226B66267900922909__SPLIT_MOSTAR",
+                "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_BUGOJNO",
+                "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_SOKOLAC",
+                "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STEPEN",
+                "BA_ADM1_54001226B66267900922909__SPLIT_NORTH_STOLAC",
+                "BA_ADM1_54001226B66267900922909__SPLIT_NOVI_GRAD",
+                "BA_ADM1_54001226B66267900922909__SPLIT_PODOVI",
+                "BA_ADM1_54001226B66267900922909__SPLIT_POSAVINA",
+                "BA_ADM1_54001226B66267900922909__SPLIT_RIJEKA",
+                "BA_ADM1_54001226B66267900922909__SPLIT_SOKOLAC",
+                "BA_ADM1_54001226B66267900922909__SPLIT_SRPSKA",
+                "BA_ADM1_54001226B66267900922909__SPLIT_STEPEN",
+                "BA_ADM1_54001226B66267900922909__SPLIT_STOLAC",
+                "BA_ADM1_54001226B66267900922909__SPLIT_ZALOM",
+                "BA_ADM1_54001226B66267900922909__SPLIT_BOSNIA",
                 "HR022",
                 "HR023",
                 "HR024",
-                "HR025__SPLIT_SARVAS", "HR025__SPLIT_VINKOVCI", "HR025__SPLIT_OSIJEK",
-                "HR026__SPLIT_OTOK", "HR026__SPLIT_VUKOVAR", "HR026__SPLIT_VINKOVCI"
+                "HR025__SPLIT_SARVAS",
+                "HR025__SPLIT_VINKOVCI",
+                "HR025__SPLIT_OSIJEK",
+                "HR026__SPLIT_OTOK",
+                "HR026__SPLIT_VUKOVAR",
+                "HR026__SPLIT_VINKOVCI"
               ]
             }
           ]
@@ -12833,8 +13534,36 @@
           "match": [
             {
               "id": [
-                "LBY-2965__SPLIT_AL_JAWF", "LBY-2965__SPLIT_CENTRAL_SARRA", "LBY-2965__SPLIT_EAST_AL_JAWF", "LBY-2965__SPLIT_EAST_KUFRAH", "LBY-2965__SPLIT_EAST_SARRA", "LBY-2965__SPLIT_EAST_WATH", "LBY-2965__SPLIT_INNER_SARRA", "LBY-2965__SPLIT_NORTHEAST_KUFRAH", "LBY-2965__SPLIT_NORTH_KUFRAH", "LBY-2965__SPLIT_SARRA", "LBY-2965__SPLIT_SOUTH_SARRA", "LBY-2965__SPLIT_TAZIRBU", "LBY-2965__SPLIT_WEST_AL_JAWF", "LBY-2965__SPLIT_KUFRAH",
-                "LBY-2969__SPLIT_CENTRAL_GHAT", "LBY-2969__SPLIT_CENTRAL_QATRUN", "LBY-2969__SPLIT_CENTRAL_SABHA", "LBY-2969__SPLIT_EAST_GHAT", "LBY-2969__SPLIT_EAST_QATRUN", "LBY-2969__SPLIT_EAST_SABHA", "LBY-2969__SPLIT_GHAT", "LBY-2969__SPLIT_INNER_CENTRAL_SABHA", "LBY-2969__SPLIT_INNER_LIBYAN_SAHARA", "LBY-2969__SPLIT_INNER_SABHA", "LBY-2969__SPLIT_NORTHEAST_QATRUN", "LBY-2969__SPLIT_QATRUN", "LBY-2969__SPLIT_SABHA", "LBY-2969__SPLIT_WEST_AL_FUQAHA", "LBY-2969__SPLIT_WEST_TAZIRBU", "LBY-2969__SPLIT_WATH",
+                "LBY-2965__SPLIT_AL_JAWF",
+                "LBY-2965__SPLIT_CENTRAL_SARRA",
+                "LBY-2965__SPLIT_EAST_AL_JAWF",
+                "LBY-2965__SPLIT_EAST_KUFRAH",
+                "LBY-2965__SPLIT_EAST_SARRA",
+                "LBY-2965__SPLIT_EAST_WATH",
+                "LBY-2965__SPLIT_INNER_SARRA",
+                "LBY-2965__SPLIT_NORTHEAST_KUFRAH",
+                "LBY-2965__SPLIT_NORTH_KUFRAH",
+                "LBY-2965__SPLIT_SARRA",
+                "LBY-2965__SPLIT_SOUTH_SARRA",
+                "LBY-2965__SPLIT_TAZIRBU",
+                "LBY-2965__SPLIT_WEST_AL_JAWF",
+                "LBY-2965__SPLIT_KUFRAH",
+                "LBY-2969__SPLIT_CENTRAL_GHAT",
+                "LBY-2969__SPLIT_CENTRAL_QATRUN",
+                "LBY-2969__SPLIT_CENTRAL_SABHA",
+                "LBY-2969__SPLIT_EAST_GHAT",
+                "LBY-2969__SPLIT_EAST_QATRUN",
+                "LBY-2969__SPLIT_EAST_SABHA",
+                "LBY-2969__SPLIT_GHAT",
+                "LBY-2969__SPLIT_INNER_CENTRAL_SABHA",
+                "LBY-2969__SPLIT_INNER_LIBYAN_SAHARA",
+                "LBY-2969__SPLIT_INNER_SABHA",
+                "LBY-2969__SPLIT_NORTHEAST_QATRUN",
+                "LBY-2969__SPLIT_QATRUN",
+                "LBY-2969__SPLIT_SABHA",
+                "LBY-2969__SPLIT_WEST_AL_FUQAHA",
+                "LBY-2969__SPLIT_WEST_TAZIRBU",
+                "LBY-2969__SPLIT_WATH",
                 "LBY-2971"
               ]
             }
@@ -12867,7 +13596,19 @@
               "id": [
                 "LBY-2982",
                 "LBY-2986",
-                "LBY-2987__SPLIT_ADAM", "LBY-2987__SPLIT_AL_JAGHBUB", "LBY-2987__SPLIT_CENTRAL_JAGHBUB", "LBY-2987__SPLIT_CENTRAL_JARABUB", "LBY-2987__SPLIT_DERNA", "LBY-2987__SPLIT_JAKHARRAD", "LBY-2987__SPLIT_JARABUB", "LBY-2987__SPLIT_MECHILI", "LBY-2987__SPLIT_NORTH_JAGHBUB", "LBY-2987__SPLIT_NORTH_JARABUB", "LBY-2987__SPLIT_SOUTH_JAKHARRAD", "LBY-2987__SPLIT_WATH", "LBY-2987__SPLIT_CYRENAICA"
+                "LBY-2987__SPLIT_ADAM",
+                "LBY-2987__SPLIT_AL_JAGHBUB",
+                "LBY-2987__SPLIT_CENTRAL_JAGHBUB",
+                "LBY-2987__SPLIT_CENTRAL_JARABUB",
+                "LBY-2987__SPLIT_DERNA",
+                "LBY-2987__SPLIT_JAKHARRAD",
+                "LBY-2987__SPLIT_JARABUB",
+                "LBY-2987__SPLIT_MECHILI",
+                "LBY-2987__SPLIT_NORTH_JAGHBUB",
+                "LBY-2987__SPLIT_NORTH_JARABUB",
+                "LBY-2987__SPLIT_SOUTH_JAKHARRAD",
+                "LBY-2987__SPLIT_WATH",
+                "LBY-2987__SPLIT_CYRENAICA"
               ]
             }
           ]
@@ -12879,8 +13620,23 @@
           "match": [
             {
               "id": [
-                "LBY-2882__SPLIT_AL_JAWSH", "LBY-2882__SPLIT_GADAMIS", "LBY-2882__SPLIT_NALUT", "LBY-2882__SPLIT_SINAWIN", "LBY-2882__SPLIT_TABAQAH", "LBY-2882__SPLIT_TIJI", "LBY-2882__SPLIT_WAZIN", "LBY-2882__SPLIT_AWBARI",
-                "LBY-2967__SPLIT_AWBARI", "LBY-2967__SPLIT_CENTRAL_AWBARI", "LBY-2967__SPLIT_EAST_ARBARI", "LBY-2967__SPLIT_INNER_EAST_AWBARI", "LBY-2967__SPLIT_INNER_SABHA", "LBY-2967__SPLIT_NORTH_GERMA", "LBY-2967__SPLIT_OUTER_WADDAN", "LBY-2967__SPLIT_WADDAN", "LBY-2967__SPLIT_WEST_AL_FUQAHA",
+                "LBY-2882__SPLIT_AL_JAWSH",
+                "LBY-2882__SPLIT_GADAMIS",
+                "LBY-2882__SPLIT_NALUT",
+                "LBY-2882__SPLIT_SINAWIN",
+                "LBY-2882__SPLIT_TABAQAH",
+                "LBY-2882__SPLIT_TIJI",
+                "LBY-2882__SPLIT_WAZIN",
+                "LBY-2882__SPLIT_AWBARI",
+                "LBY-2967__SPLIT_AWBARI",
+                "LBY-2967__SPLIT_CENTRAL_AWBARI",
+                "LBY-2967__SPLIT_EAST_ARBARI",
+                "LBY-2967__SPLIT_INNER_EAST_AWBARI",
+                "LBY-2967__SPLIT_INNER_SABHA",
+                "LBY-2967__SPLIT_NORTH_GERMA",
+                "LBY-2967__SPLIT_OUTER_WADDAN",
+                "LBY-2967__SPLIT_WADDAN",
+                "LBY-2967__SPLIT_WEST_AL_FUQAHA",
                 "LBY-2973",
                 "LBY-2974",
                 "LBY-2975",
@@ -12897,7 +13653,31 @@
             {
               "id": [
                 "LBY-2981",
-                "LBY-2983__SPLIT_AJDABIYA", "LBY-2983__SPLIT_AJDABIYA_7267", "LBY-2983__SPLIT_AWJILAH", "LBY-2983__SPLIT_CENTRAL_JALU", "LBY-2983__SPLIT_CENTRAL_MECHILI", "LBY-2983__SPLIT_EAST_AJDABIYA", "LBY-2983__SPLIT_EAST_MARADAH", "LBY-2983__SPLIT_EAST_ZILLAH", "LBY-2983__SPLIT_INNER_AWJILAH", "LBY-2983__SPLIT_JAKHARRAD", "LBY-2983__SPLIT_JALU", "LBY-2983__SPLIT_MARADAH", "LBY-2983__SPLIT_MECHILI", "LBY-2983__SPLIT_NORTHEAST_ADJABIA", "LBY-2983__SPLIT_NORTHEAST_KUFRAH", "LBY-2983__SPLIT_NORTH_KUFRAH", "LBY-2983__SPLIT_NORTH_MECHILI", "LBY-2983__SPLIT_OUTER_MECHILI", "LBY-2983__SPLIT_RAS_LANUF", "LBY-2983__SPLIT_SOUTH_AJDABIYA", "LBY-2983__SPLIT_SOUTH_JAKHARRAD", "LBY-2983__SPLIT_WEST_CENTRAL_MECHILI", "LBY-2983__SPLIT_WEST_MECHILI", "LBY-2983__SPLIT_ZALTAN", "LBY-2983__SPLIT_EAST_JALU",
+                "LBY-2983__SPLIT_AJDABIYA",
+                "LBY-2983__SPLIT_AJDABIYA_7267",
+                "LBY-2983__SPLIT_AWJILAH",
+                "LBY-2983__SPLIT_CENTRAL_JALU",
+                "LBY-2983__SPLIT_CENTRAL_MECHILI",
+                "LBY-2983__SPLIT_EAST_AJDABIYA",
+                "LBY-2983__SPLIT_EAST_MARADAH",
+                "LBY-2983__SPLIT_EAST_ZILLAH",
+                "LBY-2983__SPLIT_INNER_AWJILAH",
+                "LBY-2983__SPLIT_JAKHARRAD",
+                "LBY-2983__SPLIT_JALU",
+                "LBY-2983__SPLIT_MARADAH",
+                "LBY-2983__SPLIT_MECHILI",
+                "LBY-2983__SPLIT_NORTHEAST_ADJABIA",
+                "LBY-2983__SPLIT_NORTHEAST_KUFRAH",
+                "LBY-2983__SPLIT_NORTH_KUFRAH",
+                "LBY-2983__SPLIT_NORTH_MECHILI",
+                "LBY-2983__SPLIT_OUTER_MECHILI",
+                "LBY-2983__SPLIT_RAS_LANUF",
+                "LBY-2983__SPLIT_SOUTH_AJDABIYA",
+                "LBY-2983__SPLIT_SOUTH_JAKHARRAD",
+                "LBY-2983__SPLIT_WEST_CENTRAL_MECHILI",
+                "LBY-2983__SPLIT_WEST_MECHILI",
+                "LBY-2983__SPLIT_ZALTAN",
+                "LBY-2983__SPLIT_EAST_JALU",
                 "LBY-2984"
               ]
             }
@@ -13107,9 +13887,16 @@
           "match": [
             {
               "id": [
-                "RS211__SPLIT_BRODAREVO", "RS211__SPLIT_MOKRA_GORA", "RS211__SPLIT_ZLATIBOR", "RS211__SPLIT_PRIJEPOLJE",
+                "RS211__SPLIT_BRODAREVO",
+                "RS211__SPLIT_MOKRA_GORA",
+                "RS211__SPLIT_ZLATIBOR",
+                "RS211__SPLIT_PRIJEPOLJE",
                 "RS214",
-                "RS217__SPLIT_DRAGA", "RS217__SPLIT_DUBNICA", "RS217__SPLIT_NOVI_PAZAR", "RS217__SPLIT_SJENICA", "RS217__SPLIT_KRALJEVO",
+                "RS217__SPLIT_DRAGA",
+                "RS217__SPLIT_DUBNICA",
+                "RS217__SPLIT_NOVI_PAZAR",
+                "RS217__SPLIT_SJENICA",
+                "RS217__SPLIT_KRALJEVO",
                 "RS218"
               ]
             }
@@ -13839,7 +14626,11 @@
                 "RU_RAY_50074027B33454891885145",
                 "RU_RAY_50074027B44152060141244",
                 "RU_RAY_50074027B48772613269862",
-                "RU_RAY_50074027B52838111466804",
+                "RU_RAY_50074027B52838111466804__SPLIT_E",
+                "RU_RAY_50074027B52838111466804__SPLIT_N",
+                "RU_RAY_50074027B52838111466804__SPLIT_NW",
+                "RU_RAY_50074027B52838111466804__SPLIT_S",
+                "RU_RAY_50074027B52838111466804__SPLIT_W",
                 "RU_RAY_50074027B66849950652275__tno1962_1",
                 "RU_RAY_50074027B71461018269487",
                 "RU_RAY_50074027B89987768012006",
@@ -13857,7 +14648,8 @@
               "id": [
                 "RU_MRG_4b9b280cad80",
                 "RU_MRG_67a510ab42f2",
-                "RU_MRG_99718fc516b9",
+                "RU_MRG_99718fc516b9__SPLIT_E",
+                "RU_MRG_99718fc516b9__SPLIT_W",
                 "RU_RAY_50074027B18760987875066"
               ]
             }
@@ -13884,7 +14676,9 @@
               "id": [
                 "RU_MRG_0c880ba23868",
                 "RU_RAY_50074027B42769338425370",
-                "RU_RAY_50074027B5869388987158",
+                "RU_RAY_50074027B5869388987158__SPLIT_E",
+                "RU_RAY_50074027B5869388987158__SPLIT_NW",
+                "RU_RAY_50074027B5869388987158__SPLIT_S",
                 "RU_RAY_50074027B64441434364002",
                 "RU_RAY_50074027B87665702460834"
               ]
@@ -14097,7 +14891,8 @@
       ]
     },
     "SAM": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_250",
@@ -14106,12 +14901,15 @@
           "match": [
             {
               "id": [
+                "RU_MRG_2d8a56fb0da2",
+                "RU_MRG_639437e5ad6b",
                 "RU_MRG_7425ae2cbd84",
                 "RU_MRG_bfc2cf574a56",
                 "RU_MRG_c663e09bf172",
                 "RU_MRG_cabe21f75eb0",
                 "RU_MRG_e00f867dd81d",
-                "RU_RAY_50074027B67860704242461__SPLIT_EAST", "RU_RAY_50074027B67860704242461__SPLIT_WEST"
+                "RU_RAY_50074027B67860704242461__SPLIT_EAST",
+                "RU_RAY_50074027B67860704242461__SPLIT_WEST"
               ]
             }
           ]
@@ -14123,9 +14921,7 @@
           "match": [
             {
               "id": [
-                "RU_MRG_16df1bb3876e",
                 "RU_MRG_8a665b108348",
-                "RU_MRG_bd4e5d799db8",
                 "RU_RAY_50074027B66648864289993"
               ]
             }
@@ -14153,7 +14949,11 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B12201890066789__SPLIT_NORTH", "RU_RAY_50074027B12201890066789__SPLIT_SOUTH"
+                "RU_MRG_8e6e2af7d4de",
+                "RU_MRG_bd4e5d799db8",
+                "RU_RAY_50074027B12201890066789__SPLIT_NORTH",
+                "RU_RAY_50074027B12201890066789__SPLIT_SOUTH",
+                "RU_RAY_50074027B58494309327601"
               ]
             }
           ]
@@ -14166,22 +14966,8 @@
             {
               "id": [
                 "RU_MRG_047db3618f7e",
-                "RU_MRG_2d8a56fb0da2",
+                "RU_MRG_16df1bb3876e",
                 "RU_MRG_354d159a9201",
-                "RU_MRG_639437e5ad6b",
-                "RU_MRG_8e6e2af7d4de",
-                "RU_RAY_50074027B58494309327601"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "state_852",
-          "name_en": "Alekseevka",
-          "name_zh": "阿列克谢耶夫卡",
-          "match": [
-            {
-              "id": [
                 "RU_RAY_50074027B40536112899816"
               ]
             }
@@ -14250,7 +15036,8 @@
       ]
     },
     "TYM": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_403",
@@ -14260,7 +15047,8 @@
             {
               "id": [
                 "RU_MRG_8ab72609576c",
-                "RU_MRG_a22e47cb6b1f",
+                "RU_MRG_a22e47cb6b1f__SPLIT_NW",
+                "RU_MRG_a22e47cb6b1f__SPLIT_SE",
                 "RU_MRG_d5519e91a94b",
                 "RU_MRG_dfc881d403c4",
                 "RU_MRG_f27518461032",
@@ -14283,13 +15071,10 @@
                 "RU_MRG_bd522f576b8e",
                 "RU_MRG_e275078969d8",
                 "RU_RAY_50074027B15471708498057",
-                "RU_RAY_50074027B16256502753972",
                 "RU_RAY_50074027B30404242802447",
                 "RU_RAY_50074027B30455457019741",
                 "RU_RAY_50074027B34363353646392",
-                "RU_RAY_50074027B54335415117985",
-                "RU_RAY_50074027B65250804095519",
-                "RU_RAY_50074027B66258945082472"
+                "RU_RAY_50074027B54335415117985"
               ]
             }
           ]
@@ -14301,7 +15086,13 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B36818181528757"
+                "RU_MRG_d7ef4389d36f__SPLIT_N",
+                "RU_MRG_d7ef4389d36f__SPLIT_S",
+                "RU_RAY_50074027B16256502753972",
+                "RU_RAY_50074027B32599021943629",
+                "RU_RAY_50074027B36818181528757",
+                "RU_RAY_50074027B65250804095519",
+                "RU_RAY_50074027B66258945082472"
               ]
             }
           ]
@@ -14309,7 +15100,8 @@
       ]
     },
     "CHT": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_563",
@@ -14321,7 +15113,8 @@
                 "RU_MRG_2abe6bddb595",
                 "RU_MRG_59f6abe0ef5a",
                 "RU_MRG_6d68a0fd3c3c",
-                "RU_MRG_b99b9e1ffaef",
+                "RU_MRG_b99b9e1ffaef__SPLIT_E",
+                "RU_MRG_b99b9e1ffaef__SPLIT_W",
                 "RU_RAY_50074027B10681845453352",
                 "RU_RAY_50074027B1949274339631",
                 "RU_RAY_50074027B23946396037184",
@@ -14346,7 +15139,10 @@
           "match": [
             {
               "id": [
-                "RU_MRG_f38bf2291525",
+                "RU_MRG_f38bf2291525__SPLIT_N",
+                "RU_MRG_f38bf2291525__SPLIT_NE",
+                "RU_MRG_f38bf2291525__SPLIT_S",
+                "RU_RAY_50074027B26230494769673",
                 "RU_RAY_50074027B52095363621144",
                 "RU_RAY_50074027B75343755211502",
                 "RU_RAY_50074027B8579713719118"
@@ -14414,7 +15210,15 @@
           "match": [
             {
               "id": [
-                "SE332__SPLIT_HAPARANDA", "SE332__SPLIT_LANNAVAARA", "SE332__SPLIT_LULEA", "SE332__SPLIT_MERKENES", "SE332__SPLIT_PAJALA", "SE332__SPLIT_PITEA", "SE332__SPLIT_RITSEM", "SE332__SPLIT_VASTERBOTTEN", "SE332__SPLIT_NORRBOTTEN"
+                "SE332__SPLIT_HAPARANDA",
+                "SE332__SPLIT_LANNAVAARA",
+                "SE332__SPLIT_LULEA",
+                "SE332__SPLIT_MERKENES",
+                "SE332__SPLIT_PAJALA",
+                "SE332__SPLIT_PITEA",
+                "SE332__SPLIT_RITSEM",
+                "SE332__SPLIT_VASTERBOTTEN",
+                "SE332__SPLIT_NORRBOTTEN"
               ]
             }
           ]
@@ -14592,47 +15396,533 @@
       ]
     },
     "JTWN": {
-      "source": "tno_state_registration",
+      "source": "台湾总督府。按剧本胜利点 Taihoku、Shinchiku、Taichū、Tainan、Takao、Karenkō、Taitō、Makō 对应州号分组。金门单列，保留剧本开局归属。",
+      "require_complete_match": true,
       "districts": [
         {
-          "id": "state_2343",
-          "name_en": "Fuliang",
-          "name_zh": "浮梁",
+          "id": "state_524",
+          "name_en": "Taihoku Prefecture",
+          "name_zh": "台北州",
           "match": [
             {
               "id": [
-                "TWN-1176",
-                "TWN-3414",
-                "TWN-3415"
+                "TWN-1163",
+                "TWN-1164",
+                "TWN-1166",
+                "TWN-1167"
               ]
             }
           ]
         },
         {
-          "id": "state_2346",
-          "name_en": "Jianyang",
-          "name_zh": "建阳",
+          "id": "state_1850",
+          "name_en": "Shinchiku Prefecture",
+          "name_zh": "新竹州",
+          "match": [
+            {
+              "id": [
+                "TWN-1161",
+                "TWN-1162",
+                "TWN-1165",
+                "TWN-1168"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1851",
+          "name_en": "Taichū Prefecture",
+          "name_zh": "台中州",
+          "match": [
+            {
+              "id": [
+                "TWN-1169",
+                "TWN-1173",
+                "TWN-1174"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1852",
+          "name_en": "Tainan Prefecture",
+          "name_zh": "台南州",
+          "match": [
+            {
+              "id": [
+                "TWN-1160",
+                "TWN-1170",
+                "TWN-1171",
+                "TWN-1176"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1853",
+          "name_en": "Takao Prefecture",
+          "name_zh": "高雄州",
           "match": [
             {
               "id": [
                 "TWN-1156",
-                "TWN-1158",
-                "TWN-1160",
-                "TWN-1161",
-                "TWN-1162",
-                "TWN-1163",
-                "TWN-1164",
-                "TWN-1165",
-                "TWN-1166",
-                "TWN-1167",
-                "TWN-1168",
-                "TWN-1169",
-                "TWN-1170",
-                "TWN-1171",
-                "TWN-1172",
-                "TWN-1173",
-                "TWN-1174",
+                "TWN-1158"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1856",
+          "name_en": "Hōko Agency",
+          "name_zh": "澎湖厅",
+          "match": [
+            {
+              "id": [
+                "TWN-3414"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1854",
+          "name_en": "Karenkō Agency",
+          "name_zh": "花莲港厅",
+          "match": [
+            {
+              "id": [
+                "TWN-1172"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_1855",
+          "name_en": "Taitō Agency",
+          "name_zh": "台东厅",
+          "match": [
+            {
+              "id": [
                 "TWN-1177"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kinmen",
+          "name_en": "Kinmen",
+          "name_zh": "金门",
+          "match": [
+            {
+              "id": [
+                "TWN-3415"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "OE00": {
+      "source": "拉脱维亚总区。依照 OST 的里加、杜纳堡、奥斯特罗夫等胜利点和剧本地块，东部辖地单列。相邻州按现有地块合组。",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "riga",
+          "name_en": "Riga",
+          "name_zh": "里加",
+          "match": [
+            {
+              "id": [
+                "LV006",
+                "LV007"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kurland",
+          "name_en": "Kurland",
+          "name_zh": "库尔兰",
+          "match": [
+            {
+              "id": [
+                "LV003"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "semgallen",
+          "name_en": "Semgallen",
+          "name_zh": "瑟姆加伦",
+          "match": [
+            {
+              "id": [
+                "LV009",
+                "LV005__SPLIT_ZEMGALE",
+                "LV005__SPLIT_JEKABPILS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "livland",
+          "name_en": "Livland",
+          "name_zh": "利沃尼亚",
+          "match": [
+            {
+              "id": [
+                "LV008"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "duenaburg",
+          "name_en": "Dünaburg and Latgale",
+          "name_zh": "杜纳堡与拉特加莱",
+          "match": [
+            {
+              "id_prefix": [
+                "LV005",
+                "RU_RAY_50074027B88274438285408"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ostrow",
+          "name_en": "Ostrov and Opochka",
+          "name_zh": "奥斯特罗夫与奥波奇卡",
+          "match": [
+            {
+              "id_prefix": [
+                "RU_MRG_",
+                "RU_RAY_50074027B464999176845",
+                "RU_RAY_50074027B93378157948323"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "OE01": {
+      "source": "爱沙尼亚总区。保留剧本雷瓦尔、多尔帕特和普斯科夫等名称。东侧按纳尔瓦河、卢加与普斯科夫地块近似归组。",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "reval",
+          "name_en": "Reval and Central Estonia",
+          "name_zh": "雷瓦尔与爱沙尼亚中部",
+          "match": [
+            {
+              "id": [
+                "EE001",
+                "EE009"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pernau",
+          "name_en": "Pernau and the Islands",
+          "name_zh": "佩尔瑙与西部群岛",
+          "match": [
+            {
+              "id": [
+                "EE004"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dorpat",
+          "name_en": "Dorpat",
+          "name_zh": "多尔帕特",
+          "match": [
+            {
+              "id": [
+                "EE008"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "narwa",
+          "name_en": "Narwa",
+          "name_zh": "纳尔瓦",
+          "match": [
+            {
+              "id": [
+                "EE00A",
+                "RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE",
+                "RU_RAY_50074027B99227036451137__SPLIT_JAANILINN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pleskau",
+          "name_en": "Pleskau",
+          "name_zh": "普斯科夫",
+          "match": [
+            {
+              "prov": [
+                "RU_Pskov"
+              ]
+            },
+            {
+              "id": [
+                "RU_MRG_6dc9d50b794a"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "luga",
+          "name_en": "Luga and Gatchina",
+          "name_zh": "卢加与加特契纳",
+          "match": [
+            {
+              "prov": [
+                "RU_Leningrad",
+                "RU_Novgorod"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "OE02": {
+      "source": "立陶宛总区。按剧本城市和现有地块划分，梅梅尔与波格根单列。",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "wilna",
+          "name_en": "Wilna",
+          "name_zh": "维尔纳",
+          "match": [
+            {
+              "id_prefix": [
+                "LT011"
+              ]
+            },
+            {
+              "id": [
+                "LT029__SPLIT_POLISH"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "kauen",
+          "name_en": "Kauen",
+          "name_zh": "考恩",
+          "match": [
+            {
+              "id": [
+                "LT022"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "memel",
+          "name_en": "Memel",
+          "name_zh": "梅梅尔",
+          "match": [
+            {
+              "id": [
+                "LT023__SPLIT_MEMEL",
+                "LT027__SPLIT_POGEGEN"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "schamaiten",
+          "name_en": "Samogitia",
+          "name_zh": "萨莫吉希亚",
+          "match": [
+            {
+              "id": [
+                "LT023__SPLIT_REST",
+                "LT026",
+                "LT027__SPLIT_REST",
+                "LT028"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ponewesch",
+          "name_en": "Ponewesch and Utena",
+          "name_zh": "波内韦施与乌田纳",
+          "match": [
+            {
+              "id": [
+                "LT025",
+                "LT029__SPLIT_REST"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "OE03": {
+      "source": "白鲁塞尼亚总区。按剧本现有城市译名、边区和内地地块归组。克卢格堡、涅韦尔和布良斯克方向的辖地保留在本总区。",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "minsk",
+          "name_en": "Minsk",
+          "name_zh": "明斯克",
+          "match": [
+            {
+              "prov": [
+                "BY_City_of_Minsk",
+                "BY_Minsk"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "molodetschno",
+          "name_en": "Molodetschno and Glubokoye",
+          "name_zh": "莫洛杰奇诺与格卢博科耶",
+          "match": [
+            {
+              "id": [
+                "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+                "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY",
+                "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+                "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "baranowitschi",
+          "name_en": "Baranowitschi and Slonim",
+          "name_zh": "巴拉诺维奇与斯洛尼姆",
+          "match": [
+            {
+              "id": [
+                "BY_INT_BREST__SPLIT_NOWOGRODEK",
+                "BY_INT_BREST__SPLIT_DOBROMYSL",
+                "BY_INT_GRODNO__SPLIT_SLONIM"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pinsk",
+          "name_en": "Pinsk",
+          "name_zh": "平斯克",
+          "match": [
+            {
+              "id_prefix": [
+                "BY_INT_BREST__SPLIT_NORTH_PINSK",
+                "BY_INT_BREST__SPLIT_PINSK",
+                "BY_INT_BREST__SPLIT_LUSINO",
+                "BY_INT_BREST__SPLIT_KHOTYNICHI",
+                "BY_INT_BREST__SPLIT_MALKOVICHI",
+                "BY_INT_BREST__SPLIT_VYGONOSCHI"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "brest",
+          "name_en": "Brest-Litowsk",
+          "name_zh": "布列斯特-立托夫斯克",
+          "match": [
+            {
+              "prov": [
+                "BY_Brest"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nowogrodek",
+          "name_en": "Nowogrodek and Lida",
+          "name_zh": "新格鲁多克与利达",
+          "match": [
+            {
+              "prov": [
+                "BY_Grodno"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "homel",
+          "name_en": "Homel",
+          "name_zh": "戈梅利",
+          "match": [
+            {
+              "prov": [
+                "BY_Gomel"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mogilev",
+          "name_en": "Mogilev",
+          "name_zh": "莫吉廖夫",
+          "match": [
+            {
+              "prov": [
+                "BY_Mogilev"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vitebsk",
+          "name_en": "Vitebsk and Polazk",
+          "name_zh": "维捷布斯克与波洛茨克",
+          "match": [
+            {
+              "prov": [
+                "BY_Vitebsk"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "klugeburg",
+          "name_en": "Klugeburg",
+          "name_zh": "克卢格堡",
+          "match": [
+            {
+              "prov": [
+                "RU_Smolensk"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nevel",
+          "name_en": "Nevel",
+          "name_zh": "涅韦尔",
+          "match": [
+            {
+              "prov": [
+                "RU_Pskov"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "surazh",
+          "name_en": "Surazh",
+          "name_zh": "苏拉日",
+          "match": [
+            {
+              "prov": [
+                "RU_Bryansk"
               ]
             }
           ]
@@ -15093,7 +16383,8 @@
       ]
     },
     "BRY": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_564",
@@ -15126,7 +16417,8 @@
               "id": [
                 "RU_MRG_19c10dbc9bb7",
                 "RU_RAY_50074027B20013842772411",
-                "RU_RAY_50074027B57723797898160",
+                "RU_RAY_50074027B57723797898160__SPLIT_NE",
+                "RU_RAY_50074027B57723797898160__SPLIT_SW",
                 "RU_RAY_50074027B66496080811175",
                 "RU_RAY_50074027B97952733144494"
               ]
@@ -15141,7 +16433,6 @@
             {
               "id": [
                 "RU_MRG_e72df9dafd76",
-                "RU_RAY_50074027B26230494769673",
                 "RU_RAY_50074027B86196657571295"
               ]
             }
@@ -15462,7 +16753,8 @@
       ]
     },
     "VYT": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_399",
@@ -15497,20 +16789,6 @@
           ]
         },
         {
-          "id": "state_651",
-          "name_en": "Naberezhnye Chelny",
-          "name_zh": "纳别列日内切尔尼",
-          "match": [
-            {
-              "id": [
-                "RU_MRG_0fd0c43c03f0",
-                "RU_MRG_27e41ded5b0a",
-                "RU_RAY_50074027B44870327389428__SPLIT_WEST", "RU_RAY_50074027B44870327389428__SPLIT_EAST"
-              ]
-            }
-          ]
-        },
-        {
           "id": "state_752",
           "name_en": "Kudymkar",
           "name_zh": "库德姆卡尔",
@@ -15538,11 +16816,14 @@
           "match": [
             {
               "id": [
-                "RU_MRG_39c0ca250c57",
+                "RU_MRG_39c0ca250c57__SPLIT_E",
+                "RU_MRG_39c0ca250c57__SPLIT_N",
+                "RU_MRG_39c0ca250c57__SPLIT_SW",
                 "RU_MRG_7378a30fad9a",
                 "RU_MRG_e0ee40fde9b4",
                 "RU_RAY_50074027B13440984713855",
-                "RU_RAY_50074027B16590534350990__SPLIT_EAST", "RU_RAY_50074027B16590534350990__SPLIT_WEST",
+                "RU_RAY_50074027B16590534350990__SPLIT_EAST",
+                "RU_RAY_50074027B16590534350990__SPLIT_WEST",
                 "RU_RAY_50074027B53092921168880",
                 "RU_RAY_50074027B5650924989435",
                 "RU_RAY_50074027B61637716128052",
@@ -15562,7 +16843,8 @@
               "id": [
                 "RU_MRG_10f0f86a91af",
                 "RU_MRG_76bad646959e",
-                "RU_MRG_82b17e00b64e",
+                "RU_MRG_82b17e00b64e__SPLIT_NE",
+                "RU_MRG_82b17e00b64e__SPLIT_SW",
                 "RU_RAY_50074027B27046027245969",
                 "RU_RAY_50074027B33581045729564",
                 "RU_RAY_50074027B64035112017093",
@@ -15574,7 +16856,8 @@
       ]
     },
     "OMS": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_571",
@@ -15586,14 +16869,16 @@
                 "RU_MRG_317bc293c6ec",
                 "RU_MRG_877b0d1f2d9d",
                 "RU_MRG_af4de1ed4f9c",
-                "RU_MRG_cb687e18e225",
+                "RU_MRG_cb687e18e225__SPLIT_E",
+                "RU_MRG_cb687e18e225__SPLIT_W",
                 "RU_MRG_d12c5659178e",
                 "RU_RAY_50074027B11464632928939",
                 "RU_RAY_50074027B41938053987638",
                 "RU_RAY_50074027B42091681257278",
                 "RU_RAY_50074027B42915894018382",
                 "RU_RAY_50074027B51076398001550",
-                "RU_RAY_50074027B53792659884597__SPLIT_WEST", "RU_RAY_50074027B53792659884597__SPLIT_EAST",
+                "RU_RAY_50074027B53792659884597__SPLIT_EAST",
+                "RU_RAY_50074027B53792659884597__SPLIT_WEST",
                 "RU_RAY_50074027B73257379170390",
                 "RU_RAY_50074027B77540490569541",
                 "RU_RAY_50074027B91552985574667",
@@ -15601,36 +16886,12 @@
               ]
             }
           ]
-        },
-        {
-          "id": "state_577",
-          "name_en": "Kolpashevo",
-          "name_zh": "科尔帕舍沃",
-          "match": [
-            {
-              "id": [
-                "RU_RAY_50074027B61219657375498"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "state_579",
-          "name_en": "Surgut",
-          "name_zh": "苏尔古特",
-          "match": [
-            {
-              "id": [
-                "RU_RAY_50074027B28971786615675",
-                "RU_RAY_50074027B86003485610467"
-              ]
-            }
-          ]
         }
       ]
     },
     "NRL": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_516",
@@ -15643,12 +16904,25 @@
                 "RU_RAY_50074027B15872482411826",
                 "RU_RAY_50074027B17917543280875",
                 "RU_RAY_50074027B2325947694706",
+                "RU_RAY_50074027B23262720042196",
                 "RU_RAY_50074027B39292814865227",
-                "RU_RAY_50074027B59423174958471",
-                "RU_RAY_50074027B62501748698742",
+                "RU_RAY_50074027B62501748698742__SPLIT_N",
+                "RU_RAY_50074027B62501748698742__SPLIT_S",
+                "RU_RAY_50074027B62501748698742__SPLIT_SW",
                 "RU_RAY_50074027B63935727212307",
-                "RU_RAY_50074027B66849950652275",
-                "RU_RAY_50074027B84010004825464"
+                "RU_RAY_50074027B66849950652275"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_575",
+          "name_en": "Tura",
+          "name_zh": "图拉（鄂温克）",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B59423174958471"
               ]
             }
           ]
@@ -15661,7 +16935,8 @@
             {
               "id": [
                 "RU_RAY_50074027B40112285502062",
-                "RU_RAY_50074027B64298708996780"
+                "RU_RAY_50074027B64298708996780",
+                "RU_RAY_50074027B84010004825464"
               ]
             }
           ]
@@ -16450,8 +17725,29 @@
           "match": [
             {
               "id": [
-                "DZA-2148__SPLIT_BENI_OUNIF", "DZA-2148__SPLIT_DJENIENE_BOUREZG", "DZA-2148__SPLIT_EASTERN_OUM_EL_ASSEL", "DZA-2148__SPLIT_EAST_ADRAR", "DZA-2148__SPLIT_EAST_TINDOUF", "DZA-2148__SPLIT_NORTH_ADRAR", "DZA-2148__SPLIT_NORTH_BENI_OUNIF", "DZA-2148__SPLIT_OUM_EL_ASSEL", "DZA-2148__SPLIT_SOUTH_AIN_SEFRA", "DZA-2148__SPLIT_TINDOUF", "DZA-2148__SPLIT_WEST_BENI_OUNIF", "DZA-2148__SPLIT_AIN_SEFRA",
-                "DZA-2150__SPLIT_NORTH_CENTRAL_TINDOUF", "DZA-2150__SPLIT_NORTH_ERG_CHECH", "DZA-2150__SPLIT_OUM_EL_ASSEL", "DZA-2150__SPLIT_OUTER_TINDOUF", "DZA-2150__SPLIT_SOUTHWEST_TINDOUF", "DZA-2150__SPLIT_SOUTH_CENTRAL_TINDOUF", "DZA-2150__SPLIT_SOUTH_TINDOUF", "DZA-2150__SPLIT_TINDOUF", "DZA-2150__SPLIT_WEST_ERG_CHECH", "DZA-2150__SPLIT_WEST_TINDOUF", "DZA-2150__SPLIT_EAST_TINDOUF"
+                "DZA-2148__SPLIT_BENI_OUNIF",
+                "DZA-2148__SPLIT_DJENIENE_BOUREZG",
+                "DZA-2148__SPLIT_EASTERN_OUM_EL_ASSEL",
+                "DZA-2148__SPLIT_EAST_ADRAR",
+                "DZA-2148__SPLIT_EAST_TINDOUF",
+                "DZA-2148__SPLIT_NORTH_ADRAR",
+                "DZA-2148__SPLIT_NORTH_BENI_OUNIF",
+                "DZA-2148__SPLIT_OUM_EL_ASSEL",
+                "DZA-2148__SPLIT_SOUTH_AIN_SEFRA",
+                "DZA-2148__SPLIT_TINDOUF",
+                "DZA-2148__SPLIT_WEST_BENI_OUNIF",
+                "DZA-2148__SPLIT_AIN_SEFRA",
+                "DZA-2150__SPLIT_NORTH_CENTRAL_TINDOUF",
+                "DZA-2150__SPLIT_NORTH_ERG_CHECH",
+                "DZA-2150__SPLIT_OUM_EL_ASSEL",
+                "DZA-2150__SPLIT_OUTER_TINDOUF",
+                "DZA-2150__SPLIT_SOUTHWEST_TINDOUF",
+                "DZA-2150__SPLIT_SOUTH_CENTRAL_TINDOUF",
+                "DZA-2150__SPLIT_SOUTH_TINDOUF",
+                "DZA-2150__SPLIT_TINDOUF",
+                "DZA-2150__SPLIT_WEST_ERG_CHECH",
+                "DZA-2150__SPLIT_WEST_TINDOUF",
+                "DZA-2150__SPLIT_EAST_TINDOUF"
               ]
             }
           ]
@@ -16511,7 +17807,8 @@
       ]
     },
     "KOM": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_397",
@@ -16520,12 +17817,9 @@
           "match": [
             {
               "id": [
-                "RU_MRG_0acb872c94fa",
                 "RU_MRG_286bec35becb",
                 "RU_RAY_50074027B31965156004487",
                 "RU_RAY_50074027B35821970089241",
-                "RU_RAY_50074027B41291210718921",
-                "RU_RAY_50074027B41552033877459",
                 "RU_RAY_50074027B59412945992369",
                 "RU_RAY_50074027B65009722286705",
                 "RU_RAY_50074027B71551288540526"
@@ -16541,12 +17835,12 @@
             {
               "id": [
                 "RU_MRG_0693730687b9",
+                "RU_MRG_0acb872c94fa",
                 "RU_MRG_3bf1b1438247",
                 "RU_MRG_510edc918f57",
                 "RU_MRG_ab56c6057a73",
                 "RU_MRG_e0a377c11b7b",
-                "RU_RAY_50074027B69393547238212",
-                "RU_RAY_50074027B72539224473791"
+                "RU_RAY_50074027B69393547238212"
               ]
             }
           ]
@@ -16974,7 +18268,8 @@
       ]
     },
     "TAT": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_249",
@@ -16984,6 +18279,7 @@
             {
               "id": [
                 "RU_MRG_480afb1927f5",
+                "RU_MRG_4b5d89b2801b",
                 "RU_MRG_8175cbc6e17d",
                 "RU_RAY_50074027B16082818896565"
               ]
@@ -16998,25 +18294,12 @@
             {
               "id": [
                 "RU_MRG_4a2de1a12369",
-                "RU_MRG_4b5d89b2801b",
                 "RU_MRG_a87b79d2be5d",
                 "RU_MRG_ab652814dff4",
                 "RU_RAY_50074027B45607076105456",
                 "RU_RAY_50074027B5573235052647",
                 "RU_RAY_50074027B57067541625780",
                 "RU_RAY_50074027B91746933948416"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "state_651",
-          "name_en": "Naberezhnye Chelny",
-          "name_zh": "纳别列日内切尔尼",
-          "match": [
-            {
-              "id": [
-                "RU_RAY_50074027B118068330623"
               ]
             }
           ]
@@ -17249,7 +18532,9 @@
           "match": [
             {
               "id": [
-                "ME_ADM1_MNE-1509__SPLIT_ANDRIJEVICA", "ME_ADM1_MNE-1509__SPLIT_PETNIJCA", "ME_ADM1_MNE-1509__SPLIT_SOUTH_KOLASIN",
+                "ME_ADM1_MNE-1509__SPLIT_ANDRIJEVICA",
+                "ME_ADM1_MNE-1509__SPLIT_PETNIJCA",
+                "ME_ADM1_MNE-1509__SPLIT_SOUTH_KOLASIN",
                 "ME_ADM1_MNE-1510",
                 "ME_ADM1_MNE-1513",
                 "ME_ADM1_MNE-1516",
@@ -17389,7 +18674,8 @@
                 "RU_MRG_4a1ad9caacda",
                 "RU_MRG_be43d5dec8c0",
                 "RU_MRG_d6b32b8b244a",
-                "RU_MRG_ebc5961355f4",
+                "RU_MRG_ebc5961355f4__SPLIT_E",
+                "RU_MRG_ebc5961355f4__SPLIT_W",
                 "RU_RAY_50074027B23485180175661",
                 "RU_RAY_50074027B23914902368646",
                 "RU_RAY_50074027B42619686972132",
@@ -17409,7 +18695,8 @@
                 "RU_RAY_50074027B28435030643524",
                 "RU_RAY_50074027B52636391168845",
                 "RU_RAY_50074027B71368048698898",
-                "RU_RAY_50074027B89196470968911"
+                "RU_RAY_50074027B89196470968911__SPLIT_NE",
+                "RU_RAY_50074027B89196470968911__SPLIT_SW"
               ]
             }
           ]
@@ -17447,7 +18734,14 @@
               "id": [
                 "ATLSHL_levant_5",
                 "GAZ+00?",
-                "ISR-3053__SPLIT_EILAT", "ISR-3053__SPLIT_EZUZ", "ISR-3053__SPLIT_LAHAV", "ISR-3053__SPLIT_NEGEV", "ISR-3053__SPLIT_NEGEV_HIGHLANDS", "ISR-3053__SPLIT_TLALIM", "ISR-3053__SPLIT_YERUHAM", "ISR-3053__SPLIT_DIMONA"
+                "ISR-3053__SPLIT_EILAT",
+                "ISR-3053__SPLIT_EZUZ",
+                "ISR-3053__SPLIT_LAHAV",
+                "ISR-3053__SPLIT_NEGEV",
+                "ISR-3053__SPLIT_NEGEV_HIGHLANDS",
+                "ISR-3053__SPLIT_TLALIM",
+                "ISR-3053__SPLIT_YERUHAM",
+                "ISR-3053__SPLIT_DIMONA"
               ]
             }
           ]
@@ -17496,9 +18790,12 @@
                 "PAK-1108__SPLIT_REST",
                 "PAK-1109",
                 "PAK-1111",
-                "PAK-1113__SPLIT_BAHAWALPUR", "PAK-1113__SPLIT_REST",
-                "PAK-1114__SPLIT_KHAIRPUR", "PAK-1114__SPLIT_REST",
-                "PAK-1123__SPLIT_FRONTIER_STATES", "PAK-1123__SPLIT_REST"
+                "PAK-1113__SPLIT_BAHAWALPUR",
+                "PAK-1113__SPLIT_REST",
+                "PAK-1114__SPLIT_KHAIRPUR",
+                "PAK-1114__SPLIT_REST",
+                "PAK-1123__SPLIT_FRONTIER_STATES",
+                "PAK-1123__SPLIT_REST"
               ]
             }
           ]
@@ -17519,7 +18816,8 @@
       ]
     },
     "ORN": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_652",
@@ -17532,7 +18830,9 @@
                 "RU_MRG_b2d1407cd933",
                 "RU_MRG_d67a36c17dc4",
                 "RU_RAY_50074027B15397659710293",
-                "RU_RAY_50074027B32234523409019__SPLIT_EAST", "RU_RAY_50074027B32234523409019__SPLIT_WEST",
+                "RU_RAY_50074027B32234523409019__SPLIT_EAST",
+                "RU_RAY_50074027B32234523409019__SPLIT_WEST",
+                "RU_RAY_50074027B56261269840227",
                 "RU_RAY_50074027B75775802654148",
                 "RU_RAY_50074027B76424633116960",
                 "RU_RAY_50074027B80784778261580",
@@ -17548,7 +18848,10 @@
           "match": [
             {
               "id": [
-                "RU_MRG_da32271f14c8"
+                "RU_MRG_c8a0780621bb",
+                "RU_MRG_da32271f14c8",
+                "RU_RAY_50074027B34679445513717",
+                "RU_RAY_50074027B5244237471572"
               ]
             }
           ]
@@ -17570,7 +18873,8 @@
       ]
     },
     "SVR": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_580",
@@ -17580,9 +18884,9 @@
             {
               "id": [
                 "RU_MRG_54883923bf50",
-                "RU_MRG_dafefaea8cbc",
-                "RU_RAY_50074027B37019235113150",
                 "RU_RAY_50074027B57809326542315",
+                "RU_RAY_50074027B5850936607294__SPLIT_NE",
+                "RU_RAY_50074027B5850936607294__SPLIT_SW",
                 "RU_RAY_50074027B75983799969403",
                 "RU_RAY_50074027B79985122577956"
               ]
@@ -17598,22 +18902,9 @@
               "id": [
                 "RU_MRG_35a5c1e09dd4",
                 "RU_MRG_bb701cc86b7c",
+                "RU_MRG_dafefaea8cbc",
+                "RU_RAY_50074027B37019235113150",
                 "RU_RAY_50074027B76835864360350"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "state_754",
-          "name_en": "Chelyabinsk",
-          "name_zh": "车里雅宾斯克",
-          "match": [
-            {
-              "id": [
-                "RU_MRG_43641c4798c6",
-                "RU_MRG_d7ef4389d36f",
-                "RU_RAY_50074027B17891021067219",
-                "RU_RAY_50074027B32599021943629"
               ]
             }
           ]
@@ -17702,7 +18993,17 @@
           "match": [
             {
               "id": [
-                "SAU-848__SPLIT_BIR_IBN_HIRMAS", "SAU-848__SPLIT_DUBA", "SAU-848__SPLIT_HALAT_AMMAR", "SAU-848__SPLIT_MAGNA", "SAU-848__SPLIT_MEEGOWA", "SAU-848__SPLIT_NORTH_TABUK", "SAU-848__SPLIT_OUTER_TAYMA", "SAU-848__SPLIT_SHUWAQ", "SAU-848__SPLIT_SOUTH_AL_QALIBAH", "SAU-848__SPLIT_TAYMA", "SAU-848__SPLIT_TABUK"
+                "SAU-848__SPLIT_BIR_IBN_HIRMAS",
+                "SAU-848__SPLIT_DUBA",
+                "SAU-848__SPLIT_HALAT_AMMAR",
+                "SAU-848__SPLIT_MAGNA",
+                "SAU-848__SPLIT_MEEGOWA",
+                "SAU-848__SPLIT_NORTH_TABUK",
+                "SAU-848__SPLIT_OUTER_TAYMA",
+                "SAU-848__SPLIT_SHUWAQ",
+                "SAU-848__SPLIT_SOUTH_AL_QALIBAH",
+                "SAU-848__SPLIT_TAYMA",
+                "SAU-848__SPLIT_TABUK"
               ]
             }
           ]
@@ -17714,7 +19015,19 @@
           "match": [
             {
               "id": [
-                "SAU-862__SPLIT_ALWASEI", "SAU-862__SPLIT_AL_JAWF", "SAU-862__SPLIT_EAST_HAQL", "SAU-862__SPLIT_HALAT_AMMAR", "SAU-862__SPLIT_HAQL", "SAU-862__SPLIT_KAF", "SAU-862__SPLIT_MAGNA", "SAU-862__SPLIT_MEEGOWA", "SAU-862__SPLIT_NORTH_TABUK", "SAU-862__SPLIT_OUTER_TAYMA", "SAU-862__SPLIT_SOUTH_AL_QALIBAH", "SAU-862__SPLIT_SOUTH_KAF", "SAU-862__SPLIT_AL_QALIBAH"
+                "SAU-862__SPLIT_ALWASEI",
+                "SAU-862__SPLIT_AL_JAWF",
+                "SAU-862__SPLIT_EAST_HAQL",
+                "SAU-862__SPLIT_HALAT_AMMAR",
+                "SAU-862__SPLIT_HAQL",
+                "SAU-862__SPLIT_KAF",
+                "SAU-862__SPLIT_MAGNA",
+                "SAU-862__SPLIT_MEEGOWA",
+                "SAU-862__SPLIT_NORTH_TABUK",
+                "SAU-862__SPLIT_OUTER_TAYMA",
+                "SAU-862__SPLIT_SOUTH_AL_QALIBAH",
+                "SAU-862__SPLIT_SOUTH_KAF",
+                "SAU-862__SPLIT_AL_QALIBAH"
               ]
             }
           ]
@@ -17726,7 +19039,17 @@
           "match": [
             {
               "id": [
-                "SAU-861__SPLIT_ALMSNAH", "SAU-861__SPLIT_AL_QAISUMAH", "SAU-861__SPLIT_EAST_RAFHA", "SAU-861__SPLIT_HAFAR_AL_BATIN", "SAU-861__SPLIT_NORTH_HAFAR_AL_BATIN", "SAU-861__SPLIT_RAFHA", "SAU-861__SPLIT_RAWDAT_HABBAS", "SAU-861__SPLIT_SAUDI_NEUTRAL_ZONE", "SAU-861__SPLIT_SHA_YA", "SAU-861__SPLIT_WEST_ALMSNAH", "SAU-861__SPLIT_ARAR"
+                "SAU-861__SPLIT_ALMSNAH",
+                "SAU-861__SPLIT_AL_QAISUMAH",
+                "SAU-861__SPLIT_EAST_RAFHA",
+                "SAU-861__SPLIT_HAFAR_AL_BATIN",
+                "SAU-861__SPLIT_NORTH_HAFAR_AL_BATIN",
+                "SAU-861__SPLIT_RAFHA",
+                "SAU-861__SPLIT_RAWDAT_HABBAS",
+                "SAU-861__SPLIT_SAUDI_NEUTRAL_ZONE",
+                "SAU-861__SPLIT_SHA_YA",
+                "SAU-861__SPLIT_WEST_ALMSNAH",
+                "SAU-861__SPLIT_ARAR"
               ]
             }
           ]
@@ -17939,8 +19262,21 @@
             {
               "id": [
                 "IRQ-3061",
-                "IRQ-3222__SPLIT_BASRA", "IRQ-3222__SPLIT_CHIBAYISH", "IRQ-3222__SPLIT_NORTH_BASRA", "IRQ-3222__SPLIT_QASR_IBN_DARAHIM", "IRQ-3222__SPLIT_SHAFI", "IRQ-3222__SPLIT_AL_ZUBAIR",
-                "IRQ-3223__SPLIT_AL_SALMAN", "IRQ-3223__SPLIT_AL_ZUBAIR", "IRQ-3223__SPLIT_BATHA", "IRQ-3223__SPLIT_DHI_QAR", "IRQ-3223__SPLIT_IRAQ_NEUTRAL_ZONE", "IRQ-3223__SPLIT_NASRIYAH", "IRQ-3223__SPLIT_NORTHEAST_NEUTRAL_ZONE", "IRQ-3223__SPLIT_SOUTH_DHI_QAR", "IRQ-3223__SPLIT_AL_HAJARA"
+                "IRQ-3222__SPLIT_BASRA",
+                "IRQ-3222__SPLIT_CHIBAYISH",
+                "IRQ-3222__SPLIT_NORTH_BASRA",
+                "IRQ-3222__SPLIT_QASR_IBN_DARAHIM",
+                "IRQ-3222__SPLIT_SHAFI",
+                "IRQ-3222__SPLIT_AL_ZUBAIR",
+                "IRQ-3223__SPLIT_AL_SALMAN",
+                "IRQ-3223__SPLIT_AL_ZUBAIR",
+                "IRQ-3223__SPLIT_BATHA",
+                "IRQ-3223__SPLIT_DHI_QAR",
+                "IRQ-3223__SPLIT_IRAQ_NEUTRAL_ZONE",
+                "IRQ-3223__SPLIT_NASRIYAH",
+                "IRQ-3223__SPLIT_NORTHEAST_NEUTRAL_ZONE",
+                "IRQ-3223__SPLIT_SOUTH_DHI_QAR",
+                "IRQ-3223__SPLIT_AL_HAJARA"
               ]
             }
           ]
@@ -18068,7 +19404,18 @@
             {
               "id": [
                 "JOR-849",
-                "JOR-853__SPLIT_ALTUBAIQ", "JOR-853__SPLIT_AL_JAFR_5668", "JOR-853__SPLIT_AL_MUDAWWARA", "JOR-853__SPLIT_CENTRAL_AL_JAFR", "JOR-853__SPLIT_EAST_AL_JAFR", "JOR-853__SPLIT_MA_AN", "JOR-853__SPLIT_NORTH_ALTUBAIQ", "JOR-853__SPLIT_SHOBAK", "JOR-853__SPLIT_SHOBAK_5670", "JOR-853__SPLIT_WEST_ALTUBAIQ", "JOR-853__SPLIT_KAF", "JOR-853__SPLIT_AL_JAFR"
+                "JOR-853__SPLIT_ALTUBAIQ",
+                "JOR-853__SPLIT_AL_JAFR_5668",
+                "JOR-853__SPLIT_AL_MUDAWWARA",
+                "JOR-853__SPLIT_CENTRAL_AL_JAFR",
+                "JOR-853__SPLIT_EAST_AL_JAFR",
+                "JOR-853__SPLIT_MA_AN",
+                "JOR-853__SPLIT_NORTH_ALTUBAIQ",
+                "JOR-853__SPLIT_SHOBAK",
+                "JOR-853__SPLIT_SHOBAK_5670",
+                "JOR-853__SPLIT_WEST_ALTUBAIQ",
+                "JOR-853__SPLIT_KAF",
+                "JOR-853__SPLIT_AL_JAFR"
               ]
             }
           ]
@@ -18080,7 +19427,15 @@
           "match": [
             {
               "id": [
-                "JOR-850__SPLIT_AL_MAFRAQ_6801", "JOR-850__SPLIT_AZRAQ", "JOR-850__SPLIT_EAST_MAFRAQ", "JOR-850__SPLIT_NORTHEAST_AL_MAFRAQ", "JOR-850__SPLIT_QASR_AL_HALLABAT", "JOR-850__SPLIT_RUSSEIFA", "JOR-850__SPLIT_RWASHIED", "JOR-850__SPLIT_UMM_EL_JIMAAL", "JOR-850__SPLIT_AL_MAFRAQ",
+                "JOR-850__SPLIT_AL_MAFRAQ_6801",
+                "JOR-850__SPLIT_AZRAQ",
+                "JOR-850__SPLIT_EAST_MAFRAQ",
+                "JOR-850__SPLIT_NORTHEAST_AL_MAFRAQ",
+                "JOR-850__SPLIT_QASR_AL_HALLABAT",
+                "JOR-850__SPLIT_RUSSEIFA",
+                "JOR-850__SPLIT_RWASHIED",
+                "JOR-850__SPLIT_UMM_EL_JIMAAL",
+                "JOR-850__SPLIT_AL_MAFRAQ",
                 "JOR-856",
                 "JOR-860"
               ]
@@ -18124,7 +19479,8 @@
           "match": [
             {
               "id": [
-                "MAR-1455__SPLIT_IFNI", "MAR-1455__SPLIT_REST",
+                "MAR-1455__SPLIT_IFNI",
+                "MAR-1455__SPLIT_REST",
                 "MAR-1456",
                 "MAR-1457"
               ]
@@ -18138,7 +19494,8 @@
           "match": [
             {
               "id": [
-                "MAR-1445__SPLIT_TANGIER", "MAR-1445__SPLIT_REST",
+                "MAR-1445__SPLIT_TANGIER",
+                "MAR-1445__SPLIT_REST",
                 "MAR-1448",
                 "MAR-1451"
               ]
@@ -18165,7 +19522,8 @@
             {
               "id": [
                 "MAR-1446",
-                "MAR-1447__SPLIT_FRENCH", "MAR-1447__SPLIT_REST"
+                "MAR-1447__SPLIT_FRENCH",
+                "MAR-1447__SPLIT_REST"
               ]
             }
           ]
@@ -18392,7 +19750,10 @@
               "id": [
                 "ARM-1553",
                 "ARM-1554",
-                "ARM-1555__SPLIT_BASKOY", "ARM-1555__SPLIT_KARAKALE", "ARM-1555__SPLIT_KIRAC", "ARM-1555__SPLIT_SALUT",
+                "ARM-1555__SPLIT_BASKOY",
+                "ARM-1555__SPLIT_KARAKALE",
+                "ARM-1555__SPLIT_KIRAC",
+                "ARM-1555__SPLIT_SALUT",
                 "ARM-1670",
                 "ARM-1671",
                 "ARM-1672",
@@ -18454,7 +19815,21 @@
           "match": [
             {
               "id": [
-                "SYR-142__SPLIT_ABU_HAMAN", "SYR-142__SPLIT_AL_MAYADIN", "SYR-142__SPLIT_AL_MNAJEER", "SYR-142__SPLIT_AL_TABQAH", "SYR-142__SPLIT_DEIR_EZ_ZOR", "SYR-142__SPLIT_EAST_MANBIJ", "SYR-142__SPLIT_HAJIN", "SYR-142__SPLIT_MARKADAH", "SYR-142__SPLIT_NORTH_DEIR_EZ_ZOR", "SYR-142__SPLIT_RAQQA", "SYR-142__SPLIT_SOUTHERN_RAQQA", "SYR-142__SPLIT_SOUTH_AL_BUKAMAL", "SYR-142__SPLIT_SOUTH_AL_MAYADIN", "SYR-142__SPLIT_SOUTH_MADAN", "SYR-142__SPLIT_AL_BUKAMAL"
+                "SYR-142__SPLIT_ABU_HAMAN",
+                "SYR-142__SPLIT_AL_MAYADIN",
+                "SYR-142__SPLIT_AL_MNAJEER",
+                "SYR-142__SPLIT_AL_TABQAH",
+                "SYR-142__SPLIT_DEIR_EZ_ZOR",
+                "SYR-142__SPLIT_EAST_MANBIJ",
+                "SYR-142__SPLIT_HAJIN",
+                "SYR-142__SPLIT_MARKADAH",
+                "SYR-142__SPLIT_NORTH_DEIR_EZ_ZOR",
+                "SYR-142__SPLIT_RAQQA",
+                "SYR-142__SPLIT_SOUTHERN_RAQQA",
+                "SYR-142__SPLIT_SOUTH_AL_BUKAMAL",
+                "SYR-142__SPLIT_SOUTH_AL_MAYADIN",
+                "SYR-142__SPLIT_SOUTH_MADAN",
+                "SYR-142__SPLIT_AL_BUKAMAL"
               ]
             }
           ]
@@ -18729,7 +20104,8 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B44365109797977__SPLIT_EAST", "RU_RAY_50074027B44365109797977__SPLIT_WEST"
+                "RU_RAY_50074027B44365109797977__SPLIT_EAST",
+                "RU_RAY_50074027B44365109797977__SPLIT_WEST"
               ]
             }
           ]
@@ -18796,8 +20172,21 @@
       ]
     },
     "BOP": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
+        {
+          "id": "state_581",
+          "name_en": "Saranpaul",
+          "name_zh": "萨兰保尔",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B92092388399011"
+              ]
+            }
+          ]
+        },
         {
           "id": "state_756",
           "name_en": "Nyagan",
@@ -18805,8 +20194,7 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B58285687326194",
-                "RU_RAY_50074027B92092388399011"
+                "RU_RAY_50074027B58285687326194"
               ]
             }
           ]
@@ -18835,7 +20223,8 @@
             {
               "id": [
                 "RU_RAY_50074027B28606060123578",
-                "RU_RAY_50074027B28906813018549",
+                "RU_RAY_50074027B28906813018549__SPLIT_NW",
+                "RU_RAY_50074027B28906813018549__SPLIT_SE",
                 "RU_RAY_50074027B31496942337081",
                 "RU_RAY_50074027B44738927608854"
               ]
@@ -18977,7 +20366,8 @@
                 "GH_ADM1_GHA-2160",
                 "GH_ADM1_GHA-2161",
                 "GH_ADM1_GHA-2162",
-                "GH_ADM1_GHA-2173__SPLIT_WTO", "GH_ADM1_GHA-2173__SPLIT_REST"
+                "GH_ADM1_GHA-2173__SPLIT_WTO",
+                "GH_ADM1_GHA-2173__SPLIT_REST"
               ]
             }
           ]
@@ -19001,8 +20391,10 @@
           "match": [
             {
               "id": [
-                "GH_ADM1_GHA-2155__SPLIT_WTO", "GH_ADM1_GHA-2155__SPLIT_REST",
-                "GH_ADM1_GHA-2156__SPLIT_WTO", "GH_ADM1_GHA-2156__SPLIT_REST",
+                "GH_ADM1_GHA-2155__SPLIT_WTO",
+                "GH_ADM1_GHA-2155__SPLIT_REST",
+                "GH_ADM1_GHA-2156__SPLIT_WTO",
+                "GH_ADM1_GHA-2156__SPLIT_REST",
                 "GH_ADM1_GHA-2157"
               ]
             }
@@ -19074,10 +20466,16 @@
           "match": [
             {
               "id": [
-                "IE041__SPLIT_CAVAN_MONAGHAN", "IE041__SPLIT_CLONES", "IE041__SPLIT_LOUGH_SWILLY", "IE041__SPLIT_MANORHAMILTON", "IE041__SPLIT_SLIGO", "IE041__SPLIT_DONEGAL",
+                "IE041__SPLIT_CAVAN_MONAGHAN",
+                "IE041__SPLIT_CLONES",
+                "IE041__SPLIT_LOUGH_SWILLY",
+                "IE041__SPLIT_MANORHAMILTON",
+                "IE041__SPLIT_SLIGO",
+                "IE041__SPLIT_DONEGAL",
                 "IE042",
                 "UKN0A",
-                "UKN0G__SPLIT_NORTHERN_IRELAND", "UKN0G__SPLIT_ENNISKILLEN"
+                "UKN0G__SPLIT_NORTHERN_IRELAND",
+                "UKN0G__SPLIT_ENNISKILLEN"
               ]
             }
           ]
@@ -19086,6 +20484,7 @@
     },
     "AMR": {
       "source": "tno_state_registration",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_149",
@@ -19107,11 +20506,13 @@
             {
               "id": [
                 "RU_RAY_50074027B13114681801765",
-                "RU_RAY_50074027B3624981658238",
+                "RU_RAY_50074027B3624981658238__SPLIT_E",
+                "RU_RAY_50074027B3624981658238__SPLIT_W",
                 "RU_RAY_50074027B52585131638206",
                 "RU_RAY_50074027B59835640460134",
                 "RU_RAY_50074027B86870758219567",
-                "RU_RAY_50074027B90244452662579"
+                "RU_RAY_50074027B90244452662579__SPLIT_N",
+                "RU_RAY_50074027B90244452662579__SPLIT_S"
               ]
             }
           ]
@@ -19136,7 +20537,9 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B88724749460683"
+                "RU_RAY_50074027B88724749460683__SPLIT_E",
+                "RU_RAY_50074027B88724749460683__SPLIT_W",
+                "RU_RAY_50074027B18749905524628"
               ]
             }
           ]
@@ -19201,7 +20604,15 @@
           "match": [
             {
               "id": [
-                "ARE-349__SPLIT_ABU_DHABI_CITY", "ARE-349__SPLIT_AL_AIN", "ARE-349__SPLIT_AL_WAGAN", "ARE-349__SPLIT_CENTRAL_ABU_DHABI", "ARE-349__SPLIT_INNER_ABU_DHABI", "ARE-349__SPLIT_REMAH", "ARE-349__SPLIT_SVEIHAN", "ARE-349__SPLIT_WEST_REMAH", "ARE-349__SPLIT_ASAB"
+                "ARE-349__SPLIT_ABU_DHABI_CITY",
+                "ARE-349__SPLIT_AL_AIN",
+                "ARE-349__SPLIT_AL_WAGAN",
+                "ARE-349__SPLIT_CENTRAL_ABU_DHABI",
+                "ARE-349__SPLIT_INNER_ABU_DHABI",
+                "ARE-349__SPLIT_REMAH",
+                "ARE-349__SPLIT_SVEIHAN",
+                "ARE-349__SPLIT_WEST_REMAH",
+                "ARE-349__SPLIT_ASAB"
               ]
             }
           ]
@@ -19402,7 +20813,8 @@
       ]
     },
     "PRM": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_753",
@@ -19413,11 +20825,11 @@
               "id": [
                 "RU_MRG_0d726a437af0",
                 "RU_MRG_3f321dca003c",
-                "RU_MRG_427102c526cb",
                 "RU_MRG_e472f12334cb",
                 "RU_MRG_f3d2b13e0b30",
                 "RU_MRG_f47338e16e14",
-                "RU_RAY_50074027B41842513634160__SPLIT_WEST", "RU_RAY_50074027B41842513634160__SPLIT_EAST",
+                "RU_RAY_50074027B41842513634160__SPLIT_EAST",
+                "RU_RAY_50074027B41842513634160__SPLIT_WEST",
                 "RU_RAY_50074027B60091493242386"
               ]
             }
@@ -19426,11 +20838,12 @@
         {
           "id": "state_864",
           "name_en": "Gitlerhaym",
-          "name_zh": "希特勒海姆（Gitlerhaym）",
+          "name_zh": "希特勒海姆",
           "match": [
             {
               "id": [
-                "RU_MRG_3937e6a0a228"
+                "RU_MRG_3937e6a0a228",
+                "RU_MRG_427102c526cb"
               ]
             }
           ]
@@ -19466,7 +20879,8 @@
                 "RU_RAY_50074027B23127585958078",
                 "RU_RAY_50074027B54038498434692",
                 "RU_RAY_50074027B85685002230937",
-                "RU_RAY_50074027B94992557454451"
+                "RU_RAY_50074027B94992557454451__SPLIT_NW",
+                "RU_RAY_50074027B94992557454451__SPLIT_SE"
               ]
             }
           ]
@@ -19974,7 +21388,8 @@
           "match": [
             {
               "id": [
-                "IRQ-3049__SPLIT_ARBIL", "IRQ-3049__SPLIT_KIRKUK"
+                "IRQ-3049__SPLIT_ARBIL",
+                "IRQ-3049__SPLIT_KIRKUK"
               ]
             }
           ]
@@ -19999,7 +21414,11 @@
           "match": [
             {
               "id": [
-                "IRQ-3050__SPLIT_ARBIL", "IRQ-3050__SPLIT_KIRKUK", "IRQ-3050__SPLIT_SHAQLAWA", "IRQ-3050__SPLIT_SOUTH_SHAQLAWA", "IRQ-3050__SPLIT_SORAN"
+                "IRQ-3050__SPLIT_ARBIL",
+                "IRQ-3050__SPLIT_KIRKUK",
+                "IRQ-3050__SPLIT_SHAQLAWA",
+                "IRQ-3050__SPLIT_SOUTH_SHAQLAWA",
+                "IRQ-3050__SPLIT_SORAN"
               ]
             }
           ]
@@ -20011,7 +21430,16 @@
           "match": [
             {
               "id": [
-                "IRQ-3051__SPLIT_AL_SHIRQAT", "IRQ-3051__SPLIT_BARDARASH", "IRQ-3051__SPLIT_HATRA", "IRQ-3051__SPLIT_MOSUL", "IRQ-3051__SPLIT_SHAYKHAN", "IRQ-3051__SPLIT_SOUTH_MOSUL", "IRQ-3051__SPLIT_SOUTH_SHAQLAWA", "IRQ-3051__SPLIT_SOUTH_SINJAR", "IRQ-3051__SPLIT_TAL_AFAR", "IRQ-3051__SPLIT_QARYAT_AL_ASHIQ"
+                "IRQ-3051__SPLIT_AL_SHIRQAT",
+                "IRQ-3051__SPLIT_BARDARASH",
+                "IRQ-3051__SPLIT_HATRA",
+                "IRQ-3051__SPLIT_MOSUL",
+                "IRQ-3051__SPLIT_SHAYKHAN",
+                "IRQ-3051__SPLIT_SOUTH_MOSUL",
+                "IRQ-3051__SPLIT_SOUTH_SHAQLAWA",
+                "IRQ-3051__SPLIT_SOUTH_SINJAR",
+                "IRQ-3051__SPLIT_TAL_AFAR",
+                "IRQ-3051__SPLIT_QARYAT_AL_ASHIQ"
               ]
             }
           ]
@@ -20108,8 +21536,10 @@
             {
               "id": [
                 "UKN06",
-                "UKN0B__SPLIT_NORTHERN_IRELAND", "UKN0B__SPLIT_ARMAGH",
-                "UKN0C__SPLIT_NORTHERN_IRELAND", "UKN0C__SPLIT_BELFAST",
+                "UKN0B__SPLIT_NORTHERN_IRELAND",
+                "UKN0B__SPLIT_ARMAGH",
+                "UKN0C__SPLIT_NORTHERN_IRELAND",
+                "UKN0C__SPLIT_BELFAST",
                 "UK_MRG_4bda76985a93"
               ]
             }
@@ -20122,9 +21552,12 @@
           "match": [
             {
               "id": [
-                "UKN07__SPLIT_ARMAGH", "UKN07__SPLIT_BELFAST",
-                "UKN08__SPLIT_ARMAGH", "UKN08__SPLIT_BELFAST",
-                "UKN09__SPLIT_BELFAST", "UKN09__SPLIT_REST"
+                "UKN07__SPLIT_ARMAGH",
+                "UKN07__SPLIT_BELFAST",
+                "UKN08__SPLIT_ARMAGH",
+                "UKN08__SPLIT_BELFAST",
+                "UKN09__SPLIT_BELFAST",
+                "UKN09__SPLIT_REST"
               ]
             }
           ]
@@ -20275,19 +21708,21 @@
       ]
     },
     "BKR": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_651",
           "name_en": "Naberezhnye Chelny",
-          "name_zh": "纳别列日内切尔尼",
+          "name_zh": "卡马河畔切尔尼",
           "match": [
             {
               "id": [
                 "RU_MRG_1dafa9ab0c1a",
                 "RU_MRG_56ed27ec6e18",
                 "RU_MRG_b5cd1e7d4be4",
-                "RU_MRG_e9b55eb4987e"
+                "RU_MRG_e9b55eb4987e",
+                "RU_RAY_50074027B118068330623"
               ]
             }
           ]
@@ -20299,8 +21734,10 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B34679445513717",
-                "RU_RAY_50074027B5244237471572"
+                "RU_MRG_0fd0c43c03f0",
+                "RU_MRG_27e41ded5b0a",
+                "RU_RAY_50074027B44870327389428__SPLIT_EAST",
+                "RU_RAY_50074027B44870327389428__SPLIT_WEST"
               ]
             }
           ]
@@ -20308,7 +21745,8 @@
       ]
     },
     "URL": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_847",
@@ -20318,7 +21756,6 @@
             {
               "id": [
                 "RU_MRG_2944a9264c44",
-                "RU_MRG_75e8b19921bc",
                 "RU_RAY_50074027B1349259071180",
                 "RU_RAY_50074027B60413300894613"
               ]
@@ -20332,7 +21769,10 @@
           "match": [
             {
               "id": [
+                "RU_MRG_0e93885d5cdc",
+                "RU_MRG_75e8b19921bc",
                 "RU_MRG_fc10904ad88d",
+                "RU_RAY_50074027B17891021067219",
                 "RU_RAY_50074027B55367485598669"
               ]
             }
@@ -20341,7 +21781,8 @@
       ]
     },
     "VOK": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
         {
           "id": "state_863",
@@ -20352,7 +21793,8 @@
               "id": [
                 "RU_RAY_50074027B21050205315965",
                 "RU_RAY_50074027B27094742199405",
-                "RU_RAY_50074027B78297177563949"
+                "RU_RAY_50074027B78297177563949",
+                "RU_RAY_50074027B82590027772677"
               ]
             }
           ]
@@ -20374,20 +21816,9 @@
       ]
     },
     "FAV": {
-      "source": "tno_state_registration",
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
       "districts": [
-        {
-          "id": "state_577",
-          "name_en": "Kolpashevo",
-          "name_zh": "科尔帕舍沃",
-          "match": [
-            {
-              "id": [
-                "RU_RAY_50074027B23799547406598"
-              ]
-            }
-          ]
-        },
         {
           "id": "state_579",
           "name_en": "Surgut",
@@ -20395,11 +21826,17 @@
           "match": [
             {
               "id": [
-                "RU_RAY_50074027B21335467742043",
-                "RU_RAY_50074027B23262720042196",
+                "RU_RAY_50074027B21335467742043__SPLIT_N",
+                "RU_RAY_50074027B21335467742043__SPLIT_S",
+                "RU_RAY_50074027B23799547406598__SPLIT_E",
+                "RU_RAY_50074027B23799547406598__SPLIT_N",
+                "RU_RAY_50074027B23799547406598__SPLIT_S",
+                "RU_RAY_50074027B28971786615675",
                 "RU_RAY_50074027B30864735873510",
                 "RU_RAY_50074027B54524544237793",
-                "RU_RAY_50074027B72993481609927"
+                "RU_RAY_50074027B61219657375498",
+                "RU_RAY_50074027B72993481609927",
+                "RU_RAY_50074027B86003485610467"
               ]
             }
           ]
@@ -20436,6 +21873,321 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "ORS": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "state_846",
+          "name_en": "Orsk",
+          "name_zh": "奥尔斯克",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B16928982325503",
+                "RU_RAY_50074027B3033714852105",
+                "RU_RAY_50074027B36993675567197",
+                "RU_RAY_50074027B42894474720971",
+                "RU_RAY_50074027B44863367100393",
+                "RU_RAY_50074027B55874149600418",
+                "RU_RAY_50074027B61183763679661",
+                "RU_RAY_50074027B62555187301125",
+                "RU_RAY_50074027B68145102947423",
+                "RU_RAY_50074027B86150609365879"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "MGN": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "state_582",
+          "name_en": "Magnitogorsk",
+          "name_zh": "马格尼托哥尔斯克",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_392ec3a802cd",
+                "RU_RAY_50074027B11628373622146",
+                "RU_RAY_50074027B21488641063420",
+                "RU_RAY_50074027B22575347101555",
+                "RU_RAY_50074027B40271227634983",
+                "RU_RAY_50074027B80768671311936",
+                "RU_RAY_50074027B84484580118953"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ZLT": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "state_573",
+          "name_en": "Zlatoust",
+          "name_zh": "兹拉托乌斯特",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_43641c4798c6",
+                "RU_MRG_7750087e40dd"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "state_871",
+          "name_en": "Nizhny Tagil",
+          "name_zh": "下塔吉尔",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_2b95a26406ca",
+                "RU_MRG_dafab256f046",
+                "RU_RAY_50074027B604450121751"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "GAY": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "state_398",
+          "name_en": "Gayny and Solikamsk",
+          "name_zh": "盖尼与索利卡姆斯克",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_333dbd033786",
+                "RU_MRG_54d291c64dfc",
+                "RU_RAY_50074027B41552033877459",
+                "RU_RAY_50074027B67988371503022"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ONG": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "onega_estuary",
+          "name_en": "Onega estuary",
+          "name_zh": "奥涅加河口",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B51176471238152"
+              ]
+            }
+          ],
+          "state_id": 859
+        },
+        {
+          "id": "kargopol",
+          "name_en": "Kargopol and Pudozh",
+          "name_zh": "卡尔戈波尔与普多日",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B45493241507504",
+                "RU_RAY_50074027B49390035135032"
+              ]
+            }
+          ],
+          "state_id": 859
+        }
+      ]
+    },
+    "PFC": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "koryak",
+          "name_en": "Koryak coast",
+          "name_zh": "科里亚克海岸",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B19177714198501",
+                "RU_RAY_50074027B46545737215195",
+                "RU_RAY_50074027B87755515311585",
+                "RU_RAY_50074027B8978578155052",
+                "RU_RAY_50074027B91375405563028",
+                "RU_RAY_50074027B9338747963556"
+              ]
+            }
+          ],
+          "state_id": 637
+        },
+        {
+          "id": "kamchatka_valley",
+          "name_en": "Kamchatka valley and Commander Islands",
+          "name_zh": "堪察加河谷与科曼多尔群岛",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B11922039467664",
+                "RU_RAY_50074027B12038472396790",
+                "RU_RAY_50074027B42112936923183",
+                "RU_RAY_50074027B95321834439264"
+              ]
+            }
+          ],
+          "state_id": 637
+        },
+        {
+          "id": "south_kamchatka",
+          "name_en": "Southern Kamchatka and the North Kurils",
+          "name_zh": "南堪察加与北千岛群岛",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_655667242e72",
+                "RU_RAY_50074027B41109917238619",
+                "RU_RAY_50074027B68901726590521",
+                "RU_RAY_50074027B69870482204976",
+                "RU_RAY_50074027B80044850298489"
+              ]
+            }
+          ],
+          "state_id": 637
+        }
+      ]
+    },
+    "PRC": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "khemchik",
+          "name_en": "Khemchik valley and western highlands",
+          "name_zh": "赫姆奇克河谷与西部高地",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B13030843446480",
+                "RU_RAY_50074027B15616734085439",
+                "RU_RAY_50074027B23468215787928__SPLIT_N",
+                "RU_RAY_50074027B23468215787928__SPLIT_S",
+                "RU_RAY_50074027B52384379904996",
+                "RU_RAY_50074027B62478008051708",
+                "RU_RAY_50074027B65422162401121",
+                "RU_RAY_50074027B66597444347097"
+              ]
+            }
+          ],
+          "state_id": 329
+        },
+        {
+          "id": "ulug_khem",
+          "name_en": "Ulug-Khem and Kyzyl",
+          "name_zh": "乌卢格赫姆与克孜勒",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_52b3b8d7dc12",
+                "RU_RAY_50074027B35209567650538",
+                "RU_RAY_50074027B37969527162505",
+                "RU_RAY_50074027B40800781574320",
+                "RU_RAY_50074027B69216573561209",
+                "RU_RAY_50074027B82563298264185"
+              ]
+            }
+          ],
+          "state_id": 329
+        },
+        {
+          "id": "eastern_tuva",
+          "name_en": "Todzha and eastern Tuva",
+          "name_zh": "托贾与东图瓦",
+          "match": [
+            {
+              "id": [
+                "RU_RAY_50074027B21767783082498",
+                "RU_RAY_50074027B28237485565854",
+                "RU_RAY_50074027B33807030271571",
+                "RU_RAY_50074027B55220147812936"
+              ]
+            }
+          ],
+          "state_id": 329
+        }
+      ]
+    },
+    "KRS": {
+      "source": "tno_1962.urals",
+      "require_complete_match": true,
+      "districts": [
+        {
+          "id": "krasnoyarsk",
+          "name_en": "Krasnoyarsk and the Yenisei",
+          "name_zh": "克拉斯诺亚尔斯克与叶尼塞河谷",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_a0ecef08b321__SPLIT_NE",
+                "RU_MRG_a0ecef08b321__SPLIT_SW",
+                "RU_RAY_50074027B23063195205268",
+                "RU_RAY_50074027B76012718832492",
+                "RU_RAY_50074027B86573453113564"
+              ]
+            }
+          ],
+          "state_id": 757
+        },
+        {
+          "id": "achinsk",
+          "name_en": "Achinsk and Nazarovo",
+          "name_zh": "阿钦斯克与纳扎罗沃",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_29478c5fffa6__SPLIT_N",
+                "RU_MRG_29478c5fffa6__SPLIT_S",
+                "RU_RAY_50074027B27848812268076",
+                "RU_RAY_50074027B27944222822029",
+                "RU_RAY_50074027B67807179286813"
+              ]
+            }
+          ],
+          "state_id": 757
+        },
+        {
+          "id": "khakassia",
+          "name_en": "Abakan and Khakassia",
+          "name_zh": "阿巴坎与哈卡斯",
+          "match": [
+            {
+              "id": [
+                "RU_MRG_25fe3261ce8f",
+                "RU_MRG_e03e6af00269",
+                "RU_RAY_50074027B2598774008896__SPLIT_E",
+                "RU_RAY_50074027B2598774008896__SPLIT_W",
+                "RU_RAY_50074027B27229100203359",
+                "RU_RAY_50074027B57393083089327",
+                "RU_RAY_50074027B72095757320066",
+                "RU_RAY_50074027B7427793780569"
+              ]
+            }
+          ],
+          "state_id": 757
         }
       ]
     }

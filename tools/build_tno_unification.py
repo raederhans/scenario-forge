@@ -104,6 +104,12 @@ def claims(owners, districts):
         northern["state_1359"]["feature_ids"] + northern["state_148"]["feature_ids"]
     )
     amur = districts["MAN"]["districts"]["hailanpao_amur"]["feature_ids"]
+    japan = districts["JAP"]["districts"]
+    urajio = set(japan["urajio"]["feature_ids"])
+    islands = {fid for key in ("karafuto", "hokkaido_chishima")
+               for fid in japan[key]["feature_ids"] if fid.startswith("RU_")}
+    if islands & urajio or islands | urajio != {fid for fid in by_tag["JAP"] if fid.startswith("RU_")}:
+        raise ValueError("Review the Japanese port and island claims")
     return {
         "moskowien": by_tag["RKM"],
         "kaukasien": by_tag["RKK"],
@@ -111,7 +117,8 @@ def claims(owners, districts):
         "kola": kola,
         "amur_frontier": set(amur),
         "outer_manchuria": {fid for fid in by_tag["MAN"] if fid.startswith("RU_")},
-        "sakhalin_kurils": {fid for fid in by_tag["JAP"] if fid.startswith("RU_")},
+        "urajio": urajio,
+        "sakhalin_kurils": islands,
         "kazakhstan": by_tag["KAZ"],
         "ussr_1991": {fid for fid in owners if fid.startswith(REPUBLIC_PREFIXES)},
     }

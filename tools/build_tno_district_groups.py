@@ -9,6 +9,8 @@
 - 匹配顺序：先看所有大区的 id 显式指派，再按大区列表顺序取第一个命中的子句。
 - 仍未命中的地块（离岛、飞地、无省级信息的合并块）挂到同一 TAG 中质心最近的已指派地块所在大区。
 
+设 require_complete_match 时，遗漏地块和失效的显式编号均需复核，禁用就近归入。
+
 省级键（prov）按以下顺序解析：
 hierarchy.json 分组 → 合并块成员（合并计划累计记录 + manifest）的多数分组 → `<cntr>_<admin1_group>`（非字母数字替换为 _） → PL_POW 编码推出的省。
 
@@ -262,6 +264,11 @@ def assign_tag(tag, tag_spec, records):
                 assignment[record["id"]] = (district["id"], "rule")
                 break
     unmatched = [record for record in members if record["id"] not in assignment]
+    if tag_spec.get("require_complete_match"):
+        missing = sorted(record["id"] for record in unmatched)
+        stale = sorted(explicit.keys() - assignment.keys())
+        if missing or stale:
+            raise ValueError(f"{tag}: 需复核未指派地块 {missing} 和失效编号 {stale}")
     anchors = [(records[feature_id]["center"], district_id) for feature_id, (district_id, _) in assignment.items()]
     for record in unmatched:
         best = min(anchors, key=lambda anchor: distance(anchor[0], record["center"]), default=None)
@@ -315,6 +322,14 @@ def materialize(tags, scenario_id="tno_1962"):
     mutations = load_scenario_mutations_payload(context)
     mutations["district_groups"] = {**mutations["district_groups"], **tags}
     payload = build_district_groups_payload_in_context(context, mutations)
+    # An unrelated manual district can have a reviewed display order (for
+    # example state_44 before state_105). Do not reorder it on a narrow replay.
+    previous_path = Path(context["districtGroupsPath"])
+    if previous_path.exists():
+        previous_tags = read_json(previous_path).get("tags", {})
+        for tag, group in payload["tags"].items():
+            if previous_tags.get(tag) == group:
+                payload["tags"][tag] = previous_tags[tag]
     # 保持重跑无差异：不写入时间戳。
     payload["generated_at"] = ""
     return context, mutations, payload
@@ -325,6 +340,8 @@ def main(argv=None):
     parser.add_argument("--spec", type=Path, default=DEFAULT_SPEC)
     parser.add_argument("--report", type=Path, help="把各大区地块数与就近归入清单写成 JSON")
     parser.add_argument("--dump-features", type=Path, help="导出地块属性表（用于编写规则）后退出")
+    parser.add_argument("--reviewed-only", action="store_true", help="仅重建已逐块复核的大区")
+    parser.add_argument("--check", action="store_true", help="只检查已发布文件是否一致")
     args = parser.parse_args(argv)
 
     records = load_features()
@@ -333,12 +350,20 @@ def main(argv=None):
         args.dump_features.write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")
         return 0
 
-    tags, report = build_tags(read_json(args.spec), records)
+    spec = read_json(args.spec)
+    if args.reviewed_only:
+        spec["tags"] = {key: row for key, row in spec["tags"].items() if row.get("require_complete_match")}
+    tags, report = build_tags(spec, records)
     context, mutations, payload = materialize(tags)
-    write_json_transaction([
+    changes = [(path, content) for path, content in (
         (Path(context["mutationsPath"]), mutations),
         (Path(context["districtGroupsPath"]), payload),
-    ])
+    ) if not path.exists() or read_json(path) != content]
+    if args.check and changes:
+        print("需重建", ", ".join(path.name for path, _ in changes), file=sys.stderr)
+        return 1
+    if changes:
+        write_json_transaction(changes)
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

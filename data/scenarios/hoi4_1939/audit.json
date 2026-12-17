@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 333,
-    "feature_count": 14836,
+    "feature_count": 14892,
     "water_count": 0
   },
   "controller_changes": [],
@@ -302,7 +302,19 @@
     "state_owner_delta_count": 42,
     "strategic_values": {
       "feature_centroid_count": 23426,
-      "resource_point_count": 677,
+      "located_pooled_states": [
+        199,
+        299,
+        406,
+        418,
+        580,
+        722,
+        811,
+        993,
+        1010,
+        1066
+      ],
+      "resource_point_count": 704,
       "states_anchored": 914,
       "states_pooled": 167,
       "unmatched_vp_sample": [
@@ -363,46 +375,10 @@
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Hangö",
-          "owner_tag": "FIN",
-          "province_id": 11211,
-          "state_id": 111,
-          "value": 1
-        },
-        {
-          "confidence": "none",
-          "match_method": "unmatched",
           "name": "Tullamore",
           "owner_tag": "IRE",
           "province_id": 303,
           "state_id": 113,
-          "value": 1
-        },
-        {
-          "confidence": "none",
-          "match_method": "unmatched",
-          "name": "Stornoway",
-          "owner_tag": "ENG",
-          "province_id": 6062,
-          "state_id": 120,
-          "value": 1
-        },
-        {
-          "confidence": "none",
-          "match_method": "unmatched",
-          "name": "Scapa Flow",
-          "owner_tag": "ENG",
-          "province_id": 11064,
-          "state_id": 120,
-          "value": 1
-        },
-        {
-          "confidence": "none",
-          "match_method": "unmatched",
-          "name": "Rosyth",
-          "owner_tag": "ENG",
-          "province_id": 6300,
-          "state_id": 121,
           "value": 1
         },
         {
@@ -426,15 +402,6 @@
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Enare",
-          "owner_tag": "FIN",
-          "province_id": 6142,
-          "state_id": 148,
-          "value": 1
-        },
-        {
-          "confidence": "none",
-          "match_method": "unmatched",
           "name": "Samos",
           "owner_tag": "GRE",
           "province_id": 6550,
@@ -444,50 +411,95 @@
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Võru",
-          "owner_tag": "EST",
-          "province_id": 592,
-          "state_id": 191,
+          "name": "Zhenxiong",
+          "owner_tag": "YUN",
+          "province_id": 5072,
+          "state_id": 325,
           "value": 1
         },
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Proskuriv",
-          "owner_tag": "SOV",
-          "province_id": 3457,
-          "state_id": 199,
-          "value": 3
+          "name": "",
+          "owner_tag": "TUR",
+          "province_id": 3870,
+          "state_id": 348,
+          "value": 5
         },
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Novorossysk",
-          "owner_tag": "SOV",
-          "province_id": 719,
-          "state_id": 234,
-          "value": 3
+          "name": "Xarpêt",
+          "owner_tag": "TUR",
+          "province_id": 876,
+          "state_id": 353,
+          "value": 1
         },
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Esterabad",
+          "name": "Iransahr",
           "owner_tag": "PER",
-          "province_id": 7602,
-          "state_id": 266,
-          "value": 2
+          "province_id": 10782,
+          "state_id": 410,
+          "value": 1
         },
         {
           "confidence": "none",
           "match_method": "unmatched",
-          "name": "Puerto Argentino",
+          "name": "Harappa",
+          "owner_tag": "RAJ",
+          "province_id": 10898,
+          "state_id": 440,
+          "value": 1
+        },
+        {
+          "confidence": "none",
+          "match_method": "unmatched",
+          "name": "Sidi Barrani",
           "owner_tag": "ENG",
-          "province_id": 12960,
-          "state_id": 299,
+          "province_id": 9989,
+          "state_id": 452,
+          "value": 1
+        },
+        {
+          "confidence": "none",
+          "match_method": "unmatched",
+          "name": "Sharm el-Sheikh",
+          "owner_tag": "ENG",
+          "province_id": 10099,
+          "state_id": 453,
+          "value": 1
+        },
+        {
+          "confidence": "none",
+          "match_method": "unmatched",
+          "name": "",
+          "owner_tag": "CHL",
+          "province_id": 12994,
+          "state_id": 506,
+          "value": 10
+        },
+        {
+          "confidence": "none",
+          "match_method": "unmatched",
+          "name": "Punta Delgada",
+          "owner_tag": "CHL",
+          "province_id": 5201,
+          "state_id": 507,
+          "value": 1
+        },
+        {
+          "confidence": "none",
+          "match_method": "unmatched",
+          "name": "Gona",
+          "owner_tag": "AST",
+          "province_id": 7305,
+          "state_id": 523,
           "value": 1
         }
       ],
-      "vp_matched": 1391,
+      "vp_matched": 1422,
       "vp_total": 1501
     },
     "strategic_values_inputs": {
@@ -34788,32 +34800,6 @@
     {
       "country_code": "BY",
       "critical": true,
-      "feature_id": "BY_HIST_POL_MINSK_WEST",
-      "feature_name": "Western Minsk Kresy",
-      "from_tag": "BLR",
-      "notes": "Eastern Polish territories before 1939 partition, approximated with western Belarus and western Ukraine while leaving the Vilnius project override to Lithuania.",
-      "quality": "manual_reviewed",
-      "rule_id": "poland_kresy_1936",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "POL"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
-      "feature_id": "BY_HIST_POL_VITEBSK_WEST",
-      "feature_name": "Western Vitebsk Kresy",
-      "from_tag": "BLR",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
       "feature_id": "BY_RAY_67162791B10713618148259",
       "feature_name": "Horki",
       "from_tag": "BLR",
@@ -35096,58 +35082,6 @@
       "source": "manual_rule",
       "synthetic_owner": false,
       "to_tag": "POL"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
-      "feature_id": "BY_INT_GOMEL",
-      "feature_name": "Gomel Interior",
-      "from_tag": "BLR",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
-      "feature_id": "BY_INT_MOGILEV",
-      "feature_name": "Mogilev Interior",
-      "from_tag": "BLR",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
-      "feature_id": "BY_INT_VITEBSK",
-      "feature_name": "Vitebsk Interior",
-      "from_tag": "BLR",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "BY",
-      "critical": true,
-      "feature_id": "BY_INT_MINSK",
-      "feature_name": "Minsk Interior",
-      "from_tag": "BLR",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
     },
     {
       "country_code": "RU",
@@ -39364,19 +39298,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B52464361757597",
-      "feature_name": "Spassky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B22004389566857",
       "feature_name": "Khankaysky District",
       "from_tag": "",
@@ -39883,19 +39804,6 @@
     },
     {
       "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B95632257634540",
-      "feature_name": "Rubtsovsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
       "critical": false,
       "feature_id": "RU_RAY_50074027B66597444347097",
       "feature_name": "городской округ Ак-Довурак",
@@ -40068,19 +39976,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B52095363621144",
       "feature_name": "Chita",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B88724749460683",
-      "feature_name": "Shimanovsky District",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -41587,32 +41482,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B3624981658238",
-      "feature_name": "Tyndinsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B57723797898160",
-      "feature_name": "Severo-Baykalsky Rayon",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B66496080811175",
       "feature_name": "городской округ Северобайк",
       "from_tag": "",
@@ -42484,19 +42353,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B23799547406598",
-      "feature_name": "Nefteyugansky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B28606060123578",
       "feature_name": "Pelym",
       "from_tag": "",
@@ -42575,19 +42431,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B21335467742043",
-      "feature_name": "Surgutsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B28797922672810",
       "feature_name": "Александровский район",
       "from_tag": "",
@@ -42655,19 +42498,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B54524544237793",
       "feature_name": "Surgut",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B52838111466804",
-      "feature_name": "Nizhnevartovsky District",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -42772,32 +42602,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B31496942337081",
       "feature_name": "Yugorsk",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B28906813018549",
-      "feature_name": "Sovetsky District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B5850936607294",
-      "feature_name": "Khanty-Mansiysky District",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -42939,19 +42743,6 @@
     {
       "country_code": "RU",
       "critical": true,
-      "feature_id": "RU_RAY_50074027B96103137717036",
-      "feature_name": "Zapolyarny District",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
       "feature_id": "RU_RAY_50074027B39292814865227",
       "feature_name": "Gubkinsky",
       "from_tag": "",
@@ -42967,19 +42758,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B2325947694706",
       "feature_name": "Krasnoselkupsky Rayon",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B62501748698742",
-      "feature_name": "Purovsky Rayon",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -45086,19 +44864,6 @@
       "critical": true,
       "feature_id": "RU_RAY_50074027B64441434364002",
       "feature_name": "Upper Ket region",
-      "from_tag": "",
-      "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
-      "quality": "manual_reviewed",
-      "rule_id": "soviet_union",
-      "source": "manual_rule",
-      "synthetic_owner": false,
-      "to_tag": "SOV"
-    },
-    {
-      "country_code": "RU",
-      "critical": true,
-      "feature_id": "RU_RAY_50074027B5869388987158",
-      "feature_name": "Yeniseisk Rayon",
       "from_tag": "",
       "notes": "USSR baseline override across the modern Soviet successor states before western-border historical corrections.",
       "quality": "manual_reviewed",
@@ -105490,10 +105255,10 @@
     "POL": {
       "base_iso2": "PL",
       "continent_label": "Europe",
-      "controller_feature_count": 333,
+      "controller_feature_count": 334,
       "display_name": "Poland",
       "entry_kind": "",
-      "feature_count": 333,
+      "feature_count": 334,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -106106,10 +105871,10 @@
     "SOV": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 3319,
+      "controller_feature_count": 3359,
       "display_name": "Soviet Union",
       "entry_kind": "",
-      "feature_count": 3319,
+      "feature_count": 3359,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -106121,7 +105886,7 @@
       "provenance_iso2": "RU",
       "quality": "manual_reviewed",
       "quality_breakdown": {
-        "manual_reviewed": 4645
+        "manual_reviewed": 4627
       },
       "rule_sources": [
         "soviet_union"
@@ -106371,10 +106136,10 @@
     "TAN": {
       "base_iso2": "RU",
       "continent_label": "Europe",
-      "controller_feature_count": 69,
+      "controller_feature_count": 70,
       "display_name": "Tannu Tuva",
       "entry_kind": "",
-      "feature_count": 69,
+      "feature_count": 70,
       "historical_fidelity": "vanilla",
       "historical_fidelity_summary": [
         "vanilla"
@@ -107772,46 +107537,46 @@
   "reverse_coverage_gap_count": 0,
   "scenario_id": "hoi4_1939",
   "scenario_rule_blockers": [],
-  "snapshot_fingerprint": "9b18971ea354d6944af3b116e3977ac5d940ef6592c794b152fcd863d1f5c6df",
+  "snapshot_fingerprint": "7ef9dc20d72768e3d8cd0a00d7a854eb6fb81eee5ecdf48c3901b1af441ed9ca",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "757a5c0eb7712ec8e020b4dc75cabeec98a7bcd0dbaf2e64f355a8299a203674",
-    "detail_chunk_manifest_sha256": "8739496d75a0fab7f72625285033f0a5cfa59bf4f3896aaec89d4d1b0f33ceca",
+    "build_snapshot_sha256": "79588a262bc60b0578b247ec7b89c3424f0dac591bdd69757cc5562ea6e89ce8",
+    "detail_chunk_manifest_sha256": "1d6004f4ac0a6fe3244312e226434f112b4f455894e8436f05948c474dda4ed4",
     "runtime_bootstrap_topology_sha256": "126a0ce6294a7438b85dd88c35c0b62eadb74828e4e4dd39248208f2c8bcbedd",
-    "runtime_topology_sha256": "a03a75f97efcb7f862b1cf6c39fcde912ce9d4cf8fcba9941626e970d0591db3"
+    "runtime_topology_sha256": "805584216d9e9d6d7f8180440c1965c0f2286b122f748c9f31cdcc7af6a01d0a"
   },
   "summary": {
     "approximate_count": 457,
     "belarus_hybrid_feature_count": 35,
     "blocker_count": 0,
-    "changed_feature_count": 7880,
+    "changed_feature_count": 7861,
     "controller_count": 328,
     "controller_rule_count": 0,
     "critical_region_check_count": 13,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 4,
-    "feature_count": 14836,
+    "feature_count": 14892,
     "geometry_blocker_count": 0,
-    "manual_reviewed_feature_count": 7449,
+    "manual_reviewed_feature_count": 7430,
     "manual_reviewed_region_count": 13,
     "owner_controller_split_feature_count": 0,
     "owner_count": 328,
     "quality_counts": {
       "approx_existing_geometry": 431,
       "direct_country_copy": 5744,
-      "manual_reviewed": 7449
+      "manual_reviewed": 7430
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
       "direct_active_owner": 5744,
       "fallback_current_code": 5,
       "fallback_mapped_tag": 17,
-      "manual_rule": 7858
+      "manual_rule": 7839
     },
     "strategic_resource_point_count": 704,
     "strategic_states_anchored": 914,
     "strategic_states_pooled": 167,
-    "strategic_vp_matched": 1391,
+    "strategic_vp_matched": 1422,
     "strategic_vp_total": 1501,
     "synthetic_count": 23,
     "synthetic_owner_feature_count": 23,

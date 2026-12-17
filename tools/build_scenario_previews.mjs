@@ -16,22 +16,26 @@ for (const module of ["political_chunk_binary_shared", "scenario_chunk_format_sh
   await import(pathToFileURL(join(root, "js/core", module + ".js")));
 }
 const { getFeatureId } = await import(pathToFileURL(join(root, "js/core/feature_identity.js")));
-const json = file => JSON.parse(readFileSync(join(root, file), "utf8"));
+function readAsset(file) {
+  const bytes = readFileSync(join(root, file));
+  const payload = file.endsWith(".gz") ? gunzipSync(bytes) : bytes;
+  const decode = globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(file);
+  return decode ? decode(payload) : JSON.parse(payload.toString("utf8"));
+}
 const out = resolve("css/art/scenarios");
 mkdirSync(out, { recursive: true });
 const keys = {};
 const width = 1920, height = 1080;
-for (const { scenario_id: id, manifest_url: url } of json("data/scenarios/index.json").scenarios) {
+for (const { scenario_id: id, manifest_url: url } of readAsset("data/scenarios/index.json").scenarios) {
   if (!/^[a-z0-9_]+$/.test(id)) throw Error("Unexpected scenario ID");
-  const m = json(url);
-  const chunk = m.detail_chunk_manifest_url && json(m.detail_chunk_manifest_url)
+  const m = readAsset(url);
+  const chunk = m.detail_chunk_manifest_url && readAsset(m.detail_chunk_manifest_url)
     .chunks.find(c => c.layer === "political" && c.lod === "coarse" && c.global_coverage);
   const file = chunk?.url || m.runtime_topology_url;
-  const decoded = globalThis.__scenarioForgePoliticalChunkBinaryShared.decoderFor(file)(
-    gunzipSync(readFileSync(join(root, file))));
+  const decoded = readAsset(file);
   const collection = globalThis.__scenarioForgeScenarioChunkFormatShared.decodeScenarioChunkPayload(decoded);
-  const owners = m.owners_url ? json(m.owners_url).owners : {};
-  const countries = m.countries_url ? json(m.countries_url).countries : {};
+  const owners = m.owners_url ? readAsset(m.owners_url).owners : {};
+  const countries = m.countries_url ? readAsset(m.countries_url).countries : {};
   const bounds = m.opening_view?.bounds;
   const projection = d3.geoEqualEarth().precision(0.45);
   if (bounds) {

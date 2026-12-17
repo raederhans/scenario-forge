@@ -1,6 +1,6 @@
 {
   "audit_url": "data/scenarios/rcw_1919/audit.json",
-  "baseline_hash": "c83962f9da6fe12e1183be3a7cc2a5386cbf08233aaf9065a977c568cad6acdc",
+  "baseline_hash": "3d6b5f836e6fe5275f8561ad38719ba6826a01a91704cd10bd67214d20383a3e",
   "bookmark_date": "1919-10-15",
   "bookmark_description": "Mid-October 1919. Denikin's Volunteer Army has taken Orel and stands some 350 km from Moscow; Yudenich's North-Western Army is at the gates of Petrograd; Kolchak still holds Siberia behind the Tobol. Around the collapsing empire, Finland, the Baltic states, Poland, Ukraine and the Caucasus republics fight for their own borders, while Makhno's insurgents cut through the White rear. This is a regional scenario: only the former Russian Empire and its neighbours are included, in finer detail than the world maps.",
   "bookmark_name": "Russian Civil War",
@@ -10,6 +10,7 @@
   "countries_url": "data/scenarios/rcw_1919/countries.json",
   "default_country": "SOV",
   "display_name": "Russian Civil War 1919",
+  "district_groups_url": "data/scenarios/rcw_1919/district_groups.manual.json",
   "featured_tags": [
     "SOV",
     "RUS",
@@ -1500,6 +1501,14 @@
         "ARM-1555__SPLIT_KARAKALE",
         "ARM-1555__SPLIT_SALUT"
       ],
+      "BY_HIST_POL_MINSK_WEST": [
+        "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+        "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY"
+      ],
+      "BY_HIST_POL_VITEBSK_WEST": [
+        "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+        "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY"
+      ],
       "BY_INT_BREST": [
         "BY_INT_BREST__SPLIT_POLESIE",
         "BY_INT_BREST__SPLIT_NOWOGRODEK",
@@ -1516,6 +1525,13 @@
         "BY_INT_BREST__SPLIT_DUBICHNO",
         "BY_INT_BREST__SPLIT_CHERNYANY",
         "BY_INT_BREST__SPLIT_PINSK"
+      ],
+      "BY_INT_GOMEL": [
+        "BY_INT_GOMEL__SPLIT_HOMIEL",
+        "BY_INT_GOMEL__SPLIT_RECHYTSA",
+        "BY_INT_GOMEL__SPLIT_MAZYR",
+        "BY_INT_GOMEL__SPLIT_ZHLOBIN",
+        "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY"
       ],
       "BY_INT_GRODNO": [
         "BY_INT_GRODNO__SPLIT_OSZMIANA",
@@ -1536,6 +1552,23 @@
         "BY_INT_GRODNO__SPLIT_SOUTH_INDURA",
         "BY_INT_GRODNO__SPLIT_WEST_BOROVIKI",
         "BY_INT_GRODNO__SPLIT_BAKSHTY"
+      ],
+      "BY_INT_MINSK": [
+        "BY_INT_MINSK__SPLIT_LAHOYSK",
+        "BY_INT_MINSK__SPLIT_BARYSAW",
+        "BY_INT_MINSK__SPLIT_CHERVYEN",
+        "BY_INT_MINSK__SPLIT_SLUTSK",
+        "BY_INT_MINSK__SPLIT_DZYARZHYNSK"
+      ],
+      "BY_INT_MOGILEV": [
+        "BY_INT_MOGILEV__SPLIT_MAHILYOW",
+        "BY_INT_MOGILEV__SPLIT_BABRUYSK",
+        "BY_INT_MOGILEV__SPLIT_BYKHAW",
+        "BY_INT_MOGILEV__SPLIT_KRYCHAW"
+      ],
+      "BY_INT_VITEBSK": [
+        "BY_INT_VITEBSK__SPLIT_ORSHA",
+        "BY_INT_VITEBSK__SPLIT_LEPEL"
       ],
       "BY_RAY_67162791B13547290723272": [
         "BY_RAY_67162791B13547290723272__SPLIT_GRODNO",
@@ -2482,6 +2515,10 @@
         "RU_CITY_VOLGOGRAD__SPLIT_EAST",
         "RU_CITY_VOLGOGRAD__SPLIT_WEST"
       ],
+      "RU_MRG_04ecf80cba32": [
+        "RU_MRG_04ecf80cba32__SPLIT_N",
+        "RU_MRG_04ecf80cba32__SPLIT_S"
+      ],
       "RU_MRG_06348d287b63": [
         "RU_MRG_06348d287b63__SPLIT_RYBINSK_RESERVOIR",
         "RU_MRG_06348d287b63__SPLIT_REST"
@@ -2494,9 +2531,22 @@
         "RU_MRG_1899c681a78b__SPLIT_GORKY_RESERVOIR",
         "RU_MRG_1899c681a78b__SPLIT_REST"
       ],
+      "RU_MRG_1eaf8a737333": [
+        "RU_MRG_1eaf8a737333__SPLIT_E",
+        "RU_MRG_1eaf8a737333__SPLIT_W"
+      ],
       "RU_MRG_21bf4048bc4e": [
         "RU_MRG_21bf4048bc4e__SPLIT_SAMARA_RESERVOIR",
         "RU_MRG_21bf4048bc4e__SPLIT_REST"
+      ],
+      "RU_MRG_24eed519d802": [
+        "RU_MRG_24eed519d802__SPLIT_N",
+        "RU_MRG_24eed519d802__SPLIT_S"
+      ],
+      "RU_MRG_2ba0ef54920c": [
+        "RU_MRG_2ba0ef54920c__SPLIT_E",
+        "RU_MRG_2ba0ef54920c__SPLIT_NW",
+        "RU_MRG_2ba0ef54920c__SPLIT_S"
       ],
       "RU_MRG_333dbd033786": [
         "RU_MRG_333dbd033786__SPLIT_KAMA_RESERVOIR",
@@ -2513,6 +2563,20 @@
       "RU_MRG_3ec7b40d49ee": [
         "RU_MRG_3ec7b40d49ee__SPLIT_VOLGOGRAD_RESERVOIR",
         "RU_MRG_3ec7b40d49ee__SPLIT_REST"
+      ],
+      "RU_MRG_4141b3936e66": [
+        "RU_MRG_4141b3936e66__SPLIT_E",
+        "RU_MRG_4141b3936e66__SPLIT_W"
+      ],
+      "RU_MRG_44b128054175": [
+        "RU_MRG_44b128054175__SPLIT_N",
+        "RU_MRG_44b128054175__SPLIT_SE",
+        "RU_MRG_44b128054175__SPLIT_W"
+      ],
+      "RU_MRG_44ea1332b6c4": [
+        "RU_MRG_44ea1332b6c4__SPLIT_E",
+        "RU_MRG_44ea1332b6c4__SPLIT_S",
+        "RU_MRG_44ea1332b6c4__SPLIT_W"
       ],
       "RU_MRG_465e54ee3c98": [
         "RU_MRG_465e54ee3c98__SPLIT_RYBINSK_RESERVOIR",
@@ -2548,7 +2612,12 @@
       ],
       "RU_MRG_7973a5d85acb": [
         "RU_MRG_7973a5d85acb__SPLIT_NOVOSIBIRSK_RESERVOIR",
-        "RU_MRG_7973a5d85acb__SPLIT_REST"
+        "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_E",
+        "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W"
+      ],
+      "RU_MRG_7973a5d85acb__SPLIT_REST": [
+        "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_E",
+        "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W"
       ],
       "RU_MRG_8392a1282904": [
         "RU_MRG_8392a1282904__SPLIT_SAMARA_RESERVOIR",
@@ -2570,6 +2639,10 @@
         "RU_MRG_8ec2184da20a__RCW_Arkhangelsk_governorate_Kolskii",
         "RU_MRG_8ec2184da20a__RCW_REMAINDER"
       ],
+      "RU_MRG_96d5d41fcae2": [
+        "RU_MRG_96d5d41fcae2__SPLIT_NE",
+        "RU_MRG_96d5d41fcae2__SPLIT_SW"
+      ],
       "RU_MRG_9ce979430f48": [
         "RU_MRG_9ce979430f48__SPLIT_VOTKINSK_RESERVOIR",
         "RU_MRG_9ce979430f48__SPLIT_KAMA_RESERVOIR",
@@ -2579,13 +2652,35 @@
         "RU_MRG_a1f39ea34970__SPLIT_KAMA_RESERVOIR",
         "RU_MRG_a1f39ea34970__SPLIT_REST"
       ],
+      "RU_MRG_a27d346b2a79": [
+        "RU_MRG_a27d346b2a79__SPLIT_E",
+        "RU_MRG_a27d346b2a79__SPLIT_N",
+        "RU_MRG_a27d346b2a79__SPLIT_S"
+      ],
       "RU_MRG_aa1c4ed50e09": [
         "RU_MRG_aa1c4ed50e09__SPLIT_BRATSK_RESERVOIR",
-        "RU_MRG_aa1c4ed50e09__SPLIT_REST"
+        "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_E",
+        "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_W"
+      ],
+      "RU_MRG_aa1c4ed50e09__SPLIT_REST": [
+        "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_E",
+        "RU_MRG_aa1c4ed50e09__SPLIT_REST__SPLIT_W"
       ],
       "RU_MRG_adcc83649ef9": [
         "RU_MRG_adcc83649ef9__SPLIT_NOVOSIBIRSK_RESERVOIR",
         "RU_MRG_adcc83649ef9__SPLIT_REST"
+      ],
+      "RU_MRG_b01e724ae967": [
+        "RU_MRG_b01e724ae967__SPLIT_E",
+        "RU_MRG_b01e724ae967__SPLIT_W"
+      ],
+      "RU_MRG_bb039ce19fe3": [
+        "RU_MRG_bb039ce19fe3__SPLIT_NW",
+        "RU_MRG_bb039ce19fe3__SPLIT_SE"
+      ],
+      "RU_MRG_c2644f4a34d5": [
+        "RU_MRG_c2644f4a34d5__SPLIT_N",
+        "RU_MRG_c2644f4a34d5__SPLIT_S"
       ],
       "RU_MRG_c4615cedcd6d": [
         "RU_MRG_c4615cedcd6d__SPLIT_RYBINSK_RESERVOIR",
@@ -2603,6 +2698,11 @@
         "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Olonetskii",
         "RU_MRG_d4338b65c7be__RCW_Olonets_governorate_Petrozavodskii"
       ],
+      "RU_MRG_d6355d5ae5b0": [
+        "RU_MRG_d6355d5ae5b0__SPLIT_NE",
+        "RU_MRG_d6355d5ae5b0__SPLIT_NW",
+        "RU_MRG_d6355d5ae5b0__SPLIT_S"
+      ],
       "RU_MRG_d7a2203edffa": [
         "RU_MRG_d7a2203edffa__SPLIT_KAMA_RESERVOIR",
         "RU_MRG_d7a2203edffa__SPLIT_REST"
@@ -2618,6 +2718,10 @@
       "RU_MRG_eefc121c2bf0": [
         "RU_MRG_eefc121c2bf0__SPLIT_KARAFUTO",
         "RU_MRG_eefc121c2bf0__SPLIT_REST"
+      ],
+      "RU_MRG_f59762cc8677": [
+        "RU_MRG_f59762cc8677__SPLIT_E",
+        "RU_MRG_f59762cc8677__SPLIT_W"
       ],
       "RU_MRG_ffd24a81e81e": [
         "RU_MRG_ffd24a81e81e__SPLIT_VOLGOGRAD_RESERVOIR",
@@ -2689,6 +2793,10 @@
         "RU_RAY_50074027B21050205315965__RCW_Arkhangelsk_governorate_Pechorskii",
         "RU_RAY_50074027B21050205315965__RCW_Vologda_governorate_Ust_Sysolskii"
       ],
+      "RU_RAY_50074027B21335467742043": [
+        "RU_RAY_50074027B21335467742043__SPLIT_N",
+        "RU_RAY_50074027B21335467742043__SPLIT_S"
+      ],
       "RU_RAY_50074027B22241988675108": [
         "RU_RAY_50074027B22241988675108__SPLIT_CHEBOKSARY_RESERVOIR",
         "RU_RAY_50074027B22241988675108__SPLIT_REST"
@@ -2701,6 +2809,11 @@
         "RU_RAY_50074027B23214282298262__SPLIT_VOLGOGRAD_RESERVOIR",
         "RU_RAY_50074027B23214282298262__SPLIT_REST"
       ],
+      "RU_RAY_50074027B23799547406598": [
+        "RU_RAY_50074027B23799547406598__SPLIT_E",
+        "RU_RAY_50074027B23799547406598__SPLIT_N",
+        "RU_RAY_50074027B23799547406598__SPLIT_S"
+      ],
       "RU_RAY_50074027B24150612748554": [
         "RU_RAY_50074027B24150612748554__RCW_KAZ_9891525B48409861981673",
         "RU_RAY_50074027B24150612748554__RCW_REMAINDER__Samara_governorate_Buzulukskii",
@@ -2710,6 +2823,10 @@
         "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kemskii",
         "RU_RAY_50074027B24281986961151__RCW_Arkhangelsk_governorate_Kolskii",
         "RU_RAY_50074027B24281986961151__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B28906813018549": [
+        "RU_RAY_50074027B28906813018549__SPLIT_NW",
+        "RU_RAY_50074027B28906813018549__SPLIT_SE"
       ],
       "RU_RAY_50074027B29183274260449": [
         "RU_RAY_50074027B29183274260449__RCW_Arkhangelsk_governorate_Arkhangelskaia",
@@ -2755,6 +2872,10 @@
         "RU_RAY_50074027B35606429719645__RCW_Arkhangelsk_governorate_Kemskii",
         "RU_RAY_50074027B35606429719645__RCW_Olonets_governorate_Povenetskii",
         "RU_RAY_50074027B35606429719645__RCW_Oulu_governorate_Kajaani"
+      ],
+      "RU_RAY_50074027B3624981658238": [
+        "RU_RAY_50074027B3624981658238__SPLIT_E",
+        "RU_RAY_50074027B3624981658238__SPLIT_W"
       ],
       "RU_RAY_50074027B3691210145247": [
         "RU_RAY_50074027B3691210145247__SPLIT_TSIMLYANSK_RESERVOIR",
@@ -2840,6 +2961,17 @@
         "RU_RAY_50074027B5223158268211__SPLIT_NARVATAGUSE",
         "RU_RAY_50074027B5223158268211__SPLIT_REST"
       ],
+      "RU_RAY_50074027B52464361757597": [
+        "RU_RAY_50074027B52464361757597__SPLIT_NE",
+        "RU_RAY_50074027B52464361757597__SPLIT_SW"
+      ],
+      "RU_RAY_50074027B52838111466804": [
+        "RU_RAY_50074027B52838111466804__SPLIT_E",
+        "RU_RAY_50074027B52838111466804__SPLIT_N",
+        "RU_RAY_50074027B52838111466804__SPLIT_S",
+        "RU_RAY_50074027B52838111466804__SPLIT_SW",
+        "RU_RAY_50074027B52838111466804__SPLIT_W"
+      ],
       "RU_RAY_50074027B53792659884597": [
         "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_WEST",
         "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_EAST",
@@ -2887,6 +3019,11 @@
         "RU_RAY_50074027B58494309327601__SPLIT_SAMARA_RESERVOIR",
         "RU_RAY_50074027B58494309327601__SPLIT_REST"
       ],
+      "RU_RAY_50074027B5869388987158": [
+        "RU_RAY_50074027B5869388987158__SPLIT_E",
+        "RU_RAY_50074027B5869388987158__SPLIT_NW",
+        "RU_RAY_50074027B5869388987158__SPLIT_S"
+      ],
       "RU_RAY_50074027B59422198546785": [
         "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
         "RU_RAY_50074027B59422198546785__SPLIT_SOUTH"
@@ -2911,6 +3048,11 @@
       "RU_RAY_50074027B61732353469918": [
         "RU_RAY_50074027B61732353469918__SPLIT_VILYUY_RESERVOIR",
         "RU_RAY_50074027B61732353469918__SPLIT_REST"
+      ],
+      "RU_RAY_50074027B62501748698742": [
+        "RU_RAY_50074027B62501748698742__SPLIT_N",
+        "RU_RAY_50074027B62501748698742__SPLIT_S",
+        "RU_RAY_50074027B62501748698742__SPLIT_SW"
       ],
       "RU_RAY_50074027B64412298842231": [
         "RU_RAY_50074027B64412298842231__SPLIT_SAMARA_RESERVOIR",
@@ -3019,6 +3161,10 @@
         "RU_RAY_50074027B884948676219__SPLIT_VOLGOGRAD_RESERVOIR",
         "RU_RAY_50074027B884948676219__SPLIT_REST"
       ],
+      "RU_RAY_50074027B88724749460683": [
+        "RU_RAY_50074027B88724749460683__SPLIT_E",
+        "RU_RAY_50074027B88724749460683__SPLIT_W"
+      ],
       "RU_RAY_50074027B88958089507858": [
         "RU_RAY_50074027B88958089507858__SPLIT_TSIMLYANSK_RESERVOIR",
         "RU_RAY_50074027B88958089507858__SPLIT_REST"
@@ -3061,10 +3207,19 @@
         "RU_RAY_50074027B94816741297533__SPLIT_VOLGOGRAD_RESERVOIR",
         "RU_RAY_50074027B94816741297533__SPLIT_REST"
       ],
+      "RU_RAY_50074027B95632257634540": [
+        "RU_RAY_50074027B95632257634540__SPLIT_E",
+        "RU_RAY_50074027B95632257634540__SPLIT_W"
+      ],
       "RU_RAY_50074027B96103137717036": [
         "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Mezenskii",
-        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii",
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_E",
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_W",
         "RU_RAY_50074027B96103137717036__RCW_REMAINDER"
+      ],
+      "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii": [
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_E",
+        "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_W"
       ],
       "RU_RAY_50074027B97493150269350": [
         "RU_RAY_50074027B97493150269350__SPLIT_SAMARA_RESERVOIR",
@@ -3615,12 +3770,12 @@
   "runtime_topology_url": "data/scenarios/rcw_1919/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "rcw_1919",
-  "snapshot_fingerprint": "a9daf7a30e3fb94162a99af9375849fb983c02aac4746918f11af4f3b1982702",
+  "snapshot_fingerprint": "cdf23ce92d7348da6710a4cc72fd6481ddd328d670d298b0adeaad828989a44f",
   "source": {
     "base_scenario": "hoi4_1936",
     "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "runtime_topology_sha256": "1fa040952e176aa2423a4ac25ec7a072df92f48e437bbf17a5cd72a5b084322f"
+    "runtime_topology_sha256": "463eb89298dbbcf7e4db79371cc250160409207faf4e133aeff8d58afa73d9a2"
   },
   "special_zone_layers_url": "data/scenarios/rcw_1919/special_zone_layers.json",
   "style_defaults": {
@@ -3630,7 +3785,7 @@
   },
   "summary": {
     "controller_count": 64,
-    "feature_count": 5711,
+    "feature_count": 5763,
     "owner_count": 64,
     "shell_feature_count": 2118
   },

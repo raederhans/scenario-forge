@@ -96,8 +96,8 @@
       "world_bounds_geometries": 1
     },
     "europe_topology.na_v2.json": {
-      "arc_count": 440300,
-      "arc_point_count": 2030672,
+      "arc_count": 438905,
+      "arc_point_count": 2031289,
       "artifact_class": "derived",
       "description": "Current detail political topology used for runtime enrichment.",
       "has_computed_neighbors": true,
@@ -116,9 +116,9 @@
       "raw_world_bounds_geometries": 18,
       "role": "detail_topology_na_v2",
       "schema_ref": "schema://topology/detail_political_bundle_v2",
-      "sha256": "0ef2a33de24bf860ef41e95ddbc429dea78035a1cf88ee03fd22bc2fe767447a",
+      "sha256": "c06ed3ad973e86c67effb2f7ee2a40648bec01d1996071bff48d644b1e8eb707",
       "simplification": "detail_publish_v2",
-      "size_bytes": 92134004,
+      "size_bytes": 92104853,
       "target_zoom_range": [
         1.7,
         20
@@ -127,8 +127,8 @@
       "world_bounds_geometries": 11
     },
     "europe_topology.runtime_political_v1.json": {
-      "arc_count": 165983,
-      "arc_point_count": 677101,
+      "arc_count": 164562,
+      "arc_point_count": 677874,
       "artifact_class": "publish",
       "description": "Unified runtime political topology consumed by the app and scenarios.",
       "has_computed_neighbors": true,
@@ -137,12 +137,12 @@
       ],
       "owner": "init_map_data.runtime_political_topology",
       "political_geometries": 22185,
-      "raw_world_bounds_geometries": 435,
+      "raw_world_bounds_geometries": 427,
       "role": "runtime_political_topology",
       "schema_ref": "schema://topology/runtime_political_v1",
-      "sha256": "68a1ff2c4ddf8cabae72caef16b2e44d3e7b89b2dfb5ae76612104bcc5812603",
+      "sha256": "2cef5406a2fdca5c321a8e9569a6c21bed8ac7a7c3bd93d843ef7b1adc984455",
       "simplification": "runtime_projection_v1",
-      "size_bytes": 34453052,
+      "size_bytes": 34428240,
       "target_zoom_range": [
         1.7,
         20
@@ -363,10 +363,10 @@
       "geo_entry_count": 73431,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "088247742a44f353b67de66f4597776dc36b955e73727105e2d2e9833b6dcd41",
-      "size_bytes": 8689789,
+      "sha256": "9e0b6f0ed6591da3e58ae34d23f486718ae343bcf7a2574a9fdcb861976fdd1e",
+      "size_bytes": 8685710,
       "type": "locales",
-      "ui_entry_count": 3624
+      "ui_entry_count": 3625
     },
     "marine_regions.refined.source.geojson": {
       "artifact_class": "derived",
@@ -965,8 +965,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_manifest.schema.json",
-      "size_bytes": 187828,
-      "sha256": "52967053383ce22530b04895dabf9a496bb46592150884db0dc011d7b7597fda",
+      "size_bytes": 188766,
+      "sha256": "adcd5b807a815592e96647d43fbdc32a77d1968dec0e795661c7c859697222da",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/overview.json": {
@@ -985,8 +985,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3658470,
-      "sha256": "1afcf8a54d2e92e768a17638317ba35199ec3e201c56f4e090387182374f7674",
+      "size_bytes": 3677573,
+      "sha256": "975a14dccd4c780613d0f7c85a58f8d03ca90fa84f5810b7b5db62e578c1acb9",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1936.json": {
@@ -995,8 +995,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4350113,
-      "sha256": "0b34bca7808156319bba8f894e936ab816767586f8631d08849ea7b4e2234ca0",
+      "size_bytes": 4367660,
+      "sha256": "fd34e92bf632e6a2cabded06723f124d26c56b672087e587a826d4dc9b7bf59e",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1939.json": {
@@ -1005,8 +1005,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4350555,
-      "sha256": "cf874a87f7a100911366554fe1ffc2c092e6a37ff939a6c5046bfd36d49803e6",
+      "size_bytes": 4368103,
+      "sha256": "b47076e10f67c3ac4c072727577a030172c36ea07653e5b22737cd1cb5f275a2",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/tno_1962.json": {
@@ -1015,8 +1015,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3121649,
-      "sha256": "9933d383ffb94d8ba57e90e227379df1a168b6f2089139a15ad0dae572b97074",
+      "size_bytes": 3150633,
+      "sha256": "d70a18f71057e15e544bc8c49351f245cb34be6ee120d5816e01d03a9d9ba0e8",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/tiles/r384_c1152.json": {
@@ -7785,8 +7785,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "schema://json/object/v1",
-      "size_bytes": 6692613,
-      "sha256": "6526338de0b7f62a727dbaaee5fd02a94e387214cfd4dfe46f9484662f1a5027"
+      "size_bytes": 6787056,
+      "sha256": "3f27e728c58b6ce3b5ad5ff7980971b45eecbdc26cc54059e54a6d4ceba5ca85"
     },
     "thematic_layers/population/ghsl_population_2020_v1/source_ledger.json": {
       "role": "population_spatial_provenance",

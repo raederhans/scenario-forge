@@ -1,13 +1,13 @@
 import { normalizeHexColor } from "./color_hex_utils.js";
 import { isShellFragment } from "./effective_country_membership.js";
-import { getCountryCode, getFeatureId } from "./feature_identity.js";
+import { getFeatureId } from "./feature_identity.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { getPoliticalGeometrySnapshot } from "./political_geometry_store.js";
 import { flushRenderBoundary } from "./render_boundary.js";
 import { createTerritoryOwnerResolver } from "./territory_owner.js";
 import { isColorResolutionOceanFeature } from "./renderer/color_resolution_strategy.js";
-import { getDetailTier, getPoliticalAggregateIds, INTERACTIVE_AGGREGATE_TIER_FILTERS } from "./renderer/political_aggregate_tiers.js";
+import { getPoliticalAggregateIds, mayBePoliticalAggregate } from "./renderer/political_aggregate_tiers.js";
 import { createRuntimePoliticalFeaturePolicy, getAtlantropaColorRule } from "./renderer/political_feature_policy.js";
 import { state } from "./state.js";
 import { getScenarioCountryTags } from "./state/actions/scenario_activation_actions.js";
@@ -76,8 +76,7 @@ function isAtlantropaSea(feature) {
 // Looking up a parcel outside the hydrated land index can also find a
 // regional backing polygon. Apply the same resolution rule as map picking.
 function isAggregate(id, feature) {
-  if (!feature.properties?.detail_tier
-    || !INTERACTIVE_AGGREGATE_TIER_FILTERS[getCountryCode(feature)]?.has(getDetailTier(feature).toLowerCase())) return false;
+  if (!mayBePoliticalAggregate(feature, id)) return false;
   const bundle = state.scenarioBundleCacheById?.[state.activeScenarioId];
   for (const chunk of bundle?.chunkRegistry?.byLayer?.political || []) {
     if (!chunk.globalCoverage || chunk.lod !== "coarse") continue;

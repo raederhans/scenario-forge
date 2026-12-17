@@ -3,13 +3,12 @@ from __future__ import annotations
 
 import math
 from pathlib import Path
-import json
 
 from shapely.geometry import Point, shape
 from shapely.ops import nearest_points
-from topojson.utils import serialize_as_geojson
 
 from map_builder.json_source import read_json_source
+from tools.scenario_topology_decode import topology_object_to_geojson
 
 # The coarse UAE coastline omits Abu Dhabi island; the Macau passthrough shell
 # overlaps the coarse China polygon. These reviewed cartographic exceptions are
@@ -23,9 +22,7 @@ def read_political_features(path: Path) -> list[dict]:
     for name in ("political", "scenario_atlantropa"):
         if name not in topology.get("objects", {}):
             continue
-        collection = serialize_as_geojson(topology, objectname=name)
-        if isinstance(collection, str):
-            collection = json.loads(collection)
+        collection = topology_object_to_geojson(topology, name)
         features.extend(collection.get("features", []))
     return features
 

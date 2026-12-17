@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 0,
-    "feature_count": 12712,
+    "feature_count": 12772,
     "water_count": 0
   },
   "diagnostics": {
@@ -645,13 +645,13 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "e078e5912f5ae466b9853fb874620d635e51dbbd1171cee7cbabf91ca96d7394",
+  "snapshot_fingerprint": "880ada7b4b22258d00adbc14ec48d82306456c1c8bdb9df8ad811e77d0ed34ea",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "4af344485433f268569d70406e541faf1e39b6f710ed57d4ed5568f3547c1597",
+    "build_snapshot_sha256": "73d93f7e29d8e13bfb197c304840abd7c1e3cc3eb81efee726966f46e1355812",
     "canonical_runtime_topology_sha256": "e4a9046db2c70895427a9d190cba67bfe4e7dd7a853eefaaaefb2b083ff3208f",
     "reviewed_island_source_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
-    "runtime_topology_sha256": "2c0fff9f7be9c929eac4b163addb0dcdccbda91080995521035f4d03403d1b48",
+    "runtime_topology_sha256": "c152a3bb74f94c7625f481c60a03bafc3aefb9146fd9ac71ccacaca7a2673939",
     "unquantized_country_source_sha256": "8dcc3f2137b3e25c323eba84baf2cc24495c9bb61eb0f10c727fbd3b7786870a"
   },
   "summary": {
@@ -663,20 +663,20 @@
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 12712,
+    "feature_count": 12772,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
     "owner_count": 259,
     "quality_counts": {
-      "direct_country_copy": 11132,
-      "manual_reviewed": 1580
+      "direct_country_copy": 11190,
+      "manual_reviewed": 1582
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "canonical_baseline": 11132,
-      "manual_rule": 1580
+      "canonical_baseline": 11190,
+      "manual_rule": 1582
     },
     "synthetic_count": 0,
     "synthetic_owner_feature_count": 0,

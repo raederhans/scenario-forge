@@ -1,3 +1,4 @@
+import { lookupScenarioDistrict } from "./scenario/scenario_districts.js";
 import { getCountryNameOverride } from "./country_name_overrides.js";
 import { getThematicWgiFeatureInspection, getThematicReferenceNote } from "./thematic/thematic_wgi_view_model.js";
 import { getPopulationTooltipLines } from "./thematic/population_spatial_presentation.js";
@@ -196,10 +197,10 @@ function getGeoFeatureDisplayLabel(feature, fallback = "") {
   ).trim();
   const preferredIdCandidates = [];
   [
-    props.__city_host_feature_id,
     props.__city_stable_key,
     props.stable_key,
     props.__city_id,
+    props.__city_host_feature_id,
   ].forEach((rawCandidate) => {
     const candidate = String(rawCandidate || "").trim();
     if (!candidate || preferredIdCandidates.includes(candidate)) return;
@@ -366,6 +367,14 @@ function getTooltipCountryContext(feature) {
 }
 
 function getTooltipAdmin1Name(feature, { regionName = "", countryDisplayName = "" } = {}) {
+  const district = lookupScenarioDistrict(runtimeState, getTooltipFeatureId(feature),
+    getTooltipFeatureCountryCode(feature))?.district;
+  if (district) {
+    const label = (runtimeState.currentLanguage === "zh" && district.name_zh) || district.name_en || district.name_zh;
+    const key = normalizeTooltipComparisonValue(label);
+    return key && key !== normalizeTooltipComparisonValue(regionName)
+      && key !== normalizeTooltipComparisonValue(countryDisplayName) ? label : "";
+  }
   const candidates = [
     feature?.properties?.admin1_group,
     feature?.properties?.constituent_country,

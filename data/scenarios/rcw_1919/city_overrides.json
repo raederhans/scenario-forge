@@ -1017,7 +1017,8 @@
         "zh": "叶卡捷琳堡"
       },
       "aliases": [
-        "Yekaterinburg"
+        "Yekaterinburg",
+        "叶卡捷琳堡"
       ]
     },
     "CITY::ne::1159150703": {
@@ -1027,7 +1028,8 @@
         "zh": "萨马拉"
       },
       "aliases": [
-        "Samara"
+        "Samara",
+        "萨马拉"
       ]
     },
     "CITY::ne::1159149541": {
@@ -1052,7 +1054,15 @@
       "host_feature_id": "RU_RAY_50074027B5244237471572"
     },
     "CITY::ne::1159146579": {
-      "host_feature_id": "RU_RAY_50074027B68599046641011"
+      "host_feature_id": "RU_RAY_50074027B68599046641011",
+      "display_name": {
+        "en": "Rubtsovsk",
+        "zh": "鲁布佐夫斯克"
+      },
+      "aliases": [
+        "Rubtsovsk",
+        "鲁布佐夫斯克"
+      ]
     },
     "CITY::gn::1498693": {
       "host_feature_id": "RU_MRG_d3e6d3f9aa41__SPLIT_REST"
@@ -1079,7 +1089,9 @@
       },
       "aliases": [
         "Tsaritsyn",
-        "Volgograd"
+        "察里津",
+        "Volgograd",
+        "伏尔加格勒"
       ]
     },
     "CITY::ne::1159149549": {
@@ -1152,7 +1164,15 @@
       ]
     },
     "CITY::ne::1159149579": {
-      "host_feature_id": "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_EAST"
+      "host_feature_id": "RU_RAY_50074027B53792659884597__RCW_Akmola_region_Omskii__SPLIT_EAST",
+      "display_name": {
+        "en": "Omsk",
+        "zh": "鄂木斯克"
+      },
+      "aliases": [
+        "Omsk",
+        "鄂木斯克"
+      ]
     },
     "CITY::ne::1159146577": {
       "host_feature_id": "RU_MRG_8ab72609576c"
@@ -1194,13 +1214,38 @@
       ]
     },
     "CITY::ne::1159150737": {
-      "host_feature_id": "RU_RAY_50074027B52095363621144"
+      "host_feature_id": "RU_RAY_50074027B52095363621144",
+      "display_name": {
+        "en": "Chita",
+        "zh": "赤塔"
+      },
+      "aliases": [
+        "Chita",
+        "赤塔"
+      ]
     },
     "CITY::ne::1159149653": {
-      "host_feature_id": "RU_RAY_50074027B54461280140401__SPLIT_EAST"
+      "host_feature_id": "RU_RAY_50074027B54461280140401__SPLIT_EAST",
+      "display_name": {
+        "en": "Khabarovsk",
+        "zh": "哈巴罗夫斯克"
+      },
+      "aliases": [
+        "Khabarovsk",
+        "哈巴罗夫斯克",
+        "伯力"
+      ]
     },
     "CITY::ne::1159150739": {
-      "host_feature_id": "RU_RAY_50074027B58297077135629"
+      "host_feature_id": "RU_RAY_50074027B58297077135629",
+      "display_name": {
+        "en": "Vladivostok",
+        "zh": "海参崴"
+      },
+      "aliases": [
+        "Vladivostok",
+        "海参崴"
+      ]
     },
     "CITY::ne::1159149625": {
       "host_feature_id": "RU_MRG_b255df743ce5"
@@ -1209,7 +1254,15 @@
       "host_feature_id": "RU_RAY_50074027B64055482679717"
     },
     "CITY::ne::1159150693": {
-      "host_feature_id": "RU_CITY_ARKHANGELSK"
+      "host_feature_id": "RU_CITY_ARKHANGELSK",
+      "display_name": {
+        "en": "Arkhangelsk",
+        "zh": "阿尔汉格尔斯克"
+      },
+      "aliases": [
+        "Arkhangelsk",
+        "阿尔汉格尔斯克"
+      ]
     },
     "CITY::ne::1159136381": {
       "host_feature_id": "LV009__RCW_Kurland_governorate_Doblenskii",
@@ -1332,7 +1385,9 @@
       },
       "aliases": [
         "Belotsarsk",
-        "Kyzyl"
+        "别洛察尔斯克",
+        "Kyzyl",
+        "克孜勒"
       ]
     },
     "CITY::ne::1159151419": {
@@ -1702,7 +1757,7 @@
       ]
     },
     "CITY::ne::1159147723": {
-      "host_feature_id": "BY_INT_GOMEL",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_HOMIEL",
       "display_name": {
         "en": "Gomel",
         "zh": "戈梅利"
@@ -1764,7 +1819,9 @@
       },
       "aliases": [
         "Vyatka",
-        "Kirov"
+        "维亚特卡",
+        "Kirov",
+        "基洛夫"
       ]
     },
     "CITY::ne::1159147285": {
@@ -1835,7 +1892,7 @@
       ]
     },
     "CITY::ne::1159145119": {
-      "host_feature_id": "BY_INT_MOGILEV",
+      "host_feature_id": "BY_INT_MOGILEV__SPLIT_MAHILYOW",
       "display_name": {
         "en": "Mogilev",
         "zh": "莫吉廖夫"
@@ -1885,7 +1942,8 @@
         "zh": "下诺夫哥罗德"
       },
       "aliases": [
-        "Nizhny Novgorod"
+        "Nizhny Novgorod",
+        "下诺夫哥罗德"
       ]
     },
     "CITY::ne::1159150713": {
@@ -1896,7 +1954,9 @@
       },
       "aliases": [
         "Novonikolayevsk",
-        "Novosibirsk"
+        "新尼古拉耶夫斯克",
+        "Novosibirsk",
+        "新西伯利亚"
       ]
     },
     "CITY::ne::1159148663": {
@@ -1917,7 +1977,8 @@
         "zh": "奥伦堡"
       },
       "aliases": [
-        "Orenburg"
+        "Orenburg",
+        "奥伦堡"
       ]
     },
     "CITY::ne::1159150121": {
@@ -1938,7 +1999,8 @@
         "zh": "彼尔姆"
       },
       "aliases": [
-        "Perm"
+        "Perm",
+        "彼尔姆"
       ]
     },
     "CITY::gn::504003": {
@@ -1982,7 +2044,9 @@
       },
       "aliases": [
         "Petrograd",
-        "Saint Petersburg"
+        "彼得格勒",
+        "Saint Petersburg",
+        "圣彼得堡"
       ]
     },
     "CITY::ne::1159146537": {
@@ -2050,7 +2114,9 @@
       },
       "aliases": [
         "Alekseyevsk",
-        "Svobodny"
+        "阿列克谢耶夫斯克",
+        "Svobodny",
+        "斯沃博德内"
       ]
     },
     "CITY::ne::1159146551": {
@@ -2061,7 +2127,9 @@
       },
       "aliases": [
         "Ust-Sysolsk",
-        "Syktyvkar"
+        "乌斯季瑟索利斯克",
+        "Syktyvkar",
+        "瑟克特夫卡爾"
       ]
     },
     "CITY::ne::1159148453": {
@@ -2116,7 +2184,9 @@
       },
       "aliases": [
         "Verkhneudinsk",
-        "Ulan-Ude"
+        "上乌金斯克",
+        "Ulan-Ude",
+        "乌兰乌德"
       ]
     },
     "CITY::ne::1159149577": {
@@ -2550,27 +2620,46 @@
     "CITY::gn::1485439": {
       "city_id": "CITY::gn::1485439",
       "stable_key": "id::CITY::gn::1485439",
-      "host_feature_id": "RU_RAY_50074027B65962797819795"
+      "host_feature_id": "RU_RAY_50074027B65962797819795",
+      "display_name": {
+        "en": "Sorokino",
+        "zh": "索罗基诺"
+      },
+      "aliases": [
+        "Sorokino",
+        "索罗基诺",
+        "Zarinsk"
+      ]
     },
     "CITY::gn::1485445": {
       "city_id": "CITY::gn::1485445",
       "stable_key": "id::CITY::gn::1485445",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_N"
     },
     "CITY::gn::1485634": {
       "city_id": "CITY::gn::1485634",
       "stable_key": "id::CITY::gn::1485634",
-      "host_feature_id": "RU_RAY_50074027B86083656262946"
+      "host_feature_id": "RU_RAY_50074027B86083656262946",
+      "display_name": {
+        "en": "Nizhneuvelskaya",
+        "zh": "下乌韦利斯卡亚"
+      },
+      "aliases": [
+        "Nizhneuvelskaya",
+        "下乌韦利斯卡亚",
+        "Yuzhnoural'sk"
+      ]
     },
     "CITY::gn::1486298": {
       "city_id": "CITY::gn::1486298",
       "stable_key": "id::CITY::gn::1486298",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_W"
     },
     "CITY::gn::1486340": {
       "city_id": "CITY::gn::1486340",
       "stable_key": "id::CITY::gn::1486340",
-      "host_feature_id": "RU_MRG_bb708c825b11"
+      "host_feature_id": "RU_MRG_bb708c825b11",
+      "hidden": true
     },
     "CITY::gn::1487281": {
       "city_id": "CITY::gn::1487281",
@@ -2580,7 +2669,16 @@
     "CITY::gn::1488253": {
       "city_id": "CITY::gn::1488253",
       "stable_key": "id::CITY::gn::1488253",
-      "host_feature_id": "RU_MRG_b01e724ae967"
+      "host_feature_id": "RU_MRG_b01e724ae967__SPLIT_W",
+      "display_name": {
+        "en": "Ust-Barga",
+        "zh": "乌斯季巴尔加"
+      },
+      "aliases": [
+        "Ust-Barga",
+        "乌斯季巴尔加",
+        "Zelenogorsk"
+      ]
     },
     "CITY::gn::1488933": {
       "city_id": "CITY::gn::1488933",
@@ -2590,22 +2688,22 @@
     "CITY::gn::1489907": {
       "city_id": "CITY::gn::1489907",
       "stable_key": "id::CITY::gn::1489907",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_W"
     },
     "CITY::gn::1490266": {
       "city_id": "CITY::gn::1490266",
       "stable_key": "id::CITY::gn::1490266",
-      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST"
+      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W"
     },
     "CITY::gn::1490281": {
       "city_id": "CITY::gn::1490281",
       "stable_key": "id::CITY::gn::1490281",
-      "host_feature_id": "RU_MRG_2ba0ef54920c"
+      "host_feature_id": "RU_MRG_2ba0ef54920c__SPLIT_E"
     },
     "CITY::gn::1490402": {
       "city_id": "CITY::gn::1490402",
       "stable_key": "id::CITY::gn::1490402",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_S"
     },
     "CITY::gn::1490551": {
       "city_id": "CITY::gn::1490551",
@@ -2615,17 +2713,18 @@
     "CITY::gn::1490686": {
       "city_id": "CITY::gn::1490686",
       "stable_key": "id::CITY::gn::1490686",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_E"
     },
     "CITY::gn::1491230": {
       "city_id": "CITY::gn::1491230",
       "stable_key": "id::CITY::gn::1491230",
-      "host_feature_id": "RU_RAY_50074027B28906813018549"
+      "host_feature_id": "RU_RAY_50074027B28906813018549__SPLIT_SE"
     },
     "CITY::gn::1491291": {
       "city_id": "CITY::gn::1491291",
       "stable_key": "id::CITY::gn::1491291",
-      "host_feature_id": "RU_RAY_50074027B9623133340795"
+      "host_feature_id": "RU_RAY_50074027B9623133340795",
+      "hidden": true
     },
     "CITY::gn::1491953": {
       "city_id": "CITY::gn::1491953",
@@ -2645,7 +2744,7 @@
     "CITY::gn::1493648": {
       "city_id": "CITY::gn::1493648",
       "stable_key": "id::CITY::gn::1493648",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_N"
     },
     "CITY::gn::1494091": {
       "city_id": "CITY::gn::1494091",
@@ -2655,7 +2754,17 @@
     "CITY::gn::1494456": {
       "city_id": "CITY::gn::1494456",
       "stable_key": "id::CITY::gn::1494456",
-      "host_feature_id": "RU_RAY_50074027B51538172041047"
+      "host_feature_id": "RU_RAY_50074027B1492213945391",
+      "lon": 86.276,
+      "lat": 54.595,
+      "display_name": {
+        "en": "Polysayevo",
+        "zh": "波雷萨耶沃"
+      },
+      "aliases": [
+        "Polysayevo",
+        "波雷萨耶沃"
+      ]
     },
     "CITY::gn::1495974": {
       "city_id": "CITY::gn::1495974",
@@ -2670,7 +2779,15 @@
     "CITY::gn::1497543": {
       "city_id": "CITY::gn::1497543",
       "stable_key": "id::CITY::gn::1497543",
-      "host_feature_id": "RU_RAY_50074027B29329231814048"
+      "host_feature_id": "RU_RAY_50074027B29329231814048",
+      "display_name": {
+        "en": "Nizhnevartovsk",
+        "zh": "下瓦尔托夫斯克"
+      },
+      "aliases": [
+        "Nizhnevartovsk",
+        "下瓦尔托夫斯克"
+      ]
     },
     "CITY::gn::1497795": {
       "city_id": "CITY::gn::1497795",
@@ -2680,7 +2797,15 @@
     "CITY::gn::1497951": {
       "city_id": "CITY::gn::1497951",
       "stable_key": "id::CITY::gn::1497951",
-      "host_feature_id": "RU_RAY_50074027B27944222822029"
+      "host_feature_id": "RU_RAY_50074027B27944222822029",
+      "display_name": {
+        "en": "Nazarovo",
+        "zh": "纳扎罗沃"
+      },
+      "aliases": [
+        "Nazarovo",
+        "纳扎罗沃"
+      ]
     },
     "CITY::gn::1498129": {
       "city_id": "CITY::gn::1498129",
@@ -2710,12 +2835,12 @@
     "CITY::gn::1502536": {
       "city_id": "CITY::gn::1502536",
       "stable_key": "id::CITY::gn::1502536",
-      "host_feature_id": "RU_MRG_c2644f4a34d5"
+      "host_feature_id": "RU_MRG_c2644f4a34d5__SPLIT_S"
     },
     "CITY::gn::1502603": {
       "city_id": "CITY::gn::1502603",
       "stable_key": "id::CITY::gn::1502603",
-      "host_feature_id": "RU_MRG_c2644f4a34d5"
+      "host_feature_id": "RU_MRG_c2644f4a34d5__SPLIT_S"
     },
     "CITY::gn::1503082": {
       "city_id": "CITY::gn::1503082",
@@ -2735,7 +2860,7 @@
     "CITY::gn::1504251": {
       "city_id": "CITY::gn::1504251",
       "stable_key": "id::CITY::gn::1504251",
-      "host_feature_id": "RU_MRG_c2644f4a34d5"
+      "host_feature_id": "RU_MRG_c2644f4a34d5__SPLIT_N"
     },
     "CITY::gn::1504636": {
       "city_id": "CITY::gn::1504636",
@@ -2745,17 +2870,25 @@
     "CITY::gn::1504769": {
       "city_id": "CITY::gn::1504769",
       "stable_key": "id::CITY::gn::1504769",
-      "host_feature_id": "RU_RAY_50074027B16195915824724"
+      "host_feature_id": "RU_RAY_50074027B16195915824724",
+      "display_name": {
+        "en": "Kamyshlov",
+        "zh": "卡梅什洛夫"
+      },
+      "aliases": [
+        "Kamyshlov",
+        "卡梅什洛夫"
+      ]
     },
     "CITY::gn::1504826": {
       "city_id": "CITY::gn::1504826",
       "stable_key": "id::CITY::gn::1504826",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_S"
     },
     "CITY::gn::1504871": {
       "city_id": "CITY::gn::1504871",
       "stable_key": "id::CITY::gn::1504871",
-      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST"
+      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W"
     },
     "CITY::gn::1504972": {
       "city_id": "CITY::gn::1504972",
@@ -2775,17 +2908,25 @@
     "CITY::gn::1505526": {
       "city_id": "CITY::gn::1505526",
       "stable_key": "id::CITY::gn::1505526",
-      "host_feature_id": "RU_RAY_50074027B45586328769605"
+      "host_feature_id": "RU_RAY_50074027B45586328769605",
+      "display_name": {
+        "en": "Irbit",
+        "zh": "伊尔比特"
+      },
+      "aliases": [
+        "Irbit",
+        "伊尔比特"
+      ]
     },
     "CITY::gn::1505933": {
       "city_id": "CITY::gn::1505933",
       "stable_key": "id::CITY::gn::1505933",
-      "host_feature_id": "RU_MRG_b01e724ae967"
+      "host_feature_id": "RU_MRG_b01e724ae967__SPLIT_E"
     },
     "CITY::gn::1507379": {
       "city_id": "CITY::gn::1507379",
       "stable_key": "id::CITY::gn::1507379",
-      "host_feature_id": "RU_MRG_d6355d5ae5b0"
+      "host_feature_id": "RU_MRG_d6355d5ae5b0__SPLIT_S"
     },
     "CITY::gn::1507636": {
       "city_id": "CITY::gn::1507636",
@@ -2800,7 +2941,7 @@
     "CITY::gn::1508943": {
       "city_id": "CITY::gn::1508943",
       "stable_key": "id::CITY::gn::1508943",
-      "host_feature_id": "RU_MRG_b01e724ae967"
+      "host_feature_id": "RU_MRG_b01e724ae967__SPLIT_W"
     },
     "CITY::gn::1509819": {
       "city_id": "CITY::gn::1509819",
@@ -2810,22 +2951,30 @@
     "CITY::gn::1509888": {
       "city_id": "CITY::gn::1509888",
       "stable_key": "id::CITY::gn::1509888",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_E"
     },
     "CITY::gn::1510205": {
       "city_id": "CITY::gn::1510205",
       "stable_key": "id::CITY::gn::1510205",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_E"
     },
     "CITY::gn::1510255": {
       "city_id": "CITY::gn::1510255",
       "stable_key": "id::CITY::gn::1510255",
-      "host_feature_id": "RU_MRG_d6355d5ae5b0"
+      "host_feature_id": "RU_MRG_d6355d5ae5b0__SPLIT_NW"
     },
     "CITY::gn::1510350": {
       "city_id": "CITY::gn::1510350",
       "stable_key": "id::CITY::gn::1510350",
-      "host_feature_id": "RU_RAY_50074027B19808785107388"
+      "host_feature_id": "RU_RAY_50074027B19808785107388",
+      "display_name": {
+        "en": "Berdsk",
+        "zh": "别尔茨克"
+      },
+      "aliases": [
+        "Berdsk",
+        "别尔茨克"
+      ]
     },
     "CITY::gn::1510450": {
       "city_id": "CITY::gn::1510450",
@@ -2835,7 +2984,7 @@
     "CITY::gn::1510469": {
       "city_id": "CITY::gn::1510469",
       "stable_key": "id::CITY::gn::1510469",
-      "host_feature_id": "RU_MRG_04ecf80cba32"
+      "host_feature_id": "RU_MRG_04ecf80cba32__SPLIT_N"
     },
     "CITY::gn::1512320": {
       "city_id": "CITY::gn::1512320",
@@ -3150,7 +3299,7 @@
     "CITY::gn::1536289": {
       "city_id": "CITY::gn::1536289",
       "stable_key": "id::CITY::gn::1536289",
-      "host_feature_id": "RU_MRG_c2644f4a34d5"
+      "host_feature_id": "RU_MRG_c2644f4a34d5__SPLIT_N"
     },
     "CITY::gn::1537939": {
       "city_id": "CITY::gn::1537939",
@@ -3160,7 +3309,8 @@
     "CITY::gn::1538635": {
       "city_id": "CITY::gn::1538635",
       "stable_key": "id::CITY::gn::1538635",
-      "host_feature_id": "RU_MRG_d6355d5ae5b0"
+      "host_feature_id": "RU_MRG_d6355d5ae5b0__SPLIT_NE",
+      "hidden": true
     },
     "CITY::gn::1538636": {
       "city_id": "CITY::gn::1538636",
@@ -3170,7 +3320,16 @@
     "CITY::gn::1538637": {
       "city_id": "CITY::gn::1538637",
       "stable_key": "id::CITY::gn::1538637",
-      "host_feature_id": "RU_MRG_96d5d41fcae2"
+      "host_feature_id": "RU_MRG_96d5d41fcae2__SPLIT_SW",
+      "display_name": {
+        "en": "Iglakovo",
+        "zh": "伊格拉科沃"
+      },
+      "aliases": [
+        "Iglakovo",
+        "伊格拉科沃",
+        "Seversk"
+      ]
     },
     "CITY::gn::161980": {
       "city_id": "CITY::gn::161980",
@@ -3195,7 +3354,8 @@
     "CITY::gn::2016187": {
       "city_id": "CITY::gn::2016187",
       "stable_key": "id::CITY::gn::2016187",
-      "host_feature_id": "RU_RAY_50074027B74690038503000"
+      "host_feature_id": "RU_RAY_50074027B74690038503000",
+      "hidden": true
     },
     "CITY::gn::2016764": {
       "city_id": "CITY::gn::2016764",
@@ -3210,7 +3370,16 @@
     "CITY::gn::2017945": {
       "city_id": "CITY::gn::2017945",
       "stable_key": "id::CITY::gn::2017945",
-      "host_feature_id": "RU_MRG_74f6e105c88c"
+      "host_feature_id": "RU_MRG_74f6e105c88c",
+      "display_name": {
+        "en": "Petrovsky Zavod",
+        "zh": "彼得罗夫斯克工厂镇"
+      },
+      "aliases": [
+        "Petrovsky Zavod",
+        "彼得罗夫斯克工厂镇",
+        "Petrovsk-Zabaykal'skiy"
+      ]
     },
     "CITY::gn::2020689": {
       "city_id": "CITY::gn::2020689",
@@ -3230,12 +3399,22 @@
     "CITY::gn::2027468": {
       "city_id": "CITY::gn::2027468",
       "stable_key": "id::CITY::gn::2027468",
-      "host_feature_id": "RU_RAY_50074027B37999402407739"
+      "host_feature_id": "RU_RAY_50074027B37999402407739",
+      "display_name": {
+        "en": "Semyonovka",
+        "zh": "谢苗诺夫卡"
+      },
+      "aliases": [
+        "Semyonovka",
+        "谢苗诺夫卡",
+        "Arsen'yev"
+      ]
     },
     "CITY::gn::2055166": {
       "city_id": "CITY::gn::2055166",
       "stable_key": "id::CITY::gn::2055166",
-      "host_feature_id": "RU_RAY_50074027B65704335571669"
+      "host_feature_id": "RU_RAY_50074027B65704335571669",
+      "hidden": true
     },
     "CITY::gn::2056752": {
       "city_id": "CITY::gn::2056752",
@@ -3410,7 +3589,7 @@
     "CITY::gn::3092856": {
       "city_id": "CITY::gn::3092856",
       "stable_key": "id::CITY::gn::3092856",
-      "host_feature_id": "PL_MRG_7d57be806a08"
+      "host_feature_id": "PL_POW_3064"
     },
     "CITY::gn::3093066": {
       "city_id": "CITY::gn::3093066",
@@ -6590,7 +6769,7 @@
     "CITY::ne::1159128811": {
       "city_id": "CITY::ne::1159128811",
       "stable_key": "id::CITY::ne::1159128811",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_N"
     },
     "CITY::ne::1159128817": {
       "city_id": "CITY::ne::1159128817",
@@ -6620,22 +6799,43 @@
     "CITY::ne::1159128897": {
       "city_id": "CITY::ne::1159128897",
       "stable_key": "id::CITY::ne::1159128897",
-      "host_feature_id": "RU_RAY_50074027B28971786615675"
+      "host_feature_id": "RU_RAY_50074027B28971786615675",
+      "hidden": true
     },
     "CITY::ne::1159128901": {
       "city_id": "CITY::ne::1159128901",
       "stable_key": "id::CITY::ne::1159128901",
-      "host_feature_id": "RU_RAY_50074027B51538172041047"
+      "host_feature_id": "RU_RAY_50074027B51538172041047",
+      "display_name": {
+        "en": "Kolchugino",
+        "zh": "科利丘吉诺"
+      },
+      "aliases": [
+        "Kolchugino",
+        "科利丘吉诺",
+        "Leninsk-Kuznetsky",
+        "列宁斯克-库兹涅茨基"
+      ]
     },
     "CITY::ne::1159128905": {
       "city_id": "CITY::ne::1159128905",
       "stable_key": "id::CITY::ne::1159128905",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_E",
+      "display_name": {
+        "en": "Anzherka and Sudzhenka",
+        "zh": "安热尔卡与苏真卡"
+      },
+      "aliases": [
+        "Anzherka and Sudzhenka",
+        "安热尔卡与苏真卡",
+        "Anzhero-Sudzhensk",
+        "安热罗苏真斯克"
+      ]
     },
     "CITY::ne::1159128911": {
       "city_id": "CITY::ne::1159128911",
       "stable_key": "id::CITY::ne::1159128911",
-      "host_feature_id": "RU_MRG_04ecf80cba32"
+      "host_feature_id": "RU_MRG_04ecf80cba32__SPLIT_S"
     },
     "CITY::ne::1159128915": {
       "city_id": "CITY::ne::1159128915",
@@ -6650,7 +6850,15 @@
     "CITY::ne::1159128923": {
       "city_id": "CITY::ne::1159128923",
       "stable_key": "id::CITY::ne::1159128923",
-      "host_feature_id": "RU_MRG_5ec0d20cf55a"
+      "host_feature_id": "RU_MRG_5ec0d20cf55a",
+      "display_name": {
+        "en": "Abaza",
+        "zh": "阿巴扎"
+      },
+      "aliases": [
+        "Abaza",
+        "阿巴扎"
+      ]
     },
     "CITY::ne::1159128929": {
       "city_id": "CITY::ne::1159128929",
@@ -6670,7 +6878,7 @@
     "CITY::ne::1159128947": {
       "city_id": "CITY::ne::1159128947",
       "stable_key": "id::CITY::ne::1159128947",
-      "host_feature_id": "RU_MRG_b01e724ae967"
+      "host_feature_id": "RU_MRG_b01e724ae967__SPLIT_W"
     },
     "CITY::ne::1159128951": {
       "city_id": "CITY::ne::1159128951",
@@ -6695,7 +6903,8 @@
     "CITY::ne::1159129029": {
       "city_id": "CITY::ne::1159129029",
       "stable_key": "id::CITY::ne::1159129029",
-      "host_feature_id": "RU_RAY_50074027B37999402407739"
+      "host_feature_id": "RU_RAY_50074027B37999402407739",
+      "hidden": true
     },
     "CITY::ne::1159129037": {
       "city_id": "CITY::ne::1159129037",
@@ -6705,7 +6914,17 @@
     "CITY::ne::1159129043": {
       "city_id": "CITY::ne::1159129043",
       "stable_key": "id::CITY::ne::1159129043",
-      "host_feature_id": "RU_RAY_50074027B88266732999715"
+      "host_feature_id": "RU_RAY_50074027B88266732999715",
+      "display_name": {
+        "en": "Iman",
+        "zh": "伊曼"
+      },
+      "aliases": [
+        "Iman",
+        "伊曼",
+        "Dalnerechensk",
+        "达利涅列琴斯克"
+      ]
     },
     "CITY::ne::1159129063": {
       "city_id": "CITY::ne::1159129063",
@@ -7015,7 +7234,7 @@
     "CITY::ne::1159137051": {
       "city_id": "CITY::ne::1159137051",
       "stable_key": "id::CITY::ne::1159137051",
-      "host_feature_id": "RU_MRG_96d5d41fcae2"
+      "host_feature_id": "RU_MRG_96d5d41fcae2__SPLIT_NE"
     },
     "CITY::ne::1159137055": {
       "city_id": "CITY::ne::1159137055",
@@ -7290,12 +7509,20 @@
     "CITY::ne::1159137483": {
       "city_id": "CITY::ne::1159137483",
       "stable_key": "id::CITY::ne::1159137483",
-      "host_feature_id": "RU_RAY_50074027B16256502753972"
+      "host_feature_id": "RU_RAY_50074027B16256502753972",
+      "display_name": {
+        "en": "Troitsk",
+        "zh": "特罗伊茨克"
+      },
+      "aliases": [
+        "Troitsk",
+        "特罗伊茨克"
+      ]
     },
     "CITY::ne::1159137487": {
       "city_id": "CITY::ne::1159137487",
       "stable_key": "id::CITY::ne::1159137487",
-      "host_feature_id": "RU_MRG_c2644f4a34d5"
+      "host_feature_id": "RU_MRG_c2644f4a34d5__SPLIT_S"
     },
     "CITY::ne::1159137491": {
       "city_id": "CITY::ne::1159137491",
@@ -7370,7 +7597,17 @@
     "CITY::ne::1159137569": {
       "city_id": "CITY::ne::1159137569",
       "stable_key": "id::CITY::ne::1159137569",
-      "host_feature_id": "RU_MRG_a27d346b2a79"
+      "host_feature_id": "RU_MRG_a27d346b2a79__SPLIT_S",
+      "display_name": {
+        "en": "Kamensk",
+        "zh": "卡缅斯克"
+      },
+      "aliases": [
+        "Kamensk",
+        "卡缅斯克",
+        "Kamensk-Uralsky",
+        "乌拉尔地区卡缅斯克"
+      ]
     },
     "CITY::ne::1159137573": {
       "city_id": "CITY::ne::1159137573",
@@ -7385,7 +7622,7 @@
     "CITY::ne::1159137581": {
       "city_id": "CITY::ne::1159137581",
       "stable_key": "id::CITY::ne::1159137581",
-      "host_feature_id": "RU_MRG_2ba0ef54920c"
+      "host_feature_id": "RU_MRG_2ba0ef54920c__SPLIT_NW"
     },
     "CITY::ne::1159137587": {
       "city_id": "CITY::ne::1159137587",
@@ -7515,17 +7752,26 @@
     "CITY::ne::1159137739": {
       "city_id": "CITY::ne::1159137739",
       "stable_key": "id::CITY::ne::1159137739",
-      "host_feature_id": "RU_RAY_50074027B52838111466804"
+      "host_feature_id": "RU_RAY_50074027B52838111466804__SPLIT_E"
     },
     "CITY::ne::1159137743": {
       "city_id": "CITY::ne::1159137743",
       "stable_key": "id::CITY::ne::1159137743",
-      "host_feature_id": "RU_RAY_50074027B61219657375498"
+      "host_feature_id": "RU_RAY_50074027B61219657375498",
+      "hidden": true
     },
     "CITY::ne::1159137749": {
       "city_id": "CITY::ne::1159137749",
       "stable_key": "id::CITY::ne::1159137749",
-      "host_feature_id": "RU_RAY_50074027B10637268431448"
+      "host_feature_id": "RU_RAY_50074027B10637268431448",
+      "display_name": {
+        "en": "Megion",
+        "zh": "梅吉翁"
+      },
+      "aliases": [
+        "Megion",
+        "梅吉翁"
+      ]
     },
     "CITY::ne::1159137753": {
       "city_id": "CITY::ne::1159137753",
@@ -7575,12 +7821,22 @@
     "CITY::ne::1159137795": {
       "city_id": "CITY::ne::1159137795",
       "stable_key": "id::CITY::ne::1159137795",
-      "host_feature_id": "RU_RAY_50074027B25917769136183"
+      "host_feature_id": "RU_RAY_50074027B25917769136183",
+      "display_name": {
+        "en": "Chesnokovka",
+        "zh": "切斯诺科夫卡"
+      },
+      "aliases": [
+        "Chesnokovka",
+        "切斯诺科夫卡",
+        "Novoaltaysk",
+        "新阿尔泰斯克"
+      ]
     },
     "CITY::ne::1159137799": {
       "city_id": "CITY::ne::1159137799",
       "stable_key": "id::CITY::ne::1159137799",
-      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST"
+      "host_feature_id": "RU_MRG_7973a5d85acb__SPLIT_REST__SPLIT_W"
     },
     "CITY::ne::1159137805": {
       "city_id": "CITY::ne::1159137805",
@@ -7610,17 +7866,25 @@
     "CITY::ne::1159137827": {
       "city_id": "CITY::ne::1159137827",
       "stable_key": "id::CITY::ne::1159137827",
-      "host_feature_id": "RU_RAY_50074027B99284789446769"
+      "host_feature_id": "RU_RAY_50074027B99284789446769",
+      "display_name": {
+        "en": "Yurga",
+        "zh": "尤尔加"
+      },
+      "aliases": [
+        "Yurga",
+        "尤尔加"
+      ]
     },
     "CITY::ne::1159137831": {
       "city_id": "CITY::ne::1159137831",
       "stable_key": "id::CITY::ne::1159137831",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_S"
     },
     "CITY::ne::1159137835": {
       "city_id": "CITY::ne::1159137835",
       "stable_key": "id::CITY::ne::1159137835",
-      "host_feature_id": "RU_MRG_44ea1332b6c4"
+      "host_feature_id": "RU_MRG_44ea1332b6c4__SPLIT_E"
     },
     "CITY::ne::1159137841": {
       "city_id": "CITY::ne::1159137841",
@@ -7640,7 +7904,17 @@
     "CITY::ne::1159137853": {
       "city_id": "CITY::ne::1159137853",
       "stable_key": "id::CITY::ne::1159137853",
-      "host_feature_id": "RU_MRG_adcc83649ef9__SPLIT_REST"
+      "host_feature_id": "RU_RAY_50074027B29341937409288",
+      "display_name": {
+        "en": "Tolmachyovo",
+        "zh": "托尔马乔沃"
+      },
+      "aliases": [
+        "Tolmachyovo",
+        "托尔马乔沃",
+        "Ob",
+        "鄂毕"
+      ]
     },
     "CITY::ne::1159137859": {
       "city_id": "CITY::ne::1159137859",
@@ -7745,7 +8019,7 @@
     "CITY::ne::1159138103": {
       "city_id": "CITY::ne::1159138103",
       "stable_key": "id::CITY::ne::1159138103",
-      "host_feature_id": "RU_MRG_44b128054175"
+      "host_feature_id": "RU_MRG_44b128054175__SPLIT_SE"
     },
     "CITY::ne::1159138109": {
       "city_id": "CITY::ne::1159138109",
@@ -7755,12 +8029,22 @@
     "CITY::ne::1159138113": {
       "city_id": "CITY::ne::1159138113",
       "stable_key": "id::CITY::ne::1159138113",
-      "host_feature_id": "RU_MRG_f59762cc8677"
+      "host_feature_id": "RU_RAY_50074027B81556625456237",
+      "display_name": {
+        "en": "Aleksandrovskoye",
+        "zh": "亚历山德罗夫斯科耶"
+      },
+      "aliases": [
+        "Aleksandrovskoye",
+        "亚历山德罗夫斯科耶",
+        "Belogorsk",
+        "别洛戈尔斯克"
+      ]
     },
     "CITY::ne::1159138117": {
       "city_id": "CITY::ne::1159138117",
       "stable_key": "id::CITY::ne::1159138117",
-      "host_feature_id": "RU_RAY_50074027B3624981658238"
+      "host_feature_id": "RU_RAY_50074027B3624981658238__SPLIT_W"
     },
     "CITY::ne::1159138123": {
       "city_id": "CITY::ne::1159138123",
@@ -7775,7 +8059,17 @@
     "CITY::ne::1159138133": {
       "city_id": "CITY::ne::1159138133",
       "stable_key": "id::CITY::ne::1159138133",
-      "host_feature_id": "RU_RAY_50074027B74690038503000"
+      "host_feature_id": "RU_RAY_50074027B74690038503000",
+      "display_name": {
+        "en": "Spassk",
+        "zh": "斯帕斯克"
+      },
+      "aliases": [
+        "Spassk",
+        "斯帕斯克",
+        "Spassk-Dalny",
+        "斯帕斯克达利尼"
+      ]
     },
     "CITY::ne::1159138147": {
       "city_id": "CITY::ne::1159138147",
@@ -8270,7 +8564,7 @@
     "CITY::ne::1159146529": {
       "city_id": "CITY::ne::1159146529",
       "stable_key": "id::CITY::ne::1159146529",
-      "host_feature_id": "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii"
+      "host_feature_id": "RU_RAY_50074027B96103137717036__RCW_Arkhangelsk_governorate_Pechorskii__SPLIT_W"
     },
     "CITY::ne::1159146533": {
       "city_id": "CITY::ne::1159146533",
@@ -8300,7 +8594,8 @@
     "CITY::ne::1159146547": {
       "city_id": "CITY::ne::1159146547",
       "stable_key": "id::CITY::ne::1159146547",
-      "host_feature_id": "RU_RAY_50074027B63935727212307"
+      "host_feature_id": "RU_RAY_50074027B63935727212307",
+      "hidden": true
     },
     "CITY::ne::1159146555": {
       "city_id": "CITY::ne::1159146555",
@@ -8330,12 +8625,23 @@
     "CITY::ne::1159146569": {
       "city_id": "CITY::ne::1159146569",
       "stable_key": "id::CITY::ne::1159146569",
-      "host_feature_id": "RU_RAY_50074027B75983799969403"
+      "host_feature_id": "RU_RAY_50074027B75983799969403",
+      "display_name": {
+        "en": "Samarovo",
+        "zh": "萨马罗沃"
+      },
+      "aliases": [
+        "Samarovo",
+        "萨马罗沃",
+        "Khanty-Mansiysk",
+        "汉特-曼西斯克"
+      ]
     },
     "CITY::ne::1159146571": {
       "city_id": "CITY::ne::1159146571",
       "stable_key": "id::CITY::ne::1159146571",
-      "host_feature_id": "RU_RAY_50074027B29329231814048"
+      "host_feature_id": "RU_RAY_50074027B29329231814048",
+      "hidden": true
     },
     "CITY::ne::1159146573": {
       "city_id": "CITY::ne::1159146573",
@@ -8355,7 +8661,7 @@
     "CITY::ne::1159146583": {
       "city_id": "CITY::ne::1159146583",
       "stable_key": "id::CITY::ne::1159146583",
-      "host_feature_id": "RU_MRG_04ecf80cba32"
+      "host_feature_id": "RU_MRG_04ecf80cba32__SPLIT_S"
     },
     "CITY::ne::1159146609": {
       "city_id": "CITY::ne::1159146609",
@@ -8390,12 +8696,28 @@
     "CITY::ne::1159146623": {
       "city_id": "CITY::ne::1159146623",
       "stable_key": "id::CITY::ne::1159146623",
-      "host_feature_id": "RU_RAY_50074027B96751570188026"
+      "host_feature_id": "RU_RAY_50074027B96751570188026",
+      "display_name": {
+        "en": "Cheremkhovo",
+        "zh": "切列姆霍沃"
+      },
+      "aliases": [
+        "Cheremkhovo",
+        "切列姆霍沃"
+      ]
     },
     "CITY::ne::1159146625": {
       "city_id": "CITY::ne::1159146625",
       "stable_key": "id::CITY::ne::1159146625",
-      "host_feature_id": "RU_RAY_50074027B64035112017093"
+      "host_feature_id": "RU_RAY_50074027B64035112017093",
+      "display_name": {
+        "en": "Zima",
+        "zh": "济马"
+      },
+      "aliases": [
+        "Zima",
+        "济马"
+      ]
     },
     "CITY::ne::1159146627": {
       "city_id": "CITY::ne::1159146627",
@@ -8425,7 +8747,15 @@
     "CITY::ne::1159146637": {
       "city_id": "CITY::ne::1159146637",
       "stable_key": "id::CITY::ne::1159146637",
-      "host_feature_id": "RU_RAY_50074027B23914902368646"
+      "host_feature_id": "RU_RAY_50074027B23914902368646",
+      "display_name": {
+        "en": "Kansk",
+        "zh": "坎斯克"
+      },
+      "aliases": [
+        "Kansk",
+        "坎斯克"
+      ]
     },
     "CITY::ne::1159146641": {
       "city_id": "CITY::ne::1159146641",
@@ -8435,12 +8765,30 @@
     "CITY::ne::1159146643": {
       "city_id": "CITY::ne::1159146643",
       "stable_key": "id::CITY::ne::1159146643",
-      "host_feature_id": "RU_RAY_50074027B87665702460834"
+      "host_feature_id": "RU_RAY_50074027B87665702460834",
+      "display_name": {
+        "en": "Yeniseysk",
+        "zh": "叶尼塞斯克"
+      },
+      "aliases": [
+        "Yeniseysk",
+        "叶尼塞斯克"
+      ]
     },
     "CITY::ne::1159146645": {
       "city_id": "CITY::ne::1159146645",
       "stable_key": "id::CITY::ne::1159146645",
-      "host_feature_id": "RU_RAY_50074027B42769338425370"
+      "host_feature_id": "RU_RAY_50074027B42769338425370",
+      "display_name": {
+        "en": "Maklakovo",
+        "zh": "马克拉科沃"
+      },
+      "aliases": [
+        "Maklakovo",
+        "马克拉科沃",
+        "Lesosibirsk",
+        "列索西比尔斯克"
+      ]
     },
     "CITY::ne::1159146647": {
       "city_id": "CITY::ne::1159146647",
@@ -8465,7 +8813,7 @@
     "CITY::ne::1159146659": {
       "city_id": "CITY::ne::1159146659",
       "stable_key": "id::CITY::ne::1159146659",
-      "host_feature_id": "RU_MRG_4141b3936e66"
+      "host_feature_id": "RU_MRG_4141b3936e66__SPLIT_W"
     },
     "CITY::ne::1159146661": {
       "city_id": "CITY::ne::1159146661",
@@ -8480,7 +8828,8 @@
     "CITY::ne::1159146665": {
       "city_id": "CITY::ne::1159146665",
       "stable_key": "id::CITY::ne::1159146665",
-      "host_feature_id": "RU_RAY_50074027B66496080811175"
+      "host_feature_id": "RU_RAY_50074027B66496080811175",
+      "hidden": true
     },
     "CITY::ne::1159146667": {
       "city_id": "CITY::ne::1159146667",
@@ -8490,7 +8839,15 @@
     "CITY::ne::1159146671": {
       "city_id": "CITY::ne::1159146671",
       "stable_key": "id::CITY::ne::1159146671",
-      "host_feature_id": "RU_RAY_50074027B59835640460134"
+      "host_feature_id": "RU_RAY_50074027B59835640460134",
+      "display_name": {
+        "en": "Zeya",
+        "zh": "结雅"
+      },
+      "aliases": [
+        "Zeya",
+        "结雅"
+      ]
     },
     "CITY::ne::1159146673": {
       "city_id": "CITY::ne::1159146673",
@@ -8500,7 +8857,17 @@
     "CITY::ne::1159146677": {
       "city_id": "CITY::ne::1159146677",
       "stable_key": "id::CITY::ne::1159146677",
-      "host_feature_id": "RU_RAY_50074027B18749905524628"
+      "host_feature_id": "RU_RAY_50074027B18749905524628",
+      "display_name": {
+        "en": "Gondatti",
+        "zh": "贡达季"
+      },
+      "aliases": [
+        "Gondatti",
+        "贡达季",
+        "Shimanovsk",
+        "希马诺夫斯克"
+      ]
     },
     "CITY::ne::1159146679": {
       "city_id": "CITY::ne::1159146679",
@@ -8510,12 +8877,22 @@
     "CITY::ne::1159146681": {
       "city_id": "CITY::ne::1159146681",
       "stable_key": "id::CITY::ne::1159146681",
-      "host_feature_id": "RU_RAY_50074027B86870758219567"
+      "host_feature_id": "RU_RAY_50074027B86870758219567",
+      "display_name": {
+        "en": "Tyndinskoye",
+        "zh": "滕达村"
+      },
+      "aliases": [
+        "Tyndinskoye",
+        "滕达村",
+        "Tynda",
+        "滕达"
+      ]
     },
     "CITY::ne::1159146683": {
       "city_id": "CITY::ne::1159146683",
       "stable_key": "id::CITY::ne::1159146683",
-      "host_feature_id": "RU_MRG_44b128054175"
+      "host_feature_id": "RU_MRG_44b128054175__SPLIT_SE"
     },
     "CITY::ne::1159146685": {
       "city_id": "CITY::ne::1159146685",
@@ -8535,7 +8912,7 @@
     "CITY::ne::1159146691": {
       "city_id": "CITY::ne::1159146691",
       "stable_key": "id::CITY::ne::1159146691",
-      "host_feature_id": "RU_MRG_1eaf8a737333"
+      "host_feature_id": "RU_MRG_1eaf8a737333__SPLIT_W"
     },
     "CITY::ne::1159146695": {
       "city_id": "CITY::ne::1159146695",
@@ -8675,7 +9052,17 @@
     "CITY::ne::1159146759": {
       "city_id": "CITY::ne::1159146759",
       "stable_key": "id::CITY::ne::1159146759",
-      "host_feature_id": "RU_MRG_bec756719bb4"
+      "host_feature_id": "RU_MRG_bec756719bb4",
+      "display_name": {
+        "en": "Permskoye",
+        "zh": "彼尔姆斯科耶"
+      },
+      "aliases": [
+        "Permskoye",
+        "彼尔姆斯科耶",
+        "Komsomolsk-on-Amur",
+        "阿穆尔河畔共青城"
+      ]
     },
     "CITY::ne::1159146761": {
       "city_id": "CITY::ne::1159146761",
@@ -8975,7 +9362,15 @@
     "CITY::ne::1159149561": {
       "city_id": "CITY::ne::1159149561",
       "stable_key": "id::CITY::ne::1159149561",
-      "host_feature_id": "RU_RAY_50074027B32599021943629"
+      "host_feature_id": "RU_RAY_50074027B32599021943629",
+      "display_name": {
+        "en": "Chelyabinsk",
+        "zh": "车里雅宾斯克"
+      },
+      "aliases": [
+        "Chelyabinsk",
+        "车里雅宾斯克"
+      ]
     },
     "CITY::ne::1159149567": {
       "city_id": "CITY::ne::1159149567",
@@ -8990,22 +9385,51 @@
     "CITY::ne::1159149581": {
       "city_id": "CITY::ne::1159149581",
       "stable_key": "id::CITY::ne::1159149581",
-      "host_feature_id": "RU_RAY_50074027B55944525718876"
+      "host_feature_id": "RU_RAY_50074027B55944525718876",
+      "display_name": {
+        "en": "Tyumen",
+        "zh": "秋明"
+      },
+      "aliases": [
+        "Tyumen",
+        "秋明"
+      ]
     },
     "CITY::ne::1159149583": {
       "city_id": "CITY::ne::1159149583",
       "stable_key": "id::CITY::ne::1159149583",
-      "host_feature_id": "RU_RAY_50074027B18065649680617"
+      "host_feature_id": "RU_RAY_50074027B18065649680617",
+      "display_name": {
+        "en": "Kuznetsk",
+        "zh": "库兹涅茨克"
+      },
+      "aliases": [
+        "Kuznetsk",
+        "库兹涅茨克",
+        "Novokuznetsk",
+        "新库兹涅茨克"
+      ]
     },
     "CITY::ne::1159149585": {
       "city_id": "CITY::ne::1159149585",
       "stable_key": "id::CITY::ne::1159149585",
-      "host_feature_id": "RU_RAY_50074027B54038498434692"
+      "host_feature_id": "RU_RAY_50074027B54038498434692",
+      "display_name": {
+        "en": "Shcheglovsk",
+        "zh": "谢格洛夫斯克"
+      },
+      "aliases": [
+        "Shcheglovsk",
+        "谢格洛夫斯克",
+        "Kemerovo",
+        "克麦罗沃"
+      ]
     },
     "CITY::ne::1159149611": {
       "city_id": "CITY::ne::1159149611",
       "stable_key": "id::CITY::ne::1159149611",
-      "host_feature_id": "RU_RAY_50074027B52636391168845"
+      "host_feature_id": "RU_RAY_50074027B52636391168845",
+      "hidden": true
     },
     "CITY::ne::1159149613": {
       "city_id": "CITY::ne::1159149613",
@@ -9015,7 +9439,17 @@
     "CITY::ne::1159149615": {
       "city_id": "CITY::ne::1159149615",
       "stable_key": "id::CITY::ne::1159149615",
-      "host_feature_id": "RU_RAY_50074027B27229100203359"
+      "host_feature_id": "RU_RAY_50074027B27229100203359",
+      "display_name": {
+        "en": "Ust-Abakanskoye",
+        "zh": "乌斯季阿巴坎斯科耶"
+      },
+      "aliases": [
+        "Ust-Abakanskoye",
+        "乌斯季阿巴坎斯科耶",
+        "Abakan",
+        "阿巴坎"
+      ]
     },
     "CITY::ne::1159149617": {
       "city_id": "CITY::ne::1159149617",
@@ -9125,17 +9559,41 @@
     "CITY::ne::1159150685": {
       "city_id": "CITY::ne::1159150685",
       "stable_key": "id::CITY::ne::1159150685",
-      "host_feature_id": "RU_RAY_50074027B18760987875066"
+      "host_feature_id": "RU_RAY_50074027B18760987875066",
+      "display_name": {
+        "en": "Tomsk",
+        "zh": "托木斯克"
+      },
+      "aliases": [
+        "Tomsk",
+        "托木斯克"
+      ]
     },
     "CITY::ne::1159150709": {
       "city_id": "CITY::ne::1159150709",
       "stable_key": "id::CITY::ne::1159150709",
-      "host_feature_id": "RU_RAY_50074027B54524544237793"
+      "host_feature_id": "RU_RAY_50074027B54524544237793",
+      "display_name": {
+        "en": "Surgut",
+        "zh": "苏尔古特"
+      },
+      "aliases": [
+        "Surgut",
+        "苏尔古特"
+      ]
     },
     "CITY::ne::1159150711": {
       "city_id": "CITY::ne::1159150711",
       "stable_key": "id::CITY::ne::1159150711",
-      "host_feature_id": "RU_RAY_50074027B59422198546785__SPLIT_SOUTH"
+      "host_feature_id": "RU_RAY_50074027B59422198546785__SPLIT_SOUTH",
+      "display_name": {
+        "en": "Barnaul",
+        "zh": "巴尔瑙尔"
+      },
+      "aliases": [
+        "Barnaul",
+        "巴尔瑙尔"
+      ]
     },
     "CITY::ne::1159150729": {
       "city_id": "CITY::ne::1159150729",
@@ -9145,12 +9603,28 @@
     "CITY::ne::1159150731": {
       "city_id": "CITY::ne::1159150731",
       "stable_key": "id::CITY::ne::1159150731",
-      "host_feature_id": "RU_RAY_50074027B16590534350990__SPLIT_EAST"
+      "host_feature_id": "RU_RAY_50074027B16590534350990__SPLIT_EAST",
+      "display_name": {
+        "en": "Irkutsk",
+        "zh": "伊尔库茨克"
+      },
+      "aliases": [
+        "Irkutsk",
+        "伊尔库茨克"
+      ]
     },
     "CITY::ne::1159150733": {
       "city_id": "CITY::ne::1159150733",
       "stable_key": "id::CITY::ne::1159150733",
-      "host_feature_id": "RU_RAY_50074027B86573453113564"
+      "host_feature_id": "RU_RAY_50074027B86573453113564",
+      "display_name": {
+        "en": "Krasnoyarsk",
+        "zh": "克拉斯诺亚尔斯克"
+      },
+      "aliases": [
+        "Krasnoyarsk",
+        "克拉斯诺亚尔斯克"
+      ]
     },
     "CITY::ne::1159150741": {
       "city_id": "CITY::ne::1159150741",
@@ -9175,12 +9649,28 @@
     "CITY::ne::1159150793": {
       "city_id": "CITY::ne::1159150793",
       "stable_key": "id::CITY::ne::1159150793",
-      "host_feature_id": "RU_RAY_50074027B8978578155052"
+      "host_feature_id": "RU_RAY_50074027B8978578155052",
+      "display_name": {
+        "en": "Palana",
+        "zh": "帕拉纳"
+      },
+      "aliases": [
+        "Palana",
+        "帕拉纳"
+      ]
     },
     "CITY::ne::1159150795": {
       "city_id": "CITY::ne::1159150795",
       "stable_key": "id::CITY::ne::1159150795",
-      "host_feature_id": "RU_RAY_50074027B69870482204976"
+      "host_feature_id": "RU_RAY_50074027B69870482204976",
+      "display_name": {
+        "en": "Petropavlovsk-Kamchatsky",
+        "zh": "堪察加彼得巴甫洛夫斯克"
+      },
+      "aliases": [
+        "Petropavlovsk-Kamchatsky",
+        "堪察加彼得巴甫洛夫斯克"
+      ]
     },
     "CITY::ne::1159150967": {
       "city_id": "CITY::ne::1159150967",
@@ -9211,6 +9701,297 @@
       "city_id": "CITY::gn::480122",
       "stable_key": "id::CITY::gn::480122",
       "host_feature_id": "RU_RAY_50074027B8395031141899"
+    },
+    "CITY::gn::618800": {
+      "city_id": "CITY::gn::618800",
+      "stable_key": "id::CITY::gn::618800",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_BARYSAW"
+    },
+    "CITY::gn::618806": {
+      "city_id": "CITY::gn::618806",
+      "stable_key": "id::CITY::gn::618806",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_ZHLOBIN"
+    },
+    "CITY::gn::618815": {
+      "city_id": "CITY::gn::618815",
+      "stable_key": "id::CITY::gn::618815",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY"
+    },
+    "CITY::gn::619066": {
+      "city_id": "CITY::gn::619066",
+      "stable_key": "id::CITY::gn::619066",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_LAHOYSK"
+    },
+    "CITY::gn::620181": {
+      "city_id": "CITY::gn::620181",
+      "stable_key": "id::CITY::gn::620181",
+      "host_feature_id": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA"
+    },
+    "CITY::gn::621074": {
+      "city_id": "CITY::gn::621074",
+      "stable_key": "id::CITY::gn::621074",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_ZHLOBIN"
+    },
+    "CITY::gn::621266": {
+      "city_id": "CITY::gn::621266",
+      "stable_key": "id::CITY::gn::621266",
+      "host_feature_id": "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY"
+    },
+    "CITY::gn::621729": {
+      "city_id": "CITY::gn::621729",
+      "stable_key": "id::CITY::gn::621729",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_BARYSAW"
+    },
+    "CITY::gn::621741": {
+      "city_id": "CITY::gn::621741",
+      "stable_key": "id::CITY::gn::621741",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_SLUTSK"
+    },
+    "CITY::gn::622428": {
+      "city_id": "CITY::gn::622428",
+      "stable_key": "id::CITY::gn::622428",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_SLUTSK"
+    },
+    "CITY::gn::622739": {
+      "city_id": "CITY::gn::622739",
+      "stable_key": "id::CITY::gn::622739",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_ZHLOBIN"
+    },
+    "CITY::gn::622794": {
+      "city_id": "CITY::gn::622794",
+      "stable_key": "id::CITY::gn::622794",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_RECHYTSA"
+    },
+    "CITY::gn::624034": {
+      "city_id": "CITY::gn::624034",
+      "stable_key": "id::CITY::gn::624034",
+      "host_feature_id": "BY_INT_MOGILEV__SPLIT_BABRUYSK"
+    },
+    "CITY::gn::624700": {
+      "city_id": "CITY::gn::624700",
+      "stable_key": "id::CITY::gn::624700",
+      "host_feature_id": "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY"
+    },
+    "CITY::gn::625409": {
+      "city_id": "CITY::gn::625409",
+      "stable_key": "id::CITY::gn::625409",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_CHERVYEN"
+    },
+    "CITY::gn::625743": {
+      "city_id": "CITY::gn::625743",
+      "stable_key": "id::CITY::gn::625743",
+      "host_feature_id": "BY_INT_VITEBSK__SPLIT_LEPEL"
+    },
+    "CITY::gn::625972": {
+      "city_id": "CITY::gn::625972",
+      "stable_key": "id::CITY::gn::625972",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_LAHOYSK"
+    },
+    "CITY::gn::626450": {
+      "city_id": "CITY::gn::626450",
+      "stable_key": "id::CITY::gn::626450",
+      "host_feature_id": "BY_INT_MOGILEV__SPLIT_KRYCHAW"
+    },
+    "CITY::gn::627083": {
+      "city_id": "CITY::gn::627083",
+      "stable_key": "id::CITY::gn::627083",
+      "host_feature_id": "BY_CITY_MINSK"
+    },
+    "CITY::gn::627751": {
+      "city_id": "CITY::gn::627751",
+      "stable_key": "id::CITY::gn::627751",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_MAZYR"
+    },
+    "CITY::gn::627908": {
+      "city_id": "CITY::gn::627908",
+      "stable_key": "id::CITY::gn::627908",
+      "host_feature_id": "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE"
+    },
+    "CITY::gn::628634": {
+      "city_id": "CITY::gn::628634",
+      "stable_key": "id::CITY::gn::628634",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_DZYARZHYNSK"
+    },
+    "CITY::gn::629447": {
+      "city_id": "CITY::gn::629447",
+      "stable_key": "id::CITY::gn::629447",
+      "host_feature_id": "BY_INT_MOGILEV__SPLIT_BYKHAW"
+    },
+    "CITY::gn::6846555": {
+      "city_id": "CITY::gn::6846555",
+      "stable_key": "id::CITY::gn::6846555",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_DZYARZHYNSK"
+    },
+    "CITY::gn::756004": {
+      "city_id": "CITY::gn::756004",
+      "stable_key": "id::CITY::gn::756004",
+      "host_feature_id": "PL_POW_1465__SPLIT_PRAGA"
+    },
+    "CITY::ne::1159132309": {
+      "city_id": "CITY::ne::1159132309",
+      "stable_key": "id::CITY::ne::1159132309",
+      "host_feature_id": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA"
+    },
+    "CITY::ne::1159145115": {
+      "city_id": "CITY::ne::1159145115",
+      "stable_key": "id::CITY::ne::1159145115",
+      "host_feature_id": "BY_INT_GOMEL__SPLIT_MAZYR"
+    },
+    "CITY::ne::1159145123": {
+      "city_id": "CITY::ne::1159145123",
+      "stable_key": "id::CITY::ne::1159145123",
+      "host_feature_id": "BY_INT_MOGILEV__SPLIT_BABRUYSK"
+    },
+    "CITY::ne::1159145129": {
+      "city_id": "CITY::ne::1159145129",
+      "stable_key": "id::CITY::ne::1159145129",
+      "host_feature_id": "BY_INT_VITEBSK__SPLIT_ORSHA"
+    },
+    "CITY::ne::1159145141": {
+      "city_id": "CITY::ne::1159145141",
+      "stable_key": "id::CITY::ne::1159145141",
+      "host_feature_id": "BY_INT_MINSK__SPLIT_BARYSAW"
+    },
+    "CITY::gn::2885679": {
+      "city_id": "CITY::gn::2885679",
+      "stable_key": "id::CITY::gn::2885679",
+      "display_name": {
+        "en": "Konstanz",
+        "zh": "康斯坦茨"
+      },
+      "aliases": [
+        "Konstanz",
+        "康斯坦茨"
+      ]
+    },
+    "CITY::gn::518909": {
+      "city_id": "CITY::gn::518909",
+      "stable_key": "id::CITY::gn::518909",
+      "display_name": {
+        "en": "Mechka",
+        "zh": "梅奇卡"
+      },
+      "aliases": [
+        "Mechka",
+        "梅奇卡",
+        "Novodvinsk"
+      ]
+    },
+    "CITY::gn::544370": {
+      "city_id": "CITY::gn::544370",
+      "stable_key": "id::CITY::gn::544370",
+      "display_name": {
+        "en": "Koryazhma",
+        "zh": "科里亚日马"
+      },
+      "aliases": [
+        "Koryazhma",
+        "科里亚日马"
+      ]
+    },
+    "CITY::ne::1159128535": {
+      "city_id": "CITY::ne::1159128535",
+      "stable_key": "id::CITY::ne::1159128535",
+      "display_name": {
+        "en": "Alexandrovsk",
+        "zh": "亚历山德罗夫斯克"
+      },
+      "aliases": [
+        "Alexandrovsk",
+        "亚历山德罗夫斯克",
+        "Polyarny",
+        "波利亞爾內"
+      ]
+    },
+    "CITY::ne::1159146543": {
+      "city_id": "CITY::ne::1159146543",
+      "stable_key": "id::CITY::ne::1159146543",
+      "hidden": true
+    },
+    "CITY::ne::1159148099": {
+      "city_id": "CITY::ne::1159148099",
+      "stable_key": "id::CITY::ne::1159148099",
+      "display_name": {
+        "en": "Kotlas",
+        "zh": "科特拉斯"
+      },
+      "aliases": [
+        "Kotlas",
+        "科特拉斯"
+      ]
+    },
+    "CITY::ne::1159148129": {
+      "city_id": "CITY::ne::1159148129",
+      "stable_key": "id::CITY::ne::1159148129",
+      "display_name": {
+        "en": "Beloshchelye",
+        "zh": "别洛谢利耶"
+      },
+      "aliases": [
+        "Beloshchelye",
+        "别洛谢利耶",
+        "Naryan-Mar",
+        "纳里扬马尔"
+      ]
+    },
+    "CITY::ne::1159149535": {
+      "city_id": "CITY::ne::1159149535",
+      "stable_key": "id::CITY::ne::1159149535",
+      "display_name": {
+        "en": "Petrozavodsk",
+        "zh": "彼得罗扎沃茨克"
+      },
+      "aliases": [
+        "Petrozavodsk",
+        "彼得罗扎沃茨克"
+      ]
+    },
+    "CITY::ne::1159150687": {
+      "city_id": "CITY::ne::1159150687",
+      "stable_key": "id::CITY::ne::1159150687",
+      "host_feature_id": "RU_RAY_50074027B679557218720",
+      "lon": 177.455,
+      "lat": 64.731,
+      "display_name": {
+        "en": "Novo-Mariinsk",
+        "zh": "新马林斯克"
+      },
+      "aliases": [
+        "Novo-Mariinsk",
+        "新马林斯克",
+        "Anadyr",
+        "阿纳德尔"
+      ]
+    },
+    "CITY::ne::1159150691": {
+      "city_id": "CITY::ne::1159150691",
+      "stable_key": "id::CITY::ne::1159150691",
+      "display_name": {
+        "en": "Murmansk",
+        "zh": "摩尔曼斯克"
+      },
+      "aliases": [
+        "Murmansk",
+        "摩尔曼斯克"
+      ]
+    },
+    "CITY::gn::540771": {
+      "city_id": "CITY::gn::540771",
+      "stable_key": "id::CITY::gn::540771",
+      "host_feature_id": "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
+      "display_name": {
+        "en": "Kronstadt",
+        "zh": "喀琅施塔得"
+      },
+      "aliases": [
+        "Kronstadt",
+        "喀琅施塔得"
+      ]
+    },
+    "CITY::ne::1159148127": {
+      "city_id": "CITY::ne::1159148127",
+      "stable_key": "id::CITY::ne::1159148127",
+      "hidden": true
     }
   }
 }

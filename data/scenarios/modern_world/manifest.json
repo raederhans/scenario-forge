@@ -1,6 +1,6 @@
 {
   "audit_url": "data/scenarios/modern_world/audit.json",
-  "baseline_hash": "ef0286ffc27c337bd5f3f250fd62caf3078c240f08c9fb3aebf8313be1b7a36e",
+  "baseline_hash": "09955650f4b36a765ccd2e022e695c43d1385265087daa5b2b2fc2350c882dd7",
   "bookmark_date": "2026.1.1.12",
   "bookmark_description": "Modern-world baseline with matched The Fire Rises country colors.",
   "bookmark_name": "Modern World",
@@ -2404,6 +2404,38 @@
         "AT130__SPLIT_EAST",
         "AT130__SPLIT_WEST"
       ],
+      "BY_HIST_POL_MINSK_WEST": [
+        "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+        "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY"
+      ],
+      "BY_HIST_POL_VITEBSK_WEST": [
+        "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+        "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY"
+      ],
+      "BY_INT_GOMEL": [
+        "BY_INT_GOMEL__SPLIT_HOMIEL",
+        "BY_INT_GOMEL__SPLIT_RECHYTSA",
+        "BY_INT_GOMEL__SPLIT_MAZYR",
+        "BY_INT_GOMEL__SPLIT_ZHLOBIN",
+        "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY"
+      ],
+      "BY_INT_MINSK": [
+        "BY_INT_MINSK__SPLIT_LAHOYSK",
+        "BY_INT_MINSK__SPLIT_BARYSAW",
+        "BY_INT_MINSK__SPLIT_CHERVYEN",
+        "BY_INT_MINSK__SPLIT_SLUTSK",
+        "BY_INT_MINSK__SPLIT_DZYARZHYNSK"
+      ],
+      "BY_INT_MOGILEV": [
+        "BY_INT_MOGILEV__SPLIT_MAHILYOW",
+        "BY_INT_MOGILEV__SPLIT_BABRUYSK",
+        "BY_INT_MOGILEV__SPLIT_BYKHAW",
+        "BY_INT_MOGILEV__SPLIT_KRYCHAW"
+      ],
+      "BY_INT_VITEBSK": [
+        "BY_INT_VITEBSK__SPLIT_ORSHA",
+        "BY_INT_VITEBSK__SPLIT_LEPEL"
+      ],
       "CD_ADM1_COD-1894": [
         "CD_ADM1_COD-1894__SPLIT_KALEHE_BUKAVU_UVIRA",
         "CD_ADM1_COD-1894__SPLIT_REMAINDER"
@@ -2601,6 +2633,91 @@
         "RU_CITY_VOLGOGRAD__SPLIT_EAST",
         "RU_CITY_VOLGOGRAD__SPLIT_WEST"
       ],
+      "RU_MRG_04ecf80cba32": [
+        "RU_MRG_04ecf80cba32__SPLIT_N",
+        "RU_MRG_04ecf80cba32__SPLIT_S"
+      ],
+      "RU_MRG_04f6e9aa1398": [
+        "RU_MRG_04f6e9aa1398__SPLIT_NW",
+        "RU_MRG_04f6e9aa1398__SPLIT_SE"
+      ],
+      "RU_MRG_156fc7a0f469": [
+        "RU_MRG_156fc7a0f469__SPLIT_E",
+        "RU_MRG_156fc7a0f469__SPLIT_W"
+      ],
+      "RU_MRG_1eaf8a737333": [
+        "RU_MRG_1eaf8a737333__SPLIT_E",
+        "RU_MRG_1eaf8a737333__SPLIT_W"
+      ],
+      "RU_MRG_24eed519d802": [
+        "RU_MRG_24eed519d802__SPLIT_N",
+        "RU_MRG_24eed519d802__SPLIT_S"
+      ],
+      "RU_MRG_2ba0ef54920c": [
+        "RU_MRG_2ba0ef54920c__SPLIT_E",
+        "RU_MRG_2ba0ef54920c__SPLIT_NW",
+        "RU_MRG_2ba0ef54920c__SPLIT_S"
+      ],
+      "RU_MRG_4141b3936e66": [
+        "RU_MRG_4141b3936e66__SPLIT_E",
+        "RU_MRG_4141b3936e66__SPLIT_W"
+      ],
+      "RU_MRG_44b128054175": [
+        "RU_MRG_44b128054175__SPLIT_N",
+        "RU_MRG_44b128054175__SPLIT_SE",
+        "RU_MRG_44b128054175__SPLIT_W"
+      ],
+      "RU_MRG_44ea1332b6c4": [
+        "RU_MRG_44ea1332b6c4__SPLIT_E",
+        "RU_MRG_44ea1332b6c4__SPLIT_S",
+        "RU_MRG_44ea1332b6c4__SPLIT_W"
+      ],
+      "RU_MRG_7973a5d85acb": [
+        "RU_MRG_7973a5d85acb__SPLIT_E",
+        "RU_MRG_7973a5d85acb__SPLIT_W"
+      ],
+      "RU_MRG_89b539cd826a": [
+        "RU_MRG_89b539cd826a__SPLIT_NW",
+        "RU_MRG_89b539cd826a__SPLIT_SE"
+      ],
+      "RU_MRG_96d5d41fcae2": [
+        "RU_MRG_96d5d41fcae2__SPLIT_NE",
+        "RU_MRG_96d5d41fcae2__SPLIT_SW"
+      ],
+      "RU_MRG_a27d346b2a79": [
+        "RU_MRG_a27d346b2a79__SPLIT_E",
+        "RU_MRG_a27d346b2a79__SPLIT_N",
+        "RU_MRG_a27d346b2a79__SPLIT_S"
+      ],
+      "RU_MRG_aa1c4ed50e09": [
+        "RU_MRG_aa1c4ed50e09__SPLIT_E",
+        "RU_MRG_aa1c4ed50e09__SPLIT_W"
+      ],
+      "RU_MRG_adcc83649ef9": [
+        "RU_MRG_adcc83649ef9__SPLIT_N",
+        "RU_MRG_adcc83649ef9__SPLIT_S"
+      ],
+      "RU_MRG_b01e724ae967": [
+        "RU_MRG_b01e724ae967__SPLIT_E",
+        "RU_MRG_b01e724ae967__SPLIT_W"
+      ],
+      "RU_MRG_bb039ce19fe3": [
+        "RU_MRG_bb039ce19fe3__SPLIT_NW",
+        "RU_MRG_bb039ce19fe3__SPLIT_SE"
+      ],
+      "RU_MRG_c2644f4a34d5": [
+        "RU_MRG_c2644f4a34d5__SPLIT_N",
+        "RU_MRG_c2644f4a34d5__SPLIT_S"
+      ],
+      "RU_MRG_d6355d5ae5b0": [
+        "RU_MRG_d6355d5ae5b0__SPLIT_NE",
+        "RU_MRG_d6355d5ae5b0__SPLIT_NW",
+        "RU_MRG_d6355d5ae5b0__SPLIT_S"
+      ],
+      "RU_MRG_f59762cc8677": [
+        "RU_MRG_f59762cc8677__SPLIT_E",
+        "RU_MRG_f59762cc8677__SPLIT_W"
+      ],
       "RU_RAY_50074027B12201890066789": [
         "RU_RAY_50074027B12201890066789__SPLIT_NORTH",
         "RU_RAY_50074027B12201890066789__SPLIT_SOUTH"
@@ -2613,9 +2730,26 @@
         "RU_RAY_50074027B18253095483754__SPLIT_WEST",
         "RU_RAY_50074027B18253095483754__SPLIT_EAST"
       ],
+      "RU_RAY_50074027B21335467742043": [
+        "RU_RAY_50074027B21335467742043__SPLIT_N",
+        "RU_RAY_50074027B21335467742043__SPLIT_S"
+      ],
+      "RU_RAY_50074027B23799547406598": [
+        "RU_RAY_50074027B23799547406598__SPLIT_E",
+        "RU_RAY_50074027B23799547406598__SPLIT_N",
+        "RU_RAY_50074027B23799547406598__SPLIT_S"
+      ],
+      "RU_RAY_50074027B28906813018549": [
+        "RU_RAY_50074027B28906813018549__SPLIT_NW",
+        "RU_RAY_50074027B28906813018549__SPLIT_SE"
+      ],
       "RU_RAY_50074027B32234523409019": [
         "RU_RAY_50074027B32234523409019__SPLIT_EAST",
         "RU_RAY_50074027B32234523409019__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B3624981658238": [
+        "RU_RAY_50074027B3624981658238__SPLIT_E",
+        "RU_RAY_50074027B3624981658238__SPLIT_W"
       ],
       "RU_RAY_50074027B41842513634160": [
         "RU_RAY_50074027B41842513634160__SPLIT_WEST",
@@ -2624,6 +2758,17 @@
       "RU_RAY_50074027B44365109797977": [
         "RU_RAY_50074027B44365109797977__SPLIT_EAST",
         "RU_RAY_50074027B44365109797977__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B52464361757597": [
+        "RU_RAY_50074027B52464361757597__SPLIT_NE",
+        "RU_RAY_50074027B52464361757597__SPLIT_SW"
+      ],
+      "RU_RAY_50074027B52838111466804": [
+        "RU_RAY_50074027B52838111466804__SPLIT_E",
+        "RU_RAY_50074027B52838111466804__SPLIT_N",
+        "RU_RAY_50074027B52838111466804__SPLIT_S",
+        "RU_RAY_50074027B52838111466804__SPLIT_SW",
+        "RU_RAY_50074027B52838111466804__SPLIT_W"
       ],
       "RU_RAY_50074027B53792659884597": [
         "RU_RAY_50074027B53792659884597__SPLIT_WEST",
@@ -2641,6 +2786,19 @@
         "RU_RAY_50074027B57358126207690__SPLIT_EAST",
         "RU_RAY_50074027B57358126207690__SPLIT_WEST"
       ],
+      "RU_RAY_50074027B57723797898160": [
+        "RU_RAY_50074027B57723797898160__SPLIT_N",
+        "RU_RAY_50074027B57723797898160__SPLIT_S"
+      ],
+      "RU_RAY_50074027B5850936607294": [
+        "RU_RAY_50074027B5850936607294__SPLIT_N",
+        "RU_RAY_50074027B5850936607294__SPLIT_S"
+      ],
+      "RU_RAY_50074027B5869388987158": [
+        "RU_RAY_50074027B5869388987158__SPLIT_E",
+        "RU_RAY_50074027B5869388987158__SPLIT_NW",
+        "RU_RAY_50074027B5869388987158__SPLIT_S"
+      ],
       "RU_RAY_50074027B59422198546785": [
         "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
         "RU_RAY_50074027B59422198546785__SPLIT_SOUTH"
@@ -2648,6 +2806,11 @@
       "RU_RAY_50074027B61241799946425": [
         "RU_RAY_50074027B61241799946425__SPLIT_EAST",
         "RU_RAY_50074027B61241799946425__SPLIT_WEST"
+      ],
+      "RU_RAY_50074027B62501748698742": [
+        "RU_RAY_50074027B62501748698742__SPLIT_N",
+        "RU_RAY_50074027B62501748698742__SPLIT_S",
+        "RU_RAY_50074027B62501748698742__SPLIT_SW"
       ],
       "RU_RAY_50074027B67860704242461": [
         "RU_RAY_50074027B67860704242461__SPLIT_EAST",
@@ -2657,9 +2820,29 @@
         "RU_RAY_50074027B71829249339229__SPLIT_WEST",
         "RU_RAY_50074027B71829249339229__SPLIT_EAST"
       ],
+      "RU_RAY_50074027B88724749460683": [
+        "RU_RAY_50074027B88724749460683__SPLIT_E",
+        "RU_RAY_50074027B88724749460683__SPLIT_W"
+      ],
+      "RU_RAY_50074027B89196470968911": [
+        "RU_RAY_50074027B89196470968911__SPLIT_NE",
+        "RU_RAY_50074027B89196470968911__SPLIT_SW"
+      ],
+      "RU_RAY_50074027B90244452662579": [
+        "RU_RAY_50074027B90244452662579__SPLIT_E",
+        "RU_RAY_50074027B90244452662579__SPLIT_W"
+      ],
       "RU_RAY_50074027B94286516956529": [
         "RU_RAY_50074027B94286516956529__SPLIT_NORTH",
         "RU_RAY_50074027B94286516956529__SPLIT_SOUTH"
+      ],
+      "RU_RAY_50074027B95632257634540": [
+        "RU_RAY_50074027B95632257634540__SPLIT_E",
+        "RU_RAY_50074027B95632257634540__SPLIT_W"
+      ],
+      "RU_RAY_50074027B96103137717036": [
+        "RU_RAY_50074027B96103137717036__SPLIT_E",
+        "RU_RAY_50074027B96103137717036__SPLIT_W"
       ],
       "SYR-137": [
         "SYR-137__SPLIT_KOBANI",
@@ -2698,12 +2881,12 @@
   "runtime_topology_url": "data/scenarios/modern_world/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "e078e5912f5ae466b9853fb874620d635e51dbbd1171cee7cbabf91ca96d7394",
+  "snapshot_fingerprint": "880ada7b4b22258d00adbc14ec48d82306456c1c8bdb9df8ad811e77d0ed34ea",
   "source": {
     "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
     "canonical_runtime_topology_sha256": "e4a9046db2c70895427a9d190cba67bfe4e7dd7a853eefaaaefb2b083ff3208f",
     "reviewed_island_source_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
-    "runtime_topology_sha256": "2c0fff9f7be9c929eac4b163addb0dcdccbda91080995521035f4d03403d1b48",
+    "runtime_topology_sha256": "c152a3bb74f94c7625f481c60a03bafc3aefb9146fd9ac71ccacaca7a2673939",
     "unquantized_country_source_sha256": "8dcc3f2137b3e25c323eba84baf2cc24495c9bb61eb0f10c727fbd3b7786870a"
   },
   "special_zone_layers_url": "data/scenarios/modern_world/special_zone_layers.json",
@@ -2721,20 +2904,20 @@
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 12712,
+    "feature_count": 12772,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
     "owner_count": 259,
     "quality_counts": {
-      "direct_country_copy": 11132,
-      "manual_reviewed": 1580
+      "direct_country_copy": 11190,
+      "manual_reviewed": 1582
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "canonical_baseline": 11132,
-      "manual_rule": 1580
+      "canonical_baseline": 11190,
+      "manual_rule": 1582
     },
     "synthetic_count": 0,
     "synthetic_owner_feature_count": 0,
