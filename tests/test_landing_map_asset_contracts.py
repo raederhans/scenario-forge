@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import json
 import unittest
+from itertools import product
+from math import dist
 from pathlib import Path
 
+from PIL import Image, ImageStat
 from shapely.geometry import Point, Polygon, shape
 from shapely.ops import unary_union
 from shapely.validation import make_valid
@@ -20,6 +23,28 @@ ASSETS = REPO_ROOT / "landing" / "assets"
 def read_json(path: Path) -> dict:
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+class GlobeGeographyTests(unittest.TestCase):
+    def test_atlantropa_replaces_islands_and_reclaims_the_northern_adriatic(self) -> None:
+        # Sample interiors relative to land and water on each plate. A median
+        # tolerates relief, border strokes, city lights and lossy compression.
+        for year, suffix in product((1936, 1939, 1962), ("", "-small")):
+            path = ASSETS / f"hero-atlas-{year}{suffix}.webp"
+            with self.subTest(plate=path.name), Image.open(path) as plate:
+                self.assertEqual(plate.width, 2 * plate.height)
+
+                def colour(lon, lat):
+                    x = int((180 + lon) * plate.width / 360)
+                    y = int((90 - lat) * plate.height / 180)
+                    return ImageStat.Stat(plate.crop((x - 3, y - 3, x + 4, y + 4))).median
+
+                italy = colour(10.22, 45)
+                atlantic = colour(-30, 36)
+                sardinia = colour(9.1, 40.3)
+                adriatic = colour(13.5, 44.6)
+                self.assertLess(dist(sardinia, italy), dist(sardinia, atlantic))
+                self.assertEqual(dist(adriatic, italy) < dist(adriatic, atlantic), year == 1962)
 
 
 class JapanPreviewGeometryContractTests(unittest.TestCase):

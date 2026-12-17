@@ -1,6 +1,8 @@
 import { COPY, readLanguagePreference, persistLanguagePreference } from "./i18n.js";
+import { initGlobe, bindGlobeLinks } from "./globe.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
+const stacked = matchMedia("(max-width: 800px), (max-width: 1100px) and (orientation: portrait)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
@@ -33,9 +35,7 @@ function applyLanguage(next) {
   for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = strings[node.dataset.i18n];
   for (const node of document.querySelectorAll("[data-i18n-aria-label]")) node.setAttribute("aria-label", strings[node.dataset.i18nAriaLabel]);
   for (const node of document.querySelectorAll("[data-i18n-alt]")) node.setAttribute("alt", strings[node.dataset.i18nAlt]);
-  for (const node of document.querySelectorAll("[data-i18n-list]")) {
-    node.replaceChildren(...strings[node.dataset.i18nList].split("|").map((item) => Object.assign(document.createElement("li"), { textContent: item })));
-  }
+
   document.title = strings.metaTitle;
   document.querySelector('meta[name="description"]')?.setAttribute("content", strings.metaDescription);
   persistLanguagePreference(next);
@@ -44,13 +44,11 @@ function applyLanguage(next) {
 
 /* ---------- The map stage ---------- */
 
-const PAINT_COLOURS = ["#c8412d", "#e0a66a", "#d6b978", "#87977a", "#3f6f72", "#5b6f9e", "#8e6aa0", "#e8e0cf"];
+const PAINT_COLOURS = ["#de5849", "#f2986d", "#e7b654", "#88ae72", "#4fb5ad", "#527fca", "#a47abe", "#efe4c8"];
 const BLANK_RGB = hexToRgb("#8d998f");
 const PAPER_RGB = hexToRgb("#ece3cf");
 const INK_RGB = hexToRgb("#141c19");
 const WORLD_STATE = { blank: null, modern: 3, 1936: 0, 1939: 1, 1962: 2, rcw: null };
-const STYLES = ["game", "atlas", "ink"];
-const WORLDS = ["blank", "modern", "1936", "1939", "1962", "rcw"];
 // Width of the recolour sweep line, in viewBox units.
 const FRONT_WIDTH = 120;
 // Timed effects stay well under the time a reader takes to scroll through a chapter,
@@ -60,12 +58,10 @@ const TIMING = { recolour: 800, recolourFromHistory: 700, style: 700, paint: 450
 // Camera per chapter: a pan in viewBox units, never a zoom. A pure translation is
 // composited on the GPU; animating scale re-rasterized the whole map every frame.
 const CAMERAS = {
-  history: { x: 0, y: 0 },
-  edit: { x: 150, y: 20 },
-  style: { x: 160, y: 0 },
-  context: { x: 120, y: 0 },
-  worlds: { x: 170, y: -10 },
-  outro: { x: 170, y: -10 },
+  history: { x: 115, y: 0 },
+  edit: { x: 60, y: 20 },
+  context: { x: 15, y: 10 },
+  worlds: { x: 110, y: 0 },
 };
 
 function initStage(data) {
@@ -73,8 +69,6 @@ function initStage(data) {
   const stage = story.querySelector("[data-stage]");
   const svg = stage.querySelector("[data-map]");
   const lens = stage.querySelector("[data-lens]");
-  const scrubYears = data.states.slice(0, 3).map((state) => Number(state.id));
-
   svg.querySelector("[data-coast]").setAttribute("d", data.coast);
 
   // Fills live on a canvas: recolouring 150 Path2D shapes per frame is cheap, while
@@ -90,7 +84,6 @@ function initStage(data) {
   function sizeCanvas() {
     const width = lens.clientWidth;
     const height = lens.clientHeight;
-    // Oversample by the largest camera zoom so the map stays sharp when the lens scales it.
     fit.scale = Math.min(devicePixelRatio || 1, 2);
     fit.k = Math.max(width / data.width, height / data.height);
     fit.ox = (width - data.width * fit.k) / 2;
@@ -135,6 +128,9 @@ function initStage(data) {
   }
   const queueDraw = () => {
     if (drawQueued) return;
+    // A covered map still needs its final colours before the page scrolls.
+    // During a globe transition only the visible renderer has to animate.
+    if (inMotion && story.dataset.mode === "history" && story.dataset.projection === "globe") return;
     drawQueued = true;
     requestAnimationFrame(drawFills);
   };
@@ -231,7 +227,6 @@ function initStage(data) {
     return cityGroup.appendChild(group);
   });
 
-  const numeral = stage.querySelector("[data-year-numeral]");
   const family = stage.querySelector("[data-state-family]");
   const date = stage.querySelector("[data-state-date]");
   const tip = stage.querySelector("[data-paint-tip]");
@@ -239,6 +234,7 @@ function initStage(data) {
   const view = { mode: "history", position: 0, style: "game", world: "1936" };
   const painted = new Map();
   const paintHistory = [];
+  const redoHistory = [];
 
   /* Colours: history interpolates directly; every other change sweeps west to east. */
   function styled(rgb) {
@@ -249,8 +245,6 @@ function initStage(data) {
   function targetRgb(atom) {
     switch (view.mode) {
       case "edit":
-        return painted.has(atom.tag) ? hexToRgb(painted.get(atom.tag)) : atom.colors[0];
-      case "style":
         return styled(painted.has(atom.tag) ? hexToRgb(painted.get(atom.tag)) : atom.colors[0]);
       case "context":
         return lerpRgb(INK_RGB, atom.colors[0], 0.3);
@@ -308,7 +302,7 @@ function initStage(data) {
   /* Borders, labels, Atlantropa, rail and cities follow the visible state. */
   function stateWeights() {
     if (view.mode === "history") return [0, 1, 2, 3].map((index) => clamp01(1 - Math.abs(view.position - index) * 1.4));
-    if (view.mode === "worlds" || view.mode === "outro") {
+    if (view.mode === "worlds") {
       const state = WORLD_STATE[view.world];
       return [0, 1, 2, 3].map((index) => (index === state ? 1 : 0));
     }
@@ -323,14 +317,17 @@ function initStage(data) {
   function renderOverlays() {
     const weights = stateWeights();
     const context = view.mode === "context";
+    const region = view.mode === "worlds" && ["modern", "rcw"].includes(view.world);
+    svg.setAttribute("aria-hidden", String(region || (view.mode === "history" && story.dataset.projection === "globe")));
     borderLayers.forEach((layer, index) => fadeLayer(layer, weights[index] * (context ? 0.45 : 1)));
     labelLayers.forEach((layer, index) => {
       const weight = view.mode === "history" ? clamp01(1 - Math.abs(view.position - index) * 2.4) : weights[index];
       fadeLayer(layer, context ? 0 : weight);
     });
-    const atlantropaShown = view.mode === "history" ? smooth(clamp01(view.position - 1)) : (view.mode === "worlds" || view.mode === "outro") && view.world === "1962" ? 1 : 0;
+    const atlantropaShown = view.mode === "history" ? smooth(clamp01(view.position - 1)) : (view.mode === "worlds") && view.world === "1962" ? 1 : 0;
     fadeLayer(atlantropa, atlantropaShown);
     fadeLayer(oldCoast, 1 - atlantropaShown);
+    if (view.mode === "worlds" && view.world === "blank") fadeLayer(borderLayers[0], .52);
     railGroup.toggleAttribute("hidden", !context);
     cityGroup.toggleAttribute("hidden", !context);
   }
@@ -365,19 +362,8 @@ function initStage(data) {
 
   function renderHud() {
     const strings = copy();
-    let stateId;
-    if (view.mode === "history") {
-      const segment = Math.min(Math.floor(view.position), 1);
-      const f = view.position - segment;
-      setText(numeral, String(Math.round(scrubYears[segment] + (scrubYears[segment + 1] - scrubYears[segment]) * smooth(f))));
-      numeral.style.opacity = "";
-      stateId = data.states[Math.round(view.position)].id;
-    } else if (view.mode === "worlds" || view.mode === "outro") {
-      stateId = view.world;
-      setText(numeral, /^\d+$/.test(view.world) ? view.world : "");
-    } else {
-      stateId = "1936";
-    }
+    const stateId = view.mode === "history" ? data.states[Math.round(view.position)].id
+      : view.mode === "worlds" ? view.world : "1936";
     setText(family, strings.stateNames[stateId]);
     setText(date, strings.stateDates[stateId]);
   }
@@ -398,7 +384,7 @@ function initStage(data) {
   // Writes first, then every measurement in one pass, then the hide decisions:
   // interleaving them would force one layout per label.
   function declutter() {
-    const blockers = [".stage-mark--tl", ".stage-mark--tr", ".nav__products"];
+    const blockers = [".stage-mark", ".nav"];
     if (view.mode === "history") blockers.push(".scrubber", ".caption--hero");
     else blockers.push(`[data-chapter="${view.mode}"] .caption`);
     const groups = [...labelLayers, cityGroup].map((group) => [...group.querySelectorAll("text")]);
@@ -425,7 +411,7 @@ function initStage(data) {
 
   // The SVG is slice-fitted: one viewBox unit is fit.k screen pixels.
   function setCamera() {
-    const pan = innerWidth >= 760 ? CAMERAS[view.mode] ?? CAMERAS.history : CAMERAS.history;
+    const pan = stacked.matches ? { x: 0, y: 0 } : CAMERAS[view.mode];
     lens.style.transform = `translate(${(pan.x * fit.k).toFixed(1)}px, ${(pan.y * fit.k).toFixed(1)}px)`;
   }
   lens.addEventListener("transitionend", (event) => {
@@ -441,8 +427,8 @@ function initStage(data) {
       const fromHistory = view.mode === "history";
       view.mode = mode;
       story.dataset.mode = mode;
-      // A cartography style belongs to its chapter; the rest of the story uses game colours.
-      story.dataset.style = mode === "style" ? view.style : "game";
+      tip.hidden = true;
+      story.dataset.style = mode === "edit" ? view.style : "game";
       setCamera();
       // History draws its own colours from the scrubber; drop any recolour still in flight.
       if (mode === "history") sweep = null;
@@ -456,7 +442,7 @@ function initStage(data) {
     setStyle(style) {
       if (style === view.style) return;
       view.style = style;
-      if (view.mode !== "style") return;
+      if (view.mode !== "edit") return;
       story.dataset.style = style;
       retarget(TIMING.style);
     },
@@ -464,7 +450,7 @@ function initStage(data) {
       if (world === view.world) return;
       view.world = world;
       story.dataset.activeWorld = world;
-      if (view.mode === "worlds" || view.mode === "outro") {
+      if (view.mode === "worlds") {
         retarget(TIMING.recolour);
         render();
       }
@@ -476,7 +462,8 @@ function initStage(data) {
     paint(tag, colour) {
       const before = painted.get(tag) ?? null;
       if (before === colour) return false;
-      paintHistory.push({ tag, before });
+      paintHistory.push({ tag, before, colour });
+      redoHistory.length = 0;
       painted.set(tag, colour);
       retarget(TIMING.paint);
       return true;
@@ -484,34 +471,51 @@ function initStage(data) {
     undo() {
       const last = paintHistory.pop();
       if (!last) return;
+      redoHistory.push(last);
       if (last.before) painted.set(last.tag, last.before);
       else painted.delete(last.tag);
       retarget(TIMING.paint);
     },
+    redo() {
+      const next = redoHistory.pop();
+      if (!next) return;
+      painted.set(next.tag, next.colour);
+      paintHistory.push(next);
+      retarget(TIMING.paint);
+    },
     reset() {
+      redoHistory.length = 0;
       painted.clear();
       paintHistory.length = 0;
       retarget(TIMING.reset);
     },
     paintedCount: () => painted.size,
     canUndo: () => paintHistory.length > 0,
+    canRedo: () => redoHistory.length > 0,
+    colours: () => Object.fromEntries(painted),
+    countries: [...new Set(atoms.map((atom) => atom.tag))].filter((tag) => data.names[0][tag]),
     nameOf: (tag) => data.names[0][tag]?.[language === "zh" ? 1 : 0] ?? tag,
     tip,
-    svg,
     tagAt: (clientX, clientY) => atomAt(clientX, clientY)?.tag ?? null,
     hitTarget: canvas,
     stageMarks: stage,
   };
 
   let resizeTimer = 0;
-  addEventListener("resize", () => {
+  new ResizeObserver(() => {
     sizeCanvas();
     setCamera();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => scheduleDeclutter(0), 200);
-  });
+  }).observe(lens);
   document.addEventListener("landing:language", () => { declutter(); render(); });
 
+  document.addEventListener("landing:projection", () => {
+    renderOverlays();
+    if (story.dataset.projection === "map") queueDraw();
+    scheduleDeclutter(0);
+  });
+  document.fonts.ready.then(() => scheduleDeclutter(0));
   sizeCanvas();
   setCamera();
   render();
@@ -519,463 +523,553 @@ function initStage(data) {
   return stageApi;
 }
 
-/* ---------- Chapter 0: history scrubber ---------- */
 
-function initScrubber(stage) {
+/* The same timeline drives the globe, flat map and direct editor link. */
+function initScrubber(onPosition) {
   const root = document.querySelector("[data-scrubber]");
   const track = root.querySelector("[data-track]");
   const thumb = root.querySelector("[data-thumb]");
   const fill = root.querySelector("[data-fill]");
   const ticks = [...root.querySelectorAll("[data-tick]")];
   const playButton = root.querySelector("[data-play]");
+  const currentName = root.querySelector("[data-current-name]");
+  const project = root.querySelector("[data-current-project]");
+  const projects = ticks.map((tick) => {
+    const year = tick.querySelector("b").textContent;
+    return document.querySelector(`[data-world="${year}"] [data-sample-project-open-link]`);
+  });
   const last = ticks.length - 1;
-  let animation = null;
-  let playing = !reducedMotion;
-  let holdUntil = performance.now() + 1800;
+  let position = 0;
+  let destination = 0;
   let direction = 1;
+  let timer, frame;
+  let playing = !reducedMotion;
+  let loaded = false;
+  let visible = true;
+  let selected = -1;
 
   function sync() {
-    const position = stage.view.position;
-    const ratio = position / last;
-    thumb.style.left = `${ratio * 100}%`;
-    fill.style.width = `${ratio * 100}%`;
+    const percent = `${position / last * 100}%`;
+    thumb.style.left = percent;
+    fill.style.width = percent;
+    onPosition(position);
     const nearest = Math.round(position);
-    ticks.forEach((tick, index) => tick.classList.toggle("is-current", index === nearest));
-    const year = Number(ticks[nearest].querySelector("b").textContent);
-    track.setAttribute("aria-valuenow", year);
-    track.setAttribute("aria-valuetext", ticks[nearest].textContent.trim());
-  }
-  function setPosition(position) {
-    stage.setPosition(position);
-    sync();
-  }
-  function animateTo(target, duration = 2600) {
-    const from = stage.view.position;
-    if (reducedMotion || from === target) {
-      animation = null;
-      setPosition(target);
-      return;
+    if (nearest === selected) return;
+    selected = nearest;
+    for (const [i, tick] of ticks.entries()) {
+      tick.classList.toggle("is-current", i === nearest);
+      tick.setAttribute("aria-pressed", String(i === nearest));
     }
+    track.setAttribute("aria-valuenow", ticks[nearest].querySelector("b").textContent);
+    track.setAttribute("aria-valuetext", ticks[nearest].textContent.trim());
+    setText(currentName, copy().scenarioTitles[nearest]);
+    project.href = projects[nearest].href;
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    if (!loaded || !playing || !visible || document.hidden || frame) return;
+    timer = setTimeout(() => {
+      const stop = Math.round(position);
+      if (stop + direction > last || stop + direction < 0) direction *= -1;
+      move(stop + direction, 1850);
+    }, 5800);
+  }
+
+  function move(target, duration = 700) {
+    cancelAnimationFrame(frame);
+    const from = position;
+    destination = target;
     const start = performance.now();
-    const token = (animation = {});
     const step = (now) => {
-      if (animation !== token) return;
-      const t = clamp01((now - start) / (duration * Math.abs(target - from)));
-      setPosition(from + (target - from) * easeInOut(t));
-      if (t < 1) requestAnimationFrame(step);
-      else {
-        animation = null;
-        holdUntil = performance.now() + 2200;
-      }
+      const t = reducedMotion || from === target || !duration ? 1 : clamp01((now - start) / duration);
+      position = t === 1 ? target : from + (target - from) * easeInOut(t);
+      sync();
+      frame = t < 1 ? requestAnimationFrame(step) : 0;
+      if (!frame) schedule();
     };
-    requestAnimationFrame(step);
+    step(start);
   }
   function setPlaying(next) {
-    playing = next && !reducedMotion;
+    playing = next;
     playButton.dataset.state = playing ? "playing" : "paused";
-    playButton.setAttribute("aria-label", copy()[playing ? "pauseLabel" : "playLabel"]);
-    holdUntil = performance.now() + 600;
+    playButton.title = copy()[playing ? "pauseLabel" : "playLabel"];
+    playButton.setAttribute("aria-label", playButton.title);
+    if (!playing) move(position, 0);
+    schedule();
   }
-  function autoplay(now) {
-    if (playing && stage.view.mode === "history" && !animation && now > holdUntil && !document.hidden) {
-      let next = Math.round(stage.view.position) + direction;
-      if (next > last || next < 0) {
-        direction *= -1;
-        next = Math.round(stage.view.position) + direction;
-      }
-      animateTo(next);
-    }
-    requestAnimationFrame(autoplay);
-  }
-  const positionFromEvent = (event) => {
+  function drag(event) {
     const rect = track.getBoundingClientRect();
-    return clamp01((event.clientX - rect.left) / rect.width) * last;
-  };
+    move(clamp01((event.clientX - rect.left) / rect.width) * last, 0);
+  }
   track.addEventListener("pointerdown", (event) => {
-    if (event.target.closest("[data-tick]")) return;
+    if (event.button !== 0 || !event.isPrimary) return;
     setPlaying(false);
-    animation = null;
     track.setPointerCapture(event.pointerId);
-    setPosition(positionFromEvent(event));
+    drag(event);
   });
   track.addEventListener("pointermove", (event) => {
-    if (track.hasPointerCapture(event.pointerId)) setPosition(positionFromEvent(event));
+    if (track.hasPointerCapture(event.pointerId)) drag(event);
   });
   track.addEventListener("keydown", (event) => {
-    const position = stage.view.position;
-    const targets = { ArrowRight: Math.floor(position + 1e-6) + 1, ArrowLeft: Math.ceil(position - 1e-6) - 1, Home: 0, End: last };
-    if (!(event.key in targets)) return;
+    const up = Math.floor(destination) + 1;
+    const down = Math.ceil(destination) - 1;
+    const targets = { ArrowRight: up, ArrowUp: up, ArrowLeft: down, ArrowDown: down, Home: 0, End: last };
+    if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     setPlaying(false);
-    animateTo(Math.max(0, Math.min(last, targets[event.key])), 1800);
+    move(Math.max(0, Math.min(last, targets[event.key])));
   });
-  ticks.forEach((tick, index) => tick.addEventListener("click", () => { setPlaying(false); animateTo(index, 1800); }));
-  playButton.addEventListener("click", () => setPlaying(!playing));
-  document.addEventListener("landing:language", () => setPlaying(playing));
+  ticks.forEach((tick, index) => tick.addEventListener("click", () => {
+    setPlaying(false);
+    move(index);
+  }));
+  playButton.addEventListener("click", () => {
+    setPlaying(!playing);
+    if (playing) {
+      const stop = Math.round(position);
+      direction = stop === last ? -1 : stop === 0 ? 1 : direction;
+      move(stop + direction, 1500);
+    }
+  });
+  document.addEventListener("landing:language", () => {
+    selected = -1;
+    setPlaying(playing);
+    sync();
+  });
+  document.addEventListener("landing:mode", (event) => {
+    visible = event.detail === "history";
+    if (!visible && frame) move(destination, 0);
+    schedule();
+  });
+  document.addEventListener("visibilitychange", schedule);
+  // Keep the selection still while the visitor follows a scenario link.
+  project.addEventListener("pointerenter", () => clearTimeout(timer));
+  project.addEventListener("pointerleave", schedule);
+  project.addEventListener("focus", () => clearTimeout(timer));
+  project.addEventListener("blur", schedule);
   setPlaying(playing);
   sync();
-  requestAnimationFrame(autoplay);
+  return {
+    start() {
+      loaded = true;
+      schedule();
+    },
+    selectYear(index = Math.round(position)) {
+      setPlaying(false);
+      move(index, 0);
+      return index;
+    },
+  };
 }
 
-/* ---------- Chapter 1: paint ---------- */
+/* A small 1936 workbench. The sample supplies the current schema and baseline.
+   Only country colours are saved. Paper and night are preview treatments. */
+async function saveProject(colours) {
+  const link = document.querySelector('[data-world="1936"] [data-sample-project-list-link]');
+  const response = await fetch(link.href);
+  if (!response.ok) throw new Error(`Project fetch failed (${response.status})`);
+  const sample = await response.json();
+  const payload = {
+    ...sample, timestamp: Date.now(), projectName: "Scenario Forge · 1936",
+    sovereignBaseColors: { ...sample.sovereignBaseColors, ...colours },
+    viewState: { center: [16, 50], k: 6 },
+    // Sample legend labels describe the original inks.
+    legendLabels: {},
+    legendControl: { ...sample.legendControl, visible: false },
+  };
+  const file = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const download = document.createElement("a");
+  download.href = URL.createObjectURL(file);
+  download.download = "scenario-forge-1936.project.json";
+  download.click();
+  setTimeout(() => URL.revokeObjectURL(download.href), 30000);
+}
+
+function bindChoices(buttons, select, attribute = "aria-checked") {
+  function choose(index) {
+    buttons.forEach((button, i) => {
+      button.setAttribute(attribute, String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    select(index);
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => choose(index));
+    button.addEventListener("keydown", (event) => {
+      const previous = (index - 1 + buttons.length) % buttons.length;
+      const following = (index + 1) % buttons.length;
+      const next = {
+        ArrowRight: following, ArrowDown: following, ArrowLeft: previous, ArrowUp: previous,
+        Home: 0, End: buttons.length - 1,
+      }[event.key];
+      if (!Number.isInteger(next)) return;
+      event.preventDefault();
+      buttons[next].focus();
+      choose(next);
+    });
+  });
+  choose(0);
+}
 
 function initPaint(stage) {
-  const chapter = document.querySelector('[data-chapter="edit"]');
+  const chapter = document.querySelector("#edit");
   const counter = chapter.querySelector("[data-paint-count]");
-  const undoButton = chapter.querySelector("[data-paint-undo]");
-  const resetButton = chapter.querySelector("[data-paint-reset]");
-  let colour = PAINT_COLOURS[0];
-  const swatches = PAINT_COLOURS.map((value, index) => {
+  const country = chapter.querySelector("[data-country]");
+  const undo = chapter.querySelector("[data-paint-undo]");
+  const redo = chapter.querySelector("[data-paint-redo]");
+  const reset = chapter.querySelector("[data-paint-reset]");
+  const save = chapter.querySelector("[data-save-paint]");
+  const status = chapter.querySelector("[data-save-status]");
+  const message = status.querySelector("span");
+  let colour;
+  const swatches = PAINT_COLOURS.map((value) => {
     const button = Object.assign(document.createElement("button"), { type: "button", className: "swatch" });
     button.style.setProperty("--c", value);
     button.setAttribute("role", "radio");
-    button.setAttribute("aria-label", value);
-    button.setAttribute("aria-checked", String(index === 0));
-    button.addEventListener("click", () => {
-      colour = value;
-      swatches.forEach((swatch) => swatch.setAttribute("aria-checked", String(swatch === button)));
-    });
     return chapter.querySelector("[data-swatches]").appendChild(button);
   });
+  bindChoices(swatches, (index) => { colour = PAINT_COLOURS[index]; });
+  const styles = [...chapter.querySelectorAll("[data-style-option]")];
+  bindChoices(styles, (index) => stage.setStyle(styles[index].dataset.styleOption));
+
   const sync = () => {
+    status.hidden = true;
     counter.textContent = copy().paintCount(stage.paintedCount());
-    undoButton.disabled = !stage.canUndo();
-    resetButton.disabled = stage.paintedCount() === 0;
+    undo.disabled = !stage.canUndo();
+    redo.disabled = !stage.canRedo();
+    reset.disabled = stage.paintedCount() === 0;
   };
-  stage.hitTarget.addEventListener("click", (event) => {
-    if (stage.view.mode !== "edit") return;
-    const tag = stage.tagAt(event.clientX, event.clientY);
+  function translate() {
+    swatches.forEach((button, index) => button.setAttribute("aria-label", copy().paintNames[index]));
+    const options = stage.countries.map((tag) => new Option(stage.nameOf(tag), tag));
+    options.sort((a, b) => a.text.localeCompare(b.text, language));
+    country.replaceChildren(new Option(copy().selectCountry, ""), ...options);
+    sync();
+  }
+  function paint(tag) {
     if (tag && stage.paint(tag, colour)) sync();
+  }
+  country.addEventListener("change", () => {
+    paint(country.value);
+    country.value = "";
+  });
+  stage.hitTarget.addEventListener("click", (event) => {
+    if (stage.view.mode === "edit") paint(stage.tagAt(event.clientX, event.clientY));
   });
   stage.hitTarget.addEventListener("pointermove", (event) => {
-    const tag = stage.view.mode === "edit" && event.pointerType === "mouse" ? stage.tagAt(event.clientX, event.clientY) : null;
-    if (!tag) {
-      stage.tip.hidden = true;
-      return;
-    }
+    if (stage.view.mode !== "edit" || event.pointerType !== "mouse") return;
+    const tag = stage.tagAt(event.clientX, event.clientY);
+    stage.tip.hidden = !tag;
+    if (!tag) return;
     const box = stage.stageMarks.getBoundingClientRect();
-    stage.tip.hidden = false;
-    stage.tip.textContent = stage.nameOf(tag);
-    stage.tip.style.left = `${event.clientX - box.left}px`;
-    stage.tip.style.top = `${event.clientY - box.top}px`;
+    setText(stage.tip, stage.nameOf(tag));
+    stage.tip.style.left = `${Math.min(box.width - 90, Math.max(90, event.clientX - box.left))}px`;
+    stage.tip.style.top = `${Math.max(130, event.clientY - box.top)}px`;
+    stage.tip.style.setProperty("--c", colour);
   });
   stage.hitTarget.addEventListener("pointerleave", () => { stage.tip.hidden = true; });
-  undoButton.addEventListener("click", () => { stage.undo(); sync(); });
-  resetButton.addEventListener("click", () => { stage.reset(); sync(); });
-  document.addEventListener("landing:language", sync);
-  sync();
+  undo.addEventListener("click", () => { stage.undo(); sync(); });
+  redo.addEventListener("click", () => { stage.redo(); sync(); });
+  reset.addEventListener("click", () => { stage.reset(); sync(); });
+  save.addEventListener("click", async () => {
+    save.disabled = true;
+    try {
+      await saveProject(stage.colours());
+      message.textContent = copy().saveSuccess;
+      status.querySelector("a").hidden = false;
+    } catch {
+      message.textContent = copy().saveError;
+      status.querySelector("a").hidden = true;
+    } finally {
+      status.hidden = false;
+      save.disabled = false;
+    }
+  });
+  document.addEventListener("landing:language", translate);
+  translate();
 }
 
-/* ---------- Navigation: the scroll position is the single source of truth ---------- */
+function initWorlds(stage) {
+  const worlds = [...document.querySelectorAll("[data-world]")];
+  function select(world) {
+    // Near the end of the library the next chapter pushes the sticky preview
+    // off screen. Bring it back when a visitor chooses another map.
+    const { top } = stage.stageMarks.getBoundingClientRect();
+    if (top < -1) window.scrollBy({ top, behavior: reducedMotion ? "instant" : "smooth" });
+    if (stage.view.mode !== "worlds") stage.setMode("worlds");
+    stage.setWorld(world.dataset.world);
+    for (const item of worlds) {
+      item.querySelector(".world__pick").setAttribute("aria-pressed", String(item === world));
+    }
+  }
+  worlds.forEach((world) => {
+    const button = world.querySelector(".world__pick");
+    button.setAttribute("aria-pressed", String(world.dataset.world === stage.view.world));
+    button.addEventListener("click", () => select(world));
+    const name = world.querySelector("b");
+    name.id = `world-${world.dataset.world}`;
+    world.querySelectorAll("a").forEach((link) => link.setAttribute("aria-describedby", name.id));
+  });
+  document.querySelectorAll("[data-layer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const hidden = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!hidden));
+      stage.stageMarks.classList.toggle(`hide-${button.dataset.layer}`, hidden);
+    });
+  });
+}
 
-// Clicks never override state that scrolling would later overwrite; they move
-// the page to where that state lives. While a programmatic scroll runs, scroll-
-// derived updates pause, so the map does not flash through the chapters it passes.
-const scrollNav = {
-  active: false,
-  timer: 0,
-  listeners: [],
-  go(top) {
-    this.active = true;
-    scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "auto" : "smooth" });
-    this.armSettle();
-  },
-  armSettle() {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.settle(), 180);
-  },
-  settle() {
-    if (!this.active) return;
-    this.active = false;
-    clearTimeout(this.timer);
-    this.listeners.forEach((listener) => listener());
-  },
-  onSettle(listener) {
-    this.listeners.push(listener);
-  },
-};
-addEventListener("scroll", () => { if (scrollNav.active) scrollNav.armSettle(); }, { passive: true });
-addEventListener("scrollend", () => scrollNav.settle());
-// Any direct scrolling input hands control back to the reader immediately.
-for (const type of ["wheel", "touchstart"]) addEventListener(type, () => scrollNav.settle(), { passive: true });
-addEventListener("keydown", (event) => {
-  if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key) && !event.target.closest?.("[role=slider], [role=radiogroup]")) scrollNav.settle();
-});
+/* Native-pixel HGO view. Keep the focal point fixed while zooming through
+   the world and Europe crops, without tying zoom to the page's scroll. */
+async function initHgo() {
+  const response = await fetch("./assets/hgo-zoom.json");
+  if (!response.ok) return;
+  const { native, detail, focus, counts } = await response.json();
+  const section = document.querySelector("[data-hgo]");
+  const frame = section.querySelector(".hgo__stage");
+  const camera = section.querySelector("[data-camera]");
+  const slider = section.querySelector("input");
+  const zoom = section.querySelector("[data-zoom]");
+  const place = (selector, { x = 0, y = 0, width, height }) => {
+    Object.assign(section.querySelector(selector).style, {
+      left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px`,
+    });
+  };
+  place("[data-hgo-world]", native);
+  place("[data-hgo-detail]", detail);
+  section.querySelectorAll("[data-count]").forEach((node) => {
+    setText(node, counts[node.dataset.count].toLocaleString("en-US"));
+  });
+  const render = () => {
+    const width = frame.clientWidth, height = frame.clientHeight;
+    const fit = Math.min(width / native.width, height / native.height);
+    const scale = fit * (8 / fit) ** (slider.valueAsNumber / 100);
+    const axis = (size, length, point) => {
+      const offset = size / 2 - point * scale;
+      return length * scale <= size ? (size - length * scale) / 2 : Math.min(0, Math.max(size - length * scale, offset));
+    };
+    const x = axis(width, native.width, focus.x);
+    const y = axis(height, native.height, focus.y);
+    camera.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    section.classList.toggle("is-detail", scale > .5);
+    const value = `×${scale.toFixed(2)}`;
+    setText(zoom, value);
+    slider.setAttribute("aria-valuetext", value);
+  };
+  section.querySelector(".hgo__controls").hidden = false;
+  section.classList.add("is-ready");
+  section.querySelectorAll("[data-zoom-stop]").forEach((button) => button.addEventListener("click", () => {
+    slider.value = button.dataset.zoomStop;
+    render();
+  }));
+  slider.addEventListener("input", render);
+  new ResizeObserver(render).observe(frame);
+  render();
+}
 
-function initAnchors() {
+// The two halves of the 1939 capture have the same camera. Keep one
+// accessible image and use a clipped second view of it as the overlay.
+function initComparison() {
+  const root = document.querySelector("[data-compare]");
+  const slider = root.querySelector("input");
+  const image = root.querySelector("img");
+  function render() {
+    const value = slider.valueAsNumber;
+    root.style.setProperty("--split", value + "%");
+    slider.setAttribute("aria-valuetext", `${copy().countries} ${value}%, ${copy().factions} ${100 - value}%`);
+  }
+  root.querySelectorAll("[data-split]").forEach((button) => {
+    button.addEventListener("click", () => {
+      slider.value = button.dataset.split;
+      render();
+    });
+  });
+  slider.addEventListener("input", render);
+  document.addEventListener("landing:language", render);
+  const show = () => root.style.setProperty("--modes", `url("${image.src}")`);
+  if (image.complete) show();
+  else image.addEventListener("load", show, { once: true });
+  root.classList.add("is-ready");
+  render();
+}
+
+function initTour() {
+  const list = document.querySelector(".guide-list");
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+  // Let the first image's native lazy load bring in the rest of this gallery
+  // nearby. A hidden panel alone would remain unloaded until its first click.
+  const images = panels.map((panel) => panel.querySelector("img"));
+  const preload = () => images.forEach((image) => { image.loading = "eager"; });
+  if (images[0].complete) preload();
+  else images[0].addEventListener("load", preload, { once: true });
+  bindChoices(tabs, (index) => {
+    panels.forEach((panel, i) => { panel.hidden = index !== i; });
+  }, "aria-selected");
+  const orient = () => list.setAttribute("aria-orientation", stacked.matches ? "horizontal" : "vertical");
+  stacked.addEventListener("change", orient);
+  orient();
+}
+
+function initViewer() {
+  const viewer = document.querySelector("[data-viewer]");
+  if (!viewer.showModal) return;
+  document.querySelectorAll("[data-expand]").forEach((button) => {
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => {
+      const image = button.closest(".shot, .compare").querySelector("img").cloneNode();
+      image.loading = "eager";
+      viewer.querySelector("[data-picture]").replaceChildren(image);
+      setText(viewer.querySelector("figcaption"), image.alt);
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+}
+
+function initNavigation() {
+  const nav = document.querySelector(".nav");
+  const button = nav.querySelector("[data-menu]");
+  const menu = (open) => {
+    button.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+  };
+  button.addEventListener("click", () => {
+    const open = !nav.classList.contains("is-open");
+    menu(open);
+    if (open) nav.querySelector("nav a").focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      menu(false);
+      button.focus();
+    }
+  });
   document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey) return;
-    const target = document.getElementById(link.getAttribute("href").slice(1));
-    if (!target) return;
-    event.preventDefault();
-    history.replaceState(null, "", link.getAttribute("href"));
-    scrollNav.go(target.getBoundingClientRect().top + scrollY);
+    if (!nav.contains(event.target) || event.target.closest("a")) menu(false);
   });
-}
-
-/* ---------- Chapters 2–4: scroll-stepped controls ---------- */
-
-function chapterProgress(chapter) {
-  const rect = chapter.getBoundingClientRect();
-  return clamp01((innerHeight * 0.5 - rect.top) / Math.max(1, rect.height - innerHeight * 0.5));
-}
-
-// The page offset where a chapter's step sits in the middle of its scroll range.
-function stepScrollTop(chapter, index, count) {
-  const rect = chapter.getBoundingClientRect();
-  const span = Math.max(1, rect.height - innerHeight * 0.5);
-  return scrollY + rect.top - (innerHeight * 0.5 - ((index + 0.5) / count) * span);
-}
-
-// Radio groups: arrow keys move and select, as the ARIA pattern expects.
-function bindRadioKeys(buttons, select) {
-  buttons.forEach((button, index) => {
-    button.addEventListener("keydown", (event) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      const next = buttons[(index + step + buttons.length) % buttons.length];
-      next.focus();
-      select(buttons.indexOf(next));
-    });
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) menu(false);
   });
-}
-
-function initSteppedChapters(stage) {
-  const styleChapter = document.querySelector('[data-chapter="style"]');
-  const worldsChapter = document.querySelector('[data-chapter="worlds"]');
-  const styleButtons = [...styleChapter.querySelectorAll("[data-style-option]")];
-  const worldItems = [...worldsChapter.querySelectorAll("[data-world]")];
-  const worldButtons = worldItems.map((item) => item.querySelector(".world__pick"));
-  let styleStep = -1;
-  let worldStep = -1;
-
-  const showStyle = (index) => {
-    styleStep = index;
-    stage.setStyle(STYLES[index]);
-    styleButtons.forEach((button, i) => {
-      button.setAttribute("aria-checked", String(i === index));
-      button.tabIndex = i === index ? 0 : -1;
-    });
-  };
-  const showWorld = (index) => {
-    worldStep = index;
-    stage.setWorld(WORLDS[index]);
-    worldItems.forEach((item, i) => item.classList.toggle("is-active", i === index));
-    worldButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-  };
-  // A choice applies at once, then the page glides to where that step lives.
-  const chooseStyle = (index) => {
-    showStyle(index);
-    scrollNav.go(stepScrollTop(styleChapter, index, STYLES.length));
-  };
-  const chooseWorld = (index) => {
-    showWorld(index);
-    scrollNav.go(stepScrollTop(worldsChapter, index, WORLDS.length));
-  };
-  styleButtons.forEach((button, index) => button.addEventListener("click", () => chooseStyle(index)));
-  worldButtons.forEach((button, index) => button.addEventListener("click", () => chooseWorld(index)));
-  bindRadioKeys(styleButtons, chooseStyle);
-
-  return () => {
-    if (scrollNav.active) return;
-    const nextStyle = Math.min(STYLES.length - 1, Math.floor(chapterProgress(styleChapter) * STYLES.length));
-    if (nextStyle !== styleStep) showStyle(nextStyle);
-    const nextWorld = Math.min(WORLDS.length - 1, Math.floor(chapterProgress(worldsChapter) * WORLDS.length));
-    if (nextWorld !== worldStep) showWorld(nextWorld);
-  };
+  const update = () => nav.classList.toggle("is-scrolled", scrollY > 16);
+  addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 function initChapters(stage) {
   const chapters = [...document.querySelectorAll("[data-chapter]")];
-  const outro = document.querySelector('[data-chapter="outro"]');
-  const veil = document.querySelector("[data-stage-veil]");
-  return () => {
-    // The chapter under the middle of the screen owns the stage; computed from
-    // layout on each frame so it can never lag behind or race a click.
-    if (!scrollNav.active) {
-      const middle = innerHeight * 0.5;
-      const current = chapters.find((chapter) => {
-        const rect = chapter.getBoundingClientRect();
-        return rect.top <= middle && rect.bottom > middle;
-      });
-      if (current) stage.setMode(current.dataset.chapter);
-    }
-    // The stage fades to ink over the outro, so the HGO plate can rise out of the same darkness.
-    const rect = outro.getBoundingClientRect();
-    veil.style.opacity = clamp01((innerHeight - rect.top) / Math.max(1, rect.height)).toFixed(3);
-  };
-}
-
-/* ---------- HGO Atlas ---------- */
-
-async function initHgo() {
-  const meta = await fetch("./assets/hgo-zoom.json").then((response) => response.json());
-  const section = document.querySelector("[data-hgo]");
-  const stage = section.querySelector(".hgo__stage");
-  const camera = section.querySelector("[data-camera]");
-  const veil = section.querySelector("[data-hgo-veil]");
-  const steps = [...section.querySelectorAll("[data-step]")];
-  const counters = [...section.querySelectorAll("[data-count]")];
-  const zoomOut = section.querySelector("[data-zoom]");
-  const pxOut = section.querySelector("[data-px]");
-  const pyOut = section.querySelector("[data-py]");
-  const { native, detail, focus } = meta;
-  const placeImage = (image, src, box) => {
-    image.src = src;
-    Object.assign(image.style, { left: `${box.x}px`, top: `${box.y}px`, width: `${box.width}px`, height: `${box.height}px` });
-  };
-  placeImage(section.querySelector("[data-hgo-world]"), meta.world.src, { x: 0, y: 0, ...native });
-  placeImage(section.querySelector("[data-hgo-detail]"), detail.src, detail);
-  const centre = { x: detail.x + detail.width / 2, y: detail.y + detail.height / 2 };
-
-  // Native-pixel keyframes: the whole world, a slow push into Europe, then far enough
-  // in that the mod's own pixels show. Holds give each caption time to be read, and the
-  // plate ends on the pixels and fades out rather than snapping back.
-  function keyframes(width, height) {
-    const narrow = width < 760;
-    const fit = Math.max(width / native.width, height / native.height) * (narrow ? 1.6 : 1.05);
-    const detailScale = (width * (narrow ? 1.25 : 0.62)) / detail.width;
-    const world = { s: fit, x: narrow ? centre.x : native.width / 2, y: narrow ? centre.y + 140 : native.height * 0.46 };
-    const crop = { s: detailScale, x: centre.x, y: centre.y };
-    const pixel = { s: narrow ? 6 : 8, x: focus.x, y: focus.y };
-    return [
-      { at: 0.08, ...world },
-      { at: 0.42, ...crop },
-      { at: 0.52, ...crop },
-      { at: 0.8, ...pixel },
-    ];
-  }
-  function cameraAt(progress, frames) {
-    if (progress <= frames[0].at) return frames[0];
-    for (let index = 1; index < frames.length; index += 1) {
-      const a = frames[index - 1];
-      const b = frames[index];
-      if (progress > b.at) continue;
-      let t = easeInOut((progress - a.at) / (b.at - a.at));
-      if (reducedMotion) t = Math.round(t);
-      const s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * t);
-      const w = a.s === b.s ? t : (s - a.s) / (b.s - a.s);
-      return { s, x: a.x + (b.x - a.x) * w, y: a.y + (b.y - a.y) * w };
-    }
-    return frames[frames.length - 1];
-  }
-
-  function render(progress) {
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
-    const view = cameraAt(progress, keyframes(width, height));
-    const anchorX = width * (width < 760 ? 0.5 : 0.64);
-    const anchorY = height * (width < 760 ? 0.34 : 0.5);
-    camera.style.transform = `translate(${anchorX - view.x * view.s}px, ${anchorY - view.y * view.s}px) scale(${view.s})`;
-    section.dataset.detail = view.s > 0.5 ? "on" : "off";
-    veil.style.opacity = progress < 0.08 ? (1 - progress / 0.08).toFixed(3) : progress > 0.9 ? ((progress - 0.9) / 0.1).toFixed(3) : "0";
-    steps.forEach((step, index) => step.classList.toggle("is-active", index === (progress < 0.5 ? 0 : 1)));
-    const counted = reducedMotion ? 1 : smooth(clamp01((progress - 0.08) / 0.34));
-    const formatter = new Intl.NumberFormat(language === "zh" ? "zh-CN" : "en-US");
-    counters.forEach((node) => setText(node, formatter.format(Math.round(meta.counts[node.dataset.count] * counted))));
-    setText(zoomOut, `×${view.s < 1 ? view.s.toFixed(2) : view.s.toFixed(1)}`);
-    setText(pxOut, String(Math.round(view.x)));
-    setText(pyOut, String(Math.round(view.y)));
-  }
-
-  // The camera follows the scroll position through a short exponential ease, so each
-  // wheel notch becomes a glide instead of a jump in zoom.
-  let shown = null;
-  let target = 0;
-  let last = 0;
-  let gliding = false;
-  const glide = (now) => {
-    const dt = Math.min(64, now - last);
-    last = now;
-    shown += (target - shown) * (1 - Math.exp(-dt / 140));
-    if (Math.abs(target - shown) < 0.0005) shown = target;
-    render(shown);
-    gliding = shown !== target;
-    if (gliding) requestAnimationFrame(glide);
-  };
-  let renderedSize = "";
-  return () => {
-    const rect = section.getBoundingClientRect();
-    target = clamp01(-rect.top / Math.max(1, rect.height - innerHeight));
-    // The camera's scale and anchor come from the stage size, so a resize redraws it
-    // even when the scroll progress has not moved.
-    const size = `${stage.clientWidth}x${stage.clientHeight}`;
-    const resized = size !== renderedSize;
-    renderedSize = size;
-    // Off screen (or a jump past it), the camera snaps: nobody should see it glide in.
-    const offscreen = rect.bottom < 0 || rect.top > innerHeight;
-    if (shown === null || reducedMotion || offscreen) {
-      if (shown === target && !resized) return;
-      shown = target;
-      render(shown);
-      return;
-    }
-    if (resized && !gliding) render(shown);
-    if (!gliding && shown !== target) {
-      gliding = true;
-      last = performance.now();
-      requestAnimationFrame(glide);
-    }
-  };
-}
-
-/* ---------- Boot ---------- */
-
-function initReveal() {
-  const nodes = document.querySelectorAll("[data-reveal]");
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    nodes.forEach((node) => node.classList.add("is-in"));
-    return;
-  }
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-in");
-      observer.unobserve(entry.target);
-    }
-  }, { rootMargin: "0px 0px -10% 0px" });
-  nodes.forEach((node) => observer.observe(node));
-}
-
-function boot() {
-  document.documentElement.classList.add("js");
-  if (language !== "en") applyLanguage(language);
-  document.querySelector("[data-lang-toggle]").addEventListener("click", () => applyLanguage(language === "en" ? "zh" : "en"));
-  initReveal();
-  initAnchors();
-
-  const nav = document.querySelector(".nav");
-  const scrollWork = [() => nav.classList.toggle("is-scrolled", scrollY > innerHeight * 0.6)];
   let scheduled = false;
+  const update = () => {
+    scheduled = false;
+    const middle = innerHeight * (stacked.matches ? .69 : .5);
+    const active = chapters.find((item) => {
+      const rect = item.getBoundingClientRect();
+      return rect.top <= middle && rect.bottom > middle;
+    });
+    if (active) stage.setMode(active.dataset.chapter);
+  };
   const schedule = () => {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => {
-      scheduled = false;
-      scrollWork.forEach((work) => work());
-    });
+    requestAnimationFrame(update);
   };
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", schedule);
   document.addEventListener("landing:language", schedule);
+  update();
+}
 
-  fetch("./assets/history-scrubber.json")
-    .then((response) => response.json())
-    .then((data) => {
-      const stage = initStage(data);
-      initScrubber(stage);
-      initPaint(stage);
-      scrollWork.push(initChapters(stage), initSteppedChapters(stage));
-      scrollNav.onSettle(schedule);
-      schedule();
+function drawStars() {
+  const canvas = document.querySelector("[data-sky]");
+  const context = canvas.getContext("2d");
+  const paint = () => {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    const scale = Math.min(devicePixelRatio, 2);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    context.scale(scale, scale);
+    let seed = 1936;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (let i = 0; i < width * height / 780; i++) {
+      const x = width * random(), y = height * random();
+      const r = .3 + random() ** 5 * .95;
+      context.fillStyle = i % 4 ? "#a5c5ec" : "#ffe3b7";
+      context.globalAlpha = (.18 + random() * .78) * Math.min(1, x / width + .2);
+      context.beginPath();
+      context.arc(x, y, r, 0, Math.PI * 2);
+      context.fill();
+      if (i % 78 === 0) {
+        context.globalAlpha *= .6;
+        context.fillRect(x - 3, y, 6, .7);
+        context.fillRect(x, y - 4, .7, 8);
+      }
+    }
+  };
+  new ResizeObserver(paint).observe(canvas);
+}
+
+function boot() {
+  document.documentElement.classList.add("js");
+  const story = document.querySelector("[data-story]");
+  if (language !== "en") applyLanguage(language);
+  document.querySelector("[data-lang-toggle]").addEventListener("click", () => {
+    applyLanguage(language === "en" ? "zh" : "en");
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", language);
+      history.replaceState(null, "", url);
+    }
+  });
+  const describeIcons = () => {
+    for (const control of document.querySelectorAll(".round[aria-label], [download][aria-label]")) {
+      control.title = control.getAttribute("aria-label");
+    }
+  };
+  describeIcons();
+  document.addEventListener("landing:language", describeIcons);
+  initNavigation();
+  initComparison();
+  initTour();
+  initViewer();
+  drawStars();
+  initHgo().catch((error) => console.warn("HGO preview unavailable", error));
+
+  const globe = initGlobe(story, reducedMotion);
+  let stage, current = 0;
+  const timeline = initScrubber((position) => {
+    current = position;
+    globe?.setPosition(position);
+    stage?.setPosition(position);
+  });
+  bindGlobeLinks(story, globe, timeline.selectYear);
+  const mapReady = fetch("./assets/history-scrubber.json")
+    .then((response) => {
+      if (!response.ok) throw new Error(`Map fetch failed (${response.status})`);
+      return response.json();
     })
-    .catch((error) => console.warn("Map data unavailable", error));
-  initHgo()
-    .then((update) => { scrollWork.push(update); schedule(); })
-    .catch((error) => console.warn("HGO plate unavailable", error));
-  schedule();
+    .then((data) => {
+      stage = initStage(data);
+      stage.setPosition(current);
+      initPaint(stage);
+      initWorlds(stage);
+      story.classList.add("map-ready");
+      initChapters(stage);
+    })
+    .catch((error) => {
+      console.warn("Map data unavailable", error);
+      story.classList.add("map-unavailable");
+      if (story.classList.contains("globe-unavailable")) story.dataset.projection = "poster";
+      else if (story.dataset.projection === "map") story.querySelector('[data-projection-option="globe"]').click();
+      story.querySelector("[data-map-status]").hidden = false;
+      for (const pick of story.querySelectorAll(".world__pick")) pick.disabled = true;
+      story.querySelector("[data-projections]").hidden = true;
+    });
+  // On a slow connection, keep the date and editor link in sync with the
+  // first visible frame. Manual year selection still works while loading.
+  (globe?.ready ?? mapReady).then(timeline.start);
 }
 
 boot();
