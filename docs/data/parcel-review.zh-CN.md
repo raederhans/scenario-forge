@@ -63,6 +63,21 @@
 
 开局方案使用当前剧本的归属表。其余三套按旧方案和战后形势在现有地块上近似复原。配色只涉及法国和勃艮第的开局地块，保留第三国地块、外交关系和核心。具体成员见[变体规则](../../data/scenario-rules/tno_1962.burgundy.json)。
 
+## 本轮拆分数量
+
+下表只统计被拆开的原地块及其对应的新地块。只移动边线的市区、改名和政权归属调整都不计入增量。各行是独立的地图版本，同一片土地会在不同版本重复出现。
+
+| 地图 | 原地块 | 拆分后 | 净增 |
+| --- | ---: | ---: | ---: |
+| TNO 1962 | 51 | 129 | 78 |
+| 1936 | 37 | 93 | 56 |
+| 1939 | 37 | 93 | 56 |
+| 俄国内战 1919 | 33 | 85 | 52 |
+| 现代世界 | 41 | 101 | 60 |
+| 空白底图 | 41 | 101 | 60 |
+
+外满洲的 3 块变 10 块只计入 TNO 1962 一行。海参崴一带的 1 块变 5 块已经包含在这 10 块中。
+
 ## 资料口径
 
 - 开局以仓库的 TNO 1.10.0c 州、胜利点和国家表为准。对读 [Manchuria](https://tno.wiki.gg/wiki/Empire_of_Manchuria)、[Russia](https://tno.wiki.gg/wiki/Russia)、[Orenburg](https://tno.wiki.gg/wiki/Orenburg_Communes)、[Ural League](https://tno.wiki.gg/wiki/Ural_League)、[Bashkortostan](https://tno.wiki.gg/wiki/Republic_of_Bashkortostan)、[Zlatoust](https://tno.wiki.gg/wiki/Zlatoust) 与 [Franco-Burgundian War](https://the-new-order-last-days-of-europe.fandom.com/wiki/Franco-Burgundian_War)。不同发行版存在差异。内部切线是为涂色绘制的近似边界。
@@ -83,12 +98,16 @@ python tools/build_rcw_districts.py --check
 python tools/refresh_scenario_places.py --check
 python tools/build_tno_burgundy_variants.py --check
 python tools/build_tno_unification.py --check
+python tools/build_defense_line_presets.py --check
+python -m unittest tests.test_tno_unification_identities
 python tools/apply_tno_regional_presets.py --check
 python tools/repair_scenario_capitals.py --scenario-id tno_1962 --dry-run
 ```
 
 修改边界时，先按剧本核对归属，再在相应版本的合并后底图上运行 `refine_political_boundaries.py --write`。单独更新 TNO 可附加 `--scope tno_1962`。脚本保留旧编号与子地块的对应表，重绑城市和驻军。已完成拆分的母块不会重复切割。修改已有切线时，要从对应拆分之前的几何重放。
 
-接着更新大区、城镇、胜利点、疆界变体和统一选项。新增子地块后依次运行 `apportion_subdivided_population.py --write`、`register_population_spatial_assets.py`、`build_country_profile_weights.py` 和 `build_scenario_country_stats.py`。这些脚本都在 `tools/` 下。最后按[下游刷新工具](../../tools/refresh_political_feature_merge_downstream.py)逐个重建受影响剧本的拾取栅格、示例工程和首页插图，再检查数据目录及剧本契约。
+接着更新大区、城镇、胜利点、疆界变体和统一选项。国界变化后用 [防线工具](../../tools/build_defense_line_presets.py)重新生成防线。首都更换后还要同步[统一路线中的首都候选](../../tools/build_tno_unification_identities.py)。
+
+新增子地块后依次运行 `apportion_subdivided_population.py --write`、`register_population_spatial_assets.py`、`build_country_profile_weights.py` 和 `build_scenario_country_stats.py`。这些脚本都在 `tools/` 下。最后按[下游刷新工具](../../tools/refresh_political_feature_merge_downstream.py)逐个重建受影响剧本的拾取栅格、示例工程和首页插图，再检查数据目录及剧本契约。
 
 [点选测试](../../tests/e2e/tno_paint_parcels.spec.js)用鼠标分别涂明斯克市区及五个邻区、彼得大帝湾的五个地块，逐次核对改变的地块编号。[勃艮第测试](../../tests/e2e/tno_burgundy_borders.spec.js)在国家界面切换方案，检查两侧配色和撤销。
