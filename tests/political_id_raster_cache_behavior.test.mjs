@@ -61,3 +61,77 @@ test("RLE round trips unsigned codes and preserves exact edge arrays and float b
   assert.equal(tile.edgeWeights, edgeWeights);
   assert.deepEqual(new Uint32Array(tile.edgeWeights.buffer), Uint32Array.of(0x80000000, 0x3e800000, 0x7fc01234));
 });
+
+test("repeated LRU pressure does not repeatedly scan tiles whose encoding cannot fit", () => {
+  const cache = createPoliticalIdRasterCache({ maxBytes: 192 * 1024 });
+  const layout = { ...descriptor, width: 34, height: 34 };
+  const count = 350;
+  for (let index = 0; index < count; index++) {
+    const tile = filledTile(0, layout.width * layout.height);
+    if (index % 3 === 0) {
+      for (let j = 0; j < tile.codes.length; j += 21) tile.codes[j] = 1;
+    }
+    assert.equal(cache.set(String(index), tile, layout), true);
+    assert.ok(cache.getStats().cpuBytes <= cache.maxBytes);
+  }
+  const { compressionAttempts, compressedPayloads } = cache.getCompressionStats();
+  assert.ok(compressedPayloads > 0);
+  assert.ok(compressionAttempts <= count * 2, "scan at most once to size and once to encode each tile");
+  assert.ok(cache.getStats().evictions > 0);
+  const { tileCount, evictions } = cache.getStats();
+  assert.deepEqual(cache.entries().map(([key]) => key),
+    Array.from({ length: tileCount }, (_, i) => String(evictions + i)));
+  assert.ok(cache.getTransientStats().peakCpuBytes <= cache.maxBytes);
+});
+
+test("compression retries respect writable arrays and never encode using a stale run count", () => {
+  const cache = createPoliticalIdRasterCache({ maxBytes: 516 });
+  const first = filledTile(1, 62);
+  for (let i = 0; i < first.codes.length; i += 2) first.codes[i] = 2;
+  const target = filledTile(3);
+  const held = target.codes;
+  held.fill(4, 32);
+  cache.set("first", first, descriptor);
+  cache.set("target", target, descriptor);
+  // The 16-byte RLE for target cannot fit in the 12 bytes remaining.
+  cache.set("next", filledTile(5, 32), descriptor);
+  assert.equal(cache.peek("first"), undefined);
+  held.fill(6, 48);
+  const expected = held.slice();
+  cache.set("last", filledTile(7), descriptor);
+  assert.equal(cache.getCompressionStats().compressedPayloads, 1);
+  assert.deepEqual(cache.get("target").codes, expected);
+  assert.ok(cache.getStats().cpuBytes <= cache.maxBytes);
+});
+
+test("reading an uncompressed tile allows a smaller encoding after an in-place edit", () => {
+  const cache = createPoliticalIdRasterCache({ maxBytes: 284 });
+  const first = filledTile(1, 4);
+  first.codes[1] = 0;
+  const target = filledTile(3);
+  target.codes.fill(4, 32);
+  cache.set("first", first, descriptor);
+  cache.set("target", target, descriptor);
+  cache.set("next", filledTile(5, 4), descriptor);
+  cache.peek("target").codes.fill(9);
+  cache.set("last", filledTile(7, 32), descriptor);
+  assert.equal(cache.peek("target"), target);
+  assert.deepEqual(target.codes, new Uint32Array(64).fill(9));
+  assert.ok(cache.getStats().cpuBytes <= cache.maxBytes);
+});
+
+test("shared tiles charge each alias and retain the most recent one across decode pressure", () => {
+  const cache = createPoliticalIdRasterCache({ maxBytes: 540 });
+  const tile = filledTile(8);
+  cache.set("older", tile, descriptor);
+  cache.set("newer", tile, descriptor);
+  const other = filledTile(3);
+  for (let i = 0; i < other.codes.length; i += 2) other.codes[i] = 0;
+  cache.set("other", other, descriptor);
+  assert.equal(cache.getStats().cpuBytes, 2 * 4 + 256);
+  assert.deepEqual(cache.get("newer").codes, new Uint32Array(64).fill(8));
+  assert.ok(cache.getStats().cpuBytes <= cache.maxBytes);
+  assert.equal(cache.get("newer"), tile);
+  assert.equal(cache.get("older"), undefined);
+  assert.ok(cache.getTransientStats().peakCpuBytes <= cache.maxBytes);
+});

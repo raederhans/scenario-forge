@@ -651,6 +651,7 @@ let politicalIdRasterRuntimeOwner = null;
 let tnoRasterSceneOwner = null;
 let politicalWorldBaseOwner = null;
 let tnoRasterSceneFailure = "";
+let politicalRasterUnavailable = "";
 let politicalPassUsesDirectScene = false;
 let politicalEntriesInvalidationEpoch = 0;
 let waterPreparationInvalidationEpoch = 0;
@@ -1618,6 +1619,8 @@ function getBathymetryTextureRuntime() {
     createCanvas: (width, height) => Object.assign(document.createElement("canvas"), { width, height }),
     getProjection: () => rendererSurfaceHost.getProjection(),
     getProjectionGeneration: () => getProjectionGeometryGeneration(rendererSurfaceHost.getProjection()),
+    yieldControl: yieldToMain,
+    onCpuSurfaceReady: () => requestRendererRender("bathymetry-cpu-ready"),
     onAssetsChanged: (reason) => {
       publishBathymetryTextureState(bathymetryTextureRuntime.getState());
       // Tiles only refine the ocean surface; scenario water samples it from the background pass.
@@ -1640,6 +1643,41 @@ function syncBathymetryTextureScenario() {
 function isWaterPatternSourceReady() {
   if (!usesOceanSurfacePattern(runtimeState, getOceanStyleConfig())) return false;
   return !!getRenderPassCacheState().canvases?.background && !!getPassReferenceTransform("background");
+}
+
+function prepareBathymetryCanvasPass() {
+  if (!bathymetryTextureRuntime?.isCpu() || exportRenderInProgress || !runtimeState.firstVisibleFramePainted
+    || runtimeState.renderPhase !== RENDER_PHASE_IDLE) return null;
+  const oceanStyle = getOceanStyleConfig();
+  if (!usesOceanBathymetry(runtimeState, oceanStyle) || oceanStyle.opacity <= 0) {
+    bathymetryTextureRuntime.cancelCpuPreparation();
+    return null;
+  }
+  const { k, x, y } = runtimeState.zoomTransform || globalThis.d3.zoomIdentity;
+  const { dpr, sceneGeneration, width, height } = runtimeState;
+  const layout = getRenderPassLayout("background");
+  // Canvas may narrow the individual translation/scale operands to floats.
+  // Use the actual transform so a fractional zoom still hits the prepared image.
+  const context = rendererSurfaceHost.getContext();
+  if (!context) return null;
+  let transform;
+  context.save();
+  try {
+    setPassTransform(context, { k, x, y }, layout);
+    transform = context.getTransform();
+  } finally {
+    context.restore();
+  }
+  return bathymetryTextureRuntime.prepareCpuSurface({
+    width: layout.pixelWidth, height: layout.pixelHeight, oceanStyle, transform,
+    baseRgb: globalThis.d3.rgb(getOceanBaseFillColor()),
+    isCurrent: () => {
+      const view = runtimeState.zoomTransform || globalThis.d3.zoomIdentity;
+      return runtimeState.renderPhase === RENDER_PHASE_IDLE && runtimeState.sceneGeneration === sceneGeneration
+        && runtimeState.dpr === dpr && runtimeState.width === width && runtimeState.height === height
+        && view.k === k && view.x === x && view.y === y;
+    },
+  });
 }
 
 function drawBathymetryTexture(oceanStyle) {
@@ -3165,9 +3203,10 @@ const getContextPassOrchestratorOwner = lazyOwner(() => createContextPassOrchest
 }));
 
 function getPoliticalIdRasterEligibilityReason() {
-  return getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,
+  const reason = getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,
     debugMode, firstVisible: runtimeState.firstVisibleFramePainted,
     scenarioId: runtimeState.activeScenarioId });
+  return reason === "eligible" && politicalRasterUnavailable ? politicalRasterUnavailable : reason;
 }
 
 function isPoliticalIdRasterSelected() { return getPoliticalIdRasterEligibilityReason() === "eligible"; }
@@ -3183,10 +3222,8 @@ export function setPoliticalIdRasterTrialEnabled(enabled) {
   resetPoliticalRasterPolicy();
 }
 
-function resetPoliticalRasterPolicy() {
-  labelsRuntime.cancelCityPreparation();
-  borderCanvasPreparationOwner?.clear();
-  physicalViewportCacheOwner?.clear();
+function releasePoliticalRasterOwners(unavailable = "") {
+  politicalRasterUnavailable = unavailable;
   politicalIdRasterRuntimeOwner?.dispose();
   politicalIdRasterRuntimeOwner = null;
   politicalWorldBaseOwner?.dispose();
@@ -3196,9 +3233,16 @@ function resetPoliticalRasterPolicy() {
   tnoRasterSceneFailure = "";
   politicalPassUsesDirectScene = false;
   politicalIdRasterActivationKey = "";
+}
+
+function resetPoliticalRasterPolicy() {
+  labelsRuntime.cancelCityPreparation();
+  borderCanvasPreparationOwner?.clear();
+  physicalViewportCacheOwner?.clear();
+  releasePoliticalRasterOwners();
   invalidateRenderPasses(["political"], "political-id-raster-preference");
   requestRendererRender("political-id-raster-preference", { visual: true });
-  publishPoliticalIdRasterStatus(getPoliticalIdRasterDiagnostics());
+  publishCurrentPoliticalRasterStatus();
 }
 
 function isTnoRasterSceneSelected() {
@@ -3264,10 +3308,8 @@ function getTnoRasterSceneOwner() {
           getCachedPassCompositorOwner().getPassCoverage(name, transform), width, height));
       },
     },
-    onContextLost: () => {
-      tnoRasterSceneFailure = "webgl-context-lost";
-      politicalIdRasterRuntimeOwner?.dispose();
-      politicalIdRasterRuntimeOwner = null;
+    onContextLost: (reason) => {
+      releasePoliticalRasterOwners(reason);
       invalidateRenderPasses(["political"], "scene-context-lost");
       requestRendererRender("scene-context-lost", { visual: true });
     },
@@ -3297,6 +3339,8 @@ function getPoliticalWorldBaseOwner() {
     },
     createGpu: () => getTnoRasterSceneOwner().createWorldBaseGpu(),
     onReady: () => {
+      // This upload can finish after the last visible scene has gone idle.
+      tnoRasterSceneOwner?.scheduleMemoryCheck();
       if (runtimeState.renderPhase !== RENDER_PHASE_IDLE) requestRendererRender("political-world-base-ready");
     },
   });
@@ -3742,6 +3786,7 @@ const getRenderPipelinePassesOwner = lazyOwner(() => createRenderPipelinePassesO
     setPassReferenceTransform,
     getPassCoverage: (passName, transform) => getCachedPassCompositorOwner().getPassCoverage(passName, transform),
     prepareRenderPassAsync: (passName) => {
+      if (passName === "background") return prepareBathymetryCanvasPass();
       if (passName === "political") {
         if (!exportRenderInProgress && isTnoRasterSceneSelected()) return getPoliticalIdRasterRuntimeOwner().prepareSource();
         return getGeometryRasterRuntimeOwner().preparePolitical({ force: true });
@@ -5895,6 +5940,13 @@ function setDebugMode(modeName) {
   }
 }
 
+function setPassTransform(targetContext, transform, layout) {
+  targetContext.setTransform(runtimeState.dpr, 0, 0, runtimeState.dpr, 0, 0);
+  targetContext.translate(Number(layout?.offsetX || 0), Number(layout?.offsetY || 0));
+  targetContext.translate(transform.x, transform.y);
+  targetContext.scale(transform.k, transform.k);
+}
+
 function prepareTargetContext(
   targetContext,
   transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity,
@@ -5904,18 +5956,13 @@ function prepareTargetContext(
   const width = targetContext.canvas.width;
   const height = targetContext.canvas.height;
   const normalized = cloneZoomTransform(transform);
-  const offsetX = Number(layout?.offsetX || 0);
-  const offsetY = Number(layout?.offsetY || 0);
   targetContext.setTransform(1, 0, 0, 1, 0, 0);
   targetContext.clearRect(0, 0, width, height);
   targetContext.globalCompositeOperation = "source-over";
   targetContext.globalAlpha = 1;
   targetContext.shadowBlur = 0;
   targetContext.filter = "none";
-  targetContext.setTransform(runtimeState.dpr, 0, 0, runtimeState.dpr, 0, 0);
-  targetContext.translate(offsetX, offsetY);
-  targetContext.translate(normalized.x, normalized.y);
-  targetContext.scale(normalized.k, normalized.k);
+  setPassTransform(targetContext, normalized, layout);
   return normalized.k;
 }
 
@@ -6035,6 +6082,7 @@ const getExactAfterSettleScheduler = lazyOwner(() => createExactAfterSettleSched
   getRenderPassCacheState,
   getRenderPipelinePassesOwner,
   prepareRenderPassAsync: (passName) => {
+    if (passName === "background") return prepareBathymetryCanvasPass();
     if (passName === "political") {
         if (!exportRenderInProgress && isTnoRasterSceneSelected()) return getPoliticalIdRasterRuntimeOwner().prepareSource();
         return getGeometryRasterRuntimeOwner().preparePolitical({ force: true });
@@ -10740,8 +10788,19 @@ function blitCompositeBufferToMain(bufferCanvas) {
   rendererSurfaceHost.getContext().globalCompositeOperation = "source-over";
 }
 
+function recoverPoliticalCanvas(reason, transform) {
+  // A staged direct pass has no 2D backing. Rebuild it in this same paint so
+  // a rejected upload cannot leave the user looking at a previous camera.
+  releasePoliticalRasterOwners(reason);
+  invalidateRenderPasses(["political"], "scene-vector-recovery");
+  renderPassToCache("political", drawPoliticalPass, transform, {});
+}
+
 function composeCachedPasses(passNames, currentTransform = runtimeState.zoomTransform || globalThis.d3.zoomIdentity) {
   if (!rendererSurfaceHost.getContext()?.canvas) return false;
+  if (!exportRenderInProgress && isTnoRasterSceneSelected() && politicalIdRasterRuntimeOwner?.getStatus().failed) {
+    recoverPoliticalCanvas("producer-error", currentTransform);
+  }
   if (!exportRenderInProgress && isTnoRasterSceneSelected()) {
     const scene = getTnoRasterSceneOwner();
     if (scene.preparePublication?.(currentTransform) === false) {
@@ -10751,14 +10810,20 @@ function composeCachedPasses(passNames, currentTransform = runtimeState.zoomTran
     const staged = politicalIdRasterRuntimeOwner?.getPublicationState().stagedPending;
     if (staged && !politicalIdRasterRuntimeOwner.publishDirectFrame()) {
       scene.cancelPublicationPreparation?.();
-      invalidateRenderPasses(["political"], "scene-candidate-rejected");
-      if (politicalIdRasterRuntimeOwner.getPublicationState().stagedRejectionReason === "stale-candidate") {
-        queueMicrotask(() => requestRendererRender("scene-candidate-rejected"));
+      const owner = politicalIdRasterRuntimeOwner;
+      const rejection = owner.getPublicationState().stagedRejectionReason;
+      if (["stale-candidate", "stale-gpu-candidate", "gpu-capacity-retry"].includes(rejection)) {
+        invalidateRenderPasses(["political"], "scene-candidate-rejected");
+        // The current render request is still being consumed. Schedule the
+        // retry after it completes, only if the same producer is still live.
+        queueMicrotask(() => {
+          if (owner === politicalIdRasterRuntimeOwner) requestRendererRender("scene-candidate-rejected");
+        });
+        scene.present(currentTransform, { refresh: false, holdPartialUntilExact: true });
+        return false;
       }
-      tnoRasterSceneOwner?.present(currentTransform, { refresh: false, holdPartialUntilExact: true });
-      return false;
-    }
-    if (getTnoRasterSceneOwner().present(currentTransform)) {
+      recoverPoliticalCanvas(rejection || "scene-unavailable", currentTransform);
+    } else if (scene.present(currentTransform)) {
       politicalPassUsesDirectScene = true;
       exactCompositeReuseOwner?.invalidate();
       getRenderCacheOwner().releaseObsoleteSceneSurfaces({ directPolitical: true });
@@ -10777,7 +10842,9 @@ function composeCachedPasses(passNames, currentTransform = runtimeState.zoomTran
     // preparation, rebuild that pass through the existing producer before using
     // the 2D compositor; never present a blank political layer as a fallback.
     if (politicalPassUsesDirectScene) {
-      tnoRasterSceneFailure = tnoRasterSceneOwner.getPresentationState().fallbackReason || "scene-unavailable";
+      const reason = scene.getPresentationState().fallbackReason || "scene-unavailable";
+      if (reason === "gpu-budget" || reason.startsWith("render-failed:")) recoverPoliticalCanvas(reason, currentTransform);
+      else tnoRasterSceneFailure = reason;
     }
   }
   if (!exportRenderInProgress) tnoRasterSceneOwner?.clear();
@@ -11086,6 +11153,7 @@ function renderExportPassesToCanvas(passNames, { pixelRatio = null } = {}) {
     }
     const result = composeRenderPassesToTarget(exportContext, passNames, transform, { requireAllPasses: true });
     if (!result.ok) throw new Error(`Export composition failed: ${result.reason}.`);
+    assertBathymetryDetailReadyForExport(passNames);
   } finally {
     const exportCache = runtimeState.renderPassCache;
     commitRenderPassCacheState(runtimeState, visibleCache);
@@ -11095,13 +11163,13 @@ function renderExportPassesToCanvas(passNames, { pixelRatio = null } = {}) {
     getRenderCacheOwner().syncSurfaceResourceAccounting();
     exportRenderInProgress = previousExportState;
   }
-  assertBathymetryDetailReadyForExport(passNames);
   return exportCanvas;
 }
 
 // The background pass drew overview depth where detail tiles were still loading.
 function assertBathymetryDetailReadyForExport(passNames) {
-  if (!passNames.includes("background") || !bathymetryTextureRuntime?.hasPendingDetail()) return;
+  if (!passNames.includes("background")
+    || !bathymetryTextureRuntime?.hasPendingDetail(getRenderPassCacheState().canvases?.background)) return;
   // An inactive style skips the texture runtime, so its pending flag can be stale.
   const oceanStyle = getOceanStyleConfig();
   if (!doesOceanStyleRequireBathymetry(oceanStyle) || !(oceanStyle.opacity > 0)) return;
@@ -11675,12 +11743,17 @@ function render() {
     politicalIdRasterActivationKey = rasterActivation;
     // Preserve the current native frame while the initial assets load. The
     // producer invalidates this pass when complete coverage becomes available.
-    if (rasterActivation) getPoliticalIdRasterRuntimeOwner().prepare();
+    if (rasterActivation && isTnoRasterSceneSelected() && !getTnoRasterSceneOwner().prepareSurface()) {
+      // Use the complete vector navigation pipeline, including the worker
+      // and its overview, until the next scene or explicit mode change.
+      releasePoliticalRasterOwners("gpu-unavailable");
+      invalidateRenderPasses(["political"], "scene-gpu-unavailable");
+    } else if (rasterActivation) getPoliticalIdRasterRuntimeOwner().prepare();
     else invalidateRenderPasses(["political"], "political-id-raster-activation");
   }
   drawCanvas();
   renderViewportMapTitles(rendererSurfaceHost.getMapContainer()?.querySelector("#mapTitleCanvas"), runtimeState);
-  publishPoliticalIdRasterStatus(getPoliticalIdRasterDiagnostics());
+  publishCurrentPoliticalRasterStatus();
   if (runtimeState.renderPhase === RENDER_PHASE_IDLE) {
     scheduleHitCanvasBuildIfNeeded();
   }
@@ -13128,7 +13201,7 @@ function initMap({
   suppressRender = false,
   interactionLevel = "full",
   deferInteractionInfrastructure = false,
-  deferStaticMeshesUntilSetMapData = false,
+  initializeMapData = false,
 } = {}) {
   if (!globalThis.d3) {
     console.error("D3 is required for map renderer.");
@@ -13186,29 +13259,31 @@ function initMap({
 
   const shouldDeferInteractionInfrastructure =
     deferInteractionInfrastructure || interactionLevel === "readonly-startup";
-  buildRuntimePoliticalMeta();
-  setCanvasSize();
-  if (!shouldDeferInteractionInfrastructure) {
-    buildIndex();
+  if (initializeMapData) {
+    // Bootstrap has the base data already. The data transaction fits the
+    // projection and builds its indexes. initZoom below installs the camera.
+    setMapData({ suppressRender: true, resetZoom: false, interactionLevel, deferInteractionInfrastructure });
   } else {
-    runtimeState.deferHitCanvasBuild = true;
-    setInteractionInfrastructureState("deferred-startup", {
-      ready: false,
-      inFlight: false,
-    });
-  }
-  // The main startup path calls setMapData synchronously before its first render.
-  // Let that transaction build static/dynamic borders once after its state reset.
-  if (!(suppressRender && deferStaticMeshesUntilSetMapData)) {
+    buildRuntimePoliticalMeta();
+    setCanvasSize();
+    if (!shouldDeferInteractionInfrastructure) {
+      buildIndex();
+    } else {
+      runtimeState.deferHitCanvasBuild = true;
+      setInteractionInfrastructureState("deferred-startup", {
+        ready: false,
+        inFlight: false,
+      });
+    }
     rebuildStaticMeshes();
     invalidateBorderCache();
     updateDynamicBorderStatusUI();
+    fitProjection({ skipSpatialIndex: shouldDeferInteractionInfrastructure });
   }
-  fitProjection({ skipSpatialIndex: shouldDeferInteractionInfrastructure });
   getZoomInteractionLifecycleOwner().initZoom();
   getMapInteractionEventBindingOwner().bindEvents();
   runtimeState.getViewportGeoBoundsFn = getViewportGeoBounds;
-  if (!shouldDeferInteractionInfrastructure) {
+  if (!initializeMapData && !shouldDeferInteractionInfrastructure) {
     setInteractionInfrastructureState("ready", {
       ready: true,
       inFlight: false,
@@ -13231,14 +13306,7 @@ function resetRendererTransactionState({
 } = {}) {
   labelsRuntime.reset();
   contextLayerRenderScheduler.reset();
-  politicalIdRasterRuntimeOwner?.dispose();
-  politicalIdRasterRuntimeOwner = null;
-  politicalWorldBaseOwner?.dispose();
-  politicalWorldBaseOwner = null;
-  tnoRasterSceneOwner?.dispose();
-  tnoRasterSceneOwner = null;
-  tnoRasterSceneFailure = "";
-  politicalPassUsesDirectScene = false;
+  releasePoliticalRasterOwners();
   disposePaintContoursIfCreated();
   politicalBorderRuntimeOwner?.dispose();
   return getRendererTransactionResetOwner().resetRendererTransactionState({
@@ -13538,6 +13606,7 @@ export { RENDER_PASS_NAMES } from "./map_renderer/render_pass_catalog.js";
 // Read existing owners only: observing completion must never schedule work.
 export function getRendererAsyncWorkStatus() {
   return {
+    bathymetryPending: !!bathymetryTextureRuntime?.hasCpuSurfacePending(),
     geometryPendingCount: (geometryRasterRuntimeOwner?.getPendingWorkCount() || 0)
       + (politicalIdRasterRuntimeOwner?.getPendingWorkCount() || 0),
     borderScheduled: (staticBorderMeshLifecycle?.hasPendingWork() || hasPendingPaintContourWork()) || false,
@@ -13545,26 +13614,36 @@ export function getRendererAsyncWorkStatus() {
   };
 }
 
-export function getPoliticalIdRasterDiagnostics(options) {
+function resolvePoliticalRasterStatus(current, passes, policy) {
   const reason = getPoliticalIdRasterEligibilityReason();
+  return { ...policy, selected: reason === "eligible", actualBackend: passes?.lastBackend || "none",
+    failed: current?.failed, sceneKey: current?.sceneKey,
+    displayState: reason === "off" ? "off" : reason !== "eligible" ? "fallback" : current?.displayState || "preparing",
+    reason: reason === "eligible" ? current?.reason || "awaiting-render" : reason };
+}
+
+function publishCurrentPoliticalRasterStatus() {
+  const status = resolvePoliticalRasterStatus(politicalIdRasterRuntimeOwner?.getStatus(),
+    politicalPassOrchestratorOwner?.getDiagnostics(), readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }));
+  publishPoliticalIdRasterStatus(status, getPoliticalIdRasterDiagnostics);
+}
+
+export function getPoliticalIdRasterDiagnostics(options) {
   const current = politicalIdRasterRuntimeOwner?.getDiagnostics(options);
   const policy = readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId });
   const passes = politicalPassOrchestratorOwner?.getDiagnostics() || {};
-  return { ...current, ...policy, passes, asyncWork: getRendererAsyncWorkStatus(),
+  return { ...current, ...resolvePoliticalRasterStatus(current, passes, policy), passes, asyncWork: getRendererAsyncWorkStatus(),
     canvasResources: getRenderCacheOwner().getSurfaceDiagnostics(),
     scene: { active: false, frames: 0, textureUploads: 0, bytes: 0,
-      ...tnoRasterSceneOwner?.getDiagnostics(options), failure: tnoRasterSceneFailure,
+      ...tnoRasterSceneOwner?.getDiagnostics(options), failure: politicalRasterUnavailable || tnoRasterSceneFailure,
       worldBase: politicalWorldBaseOwner?.getStats() || null,
       borderCanvas: borderCanvasPreparationOwner?.getStats(),
       physicalCanvas: { ...physicalViewportCacheOwner?.getStats(), fullWorld: false, pending: !!physicalViewportCacheOwner?.getPendingPromise() } },
     waterPreparation: scenarioRegionOverlayRenderOwner?.getPreparationDiagnostics(),
     borderPreparation: { pending: !!borderPathPreparationJob || !!borderCanvasPreparationOwner?.getPendingPromise(), revision: borderPathPreparationJob?.revision ?? null,
       failedRevision: borderPathPreparationFailedRevision, ...borderPathPreparationStats },
-    actualBackend: passes.lastBackend || "none", sourceCoverage: policy.persistent ? "complete-display-v1" : "fine",
-    runtimeVersion: "tno-resident-gpu-scene-v1", selected: reason === "eligible",
-    pending: current?.pending || 0,
-    displayState: reason === "off" ? "off" : reason !== "eligible" ? "fallback" : current?.displayState || "preparing",
-    reason: reason === "eligible" ? current?.reason || "awaiting-render" : reason };
+    sourceCoverage: policy.persistent ? "complete-display-v1" : "fine",
+    runtimeVersion: "tno-resident-gpu-scene-v1", pending: current?.pending || 0 };
 }
 
 export async function capturePoliticalIdRasterAssets() {

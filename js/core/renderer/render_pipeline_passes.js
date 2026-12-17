@@ -13,7 +13,7 @@ export function preflightPrivateRenderPasses(definitions, {
 }) {
   let preparationPending = false;
   for (const [passName] of definitions) {
-    if (!["political", "physicalBase", "contextScenario", "contextMarkers", "borders", "labels"].includes(passName)
+    if (!["background", "political", "physicalBase", "contextScenario", "contextMarkers", "borders", "labels"].includes(passName)
       || !shouldPrepare(passName)) continue;
     if (!beforePrepare(passName)) return null;
     try {
@@ -229,7 +229,7 @@ export function createRenderPipelinePassesOwner({
     ) {
       return;
     }
-    if ((passName === "physicalBase" || passName === "contextScenario" || passName === "contextMarkers" || passName === "borders" || passName === "labels")
+    if ((passName === "background" || passName === "physicalBase" || passName === "contextScenario" || passName === "contextMarkers" || passName === "borders" || passName === "labels")
       && prepareRenderPassAsync(passName)) {
       if (!canReusePendingPass(passName, cache)) return false;
       timings.usedDirtyFastFramePasses = [timings.usedDirtyFastFramePasses, passName].filter(Boolean).join(",");

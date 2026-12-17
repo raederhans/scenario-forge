@@ -26,7 +26,8 @@ export function gpuAffineMatrix(value = {}) {
   return new Float32Array([a, b, 0, c, d, 0, e, f, 1]);
 }
 
-export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 * 1024, onContextLost = () => {} } = {}) {
+export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 * 1024,
+  onContextLost = () => {}, onAllocationFailure = null } = {}) {
   if (!Number.isFinite(maxTextureBytes) || maxTextureBytes <= 0) throw new RangeError("Invalid GPU texture budget.");
   const gl = canvas?.getContext("webgl2", {
     alpha: true, antialias: false, premultipliedAlpha: true,
@@ -42,8 +43,61 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
   const textureBytes = values => [...values].reduce((sum, value) => sum + (value.width || 0) * (value.height || 0) * 4, 0);
   const privateBytes = () => textureBytes(preparation?.textures.values() || []);
   const available = () => !disposed && !lost && !gl.isContextLost();
-  const onLost = (event) => { event.preventDefault(); lost = true; cancelPreparedLayers(); onContextLost(); };
+  const onLost = (event) => { event.preventDefault(); lost = true; cancelMemoryCheck(); cancelPreparedLayers(); onContextLost(); };
   canvas.addEventListener?.("webglcontextlost", onLost);
+  // Texture uploads can set OUT_OF_MEMORY without throwing or losing the
+  // context. Check the shared scene and political textures together after a
+  // quiet frame. A synchronous getError per upload stalls the entire camera.
+  let memoryTimer = null, memoryFence = null, memoryPolls = 0, checkFrame = 0;
+  function cancelMemoryCheck() {
+    if (memoryTimer !== null) clearTimeout(memoryTimer);
+    memoryTimer = null;
+    if (memoryFence && available()) gl.deleteSync(memoryFence);
+    memoryFence = null;
+  }
+  function checkMemory() {
+    memoryTimer = null;
+    if (!available()) return;
+    if (frames !== checkFrame) return scheduleMemoryCheck();
+    if (memoryFence) {
+      const result = gl.clientWaitSync(memoryFence, 0, 0);
+      if (result === gl.TIMEOUT_EXPIRED) {
+        // A stalled driver must not keep a timer alive indefinitely. The
+        // next completed camera view schedules a fresh check.
+        if (++memoryPolls >= 40) return cancelMemoryCheck();
+        memoryTimer = setTimeout(checkMemory, 50);
+        return;
+      }
+      cancelMemoryCheck();
+    }
+    // A context can hold more than one error flag. Drain only a bounded
+    // number and keep unrelated driver errors visible in diagnostics.
+    for (let i = 0; i < 8; i++) {
+      const error = gl.getError();
+      if (error === gl.NO_ERROR || error === gl.CONTEXT_LOST_WEBGL) return;
+      if (error === gl.OUT_OF_MEMORY) {
+        onAllocationFailure();
+        return;
+      }
+      console.warn("[map] WebGL scene error", error);
+    }
+  }
+  function scheduleMemoryCheck() {
+    if (!onAllocationFailure || !available()) return;
+    cancelMemoryCheck();
+    checkFrame = frames;
+    memoryTimer = setTimeout(() => {
+      memoryTimer = null;
+      if (!available()) return;
+      // A retained gesture frame can follow the last exact publication.
+      // Defer its check until quiet without losing the original request.
+      if (frames !== checkFrame) return scheduleMemoryCheck();
+      memoryPolls = 0;
+      memoryFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      if (memoryFence) gl.flush();
+      memoryTimer = setTimeout(checkMemory, 32);
+    }, 250);
+  }
   function cancelPreparedLayers() {
     if (!preparation) return;
     const onProgress = preparation.onProgress;
@@ -152,6 +206,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
   }
   function dispose() {
     if (disposed) return;
+    cancelMemoryCheck();
     cancelPreparedLayers();
     canvas.removeEventListener?.("webglcontextlost", onLost);
     if (available()) {
@@ -286,13 +341,8 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         gl.activeTexture(gl.TEXTURE0);
         let cached = textures.get(layer.name);
         if (!cached) {
-          cached = { texture: gl.createTexture() };
+          cached = { texture: allocateTexture() };
           textures.set(layer.name, cached);
-          gl.bindTexture(gl.TEXTURE_2D, cached.texture);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         } else gl.bindTexture(gl.TEXTURE_2D, cached.texture);
         if (!layer.retained && !matches(cached, layer)) uploadTexture(cached, layer);
         gl.uniform1i(uniforms.surface, 0);
@@ -323,13 +373,8 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
           const small = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(plan.width, plan.height) : canvas.ownerDocument.createElement("canvas");
           small.width = plan.width; small.height = plan.height;
           small.getContext("2d").drawImage(plan.layer.canvas, 0, 0, plan.width, plan.height);
-          const handle = gl.createTexture();
+          const handle = allocateTexture();
           captured.push({ ...plan, texture: handle });
-          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, handle);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
           gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
           gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
@@ -346,7 +391,8 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
       return captured.map(value => ({ name: value.name, sourceName: value.layer.name, revision: value.layer.revision,
         scaleX: value.layer.canvas.width / value.width, scaleY: value.layer.canvas.height / value.height }));
     }
-    return { canvas, gl, setTextureBudget: bytes => { maxTextureBytes = bytes; }, render, prepareLayers, cancelPreparedLayers, captureRetainedLayers, releaseRetainedLayers, dispose, isAvailable: available, getStats: () => ({
+    return { canvas, gl, setTextureBudget: bytes => { maxTextureBytes = bytes; }, render, prepareLayers, cancelPreparedLayers,
+      captureRetainedLayers, releaseRetainedLayers, scheduleMemoryCheck, dispose, isAvailable: available, getStats: () => ({
       maxTextureBytes,
       textureScale: Math.min(1, ...[...textures.values()].map(value => value.sourceWidth ? value.width / value.sourceWidth : 1)),
       downgraded: [...textures.values()].some(value => value.sourceWidth > value.width || value.sourceHeight > value.height),

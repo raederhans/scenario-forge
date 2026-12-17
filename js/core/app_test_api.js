@@ -47,6 +47,7 @@ function labelsSettled() {
 // Pixels are stable only once no raster work is pending and the presented view matches the zoom.
 function rasterPresented() {
   const raster = getPoliticalIdRasterDiagnostics();
+  if (raster?.asyncWork?.bathymetryPending) return false;
   if (!raster?.selected) return true;
   if (raster.displayState === "preparing" || raster.pending || raster.stagedPending || raster.refinementPending) return false;
   if (raster.gpu?.pendingFrameReady || raster.gpuPreparation?.pending) return false;

@@ -5,6 +5,7 @@ import {
 import { requestRuntimeHookAfterPaint } from "../state/index.js";
 import { isRegionalScenario } from "../scenario/scenario_region.js";
 import { appendScenarioUrbanOverlay, getActiveScenarioUrbanOverlay } from "./scenario_urban_overlay.js";
+import { visitGeometryPositions } from "./geometry_positions.js";
 
 export function createContextLayerResolverOwner({
   runtimeState,
@@ -93,23 +94,14 @@ export function createContextLayerResolverOwner({
   // 每个顶点的球面计算（TNO 的 water_regions 一次就要约 340 ms 主线程时间）。
   function getVertexLonLatExtent(collection) {
     let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
-    const visitCoordinates = (coordinates) => {
-      if (!Array.isArray(coordinates)) return;
-      if (typeof coordinates[0] === "number") {
-        const [lon, lat] = coordinates;
-        if (lon < minLon) minLon = lon;
-        if (lon > maxLon) maxLon = lon;
-        if (lat < minLat) minLat = lat;
-        if (lat > maxLat) maxLat = lat;
-        return;
-      }
-      for (const child of coordinates) visitCoordinates(child);
+    const visitPosition = (point) => {
+      const lon = point[0], lat = point[1];
+      if (lon < minLon) minLon = lon;
+      if (lon > maxLon) maxLon = lon;
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
     };
-    const visitGeometry = (geometry) => {
-      if (geometry?.type === "GeometryCollection") geometry.geometries?.forEach(visitGeometry);
-      else visitCoordinates(geometry?.coordinates);
-    };
-    for (const feature of collection.features) visitGeometry(feature?.geometry);
+    for (const feature of collection.features) visitGeometryPositions(feature?.geometry, visitPosition);
     return [[minLon, minLat], [maxLon, maxLat]];
   }
 

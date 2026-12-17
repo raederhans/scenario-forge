@@ -4,8 +4,9 @@ import vm from "node:vm";
 import { createRenderCacheOwner } from "../js/core/renderer/render_cache_owner.js";
 import { readFileSync } from "node:fs";
 import { createScenarioRegionOverlayRenderOwner } from "../js/core/renderer/scenario_region_overlay_render_owner.js";
+import { createProjectedGeometryBoundsOwner } from "../js/core/renderer/projected_geometry_bounds_owner.js";
 
-function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, visible = () => true } = {}) {
+function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, visible = () => true, pathSvg, inScreen } = {}) {
   const events = [];
   const context = (name) => {
     const target = Object.fromEntries(
@@ -21,14 +22,20 @@ function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, v
   const cache = { contextScenarioLayerCache: {}, layouts: {} };
   let revision = "water-1";
   const projection = "projection-1";
-  let projectionHandle = () => null;
+  let projectionHandle = pathSvg?.projection() || (() => null);
+  const boundsOwner = pathSvg && createProjectedGeometryBoundsOwner({
+    getters: { getProjection: () => projectionHandle, getBoundsPath: () => pathSvg },
+  });
   const oldDocument = Object.getOwnPropertyDescriptor(globalThis, "document");
   const oldPath = Object.getOwnPropertyDescriptor(globalThis, "Path2D");
   Object.defineProperty(globalThis, "document", { configurable: true, value: { createElement: () => {
     return { width: 1, height: 1, getContext: () => layer };
   } } });
   Object.defineProperty(globalThis, "Path2D", { configurable: true, value: class {
-    constructor(path) { this.path = path; this.parts = []; }
+    constructor(path) { this.path = path; this.parts = []; this.commands = []; }
+    moveTo(x, y) { this.commands.push(`M${x},${y}`); }
+    lineTo(x, y) { this.commands.push(`L${x},${y}`); }
+    closePath() { this.commands.push("Z"); }
     addPath(path) { this.parts.push(path); }
   } });
   t.after(() => {
@@ -67,15 +74,15 @@ function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, v
       getContext: () => target,
       getProjection: () => projectionHandle,
       getPathCanvas: () => (feature) => events.push(["pathCanvas", feature.id]),
-      getPathSvg: () => (part) => { events.push(["pathSvg", projection, part.id]); return `${projection}:${part.id}`; },
+      getPathSvg: () => pathSvg || ((part) => { events.push(["pathSvg", projection, part.id]); return `${projection}:${part.id}`; }),
     },
     scenarioLayerCache: cacheOwner.scenarioLayerCache,
     cloneZoomTransform: (value) => ({ ...value }),
     isWaterRegionRenderable: () => true,
     getWaterRegionDefaultStyle: () => ({ opacity: 0.6 }),
     collectSafeWaterRegionGeometryParts: (feature) => feature.parts,
-    projectedGeoBoundsInScreen: bounds => visible(bounds.id),
-    computeProjectedGeoBounds: part => ({ id: part.id, minX: 0, minY: 0, maxX: 10, maxY: 10 }),
+    projectedGeoBoundsInScreen: inScreen || (bounds => visible(bounds.id)),
+    computeProjectedGeoBounds: boundsOwner?.computeProjectedGeoBounds || (part => ({ id: part.id, minX: 0, minY: 0, maxX: 10, maxY: 10 })),
     getWaterRegionColor: () => "#123456",
     getScenarioWaterVisualRevisionToken: () => revision,
     isWaterRegionEnabled: () => true,
@@ -87,12 +94,36 @@ function harness(t, { waterWorker = null, waterFeatures, waterPathCacheBudget, v
     shouldEnableContextScenarioTransformReuse: () => true,
     shouldUseDirectScenarioWaterDraw: () => false,
   });
-  return { owner, state, water, events,
+  return { owner, state, water, events, boundsOwner, scenarioLayerCache: cacheOwner.scenarioLayerCache,
     draw: () => owner.drawScenarioRegionOverlaysPass(state.zoomTransform.k),
     setProjection(value) { projectionHandle = value; },
     setRevision(value) { revision = value; },
   };
 }
+
+test("empty enabled overlays allocate no backing surfaces and retain independent selection highlights", t => {
+  const waterFeatures = [];
+  let requests = 0;
+  const waterWorker = { available: () => true, request() { requests++; } };
+  const h = harness(t, { waterFeatures, waterWorker });
+  h.state.showScenarioSpecialRegions = true;
+  h.state.selectedWaterRegionId = "water";
+  h.state.firstVisibleFramePainted = true;
+  assert.equal(h.owner.prepareScenarioWaterLayer(), true);
+  assert.equal(requests, 0);
+  h.draw();
+  assert.ok(h.events.some(([name, method]) => name === "main" && method === "stroke"));
+  assert.equal(h.scenarioLayerCache.getSnapshot("water").hasCanvas, false);
+  assert.equal(h.scenarioLayerCache.getSnapshot("special").hasCanvas, false);
+
+  waterFeatures.push(h.water);
+  h.draw();
+  assert.equal(h.scenarioLayerCache.getSnapshot("water").hasCanvas, true);
+  h.events.length = 0;
+  waterFeatures.length = 0;
+  h.draw();
+  assert.equal(h.events.some(([, method]) => method === "drawImage"), false);
+});
 
 test("worker revision change aborts old candidate and closes its late bitmap", async t => {
   const jobs = [];
@@ -111,7 +142,7 @@ test("worker revision change aborts old candidate and closes its late bitmap", a
   h.owner.resetWaterPathCaches();
 });
 
-test("selected marine highlight uses simplified display geometry while fill keeps original safe parts", (t) => {
+function vendoredD3(t) {
   const sandbox = {};
   vm.runInNewContext(readFileSync(new URL("../vendor/d3.v7.min.js", import.meta.url), "utf8"), sandbox);
   const previousD3 = globalThis.d3;
@@ -120,6 +151,82 @@ test("selected marine highlight uses simplified display geometry while fill keep
     if (previousD3 === undefined) delete globalThis.d3;
     else globalThis.d3 = previousD3;
   });
+  return sandbox.d3;
+}
+
+test("cold water paths share a single projection with exact bounds and SVG precision, including holes and dateline splits", t => {
+  const d3 = vendoredD3(t);
+  const projection = d3.geoEqualEarth().precision(0.1);
+  const pathSvg = d3.geoPath(projection).digits(4);
+  const island = d3.geoCircle().center([5, 45]).radius(9)();
+  island.coordinates.push(d3.geoCircle().center([5, 45]).radius(3)().coordinates[0].reverse());
+  const dateline = d3.geoCircle().center([179, -5]).radius(12)();
+  const parts = [island, dateline];
+  const expected = parts.map(part => ({ path: pathSvg(part), bounds: pathSvg.bounds(part) }));
+  const stream = projection.stream;
+  let projections = 0;
+  projection.stream = sink => { projections++; return stream(sink); };
+  const h = harness(t, { pathSvg });
+  h.water.parts = parts;
+  h.draw();
+  const combined = h.events.find(([, method]) => method === "fill")[2];
+  assert.equal(combined.parts.length, parts.length);
+  parts.forEach((part, index) => {
+    assert.equal(combined.parts[index].commands.join(""), expected[index].path);
+    const { minX, minY, maxX, maxY } = h.boundsOwner.computeProjectedGeoBounds(part);
+    assert.deepEqual([[minX, minY], [maxX, maxY]], structuredClone(expected[index].bounds));
+  });
+  h.setRevision("recolor");
+  h.draw();
+  assert.equal(projections, parts.length);
+});
+
+test("offscreen water measures bounds without constructing paths, then draws when panned into view", t => {
+  const d3 = vendoredD3(t);
+  const pathSvg = d3.geoPath(d3.geoEqualEarth());
+  const part = d3.geoCircle().center([-80, 10]).radius(8)();
+  let visible = false;
+  const h = harness(t, { pathSvg, inScreen: () => visible });
+  h.water.parts = [part];
+  let builds = 0;
+  const MockPath = globalThis.Path2D;
+  Object.defineProperty(globalThis, "Path2D", { configurable: true, value: class extends MockPath {
+    constructor(path) { super(path); builds++; }
+  } });
+  h.draw();
+  assert.equal(builds, 0);
+  assert.equal(h.owner.getCachedWaterFeaturePath(h.water, [part]), null);
+  visible = true;
+  h.setRevision("pan");
+  h.draw();
+  assert.equal(builds, 1);
+  assert.equal(h.events.find(([, method]) => method === "fill")[2].path, pathSvg(part));
+});
+
+test("a polygon entering the viewport after its first point still paints its complete boundary", t => {
+  const d3 = vendoredD3(t);
+  const projection = d3.geoEqualEarth().translate([0, 0]);
+  const pathSvg = d3.geoPath(projection);
+  const part = d3.geoCircle().radius(10)();
+  const h = harness(t, { pathSvg, inScreen: bounds => bounds.minX <= 0 && bounds.maxX >= 0 });
+  h.water.parts = [part];
+  h.draw();
+  assert.equal(h.events.find(([, method]) => method === "fill")[2].path, pathSvg(part));
+});
+
+test("failed native tracing discards the unfinished path and falls back to the SVG geometry", t => {
+  const d3 = vendoredD3(t);
+  const pathSvg = d3.geoPath(d3.geoEqualEarth());
+  const h = harness(t, { pathSvg });
+  globalThis.Path2D.prototype.lineTo = () => { throw new Error("unsupported"); };
+  const part = d3.geoCircle().center([-80, 10]).radius(8)();
+  h.water.parts = [part];
+  h.draw();
+  assert.equal(h.owner.getCachedWaterFeaturePath(h.water, [part]).path, pathSvg(part));
+});
+
+test("selected marine highlight uses simplified display geometry while fill keeps original safe parts", (t) => {
+  const d3 = vendoredD3(t);
 
   const h = harness(t);
   const geometry = {
@@ -131,7 +238,7 @@ test("selected marine highlight uses simplified display geometry while fill keep
   const original = JSON.stringify(geometry);
   h.water.parts = [geometry];
   h.water.properties = { id: "water", water_type: "sea" };
-  h.setProjection(sandbox.d3.geoMercator().scale(100).translate([0, 0]));
+  h.setProjection(d3.geoMercator().scale(100).translate([0, 0]));
   h.state.selectedWaterRegionId = "water";
   h.draw();
   h.events.length = 0;

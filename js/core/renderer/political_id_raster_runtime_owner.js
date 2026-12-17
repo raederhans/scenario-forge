@@ -91,7 +91,7 @@ export function createPoliticalIdRasterRuntimeOwner({
   let sourcePreparation = null;
   const sourcePreparationStats = { started: 0, cancelled: 0, committed: 0, lastMs: 0, maxSliceMs: 0, commitMs: 0 };
   let committedPlan = null, manifestKey = "", manifestPromise = null, assetError = "", assetTimeout = false;
-  let directFrame = null, publishedEntries = [], publishedPalette = null, publishedBaselinePalette = null;
+  let directFrame = null, publishedEntries = NO_ENTRIES, publishedPalette = null, publishedBaselinePalette = null;
   let publishedPaletteKey = "", publishedResult = null, stagedFrame = null, supersededCheck = null;
   let stagedRejectionReason = "", stagedRejections = 0;
   let publishedEditRenderQueued = false;
@@ -334,7 +334,7 @@ export function createPoliticalIdRasterRuntimeOwner({
       decodeTransient: assets?.pendingBytes || 0,
       projectedPaths: workerStats?.pathBytes ?? pathCacheEstimatedBytes });
   }
-  function releaseGpu() { cancelGpuPreparation(); gpuAcceptedKey = ""; publishedBaselinePalette = null; overviewBaselinePalette = null; overviewFrame = null; overviewCommitted = null; overviewEntries = []; overviewPalette = null; stagedFrame = null; directFrame = null; publishedEntries = []; publishedPalette = null; publishedResult = null; gpu?.dispose(); gpu = null; gpuTiles = []; displayCache?.reset(); }
+  function releaseGpu() { cancelGpuPreparation(); gpuAcceptedKey = ""; publishedBaselinePalette = null; overviewBaselinePalette = null; overviewFrame = null; overviewCommitted = null; overviewEntries = []; overviewPalette = null; stagedFrame = null; directFrame = null; setPublishedEntries(NO_ENTRIES); publishedPalette = null; publishedResult = null; gpu?.dispose(); gpu = null; gpuTiles = []; displayCache?.reset(); }
   function cancel() {
     cancelNavigationUpload();
     cancelGpuPreparation();
@@ -1238,7 +1238,7 @@ export function createPoliticalIdRasterRuntimeOwner({
       },
       getReservedTextureBytes: () => GPU_HARD_LIMIT - gpuLimit, onContextLost: () => {
       cancelGpuPreparation(); gpuAcceptedKey = "";
-      directFrame = null; publishedBaselinePalette = null; publishedPalette = null; publishedEntries = [];
+      directFrame = null; publishedBaselinePalette = null; publishedPalette = null; setPublishedEntries(NO_ENTRIES);
       overviewFrame = null; overviewBaselinePalette = null; overviewPalette = null; overviewEntries = [];
       account();
       cancelSourcePreparation();
@@ -1440,7 +1440,7 @@ export function createPoliticalIdRasterRuntimeOwner({
           tileBindingMs: performance.now() - paletteDoneAt };
       }
       const tilesDoneAt = performance.now();
-      publishedEntries = staged.entries;
+      setPublishedEntries(staged.entries);
       publishedPalette = staged.palette.slice();
       publishedColorState = staged.colorState;
       publishedBaselinePalette = publishedPalette;
@@ -1493,11 +1493,12 @@ export function createPoliticalIdRasterRuntimeOwner({
           cancelGpuPreparation();
           gpuPreparation = { key: staged.gpuKey, gpu, controller: new AbortController(), status: "fallback", handle: null };
           gpuPreparationStats.capacityFallbacks++; gpuPreparationStats.lastPath = "synchronous-capacity";
-          account(); e.requestRender("political-id-gpu-capacity-fallback");
+          account();
+          return reject("gpu-capacity-retry");
         }
         return reject("gpu-budget");
       }
-      failProducer(error); return false;
+      failProducer(error); return reject("producer-error");
     }
   }
 
@@ -1678,7 +1679,7 @@ export function createPoliticalIdRasterRuntimeOwner({
 
   function getDirectFrame() {
     if (directFrame && !isPresentationCompatible(directFrame, committedPlan)) {
-      directFrame = null; publishedBaselinePalette = null; publishedPalette = null; publishedEntries = [];
+      directFrame = null; publishedBaselinePalette = null; publishedPalette = null; setPublishedEntries(NO_ENTRIES);
       account();
     }
     if (directFrame && snapshot) {
@@ -1688,14 +1689,21 @@ export function createPoliticalIdRasterRuntimeOwner({
     return directFrame;
   }
 
+  function setPublishedEntries(entries) {
+    // The comparison includes both feature lists. Once the accepted frame
+    // changes they must not keep the previous scene's geometry alive.
+    supersededCheck = null;
+    publishedEntries = entries;
+  }
+
   // Scenario data arrives in stages, and a later stage can replace most features
   // of the published tiles. Those tiles then show neither its borders nor its colors.
   function isPublishedFrameSuperseded() {
     if (snapshot.entries === publishedEntries) return false;
-    if (supersededCheck?.entries !== snapshot.entries || supersededCheck.published !== publishedEntries) {
+    if (supersededCheck?.entries !== snapshot.entries) {
       const current = getEntryIndex(snapshot.entries);
       const kept = publishedEntries.reduce((count, entry) => count + current.has(entry.id), 0);
-      supersededCheck = { entries: snapshot.entries, published: publishedEntries, result: kept * 2 < publishedEntries.length };
+      supersededCheck = { entries: snapshot.entries, result: kept * 2 < publishedEntries.length };
     }
     return supersededCheck.result;
   }
@@ -1740,13 +1748,31 @@ export function createPoliticalIdRasterRuntimeOwner({
         reason: deferredForegroundOrder ? 'deferred-foreground-order' : 'stale-frame' };
     }
     const projected = coordinates?.mapPoint([point.x, point.y]) || [point.x, point.y];
+    const x = projected[0] * committed.plan.density, y = projected[1] * committed.plan.density;
+    // The committed plan is a grid of non-halo cores. Validating tile.codes
+    // materializes its entire payload, so only open cores under the pointer.
+    // Pass every match through the normal overlap and seam guards.
+    const tiles = [];
+    for (const descriptor of committed.plan.tiles) {
+      if (x >= descriptor.originX && x < descriptor.originX + descriptor.width
+        && y >= descriptor.originY && y < descriptor.originY + descriptor.height) {
+        tiles.push({ tile: cache.peek(descriptor.key), descriptor });
+      }
+    }
+    if (!tiles.length && Number.isFinite(x) && Number.isFinite(y)) {
+      stats.pickFallbacks++;
+      return { kind: "missing", ids: [], primaryId: null, reason: "outside-tiles" };
+    }
     const query = queryPoliticalIdRasterCandidates({
-      tiles: committed.plan.tiles.map(descriptor => ({ tile: cache.peek(descriptor.key), descriptor })),
-      point: { x: projected[0] * committed.plan.density, y: projected[1] * committed.plan.density },
+      tiles, point: { x, y },
       codeToId, density: committed.plan.density, samplesPerPixel: 1 / committed.plan.scale,
     });
     if (query.kind === 'interior') stats.pickInteriors++; else stats.pickFallbacks++;
     return query;
+  }
+
+  function getStatus() {
+    return { displayState, reason, failed, sceneKey: snapshot?.sceneKey || "" };
   }
 
   function getPublicationState() {
@@ -1797,6 +1823,7 @@ export function createPoliticalIdRasterRuntimeOwner({
     },
     getPendingWorkCount: () => Number(!!active) + Number(!!sourcePreparation) + Number(gpuPreparation?.status === "pending")
       + Number(!!navigationTask) + Number(!!navigationUpload),
+    getStatus,
     getDiagnostics: ({ tileEvents: enabled, stageTimings: timingEnabled } = {}) => {
       if (timingEnabled !== undefined) stageTimingsEnabled = timingEnabled;
       syncTileRecords();
@@ -1817,14 +1844,14 @@ export function createPoliticalIdRasterRuntimeOwner({
       pending: Number(!!active) + Number(!!sourcePreparation) + Number(gpuPreparation?.status === "pending")
         + Number(!!navigationTask) + Number(!!navigationUpload),
       gpuPreparation: { ...gpuPreparationStats, pending: gpuPreparation?.status === "pending", ready: gpuPreparation?.status === "ready" },
-      sourcePreparation: { ...sourcePreparationStats, pending: !!sourcePreparation }, failed, selected: h.isEnabled(), displayState, reason, deferredForegroundOrder,
+      sourcePreparation: { ...sourcePreparationStats, pending: !!sourcePreparation }, ...getStatus(), selected: h.isEnabled(), deferredForegroundOrder,
       presentation: directPresentation ? "direct-gpu" : displayCache?.getStats().retainedSurfaceBytes ? "retained-regions" : "full-gpu",
       overview: { ready: !!overviewFrame, reason: overviewReason, textureBytes: overviewFrame?.gpu.getStats().gpuTextureBytes || 0 },
       ...getPublicationState(), stagedRejections,
       publishedFrame: directFrame ? { state: directFrame.presentationState, epoch: directFrame.epoch, sourceVersion: directFrame.sourceVersion } : null,
       presentationCache: displayCache?.getStats() || null, lastTiming: lastTiming && { ...lastTiming },
       firstRasterReadyMs, lastDrawTotalMs, nativeRefinements, refinementPending: refinementTimer !== null || forceNativeRefinement,
-      sceneKey: snapshot?.sceneKey || "", level: plan?.level ?? null,
+      level: plan?.level ?? null,
       budgets: { maxPixels, cpuBytes: cache.maxBytes, gpuBytes: gpuLimit,
         hardViewportPixels: RASTER_BUDGET_MAX_PIXELS }, downgraded: plan?.downgraded ?? false,
       view: committedPlan ? { ...committedPlan.transform, dpr: committedPlan.dpr } : null,

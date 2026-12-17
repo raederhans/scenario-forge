@@ -313,8 +313,8 @@ function captureScenarioPaletteSnapshot(cloneValue) {
   );
 }
 
-export function captureScenarioApplyRollbackSnapshot() {
-  const cloneValue = createScenarioRollbackClone();
+export function captureScenarioApplyRollbackSnapshot({ shareMapCoordinates = false } = {}) {
+  const cloneValue = createScenarioRollbackClone(shareMapCoordinates ? runtimeState : null);
   const optionalState =
     captureScenarioTransactionRollbackOptionalState(
       runtimeState,
@@ -329,7 +329,8 @@ export function captureScenarioApplyRollbackSnapshot() {
   };
 }
 
-function buildScenarioTransactionRollbackStatePatch(snapshot) {
+function buildScenarioTransactionRollbackStatePatch(snapshot, shareMapCoordinates) {
+  const cloneMapValue = shareMapCoordinates ? createScenarioRollbackClone(snapshot) : cloneScenarioStateValue;
   const presentKeys = getScenarioTransactionRollbackPresentKeys(snapshot);
   const values = {
       activeScenarioId: snapshot.activeScenarioId,
@@ -343,42 +344,42 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       scenarioGeneratedColorTags:
         cloneScenarioStateValue(snapshot.scenarioGeneratedColorTags) || [],
       activeScenarioMeshPack:
-        cloneScenarioStateValue(snapshot.activeScenarioMeshPack),
+        cloneMapValue(snapshot.activeScenarioMeshPack),
       defaultRuntimePoliticalTopology:
-        cloneScenarioStateValue(snapshot.defaultRuntimePoliticalTopology),
+        cloneMapValue(snapshot.defaultRuntimePoliticalTopology),
       scenarioRuntimeTopologyData:
-        cloneScenarioStateValue(snapshot.scenarioRuntimeTopologyData),
+        cloneMapValue(snapshot.scenarioRuntimeTopologyData),
       runtimePoliticalMetaSeed:
         cloneScenarioStateValue(snapshot.runtimePoliticalMetaSeed),
       runtimePoliticalFeatureCollectionSeed:
-        cloneScenarioStateValue(snapshot.runtimePoliticalFeatureCollectionSeed),
+        cloneMapValue(snapshot.runtimePoliticalFeatureCollectionSeed),
       scenarioLandMaskData:
-        cloneScenarioStateValue(snapshot.scenarioLandMaskData),
+        cloneMapValue(snapshot.scenarioLandMaskData),
       scenarioContextLandMaskData:
-        cloneScenarioStateValue(snapshot.scenarioContextLandMaskData),
+        cloneMapValue(snapshot.scenarioContextLandMaskData),
       scenarioAtlantropaData:
-        cloneScenarioStateValue(snapshot.scenarioAtlantropaData),
+        cloneMapValue(snapshot.scenarioAtlantropaData),
       scenarioLandMaskVersionTag:
         String(snapshot.scenarioLandMaskVersionTag || ""),
       scenarioContextLandMaskVersionTag:
         String(snapshot.scenarioContextLandMaskVersionTag || ""),
       runtimePoliticalTopology:
-        cloneScenarioStateValue(snapshot.runtimePoliticalTopology),
+        cloneMapValue(snapshot.runtimePoliticalTopology),
       scenarioWaterRegionsData:
-        cloneScenarioStateValue(snapshot.scenarioWaterRegionsData),
+        cloneMapValue(snapshot.scenarioWaterRegionsData),
       scenarioWaterOverlayVersionTag:
         String(snapshot.scenarioWaterOverlayVersionTag || ""),
       scenarioSpecialRegionsData:
-        cloneScenarioStateValue(snapshot.scenarioSpecialRegionsData),
+        cloneMapValue(snapshot.scenarioSpecialRegionsData),
       scenarioRuntimeTopologyVersionTag:
         String(snapshot.scenarioRuntimeTopologyVersionTag || ""),
       scenarioHydrationHealthGate:
         cloneScenarioStateValue(snapshot.scenarioHydrationHealthGate)
         || createDefaultScenarioHydrationHealthGate(),
       scenarioReliefOverlaysData:
-        cloneScenarioStateValue(snapshot.scenarioReliefOverlaysData),
+        cloneMapValue(snapshot.scenarioReliefOverlaysData),
       scenarioEraRailwaysData:
-        cloneScenarioStateValue(snapshot.scenarioEraRailwaysData),
+        cloneMapValue(snapshot.scenarioEraRailwaysData),
       scenarioStrategicValuesData:
         cloneScenarioStateValue(snapshot.scenarioStrategicValuesData),
       scenarioStrategicValuesRevision:
@@ -435,7 +436,7 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       cityNameOverrides: cloneScenarioStateValue(snapshot.cityNameOverrides),
       sovereignBaseColors:
         cloneScenarioStateValue(snapshot.sovereignBaseColors),
-      topologyDetail: cloneScenarioStateValue(snapshot.topologyDetail),
+      topologyDetail: cloneMapValue(snapshot.topologyDetail),
       topologyBundleMode: snapshot.topologyBundleMode,
       detailDeferred: snapshot.detailDeferred,
       detailPromotionCompleted: snapshot.detailPromotionCompleted,
@@ -444,14 +445,14 @@ function buildScenarioTransactionRollbackStatePatch(snapshot) {
       activeScenarioPerformanceHints:
         cloneScenarioStateValue(snapshot.activeScenarioPerformanceHints),
       scenarioPoliticalChunkData:
-        cloneScenarioStateValue(snapshot.scenarioPoliticalChunkData),
+        cloneMapValue(snapshot.scenarioPoliticalChunkData),
       scenarioPoliticalVisibleChunkData:
-        cloneScenarioStateValue(snapshot.scenarioPoliticalVisibleChunkData),
+        cloneMapValue(snapshot.scenarioPoliticalVisibleChunkData),
       activeScenarioChunks:
-        cloneScenarioStateValue(snapshot.activeScenarioChunks)
+        cloneMapValue(snapshot.activeScenarioChunks)
         || createDefaultActiveScenarioChunksState(),
       runtimeChunkLoadState:
-        cloneScenarioStateValue(snapshot.runtimeChunkLoadState)
+        cloneMapValue(snapshot.runtimeChunkLoadState)
         || createDefaultRuntimeChunkLoadState(),
       // Hook 只按 capture 时记录的布尔语义恢复，避免把旧闭包或已取消的任务重新挂回 runtime。
       scheduleScenarioChunkRefreshFn:
@@ -615,6 +616,7 @@ export function restoreScenarioApplyRollbackSnapshot(
   snapshot,
   {
     shouldFailRestore = false,
+    shareMapCoordinates = false,
   } = {}
 ) {
   validateScenarioApplyRollbackSnapshot(snapshot);
@@ -622,7 +624,7 @@ export function restoreScenarioApplyRollbackSnapshot(
     throw new Error("Injected rollback restore failure.");
   }
   const rollbackStatePatch =
-    buildScenarioTransactionRollbackStatePatch(snapshot);
+    buildScenarioTransactionRollbackStatePatch(snapshot, shareMapCoordinates);
   validateScenarioTransactionRollbackSupplementalStatePatch(
     rollbackStatePatch.supplemental,
   );

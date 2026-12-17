@@ -237,5 +237,66 @@ test("failed publication keeps the current direct frame", async t => {
   const first = f.owner.getDirectFrame();
   f.owner.draw(); admit = false;
   assert.equal(f.owner.publishDirectFrame(), false);
+  assert.equal(f.owner.getPublicationState().stagedRejectionReason, "gpu-budget");
   assert.equal(f.owner.getDirectFrame(), first);
+});
+
+test("a refused prepared texture gets one synchronous attempt before requesting a canvas fallback", async t => {
+  const factory = makeGpuFactory();
+  const attempts = [];
+  const f = fixture({ displayMode: "raster", directPresentation: true, autoPublish: false,
+    createGpu: options => {
+      const gpu = factory.createGpu(options);
+      const refuse = kind => {
+        attempts.push(kind);
+        throw new RangeError("Political GPU texture budget exceeded.");
+      };
+      gpu.prepareFrame = async () => ({
+        stats: { maxTaskMs: 0, uploadedTiles: 1 },
+        cancel() {},
+        commit() { refuse("prepared"); },
+      });
+      gpu.setFrame = () => refuse("synchronous");
+      return gpu;
+    } });
+  t.after(() => f.owner.dispose());
+  f.owner.draw();
+  await resolveAll(f);
+  assert.equal(f.owner.draw().staged, true);
+  assert.equal(f.owner.publishDirectFrame(), false);
+  assert.equal(f.owner.getPublicationState().stagedRejectionReason, "gpu-capacity-retry");
+  assert.equal(f.owner.draw().staged, true);
+  assert.equal(f.owner.publishDirectFrame(), false);
+  assert.equal(f.owner.getPublicationState().stagedRejectionReason, "gpu-budget");
+  assert.deepEqual(attempts, ["prepared", "synchronous"]);
+  assert.equal(f.owner.getDirectFrame(), null);
+  assert.equal(f.owner.getPendingWorkCount(), 0);
+});
+
+test("picking a published core keeps unrelated CPU tiles packed and guards the halo seam", async t => {
+  const f = fixture({ displayMode: "raster", directPresentation: true, width: 600, height: 100 });
+  t.after(() => f.owner.dispose());
+  const assertStatus = () => {
+    const { displayState, reason, failed, sceneKey } = f.owner.getDiagnostics();
+    assert.deepEqual(f.owner.getStatus(), { displayState, reason, failed, sceneKey });
+  };
+  assertStatus();
+  f.owner.draw();
+  await resolveAll(f);
+  f.owner.draw();
+  assertStatus();
+  const tiles = f.cache.entries().map(([, tile]) => tile);
+  assert.ok(tiles.length > 1);
+  const reads = new Set();
+  for (const tile of tiles) {
+    const codes = new Uint32Array(tile.width * tile.height).fill(1);
+    Object.defineProperty(tile, "codes", { get() { reads.add(tile); return codes; } });
+  }
+  assert.deepEqual(f.owner.queryPoint({ x: -150, y: -150 }).ids, ["a"]);
+  assert.equal(reads.size, 1);
+  assert.equal(f.owner.queryPoint({ x: -0.1, y: -150 }).reason, "tile-seam");
+  assert.equal(reads.size, 1);
+  assert.equal(f.owner.queryPoint({ x: 0, y: -150 }).reason, "tile-seam");
+  assert.equal(f.owner.queryPoint({ x: 9000, y: 0 }).reason, "outside-tiles");
+  assert.equal(f.owner.queryPoint({ x: NaN, y: 0 }).kind, "invalid");
 });

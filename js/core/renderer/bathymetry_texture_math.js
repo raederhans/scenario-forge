@@ -1,6 +1,7 @@
 const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796;
 const M = Math.sqrt(3) / 2;
 const RAD = Math.PI / 180;
+const TAU = Math.PI * 2;
 
 export function decodeBathymetryDepth(v, encoding) {
   return v <= 1 ? 0 : encoding.max_depth_m * ((v - 1) / 254) ** 2;
@@ -16,7 +17,7 @@ export function equalEarthRaw(lambda, phi) {
     l * (A1 + A2 * l2 + l6 * (A3 + A4 * l2))];
 }
 
-export function equalEarthRawInvert(x, y) {
+function inverseRow(y) {
   let l = y, converged = false;
   for (let i = 0; i < 12; i++) {
     const l2 = l * l, l6 = l2 * l2 * l2;
@@ -27,9 +28,21 @@ export function equalEarthRawInvert(x, y) {
   }
   if (!converged || Math.abs(l) > Math.PI / 3 + 1e-12) return null;
   const l2 = l * l, l6 = l2 * l2 * l2;
-  const lambda = M * x * (A1 + 3 * A2 * l2 + l6 * (7 * A3 + 9 * A4 * l2)) / Math.cos(l);
+  return { factor: A1 + 3 * A2 * l2 + l6 * (7 * A3 + 9 * A4 * l2), cosine: Math.cos(l),
+    phi: Math.asin(Math.max(-1, Math.min(1, Math.sin(l) / M))) };
+}
+
+function inverseLambda(row, x) {
+  const lambda = M * x * row.factor / row.cosine;
   if (!Number.isFinite(lambda) || Math.abs(lambda) > Math.PI + 1e-12) return null;
-  return [lambda, Math.asin(Math.max(-1, Math.min(1, Math.sin(l) / M)))];
+  return lambda;
+}
+
+export function equalEarthRawInvert(x, y) {
+  const row = inverseRow(y);
+  if (!row) return null;
+  const lambda = inverseLambda(row, x);
+  return lambda === null ? null : [lambda, row.phi];
 }
 
 export function createProjectionInverseParams(projection) {
@@ -51,9 +64,26 @@ export function createProjectionInverseParams(projection) {
   return params;
 }
 
+function longitudeAt(params, row, x) {
+  const lambda = inverseLambda(row, (x - params.offsetX) / params.scale);
+  if (lambda === null) return null;
+  const shifted = lambda - params.rotation + Math.PI;
+  // Most points already lie within a turn. Keep the same rounding as the
+  // wrapped expression, including at the antimeridian.
+  const positive = (Math.abs(shifted) < TAU ? shifted : shifted % TAU) + TAU;
+  const wrapped = positive < TAU ? positive : positive < 2 * TAU ? positive - TAU : 0;
+  return (wrapped - Math.PI) / RAD;
+}
+
+// On a horizontal scanline the iterative Equal Earth inverse only depends on y.
+export function invertProjectedRow(params, y) {
+  const row = inverseRow((params.offsetY - y) / params.scale);
+  return row && { latitude: row.phi / RAD, longitudeAt: (x) => longitudeAt(params, row, x) };
+}
+
 export function invertProjectedPoint(params, x, y) {
-  const raw = equalEarthRawInvert((x - params.offsetX) / params.scale, (params.offsetY - y) / params.scale);
-  if (!raw) return null;
-  const lon = ((raw[0] - params.rotation + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  return [lon / RAD, raw[1] / RAD];
+  const row = inverseRow((params.offsetY - y) / params.scale);
+  if (!row) return null;
+  const lon = longitudeAt(params, row, x);
+  return lon === null ? null : [lon, row.phi / RAD];
 }

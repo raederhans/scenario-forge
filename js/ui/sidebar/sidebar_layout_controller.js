@@ -369,13 +369,14 @@ export function createSidebarLayoutController({
     }, SIDEBAR_LAYOUT_REFRESH_DELAY_MS);
   };
 
-  const setLeftSidebarCollapsed = (collapsed, { persist = true, refreshLayout = true, linked = true } = {}) => {
+  const setLeftSidebarCollapsed = (collapsed, { persist = true, linked = true } = {}) => {
     if (responsiveSidebarCollapse && linked) {
       responsiveSidebarCollapse.set("left", collapsed);
       return;
     }
     leftSidebarCollapsePreference = !!collapsed;
     const effectiveCollapsed = leftSidebarCollapsePreference && canCollapseLeftSidebar();
+    const changed = document.body.classList.contains("left-sidebar-collapsed") !== effectiveCollapsed;
     document.body.classList.toggle("left-sidebar-collapsed", effectiveCollapsed);
     leftSidebar?.classList.toggle("is-collapsed", effectiveCollapsed);
     leftSidebarContent?.toggleAttribute("inert", effectiveCollapsed);
@@ -394,19 +395,20 @@ export function createSidebarLayoutController({
         // localStorage can be unavailable in privacy-restricted contexts.
       }
     }
-    if (refreshLayout) {
+    if (changed) {
       beginCollapsedSidebarLayout();
       requestLeftSidebarLayoutRefresh();
     }
   };
 
-  const setRightSidebarCollapsed = (collapsed, { persist = true, refreshLayout = true, linked = true } = {}) => {
+  const setRightSidebarCollapsed = (collapsed, { persist = true, linked = true } = {}) => {
     if (responsiveSidebarCollapse && linked) {
       responsiveSidebarCollapse.set("right", collapsed);
       return;
     }
     rightSidebarCollapsePreference = !!collapsed;
     const effectiveCollapsed = rightSidebarCollapsePreference && canCollapseRightSidebar();
+    const changed = document.body.classList.contains("right-sidebar-collapsed") !== effectiveCollapsed;
     document.body.classList.toggle("right-sidebar-collapsed", effectiveCollapsed);
     sidebar?.classList.toggle("is-collapsed", effectiveCollapsed);
     rightSidebarContent?.toggleAttribute("inert", effectiveCollapsed);
@@ -428,29 +430,18 @@ export function createSidebarLayoutController({
         // localStorage can be unavailable in privacy-restricted contexts.
       }
     }
-    if (refreshLayout) {
+    if (changed) {
       beginCollapsedSidebarLayout();
       requestRightSidebarLayoutRefresh();
     }
   };
 
-  const restoreLeftSidebarCollapsedState = () => {
+  const readCollapsedPreference = (key) => {
     try {
-      leftSidebarCollapsePreference = globalThis.localStorage?.getItem(LEFT_SIDEBAR_COLLAPSED_KEY) === "true";
+      return globalThis.localStorage?.getItem(key) === "true";
     } catch (_error) {
-      leftSidebarCollapsePreference = false;
+      return false;
     }
-    setLeftSidebarCollapsed(leftSidebarCollapsePreference, { persist: false, refreshLayout: false });
-  };
-
-  const restoreRightSidebarCollapsedState = () => {
-    rightSidebarCollapsePreference = false;
-    try {
-      const saved = globalThis.localStorage?.getItem(RIGHT_SIDEBAR_COLLAPSED_KEY);
-      if (saved !== null && saved !== undefined) rightSidebarCollapsePreference = saved === "true";
-    } catch (_error) {
-    }
-    setRightSidebarCollapsed(rightSidebarCollapsePreference, { persist: false, refreshLayout: false });
   };
 
   const syncLeftSidebarCollapsedMedia = () => {
@@ -529,11 +520,11 @@ export function createSidebarLayoutController({
   };
   const toggleRightSidebarCollapsed = () => setRightSidebarCollapsed(!rightSidebarCollapsePreference);
   const restoreCollapsedState = () => {
-    restoreLeftSidebarCollapsedState();
-    restoreRightSidebarCollapsedState();
+    // Apply the resolved pair once. An unchanged sidebar must not start a
+    // camera gesture and a full idle paint while the scenario is loading.
     responsiveSidebarCollapse = createResponsiveSidebarCollapseController({
-      left: leftSidebarCollapsePreference,
-      right: rightSidebarCollapsePreference,
+      left: readCollapsedPreference(LEFT_SIDEBAR_COLLAPSED_KEY),
+      right: readCollapsedPreference(RIGHT_SIDEBAR_COLLAPSED_KEY),
       applyLeft: (collapsed, options) => setLeftSidebarCollapsed(collapsed, { ...options, linked: false }),
       applyRight: (collapsed, options) => setRightSidebarCollapsed(collapsed, { ...options, linked: false }),
       getWidth: () => globalThis.innerWidth,

@@ -3,6 +3,25 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createTnoRasterSceneOwner } from "../js/core/renderer/tno_raster_scene_owner.js";
 
+test("the real scene preflight reuses its canvas, and rejected WebGL leaves the map alone", () => {
+  const h = harness();
+  const parent = h.map.parentNode;
+  const activeChildren = [...parent.children];
+  assert.equal(h.owner.prepareSurface(), true);
+  assert.deepEqual(parent.children, activeChildren);
+  h.owner.dispose();
+  const previousChildren = [...parent.children];
+  const owner = createTnoRasterSceneOwner({
+    surface: { getMapCanvas: () => h.map },
+    createCompositor() { throw new Error("WebGL2 blocked"); },
+  });
+  assert.equal(owner.prepareSurface(), false);
+  assert.equal(owner.getPresentationState().fallbackReason, "gpu-unavailable");
+  assert.deepEqual(parent.children, previousChildren);
+  assert.equal(h.map.style.visibility, "visible");
+  owner.dispose();
+});
+
 function coverageHarness(dpr = 2) {
   const h = harness(), transform = { x: 0, y: 0, k: 1 };
   h.setDpr(dpr);

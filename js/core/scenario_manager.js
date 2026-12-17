@@ -576,11 +576,16 @@ async function applyScenarioBundle(
       scenarioApplyRequestId: transactionScenarioApplyRequestId,
     },
   });
-  const rollbackSnapshot = captureScenarioApplyRollbackSnapshot();
+  // Only the serialized scenario switch owns a private, short-lived snapshot.
+  // Startup, direct bundle callers and project import keep detached copies.
+  const shareMapCoordinates = transactionScenarioApplyRequestId > 0
+    && transactionScenarioApplyRequestId === activeScenarioApplyRequestId
+    && !!runtimeState.activeScenarioId && !runtimeState.bootBlocking;
+  const rollbackSnapshot = captureScenarioApplyRollbackSnapshot({ shareMapCoordinates });
   let staged = null;
   let topologyDecodeMs = 0;
   const restoreStaleScenarioApplyRollbackSnapshot = ({ scenarioId, callbackPhase }) => {
-    restoreScenarioApplyRollbackSnapshot(rollbackSnapshot);
+    restoreScenarioApplyRollbackSnapshot(rollbackSnapshot, { shareMapCoordinates });
     runPostRollbackRestoreEffects({ renderNow });
     recordRenderTransactionSnapshot(runtimeState, {
       phase: "scenario-apply-stale-rollback-complete",
@@ -996,6 +1001,7 @@ async function applyScenarioBundle(
     let rollbackRestoreError = null;
     try {
       restoreScenarioApplyRollbackSnapshot(rollbackSnapshot, {
+        shareMapCoordinates,
         shouldFailRestore: consumeScenarioTestHook("failRollbackRestoreOnce"),
       });
       runPostRollbackRestoreEffects({ renderNow });

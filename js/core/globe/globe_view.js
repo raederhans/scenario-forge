@@ -31,6 +31,7 @@ const MAX_DEVICE_PIXEL_RATIO = 2;
 const MAX_VIEWPORT_PIXELS = 4 * 1024 * 1024;
 const WHEEL_LINE_PIXELS = 16;
 const ZOOM_DURATION_MS = 160;
+const PROGRAM_WAIT_LIMIT_MS = 30_000;
 
 const VERTEX_SHADER = `#version 300 es
 out vec2 screen;
@@ -261,10 +262,17 @@ void main() {
   color = vec4(rgb * cover + air * haze, cover + haze);
 }`;
 
-function createProgram(gl, vertex = VERTEX_SHADER, fragment = FRAGMENT_SHADER) {
+function linkProgram(gl, vertex, fragment) {
   const program = gl.createProgram();
   if (!program) throw new Error("Globe display program could not be allocated.");
   const shaders = [];
+  let owned = true;
+  function dispose() {
+    if (!owned) return;
+    owned = false;
+    for (const shader of shaders) gl.deleteShader(shader);
+    gl.deleteProgram(program);
+  }
   try {
     for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
       const shader = gl.createShader(type);
@@ -275,17 +283,63 @@ function createProgram(gl, vertex = VERTEX_SHADER, fragment = FRAGMENT_SHADER) {
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      const compilerLog = shaders.map((shader) => gl.getShaderInfoLog(shader)).filter(Boolean).join("\n");
-      throw new Error(compilerLog || gl.getProgramInfoLog(program) || "Globe display program could not be linked.");
-    }
-    return program;
   } catch (error) {
-    gl.deleteProgram(program);
+    dispose();
     throw error;
-  } finally {
-    for (const shader of shaders) gl.deleteShader(shader);
   }
+  function finish() {
+    if (!owned) throw new Error("Globe display program is no longer available.");
+    try {
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        const compilerLog = shaders.map((shader) => gl.getShaderInfoLog(shader)).filter(Boolean).join("\n");
+        throw new Error(compilerLog || gl.getProgramInfoLog(program) || "Globe display program could not be linked.");
+      }
+      for (const shader of shaders) gl.deleteShader(shader);
+      owned = false;
+      return program;
+    } catch (error) {
+      dispose();
+      throw error;
+    }
+  }
+  return { program, finish, dispose };
+}
+
+function createProgram(gl, vertex = VERTEX_SHADER, fragment = FRAGMENT_SHADER) {
+  return linkProgram(gl, vertex, fragment).finish();
+}
+
+// A cold link of the full terrain shader can take seconds. Start it while
+// collecting the snapshot. Reading LINK_STATUS before completion would block
+// input and painting, including the button that cancels the preview.
+export function startGlobeProgram(gl) {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  if (!parallel) return null;
+  const job = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
+  const startedAt = performance.now();
+  let complete = false;
+  try {
+    gl.flush();
+  } catch (error) {
+    job.dispose();
+    throw error;
+  }
+  return {
+    dispose: job.dispose,
+    finish: job.finish,
+    async wait(signal) {
+      for (;;) {
+        signal?.throwIfAborted();
+        if (gl.isContextLost()) throw new Error("Globe display context was lost.");
+        if (complete || gl.getProgramParameter(job.program, parallel.COMPLETION_STATUS_KHR)) {
+          complete = true;
+          return;
+        }
+        if (performance.now() - startedAt >= PROGRAM_WAIT_LIMIT_MS) throw new Error("Globe display program did not finish linking.");
+        await new Promise(resolve => setTimeout(resolve, signal ? 24 : 100));
+      }
+    },
+  };
 }
 
 function estimateTextureBytes(width, height) {
@@ -320,6 +374,7 @@ export function acquireGlobeContext(canvas) {
 
 export function createGlobeView(canvas, {
   context = acquireGlobeContext(canvas),
+  preparedProgram = null,
   onError = () => {}, onZoom = () => {}, onHover, onPick, onSelectArea, getSelectionShape, center, snapshot, overlay, brush,
 } = {}) {
   const view = canvas.ownerDocument.defaultView;
@@ -336,7 +391,7 @@ export function createGlobeView(canvas, {
   const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
   const compactDisplay = view.navigator?.deviceMemory <= 4 || maxTextureSize < 4096;
   const [maxViewportWidth, maxViewportHeight] = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
-  const program = createProgram(gl);
+  const program = preparedProgram ? preparedProgram.finish() : createProgram(gl);
   const terrainUniform = gl.getUniformLocation(program, "terrainView");
   const cityBlocksUniform = gl.getUniformLocation(program, "cityBlocks");
   const vegetationUniform = gl.getUniformLocation(program, "vegetation");

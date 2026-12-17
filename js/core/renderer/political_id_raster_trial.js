@@ -106,10 +106,13 @@ export function getPoliticalIdRasterEligibility({ requested, exporting, debugMod
   return "eligible";
 }
 
-export function publishPoliticalIdRasterStatus(diagnostics) {
-  const signature = JSON.stringify([diagnostics.requested, diagnostics.selected, diagnostics.displayState,
-    diagnostics.reason, diagnostics.failed, diagnostics.sceneKey, diagnostics.mode, diagnostics.actualBackend]);
+export function publishPoliticalIdRasterStatus(status, getDetails = null) {
+  const signature = JSON.stringify([status.requested, status.selected, status.displayState,
+    status.reason, status.failed, status.sceneKey, status.mode, status.actualBackend]);
   if (signature === previousStatus) return;
+  // Tile histories and texture diagnostics are useful on transitions, but
+  // copying them just to discard an unchanged status costs work every frame.
+  const detail = getDetails ? getDetails() : status;
   previousStatus = signature;
-  globalThis.dispatchEvent?.(new CustomEvent(POLITICAL_ID_RASTER_STATUS_EVENT, { detail: diagnostics }));
+  globalThis.dispatchEvent?.(new CustomEvent(POLITICAL_ID_RASTER_STATUS_EVENT, { detail }));
 }

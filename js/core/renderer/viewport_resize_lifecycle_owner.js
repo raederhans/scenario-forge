@@ -135,6 +135,11 @@ export function createViewportResizeLifecycleOwner({
       }
       mapContainerResizeTimer = setTimeout(() => {
         mapContainerResizeTimer = 0;
+        // ResizeObserver reports the content box. The canvas tracks the rounded
+        // bounding rect, which may include a border or have settled meanwhile.
+        // Entering the interaction phase alone schedules another exact frame.
+        const rect = getMapContainer()?.getBoundingClientRect?.();
+        if (rect && Math.round(rect.width) === state.width && Math.round(rect.height) === state.height) return;
         handleResize(resizeReason);
       }, Math.max(0, Number(containerResizeDelayMs) || 0));
       return;

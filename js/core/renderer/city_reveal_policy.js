@@ -72,6 +72,8 @@ export function getCitySettlementRank(feature, activeScenarioId = "") {
 }
 
 export function getCitySettlementRankWeight(rank) {
+  const index = CITY_SETTLEMENT_RANKS.indexOf(rank);
+  if (index >= 0) return index;
   return CITY_SETTLEMENT_RANKS.indexOf(String(rank || "").trim().toLowerCase());
 }
 
@@ -153,6 +155,9 @@ export function getDefaultCityMinZoomForTier(tier) {
 export function getCityEffectiveMinZoom(feature) {
   const props = feature?.properties || {};
   const explicit = Number(props.__city_min_zoom ?? props.min_zoom ?? props.minZoom);
+  if (Number.isFinite(explicit) && (props.__city_min_zoom !== undefined || props.minZoom !== undefined)) {
+    return explicit;
+  }
   const legacyDefault = getDefaultCityMinZoomForTier(getCityTier(feature));
   const hasExplicitRank = getCitySettlementRankWeight(props.__city_settlement_rank) >= 0
     || getCitySettlementRankWeight(props.settlement_rank) >= 0;
@@ -453,8 +458,8 @@ function getCityRevealCompetitionBand(phaseId = "") {
 }
 
 function getCityCountryClassScore(entry) {
-  const className = String(entry?.countryClass || "micro").trim().toLowerCase();
-  const rank = Number(entry?.countryClassRank || CITY_COUNTRY_CLASS_RANK[className] || 0);
+  const rank = Number(entry?.countryClassRank
+    || CITY_COUNTRY_CLASS_RANK[String(entry?.countryClass || "micro").trim().toLowerCase()] || 0);
   const bias = clamp(Number(entry?.countryClassWeightBias || 0) || 0, -0.35, 0.75);
   return rank + bias;
 }
@@ -486,23 +491,18 @@ export function compareCityRevealEntries(left, right, phaseId = "P0") {
   const rightBucket = Number(right?.revealBucket ?? Number.POSITIVE_INFINITY);
   if (leftBucket !== rightBucket) return leftBucket - rightBucket;
   const competitionBand = getCityRevealCompetitionBand(phaseId);
-  const leftCountryRank = Number(left?.countryTierRank || 0);
-  const rightCountryRank = Number(right?.countryTierRank || 0);
-  const leftTierWeight = Number(left?.cityTierWeight || 0);
-  const rightTierWeight = Number(right?.cityTierWeight || 0);
-  const leftPopulation = Math.max(0, Number(left?.population || 0));
-  const rightPopulation = Math.max(0, Number(right?.population || 0));
-  const leftCenterDistance = Number(left?.centerDistanceNorm ?? 1);
-  const rightCenterDistance = Number(right?.centerDistanceNorm ?? 1);
-  const leftCountryClassScore = getCityCountryClassScore(left);
-  const rightCountryClassScore = getCityCountryClassScore(right);
-
+  // At higher zoom, most pairs are decided before any country tie-break.
   if (competitionBand === "low") {
     if (!!left?.isPriorityCountry !== !!right?.isPriorityCountry) return left?.isPriorityCountry ? -1 : 1;
+    const leftCountryRank = Number(left?.countryTierRank || 0);
+    const rightCountryRank = Number(right?.countryTierRank || 0);
     if (leftCountryRank !== rightCountryRank) return rightCountryRank - leftCountryRank;
+    const leftCountryClassScore = getCityCountryClassScore(left);
+    const rightCountryClassScore = getCityCountryClassScore(right);
     if (leftCountryClassScore !== rightCountryClassScore) return rightCountryClassScore - leftCountryClassScore;
-  } else {
-    if (!!left?.isCapital !== !!right?.isCapital) return left?.isCapital ? -1 : 1;
+  }
+  if (!!left?.isCapital !== !!right?.isCapital) return left?.isCapital ? -1 : 1;
+  if (competitionBand !== "low") {
     const rankDifference = getCitySettlementRankWeight(right?.settlementRank) - getCitySettlementRankWeight(left?.settlementRank);
     if (rankDifference) return rankDifference;
     const victoryPointDifference = Number(right?.feature?.properties?.__city_scenario_victory_points || 0)
@@ -511,22 +511,31 @@ export function compareCityRevealEntries(left, right, phaseId = "P0") {
     // Respect scenario strategic value within each reveal tier before population.
     const strategicWeightDifference = Number(right?.sortWeight || 0) - Number(left?.sortWeight || 0);
     if (strategicWeightDifference) return strategicWeightDifference;
-    if (leftTierWeight !== rightTierWeight) return rightTierWeight - leftTierWeight;
-    if (leftPopulation !== rightPopulation) return rightPopulation - leftPopulation;
+  }
+  const leftTierWeight = Number(left?.cityTierWeight || 0);
+  const rightTierWeight = Number(right?.cityTierWeight || 0);
+  if (leftTierWeight !== rightTierWeight) return rightTierWeight - leftTierWeight;
+  const leftPopulation = Math.max(0, Number(left?.population || 0));
+  const rightPopulation = Math.max(0, Number(right?.population || 0));
+  if (leftPopulation !== rightPopulation) return rightPopulation - leftPopulation;
+  if (competitionBand === "low") {
+    const leftCenterDistance = Number(left?.centerDistanceNorm ?? 1);
+    const rightCenterDistance = Number(right?.centerDistanceNorm ?? 1);
+    if (leftCenterDistance !== rightCenterDistance) return leftCenterDistance - rightCenterDistance;
+  } else {
+    const leftCountryRank = Number(left?.countryTierRank || 0);
+    const rightCountryRank = Number(right?.countryTierRank || 0);
+    const leftCountryClassScore = getCityCountryClassScore(left);
+    const rightCountryClassScore = getCityCountryClassScore(right);
     if (competitionBand === "mid") {
       if (leftCountryRank !== rightCountryRank) return rightCountryRank - leftCountryRank;
       if (leftCountryClassScore !== rightCountryClassScore) return rightCountryClassScore - leftCountryClassScore;
-      if (!!left?.isPriorityCountry !== !!right?.isPriorityCountry) return left?.isPriorityCountry ? -1 : 1;
     } else {
       if (leftCountryClassScore !== rightCountryClassScore) return rightCountryClassScore - leftCountryClassScore;
       if (leftCountryRank !== rightCountryRank) return rightCountryRank - leftCountryRank;
-      if (!!left?.isPriorityCountry !== !!right?.isPriorityCountry) return left?.isPriorityCountry ? -1 : 1;
     }
+    if (!!left?.isPriorityCountry !== !!right?.isPriorityCountry) return left?.isPriorityCountry ? -1 : 1;
   }
-  if (!!left?.isCapital !== !!right?.isCapital) return left?.isCapital ? -1 : 1;
-  if (leftTierWeight !== rightTierWeight) return rightTierWeight - leftTierWeight;
-  if (leftPopulation !== rightPopulation) return rightPopulation - leftPopulation;
-  if (competitionBand === "low" && leftCenterDistance !== rightCenterDistance) return leftCenterDistance - rightCenterDistance;
   return String(left?.cityId || "").localeCompare(String(right?.cityId || ""));
 }
 

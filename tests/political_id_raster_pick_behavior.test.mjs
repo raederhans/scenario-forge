@@ -67,3 +67,9 @@ test("edge spans resolve contributor codes and never expose the encoded offset a
   assert.deepEqual(result.ids, ["feature-4", "feature-5"]);
   assert.equal(result.primaryId, null);
 });
+
+test("overlapping cores and malformed tile data cannot supply a hit", () => {
+  const tile = makeTile();
+  assert.equal(query(tile, { tiles: [tile, makeTile()] }).reason, "overlapping-tiles");
+  assert.equal(query({ ...tile, codes: new Uint32Array(1) }).reason, "invalid-tile");
+});

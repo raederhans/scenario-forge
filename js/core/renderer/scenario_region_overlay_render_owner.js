@@ -10,6 +10,58 @@ import { getFeatureId as getSharedFeatureId } from "../feature_identity.js";
 import { getProjectionGeometryGeneration } from "./projection_geometry_identity.js";
 import { createWaterRasterWorkerClient } from "../water_raster_worker_client.js";
 
+// A single water feature may contain thousands of tiny islands. Only borrow
+// native paths across the bounds pass for substantial rings, and only until
+// that feature is painted. This targets the vertex-heavy coastlines without
+// retaining thousands of tiny component paths alongside their combined path.
+const WATER_TRACE_MIN_RING_POINTS = 32;
+
+function traceWaterBounds(part, pathSvg, inScreen, paths) {
+  const projection = pathSvg.projection?.();
+  const digits = pathSvg.digits?.();
+  if (!projection?.stream || !globalThis.d3?.geoPath || !Number.isInteger(digits) || digits < 0 || digits > 15) return null;
+  const scale = 10 ** digits;
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  let first = true;
+  const extend = (x, y) => {
+    minX = Math.min(minX, x);
+    minY = Math.min(minY, y);
+    maxX = Math.max(maxX, x);
+    maxY = Math.max(maxY, y);
+  };
+  // Use the same clipped, resampled D3 stream as pathSvg.bounds(). Keep
+  // unrounded bounds for culling, but match SVG precision on the native path.
+  const sink = {
+    path: null,
+    moveTo(x, y) {
+      extend(x, y);
+      if (first) {
+        first = false;
+        // One visible point proves intersection. Otherwise measure only,
+        // leaving polygons that cross into view to the ordinary draw path.
+        if (inScreen({ minX, minY, maxX, maxY })) this.path = new globalThis.Path2D();
+      }
+      this.path?.moveTo(Math.round(x * scale) / scale, Math.round(y * scale) / scale);
+    },
+    lineTo(x, y) {
+      extend(x, y);
+      this.path?.lineTo(Math.round(x * scale) / scale, Math.round(y * scale) / scale);
+    },
+    closePath() { this.path?.closePath(); },
+  };
+  try {
+    globalThis.d3.geoPath(projection, sink)(part);
+    if (![minX, minY, maxX, maxY].every(Number.isFinite)) return null;
+    if (sink.path) paths.set(part, sink.path);
+    return [[minX, minY], [maxX, maxY]];
+  } catch {
+    return null;
+  } finally {
+    // D3 retains its most recent projection stream.
+    sink.path = null;
+  }
+}
+
 export function createScenarioRegionOverlayRenderOwner(runtimeState, {
   rendererSurfaceHost,
   scenarioLayerCache,
@@ -150,6 +202,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     cancelWaterRasterPreparation();
     cancelVisibleWaterWarmup();
     const selection = getScenarioWaterSelection();
+    if (!selection.waterFeatures.length) return true;
     const controller = new AbortController();
     const resources = { controller, bitmap: null };
     releaseWaterRasterResources = () => {
@@ -384,10 +437,18 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     return false;
   }
 
-  function getScenarioWaterPartBounds(part) {
+  function getScenarioWaterPartBounds(part, tracedPaths = null) {
     const cached = scenarioWaterPartBoundsCache.get(part);
     if (cached) return cached;
-    const bounds = computeProjectedGeoBounds(part);
+    const canTrace = tracedPaths && part?.type === "Polygon" && part.coordinates?.[0]?.length >= WATER_TRACE_MIN_RING_POINTS;
+    const bounds = computeProjectedGeoBounds(part, canTrace ? {
+      measureBounds(pathSvg) {
+        const startedAt = nowMs();
+        const result = traceWaterBounds(part, pathSvg, projectedGeoBoundsInScreen, tracedPaths);
+        if (tracedPaths.has(part)) waterPathBuildMs += Math.max(0, nowMs() - startedAt);
+        return result;
+      },
+    } : undefined);
     // Bounds live in projection coordinates, as do the cached paths. Screen
     // culling still uses the current zoom on every draw. Retry failed bounds.
     if (bounds) scenarioWaterPartBoundsCache.set(part, bounds);
@@ -442,18 +503,22 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       }
     }
     const oceanSurfacePattern = maskOnly ? null : getOceanSurfacePattern();
+    const tracedPaths = globalThis.Path2D && !maskOnly && !partsOverride ? new Map() : null;
     waterFeatures.forEach((feature, index) => {
       if (!isWaterRegionRenderable(feature)) return;
       const parts = partsOverride || collectSafeWaterRegionGeometryParts(feature);
       if (!parts.length) return;
       const visibleParts = [];
       parts.forEach((part) => {
-        if (!projectedGeoBoundsInScreen(getScenarioWaterPartBounds(part))) return;
+        if (!projectedGeoBoundsInScreen(getScenarioWaterPartBounds(part, tracedPaths))) return;
         visibleParts.push(part);
       });
       if (!visibleParts.length) return;
       const fillOpacity = maskOnly || opaque ? 1 : getWaterRegionDefaultStyle(feature).opacity;
-      if (!(fillOpacity > 0)) return;
+      if (!(fillOpacity > 0)) {
+        tracedPaths?.clear();
+        return;
+      }
       const id = getSharedFeatureId(feature) || `water-${index}`;
       rendererSurfaceHost.getContext().save();
       if (usesRegionalMarineMask(runtimeState, feature)) applyOceanClipMask();
@@ -488,7 +553,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       let waterPath = partsOverride ? null : getCachedWaterFeaturePath(feature, parts);
       if (!waterPath && !partsOverride && visibleParts.length === parts.length) {
         const bytes = wholePathBytes(parts);
-        waterPath = getScenarioWaterFeaturePath(feature, parts, bytes, available);
+        waterPath = getScenarioWaterFeaturePath(feature, parts, bytes, available, tracedPaths);
         if (waterPath && bytes <= available) available -= bytes;
       }
       let didFill = false;
@@ -498,7 +563,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       } else if (globalThis.Path2D) {
         visibleParts.forEach((part) => {
           const cached = scenarioWaterPathCache.has(part);
-          const partPath = getScenarioWaterPartPath(part, available);
+          const partPath = getScenarioWaterPartPath(part, available, tracedPaths);
           if (partPath) {
             if (!cached) available -= scenarioWaterPathCache.get(part)?.estimatedBytes || 0;
             fillWaterPath(partPath);
@@ -519,6 +584,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
         didFill = true;
       }
       rendererSurfaceHost.getContext().restore();
+      if (tracedPaths?.size) tracedPaths.clear();
       if (didFill) renderedWaterCount += 1;
     });
     if (!maskOnly && collectMetrics) collectContextMetric("drawScenarioWaterFillLayer", nowMs() - startedAt, {
@@ -600,7 +666,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     });
   }
 
-  function getScenarioWaterPartPath(part, available = Infinity) {
+  function getScenarioWaterPartPath(part, available = Infinity, tracedPaths = null) {
     if (!part || typeof part !== "object" || !globalThis.Path2D || typeof rendererSurfaceHost.getPathSvg !== "function") {
       return null;
     }
@@ -609,12 +675,14 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     }
     const trackBuild = waterPathBuildDepth === 0;
     const buildStartedAt = trackBuild ? nowMs() : 0;
-    let path = null;
-    try {
-      const pathString = rendererSurfaceHost.getPathSvg()(part);
-      path = pathString ? new globalThis.Path2D(pathString) : null;
-    } catch (_error) {
-      path = null;
+    let path = tracedPaths?.get(part);
+    if (!path) {
+      try {
+        const pathString = rendererSurfaceHost.getPathSvg()(part);
+        path = pathString ? new globalThis.Path2D(pathString) : null;
+      } catch (_error) {
+        path = null;
+      }
     }
     if (path && trackBuild) {
       const estimatedBytes = getGeometryRetentionWeights(part).path;
@@ -651,7 +719,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     return 256 + parts.reduce((sum, part) => sum + getGeometryRetentionWeights(part).path - 256 + 8, 0);
   }
 
-  function getScenarioWaterFeaturePath(feature, parts, estimatedBytes = wholePathBytes(parts), available = Infinity) {
+  function getScenarioWaterFeaturePath(feature, parts, estimatedBytes = wholePathBytes(parts), available = Infinity, tracedPaths = null) {
     if (!feature || typeof feature !== "object" || !globalThis.Path2D) {
       return null;
     }
@@ -664,7 +732,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       let singlePath = null;
       let added = false;
       (Array.isArray(parts) ? parts : []).forEach((part) => {
-        const partPath = getScenarioWaterPartPath(part);
+        const partPath = getScenarioWaterPartPath(part, Infinity, tracedPaths);
         if (!partPath) return;
         if (combinedPath) {
           if (typeof combinedPath.addPath !== "function") return;
@@ -947,6 +1015,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
     // Common lakes are base geography, including in scenes such as HGO that
     // disable the editable water-region overlay by default.
     const paintWater = showWater || waterFeatures.length > 0;
+    if (!waterFeatures.length && waterRasterPreparation) cancelWaterRasterPreparation();
     const specialFeatures = showSpecial ? getEffectiveSpecialRegionFeatures() : [];
     let renderedWaterCount = 0;
     let renderedAtlantropaLandLikeCount = 0;
@@ -998,7 +1067,13 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
       return;
     }
 
-    if (paintWater) {
+    // Empty collections need no viewport-sized backing surface. Highlights
+    // and Atlantropa land have their own data and are still drawn below.
+    const waterVisualRevision = paintWater ? getScenarioWaterVisualRevisionToken({
+      effectiveWaterFeatureCount: effectiveWaterFeatures.length,
+      atlantropaFeatures,
+    }) : getScenarioWaterVisualRevisionToken();
+    if (waterFeatures.length) {
       const forcedWaterCache = getForcedScenarioWaterCacheMode();
       waterCacheStrategyMode = forcedWaterCache.mode;
       waterCacheStrategySource = forcedWaterCache.source;
@@ -1006,10 +1081,6 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
 
       const currentTransform = cloneZoomTransform(runtimeState.zoomTransform || globalThis.d3?.zoomIdentity);
       const waterLayerEntry = scenarioLayerCache.getSnapshot("water");
-      const waterVisualRevision = getScenarioWaterVisualRevisionToken({
-        effectiveWaterFeatureCount: effectiveWaterFeatures.length,
-        atlantropaFeatures,
-      });
       const canReuseWaterLayer = (
         shouldEnableContextScenarioTransformReuse()
         && waterLayerEntry.signature === waterVisualRevision
@@ -1120,11 +1191,13 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
           renderedWaterCount = drawScenarioWaterFillLayer(k, { waterFeatures });
         }
       }
-      highlightedWaterCount = showWater ? drawScenarioWaterHighlightLayer(k) : 0;
-      if (showAtlantropaLandLikeOverlay) {
-        renderedAtlantropaLandLikeCount = drawScenarioAtlantropaLandLikeOverlayLayer(k, atlantropaFeatures);
-      }
-      lastScenarioWaterRenderedCount = Math.max(0, Number(renderedWaterCount || 0));
+    }
+    if (showWater) highlightedWaterCount = drawScenarioWaterHighlightLayer(k);
+    if (showAtlantropaLandLikeOverlay) {
+      renderedAtlantropaLandLikeCount = drawScenarioAtlantropaLandLikeOverlayLayer(k, atlantropaFeatures);
+    }
+    if (paintWater) lastScenarioWaterRenderedCount = Math.max(0, Number(renderedWaterCount || 0));
+    if (waterFeatures.length) {
       collectContextMetric("contextScenarioLayerWater", 0, {
         featureCount: waterFeatures.length,
         renderedCount: renderedWaterCount,
@@ -1137,13 +1210,13 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
         featureCount: 0,
         renderedCount: 0,
         skipped: true,
-        reason: "disabled",
+        reason: showWater ? "no-features" : "disabled",
         cacheMode: "disabled",
-        signature: getScenarioWaterVisualRevisionToken(),
+        signature: waterVisualRevision,
       });
     }
 
-    if (showSpecial) {
+    if (showSpecial && specialFeatures.length) {
       const currentTransform = cloneZoomTransform(runtimeState.zoomTransform || globalThis.d3?.zoomIdentity);
       const specialLayerEntry = scenarioLayerCache.getSnapshot("special");
       const specialVisualRevision = getScenarioSpecialVisualRevisionToken();
@@ -1184,7 +1257,7 @@ export function createScenarioRegionOverlayRenderOwner(runtimeState, {
         featureCount: 0,
         renderedCount: 0,
         skipped: true,
-        reason: "disabled",
+        reason: showSpecial ? "no-features" : "disabled",
         cacheMode: "disabled",
         signature: getScenarioSpecialVisualRevisionToken(),
       });
