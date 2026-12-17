@@ -58,6 +58,7 @@ from map_builder.scenario_geo_locale_materializer import (
 )
 from map_builder.scenario_district_groups_service import (
     build_tag_districts as build_tag_districts_service,
+    validate_tag_code as validate_district_tag_code,
     load_scenario_tag_feature_ids as load_scenario_tag_feature_ids_service,
 )
 from map_builder.scenario_political_materialization_service import (
@@ -2172,7 +2173,7 @@ def _save_scenario_district_groups_payload_from_context(
     districts: object,
     root: Path = ROOT,
 ) -> dict[str, object]:
-    normalized_tag = _validate_tag_code(tag)
+    normalized_tag = validate_district_tag_code(tag)
     district_groups_payload = _load_district_groups_payload(context)
     if district_groups_payload.get("countries"):
         raise DevServerError(
@@ -2274,8 +2275,8 @@ def save_shared_district_template_payload(
         root=root,
     )
     with _locked_scenario_context(scenario_id, root=root, extra_paths=[shared_templates_path]) as context:
-        normalized_tag = _validate_tag_code(tag)
-        normalized_template_tag = _validate_tag_code(template_tag)
+        normalized_tag = validate_district_tag_code(tag)
+        normalized_template_tag = validate_district_tag_code(template_tag)
         valid_feature_ids = _load_scenario_tag_feature_ids(context, normalized_tag)
         normalized_districts = _build_tag_districts(
             tag=normalized_tag,
@@ -2323,8 +2324,8 @@ def apply_shared_district_template_payload(
         root=root,
     )
     with _locked_scenario_context(scenario_id, root=root, extra_paths=[shared_templates_path]) as context:
-        normalized_tag = _validate_tag_code(tag)
-        normalized_template_tag = _validate_tag_code(template_tag)
+        normalized_tag = validate_district_tag_code(tag)
+        normalized_template_tag = validate_district_tag_code(template_tag)
         shared_payload = _load_shared_district_templates_payload(root=root)
         template = shared_payload.get("templates", {}).get(normalized_template_tag)
         if not isinstance(template, dict):

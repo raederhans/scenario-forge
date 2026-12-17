@@ -157,9 +157,11 @@ def has_core(face, km):
     return not scale(face, dx, dy, origin=(lon, lat)).buffer(-km).is_empty
 
 
-def _encode_geometry_group(topology, rows, indices, updated, arc_users):
+def _encode_geometry_group(topology, rows, indices, updated, arc_users, *, node_edges=None):
     shared, neighbors = external_arcs(rows, indices, arc_users)
     fixed = [topology["arcs"][ref] for ref in shared]
+    if node_edges is not None:
+        fixed = node_edges(fixed, updated)
     tracker = {"type": "MultiLineString", "arcs": [[i] for i in range(len(shared))]}
     targets = [{"type": "Polygon", "arcs": []} for _ in indices]
     local = {"arcs": fixed, "objects": {"source": tracker, "political": {"geometries": targets}}}
@@ -179,7 +181,7 @@ def _encode_geometry_group(topology, rows, indices, updated, arc_users):
     return local["arcs"], targets, actual, neighbors, dict(zip(shared, tracker["arcs"]))
 
 
-def apply_geometry_group(topology, rows, shapes, indices, updated, arc_users, *, validate=None):
+def apply_geometry_group(topology, rows, shapes, indices, updated, arc_users, *, validate=None, node_edges=None):
     """Write replacement polygons in place while preserving exterior shared arcs.
 
     The optional validator receives the decoded replacements before any writes.
@@ -193,7 +195,7 @@ def apply_geometry_group(topology, rows, shapes, indices, updated, arc_users, *,
     if any(g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon") or not g.is_valid for g in updated):
         raise ValueError("invalid_geometry")
     arcs, targets, actual, neighbors, replacements = _encode_geometry_group(
-        topology, rows, indices, updated, arc_users)
+        topology, rows, indices, updated, arc_users, node_edges=node_edges)
     if validate is not None:
         validate(actual)
 

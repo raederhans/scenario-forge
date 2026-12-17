@@ -1,6 +1,6 @@
 import { state } from "../../core/state.js";
 import {
-  resolveCatalogEntryForTag, resolvePresetFeatureIds, resolveBoundaryVariantFeatureIds,
+  resolveCatalogEntryForTag, resolvePresetFeatureIds, resolveVariantUnion,
   resolveCompanionActionFeatureIds, setReleasableBoundaryVariant,
 } from "../../core/releasable_manager.js";
 import { applyVisualPaintBatches } from "./visual_paint_batch.js";
@@ -39,11 +39,23 @@ export function createScenarioTerritoryController({
     const { matchedIds } = filterToVisibleFeatureIds(ids);
     if (!matchedIds.length) return rejectApplication({ reason: "no-visible-features" });
     const selectedIds = new Set(ids);
-    const clearIds = [...new Set((entry.boundary_variants || []).flatMap(
-      (variant) => resolveBoundaryVariantFeatureIds(entry, variant.id)
-    ))].filter((id) => !selectedIds.has(id)
-      && state.visualOverrides?.[id]?.toLowerCase() === color.toLowerCase());
-    const batches = [{ ids: clearIds, color: null }, { ids: matchedIds, color }];
+    const union = resolveVariantUnion(entry);
+    const remainder = union.filter((id) => !selectedIds.has(id));
+    const batches = [];
+    if (entry.boundary_remainder_tag) {
+      // Both sides of a historical border must change together. Clearing
+      // Burgundy alone would reveal its larger opening footprint again.
+      const partner = getCountryState(entry.boundary_remainder_tag);
+      if (!partner) return rejectApplication({ reason: "missing-country" });
+      if (filterToVisibleFeatureIds(union).matchedIds.length !== union.length) {
+        return rejectApplication({ reason: "no-visible-features" });
+      }
+      batches.push({ ids: remainder, color: getResolvedCountryColor(partner) });
+    } else {
+      const clearIds = remainder.filter((id) => state.visualOverrides?.[id]?.toLowerCase() === color.toLowerCase());
+      batches.push({ ids: clearIds, color: null });
+    }
+    batches.push({ ids: matchedIds, color });
     let companionCount = 0;
     for (const action of entry.companion_actions || []) {
       if (action.hidden_in_ui) continue;

@@ -1317,28 +1317,70 @@
     "BY_CITY_MINSK": [
       "BY"
     ],
-    "BY_HIST_POL_MINSK_WEST": [
+    "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA": [
       "BY"
     ],
-    "BY_HIST_POL_VITEBSK_WEST": [
+    "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY": [
+      "BY"
+    ],
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY": [
+      "BY"
+    ],
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE": [
       "BY"
     ],
     "BY_INT_BREST": [
       "BY"
     ],
-    "BY_INT_GOMEL": [
+    "BY_INT_GOMEL__SPLIT_HOMIEL": [
+      "BY"
+    ],
+    "BY_INT_GOMEL__SPLIT_MAZYR": [
+      "BY"
+    ],
+    "BY_INT_GOMEL__SPLIT_RECHYTSA": [
+      "BY"
+    ],
+    "BY_INT_GOMEL__SPLIT_ZHLOBIN": [
+      "BY"
+    ],
+    "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY": [
       "BY"
     ],
     "BY_INT_GRODNO": [
       "BY"
     ],
-    "BY_INT_MINSK": [
+    "BY_INT_MINSK__SPLIT_BARYSAW": [
       "BY"
     ],
-    "BY_INT_MOGILEV": [
+    "BY_INT_MINSK__SPLIT_CHERVYEN": [
       "BY"
     ],
-    "BY_INT_VITEBSK": [
+    "BY_INT_MINSK__SPLIT_DZYARZHYNSK": [
+      "BY"
+    ],
+    "BY_INT_MINSK__SPLIT_LAHOYSK": [
+      "BY"
+    ],
+    "BY_INT_MINSK__SPLIT_SLUTSK": [
+      "BY"
+    ],
+    "BY_INT_MOGILEV__SPLIT_BABRUYSK": [
+      "BY"
+    ],
+    "BY_INT_MOGILEV__SPLIT_BYKHAW": [
+      "BY"
+    ],
+    "BY_INT_MOGILEV__SPLIT_KRYCHAW": [
+      "BY"
+    ],
+    "BY_INT_MOGILEV__SPLIT_MAHILYOW": [
+      "BY"
+    ],
+    "BY_INT_VITEBSK__SPLIT_LEPEL": [
+      "BY"
+    ],
+    "BY_INT_VITEBSK__SPLIT_ORSHA": [
       "BY"
     ],
     "BY_RAY_67162791B10713618148259": [
@@ -27807,10 +27849,16 @@
     "RU_MRG_043001ab389c": [
       "RU"
     ],
-    "RU_MRG_04ecf80cba32": [
+    "RU_MRG_04ecf80cba32__SPLIT_N": [
       "RU"
     ],
-    "RU_MRG_04f6e9aa1398": [
+    "RU_MRG_04ecf80cba32__SPLIT_S": [
+      "RU"
+    ],
+    "RU_MRG_04f6e9aa1398__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_MRG_04f6e9aa1398__SPLIT_SE": [
       "RU"
     ],
     "RU_MRG_056bdf91219f": [
@@ -27876,7 +27924,10 @@
     "RU_MRG_1439e9157b19": [
       "RU"
     ],
-    "RU_MRG_156fc7a0f469": [
+    "RU_MRG_156fc7a0f469__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_156fc7a0f469__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_15896b05bf16": [
@@ -27909,7 +27960,10 @@
     "RU_MRG_1cab462b85a7": [
       "RU"
     ],
-    "RU_MRG_1eaf8a737333": [
+    "RU_MRG_1eaf8a737333__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_1eaf8a737333__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_1ff20bc12a63": [
@@ -27924,7 +27978,10 @@
     "RU_MRG_2411b96a17b5": [
       "RU"
     ],
-    "RU_MRG_24eed519d802": [
+    "RU_MRG_24eed519d802__SPLIT_N": [
+      "RU"
+    ],
+    "RU_MRG_24eed519d802__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_26381cddc895": [
@@ -27942,7 +27999,13 @@
     "RU_MRG_2b1beade3bbf": [
       "RU"
     ],
-    "RU_MRG_2ba0ef54920c": [
+    "RU_MRG_2ba0ef54920c__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_2ba0ef54920c__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_MRG_2ba0ef54920c__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_2bd67c323af3": [
@@ -28029,7 +28092,10 @@
     "RU_MRG_3ec7b40d49ee": [
       "RU"
     ],
-    "RU_MRG_4141b3936e66": [
+    "RU_MRG_4141b3936e66__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_4141b3936e66__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_432dec4fa2d3": [
@@ -28038,10 +28104,22 @@
     "RU_MRG_4364046a7ca4": [
       "RU"
     ],
-    "RU_MRG_44b128054175": [
+    "RU_MRG_44b128054175__SPLIT_N": [
       "RU"
     ],
-    "RU_MRG_44ea1332b6c4": [
+    "RU_MRG_44b128054175__SPLIT_SE": [
+      "RU"
+    ],
+    "RU_MRG_44b128054175__SPLIT_W": [
+      "RU"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_S": [
+      "RU"
+    ],
+    "RU_MRG_44ea1332b6c4__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_465e54ee3c98": [
@@ -28224,7 +28302,10 @@
     "RU_MRG_780f218076e4": [
       "RU"
     ],
-    "RU_MRG_7973a5d85acb": [
+    "RU_MRG_7973a5d85acb__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_7973a5d85acb__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_7a7536733086": [
@@ -28281,7 +28362,10 @@
     "RU_MRG_89888850a4dc": [
       "RU"
     ],
-    "RU_MRG_89b539cd826a": [
+    "RU_MRG_89b539cd826a__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_MRG_89b539cd826a__SPLIT_SE": [
       "RU"
     ],
     "RU_MRG_89e9a5117cef": [
@@ -28338,7 +28422,10 @@
     "RU_MRG_960210b5e244": [
       "RU"
     ],
-    "RU_MRG_96d5d41fcae2": [
+    "RU_MRG_96d5d41fcae2__SPLIT_NE": [
+      "RU"
+    ],
+    "RU_MRG_96d5d41fcae2__SPLIT_SW": [
       "RU"
     ],
     "RU_MRG_9822ceedcb81": [
@@ -28380,7 +28467,13 @@
     "RU_MRG_a1f39ea34970": [
       "RU"
     ],
-    "RU_MRG_a27d346b2a79": [
+    "RU_MRG_a27d346b2a79__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_a27d346b2a79__SPLIT_N": [
+      "RU"
+    ],
+    "RU_MRG_a27d346b2a79__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_a2baa07b60af": [
@@ -28422,7 +28515,10 @@
     "RU_MRG_a9d2f764d518": [
       "RU"
     ],
-    "RU_MRG_aa1c4ed50e09": [
+    "RU_MRG_aa1c4ed50e09__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_aa1c4ed50e09__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_aa3ae65083fb": [
@@ -28443,7 +28539,10 @@
     "RU_MRG_ad216f601dda": [
       "RU"
     ],
-    "RU_MRG_adcc83649ef9": [
+    "RU_MRG_adcc83649ef9__SPLIT_N": [
+      "RU"
+    ],
+    "RU_MRG_adcc83649ef9__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_ae16dca1a1ab": [
@@ -28455,7 +28554,10 @@
     "RU_MRG_af4de1ed4f9c": [
       "RU"
     ],
-    "RU_MRG_b01e724ae967": [
+    "RU_MRG_b01e724ae967__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_b01e724ae967__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_b189a2d24487": [
@@ -28488,7 +28590,10 @@
     "RU_MRG_baef030e052d": [
       "RU"
     ],
-    "RU_MRG_bb039ce19fe3": [
+    "RU_MRG_bb039ce19fe3__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_MRG_bb039ce19fe3__SPLIT_SE": [
       "RU"
     ],
     "RU_MRG_bb517d694577": [
@@ -28521,7 +28626,10 @@
     "RU_MRG_c0a0f661e63e": [
       "RU"
     ],
-    "RU_MRG_c2644f4a34d5": [
+    "RU_MRG_c2644f4a34d5__SPLIT_N": [
+      "RU"
+    ],
+    "RU_MRG_c2644f4a34d5__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_c28154cdec34": [
@@ -28590,7 +28698,13 @@
     "RU_MRG_d4338b65c7be": [
       "RU"
     ],
-    "RU_MRG_d6355d5ae5b0": [
+    "RU_MRG_d6355d5ae5b0__SPLIT_NE": [
+      "RU"
+    ],
+    "RU_MRG_d6355d5ae5b0__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_MRG_d6355d5ae5b0__SPLIT_S": [
       "RU"
     ],
     "RU_MRG_d665fd9ba683": [
@@ -28719,7 +28833,10 @@
     "RU_MRG_f4a93d25d960": [
       "RU"
     ],
-    "RU_MRG_f59762cc8677": [
+    "RU_MRG_f59762cc8677__SPLIT_E": [
+      "RU"
+    ],
+    "RU_MRG_f59762cc8677__SPLIT_W": [
       "RU"
     ],
     "RU_MRG_f6312a148f5b": [
@@ -29112,7 +29229,10 @@
     "RU_RAY_50074027B21233041988666": [
       "RU"
     ],
-    "RU_RAY_50074027B21335467742043": [
+    "RU_RAY_50074027B21335467742043__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B21335467742043__SPLIT_S": [
       "RU"
     ],
     "RU_RAY_50074027B21430544456221": [
@@ -29178,7 +29298,13 @@
     "RU_RAY_50074027B23731895824617": [
       "RU"
     ],
-    "RU_RAY_50074027B23799547406598": [
+    "RU_RAY_50074027B23799547406598__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B23799547406598__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B23799547406598__SPLIT_S": [
       "RU"
     ],
     "RU_RAY_50074027B23914902368646": [
@@ -29331,7 +29457,10 @@
     "RU_RAY_50074027B288807250684": [
       "RU"
     ],
-    "RU_RAY_50074027B28906813018549": [
+    "RU_RAY_50074027B28906813018549__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_RAY_50074027B28906813018549__SPLIT_SE": [
       "RU"
     ],
     "RU_RAY_50074027B28971786615675": [
@@ -29565,7 +29694,10 @@
     "RU_RAY_50074027B36238165021619": [
       "RU"
     ],
-    "RU_RAY_50074027B3624981658238": [
+    "RU_RAY_50074027B3624981658238__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B3624981658238__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B36318854676634": [
@@ -30033,7 +30165,10 @@
     "RU_RAY_50074027B5244237471572": [
       "RU"
     ],
-    "RU_RAY_50074027B52464361757597": [
+    "RU_RAY_50074027B52464361757597__SPLIT_NE": [
+      "RU"
+    ],
+    "RU_RAY_50074027B52464361757597__SPLIT_SW": [
       "RU"
     ],
     "RU_RAY_50074027B52521252875752": [
@@ -30045,7 +30180,19 @@
     "RU_RAY_50074027B52636391168845": [
       "RU"
     ],
-    "RU_RAY_50074027B52838111466804": [
+    "RU_RAY_50074027B52838111466804__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_S": [
+      "RU"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_SW": [
+      "RU"
+    ],
+    "RU_RAY_50074027B52838111466804__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B5291843877359": [
@@ -30228,7 +30375,10 @@
     "RU_RAY_50074027B57630745445526": [
       "RU"
     ],
-    "RU_RAY_50074027B57723797898160": [
+    "RU_RAY_50074027B57723797898160__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B57723797898160__SPLIT_S": [
       "RU"
     ],
     "RU_RAY_50074027B577743545764": [
@@ -30270,7 +30420,10 @@
     "RU_RAY_50074027B5850420655248": [
       "RU"
     ],
-    "RU_RAY_50074027B5850936607294": [
+    "RU_RAY_50074027B5850936607294__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B5850936607294__SPLIT_S": [
       "RU"
     ],
     "RU_RAY_50074027B58575735972897": [
@@ -30282,7 +30435,13 @@
     "RU_RAY_50074027B58618273203869": [
       "RU"
     ],
-    "RU_RAY_50074027B5869388987158": [
+    "RU_RAY_50074027B5869388987158__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B5869388987158__SPLIT_NW": [
+      "RU"
+    ],
+    "RU_RAY_50074027B5869388987158__SPLIT_S": [
       "RU"
     ],
     "RU_RAY_50074027B59094736613024": [
@@ -30387,7 +30546,13 @@
     "RU_RAY_50074027B62444978689922": [
       "RU"
     ],
-    "RU_RAY_50074027B62501748698742": [
+    "RU_RAY_50074027B62501748698742__SPLIT_N": [
+      "RU"
+    ],
+    "RU_RAY_50074027B62501748698742__SPLIT_S": [
+      "RU"
+    ],
+    "RU_RAY_50074027B62501748698742__SPLIT_SW": [
       "RU"
     ],
     "RU_RAY_50074027B62555187301125": [
@@ -31122,7 +31287,10 @@
     "RU_RAY_50074027B884948676219": [
       "RU"
     ],
-    "RU_RAY_50074027B88724749460683": [
+    "RU_RAY_50074027B88724749460683__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B88724749460683__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B88958089507858": [
@@ -31131,7 +31299,10 @@
     "RU_RAY_50074027B89113278802627": [
       "RU"
     ],
-    "RU_RAY_50074027B89196470968911": [
+    "RU_RAY_50074027B89196470968911__SPLIT_NE": [
+      "RU"
+    ],
+    "RU_RAY_50074027B89196470968911__SPLIT_SW": [
       "RU"
     ],
     "RU_RAY_50074027B89219784048225": [
@@ -31152,7 +31323,10 @@
     "RU_RAY_50074027B90118567248058": [
       "RU"
     ],
-    "RU_RAY_50074027B90244452662579": [
+    "RU_RAY_50074027B90244452662579__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B90244452662579__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B90279098260480": [
@@ -31317,7 +31491,10 @@
     "RU_RAY_50074027B95387741431040": [
       "RU"
     ],
-    "RU_RAY_50074027B95632257634540": [
+    "RU_RAY_50074027B95632257634540__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B95632257634540__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B95740998867041": [
@@ -31329,7 +31506,10 @@
     "RU_RAY_50074027B96019567685522": [
       "RU"
     ],
-    "RU_RAY_50074027B96103137717036": [
+    "RU_RAY_50074027B96103137717036__SPLIT_E": [
+      "RU"
+    ],
+    "RU_RAY_50074027B96103137717036__SPLIT_W": [
       "RU"
     ],
     "RU_RAY_50074027B96116656879068": [

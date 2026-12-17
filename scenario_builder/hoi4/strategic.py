@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .models import RuntimeFeatureRecord, StateRecord
+from .reviewed_locations import review_victory_points
 
 
 RESOURCE_KEYS = ("steel", "oil", "aluminium", "rubber", "tungsten", "chromium", "coal")
@@ -512,6 +513,9 @@ def build_strategic_values_payload(
         vp_localisation=vp_localisation,
         city_index=city_index,
         owner_by_feature_id=owner_by_feature_id,
+    )
+    review_victory_points(
+        victory_points, scenario_id=scenario_id, cities=city_index["cities"], owners=owner_by_feature_id,
     )
     feature_centroids = decode_runtime_feature_centroids(runtime_topology_payload)
     state_anchors = _state_anchors(victory_points)

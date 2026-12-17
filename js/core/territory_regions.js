@@ -6,26 +6,12 @@ import { t } from "./i18n.js";
 import { getQuickFillGroupLabel } from "./quick_fill_labels.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { getOriginalParcel, getQuickFillGeography, getQuickFillHierarchy, getQuickFillHierarchyIndex } from "./quick_fill_hierarchy.js";
-import { normalizeScenarioDistrictGroupsPayload } from "./scenario/scenario_districts.js";
+import { lookupScenarioDistrict } from "./scenario/scenario_districts.js";
 import { state } from "./state.js";
 import { canEditTerritory, getTerritoryIds, getTerritoryOwner, isNonSelectableEntry, lookupFeature } from "./territory_edit.js";
 
 const { reference } = getMapDataBoundary(state);
 const placeholder = /^(?:unknown|unassigned|unmapped|other|none|null|n\/a|[-?]+|未分配|未归属|未知|其他|未命名)$/i;
-
-function districtFor(id, tag, geo) {
-  if (!state.activeScenarioId || state.mapSemanticMode === "blank" || !state.scenarioDistrictGroupsData) return null;
-  const payload = normalizeScenarioDistrictGroupsPayload(state.scenarioDistrictGroupsData);
-  if (payload.scenario_id && payload.scenario_id !== state.activeScenarioId) return null;
-  const record = payload.tags[tag] || payload.legacy_countries[geo];
-  if (!record) return null;
-  const districts = Object.values(record.districts);
-  const district = districts.find(item => item.feature_ids.includes(id));
-  if (!district) return null;
-  const members = new Set(district.feature_ids);
-  if (districts.some(other => other !== district && other.feature_ids.some(member => members.has(member)))) return null;
-  return district;
-}
 
 // A district follows its original scenario geometry after a transfer, but the
 // selection must stop at today's border. Never infer a group from the viewport.
@@ -77,7 +63,7 @@ export function getTerritoryRegions(id, { entries } = {}) {
     regions.push({ key, name: getQuickFillGroupLabel(level, name, ids, member => lookupFeature(member, entries), state.currentLanguage), ids });
   }
 
-  const district = districtFor(id, tag, geo);
+  const district = lookupScenarioDistrict(state, id, geo, tag)?.district;
   if (district) add(`district:${tag}:${district.id}`, district.name_en || district.name_zh, district.name_zh, district.feature_ids);
   const hierarchy = getQuickFillHierarchy(state);
   const country = getQuickFillHierarchyIndex(hierarchy).countries.get(geo);

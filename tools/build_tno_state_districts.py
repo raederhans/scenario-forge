@@ -22,7 +22,7 @@ from tools.scenario_topology_decode import topology_object_to_geojson
 SCENARIO = ROOT / 'data/scenarios/tno_1962'
 REPORT = ROOT / '.runtime/reports/generated/tno_state_districts.json'
 BASE_LOCALISATION = Path('C:/Program Files (x86)/Steam/steamapps/common/Hearts of Iron IV/localisation')
-MANUAL_TAGS = frozenset('GER RKP RKN RKNO ITA FRA IBR ENG USA CHI CAN MEX NCP AZH TUR JAP MAN RAJ KOR RKU RKM RKK GEA GCO ANG ATL RGC SHX YUN GNG GXC GUZ GMA QMA XIN MEN ROM'.split())
+LEGACY_MANUAL_TAGS = frozenset('GER RKP RKN RKNO ITA FRA IBR ENG USA CHI CAN MEX NCP AZH TUR JAP MAN RAJ KOR RKU RKM RKK GEA GCO ANG ATL RGC SHX YUN GNG GXC GUZ GMA QMA XIN MEN ROM'.split())
 TRANSLATIONS = {
     'Abidjan': '阿比让', 'Abuja': '阿布贾', 'Abyan': '阿比扬', 'Abéché': '阿贝歇',
     'Accra': '阿克拉', 'Aconcagua': '阿空加瓜', 'Ad Dakhiliyah': '内地省',
@@ -443,10 +443,16 @@ def append_tags_bytes(content, key, additions):
     return (text[:end].rstrip() + (',' if existing else '') + newline + insertion + newline + '  ' + text[end:]).encode('utf-8')
 
 
+def manual_tags(spec):
+    """Protect hand-drawn groups, including small and single-state countries."""
+    return LEGACY_MANUAL_TAGS.union(tag for tag, row in spec.items() if row.get('require_complete_match'))
+
+
 def main():
     owners = read_json(SCENARIO / 'owners.by_feature.json')['owners']
     counts = Counter(owners.values())
-    candidates = [tag for tag, count in counts.most_common() if count >= 6 and tag not in MANUAL_TAGS]
+    manual = manual_tags(read_json(districts.DEFAULT_SPEC)['tags'])
+    candidates = [tag for tag, count in counts.most_common() if count >= 6 and tag not in manual]
     skipped = {tag: dict(features=counts[tag], reason='tag_code_not_matching_^[A-Z]{2,4}$')
                for tag in candidates if not re.fullmatch(r'[A-Z]{2,4}', tag)}
     targets = [tag for tag in candidates if tag not in skipped]

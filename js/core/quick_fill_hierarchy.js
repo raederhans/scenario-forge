@@ -10,10 +10,9 @@ import { getMapDataBoundary } from "./map_data_boundary.js";
 // Hierarchy payloads are immutable snapshots; replacing a snapshot invalidates the index.
 import { getEffectiveScenarioHierarchy } from "./scenario/scenario_hierarchy.js";
 import { normalizeCountryCodeAlias } from "./country_code_aliases.js";
-import { normalizeScenarioDistrictGroupsPayload } from "./scenario/scenario_districts.js";
+import { lookupScenarioDistrict } from "./scenario/scenario_districts.js";
 
 const hierarchyIndexes = new WeakMap();
-const districtIndexes = new WeakMap();
 const originalParcelIndexes = new WeakMap();
 const blankCountryIndexes = new WeakMap();
 const blankHierarchies = new WeakMap();
@@ -187,26 +186,6 @@ export function getQuickFillLevels(payload, countryCode) {
     .filter((level) => level.id !== "parent");
 }
 
-function getDistrictIndex(payload) {
-  if (!payload || typeof payload !== "object") return null;
-  if (districtIndexes.has(payload)) return districtIndexes.get(payload);
-  const normalized = normalizeScenarioDistrictGroupsPayload(payload);
-  const tags = new Map();
-  const legacy = new Map();
-  for (const [collection, target] of [[normalized.tags, tags], [normalized.legacy_countries, legacy]]) {
-    for (const [key, record] of Object.entries(collection || {})) {
-      const level = newLevel("Scenario district");
-      for (const [id, district] of Object.entries(record.districts || {})) {
-        addGroup(level, id, district.feature_ids, district.name_en || id, true, district.name_zh);
-      }
-      target.set(key, level);
-    }
-  }
-  const result = { scenarioId: normalized.scenario_id, tags, legacy };
-  districtIndexes.set(payload, result);
-  return result;
-}
-
 const result = (status, extra = {}) => ({ status, targetIds: [], ...extra });
 
 export function createQuickFillHierarchyResolver(state, {
@@ -327,11 +306,17 @@ export function createQuickFillHierarchyResolver(state, {
         : result("missing_membership", { ...metadata, level: "original" });
     };
     if (scope === "level:original") return original();
-    const districtIndex = getDistrictIndex(state.scenarioDistrictGroupsData);
-    if (scenario && districtIndex?.scenarioId && districtIndex.scenarioId !== scenario) return result("stale_scenario", metadata);
+    const districtScenario = text(state.scenarioDistrictGroupsData?.scenario_id);
+    if (scenario && districtScenario && districtScenario !== scenario) return result("stale_scenario", metadata);
     if (scenario && scope === "parent") {
-      const district = districtIndex?.tags.get(owner(id)) || districtIndex?.legacy.get(countryCode);
-      if (district) return resolveLevel(district, id, feature, { ...metadata, level: "scenario_district" });
+      const match = lookupScenarioDistrict(state, id, countryCode, metadata.ownerTag);
+      if (match) {
+        const context = { ...metadata, level: "scenario_district" };
+        if (!match.district) return result(match.status, context);
+        const district = match.district;
+        const label = state.currentLanguage === "zh" && district.name_zh || district.name_en || district.id;
+        return admitMembers(district.feature_ids, feature, id, { ...context, groupId: district.id, label });
+      }
       // Preserve TNO's opt-out. Geographic levels remain an explicit user choice.
       if (scenario.toLowerCase() === "tno_1962") return result("scenario_level_unavailable", metadata);
     }

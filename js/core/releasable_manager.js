@@ -70,6 +70,8 @@ function normalizeBoundaryVariants(entry = {}) {
         id: normalizedId,
         label: String(variant?.label || normalizedId).trim(),
         description: String(variant?.description || "").trim(),
+        label_zh: String(variant?.label_zh || "").trim(),
+        description_zh: String(variant?.description_zh || "").trim(),
         basis: String(variant?.basis || "").trim(),
         preset_source: normalizePresetSource(variant?.preset_source),
         resolved_feature_count_hint: Number.isFinite(featureCountHint) ? featureCountHint : null,
@@ -284,17 +286,9 @@ function getSelectedBoundaryVariantId(entry = {}) {
   if (selectedId && variants.some((variant) => variant.id === selectedId)) {
     return selectedId;
   }
-  const defaultId = getDefaultBoundaryVariantId(entry);
-  if (!runtimeState.releasableBoundaryVariantByTag || typeof runtimeState.releasableBoundaryVariantByTag !== "object") {
-    runtimeState.releasableBoundaryVariantByTag = {};
-  }
-  if (defaultId && runtimeState.releasableBoundaryVariantByTag[tag] !== defaultId) {
-    runtimeState.releasableBoundaryVariantByTag = {
-      ...runtimeState.releasableBoundaryVariantByTag,
-      [tag]: defaultId,
-    };
-  }
-  return defaultId;
+  // Catalog scans also read inactive scenarios. Their defaults are not
+  // user choices and must not preselect a same-tag variant in a new map.
+  return getDefaultBoundaryVariantId(entry);
 }
 
 function getResolvedReleasableBoundaryVariant(entry = {}) {
@@ -314,7 +308,13 @@ function resolvePresetFeatureIds(entry = {}) {
 
 function resolveBoundaryVariantFeatureIds(entry, variantId) {
   const variant = normalizeBoundaryVariants(entry).find((item) => item.id === variantId);
-  return resolveFeatureIdsFromPresetSource(variant.preset_source, entry);
+  return variant ? resolveFeatureIdsFromPresetSource(variant.preset_source, entry) : [];
+}
+
+function resolveVariantUnion(entry) {
+  return [...new Set((entry?.boundary_variants || []).flatMap(
+    (variant) => resolveBoundaryVariantFeatureIds(entry, variant.id)
+  ))];
 }
 
 function resolveCompanionActionFeatureIds(action = {}, entry = {}) {
@@ -324,6 +324,13 @@ function resolveCompanionActionFeatureIds(action = {}, entry = {}) {
 function resolveCatalogEntryForTag(tag, scenarioId = runtimeState.activeScenarioId) {
   const normalizedTag = normalizeCountryCode(tag);
   if (!normalizedTag) return null;
+  // An opening country can have alternatives before the release catalog
+  // arrives, and is normally excluded from the releasable index.
+  const country = runtimeState.scenarioCountriesByTag?.[normalizedTag];
+  if (scenarioId && scenarioId === runtimeState.activeScenarioId
+      && country?.boundary_remainder_tag && country.boundary_variants?.length) {
+    return country;
+  }
   const scenarioEntry = getScenarioReleasableIndex(scenarioId)?.byTag?.[normalizedTag];
   if (scenarioEntry && typeof scenarioEntry === "object") {
     return scenarioEntry;
@@ -361,7 +368,8 @@ function setReleasableBoundaryVariant(tag, variantId) {
       ...runtimeState.scenarioCountriesByTag,
       [normalizedTag]: {
         ...runtimeState.scenarioCountriesByTag[normalizedTag],
-        feature_count: featureIds.length,
+        // Selecting a paint preset must not change an active country's opening count.
+        ...(entry.boundary_remainder_tag ? {} : { feature_count: featureIds.length }),
         default_boundary_variant_id: getDefaultBoundaryVariantId(entry),
         selected_boundary_variant_id: resolvedVariant.id,
         selected_boundary_variant_label: resolvedVariant.label,
@@ -714,6 +722,7 @@ export {
   resolveCatalogEntryForTag,
   resolvePresetFeatureIds,
   resolveBoundaryVariantFeatureIds,
+  resolveVariantUnion,
   resolveCompanionActionFeatureIds,
   resolveFeatureIdsFromPresetSource,
   rebuildPresetState,

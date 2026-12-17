@@ -7,7 +7,7 @@ from map_builder.scenario_context import _read_json as read_json
 from map_builder.scenario_context import now_iso
 from map_builder.scenario_service_errors import ScenarioServiceError
 
-TAG_CODE_PATTERN = re.compile(r"^[A-Z]{2,4}$")
+TAG_CODE_PATTERN = re.compile(r"^(?:[A-Z]{2,4}|[A-Z]{2}[0-9]{2})$")
 DISTRICT_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
 
 
@@ -28,7 +28,7 @@ def validate_tag_code(
     if not TAG_CODE_PATTERN.fullmatch(normalized_tag):
         raise error_cls(
             "invalid_tag_code",
-            "Tag codes must use 2-4 uppercase ASCII letters.",
+            "Tag codes require 2-4 ASCII letters or two letters followed by two digits.",
             status=400,
         )
     return normalized_tag

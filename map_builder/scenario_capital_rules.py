@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import copy
 
+from .scenario_place_rules import place_labels
+
 
 # tag: (Natural Earth city ID, or full stable city ID, English label, Chinese label).
 MODERN_CAPITALS = {
@@ -434,7 +436,7 @@ TNO_CAPITALS = {
     "MAL": ('1159151083', 'Brunei Town', '文莱城'),
     "ALT": ("1159146581", "Oyrot-Tura", "奥伊罗特-图拉"),
     "AMR": ("1159146681", "Tynda", "滕达"),
-    "BKR": ("1159128763", "Oktyabrsky", "十月城"),
+    "BKR": ("1159150699", "Ufa", "乌法"),
     "CRI": ("CITY::gn::694423", "Theoderichshafen", "狄奥多里希港"),
     "JHAW": ("1159151221", "Tōkō", "东港"),
     "JTWN": ("1159151567", "Taihoku", "台北"),
@@ -447,7 +449,7 @@ TNO_CAPITALS = {
     "FFR": ("1159151439", "Abidjan", "阿比让"),
     "FAV": ("1159150709", "Surgut", "苏尔古特"),
     "GCE": ("CITY::gn::2635412", "Truro", "特鲁罗"),
-    "GAY": ("CITY::scenario::cherdyn", "Cherdyn", "切尔登"),
+    "GAY": ("CITY::scenario::gayny", "Gayny", "盖尼"),
     "GER": ("1159151529", "Germania", "日耳曼尼亚"),
     "GNG": ("1159151331", "Kōshū", "廣州"),
     "GOR": ("CITY::gn::532715", "Lyskovo", "雷斯科沃"),
@@ -468,7 +470,6 @@ TNO_CAPITALS = {
     "ONG": ("1159148101", "Onega", "奥涅加"),
     "ORN": ("1159149571", "Orenburg", "奥伦堡"),
     "ORS": ("1159146559", "Orsk", "奥尔斯克"),
-    "OUR": ("CITY::gn::555980", "Ishimbay", "伊希姆拜"),
     "PHI": MODERN_CAPITALS["PH"],
     "PRM": ("1159150775", "Perm", "彼尔姆"),
     "RGC": ("1159151533", "Chengdu", "成都"),
@@ -490,7 +491,7 @@ TNO_CAPITALS = {
     "XIK": ("CITY::gn::1810604", "Litang", "理塘"),
     "XIN": ("1159151531", "Dihua", "迪化"),
     "YAK": ("1159150745", "Yakutsk", "雅库茨克"),
-    "ZLT": ("1159149567", "Nizhny Tagil", "下塔吉尔"),
+    "ZLT": ("1159148125", "Zlatoust", "兹拉托乌斯特"),
 }
 REVIEWED_CAPITALS = {
     "blank_base": MODERN_CAPITALS,
@@ -520,7 +521,7 @@ REVIEWED_CAPITALS = {
 NO_CAPITAL_TAGS = {
     "hoi4_1936": {"DMC", "CDE", "TRU", "WDN", "EDN", "NWT", "HRD", "AAT", "ROS", "QML", "ATA"},
     "hoi4_1939": {"JCJ", "THG", "TRU", "WDN", "EDN", "NWT", "HRD", "AAT", "ROS", "QML", "ATA"},
-    "tno_1962": {"AFA", "RFA", "ATL", "AQ", "SPR", "RKO", "AOI"},
+    "tno_1962": {"AFA", "OUR", "RFA", "ATL", "AQ", "SPR", "RKO", "AOI"},
     # Neutral/uninhabited regions or administrations seated outside the mapped
     # territory have no in-territory civilian capital marker.
     "modern_world": {"AQ", "HM", "IO", "TF", "BTR"},
@@ -675,6 +676,11 @@ ADDITIONAL_CAPITAL_CITIES = {
         "lon": -5.71816, "lat": -15.92488, "country_code": "SH", "population": 637,
         "base_tier": "regional", "capital_kind": "country_capital", "source": "geonames",
     },
+    "CITY::scenario::gayny": {
+        "id": "CITY::scenario::gayny", "name": "Gayny", "name_en": "Gayny", "name_zh": "盖尼",
+        "lon": 54.324, "lat": 60.298, "country_code": "RU", "population": 0,
+        "base_tier": "regional", "capital_kind": "admin_capital", "source": "reviewed_settlement",
+    },
     "CITY::scenario::cherdyn": {
         "id": "CITY::scenario::cherdyn", "name": "Cherdyn", "name_en": "Cherdyn", "name_zh": "切尔登",
         "lon": 56.516667, "lat": 60.4, "country_code": "RU", "population": 0,
@@ -706,6 +712,13 @@ def apply_reviewed_capitals(payload, countries, city_rows, *, scenario_id, stric
     applied = set()
     renames = {city_id: dict(entry["display_name"]) for city_id, entry in (city_names or {}).items()
                if city_id.startswith("CITY::") and entry.get("display_name")}
+
+    # Keep legacy rename entries from undoing later, edition-specific
+    # spellings when the only requested operation is a capital repair.
+    _, place_names, _ = place_labels(scenario_id)
+    for cid in renames.keys() & place_names.keys():
+        en, zh = place_names[cid]
+        renames[cid] = {"en": en, "zh": zh}
 
     def name_city(city_id, en, zh):
         display_name = renames.get(city_id) or {"en": en, "zh": zh}

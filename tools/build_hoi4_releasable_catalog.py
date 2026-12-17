@@ -180,6 +180,7 @@ def normalize_boundary_variant(raw: object) -> dict[str, object]:
     payload = raw if isinstance(raw, dict) else {}
     return {
         "id": str(payload.get("id") or "").strip().lower(),
+        **{key: str(payload[key]).strip() for key in ("label_zh", "description_zh") if payload.get(key)},
         "label": str(payload.get("label") or "").strip(),
         "description": str(payload.get("description") or "").strip(),
         "basis": str(payload.get("basis") or "").strip(),
@@ -459,6 +460,8 @@ def build_catalog_entry(
         "preset_source": preset_source,
         "default_boundary_variant_id": default_boundary_variant_id,
         "boundary_variants": normalized_boundary_variants,
+        **({"boundary_remainder_tag": normalize_tag(raw_entry["boundary_remainder_tag"])}
+           if raw_entry.get("boundary_remainder_tag") else {}),
         "companion_actions": normalized_companion_actions,
         "core_state_ids": sorted({state_id for state_id in core_state_ids.get(tag, []) if state_id}),
         "resolved_feature_count_hint": feature_count_hint,

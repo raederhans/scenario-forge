@@ -103,7 +103,9 @@ def prepare() -> dict[Path, bytes]:
     original = countries_path.read_bytes()
     old = json.loads(original)
     new = apply_to_countries(old, rules, resolve_presets(rules, district_groups, owners, cntr_codes))
-    raw = _serialize_countries(new)
+    # Avoid changing the source hash of already up-to-date, pretty-printed
+    # countries just to re-encode them. Always check both startup mirrors.
+    raw = original if new == old else _serialize_countries(new)
     outputs = {countries_path: raw}
     old_sha = hashlib.sha256(original).hexdigest()
     new_sha = hashlib.sha256(raw).hexdigest()

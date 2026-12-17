@@ -68,11 +68,16 @@ def node_gzip(raw: bytes) -> bytes:
 
 
 def replace_bundle(text: str, old: dict, new: dict, old_sha: str, new_sha: str) -> str:
-    old_s = compact(old)
+    old_s, new_s = compact(old), compact(new)
+    # The startup builder sorts nested keys. An editor may append a field
+    # (for example a boundary variant) without sorting countries.json.
+    if old_s not in text:
+        old_s = json.dumps(old, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        new_s = json.dumps(new, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     old_source = f'"countries_sha256":"{old_sha}"'
     assert text.count(old_s) == 1, "Old countries payload must occur exactly once"
     assert text.count(old_source) == 1, "Old countries sha256 must occur exactly once"
-    updated = text.replace(old_s, compact(new), 1).replace(
+    updated = text.replace(old_s, new_s, 1).replace(
         old_source, f'"countries_sha256":"{new_sha}"', 1,
     )
     payload = json.loads(updated)

@@ -94,3 +94,21 @@ test("explicit alias redirects take priority over merged members", async () => {
   assert.equal(result.aliasToStableKey["alias-4"], "plain-alias");
   assert.equal(baseAliasMap["alias-0"], "id::RU_D");
 });
+
+test("city translations respect reviewed hosts, hidden places, bank labels and shared districts", async () => {
+  const { snapshot } = optionalCityFixture();
+  const entries = [
+    ["a", "OLD", "New name", { host_feature_id: "NEW" }],
+    ["b", "SHARED", "One"], ["c", "SHARED", "Two"], ["d", "SHARED", "One"],
+    ["e", "HIDDEN", "Invisible", { hidden: true }], ["f", "BANK", "River city"],
+  ];
+  snapshot.worldCitiesData.features = entries.map(([id, host]) => ({ id, properties: { host_feature_id: host } }));
+  snapshot.scenarioCityOverridesData = { cities: Object.fromEntries(entries.map(([id, , en, extra]) =>
+    [id, { city_id: id, display_name: { en }, ...extra }])) };
+  snapshot.scenarioGeoLocalePatchData.geo["id::BANK"] = { en: "River city · East bank" };
+  snapshot.baseGeoLocales["id::NEW"] = { zh: "旧译" };
+  const { geo } = await prepareScenarioLocalizationState(snapshot);
+  assert.deepEqual(geo.NEW, { en: "New name", zh: "旧译" });
+  assert.equal(geo["id::BANK"].en, "River city · East bank");
+  for (const id of ["OLD", "SHARED", "HIDDEN", "BANK"]) assert.equal(geo[id], undefined);
+});

@@ -1,4 +1,4 @@
-import { resolveCatalogEntryForTag, resolvePresetFeatureIds, getResolvedReleasableBoundaryVariant } from "../../core/releasable_manager.js";
+import { resolveCatalogEntryForTag, resolvePresetFeatureIds, resolveVariantUnion, getResolvedReleasableBoundaryVariant } from "../../core/releasable_manager.js";
 import { selectScenarioBoundaryVariant } from "./scenario_territory_controller.js";
 import { getGroupDisplayLabel } from "../../core/country_group_provider.js";
 
@@ -205,21 +205,25 @@ export function createScenarioInspectorController({
     details.appendChild(body);
     container.appendChild(details);
     const entry = resolveTerritoryEntry(countryState.code);
+    const pairedBorder = !!entry?.boundary_remainder_tag;
     const appendTerritorySection = () => {
       if (!entry) return;
       const territoryIds = resolveTerritoryFeatureIds(entry);
-      const coreSection = appendActionSection(container, t("Territory", "ui"));
+      const coreSection = appendActionSection(container,
+        pairedBorder ? t("Boundary Variants", "ui") : t("Territory", "ui"));
       const selectedVariant = getSelectedBoundaryVariant(entry);
       if (selectedVariant) {
         const select = document.createElement("select");
         select.className = "select-input";
         select.setAttribute("aria-label", t("Boundary variant", "ui"));
-        select.title = selectedVariant.description;
+        const zh = getView().language === "zh";
+        const description = (variant) => (zh && variant.description_zh) || variant.description;
+        select.title = description(selectedVariant);
         for (const variant of entry.boundary_variants) {
           const option = document.createElement("option");
           option.value = variant.id;
-          option.textContent = variant.label;
-          option.title = variant.description;
+          option.textContent = (zh && variant.label_zh) || variant.label;
+          option.title = description(variant);
           select.appendChild(option);
         }
         select.value = selectedVariant.id;
@@ -227,6 +231,12 @@ export function createScenarioInspectorController({
           countryState.code, select.value, () => selectInspectorCountry(countryState.code)
         ));
         coreSection.appendChild(select);
+        if (pairedBorder) {
+          const note = document.createElement("p");
+          note.className = "scenario-action-hint";
+          note.textContent = description(selectedVariant);
+          coreSection.appendChild(note);
+        }
       }
       const companionInputs = [];
       for (const action of entry.companion_actions || []) {
@@ -261,8 +271,14 @@ export function createScenarioInspectorController({
       ], [
         t("Clear Territory Visual Overrides", "ui"),
         () => {
-          const requestedFeatureIds = resolveTerritoryFeatureIds(entry);
+          const requestedFeatureIds = pairedBorder ? resolveVariantUnion(entry) : resolveTerritoryFeatureIds(entry);
           const { matchedIds } = filterToVisibleFeatureIds(requestedFeatureIds);
+          if (pairedBorder && matchedIds.length !== requestedFeatureIds.length) {
+            showToast(t("Current map does not include this preset's detail features. Load detail topology and try again.", "ui"), {
+              title: t("Preset not applied", "ui"), tone: "warning", duration: 4200,
+            });
+            return;
+          }
           const result = clearVisualOverridesForFeatureIds(matchedIds, {
             render,
             historyKind: "scenario-core-clear-visual",
@@ -291,7 +307,9 @@ export function createScenarioInspectorController({
       clearVisualBtn.disabled = !territoryIds.length;
       const hint = document.createElement("p");
       hint.className = "scenario-action-hint";
-      hint.textContent = t("Paints with this country's current color; can be undone.", "ui");
+      hint.textContent = pairedBorder
+        ? t("Apply both countries' colors in one undoable edit. Opening ownership stays unchanged.", "ui")
+        : t("Paints with this country's current color; can be undone.", "ui");
       coreSection.appendChild(hint);
 
       if (!territoryIds.length) {
@@ -302,6 +320,7 @@ export function createScenarioInspectorController({
     if (countryState.releasable) {
       appendTerritorySection();
     } else {
+      if (pairedBorder) appendTerritorySection();
       const countrySection = body;
 
       createPairedActions(countrySection, [[
@@ -374,7 +393,7 @@ export function createScenarioInspectorController({
       }
 
       renderRegionalPresets(container, countryState, { mode: "visual" });
-      appendTerritorySection();
+      if (!pairedBorder) appendTerritorySection();
     }
   };
 

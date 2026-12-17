@@ -9,12 +9,14 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
+from shapely import STRtree
 from shapely.geometry import GeometryCollection, shape
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scenario_builder.hoi4.reviewed_districts import apply_reviewed_districts
 from tools.scenario_topology_decode import topology_object_to_geojson
 
 SCENARIO_IDS = ("hoi4_1936", "hoi4_1939")
@@ -25,7 +27,6 @@ FOREIGN_FRAGMENT_MAX_MEMBERS = 5
 FOREIGN_FRAGMENT_MIN_DISTANCE_KM = 500
 MANUAL_DISTRICT_OVERRIDES = {
     scenario_id: {
-        "ENG": {"state_136": {"name_en": "Scotland", "name_zh": "苏格兰"}},
         "JAP": {
             "state_409": {"name_en": "Southern Kurils", "name_zh": "南千岛"},
             "state_874": {"name_en": "Northern Kurils", "name_zh": "北千岛"},
@@ -121,8 +122,14 @@ def adjacent_state(members: set[str], assignments: dict, adjacency: dict, exclud
     return min(lengths, key=lambda state: (-lengths[state], state)) if lengths else None
 
 
+def is_seam(feature_id: str) -> bool:
+    return "_SHELL_FB_" in feature_id or (
+        feature_id.startswith("RU_ARCTIC_FB_") and "__SPLIT_" not in feature_id
+    )
+
+
 def assign_tag(feature_ids: list[str], buckets: dict, adjacency: dict, geometries: dict):
-    regular_ids = [feature_id for feature_id in feature_ids if "_SHELL_FB_" not in feature_id]
+    regular_ids = [feature_id for feature_id in feature_ids if not is_seam(feature_id)]
     base_ids = regular_ids or feature_ids
     fill_ids = sorted(set(feature_ids) - set(base_ids))
     groups = defaultdict(set)
@@ -246,17 +253,17 @@ def find_suspicious(scenario_id, tag, districts, feature_ids, geometries, bucket
     suspicious = []
     for district_id, district in districts.items():
         members = set(district["feature_ids"])
-        state = int(district_id.removeprefix("state_"))
-        game_owner = buckets[f"s{state}"]["owner_tag"]
+        state = int(district_id[6:]) if district_id.startswith("state_") else None
+        game_owner = buckets.get(f"s{state}", {}).get("owner_tag")
         reasons = []
-        if game_owner != tag:
+        if game_owner and game_owner != tag and state in state_points:
             rest = GeometryCollection([
                 geometries[feature_id] for feature_id in sorted(set(feature_ids) - members)
             ]).centroid
             distance = distance_km(state_points[state], (rest.x, rest.y))
             if distance > 1500:
                 reasons.append(f"游戏归属 {game_owner} 与当前 {tag} 不同，距其余地块质心 {distance:.1f} km")
-        fill_count = sum("_SHELL_FB_" in feature_id for feature_id in members)
+        fill_count = sum(is_seam(feature_id) for feature_id in members)
         if fill_count / len(members) >= 0.8:
             reasons.append(f"补洞地块占比 {fill_count}/{len(members)}（≥80%）")
         if len(members) == 1:
@@ -333,9 +340,6 @@ def build_scenario(scenario_id: str) -> tuple[dict, dict]:
                     district[field] = f"{name} ({seen[name]})"
         if len(districts) >= 2:
             payload["tags"][tag] = {"tag": tag, "districts": districts}
-            report["suspicious"].extend(find_suspicious(
-                scenario_id, tag, districts, by_tag[tag], geometries, strategic["buckets"], state_points,
-            ))
         report["tags"][tag] = {
             "group_count": len(districts),
             "merged_pool_feature_count": merged,
@@ -346,18 +350,75 @@ def build_scenario(scenario_id: str) -> tuple[dict, dict]:
             ],
             "missing_zh_names": missing_zh,
         }
+    payload = refine_published_districts(scenario_dir, payload, geometries=geometries)
+    for tag, record in payload["tags"].items():
+        districts = record["districts"]
+        summary = report["tags"][tag]
+        summary.update(group_count=len(districts), single_feature_groups=[
+            key for key, group in districts.items() if len(group["feature_ids"]) == 1
+        ])
+        summary["missing_zh_names"] = [
+            key for key in summary["missing_zh_names"] if key.lower() in districts
+            and districts[key.lower()]["name_en"] == districts[key.lower()]["name_zh"]
+        ]
+        report["suspicious"].extend(find_suspicious(
+            scenario_id, tag, districts, by_tag[tag], geometries, strategic["buckets"], state_points,
+        ))
     return payload, report
+
+
+def attach_seam_only_groups(districts, geometries):
+    """A filler has to be covered, but cannot create a selectable district."""
+    empty = [key for key, group in districts.items() if all(map(is_seam, group["feature_ids"]))]
+    if not empty:
+        return
+    real = {fid: key for key, group in districts.items() for fid in group["feature_ids"] if not is_seam(fid)}
+    if not real:
+        raise ValueError("No non-seam district in owner")
+    ids = sorted(real)
+    tree = STRtree([geometries[fid] for fid in ids])
+    for key in empty:
+        for fid in districts.pop(key)["feature_ids"]:
+            # Only already assigned land of the same owner may receive a seam.
+            candidates = tree.query_nearest(geometries[fid].representative_point())
+            districts[real[ids[min(candidates)]]]["feature_ids"].append(fid)
+    for group in districts.values():
+        group["feature_ids"].sort()
+
+
+def refine_published_districts(directory, payload, *, geometries=None):
+    owners = read_json(directory / "owners.by_feature.json")["owners"]
+    topology = read_json(directory / "runtime_topology.topo.json")
+    rows = topology["objects"]["political"]["geometries"]
+    properties = {row["properties"]["id"]: row["properties"] for row in rows}
+    apply_reviewed_districts(payload, owners, properties, ROOT / "data")
+    for tag, record in payload["tags"].items():
+        districts = record["districts"]
+        if not any(all(map(is_seam, group["feature_ids"])) for group in districts.values()):
+            continue
+        if geometries is None:
+            features = topology_object_to_geojson(topology, "political")["features"]
+            geometries = {f["properties"]["id"]: shape(f["geometry"]) for f in features}
+        attach_seam_only_groups(districts, geometries)
+        if len(districts) < 2:
+            raise ValueError(f"Review {tag}: multiple districts required after removing seam-only groups")
+    return payload
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--reviewed-only", action="store_true",
+                        help="Apply reviewed memberships to the published districts without local game files.")
     args = parser.parse_args()
     matches = True
     for scenario_id in SCENARIO_IDS:
-        payload, report = build_scenario(scenario_id)
         scenario_dir = ROOT / "data" / "scenarios" / scenario_id
         output_path = scenario_dir / "district_groups.manual.json"
+        if args.reviewed_only:
+            payload, report = refine_published_districts(scenario_dir, read_json(output_path)), {}
+        else:
+            payload, report = build_scenario(scenario_id)
         manifest_path = scenario_dir / "manifest.json"
         manifest = read_json(manifest_path)
         url = f"data/scenarios/{scenario_id}/district_groups.manual.json"
@@ -371,6 +432,9 @@ def main() -> int:
             print(f"{scenario_id}: {'OK' if matched else 'MISMATCH'}")
         else:
             output_path.write_text(json_text(payload), encoding="utf-8")
+            if args.reviewed_only:
+                print(f"{scenario_id}: {len(payload['tags'])} reviewed and generated tags")
+                continue
             manifest["district_groups_url"] = url
             manifest_path.write_text(json_text(manifest), encoding="utf-8")
             report_path = ROOT / ".runtime" / "reports" / "generated" / f"hoi4_state_districts_{scenario_id}.json"

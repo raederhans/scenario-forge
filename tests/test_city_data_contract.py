@@ -26,17 +26,26 @@ class CityDataContractTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         features = json.loads((root / "data/world_cities.geojson").read_text(encoding="utf-8"))["features"]
         cities = {feature["properties"]["id"]: feature["properties"] for feature in features}
-        expected = {11865: "CITY::gn::1796427", 11822: "CITY::gn::1805408",
+        # State 609 is Tongzhou east of Beijing. Nantong (Jiangsu) shared a
+        # historical spelling but is a different point, over 900 km away.
+        expected = {11865: "CITY::gn::1796427", 11822: "CITY::gn::1792520",
                     11764: "CITY::gn::2037823", 11972: "CITY::gn::1817294"}
         for scenario in ("hoi4_1936", "hoi4_1939"):
             payload = json.loads((root / f"data/scenarios/{scenario}/strategic_values.by_feature.json").read_text(encoding="utf-8"))
+            owners = json.loads((root / f"data/scenarios/{scenario}/owners.by_feature.json").read_text(encoding="utf-8"))["owners"]
+            # The base catalogue records the parent. The scenario hosts the
+            # exact same point on the reviewed river bank in Wanxian and Yibin.
+            banks = {11865: "__SPLIT_WEST", 11972: "__SPLIT_NORTH"}
             checked = set()
             for entry in payload["victory_points"]:
                 if entry["province_id"] not in expected:
                     continue
                 self.assertEqual(entry["city_id"], expected[entry["province_id"]])
                 props = cities[entry["city_id"]]
-                for field in ("stable_key", "host_feature_id", "lon", "lat"):
+                host = props["host_feature_id"] + banks.get(entry["province_id"], "")
+                self.assertEqual(entry["host_feature_id"], host)
+                self.assertIn(host, owners)
+                for field in ("stable_key", "lon", "lat"):
                     self.assertEqual(entry[field], props[field])
                 checked.add(entry["province_id"])
             self.assertEqual(checked, set(expected))

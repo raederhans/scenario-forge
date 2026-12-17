@@ -3942,7 +3942,7 @@
       "zh": "布列斯特-立托夫斯克"
     },
     "BY_RAY_67162791B45929653886900": {
-      "en": "Polazk",
+      "en": "Polotsk",
       "zh": "波洛茨克"
     },
     "CD_ADM1_COD-1884": {
@@ -4110,7 +4110,7 @@
       "zh": "厚和浩特"
     },
     "CN_CITY_17275852B64529865795141": {
-      "en": "Hsinking",
+      "en": "Xinjing",
       "zh": "新京"
     },
     "CN_CITY_17275852B64701323045966": {
@@ -4977,25 +4977,9 @@
       "en": "Jan Mayen",
       "zh": "扬马延岛"
     },
-    "PL_MRG_4a7fdf2f215b": {
-      "en": "Masowien · South 2",
-      "zh": "马佐夫舍·南部2"
-    },
     "PL_MRG_8119670edfb9": {
       "en": "Oberschlesien · South",
       "zh": "上西里西亚·南部"
-    },
-    "PL_MRG_81a04ac05a78": {
-      "en": "Masowien · East",
-      "zh": "马佐夫舍·东部"
-    },
-    "PL_MRG_d43cd846ec6f": {
-      "en": "Litzmannstadt · Northwest",
-      "zh": "利茨曼施塔特·西北部"
-    },
-    "PL_MRG_f3a4768ac693": {
-      "en": "Heiligkreuz · West",
-      "zh": "圣十字·西部"
     },
     "PL_POW_0264": {
       "en": "Breslau",
@@ -5093,10 +5077,6 @@
       "en": "Jekaterinodar · North",
       "zh": "叶卡捷琳诺达尔·北部"
     },
-    "RU_MRG_0a65d5f58393": {
-      "en": "Altai Krai · Northwest 2",
-      "zh": "阿尔泰边疆区·西北部2"
-    },
     "RU_MRG_0d726a437af0": {
       "en": "Perm Krai · Southeast",
       "zh": "彼尔姆边疆区·东南部"
@@ -5129,10 +5109,6 @@
       "en": "Altai Krai · Central",
       "zh": "阿尔泰边疆区·中部"
     },
-    "RU_MRG_29478c5fffa6": {
-      "en": "Bogotolsky Rayon",
-      "zh": "波戈托尔区"
-    },
     "RU_MRG_2953c850d23a": {
       "en": "Altai Krai · Southeast",
       "zh": "阿尔泰边疆区·东南部"
@@ -5146,8 +5122,8 @@
       "zh": "戈林施塔特·东北部"
     },
     "RU_MRG_2eace9e3f217": {
-      "en": "Amur · South 4",
-      "zh": "阿穆尔州·南部4"
+      "en": "Belogorsk and the Tom Valley",
+      "zh": "别洛戈尔斯克与托木河谷"
     },
     "RU_MRG_3051f8fc54f7": {
       "en": "Orenburg · Northwest 1",
@@ -5209,10 +5185,6 @@
       "en": "Tomsk · South",
       "zh": "托木斯克州·南部"
     },
-    "RU_MRG_54f19a93b9db": {
-      "en": "Yezhuhe",
-      "zh": "野猪河"
-    },
     "RU_MRG_563983f18fe2": {
       "en": "Mari El · East",
       "zh": "马里埃尔共和国·东部"
@@ -5233,13 +5205,9 @@
       "en": "Tatarstan · Southwest",
       "zh": "鞑靼斯坦共和国·西南部"
     },
-    "RU_MRG_639caddb97b7": {
-      "en": "Kolchugino District",
-      "zh": "科利丘吉诺区"
-    },
     "RU_MRG_63e9553ae883": {
-      "en": "Amur · South 3",
-      "zh": "阿穆尔州·南部3"
+      "en": "Lower Zeya",
+      "zh": "结雅河下游"
     },
     "RU_MRG_646292257107": {
       "en": "Orenburg · West 1",
@@ -5252,10 +5220,6 @@
     "RU_MRG_69c47d13e0ea": {
       "en": "Karafuto · South",
       "zh": "桦太·南部"
-    },
-    "RU_MRG_6b6c39533363": {
-      "en": "Huangtukanzi",
-      "zh": "黄土坎子"
     },
     "RU_MRG_6be12ffb1d4d": {
       "en": "Altai Krai · West",
@@ -5284,14 +5248,6 @@
     "RU_MRG_782d749bb689": {
       "en": "Twer · East",
       "zh": "特维尔·东部"
-    },
-    "RU_MRG_79a4de3821cf": {
-      "en": "Haishenwai",
-      "zh": "海参崴"
-    },
-    "RU_MRG_79d73fa9760d": {
-      "en": "Altai Krai · North",
-      "zh": "阿尔泰边疆区·北部"
     },
     "RU_MRG_7d69ba02c4da": {
       "en": "Kostroma · East",
@@ -5341,10 +5297,6 @@
       "en": "Kemerovo · South 1",
       "zh": "克麦罗沃州·南部1"
     },
-    "RU_MRG_99718fc516b9": {
-      "en": "Tomsk · Southeast 2",
-      "zh": "托木斯克州·东南部2"
-    },
     "RU_MRG_9ed0f4973e0f": {
       "en": "Niuleimanho",
       "zh": "纽勒们河"
@@ -5374,8 +5326,8 @@
       "zh": "斯维尔德洛夫斯克州·东南部"
     },
     "RU_MRG_bba373fa6104": {
-      "en": "Bohori · South 2",
-      "zh": "伯力·南部2"
+      "en": "Yaozhi and Vanino",
+      "zh": "曜之与瓦尼诺"
     },
     "RU_MRG_bd4e5d799db8": {
       "en": "Novosamarovsk",
@@ -5394,24 +5346,20 @@
       "zh": "艾尼斯林纳区"
     },
     "RU_MRG_bec756719bb4": {
-      "en": "Bohori · South 3",
-      "zh": "伯力·南部3"
+      "en": "Chumin",
+      "zh": "诸民"
     },
     "RU_MRG_c60bafc0ae96": {
       "en": "Moskau · East",
       "zh": "莫斯科·东部"
     },
     "RU_MRG_c84f2ed9c6ef": {
-      "en": "Birobidzhan",
-      "zh": "比罗比詹"
+      "en": "Ch'imuniwochi",
+      "zh": "奇穆尼窝集"
     },
     "RU_MRG_c8a0780621bb": {
       "en": "Bashkortostan · South 1",
       "zh": "巴什科尔托斯坦共和国·南部1"
-    },
-    "RU_MRG_cb687e18e225": {
-      "en": "Omsk · South",
-      "zh": "鄂木斯克州·南部"
     },
     "RU_MRG_d3a65ab636f6": {
       "en": "Moskau · Southeast",
@@ -5424,10 +5372,6 @@
     "RU_MRG_d6e7399b8ed9": {
       "en": "Moskau · West",
       "zh": "莫斯科·西部"
-    },
-    "RU_MRG_d7ef4389d36f": {
-      "en": "Chelyabinsk · North",
-      "zh": "车里雅宾斯克州·北部"
     },
     "RU_MRG_d8b55b2980d4": {
       "en": "Udmurtia · North 2",
@@ -5454,8 +5398,8 @@
       "zh": "戈林施塔特·中部"
     },
     "RU_MRG_e03e6af00269": {
-      "en": "Saralinsky District",
-      "zh": "萨拉林斯基区"
+      "en": "Northern Khakassia",
+      "zh": "哈卡斯北部"
     },
     "RU_MRG_e0a377c11b7b": {
       "en": "Nikolsky District (Vologda)",
@@ -5522,7 +5466,7 @@
       "zh": "海因里希斯瓦尔德"
     },
     "RU_RAY_50074027B15083426907231": {
-      "en": "городской округ Жатай",
+      "en": "Zhatay",
       "zh": "扎泰"
     },
     "RU_RAY_50074027B15782484108203": {
@@ -5570,20 +5514,16 @@
       "zh": "海利根拜尔"
     },
     "RU_RAY_50074027B27848812268076": {
-      "en": "ЗАТО Солнечный",
+      "en": "Solnechny",
       "zh": "索尔涅奇内"
     },
     "RU_RAY_50074027B2873749547467": {
       "en": "Sotschi",
       "zh": "索契"
     },
-    "RU_RAY_50074027B28906813018549": {
-      "en": "Sovetsky District",
-      "zh": "苏维埃区"
-    },
     "RU_RAY_50074027B29183274260449": {
-      "en": "городской округ Архангельс",
-      "zh": "阿尔汉格尔斯克"
+      "en": "Isakogorka",
+      "zh": "伊萨科戈尔卡"
     },
     "RU_RAY_50074027B30404242802447": {
       "en": "Tselinny District",
@@ -5661,10 +5601,6 @@
       "en": "городской округ Стерлитама",
       "zh": "斯捷尔利塔马克"
     },
-    "RU_RAY_50074027B52464361757597": {
-      "en": "Yiluhewei District",
-      "zh": "伊鲁河区"
-    },
     "RU_RAY_50074027B53939252162264": {
       "en": "Rostow am Don",
       "zh": "顿河畔罗斯托夫"
@@ -5702,7 +5638,7 @@
       "zh": "凯基萨尔米区"
     },
     "RU_RAY_50074027B59835640460134": {
-      "en": "городской округ Зея",
+      "en": "Zeya",
       "zh": "结雅"
     },
     "RU_RAY_50074027B60413300894613": {
@@ -5750,12 +5686,12 @@
       "zh": "南千岛区"
     },
     "RU_RAY_50074027B76012718832492": {
-      "en": "городской округ Кедровый",
+      "en": "Kedrovy",
       "zh": "凯德罗维"
     },
     "RU_RAY_50074027B76835864360350": {
-      "en": "Sverdlovsk Municipality",
-      "zh": "斯维尔德洛夫斯克市"
+      "en": "Sverdlovsk",
+      "zh": "斯维尔德洛夫斯克"
     },
     "RU_RAY_50074027B77320350284147": {
       "en": "Twer",
@@ -5778,12 +5714,8 @@
       "zh": "班纳施塔特"
     },
     "RU_RAY_50074027B85685002230937": {
-      "en": "Берёзовский городской окру",
+      "en": "Beryozovsky",
       "zh": "别廖佐夫斯基"
-    },
-    "RU_RAY_50074027B88724749460683": {
-      "en": "Gondatti District",
-      "zh": "贡达季区"
     },
     "RU_RAY_50074027B89252490479976": {
       "en": "Jekaterinodar",
@@ -5802,7 +5734,7 @@
       "zh": "别廖佐夫斯基区"
     },
     "RU_RAY_50074027B9218213171589": {
-      "en": "ЗАТО Островной",
+      "en": "Ostrovnoy",
       "zh": "奥斯特罗夫诺伊"
     },
     "RU_RAY_50074027B93509676978918": {
@@ -5810,7 +5742,7 @@
       "zh": "蒂尔西特"
     },
     "RU_RAY_50074027B93515874590251": {
-      "en": "ЗАТО Сибирский",
+      "en": "Sibirsky",
       "zh": "西伯利亚镇"
     },
     "RU_RAY_50074027B93803510078780": {
@@ -7554,7 +7486,7 @@
       "zh": "卢切戈尔斯克"
     },
     "id::CITY::gn::2026303": {
-      "en": "Bol'soj Kamen'",
+      "en": "Bolshoy Kamen",
       "zh": "大卡缅"
     },
     "id::CITY::gn::2027456": {
@@ -20130,7 +20062,7 @@
       "zh": "诸民"
     },
     "id::CITY::ne::1159146763": {
-      "en": "Miaojie",
+      "en": "Miyoo Gašan",
       "zh": "庙街"
     },
     "id::CITY::ne::1159146767": {
@@ -20558,7 +20490,7 @@
       "zh": "摩加迪沙"
     },
     "id::CITY::ne::1159150739": {
-      "en": "Haishenwai",
+      "en": "Urajio",
       "zh": "海参崴"
     },
     "id::CITY::ne::1159150741": {
@@ -20624,6 +20556,3318 @@
     "mediterranean_sea": {
       "en": "Mediterranean Sea",
       "zh": "地中海"
+    },
+    "PL_MRG_cb41a08029c6__SPLIT_KRASNIK": {
+      "en": "Kraśnik & Janów",
+      "zh": "克拉希尼克与亚努夫"
+    },
+    "PL_MRG_d43cd846ec6f__SPLIT_KUTNO": {
+      "en": "Kutno & Łęczyca",
+      "zh": "库特诺与文奇察"
+    },
+    "PL_MRG_3692a96e99b1__SPLIT_LOWICZ": {
+      "en": "Lowitsch and Skierniewice",
+      "zh": "沃维奇与斯凯尔涅维采"
+    },
+    "PL_MRG_05f1ad6eedaa__SPLIT_WADOWICE": {
+      "en": "Wadowice",
+      "zh": "瓦多维采"
+    },
+    "PL_MRG_4a7fdf2f215b__SPLIT_KOZIENICE": {
+      "en": "Kozienice & Pionki",
+      "zh": "科杰尼采与皮翁基"
+    },
+    "PL_MRG_fe627fbb2f9c__SPLIT_PLOCK": {
+      "en": "Schröttersburg and Sierpc",
+      "zh": "施勒特斯堡与谢尔普茨"
+    },
+    "PL_MRG_81a04ac05a78__SPLIT_WYSZKOW": {
+      "en": "Wyszków & Legionowo",
+      "zh": "维什库夫与莱吉奥诺沃"
+    },
+    "PL_MRG_7e3204328b62__SPLIT_MIELEC": {
+      "en": "Mielec & Dębica",
+      "zh": "梅莱茨与登比察"
+    },
+    "PL_MRG_6143971238b3__SPLIT_CZESTOCHOWA": {
+      "en": "Częstochowa Uplands",
+      "zh": "琴斯托霍瓦高地"
+    },
+    "PL_MRG_f3a4768ac693__SPLIT_KONSKIE": {
+      "en": "Końskie",
+      "zh": "孔斯凯"
+    },
+    "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA": {
+      "en": "Maladzyechna & Vileyka",
+      "zh": "莫洛杰奇诺与维列伊卡"
+    },
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE": {
+      "en": "Hlybokaye",
+      "zh": "格卢博科耶"
+    },
+    "BY_INT_GOMEL__SPLIT_HOMIEL": {
+      "en": "Homel",
+      "zh": "戈梅利"
+    },
+    "BY_INT_MOGILEV__SPLIT_MAHILYOW": {
+      "en": "Mahilyow",
+      "zh": "莫吉廖夫"
+    },
+    "BY_INT_VITEBSK__SPLIT_ORSHA": {
+      "en": "Orscha",
+      "zh": "奥尔沙"
+    },
+    "BY_INT_MINSK__SPLIT_LAHOYSK": {
+      "en": "Lahoysk",
+      "zh": "洛戈伊斯克"
+    },
+    "RU_RAY_50074027B52464361757597__SPLIT_NE": {
+      "en": "Northeastern Yiluhewei",
+      "zh": "伊鲁河东北部"
+    },
+    "RU_MRG_f38bf2291525__SPLIT_N": {
+      "en": "Chita District · North",
+      "zh": "赤塔地区 · 北部"
+    },
+    "RU_MRG_b99b9e1ffaef__SPLIT_E": {
+      "en": "Aga Steppe · East",
+      "zh": "阿加草原 · 东部"
+    },
+    "RU_RAY_50074027B95632257634540__SPLIT_E": {
+      "en": "Rubtsovsk District · East",
+      "zh": "鲁布佐夫斯克地区 · 东部"
+    },
+    "RU_RAY_50074027B23468215787928__SPLIT_N": {
+      "en": "Barun-Khemchik · North",
+      "zh": "巴伦赫姆奇克 · 北部"
+    },
+    "RU_MRG_39c0ca250c57__SPLIT_E": {
+      "en": "Upper Angara · East",
+      "zh": "安加拉河上游 · 东部"
+    },
+    "RU_RAY_50074027B88724749460683__SPLIT_E": {
+      "en": "Gondatti District · East",
+      "zh": "贡达季地区 · 东部"
+    },
+    "RU_RAY_50074027B2598774008896__SPLIT_E": {
+      "en": "Tashtyp · East",
+      "zh": "塔什特普 · 东部"
+    },
+    "RU_MRG_0a65d5f58393__SPLIT_E": {
+      "en": "Kulunda Plain · East",
+      "zh": "库伦达平原 · 东部"
+    },
+    "RU_MRG_79d73fa9760d__SPLIT_NW": {
+      "en": "Upper Ob · Northwest",
+      "zh": "鄂毕河上游 · 西北部"
+    },
+    "RU_RAY_50074027B90244452662579__SPLIT_N": {
+      "en": "Zeya District · North",
+      "zh": "结雅地区 · 北部"
+    },
+    "RU_MRG_639caddb97b7__SPLIT_N": {
+      "en": "Northern Kuzbass · North",
+      "zh": "库兹巴斯北部 · 北部"
+    },
+    "RU_MRG_82b17e00b64e__SPLIT_NE": {
+      "en": "Zima District · Northeast",
+      "zh": "济马地区 · 东北部"
+    },
+    "RU_MRG_cb687e18e225__SPLIT_E": {
+      "en": "Omsk District · East",
+      "zh": "鄂木斯克地区 · 东部"
+    },
+    "RU_MRG_d7ef4389d36f__SPLIT_N": {
+      "en": "Chelyabinsk District · North",
+      "zh": "车里雅宾斯克地区 · 北部"
+    },
+    "RU_MRG_99718fc516b9__SPLIT_E": {
+      "en": "Lower Tom · East",
+      "zh": "托木河下游 · 东部"
+    },
+    "RU_MRG_a22e47cb6b1f__SPLIT_NW": {
+      "en": "Tyumen District · Northwest",
+      "zh": "秋明地区 · 西北部"
+    },
+    "RU_MRG_29478c5fffa6__SPLIT_N": {
+      "en": "Nazarovo Basin · North",
+      "zh": "纳扎罗沃盆地 · 北部"
+    },
+    "RU_RAY_50074027B94992557454451__SPLIT_NW": {
+      "en": "Kemerovo District · Northwest",
+      "zh": "克麦罗沃地区 · 西北部"
+    },
+    "RU_RAY_50074027B3624981658238__SPLIT_E": {
+      "en": "Tynda District · East",
+      "zh": "滕达地区 · 东部"
+    },
+    "RU_RAY_50074027B57723797898160__SPLIT_NE": {
+      "en": "North Baikal · Northeast",
+      "zh": "北贝加尔 · 东北部"
+    },
+    "RU_MRG_ebc5961355f4__SPLIT_E": {
+      "en": "Kansk Basin · East",
+      "zh": "坎斯克盆地 · 东部"
+    },
+    "RU_MRG_a0ecef08b321__SPLIT_NE": {
+      "en": "Krasnoyarsk Upland · Northeast",
+      "zh": "克拉斯诺亚尔斯克高地 · 东北部"
+    },
+    "RU_RAY_50074027B89196470968911__SPLIT_NE": {
+      "en": "Lower Ilim · Northeast",
+      "zh": "伊利姆河下游 · 东北部"
+    },
+    "RU_RAY_50074027B23799547406598__SPLIT_E": {
+      "en": "Middle Ob · East",
+      "zh": "鄂毕河中游 · 东部"
+    },
+    "RU_RAY_50074027B21335467742043__SPLIT_N": {
+      "en": "Surgut District · North",
+      "zh": "苏尔古特地区 · 北部"
+    },
+    "RU_RAY_50074027B52838111466804__SPLIT_E": {
+      "en": "Vakh Basin · East",
+      "zh": "瓦赫河流域 · 东部"
+    },
+    "RU_RAY_50074027B28906813018549__SPLIT_NW": {
+      "en": "Upper Konda · Northwest",
+      "zh": "孔达河上游 · 西北部"
+    },
+    "RU_RAY_50074027B5850936607294__SPLIT_NE": {
+      "en": "Irtysh Confluence · Northeast",
+      "zh": "额尔齐斯河口 · 东北部"
+    },
+    "RU_RAY_50074027B96103137717036__SPLIT_E": {
+      "en": "Lower Pechora · East",
+      "zh": "伯朝拉河下游 · 东部"
+    },
+    "RU_RAY_50074027B62501748698742__SPLIT_N": {
+      "en": "Pur Basin · North",
+      "zh": "普尔河流域 · 北部"
+    },
+    "RU_RAY_50074027B5869388987158__SPLIT_E": {
+      "en": "Yeniseysk District · East",
+      "zh": "叶尼塞斯克地区 · 东部"
+    },
+    "BY_INT_MINSK__SPLIT_BARYSAW": {
+      "en": "Barysaw & Zhodzina",
+      "zh": "鲍里索夫与若季诺"
+    },
+    "BY_INT_MINSK__SPLIT_CHERVYEN": {
+      "en": "Chervyen & Maryina Horka",
+      "zh": "切尔文与马里纳戈尔卡"
+    },
+    "BY_INT_MINSK__SPLIT_SLUTSK": {
+      "en": "Slutsk",
+      "zh": "斯卢茨克"
+    },
+    "BY_INT_MINSK__SPLIT_DZYARZHYNSK": {
+      "en": "Dzyarzhynsk",
+      "zh": "捷尔任斯克"
+    },
+    "BY_INT_MOGILEV__SPLIT_BABRUYSK": {
+      "en": "Babruysk & Asipovichy",
+      "zh": "博布鲁伊斯克与奥西波维奇"
+    },
+    "BY_INT_MOGILEV__SPLIT_BYKHAW": {
+      "en": "Bykhaw",
+      "zh": "贝霍夫"
+    },
+    "BY_INT_MOGILEV__SPLIT_KRYCHAW": {
+      "en": "Krychaw",
+      "zh": "克里切夫"
+    },
+    "BY_INT_GOMEL__SPLIT_RECHYTSA": {
+      "en": "Retschiza",
+      "zh": "雷奇察"
+    },
+    "BY_INT_GOMEL__SPLIT_MAZYR": {
+      "en": "Mazyr & Kalinkavichy",
+      "zh": "莫济里与卡林科维奇"
+    },
+    "BY_INT_GOMEL__SPLIT_ZHLOBIN": {
+      "en": "Zhlobin & Rahachow",
+      "zh": "日洛宾与罗加乔夫"
+    },
+    "BY_INT_GOMEL__SPLIT_ZHYTKAVICHY": {
+      "en": "Zhytkavichy & Pietrykaw",
+      "zh": "日特科维奇与彼得里科夫"
+    },
+    "BY_INT_VITEBSK__SPLIT_LEPEL": {
+      "en": "Lepel",
+      "zh": "列佩利"
+    },
+    "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY": {
+      "en": "Stowbtsy & Nyasvizh",
+      "zh": "斯托尔布齐与涅斯维日"
+    },
+    "BY_HIST_POL_VITEBSK_WEST__SPLIT_DOKSHYTSY": {
+      "en": "Dokshytsy",
+      "zh": "多克希齐"
+    },
+    "PL_MRG_4a7fdf2f215b__SPLIT_ILZA": {
+      "en": "Iłża",
+      "zh": "伊乌扎"
+    },
+    "PL_MRG_4a7fdf2f215b__SPLIT_PRZYSUCHA": {
+      "en": "Przysucha",
+      "zh": "普希苏哈"
+    },
+    "PL_MRG_f3a4768ac693__SPLIT_JEDRZEJOW": {
+      "en": "Jędrzejów",
+      "zh": "延杰尤夫"
+    },
+    "PL_MRG_f3a4768ac693__SPLIT_CHMIELNIK": {
+      "en": "Chmielnik",
+      "zh": "赫梅尔尼克"
+    },
+    "PL_MRG_7e3204328b62__SPLIT_TARNOBRZEG": {
+      "en": "Tarnobrzeg & Stalowa Wola",
+      "zh": "塔尔诺布热格与斯塔洛瓦沃拉"
+    },
+    "PL_MRG_7e3204328b62__SPLIT_LANCUT": {
+      "en": "Łańcut & Przeworsk",
+      "zh": "万楚特与普热沃尔斯克"
+    },
+    "PL_MRG_cb41a08029c6__SPLIT_SWIDNIK": {
+      "en": "Świdnik & Łęczna",
+      "zh": "希维德尼克与文奇纳"
+    },
+    "PL_MRG_3692a96e99b1__SPLIT_PIOTRKOW": {
+      "en": "Petrikau and Tomaschau",
+      "zh": "彼得库夫与托马舒夫"
+    },
+    "PL_MRG_3692a96e99b1__SPLIT_RADOMSKO": {
+      "en": "Radomsko",
+      "zh": "拉多姆斯科"
+    },
+    "PL_MRG_81a04ac05a78__SPLIT_MINSK": {
+      "en": "Mińsk Mazowiecki",
+      "zh": "马佐夫舍明斯克"
+    },
+    "PL_MRG_81a04ac05a78__SPLIT_SIEDLCE": {
+      "en": "Siedlitz",
+      "zh": "谢德尔采"
+    },
+    "PL_MRG_6143971238b3__SPLIT_OLKUSZ": {
+      "en": "Olkusz & Chrzanów",
+      "zh": "奥尔库什与赫扎努夫"
+    },
+    "PL_MRG_05f1ad6eedaa__SPLIT_KRAKOW": {
+      "en": "Kraków Foothills",
+      "zh": "克拉科夫山麓"
+    },
+    "PL_MRG_05f1ad6eedaa__SPLIT_TARNOW": {
+      "en": "Tarnau and Brzesko",
+      "zh": "塔尔努夫与布热斯科"
+    },
+    "PL_MRG_d43cd846ec6f__SPLIT_ZGIERZ": {
+      "en": "Zgierz",
+      "zh": "兹盖日"
+    },
+    "PL_MRG_d43cd846ec6f__SPLIT_PABIANICE": {
+      "en": "Pabianice & Bełchatów",
+      "zh": "帕比亚尼采与贝乌哈图夫"
+    },
+    "PL_MRG_fe627fbb2f9c__SPLIT_CIECHANOW": {
+      "en": "Ciechanów & Pułtusk",
+      "zh": "切哈努夫与普乌图斯克"
+    },
+    "RU_MRG_0a65d5f58393__SPLIT_W": {
+      "en": "Kulunda Plain · West",
+      "zh": "库伦达平原 · 西部"
+    },
+    "RU_MRG_29478c5fffa6__SPLIT_S": {
+      "en": "Nazarovo Basin · South",
+      "zh": "纳扎罗沃盆地 · 南部"
+    },
+    "RU_MRG_39c0ca250c57__SPLIT_N": {
+      "en": "Upper Angara · North",
+      "zh": "安加拉河上游 · 北部"
+    },
+    "RU_MRG_39c0ca250c57__SPLIT_SW": {
+      "en": "Upper Angara · Southwest",
+      "zh": "安加拉河上游 · 西南部"
+    },
+    "RU_MRG_639caddb97b7__SPLIT_S": {
+      "en": "Northern Kuzbass · South",
+      "zh": "库兹巴斯北部 · 南部"
+    },
+    "RU_MRG_79d73fa9760d__SPLIT_SE": {
+      "en": "Upper Ob · Southeast",
+      "zh": "鄂毕河上游 · 东南部"
+    },
+    "RU_MRG_82b17e00b64e__SPLIT_SW": {
+      "en": "Zima District · Southwest",
+      "zh": "济马地区 · 西南部"
+    },
+    "RU_MRG_99718fc516b9__SPLIT_W": {
+      "en": "Lower Tom · West",
+      "zh": "托木河下游 · 西部"
+    },
+    "RU_MRG_a0ecef08b321__SPLIT_SW": {
+      "en": "Krasnoyarsk Upland · Southwest",
+      "zh": "克拉斯诺亚尔斯克高地 · 西南部"
+    },
+    "RU_MRG_a22e47cb6b1f__SPLIT_SE": {
+      "en": "Tyumen District · Southeast",
+      "zh": "秋明地区 · 东南部"
+    },
+    "RU_MRG_b99b9e1ffaef__SPLIT_W": {
+      "en": "Aga Steppe · West",
+      "zh": "阿加草原 · 西部"
+    },
+    "RU_MRG_cb687e18e225__SPLIT_W": {
+      "en": "Omsk District · West",
+      "zh": "鄂木斯克地区 · 西部"
+    },
+    "RU_MRG_d7ef4389d36f__SPLIT_S": {
+      "en": "Chelyabinsk District · South",
+      "zh": "车里雅宾斯克地区 · 南部"
+    },
+    "RU_MRG_ebc5961355f4__SPLIT_W": {
+      "en": "Kansk Basin · West",
+      "zh": "坎斯克盆地 · 西部"
+    },
+    "RU_MRG_f38bf2291525__SPLIT_NE": {
+      "en": "Chita District · Northeast",
+      "zh": "赤塔地区 · 东北部"
+    },
+    "RU_MRG_f38bf2291525__SPLIT_S": {
+      "en": "Chita District · South",
+      "zh": "赤塔地区 · 南部"
+    },
+    "RU_RAY_50074027B21335467742043__SPLIT_S": {
+      "en": "Surgut District · South",
+      "zh": "苏尔古特地区 · 南部"
+    },
+    "RU_RAY_50074027B23468215787928__SPLIT_S": {
+      "en": "Barun-Khemchik · South",
+      "zh": "巴伦赫姆奇克 · 南部"
+    },
+    "RU_RAY_50074027B23799547406598__SPLIT_N": {
+      "en": "Middle Ob · North",
+      "zh": "鄂毕河中游 · 北部"
+    },
+    "RU_RAY_50074027B23799547406598__SPLIT_S": {
+      "en": "Middle Ob · South",
+      "zh": "鄂毕河中游 · 南部"
+    },
+    "RU_RAY_50074027B2598774008896__SPLIT_W": {
+      "en": "Tashtyp · West",
+      "zh": "塔什特普 · 西部"
+    },
+    "RU_RAY_50074027B28906813018549__SPLIT_SE": {
+      "en": "Upper Konda · Southeast",
+      "zh": "孔达河上游 · 东南部"
+    },
+    "RU_RAY_50074027B3624981658238__SPLIT_W": {
+      "en": "Tynda District · West",
+      "zh": "滕达地区 · 西部"
+    },
+    "RU_RAY_50074027B52464361757597__SPLIT_SW": {
+      "en": "Southwestern Yiluhewei",
+      "zh": "伊鲁河西南部"
+    },
+    "RU_RAY_50074027B52838111466804__SPLIT_N": {
+      "en": "Vakh Basin · North",
+      "zh": "瓦赫河流域 · 北部"
+    },
+    "RU_RAY_50074027B52838111466804__SPLIT_NW": {
+      "en": "Vakh Basin · Northwest",
+      "zh": "瓦赫河流域 · 西北部"
+    },
+    "RU_RAY_50074027B52838111466804__SPLIT_S": {
+      "en": "Vakh Basin · South",
+      "zh": "瓦赫河流域 · 南部"
+    },
+    "RU_RAY_50074027B52838111466804__SPLIT_W": {
+      "en": "Vakh Basin · West",
+      "zh": "瓦赫河流域 · 西部"
+    },
+    "RU_RAY_50074027B57723797898160__SPLIT_SW": {
+      "en": "North Baikal · Southwest",
+      "zh": "北贝加尔 · 西南部"
+    },
+    "RU_RAY_50074027B5850936607294__SPLIT_SW": {
+      "en": "Irtysh Confluence · Southwest",
+      "zh": "额尔齐斯河口 · 西南部"
+    },
+    "RU_RAY_50074027B5869388987158__SPLIT_NW": {
+      "en": "Yeniseysk District · Northwest",
+      "zh": "叶尼塞斯克地区 · 西北部"
+    },
+    "RU_RAY_50074027B5869388987158__SPLIT_S": {
+      "en": "Yeniseysk District · South",
+      "zh": "叶尼塞斯克地区 · 南部"
+    },
+    "RU_RAY_50074027B62501748698742__SPLIT_S": {
+      "en": "Pur Basin · South",
+      "zh": "普尔河流域 · 南部"
+    },
+    "RU_RAY_50074027B62501748698742__SPLIT_SW": {
+      "en": "Pur Basin · Southwest",
+      "zh": "普尔河流域 · 西南部"
+    },
+    "RU_RAY_50074027B88724749460683__SPLIT_W": {
+      "en": "Gondatti District · West",
+      "zh": "贡达季地区 · 西部"
+    },
+    "RU_RAY_50074027B89196470968911__SPLIT_SW": {
+      "en": "Lower Ilim · Southwest",
+      "zh": "伊利姆河下游 · 西南部"
+    },
+    "RU_RAY_50074027B90244452662579__SPLIT_S": {
+      "en": "Zeya District · South",
+      "zh": "结雅地区 · 南部"
+    },
+    "RU_RAY_50074027B94992557454451__SPLIT_SE": {
+      "en": "Kemerovo District · Southeast",
+      "zh": "克麦罗沃地区 · 东南部"
+    },
+    "RU_RAY_50074027B95632257634540__SPLIT_W": {
+      "en": "Rubtsovsk District · West",
+      "zh": "鲁布佐夫斯克地区 · 西部"
+    },
+    "RU_RAY_50074027B96103137717036__SPLIT_W": {
+      "en": "Lower Pechora · West",
+      "zh": "伯朝拉河下游 · 西部"
+    },
+    "RU_RAY_50074027B92507175778930": {
+      "en": "Aginskoye",
+      "zh": "阿金斯科耶"
+    },
+    "RU_RAY_50074027B68599046641011": {
+      "en": "Rubtsovsk",
+      "zh": "鲁布佐夫斯克"
+    },
+    "RU_RAY_50074027B66597444347097": {
+      "en": "Ak-Dovurak",
+      "zh": "阿克多武拉克"
+    },
+    "RU_RAY_50074027B82563298264185": {
+      "en": "Kyzyl",
+      "zh": "克孜勒"
+    },
+    "RU_RAY_50074027B26230494769673": {
+      "en": "Gorny",
+      "zh": "戈尔内"
+    },
+    "RU_RAY_50074027B15921204725831": {
+      "en": "Ulan-Ude",
+      "zh": "乌兰乌德"
+    },
+    "RU_RAY_50074027B52095363621144": {
+      "en": "Chita",
+      "zh": "赤塔"
+    },
+    "RU_RAY_50074027B76413707909035": {
+      "en": "Belokurikha",
+      "zh": "别洛库里哈"
+    },
+    "RU_RAY_50074027B16256502753972": {
+      "en": "Troitsk",
+      "zh": "特罗伊茨克"
+    },
+    "RU_MRG_43641c4798c6": {
+      "en": "Zlatoust and Miass",
+      "zh": "兹拉托乌斯特与米阿斯"
+    },
+    "RU_RAY_50074027B52368021684741": {
+      "en": "Yarovoye",
+      "zh": "亚罗沃耶"
+    },
+    "RU_RAY_50074027B7427793780569": {
+      "en": "Abaza",
+      "zh": "阿巴扎"
+    },
+    "RU_RAY_50074027B61637716128052": {
+      "en": "Usolye-Sibirskoye",
+      "zh": "西伯利亚乌索利耶"
+    },
+    "RU_RAY_50074027B5650924989435": {
+      "en": "Svirsk",
+      "zh": "斯维尔斯克"
+    },
+    "RU_RAY_50074027B96751570188026": {
+      "en": "Cheremkhovo",
+      "zh": "切列姆霍沃"
+    },
+    "RU_RAY_50074027B69870482204976": {
+      "en": "Petropavlovsk-Kamchatsky",
+      "zh": "堪察加彼得巴甫洛夫斯克"
+    },
+    "RU_RAY_50074027B27229100203359": {
+      "en": "Abakan",
+      "zh": "阿巴坎"
+    },
+    "RU_RAY_50074027B18065649680617": {
+      "en": "Novokuznetsk",
+      "zh": "新库兹涅茨克"
+    },
+    "RU_RAY_50074027B64035112017093": {
+      "en": "Zima",
+      "zh": "济马"
+    },
+    "RU_RAY_50074027B1492213945391": {
+      "en": "Polysayevo",
+      "zh": "波雷萨耶沃"
+    },
+    "RU_RAY_50074027B32599021943629": {
+      "en": "Chelyabinsk",
+      "zh": "车里雅宾斯克"
+    },
+    "RU_RAY_50074027B86915351982352": {
+      "en": "Yalutorovsk",
+      "zh": "亚卢托罗夫斯克"
+    },
+    "RU_RAY_50074027B54038498434692": {
+      "en": "Kemerovo",
+      "zh": "克麦罗沃"
+    },
+    "RU_RAY_50074027B86870758219567": {
+      "en": "Tynda",
+      "zh": "滕达"
+    },
+    "RU_RAY_50074027B66496080811175": {
+      "en": "Northern Baikal",
+      "zh": "贝加尔湖北岸"
+    },
+    "RU_RAY_50074027B27944222822029": {
+      "en": "Nazarovo",
+      "zh": "纳扎罗沃"
+    },
+    "RU_RAY_50074027B86573453113564": {
+      "en": "Krasnoyarsk",
+      "zh": "克拉斯诺亚尔斯克"
+    },
+    "RU_RAY_50074027B19670057495733": {
+      "en": "Anzhero-Sudzhensk",
+      "zh": "安热罗-苏真斯克"
+    },
+    "RU_RAY_50074027B23914902368646": {
+      "en": "Kansk",
+      "zh": "坎斯克"
+    },
+    "RU_RAY_50074027B9338747963556": {
+      "en": "Palana",
+      "zh": "帕拉纳"
+    },
+    "RU_RAY_50074027B18760987875066": {
+      "en": "Tomsk",
+      "zh": "托木斯克"
+    },
+    "RU_RAY_50074027B52636391168845": {
+      "en": "Ilim mouth",
+      "zh": "伊利姆河口"
+    },
+    "RU_RAY_50074027B42769338425370": {
+      "en": "Lesosibirsk",
+      "zh": "列索西比尔斯克"
+    },
+    "RU_RAY_50074027B87665702460834": {
+      "en": "Yeniseysk",
+      "zh": "叶尼塞斯克"
+    },
+    "RU_RAY_50074027B55944525718876": {
+      "en": "Tyumen",
+      "zh": "秋明"
+    },
+    "RU_RAY_50074027B86003485610467": {
+      "en": "Bolshoy Balyk",
+      "zh": "大巴雷克河"
+    },
+    "RU_RAY_50074027B14701566742636": {
+      "en": "Strezhevoy",
+      "zh": "斯特列热沃伊"
+    },
+    "RU_RAY_50074027B29329231814048": {
+      "en": "Nizhnevartovsk",
+      "zh": "下瓦尔托夫斯克"
+    },
+    "RU_RAY_50074027B28971786615675": {
+      "en": "Nefteyugansk",
+      "zh": "涅夫捷尤甘斯克"
+    },
+    "RU_RAY_50074027B10637268431448": {
+      "en": "Megion",
+      "zh": "梅吉翁"
+    },
+    "RU_RAY_50074027B54524544237793": {
+      "en": "Surgut",
+      "zh": "苏尔古特"
+    },
+    "RU_RAY_50074027B95202300265125": {
+      "en": "Vatyegan",
+      "zh": "瓦季约甘河"
+    },
+    "RU_RAY_50074027B44152060141244": {
+      "en": "Agan",
+      "zh": "阿甘河"
+    },
+    "RU_RAY_50074027B61219657375498": {
+      "en": "Ingu-Yagun",
+      "zh": "英古亚贡河"
+    },
+    "RU_RAY_50074027B63935727212307": {
+      "en": "Lake Khanto",
+      "zh": "汉托湖"
+    },
+    "RU_RAY_50074027B23262720042196": {
+      "en": "Upper Pyakupur",
+      "zh": "皮亚库普尔河上游"
+    },
+    "RU_RAY_50074027B75983799969403": {
+      "en": "Khanty-Mansiysk",
+      "zh": "汉特-曼西斯克"
+    },
+    "RU_RAY_50074027B31496942337081": {
+      "en": "Yugorsk",
+      "zh": "尤戈尔斯克"
+    },
+    "RU_RAY_50074027B62563831900502": {
+      "en": "Naryan-Mar",
+      "zh": "纳里扬马尔"
+    },
+    "RU_RAY_50074027B39292814865227": {
+      "en": "Pyakupur",
+      "zh": "皮亚库普尔河"
+    },
+    "RU_RAY_50074027B17917543280875": {
+      "en": "Yevo-Yakha basin",
+      "zh": "叶沃亚哈河流域"
+    },
+    "RU_RAY_50074027B1644674550414": {
+      "en": "Labytnangi",
+      "zh": "拉贝特南吉"
+    },
+    "RU_RAY_50074027B26247941998925": {
+      "en": "Pervomaysky",
+      "zh": "五一镇"
+    },
+    "RU_RAY_50074027B34626679799477": {
+      "en": "Polyarny",
+      "zh": "波利亚尔内"
+    },
+    "RU_RAY_50074027B679557218720": {
+      "en": "Anadyr",
+      "zh": "阿纳德尔"
+    },
+    "RU_RAY_50074027B71551288540526": {
+      "en": "Syktyvkar",
+      "zh": "瑟克特夫卡尔"
+    },
+    "RU_CITY_ARKHANGELSK": {
+      "en": "Arkhangelsk",
+      "zh": "阿尔汉格尔斯克"
+    },
+    "DE138__SPLIT_REST": {
+      "en": "Konstanz",
+      "zh": "康斯坦茨"
+    },
+    "PL_POW_1465__SPLIT_PRAGA": {
+      "en": "Warschau · Praga (right bank)",
+      "zh": "华沙 · 普拉加（右岸）"
+    },
+    "PL_POW_1465__SPLIT_LEFT": {
+      "en": "Warschau · Left bank",
+      "zh": "华沙 · 左岸"
+    },
+    "RU_CITY_SAINT_PETERSBURG__SPLIT_REST": {
+      "en": "Sankt Petersburg",
+      "zh": "圣彼得堡"
+    },
+    "PL_POW_0264__SPLIT_EAST": {
+      "en": "Breslau · East bank",
+      "zh": "布雷斯劳 · 东岸"
+    },
+    "PL_POW_0264__SPLIT_WEST": {
+      "en": "Breslau · West bank",
+      "zh": "布雷斯劳 · 西岸"
+    },
+    "RU_CITY_VOLGOGRAD__SPLIT_EAST": {
+      "en": "Paulusburg · East bank",
+      "zh": "保卢斯堡 · 东岸"
+    },
+    "RU_CITY_VOLGOGRAD__SPLIT_WEST": {
+      "en": "Paulusburg · West bank",
+      "zh": "保卢斯堡 · 西岸"
+    },
+    "RU_RAY_50074027B12201890066789__SPLIT_NORTH": {
+      "en": "Samara · North bank",
+      "zh": "萨马拉 · 北岸"
+    },
+    "RU_RAY_50074027B12201890066789__SPLIT_SOUTH": {
+      "en": "Samara · South bank",
+      "zh": "萨马拉 · 南岸"
+    },
+    "RU_RAY_50074027B16590534350990__SPLIT_EAST": {
+      "en": "Irkutsk · East bank",
+      "zh": "伊尔库茨克 · 东岸"
+    },
+    "RU_RAY_50074027B16590534350990__SPLIT_WEST": {
+      "en": "Irkutsk · West bank",
+      "zh": "伊尔库茨克 · 西岸"
+    },
+    "RU_RAY_50074027B18253095483754__SPLIT_WEST": {
+      "en": "Novosibirsk · West bank",
+      "zh": "新西伯利亚 · 西岸"
+    },
+    "RU_RAY_50074027B18253095483754__SPLIT_EAST": {
+      "en": "Novosibirsk · East bank",
+      "zh": "新西伯利亚 · 东岸"
+    },
+    "RU_RAY_50074027B32234523409019__SPLIT_EAST": {
+      "en": "Orenburg · East bank",
+      "zh": "奥伦堡 · 东岸"
+    },
+    "RU_RAY_50074027B32234523409019__SPLIT_WEST": {
+      "en": "Orenburg · West bank",
+      "zh": "奥伦堡 · 西岸"
+    },
+    "RU_RAY_50074027B41842513634160__SPLIT_WEST": {
+      "en": "Perm · West bank",
+      "zh": "彼尔姆 · 西岸"
+    },
+    "RU_RAY_50074027B41842513634160__SPLIT_EAST": {
+      "en": "Perm · East bank",
+      "zh": "彼尔姆 · 东岸"
+    },
+    "RU_RAY_50074027B44365109797977__SPLIT_EAST": {
+      "en": "Nizhny Novgorod · East bank",
+      "zh": "下诺夫哥罗德 · 东岸"
+    },
+    "RU_RAY_50074027B44365109797977__SPLIT_WEST": {
+      "en": "Nizhny Novgorod · West bank",
+      "zh": "下诺夫哥罗德 · 西岸"
+    },
+    "RU_RAY_50074027B53792659884597__SPLIT_WEST": {
+      "en": "Omsk · West bank",
+      "zh": "鄂木斯克 · 西岸"
+    },
+    "RU_RAY_50074027B53792659884597__SPLIT_EAST": {
+      "en": "Omsk · East bank",
+      "zh": "鄂木斯克 · 东岸"
+    },
+    "RU_RAY_50074027B54461280140401__SPLIT_WEST": {
+      "en": "Bohori · West bank",
+      "zh": "伯力 · 西岸"
+    },
+    "RU_RAY_50074027B54461280140401__SPLIT_EAST": {
+      "en": "Bohori · East bank",
+      "zh": "伯力 · 东岸"
+    },
+    "RU_RAY_50074027B59422198546785__SPLIT_NORTH": {
+      "en": "Barnaul · North bank",
+      "zh": "巴尔瑙尔 · 北岸"
+    },
+    "RU_RAY_50074027B59422198546785__SPLIT_SOUTH": {
+      "en": "Barnaul · South bank",
+      "zh": "巴尔瑙尔 · 南岸"
+    },
+    "BY_INT_BREST__SPLIT_NORTH_PINSK": {
+      "en": "Pinsk and Ivanovo",
+      "zh": "平斯克与伊万诺沃"
+    },
+    "BY_RAY_67162791B13547290723272__SPLIT_SZTABIN": {
+      "en": "Garten and Sztabin",
+      "zh": "加滕与什塔宾"
+    },
+    "BY_RAY_67162791B18933715013959__SPLIT_HALSHANY": {
+      "en": "Ashmyany",
+      "zh": "奥什米亚内"
+    },
+    "DE136": {
+      "en": "Villingen and Schwenningen",
+      "zh": "菲林根与施文宁根"
+    },
+    "FR_ARR_02003": {
+      "en": "Sankt Kwinten",
+      "zh": "圣昆廷"
+    },
+    "FR_ARR_25003": {
+      "en": "Bünterlin",
+      "zh": "宾特林"
+    },
+    "FR_ARR_29001": {
+      "en": "Brest (Brittany)",
+      "zh": "布雷斯特（布列塔尼）"
+    },
+    "FR_ARR_45002": {
+      "en": "Orléans",
+      "zh": "奥尔良"
+    },
+    "FR_ARR_70002": {
+      "en": "Wesul",
+      "zh": "韦苏尔"
+    },
+    "PL_MRG_44c900e7cbdd__SPLIT_POPKI": {
+      "en": "Lomscha",
+      "zh": "沃姆扎"
+    },
+    "PL_POW_0261": {
+      "en": "Hirschberg",
+      "zh": "赫希贝格"
+    },
+    "PL_POW_0406": {
+      "en": "Graudenz",
+      "zh": "格劳登茨"
+    },
+    "PL_POW_0461": {
+      "en": "Bromberg",
+      "zh": "布龙贝格"
+    },
+    "PL_POW_0618": {
+      "en": "Tomaszów Lubelski",
+      "zh": "卢布林地区托马舒夫"
+    },
+    "PL_POW_0661": {
+      "en": "Biala",
+      "zh": "比亚瓦"
+    },
+    "PL_POW_0662": {
+      "en": "Holm",
+      "zh": "霍尔姆"
+    },
+    "PL_POW_0802": {
+      "en": "Crossen and Guben",
+      "zh": "克罗森与古本"
+    },
+    "PL_POW_0861": {
+      "en": "Landsberg an der Warthe",
+      "zh": "瓦尔特河畔兰茨贝格"
+    },
+    "PL_POW_0862": {
+      "en": "Grünberg",
+      "zh": "格吕恩贝格"
+    },
+    "PL_POW_1211": {
+      "en": "Neumarkt",
+      "zh": "诺伊马克特"
+    },
+    "PL_POW_1262": {
+      "en": "Neu-Sandez",
+      "zh": "新桑德茨"
+    },
+    "PL_POW_1416": {
+      "en": "Ostrów Mazowiecka",
+      "zh": "马佐夫舍奥斯特鲁夫"
+    },
+    "PL_POW_1607": {
+      "en": "Neiße",
+      "zh": "奈瑟"
+    },
+    "PL_POW_1807": {
+      "en": "Krosno countryside",
+      "zh": "克罗斯诺近郊"
+    },
+    "PL_POW_1817": {
+      "en": "Sanok",
+      "zh": "萨诺克"
+    },
+    "PL_POW_1861": {
+      "en": "Krosno",
+      "zh": "克罗斯诺"
+    },
+    "PL_POW_1862": {
+      "en": "Premissel",
+      "zh": "普雷米瑟尔"
+    },
+    "PL_POW_2061": {
+      "en": "Weißberg",
+      "zh": "魏斯贝格"
+    },
+    "PL_POW_2063": {
+      "en": "Sudauen",
+      "zh": "苏道恩"
+    },
+    "PL_POW_2262": {
+      "en": "Gotenhafen",
+      "zh": "戈滕哈芬"
+    },
+    "PL_POW_2263": {
+      "en": "Stolp",
+      "zh": "施托尔普"
+    },
+    "PL_POW_2264": {
+      "en": "Zoppot",
+      "zh": "佐波特"
+    },
+    "PL_POW_2403": {
+      "en": "Teschen",
+      "zh": "特申"
+    },
+    "PL_POW_2411": {
+      "en": "Ratibor",
+      "zh": "拉蒂博尔"
+    },
+    "PL_POW_2462": {
+      "en": "Beuthen",
+      "zh": "博伊滕"
+    },
+    "PL_POW_2466": {
+      "en": "Gleiwitz",
+      "zh": "格莱维茨"
+    },
+    "PL_POW_2469": {
+      "en": "Kattowitz",
+      "zh": "卡托维茨"
+    },
+    "PL_POW_2861": {
+      "en": "Elbing",
+      "zh": "埃尔宾"
+    },
+    "PL_POW_2862": {
+      "en": "Allenstein",
+      "zh": "阿伦施泰因"
+    },
+    "PL_POW_3017": {
+      "en": "Ostrowo",
+      "zh": "奥斯特罗沃"
+    },
+    "PL_POW_3019": {
+      "en": "Schneidemühl",
+      "zh": "施奈德米尔"
+    },
+    "PL_POW_3063": {
+      "en": "Lissa",
+      "zh": "利萨"
+    },
+    "PL_POW_3211": {
+      "en": "Pölitz",
+      "zh": "珀利茨"
+    },
+    "PL_POW_3261": {
+      "en": "Köslin",
+      "zh": "克斯林"
+    },
+    "PL_POW_3263": {
+      "en": "Swinemünde",
+      "zh": "斯维讷明德"
+    },
+    "RU_CITY_MOSCOW__SPLIT_CITY": {
+      "en": "Moskau · City 莫斯科 ·",
+      "zh": "市区"
+    },
+    "RU_CITY_MOSCOW__SPLIT_SOUTHWEST": {
+      "en": "Moskau · Southwest (Troitsk) 莫斯科 ·",
+      "zh": "西南部（特罗伊茨克）"
+    },
+    "RU_MRG_13fef5f74a14": {
+      "en": "Wladimir · Northwest 弗拉基米尔州 ·",
+      "zh": "西北部"
+    },
+    "RU_MRG_333dbd033786": {
+      "en": "Solikamsk and Berezniki",
+      "zh": "索利卡姆斯克与别列兹尼基"
+    },
+    "RU_MRG_deee7ff279fc": {
+      "en": "Brjansk",
+      "zh": "布良斯克"
+    },
+    "RU_RAY_50074027B10379539839705__tno1962_1": {
+      "en": "Shokalsky Island",
+      "zh": "绍卡利斯基岛"
+    },
+    "RU_RAY_50074027B13652056311109": {
+      "en": "Znamenka",
+      "zh": "兹纳缅卡"
+    },
+    "RU_RAY_50074027B18276413342266": {
+      "en": "Verkhoyansk and Batagay",
+      "zh": "维尔霍扬斯克与巴塔盖"
+    },
+    "RU_RAY_50074027B2401368915177": {
+      "en": "Provideniya",
+      "zh": "普罗维杰尼亚"
+    },
+    "RU_RAY_50074027B27316284331880": {
+      "en": "Wladikawkaz",
+      "zh": "弗拉季高加索"
+    },
+    "RU_RAY_50074027B29205817441204": {
+      "en": "Mukhtuya and Peleduy",
+      "zh": "穆赫图亚与佩列杜伊"
+    },
+    "RU_RAY_50074027B3022028163112": {
+      "en": "Lavrentiya and Uelen",
+      "zh": "拉夫连季亚与乌厄连"
+    },
+    "RU_RAY_50074027B30798664015080": {
+      "en": "Izberbash",
+      "zh": "伊兹别尔巴什"
+    },
+    "RU_RAY_50074027B34419784992527": {
+      "en": "Kamensk district",
+      "zh": "卡缅斯克区"
+    },
+    "RU_RAY_50074027B40672414055189": {
+      "en": "Kuybyshevo",
+      "zh": "古比雪沃"
+    },
+    "RU_RAY_50074027B41291210718921": {
+      "en": "Ust-Kulom",
+      "zh": "乌斯季库洛姆"
+    },
+    "RU_RAY_50074027B41552033877459": {
+      "en": "Gayny",
+      "zh": "盖尼"
+    },
+    "RU_RAY_50074027B5102078213757": {
+      "en": "Krasny Yar",
+      "zh": "克拉斯内亚尔"
+    },
+    "RU_RAY_50074027B51726500082089": {
+      "en": "Tver countryside",
+      "zh": "特维尔近郊"
+    },
+    "RU_RAY_50074027B55270503343274": {
+      "en": "Belozersk",
+      "zh": "别洛焦尔斯克"
+    },
+    "RU_RAY_50074027B55571784565288__SPLIT_REST": {
+      "en": "Kantalahti",
+      "zh": "坎塔拉赫蒂"
+    },
+    "RU_RAY_50074027B64424707524567": {
+      "en": "Smolensk countryside",
+      "zh": "斯摩棱斯克近郊"
+    },
+    "RU_RAY_50074027B65236051616648": {
+      "en": "Krasnaya Gora",
+      "zh": "红山镇"
+    },
+    "RU_RAY_50074027B66849950652275__tno1962_1": {
+      "en": "Wiese Island",
+      "zh": "维泽岛"
+    },
+    "RU_RAY_50074027B6686274683844__tno1962_1": {
+      "en": "Graham Bell Island",
+      "zh": "格雷厄姆贝尔岛"
+    },
+    "RU_RAY_50074027B6686274683844__tno1962_2": {
+      "en": "Franz Josef Land · Western and central islands 法兰士约瑟夫地群岛 ·",
+      "zh": "中西部"
+    },
+    "RU_RAY_50074027B66955592022274": {
+      "en": "Oktyabrsky district",
+      "zh": "十月区"
+    },
+    "RU_RAY_50074027B67988371503022": {
+      "en": "Cherdyn",
+      "zh": "切尔登"
+    },
+    "RU_RAY_50074027B78718194323542": {
+      "en": "Rovenki",
+      "zh": "罗文基"
+    },
+    "RU_RAY_50074027B82795249676876": {
+      "en": "Belaya",
+      "zh": "别拉亚"
+    },
+    "RU_RAY_50074027B86147871749672": {
+      "en": "Nevel",
+      "zh": "涅韦尔"
+    },
+    "RU_RAY_50074027B86681375933080": {
+      "en": "Pleskau",
+      "zh": "普斯科夫"
+    },
+    "RU_RAY_50074027B94464987655513": {
+      "en": "Rudnya",
+      "zh": "鲁德尼亚"
+    },
+    "id::CITY::gn::2817220": {
+      "en": "Villingen",
+      "zh": "菲林根"
+    },
+    "id::CITY::gn::2864118": {
+      "en": "Neuß",
+      "zh": "诺伊斯"
+    },
+    "id::CITY::gn::2952984": {
+      "en": "Bamberg",
+      "zh": "班贝格"
+    },
+    "id::CITY::gn::2969562": {
+      "en": "Wesul",
+      "zh": "韦苏尔"
+    },
+    "id::CITY::gn::2977295": {
+      "en": "Sankt Kwinten",
+      "zh": "圣昆廷"
+    },
+    "id::CITY::gn::2986302": {
+      "en": "Bünterlin",
+      "zh": "宾特林"
+    },
+    "id::CITY::gn::3081741": {
+      "en": "Leslau",
+      "zh": "莱斯劳"
+    },
+    "id::CITY::gn::3082707": {
+      "en": "Waldenburg",
+      "zh": "瓦尔登堡"
+    },
+    "id::CITY::gn::3083955": {
+      "en": "Swinemünde",
+      "zh": "斯维讷明德"
+    },
+    "id::CITY::gn::3084093": {
+      "en": "Schweidnitz",
+      "zh": "施魏德尼茨"
+    },
+    "id::CITY::gn::3084840": {
+      "en": "Stargard",
+      "zh": "施塔加德"
+    },
+    "id::CITY::gn::3085151": {
+      "en": "Zoppot",
+      "zh": "佐波特"
+    },
+    "id::CITY::gn::3085450": {
+      "en": "Stolp",
+      "zh": "施托尔普"
+    },
+    "id::CITY::gn::3087584": {
+      "en": "Ratibor",
+      "zh": "拉蒂博尔"
+    },
+    "id::CITY::gn::3088461": {
+      "en": "Pölitz",
+      "zh": "珀利茨"
+    },
+    "id::CITY::gn::3088825": {
+      "en": "Schröttersburg",
+      "zh": "施勒特斯堡"
+    },
+    "id::CITY::gn::3088972": {
+      "en": "Petrikau",
+      "zh": "彼得库夫"
+    },
+    "id::CITY::gn::3089033": {
+      "en": "Schneidemühl",
+      "zh": "施奈德米尔"
+    },
+    "id::CITY::gn::3089684": {
+      "en": "Ostrowo",
+      "zh": "奥斯特罗沃"
+    },
+    "id::CITY::gn::3090436": {
+      "en": "Neiße",
+      "zh": "奈瑟"
+    },
+    "id::CITY::gn::3093066": {
+      "en": "Lowitsch",
+      "zh": "沃维奇"
+    },
+    "id::CITY::gn::3093524": {
+      "en": "Lissa",
+      "zh": "利萨"
+    },
+    "id::CITY::gn::3093692": {
+      "en": "Liegnitz",
+      "zh": "利格尼茨"
+    },
+    "id::CITY::gn::3095795": {
+      "en": "Kolberg",
+      "zh": "科尔贝格"
+    },
+    "id::CITY::gn::3096880": {
+      "en": "Kalisch",
+      "zh": "卡利施"
+    },
+    "id::CITY::gn::3097257": {
+      "en": "Hirschberg",
+      "zh": "赫希贝格"
+    },
+    "id::CITY::gn::3098130": {
+      "en": "Guben",
+      "zh": "古本"
+    },
+    "id::CITY::gn::3098722": {
+      "en": "Landsberg",
+      "zh": "瓦尔特河畔兰茨贝格"
+    },
+    "id::CITY::gn::3099112": {
+      "en": "Gnesen",
+      "zh": "格内森"
+    },
+    "id::CITY::gn::3099213": {
+      "en": "Glogau",
+      "zh": "格洛高"
+    },
+    "id::CITY::gn::3101321": {
+      "en": "Teschen",
+      "zh": "特申"
+    },
+    "id::CITY::gn::3102459": {
+      "en": "Brieg",
+      "zh": "布里格"
+    },
+    "id::CITY::gn::618800": {
+      "en": "Zhodzina",
+      "zh": "若季诺"
+    },
+    "id::CITY::gn::618815": {
+      "en": "Zhytkavichy",
+      "zh": "日特科维奇"
+    },
+    "id::CITY::gn::619066": {
+      "en": "Zaslawye",
+      "zh": "扎斯拉夫尔"
+    },
+    "id::CITY::gn::620181": {
+      "en": "Vileyka",
+      "zh": "维列伊卡"
+    },
+    "id::CITY::gn::622739": {
+      "en": "Rahachow",
+      "zh": "罗加乔夫"
+    },
+    "id::CITY::gn::624785": {
+      "en": "Novogrudok",
+      "zh": "新格鲁多克"
+    },
+    "id::CITY::gn::625409": {
+      "en": "Maryina Horka",
+      "zh": "马里纳戈尔卡"
+    },
+    "id::CITY::gn::625743": {
+      "en": "Lepel",
+      "zh": "列佩利"
+    },
+    "id::CITY::gn::625972": {
+      "en": "Lahoysk",
+      "zh": "洛戈伊斯克"
+    },
+    "id::CITY::gn::626450": {
+      "en": "Krychaw",
+      "zh": "克里切夫"
+    },
+    "id::CITY::gn::627751": {
+      "en": "Kalinkavichy",
+      "zh": "卡林科维奇"
+    },
+    "id::CITY::gn::627908": {
+      "en": "Hlybokaye",
+      "zh": "格卢博科耶"
+    },
+    "id::CITY::gn::628634": {
+      "en": "Dzyarzhynsk",
+      "zh": "捷尔任斯克"
+    },
+    "id::CITY::gn::629447": {
+      "en": "Bykhaw",
+      "zh": "贝霍夫"
+    },
+    "id::CITY::gn::630515": {
+      "en": "Ashmyany",
+      "zh": "奥什米亚内"
+    },
+    "id::CITY::gn::689378": {
+      "en": "Volodymyr-Volynski",
+      "zh": "弗拉基米尔-沃伦斯基"
+    },
+    "id::CITY::gn::756867": {
+      "en": "Tomaschau",
+      "zh": "托马舒夫"
+    },
+    "id::CITY::gn::756868": {
+      "en": "Tomaszów Lubelski",
+      "zh": "卢布林地区托马舒夫"
+    },
+    "id::CITY::gn::757026": {
+      "en": "Tarnau",
+      "zh": "塔尔努夫"
+    },
+    "id::CITY::gn::757718": {
+      "en": "Sudauen",
+      "zh": "苏道恩"
+    },
+    "id::CITY::gn::758390": {
+      "en": "Starachowitz",
+      "zh": "斯塔拉霍维采"
+    },
+    "id::CITY::gn::759412": {
+      "en": "Siedlitz",
+      "zh": "谢德尔采"
+    },
+    "id::CITY::gn::759591": {
+      "en": "Sanok",
+      "zh": "萨诺克"
+    },
+    "id::CITY::gn::760924": {
+      "en": "Pulawy",
+      "zh": "普瓦维"
+    },
+    "id::CITY::gn::761168": {
+      "en": "Premissel",
+      "zh": "普雷米瑟尔"
+    },
+    "id::CITY::gn::762909": {
+      "en": "Ostrołęka",
+      "zh": "奥斯特罗文卡"
+    },
+    "id::CITY::gn::763523": {
+      "en": "Neumarkt",
+      "zh": "诺伊马克特"
+    },
+    "id::CITY::gn::763534": {
+      "en": "Neu-Sandez",
+      "zh": "新桑德茨"
+    },
+    "id::CITY::gn::764679": {
+      "en": "Minsk Mazowiecki",
+      "zh": "马佐夫舍明斯克"
+    },
+    "id::CITY::gn::766027": {
+      "en": "Lomscha",
+      "zh": "沃姆扎"
+    },
+    "id::CITY::gn::767470": {
+      "en": "Krosno",
+      "zh": "克罗斯诺"
+    },
+    "id::CITY::gn::774558": {
+      "en": "Holm",
+      "zh": "霍尔姆"
+    },
+    "id::CITY::gn::776175": {
+      "en": "Biala",
+      "zh": "比亚瓦"
+    },
+    "id::CITY::ne::1159129483": {
+      "en": "Allenstein",
+      "zh": "阿伦施泰因"
+    },
+    "id::CITY::ne::1159129491": {
+      "en": "Elbing",
+      "zh": "埃尔宾"
+    },
+    "id::CITY::ne::1159129497": {
+      "en": "Hohensalza",
+      "zh": "霍恩萨尔察"
+    },
+    "id::CITY::ne::1159129505": {
+      "en": "Beuthen",
+      "zh": "博伊滕"
+    },
+    "id::CITY::ne::1159129511": {
+      "en": "Oppeln",
+      "zh": "奥珀伦"
+    },
+    "id::CITY::ne::1159132305": {
+      "en": "Polotsk",
+      "zh": "波洛茨克"
+    },
+    "id::CITY::ne::1159132309": {
+      "en": "Maladzyechna",
+      "zh": "莫洛杰奇诺"
+    },
+    "id::CITY::ne::1159132371": {
+      "en": "Köslin",
+      "zh": "克斯林"
+    },
+    "id::CITY::ne::1159139047": {
+      "en": "Gotenhafen",
+      "zh": "戈滕哈芬"
+    },
+    "id::CITY::ne::1159139059": {
+      "en": "Grünberg",
+      "zh": "格吕恩贝格"
+    },
+    "id::CITY::ne::1159139069": {
+      "en": "Graudenz",
+      "zh": "格劳登茨"
+    },
+    "id::CITY::ne::1159139073": {
+      "en": "Bromberg",
+      "zh": "布龙贝格"
+    },
+    "id::CITY::ne::1159139075": {
+      "en": "Kattowitz",
+      "zh": "卡托维茨"
+    },
+    "id::CITY::ne::1159139083": {
+      "en": "Gleiwitz",
+      "zh": "格莱维茨"
+    },
+    "id::CITY::ne::1159139091": {
+      "en": "Weißberg",
+      "zh": "魏斯贝格"
+    },
+    "id::CITY::ne::1159140693": {
+      "en": "Ostrau",
+      "zh": "奥斯特劳"
+    },
+    "id::CITY::ne::1159145119": {
+      "en": "Mahilyow",
+      "zh": "莫吉廖夫"
+    },
+    "id::CITY::ne::1159145123": {
+      "en": "Babruysk",
+      "zh": "博布鲁伊斯克"
+    },
+    "id::CITY::ne::1159146703": {
+      "en": "Verkhoyansk",
+      "zh": "维尔霍扬斯克"
+    },
+    "DE111": {
+      "en": "Stuttgart, Stadtkreis",
+      "zh": "斯图加特市"
+    },
+    "DE121": {
+      "en": "Baden-Baden, Stadtkreis",
+      "zh": "巴登-巴登市"
+    },
+    "DE122": {
+      "en": "Karlsruhe, Stadtkreis",
+      "zh": "卡尔斯鲁厄市"
+    },
+    "DE125": {
+      "en": "Heidelberg, Stadtkreis",
+      "zh": "海德堡市"
+    },
+    "DE126": {
+      "en": "Mannheim, Stadtkreis",
+      "zh": "曼海姆市"
+    },
+    "DE131": {
+      "en": "Freiburg im Breisgau, Stadtkreis",
+      "zh": "弗赖堡市"
+    },
+    "DE132": {
+      "en": "Breisgau-Hochschwarzwald",
+      "zh": "布赖斯高－上黑森林县"
+    },
+    "DE134": {
+      "en": "Ortenaukreis",
+      "zh": "奥尔特瑙县"
+    },
+    "DE211": {
+      "en": "Ingolstadt, Kreisfreie Stadt",
+      "zh": "因戈尔施塔特市"
+    },
+    "DE212": {
+      "en": "München, Kreisfreie Stadt",
+      "zh": "慕尼黑市"
+    },
+    "DE213": {
+      "en": "Rosenheim, Kreisfreie Stadt",
+      "zh": "罗森海姆市"
+    },
+    "DE21K": {
+      "en": "Rosenheim, Landkreis",
+      "zh": "罗森海姆县"
+    },
+    "DE222": {
+      "en": "Passau, Kreisfreie Stadt",
+      "zh": "帕绍市"
+    },
+    "DE223": {
+      "en": "Straubing, Kreisfreie Stadt",
+      "zh": "施特劳宾市"
+    },
+    "DE228": {
+      "en": "Passau, Landkreis",
+      "zh": "帕绍县"
+    },
+    "DE22A": {
+      "en": "Rottal-Inn",
+      "zh": "罗塔尔－因河县"
+    },
+    "DE232": {
+      "en": "Regensburg, Kreisfreie Stadt",
+      "zh": "雷根斯堡市"
+    },
+    "DE233": {
+      "en": "Weiden i. d. Opf, Kreisfreie Stadt",
+      "zh": "上普法尔茨魏登市"
+    },
+    "DE235": {
+      "en": "Cham",
+      "zh": "卡姆县"
+    },
+    "DE238": {
+      "en": "Regensburg, Landkreis",
+      "zh": "雷根斯堡县"
+    },
+    "DE243": {
+      "en": "Coburg, Kreisfreie Stadt",
+      "zh": "科堡市"
+    },
+    "DE244": {
+      "en": "Hof, Kreisfreie Stadt",
+      "zh": "霍夫市"
+    },
+    "DE247": {
+      "en": "Coburg, Landkreis",
+      "zh": "科堡县"
+    },
+    "DE249": {
+      "en": "Hof, Landkreis",
+      "zh": "霍夫县"
+    },
+    "DE24D": {
+      "en": "Wunsiedel i. Fichtelgebirge",
+      "zh": "菲希特尔山麓文西德尔县"
+    },
+    "DE251": {
+      "en": "Ansbach, Kreisfreie Stadt",
+      "zh": "安斯巴赫市"
+    },
+    "DE252": {
+      "en": "Erlangen, Kreisfreie Stadt",
+      "zh": "埃尔兰根市"
+    },
+    "DE253": {
+      "en": "Fürth, Kreisfreie Stadt",
+      "zh": "菲尔特市"
+    },
+    "DE254": {
+      "en": "Nürnberg, Kreisfreie Stadt",
+      "zh": "纽伦堡市"
+    },
+    "DE255": {
+      "en": "Schwabach, Kreisfreie Stadt",
+      "zh": "施瓦巴赫市"
+    },
+    "DE256": {
+      "en": "Ansbach, Landkreis",
+      "zh": "安斯巴赫县"
+    },
+    "DE259": {
+      "en": "Nürnberger Land",
+      "zh": "纽伦堡乡村县"
+    },
+    "DE25A": {
+      "en": "Neustadt a. d. Aisch-Bad Windsheim",
+      "zh": "艾施河畔诺伊施塔特－巴特温茨海姆县"
+    },
+    "DE261": {
+      "en": "Aschaffenburg, Kreisfreie Stadt",
+      "zh": "阿沙芬堡市"
+    },
+    "DE263": {
+      "en": "Würzburg, Kreisfreie Stadt",
+      "zh": "维尔茨堡市"
+    },
+    "DE266": {
+      "en": "Rhön-Grabfeld",
+      "zh": "伦山－格拉布费尔德县"
+    },
+    "DE26A": {
+      "en": "Main-Spessart",
+      "zh": "美因河－施佩萨特县"
+    },
+    "DE26C": {
+      "en": "Würzburg, Landkreis",
+      "zh": "维尔茨堡县"
+    },
+    "DE271": {
+      "en": "Augsburg, Kreisfreie Stadt",
+      "zh": "奥格斯堡市"
+    },
+    "DE272": {
+      "en": "Kaufbeuren, Kreisfreie Stadt",
+      "zh": "考夫博伊伦市"
+    },
+    "DE273": {
+      "en": "Kempten (Allgäu), Kreisfreie Stadt",
+      "zh": "肯普滕（阿尔高）市"
+    },
+    "DE274": {
+      "en": "Memmingen, Kreisfreie Stadt",
+      "zh": "梅明根市"
+    },
+    "DE276": {
+      "en": "Augsburg, Landkreis",
+      "zh": "奥格斯堡县"
+    },
+    "DE277": {
+      "en": "Dillingen a.d. Donau",
+      "zh": "多瑙河畔迪林根县"
+    },
+    "DE402": {
+      "en": "Cottbus, Kreisfreie Stadt",
+      "zh": "科特布斯市"
+    },
+    "DE403": {
+      "en": "Frankfurt (Oder), Kreisfreie Stadt",
+      "zh": "奥得河畔法兰克福市"
+    },
+    "DE404": {
+      "en": "Potsdam, Kreisfreie Stadt",
+      "zh": "波茨坦市"
+    },
+    "DE409": {
+      "en": "Märkisch-Oderland",
+      "zh": "梅尔基施－奥得兰县"
+    },
+    "DE40B": {
+      "en": "Oberspreewald-Lausitz",
+      "zh": "上施普雷林－劳西茨县"
+    },
+    "DE40C": {
+      "en": "Oder-Spree",
+      "zh": "奥得河－施普雷河县"
+    },
+    "DE40G": {
+      "en": "Spree-Neiße",
+      "zh": "施普雷河－尼斯河县"
+    },
+    "DE502": {
+      "en": "Bremerhaven, Kreisfreie Stadt",
+      "zh": "不来梅港市"
+    },
+    "DE714": {
+      "en": "Wiesbaden, Kreisfreie Stadt",
+      "zh": "威斯巴登市"
+    },
+    "DE731": {
+      "en": "Kassel, Kreisfreie Stadt",
+      "zh": "卡塞尔市"
+    },
+    "DE803": {
+      "en": "Rostock, Kreisfreie Stadt",
+      "zh": "罗斯托克市"
+    },
+    "DE804": {
+      "en": "Schwerin, Kreisfreie Stadt",
+      "zh": "什未林市"
+    },
+    "DE94C": {
+      "en": "Leer",
+      "zh": "莱尔县"
+    },
+    "DEA11": {
+      "en": "Düsseldorf, Kreisfreie Stadt",
+      "zh": "杜塞尔多夫市"
+    },
+    "DEA13": {
+      "en": "Essen, Kreisfreie Stadt",
+      "zh": "埃森市"
+    },
+    "DEA15": {
+      "en": "Mönchengladbach, Kreisfreie Stadt",
+      "zh": "门兴格拉德巴赫市"
+    },
+    "DEA1A": {
+      "en": "Wuppertal, Kreisfreie Stadt",
+      "zh": "伍珀塔尔市"
+    },
+    "DEA2D": {
+      "en": "Städteregion Aachen",
+      "zh": "亚琛城市区"
+    },
+    "DEA32": {
+      "en": "Gelsenkirchen, Kreisfreie Stadt",
+      "zh": "盖尔森基兴市"
+    },
+    "DEA33": {
+      "en": "Münster, Kreisfreie Stadt",
+      "zh": "明斯特市"
+    },
+    "DEA41": {
+      "en": "Bielefeld, Kreisfreie Stadt",
+      "zh": "比勒费尔德市"
+    },
+    "DEA51": {
+      "en": "Bochum, Kreisfreie Stadt",
+      "zh": "波鸿市"
+    },
+    "DEA52": {
+      "en": "Dortmund, Kreisfreie Stadt",
+      "zh": "多特蒙德市"
+    },
+    "DEB11": {
+      "en": "Koblenz, Kreisfreie Stadt",
+      "zh": "科布伦茨市"
+    },
+    "DEB21": {
+      "en": "Trier, Kreisfreie Stadt",
+      "zh": "特里尔市"
+    },
+    "DEB23": {
+      "en": "Eifelkreis Bitburg-Prüm",
+      "zh": "比特堡－普吕姆县"
+    },
+    "DEB37": {
+      "en": "Pirmasens, Kreisfreie Stadt",
+      "zh": "皮尔马森斯市"
+    },
+    "DEB3A": {
+      "en": "Zweibrücken, Kreisfreie Stadt",
+      "zh": "茨魏布吕肯市"
+    },
+    "DEC01": {
+      "en": "Regionalverband Saarbrücken",
+      "zh": "萨尔布吕肯地区"
+    },
+    "DED2F": {
+      "en": "Sächsische Schweiz-Osterzgebirge",
+      "zh": "萨克森瑞士－东厄尔士山县"
+    },
+    "DED41": {
+      "en": "Chemnitz, Kreisfreie Stadt",
+      "zh": "开姆尼茨市"
+    },
+    "DED42": {
+      "en": "Erzgebirgskreis",
+      "zh": "厄尔士山县"
+    },
+    "DED43": {
+      "en": "Mittelsachsen",
+      "zh": "中萨克森县"
+    },
+    "DED51": {
+      "en": "Leipzig, Kreisfreie Stadt",
+      "zh": "莱比锡市"
+    },
+    "DED53": {
+      "en": "Nordsachsen",
+      "zh": "北萨克森县"
+    },
+    "DEE01": {
+      "en": "Dessau-Roßlau, Kreisfreie Stadt",
+      "zh": "德绍－罗斯劳市"
+    },
+    "DEE02": {
+      "en": "Halle (Saale), Kreisfreie Stadt",
+      "zh": "萨勒河畔哈勒市"
+    },
+    "DEE03": {
+      "en": "Magdeburg, Kreisfreie Stadt",
+      "zh": "马格德堡市"
+    },
+    "DEE06": {
+      "en": "Jerichower Land",
+      "zh": "耶里肖县"
+    },
+    "DEE07": {
+      "en": "Börde",
+      "zh": "伯尔德县"
+    },
+    "DEE08": {
+      "en": "Burgenlandkreis",
+      "zh": "布尔根兰县"
+    },
+    "DEE09": {
+      "en": "Harz",
+      "zh": "哈尔茨县"
+    },
+    "DEE0B": {
+      "en": "Saalekreis",
+      "zh": "萨勒县"
+    },
+    "DEE0C": {
+      "en": "Salzlandkreis",
+      "zh": "萨尔茨兰县"
+    },
+    "DEF03": {
+      "en": "Lübeck, Kreisfreie Stadt",
+      "zh": "吕贝克市"
+    },
+    "DEF0A": {
+      "en": "Plön",
+      "zh": "普伦县"
+    },
+    "DEG0M": {
+      "en": "Altenburger Land",
+      "zh": "阿尔滕堡县"
+    },
+    "DE_MRG_22b5c35ff0db": {
+      "en": "Bayreuth, Landkreis",
+      "zh": "拜罗伊特县"
+    },
+    "DE_MRG_d4ab7c811a60": {
+      "en": "Landshut, Landkreis",
+      "zh": "兰茨胡特县"
+    },
+    "DE_MRG_d7270b2f4f53": {
+      "en": "Schweinfurt, Landkreis",
+      "zh": "施韦因富特县"
+    },
+    "DE_MRG_ec3ed49e067c": {
+      "en": "München, Landkreis",
+      "zh": "慕尼黑县"
+    },
+    "RU_MRG_25fe3261ce8f": {
+      "en": "Central Khakassia",
+      "zh": "哈卡斯中部"
+    },
+    "RU_MRG_52b3b8d7dc12": {
+      "en": "Central Tuva",
+      "zh": "图瓦中部"
+    },
+    "RU_RAY_50074027B13030843446480": {
+      "en": "Dzun-Khemchik",
+      "zh": "东赫姆奇克"
+    },
+    "RU_RAY_50074027B15616734085439": {
+      "en": "Mongun-Taiga",
+      "zh": "蒙贡泰加"
+    },
+    "RU_RAY_50074027B21767783082498": {
+      "en": "Todzha",
+      "zh": "托贾"
+    },
+    "RU_RAY_50074027B28237485565854": {
+      "en": "Kaa-Khem",
+      "zh": "卡赫姆河谷"
+    },
+    "RU_RAY_50074027B33807030271571": {
+      "en": "Erzin",
+      "zh": "埃尔津"
+    },
+    "RU_RAY_50074027B35209567650538": {
+      "en": "Ovyur",
+      "zh": "奥维尤尔"
+    },
+    "RU_RAY_50074027B37969527162505": {
+      "en": "Ulug-Khem",
+      "zh": "乌卢格赫姆"
+    },
+    "RU_RAY_50074027B40800781574320": {
+      "en": "Chaa-Khol",
+      "zh": "恰霍尔"
+    },
+    "RU_RAY_50074027B45493241507504": {
+      "en": "Kargopol District",
+      "zh": "卡尔戈波尔区"
+    },
+    "RU_RAY_50074027B49390035135032": {
+      "en": "Pudozh District",
+      "zh": "普多日区"
+    },
+    "RU_RAY_50074027B51176471238152": {
+      "en": "Onega District",
+      "zh": "奥涅加区"
+    },
+    "RU_RAY_50074027B52384379904996": {
+      "en": "Bai-Taiga",
+      "zh": "拜泰加"
+    },
+    "RU_RAY_50074027B55220147812936": {
+      "en": "Tere-Khol",
+      "zh": "特列霍尔"
+    },
+    "RU_RAY_50074027B59423174958471": {
+      "en": "Evenkia",
+      "zh": "鄂温克地区"
+    },
+    "RU_RAY_50074027B65422162401121": {
+      "en": "Sut-Khol",
+      "zh": "苏特霍尔"
+    },
+    "RU_RAY_50074027B6686274683844": {
+      "en": "Primorsky District (Arkhangelsk)",
+      "zh": "阿尔汉格尔斯克滨海区"
+    },
+    "RU_RAY_50074027B69216573561209": {
+      "en": "Piy-Khem",
+      "zh": "皮赫姆河谷"
+    },
+    "RU_RAY_50074027B72095757320066": {
+      "en": "Bograd District",
+      "zh": "博格勒区"
+    },
+    "RU_RAY_50074027B84010004825464": {
+      "en": "Turukhansk District",
+      "zh": "图鲁汉斯克区"
+    },
+    "RU_RAY_50074027B91375405563028": {
+      "en": "Northern Even Coast",
+      "zh": "北埃文海岸"
+    },
+    "RU_RAY_50074027B95321834439264": {
+      "en": "Commander Islands",
+      "zh": "科曼多尔群岛"
+    },
+    "id::CITY::gn::13562335": {
+      "en": "Hundsfeld",
+      "zh": "洪茨费尔德"
+    },
+    "id::CITY::gn::2609906": {
+      "en": "Pillau",
+      "zh": "皮劳"
+    },
+    "id::CITY::gn::2804008": {
+      "en": "Zittau",
+      "zh": "齐陶"
+    },
+    "id::CITY::gn::2811698": {
+      "en": "Weißwasser",
+      "zh": "魏斯瓦塞尔"
+    },
+    "id::CITY::gn::2833073": {
+      "en": "Senftenberg",
+      "zh": "森夫滕贝格"
+    },
+    "id::CITY::gn::2834629": {
+      "en": "Schwedt an der Oder",
+      "zh": "奥得河畔施韦特"
+    },
+    "id::CITY::gn::2876755": {
+      "en": "Löbau",
+      "zh": "勒鲍"
+    },
+    "id::CITY::gn::2893437": {
+      "en": "Kamenz",
+      "zh": "卡门茨"
+    },
+    "id::CITY::gn::2898304": {
+      "en": "Hoyerswerda",
+      "zh": "霍耶斯韦达"
+    },
+    "id::CITY::gn::2913922": {
+      "en": "Guben",
+      "zh": "古本"
+    },
+    "id::CITY::gn::2918987": {
+      "en": "Görlitz",
+      "zh": "格尔利茨"
+    },
+    "id::CITY::gn::2923588": {
+      "en": "Fürstenwalde",
+      "zh": "菲尔斯滕瓦尔德"
+    },
+    "id::CITY::gn::2925535": {
+      "en": "Frankfurt an der Oder",
+      "zh": "奥得河畔法兰克福"
+    },
+    "id::CITY::gn::2925832": {
+      "en": "Forst (Lausitz)",
+      "zh": "福斯特（劳西茨）"
+    },
+    "id::CITY::gn::2931481": {
+      "en": "Fürstenberg (Oder)",
+      "zh": "奥得河畔菲尔斯滕贝格"
+    },
+    "id::CITY::gn::2951881": {
+      "en": "Bautzen",
+      "zh": "包岑"
+    },
+    "id::CITY::gn::3079855": {
+      "en": "Saybusch",
+      "zh": "赛布施"
+    },
+    "id::CITY::gn::3080004": {
+      "en": "Sohrau",
+      "zh": "佐劳"
+    },
+    "id::CITY::gn::3080071": {
+      "en": "Flatow",
+      "zh": "弗拉托"
+    },
+    "id::CITY::gn::3080074": {
+      "en": "Goldberg in Schlesien",
+      "zh": "西里西亚戈尔德贝格"
+    },
+    "id::CITY::gn::3080231": {
+      "en": "Görlitz-Ost",
+      "zh": "东格尔利茨"
+    },
+    "id::CITY::gn::3080251": {
+      "en": "Zgierz",
+      "zh": "兹盖日"
+    },
+    "id::CITY::gn::3080414": {
+      "en": "Zduńska Wola",
+      "zh": "兹敦斯卡沃拉"
+    },
+    "id::CITY::gn::3080526": {
+      "en": "Zawiercie",
+      "zh": "扎维尔切"
+    },
+    "id::CITY::gn::3080644": {
+      "en": "Sorau",
+      "zh": "佐劳（劳西茨）"
+    },
+    "id::CITY::gn::3080944": {
+      "en": "Sagan",
+      "zh": "萨冈"
+    },
+    "id::CITY::gn::3081046": {
+      "en": "Frankenstein in Schlesien",
+      "zh": "西里西亚弗兰肯施泰因"
+    },
+    "id::CITY::gn::3081318": {
+      "en": "Langfuhr",
+      "zh": "朗富尔"
+    },
+    "id::CITY::gn::3081324": {
+      "en": "Wreschen",
+      "zh": "弗雷申"
+    },
+    "id::CITY::gn::3081677": {
+      "en": "Loslau",
+      "zh": "洛斯劳"
+    },
+    "id::CITY::gn::3082473": {
+      "en": "Neustadt in Westpreußen",
+      "zh": "西普鲁士诺伊施塔特"
+    },
+    "id::CITY::gn::3082704": {
+      "en": "Deutsch Krone",
+      "zh": "德意志克罗内"
+    },
+    "id::CITY::gn::3082712": {
+      "en": "Wongrowitz",
+      "zh": "翁格罗维茨"
+    },
+    "id::CITY::gn::3082722": {
+      "en": "Wadowice",
+      "zh": "瓦多维采"
+    },
+    "id::CITY::gn::3082751": {
+      "en": "Ustron",
+      "zh": "乌斯特龙"
+    },
+    "id::CITY::gn::3082756": {
+      "en": "Stolpmünde",
+      "zh": "施托尔普明德"
+    },
+    "id::CITY::gn::3082914": {
+      "en": "Tichau",
+      "zh": "蒂豪"
+    },
+    "id::CITY::gn::3082998": {
+      "en": "Turek",
+      "zh": "图雷克"
+    },
+    "id::CITY::gn::3083111": {
+      "en": "Trzebinia",
+      "zh": "特热比尼亚"
+    },
+    "id::CITY::gn::3083185": {
+      "en": "Schönlanke",
+      "zh": "舍恩兰克"
+    },
+    "id::CITY::gn::3083426": {
+      "en": "Dirschau",
+      "zh": "迪尔绍"
+    },
+    "id::CITY::gn::3083440": {
+      "en": "Tarnowitz",
+      "zh": "塔尔诺维茨"
+    },
+    "id::CITY::gn::3083826": {
+      "en": "Neustettin",
+      "zh": "新施泰廷"
+    },
+    "id::CITY::gn::3083878": {
+      "en": "Samter",
+      "zh": "萨姆特"
+    },
+    "id::CITY::gn::3083988": {
+      "en": "Schwientochlowitz",
+      "zh": "施维恩托赫洛维茨"
+    },
+    "id::CITY::gn::3084062": {
+      "en": "Schwiebus",
+      "zh": "施维布斯"
+    },
+    "id::CITY::gn::3084074": {
+      "en": "Schwetz",
+      "zh": "施韦茨"
+    },
+    "id::CITY::gn::3084084": {
+      "en": "Freiburg in Schlesien",
+      "zh": "西里西亚弗赖堡"
+    },
+    "id::CITY::gn::3084130": {
+      "en": "Schwersenz",
+      "zh": "施韦尔森茨"
+    },
+    "id::CITY::gn::3084241": {
+      "en": "Züllichau",
+      "zh": "齐利豪"
+    },
+    "id::CITY::gn::3084415": {
+      "en": "Groß Strehlitz",
+      "zh": "大施特雷利茨"
+    },
+    "id::CITY::gn::3084440": {
+      "en": "Striegau",
+      "zh": "施特里高"
+    },
+    "id::CITY::gn::3084826": {
+      "en": "Preußisch Stargard",
+      "zh": "普鲁士施塔加德"
+    },
+    "id::CITY::gn::3085045": {
+      "en": "Schroda",
+      "zh": "施罗达"
+    },
+    "id::CITY::gn::3085056": {
+      "en": "Schrimm",
+      "zh": "施里姆"
+    },
+    "id::CITY::gn::3085172": {
+      "en": "Schulitz",
+      "zh": "舒利茨"
+    },
+    "id::CITY::gn::3085495": {
+      "en": "Dammvorstadt",
+      "zh": "达姆福尔施塔特"
+    },
+    "id::CITY::gn::3085807": {
+      "en": "Skawina",
+      "zh": "斯卡维纳"
+    },
+    "id::CITY::gn::3085941": {
+      "en": "Sierpc",
+      "zh": "谢尔普茨"
+    },
+    "id::CITY::gn::3085978": {
+      "en": "Schieratz",
+      "zh": "希拉茨"
+    },
+    "id::CITY::gn::3086024": {
+      "en": "Laurahütte",
+      "zh": "劳拉许特"
+    },
+    "id::CITY::gn::3086511": {
+      "en": "Rypin",
+      "zh": "雷平"
+    },
+    "id::CITY::gn::3086531": {
+      "en": "Rydułtowy",
+      "zh": "雷杜乌托维"
+    },
+    "id::CITY::gn::3086586": {
+      "en": "Rybnik",
+      "zh": "雷布尼克"
+    },
+    "id::CITY::gn::3086706": {
+      "en": "Rahmel",
+      "zh": "拉梅尔"
+    },
+    "id::CITY::gn::3086800": {
+      "en": "Ruda",
+      "zh": "鲁达"
+    },
+    "id::CITY::gn::3087281": {
+      "en": "Rheda",
+      "zh": "雷达"
+    },
+    "id::CITY::gn::3087307": {
+      "en": "Rawitsch",
+      "zh": "拉维奇"
+    },
+    "id::CITY::gn::3087418": {
+      "en": "Radzionkau",
+      "zh": "拉齐翁考"
+    },
+    "id::CITY::gn::3087497": {
+      "en": "Radomsko",
+      "zh": "拉多姆斯科"
+    },
+    "id::CITY::gn::3087529": {
+      "en": "Radlin",
+      "zh": "拉德林"
+    },
+    "id::CITY::gn::3087628": {
+      "en": "Peiskretscham",
+      "zh": "派斯克雷恰姆"
+    },
+    "id::CITY::gn::3087705": {
+      "en": "Pleß",
+      "zh": "普莱斯"
+    },
+    "id::CITY::gn::3088034": {
+      "en": "Praust",
+      "zh": "普劳斯特"
+    },
+    "id::CITY::gn::3088065": {
+      "en": "Neustadt in Oberschlesien",
+      "zh": "上西里西亚诺伊施塔特"
+    },
+    "id::CITY::gn::3088435": {
+      "en": "Heerwegen",
+      "zh": "黑尔韦根"
+    },
+    "id::CITY::gn::3088848": {
+      "en": "Pleschen",
+      "zh": "普莱申"
+    },
+    "id::CITY::gn::3089125": {
+      "en": "Deutsch Piekar",
+      "zh": "德意志皮卡尔"
+    },
+    "id::CITY::gn::3089578": {
+      "en": "Pabianitz",
+      "zh": "帕比亚尼茨"
+    },
+    "id::CITY::gn::3089582": {
+      "en": "Ozorków",
+      "zh": "奥佐尔库夫"
+    },
+    "id::CITY::gn::3089658": {
+      "en": "Auschwitz",
+      "zh": "奥斯威辛"
+    },
+    "id::CITY::gn::3089779": {
+      "en": "Osterode in Ostpreußen",
+      "zh": "东普鲁士奥斯特罗德"
+    },
+    "id::CITY::gn::3089965": {
+      "en": "Orzesche",
+      "zh": "奥热舍"
+    },
+    "id::CITY::gn::3090146": {
+      "en": "Olkusz",
+      "zh": "奥尔库什"
+    },
+    "id::CITY::gn::3090170": {
+      "en": "Oels",
+      "zh": "厄尔斯"
+    },
+    "id::CITY::gn::3090205": {
+      "en": "Ohlau",
+      "zh": "奥劳"
+    },
+    "id::CITY::gn::3090403": {
+      "en": "Obornik",
+      "zh": "奥博尔尼克"
+    },
+    "id::CITY::gn::3090452": {
+      "en": "Neutomischel",
+      "zh": "诺伊托米舍尔"
+    },
+    "id::CITY::gn::3090558": {
+      "en": "Naugard",
+      "zh": "瑙加德"
+    },
+    "id::CITY::gn::3090764": {
+      "en": "Neusalz an der Oder",
+      "zh": "奥得河畔诺伊萨尔茨"
+    },
+    "id::CITY::gn::3090768": {
+      "en": "Neurode",
+      "zh": "诺伊罗德"
+    },
+    "id::CITY::gn::3091141": {
+      "en": "Namslau",
+      "zh": "纳姆斯劳"
+    },
+    "id::CITY::gn::3091150": {
+      "en": "Nakel an der Netze",
+      "zh": "内策河畔纳克尔"
+    },
+    "id::CITY::gn::3091217": {
+      "en": "Myszków",
+      "zh": "梅什库夫"
+    },
+    "id::CITY::gn::3091232": {
+      "en": "Myslowitz",
+      "zh": "米斯洛维茨"
+    },
+    "id::CITY::gn::3091256": {
+      "en": "Myślenice",
+      "zh": "梅希莱尼采"
+    },
+    "id::CITY::gn::3091831": {
+      "en": "Nikolai",
+      "zh": "尼古拉伊"
+    },
+    "id::CITY::gn::3091969": {
+      "en": "Meseritz",
+      "zh": "梅塞里茨"
+    },
+    "id::CITY::gn::3092472": {
+      "en": "Marienburg",
+      "zh": "马林堡"
+    },
+    "id::CITY::gn::3092856": {
+      "en": "Luboń",
+      "zh": "卢邦"
+    },
+    "id::CITY::gn::3092906": {
+      "en": "Loben",
+      "zh": "洛本"
+    },
+    "id::CITY::gn::3092931": {
+      "en": "Lüben",
+      "zh": "吕本"
+    },
+    "id::CITY::gn::3093040": {
+      "en": "Lauban",
+      "zh": "劳班"
+    },
+    "id::CITY::gn::3093457": {
+      "en": "Libiąż",
+      "zh": "利比翁日"
+    },
+    "id::CITY::gn::3093708": {
+      "en": "Lędziny",
+      "zh": "伦济内"
+    },
+    "id::CITY::gn::3093726": {
+      "en": "Lentschütz",
+      "zh": "伦奇茨"
+    },
+    "id::CITY::gn::3093739": {
+      "en": "Lauenburg in Pommern",
+      "zh": "波美拉尼亚劳恩堡"
+    },
+    "id::CITY::gn::3093785": {
+      "en": "Ober Lazisk",
+      "zh": "上拉齐斯克"
+    },
+    "id::CITY::gn::3093902": {
+      "en": "Łask",
+      "zh": "瓦斯克"
+    },
+    "id::CITY::gn::3094086": {
+      "en": "Marienwerder",
+      "zh": "马林韦尔德"
+    },
+    "id::CITY::gn::3094170": {
+      "en": "Kutno",
+      "zh": "库特诺"
+    },
+    "id::CITY::gn::3094625": {
+      "en": "Krotoschin",
+      "zh": "克罗托申"
+    },
+    "id::CITY::gn::3094788": {
+      "en": "Krappitz",
+      "zh": "克拉皮茨"
+    },
+    "id::CITY::gn::3095057": {
+      "en": "Küstrin",
+      "zh": "屈斯特林"
+    },
+    "id::CITY::gn::3095126": {
+      "en": "Berent",
+      "zh": "贝伦特"
+    },
+    "id::CITY::gn::3095151": {
+      "en": "Kosten",
+      "zh": "科斯滕"
+    },
+    "id::CITY::gn::3095277": {
+      "en": "Konstantynów Łódzki",
+      "zh": "罗兹地区康斯坦丁努夫"
+    },
+    "id::CITY::gn::3095321": {
+      "en": "Konin",
+      "zh": "科宁"
+    },
+    "id::CITY::gn::3095797": {
+      "en": "Koło",
+      "zh": "科沃"
+    },
+    "id::CITY::gn::3095971": {
+      "en": "Knurów",
+      "zh": "克努鲁夫"
+    },
+    "id::CITY::gn::3096003": {
+      "en": "Kreuzburg",
+      "zh": "克罗伊茨堡"
+    },
+    "id::CITY::gn::3096053": {
+      "en": "Glatz",
+      "zh": "格拉茨"
+    },
+    "id::CITY::gn::3096328": {
+      "en": "Kęty",
+      "zh": "肯蒂"
+    },
+    "id::CITY::gn::3096372": {
+      "en": "Heydebreck",
+      "zh": "海德布雷克"
+    },
+    "id::CITY::gn::3096525": {
+      "en": "Karthaus",
+      "zh": "卡尔特豪斯"
+    },
+    "id::CITY::gn::3096779": {
+      "en": "Landeshut",
+      "zh": "兰德斯胡特"
+    },
+    "id::CITY::gn::3097271": {
+      "en": "Jeltsch",
+      "zh": "耶尔奇"
+    },
+    "id::CITY::gn::3097333": {
+      "en": "Jaworzno",
+      "zh": "亚沃日诺"
+    },
+    "id::CITY::gn::3097367": {
+      "en": "Jauer",
+      "zh": "尧尔"
+    },
+    "id::CITY::gn::3097391": {
+      "en": "Bad Königsdorff-Jastrzemb",
+      "zh": "巴特柯尼希斯多夫－亚斯琴布"
+    },
+    "id::CITY::gn::3097528": {
+      "en": "Jarotschin",
+      "zh": "亚罗钦"
+    },
+    "id::CITY::gn::3097902": {
+      "en": "Deutsch Eylau",
+      "zh": "德意志艾劳"
+    },
+    "id::CITY::gn::3098200": {
+      "en": "Greifenhagen",
+      "zh": "格赖芬哈根"
+    },
+    "id::CITY::gn::3098201": {
+      "en": "Greifenberg in Pommern",
+      "zh": "波美拉尼亚格赖芬贝格"
+    },
+    "id::CITY::gn::3098619": {
+      "en": "Gostynin",
+      "zh": "戈斯蒂宁"
+    },
+    "id::CITY::gn::3098625": {
+      "en": "Gostyń",
+      "zh": "戈斯滕"
+    },
+    "id::CITY::gn::3098966": {
+      "en": "Gollnow",
+      "zh": "戈尔诺"
+    },
+    "id::CITY::gn::3099169": {
+      "en": "Bad Ziegenhals",
+      "zh": "巴特齐根哈尔斯"
+    },
+    "id::CITY::gn::3099180": {
+      "en": "Głowno",
+      "zh": "格沃夫诺"
+    },
+    "id::CITY::gn::3099654": {
+      "en": "Fordon",
+      "zh": "福尔东"
+    },
+    "id::CITY::gn::3099828": {
+      "en": "Reichenbach im Eulengebirge",
+      "zh": "奥伊伦山赖兴巴赫"
+    },
+    "id::CITY::gn::3100796": {
+      "en": "Dąbrowa Górnicza",
+      "zh": "栋布罗瓦古尔尼恰"
+    },
+    "id::CITY::gn::3100974": {
+      "en": "Czerwionka",
+      "zh": "切尔维翁卡"
+    },
+    "id::CITY::gn::3101057": {
+      "en": "Czeladź",
+      "zh": "切拉季"
+    },
+    "id::CITY::gn::3101076": {
+      "en": "Tschechowitz",
+      "zh": "切霍维茨"
+    },
+    "id::CITY::gn::3101547": {
+      "en": "Chrzanów",
+      "zh": "赫扎努夫"
+    },
+    "id::CITY::gn::3101613": {
+      "en": "Arnswalde",
+      "zh": "阿恩斯瓦尔德"
+    },
+    "id::CITY::gn::3101619": {
+      "en": "Königshütte",
+      "zh": "柯尼希斯许特"
+    },
+    "id::CITY::gn::3101672": {
+      "en": "Konitz",
+      "zh": "科尼茨"
+    },
+    "id::CITY::gn::3101680": {
+      "en": "Kolmar in Posen",
+      "zh": "波森科尔马"
+    },
+    "id::CITY::gn::3101787": {
+      "en": "Kulmsee",
+      "zh": "库尔姆湖"
+    },
+    "id::CITY::gn::3101795": {
+      "en": "Kulm",
+      "zh": "库尔姆"
+    },
+    "id::CITY::gn::3101943": {
+      "en": "Bütow",
+      "zh": "比托"
+    },
+    "id::CITY::gn::3102627": {
+      "en": "Strasburg in Westpreußen",
+      "zh": "西普鲁士施特拉斯堡"
+    },
+    "id::CITY::gn::3102677": {
+      "en": "Braunsberg",
+      "zh": "布劳恩斯贝格"
+    },
+    "id::CITY::gn::3102987": {
+      "en": "Bunzlau",
+      "zh": "本茨劳"
+    },
+    "id::CITY::gn::3103034": {
+      "en": "Gottesberg",
+      "zh": "戈特斯贝格"
+    },
+    "id::CITY::gn::3103096": {
+      "en": "Reichenau in Sachsen",
+      "zh": "萨克森赖歇瑙"
+    },
+    "id::CITY::gn::3103365": {
+      "en": "Berun",
+      "zh": "贝伦"
+    },
+    "id::CITY::gn::3103476": {
+      "en": "Langenbielau",
+      "zh": "朗根比劳"
+    },
+    "id::CITY::gn::3103556": {
+      "en": "Belgard",
+      "zh": "贝尔加德"
+    },
+    "id::CITY::gn::3103709": {
+      "en": "Bełchatów",
+      "zh": "贝乌哈图夫"
+    },
+    "id::CITY::gn::3103719": {
+      "en": "Bendsburg",
+      "zh": "本茨堡"
+    },
+    "id::CITY::gn::3104115": {
+      "en": "Andrichau",
+      "zh": "安德里豪"
+    },
+    "id::CITY::gn::3104132": {
+      "en": "Aleksandrów Łódzki",
+      "zh": "罗兹地区亚历山德鲁夫"
+    },
+    "id::CITY::gn::463828": {
+      "en": "Cranz",
+      "zh": "克兰茨"
+    },
+    "id::CITY::gn::464101": {
+      "en": "Zavolzhye",
+      "zh": "扎沃尔日耶"
+    },
+    "id::CITY::gn::468866": {
+      "en": "Yartsevo",
+      "zh": "亚尔采沃"
+    },
+    "id::CITY::gn::479028": {
+      "en": "Unecha",
+      "zh": "乌涅恰"
+    },
+    "id::CITY::gn::483137": {
+      "en": "Teykovo",
+      "zh": "捷伊科沃"
+    },
+    "id::CITY::gn::485660": {
+      "en": "Zimmerbude",
+      "zh": "齐默布德"
+    },
+    "id::CITY::gn::488852": {
+      "en": "Starodub",
+      "zh": "斯塔罗杜布"
+    },
+    "id::CITY::gn::490172": {
+      "en": "Sosnovy Bor",
+      "zh": "索斯诺维博尔"
+    },
+    "id::CITY::gn::495062": {
+      "en": "Sheksna",
+      "zh": "舍克斯纳"
+    },
+    "id::CITY::gn::495619": {
+      "en": "Sharya",
+      "zh": "沙里亚"
+    },
+    "id::CITY::gn::501730": {
+      "en": "Rodniki",
+      "zh": "罗德尼基"
+    },
+    "id::CITY::gn::505060": {
+      "en": "Privolzhsk",
+      "zh": "普里伏尔日斯克"
+    },
+    "id::CITY::gn::514171": {
+      "en": "Ostrov",
+      "zh": "奥斯特罗夫"
+    },
+    "id::CITY::gn::515938": {
+      "en": "Oktyabrsk",
+      "zh": "十月城"
+    },
+    "id::CITY::gn::517766": {
+      "en": "Novoulyanovsk",
+      "zh": "新乌里扬诺夫斯克"
+    },
+    "id::CITY::gn::518909": {
+      "en": "Pervomaysky",
+      "zh": "五一镇"
+    },
+    "id::CITY::gn::518976": {
+      "en": "Novocheboksarsk",
+      "zh": "新切博克萨雷"
+    },
+    "id::CITY::gn::522410": {
+      "en": "Nevel",
+      "zh": "涅韦尔"
+    },
+    "id::CITY::gn::522594": {
+      "en": "Nerekhta",
+      "zh": "涅列赫塔"
+    },
+    "id::CITY::gn::540103": {
+      "en": "Kstovo",
+      "zh": "克斯托沃"
+    },
+    "id::CITY::gn::545788": {
+      "en": "Kommunar",
+      "zh": "科穆纳尔"
+    },
+    "id::CITY::gn::546672": {
+      "en": "Kokhma",
+      "zh": "科赫马"
+    },
+    "id::CITY::gn::556283": {
+      "en": "Inza",
+      "zh": "因扎"
+    },
+    "id::CITY::gn::557882": {
+      "en": "Gumbinnen",
+      "zh": "贡宾嫩"
+    },
+    "id::CITY::gn::559678": {
+      "en": "Gorodets",
+      "zh": "戈罗杰茨"
+    },
+    "id::CITY::gn::562309": {
+      "en": "Furmanov",
+      "zh": "富尔马诺夫"
+    },
+    "id::CITY::gn::567183": {
+      "en": "Danilov",
+      "zh": "达尼洛夫"
+    },
+    "id::CITY::gn::575560": {
+      "en": "Bogorodsk",
+      "zh": "博戈罗茨克"
+    },
+    "id::CITY::gn::578931": {
+      "en": "Barysh",
+      "zh": "巴雷什"
+    },
+    "id::CITY::gn::620391": {
+      "en": "Volkovysk",
+      "zh": "沃尔科维斯克"
+    },
+    "id::CITY::gn::621266": {
+      "en": "Stowbtsy",
+      "zh": "斯托尔布齐"
+    },
+    "id::CITY::gn::621713": {
+      "en": "Smarhon",
+      "zh": "斯莫尔贡"
+    },
+    "id::CITY::gn::621729": {
+      "en": "Smaliavicy",
+      "zh": "斯莫列维奇"
+    },
+    "id::CITY::gn::621754": {
+      "en": "Slonim",
+      "zh": "斯洛尼姆"
+    },
+    "id::CITY::gn::622113": {
+      "en": "Shchuchyn",
+      "zh": "舒钦"
+    },
+    "id::CITY::gn::622997": {
+      "en": "Pruzhany",
+      "zh": "普鲁扎内"
+    },
+    "id::CITY::gn::623941": {
+      "en": "Astraviec",
+      "zh": "奥斯特罗韦茨"
+    },
+    "id::CITY::gn::624034": {
+      "en": "Osipovichi",
+      "zh": "奥西波维奇"
+    },
+    "id::CITY::gn::624700": {
+      "en": "Nesvizh",
+      "zh": "涅斯维日"
+    },
+    "id::CITY::gn::625818": {
+      "en": "Luninyets",
+      "zh": "卢尼涅茨"
+    },
+    "id::CITY::gn::627083": {
+      "en": "Kalodzishchy",
+      "zh": "科洛季希"
+    },
+    "id::CITY::gn::627202": {
+      "en": "Klimovichi",
+      "zh": "克利莫维奇"
+    },
+    "id::CITY::gn::627800": {
+      "en": "Ivatsevichi",
+      "zh": "伊瓦采维奇"
+    },
+    "id::CITY::gn::627811": {
+      "en": "Ivanovo",
+      "zh": "伊万诺沃"
+    },
+    "id::CITY::gn::627905": {
+      "en": "Horki",
+      "zh": "霍尔基"
+    },
+    "id::CITY::gn::629018": {
+      "en": "Dobrush",
+      "zh": "多布鲁什"
+    },
+    "id::CITY::gn::629454": {
+      "en": "Byaroza",
+      "zh": "别廖扎"
+    },
+    "id::CITY::gn::6545347": {
+      "en": "Praga",
+      "zh": "普拉加"
+    },
+    "id::CITY::gn::6846555": {
+      "en": "Fanipol",
+      "zh": "法尼波尔"
+    },
+    "id::CITY::gn::686896": {
+      "en": "Złoczów",
+      "zh": "佐洛奇夫"
+    },
+    "id::CITY::gn::689159": {
+      "en": "Volochysk",
+      "zh": "沃洛奇斯克"
+    },
+    "id::CITY::gn::689564": {
+      "en": "Winniki",
+      "zh": "温尼基"
+    },
+    "id::CITY::gn::691179": {
+      "en": "Truskawiec",
+      "zh": "特鲁斯卡维茨"
+    },
+    "id::CITY::gn::692372": {
+      "en": "Stryj",
+      "zh": "斯特雷"
+    },
+    "id::CITY::gn::692632": {
+      "en": "Stebnik",
+      "zh": "斯捷布尼克"
+    },
+    "id::CITY::gn::693301": {
+      "en": "Sokal",
+      "zh": "索卡尔"
+    },
+    "id::CITY::gn::694792": {
+      "en": "Sarny",
+      "zh": "萨尔内"
+    },
+    "id::CITY::gn::694864": {
+      "en": "Sambor",
+      "zh": "桑博尔"
+    },
+    "id::CITY::gn::698131": {
+      "en": "Ovruch",
+      "zh": "奥夫鲁奇"
+    },
+    "id::CITY::gn::698874": {
+      "en": "Nowy Rozdół",
+      "zh": "新罗兹杜乌"
+    },
+    "id::CITY::gn::700507": {
+      "en": "Nadwórna",
+      "zh": "纳德沃尔纳"
+    },
+    "id::CITY::gn::700696": {
+      "en": "Mościska",
+      "zh": "莫希奇斯卡"
+    },
+    "id::CITY::gn::704143": {
+      "en": "Krzemieniec",
+      "zh": "克热梅涅茨"
+    },
+    "id::CITY::gn::705392": {
+      "en": "Kolomea",
+      "zh": "科洛梅亚"
+    },
+    "id::CITY::gn::707099": {
+      "en": "Kałusz",
+      "zh": "卡卢什"
+    },
+    "id::CITY::gn::708313": {
+      "en": "Gródek Jagielloński",
+      "zh": "雅盖隆格鲁代克"
+    },
+    "id::CITY::gn::709755": {
+      "en": "Dolina",
+      "zh": "多利纳"
+    },
+    "id::CITY::gn::710400": {
+      "en": "Tschortkau",
+      "zh": "乔尔特考"
+    },
+    "id::CITY::gn::710554": {
+      "en": "Krystynopol",
+      "zh": "克里斯蒂诺波尔"
+    },
+    "id::CITY::gn::711416": {
+      "en": "Brody",
+      "zh": "布罗德"
+    },
+    "id::CITY::gn::711669": {
+      "en": "Borysław",
+      "zh": "鲍里斯瓦夫"
+    },
+    "id::CITY::gn::712374": {
+      "en": "Brzeżany",
+      "zh": "布热扎内"
+    },
+    "id::CITY::gn::712967": {
+      "en": "Bakhmach",
+      "zh": "巴赫马奇"
+    },
+    "id::CITY::gn::752967": {
+      "en": "Żyrardów",
+      "zh": "日拉尔杜夫"
+    },
+    "id::CITY::gn::753276": {
+      "en": "Zielonka",
+      "zh": "杰隆卡"
+    },
+    "id::CITY::gn::753866": {
+      "en": "Zamość",
+      "zh": "扎莫希奇"
+    },
+    "id::CITY::gn::753895": {
+      "en": "Zambrów",
+      "zh": "赞布鲁夫"
+    },
+    "id::CITY::gn::754351": {
+      "en": "Ząbki",
+      "zh": "宗布基"
+    },
+    "id::CITY::gn::754454": {
+      "en": "Wyszków",
+      "zh": "维什库夫"
+    },
+    "id::CITY::gn::754800": {
+      "en": "Wołomin",
+      "zh": "沃沃明"
+    },
+    "id::CITY::gn::755475": {
+      "en": "Włochy",
+      "zh": "弗沃希"
+    },
+    "id::CITY::gn::755889": {
+      "en": "Wieliczka",
+      "zh": "维利奇卡"
+    },
+    "id::CITY::gn::756004": {
+      "en": "Wesoła",
+      "zh": "韦索瓦"
+    },
+    "id::CITY::gn::756320": {
+      "en": "Ursus",
+      "zh": "乌尔苏斯"
+    },
+    "id::CITY::gn::757033": {
+      "en": "Tarnobrzeg",
+      "zh": "塔尔诺布热格"
+    },
+    "id::CITY::gn::757357": {
+      "en": "Ortelsburg",
+      "zh": "奥特尔斯堡"
+    },
+    "id::CITY::gn::757692": {
+      "en": "Świdnik",
+      "zh": "希维德尼克"
+    },
+    "id::CITY::gn::757809": {
+      "en": "Sulejówek",
+      "zh": "苏莱尤韦克"
+    },
+    "id::CITY::gn::758252": {
+      "en": "Staszów",
+      "zh": "斯塔舒夫"
+    },
+    "id::CITY::gn::758445": {
+      "en": "Stalowa Wola",
+      "zh": "斯塔洛瓦沃拉"
+    },
+    "id::CITY::gn::758626": {
+      "en": "Sokołów Podlaski",
+      "zh": "波德拉谢索科武夫"
+    },
+    "id::CITY::gn::758651": {
+      "en": "Sokółka",
+      "zh": "索库乌卡"
+    },
+    "id::CITY::gn::758682": {
+      "en": "Sochaczew",
+      "zh": "索哈切夫"
+    },
+    "id::CITY::gn::759123": {
+      "en": "Skierniewice",
+      "zh": "斯凯尔涅维采"
+    },
+    "id::CITY::gn::759141": {
+      "en": "Skarżysko-Kamienna",
+      "zh": "斯卡日斯科－卡缅纳"
+    },
+    "id::CITY::gn::759320": {
+      "en": "Siemiatycze",
+      "zh": "谢米亚蒂切"
+    },
+    "id::CITY::gn::759603": {
+      "en": "Sandomierz",
+      "zh": "桑多梅日"
+    },
+    "id::CITY::gn::760343": {
+      "en": "Ropczyce",
+      "zh": "罗普奇采"
+    },
+    "id::CITY::gn::760503": {
+      "en": "Rembertów",
+      "zh": "伦贝尔图夫"
+    },
+    "id::CITY::gn::760584": {
+      "en": "Rawa Mazowiecka",
+      "zh": "马佐夫舍拉瓦"
+    },
+    "id::CITY::gn::760680": {
+      "en": "Radzyń Podlaski",
+      "zh": "波德拉谢拉曾"
+    },
+    "id::CITY::gn::760917": {
+      "en": "Ostenburg",
+      "zh": "奥斯滕堡"
+    },
+    "id::CITY::gn::761131": {
+      "en": "Przeworsk",
+      "zh": "普热沃尔斯克"
+    },
+    "id::CITY::gn::761218": {
+      "en": "Praschnitz",
+      "zh": "普拉施尼茨"
+    },
+    "id::CITY::gn::761228": {
+      "en": "Pruszków",
+      "zh": "普鲁什库夫"
+    },
+    "id::CITY::gn::762021": {
+      "en": "Plöhnen",
+      "zh": "普勒嫩"
+    },
+    "id::CITY::gn::762120": {
+      "en": "Johannisburg",
+      "zh": "约翰尼斯堡"
+    },
+    "id::CITY::gn::762199": {
+      "en": "Pionki",
+      "zh": "皮翁基"
+    },
+    "id::CITY::gn::762381": {
+      "en": "Piastów",
+      "zh": "皮亚斯图夫"
+    },
+    "id::CITY::gn::762423": {
+      "en": "Piaseczno",
+      "zh": "皮亚塞奇诺"
+    },
+    "id::CITY::gn::762788": {
+      "en": "Otwock",
+      "zh": "奥特沃茨克"
+    },
+    "id::CITY::gn::762863": {
+      "en": "Ostrowiec Świętokrzyski",
+      "zh": "圣十字地区奥斯特罗维茨"
+    },
+    "id::CITY::gn::763111": {
+      "en": "Opoczno",
+      "zh": "奥波奇诺"
+    },
+    "id::CITY::gn::763291": {
+      "en": "Treuburg",
+      "zh": "特罗伊堡"
+    },
+    "id::CITY::gn::763556": {
+      "en": "Nowy Dwór Mazowiecki",
+      "zh": "马佐夫舍新庄"
+    },
+    "id::CITY::gn::763829": {
+      "en": "Nisko",
+      "zh": "尼斯科"
+    },
+    "id::CITY::gn::764312": {
+      "en": "Sensburg",
+      "zh": "森斯堡"
+    },
+    "id::CITY::gn::764634": {
+      "en": "Mielau",
+      "zh": "米劳"
+    },
+    "id::CITY::gn::764749": {
+      "en": "Milanówek",
+      "zh": "米拉努韦克"
+    },
+    "id::CITY::gn::764849": {
+      "en": "Mielec",
+      "zh": "梅莱茨"
+    },
+    "id::CITY::gn::764862": {
+      "en": "Międzyrzec Podlaski",
+      "zh": "波德拉谢缅济热茨"
+    },
+    "id::CITY::gn::765191": {
+      "en": "Marki",
+      "zh": "马尔基"
+    },
+    "id::CITY::gn::765749": {
+      "en": "Łuków",
+      "zh": "武库夫"
+    },
+    "id::CITY::gn::765927": {
+      "en": "Lubartów",
+      "zh": "卢巴尔图夫"
+    },
+    "id::CITY::gn::766042": {
+      "en": "Łomianki",
+      "zh": "沃米扬基"
+    },
+    "id::CITY::gn::766307": {
+      "en": "Heilsberg",
+      "zh": "海尔斯贝格"
+    },
+    "id::CITY::gn::766555": {
+      "en": "Legionowo",
+      "zh": "莱吉奥诺沃"
+    },
+    "id::CITY::gn::766583": {
+      "en": "Łęczna",
+      "zh": "文奇纳"
+    },
+    "id::CITY::gn::766783": {
+      "en": "Łapy",
+      "zh": "瓦皮"
+    },
+    "id::CITY::gn::766810": {
+      "en": "Łańcut",
+      "zh": "万楚特"
+    },
+    "id::CITY::gn::767605": {
+      "en": "Krasnystaw",
+      "zh": "克拉斯内斯塔夫"
+    },
+    "id::CITY::gn::767623": {
+      "en": "Kraśnik",
+      "zh": "克拉希尼克"
+    },
+    "id::CITY::gn::767814": {
+      "en": "Kozienice",
+      "zh": "科杰尼采"
+    },
+    "id::CITY::gn::768216": {
+      "en": "Konstancin",
+      "zh": "康斯坦钦"
+    },
+    "id::CITY::gn::768218": {
+      "en": "Końskie",
+      "zh": "孔斯凯"
+    },
+    "id::CITY::gn::768905": {
+      "en": "Kobyłka",
+      "zh": "科贝乌卡"
+    },
+    "id::CITY::gn::769274": {
+      "en": "Rastenburg",
+      "zh": "拉斯滕堡"
+    },
+    "id::CITY::gn::769981": {
+      "en": "Józefów",
+      "zh": "尤泽富夫"
+    },
+    "id::CITY::gn::770157": {
+      "en": "Jędrzejów",
+      "zh": "延杰尤夫"
+    },
+    "id::CITY::gn::770293": {
+      "en": "Jasło",
+      "zh": "亚斯沃"
+    },
+    "id::CITY::gn::770380": {
+      "en": "Jarosław",
+      "zh": "雅罗斯瓦夫"
+    },
+    "id::CITY::gn::770966": {
+      "en": "Hrubieszów",
+      "zh": "赫鲁别舒夫"
+    },
+    "id::CITY::gn::771158": {
+      "en": "Hajnówka",
+      "zh": "海努夫卡"
+    },
+    "id::CITY::gn::771401": {
+      "en": "Grodzisk Mazowiecki",
+      "zh": "马佐夫舍格罗济斯克"
+    },
+    "id::CITY::gn::771506": {
+      "en": "Grajewo",
+      "zh": "格拉耶沃"
+    },
+    "id::CITY::gn::771804": {
+      "en": "Gorlice",
+      "zh": "戈尔利采"
+    },
+    "id::CITY::gn::772195": {
+      "en": "Lötzen",
+      "zh": "勒岑"
+    },
+    "id::CITY::gn::772227": {
+      "en": "Görlitz (Ostpreußen)",
+      "zh": "格尔利茨（东普鲁士）"
+    },
+    "id::CITY::gn::772339": {
+      "en": "Garwolin",
+      "zh": "加尔沃林"
+    },
+    "id::CITY::gn::772748": {
+      "en": "Soldau",
+      "zh": "索尔道"
+    },
+    "id::CITY::gn::773357": {
+      "en": "Dęblin",
+      "zh": "登布林"
+    },
+    "id::CITY::gn::773380": {
+      "en": "Dębica",
+      "zh": "登比察"
+    },
+    "id::CITY::gn::774208": {
+      "en": "Zichenau",
+      "zh": "齐希瑙"
+    },
+    "id::CITY::gn::774747": {
+      "en": "Busko-Zdrój",
+      "zh": "布斯科兹德鲁伊"
+    },
+    "id::CITY::gn::775183": {
+      "en": "Brzesko",
+      "zh": "布热斯科"
+    },
+    "id::CITY::gn::775758": {
+      "en": "Bochnia",
+      "zh": "博赫尼亚"
+    },
+    "id::CITY::gn::775922": {
+      "en": "Biłgoraj",
+      "zh": "比乌戈拉伊"
+    },
+    "id::CITY::gn::775986": {
+      "en": "Bielsk Podlaski",
+      "zh": "波德拉谢别尔斯克"
+    },
+    "id::CITY::gn::776597": {
+      "en": "Augustów",
+      "zh": "奥古斯图夫"
+    },
+    "id::CITY::gn::827329": {
+      "en": "Pavlovo",
+      "zh": "巴甫洛沃"
+    },
+    "id::CITY::gn::8341919": {
+      "en": "Varash",
+      "zh": "瓦拉什"
+    },
+    "id::CITY::ne::1159146609": {
+      "en": "Tura",
+      "zh": "图拉"
+    },
+    "id::CITY::gn::692315": {
+      "en": "Sudak",
+      "zh": "苏达克"
+    },
+    "id::CITY::gn::709161": {
+      "en": "Feodossija",
+      "zh": "费奥多西亚"
+    },
+    "id::CITY::ne::1159141965": {
+      "en": "Bastia",
+      "zh": "巴斯蒂亚"
+    },
+    "id::CITY::ne::1159151629": {
+      "en": "Hong Kong",
+      "zh": "香港"
+    },
+    "RU_MRG_79a4de3821cf__SPLIT_SHUANGCHENGZI": {
+      "en": "Shuangchengzi",
+      "zh": "双城子"
+    },
+    "RU_MRG_6b6c39533363__SPLIT_HUANGTUKANZI": {
+      "en": "Huangtukanzi",
+      "zh": "黄土坎子"
+    },
+    "RU_MRG_54f19a93b9db__SPLIT_YIMAN": {
+      "en": "Yiman",
+      "zh": "伊曼"
+    },
+    "RU_MRG_79a4de3821cf__SPLIT_MAIKHA": {
+      "en": "Maikha and Ussuri Bay",
+      "zh": "蚂蚁河与乌苏里湾"
+    },
+    "RU_MRG_79a4de3821cf__SPLIT_URAJIO": {
+      "en": "Urajio",
+      "zh": "海参崴港"
+    },
+    "RU_MRG_79a4de3821cf__SPLIT_SUCHAN": {
+      "en": "Suchan Valley",
+      "zh": "苏城河谷"
+    },
+    "RU_MRG_79a4de3821cf__SPLIT_LANGOUWAI": {
+      "en": "Langouwai",
+      "zh": "漤沟崴"
+    },
+    "RU_MRG_6b6c39533363__SPLIT_USURI": {
+      "en": "Usuri Ula",
+      "zh": "乌苏里"
+    },
+    "RU_MRG_6b6c39533363__SPLIT_KAVALEROVO": {
+      "en": "Kavalerovo Coast",
+      "zh": "卡瓦列罗沃海岸"
+    },
+    "RU_MRG_54f19a93b9db__SPLIT_YEZHUHE": {
+      "en": "Yezhuhe",
+      "zh": "野猪河"
+    },
+    "RU_MRG_1ff20bc12a63": {
+      "en": "Amursk and the Lower Amur",
+      "zh": "阿穆尔斯克与黑龙江下游"
+    },
+    "RU_RAY_50074027B22004389566857": {
+      "en": "Lake Khanka",
+      "zh": "兴凯湖畔"
+    },
+    "RU_RAY_50074027B69125687542481": {
+      "en": "Bixin Valley",
+      "zh": "毕歆河谷"
+    },
+    "id::CITY::ne::1159129069": {
+      "en": "Obluchye",
+      "zh": "奥布卢奇耶"
+    },
+    "id::CITY::ne::1159138201": {
+      "en": "Bixin",
+      "zh": "毕歆"
     }
   },
   "scenario_id": "tno_1962",
