@@ -78,9 +78,9 @@ export function startAutosave({
     idle = null;
   }
 
-  function buildRecord(type) {
+  function buildRecord(type, uiState) {
     const scenarioId = state.activeScenarioId || "";
-    const json = JSON.stringify(FileManager.buildProjectPayload(state));
+    const json = JSON.stringify(FileManager.buildProjectPayload(state, { uiState }));
     // UTF-8 needs at least one byte per UTF-16 code unit. Reject obviously
     // oversized projects before allocating a second large buffer.
     if (type === "auto" && json.length > MAX_AUTO_BYTES) return null;
@@ -98,13 +98,14 @@ export function startAutosave({
     // View and tool changes can be saved without marking another paint edit.
     // Keep only a small stamp (including the bounded recent palette), never
     // the project payload or Blob, after a save or size check.
+    const uiState = FileManager.captureProjectUiState(state);
     const key = JSON.stringify([state.activeScenarioId, state.sceneGeneration, state.dirtyRevision,
       state.projectName, state.projectFileStem, state.mapSemanticMode, state.paintMode,
       state.interactionGranularity, state.onlyUnpainted, state.batchFillScope, state.activeSovereignCode,
       state.activePaletteId, state.specialZoneMembershipBrushMode, state.recentColors,
-      callRuntimeHook(state, "captureProjectViewFn")]);
+      state.dynamicBordersDirty, state.dynamicBordersDirtyReason, state.parentBordersVisible, uiState]);
     if (lastAuto?.key === key && Date.now() - lastAuto.savedAt < WEEK) return;
-    const record = buildRecord("auto");
+    const record = buildRecord("auto", uiState);
     if (!record) {
       // A repeated hide cannot make an unchanged payload fit. A fresh edit
       // invalidates this stamp, and the previous disk snapshot stays intact.
