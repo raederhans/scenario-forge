@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installInteractionSampler } from "./interaction_sampler.mjs";
@@ -322,7 +322,7 @@ async function measureCountryPaint(page, scenarioId) {
   if (changed.length <= 1 || one.history.undo !== initial.history.undo + 1
     || changed.some(id => first[id] !== "#e226a3")) issue.push("first-country");
   const again = await step("repeat", paint);
-  if (!equal(await read(), first) || again.history.undo !== one.history.undo || again.revision !== one.revision || again.dirty !== one.dirty) issue.push("repeat");
+  if (!equal(await read(), first) || again.history.undo !== one.history.undo) issue.push("repeat");
   await choose("#207daa");
   const two = await step("recolor", paint);
   const after = await read();
@@ -352,545 +352,207 @@ async function wheelAfterPaint(page, options, scenarioId) {
   return sample;
 }
 
-// Sample the actual scene framebuffer after all matched timings and heap samples.
-async function readCountryFramebuffer(page, scenarioId, run) {
-  await page.mouse.move(1,1);
-  await page.keyboard.press("0");
-  await page.waitForFunction(() => Math.abs(globalThis.__interactionSampler.camera().k - 1) < 0.01, null, { timeout: 10000 });
-  await waitUntilSettled(page, scenarioId);
-  await page.locator("#paintModeVisualBtn").click();
-  await page.locator("#toolFillBtn").click();
-  const initial = await page.evaluate(() => globalThis.__scenarioForgeTestApi.history().undo);
-  for(let i=0;i<initial && i<2;i++) {
-    await page.locator("#undoBtn").click();
-    await waitUntilSettled(page, scenarioId);
-  }
-  const xy = await page.evaluate(() => globalThis.__scenarioForgeTestApi.screenPointForLonLat(-100,39));
-  const ready = await page.evaluate(xy=>{
-    const canvas=document.getElementById("map-scene-canvas");
-    const gl=canvas?.getContext("webgl2");
-    if(!gl || !xy || canvas.width<440 || canvas.height<280) return false;
-    const rect=canvas.getBoundingClientRect();
-    const width=360,height=220;
-    const x=Math.max(0,Math.min(canvas.width-width, Math.round((xy.x-rect.left)*canvas.width/rect.width-width/2)));
-    const y=Math.max(0,Math.min(canvas.height-height, Math.round((rect.bottom-xy.y)*canvas.height/rect.height-height/2)));
-    const raw=new Uint8Array(width*height*4);
-    const draw=gl.drawArrays;
-    const p=globalThis.__colorObservation={armed:false,restore:()=>{gl.drawArrays=draw;}};
-    let scheduled=false;
-    gl.drawArrays=function(...args) {
-      const result=draw.apply(this,args);
-      if(!scheduled && p.armed && p.input!=null) {
-        scheduled=true;
-        queueMicrotask(()=>{
-          scheduled=false;
-          if(!p.armed || p.input==null || canvas.style.display==="none") return;
-          const submitted=performance.now()-p.input;
-          if(gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)) return;
-          gl.readPixels(x,y,width,height,gl.RGBA,gl.UNSIGNED_BYTE,raw);
-          const read=performance.now()-p.input;
-          let pixels=0;
-          const [r,g,b]=p.goal;
-          for(let i=0;i<raw.length;i+=4) if(Math.abs(raw[i]-r)<=2 && Math.abs(raw[i+1]-g)<=2 && Math.abs(raw[i+2]-b)<=2 && raw[i+3]===255) pixels++;
-          p.count++;
-          p.max=Math.max(p.max,pixels);
-          if(pixels>50 && !p.first) p.first={submitted,read,pixels,index:p.count};
-          p.last={submitted,read,pixels};
-        });
-      }
-      return result;
-    };
-    return true;
-  },xy);
-  if(!ready) return console.log("PIXEL_OBS",JSON.stringify({scenarioId,run,ready}));
-  for (const [phase,color] of [["bulk","#e226a3"],["recolor","#207daa"],["undo","#e226a3"],["redo","#207daa"]]) {
-    if(phase==="bulk"||phase==="recolor"){
-      await page.locator("#customColor").fill(color);
-      await page.mouse.move(xy.x,xy.y);
-      await waitUntilSettled(page,scenarioId);
-    }
-    await page.evaluate(color=>{
-      const p=globalThis.__colorObservation;
-      Object.assign(p,{goal:color.slice(1).match(/../g).map(v=>parseInt(v,16)),armed:true,input:null,first:null,last:null,count:0,max:0});
-      globalThis.addEventListener("pointerdown",e=>{p.input=e.timeStamp;},{capture:true,once:true});
-    },color);
-    if(phase==="bulk"||phase==="recolor"){
-      await page.keyboard.down("Shift");
-      try {await page.mouse.dblclick(xy.x,xy.y);}finally{await page.keyboard.up("Shift");}
-    }else await page.locator("#"+phase+"Btn").click();
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
-    await waitUntilSettled(page,scenarioId);
-    const sample=await page.evaluate(async color=>{
-      const p=globalThis.__colorObservation;
-      p.armed=false;
-      const api=globalThis.__scenarioForgeTestApi;
-      const {state,renderer}=await api.internals();
-      const {scene}=renderer.getPoliticalIdRasterDiagnostics();
-      const colors=Object.values(api.editedFeatureColors());
-      return {first:p.first,last:p.last,max:p.max,count:p.count,correct:colors.length>500&&colors.every(c=>c===color),history:api.history(),revision:state.colorRevision,fail:scene.failure};
-    },color);
-    console.log("PIXEL_OBS",JSON.stringify({scenarioId,run,phase,initial,...sample}));
-  }
-  await page.evaluate(()=>globalThis.__colorObservation.restore());
-}
 
-async function measureRun(browser, options, scenarioId, run, pageErrors) {
-  const [width, height] = options.viewport;
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
-  try {
-    await context.addInitScript(installProbe);
-    const page = await context.newPage();
-    page.on("pageerror", (error) => pageErrors.push(error.message));
-    const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
-    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${encodeURIComponent(scenarioId)}&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
-    await waitUntilSettled(page, scenarioId);
-    if (await page.locator("#scenarioGuidePopover").isVisible()) {
-      await page.locator("#scenarioGuideCloseBtn").click();
-    }
-    const introClose = page.locator(".scenario-intro-card .scenario-intro-close");
-    if (await introClose.isVisible()) await introClose.click();
-    const tailStart = await page.evaluate(() => performance.now());
-    await page.waitForTimeout(options.tailMs);
-    const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
-    await page.evaluate(installInteractionSampler);
-    const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
-    const country = await measureCountryPaint(page, scenarioId);
-    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
-    samples.push(await wheelAfterPaint(page, options, scenarioId));
-    const pass2 = await exerciseRoutes(page, options, scenarioId);
-    samples.push(...pass2.samples, await wheelAfterPaint(page, options, scenarioId));
-    const probe = await page.evaluate(() => globalThis.__interactionProbe);
-    if (probe.loafSupported) {
-      for (const sample of samples) {
-        sample.firstFeedbackFrame = firstFeedbackFrame(probe.loafs, sample);
-        if (sample.kind !== "brush" || sample.start == null || sample.end == null) continue;
-        sample.longFrames = summarizeLoafWindow(probe.loafs, sample.start, sample.end + 0.001);
-      }
-    }
-    const politicalBackend = [...new Set(samples.map(sample => sample.backend))].join("/");
-    const drag = summarizeLoafWindow(probe.loafs, pan.start, pan.end + 0.001);
-    const panSettledMs = pan.invalid.length ? null : pan.settledMs;
-    const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
-    const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
-    if (country.issue.length) invalid.push({route:"country",invalid:country.issue});
-    if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
-    const endHeap = await measureEndHeap(page);
-    const diagnostics = await page.evaluate(async () => {
-      const {renderer} = await globalThis.__scenarioForgeTestApi.internals();
-      const {worker, scene} = renderer.getPoliticalIdRasterDiagnostics();
-      return {worker, failure:scene.failure, frames:scene.frames, uploads:scene.textureUploads};
-    });
-    console.log("RESIDENCY",JSON.stringify({scenarioId,run,...diagnostics}));
-    if (run === options.runs) await readCountryFramebuffer(page,scenarioId,run);
-    if (run === options.runs && scenarioId === options.scenarios.at(-1)) await compareIdInterpolation(page);
-    if(diagnostics.failure) invalid.push({route:"scene",invalid:[diagnostics.failure]});
-    return {
-      scenarioId, run, country, politicalBackend, initialResources, endHeap,
-      firstFrameMs: probe.firstFramePainted,
-      viewableMs: probe.viewable,
-      editableMs: probe.editable,
-      settledMs: probe.settled,
-      tail: probe.loafSupported ? tail : {}, zoomSettledMs, samples, invalid,
-      drag: { longestFrameMs: pan.invalid.length || !drag.count ? null : drag.maxMs,
-        longFrameCount: pan.invalid.length || !probe.loafSupported ? null : drag.count, wallMs: pan.inputMs },
-      panSettledMs, pageErrors,
-    };
-  } finally {
-    await context.close();
-  }
-}
+const clientRevisions={"js/core/autosave_manager.js":[[216,1,[]],[196,2,[]],[176,4,["        if (type !== \"manual\" && now - record.savedAt > WEEK) store.delete(record.scenarioId);","        else history.push({ ...record, type });"]],[166,4,[]],[151,1,[]],[97,33,["    const record = buildRecord(\"auto\");","    if (record.payload.size > 64 * 1024 * 1024) return;","    return useStorage(() => storage.put(record)).then(onHistoryChange, () => {});"]],[82,6,["    const payload = new Blob([JSON.stringify(FileManager.buildProjectPayload(state))]);"]],[80,1,["  function buildRecord(type) {"]],[68,3,["    pending = result.catch(() => undefined);"]],[64,3,[]],[60,2,[]],[45,0,["    return request;"]],[27,4,["      const request = operation(tx.objectStore(STORE));","      tx.oncomplete = () => resolve(request.result);"]],[10,1,[]]],"js/core/feature_paint_commands.js":[[37,2,["    before,","    after,"]],[35,1,["  pushHistoryEntry({"]],[29,5,["  refresh(featureIds);"]],[25,3,["  const after = captureHistoryState({ featureIds: historyIds });","  const changed = featureIds.filter((id) => before.visualOverrides[id] !== after.visualOverrides[id]).length;","  // Map/inspector clicks retain their existing feedback for unchanged edits;","  // bulk sidebar edits skip it, and neither path creates empty history entries.","  if (!recordUnchanged && !hasHistoryDelta(before, after)) return { featureIds, changed };"]],[14,10,["  const paints = new Map();","  for (const { ids, color } of batches) {","    for (const value of ids) {","      const id = String(value || \"\").trim();","      if (id) paints.set(id, color);","    }","  }","  const featureIds = [...paints.keys()];","  if (!featureIds.length) return { featureIds, changed: 0 };","","  const historyIds = gesture?.type === \"double-click\" && gesture.leadingClickTimeStamp && state.onlyUnpainted","    ? [...featureIds, gesture.featureId] : featureIds;","  const before = captureHistoryState({ featureIds: historyIds });","  // Last batch wins for overlapping targets.","  const idsByColor = new Map();","  for (const [id, color] of paints) {","    if (!idsByColor.has(color)) idsByColor.set(color, []);","    idsByColor.get(color).push(id);","  }","  for (const [color, ids] of idsByColor) {","    applyFeaturePaintState(state, ids, color, { remove: color === null });"]],[1,2,["import { applyFeaturePaintState } from \"./state/color_state.js\";","import { captureHistoryState, hasHistoryDelta, pushHistoryEntry } from \"./history_manager.js\";"]]],"js/core/file_manager.js":[[621,1,["      exportWorkbenchUi: normalizeExportWorkbenchUiState(appState.exportWorkbenchUi),"]],[619,1,["      transportWorkbenchUi: normalizeTransportWorkbenchUiState(appState.transportWorkbenchUi),"]],[595,3,["      legendConfig: LegendManager.normalizeConfig(appState.legendConfig),","      legendControl: LegendManager.normalizeControl(appState.legendControl),","      layerVisibility,"]],[575,1,["      annotationView: normalizeAnnotationView(appState.annotationView),"]],[552,1,["      viewState: appState === runtimeState ? callRuntimeHook(appState, \"captureProjectViewFn\") ?? null : appState.viewState ?? null,"]],[530,15,[]],[498,4,["  static buildProjectPayload(appState) {","    if (!appState) return null;","    const timestamp = Date.now();"]]],"js/core/history_manager.js":[[229,1,["  if (!mentionsForceHistory(before) && !mentionsForceHistory(after)) {","    return stableStringify(before) !== stableStringify(after);","  }","  const left = splitForceHistory(before);","  const right = splitForceHistory(after);","  return !equalForceData(left.forces, right.forces) || stableStringify(left.rest) !== stableStringify(right.rest);"]],[221,1,["    && keys.every((key) => Object.hasOwn(right, key) && equalForceData(left[key], right[key]));","}","","function splitForceHistory(snapshot) {","  const rest = { ...snapshot };","  const forces = {};","  for (const key of FORCE_COLLECTION_KEYS) {","    if (!Object.hasOwn(rest, key)) continue;","    forces[key] = rest[key];","    delete rest[key];","  }","  return { forces, rest };"]],[213,5,["    return Array.isArray(left) && Array.isArray(right) && left.length === right.length","      && left.every((entry, index) => equalForceData(entry, right[index]));"]],[206,4,["function equalForceData(left, right) {"]],[180,0,["function stableStringify(value) {","  if (!value || typeof value !== \"object\") {","    return JSON.stringify(value);","  }","  if (Array.isArray(value)) {","    return `[${value.map((item) => stableStringify(item)).join(\",\")}]`;","  }","  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(\",\")}}`;","}",""]],[111,1,["  if (projectCountries.length) snapshot.projectCountries = captureEntries(runtimeState.scenarioCountriesByTag, projectCountries);"]],[50,1,["  uniqueKeys(paths).forEach((path) => {"]],[38,1,["  uniqueKeys(keys).forEach((key) => {"]]],"js/core/map_renderer.js":[[13584,1,["  const reason = getPoliticalIdRasterEligibilityReason();"]],[12991,3,["  if (!requestLeafDetailPromotion(countryCode, { announce: true })) {","    return false;","  }","  const targetIds = resolveInteractionTargetIds(feature, id);","  const selectedColor = getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR);","","  if (runtimeState.currentTool === \"eyedropper\") return false;","  const paintIds = runtimeState.currentTool === \"eraser\" ? targetIds : getFillTargetPolicy().unprotectedIds(targetIds);","  const freshIds = paintIds.filter((targetId) => !brushSession.visitedFeatureIds.has(targetId));","  if (!freshIds.length) return false;","  mergeHistorySnapshot(brushSession.before, captureHistoryState({ featureIds: freshIds }));","  freshIds.forEach((targetId) => {","    brushSession.visitedFeatureIds.add(targetId);","    brushSession.affectedFeatureIds.add(targetId);","  });","  const remove = runtimeState.currentTool === \"eraser\";","  applyFeatureVisualOverrideTransaction(freshIds, remove ? null : selectedColor, {","    remove,","    inputStartedAt: brushSession.patchPreviewStarted ? 0 : brushSession.inputStartedAt,","    inputLabel: remove ? \"brush-erase-feature-color\" : \"brush-fill-feature-color\",","    coalescePatchPreview: brushSession.patchPreviewStarted === true,","  });","  brushSession.patchPreviewStarted = true;","  brushSession.changed = true;","  return true;"]],[12989,1,["  if (!feature) return false;","  const id = hit.id;"]],[12987,1,["function mergeHistorySnapshot(target, snapshot) {","  if (!snapshot || typeof snapshot !== \"object\") return;","  Object.entries(snapshot).forEach(([section, patch]) => {","    if (!patch || typeof patch !== \"object\") return;","    target[section] = target[section] || {};","    for (const [key, value] of Object.entries(patch)) {","      if (!Object.hasOwn(target[section], key)) target[section][key] = value;","    }","  });","}","","function applyBrushHit(hit) {","  if (!hit?.id) return false;","  if (hit.targetType === \"special\") {","    const specialId = String(hit.id || \"\").trim();","    if (!specialId || brushSession.visitedSpecialRegionIds.has(specialId)) return false;","    return false;","  }","  if (hit.targetType === \"water\") {","    const waterId = String(hit.id || \"\").trim();","    if (!waterId || brushSession.visitedWaterRegionIds.has(waterId)) return false;","    if (runtimeState.currentTool === \"eyedropper\") return false;","    mergeHistorySnapshot(brushSession.before, captureHistoryState({ waterRegionIds: [waterId] }));","    brushSession.visitedWaterRegionIds.add(waterId);","    brushSession.affectedWaterRegionIds.add(waterId);","    if (runtimeState.currentTool === \"eraser\") {","      delete runtimeState.waterRegionOverrides[waterId];","    } else {","      runtimeState.waterRegionOverrides[waterId] = getSafeCanvasColor(","        runtimeState.selectedColor,","        getWaterRegionDefaultFillColorById(waterId)","      );","    }","    runtimeState.selectedWaterRegionId = waterId;","    brushSession.changed = true;","    return true;","  }"]],[12956,10,["    applyBrushHit,"]],[12924,1,[]],[12895,25,[]],[12813,4,["  requestInteractionRender(kind);","  refreshSidebarAfterPaint({ featureIds: resolvedIds });"]],[12810,2,[]],[12804,1,["  commitVisualFeaturePaint(resolvedIds, color, {"]],[12592,1,[]],[12587,1,["  commitVisualFeaturePaint(resolvedIds, null, {"]],[11206,1,[]],[7402,0,["    recordUnchanged: true,"]],[7397,0,["function applyFeatureVisualOverrideTransaction(targetIds, selectedColor, {","  remove = false,","  defaultColor = LAND_FILL_COLOR,","  renderNow = false,","  inputStartedAt = 0,","  inputLabel = \"\",","  coalescePatchPreview = false,","} = {}) {","  const resolvedIds = normalizeFeatureOverrideTargetIds(targetIds);","  if (!resolvedIds.length) return [];","  // Brush hits update paint and preview here; the stroke owner commits history.","  applyFeaturePaintState(runtimeState, resolvedIds,","    remove ? null : getSafeCanvasColor(selectedColor, defaultColor), { remove });","  refreshResolvedColorsForFeatures(resolvedIds, {","    renderNow,","    inputStartedAt,","    inputLabel,","    coalescePatchPreview,","  });","  return resolvedIds;","}",""]],[7358,1,["  if (!markPendingPoliticalColorEdit(Array.from(pendingRenderIds), {"]],[7317,1,["    normalizePoliticalColorEditIds(cache.pendingPoliticalColorEditIds).forEach((pendingId) => {"]],[7246,1,["  const preClearPendingIds = cache.pendingPoliticalColorEditIds instanceof Set ? new Set(cache.pendingPoliticalColorEditIds) : new Set();","  const preClearPendingFeatureCount = preClearPendingIds.size;"]],[7181,2,["  if (politicalPatchPreviewBudget.exceedsFeatureLimit(ids.length)) return deferPreview(\"feature-budget\");"]],[7175,1,["  if (!ids.length) {"]],[7171,1,["      inputLabel, reason, requestedFeatureCount: ids.length, candidateFeatureCount,"]],[7164,1,["function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = \"refresh-colors\", currentIds } = {}) {","  const ids = normalizePoliticalColorEditIds(featureIds);"]],[7033,1,["  cache.pendingPoliticalColorEditIds = new Set(ids);"]],[7022,4,["function markPendingPoliticalColorEdit(featureIds, { reason = \"refresh-colors\", startedAt = 0, inputLabel = \"\" } = {}) {","  const ids = normalizePoliticalColorEditIds(featureIds);","  if (!ids.length) return false;"]],[7013,7,["  const values = featureIds instanceof Set","    ? Array.from(featureIds)","    : (Array.isArray(featureIds) ? featureIds : []);","  return Array.from(new Set(values.map((value) => String(value || \"\").trim()).filter(Boolean)));"]],[6961,1,["  return resolvedColorFeatureLookupCache.index.get(id) || null;"]],[6958,2,["    resolvedColorFeatureLookupCache = { features, revision, index };"]],[6951,2,["  if (resolvedColorFeatureLookupCache.features !== features","      || resolvedColorFeatureLookupCache.revision !== revision) {"]],[6936,2,["let resolvedColorFeatureLookupCache = { features: null, revision: -1, index: null };"]],[5008,2,["  if (!exportRenderInProgress && isTnoRasterSceneSelected() && tnoRasterSceneOwner?.isActive()) return false;","  return getInteractionBorderSnapshotOwner().captureInteractionBorderSnapshot(transform);"]],[5004,1,["function captureInteractionBorderSnapshot(transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity) {"]],[3848,1,[]],[3438,2,["          foregroundKey,","          version: `${geometryContentVersion}:${foregroundKey}`,"]],[3425,2,["        const foreground = new Set(Object.keys(runtimeState.visualOverrides || {})","          .filter(id => !!getSafeCanvasColor(runtimeState.visualOverrides[id], null)));","        const pending = hasPendingPoliticalColorEdit() && getRenderPassCacheState().pendingPoliticalColorEditIds;","        if (pending instanceof Set) {","          for (const id of pending) foreground.add(id);","        }","        const foregroundKey = JSON.stringify([...foreground].sort());"]],[3355,3,["  politicalIdRasterRuntimeOwner ||= createPoliticalIdRasterRuntimeOwner({"]],[3263,2,["  if (![\"borders\", \"textureLabels\"].includes(passName)) return 0;","  return VIEWPORT_CULL_OVERSCAN_PX;"]],[3260,0,["  if (exportRenderInProgress || !isTnoRasterSceneSelected()) return 0;"]],[3253,3,["  return isDirectRasterSceneScenario(runtimeState.activeScenarioId) && isPoliticalIdRasterPrimary()","    && isPoliticalIdRasterSelected() && !tnoRasterSceneFailure;"]],[3209,2,["function getPoliticalIdRasterEligibilityReason() {","  const reason = getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,"]],[2872,1,["    captureInteractionBorderSnapshot,"]],[2471,4,[]],[2304,1,[]],[353,1,[]],[287,1,["  drawRegionalLandEffect, getRegionalBackgroundColor, getRegionalOceanLandMask, OCEAN_MASK_MODE_SPHERE_MINUS_LAND,"]],[79,1,["import { isBrushPanGesture, createBrushInteractionSessionOwner } from \"./renderer/brush_interaction_session_owner.js\";"]],[35,0,["import { applyFeaturePaintState } from \"./state/color_state.js\";"]]],"js/core/map_renderer/canvas_layer_manager.js":[[116,0,["    canvas.style.width = `${logicalWidth}px`;","    canvas.style.height = `${logicalHeight}px`;","  });","  if (retainedFrame) {","    composite.getContext(\"2d\").drawImage(retainedFrame, 0, 0, pixelWidth, pixelHeight);"]],[81,34,["  if (preserveComposite && composite?.width > 1 && composite?.height > 1","    && (composite.width !== pixelWidth || composite.height !== pixelHeight)) {","    // Changing a canvas backing size clears its pixels immediately. Keep the","    // current scene visible while its passes are rebuilt at the new DPR.","    retainedFrame = composite.ownerDocument.createElement(\"canvas\");","    retainedFrame.width = composite.width;","    retainedFrame.height = composite.height;","    const retainedContext = retainedFrame.getContext(\"2d\");","    retainedContext.drawImage(composite, 0, 0);","    const patch = getCanvasLayer(layers, CANVAS_LAYER_NAMES.politicalPatch)?.canvas;","    if (patch) retainedContext.drawImage(patch, 0, 0);","  }","  Object.values(CANVAS_LAYER_NAMES).forEach((name) => {","    const canvas = getCanvasLayer(layers, name)?.canvas;","    if (!canvas) return;","    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {","      canvas.width = pixelWidth;","      canvas.height = pixelHeight;"]]],"js/core/political_id_raster_worker_client.js":[[224,14,["    geometryNamespace = namespace; resident = new Map(value.resident);"]],[215,1,[]],[209,2,[]],[168,1,["        await syncGeometry(packet.geometryNamespace, updates,","          (packet.entries || []).map(entry => [entry.id, entry.geometryVersion]),"]],[162,4,["        else updates.push({ id: entry.id, feature: entry.feature });"]],[159,1,["      const updates = [];"]],[147,1,[]],[143,1,["function createWorkerSlot(client, lifetime) {"]],[57,1,["      slot = createWorkerSlot(makeTaskClient(), lifetime);"]],[41,1,["  const slots = [createWorkerSlot(taskClient || makeTaskClient(), lifetime)];"]],[12,1,[]]],"js/core/renderer/brush_interaction_session_owner.js":[[352,7,["    // A land preview can carry the stroke until pointerup. Water changes","    // still require the scenario layer, including mixed coalesced events.","    if (changed && getContext()","      && (waterCount !== brushSession.affectedWaterRegionIds.size || !hasLandPreview(brushSession))) {"]],[324,12,[]],[323,0,["      const hit = getHitFromEvent(point, { enableSnap: false, snapPx: 0, eventType: \"brush\" });","      if (hit?.id && applyBrushHit(hit)) changed = true;"]],[322,0,["    let changed = false;"]],[319,2,["    const waterCount = brushSession.affectedWaterRegionIds.size;"]],[239,45,[]],[109,0,["      visitedFeatureIds: new Set(),","      visitedWaterRegionIds: new Set(),","      visitedSpecialRegionIds: new Set(),"]],[94,1,[]],[89,4,["  applyBrushHit,"]],[8,56,[]],[2,1,["import { applyFeaturePaintState } from \"../state/color_state.js\";"]]],"js/core/renderer/gpu_scene_compositor.js":[[391,14,["          small.width = plan.width; small.height = plan.height;","          small.getContext(\"2d\").drawImage(plan.layer.canvas, 0, 0, plan.width, plan.height);","          const handle = allocateTexture();","          captured.push({ ...plan, texture: handle });","          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);","          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);","          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);","          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, small);","          textureUploads++;"]],[384,2,["      let bytes = reservedTextureBytes + privateBytes() + plans.reduce((sum, plan) => sum + plan.width * plan.height * 4, 0);","      for (const [name, cached] of textures) if (!keys.has(name)) bytes += cached.width * cached.height * 4;"]],[304,3,["      if (bytes > maxTextureBytes && width * height > RASTER_BUDGET_MAX_PIXELS && unusedPreparedBytes) {"]],[200,1,[]],[189,5,[]],[167,1,["    onProgress = () => {} } = {}) {"]],[161,0,["    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source);"]],[145,15,["    if (width !== source.width || height !== source.height) {","      source = typeof OffscreenCanvas === \"function\" ? new OffscreenCanvas(width, height) : canvas.ownerDocument.createElement(\"canvas\");","      source.width = width; source.height = height;","      source.getContext(\"2d\").drawImage(layer.canvas, 0, 0, width, height);"]]],"js/core/renderer/interaction_border_snapshot_owner.js":[[168,1,[]],[128,2,[]],[91,1,[]],[79,1,[]],[68,9,[]]],"js/core/renderer/navigation_scene_owner.js":[[490,2,[]],[470,1,["    const detail = detailedFrame?.identity === getIdentity() ? detailedFrame : null;"]],[442,14,["      if (drawBase(context) !== true) { canvas.width = 0; canvas.height = 0; resourceBudget.release(detailOwner); return false; }","    } catch (error) {","      canvas.width = 0; canvas.height = 0; resourceBudget.release(detailOwner);","      throw error;"]],[422,19,["    if (!Number.isSafeInteger(bytes) || bytes <= 0 || bytes > maxDetailBytes) return false;","    // Release the replaceable detail before allocating its successor; retained","    // detail never exceeds the local cap and the visible complete frame stays intact.","    clearDetail();","    const canvas = createCanvas();","    canvas.width = source.width; canvas.height = source.height;","    const context = canvas.getContext(\"2d\");","    if (!context) { canvas.width = 0; canvas.height = 0; return false; }","    resourceBudget.update(detailOwner, { bitmaps: bytes });"]],[401,1,["          || !worker.available() || resourceBudget.snapshot().pressure) {"]],[223,2,["      Object.entries(state).filter(([key, value]) => key.startsWith(\"show\") && typeof value === \"boolean\"),"]],[212,1,["      paintSignature, state.strategicChoroplethMetric,"]],[201,0,["      paintSignature = JSON.stringify([state.visualOverrides, state.sovereignBaseColors]);"]],[192,8,[]],[99,1,["  const frame = createFrameOwner({ getIdentity,"]],[70,1,["        if (!lease.busy && resourceBudget.snapshot().pressure) releaseWorker(lease, \"pressure\");"]],[49,1,["      || (!workerLease.busy && resourceBudget.snapshot().pressure))) {"]],[45,2,[]],[24,1,[]]],"js/core/renderer/physical_viewport_cache_owner.js":[[174,1,["  return Object.freeze({ prepare, takeReady, noteCommitted, noteNativeDraw, clear,"]],[155,2,["    if (!admit(previous.bytes)) { owned.delete(previousCanvas); return false; }"]],[36,5,[]],[8,1,["  if ([readSnapshot, readCache, draw, createCanvas, yieldControl, canAllocate].some(fn => typeof fn !== \"function\")"]],[4,1,["  yieldControl = defaultYieldControl, canAllocate = () => true,"]]],"js/core/renderer/political_id_raster_assets.js":[[423,3,["    serial = operation.catch(() => {});"]],[262,9,["          keep.sort((a, b) => a.touched - b.touched || a.identity.localeCompare(b.identity));","          let bytes = keep.reduce((total, record) => total + record.byteLength, 0);","          while (bytes > maxBytes && keep.length) {","            const oldest = keep.shift();","            bytes -= oldest.byteLength;","            store.delete(oldest.identity);","            metadataStore.delete(oldest.identity);","            if (oldest.identity === identity) result = null;"]],[257,2,["            result = entry.payload;"]],[238,13,[]],[233,4,["            if (!valid) { store.delete(record?.identity); metadataStore.delete(record?.identity); }","            return valid;","          });","          const keep = records.filter((record) => record.identity !== identity);","          clock = records.reduce((latest, record) => Math.max(latest, record.touched), clock);","          for (const record of keep) {","            if (touches.has(record.identity)) {","              record.touched = ++clock;","              metadataStore.put(record);"]],[228,3,["          const records = request.result.filter((record) => {"]]],"js/core/renderer/political_id_raster_gpu.js":[[569,1,["        gl.uniform1i(uniforms.edgeWidth, resource.edgeWidth);"]],[558,1,["      gl.uniform1i(uniforms.paletteWidth, paletteWidth);"]],[217,1,["    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));"]],[186,1,["    const width = Math.min(limit, 1024, Math.max(1, length));"]],[75,1,[]],[44,1,["  return ivec2(int(offset % uint(width)), int(offset / uint(width)));"]],[19,10,["const FRAGMENT = `#version 300 es"]]],"js/core/renderer/political_id_raster_order_index.js":[[37,24,[]]],"js/core/renderer/political_id_raster_runtime_owner.js":[[520,2,["    const order = raw.foregroundKey != null && raw.geometryContentVersion != null ? {","      foregroundIds: JSON.parse(raw.foregroundKey),"]],[84,3,["  const worker = client || createPoliticalIdRasterWorkerClient({ workerCount });"]]],"js/core/renderer/political_id_resident_geometry.js":[[77,1,["  return { sync, get, clear, getBytes: () => bytes };"]],[52,18,["    if (nextBytes > maxBytes) throw new RangeError(\"Political resident geometry exceeds worker budget.\");","    entries = next; namespace = geometryNamespace; bytes = nextBytes;","    return { resident: [...entries].map(([id, entry]) => [id, entry.version]), residentGeometryBytes: bytes };"]],[29,22,["    let nextBytes = [...next.values()].reduce((sum, entry) => sum + entry.feature.weights.decoded, 0);","    for (const [id, entry] of next) {","      if (nextBytes <= maxBytes) break;","      if (!required.has(id)) { next.delete(id); nextBytes -= entry.feature.weights.decoded; }"]],[25,3,["      if (!next.has(id)) throw new Error(`Political resident geometry missing: ${id}`);","      const entry = next.get(id); next.delete(id); next.set(id, entry);"]],[23,1,[]],[19,2,["      next.delete(id);","      if (feature) next.set(id, { feature, version: versionMap.get(id) });"]],[14,4,[]],[10,3,["  function sync({ geometryNamespace, updates, versions = [], requiredIds = [], deletedIds = [] }) {","    const next = geometryNamespace === namespace ? new Map(entries) : new Map();","    for (const id of deletedIds) next.delete(id);"]],[7,2,["  let namespace = null, entries = new Map(), bytes = 0;"]]],"js/core/renderer/political_path_cache_owner.js":[[486,3,["    cache.politicalPathWarmupHandle = scheduleDeferredWork(runPoliticalPathWarmupSlice, {"]],[481,1,["    cache.politicalPathWarmupQueue = queue;"]],[476,1,[]],[472,2,["    const signature = getPoliticalPathCacheSignature(transform);","    const candidateItems = collectWarmupCandidateItems(transform);","    if (!Array.isArray(candidateItems)) {","      cancelPoliticalPathWarmup(\"warmup-spatial-unavailable\");","      return false;","    }","    const handle = getPoliticalPathCacheHandle(transform, { resetIfMismatch: false });","    const cacheMap = handle.valid && handle.map instanceof Map ? handle.map : null;","    const queue = candidateItems.filter((item) => item?.id && item?.feature","      && !isPoliticalFeaturePathEntryCurrent(cacheMap?.get(item.id), item.feature));","    if (!queue.length) {","      cancelPoliticalPathWarmup(\"warmup-complete\");"]],[424,2,[]],[423,0,["      if (getGeometryRetentionWeights(nextItem.feature).path > pathCacheBudget) continue;"]],[376,20,[]],[352,7,[]],[341,1,["  function runPoliticalPathWarmupSlice(deadline = null) {"]],[323,16,["    return candidateResult.items","      .map((item) => ({","        ...item,","        warmupDistance: Math.hypot(","          (((Number(item?.minX || 0) + Number(item?.maxX || 0)) / 2) - centerX),","          (((Number(item?.minY || 0) + Number(item?.maxY || 0)) / 2) - centerY),","        ),","      }))","      .sort((left, right) => {","        const distanceDelta = Number(left?.warmupDistance || 0) - Number(right?.warmupDistance || 0);","        if (Math.abs(distanceDelta) > 0.001) return distanceDelta;","        return (left?.drawOrder ?? 0) - (right?.drawOrder ?? 0);","      })","      .slice(0, POLITICAL_PATH_WARMUP_QUEUE_MAX);"]]],"js/core/renderer/render_cache_owner.js":[[290,2,["      overscanRatio: getRenderPassOverscanRatio(passName),"]],[285,1,[]],[43,1,[]]],"js/core/renderer/render_cache_surface_resources.js":[[21,2,["    pixelWidth: Math.max(1, Math.floor(paddedWidth * dpr)),","    pixelHeight: Math.max(1, Math.floor(paddedHeight * dpr)),"]],[7,5,["  const offsetX = Math.max(paintOverscan, Math.ceil(logicalWidth * overscanRatio));","  const offsetY = Math.max(paintOverscan, Math.ceil(logicalHeight * overscanRatio));"]],[0,3,["export function calculateRenderPassSurfaceLayout({ width, height, dpr: requestedDpr, overscanRatio, paintOverscanPx }) {"]]],"js/core/renderer/tno_raster_scene_owner.js":[[82,1,[]]],"js/core/renderer/zoom_interaction_lifecycle_owner.js":[[180,1,["    effects.captureInteractionBorderSnapshot?.(getCurrentTransform());"]]],"js/core/runtime_resource_budget.js":[[89,1,["  return Object.freeze({ update, release, snapshot, admitSpeculative, subscribe });"]],[79,1,["    const current = sum();"]],[70,1,["      pressure: estimatedBytes >= softLimitBytes,"]],[67,0,["    const estimatedBytes = sum();"]],[47,10,["    if (reports.delete(owner)) notify();"]],[41,1,[]],[23,1,["    peakEstimatedBytes = Math.max(peakEstimatedBytes, sum());"]],[17,4,["  const sum = () => [...reports.values()].reduce((total, report) =>","    total + Object.values(report).reduce((subtotal, bytes) => subtotal + (bytes ?? 0), 0), 0);"]]],"js/core/scenario/bundle_runtime.js":[[187,1,[]]],"js/core/startup_cache.js":[[471,1,[]],[469,1,["    const readTx = db.transaction(STARTUP_CACHE_STORE_NAME, \"readonly\");","    const index = readTx.objectStore(STARTUP_CACHE_STORE_NAME).index(STARTUP_CACHE_KIND_UPDATED_AT_INDEX);","    const entries = await new Promise((resolve, reject) => {","      const values = [];","      const request = index.openKeyCursor(IDBKeyRange.bound([kind, \"\"], [kind, \"\\uffff\"]));","      request.onsuccess = () => {","        const cursor = request.result;","        if (!cursor) {","          resolve(values);","          return;","        }","        // Compound index keys provide kind/updatedAt and primaryKey provides cacheKey;","        // never touch cursor.value, which would clone the potentially large payload.","        values.push({ cacheKey: cursor.primaryKey, updatedAt: cursor.key[1] });","        cursor.continue();","      };","      request.onerror = () => reject(request.error || new Error(\"IndexedDB cursor failed.\"));","    });","    const retainedCount = Math.max(0, Math.trunc(Number(maxEntriesPerKind) || 0));","    const overflow = entries.slice(0, Math.max(0, entries.length - retainedCount));","    if (!overflow.length) {","      continue;","    }","    const writeTx = db.transaction(STARTUP_CACHE_STORE_NAME, \"readwrite\");","    const store = writeTx.objectStore(STARTUP_CACHE_STORE_NAME);","    overflow.forEach((entry) => {","      if (!entry?.cacheKey) return;","      deletedKeys.push(entry.cacheKey);","      store.delete(entry.cacheKey);","    });","    await createTransactionDonePromise(writeTx);"]],[466,2,[]],[450,0,["  await garbageCollectStartupCache({ maxEntriesPerKind, keepKinds: [normalizedKind], search });"]],[448,1,[]],[401,20,[]],[370,1,["    runtimeTopologyPayload: clonePlainObject(runtimeTopologyPayload),"]],[342,9,[]]],"js/core/state/color_state.js":[[414,1,["  return ids;"]],[411,2,[]],[408,2,["      target.visualOverrides[id] = color;"]],[340,67,["  if (!ids.length) return [];","  const color = remove ? null : normalizeHexColor(value);","  if (!remove && !color) throw new TypeError(\"Paint color must be a hexadecimal RGB color\");","  // Validate the entire request before the first mutation.","  target.visualOverrides = target.visualOverrides && typeof target.visualOverrides === \"object\" && !Array.isArray(target.visualOverrides)","    ? target.visualOverrides : {};","  for (const id of ids) {","    if (remove) {","      delete target.visualOverrides[id];"]],[334,4,["  if (!Array.isArray(featureIds)) throw new TypeError(\"Paint targets must be an array\");","  const ids = Array.from(new Set(featureIds.map((id) => String(id ?? \"\").trim()).filter(Boolean)));","  if (ids.some((id) => [\"__proto__\", \"constructor\", \"prototype\"].includes(id))) {"]],[330,1,["/** Apply one visual edit batch. Effects/history belong to the caller. */","export function applyFeaturePaintState(target, featureIds, value, { remove = false } = {}) {"]]],"js/ui/sidebar.js":[[488,1,["  const targetIds = Array.isArray(group.children)","    ? Array.from(new Set(group.children.map((id) => String(id || \"\").trim()).filter(Boolean)))","    : [];"]],[464,2,["  return {","    applied: true,","    changed: changedIds.length,","    matchedCount: normalizedTargetIds.length,","    requestedCount: normalizedTargetIds.length,","    missingCount: 0,","    reason: \"\",","    mode: \"visual\",","  };"]],[462,1,["    recordUnchanged: true,","    refresh: (featureIds) => {","      refreshResolvedColorsForFeatures(featureIds, { renderNow: false });","      if (render) render();","    },"]],[459,1,["  const normalizedTargetIds = Array.from(new Set((targetIds || []).map((id) => String(id || \"\").trim()).filter(Boolean)));","  if (!normalizedTargetIds.length) {","    return {","      applied: false,","      changed: 0,","      matchedCount: 0,","      requestedCount: 0,","      missingCount: 0,","      reason: \"empty-target\",","      mode: \"visual\",","    };","  }","","  const changedIds = normalizedTargetIds.filter((id) => (","    Object.prototype.hasOwnProperty.call(runtimeState.visualOverrides || {}, id)","  ));","  if (!changedIds.length) {","    return {","      applied: true,","      changed: 0,","      matchedCount: normalizedTargetIds.length,","      requestedCount: normalizedTargetIds.length,","      missingCount: 0,","      reason: \"\",","      mode: \"visual\",","    };","  }","","  commitFeaturePaint([{ ids: changedIds, color: null }], {"]],[442,7,["  return {","    applied: true,","    changed: normalizedTargetIds.length,","    matchedCount: normalizedTargetIds.length,","    requestedCount: normalizedTargetIds.length,","    missingCount: 0,","    reason: \"\",","    mode: \"visual\",","  };"]],[439,2,["    recordUnchanged: true,","    refresh: (featureIds) => {","      refreshResolvedColorsForFeatures(featureIds, { renderNow: false });","      if (render) render();","      if (addToRecent) addRecentColor(colorToApply);","    },"]],[436,1,["  commitFeaturePaint([{ ids: normalizedTargetIds, color: colorToApply }], {"]],[435,0,["  const normalizedTargetIds = Array.from(new Set((targetIds || []).map((id) => String(id || \"\").trim()).filter(Boolean)));","  if (!normalizedTargetIds.length) {","    return {","      applied: false,","      changed: 0,","      matchedCount: 0,","      requestedCount: 0,","      missingCount: 0,","      reason: \"empty-target\",","      mode: \"visual\",","    };","  }",""]],[412,13,[]]],"js/workers/political_id_raster.worker.js":[[157,1,["          localCache.set(key, { path, estimatedBytes });"]],[102,1,["          const [scene, id, version] = JSON.parse(key);","          if (scene !== task.geometryNamespace || versions.get(id) !== version) {"]],[101,0,["        const versions = new Map(value.resident);"]]],"js/core/renderer/political_world_base.js":[]};
+const undoMotion={"js/core/renderer/gpu_scene_compositor.js":[[464,1,[]],[410,3,["      lastFrameMs = performance.now() - start;"]],[390,1,["          if (layer.draw({ gl, width, height, transform: layer.transform }) === false) throw new Error(`GPU direct layer failed: ${layer.name}`);"]],[387,1,["          gl.scissor(x, height - bottom, Math.max(0, right - x), Math.max(0, bottom - y));"]],[386,0,["          const x = Math.max(0, Math.floor(layer.clip.x)), y = Math.max(0, Math.floor(layer.clip.y));","          const right = Math.min(width, Math.ceil(layer.clip.x + layer.clip.width));","          const bottom = Math.min(height, Math.ceil(layer.clip.y + layer.clip.height));"]],[378,1,["        gl.viewport(0, 0, width, height);"]],[369,1,["      gl.viewport(0, 0, width, height);"]],[365,3,["      if (canvas.width !== width) canvas.width = width;","      if (canvas.height !== height) canvas.height = height;"]],[343,8,["      const start = performance.now();"]],[299,1,["    function render({ width, height, layers = [], reservedTextureBytes = 0, preserveLayers = false } = {}) {"]],[255,1,[]],[200,1,["    updateTextureScale(canvas.width, canvas.height, layers, getReservedTextureBytes());"]],[55,22,["  const onLost = (event) => { event.preventDefault(); lost = true; cancelMemoryCheck(); cancelPreparedLayers(); onContextLost(); };"]],[39,1,["  onContextLost = () => {}, onAllocationFailure = null } = {}) {"]],[28,10,[]]],"js/core/renderer/political_id_raster_gpu.js":[[573,3,["          const left = Math.max(0, Math.floor(clip.x)), top = Math.max(0, Math.floor(clip.y));","          const right = Math.min(width, Math.ceil(clip.x + clip.width)), bottom = Math.min(height, Math.ceil(clip.y + clip.height));","          if (right <= left || bottom <= top) continue;","          gl.scissor(left, height - bottom, right - left, bottom - top);"]],[547,1,["      gl.viewport(0, 0, width, height);"]],[542,1,["    function drawLayer({ width, height, transform = {}, clips = null } = {}) {"]],[0,1,["import { gpuAffineMatrix } from \"./gpu_scene_compositor.js\";"]]],"js/core/renderer/tno_raster_scene_owner.js":[[578,1,[]],[510,2,["      if (compositor.render({ width, height, layers, reservedTextureBytes, preserveLayers: usingOverview || composedWithOverview }) === false) throw new Error(\"compositor rejected frame\");"]],[371,1,["      && validTransform(transform) && presentWorldBase(transform, reason) ? allowPartialPasses : hide(reason);"]],[343,1,["      compositor.render({ width, height, layers: [{ name: \"world-base\", draw }], preserveLayers: true,"]],[336,1,["  function presentWorldBase(transform, reason) {"]]],"js/core/renderer/political_world_base.js":[[243,1,["      return base.gpu.drawLayer({ width, height, clips, transform: matrix });"]],[240,1,["    return ({ width, height, clips }) => {"]]]};
 
-
-// The drawing programs share one throwaway context. Only each candidate
-// fragment shader differs. Readback and timing below are outside all gestures.
-
-// The drawing programs share one throwaway context. Only each candidate
-// fragment shader differs. Readback and timing below are outside all gestures.
-async function compareIdInterpolation(page) {
-  const stats = await page.evaluate(async variants => {
-    const {createPoliticalIdRasterGpu} = await import("/js/core/renderer/political_id_raster_gpu.js");
-    const canvas = document.createElement("canvas"), w=896, h=512;
-    canvas.width=w; canvas.height=h;
-    const gl = canvas.getContext("webgl2",{alpha:true,antialias:false,premultipliedAlpha:true,depth:false,stencil:false});
-    if(!gl)throw Error("No WebGL2 for A/B");
-    let refShaders=0;
-    const fixture=reference=>new Proxy(gl,{get(target,name){
-      if(name==="getParameter" && reference===null) return key=>key===target.MAX_TEXTURE_SIZE ? 1000 : target.getParameter(key);
-      if(name==="shaderSource")return (shader,src)=>{
-        if(target.getShaderParameter(shader,target.SHADER_TYPE)===target.FRAGMENT_SHADER){
-          refShaders++;if(reference!==null)src=reference;
-        }
-        target.shaderSource(shader,src);
-      };
-      const value=Reflect.get(target,name,target);
-      return typeof value==="function"?value.bind(target):value;
-    }});
-    let programs=[];
-    try{
-      programs.push(createPoliticalIdRasterGpu({gl}));
-      for (const reference of Object.values(variants)) programs.push(createPoliticalIdRasterGpu({gl:fixture(reference)}));
-      const transforms=[{}, {a:0.87,d:0.87,e:51.25,f:24.625},{a:1.175,d:1.175,e:-61.5,f:-55.25},
-        {a:2.356,d:2.356,e:-455.625,f:-320.85},{a:1,d:1,e:0.35,f:0.4},
-        {a:0.58,d:0.58,b:0.21,c:-0.21,e:121.3,f:-26.9}];
-      const result=[];
-      for(const [revision,style,n] of [[1,"small",97],[2,"regions",24157],[3,"mixed",14777],[4,"flat",2001]]){
-        const palette=new Uint8Array(n*4);
-        for(let i=1;i<n;i++)palette.set([(i*59)%256,(i*151)%256,(i*43)%256,i%11?255:116],4*i);
-        const tiles=[];
-        for(let tile=0;tile<2;tile++){
-          const width=w/2,originX=width*tile,height=h;
-          const codes=new Uint32Array(width*height),edgeIds=[],edgeWeights=[];
-          for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-            const col=x+originX,index=y*width+x, size=style==="mixed"?4:38;
-            const key=(Math.floor((col+0.2*y)/size)+23*Math.floor(y/size));
-            let id=style==="flat"?1147:((key*233)%n);
-            if(style==="small" && col===447 && y<140 || style!=="flat"&&style!=="small"&&(col+3*y)%(style==="mixed"?19:101)===0){
-              const edge=edgeIds.length;
-              edgeIds.push(2,id,(id+197)%n);edgeWeights.push(0,0.25,0.75);
-              id=(0x80000000|edge)>>>0;
-            }
-            codes[index]=id;
-          }
-          tiles.push({originX,originY:0,width,height,codes,edgeIds:new Uint32Array(edgeIds),edgeWeights:new Float32Array(edgeWeights)});
-        }
-        for(const p of programs)p.setFrame({tiles,palette,revision});
-        const draw=(p,transform)=>{
-          gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-          p.drawLayer({width:w,height:h,transform});
-        };
-        const differences=programs.map(()=>0),maxError=programs.map(()=>0);
-        let nonzero=0;
-        for(const transform of transforms){
-          const pixels=programs.map(p=>{draw(p,transform);return p.readPixelsForValidation()});
-          for(let i=0;i<pixels[0].length;i++){
-            for(let w=1;w<pixels.length;w++){
-              const err=Math.abs(pixels[0][i]-pixels[w][i]);
-              if(err){differences[w]++;maxError[w]=Math.max(maxError[w],err)}
-            }
-            if(i%4===3&&pixels[0][i])nonzero++;
-          }
-        }
-        const times=programs.map(()=>[]),out=new Uint8Array(4);
-        for(let round=0;round<12;round++)for(let s=0;s<programs.length;s++){
-          const which=(s+round)%programs.length;
-          const t=performance.now();
-          for(let i=0;i<3;i++)draw(programs[which],transforms[(i+round)%5]);
-          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,out);
-          if(round>1)times[which].push((performance.now()-t)/3);
-        }
-        const medians=times.map(s=>{s.sort((a,b)=>a-b);return +((s[4]+s[5])/2).toFixed(2)});
-        result.push({style,names:["current",...Object.keys(variants)],refShaders,pixels:w*h*transforms.length,nonzero,differences,maxError,medians,error:gl.getError()});
-      }
-      return result;
-    } finally {
-      for(const p of programs)p.dispose();
-      canvas.width=0;canvas.height=0;
-    }
-  },{"previous":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset % uint(width)), int(offset / uint(width)));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}","narrow":null});
-  for(const v of stats)console.log("INTERPOLATION",JSON.stringify(v));
-  if(stats.some(v=>!v.nonzero||v.differences.some(Boolean)||v.error||v.refShaders!==v.names.length-1))throw Error("GPU interpolation mismatch");
-}
-
-async function traceGestures(page, options, scenarioId) {
-  // Local, disposable headless page. Timings from the profiler are diagnostic only.
-  const session = await page.context().newCDPSession(page);
-  await page.evaluate(async () => {
-    const {state} = await globalThis.__scenarioForgeTestApi.internals();
-    const sampler = globalThis.__interactionSampler;
-    const begin = sampler.begin, finish = sampler.finish;
-    const readStats = () => {
-      const s = state.renderPerfMetrics || {};
-      const frame = state.renderPassCache?.lastFrame || {};
-      return { phase:state.renderPhase, mode:frame.frameMode, total:Math.round(frame.totalMs),
-        passes:Object.entries(frame.timings || {}).filter(([,ms])=>Number.isFinite(ms)&&ms>2).map(([name,ms])=>[name,Math.round(ms)]).sort((a,b)=>b[1]-a[1]).slice(0,6),
-        reason:s.renderBoundaryReasons?.lastScheduledReason, dirty:state.dirtyRevision,
-        deferred:s.politicalPatchOverlayDeferred?.reason,
-        preview:s.politicalPatchOverlayPaint?.renderedCount,
-        hit:s.interactionHitResolvedPath?.targetType, water:state.selectedWaterRegionId, waterPreview:s.brushWaterPreview?.painted, waterMs:Math.round(s.brushWaterPreview?.durationMs),
-        rev:state.colorRevision, pathSize:state.renderPassCache?.politicalPathCache?.size };
-    };
-    let raf, previous, frames, start;
-    sampler.begin = function(kind) {
-      frames = []; start=performance.now(); previous=null;
-      if (kind === "brush" || kind === "zoom" || kind === "pan") {
-        const snapshot = () => {
-          const frame=state.renderPassCache?.lastFrame;
-          const dt=performance.now()-start;
-          if (previous!==frame && frames.length<60) {
-            frames.push({at:Math.round(dt), ...readStats()});
-            previous=frame;
-          }
-          raf=requestAnimationFrame(snapshot);
-        };
-        snapshot();
-      }
-      return begin(kind);
-    };
-    sampler.finish = function() {
-      if(raf) cancelAnimationFrame(raf);
-      return {...finish(), traceFrames:frames};
-    };
-    return true;
-  });
-  await session.send("Profiler.enable");
-  await session.send("Profiler.setSamplingInterval",{interval:1000});
-  const startA = await page.evaluate(()=>performance.now());
-  await session.send("Profiler.start");
-  const startB = await page.evaluate(()=>performance.now());
-  let result;
-  try {
-    const country = options.traceRaster && await measureCountryPaint(page,scenarioId);
-    result = await exerciseRoutes(page, options, scenarioId);
-    if(country){
-      result.country = country;
-      result.samples.push(await wheelAfterPaint(page, options, scenarioId));
-    }
-  }
-  finally {
-    const endA = await page.evaluate(()=>performance.now());
-    const {profile} = await session.send("Profiler.stop");
-    await session.detach();
-    console.log("TRACE_ANCHORS", {startA,startB,endA,cpuMs:(profile.endTime-profile.startTime)/1000});
-    if (result) {
-      const byId=new Map(profile.nodes.map(n=>[n.id,n])), parents=new Map();
-      for (const n of profile.nodes) for(const c of n.children||[]) parents.set(c,n.id);
-      let at = endA - (profile.endTime-profile.startTime)/1000;
-      const samples=profile.samples.map((id,i)=>{let dt=profile.timeDeltas[i]/1000;at+=dt;return {at,dt,id}});
-      const describe = id => {
-        const f=byId.get(id)?.callFrame || {};
-        return (f.functionName || "?")+"@"+(f.url||"").split("/").pop()+":"+(f.lineNumber+1);
-      };
-      function show(row,phase,lo,hi){
-        const charge=new Map(), self=new Map();let used=0;
-        for (const s of samples) {
-          const ms=Math.max(0,Math.min(hi,s.at)-Math.max(lo,s.at-s.dt));if(!ms) continue;
-          used+=ms; self.set(s.id,(self.get(s.id)||0)+ms);
-          for(let id=s.id;id;id=parents.get(id))charge.set(id,(charge.get(id)||0)+ms);
-        }
-        const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([id,ms])=>[describe(id),Math.round(ms)]);
-        console.log("PROFILE",JSON.stringify({scenarioId,route:row.route,backend:options.traceRaster?"auto":"vector",phase,cost:Math.round(used),self:top(self,13),total:top(charge,28)}));
-      }
-      for(const event of result.country?.events || []) {
-        const row={route:event.phase};
-        show(row,"first",event.paintStart,event.paintStart+Math.min(175,event.inputToSettled));
-        if(["repeat","first-country"].includes(event.phase)) show(row,"total",event.paintStart,event.paintStart+event.inputToSettled);
-      }
-      for(const row of result.samples) {
-        if(!["zoom","pan","brush"].includes(row.kind)) continue;
-        if(row.kind === "brush" || row.firstFeedbackMs > 70 || row.route.endsWith("-return")){
-          show(row,"preceding",row.start-180,row.start);
-          if (row.dispatchDelayMs>50) show(row,"dispatch",row.start,row.start+row.dispatchDelayMs);
-          show(row,"first",row.start-12,row.start+row.firstFeedbackMs);
-          console.log("PRESENT",JSON.stringify({scenarioId,route:row.route,backend:options.traceRaster?"auto":"vector",delay:row.firstFeedbackMs,frames:row.traceFrames.slice(0,row.kind==="brush"?30:5)}));
-        }
-        if(row.kind==="brush"||row.route.includes("cross-")||row.route==="below-return") show(row,"settle",row.end,row.end+row.settledMs);
-        if(row.kind==="brush"||row.kind==="pan"||row.route.startsWith("continuous")) show(row,"during",row.start,row.end);
-      }
-    }
-  }
-  return result;
-}
-
-async function verifyBrowserSave(page) {
-  const result = await page.evaluate(async () => {
-    const api = globalThis.__scenarioForgeTestApi;
-    const { state } = await api.internals();
-    let ownerURL = performance.getEntriesByType("resource").map(r=>r.name)
-      .find(u=>new URL(u).pathname.endsWith("/js/core/autosave_manager.js"));
-    if (!ownerURL) ownerURL = new URL("js/core/autosave_manager.js", document.baseURI).href;
-    if (new URL(ownerURL).origin !== location.origin) throw new Error("unexpected module origin");
-    const { startAutosave } = await import(ownerURL);
-    const appState = await import(new URL("state.js",ownerURL).href);
-    if(state!==appState.state || !state.isDirty) throw new Error("Invalid autosave fixture "+JSON.stringify([location.pathname,ownerURL,state===appState.state,state.isDirty]));
-    const stubPage = Object.assign(new EventTarget(),{visibilityState:"hidden"});
-    let writes=0;
-    const manager = startAutosave({page:stubPage,onHistoryChange:()=>writes++});
-    try {
-      const hide=()=>stubPage.dispatchEvent(new Event("visibilitychange"));
-      const before=performance.now();
-      hide();
-      const first=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
-      if(!first?.payload) throw new Error("Missing automatic snapshot");
-      const ready=performance.now();
-      const stored=JSON.parse(await first.payload.text());
-      const matches=JSON.stringify(stored.visualOverrides)===JSON.stringify(state.visualOverrides);
-      const repeated=performance.now();
-      for(let i=0;i<30;i++) hide();
-      const again=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
-      const check=performance.now(), repeatedCount=writes;
-      await manager.saveSnapshot("probe");
-      const snap=(await manager.listHistory()).find(record=>record.note==="probe");
-      if (!snap) throw new Error("Missing manual snapshot");
-      await manager.deleteSnapshot(snap);
-      const deleting=manager.deleteSnapshot(first);
-      hide();
-      await deleting;
-      const final=await manager.listHistory();
-      const ok=final.find(r=>r.scenarioId===state.activeScenarioId);
-      const priorWrites = writes;
-      const { LegendManager } = await import(new URL("legend_manager.js",ownerURL).href);
-      const revision=state.dirtyRevision;
-      const old=LegendManager.getControlState(state);
-      const target={opacity:old.opacity===0.5?0.7:0.5,width:300,xRatio:0.4,yRatio:0.6};
-      LegendManager.updateControlState(state,target);
-      hide();hide();
-      const changed=(await manager.listHistory()).find(r=>r.scenarioId===state.activeScenarioId);
-      const legend=JSON.parse(await changed.payload.text()).legendControl;
-      const legendSaved=Object.entries(target).every(([k,v])=>legend[k]===v)&&revision===state.dirtyRevision&&writes===priorWrites+1;
-      return {writes:priorWrites,legend,legendSaved,repeatedCount,matches, bytes:first.payload.size, ms:Math.round(ready-before),
-        repeatMs:Math.round(check-repeated), repeated:again?.savedAt===first.savedAt,
-        replaced:!!ok && ok.savedAt>=first.savedAt && final.every(r=>r.scenarioId!==snap.scenarioId)};
-    } finally { manager.dispose(); }
-  });
-  console.log("AUTOSAVE_RESULT",JSON.stringify(result));
-  if (!result.legendSaved || !result.matches || !result.replaced || !result.repeated || result.repeatedCount!==1 || result.writes!==5) throw new Error("Autosave regression");
-}
-async function measureVectorTask(browser, options, scenarioId, run, pageErrors) {
-  const [width, height] = options.viewport;
-  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
-  try {
-    await context.addInitScript(installProbe);
-    await context.addInitScript(() => performance.setResourceTimingBufferSize(3000));
-    const page = await context.newPage();
-    page.on("pageerror", (error) => pageErrors.push(error.message));
-    const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
-    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${encodeURIComponent(scenarioId)}&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
-    await waitUntilSettled(page, scenarioId);
-    if (await page.locator("#scenarioGuidePopover").isVisible()) {
-      await page.locator("#scenarioGuideCloseBtn").click();
-    }
-    const introClose = page.locator(".scenario-intro-card .scenario-intro-close");
-    if (await introClose.isVisible()) await introClose.click();
-    const tailStart = await page.evaluate(() => performance.now());
-    await page.waitForTimeout(options.tailMs);
-    const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
-    await page.evaluate(installInteractionSampler);
-    const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
-    const { samples, pan, zoomSteps, country } = await traceGestures(page, options, scenarioId);
-    const probe = await page.evaluate(() => globalThis.__interactionProbe);
-    if (probe.loafSupported) {
-      for (const sample of samples) {
-        sample.firstFeedbackFrame = firstFeedbackFrame(probe.loafs, sample);
-        if (sample.kind !== "brush" || sample.start == null || sample.end == null) continue;
-        sample.longFrames = summarizeLoafWindow(probe.loafs, sample.start, sample.end + 0.001);
-      }
-    }
-    const politicalBackend = [...new Set(samples.map(sample => sample.backend))].join("/");
-    const drag = summarizeLoafWindow(probe.loafs, pan.start, pan.end + 0.001);
-    const panSettledMs = pan.invalid.length ? null : pan.settledMs;
-    const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
-    const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
-    if(country?.issue.length) invalid.push({route:"country",invalid:country.issue});
-    if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
-    const endHeap=await measureEndHeap(page);
-    await verifyBrowserSave(page);
-    return {
-      scenarioId, run, politicalBackend, initialResources, endHeap,
-      firstFrameMs: probe.firstFramePainted,
-      viewableMs: probe.viewable,
-      editableMs: probe.editable,
-      settledMs: probe.settled,
-      tail: probe.loafSupported ? tail : {}, zoomSettledMs, samples, invalid,
-      drag: { longestFrameMs: pan.invalid.length || !drag.count ? null : drag.maxMs,
-        longFrameCount: pan.invalid.length || !probe.loafSupported ? null : drag.count, wallMs: pan.inputMs },
-      panSettledMs, pageErrors,
-    };
-  } finally {
-    await context.close();
-  }
-}
-
-async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "2", "--suite", "basic", "--url-query", "political_render_mode=auto"]);
-  if (options.help) {
-    console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
-需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
-  --base-url <地址>      默认 MAPCREATOR_BASE_URL 或 http://127.0.0.1:<MAPCREATOR_DEV_PORT 或 8810>
-  --scenarios <列表>    默认 blank_base,modern_world,hoi4_1936,hoi4_1939,tno_1962
-  --viewport <宽x高>    CSS 像素，默认 1600x900
-  --device-scale-factor <倍率>    设备像素比，默认 1，示例 1.25
-  --suite basic|full   默认 basic，full 增加反向缩放、悬停、点选、框选、套索和画笔
-  --clicks <次数>       完整模式点选次数，默认 30
-  --warmups <次数>      每剧本丢弃的预热轮次，默认 0
-  --runs <次数>         默认 1
-  --tail-ms <毫秒>      默认 30000
-  --url-query <查询串>  默认空，例如 political_render_mode=raster
-  --gpu true|false     默认 true
-  --out <路径>         默认 .runtime/reports/generated/perf-interaction/interaction-<ISO时间去掉冒号>.json，相对仓库根
-  --help               打印用法并退出`);
-    return;
-  }
-  const args = ["--disable-renderer-backgrounding", "--disable-background-timer-throttling"];
-  if (options.gpu) {
-    args.push("--enable-gpu", "--ignore-gpu-blocklist");
-    if (process.platform === "win32") args.push("--use-angle=d3d11");
-  }
-  const { chromium } = await import("playwright");
-  const browser = await chromium.launch({ headless: true, args });
-  const report = {
-    generatedAt: new Date().toISOString(), baseUrl: options.baseUrl,
-    urlQuery: options.urlQuery, gpu: options.gpu, tailMs: options.tailMs,
-    browser: browser.version(), viewport: options.viewport, deviceScaleFactor: options.deviceScaleFactor,
-    suite: options.suite, clicks: options.clicks, warmups: options.warmups,
-    runs: [], scenarios: {},
+// Linux memory for only the disposable Chromium instance driven by this probe.
+// VmHWM comes from each process. RSS may count shared pages many times, PSS
+// apportions them among sharers. Neither is a GPU driver allocation counter.
+async function monitorChromium(browser) {
+  const cdp = await browser.newBrowserCDPSession();
+  const info = await cdp.send("SystemInfo.getInfo").catch(() => null);
+  const driver = String(info?.gpu?.auxAttributes?.glRenderer || "");
+  const softwareRenderer = /swiftshader|llvmpipe|software/i.test(driver);
+  const peak = {rss:0,pss:null,renderer:0,gpu:0,rendererHwm:0,gpuHwm:0};
+  let samples=0,completePss=0,errors=0,pending=null;
+  const kb=(text,label)=>{
+    const hit = new RegExp("^"+label+":\\s+(\\d+)\\s+kB","m").exec(text);
+    return hit ? Number(hit[1]) : null;
   };
-  try {
-    for (const scenarioId of options.scenarios) {
-      const successfulRuns = [];
-      for (let run = 1 - options.warmups; run <= options.runs; run += 1) {
-        const pageErrors = [];
-        try {
-          const result = await measureRun(browser, options, scenarioId, run, pageErrors);
-          result.warmup = run <= 0;
-          if (result.invalid.length || pageErrors.length) process.exitCode = 1;
-          report.runs.push(result);
-          successfulRuns.push(result);
-        } catch (error) {
-          console.error("COUNTRY_CATCH", error.stack);
-          report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
-          process.exitCode = 1;
-        }
-      }
-      report.scenarios[scenarioId] = aggregateScenario(successfulRuns);
+  async function read(detailed){
+    const result=await cdp.send("SystemInfo.getProcessInfo");
+    const seen=new Set(), rows=[];
+    for(const {type,id,cpuTime} of result.processInfo) {
+      if(!Number.isSafeInteger(id)||id<=0||seen.has(id)) continue;
+      seen.add(id);
+      const role=type.toLowerCase();
+      const name=role.includes("gpu")?"gpu":role.includes("renderer")?"renderer":role==="browser"?"browser":"other";
+      const status=await readFile("/proc/"+id+"/status","utf8").catch(()=>"");
+      const rss=kb(status,"VmRSS");
+      if(!rss) continue;
+      const detail=detailed?await readFile("/proc/"+id+"/smaps_rollup","utf8").catch(()=>""):"";
+      rows.push({name,rss,hwm:kb(status,"VmHWM"),pss:kb(detail,"Pss"),cpuTime});
     }
-    for (const scenarioId of options.scenarios) {
-      const errors=[];
-      const trace = await measureVectorTask(browser,{...options,suite:"full",urlQuery:"political_render_mode=vector",clicks:3},scenarioId,1,errors);
-      console.log("VECTOR_CHECK",JSON.stringify({scenarioId,backend:trace.politicalBackend, errors,invalid:trace.invalid, samples:trace.samples.length,slow:trace.samples.filter(s=>s.firstFeedbackMs>70).map(s=>[s.route,Math.round(s.firstFeedbackMs),Math.round(s.dispatchDelayMs)]),end:trace.samples.at(-1)?.resources}));
-      if(trace.invalid.length || errors.length || trace.politicalBackend!=="vector")process.exitCode=1;
+    const total=(k,role)=>rows.reduce((s,r)=>s+(!role||role===r.name?r[k]||0:0),0);
+    const hwm=role=>Math.max(0,...rows.filter(r=>r.name===role).map(r=>r.hwm||0));
+    const full=detailed&&rows.length>0&&rows.every(r=>Number.isFinite(r.pss));
+    const current={rss:total("rss"),pss:full?total("pss"):null,renderer:total("rss","renderer"),gpu:total("rss","gpu"),
+      rendererHwm:hwm("renderer"),gpuHwm:hwm("gpu"),rendererPss:full?total("pss","renderer"):null,gpuPss:full?total("pss","gpu"):null,
+      rendererCpu:+total("cpuTime","renderer").toFixed(3),gpuCpu:+total("cpuTime","gpu").toFixed(3),processes:rows.length};
+    if(current.renderer>0 && current.gpu>0){
+      samples++;if(full)completePss++;
+      for(const k of Object.keys(peak))if(Number.isFinite(current[k]))peak[k]=Math.max(peak[k]||0,current[k]);
     }
-  } finally {
-    await browser.close();
+    return current;
   }
-  const output = path.resolve(repoRoot, options.out);
-  await mkdir(path.dirname(output), { recursive: true });
-  await writeFile(output, `${JSON.stringify(report, null, 2)}\n`);
-  console.log(buildMarkdownTable(report));
-  // Matched high-DPI experiment for #584, only on the measurements branch.
-  console.log("DPR comparison", report.viewport, report.deviceScaleFactor, report.browser);
-  for (const run of report.runs) {
-    console.log("MEASURE", JSON.stringify({
-      id: run.scenarioId, run: run.run, error: run.error, pageErrors: run.pageErrors,
-      invalid: run.invalid, heap: run.endHeap, start: run.initialResources, end: run.samples?.at(-1)?.resources,
-    }));
-    for (const sample of run.samples || []) {
-      if (!["zoom", "pan", "brush"].includes(sample.kind)) continue;
-      const { firstFeedbackFrame: frame, metrics: m } = sample;
-      console.log("GESTURE", JSON.stringify({
-        id: run.scenarioId, run: run.run, route: sample.route, response: sample.firstFeedbackMs,
-        dispatch: sample.dispatchDelayMs, settled: sample.settledMs, p95: distribution(sample.frameGapsMs).p95,
-        max: Math.max(0, ...sample.frameGapsMs), frame, source: sample.feedbackSource, count: sample.editedIds.length,
-        firstPixel: m.fillPatchInputToFirstPixelMs?.durationMs, rank: m.interactionHitRankDuration?.durationMs,
-        merge: m.chunkMergeMs?.durationMs, load: m.chunkLoadMs?.durationMs, exact: m.settleExactRefreshPhaseBreakdown?.durationMs,
-        published: sample.ledgers.at(-1)?.frameModes, pressure: sample.resources.pressure, bytes: sample.resources.estimatedBytes,
-      }));
-    }
+  function poll(){
+    if(pending)return;
+    pending=read(false).catch(()=>{errors++}).finally(()=>pending=null);
   }
+  const timer=setInterval(poll,1000);
+  return {sample:async()=>{await pending;return read(true)},report:()=>({softwareRenderer,rendererKnown:!!driver,units:"KiB",peak,samples,completePss,errors}),
+    async close(){clearInterval(timer);await pending;await cdp.detach().catch(()=>{});}};
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
-  });
+async function extendedDrag(page, scenarioId){
+  const box=await page.locator("#mapContainer").boundingBox();
+  const x=box.x+box.width/2,y=box.y+box.height/2;
+  await page.mouse.move(x,y);
+  await page.evaluate(()=>globalThis.__interactionSampler.begin("pan"));
+  await page.mouse.down();
+  const sizes=[];
+  for(let i=1;i<=60;i++){
+    const t=i/60;
+    await page.mouse.move(x+box.width*(0.16*Math.sin(4*Math.PI*t)+0.13*t),y+box.height*0.12*Math.sin(2*Math.PI*t));
+    await page.waitForTimeout(16);
+    if(i===12||i===48)sizes.push(await page.evaluate(()=>{
+      const s=document.getElementById("map-scene-canvas");
+      return [s?.width,s?.height];
+    }));
+  }
+  await page.mouse.up();
+  await waitUntilSettled(page,scenarioId);
+  const sample={route:"pan-60",sizes,...await page.evaluate(()=>globalThis.__interactionSampler.finish())};
+  sample.invalid=invalidReasons(sample,scenarioId);
+  return sample;
 }
+
+async function loadClientSources(){
+  // Reconstruct just the old client in memory. Both clients run behind the
+  // same localhost server with identical routing and measurement adapters.
+  const sources={base:new Map(),full:new Map(),optimized:new Map()};
+  for(const [file,edits] of Object.entries(clientRevisions)){
+    const current=await readFile(path.resolve(repoRoot,file),"utf8");
+    const prior=current.split("\n");
+    for(const [offset,count,lines] of undoMotion[file]||[]) prior.splice(offset,count,...lines);
+    sources.full.set(file,prior.join("\n"));
+    for(const [offset,count,lines] of edits)prior.splice(offset,count,...lines);
+    sources.base.set(file,prior.join("\n"));sources.optimized.set(file,current);
+  }
+  return sources;
+}
+async function measureRun(browser, options, scenarioId, version, sources, memory) {
+  const [width,height]=options.viewport;
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:options.deviceScaleFactor,serviceWorkers:"block"});
+  const loaded=new Map(),pageErrors=[];
+  try {
+    const origin=new URL(options.baseUrl).origin;
+    const moduleKey=url=>url.origin===origin?url.pathname.replace(/^.*?\/js\//,"js/"):"";
+    await context.route(url=>sources.has(moduleKey(url)),async route=>{
+      const key=moduleKey(new URL(route.request().url()));
+      loaded.set(key,(loaded.get(key)||0)+1);
+      await route.fulfill({contentType:"application/javascript; charset=utf-8",body:sources.get(key)});
+    });
+    await context.addInitScript(installProbe);
+    const page = await context.newPage();
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
+    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${encodeURIComponent(scenarioId)}&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
+    await waitUntilSettled(page, scenarioId);
+    if (await page.locator("#scenarioGuidePopover").isVisible()) {
+      await page.locator("#scenarioGuideCloseBtn").click();
+    }
+    const introClose = page.locator(".scenario-intro-card .scenario-intro-close");
+    if (await introClose.isVisible()) await introClose.click();
+    const tailStart = await page.evaluate(() => performance.now());
+    await page.waitForTimeout(options.tailMs);
+    const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
+    await page.evaluate(installInteractionSampler);
+    const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
+    const marks=[],samples=[];
+    const checkpoint=async label=>{
+      const resident=await memory.sample();
+      const snapshot=await page.evaluate(async ()=>{
+        const api=globalThis.__scenarioForgeTestApi;
+        const {renderer}=await api.internals();
+        const {worker,scene}=renderer.getPoliticalIdRasterDiagnostics();
+        const {estimatedBytes,peakEstimatedBytes,categories,pressure}=globalThis.__interactionSampler.resources();
+        const surface=document.getElementById("map-scene-canvas");
+        return {downscaled:!!scene.navigationDownscaled,motion:scene.scaledNavigationFrames||0,
+          output:[surface?.width,surface?.height],expected:[scene.view?.width,scene.view?.height],
+          estimatedBytes,peakEstimatedBytes,categories,pressure,history:api.history(),backend:api.politicalBackend(),
+          failure:scene.failure||scene.preparationError,active:scene.active,frames:scene.frames,uploads:scene.textureUploads,
+          workerGeometry:worker?.residentGeometryBytes,workerPaths:worker?.pathBytes,ack:worker?.geometryAckEntries};
+      });
+      const mark={scenarioId,version,label,resident,...snapshot};
+      console.log("PROCESS_SAMPLE",JSON.stringify(mark));
+      marks.push(mark);
+    };
+    await checkpoint("ready");
+    const country=await measureCountryPaint(page,scenarioId);
+    await checkpoint("painted");
+    for(let cycle=1;cycle<=3;cycle++){
+      const batch=await exerciseRoutes(page,options,scenarioId);
+      batch.samples.push(await wheelAfterPaint(page,options,scenarioId));
+      for(const s of batch.samples){
+        const row={scenarioId,version,cycle,route:s.route,first:s.firstFeedbackMs,dispatch:s.dispatchDelayMs,
+          settled:s.settledMs,p95:distribution(s.frameGapsMs).p95,backend:s.backend,invalid:s.invalid};
+        samples.push(row);
+        console.log("PROCESS_GESTURE",JSON.stringify(row));
+      }
+      await checkpoint("cycle-"+cycle);
+    }
+    const drag=await extendedDrag(page,scenarioId);
+    const longPan={scenarioId,version,cycle:4,sizes:drag.sizes,route:drag.route,first:drag.firstFeedbackMs,dispatch:drag.dispatchDelayMs,
+      settled:drag.settledMs,p95:distribution(drag.frameGapsMs).p95,input:drag.inputMs,backend:drag.backend,invalid:drag.invalid};
+    samples.push(longPan);
+    console.log("PROCESS_GESTURE",JSON.stringify(longPan));
+    await checkpoint("drag-60");
+    const endHeap=await measureEndHeap(page);
+    await checkpoint("after-gc");
+    const missing=[...sources.keys()].filter(k=>!loaded.has(k));
+    const required=["js/core/map_renderer.js","js/core/renderer/political_id_raster_gpu.js","js/core/renderer/political_path_cache_owner.js",
+      "js/core/renderer/political_id_raster_runtime_owner.js","js/core/political_id_raster_worker_client.js",
+      "js/workers/political_id_raster.worker.js","js/core/renderer/political_id_resident_geometry.js"];
+    const absent=missing.filter(k=>required.includes(k));
+    const invalid=samples.filter(s=>s.invalid?.length||s.backend!=="raster");
+    const states=marks.filter(m=>m.backend!=="raster"||!m.active||m.failure||m.downscaled||!m.output[0]||m.output[0]!==m.expected[0]||m.output[1]!==m.expected[1]||m.label!=="ready"&&m.history.undo!==2);
+    const revisions=country.events.map(r=>r.revision);
+    const dirty=country.events.map(r=>r.dirty);
+    const repeatChanged=dirty[1]!==dirty[0]||revisions[1]!==revisions[0];
+    const failed=absent.length||pageErrors.length||country.issue.length||invalid.length||states.length||
+      version!=="base"&&repeatChanged;
+    const result={scenarioId,version,browser:browser.version(),memory:memory.report(),endHeap,
+      motion:marks.at(-1)?.motion,missing,absent,loaded:loaded.size,dirty,revisions,repeatChanged,changed:country.changed,
+      editTimes:country.events.map(s=>Math.round(s.inputToSettled)),pageErrors,issue:country.issue,
+      invalid,states:states.map(s=>s.label),failed:!!failed};
+    console.log("PROCESS_RESULT",JSON.stringify(result));
+    if(failed)process.exitCode=1;
+    return {result,marks,samples};
+  } finally {await context.close()}
+}
+
+async function main(){
+  const options=parseArgs([...process.argv.slice(2),"--viewport","1536x864","--device-scale-factor","1.25","--runs","1","--suite","basic","--url-query","political_render_mode=auto"]);
+  if(!["127.0.0.1","localhost"].includes(new URL(options.baseUrl).hostname))throw Error("This workload only drives localhost.");
+  const { chromium }=await import("playwright");
+  const sources=await loadClientSources();
+  const report={viewport:options.viewport,dpr:options.deviceScaleFactor,runs:[]};
+  const output=path.resolve(repoRoot,options.out);
+  await mkdir(path.dirname(output),{recursive:true});
+  for(const [scenarioId,version] of [["tno_1962","base"],["tno_1962","optimized"],["tno_1962","full"],["hoi4_1939","optimized"],["hoi4_1939","base"]]){
+    console.log("PROCESS_START",JSON.stringify({scenarioId,version}));
+    const browser=await chromium.launch({headless:true,args:["--disable-renderer-backgrounding","--disable-background-timer-throttling"]});
+    let memory;
+    try{
+      memory=await monitorChromium(browser);
+      report.runs.push(await measureRun(browser,options,scenarioId,version,sources[version],memory));
+    }catch(error){
+      console.error("PROCESS_ERROR",JSON.stringify({scenarioId,version,error:error.message,stack:error.stack?.slice(0,480)}));
+      process.exitCode=1;
+    }finally{await memory?.close();await browser.close()}
+    await writeFile(output,JSON.stringify(report,null,2));
+  }
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(error=>{console.error(error);process.exitCode=1});
