@@ -38,6 +38,12 @@ export function invalidReasons(sample, scenarioId) {
   return errors;
 }
 
+// Chromium divides the injected Playwright wheel delta by the emulated
+// device scale. D3's zoom calculation consumes the resulting CSS pixels.
+export function wheelInCssPixels(page, deltaY, deviceScaleFactor = 1) {
+  return page.mouse.wheel(0, deltaY * deviceScaleFactor);
+}
+
 export async function exerciseRoutes(page, options, scenarioId) {
   const samples = [];
   const point = async (lon, lat) => {
@@ -68,7 +74,7 @@ export async function exerciseRoutes(page, options, scenarioId) {
     const { k, step } = await page.evaluate(() => ({
       k: globalThis.__interactionSampler.camera().k, step: globalThis.__interactionSampler.wheelCount,
     }));
-    await page.mouse.wheel(0, -500 * Math.log2(target / k));
+    await wheelInCssPixels(page, -500 * Math.log2(target / k), options.deviceScaleFactor);
     await page.waitForFunction(({ target, step }) => {
       const probe = globalThis.__interactionSampler;
       return probe.wheelCount > step && Math.abs(probe.camera().k - target) < 0.02 && probe.lastWheelPresented;
@@ -117,7 +123,7 @@ export async function exerciseRoutes(page, options, scenarioId) {
     }
     await begin("zoom");
     for (let i = 0; i < 12; i++) {
-      await page.mouse.wheel(0, -24);
+      await wheelInCssPixels(page, -24, options.deviceScaleFactor);
       await page.waitForTimeout(16);
     }
     const target = 2.8 * 2 ** (12 * 24 / 500);

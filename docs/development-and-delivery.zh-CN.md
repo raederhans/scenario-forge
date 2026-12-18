@@ -59,7 +59,7 @@ TNO 严格数据合约用 `npm run verify:tno-strict-contracts`（一次输出 s
 
 交互性能（真实首帧、settled 后 30 s 长帧尾巴、拖拽中最长帧、缩放/平移 settled）用本地探针测量：先运行 `python tools/dev_server.py --port <端口>`，再运行 `MAPCREATOR_DEV_PORT=<端口> npm run perf:interaction -- --scenarios hoi4_1936 --runs 3`；`--url-query political_render_mode=vector` 之类的参数可以做对照。默认用真实 GPU，结果写到 `.runtime/reports/generated/perf-interaction/`。CI 用软件渲染，这几个指标的绝对值在 CI 上没有可比性，所以只在本地对照测量。
 
-复测高分屏时可传入 CSS 视口和设备像素比。例如，`npm run perf:interaction -- --scenarios hoi4_1936,tno_1962 --viewport 1536x864 --device-scale-factor 1.25 --suite full --runs 3` 对应 1920×1080 的浏览器绘制区域。报告在手势外记录资源用量，JSON 中的 `initialResources` 和每个样本的 `resources` 包含渲染实际采用的 `renderDpr`、已登记资源的估算字节数、启动以来的峰值与分类。位图和 GPU 纹理由应用估算，无法代表显卡驱动的实际占用。浏览器提供的 JS 堆读数可能经过取整，缺失时显示为 `—`。所有交互计时完成后，探针通过 Chromium 读取主页面 V8 堆，请求垃圾回收并再次读取，结果在 `endHeap` 中。该读数不包含独立工作线程和 GPU 纹理。这些数字的统计范围有重叠，不能相加。
+复测高分屏时可传入 CSS 视口和设备像素比。例如，`npm run perf:interaction -- --scenarios hoi4_1936,tno_1962 --viewport 1536x864 --device-scale-factor 1.25 --suite full --runs 3` 对应 1920×1080 的浏览器绘制区域。探针按设备像素比换算 Chromium 的模拟滚轮输入，确保各倍率下使用相同的 CSS 像素增量。报告在手势外记录资源用量，JSON 中的 `initialResources` 和每个样本的 `resources` 包含渲染实际采用的 `renderDpr`、已登记资源的估算字节数、启动以来的峰值与分类。位图和 GPU 纹理由应用估算，无法代表显卡驱动的实际占用。浏览器提供的 JS 堆读数可能经过取整，缺失时显示为 `—`。所有交互计时完成后，探针通过 Chromium 读取主页面 V8 堆，请求垃圾回收并再次读取，结果在 `endHeap` 中。该读数不包含独立工作线程和 GPU 纹理。这些数字的统计范围有重叠，不能相加。
 
 首反馈超过或等于 100 ms 的操作会单列最慢的十次。用 `dispatchDelayMs` 查看从事件时间戳到页面捕获监听器的等待时间，用 `firstFeedbackFrame` 找出等待期间重叠最长的长动画帧。该帧的主要脚本可用于进一步排查，无法单凭重叠关系认定原因。
 
