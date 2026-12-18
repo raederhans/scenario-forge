@@ -2870,7 +2870,7 @@ const getZoomInteractionLifecycleOwner = lazyOwner(() => createZoomInteractionLi
     clearRenderPhaseTimer,
     cancelExactAfterSettleRefresh,
     setRenderPhase,
-    captureInteractionBorderSnapshot,
+    requestInteractionBorderSnapshot,
     renderHoverOverlayIfNeeded,
     dismissOnboardingHint,
     updateMap,
@@ -5002,12 +5002,12 @@ function invalidateInteractionBorderSnapshot(reason = "unspecified") {
   return getInteractionBorderSnapshotOwner().invalidateInteractionBorderSnapshot(reason);
 }
 
-function captureInteractionBorderSnapshot(transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity) {
+function requestInteractionBorderSnapshot(transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity) {
   // The retained GPU scene already contains the visible borders and is the
   // navigation frame. Recording a second native snapshot would rasterize the
   // old coastlines again before every gesture, blocking the same compositor.
-  if (!exportRenderInProgress && isTnoRasterSceneSelected() && tnoRasterSceneOwner?.isActive()) return false;
-  return getInteractionBorderSnapshotOwner().captureInteractionBorderSnapshot(transform);
+  if (!exportRenderInProgress && isTnoRasterSceneSelected() && tnoRasterSceneOwner?.isActive()) return;
+  getInteractionBorderSnapshotOwner().requestInteractionBorderSnapshot(transform);
 }
 
 function drawInteractionBorderSnapshot(currentTransform = runtimeState.zoomTransform || globalThis.d3.zoomIdentity) {
@@ -7400,7 +7400,7 @@ function commitVisualFeaturePaint(targetIds, color, { kind, dirtyReason = kind, 
     kind: String(kind || "interaction"),
     dirtyReason,
     gesture,
-    recordUnchanged: true,
+    recordUnchanged: targetIds.length === 1,
     refresh: (featureIds) => refreshResolvedColorsForFeatures(featureIds, {
       renderNow: false,
       inputStartedAt,

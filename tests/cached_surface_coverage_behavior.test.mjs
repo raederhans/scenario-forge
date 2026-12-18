@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "../js/core/renderer/cached_surface_coverage.js";
+import { createInteractionBorderSnapshotOwner } from "../js/core/renderer/interaction_border_snapshot_owner.js";
 import { calculateRenderPassSurfaceLayout } from "../js/core/renderer/render_cache_surface_resources.js";
 import { RENDER_PASS_OVERSCAN_RATIO_PER_SIDE } from "../js/core/map_renderer/render_pass_catalog.js";
 
@@ -41,4 +42,41 @@ test("capped pass backings preserve the full usable margin on all four edges at 
     const small = { ...args, width: 400, height: 240 };
     assert.deepEqual(calculateRenderPassSurfaceLayout({ ...small, overscanLimitPx: 96 }), calculateRenderPassSurfaceLayout(small));
   }
+});
+
+test("border snapshots are built only when a fallback consumes that cache's latest gesture", () => {
+  let draws = 0;
+  const captures = [];
+  const context = {
+    save() {}, restore() {}, setTransform() {}, translate() {}, scale() {}, drawImage() { draws++; },
+  };
+  const cache = { borderSnapshot: { canvas: { getContext: () => context } } };
+  let current = cache;
+  const owner = createInteractionBorderSnapshotOwner({
+    state: { width: 800, height: 600, dpr: 1.25, landData: { features: [{}] } },
+    getters: { getContext: () => context, getRenderPassCacheState: () => current },
+    helpers: {
+      cloneZoomTransform: transform => ({ ...transform }),
+      drawBordersPass: k => captures.push(k),
+    },
+  });
+
+  const start = { ...origin, k: 2 };
+  owner.requestInteractionBorderSnapshot(origin);
+  owner.requestInteractionBorderSnapshot(start);
+  start.k = 3;
+  assert.deepEqual(captures, []);
+  current = { borderSnapshot: {} };
+  assert.equal(owner.drawInteractionBorderSnapshot(start), false);
+  current = cache;
+  assert.equal(owner.drawInteractionBorderSnapshot(start), true);
+  assert.equal(cache.borderSnapshot.referenceTransform.k, 2);
+  assert.equal(owner.drawInteractionBorderSnapshot(start), true);
+  assert.deepEqual(captures, [2]);
+  assert.equal(draws, 2);
+
+  owner.requestInteractionBorderSnapshot(origin);
+  owner.invalidateInteractionBorderSnapshot("scene-change");
+  assert.equal(owner.drawInteractionBorderSnapshot(origin), false);
+  assert.deepEqual(captures, [2]);
 });

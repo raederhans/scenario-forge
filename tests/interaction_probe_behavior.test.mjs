@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseArgs, distribution, aggregateRoutes, aggregateScenario, buildMarkdownTable, firstFeedbackFrame, measureEndHeap } from "../tools/perf/interaction_probe.mjs";
-import { invalidReasons } from "../tools/perf/interaction_routes.mjs";
+import { invalidReasons, wheelInCssPixels } from "../tools/perf/interaction_routes.mjs";
 import { installInteractionSampler } from "../tools/perf/interaction_sampler.mjs";
 
 test("full interaction runs accept warmups and reject missing or fractional counts", () => {
@@ -238,4 +238,16 @@ test("end-of-run collection measures a separate page heap and detaches even on f
   page.requestGC = async () => { throw new Error("unsupported"); };
   assert.equal(await measureEndHeap(page), null);
   assert.equal(calls.at(-1), "detach");
+});
+
+test("wheel steps, reversals and continuous zoom use the same CSS deltas on scaled Chromium displays", async () => {
+  for (const scale of [1, 1.25, 1.5, 2]) {
+    const received = [];
+    const page = { mouse: { async wheel(dx, dy) {
+      assert.equal(dx, 0);
+      received.push(dy / scale);
+    } } };
+    for (const delta of [-400, 400, -24]) await wheelInCssPixels(page, delta, scale);
+    assert.deepEqual(received, [-400, 400, -24]);
+  }
 });

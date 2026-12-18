@@ -95,10 +95,14 @@ export function startAutosave({
 
   function save() {
     if (!state.isDirty) return;
-    // Camera motion can change the saved view without marking a paint edit.
-    // Keep only a small stamp, never the Blob, after a save or size check.
+    // View and tool changes can be saved without marking another paint edit.
+    // Keep only a small stamp (including the bounded recent palette), never
+    // the project payload or Blob, after a save or size check.
     const key = JSON.stringify([state.activeScenarioId, state.sceneGeneration, state.dirtyRevision,
-      state.projectName, state.projectFileStem, callRuntimeHook(state, "captureProjectViewFn")]);
+      state.projectName, state.projectFileStem, state.mapSemanticMode, state.paintMode,
+      state.interactionGranularity, state.onlyUnpainted, state.batchFillScope, state.activeSovereignCode,
+      state.activePaletteId, state.specialZoneMembershipBrushMode, state.recentColors,
+      callRuntimeHook(state, "captureProjectViewFn")]);
     if (lastAuto?.key === key && Date.now() - lastAuto.savedAt < WEEK) return;
     const record = buildRecord("auto");
     if (!record) {
@@ -189,10 +193,11 @@ export function startAutosave({
   }
 
   function deleteSnapshot(record) {
+    // A page hide can enqueue its replacement before the delete reaches disk.
+    forgetAuto(record);
     return useStorage(() => storage.edit((records, store) => {
       if (records.some(item => item.scenarioId === record.scenarioId && item.savedAt === record.savedAt)) {
         store.delete(record.scenarioId);
-        forgetAuto(record);
       }
     })).then(onHistoryChange);
   }
@@ -208,6 +213,7 @@ export function startAutosave({
       confirmLabel: t("Local history", "ui"),
       cancelLabel: t("Not now", "ui"),
     });
+    offered.forEach(forgetAuto);
     await useStorage(() => storage.edit((records, store) => {
       for (const item of offered) {
         const current = records.find(record => record.scenarioId === item.scenarioId);
@@ -215,7 +221,6 @@ export function startAutosave({
         const prefix = `${item.scenarioId}@`;
         store.put({ ...item, type: "deferred", scenarioId: prefix + item.savedAt, deferred: true });
         store.delete(item.scenarioId);
-        forgetAuto(item);
         const previous = records.filter(record => record.deferred &&
           record.scenarioId === prefix + record.savedAt);
         for (const old of previous.sort((a, b) => b.savedAt - a.savedAt).slice(2)) store.delete(old.scenarioId);

@@ -178,7 +178,7 @@ export function createZoomInteractionLifecycleOwner({
     effects.setPendingExactPoliticalFastFrame?.(false);
     effects.notifyGestureStarted?.();
     effects.setRenderPhase?.(renderPhaseInteracting);
-    effects.captureInteractionBorderSnapshot?.(getCurrentTransform());
+    effects.requestInteractionBorderSnapshot?.(gestureStartTransform);
     effects.renderHoverOverlayIfNeeded?.({ force: true, eventType: "zoom-start" });
     effects.dismissOnboardingHint?.();
   }

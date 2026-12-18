@@ -205,3 +205,41 @@ test("a dirty project can refresh an expired autosave without another paint edit
   assert.equal(storage.put.mock.callCount(), 2);
   assert.equal((await manager.listHistory()).length, 1);
 });
+
+test("a quick-fill setting or recent color can update an autosave without a new dirty revision", async t => {
+  const { page, storage, records } = setup(t);
+  const { batchFillScope, recentColors } = state;
+  t.after(() => Object.assign(state, { batchFillScope, recentColors }));
+  state.batchFillScope = "parent";
+  state.recentColors = [];
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  state.batchFillScope = "country";
+  hide(page);
+  await nextTurn();
+  state.recentColors.push("#abcdef");
+  hide(page);
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 3);
+  const saved = JSON.parse(await records.get("1936").payload.text());
+  assert.equal(saved.batchFillScope, "country");
+  assert.deepEqual(saved.recentColors, ["#abcdef"]);
+});
+
+test("a page hide immediately after requesting deletion queues one replacement after the delete", async t => {
+  const { page, storage, records, manager } = setup(t);
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  const deletion = manager.deleteSnapshot(records.get("1936"));
+  hide(page);
+  await deletion;
+  await nextTurn();
+  assert.equal(records.get("1936")?.type, "auto");
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 2);
+  assert.equal(records.get("1936").type, "auto");
+});
