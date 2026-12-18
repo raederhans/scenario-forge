@@ -67,11 +67,14 @@ async function expandPoliticalTopology(topology, signal) {
   return { type: "FeatureCollection", features };
 }
 
-const createStartupWorkerTaskClient = () => createWorkerTaskClient({
+const createStartupWorkerTaskClient = (onDelivery) => createWorkerTaskClient({
   createWorker: () => new Worker(STARTUP_WORKER_URL),
   createTaskId: (type) => `${type}:${Date.now()}:${++taskCounter}`,
   resolveTimeoutMs: resolveTaskTimeoutMs,
   resolveMessage: async (message, { signal }) => {
+    // Ownership of posted buffers has passed to this thread. The parser's
+    // heap can go away before the first array is rebuilt or the first yield.
+    onDelivery?.();
     if (!message.geometryTransport) return message;
     const startedAt = performance.now();
     const { field, payload } = message.geometryTransport;
@@ -100,7 +103,19 @@ const createStartupWorkerTaskClient = () => createWorkerTaskClient({
       : new Error(event?.message || "Startup worker crashed.")
   ),
 });
-const startupWorkerTaskClient = createStartupWorkerTaskClient();
+// The same script handles boot payloads and ordinary runtime chunks. Retire
+// a worker that held a boot map once its other requests are safe. Chunk-only
+// workers stay warm across consecutive pan/zoom requests.
+let activeRequests = 0;
+let retireAfterBoot = false;
+function retireIdleBootWorker() {
+  if (!retireAfterBoot) return;
+  retireAfterBoot = false;
+  startupWorkerTaskClient.recycleWorker();
+}
+const startupWorkerTaskClient = createStartupWorkerTaskClient(() => {
+  if (activeRequests === 1) retireIdleBootWorker();
+});
 
 export function shouldUseStartupWorker(search = null) {
   if (typeof globalThis.Worker !== "function") return false;
@@ -130,8 +145,16 @@ function resolveWorkerResourceUrl(url) {
   }
 }
 
-function dispatchTask(type, payload, { timeoutMs = null, signal = null } = {}) {
-  return startupWorkerTaskClient.dispatchTask(type, payload, { timeoutMs, signal });
+async function dispatchTask(type, payload, { timeoutMs = null, signal = null } = {}) {
+  // Count also requests waiting for ensureWorker(), before they have an id.
+  activeRequests++;
+  if (type !== MESSAGE_TYPES.DECODE_RUNTIME_CHUNK) retireAfterBoot = true;
+  try {
+    return await startupWorkerTaskClient.dispatchTask(type, payload, { timeoutMs, signal });
+  } finally {
+    activeRequests--;
+    if (!activeRequests) retireIdleBootWorker();
+  }
 }
 
 export async function loadBaseStartupViaWorker({
@@ -230,7 +253,7 @@ export async function decodeRuntimeChunkViaWorker({
 // on its own instance instead of delaying chunk decodes queued on the shared
 // one. The instance ends with the task, releasing the worker's copy at once.
 export async function loadDetailTopologyViaWorker({ topologyUrl, timeoutMs = null } = {}) {
-  const client = createStartupWorkerTaskClient();
+  const client = createStartupWorkerTaskClient(() => client.recycleWorker());
   try {
     const message = await client.dispatchTask(MESSAGE_TYPES.LOAD_DETAIL_TOPOLOGY, {
       topologyUrl: resolveWorkerResourceUrl(topologyUrl),
@@ -242,5 +265,6 @@ export async function loadDetailTopologyViaWorker({ topologyUrl, timeoutMs = nul
 }
 
 export function terminateStartupWorker() {
+  retireAfterBoot = false;
   startupWorkerTaskClient.terminate(new Error("Startup worker terminated."));
 }
