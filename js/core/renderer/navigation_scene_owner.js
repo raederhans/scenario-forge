@@ -22,6 +22,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
 }) {
   let paintRevision = null;
   let paintSignature = "";
+  let paintVersion = 0;
   let disposed = false;
   let workerLease = null;
   let waterRasterFeatures = new WeakMap();
@@ -94,7 +95,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
   let sourcePayloads = null;
   let failedSourceIdentity = "";
   let prewarmedSourceIdentity = "";
-  const frame = createFrameOwner({ getIdentity,
+  const frame = createFrameOwner({ getIdentity, resourceBudget,
     shouldPause: () => state.renderPhase === "interacting" || state.renderPhase === "settling",
     recordMetric(name, duration, details) {
       if (name === "navigationFramePrepare" || name === "navigationFrameCancel") requestedIdentity = "";
@@ -187,8 +188,15 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
 
   function getIdentity() {
     if (paintRevision !== state.colorRevision) {
+      // Color revisions can also advance during viewport chunk promotion.
+      // Compare once per revision, then send only a compact version through
+      // frame checks and worker messages, including during long gestures.
+      const signature = JSON.stringify([state.visualOverrides, state.sovereignBaseColors]);
+      if (paintSignature !== signature) {
+        paintSignature = signature;
+        paintVersion++;
+      }
       paintRevision = state.colorRevision;
-      paintSignature = JSON.stringify([state.visualOverrides, state.sovereignBaseColors]);
     }
     return JSON.stringify([
       state.activeScenarioId, state.sceneGeneration,
@@ -200,7 +208,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
       getObjectIdentityToken(state.scenarioRuntimeTopologyData || state.runtimePoliticalTopology),
       getObjectIdentityToken(state.scenarioBaselineOwnersByFeatureId),
       state.sovereigntyRevision, state.scenarioShellOverlayRevision, state.mapSemanticMode,
-      paintSignature, state.strategicChoroplethMetric,
+      paintVersion, state.strategicChoroplethMetric,
       getThematicWgiSignature(state),
       getPoliticalDisplayModeSignature(state),
       getObjectIdentityToken(state.scenarioStrategicValuesData),
@@ -211,7 +219,8 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
       getWholeLayerBases("scenario_atlantropa").length ? 0 : state.scenarioAtlantropaRevision,
       state.showWaterRegions, state.showOpenOceanRegions, state.showScenarioAtlantropa,
       state.waterRegionOverrides, state.styleConfig,
-      Object.entries(state).filter(([key, value]) => key.startsWith("show") && typeof value === "boolean"),
+      Object.keys(state).filter(key => key.startsWith("show") && typeof state[key] === "boolean")
+        .map(key => [key, state[key]]),
     ]);
   }
 
@@ -409,20 +418,40 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
     // bake text into both the detail and the whole-world navigation raster.
     if (!completeExact || typeof drawBase !== "function" || !(transform?.k > 0) || !(dpr > 0)) return false;
     const bytes = Number(source?.width) * Number(source?.height) * 4;
-    if (!Number.isSafeInteger(bytes) || bytes <= 0 || bytes > maxDetailBytes) return false;
-    // Release the replaceable detail before allocating its successor; retained
-    // detail never exceeds the local cap and the visible complete frame stays intact.
-    clearDetail();
-    const canvas = createCanvas();
-    canvas.width = source.width; canvas.height = source.height;
-    const context = canvas.getContext("2d");
-    if (!context) { canvas.width = 0; canvas.height = 0; return false; }
-    resourceBudget.update(detailOwner, { bitmaps: bytes });
+    if (!Number.isSafeInteger(bytes) || bytes <= 0) return false;
+    // Detail is optional. Keep the small whole-world fallback preparing even
+    // when the shared budget cannot admit an extra full-resolution viewport.
+    const old = detailedFrame?.source;
+    const reuse = old && old.width === source.width && old.height === source.height;
+    if (!reuse) clearDetail();
+    if (bytes > maxDetailBytes || !resourceBudget.admitSpeculative(reuse ? 0 : bytes).admitted) {
+      if (reuse) clearDetail();
+      prepare();
+      return false;
+    }
+    const canvas = reuse ? old : createCanvas();
+    detailedFrame = null;
+    if (!reuse) {
+      canvas.width = source.width;
+      canvas.height = source.height;
+      resourceBudget.update(detailOwner, { bitmaps: bytes });
+    }
+    let complete = false;
     try {
-      if (drawBase(context) !== true) { canvas.width = 0; canvas.height = 0; resourceBudget.release(detailOwner); return false; }
-    } catch (error) {
-      canvas.width = 0; canvas.height = 0; resourceBudget.release(detailOwner);
-      throw error;
+      const context = canvas.getContext("2d");
+      if (!context) return false;
+      if (reuse) {
+        context.setTransform(1, 0, 0, 1, 0, 0);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      complete = drawBase(context) === true;
+      if (!complete) return false;
+    } finally {
+      if (!complete) {
+        canvas.width = 0;
+        canvas.height = 0;
+        resourceBudget.release(detailOwner);
+      }
     }
     detailedFrame = { source: canvas, transform: { x: transform.x, y: transform.y, k: transform.k }, dpr,
       identity: getIdentity(), detailIdentity: h.getDetailIdentity?.(transform) };
@@ -437,7 +466,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
     reconcileWorker();
     if (detailedFrame && (detailedFrame.identity !== getIdentity()
       || h.getDetailIdentity && detailedFrame.detailIdentity !== h.getDetailIdentity(detailedFrame.transform))) clearDetail();
-    const detail = detailedFrame?.identity === getIdentity() ? detailedFrame : null;
+    const detail = detailedFrame;
     const gesture = state.renderPhase === "interacting" || state.renderPhase === "settling";
     const canDrawLabels = !h.canDrawLabels || h.canDrawLabels(transform);
     if (!gesture && !canDrawLabels) return false;
@@ -457,6 +486,8 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
     const lease = workerLease;
     if (lease) lease.releaseReason = disposed ? "dispose" : "clear";
     frame.clear(); releaseWorker(lease, disposed ? "dispose" : "clear"); requestedIdentity = ""; clearDetail();
+    paintRevision = null;
+    paintSignature = "";
     waterRasterFeatures = new WeakMap();
     sourceRequest = null; sourcePayloads = null; failedSourceIdentity = ""; prewarmedSourceIdentity = "";
   }
