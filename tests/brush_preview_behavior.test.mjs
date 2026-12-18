@@ -97,3 +97,27 @@ test("a fast move keeps all 64 bounded samples in order and publishes them toget
   assert.equal(Object.keys(h.history[0].after.visualOverrides).length, 67);
   assert.equal(h.history[0].after.visualOverrides[264], "#abcdef");
 });
+
+test("brushing over a matching area or erasing untouched land skips rendering and history", () => {
+  const overrides = { 0: "#abcdef", 4: "#abcdef", 8: "#abcdef" };
+  for (const h of [stroke({ overrides, preview: false }), stroke({ currentTool: "eraser", preview: false })]) {
+    h.move(0);
+    h.end("pointerup");
+    assert.deepEqual(h.refreshes, []);
+    assert.deepEqual(h.renders, []);
+    assert.deepEqual(h.history, []);
+  }
+});
+
+test("a brush crossing an already filled country only records the newly painted parcel", () => {
+  const ids = Array.from({ length: 10_000 }, (_, i) => "p" + i);
+  const overrides = Object.fromEntries(ids.map(id => [id, "#abcdef"]));
+  delete overrides.p5000;
+  const h = stroke({ overrides, resolveLand: () => ids });
+  h.move(0);
+  h.end("pointerup");
+  assert.deepEqual(h.refreshes.map(r => r.ids), [["p5000"]]);
+  assert.equal(h.history.length, 1);
+  assert.deepEqual(h.history[0].before.visualOverrides, { p5000: null });
+  assert.deepEqual(h.history[0].after.visualOverrides, { p5000: "#abcdef" });
+});

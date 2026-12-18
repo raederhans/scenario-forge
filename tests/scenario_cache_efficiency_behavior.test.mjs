@@ -154,3 +154,59 @@ test("persistent bootstrap hits also trim inactive bundles under memory pressure
   assert.deepEqual(Object.keys(cache), ["current", "next"]);
   assert.equal(cache.next, bundle);
 });
+
+test("startup cache trims on write, protects the newest tied key and isolates kinds", async t => {
+  // This test owns its connection. Other tests should not reuse the adapter.
+  const { STARTUP_CACHE_KINDS, writeStartupCacheEntry, garbageCollectStartupCache } =
+    await import("../js/core/startup_cache.js?retention-test");
+  const { indexedDB, IDBKeyRange } = globalThis;
+  t.after(() => {
+    if (indexedDB === undefined) delete globalThis.indexedDB;
+    else globalThis.indexedDB = indexedDB;
+    if (IDBKeyRange === undefined) delete globalThis.IDBKeyRange;
+    else globalThis.IDBKeyRange = IDBKeyRange;
+  });
+  t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 1, 1) });
+  const records = new Map();
+  let transactions = 0;
+  const store = {
+    put: record => records.set(record.cacheKey, record),
+    delete: key => records.delete(key),
+    index: () => ({
+      getAllKeys: kind => {
+        const request = {};
+        queueMicrotask(() => {
+          request.result = [...records.values()].filter(row => row.kind === kind)
+            .sort((a, b) => a.updatedAt.localeCompare(b.updatedAt) || a.cacheKey.localeCompare(b.cacheKey))
+            .map(row => row.cacheKey);
+          request.onsuccess();
+        });
+        return request;
+      },
+    }),
+  };
+  globalThis.IDBKeyRange = { bound: ([kind]) => kind };
+  globalThis.indexedDB = { open() {
+    const request = { result: { transaction() {
+      transactions++;
+      const tx = { objectStore: () => store };
+      queueMicrotask(() => queueMicrotask(() => tx.oncomplete()));
+      return tx;
+    } } };
+    queueMicrotask(() => request.onsuccess());
+    return request;
+  } };
+  const kind = STARTUP_CACHE_KINDS.SCENARIO_BOOTSTRAP_CORE;
+  const put = (cacheKey, k = kind) => writeStartupCacheEntry({
+    kind: k, cacheKey, payload: {}, maxEntriesPerKind: 2, search: "",
+  });
+  await put("locale", STARTUP_CACHE_KINDS.LOCALIZATION);
+  await put("z");
+  await put("y");
+  await put("a");
+  assert.equal(transactions, 4);
+  assert.deepEqual([...records.keys()], ["locale", "z", "a"]);
+  const result = await garbageCollectStartupCache({ keepKinds: [kind], maxEntriesPerKind: 0, search: "" });
+  assert.deepEqual(result.deletedKeys, ["a", "z"]);
+  assert.deepEqual([...records.keys()], ["locale"]);
+});

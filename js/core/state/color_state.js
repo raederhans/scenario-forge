@@ -377,7 +377,7 @@ export function applyFeaturePaintState(target, featureIds, value, { remove = fal
 
 // Resolve overlapping batches before validating their final colors. Keep one
 // index across the transaction, including mixed paint/erase operations.
-export function applyFeaturePaintBatchesState(target, batches, { includeUnchanged = false } = {}) {
+export function applyFeaturePaintBatchesState(target, batches, { includeUnchangedId = null } = {}) {
   validatePaintTarget(target);
   const paints = new Map();
   for (const { ids, color } of batches) {
@@ -407,7 +407,7 @@ export function applyFeaturePaintBatchesState(target, batches, { includeUnchange
       setOverride(overrides, id, color);
     } else {
       if (color === null && Object.hasOwn(overrides, id)) delete overrides[id];
-      if (!includeUnchanged) continue;
+      if (id !== includeUnchangedId) continue;
     }
     before[id] = old;
     after[id] = color;

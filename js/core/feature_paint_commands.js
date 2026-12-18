@@ -14,11 +14,11 @@ export function commitFeaturePaint(batches, {
 }) {
   const doubleClick = gesture?.type === "double-click";
   const { featureIds, changed, before, after } = applyFeaturePaintBatchesState(state, batches, {
-    // A double-click also needs the leading click for one-step undo.
-    includeUnchanged: doubleClick,
+    // Only the leading parcel must survive a no-op for double-click undo.
+    includeUnchangedId: doubleClick && gesture.leadingClickTimeStamp ? gesture.featureId : null,
   });
   if (!featureIds.length) return { featureIds, changed };
-  if (doubleClick && gesture.leadingClickTimeStamp && state.onlyUnpainted && !Object.hasOwn(before, gesture.featureId)) {
+  if (changed && doubleClick && gesture.leadingClickTimeStamp && state.onlyUnpainted && !Object.hasOwn(before, gesture.featureId)) {
     const leading = captureHistoryState({ featureIds: [gesture.featureId] }).visualOverrides;
     Object.assign(before, leading);
     Object.assign(after, leading);

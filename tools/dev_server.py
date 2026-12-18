@@ -2652,17 +2652,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 "Pragma": "no-cache",
                 "Expires": "0",
             }
-        if self._cache_mode() == "revalidate-static":
-            name = filesystem_path.name.lower()
-            if filesystem_path.is_file() and any(
-                name.endswith(suffix) for suffix in self.STATIC_REVALIDATE_SUFFIXES
-            ):
-                return {
-                    "Cache-Control": "no-cache, must-revalidate",
-                    "Pragma": "no-cache",
-                    "Expires": "0",
-                }
+        name = filesystem_path.name.lower()
+        # Both the identity and gzip representations vary on this header.
+        vary = {"Vary": "Accept-Encoding"} if name.endswith(GZIP_STATIC_SUFFIXES) else {}
+        if self._cache_mode() == "revalidate-static" and any(
+            name.endswith(suffix) for suffix in self.STATIC_REVALIDATE_SUFFIXES
+        ):
+            return {
+                **vary,
+                "Cache-Control": "no-cache, must-revalidate",
+                "Pragma": "no-cache",
+                "Expires": "0",
+            }
         return {
+            **vary,
             "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
             "Pragma": "no-cache",
             "Expires": "0",
@@ -2725,8 +2728,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not target_path:
             return False
         gzip_path = target_path.with_name(f"{target_path.name}.gz")
-        precompressed = gzip_path.is_file()
         try:
+            # An editor can update the JSON before its sidecar is regenerated.
+            # Never revalidate obsolete compressed bytes over a newer map.
+            precompressed = gzip_path.is_file() and gzip_path.stat().st_mtime_ns >= target_path.stat().st_mtime_ns
             source = (gzip_path if precompressed else target_path).open("rb")
         except OSError:
             return False
@@ -2734,9 +2739,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             info = os.fstat(source.fileno())
             tag = f'W/"gzip-{int(precompressed)}-{info.st_mtime_ns:x}-{info.st_size:x}"'
             revalidate = self._cache_mode() == "revalidate-static"
-            unchanged = revalidate and self.headers.get("If-None-Match") == tag
+            unchanged = revalidate and any(
+                value.strip().removeprefix("W/") in ("*", tag.removeprefix("W/"))
+                for value in self.headers.get("If-None-Match", "").split(",")
+            )
             self.send_response(304 if unchanged else 200)
-            self.send_header("Vary", "Accept-Encoding")
             if revalidate:
                 self.send_header("ETag", tag)
             if unchanged:

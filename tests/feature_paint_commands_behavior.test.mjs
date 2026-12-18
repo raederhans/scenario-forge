@@ -122,3 +122,26 @@ test("one changed parcel in a large fill only refreshes that parcel", t => {
   assert.deepEqual(state.historyPast[0].before.visualOverrides, { 2701: null });
   assert.deepEqual(state.historyPast[0].after.visualOverrides, { 2701: "#aabbcc" });
 });
+
+test("a sparse country double-click keeps the leading parcel and skips all other matching parcels", t => {
+  const ids = Array.from({ length: 10_000 }, (_, i) => "p" + i);
+  const overrides = Object.fromEntries(ids.map(id => [id, "#aabbcc"]));
+  delete overrides.p0;
+  delete overrides.p9999;
+  const h = prepare(t, overrides);
+  const first = { type: "leaf-click", timeStamp: 100, featureId: "p0", color: "#aabbcc", scenarioId: "paint-test" };
+  commitFeaturePaint([{ ids: ["p0"], color: first.color }], {
+    ...h.options, kind: "fill-feature-color", gesture: first,
+  });
+  const refreshed = [];
+  const result = commitFeaturePaint([{ ids, color: first.color }], {
+    ...h.options, kind: "fill-country-batch", refresh: targets => refreshed.push(...targets),
+    gesture: { ...first, type: "double-click", timeStamp: 900, leadingClickTimeStamp: 100 },
+  });
+  assert.equal(result.changed, 1);
+  assert.equal(result.featureIds.length, ids.length);
+  assert.deepEqual(refreshed, ["p9999"]);
+  assert.equal(state.historyPast.length, 1);
+  assert.deepEqual(state.historyPast[0].before.visualOverrides, { p0: null, p9999: null });
+  assert.deepEqual(state.historyPast[0].after.visualOverrides, { p0: first.color, p9999: first.color });
+});

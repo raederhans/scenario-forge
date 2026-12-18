@@ -88,10 +88,24 @@ class StaticMapDeliveryTest(unittest.TestCase):
                     status, headers, payload = request(encoding="br, gzip;q=0")
                     self.assertEqual((status, payload), (200, updated))
                     self.assertIsNone(headers["Content-Encoding"])
+                    self.assertEqual(headers["Vary"], "Accept-Encoding")
+                    status, _, payload = request(**{"If-None-Match": f'"other", {compressed_tag}'})
+                    self.assertEqual((status, payload), (304, b""))
                     with mock.patch.dict(dev_server.os.environ, {"MAPCREATOR_DEV_CACHE_MODE": "nostore"}):
                         status, headers, payload = request(**{"If-None-Match": compressed_tag})
                         self.assertEqual((status, payload), (200, compressed))
                         self.assertIsNone(headers["ETag"])
+
+                    # A stale sidecar should not mask an edit, even for a
+                    # request that carries the old compressed entity tag.
+                    newer = b'{"updated":false}'
+                    path.write_bytes(newer)
+                    sidecar_time = path.with_name(path.name + ".gz").stat().st_mtime_ns
+                    new_time = sidecar_time + 2_000_000_000
+                    dev_server.os.utime(path, ns=(new_time, new_time))
+                    status, headers, payload = request(**{"If-None-Match": compressed_tag})
+                    self.assertEqual((status, gzip.decompress(payload)), (200, newer))
+                    self.assertNotEqual(headers["ETag"], compressed_tag)
                 finally:
                     server.shutdown()
                     thread.join()

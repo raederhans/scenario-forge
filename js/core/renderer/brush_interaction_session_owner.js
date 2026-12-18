@@ -1,6 +1,6 @@
 import { startEditorTiming } from "../perf/editor_feedback.js";
 import { isMapPointPickActive } from "../map_point_picker.js";
-import { applyFeaturePaintState } from "../state/color_state.js";
+import { applyFeaturePaintBatchesState, applyFeaturePaintState } from "../state/color_state.js";
 
 export function isBrushPanGesture(state, event) {
   return !!(state.brushModeEnabled && (state.divisionEditor?.active || isMapPointPickActive(state) || event?.shiftKey || state.brushPanModifierActive));
@@ -183,15 +183,28 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   // All samples in one pointer event share the same tool and paint policy.
   // Keep every geographic hit, then publish the new colors once, synchronously.
   function applyBrushSamples(session, land, water) {
-    const featureIds = [...land], waterRegionIds = [...water];
-    const before = captureHistoryState({ featureIds, waterRegionIds });
     const remove = runtimeState.currentTool === "eraser";
-    if (featureIds.length) {
-      applyFeaturePaintState(runtimeState, featureIds, remove ? null : getBrushLandColor(), { remove });
-      Object.assign(session.before.visualOverrides ||= {}, before.visualOverrides);
-      for (const id of featureIds) session.affectedFeatureIds.add(id);
+    const featureIds = [];
+    if (land.size) {
+      const paint = applyFeaturePaintBatchesState(runtimeState, [
+        { ids: land, color: remove ? null : getBrushLandColor() },
+      ]);
+      for (const id of paint.featureIds) {
+        // Visit a matching parcel only once, but keep it out of refresh,
+        // cancellation and undo. A stroke may cross thousands of these.
+        if (!Object.hasOwn(paint.before, id)) {
+          (session.unchangedFeatureIds ||= new Set()).add(id);
+          continue;
+        }
+        featureIds.push(id);
+        session.affectedFeatureIds.add(id);
+        (session.before.visualOverrides ||= {})[id] = paint.before[id];
+      }
     }
-    if (waterRegionIds.length) {
+    if (!featureIds.length && !water.size) return false;
+    if (water.size) {
+      const waterRegionIds = [...water];
+      const before = captureHistoryState({ featureIds: [], waterRegionIds });
       Object.assign(session.before.waterRegionOverrides ||= {}, before.waterRegionOverrides);
       for (const id of waterRegionIds) {
         if (remove) delete runtimeState.waterRegionOverrides[id];
@@ -209,6 +222,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       });
       session.patchPreviewStarted = true;
     }
+    return true;
   }
 
   function handleBrushPointerMove(event) {
@@ -247,6 +261,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       if (!beyondThreshold(event) && !samples.some(beyondThreshold)) return;
     }
     const land = new Set(), water = new Set();
+    const visited = id => brushSession.affectedFeatureIds.has(id) || brushSession.unchangedFeatureIds?.has(id);
     let remaining = 64;
     function paint(point) {
       remaining--;
@@ -258,9 +273,9 @@ export function createBrushInteractionSessionOwner(runtimeState, {
         return;
       }
       if (land.has(hit.id) || (runtimeState.interactionGranularity !== "country"
-        && brushSession.affectedFeatureIds.has(hit.id))) return;
+        && visited(hit.id))) return;
       for (const id of resolveBrushLandIds(hit)) {
-        if (!brushSession.affectedFeatureIds.has(id)) land.add(id);
+        if (!visited(id)) land.add(id);
       }
     }
     if (!brushSession.dragging) paint({ clientX: brushSession.lastX, clientY: brushSession.lastY });
@@ -279,7 +294,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       brushSession.lastY = point.clientY;
     }
     if (!land.size && !water.size) return;
-    applyBrushSamples(brushSession, land, water);
+    if (!applyBrushSamples(brushSession, land, water)) return;
     // A land preview can carry the stroke until pointerup. Water changes
     // still require the scenario layer, including mixed coalesced events.
     if (getContext() && (water.size || !hasLandPreview(brushSession))) {
