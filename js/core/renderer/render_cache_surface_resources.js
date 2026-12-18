@@ -1,15 +1,10 @@
-export function calculateRenderPassSurfaceLayout({
-  width, height, dpr: requestedDpr, overscanRatio, paintOverscanPx, overscanLimitPx = Infinity,
-}) {
+export function calculateRenderPassSurfaceLayout({ width, height, dpr: requestedDpr, overscanRatio, paintOverscanPx }) {
   const dpr = Math.max(requestedDpr || 1, 1);
   const logicalWidth = Math.max(1, Number(width || 1));
   const logicalHeight = Math.max(1, Number(height || 1));
   const paintOverscan = Math.max(0, Number(paintOverscanPx) || 0);
-  // Match each axis to usable painted coverage. Preserve explicit producer
-  // margins and round the far edge outward when cropping at fractional DPR.
-  const padding = extent => Math.max(paintOverscan, Math.min(overscanLimitPx, Math.ceil(extent * overscanRatio)));
-  const offsetX = padding(logicalWidth);
-  const offsetY = padding(logicalHeight);
+  const offsetX = Math.max(paintOverscan, Math.ceil(logicalWidth * overscanRatio));
+  const offsetY = Math.max(paintOverscan, Math.ceil(logicalHeight * overscanRatio));
   const paddedWidth = logicalWidth + offsetX * 2;
   const paddedHeight = logicalHeight + offsetY * 2;
   return {
@@ -19,8 +14,8 @@ export function calculateRenderPassSurfaceLayout({
     logicalHeight,
     paddedWidth,
     paddedHeight,
-    pixelWidth: Math.max(1, offsetX === overscanLimitPx ? Math.ceil(paddedWidth * dpr) : Math.floor(paddedWidth * dpr)),
-    pixelHeight: Math.max(1, offsetY === overscanLimitPx ? Math.ceil(paddedHeight * dpr) : Math.floor(paddedHeight * dpr)),
+    pixelWidth: Math.max(1, Math.floor(paddedWidth * dpr)),
+    pixelHeight: Math.max(1, Math.floor(paddedHeight * dpr)),
     dpr,
   };
 }

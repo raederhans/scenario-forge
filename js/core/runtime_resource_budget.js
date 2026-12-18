@@ -15,13 +15,11 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
   const listeners = new Set();
   let peakEstimatedBytes = 0;
   let revision = 0;
-  // Admission is queried during rendering. Update the total once per changed
-  // report instead of traversing every owner for each candidate surface.
-  let estimatedBytes = 0;
-  const reportBytes = report => Object.values(report).reduce((sum, bytes) => sum + (bytes ?? 0), 0);
+  const sum = () => [...reports.values()].reduce((total, report) =>
+    total + Object.values(report).reduce((subtotal, bytes) => subtotal + (bytes ?? 0), 0), 0);
   const notify = () => {
     revision++;
-    peakEstimatedBytes = Math.max(peakEstimatedBytes, estimatedBytes);
+    peakEstimatedBytes = Math.max(peakEstimatedBytes, sum());
     for (const listener of [...listeners]) {
       try { listener(); } catch { /* Accounting cannot break owner lifecycles. */ }
     }
@@ -39,17 +37,12 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
     const previous = reports.get(owner);
     if (previous && Object.keys(previous).length === Object.keys(next).length
       && Object.keys(next).every((key) => previous[key] === next[key])) return;
-    estimatedBytes += reportBytes(next) - (previous ? reportBytes(previous) : 0);
     if (Object.keys(next).length) reports.set(owner, next);
     else reports.delete(owner);
     notify();
   }
   function release(owner) {
-    const previous = reports.get(owner);
-    if (!previous) return;
-    estimatedBytes -= reportBytes(previous);
-    reports.delete(owner);
-    notify();
+    if (reports.delete(owner)) notify();
   }
   function snapshot() {
     const categories = {};
@@ -60,6 +53,7 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
       if (bytes === null) unknown.add(category);
       else categories[category] = (categories[category] || 0) + bytes;
     }
+    const estimatedBytes = sum();
     return {
       accounting: "reported-retention-estimates-not-heap",
       estimatedBytes, peakEstimatedBytes, softLimitBytes,
@@ -72,7 +66,7 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
   }
   function admitSpeculative(bytes) {
     if (!Number.isSafeInteger(bytes) || bytes < 0) throw new TypeError("Invalid requested resource bytes.");
-    const current = estimatedBytes;
+    const current = sum();
     return { admitted: current + bytes <= softLimitBytes,
       reason: current + bytes <= softLimitBytes ? "within-observed-budget" : "shared-resource-pressure",
       estimatedBytes: current, requestedBytes: bytes, softLimitBytes };

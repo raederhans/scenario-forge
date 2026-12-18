@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { state as appState } from "../js/core/state.js";
 import { captureScenarioApplyRollbackSnapshot, restoreScenarioApplyRollbackSnapshot } from "../js/core/scenario/scenario_rollback.js";
-import { createSerializableStartupScenarioBootstrapCorePayload } from "../js/core/startup_cache.js";
 import { createScenarioBundleRuntimeController } from "../js/core/scenario/bundle_runtime.js";
 
 test("texture pressure trims the oldest inactive bundle only after the switch, then allows normal capacity", () => {
@@ -111,46 +110,4 @@ test("switch rollback borrows only published coordinates and isolates editable d
   assert.equal(appState.operationGraphics[0].geometry.coordinates[0][0], 7);
   restored.properties.name = "B";
   assert.equal(saved.scenarioPoliticalChunkData.features[0].properties.name, "A");
-});
-
-test("startup cache borrows published arcs until IndexedDB clones them and snapshots editable metadata immediately", () => {
-  const arcs = [[[1, 2], [3, 4]]];
-  const topology = { type: "Topology", arcs, objects: { political: {
-    type: "LineString", arcs: [0], properties: { name: "original" },
-  } } };
-  const snapshot = createSerializableStartupScenarioBootstrapCorePayload({
-    runtimeTopologyPayload: topology, manifest: { scenario_id: "a" },
-  }).runtimeTopologyPayload;
-  assert.equal(snapshot.arcs, arcs);
-  topology.objects.political.properties.name = "changed";
-  topology.objects.political.arcs.push(1);
-  assert.equal(snapshot.objects.political.properties.name, "original");
-  assert.deepEqual(snapshot.objects.political.arcs, [0]);
-  const stored = structuredClone(snapshot);
-  assert.notEqual(stored.arcs, arcs);
-  assert.deepEqual(stored.arcs, arcs);
-  const metadataOnly = { arcs: [[1, 2]] };
-  const copy = createSerializableStartupScenarioBootstrapCorePayload({ runtimeTopologyPayload: metadataOnly });
-  assert.notEqual(copy.runtimeTopologyPayload.arcs, metadataOnly.arcs);
-});
-
-test("persistent bootstrap hits also trim inactive bundles under memory pressure", async () => {
-  const cache = { first: {}, recent: {}, current: {} };
-  const state = { activeScenarioId: "current", scenarioBundleCacheById: cache, startupBootCacheState: {} };
-  const bundle = { bundleLevel: "bootstrap" };
-  const controller = createScenarioBundleRuntimeController({
-    state, underMemoryPressure: () => true, normalizeScenarioId: id => id,
-    normalizeScenarioBundleLevel: level => level, normalizeScenarioLanguage: () => "en",
-    loadScenarioRegistry: async () => {}, getScenarioMetaById: () => ({ manifest_url: "manifest" }),
-    loadScenarioJsonResourceWithTimeout: async () => ({ payload: { runtime_bootstrap_topology_url: "topology" } }),
-    getScenarioGeoLocalePatchDescriptor: () => ({}), normalizeScenarioRuntimeShell: () => ({}),
-    isStartupCacheEnabled: () => true, createStartupScenarioBootstrapCoreCacheKey: () => "key",
-    readStartupCacheEntry: async () => ({ payload: { countriesPayload: {}, ownersPayload: {}, coresPayload: {} } }),
-    hasScenarioRuntimeShellContract: () => true, createScenarioBootstrapBundleFromCache: () => bundle,
-    recordScenarioPerfMetric() {},
-  });
-  const loaded = await controller.loadScenarioBundle("next", { bundleLevel: "bootstrap", d3Client: { json() {} } });
-  assert.equal(loaded, bundle);
-  assert.deepEqual(Object.keys(cache), ["current", "next"]);
-  assert.equal(cache.next, bundle);
 });

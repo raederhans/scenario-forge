@@ -2,11 +2,11 @@ const defaultYieldControl = () => new Promise(resolve => setTimeout(resolve, 0))
 
 export function createPhysicalViewportCacheOwner({
   readSnapshot, readCache, draw, createCanvas = () => document.createElement("canvas"),
-  yieldControl = defaultYieldControl, canAllocate = () => true, canRetain = () => true,
+  yieldControl = defaultYieldControl, canAllocate = () => true,
   onResource = () => {}, onReady = () => {}, onStats = () => {}, onError = () => {},
   maxBytes = 80 * 1024 * 1024, maxEntries = 3,
 } = {}) {
-  if ([readSnapshot, readCache, draw, createCanvas, yieldControl, canAllocate, canRetain].some(fn => typeof fn !== "function")
+  if ([readSnapshot, readCache, draw, createCanvas, yieldControl, canAllocate].some(fn => typeof fn !== "function")
     || !(Number.isSafeInteger(maxEntries) && maxEntries > 0) || !(Number.isFinite(maxBytes) && maxBytes > 0)) {
     throw new TypeError("Physical viewport caching requires snapshot, cache, draw and resource callbacks.");
   }
@@ -33,11 +33,6 @@ export function createPhysicalViewportCacheOwner({
     if (!first) return false;
     inactive.delete(first[0]); release(first[1]); charge();
     return true;
-  }
-  function trimInactive(reserve = 0) {
-    // Only private past viewports may be evicted. The current pass and a
-    // candidate already being drawn have separate ownership.
-    while (inactive.size && !canRetain(reserve)) evictOldest();
   }
   function cancelCandidate() {
     if (!candidate) return;
@@ -153,8 +148,7 @@ export function createPhysicalViewportCacheOwner({
     committed = job; owned.set(job.canvas, job);
     if (maxEntries < 2 || !previous || previousCanvas === job.canvas || previous.generation !== generation
       || !Object.is(previous.sourceKey, job.sourceKey) || !matches(previous)) return false;
-    trimInactive(previous.bytes);
-    if (!canRetain(previous.bytes) || !admit(previous.bytes)) { owned.delete(previousCanvas); return false; }
+    if (!admit(previous.bytes)) { owned.delete(previousCanvas); return false; }
     const duplicate = inactive.get(previous.key);
     if (duplicate) { inactive.delete(previous.key); release(duplicate); }
     inactive.set(previous.key, previous); charge();
@@ -172,7 +166,7 @@ export function createPhysicalViewportCacheOwner({
       || !same(readSnapshot(), committed)) return null;
     return committed.snapshot;
   }
-  return Object.freeze({ prepare, takeReady, noteCommitted, noteNativeDraw, clear, trimInactive,
+  return Object.freeze({ prepare, takeReady, noteCommitted, noteNativeDraw, clear,
     getCurrentCommittedSnapshot,
     getPendingPromise: () => candidate?.ready ? null : candidate?.promise || null,
     getPendingBytes: () => pendingBytes,

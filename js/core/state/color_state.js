@@ -328,89 +328,28 @@ export function normalizeColorStateForRender(
   return target;
 }
 
-function validatePaintTarget(target) {
+/** Apply one visual edit batch. Effects/history belong to the caller. */
+export function applyFeaturePaintState(target, featureIds, value, { remove = false } = {}) {
   if (!target || typeof target !== "object" || Array.isArray(target)) {
     throw new TypeError("Paint state requires a state object");
   }
-}
-
-function validatePaintId(id) {
-  if (id === "__proto__" || id === "constructor" || id === "prototype") {
+  if (!Array.isArray(featureIds)) throw new TypeError("Paint targets must be an array");
+  const ids = Array.from(new Set(featureIds.map((id) => String(id ?? "").trim()).filter(Boolean)));
+  if (ids.some((id) => ["__proto__", "constructor", "prototype"].includes(id))) {
     throw new TypeError("Invalid paint feature ID");
   }
-}
-
-function paintColor(value) {
-  const color = normalizeHexColor(value);
-  if (!color) throw new TypeError("Paint color must be a hexadecimal RGB color");
-  return color;
-}
-
-function ensurePaintOverrides(target) {
-  if (!target.visualOverrides || typeof target.visualOverrides !== "object" || Array.isArray(target.visualOverrides)) {
-    target.visualOverrides = {};
-  }
-  return target.visualOverrides;
-}
-
-function setOverride(overrides, id, color) {
-  if (color === null) delete overrides[id];
-  else overrides[id] = color;
-}
-
-/** Apply one visual edit batch. Effects/history belong to the caller. */
-export function applyFeaturePaintState(target, featureIds, value, { remove = false } = {}) {
-  validatePaintTarget(target);
-  if (!Array.isArray(featureIds)) throw new TypeError("Paint targets must be an array");
-  const ids = new Set();
-  for (const value of featureIds) {
-    const id = String(value ?? "").trim();
-    validatePaintId(id);
-    if (id) ids.add(id);
-  }
-  if (!ids.size) return [];
-  const color = remove ? null : paintColor(value);
-  const overrides = ensurePaintOverrides(target);
-  for (const id of ids) setOverride(overrides, id, color);
-  return [...ids];
-}
-
-// Resolve overlapping batches before validating their final colors. Keep one
-// index across the transaction, including mixed paint/erase operations.
-export function applyFeaturePaintBatchesState(target, batches, { includeUnchanged = false } = {}) {
-  validatePaintTarget(target);
-  const paints = new Map();
-  for (const { ids, color } of batches) {
-    for (const value of ids) {
-      const id = String(value || "").trim();
-      if (!id) continue;
-      validatePaintId(id);
-      paints.set(id, color);
-    }
-  }
-  const before = {}, after = {}, featureIds = [];
-  if (!paints.size) return { featureIds, changed: 0, before, after };
-
-  const colors = new Map([[null, null]]);
-  for (const value of paints.values()) {
-    if (!colors.has(value)) colors.set(value, paintColor(value));
-  }
-  // All validation must finish before writing even the first parcel.
-  const overrides = ensurePaintOverrides(target);
-  let changed = 0;
-  for (const [id, value] of paints) {
-    featureIds.push(id);
-    const color = colors.get(value);
-    const old = Object.hasOwn(overrides, id) ? overrides[id] : null;
-    if (old !== color) {
-      changed++;
-      setOverride(overrides, id, color);
+  if (!ids.length) return [];
+  const color = remove ? null : normalizeHexColor(value);
+  if (!remove && !color) throw new TypeError("Paint color must be a hexadecimal RGB color");
+  // Validate the entire request before the first mutation.
+  target.visualOverrides = target.visualOverrides && typeof target.visualOverrides === "object" && !Array.isArray(target.visualOverrides)
+    ? target.visualOverrides : {};
+  for (const id of ids) {
+    if (remove) {
+      delete target.visualOverrides[id];
     } else {
-      if (color === null && Object.hasOwn(overrides, id)) delete overrides[id];
-      if (!includeUnchanged) continue;
+      target.visualOverrides[id] = color;
     }
-    before[id] = old;
-    after[id] = color;
   }
-  return { featureIds, changed, before, after };
+  return ids;
 }

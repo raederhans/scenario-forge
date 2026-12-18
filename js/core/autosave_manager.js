@@ -8,7 +8,6 @@ import { importProjectThroughFunnel } from "./interaction_funnel.js";
 import { getScenarioDisplayName } from "./scenario/bundle_loader.js";
 
 const STORE = "snapshots";
-const MAX_AUTO_BYTES = 64 * 1024 * 1024;
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 async function transact(mode, operation) {
@@ -25,10 +24,8 @@ async function transact(mode, operation) {
   try {
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, mode);
-      operation(tx.objectStore(STORE));
-      // The edit callback consumes getAll(). Never publish its array of Blobs
-      // as a transaction result or hand it to history notification callbacks.
-      tx.oncomplete = () => resolve();
+      const request = operation(tx.objectStore(STORE));
+      tx.oncomplete = () => resolve(request.result);
       tx.onabort = () => reject(tx.error);
       tx.onerror = () => reject(tx.error);
     });
@@ -43,6 +40,7 @@ const indexedStorage = {
   edit: visit => transact("readwrite", store => {
     const request = store.getAll();
     request.onsuccess = () => visit(request.result, store);
+    return request;
   }),
 };
 
@@ -58,17 +56,10 @@ export function startAutosave({
   let idle;
   let recoveryPromptShown = false;
   let pending = Promise.resolve();
-  let lastAuto = null;
-  let queuedAuto = null;
 
   function useStorage(operation) {
-    // Reads, manual snapshots, recovery and deletes must observe the order in
-    // which they were requested. Only adjacent automatic writes can merge.
-    queuedAuto = null;
     const result = pending.then(operation);
-    // The queue only needs completion. A successful adapter may return a
-    // collection of snapshots, which must not live until the next operation.
-    pending = result.then(() => undefined, () => undefined);
+    pending = result.catch(() => undefined);
     return result;
   }
 
@@ -80,12 +71,7 @@ export function startAutosave({
 
   function buildRecord(type) {
     const scenarioId = state.activeScenarioId || "";
-    const json = JSON.stringify(FileManager.buildProjectPayload(state));
-    // UTF-8 needs at least one byte per UTF-16 code unit. Reject obviously
-    // oversized projects before allocating a second large buffer.
-    if (type === "auto" && json.length > MAX_AUTO_BYTES) return null;
-    const payload = new Blob([json]);
-    if (type === "auto" && payload.size > MAX_AUTO_BYTES) return null;
+    const payload = new Blob([JSON.stringify(FileManager.buildProjectPayload(state))]);
     return {
       scenarioId, type, payload, savedAt: Date.now(), projectFileStem: state.projectFileStem,
       projectName: state.projectName || "",
@@ -95,34 +81,9 @@ export function startAutosave({
 
   function save() {
     if (!state.isDirty) return;
-    // Camera motion can change the saved view without marking a paint edit.
-    // Keep only a small stamp, never the Blob, after a save or size check.
-    const key = JSON.stringify([state.activeScenarioId, state.sceneGeneration, state.dirtyRevision,
-      state.projectName, state.projectFileStem, callRuntimeHook(state, "captureProjectViewFn")]);
-    if (lastAuto?.key === key && Date.now() - lastAuto.savedAt < WEEK) return;
     const record = buildRecord("auto");
-    if (!record) {
-      // A repeated hide cannot make an unchanged payload fit. A fresh edit
-      // invalidates this stamp, and the previous disk snapshot stays intact.
-      lastAuto = { key, savedAt: Date.now() };
-      return;
-    }
-    const stamp = { key, scenarioId: record.scenarioId, savedAt: record.savedAt };
-    lastAuto = stamp;
-    if (queuedAuto?.record.scenarioId === record.scenarioId) {
-      queuedAuto.record = record;
-      queuedAuto.stamp = stamp;
-      return;
-    }
-    const slot = { record, stamp };
-    const write = useStorage(() => {
-      if (queuedAuto === slot) queuedAuto = null;
-      return storage.put(slot.record);
-    });
-    queuedAuto = slot;
-    return write.then(onHistoryChange, () => {
-      if (lastAuto === slot.stamp) lastAuto = null;
-    });
+    if (record.payload.size > 64 * 1024 * 1024) return;
+    return useStorage(() => storage.put(record)).then(onHistoryChange, () => {});
   }
 
   function saveSnapshot(note) {
@@ -144,7 +105,6 @@ export function startAutosave({
   const unsubscribe = subscribeChanges(({ domains, dirtyReason }) => {
     if (!domains.includes("dirty") || dirtyReason === undefined) return;
     cancelScheduled();
-    lastAuto = null;
     if (state.isDirty) schedule();
     else if (dirtyReason === "project-export") {
       const id = state.activeScenarioId || "";
@@ -159,20 +119,14 @@ export function startAutosave({
   page.addEventListener("visibilitychange", onVisibilityChange);
   if (state.isDirty) schedule();
 
-  function forgetAuto(record) {
-    if (lastAuto?.scenarioId === record.scenarioId && lastAuto.savedAt === record.savedAt) lastAuto = null;
-  }
-
   async function readRecords() {
     const now = Date.now();
     const history = [];
     await useStorage(() => storage.edit((records, store) => {
       for (const record of records) {
         const type = record.type || (record.deferred ? "deferred" : "auto");
-        if (type !== "manual" && now - record.savedAt > WEEK) {
-          store.delete(record.scenarioId);
-          forgetAuto(record);
-        } else history.push({ ...record, type });
+        if (type !== "manual" && now - record.savedAt > WEEK) store.delete(record.scenarioId);
+        else history.push({ ...record, type });
       }
     }));
     return history.sort((a, b) => b.savedAt - a.savedAt);
@@ -192,7 +146,6 @@ export function startAutosave({
     return useStorage(() => storage.edit((records, store) => {
       if (records.some(item => item.scenarioId === record.scenarioId && item.savedAt === record.savedAt)) {
         store.delete(record.scenarioId);
-        forgetAuto(record);
       }
     })).then(onHistoryChange);
   }
@@ -215,7 +168,6 @@ export function startAutosave({
         const prefix = `${item.scenarioId}@`;
         store.put({ ...item, type: "deferred", scenarioId: prefix + item.savedAt, deferred: true });
         store.delete(item.scenarioId);
-        forgetAuto(item);
         const previous = records.filter(record => record.deferred &&
           record.scenarioId === prefix + record.savedAt);
         for (const old of previous.sort((a, b) => b.savedAt - a.savedAt).slice(2)) store.delete(old.scenarioId);

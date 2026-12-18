@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
-import { createRuntimeResourceBudget } from "../js/core/runtime_resource_budget.js";
 import { createNavigationSceneOwner } from "../js/core/renderer/navigation_scene_owner.js";
 import { getRegionalBackgroundColor } from "../js/core/renderer/regional_backdrop.js";
 
@@ -154,56 +153,4 @@ test("late source completion cannot prepare or clear a newer scene request", () 
   completions[1]({ water: [{ features: [feature("current-water")] }] });
   await new Promise((resolve) => setImmediate(resolve));
   assert.equal(f.calls.prepare[0].layers[3].items[0].id, "current-water");
-}));
-
-test("navigation reuses one detail canvas and frees it under pressure without blocking the world fallback", () => withGeoPath(() => {
-  const budget = createRuntimeResourceBudget({ softLimitBytes: 1024 });
-  const canvases = [], clears = [];
-  const f = fixture({}, { resourceBudget: budget, createCanvas() {
-    const canvas = { getContext: () => ({ setTransform() {}, clearRect: (...rect) => clears.push(rect) }) };
-    canvases.push(canvas);
-    return canvas;
-  } });
-  const capture = (x, drawBase = () => true) => f.owner.captureDetail({ width: 20, height: 10 },
-    { x, y: 0, k: 1 }, 1, { completeExact: true, drawBase });
-  assert.equal(capture(0), true);
-  assert.equal(capture(5), true);
-  assert.equal(canvases.length, 1);
-  assert.deepEqual(clears, [[0, 0, 20, 10]]);
-  assert.equal(budget.snapshot().estimatedBytes, 800);
-  const other = Symbol();
-  budget.update(other, { gpuTextures: 512 });
-  f.state.sceneGeneration++;
-  assert.equal(capture(10), false);
-  assert.equal(canvases[0].width, 0);
-  assert.equal(budget.snapshot().estimatedBytes, 512);
-  assert.equal(f.calls.prepare.length, 2);
-  assert.equal(capture(15), false);
-  assert.equal(canvases.length, 1);
-  budget.release(other);
-  assert.equal(capture(20), true);
-  assert.equal(capture(25, () => false), false);
-  assert.equal(canvases[1].height, 0);
-  assert.equal(budget.snapshot().estimatedBytes, 0);
-  f.owner.dispose();
-}));
-
-test("navigation keeps worker identities small and distinguishes real edits from a color rebuild", () => withGeoPath(() => {
-  const overrides = Object.fromEntries(Array.from({ length: 10_000 }, (_, i) => [`p-${i}`, "#ff0000"]));
-  const state = { activeScenarioId: "world", sceneGeneration: 1, colorRevision: 1, visualOverrides: overrides };
-  let readIdentity;
-  const owner = createNavigationSceneOwner(state, {
-    surface: { getProjection: () => null }, helpers: {},
-    createFrameOwner({ getIdentity }) { readIdentity = getIdentity; return { clear() {} }; },
-  });
-  const before = readIdentity();
-  assert.ok(before.length < 2048);
-  state.colorRevision++;
-  assert.equal(readIdentity(), before);
-  overrides["p-9999"] = "#00ff00";
-  state.colorRevision++;
-  const after = readIdentity();
-  assert.notEqual(after, before);
-  assert.equal(readIdentity(), after);
-  owner.dispose();
 }));

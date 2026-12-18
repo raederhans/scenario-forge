@@ -143,29 +143,19 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     const { width, height } = textureSize(layer);
     let source = layer.canvas;
-    try {
-      if (width !== source.width || height !== source.height) {
-        source = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(width, height) : canvas.ownerDocument.createElement("canvas");
-        source.width = width; source.height = height;
-        source.getContext("2d").drawImage(layer.canvas, 0, 0, width, height);
-      }
-      // Only a previously uploaded texture has storage. A private candidate
-      // already has dimensions but must never overwrite the published texture.
-      if (cached.canvas && cached.width === width && cached.height === height) {
-        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      } else {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      }
-    } finally {
-      if (source !== layer.canvas) { source.width = 0; source.height = 0; }
+    if (width !== source.width || height !== source.height) {
+      source = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(width, height) : canvas.ownerDocument.createElement("canvas");
+      source.width = width; source.height = height;
+      source.getContext("2d").drawImage(layer.canvas, 0, 0, width, height);
     }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, source);
     Object.assign(cached, { canvas: layer.canvas, revision: layer.revision, width, height,
       sourceWidth: layer.canvas.width, sourceHeight: layer.canvas.height });
     textureUploads++;
   }
   async function prepareLayers({ layers = [], getReservedTextureBytes = () => 0, isCurrent = () => true,
     yieldControl = yieldToBackground, maxPasses = 3,
-    canStageReplacement = () => true, onProgress = () => {} } = {}) {
+    onProgress = () => {} } = {}) {
     cancelPreparedLayers();
     updateTextureScale(canvas.width, canvas.height, layers, getReservedTextureBytes());
     const job = { textures: new Map(), ready: false, onProgress };
@@ -187,18 +177,12 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
       for (const layer of candidates) {
         if (job.textures.size >= passLimit) break;
         if (!current()) { if (preparation === job) cancelPreparedLayers(); return false; }
-        // Do not duplicate already resident passes when other page resources
-        // need that space. Publication can update the resident store in place.
-        const canStage = () => !textures.has(layer.name)
-          || canStageReplacement(textureSize(layer).width * textureSize(layer).height * 4);
-        if (!canStage()) continue;
         // Even the first upload belongs to a fresh host task after pass painting.
         await yieldControl();
         if (!current() || layer.width !== layer.canvas.width || layer.height !== layer.canvas.height) {
           if (preparation === job) cancelPreparedLayers(); return false;
         }
         if (![layer.width, layer.height].every(value => Number.isSafeInteger(value) && value > 0 && value <= limit)) throw new RangeError("Invalid GPU canvas layer.");
-        if (!canStage()) continue;
         const reserved = getReservedTextureBytes();
         if (!Number.isFinite(reserved) || reserved < 0) throw new RangeError("Invalid reserved texture budget.");
         const size = textureSize(layer);
@@ -302,9 +286,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         }
       }
       bytes += unusedPreparedBytes;
-      // An obsolete candidate is expendable even on a small viewport. Its
-      // allocation alone should never force a complete GPU-to-vector switch.
-      if (bytes > maxTextureBytes && unusedPreparedBytes) {
+      if (bytes > maxTextureBytes && width * height > RASTER_BUDGET_MAX_PIXELS && unusedPreparedBytes) {
         cancelPreparedLayers();
         bytes -= unusedPreparedBytes;
       }
@@ -382,27 +364,22 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
       const plans = sources.map(layer => ({ layer, name: `overview:${layer.name}`,
         width: Math.max(1, Math.floor(layer.canvas.width / reduction)), height: Math.max(1, Math.floor(layer.canvas.height / reduction)) }));
       const keys = new Set(plans.map(plan => plan.name));
-      // Old overview textures are protected until every replacement succeeds.
-      const bytes = reservedTextureBytes + privateBytes() + textureBytes(textures.values()) + textureBytes(plans);
+      let bytes = reservedTextureBytes + privateBytes() + plans.reduce((sum, plan) => sum + plan.width * plan.height * 4, 0);
+      for (const [name, cached] of textures) if (!keys.has(name)) bytes += cached.width * cached.height * 4;
       if (bytes > maxTextureBytes) return null;
       const captured = [];
       try {
         for (const plan of plans) {
           const small = typeof OffscreenCanvas === "function" ? new OffscreenCanvas(plan.width, plan.height) : canvas.ownerDocument.createElement("canvas");
-          try {
-            small.width = plan.width; small.height = plan.height;
-            small.getContext("2d").drawImage(plan.layer.canvas, 0, 0, plan.width, plan.height);
-            const handle = allocateTexture();
-            captured.push({ ...plan, texture: handle });
-            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-            gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, small);
-            textureUploads++;
-          } finally {
-            small.width = 0;
-            small.height = 0;
-          }
+          small.width = plan.width; small.height = plan.height;
+          small.getContext("2d").drawImage(plan.layer.canvas, 0, 0, plan.width, plan.height);
+          const handle = allocateTexture();
+          captured.push({ ...plan, texture: handle });
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+          gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, small);
+          textureUploads++;
         }
       } catch (error) {
         for (const value of captured) gl.deleteTexture(value.texture);

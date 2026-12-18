@@ -80,7 +80,6 @@ export function createTnoRasterSceneOwner({
     compositor.setTextureBudget(sceneTextureBudget());
     compositor.prepareLayers({ layers: snapshot.passes.map(pass => ({ name: pass.name, canvas: pass.canvas, revision: pass.revision })),
       getReservedTextureBytes: () => politicalGpu?.getStats().gpuTextureBytes || 0,
-      canStageReplacement: bytes => resourceBudget?.admitSpeculative?.(bytes).admitted ?? true,
       isCurrent: () => preparationCurrent(job), yieldControl: h.yieldControl, onProgress: account,
     }).then(ready => {
       if (publicationPreparation !== job) return;

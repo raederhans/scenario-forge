@@ -41,7 +41,6 @@ export function createRenderCacheOwner({
     getContext = () => null,
     getPassPaintOverscanPx = () => 0,
     getPassOverscanRatio = () => renderPassOverscanRatioPerSide,
-    getPassOverscanLimitPx = () => Infinity,
     getActiveInteractionCompositePassNames = () => interactionCompositePassNames,
   } = getters;
   const {
@@ -283,13 +282,11 @@ export function createRenderCacheOwner({
   }
 
   function buildRenderPassLayout(passName) {
-    const overscanRatio = getRenderPassOverscanRatio(passName);
     return calculateRenderPassSurfaceLayout({
       width: state.width,
       height: state.height,
       dpr: state.dpr,
-      overscanRatio,
-      overscanLimitPx: getPassOverscanLimitPx(overscanRatio),
+      overscanRatio: getRenderPassOverscanRatio(passName),
       paintOverscanPx: getPassPaintOverscanPx(passName),
     });
   }
