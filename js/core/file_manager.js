@@ -496,9 +496,10 @@ function convertLegacyRiverPaint(data) {
 }
 
 class FileManager {
-  static buildProjectPayload(appState) {
-    if (!appState) return null;
-    const timestamp = Date.now();
+  // The camera, legend, layer controls and workbench settings can change
+  // without a dirty edit. Share their wire representation with autosave
+  // without serializing geometry, undo history or runtime-only bake caches.
+  static captureProjectUiState(appState) {
     const openOceanLayerVisibility = normalizeOpenOceanLayerVisibility(appState);
     const layerVisibility = captureUiVisibilityState({
       showWaterRegions: appState.showWaterRegions === undefined ? true : !!appState.showWaterRegions,
@@ -527,6 +528,21 @@ class FileManager {
     if (appState.activeScenarioId === "tno_1962") {
       layerVisibility.atlantropaLayers = normalizeAtlantropaLayers(appState.atlantropaLayers);
     }
+    return {
+      viewState: appState === runtimeState ? callRuntimeHook(appState, "captureProjectViewFn") ?? null : appState.viewState ?? null,
+      annotationView: normalizeAnnotationView(appState.annotationView),
+      legendConfig: LegendManager.normalizeConfig(appState.legendConfig),
+      legendControl: LegendManager.normalizeControl(appState.legendControl),
+      transportWorkbenchUi: normalizeTransportWorkbenchUiState(appState.transportWorkbenchUi),
+      exportWorkbenchUi: normalizeExportWorkbenchUiState(appState.exportWorkbenchUi),
+      layerVisibility,
+    };
+  }
+
+  static buildProjectPayload(appState, { uiState } = {}) {
+    if (!appState) return null;
+    const timestamp = Date.now();
+    const ui = uiState ?? FileManager.captureProjectUiState(appState);
     const operationalLines = normalizeOperationalLines(appState.operationalLines);
     const forces = normalizeForces({ divisions: appState.divisions, headquarters: appState.headquarters, operationalLines });
     // export 的职责是把当前 runtimeState 收敛成稳定 schema。
@@ -534,7 +550,7 @@ class FileManager {
     const payload = {
       schemaVersion: 22,
       projectName: appState.projectName || "",
-      viewState: appState === runtimeState ? callRuntimeHook(appState, "captureProjectViewFn") ?? null : appState.viewState ?? null,
+      viewState: ui.viewState,
       sovereignBaseColors: appState.sovereignBaseColors || {},
       visualOverrides: appState.visualOverrides || {},
       waterRegionOverrides: appState.waterRegionOverrides || {},
@@ -557,7 +573,7 @@ class FileManager {
       // manualSpecialZones 只作为旧项目 schema 的占位兼容字段继续导出；
       // 真实可编辑数据已经全部收口到 specialZoneLayers，避免两套 special zone 真相源并存。
       manualSpecialZones: { type: "FeatureCollection", features: [] },
-      annotationView: normalizeAnnotationView(appState.annotationView),
+      annotationView: ui.annotationView,
       operationalLines,
       operationGraphics: normalizePlanLinks(normalizeOperationGraphics(appState.operationGraphics), { ...forces, operationalLines }),
       mapLabels: normalizeMapLabels(appState.mapLabels),
@@ -577,9 +593,9 @@ class FileManager {
       politicalOverrides: appState.politicalOverrides || {},
       politicalAlliances: appState.politicalAlliances || {},
       projectCities: appState.projectCities || [],
-      legendConfig: LegendManager.normalizeConfig(appState.legendConfig),
-      legendControl: LegendManager.normalizeControl(appState.legendControl),
-      layerVisibility,
+      legendConfig: ui.legendConfig,
+      legendControl: ui.legendControl,
+      layerVisibility: ui.layerVisibility,
       styleConfig: {
         rendering: normalizeRenderingStyleConfig(appState.styleConfig?.rendering),
         internalBorders: appState.styleConfig?.internalBorders || null,
@@ -601,9 +617,9 @@ class FileManager {
         dayNight: normalizeDayNightStyleConfig(appState.styleConfig?.dayNight),
       },
       transportWorkbenchPointDeltas: normalizeTransportWorkbenchPointDeltas(appState.transportWorkbenchPointDeltas),
-      transportWorkbenchUi: normalizeTransportWorkbenchUiState(appState.transportWorkbenchUi),
+      transportWorkbenchUi: ui.transportWorkbenchUi,
       // workbench 当前选中的 pack 只是预览态；项目文件只持久化真正已经 Apply 到主图的 overlay 身份。
-      exportWorkbenchUi: normalizeExportWorkbenchUiState(appState.exportWorkbenchUi),
+      exportWorkbenchUi: ui.exportWorkbenchUi,
       scenario: appState.activeScenarioId
         ? {
           id: appState.activeScenarioId,

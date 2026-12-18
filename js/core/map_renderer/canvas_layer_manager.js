@@ -79,30 +79,41 @@ export function resizeCanvasLayers(layers, { width = 0, height = 0, dpr = 1, pre
   const pixelHeight = Math.max(1, Math.floor(logicalHeight * pixelRatio));
   const composite = getCanvasLayer(layers, CANVAS_LAYER_NAMES.composite)?.canvas;
   let retainedFrame = null;
-  if (preserveComposite && composite?.width > 1 && composite?.height > 1
-    && (composite.width !== pixelWidth || composite.height !== pixelHeight)) {
-    // Changing a canvas backing size clears its pixels immediately. Keep the
-    // current scene visible while its passes are rebuilt at the new DPR.
-    retainedFrame = composite.ownerDocument.createElement("canvas");
-    retainedFrame.width = composite.width;
-    retainedFrame.height = composite.height;
-    const retainedContext = retainedFrame.getContext("2d");
-    retainedContext.drawImage(composite, 0, 0);
-    const patch = getCanvasLayer(layers, CANVAS_LAYER_NAMES.politicalPatch)?.canvas;
-    if (patch) retainedContext.drawImage(patch, 0, 0);
-  }
-  Object.values(CANVAS_LAYER_NAMES).forEach((name) => {
-    const canvas = getCanvasLayer(layers, name)?.canvas;
-    if (!canvas) return;
-    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
-      canvas.width = pixelWidth;
-      canvas.height = pixelHeight;
+  let copied = false;
+  try {
+    if (preserveComposite && composite?.width > 1 && composite?.height > 1
+      && (composite.width !== pixelWidth || composite.height !== pixelHeight)) {
+      // Changing a canvas backing size clears its pixels immediately. Keep the
+      // current scene visible while its passes are rebuilt at the new DPR.
+      retainedFrame = composite.ownerDocument.createElement("canvas");
+      retainedFrame.width = composite.width;
+      retainedFrame.height = composite.height;
+      const retainedContext = retainedFrame.getContext("2d");
+      if (retainedContext) {
+        retainedContext.drawImage(composite, 0, 0);
+        const patch = getCanvasLayer(layers, CANVAS_LAYER_NAMES.politicalPatch)?.canvas;
+        if (patch) retainedContext.drawImage(patch, 0, 0);
+        copied = true;
+      }
     }
-    canvas.style.width = `${logicalWidth}px`;
-    canvas.style.height = `${logicalHeight}px`;
-  });
-  if (retainedFrame) {
-    composite.getContext("2d").drawImage(retainedFrame, 0, 0, pixelWidth, pixelHeight);
+    Object.values(CANVAS_LAYER_NAMES).forEach((name) => {
+      const canvas = getCanvasLayer(layers, name)?.canvas;
+      if (!canvas) return;
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      canvas.style.width = `${logicalWidth}px`;
+      canvas.style.height = `${logicalHeight}px`;
+    });
+    if (copied) {
+      composite.getContext("2d")?.drawImage(retainedFrame, 0, 0, pixelWidth, pixelHeight);
+    }
+  } finally {
+    if (retainedFrame) {
+      retainedFrame.width = 0;
+      retainedFrame.height = 0;
+    }
   }
   return { pixelWidth, pixelHeight, logicalWidth, logicalHeight };
 }

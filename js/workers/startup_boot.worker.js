@@ -407,9 +407,10 @@ function postWorkerMessage(type, payload, { signal = null } = {}) {
     try {
       const transport = globalThis.__scenarioForgeGeometryTransferCodecShared.pack(startupReady ? payload : payload[field], {
         includeTopologyArcs: startupReady || topologyOnly,
-        // Startup envelopes carry topology arcs and the collections decoded from
-        // them; sharing keeps one copy of every point on the main thread.
-        shareReferences: !topologyOnly,
+        // Preserve point identity between topology and decoded collections.
+        // A standalone detail file contains only its own arcs. As for an
+        // unexpanded chunk, avoid indexing every point twice (pack and read).
+        shareReferences: !topologyOnly && type !== MESSAGE_TYPES.DETAIL_TOPOLOGY_READY,
       });
       throwIfAborted(signal);
       if (transport.transferables.length) {

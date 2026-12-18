@@ -238,10 +238,10 @@ export function createPoliticalWorldBaseOwner({
     const projection = getProjection(), [x, y] = projection.translate();
     const scale = transform.k * projection.scale() / PIXELS_PER_RADIAN * dpr;
     const matrix = { a: scale, d: scale, e: (transform.x + transform.k * x) * dpr, f: (transform.y + transform.k * y) * dpr };
-    return ({ width, height, clips }) => {
+    return ({ width, height, clips, viewport }) => {
       // Codes of another feature set mean other features: keep the last colors until the rebuild.
       if (identify(source) === base.contentKey) syncPalette(source);
-      return base.gpu.drawLayer({ width, height, clips, transform: matrix });
+      return base.gpu.drawLayer({ width, height, clips, viewport, transform: matrix });
     };
   }
 

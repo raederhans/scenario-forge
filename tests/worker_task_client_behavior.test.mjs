@@ -101,3 +101,69 @@ test("standalone topology expansion rejects cancelled and incomplete collections
   assert.ok(result.decodedCollections.politicalData.features.every(f => f.sphericalArea === 0.5));
   assert.equal(instances, 1);
 });
+
+function recordStartupWorkers(t, terminate) {
+  const original = globalThis.Worker;
+  const workers = [];
+  terminate();
+  t.after(() => {
+    terminate();
+    globalThis.Worker = original;
+  });
+  globalThis.Worker = class {
+    tasks = [];
+    terminated = false;
+    constructor() { workers.push(this); }
+    postMessage(message) { this.tasks.push(message); }
+    reply(index, type, value) {
+      assert.equal(this.terminated, false);
+      this.onmessage({ data: { taskId: this.tasks[index].taskId, type, ...value } });
+    }
+    terminate() { this.terminated = true; }
+  };
+  return workers;
+}
+
+test("a detail parser releases its heap on delivery while transferred arcs still unpack correctly", async t => {
+  const { loadDetailTopologyViaWorker, terminateStartupWorker } = await import("../js/core/startup_worker_client.js");
+  const workers = recordStartupWorkers(t, terminateStartupWorker);
+  const result = loadDetailTopologyViaWorker({ topologyUrl: "/detail.json" });
+  await new Promise(resolve => setImmediate(resolve));
+  const topology = {
+    type: "Topology", objects: { land: { type: "LineString", arcs: [0] } },
+    arcs: [[[-1, 2.125], [1, 3], [5, -0.5]]],
+  };
+  const packed = globalThis.__scenarioForgeGeometryTransferCodecShared.pack({ topology }, {
+    includeTopologyArcs: true, minCoordinateCount: 0,
+  });
+  workers[0].reply(0, "DETAIL_TOPOLOGY_READY", {
+    geometryTransport: { field: "message", payload: structuredClone(packed.payload, { transfer: packed.transferables }) },
+  });
+  assert.equal(workers[0].terminated, true);
+  assert.deepEqual((await result).topology, topology);
+});
+
+test("a boot parser drains overlapping requests without retiring subsequent chunk workers", async t => {
+  const { loadStartupBundleViaWorker, decodeRuntimeChunkViaWorker, terminateStartupWorker } =
+    await import("../js/core/startup_worker_client.js");
+  const workers = recordStartupWorkers(t, terminateStartupWorker);
+  const chunk = () => decodeRuntimeChunkViaWorker({ chunkUrl: "/chunk.json", chunkType: "political" });
+  const boot = loadStartupBundleViaWorker({ startupBundleUrl: "/start.json" });
+  const overlap = chunk();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(workers.length, 1);
+  workers[0].reply(0, "STARTUP_BUNDLE_READY", { payload: { id: 1 } });
+  assert.deepEqual((await boot).payload, { id: 1 });
+  assert.equal(workers[0].terminated, false);
+  workers[0].reply(1, "RUNTIME_CHUNK_READY", { chunkPayload: { id: 2 } });
+  assert.deepEqual((await overlap).chunkPayload, { id: 2 });
+  assert.equal(workers[0].terminated, true);
+  for (let index = 0; index < 2; index++) {
+    const next = chunk();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(workers.length, 2);
+    workers[1].reply(index, "RUNTIME_CHUNK_READY", { chunkPayload: { index } });
+    assert.deepEqual((await next).chunkPayload, { index });
+    assert.equal(workers[1].terminated, false);
+  }
+});

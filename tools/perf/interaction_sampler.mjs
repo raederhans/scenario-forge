@@ -3,7 +3,14 @@
 // animation path (status computes geographic bounds and raster diagnostics).
 export async function installInteractionSampler() {
   const api = globalThis.__scenarioForgeTestApi;
-  const { state, renderer, rasterTrial } = await api.internals();
+  const { state, renderer, rasterTrial, resourceSnapshot } = await api.internals();
+  // Only sample between gestures. The resource ledger and Chromium's coarse
+  // JS heap reading have different scopes and should never be added together.
+  const resources = () => ({
+    ...resourceSnapshot?.(),
+    renderDpr: state.dpr ?? null,
+    reportedJsHeapBytes: performance.memory?.usedJSHeapSize ?? null,
+  });
   const policy = rasterTrial.readPoliticalRenderPolicy({ scenarioId: state.activeScenarioId });
   const viewport = () => document.querySelector("g.viewport-layer")?.getAttribute("transform");
   const camera = () => {
@@ -51,7 +58,10 @@ export async function installInteractionSampler() {
     const cameraGesture = kind === "zoom" || kind === "pan";
     const eventType = { zoom: "wheel", click: "click", hover: "pointermove" }[kind] || "pointerdown";
     const input = event => {
-      start ??= event.timeStamp;
+      if (start === null) {
+        start = event.timeStamp;
+        first.dispatch = performance.now();
+      }
       if (event.type === "wheel") wheel.push({ time: event.timeStamp, view: viewport() });
       if (event.type !== "pointerdown") end = event.timeStamp;
     };
@@ -142,7 +152,7 @@ export async function installInteractionSampler() {
       if (ledger && ledger !== previousLedger) ledgers.push(ledger);
       return {
         kind, start, end, overflow, firstFeedbackMs: elapsed(first.feedback),
-        inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
+        dispatchDelayMs: elapsed(first.dispatch), inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
         hitMs, feedbackSource: first.source ?? null,
         selectionQueryMs: fresh.selectionShapeQueryMs?.durationMs ?? null,
         sidebarMs: elapsed(first.sidebar), releaseToSelectionMs: elapsed(first.selection, end),
@@ -157,12 +167,13 @@ export async function installInteractionSampler() {
           .filter(id => state.waterRegionOverrides[id] !== startWater[id]) : [],
         required, missing: required.filter(id => !state.activeScenarioChunks?.payloadByChunkId?.[id]),
         scenarioId: state.activeScenarioId, backend: api.politicalBackend(), expectedBackend: policy.effectiveMode,
+        resources: resources(),
       };
     }
     active = { finish, first, wheel, kind };
   }
   globalThis.__interactionSampler = {
-    begin, finish: () => active.finish(), camera,
+    begin, finish: () => active.finish(), camera, resources,
     clearSelection: () => renderer.clearDevSelection(),
     get feedback() {
       return active?.first.feedback != null

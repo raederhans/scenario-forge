@@ -1,6 +1,6 @@
 import { state } from "./state.js";
-import { applyFeaturePaintState } from "./state/color_state.js";
-import { captureHistoryState, hasHistoryDelta, pushHistoryEntry } from "./history_manager.js";
+import { applyFeaturePaintBatchesState } from "./state/color_state.js";
+import { captureHistoryState, pushHistoryEntry } from "./history_manager.js";
 import { markDirty } from "./dirty_state.js";
 
 // One completed feature edit. Brush strokes keep their existing deferred commit.
@@ -12,40 +12,31 @@ export function commitFeaturePaint(batches, {
   refresh,
   recordUnchanged = false,
 }) {
-  const paints = new Map();
-  for (const { ids, color } of batches) {
-    for (const value of ids) {
-      const id = String(value || "").trim();
-      if (id) paints.set(id, color);
-    }
+  const doubleClick = gesture?.type === "double-click";
+  const { featureIds, changed, before, after } = applyFeaturePaintBatchesState(state, batches, {
+    // Only the leading parcel must survive a no-op for double-click undo.
+    includeUnchangedId: doubleClick && gesture.leadingClickTimeStamp ? gesture.featureId : null,
+  });
+  if (!featureIds.length) return { featureIds, changed };
+  if (changed && doubleClick && gesture.leadingClickTimeStamp && state.onlyUnpainted && !Object.hasOwn(before, gesture.featureId)) {
+    const leading = captureHistoryState({ featureIds: [gesture.featureId] }).visualOverrides;
+    Object.assign(before, leading);
+    Object.assign(after, leading);
   }
-  const featureIds = [...paints.keys()];
-  if (!featureIds.length) return { featureIds, changed: 0 };
+  // The inspector can opt in to its single-row refresh. Repeating a map
+  // gesture must not invalidate unchanged colors or restart autosave.
+  if (!recordUnchanged && !changed) return { featureIds, changed };
 
-  const historyIds = gesture?.type === "double-click" && gesture.leadingClickTimeStamp && state.onlyUnpainted
-    ? [...featureIds, gesture.featureId] : featureIds;
-  const before = captureHistoryState({ featureIds: historyIds });
-  // Last batch wins for overlapping targets.
-  const idsByColor = new Map();
-  for (const [id, color] of paints) {
-    if (!idsByColor.has(color)) idsByColor.set(color, []);
-    idsByColor.get(color).push(id);
-  }
-  for (const [color, ids] of idsByColor) {
-    applyFeaturePaintState(state, ids, color, { remove: color === null });
-  }
-  const after = captureHistoryState({ featureIds: historyIds });
-  const changed = featureIds.filter((id) => before.visualOverrides[id] !== after.visualOverrides[id]).length;
-  // Map/inspector clicks retain their existing feedback for unchanged edits;
-  // bulk sidebar edits skip it, and neither path creates empty history entries.
-  if (!recordUnchanged && !hasHistoryDelta(before, after)) return { featureIds, changed };
-
-  refresh(featureIds);
+  // Keep the complete selection in the result, but avoid resolving colors,
+  // labels and paths again for every already-matching parcel in a mixed fill.
+  const refreshIds = changed > 0 && changed < featureIds.length
+    ? featureIds.filter(id => before[id] !== after[id]) : featureIds;
+  refresh(refreshIds);
   markDirty(dirtyReason);
-  pushHistoryEntry({
+  if (changed) pushHistoryEntry({
     kind,
-    before,
-    after,
+    before: { visualOverrides: before },
+    after: { visualOverrides: after },
     meta: { affectsSovereignty: false, ...(gesture ? { quickFillGesture: gesture } : {}) },
   });
   return { featureIds, changed };

@@ -340,6 +340,15 @@ export function createSerializableStartupLocalizationPayload({ locales = null, g
   };
 }
 
+// Published arc tables are immutable. IndexedDB snapshots them on put(), so
+// copying the same coordinate tree while assembling the record doubles the
+// transient cost. Feature properties and other mutable metadata stay isolated.
+function snapshotStartupTopology(topology) {
+  if (topology?.type !== "Topology" || !Array.isArray(topology.arcs)) return clonePlainObject(topology);
+  const { arcs, ...metadata } = topology;
+  return { ...clonePlainObject(metadata), arcs };
+}
+
 export function createSerializableStartupScenarioBootstrapCorePayload({
   manifest = null,
   bundleLevel = "bootstrap",
@@ -359,7 +368,7 @@ export function createSerializableStartupScenarioBootstrapCorePayload({
     countriesPayload: clonePlainObject(countriesPayload),
     ownersPayload: compactIndexedTagAssignmentPayload(ownersPayload, featureIds, "owners"),
     coresPayload: compactIndexedCoreAssignmentPayload(coresPayload, featureIds),
-    runtimeTopologyPayload: clonePlainObject(runtimeTopologyPayload),
+    runtimeTopologyPayload: snapshotStartupTopology(runtimeTopologyPayload),
     runtimePoliticalMeta: compactRuntimePoliticalMeta(runtimePoliticalMeta),
     source: clonePlainObject(source),
   };
@@ -390,6 +399,26 @@ export async function readStartupCacheEntry(cacheKey, { search = null } = {}) {
   return entry || null;
 }
 
+// The compound index orders keys by update time. Read only primary keys,
+// then evict from the same transaction so a concurrent refresh cannot land
+// between the scan and delete. Never clone a topology just to enforce a cap.
+function trimStartupCacheKind(store, kind, capacity, { writtenKey, deletedKeys } = {}) {
+  const limit = Math.max(0, Math.trunc(Number(capacity) || 0));
+  const index = store.index(STARTUP_CACHE_KIND_UPDATED_AT_INDEX);
+  const request = index.getAllKeys(IDBKeyRange.bound([kind, ""], [kind, "\uffff"]));
+  request.onsuccess = () => {
+    let overflow = request.result.length - limit;
+    for (const key of request.result) {
+      if (overflow <= 0) break;
+      // In the same millisecond, the index uses lexical primary-key order.
+      if (limit && key === writtenKey) continue;
+      store.delete(key);
+      deletedKeys?.push(key);
+      overflow--;
+    }
+  };
+}
+
 export async function writeStartupCacheEntry({
   kind,
   cacheKey,
@@ -417,8 +446,8 @@ export async function writeStartupCacheEntry({
     createdAt: normalizeCacheKeyPart(metadata.createdAt, nowIso),
   };
   store.put(record);
+  trimStartupCacheKind(store, normalizedKind, maxEntriesPerKind, { writtenKey: cacheKey });
   await createTransactionDonePromise(transaction);
-  await garbageCollectStartupCache({ maxEntriesPerKind, keepKinds: [normalizedKind], search });
   return record;
 }
 
@@ -435,39 +464,12 @@ export async function garbageCollectStartupCache({
     : Object.values(STARTUP_CACHE_KINDS);
   const db = await openStartupCacheDb();
   const deletedKeys = [];
+  const transaction = db.transaction(STARTUP_CACHE_STORE_NAME, "readwrite");
+  const store = transaction.objectStore(STARTUP_CACHE_STORE_NAME);
   for (const kind of kinds) {
-    const readTx = db.transaction(STARTUP_CACHE_STORE_NAME, "readonly");
-    const index = readTx.objectStore(STARTUP_CACHE_STORE_NAME).index(STARTUP_CACHE_KIND_UPDATED_AT_INDEX);
-    const entries = await new Promise((resolve, reject) => {
-      const values = [];
-      const request = index.openKeyCursor(IDBKeyRange.bound([kind, ""], [kind, "\uffff"]));
-      request.onsuccess = () => {
-        const cursor = request.result;
-        if (!cursor) {
-          resolve(values);
-          return;
-        }
-        // Compound index keys provide kind/updatedAt and primaryKey provides cacheKey;
-        // never touch cursor.value, which would clone the potentially large payload.
-        values.push({ cacheKey: cursor.primaryKey, updatedAt: cursor.key[1] });
-        cursor.continue();
-      };
-      request.onerror = () => reject(request.error || new Error("IndexedDB cursor failed."));
-    });
-    const retainedCount = Math.max(0, Math.trunc(Number(maxEntriesPerKind) || 0));
-    const overflow = entries.slice(0, Math.max(0, entries.length - retainedCount));
-    if (!overflow.length) {
-      continue;
-    }
-    const writeTx = db.transaction(STARTUP_CACHE_STORE_NAME, "readwrite");
-    const store = writeTx.objectStore(STARTUP_CACHE_STORE_NAME);
-    overflow.forEach((entry) => {
-      if (!entry?.cacheKey) return;
-      deletedKeys.push(entry.cacheKey);
-      store.delete(entry.cacheKey);
-    });
-    await createTransactionDonePromise(writeTx);
+    trimStartupCacheKind(store, kind, maxEntriesPerKind, { deletedKeys });
   }
+  await createTransactionDonePromise(transaction);
   return { deletedKeys };
 }
 

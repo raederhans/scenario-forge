@@ -82,7 +82,9 @@ export function createPoliticalIdRasterRuntimeOwner({
     const record = tileRecords.get(key);
     if (record) record.uploadSubmittedAt = uploadSubmittedAt;
   }
-  const worker = client || createPoliticalIdRasterWorkerClient({ workerCount });
+  const worker = client || createPoliticalIdRasterWorkerClient({
+    workerCount, isUnderPressure: () => resourceBudget?.isUnderPressure?.() === true,
+  });
   if (assetStore === undefined) assetStore = globalThis.indexedDB
     ? worker.assetStore || createPoliticalIdRasterAssetStore() : null;
   let coordinates = null, fittedProjectionKey = "", rawIdentity = null;
@@ -516,8 +518,8 @@ export function createPoliticalIdRasterRuntimeOwner({
       account();
       return true;
     }
-    const order = raw.foregroundKey != null && raw.geometryContentVersion != null ? {
-      foregroundIds: JSON.parse(raw.foregroundKey),
+    const order = raw.foregroundIds != null && raw.geometryContentVersion != null ? {
+      foregroundIds: raw.foregroundIds,
       orderContext: JSON.stringify([raw.sceneKey, raw.projectionKey, raw.coverageKey, raw.geometryContentVersion,
         nextFitKey, nextLayoutKey]),
     } : null;

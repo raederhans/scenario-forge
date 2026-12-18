@@ -33,7 +33,6 @@ import { resolveWaterRegionOverride } from "./renderer/water_region_color.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision, getSelectableCountry } from "./effective_country_membership.js";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "./renderer/cached_surface_coverage.js";
-import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { clearInspectorSelectionState, pushRecentColorState, selectInspectorCountryState, selectInspectorGroupState, selectInspectorFeatureState } from "./state/actions/editor_input_actions.js";
 import { commitChange } from "./state/changes.js";
@@ -78,7 +77,7 @@ import { createBorderMeshWorkerRuntime } from "./renderer/border_mesh_worker_run
 import { createBorderMeshWorkerClient } from "./border_mesh_worker_client.js";
 import { getProjectionGeometryGeneration } from "./renderer/projection_geometry_identity.js";
 import { cancelMapPointPick, isMapPointPickActive } from "./map_point_picker.js";
-import { isBrushPanGesture, createBrushInteractionSessionOwner } from "./renderer/brush_interaction_session_owner.js";
+import { isBrushPanGesture, createBrushInteractionSessionOwner, createBrushWaterPreview } from "./renderer/brush_interaction_session_owner.js";
 import { createPhysicalIntensityPreviewOwner } from "./renderer/physical_intensity_preview_owner.js";
 import {
   createRuntimePoliticalFeaturePolicy, getAtlantropaRenderLayer,
@@ -286,7 +285,7 @@ import { createTransportOverviewRenderOwner } from "./renderer/transport_overvie
 import { createBorderMeshOwner } from "./renderer/border_mesh_owner.js";
 import {
   clipOceanOutsideLand, getOceanMaskMode, getPoliticalBorderSources,
-  drawRegionalLandEffect, getRegionalBackgroundColor, getRegionalOceanLandMask, OCEAN_MASK_MODE_SPHERE_MINUS_LAND,
+  drawRegionalLandEffect, getRegionalBackgroundColor, getRegionalOceanLandMask, usesRegionalMarineMask, OCEAN_MASK_MODE_SPHERE_MINUS_LAND,
 } from "./renderer/regional_backdrop.js";
 import {
   getLatitudeAdjustedSimplifyEpsilon,
@@ -352,6 +351,7 @@ import { getProjectedPathResourceAccounting } from "./renderer/projected_path_re
 import { createPoliticalPartialRepaintOwner } from "./renderer/political_partial_repaint_owner.js";
 import { createRenderPerfMetricsRuntimeOwner } from "./renderer/render_perf_metrics_runtime_owner.js";
 import { createRenderCacheOwner } from "./renderer/render_cache_owner.js";
+import { createPoliticalForegroundReader } from "./renderer/political_id_raster_order_index.js";
 import { createExactCompositeReuseOwner } from "./renderer/exact_composite_reuse_owner.js";
 import { createCachedPassCompositorOwner } from "./renderer/cached_pass_compositor_owner.js";
 import { createTransformedFrameCompositorOwner } from "./map_renderer/transformed_frame_compositor_owner.js";
@@ -2302,6 +2302,7 @@ function getPhysicalViewportCacheOwner() {
       getPhysicalLayerRenderOwner().drawPhysicalBasePass(k, { atlasCollection: snapshot.atlasCollection });
     }),
     canAllocate: bytes => bytes + (borderCanvasPreparationOwner?.getPendingBytes() || 0) <= canvasCandidateMaxBytes,
+    canRetain: bytes => pageResourceBudget.admitSpeculative(bytes).admitted,
     onResource: bytes => bytes ? pageResourceBudget.update(physicalCanvasResourceOwner, { bitmaps: bytes, gpuTextures: 0 })
       : pageResourceBudget.release(physicalCanvasResourceOwner),
     onReady: () => requestRendererRender("physical-viewport-prepared", { flush: false }),
@@ -2468,6 +2469,10 @@ const getRenderCacheOwner = lazyOwner(() => createRenderCacheOwner({
     getContext: () => rendererSurfaceHost.getContext?.() || null,
     getActiveInteractionCompositePassNames,
     getPassPaintOverscanPx: getTnoScenePaintOverscanPx,
+    // Vector composition clips transformed coverage at the viewport cull
+    // boundary. Extra pixels beyond it cannot extend a pan or zoom.
+    getPassOverscanLimitPx: ratio => !exportRenderInProgress && ratio === RENDER_PASS_OVERSCAN_RATIO_PER_SIDE
+      ? VIEWPORT_CULL_OVERSCAN_PX : Infinity,
     // Direct scenes retain a complete overview for navigation beyond coverage.
     // Legacy per-pass padding duplicates that storage and prevents private GPU frames fitting the shared cap.
     // Keep a small camera margin: zero padding forces every pan event to
@@ -2865,7 +2870,7 @@ const getZoomInteractionLifecycleOwner = lazyOwner(() => createZoomInteractionLi
     clearRenderPhaseTimer,
     cancelExactAfterSettleRefresh,
     setRenderPhase,
-    captureInteractionBorderSnapshot,
+    requestInteractionBorderSnapshot,
     renderHoverOverlayIfNeeded,
     dismissOnboardingHint,
     updateMap,
@@ -3202,8 +3207,8 @@ const getContextPassOrchestratorOwner = lazyOwner(() => createContextPassOrchest
   },
 }));
 
-function getPoliticalIdRasterEligibilityReason() {
-  const reason = getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,
+function getPoliticalIdRasterEligibilityReason(policy = readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId })) {
+  const reason = getPoliticalIdRasterEligibility({ requested: policy.requested, exporting: exportRenderInProgress,
     debugMode, firstVisible: runtimeState.firstVisibleFramePainted,
     scenarioId: runtimeState.activeScenarioId });
   return reason === "eligible" && politicalRasterUnavailable ? politicalRasterUnavailable : reason;
@@ -3246,18 +3251,18 @@ function resetPoliticalRasterPolicy() {
 }
 
 function isTnoRasterSceneSelected() {
-  return isDirectRasterSceneScenario(runtimeState.activeScenarioId) && isPoliticalIdRasterPrimary()
-    && isPoliticalIdRasterSelected() && !tnoRasterSceneFailure;
+  if (tnoRasterSceneFailure || !isDirectRasterSceneScenario(runtimeState.activeScenarioId)) return false;
+  const policy = readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId });
+  return policy.persistent && getPoliticalIdRasterEligibilityReason(policy) === "eligible";
 }
 
 // These producers paint the entire requested rectangle, not only its backing canvas.
 function getTnoScenePaintOverscanPx(passName) {
-  if (exportRenderInProgress || !isTnoRasterSceneSelected()) return 0;
   // City and country names are laid out against a budget and collision boxes:
   // a paint margin would let off-screen names claim on-screen slots, so the
   // labels pass keeps the viewport placement contract of the vector path.
-  if (!["borders", "textureLabels"].includes(passName)) return 0;
-  return VIEWPORT_CULL_OVERSCAN_PX;
+  if (exportRenderInProgress || (passName !== "borders" && passName !== "textureLabels")) return 0;
+  return isTnoRasterSceneSelected() ? VIEWPORT_CULL_OVERSCAN_PX : 0;
 }
 
 function getPoliticalDirectFrameKey() {
@@ -3348,7 +3353,9 @@ function getPoliticalWorldBaseOwner() {
 }
 
 function getPoliticalIdRasterRuntimeOwner() {
-  politicalIdRasterRuntimeOwner ||= createPoliticalIdRasterRuntimeOwner({
+  if (politicalIdRasterRuntimeOwner) return politicalIdRasterRuntimeOwner;
+  const readForeground = createPoliticalForegroundReader(color => !!getSafeCanvasColor(color, null));
+  politicalIdRasterRuntimeOwner = createPoliticalIdRasterRuntimeOwner({
     state: runtimeState,
     surface: rendererSurfaceHost,
     resourceBudget: pageResourceBudget,
@@ -3416,13 +3423,8 @@ function getPoliticalIdRasterRuntimeOwner() {
       },
       getSourceIdentity: () => {
         const layout = getRenderPassLayout("political");
-        const foreground = new Set(Object.keys(runtimeState.visualOverrides || {})
-          .filter(id => !!getSafeCanvasColor(runtimeState.visualOverrides[id], null)));
-        const pending = hasPendingPoliticalColorEdit() && getRenderPassCacheState().pendingPoliticalColorEditIds;
-        if (pending instanceof Set) {
-          for (const id of pending) foreground.add(id);
-        }
-        const foregroundKey = JSON.stringify([...foreground].sort());
+        const pending = hasPendingPoliticalColorEdit() ? getRenderPassCacheState().pendingPoliticalColorEditIds : null;
+        const foregroundIds = readForeground(runtimeState.visualOverrides, runtimeState.colorRevision, pending);
         const geometryContentVersion = [getObjectIdentityToken(runtimeState.landData?.features),
           isPoliticalIdRasterPrimary() ? getObjectIdentityToken(runtimeState.landDataFull?.features) : "fine",
           runtimeState.topologyRevision, runtimeState.scenarioDataGeneration, runtimeState.sovereigntyRevision,
@@ -3434,8 +3436,8 @@ function getPoliticalIdRasterRuntimeOwner() {
           coverageKey: [runtimeState.mapSemanticMode,
             runtimeState.scenarioShellOverlayRevision, isPoliticalIdRasterPrimary() ? "complete-display-v1" : "fine"].join(":"),
           geometryContentVersion,
-          foregroundKey,
-          version: `${geometryContentVersion}:${foregroundKey}`,
+          foregroundIds,
+          version: `${geometryContentVersion}:${getObjectIdentityToken(foregroundIds)}`,
           colorVersion: [runtimeState.colorRevision, getObjectIdentityToken(runtimeState.colors), getOceanBaseFillColor(), getAtlantropaSeaFillColor(), getPoliticalDisplayModeSignature(runtimeState)].join(":"),
           colorScope: [getObjectIdentityToken(runtimeState.colors), getOceanBaseFillColor(), getAtlantropaSeaFillColor(), getPoliticalDisplayModeSignature(runtimeState)].join(":"),
         };
@@ -3844,6 +3846,7 @@ const getDrawCanvasOrchestrationOwner = lazyOwner(() => createDrawCanvasOrchestr
     afterFrame: () => {
       getRenderCacheOwner().syncSurfaceResourceAccounting();
       syncVisibleSurfaceResourceAccounting();
+      physicalViewportCacheOwner?.trimInactive();
     },
     ensureLayerDataFromTopology: () => {
       ensureLayerDataFromTopology();
@@ -4999,12 +5002,12 @@ function invalidateInteractionBorderSnapshot(reason = "unspecified") {
   return getInteractionBorderSnapshotOwner().invalidateInteractionBorderSnapshot(reason);
 }
 
-function captureInteractionBorderSnapshot(transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity) {
+function requestInteractionBorderSnapshot(transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity) {
   // The retained GPU scene already contains the visible borders and is the
   // navigation frame. Recording a second native snapshot would rasterize the
   // old coastlines again before every gesture, blocking the same compositor.
-  if (!exportRenderInProgress && isTnoRasterSceneSelected() && tnoRasterSceneOwner?.isActive()) return false;
-  return getInteractionBorderSnapshotOwner().captureInteractionBorderSnapshot(transform);
+  if (!exportRenderInProgress && isTnoRasterSceneSelected() && tnoRasterSceneOwner?.isActive()) return;
+  getInteractionBorderSnapshotOwner().requestInteractionBorderSnapshot(transform);
 }
 
 function drawInteractionBorderSnapshot(currentTransform = runtimeState.zoomTransform || globalThis.d3.zoomIdentity) {
@@ -6931,7 +6934,8 @@ function ensureResolvedColorsReadyForStableVisibleFrame(reason = "visible-frame"
   return resolvedColorCount > 0;
 }
 
-let resolvedColorFeatureLookupCache = { features: null, revision: -1, index: null };
+// Do not pin the outgoing scene's entire coordinate tree until the next index miss.
+const resolvedColorFeatureLookupCache = new WeakMap();
 
 function findResolvedColorFeatureById(featureId) {
   const id = String(featureId || "").trim();
@@ -6945,16 +6949,17 @@ function findResolvedColorFeatureById(featureId) {
   // Shell/background features are absent from the interactive land index.
   // Pending edits can include thousands of them; index the complete source
   // once per geometry revision instead of scanning it for every pending id.
-  if (resolvedColorFeatureLookupCache.features !== features
-      || resolvedColorFeatureLookupCache.revision !== revision) {
+  let cached = resolvedColorFeatureLookupCache.get(features);
+  if (cached?.revision !== revision) {
     const index = new Map();
     features.forEach((feature, offset) => {
       const candidateId = getFeatureId(feature) || `feature-${offset}`;
       if (!index.has(candidateId)) index.set(candidateId, feature);
     });
-    resolvedColorFeatureLookupCache = { features, revision, index };
+    cached = { revision, index };
+    resolvedColorFeatureLookupCache.set(features, cached);
   }
-  return resolvedColorFeatureLookupCache.index.get(id) || null;
+  return cached.index.get(id) || null;
 }
 
 function collectResolvedColorFeatureIdsForOwners(ownerCodes = []) {
@@ -7006,15 +7011,19 @@ function shouldRefreshContextBaseForColorChanges() {
 }
 
 function normalizePoliticalColorEditIds(featureIds) {
-  const values = featureIds instanceof Set
-    ? Array.from(featureIds)
-    : (Array.isArray(featureIds) ? featureIds : []);
-  return Array.from(new Set(values.map((value) => String(value || "").trim()).filter(Boolean)));
+  if (!(featureIds instanceof Set) && !Array.isArray(featureIds)) return [];
+  const ids = new Set();
+  for (const value of featureIds) {
+    const id = String(value || "").trim();
+    if (id) ids.add(id);
+  }
+  return [...ids];
 }
 
-function markPendingPoliticalColorEdit(featureIds, { reason = "refresh-colors", startedAt = 0, inputLabel = "" } = {}) {
-  const ids = normalizePoliticalColorEditIds(featureIds);
-  if (!ids.length) return false;
+// The producer hands off a fresh set of normalized IDs. Publication removes
+// members from this set, and a later edit builds its own transaction.
+function markPendingPoliticalColorEdit(ids, { reason = "refresh-colors", startedAt = 0, inputLabel = "" } = {}) {
+  if (!ids.size) return false;
   const cache = getRenderPassCacheState();
   const previousStartedAt = Number(cache.pendingPoliticalColorEditStartedAt || 0);
   const previousFirstPixelRecorded = !!cache.pendingPoliticalColorEditFirstPixelRecorded;
@@ -7022,7 +7031,7 @@ function markPendingPoliticalColorEdit(featureIds, { reason = "refresh-colors", 
   const normalizedStartedAt = Number(startedAt) > 0
     ? Number(startedAt)
     : Number(cache.pendingPoliticalColorEditStartedAt || 0);
-  cache.pendingPoliticalColorEditIds = new Set(ids);
+  cache.pendingPoliticalColorEditIds = ids;
   cache.pendingPoliticalColorEditRevision = Number(runtimeState.colorRevision || 0);
   cache.pendingPoliticalColorEditScenarioId = String(runtimeState.activeScenarioId || "");
   cache.pendingPoliticalColorEditReason = String(reason || "refresh-colors");
@@ -7153,25 +7162,25 @@ function scheduleBrushPatchPreview() {
   brushPatchPreviewFrame = request(() => flushScheduledBrushPatchPreview(session), 0);
 }
 
-function paintPoliticalPatchOverlayForIds(featureIds, { inputLabel = "refresh-colors", currentIds } = {}) {
-  const ids = normalizePoliticalColorEditIds(featureIds);
+function paintPoliticalPatchOverlayForIds(pendingIds, { inputLabel = "refresh-colors", currentIds } = {}) {
   const startedAt = nowMs();
   const deferPreview = (reason, candidateFeatureCount = 0) => {
     politicalPatchPreviewBudget.defer();
     // Do not leave a previous color/undo preview visible over the old frame.
     clearPoliticalPatchOverlay("pending-edit-deferred");
     recordRenderPerfMetric("politicalPatchOverlayDeferred", nowMs() - startedAt, {
-      inputLabel, reason, requestedFeatureCount: ids.length, candidateFeatureCount,
+      inputLabel, reason, requestedFeatureCount: pendingIds.size, candidateFeatureCount,
     });
     return false;
   };
-  if (!ids.length) {
+  if (!pendingIds.size) {
     politicalPatchPreviewBudget.reset();
     clearPoliticalPatchOverlay("empty-pending-edit");
     return false;
   }
   // Reject large transactions before resolving IDs or traversing coordinates.
-  if (politicalPatchPreviewBudget.exceedsFeatureLimit(ids.length)) return deferPreview("feature-budget");
+  if (politicalPatchPreviewBudget.exceedsFeatureLimit(pendingIds.size)) return deferPreview("feature-budget");
+  const ids = [...pendingIds];
   if (!rendererSurfaceHost.getPoliticalPatchContext()?.canvas || !rendererSurfaceHost.getProjection() || !rendererSurfaceHost.getPathCanvas()) return deferPreview("preview-surface-unavailable");
   const resolvedFeatures = ids.map((id) => ({ id, feature: findResolvedColorFeatureById(id) })).filter((entry) => entry.feature?.geometry);
   if (!resolvedFeatures.length) return deferPreview("no-preview-features");
@@ -7235,8 +7244,7 @@ function clearPendingPoliticalColorEdit({
   resetReason = "",
 } = {}) {
   const cache = getRenderPassCacheState();
-  const preClearPendingIds = cache.pendingPoliticalColorEditIds instanceof Set ? new Set(cache.pendingPoliticalColorEditIds) : new Set();
-  const preClearPendingFeatureCount = preClearPendingIds.size;
+  const preClearPendingFeatureCount = cache.pendingPoliticalColorEditIds?.size || 0;
   const preClearPendingReason = String(cache.pendingPoliticalColorEditReason || "");
   const preClearInputLabel = String(cache.pendingPoliticalColorEditInputLabel || "");
   const preClearFirstPixelRecorded = !!cache.pendingPoliticalColorEditFirstPixelRecorded;
@@ -7307,7 +7315,7 @@ function refreshResolvedColorsForFeatures(featureIds, { renderNow = false, input
   const cache = getRenderPassCacheState();
   const pendingRenderIds = new Set();
   if (hasPendingPoliticalColorEdit()) {
-    normalizePoliticalColorEditIds(cache.pendingPoliticalColorEditIds).forEach((pendingId) => {
+    cache.pendingPoliticalColorEditIds.forEach((pendingId) => {
       if (findResolvedColorFeatureById(pendingId)) {
         pendingRenderIds.add(pendingId);
       }
@@ -7348,7 +7356,7 @@ function refreshResolvedColorsForFeatures(featureIds, { renderNow = false, input
   labelsRuntime.notifyCountryLabelColorsChanged(ids);
   notifyPaintContourColorsChanged(ids);
   refreshInspectorDrillMembership();
-  if (!markPendingPoliticalColorEdit(Array.from(pendingRenderIds), {
+  if (!markPendingPoliticalColorEdit(pendingRenderIds, {
     startedAt: inputStartedAt,
     inputLabel,
   })) {
@@ -7387,34 +7395,11 @@ function normalizeFeatureOverrideTargetIds(targetIds) {
     .filter(Boolean)));
 }
 
-function applyFeatureVisualOverrideTransaction(targetIds, selectedColor, {
-  remove = false,
-  defaultColor = LAND_FILL_COLOR,
-  renderNow = false,
-  inputStartedAt = 0,
-  inputLabel = "",
-  coalescePatchPreview = false,
-} = {}) {
-  const resolvedIds = normalizeFeatureOverrideTargetIds(targetIds);
-  if (!resolvedIds.length) return [];
-  // Brush hits update paint and preview here; the stroke owner commits history.
-  applyFeaturePaintState(runtimeState, resolvedIds,
-    remove ? null : getSafeCanvasColor(selectedColor, defaultColor), { remove });
-  refreshResolvedColorsForFeatures(resolvedIds, {
-    renderNow,
-    inputStartedAt,
-    inputLabel,
-    coalescePatchPreview,
-  });
-  return resolvedIds;
-}
-
 function commitVisualFeaturePaint(targetIds, color, { kind, dirtyReason = kind, gesture = null, inputStartedAt = 0 } = {}) {
   return commitFeaturePaint([{ ids: targetIds, color }], {
     kind: String(kind || "interaction"),
     dirtyReason,
     gesture,
-    recordUnchanged: true,
     refresh: (featureIds) => refreshResolvedColorsForFeatures(featureIds, {
       renderNow: false,
       inputStartedAt,
@@ -11219,6 +11204,7 @@ function syncVisibleSurfaceResourceAccounting() {
   pageResourceBudget.update(visibleSurfaceResourceOwner, { bitmaps: bytes });
 }
 function reconcileRenderFrameResources() {
+  brushWaterPreview.clearIfStale();
   navigationExactRefreshNeeded = false;
   const sceneKey = JSON.stringify([runtimeState.activeScenarioId, runtimeState.sceneGeneration,
     getProjectionGeometryGeneration(rendererSurfaceHost.getProjection())]);
@@ -12599,11 +12585,12 @@ function eraseVisualOverridesForIds(targetIds, { kind, dirtyReason } = {}) {
   const actionStart = nowMs();
   const resolvedIds = normalizeFeatureOverrideTargetIds(targetIds);
   if (!resolvedIds.length) return false;
-  commitVisualFeaturePaint(resolvedIds, null, {
+  const { changed } = commitVisualFeaturePaint(resolvedIds, null, {
     kind: kind || "erase-feature-color",
     dirtyReason: dirtyReason || kind || "erase-feature-color",
     inputStartedAt: actionStart,
   });
+  if (!changed) return true;
   if (rendererSurfaceHost.getContext()) {
     render();
   }
@@ -12815,15 +12802,19 @@ function fillResolvedSubdivisions(resolvedIds, selectedColor, { kind = "fill-fea
       seedColor: runtimeState.batchFillScope === "color" ? getFeaturePaintColor(gesture.featureId) : undefined,
     };
   }
-  commitVisualFeaturePaint(resolvedIds, color, {
+  const { changed } = commitVisualFeaturePaint(resolvedIds, color, {
     kind,
     dirtyReason,
     gesture: historyGesture,
     inputStartedAt: actionStart,
   });
+  // A matching first click can still seed a double-click batch. Keep its
+  // gesture and palette feedback without invalidating the published scene.
   addRecentColor(color);
-  requestInteractionRender(kind);
-  refreshSidebarAfterPaint({ featureIds: resolvedIds });
+  if (changed) {
+    requestInteractionRender(kind);
+    refreshSidebarAfterPaint({ featureIds: resolvedIds });
+  }
   noteRenderAction(kind, actionStart);
   return true;
 }
@@ -12902,10 +12893,36 @@ function executeDoubleClickBatchFill(feature, featureId, event, scope) {
   });
 }
 
+const brushWaterPreview = createBrushWaterPreview({
+  getContext: () => rendererSurfaceHost.getInteractionOverlayContext(),
+  getFrameKey: () => {
+    if (!brushSession || runtimeState.currentTool !== "fill" || !runtimeState.showWaterRegions
+      || !runtimeState.zoomTransform || !canPresentEditorFeedback() || isPoliticalIdRasterSelected()) return "";
+    const projection = rendererSurfaceHost.getProjection();
+    if (!projection) return "";
+    return JSON.stringify([runtimeState.sceneGeneration, runtimeState.activeScenarioId,
+      getObjectIdentityToken(projection), getProjectionGeometryGeneration(projection),
+      runtimeState.dpr, getTransformSignature(), runtimeState.contextLayerRevision]);
+  },
+  getFill: id => {
+    const feature = runtimeState.waterRegionsById?.get(id);
+    if (!feature || !isWaterRegionRenderable(feature) || isLakeRegion(feature)
+      || isAtlantropaFieldDrivenFeature(feature) || usesRegionalMarineMask(runtimeState, feature)
+      || getWaterRegionDefaultStyle(feature).opacity !== 1) return null;
+    const color = runtimeState.waterRegionOverrides?.[id];
+    if (!color || color !== getWaterRegionColor(id, feature)) return null;
+    const parts = collectSafeWaterRegionGeometryParts(feature);
+    const path = getScenarioRegionOverlayRenderOwner().getCachedWaterFeaturePath(feature, parts);
+    return path ? { path, color } : null;
+  },
+  applyTransform: context => setPassTransform(context, runtimeState.zoomTransform),
+});
+
 function composeBrushInteractionSessionOwner() {
   const owner = createBrushInteractionSessionOwner(runtimeState, {
     getBrushSession: () => brushSession,
     setBrushSession: (session) => {
+      if (session !== brushSession) brushWaterPreview.clear();
       brushSession = session;
       if (!session) politicalIdRasterRuntimeOwner?.finishNativePartialRepaint();
     },
@@ -12937,7 +12954,16 @@ function composeBrushInteractionSessionOwner() {
     handlePhysicalIntensityPointerDown,
     handlePhysicalIntensityPointerMove,
     isBrushNavigationModifier,
-    applyBrushHit,
+    resolveBrushLandIds,
+    getBrushLandColor: () => getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR),
+    getBrushWaterColor: id => getSafeCanvasColor(runtimeState.selectedColor, getWaterRegionDefaultFillColorById(id)),
+    refreshResolvedColorsForFeatures,
+    previewWater: ids => {
+      const startedAt = nowMs();
+      const painted = brushWaterPreview.paint(ids);
+      recordRenderPerfMetric("brushWaterPreview", nowMs() - startedAt, { painted, count: ids.size });
+      return painted;
+    },
     hasLandPreview: (session) => {
       if (isPoliticalIdRasterSelected() || !hasPendingPoliticalColorEdit()) return false;
       if (brushPatchPreviewFrame !== null && session === brushPatchPreviewSession) return true;
@@ -12959,72 +12985,13 @@ const {
   handleBrushPointerMove,
 } = composeBrushInteractionSessionOwner();
 
-function mergeHistorySnapshot(target, snapshot) {
-  if (!snapshot || typeof snapshot !== "object") return;
-  Object.entries(snapshot).forEach(([section, patch]) => {
-    if (!patch || typeof patch !== "object") return;
-    target[section] = target[section] || {};
-    for (const [key, value] of Object.entries(patch)) {
-      if (!Object.hasOwn(target[section], key)) target[section][key] = value;
-    }
-  });
-}
-
-function applyBrushHit(hit) {
-  if (!hit?.id) return false;
-  if (hit.targetType === "special") {
-    const specialId = String(hit.id || "").trim();
-    if (!specialId || brushSession.visitedSpecialRegionIds.has(specialId)) return false;
-    return false;
-  }
-  if (hit.targetType === "water") {
-    const waterId = String(hit.id || "").trim();
-    if (!waterId || brushSession.visitedWaterRegionIds.has(waterId)) return false;
-    if (runtimeState.currentTool === "eyedropper") return false;
-    mergeHistorySnapshot(brushSession.before, captureHistoryState({ waterRegionIds: [waterId] }));
-    brushSession.visitedWaterRegionIds.add(waterId);
-    brushSession.affectedWaterRegionIds.add(waterId);
-    if (runtimeState.currentTool === "eraser") {
-      delete runtimeState.waterRegionOverrides[waterId];
-    } else {
-      runtimeState.waterRegionOverrides[waterId] = getSafeCanvasColor(
-        runtimeState.selectedColor,
-        getWaterRegionDefaultFillColorById(waterId)
-      );
-    }
-    runtimeState.selectedWaterRegionId = waterId;
-    brushSession.changed = true;
-    return true;
-  }
+function resolveBrushLandIds(hit) {
   const feature = runtimeState.landIndex.get(hit.id);
-  if (!feature) return false;
-  const id = hit.id;
+  if (!feature) return [];
   const countryCode = hit.countryCode || getFeatureCountryCodeNormalized(feature);
-  if (!requestLeafDetailPromotion(countryCode, { announce: true })) {
-    return false;
-  }
-  const targetIds = resolveInteractionTargetIds(feature, id);
-  const selectedColor = getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR);
-
-  if (runtimeState.currentTool === "eyedropper") return false;
-  const paintIds = runtimeState.currentTool === "eraser" ? targetIds : getFillTargetPolicy().unprotectedIds(targetIds);
-  const freshIds = paintIds.filter((targetId) => !brushSession.visitedFeatureIds.has(targetId));
-  if (!freshIds.length) return false;
-  mergeHistorySnapshot(brushSession.before, captureHistoryState({ featureIds: freshIds }));
-  freshIds.forEach((targetId) => {
-    brushSession.visitedFeatureIds.add(targetId);
-    brushSession.affectedFeatureIds.add(targetId);
-  });
-  const remove = runtimeState.currentTool === "eraser";
-  applyFeatureVisualOverrideTransaction(freshIds, remove ? null : selectedColor, {
-    remove,
-    inputStartedAt: brushSession.patchPreviewStarted ? 0 : brushSession.inputStartedAt,
-    inputLabel: remove ? "brush-erase-feature-color" : "brush-fill-feature-color",
-    coalescePatchPreview: brushSession.patchPreviewStarted === true,
-  });
-  brushSession.patchPreviewStarted = true;
-  brushSession.changed = true;
-  return true;
+  if (!requestLeafDetailPromotion(countryCode, { announce: true })) return [];
+  const ids = resolveInteractionTargetIds(feature, hit.id);
+  return runtimeState.currentTool === "eraser" ? ids : getFillTargetPolicy().unprotectedIds(ids);
 }
 
 async function handleClick(event, interactionContext = null) {
@@ -13615,7 +13582,7 @@ export function getRendererAsyncWorkStatus() {
 }
 
 function resolvePoliticalRasterStatus(current, passes, policy) {
-  const reason = getPoliticalIdRasterEligibilityReason();
+  const reason = getPoliticalIdRasterEligibilityReason(policy);
   return { ...policy, selected: reason === "eligible", actualBackend: passes?.lastBackend || "none",
     failed: current?.failed, sceneKey: current?.sceneKey,
     displayState: reason === "off" ? "off" : reason !== "eligible" ? "fallback" : current?.displayState || "preparing",

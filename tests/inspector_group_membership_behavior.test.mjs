@@ -140,3 +140,24 @@ test("the group fill button paints all reference children after a drill query cl
   panel.querySelectorAll("button").find(button => button.textContent === "G").click();
   assert.deepEqual(state.visualOverrides, { g1: red, g2: red, g3: red });
 });
+
+test("group paint counts only changes and repeating a bulk color does not dirty the project", ctx => {
+  harness(ctx);
+  setup("scenario_districts");
+  paint(["g1", "g2"]);
+  const group = { children: [...members, "g2", ""], label: "G" };
+  const first = applyHierarchyGroupWithMode(group, { color: blue });
+  assert.equal(first.changed, 1);
+  assert.equal(first.matchedCount, 3);
+  assert.equal(first.requestedCount, 3);
+  assert.deepEqual(state.visualOverrides, { g1: blue, g2: blue, g3: blue });
+  const { dirtyRevision, colorRevision } = state;
+  const repeated = applyHierarchyGroupWithMode(group, { color: blue });
+  assert.equal(repeated.changed, 0);
+  assert.equal(repeated.matchedCount, 3);
+  assert.equal(state.dirtyRevision, dirtyRevision);
+  assert.equal(state.colorRevision, colorRevision);
+  assert.equal(state.historyPast.length, 2);
+  assert.equal(undoHistory(), true);
+  assert.deepEqual(state.visualOverrides, { g1: blue, g2: blue });
+});

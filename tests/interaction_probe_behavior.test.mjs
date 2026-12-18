@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, distribution, aggregateRoutes, aggregateScenario } from "../tools/perf/interaction_probe.mjs";
-import { invalidReasons } from "../tools/perf/interaction_routes.mjs";
+import { parseArgs, distribution, aggregateRoutes, aggregateScenario, buildMarkdownTable, firstFeedbackFrame, measureEndHeap } from "../tools/perf/interaction_probe.mjs";
+import { invalidReasons, wheelInCssPixels } from "../tools/perf/interaction_routes.mjs";
 import { installInteractionSampler } from "../tools/perf/interaction_sampler.mjs";
 
 test("full interaction runs accept warmups and reject missing or fractional counts", () => {
@@ -47,7 +47,7 @@ test("a fast sample must still change the intended view, highlight or edit exact
     backend: "vector", firstFeedbackMs: null }, "b"), ["wrong-scenario", "backend-mismatch", "missing-feedback"]);
 });
 
-async function samplerFixture(t) {
+async function samplerFixture(t, resourceSnapshot) {
   const callbacks = new Map();
   const nodes = new Map();
   const state = { activeScenarioId: "a", zoomTransform: { k: 1, x: 0, y: 0 },
@@ -57,7 +57,7 @@ async function samplerFixture(t) {
   const globals = {
     __interactionSampler: null,
     __scenarioForgeTestApi: {
-      internals: async () => ({ state, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
+      internals: async () => ({ state, resourceSnapshot, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
       politicalBackend: () => "vector", history: () => ({ undo: 0 }), isDirty: () => false,
       editedFeatureColors: () => ({ ...state.visualOverrides }),
     },
@@ -164,4 +164,90 @@ test("brush feedback requires a fresh brush draw with visible features", async t
   assert.equal(sample.feedbackSource, "politicalPatchOverlayPaint");
   assert.deepEqual(sample.editedIds, ["a"]);
   assert.deepEqual(sample.editedWaterIds, ["lake"]);
+});
+
+test("the interaction probe accepts fractional display scaling with a CSS viewport", () => {
+  const defaults = parseArgs([]);
+  assert.deepEqual(defaults.viewport, [1600, 900]);
+  assert.equal(defaults.deviceScaleFactor, 1);
+  const scaled = parseArgs(["--viewport", "1536x864", "--device-scale-factor", "1.25"]);
+  assert.deepEqual(scaled.viewport, [1536, 864]);
+  assert.equal(scaled.deviceScaleFactor, 1.25);
+  for (const input of ["1", "0x900", "1x2x3", "1600.5x900"]) {
+    assert.throws(() => parseArgs(["--viewport", input]), /viewport/);
+  }
+  for (const input of ["0", "Infinity", "-1", "NaN"]) {
+    assert.throws(() => parseArgs(["--device-scale-factor", input]), /device-scale-factor/);
+  }
+});
+
+test("the probe takes resource readings outside the camera animation loop", async t => {
+  let calls = 0;
+  const { probe, state, event, tick } = await samplerFixture(t, () => ({ estimatedBytes: ++calls * 500 }));
+  state.dpr = 1.25;
+  assert.equal(probe.resources().estimatedBytes, 500);
+  probe.begin("pan");
+  event("pointerdown", 5);
+  tick(15);
+  tick(35);
+  event("pointerup", 41);
+  assert.equal(calls, 1);
+  const { resources } = probe.finish();
+  assert.equal(resources.renderDpr, 1.25);
+  assert.equal(resources.estimatedBytes, 1000);
+  assert.equal(calls, 2);
+});
+
+test("memory summaries keep reported estimates separate from heap and ignore invalid runs", () => {
+  const mib = 1024 * 1024;
+  const sample = { route: "pan", invalid: [], ledgers: [], unchangedView: 0, resources: {
+    estimatedBytes: 20 * mib, peakEstimatedBytes: 35 * mib, categories: { bitmaps: 12 * mib },
+    reportedJsHeapBytes: 64 * mib,
+  } };
+  const run = { initialResources: { estimatedBytes: 18 * mib }, endHeap: { after: { usedSize: 29 * mib } },
+    samples: [sample], drag: {}, tail: {}, zoomSettledMs: [] };
+  const other = { ...run, initialResources: { estimatedBytes: 999 * mib } };
+  const values = aggregateScenario([run, { ...other, warmup: true }, { ...other, invalid: [{}] }]);
+  assert.deepEqual(values.resources, {
+    initialEstimatedBytes: 18 * mib, peakEstimatedBytes: 35 * mib, finalEstimatedBytes: 20 * mib,
+    finalBitmapBytes: 12 * mib, finalGpuTextureBytes: null, finalReportedJsHeapBytes: 64 * mib,
+    afterGcJsHeapBytes: 29 * mib,
+  });
+  assert.ok(buildMarkdownTable({ scenarios: { demo: values } }).includes("| demo | 18.0 | 35.0 | 20.0 | 12.0 | — | 64.0 | 29.0 |"));
+});
+
+test("feedback diagnostics clip overlapping frames and exclude work after first feedback", () => {
+  const sample = { start: 100, firstFeedbackMs: 140, route: "pan", invalid: [], dispatchDelayMs: 20 };
+  const frames = [{ start: 0, duration: 170, top: "first" }, { start: 180, duration: 500, top: "second" }];
+  sample.firstFeedbackFrame = firstFeedbackFrame(frames, sample);
+  assert.deepEqual(sample.firstFeedbackFrame, { ...frames[0], overlapMs: 70 });
+  assert.equal(firstFeedbackFrame(frames, { start: 700, firstFeedbackMs: 130 }), null);
+  const run = { scenarioId: "demo", run: 1, samples: [sample] };
+  const report = buildMarkdownTable({ scenarios: {}, runs: [run, { ...run, warmup: true, run: 2 }] });
+  assert.ok(report.includes("| demo | 1 | pan | 140 ms | 20 ms | 70 ms | first |"));
+  assert.equal(report.includes("| demo | 2 |"), false);
+});
+
+test("end-of-run collection measures a separate page heap and detaches even on failure", async () => {
+  const calls = [];
+  const session = { send: async name => { calls.push(name); return { usedSize: calls.length }; },
+    detach: async () => { calls.push("detach"); } };
+  const page = { context: () => ({ newCDPSession: async () => session }), requestGC: async () => { calls.push("gc"); } };
+  assert.deepEqual(await measureEndHeap(page), { before: { usedSize: 1 }, after: { usedSize: 3 } });
+  assert.deepEqual(calls, ["Runtime.getHeapUsage", "gc", "Runtime.getHeapUsage", "detach"]);
+  page.requestGC = async () => { throw new Error("unsupported"); };
+  assert.equal(await measureEndHeap(page), null);
+  assert.equal(calls.at(-1), "detach");
+});
+
+test("wheel steps, reversals and continuous zoom use the same CSS deltas on scaled Chromium displays", async () => {
+  for (const scale of [1, 1.25, 1.5, 2]) {
+    const received = [];
+    const page = { mouse: { async wheel(dx, dy) {
+      assert.equal(dx, 0);
+      received.push(dy / scale);
+    } } };
+    for (const delta of [-400, 400, -24]) await wheelInCssPixels(page, delta, scale);
+    assert.deepEqual(received, [-400, 400, -24]);
+  }
 });

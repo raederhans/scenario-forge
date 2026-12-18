@@ -1,4 +1,4 @@
-import { gpuAffineMatrix } from "./gpu_scene_compositor.js";
+import { gpuAffineMatrix, gpuScissorBox } from "./gpu_scene_compositor.js";
 
 // Reused (already resident) tiles are bound in batches up to this many ms per host task.
 const RESIDENT_TILE_SLICE_MS = 4;
@@ -17,7 +17,16 @@ void main() {
   vec2 p = (transform * vec3(origin + tilePixel, 1.0)).xy / viewportSize;
   gl_Position = vec4(p.x * 2.0 - 1.0, 1.0 - p.y * 2.0, 0.0, 1.0);
 }`;
-const FRAGMENT = `#version 300 es
+// Both lookup tables wrap at the same power of two. A shorter table has
+// only one row, so every valid offset still maps to (offset, 0). Specialize
+// at program creation to avoid integer division in each interpolated sample.
+const TABLE_ROW_BITS = 10;
+const TABLE_ROW_WIDTH = 1 << TABLE_ROW_BITS;
+function fragmentShader(textureLimit) {
+  const address = textureLimit >= TABLE_ROW_WIDTH
+    ? `ivec2(int(offset & ${TABLE_ROW_WIDTH - 1}u), int(offset >> ${TABLE_ROW_BITS}u))`
+    : "ivec2(int(offset % uint(width)), int(offset / uint(width)))";
+  return `#version 300 es
 precision highp float;
 precision highp int;
 precision highp usampler2D;
@@ -33,7 +42,7 @@ uniform int paletteWidth;
 uniform vec2 sampleOffset;
 out vec4 color;
 ivec2 address(uint offset, int width) {
-  return ivec2(int(offset % uint(width)), int(offset / uint(width)));
+  return ${address};
 }
 vec4 paint(uint code) {
   vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);
@@ -64,6 +73,7 @@ void main() {
   color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),
     mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);
 }`;
+}
 
 export function createPoliticalIdRasterGpu({
   canvas = null,
@@ -174,7 +184,7 @@ export function createPoliticalIdRasterGpu({
     job.onProgress?.();
   }
   function dimensions(length) {
-    const width = Math.min(limit, 1024, Math.max(1, length));
+    const width = Math.min(limit, TABLE_ROW_WIDTH, Math.max(1, length));
     const height = Math.max(1, Math.ceil(length / width));
     if (height > limit) throw new RangeError("Sparse ID coverage table exceeds GPU limits.");
     return { width, height };
@@ -205,7 +215,7 @@ export function createPoliticalIdRasterGpu({
   try {
     program = gl.createProgram();
     gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentShader(limit)));
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       throw new Error(gl.getProgramInfoLog(program) || shaders.map(shader => gl.getShaderInfoLog(shader)).join("\n"));
@@ -530,12 +540,12 @@ export function createPoliticalIdRasterGpu({
       }
     }
     // clips: draw only inside these output rectangles (top-left device pixels).
-    function drawLayer({ width, height, transform = {}, clips = null } = {}) {
+    function drawLayer({ width, height, viewport = { width, height }, transform = {}, clips = null } = {}) {
       assertAvailable();
       if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0
         || width > limit || height > limit || !paletteTexture) throw new RangeError("Invalid ID raster frame.");
       const matrix = gpuAffineMatrix(transform);
-      gl.viewport(0, 0, width, height);
+      gl.viewport(0, 0, viewport.width, viewport.height);
       gl.disable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.enable(gl.BLEND);
@@ -546,7 +556,7 @@ export function createPoliticalIdRasterGpu({
       gl.uniform2f(uniforms.viewportSize, width, height);
       gl.uniformMatrix3fv(uniforms.transform, false, matrix);
       gl.uniform1i(uniforms.smoothColors, sharedGl ? 1 : 0);
-      gl.uniform1i(uniforms.paletteWidth, paletteWidth);
+      if (uniforms.paletteWidth !== null) gl.uniform1i(uniforms.paletteWidth, paletteWidth);
       gl.activeTexture(gl.TEXTURE3);
       gl.bindTexture(gl.TEXTURE_2D, paletteTexture);
       for (const resource of drawTiles.values()) {
@@ -557,14 +567,13 @@ export function createPoliticalIdRasterGpu({
         gl.uniform2f(uniforms.origin, resource.originX, resource.originY);
         gl.uniform2f(uniforms.extent, resource.width, resource.height);
         gl.uniform2f(uniforms.sampleOffset, resource.sampleOffsetX, resource.sampleOffsetY);
-        gl.uniform1i(uniforms.edgeWidth, resource.edgeWidth);
+        if (uniforms.edgeWidth !== null) gl.uniform1i(uniforms.edgeWidth, resource.edgeWidth);
         if (!clips) { gl.drawArrays(gl.TRIANGLES, 0, 6); continue; }
         gl.enable(gl.SCISSOR_TEST);
         for (const clip of clips) {
-          const left = Math.max(0, Math.floor(clip.x)), top = Math.max(0, Math.floor(clip.y));
-          const right = Math.min(width, Math.ceil(clip.x + clip.width)), bottom = Math.min(height, Math.ceil(clip.y + clip.height));
-          if (right <= left || bottom <= top) continue;
-          gl.scissor(left, height - bottom, right - left, bottom - top);
+          const box = gpuScissorBox(clip, width, height, viewport);
+          if (!box[2] || !box[3]) continue;
+          gl.scissor(...box);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
         gl.disable(gl.SCISSOR_TEST);

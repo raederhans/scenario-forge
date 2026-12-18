@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { state } from "../js/core/state.js";
 import { bindBeforeUnload, clearDirty, markDirty } from "../js/core/dirty_state.js";
 import {
-  captureHistoryState, clearHistory, pushHistoryEntry, redoHistory, undoHistory,
+  captureHistoryState, clearHistory, hasHistoryDelta, pushHistoryEntry, redoHistory, undoHistory,
 } from "../js/core/history_manager.js";
 
 function mount(t) {
@@ -76,4 +76,17 @@ test("empty history and an unchanged entry leave a saved project clean", t => {
   assert.equal(pushHistoryEntry({ before: { visualOverrides: {} }, after: { visualOverrides: {} } }), false);
   assert.equal(state.isDirty, false);
   assert.equal(state.dirtyRevision, revision);
+});
+
+test("history ignores key order but catches missing, nested and ordered changes", () => {
+  const before = { visualOverrides: { b: null, a: "#123456" }, mapLabels: [{ id: 1 }, { id: 2 }] };
+  const after = { mapLabels: [{ id: 1 }, { id: 2 }], visualOverrides: { a: "#123456", b: null } };
+  assert.equal(hasHistoryDelta(before, after), false);
+  assert.equal(hasHistoryDelta(before, { ...after, visualOverrides: { a: "#123456" } }), true);
+  assert.equal(hasHistoryDelta(before, { ...after, visualOverrides: { a: "#123456", c: null } }), true);
+  after.mapLabels.reverse();
+  assert.equal(hasHistoryDelta(before, after), true);
+  after.mapLabels.reverse();
+  after.mapLabels[1].id = 3;
+  assert.equal(hasHistoryDelta(before, after), true);
 });

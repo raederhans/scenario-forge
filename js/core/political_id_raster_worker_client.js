@@ -10,6 +10,7 @@ export function createPoliticalIdRasterWorkerClient({
   isSupported = () => typeof Worker === "function"
     && typeof OffscreenCanvas === "function" && typeof Path2D === "function",
   taskClient = null,
+  isUnderPressure = () => false,
   workerCount = Math.min(3, Math.max(1, (globalThis.navigator?.hardwareConcurrency || 1) - 2)),
 } = {}) {
   let disposed = false;
@@ -38,7 +39,7 @@ export function createPoliticalIdRasterWorkerClient({
   });
 
   const capacity = taskClient ? 1 : Math.max(1, Math.floor(workerCount));
-  const slots = [createWorkerSlot(taskClient || makeTaskClient(), lifetime)];
+  const slots = [createWorkerSlot(taskClient || makeTaskClient(), lifetime, isUnderPressure)];
   const client = slots[0].client;
   let poolNamespace = null;
 
@@ -54,7 +55,7 @@ export function createPoliticalIdRasterWorkerClient({
 
     let slot = slots.reduce((best, item) => item.pending < best.pending ? item : best);
     if (slot.pending && slots.length < capacity) {
-      slot = createWorkerSlot(makeTaskClient(), lifetime);
+      slot = createWorkerSlot(makeTaskClient(), lifetime, isUnderPressure);
       slots.push(slot);
     }
     const cleanup = [];
@@ -140,10 +141,11 @@ export function createPoliticalIdRasterWorkerClient({
   });
 }
 
-function createWorkerSlot(client, lifetime) {
+function createWorkerSlot(client, lifetime, isUnderPressure) {
   let geometryWorker = null, geometryNamespace = null, resident = new Map();
   let geometryQueue = Promise.resolve();
   const geometryStats = { geometryUploads: 0, geometryUploadBytes: 0, geometryReuses: 0,
+    geometrySyncs: 0, geometryDeltaSyncs: 0, geometryAckEntries: 0, geometryPressureSyncs: 0,
     residentGeometryBytes: 0, pathBytes: 0 };
   function request(packet, requestSignal) {
     const token = value => (typeof value === "string" && value.length > 0)
@@ -155,14 +157,16 @@ function createWorkerSlot(client, lifetime) {
       await ensureGeometryWorker();
       requestSignal.throwIfAborted();
       const sameScene = geometryNamespace === packet.geometryNamespace;
-      const updates = [];
+      const updates = [], versions = [];
       for (const entry of packet.entries || []) {
         if (sameScene && resident.get(entry.id) === entry.geometryVersion) geometryStats.geometryReuses++;
-        else updates.push({ id: entry.id, feature: entry.feature });
+        else {
+          updates.push({ id: entry.id, feature: entry.feature });
+          versions.push([entry.id, entry.geometryVersion]);
+        }
       }
       if (!sameScene || updates.length || packet.deletedGeometryIds?.length) {
-        await syncGeometry(packet.geometryNamespace, updates,
-          (packet.entries || []).map(entry => [entry.id, entry.geometryVersion]),
+        await syncGeometry(packet.geometryNamespace, updates, versions,
           (packet.entries || []).map(entry => entry.id), packet.deletedGeometryIds || [], requestSignal);
       }
       const tile = await client.dispatchTask("BUILD_POLITICAL_ID_TILE", { packet: {
@@ -203,10 +207,13 @@ function createWorkerSlot(client, lifetime) {
     };
     geometryStats.geometryUploads += updates.length;
     geometryStats.geometryUploadBytes += payload.coordinates.byteLength + payload.lengths.byteLength;
+    const deltaAcknowledgement = namespace != null && namespace === geometryNamespace;
+    const compactInactive = isUnderPressure();
     let value;
     try {
       value = await client.dispatchTask("SYNC_POLITICAL_ID_GEOMETRY", {
         geometryNamespace: namespace, updates: payload, versions, requiredIds, deletedIds,
+        deltaAcknowledgement, compactInactive,
       }, { signal, transfer: packed.transferables });
       signal?.throwIfAborted();
     } catch (error) {
@@ -215,7 +222,20 @@ function createWorkerSlot(client, lifetime) {
       geometryNamespace = null; resident.clear();
       throw error;
     }
-    geometryNamespace = namespace; resident = new Map(value.resident);
+    // Do not change the mirror until the worker has committed and the signal
+    // is still live. Older workers always reply with a complete index.
+    if (deltaAcknowledgement && Array.isArray(value.removedIds)) {
+      for (const [id, version] of versions) resident.set(id, version);
+      for (const id of value.removedIds) resident.delete(id);
+      geometryStats.geometryDeltaSyncs++;
+      geometryStats.geometryAckEntries += value.removedIds.length;
+    } else {
+      resident = new Map(value.resident);
+      geometryStats.geometryAckEntries += resident.size;
+    }
+    geometryNamespace = namespace;
+    geometryStats.geometrySyncs++;
+    if (compactInactive) geometryStats.geometryPressureSyncs++;
     geometryStats.residentGeometryBytes = value.residentGeometryBytes;
     geometryStats.pathBytes = value.pathBytes;
     geometryStats.geometryBudgetBytes = value.geometryBudgetBytes;

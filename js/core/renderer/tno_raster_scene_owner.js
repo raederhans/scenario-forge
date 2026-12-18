@@ -80,6 +80,7 @@ export function createTnoRasterSceneOwner({
     compositor.setTextureBudget(sceneTextureBudget());
     compositor.prepareLayers({ layers: snapshot.passes.map(pass => ({ name: pass.name, canvas: pass.canvas, revision: pass.revision })),
       getReservedTextureBytes: () => politicalGpu?.getStats().gpuTextureBytes || 0,
+      canStageReplacement: bytes => resourceBudget?.admitSpeculative?.(bytes).admitted ?? true,
       isCurrent: () => preparationCurrent(job), yieldControl: h.yieldControl, onProgress: account,
     }).then(ready => {
       if (publicationPreparation !== job) return;
@@ -333,14 +334,14 @@ export function createTnoRasterSceneOwner({
   }
   // Without a usable sharp frame the 2D canvas underneath still shows whatever
   // it last painted, at the old camera. The world base follows the view instead.
-  function presentWorldBase(transform, reason) {
+  function presentWorldBase(transform, reason, moving) {
     const dpr = h.getDpr?.(), draw = h.getWorldBaseLayer?.(transform, dpr);
     if (!draw) return false;
     const { width, height } = mapCanvas;
     canvas.style.width = mapCanvas.style.width || `${width / dpr}px`;
     canvas.style.height = mapCanvas.style.height || `${height / dpr}px`;
     try {
-      compositor.render({ width, height, layers: [{ name: "world-base", draw }], preserveLayers: true,
+      compositor.render({ width, height, motionDpr: moving ? dpr : 1, layers: [{ name: "world-base", draw }], preserveLayers: true,
         reservedTextureBytes: politicalGpu?.getStats().gpuTextureBytes || 0 });
     } catch { return false; }
     setVisible(transform, dpr);
@@ -368,7 +369,7 @@ export function createTnoRasterSceneOwner({
     // A still view keeps the 2D canvas unless the scene is already in front of
     // it: that canvas is exact for its own camera until the first gesture.
     const unavailable = reason => (allowPartialPasses || holdPartialUntilExact && active)
-      && validTransform(transform) && presentWorldBase(transform, reason) ? allowPartialPasses : hide(reason);
+      && validTransform(transform) && presentWorldBase(transform, reason, allowPartialPasses) ? allowPartialPasses : hide(reason);
     const navigation = navigationSnapshot && published;
     let frame = navigation ? navigationSnapshot : h.getDirectFrame();
     if (!frame || frame.complete === false || frame.gpu !== politicalGpu || !frame.gpu?.isAvailable()) return unavailable("direct-frame-unavailable");
@@ -507,7 +508,8 @@ export function createTnoRasterSceneOwner({
     try {
       const reservedTextureBytes = politicalGpu.getStats().gpuTextureBytes;
       compositor.setTextureBudget(sceneTextureBudget());
-      if (compositor.render({ width, height, layers, reservedTextureBytes, preserveLayers: usingOverview || composedWithOverview }) === false) throw new Error("compositor rejected frame");
+      if (compositor.render({ width, height, layers, reservedTextureBytes, motionDpr: allowPartialPasses ? dpr : 1,
+        preserveLayers: usingOverview || composedWithOverview }) === false) throw new Error("compositor rejected frame");
       if (!retain && publicationPreparation) {
         compositor.cancelPreparedLayers?.();
         publicationPreparation = { snapshot: snapshotPublication(transform), status: "consumed" };
@@ -574,6 +576,7 @@ export function createTnoRasterSceneOwner({
       bytes: (stats.gpuTextureBytes || 0) + (stats.outputSurfaceBytesEstimate || 0),
       gpuTextureBytes: stats.gpuTextureBytes || 0, outputSurfaceBytesEstimate: stats.outputSurfaceBytesEstimate || 0,
       lastFrameMs: stats.lastFrameMs || 0, totalFrameMs, view: view ? { ...view } : null,
+      navigationDownscaled: !!stats.navigationDownscaled, scaledNavigationFrames: stats.scaledNavigationFrames || 0,
       presentationState: active ? lastPresentationState : "unavailable",
       publishedEpoch: published?.frame?.epoch ?? null, publications, retainedFrames,
       composedWithOverview, partialPasses, overviewReady: !!overview,

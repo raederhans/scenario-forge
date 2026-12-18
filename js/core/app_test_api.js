@@ -10,6 +10,7 @@ import { callRuntimeHook } from "./state/index.js";
 import { state } from "./state.js";
 import { getCountryLabelReadiness, getPoliticalIdRasterDiagnostics, getPlacedMapLabels, getVisibleMapLabels } from "./map_renderer/public.js";
 import { hasPendingPanelRefresh } from "./state/changes.js";
+import { pageResourceBudget } from "./runtime_resource_budget.js";
 
 const API_VERSION = 2;
 
@@ -180,7 +181,8 @@ async function internals() {
     import("./scenario_dispatcher.js"),
     import("./scenario_manager.js"),
   ]);
-  return { state, renderer, rasterTrial, interactionFunnel, scenarioDispatcher, scenarioManager };
+  return { state, renderer, rasterTrial, interactionFunnel, scenarioDispatcher, scenarioManager,
+    resourceSnapshot: pageResourceBudget.snapshot };
 }
 
 export function installAppTestApi(target = globalThis) {
