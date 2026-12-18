@@ -99,10 +99,8 @@ export function createPoliticalIdRasterWorkerRuntime({
       if (task.type === "SYNC_POLITICAL_ID_GEOMETRY") {
         const value = geometry.sync(task);
         // Only paths whose source survived the transaction remain valid.
-        const versions = new Map(value.resident);
         for (const [key, cached] of pathCache) {
-          const [scene, id, version] = JSON.parse(key);
-          if (scene !== task.geometryNamespace || versions.get(id) !== version) {
+          if (!geometry.has(cacheNamespace, cached.id, cached.version)) {
             pathCache.delete(key); pathCacheEstimatedBytes -= cached.estimatedBytes;
           }
         }
@@ -157,7 +155,7 @@ export function createPoliticalIdRasterWorkerRuntime({
         const estimatedBytes = estimatePathBytes(entry.feature);
         const pathBudget = pathCacheMaxEstimatedBytes;
         if (key && !task.cancelled && pathCacheMaxEntries > 0 && estimatedBytes <= pathBudget) {
-          localCache.set(key, { path, estimatedBytes });
+          localCache.set(key, { path, estimatedBytes, id: entry.id, version: entry.geometryVersion });
           localEstimatedBytes += estimatedBytes;
           while (localCache.size > pathCacheMaxEntries || localEstimatedBytes > pathBudget) {
             const oldestKey = localCache.keys().next().value;

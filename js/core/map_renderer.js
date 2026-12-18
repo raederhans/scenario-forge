@@ -77,7 +77,7 @@ import { createBorderMeshWorkerRuntime } from "./renderer/border_mesh_worker_run
 import { createBorderMeshWorkerClient } from "./border_mesh_worker_client.js";
 import { getProjectionGeometryGeneration } from "./renderer/projection_geometry_identity.js";
 import { cancelMapPointPick, isMapPointPickActive } from "./map_point_picker.js";
-import { isBrushPanGesture, createBrushInteractionSessionOwner } from "./renderer/brush_interaction_session_owner.js";
+import { isBrushPanGesture, createBrushInteractionSessionOwner, createBrushWaterPreview } from "./renderer/brush_interaction_session_owner.js";
 import { createPhysicalIntensityPreviewOwner } from "./renderer/physical_intensity_preview_owner.js";
 import {
   createRuntimePoliticalFeaturePolicy, getAtlantropaRenderLayer,
@@ -285,7 +285,7 @@ import { createTransportOverviewRenderOwner } from "./renderer/transport_overvie
 import { createBorderMeshOwner } from "./renderer/border_mesh_owner.js";
 import {
   clipOceanOutsideLand, getOceanMaskMode, getPoliticalBorderSources,
-  drawRegionalLandEffect, getRegionalBackgroundColor, getRegionalOceanLandMask, OCEAN_MASK_MODE_SPHERE_MINUS_LAND,
+  drawRegionalLandEffect, getRegionalBackgroundColor, getRegionalOceanLandMask, usesRegionalMarineMask, OCEAN_MASK_MODE_SPHERE_MINUS_LAND,
 } from "./renderer/regional_backdrop.js";
 import {
   getLatitudeAdjustedSimplifyEpsilon,
@@ -11204,6 +11204,7 @@ function syncVisibleSurfaceResourceAccounting() {
   pageResourceBudget.update(visibleSurfaceResourceOwner, { bitmaps: bytes });
 }
 function reconcileRenderFrameResources() {
+  brushWaterPreview.clearIfStale();
   navigationExactRefreshNeeded = false;
   const sceneKey = JSON.stringify([runtimeState.activeScenarioId, runtimeState.sceneGeneration,
     getProjectionGeometryGeneration(rendererSurfaceHost.getProjection())]);
@@ -12892,10 +12893,36 @@ function executeDoubleClickBatchFill(feature, featureId, event, scope) {
   });
 }
 
+const brushWaterPreview = createBrushWaterPreview({
+  getContext: () => rendererSurfaceHost.getInteractionOverlayContext(),
+  getFrameKey: () => {
+    if (!brushSession || runtimeState.currentTool !== "fill" || !runtimeState.showWaterRegions
+      || !runtimeState.zoomTransform || !canPresentEditorFeedback() || isPoliticalIdRasterSelected()) return "";
+    const projection = rendererSurfaceHost.getProjection();
+    if (!projection) return "";
+    return JSON.stringify([runtimeState.sceneGeneration, runtimeState.activeScenarioId,
+      getObjectIdentityToken(projection), getProjectionGeometryGeneration(projection),
+      runtimeState.dpr, getTransformSignature(), runtimeState.contextLayerRevision]);
+  },
+  getFill: id => {
+    const feature = runtimeState.waterRegionsById?.get(id);
+    if (!feature || !isWaterRegionRenderable(feature) || isLakeRegion(feature)
+      || isAtlantropaFieldDrivenFeature(feature) || usesRegionalMarineMask(runtimeState, feature)
+      || getWaterRegionDefaultStyle(feature).opacity !== 1) return null;
+    const color = runtimeState.waterRegionOverrides?.[id];
+    if (!color || color !== getWaterRegionColor(id, feature)) return null;
+    const parts = collectSafeWaterRegionGeometryParts(feature);
+    const path = getScenarioRegionOverlayRenderOwner().getCachedWaterFeaturePath(feature, parts);
+    return path ? { path, color } : null;
+  },
+  applyTransform: context => setPassTransform(context, runtimeState.zoomTransform),
+});
+
 function composeBrushInteractionSessionOwner() {
   const owner = createBrushInteractionSessionOwner(runtimeState, {
     getBrushSession: () => brushSession,
     setBrushSession: (session) => {
+      if (session !== brushSession) brushWaterPreview.clear();
       brushSession = session;
       if (!session) politicalIdRasterRuntimeOwner?.finishNativePartialRepaint();
     },
@@ -12931,6 +12958,12 @@ function composeBrushInteractionSessionOwner() {
     getBrushLandColor: () => getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR),
     getBrushWaterColor: id => getSafeCanvasColor(runtimeState.selectedColor, getWaterRegionDefaultFillColorById(id)),
     refreshResolvedColorsForFeatures,
+    previewWater: ids => {
+      const startedAt = nowMs();
+      const painted = brushWaterPreview.paint(ids);
+      recordRenderPerfMetric("brushWaterPreview", nowMs() - startedAt, { painted, count: ids.size });
+      return painted;
+    },
     hasLandPreview: (session) => {
       if (isPoliticalIdRasterSelected() || !hasPendingPoliticalColorEdit()) return false;
       if (brushPatchPreviewFrame !== null && session === brushPatchPreviewSession) return true;

@@ -82,7 +82,9 @@ export function createPoliticalIdRasterRuntimeOwner({
     const record = tileRecords.get(key);
     if (record) record.uploadSubmittedAt = uploadSubmittedAt;
   }
-  const worker = client || createPoliticalIdRasterWorkerClient({ workerCount });
+  const worker = client || createPoliticalIdRasterWorkerClient({
+    workerCount, isUnderPressure: () => resourceBudget?.isUnderPressure?.() === true,
+  });
   if (assetStore === undefined) assetStore = globalThis.indexedDB
     ? worker.assetStore || createPoliticalIdRasterAssetStore() : null;
   let coordinates = null, fittedProjectionKey = "", rawIdentity = null;

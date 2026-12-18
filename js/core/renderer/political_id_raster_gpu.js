@@ -33,15 +33,14 @@ uniform int paletteWidth;
 uniform vec2 sampleOffset;
 out vec4 color;
 ivec2 address(uint offset, int width) {
-  // Tables at the normal row width use exact shifts, including high IDs.
-  if (width == 1024) return ivec2(int(offset & 1023u), int(offset >> 10u));
   return ivec2(int(offset % uint(width)), int(offset / uint(width)));
 }
 vec4 paint(uint code) {
   vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);
   return vec4(rgba.rgb * rgba.a, rgba.a);
 }
-vec4 resolve(uint code) {
+vec4 resolve(ivec2 pixel) {
+  uint code = texelFetch(codes, pixel, 0).r;
   if ((code & 0x80000000u) == 0u) {
     return paint(code);
   }
@@ -58,26 +57,12 @@ vec4 resolve(uint code) {
   return mixed;
 }
 void main() {
-  if (smoothColors == 0) {
-    color = resolve(texelFetch(codes, ivec2(floor(tilePixel + sampleOffset)), 0).r);
-    return;
-  }
+  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }
   vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));
   ivec2 base = ivec2(floor(sampleAt));
   vec2 weight = fract(sampleAt);
-  uint tl = texelFetch(codes, base, 0).r;
-  uint tr = texelFetch(codes, base + ivec2(1, 0), 0).r;
-  uint bl = texelFetch(codes, base + ivec2(0, 1), 0).r;
-  uint br = texelFetch(codes, base + ivec2(1, 1), 0).r;
-  // Most of the map is uniform inside the four-texel footprint. Resolve its
-  // one code once. At boundaries keep bilinear premultiplied RGBA, never IDs.
-  vec4 first = resolve(tl);
-  if (tl == tr && tl == bl && tl == br) {
-    color = first;
-    return;
-  }
-  color = mix(mix(first, resolve(tr), weight.x),
-    mix(resolve(bl), resolve(br), weight.x), weight.y);
+  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),
+    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);
 }`;
 
 export function createPoliticalIdRasterGpu({
