@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, distribution, aggregateRoutes, aggregateScenario } from "../tools/perf/interaction_probe.mjs";
+import { parseArgs, distribution, aggregateRoutes, aggregateScenario, buildMarkdownTable } from "../tools/perf/interaction_probe.mjs";
 import { invalidReasons } from "../tools/perf/interaction_routes.mjs";
 import { installInteractionSampler } from "../tools/perf/interaction_sampler.mjs";
 
@@ -47,7 +47,7 @@ test("a fast sample must still change the intended view, highlight or edit exact
     backend: "vector", firstFeedbackMs: null }, "b"), ["wrong-scenario", "backend-mismatch", "missing-feedback"]);
 });
 
-async function samplerFixture(t) {
+async function samplerFixture(t, resourceSnapshot) {
   const callbacks = new Map();
   const nodes = new Map();
   const state = { activeScenarioId: "a", zoomTransform: { k: 1, x: 0, y: 0 },
@@ -57,7 +57,7 @@ async function samplerFixture(t) {
   const globals = {
     __interactionSampler: null,
     __scenarioForgeTestApi: {
-      internals: async () => ({ state, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
+      internals: async () => ({ state, resourceSnapshot, rasterTrial: { readPoliticalRenderPolicy: () => ({ effectiveMode: "vector" }) } }),
       politicalBackend: () => "vector", history: () => ({ undo: 0 }), isDirty: () => false,
       editedFeatureColors: () => ({ ...state.visualOverrides }),
     },
@@ -164,4 +164,52 @@ test("brush feedback requires a fresh brush draw with visible features", async t
   assert.equal(sample.feedbackSource, "politicalPatchOverlayPaint");
   assert.deepEqual(sample.editedIds, ["a"]);
   assert.deepEqual(sample.editedWaterIds, ["lake"]);
+});
+
+test("the interaction probe accepts fractional display scaling with a CSS viewport", () => {
+  const defaults = parseArgs([]);
+  assert.deepEqual(defaults.viewport, [1600, 900]);
+  assert.equal(defaults.deviceScaleFactor, 1);
+  const scaled = parseArgs(["--viewport", "1536x864", "--device-scale-factor", "1.25"]);
+  assert.deepEqual(scaled.viewport, [1536, 864]);
+  assert.equal(scaled.deviceScaleFactor, 1.25);
+  for (const input of ["1", "0x900", "1x2x3", "1600.5x900"]) {
+    assert.throws(() => parseArgs(["--viewport", input]), /viewport/);
+  }
+  for (const input of ["0", "Infinity", "-1", "NaN"]) {
+    assert.throws(() => parseArgs(["--device-scale-factor", input]), /device-scale-factor/);
+  }
+});
+
+test("the probe takes resource readings outside the camera animation loop", async t => {
+  let calls = 0;
+  const { probe, state, event, tick } = await samplerFixture(t, () => ({ estimatedBytes: ++calls * 500 }));
+  state.dpr = 1.25;
+  assert.equal(probe.resources().estimatedBytes, 500);
+  probe.begin("pan");
+  event("pointerdown", 5);
+  tick(15);
+  tick(35);
+  event("pointerup", 41);
+  assert.equal(calls, 1);
+  const { resources } = probe.finish();
+  assert.equal(resources.renderDpr, 1.25);
+  assert.equal(resources.estimatedBytes, 1000);
+  assert.equal(calls, 2);
+});
+
+test("memory summaries keep reported estimates separate from heap and ignore invalid runs", () => {
+  const mib = 1024 * 1024;
+  const sample = { route: "pan", invalid: [], ledgers: [], unchangedView: 0, resources: {
+    estimatedBytes: 20 * mib, peakEstimatedBytes: 35 * mib, categories: { bitmaps: 12 * mib },
+    reportedJsHeapBytes: 64 * mib,
+  } };
+  const run = { initialResources: { estimatedBytes: 18 * mib }, samples: [sample], drag: {}, tail: {}, zoomSettledMs: [] };
+  const other = { ...run, initialResources: { estimatedBytes: 999 * mib } };
+  const values = aggregateScenario([run, { ...other, warmup: true }, { ...other, invalid: [{}] }]);
+  assert.deepEqual(values.resources, {
+    initialEstimatedBytes: 18 * mib, peakEstimatedBytes: 35 * mib, finalEstimatedBytes: 20 * mib,
+    finalBitmapBytes: 12 * mib, finalGpuTextureBytes: null, finalReportedJsHeapBytes: 64 * mib,
+  });
+  assert.ok(buildMarkdownTable({ scenarios: { demo: values } }).includes("| demo | 18.0 | 35.0 | 20.0 | 12.0 | — | 64.0 |"));
 });
