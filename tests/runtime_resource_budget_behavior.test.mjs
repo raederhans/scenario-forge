@@ -24,3 +24,13 @@ test("surface admission follows changed reports, releases and failed updates wit
   assert.equal(budget.snapshot().peakEstimatedBytes, 115);
   assert.equal(budget.snapshot().ownerCount, 0);
 });
+
+test("navigation pressure checks observe the same boundary as the diagnostic report", () => {
+  const budget = createRuntimeResourceBudget({ softLimitBytes: 100 });
+  const owner = Symbol();
+  const observations = [];
+  budget.subscribe(() => observations.push([budget.isUnderPressure(), budget.snapshot().pressure]));
+  for (const bytes of [99, 100, 101, 60]) budget.update(owner, { projectedPaths: bytes });
+  budget.release(owner);
+  assert.deepEqual(observations, [[false, false], [true, true], [true, true], [false, false], [false, false]]);
+});

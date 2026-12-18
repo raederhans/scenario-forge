@@ -43,9 +43,11 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
     lease.client.dispose();
   }
 
+  const underPressure = () => resourceBudget.isUnderPressure?.() ?? resourceBudget.snapshot().pressure;
+
   function reconcileWorker() {
     if (workerLease && (workerLease.sceneKey !== workerStoreKey()
-      || (!workerLease.busy && resourceBudget.snapshot().pressure))) {
+      || (!workerLease.busy && underPressure()))) {
       releaseWorker(workerLease, workerLease.sceneKey !== workerStoreKey() ? "scene" : "pressure");
     }
   }
@@ -66,7 +68,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
         retainedBytes: 0, surfaceBytes: 0 };
       workerLease = lease;
       lease.unsubscribe = resourceBudget.subscribe(() => {
-        if (!lease.busy && resourceBudget.snapshot().pressure) releaseWorker(lease, "pressure");
+        if (!lease.busy && underPressure()) releaseWorker(lease, "pressure");
       });
     }
     return workerLease;
@@ -397,7 +399,7 @@ export function createNavigationSceneOwner(state, { surface, helpers: h, createF
         signal.removeEventListener("abort", onAbort);
         lease.busy = false;
         if (!result?.bitmap || signal.aborted || disposed || lease.sceneKey !== workerStoreKey()
-          || !worker.available() || resourceBudget.snapshot().pressure) {
+          || !worker.available() || underPressure()) {
           const reason = disposed ? "dispose" : signal.aborted ? "cancel"
             : lease.sceneKey !== workerStoreKey() ? "scene" : !result?.bitmap ? "failure"
               : !worker.available() ? "unavailable" : "pressure";

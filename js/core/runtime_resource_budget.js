@@ -51,6 +51,11 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
     reports.delete(owner);
     notify();
   }
+  // A path insertion can notify the navigation worker for every single
+  // projected feature. Only diagnostics need the full per-category breakdown.
+  function isUnderPressure() {
+    return estimatedBytes >= softLimitBytes;
+  }
   function snapshot() {
     const categories = {};
     const reported = new Set();
@@ -63,7 +68,7 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
     return {
       accounting: "reported-retention-estimates-not-heap",
       estimatedBytes, peakEstimatedBytes, softLimitBytes,
-      pressure: estimatedBytes >= softLimitBytes,
+      pressure: isUnderPressure(),
       overBudgetEstimatedBytes: Math.max(0, estimatedBytes - softLimitBytes),
       categories,
       unmeasuredCategories: RESOURCE_CATEGORIES.filter((key) => !reported.has(key) || unknown.has(key)),
@@ -82,7 +87,7 @@ export function createRuntimeResourceBudget({ softLimitBytes = RUNTIME_RESOURCE_
     listeners.add(listener);
     return () => listeners.delete(listener);
   }
-  return Object.freeze({ update, release, snapshot, admitSpeculative, subscribe });
+  return Object.freeze({ update, release, isUnderPressure, snapshot, admitSpeculative, subscribe });
 }
 
 // Each browser page has one module graph. Worker cache estimates are reported
