@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { startAutosave } from "../js/core/autosave_manager.js";
+import { LegendManager } from "../js/core/legend_manager.js";
 import { clearDirty, markDirty } from "../js/core/dirty_state.js";
 import { state } from "../js/core/state.js";
 import { registerOwnedRuntimeHook } from "../js/core/state/index.js";
@@ -226,6 +227,62 @@ test("a quick-fill setting or recent color can update an autosave without a new 
   const saved = JSON.parse(await records.get("1936").payload.text());
   assert.equal(saved.batchFillScope, "country");
   assert.deepEqual(saved.recentColors, ["#abcdef"]);
+});
+
+test("autosave follows legend position, size, opacity and configuration without another paint", async t => {
+  const { page, storage, records } = setup(t);
+  const { legendControl, legendConfig, legendLabels, legendColorOrder } = state;
+  t.after(() => Object.assign(state, { legendControl, legendConfig, legendLabels, legendColorOrder }));
+  LegendManager.updateControlState(state, { xRatio: 0.2, width: 240, opacity: 0.9 });
+  LegendManager.updateConfig(state, { title: "Before" });
+  markDirty("paint");
+  const revision = state.dirtyRevision;
+  hide(page);
+  await nextTurn();
+  for (const change of [{ opacity: 0.5 }, { width: 300 }, { xRatio: 0.4, yRatio: 0.6 }]) {
+    LegendManager.updateControlState(state, change);
+    hide(page);
+    hide(page);
+    await nextTurn();
+    const saved = JSON.parse(await records.get("1936").payload.text());
+    assert.deepEqual(saved.legendControl, LegendManager.getControlState(state));
+  }
+  LegendManager.updateConfig(state, { title: "After" });
+  hide(page);
+  await nextTurn();
+  assert.equal(JSON.parse(await records.get("1936").payload.text()).legendConfig.title, "After");
+  assert.equal(state.dirtyRevision, revision);
+  assert.equal(storage.put.mock.callCount(), 5);
+});
+
+test("layer and export changes use the same serialized settings as the next autosave", async t => {
+  const { page, storage, records } = setup(t);
+  const { showRivers, exportWorkbenchUi } = state;
+  t.after(() => Object.assign(state, { showRivers, exportWorkbenchUi }));
+  state.showRivers = false;
+  state.exportWorkbenchUi = { scale: "1" };
+  let captures = 0;
+  t.after(registerOwnedRuntimeHook(state, "captureProjectViewFn", () => { captures++; return { zoom: 1 }; }));
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  assert.equal(captures, 1);
+  const first = JSON.parse(await records.get("1936").payload.text());
+  assert.equal(first.viewState.zoom, 1);
+  assert.equal(first.layerVisibility.showRivers, false);
+  assert.equal(first.exportWorkbenchUi.scale, "1");
+  state.showRivers = true;
+  hide(page);
+  await nextTurn();
+  state.exportWorkbenchUi.scale = "4";
+  hide(page);
+  await nextTurn();
+  assert.equal(captures, 3);
+  assert.equal(storage.put.mock.callCount(), 3);
+  const last = JSON.parse(await records.get("1936").payload.text());
+  assert.equal(last.layerVisibility.showRivers, true);
+  assert.equal(last.exportWorkbenchUi.scale, "4");
+  assert.equal(last.viewState.zoom, 1);
 });
 
 test("a page hide immediately after requesting deletion queues one replacement after the delete", async t => {

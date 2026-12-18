@@ -321,23 +321,25 @@ export function createPoliticalPathCacheOwner(runtimeState, {
     const normalizedTransform = cloneZoomTransform(transform);
     const centerX = ((viewportWidth / 2) - normalizedTransform.x) / normalizedTransform.k;
     const centerY = ((viewportHeight / 2) - normalizedTransform.y) / normalizedTransform.k;
-    return candidateResult.items
-      .map((item) => ({
-        ...item,
-        warmupDistance: Math.hypot(
-          (((Number(item?.minX || 0) + Number(item?.maxX || 0)) / 2) - centerX),
-          (((Number(item?.minY || 0) + Number(item?.maxY || 0)) / 2) - centerY),
-        ),
-      }))
-      .sort((left, right) => {
-        const distanceDelta = Number(left?.warmupDistance || 0) - Number(right?.warmupDistance || 0);
-        if (Math.abs(distanceDelta) > 0.001) return distanceDelta;
-        return (left?.drawOrder ?? 0) - (right?.drawOrder ?? 0);
-      })
-      .slice(0, POLITICAL_PATH_WARMUP_QUEUE_MAX);
+    // Only the nearest entries can be warmed. Avoid cloning every spatial
+    // item (including its geometry references) or sorting the whole world.
+    const ranked = candidateResult.items.map((item, index) => ({
+      item, index,
+      distance: Math.round(1000 * Math.hypot(
+        (Number(item?.minX || 0) + Number(item?.maxX || 0)) / 2 - centerX,
+        (Number(item?.minY || 0) + Number(item?.maxY || 0)) / 2 - centerY,
+      )),
+    }));
+    const compare = (a, b) => a.distance - b.distance
+      || (a.item?.drawOrder ?? 0) - (b.item?.drawOrder ?? 0) || a.index - b.index;
+    if (ranked.length > POLITICAL_PATH_WARMUP_QUEUE_MAX && typeof globalThis.d3?.quickselect === "function") {
+      globalThis.d3.quickselect(ranked, POLITICAL_PATH_WARMUP_QUEUE_MAX - 1, 0, ranked.length - 1, compare);
+      ranked.length = POLITICAL_PATH_WARMUP_QUEUE_MAX;
+    }
+    return ranked.sort(compare).slice(0, POLITICAL_PATH_WARMUP_QUEUE_MAX).map(({ item }) => item);
   }
 
-  function runPoliticalPathWarmupSlice(deadline = null) {
+  function runPoliticalPathWarmupSlice(deadline = null, gather = false) {
     const cache = getRenderPassCacheState();
     cache.politicalPathWarmupHandle = null;
     if (
@@ -346,6 +348,13 @@ export function createPoliticalPathCacheOwner(runtimeState, {
       || cache.dirty?.political
     ) {
       cancelPoliticalPathWarmup("warmup-non-idle");
+      return false;
+    }
+    // Never start speculative geometry or scan the spatial index while the
+    // shared page budget is full. Explicit paint and hit testing still build
+    // their own paths on demand.
+    if (resourceBudget.isUnderPressure?.()) {
+      cancelPoliticalPathWarmup("warmup-resource-pressure");
       return false;
     }
     const transform = runtimeState.zoomTransform || globalThis.d3?.zoomIdentity;
@@ -364,6 +373,26 @@ export function createPoliticalPathCacheOwner(runtimeState, {
     ) {
       invalidatePoliticalPathCache("warmup-signature-mismatch");
       return false;
+    }
+    if (gather) {
+      const candidateItems = collectWarmupCandidateItems(transform);
+      if (!Array.isArray(candidateItems)) {
+        cancelPoliticalPathWarmup("warmup-spatial-unavailable");
+        return false;
+      }
+      const handle = getPoliticalPathCacheHandle(transform, { resetIfMismatch: false });
+      const cacheMap = handle.valid && handle.map instanceof Map ? handle.map : null;
+      const queue = candidateItems.filter((item) => item?.id && item?.feature
+        && !isPoliticalFeaturePathEntryCurrent(cacheMap?.get(item.id), item.feature));
+      if (!queue.length) {
+        cancelPoliticalPathWarmup("warmup-complete");
+        return false;
+      }
+      cache.politicalPathWarmupQueue = queue;
+      cache.politicalPathWarmupHandle = scheduleDeferredWork(runPoliticalPathWarmupSlice, {
+        timeout: POLITICAL_PATH_WARMUP_TIMEOUT_MS,
+      });
+      return true;
     }
     if (!Array.isArray(cache.politicalPathWarmupQueue) || !cache.politicalPathWarmupQueue.length) {
       cache.politicalPathWarmupQueue = [];
@@ -392,8 +421,9 @@ export function createPoliticalPathCacheOwner(runtimeState, {
       const nextItem = cache.politicalPathWarmupQueue.shift();
       if (!nextItem?.id || !nextItem?.feature) continue;
       processedCount += 1;
-      if (getGeometryRetentionWeights(nextItem.feature).path > pathCacheBudget) continue;
       if (isPoliticalFeaturePathEntryCurrent(handle.map.get(nextItem.id), nextItem.feature)) continue;
+      const bytes = getGeometryRetentionWeights(nextItem.feature).path;
+      if (bytes > pathCacheBudget || resourceBudget.admitSpeculative?.(bytes).admitted === false) continue;
       const pathEntry = getPoliticalFeaturePathEntry(nextItem.feature, {
         featureId: nextItem.id,
         transform,
@@ -440,30 +470,23 @@ export function createPoliticalPathCacheOwner(runtimeState, {
     ) {
       return false;
     }
+    if (resourceBudget.isUnderPressure?.()) {
+      cancelPoliticalPathWarmup("warmup-resource-pressure");
+      return false;
+    }
     const signature = getPoliticalPathCacheSignature(transform);
-    const candidateItems = collectWarmupCandidateItems(transform);
-    if (!Array.isArray(candidateItems)) {
-      cancelPoliticalPathWarmup("warmup-spatial-unavailable");
-      return false;
-    }
-    const handle = getPoliticalPathCacheHandle(transform, { resetIfMismatch: false });
-    const cacheMap = handle.valid && handle.map instanceof Map ? handle.map : null;
-    const queue = candidateItems.filter((item) => item?.id && item?.feature
-      && !isPoliticalFeaturePathEntryCurrent(cacheMap?.get(item.id), item.feature));
-    if (!queue.length) {
-      cancelPoliticalPathWarmup("warmup-complete");
-      return false;
-    }
     if (cache.politicalPathWarmupHandle) {
       cancelDeferredWork(cache.politicalPathWarmupHandle);
     }
     cache.politicalPathWarmupHandle = null;
-    cache.politicalPathWarmupQueue = queue;
+    cache.politicalPathWarmupQueue = [];
     cache.politicalPathWarmupSignature = signature;
     warmupTransform = cloneZoomTransform(transform);
     warmupViewportSignature = getViewportRenderSignature();
     cache.politicalPathWarmupReason = "scheduled";
-    cache.politicalPathWarmupHandle = scheduleDeferredWork(runPoliticalPathWarmupSlice, {
+    // Candidate selection is optional too. A superseding gesture can cancel
+    // it before the first scan instead of blocking the pass that just committed.
+    cache.politicalPathWarmupHandle = scheduleDeferredWork(deadline => runPoliticalPathWarmupSlice(deadline, true), {
       timeout: POLITICAL_PATH_WARMUP_TIMEOUT_MS,
     });
     return true;

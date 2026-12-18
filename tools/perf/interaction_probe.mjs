@@ -426,9 +426,8 @@ async function readCountryFramebuffer(page, scenarioId, run) {
       const api=globalThis.__scenarioForgeTestApi;
       const {state,renderer}=await api.internals();
       const {scene}=renderer.getPoliticalIdRasterDiagnostics();
-      const {politicalRasterPalettePreview:preview}=state.renderPerfMetrics;
       const colors=Object.values(api.editedFeatureColors());
-      return {first:p.first,last:p.last,max:p.max,count:p.count,correct:colors.length>500&&colors.every(c=>c===color),history:api.history(),preview,revision:state.colorRevision,fail:scene.failure};
+      return {first:p.first,last:p.last,max:p.max,count:p.count,correct:colors.length>500&&colors.every(c=>c===color),history:api.history(),revision:state.colorRevision,fail:scene.failure};
     },color);
     console.log("PIXEL_OBS",JSON.stringify({scenarioId,run,phase,initial,...sample}));
   }
@@ -482,8 +481,8 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
       return {worker, failure:scene.failure, frames:scene.frames, uploads:scene.textureUploads};
     });
     console.log("RESIDENCY",JSON.stringify({scenarioId,run,...diagnostics}));
-    if (run === options.runs && scenarioId === options.scenarios.at(-1)) await compareIdInterpolation(page);
     if (run === options.runs) await readCountryFramebuffer(page,scenarioId,run);
+    if (run === options.runs && scenarioId === options.scenarios.at(-1)) await compareIdInterpolation(page);
     if(diagnostics.failure) invalid.push({route:"scene",invalid:[diagnostics.failure]});
     return {
       scenarioId, run, country, politicalBackend, initialResources, endHeap,
@@ -504,6 +503,9 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
 
 // The drawing programs share one throwaway context. Only each candidate
 // fragment shader differs. Readback and timing below are outside all gestures.
+
+// The drawing programs share one throwaway context. Only each candidate
+// fragment shader differs. Readback and timing below are outside all gestures.
 async function compareIdInterpolation(page) {
   const stats = await page.evaluate(async variants => {
     const {createPoliticalIdRasterGpu} = await import("/js/core/renderer/political_id_raster_gpu.js");
@@ -513,9 +515,10 @@ async function compareIdInterpolation(page) {
     if(!gl)throw Error("No WebGL2 for A/B");
     let refShaders=0;
     const fixture=reference=>new Proxy(gl,{get(target,name){
+      if(name==="getParameter" && reference===null) return key=>key===target.MAX_TEXTURE_SIZE ? 1000 : target.getParameter(key);
       if(name==="shaderSource")return (shader,src)=>{
         if(target.getShaderParameter(shader,target.SHADER_TYPE)===target.FRAGMENT_SHADER){
-          refShaders++;src=reference;
+          refShaders++;if(reference!==null)src=reference;
         }
         target.shaderSource(shader,src);
       };
@@ -583,9 +586,218 @@ async function compareIdInterpolation(page) {
       for(const p of programs)p.dispose();
       canvas.width=0;canvas.height=0;
     }
-  },{"shift":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}","interior":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(uint code) {\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) {\n    color = resolve(texelFetch(codes, ivec2(floor(tilePixel + sampleOffset)), 0).r);\n    return;\n  }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  uint tl = texelFetch(codes, base, 0).r;\n  uint tr = texelFetch(codes, base + ivec2(1, 0), 0).r;\n  uint bl = texelFetch(codes, base + ivec2(0, 1), 0).r;\n  uint br = texelFetch(codes, base + ivec2(1, 1), 0).r;\n  // Most of the map is uniform inside the four-texel footprint. Resolve its\n  // one code once. At boundaries keep bilinear premultiplied RGBA, never IDs.\n  vec4 first = resolve(tl);\n  if (tl == tr && tl == bl && tl == br) {\n    color = first;\n    return;\n  }\n  color = mix(mix(first, resolve(tr), weight.x),\n    mix(resolve(bl), resolve(br), weight.x), weight.y);\n}","edges":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(uint code) {\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) {\n    color = resolve(texelFetch(codes, ivec2(floor(tilePixel + sampleOffset)), 0).r);\n    return;\n  }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  uint tl = texelFetch(codes, base, 0).r;\n  uint tr = texelFetch(codes, base + ivec2(1, 0), 0).r;\n  uint bl = texelFetch(codes, base + ivec2(0, 1), 0).r;\n  uint br = texelFetch(codes, base + ivec2(1, 1), 0).r;\n  if (((tl | tr | bl | br) & 0x80000000u) == 0u) {\n    color = mix(mix(paint(tl), paint(tr), weight.x),\n      mix(paint(bl), paint(br), weight.x), weight.y);\n    return;\n  }\n  color = mix(mix(resolve(tl), resolve(tr), weight.x),\n    mix(resolve(bl), resolve(br), weight.x), weight.y);\n}","exact":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  if (weight.x == 0.0 && weight.y == 0.0) { color = resolve(base); return; }\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}"});
+  },{"previous":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset % uint(width)), int(offset / uint(width)));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}","narrow":null});
   for(const v of stats)console.log("INTERPOLATION",JSON.stringify(v));
   if(stats.some(v=>!v.nonzero||v.differences.some(Boolean)||v.error||v.refShaders!==v.names.length-1))throw Error("GPU interpolation mismatch");
+}
+
+async function traceGestures(page, options, scenarioId) {
+  // Local, disposable headless page. Timings from the profiler are diagnostic only.
+  const session = await page.context().newCDPSession(page);
+  await page.evaluate(async () => {
+    const {state} = await globalThis.__scenarioForgeTestApi.internals();
+    const sampler = globalThis.__interactionSampler;
+    const begin = sampler.begin, finish = sampler.finish;
+    const readStats = () => {
+      const s = state.renderPerfMetrics || {};
+      const frame = state.renderPassCache?.lastFrame || {};
+      return { phase:state.renderPhase, mode:frame.frameMode, total:Math.round(frame.totalMs),
+        passes:Object.entries(frame.timings || {}).filter(([,ms])=>Number.isFinite(ms)&&ms>2).map(([name,ms])=>[name,Math.round(ms)]).sort((a,b)=>b[1]-a[1]).slice(0,6),
+        reason:s.renderBoundaryReasons?.lastScheduledReason, dirty:state.dirtyRevision,
+        deferred:s.politicalPatchOverlayDeferred?.reason,
+        preview:s.politicalPatchOverlayPaint?.renderedCount,
+        hit:s.interactionHitResolvedPath?.targetType, water:state.selectedWaterRegionId, waterPreview:s.brushWaterPreview?.painted, waterMs:Math.round(s.brushWaterPreview?.durationMs),
+        rev:state.colorRevision, pathSize:state.renderPassCache?.politicalPathCache?.size };
+    };
+    let raf, previous, frames, start;
+    sampler.begin = function(kind) {
+      frames = []; start=performance.now(); previous=null;
+      if (kind === "brush" || kind === "zoom" || kind === "pan") {
+        const snapshot = () => {
+          const frame=state.renderPassCache?.lastFrame;
+          const dt=performance.now()-start;
+          if (previous!==frame && frames.length<60) {
+            frames.push({at:Math.round(dt), ...readStats()});
+            previous=frame;
+          }
+          raf=requestAnimationFrame(snapshot);
+        };
+        snapshot();
+      }
+      return begin(kind);
+    };
+    sampler.finish = function() {
+      if(raf) cancelAnimationFrame(raf);
+      return {...finish(), traceFrames:frames};
+    };
+    return true;
+  });
+  await session.send("Profiler.enable");
+  await session.send("Profiler.setSamplingInterval",{interval:1000});
+  const startA = await page.evaluate(()=>performance.now());
+  await session.send("Profiler.start");
+  const startB = await page.evaluate(()=>performance.now());
+  let result;
+  try {
+    const country = options.traceRaster && await measureCountryPaint(page,scenarioId);
+    result = await exerciseRoutes(page, options, scenarioId);
+    if(country){
+      result.country = country;
+      result.samples.push(await wheelAfterPaint(page, options, scenarioId));
+    }
+  }
+  finally {
+    const endA = await page.evaluate(()=>performance.now());
+    const {profile} = await session.send("Profiler.stop");
+    await session.detach();
+    console.log("TRACE_ANCHORS", {startA,startB,endA,cpuMs:(profile.endTime-profile.startTime)/1000});
+    if (result) {
+      const byId=new Map(profile.nodes.map(n=>[n.id,n])), parents=new Map();
+      for (const n of profile.nodes) for(const c of n.children||[]) parents.set(c,n.id);
+      let at = endA - (profile.endTime-profile.startTime)/1000;
+      const samples=profile.samples.map((id,i)=>{let dt=profile.timeDeltas[i]/1000;at+=dt;return {at,dt,id}});
+      const describe = id => {
+        const f=byId.get(id)?.callFrame || {};
+        return (f.functionName || "?")+"@"+(f.url||"").split("/").pop()+":"+(f.lineNumber+1);
+      };
+      function show(row,phase,lo,hi){
+        const charge=new Map(), self=new Map();let used=0;
+        for (const s of samples) {
+          const ms=Math.max(0,Math.min(hi,s.at)-Math.max(lo,s.at-s.dt));if(!ms) continue;
+          used+=ms; self.set(s.id,(self.get(s.id)||0)+ms);
+          for(let id=s.id;id;id=parents.get(id))charge.set(id,(charge.get(id)||0)+ms);
+        }
+        const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([id,ms])=>[describe(id),Math.round(ms)]);
+        console.log("PROFILE",JSON.stringify({scenarioId,route:row.route,backend:options.traceRaster?"auto":"vector",phase,cost:Math.round(used),self:top(self,13),total:top(charge,28)}));
+      }
+      for(const event of result.country?.events || []) {
+        const row={route:event.phase};
+        show(row,"first",event.paintStart,event.paintStart+Math.min(175,event.inputToSettled));
+        if(["repeat","first-country"].includes(event.phase)) show(row,"total",event.paintStart,event.paintStart+event.inputToSettled);
+      }
+      for(const row of result.samples) {
+        if(!["zoom","pan","brush"].includes(row.kind)) continue;
+        if(row.kind === "brush" || row.firstFeedbackMs > 70 || row.route.endsWith("-return")){
+          show(row,"preceding",row.start-180,row.start);
+          if (row.dispatchDelayMs>50) show(row,"dispatch",row.start,row.start+row.dispatchDelayMs);
+          show(row,"first",row.start-12,row.start+row.firstFeedbackMs);
+          console.log("PRESENT",JSON.stringify({scenarioId,route:row.route,backend:options.traceRaster?"auto":"vector",delay:row.firstFeedbackMs,frames:row.traceFrames.slice(0,row.kind==="brush"?30:5)}));
+        }
+        if(row.kind==="brush"||row.route.includes("cross-")||row.route==="below-return") show(row,"settle",row.end,row.end+row.settledMs);
+        if(row.kind==="brush"||row.kind==="pan"||row.route.startsWith("continuous")) show(row,"during",row.start,row.end);
+      }
+    }
+  }
+  return result;
+}
+
+async function verifyBrowserSave(page) {
+  const result = await page.evaluate(async () => {
+    const api = globalThis.__scenarioForgeTestApi;
+    const { state } = await api.internals();
+    let ownerURL = performance.getEntriesByType("resource").map(r=>r.name)
+      .find(u=>new URL(u).pathname.endsWith("/js/core/autosave_manager.js"));
+    if (!ownerURL) ownerURL = new URL("js/core/autosave_manager.js", document.baseURI).href;
+    if (new URL(ownerURL).origin !== location.origin) throw new Error("unexpected module origin");
+    const { startAutosave } = await import(ownerURL);
+    const appState = await import(new URL("state.js",ownerURL).href);
+    if(state!==appState.state || !state.isDirty) throw new Error("Invalid autosave fixture "+JSON.stringify([location.pathname,ownerURL,state===appState.state,state.isDirty]));
+    const stubPage = Object.assign(new EventTarget(),{visibilityState:"hidden"});
+    let writes=0;
+    const manager = startAutosave({page:stubPage,onHistoryChange:()=>writes++});
+    try {
+      const hide=()=>stubPage.dispatchEvent(new Event("visibilitychange"));
+      const before=performance.now();
+      hide();
+      const first=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
+      if(!first?.payload) throw new Error("Missing automatic snapshot");
+      const ready=performance.now();
+      const stored=JSON.parse(await first.payload.text());
+      const matches=JSON.stringify(stored.visualOverrides)===JSON.stringify(state.visualOverrides);
+      const repeated=performance.now();
+      for(let i=0;i<30;i++) hide();
+      const again=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
+      const check=performance.now(), repeatedCount=writes;
+      await manager.saveSnapshot("probe");
+      const snap=(await manager.listHistory()).find(record=>record.note==="probe");
+      if (!snap) throw new Error("Missing manual snapshot");
+      await manager.deleteSnapshot(snap);
+      const deleting=manager.deleteSnapshot(first);
+      hide();
+      await deleting;
+      const final=await manager.listHistory();
+      const ok=final.find(r=>r.scenarioId===state.activeScenarioId);
+      const priorWrites = writes;
+      const { LegendManager } = await import(new URL("legend_manager.js",ownerURL).href);
+      const revision=state.dirtyRevision;
+      const old=LegendManager.getControlState(state);
+      const target={opacity:old.opacity===0.5?0.7:0.5,width:300,xRatio:0.4,yRatio:0.6};
+      LegendManager.updateControlState(state,target);
+      hide();hide();
+      const changed=(await manager.listHistory()).find(r=>r.scenarioId===state.activeScenarioId);
+      const legend=JSON.parse(await changed.payload.text()).legendControl;
+      const legendSaved=Object.entries(target).every(([k,v])=>legend[k]===v)&&revision===state.dirtyRevision&&writes===priorWrites+1;
+      return {writes:priorWrites,legend,legendSaved,repeatedCount,matches, bytes:first.payload.size, ms:Math.round(ready-before),
+        repeatMs:Math.round(check-repeated), repeated:again?.savedAt===first.savedAt,
+        replaced:!!ok && ok.savedAt>=first.savedAt && final.every(r=>r.scenarioId!==snap.scenarioId)};
+    } finally { manager.dispose(); }
+  });
+  console.log("AUTOSAVE_RESULT",JSON.stringify(result));
+  if (!result.legendSaved || !result.matches || !result.replaced || !result.repeated || result.repeatedCount!==1 || result.writes!==5) throw new Error("Autosave regression");
+}
+async function measureVectorTask(browser, options, scenarioId, run, pageErrors) {
+  const [width, height] = options.viewport;
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
+  try {
+    await context.addInitScript(installProbe);
+    await context.addInitScript(() => performance.setResourceTimingBufferSize(3000));
+    const page = await context.newPage();
+    page.on("pageerror", (error) => pageErrors.push(error.message));
+    const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
+    await page.goto(`${options.baseUrl.replace(/\/$/, "")}/app/?default_scenario=${encodeURIComponent(scenarioId)}&runtime_chunk_perf=1&startup_cache=0&render_profile=balanced&startup_interaction=full${query}`, { waitUntil: "domcontentloaded" });
+    await waitUntilSettled(page, scenarioId);
+    if (await page.locator("#scenarioGuidePopover").isVisible()) {
+      await page.locator("#scenarioGuideCloseBtn").click();
+    }
+    const introClose = page.locator(".scenario-intro-card .scenario-intro-close");
+    if (await introClose.isVisible()) await introClose.click();
+    const tailStart = await page.evaluate(() => performance.now());
+    await page.waitForTimeout(options.tailMs);
+    const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
+    await page.evaluate(installInteractionSampler);
+    const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
+    const { samples, pan, zoomSteps, country } = await traceGestures(page, options, scenarioId);
+    const probe = await page.evaluate(() => globalThis.__interactionProbe);
+    if (probe.loafSupported) {
+      for (const sample of samples) {
+        sample.firstFeedbackFrame = firstFeedbackFrame(probe.loafs, sample);
+        if (sample.kind !== "brush" || sample.start == null || sample.end == null) continue;
+        sample.longFrames = summarizeLoafWindow(probe.loafs, sample.start, sample.end + 0.001);
+      }
+    }
+    const politicalBackend = [...new Set(samples.map(sample => sample.backend))].join("/");
+    const drag = summarizeLoafWindow(probe.loafs, pan.start, pan.end + 0.001);
+    const panSettledMs = pan.invalid.length ? null : pan.settledMs;
+    const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
+    const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
+    if(country?.issue.length) invalid.push({route:"country",invalid:country.issue});
+    if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
+    const endHeap=await measureEndHeap(page);
+    await verifyBrowserSave(page);
+    return {
+      scenarioId, run, politicalBackend, initialResources, endHeap,
+      firstFrameMs: probe.firstFramePainted,
+      viewableMs: probe.viewable,
+      editableMs: probe.editable,
+      settledMs: probe.settled,
+      tail: probe.loafSupported ? tail : {}, zoomSettledMs, samples, invalid,
+      drag: { longestFrameMs: pan.invalid.length || !drag.count ? null : drag.maxMs,
+        longFrameCount: pan.invalid.length || !probe.loafSupported ? null : drag.count, wallMs: pan.inputMs },
+      panSettledMs, pageErrors,
+    };
+  } finally {
+    await context.close();
+  }
 }
 
 async function main() {
@@ -640,6 +852,12 @@ async function main() {
         }
       }
       report.scenarios[scenarioId] = aggregateScenario(successfulRuns);
+    }
+    for (const scenarioId of options.scenarios) {
+      const errors=[];
+      const trace = await measureVectorTask(browser,{...options,suite:"full",urlQuery:"political_render_mode=vector",clicks:3},scenarioId,1,errors);
+      console.log("VECTOR_CHECK",JSON.stringify({scenarioId,backend:trace.politicalBackend, errors,invalid:trace.invalid, samples:trace.samples.length,slow:trace.samples.filter(s=>s.firstFeedbackMs>70).map(s=>[s.route,Math.round(s.firstFeedbackMs),Math.round(s.dispatchDelayMs)]),end:trace.samples.at(-1)?.resources}));
+      if(trace.invalid.length || errors.length || trace.politicalBackend!=="vector")process.exitCode=1;
     }
   } finally {
     await browser.close();
