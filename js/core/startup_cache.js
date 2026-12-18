@@ -340,6 +340,15 @@ export function createSerializableStartupLocalizationPayload({ locales = null, g
   };
 }
 
+// Published arc tables are immutable. IndexedDB snapshots them on put(), so
+// copying the same coordinate tree while assembling the record doubles the
+// transient cost. Feature properties and other mutable metadata stay isolated.
+function snapshotStartupTopology(topology) {
+  if (topology?.type !== "Topology" || !Array.isArray(topology.arcs)) return clonePlainObject(topology);
+  const { arcs, ...metadata } = topology;
+  return { ...clonePlainObject(metadata), arcs };
+}
+
 export function createSerializableStartupScenarioBootstrapCorePayload({
   manifest = null,
   bundleLevel = "bootstrap",
@@ -359,7 +368,7 @@ export function createSerializableStartupScenarioBootstrapCorePayload({
     countriesPayload: clonePlainObject(countriesPayload),
     ownersPayload: compactIndexedTagAssignmentPayload(ownersPayload, featureIds, "owners"),
     coresPayload: compactIndexedCoreAssignmentPayload(coresPayload, featureIds),
-    runtimeTopologyPayload: clonePlainObject(runtimeTopologyPayload),
+    runtimeTopologyPayload: snapshotStartupTopology(runtimeTopologyPayload),
     runtimePoliticalMeta: compactRuntimePoliticalMeta(runtimePoliticalMeta),
     source: clonePlainObject(source),
   };

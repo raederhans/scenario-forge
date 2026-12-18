@@ -185,6 +185,7 @@ function createScenarioBundleRuntimeController({
           await ensureScenarioChunkRegistryLoaded(bundle, { d3Client });
         }
         state.scenarioBundleCacheById[targetId] = bundle;
+        retainBundleInCache(targetId);
         recordScenarioPerfMetric(
           "loadScenarioBundle",
           (globalThis.performance?.now ? globalThis.performance.now() : Date.now()) - loadStartedAt,

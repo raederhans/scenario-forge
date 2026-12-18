@@ -56,8 +56,13 @@ export function startAutosave({
   let idle;
   let recoveryPromptShown = false;
   let pending = Promise.resolve();
+  let lastAuto = null;
+  let queuedAuto = null;
 
   function useStorage(operation) {
+    // Reads, manual snapshots, recovery and deletes must observe the order in
+    // which they were requested. Only adjacent automatic writes can merge.
+    queuedAuto = null;
     const result = pending.then(operation);
     pending = result.catch(() => undefined);
     return result;
@@ -81,9 +86,29 @@ export function startAutosave({
 
   function save() {
     if (!state.isDirty) return;
+    // Camera motion can change the saved view without marking a paint edit.
+    // Keep only the small stamp after a successful save, never the Blob.
+    const key = JSON.stringify([state.activeScenarioId, state.sceneGeneration, state.dirtyRevision,
+      state.projectName, state.projectFileStem, callRuntimeHook(state, "captureProjectViewFn")]);
+    if (lastAuto?.key === key) return;
     const record = buildRecord("auto");
     if (record.payload.size > 64 * 1024 * 1024) return;
-    return useStorage(() => storage.put(record)).then(onHistoryChange, () => {});
+    const stamp = { key, scenarioId: record.scenarioId, savedAt: record.savedAt };
+    lastAuto = stamp;
+    if (queuedAuto?.record.scenarioId === record.scenarioId) {
+      queuedAuto.record = record;
+      queuedAuto.stamp = stamp;
+      return;
+    }
+    const slot = { record, stamp };
+    const write = useStorage(() => {
+      if (queuedAuto === slot) queuedAuto = null;
+      return storage.put(slot.record);
+    });
+    queuedAuto = slot;
+    return write.then(onHistoryChange, () => {
+      if (lastAuto === slot.stamp) lastAuto = null;
+    });
   }
 
   function saveSnapshot(note) {
@@ -105,6 +130,7 @@ export function startAutosave({
   const unsubscribe = subscribeChanges(({ domains, dirtyReason }) => {
     if (!domains.includes("dirty") || dirtyReason === undefined) return;
     cancelScheduled();
+    lastAuto = null;
     if (state.isDirty) schedule();
     else if (dirtyReason === "project-export") {
       const id = state.activeScenarioId || "";
@@ -119,14 +145,20 @@ export function startAutosave({
   page.addEventListener("visibilitychange", onVisibilityChange);
   if (state.isDirty) schedule();
 
+  function forgetAuto(record) {
+    if (lastAuto?.scenarioId === record.scenarioId && lastAuto.savedAt === record.savedAt) lastAuto = null;
+  }
+
   async function readRecords() {
     const now = Date.now();
     const history = [];
     await useStorage(() => storage.edit((records, store) => {
       for (const record of records) {
         const type = record.type || (record.deferred ? "deferred" : "auto");
-        if (type !== "manual" && now - record.savedAt > WEEK) store.delete(record.scenarioId);
-        else history.push({ ...record, type });
+        if (type !== "manual" && now - record.savedAt > WEEK) {
+          store.delete(record.scenarioId);
+          forgetAuto(record);
+        } else history.push({ ...record, type });
       }
     }));
     return history.sort((a, b) => b.savedAt - a.savedAt);
@@ -146,6 +178,7 @@ export function startAutosave({
     return useStorage(() => storage.edit((records, store) => {
       if (records.some(item => item.scenarioId === record.scenarioId && item.savedAt === record.savedAt)) {
         store.delete(record.scenarioId);
+        forgetAuto(record);
       }
     })).then(onHistoryChange);
   }
@@ -168,6 +201,7 @@ export function startAutosave({
         const prefix = `${item.scenarioId}@`;
         store.put({ ...item, type: "deferred", scenarioId: prefix + item.savedAt, deferred: true });
         store.delete(item.scenarioId);
+        forgetAuto(item);
         const previous = records.filter(record => record.deferred &&
           record.scenarioId === prefix + record.savedAt);
         for (const old of previous.sort((a, b) => b.savedAt - a.savedAt).slice(2)) store.delete(old.scenarioId);

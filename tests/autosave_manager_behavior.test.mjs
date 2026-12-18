@@ -4,6 +4,7 @@ import { setImmediate as nextTurn } from "node:timers/promises";
 import { startAutosave } from "../js/core/autosave_manager.js";
 import { clearDirty, markDirty } from "../js/core/dirty_state.js";
 import { state } from "../js/core/state.js";
+import { registerOwnedRuntimeHook } from "../js/core/state/index.js";
 
 const NOW = Date.UTC(2026, 10, 20);
 
@@ -95,4 +96,90 @@ test("oversized UTF-8 payload leaves the previous snapshot intact", async t => {
   await nextTurn();
   assert.equal(storage.put.mock.callCount(), 0);
   assert.equal(records.get("1936"), previous);
+});
+
+function hide(page) {
+  page.visibilityState = "hidden";
+  page.dispatchEvent(new Event("visibilitychange"));
+}
+
+test("hiding repeatedly does not serialize or write an unchanged autosave and deletion permits a new one", async t => {
+  const { page, storage, records, manager } = setup(t);
+  let serializations = 0;
+  state.customPresets = { toJSON() { serializations++; return { first: "#123456" }; } };
+  markDirty("paint");
+  t.mock.timers.tick(30_000);
+  hide(page);
+  hide(page);
+  await nextTurn();
+  hide(page);
+  await nextTurn();
+  assert.equal(serializations, 1);
+  assert.equal(storage.put.mock.callCount(), 1);
+  await manager.deleteSnapshot(records.get("1936"));
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 2);
+  assert.equal(records.size, 1);
+});
+
+test("a slow disk retains the in-flight write and the latest pending edit, without merging different scenarios", async t => {
+  const { page, storage, records } = setup(t);
+  let finish;
+  storage.put.mock.mockImplementationOnce(record => new Promise(resolve => {
+    finish = () => { records.set(record.scenarioId, record); resolve(); };
+  }));
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  for (let n = 1; n <= 8; n++) {
+    state.customPresets = { name: String(n) };
+    markDirty("paint");
+    hide(page);
+  }
+  state.activeScenarioId = "tno_1962";
+  state.customPresets = { name: "tno" };
+  markDirty("paint");
+  hide(page);
+  assert.equal(storage.put.mock.callCount(), 1);
+  finish();
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 3);
+  assert.equal(JSON.parse(await records.get("1936").payload.text()).customPresets.name, "8");
+  assert.equal(JSON.parse(await records.get("tno_1962").payload.text()).customPresets.name, "tno");
+});
+
+test("failed autosave retries on hide, and an ordered read still sees the preceding save", async t => {
+  const { page, storage, manager, records } = setup(t);
+  storage.put.mock.mockImplementationOnce(() => Promise.reject(new Error("quota exceeded")));
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  assert.equal(records.size, 0);
+  hide(page);
+  const reading = manager.listHistory();
+  state.customPresets = { after: "#345678" };
+  markDirty("edit");
+  hide(page);
+  const history = await reading;
+  assert.deepEqual(JSON.parse(await history[0].payload.text()).customPresets, {});
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 3);
+  assert.deepEqual(JSON.parse(await records.get("1936").payload.text()).customPresets, state.customPresets);
+});
+
+test("a camera change can refresh a dirty autosave without another edit", async t => {
+  const { page, storage, records } = setup(t);
+  let zoom = 1;
+  t.after(registerOwnedRuntimeHook(state, "captureProjectViewFn", () => ({ zoom })));
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  zoom = 2;
+  hide(page);
+  await nextTurn();
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 2);
+  assert.equal(JSON.parse(await records.get("1936").payload.text()).viewState.zoom, 2);
 });

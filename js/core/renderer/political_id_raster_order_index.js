@@ -35,3 +35,27 @@ export function updatePoliticalIdRasterOrder(index, foregroundIds) {
   if (!dirtyBounds.length) return { index: { ...index, foregroundIds }, dirtyBounds };
   return { index: { ...index, entryById, foregroundIds }, entries: Object.freeze(entries), dirtyBounds };
 }
+
+// Source checks run on every camera update, tile completion and GPU publication.
+// The order only depends on membership. Preserve the immutable snapshot across
+// palette changes and never sort or embed project-sized lists in frame keys.
+export function createPoliticalForegroundReader(hasColor) {
+  let previous = null;
+  let ids = Object.freeze([]);
+  return function readForeground(overrides, colorRevision, pending) {
+    // Paint and undo publish a new color revision. Each transaction replaces
+    // the pending set, then only removes members as their pixels are published.
+    const pendingSize = pending?.size || 0;
+    if (previous && previous.overrides === overrides && previous.colorRevision === colorRevision
+      && previous.pending === pending && previous.pendingSize === pendingSize) return ids;
+    const members = new Set(pending || []);
+    for (const id of Object.keys(overrides || {})) {
+      if (!members.has(id) && hasColor(overrides[id])) members.add(id);
+    }
+    if (members.size !== ids.length || !ids.every(id => members.has(id))) {
+      ids = Object.freeze([...members]);
+    }
+    previous = { overrides, colorRevision, pending, pendingSize };
+    return ids;
+  };
+}
