@@ -264,7 +264,21 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
     await page.evaluate(installInteractionSampler);
     const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
-    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
+    await page.evaluate(() => {
+      globalThis.__wheelEvidence = [];
+      globalThis.addEventListener("wheel", e => {
+        const { x, y, k } = globalThis.__interactionSampler.camera();
+        globalThis.__wheelEvidence.push({ x, y, k, delta: e.deltaY, mode: e.deltaMode, mouse: [e.clientX,e.clientY], target: e.target.tagName, dpr: devicePixelRatio });
+      }, true);
+    });
+    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId).catch(async error => {
+      console.log("ROUTE_FAILURE", error.stack);
+      console.log("WHEEL_OBSERVATIONS", JSON.stringify(await page.evaluate(() => ({
+        view: globalThis.__interactionSampler.camera(), phase: globalThis.__interactionSampler.phase,
+        events: globalThis.__wheelEvidence, feedback: globalThis.__interactionSampler.lastWheelPresented,
+      }))));
+      throw error;
+    });
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
@@ -296,7 +310,7 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
 }
 
 async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "3"]);
+  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "1"]);
   if (options.help) {
     console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
