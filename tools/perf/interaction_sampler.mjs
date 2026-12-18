@@ -58,7 +58,10 @@ export async function installInteractionSampler() {
     const cameraGesture = kind === "zoom" || kind === "pan";
     const eventType = { zoom: "wheel", click: "click", hover: "pointermove" }[kind] || "pointerdown";
     const input = event => {
-      start ??= event.timeStamp;
+      if (start === null) {
+        start = event.timeStamp;
+        first.dispatch = performance.now();
+      }
       if (event.type === "wheel") wheel.push({ time: event.timeStamp, view: viewport() });
       if (event.type !== "pointerdown") end = event.timeStamp;
     };
@@ -149,7 +152,7 @@ export async function installInteractionSampler() {
       if (ledger && ledger !== previousLedger) ledgers.push(ledger);
       return {
         kind, start, end, overflow, firstFeedbackMs: elapsed(first.feedback),
-        inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
+        dispatchDelayMs: elapsed(first.dispatch), inputMs: elapsed(end), settledMs: elapsed(performance.now(), end),
         hitMs, feedbackSource: first.source ?? null,
         selectionQueryMs: fresh.selectionShapeQueryMs?.durationMs ?? null,
         sidebarMs: elapsed(first.sidebar), releaseToSelectionMs: elapsed(first.selection, end),

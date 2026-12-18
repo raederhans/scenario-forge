@@ -33,7 +33,6 @@ import { resolveWaterRegionOverride } from "./renderer/water_region_color.js";
 import { getMapDataBoundary } from "./map_data_boundary.js";
 import { getEffectiveCountryMembership, getEffectiveCountryMembershipRevision, getSelectableCountry } from "./effective_country_membership.js";
 import { coversViewport, getSurfaceCoverage, intersectCoverage, transformCoverage } from "./renderer/cached_surface_coverage.js";
-import { applyFeaturePaintState } from "./state/color_state.js";
 import { commitFeaturePaint } from "./feature_paint_commands.js";
 import { clearInspectorSelectionState, pushRecentColorState, selectInspectorCountryState, selectInspectorGroupState, selectInspectorFeatureState } from "./state/actions/editor_input_actions.js";
 import { commitChange } from "./state/changes.js";
@@ -7396,28 +7395,6 @@ function normalizeFeatureOverrideTargetIds(targetIds) {
     .filter(Boolean)));
 }
 
-function applyFeatureVisualOverrideTransaction(targetIds, selectedColor, {
-  remove = false,
-  defaultColor = LAND_FILL_COLOR,
-  renderNow = false,
-  inputStartedAt = 0,
-  inputLabel = "",
-  coalescePatchPreview = false,
-} = {}) {
-  const resolvedIds = normalizeFeatureOverrideTargetIds(targetIds);
-  if (!resolvedIds.length) return [];
-  // Brush hits update paint and preview here; the stroke owner commits history.
-  applyFeaturePaintState(runtimeState, resolvedIds,
-    remove ? null : getSafeCanvasColor(selectedColor, defaultColor), { remove });
-  refreshResolvedColorsForFeatures(resolvedIds, {
-    renderNow,
-    inputStartedAt,
-    inputLabel,
-    coalescePatchPreview,
-  });
-  return resolvedIds;
-}
-
 function commitVisualFeaturePaint(targetIds, color, { kind, dirtyReason = kind, gesture = null, inputStartedAt = 0 } = {}) {
   return commitFeaturePaint([{ ids: targetIds, color }], {
     kind: String(kind || "interaction"),
@@ -12946,7 +12923,10 @@ function composeBrushInteractionSessionOwner() {
     handlePhysicalIntensityPointerDown,
     handlePhysicalIntensityPointerMove,
     isBrushNavigationModifier,
-    applyBrushHit,
+    resolveBrushLandIds,
+    getBrushLandColor: () => getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR),
+    getBrushWaterColor: id => getSafeCanvasColor(runtimeState.selectedColor, getWaterRegionDefaultFillColorById(id)),
+    refreshResolvedColorsForFeatures,
     hasLandPreview: (session) => {
       if (isPoliticalIdRasterSelected() || !hasPendingPoliticalColorEdit()) return false;
       if (brushPatchPreviewFrame !== null && session === brushPatchPreviewSession) return true;
@@ -12968,72 +12948,13 @@ const {
   handleBrushPointerMove,
 } = composeBrushInteractionSessionOwner();
 
-function mergeHistorySnapshot(target, snapshot) {
-  if (!snapshot || typeof snapshot !== "object") return;
-  Object.entries(snapshot).forEach(([section, patch]) => {
-    if (!patch || typeof patch !== "object") return;
-    target[section] = target[section] || {};
-    for (const [key, value] of Object.entries(patch)) {
-      if (!Object.hasOwn(target[section], key)) target[section][key] = value;
-    }
-  });
-}
-
-function applyBrushHit(hit) {
-  if (!hit?.id) return false;
-  if (hit.targetType === "special") {
-    const specialId = String(hit.id || "").trim();
-    if (!specialId || brushSession.visitedSpecialRegionIds.has(specialId)) return false;
-    return false;
-  }
-  if (hit.targetType === "water") {
-    const waterId = String(hit.id || "").trim();
-    if (!waterId || brushSession.visitedWaterRegionIds.has(waterId)) return false;
-    if (runtimeState.currentTool === "eyedropper") return false;
-    mergeHistorySnapshot(brushSession.before, captureHistoryState({ waterRegionIds: [waterId] }));
-    brushSession.visitedWaterRegionIds.add(waterId);
-    brushSession.affectedWaterRegionIds.add(waterId);
-    if (runtimeState.currentTool === "eraser") {
-      delete runtimeState.waterRegionOverrides[waterId];
-    } else {
-      runtimeState.waterRegionOverrides[waterId] = getSafeCanvasColor(
-        runtimeState.selectedColor,
-        getWaterRegionDefaultFillColorById(waterId)
-      );
-    }
-    runtimeState.selectedWaterRegionId = waterId;
-    brushSession.changed = true;
-    return true;
-  }
+function resolveBrushLandIds(hit) {
   const feature = runtimeState.landIndex.get(hit.id);
-  if (!feature) return false;
-  const id = hit.id;
+  if (!feature) return [];
   const countryCode = hit.countryCode || getFeatureCountryCodeNormalized(feature);
-  if (!requestLeafDetailPromotion(countryCode, { announce: true })) {
-    return false;
-  }
-  const targetIds = resolveInteractionTargetIds(feature, id);
-  const selectedColor = getSafeCanvasColor(runtimeState.selectedColor, LAND_FILL_COLOR);
-
-  if (runtimeState.currentTool === "eyedropper") return false;
-  const paintIds = runtimeState.currentTool === "eraser" ? targetIds : getFillTargetPolicy().unprotectedIds(targetIds);
-  const freshIds = paintIds.filter((targetId) => !brushSession.visitedFeatureIds.has(targetId));
-  if (!freshIds.length) return false;
-  mergeHistorySnapshot(brushSession.before, captureHistoryState({ featureIds: freshIds }));
-  freshIds.forEach((targetId) => {
-    brushSession.visitedFeatureIds.add(targetId);
-    brushSession.affectedFeatureIds.add(targetId);
-  });
-  const remove = runtimeState.currentTool === "eraser";
-  applyFeatureVisualOverrideTransaction(freshIds, remove ? null : selectedColor, {
-    remove,
-    inputStartedAt: brushSession.patchPreviewStarted ? 0 : brushSession.inputStartedAt,
-    inputLabel: remove ? "brush-erase-feature-color" : "brush-fill-feature-color",
-    coalescePatchPreview: brushSession.patchPreviewStarted === true,
-  });
-  brushSession.patchPreviewStarted = true;
-  brushSession.changed = true;
-  return true;
+  if (!requestLeafDetailPromotion(countryCode, { announce: true })) return [];
+  const ids = resolveInteractionTargetIds(feature, hit.id);
+  return runtimeState.currentTool === "eraser" ? ids : getFillTargetPolicy().unprotectedIds(ids);
 }
 
 async function handleClick(event, interactionContext = null) {

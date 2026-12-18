@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseArgs, distribution, aggregateRoutes, aggregateScenario, buildMarkdownTable } from "../tools/perf/interaction_probe.mjs";
+import { parseArgs, distribution, aggregateRoutes, aggregateScenario, buildMarkdownTable, firstFeedbackFrame, measureEndHeap } from "../tools/perf/interaction_probe.mjs";
 import { invalidReasons } from "../tools/perf/interaction_routes.mjs";
 import { installInteractionSampler } from "../tools/perf/interaction_sampler.mjs";
 
@@ -204,12 +204,38 @@ test("memory summaries keep reported estimates separate from heap and ignore inv
     estimatedBytes: 20 * mib, peakEstimatedBytes: 35 * mib, categories: { bitmaps: 12 * mib },
     reportedJsHeapBytes: 64 * mib,
   } };
-  const run = { initialResources: { estimatedBytes: 18 * mib }, samples: [sample], drag: {}, tail: {}, zoomSettledMs: [] };
+  const run = { initialResources: { estimatedBytes: 18 * mib }, endHeap: { after: { usedSize: 29 * mib } },
+    samples: [sample], drag: {}, tail: {}, zoomSettledMs: [] };
   const other = { ...run, initialResources: { estimatedBytes: 999 * mib } };
   const values = aggregateScenario([run, { ...other, warmup: true }, { ...other, invalid: [{}] }]);
   assert.deepEqual(values.resources, {
     initialEstimatedBytes: 18 * mib, peakEstimatedBytes: 35 * mib, finalEstimatedBytes: 20 * mib,
     finalBitmapBytes: 12 * mib, finalGpuTextureBytes: null, finalReportedJsHeapBytes: 64 * mib,
+    afterGcJsHeapBytes: 29 * mib,
   });
-  assert.ok(buildMarkdownTable({ scenarios: { demo: values } }).includes("| demo | 18.0 | 35.0 | 20.0 | 12.0 | — | 64.0 |"));
+  assert.ok(buildMarkdownTable({ scenarios: { demo: values } }).includes("| demo | 18.0 | 35.0 | 20.0 | 12.0 | — | 64.0 | 29.0 |"));
+});
+
+test("feedback diagnostics clip overlapping frames and exclude work after first feedback", () => {
+  const sample = { start: 100, firstFeedbackMs: 140, route: "pan", invalid: [], dispatchDelayMs: 20 };
+  const frames = [{ start: 0, duration: 170, top: "first" }, { start: 180, duration: 500, top: "second" }];
+  sample.firstFeedbackFrame = firstFeedbackFrame(frames, sample);
+  assert.deepEqual(sample.firstFeedbackFrame, { ...frames[0], overlapMs: 70 });
+  assert.equal(firstFeedbackFrame(frames, { start: 700, firstFeedbackMs: 130 }), null);
+  const run = { scenarioId: "demo", run: 1, samples: [sample] };
+  const report = buildMarkdownTable({ scenarios: {}, runs: [run, { ...run, warmup: true, run: 2 }] });
+  assert.ok(report.includes("| demo | 1 | pan | 140 ms | 20 ms | 70 ms | first |"));
+  assert.equal(report.includes("| demo | 2 |"), false);
+});
+
+test("end-of-run collection measures a separate page heap and detaches even on failure", async () => {
+  const calls = [];
+  const session = { send: async name => { calls.push(name); return { usedSize: calls.length }; },
+    detach: async () => { calls.push("detach"); } };
+  const page = { context: () => ({ newCDPSession: async () => session }), requestGC: async () => { calls.push("gc"); } };
+  assert.deepEqual(await measureEndHeap(page), { before: { usedSize: 1 }, after: { usedSize: 3 } });
+  assert.deepEqual(calls, ["Runtime.getHeapUsage", "gc", "Runtime.getHeapUsage", "detach"]);
+  page.requestGC = async () => { throw new Error("unsupported"); };
+  assert.equal(await measureEndHeap(page), null);
+  assert.equal(calls.at(-1), "detach");
 });

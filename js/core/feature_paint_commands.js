@@ -27,7 +27,11 @@ export function commitFeaturePaint(batches, {
   // bulk sidebar edits skip it, and neither path creates empty history entries.
   if (!recordUnchanged && !changed) return { featureIds, changed };
 
-  refresh(featureIds);
+  // Keep the complete selection in the result, but avoid resolving colors,
+  // labels and paths again for every already-matching parcel in a mixed fill.
+  const refreshIds = changed > 0 && changed < featureIds.length
+    ? featureIds.filter(id => before[id] !== after[id]) : featureIds;
+  refresh(refreshIds);
   markDirty(dirtyReason);
   if (changed) pushHistoryEntry({
     kind,

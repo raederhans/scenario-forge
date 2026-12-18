@@ -68,6 +68,20 @@ export function summarizeLoafWindow(entries, start, end) {
   };
 }
 
+// A long frame can start before the input entered the event queue. Only
+// count the overlap with the wait for first feedback. Its top script is a
+// diagnostic lead, not necessarily the cause of the entire delay.
+export function firstFeedbackFrame(entries, { start, firstFeedbackMs }) {
+  if (!Number.isFinite(start) || !(firstFeedbackMs > 0)) return null;
+  let frame = null;
+  for (const entry of entries) {
+    const overlapMs = Math.min(start + firstFeedbackMs, entry.start + entry.duration)
+      - Math.max(start, entry.start);
+    if (overlapMs > (frame?.overlapMs ?? 0)) frame = { ...entry, overlapMs };
+  }
+  return frame;
+}
+
 function median(values) {
   const sorted = values.filter((value) => value != null).sort((a, b) => a - b);
   if (!sorted.length) return null;
@@ -132,6 +146,7 @@ export function aggregateScenario(runs) {
       finalBitmapBytes: median(final.map(sample => sample.categories?.bitmaps)),
       finalGpuTextureBytes: median(final.map(sample => sample.categories?.gpuTextures)),
       finalReportedJsHeapBytes: median(final.map(sample => sample.reportedJsHeapBytes)),
+      afterGcJsHeapBytes: median(measured.map(run => run.endHeap?.after?.usedSize)),
     };
   }
   return aggregate;
@@ -159,12 +174,26 @@ export function buildMarkdownTable(report) {
   if (measured.length) {
     const mib = bytes => bytes == null ? "—" : (bytes / 1048576).toFixed(1);
     lines.push("", "资源用量（MiB，各轮中位数）。峰值含启动阶段。位图和纹理为应用估算，JS 堆为浏览器单独报告的近似值。各列不可相加。",
-      "", "| 剧本 | 操作前估算 | 累计峰值估算 | 结束估算 | 结束位图 | 结束 GPU 纹理 | 结束 JS 堆 |",
-      "| --- | --- | --- | --- | --- | --- | --- |");
+      "所有操作结束后单独请求垃圾回收，再读取主页面 V8 堆。此值不包含独立工作线程或显存。",
+      "", "| 剧本 | 操作前估算 | 累计峰值估算 | 结束估算 | 结束位图 | 结束 GPU 纹理 | 结束 JS 堆 | 回收后主页面堆 |",
+      "| --- | --- | --- | --- | --- | --- | --- | --- |");
     for (const [id, { resources: r }] of measured) {
       const row = [r.initialEstimatedBytes, r.peakEstimatedBytes, r.finalEstimatedBytes,
-        r.finalBitmapBytes, r.finalGpuTextureBytes, r.finalReportedJsHeapBytes];
+        r.finalBitmapBytes, r.finalGpuTextureBytes, r.finalReportedJsHeapBytes, r.afterGcJsHeapBytes];
       lines.push(`| ${id} | ${row.map(mib).join(" | ")} |`);
+    }
+  }
+  const slow = (report.runs || []).filter(run => !run.warmup && !run.error && !run.pageErrors?.length)
+    .flatMap(run => run.samples.filter(sample => !sample.invalid.length && sample.firstFeedbackMs >= 100)
+      .map(sample => ({ id: run.scenarioId, run: run.run, sample })))
+    .sort((a, b) => b.sample.firstFeedbackMs - a.sample.firstFeedbackMs).slice(0, 10);
+  if (slow.length) {
+    lines.push("", "首反馈耗时最长的操作（至少 100 ms）。重叠长帧中的脚本仅用于定位。",
+      "", "| 剧本 | 轮次 | 操作 | 首反馈 | 分派等待 | 最长重叠 | 帧内最耗时脚本 |",
+      "| --- | --- | --- | --- | --- | --- | --- |");
+    for (const { id, run, sample: s } of slow) {
+      const frame = s.firstFeedbackFrame;
+      lines.push(`| ${id} | ${run} | ${s.route} | ${time(s.firstFeedbackMs, true)} | ${time(s.dispatchDelayMs, true)} | ${time(frame?.overlapMs, true)} | ${frame?.top || "—"} |`);
     }
   }
   return lines.join("\n");
@@ -198,6 +227,23 @@ function installProbe() {
   setTimeout(poll, 50);
 }
 
+// This runs only at the end of a disposable Chromium context, once all
+// gesture timings and resource samples have been captured.
+export async function measureEndHeap(page) {
+  let session;
+  try {
+    session = await page.context().newCDPSession(page);
+    const before = await session.send("Runtime.getHeapUsage");
+    await page.requestGC();
+    const after = await session.send("Runtime.getHeapUsage");
+    return { before, after };
+  } catch {
+    return null;
+  } finally {
+    await session?.detach().catch(() => {});
+  }
+}
+
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
   const [width, height] = options.viewport;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
@@ -222,6 +268,7 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
+        sample.firstFeedbackFrame = firstFeedbackFrame(probe.loafs, sample);
         if (sample.kind !== "brush" || sample.start == null || sample.end == null) continue;
         sample.longFrames = summarizeLoafWindow(probe.loafs, sample.start, sample.end + 0.001);
       }
@@ -233,7 +280,7 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
     if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
     return {
-      scenarioId, run, politicalBackend, initialResources,
+      scenarioId, run, politicalBackend, initialResources, endHeap: await measureEndHeap(page),
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,

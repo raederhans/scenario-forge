@@ -80,7 +80,10 @@ test("mixed batches validate all final colors and IDs before the first write", t
 test("a mostly unchanged fill records just the changed parcels", t => {
   const h = prepare(t, { a: "#aabbcc", c: "#223344" });
   const edits = [{ ids: ["a", "b"], color: "#ABC" }, { ids: ["c", "d"], color: null }];
-  assert.deepEqual(commitFeaturePaint(edits, h.options), { featureIds: ["a", "b", "c", "d"], changed: 2 });
+  let refreshed;
+  const result = commitFeaturePaint(edits, { ...h.options, refresh: ids => { refreshed = ids; } });
+  assert.deepEqual(result, { featureIds: ["a", "b", "c", "d"], changed: 2 });
+  assert.deepEqual(refreshed, ["b", "c"]);
   assert.deepEqual(state.historyPast[0].before.visualOverrides, { b: null, c: "#223344" });
   assert.deepEqual(state.historyPast[0].after.visualOverrides, { b: "#aabbcc", c: null });
 });
@@ -103,3 +106,19 @@ for (const onlyUnpainted of [false, true]) {
     assert.deepEqual(state.historyPast[0].after.visualOverrides, { a: gesture.color, b: gesture.color });
   });
 }
+
+test("one changed parcel in a large fill only refreshes that parcel", t => {
+  const ids = Array.from({ length: 10_000 }, (_, i) => String(i + 1));
+  const overrides = Object.fromEntries(ids.map(id => [id, "#aabbcc"]));
+  delete overrides["2701"];
+  const h = prepare(t, overrides);
+  const refreshed = [];
+  const result = commitFeaturePaint([{ ids, color: "#abc" }], {
+    ...h.options, recordUnchanged: true, refresh: targets => refreshed.push(...targets),
+  });
+  assert.deepEqual(refreshed, ["2701"]);
+  assert.equal(result.featureIds.length, ids.length);
+  assert.equal(result.changed, 1);
+  assert.deepEqual(state.historyPast[0].before.visualOverrides, { 2701: null });
+  assert.deepEqual(state.historyPast[0].after.visualOverrides, { 2701: "#aabbcc" });
+});

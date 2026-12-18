@@ -31,7 +31,10 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   handlePhysicalIntensityPointerDown,
   handlePhysicalIntensityPointerMove,
   isBrushNavigationModifier,
-  applyBrushHit,
+  resolveBrushLandIds,
+  getBrushLandColor,
+  getBrushWaterColor,
+  refreshResolvedColorsForFeatures,
   hasLandPreview = () => false,
   requestInteractionRender,
 }) {
@@ -47,9 +50,6 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       startY: Number(event?.clientY || 0),
       lastX: Number(event.clientX || 0),
       lastY: Number(event.clientY || 0),
-      visitedFeatureIds: new Set(),
-      visitedWaterRegionIds: new Set(),
-      visitedSpecialRegionIds: new Set(),
       affectedFeatureIds: new Set(),
       affectedWaterRegionIds: new Set(),
       affectedSpecialRegionIds: new Set(),
@@ -180,6 +180,37 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     }
   }
 
+  // All samples in one pointer event share the same tool and paint policy.
+  // Keep every geographic hit, then publish the new colors once, synchronously.
+  function applyBrushSamples(session, land, water) {
+    const featureIds = [...land], waterRegionIds = [...water];
+    const before = captureHistoryState({ featureIds, waterRegionIds });
+    const remove = runtimeState.currentTool === "eraser";
+    if (featureIds.length) {
+      applyFeaturePaintState(runtimeState, featureIds, remove ? null : getBrushLandColor(), { remove });
+      Object.assign(session.before.visualOverrides ||= {}, before.visualOverrides);
+      for (const id of featureIds) session.affectedFeatureIds.add(id);
+    }
+    if (waterRegionIds.length) {
+      Object.assign(session.before.waterRegionOverrides ||= {}, before.waterRegionOverrides);
+      for (const id of waterRegionIds) {
+        if (remove) delete runtimeState.waterRegionOverrides[id];
+        else runtimeState.waterRegionOverrides[id] = getBrushWaterColor(id);
+        runtimeState.selectedWaterRegionId = id;
+        session.affectedWaterRegionIds.add(id);
+      }
+    }
+    session.changed = true;
+    if (featureIds.length) {
+      refreshResolvedColorsForFeatures(featureIds, {
+        inputStartedAt: session.patchPreviewStarted ? 0 : session.inputStartedAt,
+        inputLabel: remove ? "brush-erase-feature-color" : "brush-fill-feature-color",
+        coalescePatchPreview: session.patchPreviewStarted === true,
+      });
+      session.patchPreviewStarted = true;
+    }
+  }
+
   function handleBrushPointerMove(event) {
     if (runtimeState.divisionEditor?.active || isMapPointPickActive(runtimeState) || runtimeState.startupReadonly) {
       return;
@@ -215,13 +246,22 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       const beyondThreshold = point => Math.hypot(point.clientX - brushSession.startX, point.clientY - brushSession.startY) > 3;
       if (!beyondThreshold(event) && !samples.some(beyondThreshold)) return;
     }
-    const waterCount = brushSession.affectedWaterRegionIds.size;
+    const land = new Set(), water = new Set();
     let remaining = 64;
-    let changed = false;
     function paint(point) {
-      const hit = getHitFromEvent(point, { enableSnap: false, snapPx: 0, eventType: "brush" });
-      if (hit?.id && applyBrushHit(hit)) changed = true;
       remaining--;
+      const hit = getHitFromEvent(point, { enableSnap: false, snapPx: 0, eventType: "brush" });
+      if (!hit?.id || hit.targetType === "special") return;
+      if (hit.targetType === "water") {
+        const id = String(hit.id).trim();
+        if (id && !brushSession.affectedWaterRegionIds.has(id)) water.add(id);
+        return;
+      }
+      if (land.has(hit.id) || (runtimeState.interactionGranularity !== "country"
+        && brushSession.affectedFeatureIds.has(hit.id))) return;
+      for (const id of resolveBrushLandIds(hit)) {
+        if (!brushSession.affectedFeatureIds.has(id)) land.add(id);
+      }
     }
     if (!brushSession.dragging) paint({ clientX: brushSession.lastX, clientY: brushSession.lastY });
     brushSession.dragging = true;
@@ -238,10 +278,11 @@ export function createBrushInteractionSessionOwner(runtimeState, {
       brushSession.lastX = point.clientX;
       brushSession.lastY = point.clientY;
     }
+    if (!land.size && !water.size) return;
+    applyBrushSamples(brushSession, land, water);
     // A land preview can carry the stroke until pointerup. Water changes
     // still require the scenario layer, including mixed coalesced events.
-    if (changed && getContext()
-      && (waterCount !== brushSession.affectedWaterRegionIds.size || !hasLandPreview(brushSession))) {
+    if (getContext() && (water.size || !hasLandPreview(brushSession))) {
       requestInteractionRender("brush-preview");
     }
   }

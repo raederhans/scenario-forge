@@ -2,39 +2,39 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createBrushInteractionSessionOwner } from "../js/core/renderer/brush_interaction_session_owner.js";
 
-function stroke({ preview = true, waterAt = -1 } = {}) {
+function stroke({ preview = true, waterAt = -1, resolveLand, currentTool = "fill", overrides = {} } = {}) {
   let session;
-  const renders = [], history = [];
-  const state = { brushModeEnabled: true, currentTool: "fill", waterRegionOverrides: {} };
+  const renders = [], history = [], refreshes = [];
+  const state = { brushModeEnabled: true, currentTool, visualOverrides: { ...overrides }, waterRegionOverrides: {} };
   const noop = () => {};
   const owner = createBrushInteractionSessionOwner(state, {
     getBrushSession: () => session, setBrushSession: value => { session = value; },
     getContext: () => ({}), nowMs: () => 0,
     getStrategicOverlayRuntimeOwner: () => ({ hasSpecialZoneMembershipDragSession: () => false }),
     isBrushNavigationModifier: () => false, handlePhysicalIntensityPointerDown: noop, handlePhysicalIntensityPointerMove: noop,
-    getHitFromEvent: ({ clientX }) => ({ id: String(clientX), water: clientX === waterAt }),
-    applyBrushHit({ id, water }) {
-      const affected = water ? session.affectedWaterRegionIds : session.affectedFeatureIds;
-      if (affected.has(id)) return false;
-      affected.add(id);
-      if (water) {
-        session.before.waterRegionOverrides = { [id]: null };
-        state.waterRegionOverrides[id] = "#ff0000";
-      }
-      session.changed = true;
-      return true;
-    },
+    getHitFromEvent: ({ clientX }) => ({ id: String(clientX), targetType: clientX === waterAt ? "water" : "land" }),
+    resolveBrushLandIds: resolveLand || (hit => [hit.id]),
+    getBrushLandColor: () => "#abcdef",
+    getBrushWaterColor: () => "#ff0000",
+    refreshResolvedColorsForFeatures: (ids, opts) => refreshes.push({ ids, ...opts }),
     hasLandPreview: () => preview,
     requestInteractionRender: reason => renders.push(reason),
     requestRendererRender: (reason, options) => renders.push([reason, options.flush]),
-    captureHistoryState: ids => ids, pushHistoryEntry: entry => history.push(entry),
+    captureHistoryState: ({ featureIds, waterRegionIds }) => ({
+      featureIds, waterRegionIds,
+      visualOverrides: Object.fromEntries(featureIds.map(id => [id, state.visualOverrides[id] ?? null])),
+      waterRegionOverrides: Object.fromEntries(waterRegionIds.map(id => [id, state.waterRegionOverrides[id] ?? null])),
+    }),
+    pushHistoryEntry: entry => history.push(entry),
     cancelBrushPatchPreview: noop, refreshColorState: noop, noteRenderAction: noop,
     suppressNextClick: noop, refreshSidebarAfterPaint: noop, addRecentColor: noop, markDirty: noop,
   });
   const pointer = { pointerType: "mouse", pointerId: 1, buttons: 1, clientX: 0, clientY: 0 };
   owner.handleBrushPointerDown(pointer);
   owner.handleBrushPointerMove({ ...pointer, clientX: 8, getCoalescedEvents: () => [{ ...pointer, clientX: 4 }] });
-  return { renders, history, state, end: type => owner.handleBrushPointerEnd({ ...pointer, type }) };
+  return { renders, history, state, refreshes,
+    move: clientX => owner.handleBrushPointerMove({ ...pointer, clientX }),
+    end: type => owner.handleBrushPointerEnd({ ...pointer, type }) };
 }
 
 test("a covered land stroke commits one render and one history entry on release", () => {
@@ -57,4 +57,43 @@ test("an uncovered stroke or a water sample between land hits requests a full pr
   assert.deepEqual(state.waterRegionOverrides, {});
   assert.deepEqual(history, []);
   assert.deepEqual(renders, ["brush-preview", ["brush-cancel", true]]);
+});
+
+test("one color refresh per event keeps every land hit and one undo snapshot across the stroke", () => {
+  const h = stroke({ overrides: { 4: "#112233" } });
+  assert.deepEqual(h.refreshes.map(r => r.ids), [["0", "4", "8"]]);
+  assert.equal(h.refreshes[0].coalescePatchPreview, false);
+  assert.equal(h.state.visualOverrides[4], "#abcdef");
+  h.move(16);
+  h.move(0);
+  assert.deepEqual(h.refreshes.map(r => r.ids), [["0", "4", "8"], ["12", "16"]]);
+  assert.equal(h.refreshes[1].coalescePatchPreview, true);
+  h.end("pointerup");
+  assert.equal(h.history.length, 1);
+  assert.deepEqual(h.history[0].before.visualOverrides, { 0: null, 4: "#112233", 8: null, 12: null, 16: null });
+  assert.deepEqual(h.history[0].after.visualOverrides, h.state.visualOverrides);
+});
+
+test("overlapping groups and water in one eraser event roll back without duplicating land", () => {
+  const overrides = { a: "#abcdef", b: "#fedcba", c: "#445566" };
+  const h = stroke({ waterAt: 4, currentTool: "eraser", overrides,
+    resolveLand: hit => hit.id === "0" ? ["a", "b"] : ["b", "c"] });
+  assert.deepEqual(h.state.visualOverrides, {});
+  assert.deepEqual(h.refreshes.map(r => r.ids), [["a", "b", "c"]]);
+  assert.equal(h.refreshes[0].inputLabel, "brush-erase-feature-color");
+  assert.equal(h.state.selectedWaterRegionId, "4");
+  h.end("pointercancel");
+  assert.deepEqual(h.state.visualOverrides, overrides);
+  assert.deepEqual(h.history, []);
+});
+
+test("a fast move keeps all 64 bounded samples in order and publishes them together", () => {
+  const h = stroke();
+  h.move(264);
+  assert.equal(h.refreshes.length, 2);
+  assert.deepEqual(h.refreshes[1].ids, Array.from({ length: 64 }, (_, i) => String(12 + i * 4)));
+  h.end("pointerup");
+  assert.equal(h.history.length, 1);
+  assert.equal(Object.keys(h.history[0].after.visualOverrides).length, 67);
+  assert.equal(h.history[0].after.visualOverrides[264], "#abcdef");
 });
