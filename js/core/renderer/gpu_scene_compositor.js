@@ -26,8 +26,18 @@ export function gpuAffineMatrix(value = {}) {
   return new Float32Array([a, b, 0, c, d, 0, e, f, 1]);
 }
 
+// Clip coordinates and transforms stay in the full view's device pixels.
+// Round outwards only after mapping to the actual GL drawing buffer.
+export function gpuScissorBox(clip, width, height, viewport) {
+  const sx = viewport.width / width, sy = viewport.height / height;
+  const left = Math.max(0, Math.floor(clip.x * sx)), top = Math.max(0, Math.floor(clip.y * sy));
+  const right = Math.min(viewport.width, Math.ceil((clip.x + clip.width) * sx));
+  const bottom = Math.min(viewport.height, Math.ceil((clip.y + clip.height) * sy));
+  return [left, viewport.height - bottom, Math.max(0, right - left), Math.max(0, bottom - top)];
+}
+
 export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 * 1024,
-  onContextLost = () => {}, onAllocationFailure = null } = {}) {
+  onContextLost = () => {}, onAllocationFailure = null, nowMs = () => performance.now() } = {}) {
   if (!Number.isFinite(maxTextureBytes) || maxTextureBytes <= 0) throw new RangeError("Invalid GPU texture budget.");
   const gl = canvas?.getContext("webgl2", {
     alpha: true, antialias: false, premultipliedAlpha: true,
@@ -43,7 +53,28 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
   const textureBytes = values => [...values].reduce((sum, value) => sum + (value.width || 0) * (value.height || 0) * 4, 0);
   const privateBytes = () => textureBytes(preparation?.textures.values() || []);
   const available = () => !disposed && !lost && !gl.isContextLost();
-  const onLost = (event) => { event.preventDefault(); lost = true; cancelMemoryCheck(); cancelPreparedLayers(); onContextLost(); };
+  // Measure the wait for the next drawing opportunity rather than the
+  // interval between input events. A pause in a drag is not a slow frame.
+  let motionSample = null, slowFrames = 0, scaledNavigationFrames = 0;
+  let fullViewport = null;
+  function resetMotion() {
+    if (motionSample) motionSample.view.cancelAnimationFrame(motionSample.id);
+    motionSample = null;
+    slowFrames = 0;
+  }
+  function sampleMotion(startedAt) {
+    const view = canvas.ownerDocument?.defaultView;
+    if (motionSample || slowFrames >= 2 || !view?.requestAnimationFrame || !view.cancelAnimationFrame) return;
+    const sample = { view };
+    motionSample = sample;
+    sample.id = view.requestAnimationFrame(() => {
+      if (motionSample !== sample) return;
+      motionSample = null;
+      const delay = nowMs() - startedAt;
+      slowFrames = !canvas.ownerDocument.hidden && delay >= 50 && delay < 500 ? slowFrames + 1 : 0;
+    });
+  }
+  const onLost = (event) => { event.preventDefault(); lost = true; resetMotion(); cancelMemoryCheck(); cancelPreparedLayers(); onContextLost(); };
   canvas.addEventListener?.("webglcontextlost", onLost);
   // Texture uploads can set OUT_OF_MEMORY without throwing or losing the
   // context. Check the shared scene and political textures together after a
@@ -167,7 +198,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
     yieldControl = yieldToBackground, maxPasses = 3,
     canStageReplacement = () => true, onProgress = () => {} } = {}) {
     cancelPreparedLayers();
-    updateTextureScale(canvas.width, canvas.height, layers, getReservedTextureBytes());
+    updateTextureScale(fullViewport?.width ?? canvas.width, fullViewport?.height ?? canvas.height, layers, getReservedTextureBytes());
     const job = { textures: new Map(), ready: false, onProgress };
     preparation = job;
     preparedPassCount = 0; preparedBytes = 0;
@@ -222,6 +253,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
   }
   function dispose() {
     if (disposed) return;
+    resetMotion();
     cancelMemoryCheck();
     cancelPreparedLayers();
     canvas.removeEventListener?.("webglcontextlost", onLost);
@@ -265,7 +297,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
     gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
     const uniforms = Object.fromEntries(["viewportSize", "sourceSize", "transform", "surface"].map(name => [name, gl.getUniformLocation(program, name)]));
 
-    function render({ width, height, layers = [], reservedTextureBytes = 0, preserveLayers = false } = {}) {
+    function render({ width, height, layers = [], reservedTextureBytes = 0, preserveLayers = false, motionDpr = 1 } = {}) {
       if (!available()) throw new Error("GPU scene compositor is unavailable.");
       if (![width, height].every(value => Number.isSafeInteger(value) && value > 0 && value <= limit)) throw new RangeError("Invalid GPU scene size.");
       if (!Number.isFinite(reservedTextureBytes) || reservedTextureBytes < 0) throw new RangeError("Invalid reserved texture budget.");
@@ -309,7 +341,14 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         bytes -= unusedPreparedBytes;
       }
       if (bytes > maxTextureBytes) throw new RangeError("GPU scene texture budget exceeded.");
-      const start = performance.now();
+      const start = nowMs();
+      // Two consecutive late navigation frames lower only the final GL output
+      // until the next still frame. Keep at least one pixel per CSS pixel and
+      // never resize the cached pass canvases, source tiles or picking surface.
+      const moving = Number.isFinite(motionDpr) && motionDpr > 1;
+      if (!moving) resetMotion();
+      const scale = slowFrames >= 2 ? Math.max(0.75, 1 / motionDpr) : 1;
+      const viewport = { width: Math.ceil(width * scale), height: Math.ceil(height * scale) };
       for (const layer of layers) {
         const cached = prepared.get(layer.name);
         if (layer.retained || !matches(cached, layer)) continue;
@@ -324,10 +363,11 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         gl.deleteTexture(value.texture);
         textures.delete(name);
       }
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
+      fullViewport = scale < 1 ? { width, height } : null;
+      if (canvas.width !== viewport.width) canvas.width = viewport.width;
+      if (canvas.height !== viewport.height) canvas.height = viewport.height;
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, width, height);
+      gl.viewport(0, 0, viewport.width, viewport.height);
       gl.disable(gl.SCISSOR_TEST);
       gl.colorMask(true, true, true, true);
       gl.clearColor(0, 0, 0, 0);
@@ -336,7 +376,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         // A direct layer can use a different shader/VAO/texture unit. Rebind all
         // scene state for every layer; preserve premultiplied source-over order.
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-        gl.viewport(0, 0, width, height);
+        gl.viewport(0, 0, viewport.width, viewport.height);
         gl.disable(gl.DEPTH_TEST);
         gl.disable(gl.CULL_FACE);
         gl.enable(gl.BLEND);
@@ -344,14 +384,11 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.colorMask(true, true, true, true);
         if (layer.clip) {
-          const x = Math.max(0, Math.floor(layer.clip.x)), y = Math.max(0, Math.floor(layer.clip.y));
-          const right = Math.min(width, Math.ceil(layer.clip.x + layer.clip.width));
-          const bottom = Math.min(height, Math.ceil(layer.clip.y + layer.clip.height));
           gl.enable(gl.SCISSOR_TEST);
-          gl.scissor(x, height - bottom, Math.max(0, right - x), Math.max(0, bottom - y));
+          gl.scissor(...gpuScissorBox(layer.clip, width, height, viewport));
         } else gl.disable(gl.SCISSOR_TEST);
         if (typeof layer.draw === "function") {
-          if (layer.draw({ gl, width, height, transform: layer.transform }) === false) throw new Error(`GPU direct layer failed: ${layer.name}`);
+          if (layer.draw({ gl, width, height, viewport, transform: layer.transform }) === false) throw new Error(`GPU direct layer failed: ${layer.name}`);
           continue;
         }
         gl.useProgram(program);
@@ -371,7 +408,9 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
       }
       gl.disable(gl.SCISSOR_TEST);
       frames++;
-      lastFrameMs = performance.now() - start;
+      lastFrameMs = nowMs() - start;
+      if (scale < 1) scaledNavigationFrames++;
+      if (moving) sampleMotion(start);
       return true;
     }
     function captureRetainedLayers(layers, { reservedTextureBytes = 0, maxBytes = 2 * 1024 * 1024, maxEdge = 256 } = {}) {
@@ -423,6 +462,7 @@ export function createGpuSceneCompositor({ canvas, maxTextureBytes = 256 * 1024 
       gpuTextureBytes: textureBytes(textures.values()) + privateBytes(),
       privateTextureBytes: privateBytes(), preparedPassCount, preparedBytes, maxUploadTaskMs,
       outputSurfaceBytesEstimate: canvas.width * canvas.height * 4,
+      scaledNavigationFrames, navigationDownscaled: !!fullViewport,
       accounting: "explicit-texture-and-surface-estimates-not-driver-vram",
     }) };
   } catch (error) { dispose(); throw error; }

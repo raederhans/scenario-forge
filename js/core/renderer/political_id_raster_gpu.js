@@ -1,4 +1,4 @@
-import { gpuAffineMatrix } from "./gpu_scene_compositor.js";
+import { gpuAffineMatrix, gpuScissorBox } from "./gpu_scene_compositor.js";
 
 // Reused (already resident) tiles are bound in batches up to this many ms per host task.
 const RESIDENT_TILE_SLICE_MS = 4;
@@ -540,12 +540,12 @@ export function createPoliticalIdRasterGpu({
       }
     }
     // clips: draw only inside these output rectangles (top-left device pixels).
-    function drawLayer({ width, height, transform = {}, clips = null } = {}) {
+    function drawLayer({ width, height, viewport = { width, height }, transform = {}, clips = null } = {}) {
       assertAvailable();
       if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width <= 0 || height <= 0
         || width > limit || height > limit || !paletteTexture) throw new RangeError("Invalid ID raster frame.");
       const matrix = gpuAffineMatrix(transform);
-      gl.viewport(0, 0, width, height);
+      gl.viewport(0, 0, viewport.width, viewport.height);
       gl.disable(gl.DEPTH_TEST);
       gl.disable(gl.CULL_FACE);
       gl.enable(gl.BLEND);
@@ -571,10 +571,9 @@ export function createPoliticalIdRasterGpu({
         if (!clips) { gl.drawArrays(gl.TRIANGLES, 0, 6); continue; }
         gl.enable(gl.SCISSOR_TEST);
         for (const clip of clips) {
-          const left = Math.max(0, Math.floor(clip.x)), top = Math.max(0, Math.floor(clip.y));
-          const right = Math.min(width, Math.ceil(clip.x + clip.width)), bottom = Math.min(height, Math.ceil(clip.y + clip.height));
-          if (right <= left || bottom <= top) continue;
-          gl.scissor(left, height - bottom, right - left, bottom - top);
+          const box = gpuScissorBox(clip, width, height, viewport);
+          if (!box[2] || !box[3]) continue;
+          gl.scissor(...box);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
         gl.disable(gl.SCISSOR_TEST);
