@@ -516,8 +516,8 @@ export function createPoliticalIdRasterRuntimeOwner({
       account();
       return true;
     }
-    const order = raw.foregroundKey != null && raw.geometryContentVersion != null ? {
-      foregroundIds: JSON.parse(raw.foregroundKey),
+    const order = raw.foregroundIds != null && raw.geometryContentVersion != null ? {
+      foregroundIds: raw.foregroundIds,
       orderContext: JSON.stringify([raw.sceneKey, raw.projectionKey, raw.coverageKey, raw.geometryContentVersion,
         nextFitKey, nextLayoutKey]),
     } : null;

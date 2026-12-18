@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import gzip
+import http.client
 import json
 import threading
 import tempfile
 import time
 import unittest
+from functools import partial
 from pathlib import Path
 from unittest import mock
 
@@ -33,6 +36,79 @@ def _write_failing_geo_builder_script(path: Path, *, stderr: str = "builder fail
         ),
         encoding="utf-8",
     )
+
+
+class StaticMapDeliveryTest(unittest.TestCase):
+    def test_gzip_map_streaming_revalidation_and_prebuilt_delivery(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, mock.patch.dict(
+            dev_server.os.environ, {"MAPCREATOR_DEV_CACHE_MODE": "revalidate-static"}
+        ):
+            path = Path(directory) / "streaming-map-fixture.geojson"
+            body = json.dumps({"name": "北京", "points": list(range(90000))}, ensure_ascii=False).encode("utf-8")
+            path.write_bytes(body)
+            handler = partial(dev_server.Handler, directory=directory)
+            with dev_server.DevServerTCPServer((dev_server.BIND_ADDRESS, 0), handler) as server:
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+
+                def request(method="GET", encoding="gzip", **headers):
+                    connection = http.client.HTTPConnection(*server.server_address, timeout=10)
+                    try:
+                        connection.request(method, f"/{path.name}", headers={"Accept-Encoding": encoding, **headers})
+                        response = connection.getresponse()
+                        return response.status, response.headers, response.read()
+                    finally:
+                        connection.close()
+
+                try:
+                    status, headers, payload = request()
+                    self.assertEqual(status, 200)
+                    self.assertEqual(headers["Content-Encoding"], "gzip")
+                    self.assertEqual(headers["Vary"], "Accept-Encoding")
+                    self.assertEqual(gzip.decompress(payload), body)
+                    tag = headers["ETag"]
+                    self.assertTrue(tag)
+                    status, headers, payload = request("HEAD")
+                    self.assertEqual((status, headers["ETag"], payload), (200, tag, b""))
+                    self.assertIsNone(headers["Content-Length"])
+                    status, _, payload = request(**{"If-None-Match": tag})
+                    self.assertEqual((status, payload), (304, b""))
+
+                    updated = b'{"updated":true}'
+                    path.write_bytes(updated)
+                    status, headers, payload = request(**{"If-None-Match": tag})
+                    self.assertEqual((status, gzip.decompress(payload)), (200, updated))
+                    self.assertNotEqual(tag, headers["ETag"])
+                    compressed = gzip.compress(updated, mtime=0)
+                    path.with_name(path.name + ".gz").write_bytes(compressed)
+                    status, headers, payload = request("HEAD")
+                    self.assertEqual((status, int(headers["Content-Length"]), payload), (200, len(compressed), b""))
+                    compressed_tag = headers["ETag"]
+                    self.assertEqual(request()[2], compressed)
+                    status, headers, payload = request(encoding="br, gzip;q=0")
+                    self.assertEqual((status, payload), (200, updated))
+                    self.assertIsNone(headers["Content-Encoding"])
+                    self.assertEqual(headers["Vary"], "Accept-Encoding")
+                    status, _, payload = request(**{"If-None-Match": f'"other", {compressed_tag}'})
+                    self.assertEqual((status, payload), (304, b""))
+                    with mock.patch.dict(dev_server.os.environ, {"MAPCREATOR_DEV_CACHE_MODE": "nostore"}):
+                        status, headers, payload = request(**{"If-None-Match": compressed_tag})
+                        self.assertEqual((status, payload), (200, compressed))
+                        self.assertIsNone(headers["ETag"])
+
+                    # A stale sidecar should not mask an edit, even for a
+                    # request that carries the old compressed entity tag.
+                    newer = b'{"updated":false}'
+                    path.write_bytes(newer)
+                    sidecar_time = path.with_name(path.name + ".gz").stat().st_mtime_ns
+                    new_time = sidecar_time + 2_000_000_000
+                    dev_server.os.utime(path, ns=(new_time, new_time))
+                    status, headers, payload = request(**{"If-None-Match": compressed_tag})
+                    self.assertEqual((status, gzip.decompress(payload)), (200, newer))
+                    self.assertNotEqual(headers["ETag"], compressed_tag)
+                finally:
+                    server.shutdown()
+                    thread.join()
 
 
 class DevServerTest(unittest.TestCase):

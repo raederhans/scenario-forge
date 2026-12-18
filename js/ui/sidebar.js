@@ -410,6 +410,19 @@ export function registerInspectorGroupResolver(getCountryState) {
   });
 }
 
+function visualEditResult({ featureIds, changed }) {
+  const count = featureIds.length;
+  return {
+    applied: count > 0,
+    changed,
+    matchedCount: count,
+    requestedCount: count,
+    missingCount: 0,
+    reason: count ? "" : "empty-target",
+    mode: "visual",
+  };
+}
+
 function applyVisualOverridesToFeatureIds(
   targetIds = [],
   color,
@@ -420,39 +433,20 @@ function applyVisualOverridesToFeatureIds(
     addToRecent = true,
   } = {}
 ) {
-  const normalizedTargetIds = Array.from(new Set((targetIds || []).map((id) => String(id || "").trim()).filter(Boolean)));
-  if (!normalizedTargetIds.length) {
-    return {
-      applied: false,
-      changed: 0,
-      matchedCount: 0,
-      requestedCount: 0,
-      missingCount: 0,
-      reason: "empty-target",
-      mode: "visual",
-    };
-  }
-
   const colorToApply = color || runtimeState.selectedColor;
-  commitFeaturePaint([{ ids: normalizedTargetIds, color: colorToApply }], {
+  const result = commitFeaturePaint([{ ids: targetIds || [], color: colorToApply }], {
     kind: historyKind,
     dirtyReason,
-    recordUnchanged: true,
-    refresh: (featureIds) => {
-      refreshResolvedColorsForFeatures(featureIds, { renderNow: false });
-      if (render) render();
-      if (addToRecent) addRecentColor(colorToApply);
-    },
+    recordUnchanged: targetIds?.length === 1,
+    refresh: (featureIds) => refreshResolvedColorsForFeatures(featureIds, { renderNow: false }),
   });
-  return {
-    applied: true,
-    changed: normalizedTargetIds.length,
-    matchedCount: normalizedTargetIds.length,
-    requestedCount: normalizedTargetIds.length,
-    missingCount: 0,
-    reason: "",
-    mode: "visual",
-  };
+  // Keep the selection highlight and recent palette responsive even when
+  // a whole group already matches and no color invalidation was needed.
+  if (result.featureIds.length) {
+    if (render) render();
+    if (addToRecent) addRecentColor(colorToApply);
+  }
+  return visualEditResult(result);
 }
 
 function clearVisualOverridesForFeatureIds(
@@ -463,52 +457,13 @@ function clearVisualOverridesForFeatureIds(
     dirtyReason = "feature-clear-color",
   } = {}
 ) {
-  const normalizedTargetIds = Array.from(new Set((targetIds || []).map((id) => String(id || "").trim()).filter(Boolean)));
-  if (!normalizedTargetIds.length) {
-    return {
-      applied: false,
-      changed: 0,
-      matchedCount: 0,
-      requestedCount: 0,
-      missingCount: 0,
-      reason: "empty-target",
-      mode: "visual",
-    };
-  }
-
-  const changedIds = normalizedTargetIds.filter((id) => (
-    Object.prototype.hasOwnProperty.call(runtimeState.visualOverrides || {}, id)
-  ));
-  if (!changedIds.length) {
-    return {
-      applied: true,
-      changed: 0,
-      matchedCount: normalizedTargetIds.length,
-      requestedCount: normalizedTargetIds.length,
-      missingCount: 0,
-      reason: "",
-      mode: "visual",
-    };
-  }
-
-  commitFeaturePaint([{ ids: changedIds, color: null }], {
+  const result = commitFeaturePaint([{ ids: targetIds || [], color: null }], {
     kind: historyKind,
     dirtyReason,
-    recordUnchanged: true,
-    refresh: (featureIds) => {
-      refreshResolvedColorsForFeatures(featureIds, { renderNow: false });
-      if (render) render();
-    },
+    refresh: (featureIds) => refreshResolvedColorsForFeatures(featureIds, { renderNow: false }),
   });
-  return {
-    applied: true,
-    changed: changedIds.length,
-    matchedCount: normalizedTargetIds.length,
-    requestedCount: normalizedTargetIds.length,
-    missingCount: 0,
-    reason: "",
-    mode: "visual",
-  };
+  if (result.changed && render) render();
+  return visualEditResult(result);
 }
 
 export function applyHierarchyGroupWithMode(
@@ -531,9 +486,7 @@ export function applyHierarchyGroupWithMode(
       mode: "visual",
     };
   }
-  const targetIds = Array.isArray(group.children)
-    ? Array.from(new Set(group.children.map((id) => String(id || "").trim()).filter(Boolean)))
-    : [];
+  const targetIds = Array.isArray(group.children) ? group.children : [];
   previewHierarchyGroupHighlight(group, targetIds);
   return applyVisualOverridesToFeatureIds(targetIds, color || runtimeState.selectedColor, {
     render,

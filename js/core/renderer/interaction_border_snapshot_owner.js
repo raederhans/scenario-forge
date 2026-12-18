@@ -66,8 +66,18 @@ export function createInteractionBorderSnapshotOwner({
     return snapshot.canvas;
   }
 
+  // A navigation or overview frame already includes the borders. Retain only
+  // the gesture's starting camera until the transformed fallback actually runs.
+  // Temporary export and replacement caches must never consume this request.
+  const pendingCaptures = new WeakMap();
+
+  function requestInteractionBorderSnapshot(transform = state.zoomTransform || globalThis.d3?.zoomIdentity) {
+    pendingCaptures.set(getInteractionBorderSnapshotState(), cloneZoomTransform(transform));
+  }
+
   function invalidateInteractionBorderSnapshot(reason = "unspecified") {
     const snapshot = getInteractionBorderSnapshotState();
+    pendingCaptures.delete(snapshot);
     snapshot.valid = false;
     snapshot.reason = String(reason || "unspecified");
     snapshot.referenceTransform = null;
@@ -79,6 +89,7 @@ export function createInteractionBorderSnapshotOwner({
       return false;
     }
     const previous = getInteractionBorderSnapshotState();
+    pendingCaptures.delete(previous);
     const expected = buildInteractionBorderSnapshotLayout();
     if (previous.valid && previous.canvas && previous.referenceTransform
       && previous.layout?.dpr === expected.dpr
@@ -115,6 +126,8 @@ export function createInteractionBorderSnapshotOwner({
     const snapshot = getInteractionBorderSnapshotState();
     const context = getContext();
     if (!context) return false;
+    const pending = pendingCaptures.get(snapshot);
+    if (pending && !captureInteractionBorderSnapshot(pending)) return false;
     if (!snapshot.valid || !snapshot.canvas || !snapshot.referenceTransform || !snapshot.layout) {
       return false;
     }
@@ -153,6 +166,7 @@ export function createInteractionBorderSnapshotOwner({
     getInteractionBorderSnapshotState,
     ensureInteractionBorderSnapshotCanvas,
     invalidateInteractionBorderSnapshot,
+    requestInteractionBorderSnapshot,
     captureInteractionBorderSnapshot,
     drawInteractionBorderSnapshot,
   };

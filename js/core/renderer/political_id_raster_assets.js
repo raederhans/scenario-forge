@@ -226,37 +226,49 @@ function createIndexedDbBackend(indexedDB, dbName) {
       const request = metadataStore.getAll();
       request.onsuccess = () => {
         try {
-          const records = request.result.filter((record) => {
+          const keep = [], touched = new Map();
+          let bytes = 0;
+          for (const record of request.result) {
             const valid = Number.isSafeInteger(record?.byteLength) && record.byteLength >= HEADER_BYTES
               && Number.isFinite(record.touched) && typeof record.identity === 'string';
-            if (!valid) { store.delete(record?.identity); metadataStore.delete(record?.identity); }
-            return valid;
-          });
-          const keep = records.filter((record) => record.identity !== identity);
-          clock = records.reduce((latest, record) => Math.max(latest, record.touched), clock);
-          for (const record of keep) {
-            if (touches.has(record.identity)) {
-              record.touched = ++clock;
-              metadataStore.put(record);
+            if (!valid) {
+              store.delete(record?.identity);
+              metadataStore.delete(record?.identity);
+              continue;
             }
+            clock = Math.max(clock, record.touched);
+            if (record.identity === identity) continue;
+            keep.push(record);
+            bytes += record.byteLength;
+            if (touches.has(record.identity)) touched.set(record.identity, record);
+          }
+          // IndexedDB returns primary keys in lexical order. Replay hits in
+          // access order so eviction retains the most recently viewed tiles.
+          for (const key of touches.keys()) {
+            const record = touched.get(key);
+            if (!record) continue;
+            record.touched = ++clock;
+            metadataStore.put(record);
           }
           touches.clear();
           touchBytes = 0;
           if (entry) {
             const current = { identity, byteLength: entry.byteLength, touched: ++clock };
             keep.push(current);
-            result = entry.payload;
+            bytes += current.byteLength;
+            result = true;
             store.put({ identity, payload: entry.payload });
             metadataStore.put(current);
           }
-          keep.sort((a, b) => a.touched - b.touched || a.identity.localeCompare(b.identity));
-          let bytes = keep.reduce((total, record) => total + record.byteLength, 0);
-          while (bytes > maxBytes && keep.length) {
-            const oldest = keep.shift();
-            bytes -= oldest.byteLength;
-            store.delete(oldest.identity);
-            metadataStore.delete(oldest.identity);
-            if (oldest.identity === identity) result = null;
+          if (bytes > maxBytes) {
+            keep.sort((a, b) => a.touched - b.touched || a.identity.localeCompare(b.identity));
+            for (const oldest of keep) {
+              if (bytes <= maxBytes) break;
+              bytes -= oldest.byteLength;
+              store.delete(oldest.identity);
+              metadataStore.delete(oldest.identity);
+              if (oldest.identity === identity) result = null;
+            }
           }
         } catch (error) { transaction.abort(); reject(error); }
       };
@@ -409,7 +421,9 @@ export function createPoliticalIdRasterAssetStore({
   }
   function queue(action) {
     const operation = serial.then(() => disposed ? null : action());
-    serial = operation.catch(() => {});
+    // A backend may resolve to its encoded buffer. Keep no hidden copy
+    // outside the optional memory cache after the write has settled.
+    serial = operation.then(() => undefined, () => undefined);
     return operation;
   }
   function operationSignal(signal) {

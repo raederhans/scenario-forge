@@ -36,7 +36,7 @@ function uniqueKeys(values) {
 
 function captureEntries(source, keys) {
   const snapshot = {};
-  uniqueKeys(keys).forEach((key) => {
+  keys.forEach((key) => {
     if (Object.prototype.hasOwnProperty.call(source || {}, key)) {
       snapshot[key] = source[key];
     } else {
@@ -48,7 +48,7 @@ function captureEntries(source, keys) {
 
 function captureStylePaths(paths) {
   const snapshot = {};
-  uniqueKeys(paths).forEach((path) => {
+  paths.forEach((path) => {
     const segments = path.split(".").filter(Boolean);
     let cursor = runtimeState.styleConfig;
     for (const segment of segments) {
@@ -109,7 +109,7 @@ function captureHistoryState({
     snapshot.waterRegionOverrides = captureEntries(runtimeState.waterRegionOverrides || {}, waterIds);
   }
 
-  if (projectCountries.length) snapshot.projectCountries = captureEntries(runtimeState.scenarioCountriesByTag, projectCountries);
+  if (projectCountries.length) snapshot.projectCountries = captureEntries(runtimeState.scenarioCountriesByTag, uniqueKeys(projectCountries));
   if (ownerKeys.length) {
     snapshot.sovereignBaseColors = captureEntries(runtimeState.sovereignBaseColors || {}, ownerKeys);
     snapshot.countryPalette = captureEntries(runtimeState.countryPalette || {}, ownerKeys);
@@ -178,16 +178,6 @@ function captureHistoryState({
   return snapshot;
 }
 
-function stableStringify(value) {
-  if (!value || typeof value !== "object") {
-    return JSON.stringify(value);
-  }
-  if (Array.isArray(value)) {
-    return `[${value.map((item) => stableStringify(item)).join(",")}]`;
-  }
-  return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(",")}}`;
-}
-
 function applyEntries(target, patch) {
   if (!patch || typeof patch !== "object") return;
   Object.entries(patch).forEach(([key, value]) => {
@@ -214,27 +204,22 @@ function applyStyleSnapshot(stylePatch) {
   return styleConfig;
 }
 
-function equalForceData(left, right) {
+// History contains plain data. Compare objects by key and arrays in order.
+// Shared immutable collections and the first changed parcel can short-circuit
+// without serializing and sorting both sides of a large paint transaction.
+function equalHistoryData(left, right) {
   if (Object.is(left, right)) return true;
   if (!left || !right || typeof left !== "object" || typeof right !== "object") return false;
   if (Array.isArray(left) || Array.isArray(right)) {
-    return Array.isArray(left) && Array.isArray(right) && left.length === right.length
-      && left.every((entry, index) => equalForceData(entry, right[index]));
+    if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
+    for (let i = 0; i < left.length; i++) {
+      if (!equalHistoryData(left[i], right[i])) return false;
+    }
+    return true;
   }
   const keys = Object.keys(left);
   return keys.length === Object.keys(right).length
-    && keys.every((key) => Object.hasOwn(right, key) && equalForceData(left[key], right[key]));
-}
-
-function splitForceHistory(snapshot) {
-  const rest = { ...snapshot };
-  const forces = {};
-  for (const key of FORCE_COLLECTION_KEYS) {
-    if (!Object.hasOwn(rest, key)) continue;
-    forces[key] = rest[key];
-    delete rest[key];
-  }
-  return { forces, rest };
+    && keys.every(key => Object.hasOwn(right, key) && equalHistoryData(left[key], right[key]));
 }
 
 function mentionsForceHistory(snapshot) {
@@ -242,12 +227,7 @@ function mentionsForceHistory(snapshot) {
 }
 
 function hasHistoryDelta(before, after) {
-  if (!mentionsForceHistory(before) && !mentionsForceHistory(after)) {
-    return stableStringify(before) !== stableStringify(after);
-  }
-  const left = splitForceHistory(before);
-  const right = splitForceHistory(after);
-  return !equalForceData(left.forces, right.forces) || stableStringify(left.rest) !== stableStringify(right.rest);
+  return !equalHistoryData(before, after);
 }
 
 function pushHistoryEntry(entry) {

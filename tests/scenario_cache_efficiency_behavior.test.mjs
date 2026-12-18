@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { state as appState } from "../js/core/state.js";
 import { captureScenarioApplyRollbackSnapshot, restoreScenarioApplyRollbackSnapshot } from "../js/core/scenario/scenario_rollback.js";
+import { createSerializableStartupScenarioBootstrapCorePayload } from "../js/core/startup_cache.js";
 import { createScenarioBundleRuntimeController } from "../js/core/scenario/bundle_runtime.js";
 
 test("texture pressure trims the oldest inactive bundle only after the switch, then allows normal capacity", () => {
@@ -110,4 +111,102 @@ test("switch rollback borrows only published coordinates and isolates editable d
   assert.equal(appState.operationGraphics[0].geometry.coordinates[0][0], 7);
   restored.properties.name = "B";
   assert.equal(saved.scenarioPoliticalChunkData.features[0].properties.name, "A");
+});
+
+test("startup cache borrows published arcs until IndexedDB clones them and snapshots editable metadata immediately", () => {
+  const arcs = [[[1, 2], [3, 4]]];
+  const topology = { type: "Topology", arcs, objects: { political: {
+    type: "LineString", arcs: [0], properties: { name: "original" },
+  } } };
+  const snapshot = createSerializableStartupScenarioBootstrapCorePayload({
+    runtimeTopologyPayload: topology, manifest: { scenario_id: "a" },
+  }).runtimeTopologyPayload;
+  assert.equal(snapshot.arcs, arcs);
+  topology.objects.political.properties.name = "changed";
+  topology.objects.political.arcs.push(1);
+  assert.equal(snapshot.objects.political.properties.name, "original");
+  assert.deepEqual(snapshot.objects.political.arcs, [0]);
+  const stored = structuredClone(snapshot);
+  assert.notEqual(stored.arcs, arcs);
+  assert.deepEqual(stored.arcs, arcs);
+  const metadataOnly = { arcs: [[1, 2]] };
+  const copy = createSerializableStartupScenarioBootstrapCorePayload({ runtimeTopologyPayload: metadataOnly });
+  assert.notEqual(copy.runtimeTopologyPayload.arcs, metadataOnly.arcs);
+});
+
+test("persistent bootstrap hits also trim inactive bundles under memory pressure", async () => {
+  const cache = { first: {}, recent: {}, current: {} };
+  const state = { activeScenarioId: "current", scenarioBundleCacheById: cache, startupBootCacheState: {} };
+  const bundle = { bundleLevel: "bootstrap" };
+  const controller = createScenarioBundleRuntimeController({
+    state, underMemoryPressure: () => true, normalizeScenarioId: id => id,
+    normalizeScenarioBundleLevel: level => level, normalizeScenarioLanguage: () => "en",
+    loadScenarioRegistry: async () => {}, getScenarioMetaById: () => ({ manifest_url: "manifest" }),
+    loadScenarioJsonResourceWithTimeout: async () => ({ payload: { runtime_bootstrap_topology_url: "topology" } }),
+    getScenarioGeoLocalePatchDescriptor: () => ({}), normalizeScenarioRuntimeShell: () => ({}),
+    isStartupCacheEnabled: () => true, createStartupScenarioBootstrapCoreCacheKey: () => "key",
+    readStartupCacheEntry: async () => ({ payload: { countriesPayload: {}, ownersPayload: {}, coresPayload: {} } }),
+    hasScenarioRuntimeShellContract: () => true, createScenarioBootstrapBundleFromCache: () => bundle,
+    recordScenarioPerfMetric() {},
+  });
+  const loaded = await controller.loadScenarioBundle("next", { bundleLevel: "bootstrap", d3Client: { json() {} } });
+  assert.equal(loaded, bundle);
+  assert.deepEqual(Object.keys(cache), ["current", "next"]);
+  assert.equal(cache.next, bundle);
+});
+
+test("startup cache trims on write, protects the newest tied key and isolates kinds", async t => {
+  // This test owns its connection. Other tests should not reuse the adapter.
+  const { STARTUP_CACHE_KINDS, writeStartupCacheEntry, garbageCollectStartupCache } =
+    await import("../js/core/startup_cache.js?retention-test");
+  const { indexedDB, IDBKeyRange } = globalThis;
+  t.after(() => {
+    if (indexedDB === undefined) delete globalThis.indexedDB;
+    else globalThis.indexedDB = indexedDB;
+    if (IDBKeyRange === undefined) delete globalThis.IDBKeyRange;
+    else globalThis.IDBKeyRange = IDBKeyRange;
+  });
+  t.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 1, 1) });
+  const records = new Map();
+  let transactions = 0;
+  const store = {
+    put: record => records.set(record.cacheKey, record),
+    delete: key => records.delete(key),
+    index: () => ({
+      getAllKeys: kind => {
+        const request = {};
+        queueMicrotask(() => {
+          request.result = [...records.values()].filter(row => row.kind === kind)
+            .sort((a, b) => a.updatedAt.localeCompare(b.updatedAt) || a.cacheKey.localeCompare(b.cacheKey))
+            .map(row => row.cacheKey);
+          request.onsuccess();
+        });
+        return request;
+      },
+    }),
+  };
+  globalThis.IDBKeyRange = { bound: ([kind]) => kind };
+  globalThis.indexedDB = { open() {
+    const request = { result: { transaction() {
+      transactions++;
+      const tx = { objectStore: () => store };
+      queueMicrotask(() => queueMicrotask(() => tx.oncomplete()));
+      return tx;
+    } } };
+    queueMicrotask(() => request.onsuccess());
+    return request;
+  } };
+  const kind = STARTUP_CACHE_KINDS.SCENARIO_BOOTSTRAP_CORE;
+  const put = (cacheKey, k = kind) => writeStartupCacheEntry({
+    kind: k, cacheKey, payload: {}, maxEntriesPerKind: 2, search: "",
+  });
+  await put("locale", STARTUP_CACHE_KINDS.LOCALIZATION);
+  await put("z");
+  await put("y");
+  await put("a");
+  assert.equal(transactions, 4);
+  assert.deepEqual([...records.keys()], ["locale", "z", "a"]);
+  const result = await garbageCollectStartupCache({ keepKinds: [kind], maxEntriesPerKind: 0, search: "" });
+  assert.deepEqual(result.deletedKeys, ["a", "z"]);
+  assert.deepEqual([...records.keys()], ["locale"]);
 });

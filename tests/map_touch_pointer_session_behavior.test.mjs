@@ -4,7 +4,6 @@ import { createMapInteractionEventBindingOwner } from "../js/core/renderer/map_i
 import { createBrushInteractionSessionOwner } from "../js/core/renderer/brush_interaction_session_owner.js";
 import { state } from "../js/core/state.js";
 import { captureHistoryState, clearHistory, pushHistoryEntry, undoHistory, redoHistory } from "../js/core/history_manager.js";
-import { applyFeaturePaintState } from "../js/core/state/color_state.js";
 
 function harness(effects = {}) {
   clearHistory();
@@ -26,14 +25,9 @@ function harness(effects = {}) {
     blockStartupReadonlyInteraction: noop, handlePhysicalIntensityPointerDown: () => false,
     handlePhysicalIntensityPointerMove: () => false,
     isBrushNavigationModifier: event => !!event.shiftKey,
-    applyBrushHit: hit => {
-      if (session.visitedFeatureIds.has(hit.id)) return false;
-      Object.assign(session.before.visualOverrides ||= {}, captureHistoryState({ featureIds: [hit.id] }).visualOverrides);
-      session.visitedFeatureIds.add(hit.id); session.affectedFeatureIds.add(hit.id);
-      applyFeaturePaintState(state, [hit.id], state.selectedColor);
-      session.changed = true;
-      return true;
-    }, requestInteractionRender: noop, ...effects,
+    resolveBrushLandIds: hit => [hit.id],
+    getBrushLandColor: () => state.selectedColor,
+    refreshResolvedColorsForFeatures: noop, requestInteractionRender: noop, ...effects,
   });
   const owner = createMapInteractionEventBindingOwner({
     getters: { getInteractionRect: () => rect,
