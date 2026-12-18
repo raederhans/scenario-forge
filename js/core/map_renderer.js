@@ -2472,8 +2472,8 @@ const getRenderCacheOwner = lazyOwner(() => createRenderCacheOwner({
     getPassPaintOverscanPx: getTnoScenePaintOverscanPx,
     // Vector composition clips transformed coverage at the viewport cull
     // boundary. Extra pixels beyond it cannot extend a pan or zoom.
-    getPassOverscanLimitPx: () => exportRenderInProgress || isTnoRasterSceneSelected()
-      ? Infinity : VIEWPORT_CULL_OVERSCAN_PX,
+    getPassOverscanLimitPx: ratio => !exportRenderInProgress && ratio === RENDER_PASS_OVERSCAN_RATIO_PER_SIDE
+      ? VIEWPORT_CULL_OVERSCAN_PX : Infinity,
     // Direct scenes retain a complete overview for navigation beyond coverage.
     // Legacy per-pass padding duplicates that storage and prevents private GPU frames fitting the shared cap.
     // Keep a small camera margin: zero padding forces every pan event to
@@ -3208,8 +3208,8 @@ const getContextPassOrchestratorOwner = lazyOwner(() => createContextPassOrchest
   },
 }));
 
-function getPoliticalIdRasterEligibilityReason() {
-  const reason = getPoliticalIdRasterEligibility({ requested: readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId }).requested, exporting: exportRenderInProgress,
+function getPoliticalIdRasterEligibilityReason(policy = readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId })) {
+  const reason = getPoliticalIdRasterEligibility({ requested: policy.requested, exporting: exportRenderInProgress,
     debugMode, firstVisible: runtimeState.firstVisibleFramePainted,
     scenarioId: runtimeState.activeScenarioId });
   return reason === "eligible" && politicalRasterUnavailable ? politicalRasterUnavailable : reason;
@@ -3252,18 +3252,18 @@ function resetPoliticalRasterPolicy() {
 }
 
 function isTnoRasterSceneSelected() {
-  return isDirectRasterSceneScenario(runtimeState.activeScenarioId) && isPoliticalIdRasterPrimary()
-    && isPoliticalIdRasterSelected() && !tnoRasterSceneFailure;
+  if (tnoRasterSceneFailure || !isDirectRasterSceneScenario(runtimeState.activeScenarioId)) return false;
+  const policy = readPoliticalRenderPolicy({ scenarioId: runtimeState.activeScenarioId });
+  return policy.persistent && getPoliticalIdRasterEligibilityReason(policy) === "eligible";
 }
 
 // These producers paint the entire requested rectangle, not only its backing canvas.
 function getTnoScenePaintOverscanPx(passName) {
-  if (exportRenderInProgress || !isTnoRasterSceneSelected()) return 0;
   // City and country names are laid out against a budget and collision boxes:
   // a paint margin would let off-screen names claim on-screen slots, so the
   // labels pass keeps the viewport placement contract of the vector path.
-  if (!["borders", "textureLabels"].includes(passName)) return 0;
-  return VIEWPORT_CULL_OVERSCAN_PX;
+  if (exportRenderInProgress || (passName !== "borders" && passName !== "textureLabels")) return 0;
+  return isTnoRasterSceneSelected() ? VIEWPORT_CULL_OVERSCAN_PX : 0;
 }
 
 function getPoliticalDirectFrameKey() {
@@ -7012,10 +7012,13 @@ function shouldRefreshContextBaseForColorChanges() {
 }
 
 function normalizePoliticalColorEditIds(featureIds) {
-  const values = featureIds instanceof Set
-    ? Array.from(featureIds)
-    : (Array.isArray(featureIds) ? featureIds : []);
-  return Array.from(new Set(values.map((value) => String(value || "").trim()).filter(Boolean)));
+  if (!(featureIds instanceof Set) && !Array.isArray(featureIds)) return [];
+  const ids = new Set();
+  for (const value of featureIds) {
+    const id = String(value || "").trim();
+    if (id) ids.add(id);
+  }
+  return [...ids];
 }
 
 // The producer hands off a fresh set of normalized IDs. Publication removes
@@ -13621,7 +13624,7 @@ export function getRendererAsyncWorkStatus() {
 }
 
 function resolvePoliticalRasterStatus(current, passes, policy) {
-  const reason = getPoliticalIdRasterEligibilityReason();
+  const reason = getPoliticalIdRasterEligibilityReason(policy);
   return { ...policy, selected: reason === "eligible", actualBackend: passes?.lastBackend || "none",
     failed: current?.failed, sceneKey: current?.sceneKey,
     displayState: reason === "off" ? "off" : reason !== "eligible" ? "fallback" : current?.displayState || "preparing",

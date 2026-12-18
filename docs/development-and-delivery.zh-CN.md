@@ -59,6 +59,8 @@ TNO 严格数据合约用 `npm run verify:tno-strict-contracts`（一次输出 s
 
 交互性能（真实首帧、settled 后 30 s 长帧尾巴、拖拽中最长帧、缩放/平移 settled）用本地探针测量：先运行 `python tools/dev_server.py --port <端口>`，再运行 `MAPCREATOR_DEV_PORT=<端口> npm run perf:interaction -- --scenarios hoi4_1936 --runs 3`；`--url-query political_render_mode=vector` 之类的参数可以做对照。默认用真实 GPU，结果写到 `.runtime/reports/generated/perf-interaction/`。CI 用软件渲染，这几个指标的绝对值在 CI 上没有可比性，所以只在本地对照测量。
 
+复测高分屏时可传入 CSS 视口和设备像素比。例如，`npm run perf:interaction -- --scenarios hoi4_1936,tno_1962 --viewport 1536x864 --device-scale-factor 1.25 --suite full --runs 3` 对应 1920×1080 的浏览器绘制区域。报告在手势外记录资源用量，JSON 中的 `initialResources` 和每个样本的 `resources` 包含渲染实际采用的 `renderDpr`、已登记资源的估算字节数、启动以来的峰值与分类。位图和 GPU 纹理由应用估算，无法代表显卡驱动的实际占用。浏览器提供的 JS 堆读数可能经过取整，缺失时显示为 `—`。这些数字的统计范围有重叠，不能相加。
+
 保存工作到功能分支无需先追平 `main`。准备合并时再 fetch 目标分支并确认最终提交的 required check；合并后的 Pages 发布独立验收。
 
 界面文案统一在 `js/core/i18n_catalog.js` 中维护。`Object.freeze(` 后的对象须使用严格 JSON。修改现有文案时只改 `zh`、`en` 的值，保留键和调用点。

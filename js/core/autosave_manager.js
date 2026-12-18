@@ -8,6 +8,7 @@ import { importProjectThroughFunnel } from "./interaction_funnel.js";
 import { getScenarioDisplayName } from "./scenario/bundle_loader.js";
 
 const STORE = "snapshots";
+const MAX_AUTO_BYTES = 64 * 1024 * 1024;
 const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 async function transact(mode, operation) {
@@ -24,8 +25,10 @@ async function transact(mode, operation) {
   try {
     return await new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, mode);
-      const request = operation(tx.objectStore(STORE));
-      tx.oncomplete = () => resolve(request.result);
+      operation(tx.objectStore(STORE));
+      // The edit callback consumes getAll(). Never publish its array of Blobs
+      // as a transaction result or hand it to history notification callbacks.
+      tx.oncomplete = () => resolve();
       tx.onabort = () => reject(tx.error);
       tx.onerror = () => reject(tx.error);
     });
@@ -40,7 +43,6 @@ const indexedStorage = {
   edit: visit => transact("readwrite", store => {
     const request = store.getAll();
     request.onsuccess = () => visit(request.result, store);
-    return request;
   }),
 };
 
@@ -64,7 +66,9 @@ export function startAutosave({
     // which they were requested. Only adjacent automatic writes can merge.
     queuedAuto = null;
     const result = pending.then(operation);
-    pending = result.catch(() => undefined);
+    // The queue only needs completion. A successful adapter may return a
+    // collection of snapshots, which must not live until the next operation.
+    pending = result.then(() => undefined, () => undefined);
     return result;
   }
 
@@ -76,7 +80,12 @@ export function startAutosave({
 
   function buildRecord(type) {
     const scenarioId = state.activeScenarioId || "";
-    const payload = new Blob([JSON.stringify(FileManager.buildProjectPayload(state))]);
+    const json = JSON.stringify(FileManager.buildProjectPayload(state));
+    // UTF-8 needs at least one byte per UTF-16 code unit. Reject obviously
+    // oversized projects before allocating a second large buffer.
+    if (type === "auto" && json.length > MAX_AUTO_BYTES) return null;
+    const payload = new Blob([json]);
+    if (type === "auto" && payload.size > MAX_AUTO_BYTES) return null;
     return {
       scenarioId, type, payload, savedAt: Date.now(), projectFileStem: state.projectFileStem,
       projectName: state.projectName || "",
@@ -87,12 +96,17 @@ export function startAutosave({
   function save() {
     if (!state.isDirty) return;
     // Camera motion can change the saved view without marking a paint edit.
-    // Keep only the small stamp after a successful save, never the Blob.
+    // Keep only a small stamp, never the Blob, after a save or size check.
     const key = JSON.stringify([state.activeScenarioId, state.sceneGeneration, state.dirtyRevision,
       state.projectName, state.projectFileStem, callRuntimeHook(state, "captureProjectViewFn")]);
-    if (lastAuto?.key === key) return;
+    if (lastAuto?.key === key && Date.now() - lastAuto.savedAt < WEEK) return;
     const record = buildRecord("auto");
-    if (record.payload.size > 64 * 1024 * 1024) return;
+    if (!record) {
+      // A repeated hide cannot make an unchanged payload fit. A fresh edit
+      // invalidates this stamp, and the previous disk snapshot stays intact.
+      lastAuto = { key, savedAt: Date.now() };
+      return;
+    }
     const stamp = { key, scenarioId: record.scenarioId, savedAt: record.savedAt };
     lastAuto = stamp;
     if (queuedAuto?.record.scenarioId === record.scenarioId) {

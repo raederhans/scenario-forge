@@ -87,15 +87,25 @@ test("recovery defers the previous TNO autosave before the first edit to a share
 });
 
 test("oversized UTF-8 payload leaves the previous snapshot intact", async t => {
-  const { records, storage } = setup(t);
+  const { records, storage, page } = setup(t);
   const previous = snapshot("1936", 10_000);
   records.set("1936", previous);
-  state.customPresets = { large: "图".repeat(Math.ceil(64 * 1024 * 1024 / 3)) };
+  let serializations = 0;
+  const large = "图".repeat(Math.ceil(64 * 1024 * 1024 / 3));
+  state.customPresets = { toJSON() { serializations++; return { large }; } };
   markDirty("palette");
   t.mock.timers.tick(30_000);
   await nextTurn();
+  hide(page);
+  await nextTurn();
+  assert.equal(serializations, 1);
   assert.equal(storage.put.mock.callCount(), 0);
   assert.equal(records.get("1936"), previous);
+  state.customPresets = {};
+  markDirty("palette");
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 1);
 });
 
 function hide(page) {
@@ -182,4 +192,16 @@ test("a camera change can refresh a dirty autosave without another edit", async 
   await nextTurn();
   assert.equal(storage.put.mock.callCount(), 2);
   assert.equal(JSON.parse(await records.get("1936").payload.text()).viewState.zoom, 2);
+});
+
+test("a dirty project can refresh an expired autosave without another paint edit", async t => {
+  const { storage, page, manager } = setup(t);
+  markDirty("paint");
+  hide(page);
+  await nextTurn();
+  t.mock.timers.tick(8 * 24 * 60 * 60 * 1000);
+  hide(page);
+  await nextTurn();
+  assert.equal(storage.put.mock.callCount(), 2);
+  assert.equal((await manager.listHistory()).length, 1);
 });

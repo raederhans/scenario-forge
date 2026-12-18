@@ -283,12 +283,13 @@ export function createRenderCacheOwner({
   }
 
   function buildRenderPassLayout(passName) {
+    const overscanRatio = getRenderPassOverscanRatio(passName);
     return calculateRenderPassSurfaceLayout({
       width: state.width,
       height: state.height,
       dpr: state.dpr,
-      overscanRatio: getRenderPassOverscanRatio(passName),
-      overscanLimitPx: getPassOverscanLimitPx(passName),
+      overscanRatio,
+      overscanLimitPx: getPassOverscanLimitPx(overscanRatio),
       paintOverscanPx: getPassPaintOverscanPx(passName),
     });
   }
