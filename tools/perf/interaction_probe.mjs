@@ -244,7 +244,6 @@ export async function measureEndHeap(page) {
   }
 }
 
-// Comparison-only workload. Read through the test API, edit with real Chromium inputs.
 async function measureCountryPaint(page, scenarioId) {
   const events = [];
   const snapshot = async phase => {
@@ -285,7 +284,7 @@ async function measureCountryPaint(page, scenarioId) {
       const { paintStart, paintIndex, loafs } = globalThis.__interactionProbe;
       const at = performance.now();
       const frames = loafs.slice(paintIndex).filter(f => f.start + f.duration > paintStart).sort((a,b) => b.duration - a.duration);
-      return { inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
+      return { paintStart, inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
         maxLongFrame: frames[0]?.duration, slowest: frames.slice(0,3).map(f=>f.top) };
     });
     const record = { ...await snapshot(label), ...stats };
@@ -352,11 +351,210 @@ async function wheelAfterPaint(page, options, scenarioId) {
   return sample;
 }
 
+
+async function verifyBrowserSave(page) {
+  const result = await page.evaluate(async () => {
+    const api = globalThis.__scenarioForgeTestApi;
+    const { state } = await api.internals();
+    let ownerURL = performance.getEntriesByType("resource").map(r=>r.name)
+      .find(u=>new URL(u).pathname.endsWith("/js/core/autosave_manager.js"));
+    if (!ownerURL) ownerURL = new URL("js/core/autosave_manager.js", document.baseURI).href;
+    if (new URL(ownerURL).origin !== location.origin) throw new Error("unexpected module origin");
+    const { startAutosave } = await import(ownerURL);
+    const appState = await import(new URL("state.js",ownerURL).href);
+    if(state!==appState.state || !state.isDirty) throw new Error("Invalid autosave fixture "+JSON.stringify([location.pathname,ownerURL,state===appState.state,state.isDirty]));
+    const stubPage = Object.assign(new EventTarget(),{visibilityState:"hidden"});
+    let writes=0;
+    const manager = startAutosave({page:stubPage,onHistoryChange:()=>writes++});
+    try {
+      const hide=()=>stubPage.dispatchEvent(new Event("visibilitychange"));
+      const before=performance.now();
+      hide();
+      const first=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
+      if(!first?.payload) throw new Error("Missing automatic snapshot");
+      const ready=performance.now();
+      const stored=JSON.parse(await first.payload.text());
+      const matches=JSON.stringify(stored.visualOverrides)===JSON.stringify(state.visualOverrides);
+      const repeated=performance.now();
+      for(let i=0;i<30;i++) hide();
+      const again=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
+      const check=performance.now(), repeatedCount=writes;
+      await manager.saveSnapshot("probe");
+      const snap=(await manager.listHistory()).find(record=>record.note==="probe");
+      if (!snap) throw new Error("Missing manual snapshot");
+      await manager.deleteSnapshot(snap);
+      const deleting=manager.deleteSnapshot(first);
+      hide();
+      await deleting;
+      const final=await manager.listHistory();
+      const ok=final.find(r=>r.scenarioId===state.activeScenarioId);
+      return {writes,repeatedCount,matches, bytes:first.payload.size, ms:Math.round(ready-before),
+        repeatMs:Math.round(check-repeated), repeated:again?.savedAt===first.savedAt,
+        replaced:!!ok && ok.savedAt>=first.savedAt && final.every(r=>r.scenarioId!==snap.scenarioId)};
+    } finally { manager.dispose(); }
+  });
+  console.log("AUTOSAVE_RESULT",JSON.stringify(result));
+  if (!result.matches || !result.replaced || !result.repeated || result.repeatedCount!==1 || result.writes!==5) throw new Error("Autosave regression");
+}
+
+async function traceGestures(page, options, scenarioId) {
+  // Local, disposable headless page. Timings from the profiler are diagnostic only.
+  const session = await page.context().newCDPSession(page);
+  await page.evaluate(async () => {
+    const {state} = await globalThis.__scenarioForgeTestApi.internals();
+    const sampler = globalThis.__interactionSampler;
+    const begin = sampler.begin, finish = sampler.finish;
+    const readStats = () => {
+      const s = state.renderPerfMetrics || {};
+      const frame = state.renderPassCache?.lastFrame || {};
+      return { phase:state.renderPhase, mode:frame.frameMode, total:Math.round(frame.totalMs),
+        passes:Object.entries(frame.timings || {}).filter(([,ms])=>Number.isFinite(ms)&&ms>2).map(([name,ms])=>[name,Math.round(ms)]).sort((a,b)=>b[1]-a[1]).slice(0,6),
+        reason:s.renderBoundaryReasons?.lastScheduledReason, dirty:state.dirtyRevision,
+        deferred:s.politicalPatchOverlayDeferred?.reason,
+        preview:s.politicalPatchOverlayPaint?.renderedCount,
+        hit:s.interactionHitResolvedPath?.targetType, water:state.selectedWaterRegionId,
+        rev:state.colorRevision, pathSize:state.renderPassCache?.politicalPathCache?.size };
+    };
+    let raf, previous, frames, start;
+    sampler.begin = function(kind) {
+      frames = []; start=performance.now(); previous=null;
+      if (kind === "brush" || kind === "zoom" || kind === "pan") {
+        const snapshot = () => {
+          const frame=state.renderPassCache?.lastFrame;
+          const dt=performance.now()-start;
+          if (previous!==frame && frames.length<60) {
+            frames.push({at:Math.round(dt), ...readStats()});
+            previous=frame;
+          }
+          raf=requestAnimationFrame(snapshot);
+        };
+        snapshot();
+      }
+      return begin(kind);
+    };
+    sampler.finish = function() {
+      if(raf) cancelAnimationFrame(raf);
+      return {...finish(), traceFrames:frames};
+    };
+    return true;
+  });
+  await session.send("Profiler.enable");
+  await session.send("Profiler.setSamplingInterval",{interval:1000});
+  const startA = await page.evaluate(()=>performance.now());
+  await session.send("Profiler.start");
+  const startB = await page.evaluate(()=>performance.now());
+  let result;
+  try {
+    const country = options.traceRaster && await measureCountryPaint(page,scenarioId);
+    result = await exerciseRoutes(page, options, scenarioId);
+    if(country){
+      result.country = country;
+      result.samples.push(await wheelAfterPaint(page, options, scenarioId));
+    }
+  }
+  finally {
+    const endA = await page.evaluate(()=>performance.now());
+    const {profile} = await session.send("Profiler.stop");
+    await session.detach();
+    console.log("TRACE_ANCHORS", {startA,startB,endA,cpuMs:(profile.endTime-profile.startTime)/1000});
+    if (result) {
+      const byId=new Map(profile.nodes.map(n=>[n.id,n])), parents=new Map();
+      for (const n of profile.nodes) for(const c of n.children||[]) parents.set(c,n.id);
+      let at=(startA+startB)/2;
+      const samples=profile.samples.map((id,i)=>{let dt=profile.timeDeltas[i]/1000;at+=dt;return {at,dt,id}});
+      const describe = id => {
+        const f=byId.get(id)?.callFrame || {};
+        return (f.functionName || "?")+"@"+(f.url||"").split("/").pop()+":"+(f.lineNumber+1);
+      };
+      function show(row,phase,lo,hi){
+        const charge=new Map(), self=new Map();let used=0;
+        for (const s of samples) {
+          const ms=Math.max(0,Math.min(hi,s.at)-Math.max(lo,s.at-s.dt));if(!ms) continue;
+          used+=ms; self.set(s.id,(self.get(s.id)||0)+ms);
+          for(let id=s.id;id;id=parents.get(id))charge.set(id,(charge.get(id)||0)+ms);
+        }
+        const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([id,ms])=>[describe(id),Math.round(ms)]);
+        console.log("PROFILE",JSON.stringify({route:row.route,backend:options.traceRaster?"auto":"vector",phase,cost:Math.round(used),self:top(self,13),total:top(charge,28)}));
+      }
+      for(const event of result.country?.events || []) {
+        const row={route:event.phase};
+        show(row,"first",event.paintStart,event.paintStart+Math.min(175,event.inputToSettled));
+        if(["repeat","first-country"].includes(event.phase)) show(row,"total",event.paintStart,event.paintStart+event.inputToSettled);
+      }
+      for(const row of result.samples) {
+        if(!["zoom","pan","brush"].includes(row.kind)) continue;
+        if(row.kind === "brush" || row.firstFeedbackMs > 75 || row.route === "cross-return"){
+          show(row,"first",row.start-12,row.start+row.firstFeedbackMs);
+          console.log("PRESENT",JSON.stringify({route:row.route,backend:options.traceRaster?"auto":"vector",delay:row.firstFeedbackMs,frames:row.traceFrames.slice(0,8)}));
+        }
+        if(row.kind==="brush"||row.kind==="pan"||row.route.startsWith("continuous")) show(row,"during",row.start,row.end);
+      }
+    }
+  }
+  return result;
+}
+
+async function verifyBrowserCache(page) {
+  const stats = await page.evaluate(async () => {
+    const m = await import("/js/core/startup_cache.js");
+    const kind = m.STARTUP_CACHE_KINDS.SCENARIO_BOOTSTRAP_CORE;
+    const write = n => m.writeStartupCacheEntry({kind, cacheKey:"probe-"+n,
+      payload:{ revision:n, line:new Uint32Array(8192) }, maxEntriesPerKind:2,search:"?startup_cache=1"});
+    const read = n => m.readStartupCacheEntry("probe-"+n,{search:"?startup_cache=1"});
+    await Promise.all([5,4,3,2,1,0].map(write));
+    const fresh = await read(0);
+    const status = await m.getStartupCacheDiagnostics({search:"?startup_cache=1"});
+    const result = await m.garbageCollectStartupCache({maxEntriesPerKind:0,keepKinds:[kind],search:"?startup_cache=1"});
+    const missing = await read(0);
+    return { last:fresh?.payload?.revision, entries:status.kinds[kind], deleted:result.deletedKeys.length, empty:missing===null};
+  });
+  console.log("CACHE_RESULT",JSON.stringify(stats));
+  if (stats.last!==0 || stats.entries!==2 || stats.deleted!==2 || !stats.empty) throw new Error("Startup cache regression");
+}
+
+
+async function measureSwitches(page, current) {
+  // Disposable local context after gesture measurements, shared across switches.
+  const cdp=await page.context().newCDPSession(page);
+  try {
+    let step=0;
+    for (const id of [current, "hoi4_1939", current, "hoi4_1939", current, "hoi4_1939", current]) {
+      const started=Date.now();
+      if(step) {
+        await page.evaluate(async id=>{
+          const {scenarioDispatcher}=await globalThis.__scenarioForgeTestApi.internals();
+          await scenarioDispatcher.applyScenarioByIdCommand(id,{renderMode:"flush",markDirtyReason:"perf-interaction-switch"});
+        },id);
+        await waitUntilSettled(page,id);
+      }
+      const heap=await measureEndHeap(page);
+      const dom=await cdp.send("Memory.getDOMCounters");
+      const info=await page.evaluate(async ()=>{
+        const api=globalThis.__scenarioForgeTestApi;
+        const {state,resourceSnapshot,renderer}=await api.internals();
+        const {scene}=renderer.getPoliticalIdRasterDiagnostics();
+        const {estimatedBytes,peakEstimatedBytes,categories,ownerCount}=resourceSnapshot();
+        const canvases=[...document.querySelectorAll("canvas")];
+        return { scenario:state.activeScenarioId, backend:api.politicalBackend(),
+          cache:Object.keys(state.scenarioBundleCacheById||{}),
+          estimatedBytes,peakEstimatedBytes,categories,ownerCount,
+          paths:state.renderPassCache?.politicalPathCache?.size, canvases:canvases.length,
+          canvasPixels:canvases.reduce((a,c)=>a+c.width*c.height,0),
+          scene:scene?.gpuTextureBytes, failure:scene?.failure, history:api.history() };
+      });
+      console.log("SWITCH_RESULT",JSON.stringify({step,elapsed:Date.now()-started,after:heap?.after,dom,...info}));
+      if(info.scenario!==id || info.failure) throw new Error("Invalid switched scene");
+      step++;
+    }
+  } finally { await cdp.detach(); }
+}
+
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
   const [width, height] = options.viewport;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
   try {
     await context.addInitScript(installProbe);
+    await context.addInitScript(() => performance.setResourceTimingBufferSize(3000));
     const page = await context.newPage();
     page.on("pageerror", (error) => pageErrors.push(error.message));
     const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
@@ -372,11 +570,9 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
     await page.evaluate(installInteractionSampler);
     const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
-    const country = await measureCountryPaint(page, scenarioId);
-    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
-    samples.push(await wheelAfterPaint(page, options, scenarioId));
-    const pass2 = await exerciseRoutes(page, options, scenarioId);
-    samples.push(...pass2.samples, await wheelAfterPaint(page, options, scenarioId));
+    const { samples, pan, zoomSteps, country } = await traceGestures(page, options, scenarioId);
+    await verifyBrowserCache(page);
+    await verifyBrowserSave(page);
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
@@ -390,10 +586,12 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const panSettledMs = pan.invalid.length ? null : pan.settledMs;
     const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
     const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
-    if (country.issue.length) invalid.push({route:"country",invalid:country.issue});
+    if(country?.issue.length) invalid.push({route:"country",invalid:country.issue});
     if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
+    const endHeap=await measureEndHeap(page);
+    if (options.traceRaster) await measureSwitches(page,scenarioId);
     return {
-      scenarioId, run, country, politicalBackend, initialResources, endHeap: await measureEndHeap(page),
+      scenarioId, run, politicalBackend, initialResources, endHeap,
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,
@@ -409,7 +607,7 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
 }
 
 async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "2", "--suite", "basic", "--url-query", "political_render_mode=auto"]);
+  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "1", "--scenarios", "tno_1962"]);
   if (options.help) {
     console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
@@ -454,12 +652,17 @@ async function main() {
           report.runs.push(result);
           successfulRuns.push(result);
         } catch (error) {
-          console.error("COUNTRY_CATCH", error.stack);
+          console.error("TRACE_ERROR",error.stack);
           report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
           process.exitCode = 1;
         }
       }
       report.scenarios[scenarioId] = aggregateScenario(successfulRuns);
+      const rasterOpts={...options, suite:"basic",urlQuery:"political_render_mode=auto",traceRaster:true};
+      const errors=[];
+      const extra = await measureRun(browser,rasterOpts,scenarioId,1,errors);
+      console.log("RASTER_TRACE_CHECK",JSON.stringify({backend:extra.politicalBackend, errors,invalid:extra.invalid, samples:extra.samples.length}));
+      if(extra.invalid.length || errors.length || extra.politicalBackend!=="raster") process.exitCode=1;
     }
   } finally {
     await browser.close();
