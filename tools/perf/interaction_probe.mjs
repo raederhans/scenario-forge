@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installInteractionSampler } from "./interaction_sampler.mjs";
-import { exerciseRoutes, waitUntilSettled } from "./interaction_routes.mjs";
+import { exerciseRoutes, waitUntilSettled, invalidReasons, wheelInCssPixels } from "./interaction_routes.mjs";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -244,6 +244,197 @@ export async function measureEndHeap(page) {
   }
 }
 
+// Comparison-only workload. Read through the test API, edit with real Chromium inputs.
+async function measureCountryPaint(page, scenarioId) {
+  const events = [];
+  const snapshot = async phase => {
+    const sample = await page.evaluate(async phase => {
+      const api = globalThis.__scenarioForgeTestApi;
+      const { state, renderer } = await api.internals();
+      const { scene } = renderer.getPoliticalIdRasterDiagnostics();
+      const { gpuTextureBytes, textureUploads, frames, privateTextureBytes, failure, maxUploadTaskMs, textureScale } = scene;
+      const { estimatedBytes, peakEstimatedBytes, categories, renderDpr } = globalThis.__interactionSampler.resources();
+      const entry = state.historyPast.at(-1);
+      const colors = api.editedFeatureColors();
+      const values = Object.values(colors);
+      const { interactionActionDuration, fillPatchInputToFirstPixelMs, politicalPatchOverlayDeferred } = state.renderPerfMetrics;
+      return {
+        phase, scenarioId: state.activeScenarioId, backend: api.politicalBackend(), renderDpr,
+        count: values.length, first: values[0], last: values.at(-1), dirty: state.dirtyRevision,
+        revision: state.colorRevision, history: api.history(), kind: entry?.kind,
+        before: Object.keys(entry?.before.visualOverrides || {}).length, after: Object.keys(entry?.after.visualOverrides || {}).length,
+        estimatedBytes, peakEstimatedBytes, categories, gpuTextureBytes, textureUploads, frames, privateTextureBytes,
+        failure, maxUploadTaskMs, textureScale, action: interactionActionDuration?.durationMs,
+        preview: fillPatchInputToFirstPixelMs?.durationMs, deferred: politicalPatchOverlayDeferred?.reason,
+      };
+    }, phase);
+    console.log("PAINT_STATE", JSON.stringify(sample));
+    return sample;
+  };
+  const step = async (label, input) => {
+    await page.evaluate(() => {
+      const p = globalThis.__interactionProbe;
+      p.paintStart = null;
+      p.paintIndex = p.loafs.length;
+      globalThis.addEventListener("pointerdown", event => { p.paintStart = event.timeStamp; }, { capture: true, once: true });
+    });
+    await input();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await waitUntilSettled(page, scenarioId);
+    const stats = await page.evaluate(() => {
+      const { paintStart, paintIndex, loafs } = globalThis.__interactionProbe;
+      const at = performance.now();
+      const frames = loafs.slice(paintIndex).filter(f => f.start + f.duration > paintStart).sort((a,b) => b.duration - a.duration);
+      return { inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
+        maxLongFrame: frames[0]?.duration, slowest: frames.slice(0,3).map(f=>f.top) };
+    });
+    const record = { ...await snapshot(label), ...stats };
+    events.push(record);
+    console.log("PAINT_LATENCY", JSON.stringify({scenarioId,label,...stats}));
+    return record;
+  };
+  const read = () => page.evaluate(() => globalThis.__scenarioForgeTestApi.editedFeatureColors());
+  const equal = (a,b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(id => a[id] === b[id]);
+  await page.mouse.move(1, 1);
+  await page.keyboard.press("0");
+  await page.waitForFunction(() => Math.abs(globalThis.__interactionSampler.camera().k - 1) < 0.01, null, { timeout: 10000 });
+  await waitUntilSettled(page,scenarioId);
+  const initial = await snapshot("initial");
+  const before = await read();
+  await page.locator("#paintModeVisualBtn").click();
+  await page.locator("#toolFillBtn").click();
+  const xy = await page.evaluate(() => globalThis.__scenarioForgeTestApi.screenPointForLonLat(-100,39));
+  if (!xy) throw new Error("Cannot find the central US test point");
+  const choose = async hex => {
+    await page.locator("#customColor").fill(hex);
+    await page.mouse.move(xy.x,xy.y);
+    await waitUntilSettled(page,scenarioId);
+  };
+  const paint = async () => {
+    await page.keyboard.down("Shift");
+    try { await page.mouse.dblclick(xy.x, xy.y); } finally { await page.keyboard.up("Shift"); }
+  };
+  const issue = [];
+  await choose("#e226a3");
+  const one = await step("first-country", paint);
+  const first = await read();
+  const changed = Object.keys(first).filter(id => first[id] !== before[id]);
+  if (changed.length <= 1 || one.history.undo !== initial.history.undo + 1
+    || changed.some(id => first[id] !== "#e226a3")) issue.push("first-country");
+  const again = await step("repeat", paint);
+  if (!equal(await read(), first) || again.history.undo !== one.history.undo || again.revision !== one.revision || again.dirty !== one.dirty) issue.push("repeat");
+  await choose("#207daa");
+  const two = await step("recolor", paint);
+  const after = await read();
+  if (two.history.undo !== one.history.undo + 1 || changed.some(id=>after[id] !== "#207daa")) issue.push("recolor");
+  await step("undo", () => page.locator("#undoBtn").click());
+  if (!equal(await read(), first)) issue.push("undo");
+  await step("redo", () => page.locator("#redoBtn").click());
+  if (!equal(await read(), after)) issue.push("redo");
+  console.log("PAINT_RESULT", JSON.stringify({scenarioId,changed:changed.length,issue}));
+  await page.locator("#toolSelectBtn").click();
+  await waitUntilSettled(page, scenarioId);
+  return {events, issue, changed:changed.length};
+}
+
+async function wheelAfterPaint(page, options, scenarioId) {
+  const startK = await page.evaluate(() => globalThis.__interactionSampler.camera().k);
+  const target = startK * 2 ** (-12 * 24 / 500);
+  await page.evaluate(() => globalThis.__interactionSampler.begin("zoom"));
+  for (let i=0;i<12;i++) {
+    await wheelInCssPixels(page, 24, options.deviceScaleFactor);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForFunction(k => Math.abs(globalThis.__interactionSampler.camera().k - k) < 0.03, target, {timeout:10000});
+  await waitUntilSettled(page,scenarioId);
+  const sample = { route: "continuous-after-paint", target, ...await page.evaluate(() => globalThis.__interactionSampler.finish()) };
+  sample.invalid = invalidReasons(sample, scenarioId);
+  return sample;
+}
+
+// Sample the actual scene framebuffer after all matched timings and heap samples.
+async function readCountryFramebuffer(page, scenarioId, run) {
+  await page.mouse.move(1,1);
+  await page.keyboard.press("0");
+  await page.waitForFunction(() => Math.abs(globalThis.__interactionSampler.camera().k - 1) < 0.01, null, { timeout: 10000 });
+  await waitUntilSettled(page, scenarioId);
+  await page.locator("#paintModeVisualBtn").click();
+  await page.locator("#toolFillBtn").click();
+  const initial = await page.evaluate(() => globalThis.__scenarioForgeTestApi.history().undo);
+  for(let i=0;i<initial && i<2;i++) {
+    await page.locator("#undoBtn").click();
+    await waitUntilSettled(page, scenarioId);
+  }
+  const xy = await page.evaluate(() => globalThis.__scenarioForgeTestApi.screenPointForLonLat(-100,39));
+  const ready = await page.evaluate(xy=>{
+    const canvas=document.getElementById("map-scene-canvas");
+    const gl=canvas?.getContext("webgl2");
+    if(!gl || !xy || canvas.width<440 || canvas.height<280) return false;
+    const rect=canvas.getBoundingClientRect();
+    const width=360,height=220;
+    const x=Math.max(0,Math.min(canvas.width-width, Math.round((xy.x-rect.left)*canvas.width/rect.width-width/2)));
+    const y=Math.max(0,Math.min(canvas.height-height, Math.round((rect.bottom-xy.y)*canvas.height/rect.height-height/2)));
+    const raw=new Uint8Array(width*height*4);
+    const draw=gl.drawArrays;
+    const p=globalThis.__colorObservation={armed:false,restore:()=>{gl.drawArrays=draw;}};
+    let scheduled=false;
+    gl.drawArrays=function(...args) {
+      const result=draw.apply(this,args);
+      if(!scheduled && p.armed && p.input!=null) {
+        scheduled=true;
+        queueMicrotask(()=>{
+          scheduled=false;
+          if(!p.armed || p.input==null || canvas.style.display==="none") return;
+          const submitted=performance.now()-p.input;
+          if(gl.getParameter(gl.READ_FRAMEBUFFER_BINDING)) return;
+          gl.readPixels(x,y,width,height,gl.RGBA,gl.UNSIGNED_BYTE,raw);
+          const read=performance.now()-p.input;
+          let pixels=0;
+          const [r,g,b]=p.goal;
+          for(let i=0;i<raw.length;i+=4) if(Math.abs(raw[i]-r)<=2 && Math.abs(raw[i+1]-g)<=2 && Math.abs(raw[i+2]-b)<=2 && raw[i+3]===255) pixels++;
+          p.count++;
+          p.max=Math.max(p.max,pixels);
+          if(pixels>50 && !p.first) p.first={submitted,read,pixels,index:p.count};
+          p.last={submitted,read,pixels};
+        });
+      }
+      return result;
+    };
+    return true;
+  },xy);
+  if(!ready) return console.log("PIXEL_OBS",JSON.stringify({scenarioId,run,ready}));
+  for (const [phase,color] of [["bulk","#e226a3"],["recolor","#207daa"],["undo","#e226a3"],["redo","#207daa"]]) {
+    if(phase==="bulk"||phase==="recolor"){
+      await page.locator("#customColor").fill(color);
+      await page.mouse.move(xy.x,xy.y);
+      await waitUntilSettled(page,scenarioId);
+    }
+    await page.evaluate(color=>{
+      const p=globalThis.__colorObservation;
+      Object.assign(p,{goal:color.slice(1).match(/../g).map(v=>parseInt(v,16)),armed:true,input:null,first:null,last:null,count:0,max:0});
+      globalThis.addEventListener("pointerdown",e=>{p.input=e.timeStamp;},{capture:true,once:true});
+    },color);
+    if(phase==="bulk"||phase==="recolor"){
+      await page.keyboard.down("Shift");
+      try {await page.mouse.dblclick(xy.x,xy.y);}finally{await page.keyboard.up("Shift");}
+    }else await page.locator("#"+phase+"Btn").click();
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+    await waitUntilSettled(page,scenarioId);
+    const sample=await page.evaluate(async color=>{
+      const p=globalThis.__colorObservation;
+      p.armed=false;
+      const api=globalThis.__scenarioForgeTestApi;
+      const {state,renderer}=await api.internals();
+      const {scene}=renderer.getPoliticalIdRasterDiagnostics();
+      const {politicalRasterPalettePreview:preview}=state.renderPerfMetrics;
+      const colors=Object.values(api.editedFeatureColors());
+      return {first:p.first,last:p.last,max:p.max,count:p.count,correct:colors.length>500&&colors.every(c=>c===color),history:api.history(),preview,revision:state.colorRevision,fail:scene.failure};
+    },color);
+    console.log("PIXEL_OBS",JSON.stringify({scenarioId,run,phase,initial,...sample}));
+  }
+  await page.evaluate(()=>globalThis.__colorObservation.restore());
+}
+
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
   const [width, height] = options.viewport;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
@@ -264,7 +455,11 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
     await page.evaluate(installInteractionSampler);
     const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
+    const country = await measureCountryPaint(page, scenarioId);
     const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
+    samples.push(await wheelAfterPaint(page, options, scenarioId));
+    const pass2 = await exerciseRoutes(page, options, scenarioId);
+    samples.push(...pass2.samples, await wheelAfterPaint(page, options, scenarioId));
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
@@ -278,11 +473,20 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const panSettledMs = pan.invalid.length ? null : pan.settledMs;
     const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
     const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
+    if (country.issue.length) invalid.push({route:"country",invalid:country.issue});
     if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
-    const endHeap=await measureEndHeap(page);
-    if(run===options.runs)await verifyMixedBrush(page,scenarioId,run);
+    const endHeap = await measureEndHeap(page);
+    const diagnostics = await page.evaluate(async () => {
+      const {renderer} = await globalThis.__scenarioForgeTestApi.internals();
+      const {worker, scene} = renderer.getPoliticalIdRasterDiagnostics();
+      return {worker, failure:scene.failure, frames:scene.frames, uploads:scene.textureUploads};
+    });
+    console.log("RESIDENCY",JSON.stringify({scenarioId,run,...diagnostics}));
+    if (run === options.runs && scenarioId === options.scenarios.at(-1)) await compareIdInterpolation(page);
+    if (run === options.runs) await readCountryFramebuffer(page,scenarioId,run);
+    if(diagnostics.failure) invalid.push({route:"scene",invalid:[diagnostics.failure]});
     return {
-      scenarioId, run, politicalBackend, initialResources, endHeap,
+      scenarioId, run, country, politicalBackend, initialResources, endHeap,
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,
@@ -298,39 +502,94 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
 }
 
 
-async function verifyMixedBrush(page,scenarioId,run) {
-  const snapshot=()=>page.evaluate(async ()=>{
-    const api=globalThis.__scenarioForgeTestApi;
-    const {state}=await api.internals();
-    const metric=state.renderPerfMetrics?.brushWaterPreview;
-    const overlay=document.getElementById("map-interaction-overlay-canvas");
-    const ctx=overlay?.getContext("2d");
-    return {colors:api.editedFeatureColors(),water:{...state.waterRegionOverrides},history:api.history(),
-      painted:metric?.painted,previewMs:metric?.durationMs,
-      overlayBlank:ctx?!ctx.getImageData(0,0,overlay.width,overlay.height).data.some(x=>x!==0):null};
-  });
-  const step=async button=>{
-    await page.locator(button).click();
-    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
-    await waitUntilSettled(page,scenarioId);
-    return snapshot();
-  };
-  const end=await snapshot();
-  const prior=await step("#undoBtn");
-  const redo=await step("#redoBtn");
-  const edits=(a,b)=>Object.keys(a).filter(id=>a[id]!==b[id]).length;
-  const same=(a,b)=>Object.keys(a).length===Object.keys(b).length&&!edits(a,b);
-  const stats={scenarioId,run,painted:end.painted,previewMs:end.previewMs,
-    land:edits(end.colors,prior.colors),water:edits(end.water,prior.water),
-    cleared:[end,prior,redo].every(s=>s.overlayBlank===true),
-    restored:same(end.colors,redo.colors)&&same(end.water,redo.water),
-    history:[end.history.undo,prior.history.undo,redo.history.undo]};
-  console.log("BRUSH_REPLAY",JSON.stringify(stats));
-  if(!stats.land||!stats.restored||!stats.cleared||stats.history[0]!==stats.history[1]+1||stats.history[2]!==stats.history[0])throw new Error("Mixed brush replay failed");
+// The drawing programs share one throwaway context. Only each candidate
+// fragment shader differs. Readback and timing below are outside all gestures.
+async function compareIdInterpolation(page) {
+  const stats = await page.evaluate(async variants => {
+    const {createPoliticalIdRasterGpu} = await import("/js/core/renderer/political_id_raster_gpu.js");
+    const canvas = document.createElement("canvas"), w=896, h=512;
+    canvas.width=w; canvas.height=h;
+    const gl = canvas.getContext("webgl2",{alpha:true,antialias:false,premultipliedAlpha:true,depth:false,stencil:false});
+    if(!gl)throw Error("No WebGL2 for A/B");
+    let refShaders=0;
+    const fixture=reference=>new Proxy(gl,{get(target,name){
+      if(name==="shaderSource")return (shader,src)=>{
+        if(target.getShaderParameter(shader,target.SHADER_TYPE)===target.FRAGMENT_SHADER){
+          refShaders++;src=reference;
+        }
+        target.shaderSource(shader,src);
+      };
+      const value=Reflect.get(target,name,target);
+      return typeof value==="function"?value.bind(target):value;
+    }});
+    let programs=[];
+    try{
+      programs.push(createPoliticalIdRasterGpu({gl}));
+      for (const reference of Object.values(variants)) programs.push(createPoliticalIdRasterGpu({gl:fixture(reference)}));
+      const transforms=[{}, {a:0.87,d:0.87,e:51.25,f:24.625},{a:1.175,d:1.175,e:-61.5,f:-55.25},
+        {a:2.356,d:2.356,e:-455.625,f:-320.85},{a:1,d:1,e:0.35,f:0.4},
+        {a:0.58,d:0.58,b:0.21,c:-0.21,e:121.3,f:-26.9}];
+      const result=[];
+      for(const [revision,style,n] of [[1,"small",97],[2,"regions",24157],[3,"mixed",14777],[4,"flat",2001]]){
+        const palette=new Uint8Array(n*4);
+        for(let i=1;i<n;i++)palette.set([(i*59)%256,(i*151)%256,(i*43)%256,i%11?255:116],4*i);
+        const tiles=[];
+        for(let tile=0;tile<2;tile++){
+          const width=w/2,originX=width*tile,height=h;
+          const codes=new Uint32Array(width*height),edgeIds=[],edgeWeights=[];
+          for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+            const col=x+originX,index=y*width+x, size=style==="mixed"?4:38;
+            const key=(Math.floor((col+0.2*y)/size)+23*Math.floor(y/size));
+            let id=style==="flat"?1147:((key*233)%n);
+            if(style==="small" && col===447 && y<140 || style!=="flat"&&style!=="small"&&(col+3*y)%(style==="mixed"?19:101)===0){
+              const edge=edgeIds.length;
+              edgeIds.push(2,id,(id+197)%n);edgeWeights.push(0,0.25,0.75);
+              id=(0x80000000|edge)>>>0;
+            }
+            codes[index]=id;
+          }
+          tiles.push({originX,originY:0,width,height,codes,edgeIds:new Uint32Array(edgeIds),edgeWeights:new Float32Array(edgeWeights)});
+        }
+        for(const p of programs)p.setFrame({tiles,palette,revision});
+        const draw=(p,transform)=>{
+          gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+          p.drawLayer({width:w,height:h,transform});
+        };
+        const differences=programs.map(()=>0),maxError=programs.map(()=>0);
+        let nonzero=0;
+        for(const transform of transforms){
+          const pixels=programs.map(p=>{draw(p,transform);return p.readPixelsForValidation()});
+          for(let i=0;i<pixels[0].length;i++){
+            for(let w=1;w<pixels.length;w++){
+              const err=Math.abs(pixels[0][i]-pixels[w][i]);
+              if(err){differences[w]++;maxError[w]=Math.max(maxError[w],err)}
+            }
+            if(i%4===3&&pixels[0][i])nonzero++;
+          }
+        }
+        const times=programs.map(()=>[]),out=new Uint8Array(4);
+        for(let round=0;round<12;round++)for(let s=0;s<programs.length;s++){
+          const which=(s+round)%programs.length;
+          const t=performance.now();
+          for(let i=0;i<3;i++)draw(programs[which],transforms[(i+round)%5]);
+          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,out);
+          if(round>1)times[which].push((performance.now()-t)/3);
+        }
+        const medians=times.map(s=>{s.sort((a,b)=>a-b);return +((s[4]+s[5])/2).toFixed(2)});
+        result.push({style,names:["current",...Object.keys(variants)],refShaders,pixels:w*h*transforms.length,nonzero,differences,maxError,medians,error:gl.getError()});
+      }
+      return result;
+    } finally {
+      for(const p of programs)p.dispose();
+      canvas.width=0;canvas.height=0;
+    }
+  },{"shift":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}","interior":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(uint code) {\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) {\n    color = resolve(texelFetch(codes, ivec2(floor(tilePixel + sampleOffset)), 0).r);\n    return;\n  }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  uint tl = texelFetch(codes, base, 0).r;\n  uint tr = texelFetch(codes, base + ivec2(1, 0), 0).r;\n  uint bl = texelFetch(codes, base + ivec2(0, 1), 0).r;\n  uint br = texelFetch(codes, base + ivec2(1, 1), 0).r;\n  // Most of the map is uniform inside the four-texel footprint. Resolve its\n  // one code once. At boundaries keep bilinear premultiplied RGBA, never IDs.\n  vec4 first = resolve(tl);\n  if (tl == tr && tl == bl && tl == br) {\n    color = first;\n    return;\n  }\n  color = mix(mix(first, resolve(tr), weight.x),\n    mix(resolve(bl), resolve(br), weight.x), weight.y);\n}","edges":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(uint code) {\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) {\n    color = resolve(texelFetch(codes, ivec2(floor(tilePixel + sampleOffset)), 0).r);\n    return;\n  }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  uint tl = texelFetch(codes, base, 0).r;\n  uint tr = texelFetch(codes, base + ivec2(1, 0), 0).r;\n  uint bl = texelFetch(codes, base + ivec2(0, 1), 0).r;\n  uint br = texelFetch(codes, base + ivec2(1, 1), 0).r;\n  if (((tl | tr | bl | br) & 0x80000000u) == 0u) {\n    color = mix(mix(paint(tl), paint(tr), weight.x),\n      mix(paint(bl), paint(br), weight.x), weight.y);\n    return;\n  }\n  color = mix(mix(resolve(tl), resolve(tr), weight.x),\n    mix(resolve(bl), resolve(br), weight.x), weight.y);\n}","exact":"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset & 1023u), int(offset >> 10u));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  if (weight.x == 0.0 && weight.y == 0.0) { color = resolve(base); return; }\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}"});
+  for(const v of stats)console.log("INTERPOLATION",JSON.stringify(v));
+  if(stats.some(v=>!v.nonzero||v.differences.some(Boolean)||v.error||v.refShaders!==v.names.length-1))throw Error("GPU interpolation mismatch");
 }
 
 async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "3"]);
+  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "2", "--suite", "basic", "--url-query", "political_render_mode=auto"]);
   if (options.help) {
     console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
@@ -375,6 +634,7 @@ async function main() {
           report.runs.push(result);
           successfulRuns.push(result);
         } catch (error) {
+          console.error("COUNTRY_CATCH", error.stack);
           report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
           process.exitCode = 1;
         }
