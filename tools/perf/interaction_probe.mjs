@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { installInteractionSampler } from "./interaction_sampler.mjs";
-import { exerciseRoutes, waitUntilSettled } from "./interaction_routes.mjs";
+import { exerciseRoutes, waitUntilSettled, invalidReasons, wheelInCssPixels } from "./interaction_routes.mjs";
 
 const repoRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -244,6 +244,114 @@ export async function measureEndHeap(page) {
   }
 }
 
+// Comparison-only workload. Read through the test API, edit with real Chromium inputs.
+async function measureCountryPaint(page, scenarioId) {
+  const events = [];
+  const snapshot = async phase => {
+    const sample = await page.evaluate(async phase => {
+      const api = globalThis.__scenarioForgeTestApi;
+      const { state, renderer } = await api.internals();
+      const { scene } = renderer.getPoliticalIdRasterDiagnostics();
+      const { gpuTextureBytes, textureUploads, frames, privateTextureBytes, failure, maxUploadTaskMs, textureScale } = scene;
+      const { estimatedBytes, peakEstimatedBytes, categories, renderDpr } = globalThis.__interactionSampler.resources();
+      const entry = state.historyPast.at(-1);
+      const colors = api.editedFeatureColors();
+      const values = Object.values(colors);
+      const { interactionActionDuration, fillPatchInputToFirstPixelMs, politicalPatchOverlayDeferred } = state.renderPerfMetrics;
+      return {
+        phase, scenarioId: state.activeScenarioId, backend: api.politicalBackend(), renderDpr,
+        count: values.length, first: values[0], last: values.at(-1), dirty: state.dirtyRevision,
+        revision: state.colorRevision, history: api.history(), kind: entry?.kind,
+        before: Object.keys(entry?.before.visualOverrides || {}).length, after: Object.keys(entry?.after.visualOverrides || {}).length,
+        estimatedBytes, peakEstimatedBytes, categories, gpuTextureBytes, textureUploads, frames, privateTextureBytes,
+        failure, maxUploadTaskMs, textureScale, action: interactionActionDuration?.durationMs,
+        preview: fillPatchInputToFirstPixelMs?.durationMs, deferred: politicalPatchOverlayDeferred?.reason,
+      };
+    }, phase);
+    console.log("PAINT_STATE", JSON.stringify(sample));
+    return sample;
+  };
+  const step = async (label, input) => {
+    await page.evaluate(() => {
+      const p = globalThis.__interactionProbe;
+      p.paintStart = null;
+      p.paintIndex = p.loafs.length;
+      globalThis.addEventListener("pointerdown", event => { p.paintStart = event.timeStamp; }, { capture: true, once: true });
+    });
+    await input();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    await waitUntilSettled(page, scenarioId);
+    const stats = await page.evaluate(() => {
+      const { paintStart, paintIndex, loafs } = globalThis.__interactionProbe;
+      const at = performance.now();
+      const frames = loafs.slice(paintIndex).filter(f => f.start + f.duration > paintStart).sort((a,b) => b.duration - a.duration);
+      return { inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
+        maxLongFrame: frames[0]?.duration, slowest: frames.slice(0,3).map(f=>f.top) };
+    });
+    const record = { ...await snapshot(label), ...stats };
+    events.push(record);
+    console.log("PAINT_LATENCY", JSON.stringify({scenarioId,label,...stats}));
+    return record;
+  };
+  const read = () => page.evaluate(() => globalThis.__scenarioForgeTestApi.editedFeatureColors());
+  const equal = (a,b) => Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(id => a[id] === b[id]);
+  await page.mouse.move(1, 1);
+  await page.keyboard.press("0");
+  await page.waitForFunction(() => Math.abs(globalThis.__interactionSampler.camera().k - 1) < 0.01, null, { timeout: 10000 });
+  await waitUntilSettled(page,scenarioId);
+  const initial = await snapshot("initial");
+  const before = await read();
+  await page.locator("#paintModeVisualBtn").click();
+  await page.locator("#toolFillBtn").click();
+  const xy = await page.evaluate(() => globalThis.__scenarioForgeTestApi.screenPointForLonLat(-100,39));
+  if (!xy) throw new Error("Cannot find the central US test point");
+  const choose = async hex => {
+    await page.locator("#customColor").fill(hex);
+    await page.mouse.move(xy.x,xy.y);
+    await waitUntilSettled(page,scenarioId);
+  };
+  const paint = async () => {
+    await page.keyboard.down("Shift");
+    try { await page.mouse.dblclick(xy.x, xy.y); } finally { await page.keyboard.up("Shift"); }
+  };
+  const issue = [];
+  await choose("#e226a3");
+  const one = await step("first-country", paint);
+  const first = await read();
+  const changed = Object.keys(first).filter(id => first[id] !== before[id]);
+  if (changed.length <= 1 || one.history.undo !== initial.history.undo + 1
+    || changed.some(id => first[id] !== "#e226a3")) issue.push("first-country");
+  const again = await step("repeat", paint);
+  if (!equal(await read(), first) || again.history.undo !== one.history.undo) issue.push("repeat");
+  await choose("#207daa");
+  const two = await step("recolor", paint);
+  const after = await read();
+  if (two.history.undo !== one.history.undo + 1 || changed.some(id=>after[id] !== "#207daa")) issue.push("recolor");
+  await step("undo", () => page.locator("#undoBtn").click());
+  if (!equal(await read(), first)) issue.push("undo");
+  await step("redo", () => page.locator("#redoBtn").click());
+  if (!equal(await read(), after)) issue.push("redo");
+  console.log("PAINT_RESULT", JSON.stringify({scenarioId,changed:changed.length,issue}));
+  await page.locator("#toolSelectBtn").click();
+  await waitUntilSettled(page, scenarioId);
+  return {events, issue, changed:changed.length};
+}
+
+async function wheelAfterPaint(page, options, scenarioId) {
+  const startK = await page.evaluate(() => globalThis.__interactionSampler.camera().k);
+  const target = startK * 2 ** (-12 * 24 / 500);
+  await page.evaluate(() => globalThis.__interactionSampler.begin("zoom"));
+  for (let i=0;i<12;i++) {
+    await wheelInCssPixels(page, 24, options.deviceScaleFactor);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForFunction(k => Math.abs(globalThis.__interactionSampler.camera().k - k) < 0.03, target, {timeout:10000});
+  await waitUntilSettled(page,scenarioId);
+  const sample = { route: "continuous-after-paint", target, ...await page.evaluate(() => globalThis.__interactionSampler.finish()) };
+  sample.invalid = invalidReasons(sample, scenarioId);
+  return sample;
+}
+
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
   const [width, height] = options.viewport;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
@@ -264,7 +372,11 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
     await page.evaluate(installInteractionSampler);
     const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
+    const country = await measureCountryPaint(page, scenarioId);
     const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
+    samples.push(await wheelAfterPaint(page, options, scenarioId));
+    const pass2 = await exerciseRoutes(page, options, scenarioId);
+    samples.push(...pass2.samples, await wheelAfterPaint(page, options, scenarioId));
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
@@ -278,9 +390,10 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const panSettledMs = pan.invalid.length ? null : pan.settledMs;
     const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
     const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
+    if (country.issue.length) invalid.push({route:"country",invalid:country.issue});
     if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
     return {
-      scenarioId, run, politicalBackend, initialResources, endHeap: await measureEndHeap(page),
+      scenarioId, run, country, politicalBackend, initialResources, endHeap: await measureEndHeap(page),
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,
@@ -296,7 +409,7 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
 }
 
 async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "3"]);
+  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "2", "--suite", "basic", "--url-query", "political_render_mode=auto"]);
   if (options.help) {
     console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
@@ -341,6 +454,7 @@ async function main() {
           report.runs.push(result);
           successfulRuns.push(result);
         } catch (error) {
+          console.error("COUNTRY_CATCH", error.stack);
           report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
           process.exitCode = 1;
         }
