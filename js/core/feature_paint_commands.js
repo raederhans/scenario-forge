@@ -23,8 +23,8 @@ export function commitFeaturePaint(batches, {
     Object.assign(before, leading);
     Object.assign(after, leading);
   }
-  // Map/inspector clicks retain their existing feedback for unchanged edits;
-  // bulk sidebar edits skip it, and neither path creates empty history entries.
+  // The inspector can opt in to its single-row refresh. Repeating a map
+  // gesture must not invalidate unchanged colors or restart autosave.
   if (!recordUnchanged && !changed) return { featureIds, changed };
 
   // Keep the complete selection in the result, but avoid resolving colors,

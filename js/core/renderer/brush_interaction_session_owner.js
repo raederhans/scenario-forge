@@ -6,6 +6,62 @@ export function isBrushPanGesture(state, event) {
   return !!(state.brushModeEnabled && (state.divisionEditor?.active || isMapPointPickActive(state) || event?.shiftKey || state.brushPanModifierActive));
 }
 
+// The existing transparent interaction canvas can carry opaque water fills
+// between samples. Only borrow already-projected paths, never build a second
+// water layer or retain geometry here. A miss uses the ordinary scene draw.
+export function createBrushWaterPreview({ getContext, getFrameKey, getFill, applyTransform }) {
+  let visible = null;
+  function clear() {
+    if (!visible) return;
+    const { context } = visible;
+    visible = null;
+    context.save();
+    try {
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+    } finally {
+      context.restore();
+    }
+  }
+  function clearIfStale() {
+    if (visible && (visible.context !== getContext() || visible.key !== getFrameKey())) clear();
+  }
+  function paint(ids) {
+    const context = getContext();
+    const key = context && getFrameKey();
+    if (!key || !context.canvas?.width || !context.canvas.height) {
+      clear();
+      return false;
+    }
+    if (visible && (visible.context !== context || visible.key !== key)) clear();
+    const fills = [];
+    for (const id of ids) {
+      const fill = getFill(id);
+      if (!fill?.path || !fill.color) {
+        clear();
+        return false;
+      }
+      fills.push(fill);
+    }
+    if (!fills.length) return false;
+    visible = { context, key };
+    context.save();
+    try {
+      applyTransform(context);
+      context.globalAlpha = 1;
+      context.globalCompositeOperation = "source-over";
+      for (const { path, color } of fills) {
+        context.fillStyle = color;
+        context.fill(path);
+      }
+    } finally {
+      context.restore();
+    }
+    return true;
+  }
+  return { paint, clearIfStale, clear };
+}
+
 export function createBrushInteractionSessionOwner(runtimeState, {
   getBrushSession,
   setBrushSession,
@@ -36,6 +92,7 @@ export function createBrushInteractionSessionOwner(runtimeState, {
   getBrushWaterColor,
   refreshResolvedColorsForFeatures,
   hasLandPreview = () => false,
+  previewWater = () => false,
   requestInteractionRender,
 }) {
   function ensureBrushSession(event) {
@@ -295,9 +352,11 @@ export function createBrushInteractionSessionOwner(runtimeState, {
     }
     if (!land.size && !water.size) return;
     if (!applyBrushSamples(brushSession, land, water)) return;
-    // A land preview can carry the stroke until pointerup. Water changes
-    // still require the scenario layer, including mixed coalesced events.
-    if (getContext() && (water.size || !hasLandPreview(brushSession))) {
+    if (!getContext()) return;
+    // Mixed events need coverage for both kinds of hit. The release still
+    // commits all changes together and draws the exact scene.
+    const waterCovered = !water.size || previewWater(water);
+    if (!waterCovered || (land.size && !hasLandPreview(brushSession))) {
       requestInteractionRender("brush-preview");
     }
   }

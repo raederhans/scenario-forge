@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createBrushInteractionSessionOwner } from "../js/core/renderer/brush_interaction_session_owner.js";
+import { createBrushInteractionSessionOwner, createBrushWaterPreview } from "../js/core/renderer/brush_interaction_session_owner.js";
 
-function stroke({ preview = true, waterAt = -1, resolveLand, currentTool = "fill", overrides = {} } = {}) {
+function stroke({ preview = true, waterAt = -1, previewWater, resolveLand, currentTool = "fill", overrides = {} } = {}) {
   let session;
   const renders = [], history = [], refreshes = [];
   const state = { brushModeEnabled: true, currentTool, visualOverrides: { ...overrides }, waterRegionOverrides: {} };
@@ -17,7 +17,7 @@ function stroke({ preview = true, waterAt = -1, resolveLand, currentTool = "fill
     getBrushLandColor: () => "#abcdef",
     getBrushWaterColor: () => "#ff0000",
     refreshResolvedColorsForFeatures: (ids, opts) => refreshes.push({ ids, ...opts }),
-    hasLandPreview: () => preview,
+    hasLandPreview: () => preview, previewWater,
     requestInteractionRender: reason => renders.push(reason),
     requestRendererRender: (reason, options) => renders.push([reason, options.flush]),
     captureHistoryState: ({ featureIds, waterRegionIds }) => ({
@@ -57,6 +57,48 @@ test("an uncovered stroke or a water sample between land hits requests a full pr
   assert.deepEqual(state.waterRegionOverrides, {});
   assert.deepEqual(history, []);
   assert.deepEqual(renders, ["brush-preview", ["brush-cancel", true]]);
+});
+
+test("a mixed stroke only skips the scene draw when both previews cover the event", () => {
+  const seen = [];
+  const previewWater = ids => { seen.push([...ids]); return true; };
+  const h = stroke({ waterAt: 4, previewWater });
+  assert.deepEqual(h.renders, []);
+  assert.deepEqual(seen, [["4"]]);
+  h.end("pointerup");
+  assert.deepEqual(h.renders, [["brush-stroke", true]]);
+  assert.equal(h.history.length, 1);
+  assert.equal(h.history[0].after.waterRegionOverrides["4"], "#ff0000");
+  assert.deepEqual(stroke({ waterAt: 4, previewWater, preview: false }).renders, ["brush-preview"]);
+});
+
+test("cached water paths share a temporary surface and are cleared on a miss or a changed camera", () => {
+  const painted = [];
+  const context = {
+    canvas: { width: 200, height: 90 },
+    save() {}, restore() {}, setTransform() {},
+    clearRect(...args) { painted.push(args); },
+    fill(path) { painted.push([path.id, this.fillStyle]); },
+  };
+  let key = "origin";
+  const preview = createBrushWaterPreview({
+    getContext: () => context, getFrameKey: () => key, applyTransform() {},
+    getFill: id => id === "missing" ? null : { path: { id }, color: "#abcdef" },
+  });
+  assert.equal(preview.paint(["a"]), true);
+  assert.equal(preview.paint(["b"]), true);
+  preview.clearIfStale();
+  assert.deepEqual(painted, [["a", "#abcdef"], ["b", "#abcdef"]]);
+  key = "moved";
+  preview.clearIfStale();
+  assert.deepEqual(painted.at(-1), [0, 0, 200, 90]);
+  assert.equal(preview.paint(["c"]), true);
+  assert.equal(preview.paint(["d", "missing"]), false);
+  assert.deepEqual(painted.slice(3), [["c", "#abcdef"], [0, 0, 200, 90]]);
+  key = "";
+  assert.equal(preview.paint(["e"]), false);
+  preview.clear();
+  assert.equal(painted.length, 5);
 });
 
 test("one color refresh per event keeps every land hit and one undo snapshot across the stroke", () => {
