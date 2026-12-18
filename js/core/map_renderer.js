@@ -7400,7 +7400,6 @@ function commitVisualFeaturePaint(targetIds, color, { kind, dirtyReason = kind, 
     kind: String(kind || "interaction"),
     dirtyReason,
     gesture,
-    recordUnchanged: targetIds.length === 1,
     refresh: (featureIds) => refreshResolvedColorsForFeatures(featureIds, {
       renderNow: false,
       inputStartedAt,
@@ -12585,11 +12584,12 @@ function eraseVisualOverridesForIds(targetIds, { kind, dirtyReason } = {}) {
   const actionStart = nowMs();
   const resolvedIds = normalizeFeatureOverrideTargetIds(targetIds);
   if (!resolvedIds.length) return false;
-  commitVisualFeaturePaint(resolvedIds, null, {
+  const { changed } = commitVisualFeaturePaint(resolvedIds, null, {
     kind: kind || "erase-feature-color",
     dirtyReason: dirtyReason || kind || "erase-feature-color",
     inputStartedAt: actionStart,
   });
+  if (!changed) return true;
   if (rendererSurfaceHost.getContext()) {
     render();
   }
@@ -12801,15 +12801,19 @@ function fillResolvedSubdivisions(resolvedIds, selectedColor, { kind = "fill-fea
       seedColor: runtimeState.batchFillScope === "color" ? getFeaturePaintColor(gesture.featureId) : undefined,
     };
   }
-  commitVisualFeaturePaint(resolvedIds, color, {
+  const { changed } = commitVisualFeaturePaint(resolvedIds, color, {
     kind,
     dirtyReason,
     gesture: historyGesture,
     inputStartedAt: actionStart,
   });
+  // A matching first click can still seed a double-click batch. Keep its
+  // gesture and palette feedback without invalidating the published scene.
   addRecentColor(color);
-  requestInteractionRender(kind);
-  refreshSidebarAfterPaint({ featureIds: resolvedIds });
+  if (changed) {
+    requestInteractionRender(kind);
+    refreshSidebarAfterPaint({ featureIds: resolvedIds });
+  }
   noteRenderAction(kind, actionStart);
   return true;
 }

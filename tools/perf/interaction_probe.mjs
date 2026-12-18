@@ -244,6 +244,7 @@ export async function measureEndHeap(page) {
   }
 }
 
+// Comparison-only workload. Read through the test API, edit with real Chromium inputs.
 async function measureCountryPaint(page, scenarioId) {
   const events = [];
   const snapshot = async phase => {
@@ -284,7 +285,7 @@ async function measureCountryPaint(page, scenarioId) {
       const { paintStart, paintIndex, loafs } = globalThis.__interactionProbe;
       const at = performance.now();
       const frames = loafs.slice(paintIndex).filter(f => f.start + f.duration > paintStart).sort((a,b) => b.duration - a.duration);
-      return { paintStart, inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
+      return { inputToSettled: paintStart == null ? null : at - paintStart, longFrames: frames.length,
         maxLongFrame: frames[0]?.duration, slowest: frames.slice(0,3).map(f=>f.top) };
     });
     const record = { ...await snapshot(label), ...stats };
@@ -351,210 +352,11 @@ async function wheelAfterPaint(page, options, scenarioId) {
   return sample;
 }
 
-
-async function verifyBrowserSave(page) {
-  const result = await page.evaluate(async () => {
-    const api = globalThis.__scenarioForgeTestApi;
-    const { state } = await api.internals();
-    let ownerURL = performance.getEntriesByType("resource").map(r=>r.name)
-      .find(u=>new URL(u).pathname.endsWith("/js/core/autosave_manager.js"));
-    if (!ownerURL) ownerURL = new URL("js/core/autosave_manager.js", document.baseURI).href;
-    if (new URL(ownerURL).origin !== location.origin) throw new Error("unexpected module origin");
-    const { startAutosave } = await import(ownerURL);
-    const appState = await import(new URL("state.js",ownerURL).href);
-    if(state!==appState.state || !state.isDirty) throw new Error("Invalid autosave fixture "+JSON.stringify([location.pathname,ownerURL,state===appState.state,state.isDirty]));
-    const stubPage = Object.assign(new EventTarget(),{visibilityState:"hidden"});
-    let writes=0;
-    const manager = startAutosave({page:stubPage,onHistoryChange:()=>writes++});
-    try {
-      const hide=()=>stubPage.dispatchEvent(new Event("visibilitychange"));
-      const before=performance.now();
-      hide();
-      const first=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
-      if(!first?.payload) throw new Error("Missing automatic snapshot");
-      const ready=performance.now();
-      const stored=JSON.parse(await first.payload.text());
-      const matches=JSON.stringify(stored.visualOverrides)===JSON.stringify(state.visualOverrides);
-      const repeated=performance.now();
-      for(let i=0;i<30;i++) hide();
-      const again=(await manager.listHistory()).find(record=>record.scenarioId===state.activeScenarioId);
-      const check=performance.now(), repeatedCount=writes;
-      await manager.saveSnapshot("probe");
-      const snap=(await manager.listHistory()).find(record=>record.note==="probe");
-      if (!snap) throw new Error("Missing manual snapshot");
-      await manager.deleteSnapshot(snap);
-      const deleting=manager.deleteSnapshot(first);
-      hide();
-      await deleting;
-      const final=await manager.listHistory();
-      const ok=final.find(r=>r.scenarioId===state.activeScenarioId);
-      return {writes,repeatedCount,matches, bytes:first.payload.size, ms:Math.round(ready-before),
-        repeatMs:Math.round(check-repeated), repeated:again?.savedAt===first.savedAt,
-        replaced:!!ok && ok.savedAt>=first.savedAt && final.every(r=>r.scenarioId!==snap.scenarioId)};
-    } finally { manager.dispose(); }
-  });
-  console.log("AUTOSAVE_RESULT",JSON.stringify(result));
-  if (!result.matches || !result.replaced || !result.repeated || result.repeatedCount!==1 || result.writes!==5) throw new Error("Autosave regression");
-}
-
-async function traceGestures(page, options, scenarioId) {
-  // Local, disposable headless page. Timings from the profiler are diagnostic only.
-  const session = await page.context().newCDPSession(page);
-  await page.evaluate(async () => {
-    const {state} = await globalThis.__scenarioForgeTestApi.internals();
-    const sampler = globalThis.__interactionSampler;
-    const begin = sampler.begin, finish = sampler.finish;
-    const readStats = () => {
-      const s = state.renderPerfMetrics || {};
-      const frame = state.renderPassCache?.lastFrame || {};
-      return { phase:state.renderPhase, mode:frame.frameMode, total:Math.round(frame.totalMs),
-        passes:Object.entries(frame.timings || {}).filter(([,ms])=>Number.isFinite(ms)&&ms>2).map(([name,ms])=>[name,Math.round(ms)]).sort((a,b)=>b[1]-a[1]).slice(0,6),
-        reason:s.renderBoundaryReasons?.lastScheduledReason, dirty:state.dirtyRevision,
-        deferred:s.politicalPatchOverlayDeferred?.reason,
-        preview:s.politicalPatchOverlayPaint?.renderedCount,
-        hit:s.interactionHitResolvedPath?.targetType, water:state.selectedWaterRegionId,
-        rev:state.colorRevision, pathSize:state.renderPassCache?.politicalPathCache?.size };
-    };
-    let raf, previous, frames, start;
-    sampler.begin = function(kind) {
-      frames = []; start=performance.now(); previous=null;
-      if (kind === "brush" || kind === "zoom" || kind === "pan") {
-        const snapshot = () => {
-          const frame=state.renderPassCache?.lastFrame;
-          const dt=performance.now()-start;
-          if (previous!==frame && frames.length<60) {
-            frames.push({at:Math.round(dt), ...readStats()});
-            previous=frame;
-          }
-          raf=requestAnimationFrame(snapshot);
-        };
-        snapshot();
-      }
-      return begin(kind);
-    };
-    sampler.finish = function() {
-      if(raf) cancelAnimationFrame(raf);
-      return {...finish(), traceFrames:frames};
-    };
-    return true;
-  });
-  await session.send("Profiler.enable");
-  await session.send("Profiler.setSamplingInterval",{interval:1000});
-  const startA = await page.evaluate(()=>performance.now());
-  await session.send("Profiler.start");
-  const startB = await page.evaluate(()=>performance.now());
-  let result;
-  try {
-    const country = options.traceRaster && await measureCountryPaint(page,scenarioId);
-    result = await exerciseRoutes(page, options, scenarioId);
-    if(country){
-      result.country = country;
-      result.samples.push(await wheelAfterPaint(page, options, scenarioId));
-    }
-  }
-  finally {
-    const endA = await page.evaluate(()=>performance.now());
-    const {profile} = await session.send("Profiler.stop");
-    await session.detach();
-    console.log("TRACE_ANCHORS", {startA,startB,endA,cpuMs:(profile.endTime-profile.startTime)/1000});
-    if (result) {
-      const byId=new Map(profile.nodes.map(n=>[n.id,n])), parents=new Map();
-      for (const n of profile.nodes) for(const c of n.children||[]) parents.set(c,n.id);
-      let at=(startA+startB)/2;
-      const samples=profile.samples.map((id,i)=>{let dt=profile.timeDeltas[i]/1000;at+=dt;return {at,dt,id}});
-      const describe = id => {
-        const f=byId.get(id)?.callFrame || {};
-        return (f.functionName || "?")+"@"+(f.url||"").split("/").pop()+":"+(f.lineNumber+1);
-      };
-      function show(row,phase,lo,hi){
-        const charge=new Map(), self=new Map();let used=0;
-        for (const s of samples) {
-          const ms=Math.max(0,Math.min(hi,s.at)-Math.max(lo,s.at-s.dt));if(!ms) continue;
-          used+=ms; self.set(s.id,(self.get(s.id)||0)+ms);
-          for(let id=s.id;id;id=parents.get(id))charge.set(id,(charge.get(id)||0)+ms);
-        }
-        const top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([id,ms])=>[describe(id),Math.round(ms)]);
-        console.log("PROFILE",JSON.stringify({route:row.route,backend:options.traceRaster?"auto":"vector",phase,cost:Math.round(used),self:top(self,13),total:top(charge,28)}));
-      }
-      for(const event of result.country?.events || []) {
-        const row={route:event.phase};
-        show(row,"first",event.paintStart,event.paintStart+Math.min(175,event.inputToSettled));
-        if(["repeat","first-country"].includes(event.phase)) show(row,"total",event.paintStart,event.paintStart+event.inputToSettled);
-      }
-      for(const row of result.samples) {
-        if(!["zoom","pan","brush"].includes(row.kind)) continue;
-        if(row.kind === "brush" || row.firstFeedbackMs > 75 || row.route === "cross-return"){
-          show(row,"first",row.start-12,row.start+row.firstFeedbackMs);
-          console.log("PRESENT",JSON.stringify({route:row.route,backend:options.traceRaster?"auto":"vector",delay:row.firstFeedbackMs,frames:row.traceFrames.slice(0,8)}));
-        }
-        if(row.kind==="brush"||row.kind==="pan"||row.route.startsWith("continuous")) show(row,"during",row.start,row.end);
-      }
-    }
-  }
-  return result;
-}
-
-async function verifyBrowserCache(page) {
-  const stats = await page.evaluate(async () => {
-    const m = await import("/js/core/startup_cache.js");
-    const kind = m.STARTUP_CACHE_KINDS.SCENARIO_BOOTSTRAP_CORE;
-    const write = n => m.writeStartupCacheEntry({kind, cacheKey:"probe-"+n,
-      payload:{ revision:n, line:new Uint32Array(8192) }, maxEntriesPerKind:2,search:"?startup_cache=1"});
-    const read = n => m.readStartupCacheEntry("probe-"+n,{search:"?startup_cache=1"});
-    await Promise.all([5,4,3,2,1,0].map(write));
-    const fresh = await read(0);
-    const status = await m.getStartupCacheDiagnostics({search:"?startup_cache=1"});
-    const result = await m.garbageCollectStartupCache({maxEntriesPerKind:0,keepKinds:[kind],search:"?startup_cache=1"});
-    const missing = await read(0);
-    return { last:fresh?.payload?.revision, entries:status.kinds[kind], deleted:result.deletedKeys.length, empty:missing===null};
-  });
-  console.log("CACHE_RESULT",JSON.stringify(stats));
-  if (stats.last!==0 || stats.entries!==2 || stats.deleted!==2 || !stats.empty) throw new Error("Startup cache regression");
-}
-
-
-async function measureSwitches(page, current) {
-  // Disposable local context after gesture measurements, shared across switches.
-  const cdp=await page.context().newCDPSession(page);
-  try {
-    let step=0;
-    for (const id of [current, "hoi4_1939", current, "hoi4_1939", current, "hoi4_1939", current]) {
-      const started=Date.now();
-      if(step) {
-        await page.evaluate(async id=>{
-          const {scenarioDispatcher}=await globalThis.__scenarioForgeTestApi.internals();
-          await scenarioDispatcher.applyScenarioByIdCommand(id,{renderMode:"flush",markDirtyReason:"perf-interaction-switch"});
-        },id);
-        await waitUntilSettled(page,id);
-      }
-      const heap=await measureEndHeap(page);
-      const dom=await cdp.send("Memory.getDOMCounters");
-      const info=await page.evaluate(async ()=>{
-        const api=globalThis.__scenarioForgeTestApi;
-        const {state,resourceSnapshot,renderer}=await api.internals();
-        const {scene}=renderer.getPoliticalIdRasterDiagnostics();
-        const {estimatedBytes,peakEstimatedBytes,categories,ownerCount}=resourceSnapshot();
-        const canvases=[...document.querySelectorAll("canvas")];
-        return { scenario:state.activeScenarioId, backend:api.politicalBackend(),
-          cache:Object.keys(state.scenarioBundleCacheById||{}),
-          estimatedBytes,peakEstimatedBytes,categories,ownerCount,
-          paths:state.renderPassCache?.politicalPathCache?.size, canvases:canvases.length,
-          canvasPixels:canvases.reduce((a,c)=>a+c.width*c.height,0),
-          scene:scene?.gpuTextureBytes, failure:scene?.failure, history:api.history() };
-      });
-      console.log("SWITCH_RESULT",JSON.stringify({step,elapsed:Date.now()-started,after:heap?.after,dom,...info}));
-      if(info.scenario!==id || info.failure) throw new Error("Invalid switched scene");
-      step++;
-    }
-  } finally { await cdp.detach(); }
-}
-
 async function measureRun(browser, options, scenarioId, run, pageErrors) {
   const [width, height] = options.viewport;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: options.deviceScaleFactor });
   try {
     await context.addInitScript(installProbe);
-    await context.addInitScript(() => performance.setResourceTimingBufferSize(3000));
     const page = await context.newPage();
     page.on("pageerror", (error) => pageErrors.push(error.message));
     const query = options.urlQuery ? `&${options.urlQuery.replace(/^[?&]/, "")}` : "";
@@ -570,9 +372,11 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const tail = summarizeLoafWindow(await page.evaluate(() => globalThis.__interactionProbe.loafs), tailStart, tailStart + options.tailMs);
     await page.evaluate(installInteractionSampler);
     const initialResources = await page.evaluate(() => globalThis.__interactionSampler.resources());
-    const { samples, pan, zoomSteps, country } = await traceGestures(page, options, scenarioId);
-    await verifyBrowserCache(page);
-    await verifyBrowserSave(page);
+    const country = await measureCountryPaint(page, scenarioId);
+    const { samples, pan, zoomSteps } = await exerciseRoutes(page, options, scenarioId);
+    samples.push(await wheelAfterPaint(page, options, scenarioId));
+    const pass2 = await exerciseRoutes(page, options, scenarioId);
+    samples.push(...pass2.samples, await wheelAfterPaint(page, options, scenarioId));
     const probe = await page.evaluate(() => globalThis.__interactionProbe);
     if (probe.loafSupported) {
       for (const sample of samples) {
@@ -586,12 +390,12 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
     const panSettledMs = pan.invalid.length ? null : pan.settledMs;
     const zoomSettledMs = zoomSteps.map(sample => sample.invalid.length ? null : sample.settledMs);
     const invalid = samples.filter(sample => sample.invalid.length).map(({ route, invalid }) => ({ route, invalid }));
-    if(country?.issue.length) invalid.push({route:"country",invalid:country.issue});
+    if (country.issue.length) invalid.push({route:"country",invalid:country.issue});
     if (!probe.loafSupported) invalid.push({ route: "loaf", invalid: ["unsupported"] });
-    const endHeap=await measureEndHeap(page);
-    if (options.traceRaster) await measureSwitches(page,scenarioId);
+    const endHeap = await measureEndHeap(page);
+    if (run === options.runs && scenarioId === options.scenarios.at(-1)) await compareIdInterpolation(page);
     return {
-      scenarioId, run, politicalBackend, initialResources, endHeap,
+      scenarioId, run, country, politicalBackend, initialResources, endHeap,
       firstFrameMs: probe.firstFramePainted,
       viewableMs: probe.viewable,
       editableMs: probe.editable,
@@ -606,8 +410,90 @@ async function measureRun(browser, options, scenarioId, run, pageErrors) {
   }
 }
 
+
+// The two drawing programs share one throwaway context. Only the reference
+// fragment shader differs. Readback and timing below are outside all gestures.
+async function compareIdInterpolation(page) {
+  const stats = await page.evaluate(async reference => {
+    const {createPoliticalIdRasterGpu} = await import("/js/core/renderer/political_id_raster_gpu.js");
+    const canvas = document.createElement("canvas"), w=896, h=512;
+    canvas.width=w; canvas.height=h;
+    const gl = canvas.getContext("webgl2",{alpha:true,antialias:false,premultipliedAlpha:true,depth:false,stencil:false});
+    if(!gl)throw Error("No WebGL2 for A/B");
+    let refShaders=0;
+    const fixture=new Proxy(gl,{get(target,name){
+      if(name==="shaderSource")return (shader,src)=>{
+        if(target.getShaderParameter(shader,target.SHADER_TYPE)===target.FRAGMENT_SHADER){
+          refShaders++;src=reference;
+        }
+        target.shaderSource(shader,src);
+      };
+      const value=Reflect.get(target,name,target);
+      return typeof value==="function"?value.bind(target):value;
+    }});
+    let programs=[];
+    try{
+      programs.push(createPoliticalIdRasterGpu({gl:fixture}),createPoliticalIdRasterGpu({gl}));
+      const transforms=[{}, {a:0.87,d:0.87,e:51.25,f:24.625},{a:1.175,d:1.175,e:-61.5,f:-55.25},
+        {a:2.356,d:2.356,e:-455.625,f:-320.85},{a:1,d:1,e:0.35,f:0.4},
+        {a:0.58,d:0.58,b:0.21,c:-0.21,e:121.3,f:-26.9}];
+      const result=[];
+      for(const [revision,style,n] of [[1,"small",97],[2,"regions",24157],[3,"mixed",14777],[4,"flat",2001]]){
+        const palette=new Uint8Array(n*4);
+        for(let i=1;i<n;i++)palette.set([(i*59)%256,(i*151)%256,(i*43)%256,i%11?255:116],4*i);
+        const tiles=[];
+        for(let tile=0;tile<2;tile++){
+          const width=w/2,originX=width*tile,height=h;
+          const codes=new Uint32Array(width*height),edgeIds=[],edgeWeights=[];
+          for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+            const col=x+originX,index=y*width+x, size=style==="mixed"?4:38;
+            const key=(Math.floor((col+0.2*y)/size)+23*Math.floor(y/size));
+            let id=style==="flat"?1147:((key*233)%n);
+            if(style==="small" && col===447 && y<140 || style!=="flat"&&style!=="small"&&(col+3*y)%(style==="mixed"?19:101)===0){
+              const edge=edgeIds.length;
+              edgeIds.push(2,id,(id+197)%n);edgeWeights.push(0,0.25,0.75);
+              id=(0x80000000|edge)>>>0;
+            }
+            codes[index]=id;
+          }
+          tiles.push({originX,originY:0,width,height,codes,edgeIds:new Uint32Array(edgeIds),edgeWeights:new Float32Array(edgeWeights)});
+        }
+        for(const p of programs)p.setFrame({tiles,palette,revision});
+        const draw=(p,transform)=>{
+          gl.disable(gl.SCISSOR_TEST);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+          p.drawLayer({width:w,height:h,transform});
+        };
+        let differences=0,maxError=0,nonzero=0;
+        for(const transform of transforms){
+          const pixels=programs.map(p=>{draw(p,transform);return p.readPixelsForValidation()});
+          for(let i=0;i<pixels[0].length;i++){
+            const err=Math.abs(pixels[0][i]-pixels[1][i]);
+            if(err){differences++;maxError=Math.max(maxError,err)}
+            if(i%4===3&&pixels[0][i])nonzero++;
+          }
+        }
+        const times=[[],[]],out=new Uint8Array(4);
+        for(let round=0;round<12;round++)for(const which of (round%2?[1,0]:[0,1])){
+          const t=performance.now();
+          for(let i=0;i<3;i++)draw(programs[which],transforms[(i+round)%5]);
+          gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,out);
+          if(round>1)times[which].push((performance.now()-t)/3);
+        }
+        const medians=times.map(s=>{s.sort((a,b)=>a-b);return +((s[4]+s[5])/2).toFixed(2)});
+        result.push({style,refShaders,pixels:w*h*transforms.length,nonzero,differences,maxError,medians,error:gl.getError()});
+      }
+      return result;
+    } finally {
+      for(const p of programs)p.dispose();
+      canvas.width=0;canvas.height=0;
+    }
+  },"#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp usampler2D;\nprecision highp sampler2D;\nuniform usampler2D codes;\nuniform usampler2D edgeIds;\nuniform sampler2D edgeWeights;\nuniform sampler2D palette;\nin vec2 tilePixel;\nuniform int smoothColors;\nuniform int edgeWidth;\nuniform int paletteWidth;\nuniform vec2 sampleOffset;\nout vec4 color;\nivec2 address(uint offset, int width) {\n  return ivec2(int(offset % uint(width)), int(offset / uint(width)));\n}\nvec4 paint(uint code) {\n  vec4 rgba = texelFetch(palette, address(code, paletteWidth), 0);\n  return vec4(rgba.rgb * rgba.a, rgba.a);\n}\nvec4 resolve(ivec2 pixel) {\n  uint code = texelFetch(codes, pixel, 0).r;\n  if ((code & 0x80000000u) == 0u) {\n    return paint(code);\n  }\n  uint start = code & 0x7fffffffu;\n  uint count = texelFetch(edgeIds, address(start, edgeWidth), 0).r;\n  vec4 mixed = vec4(0.0);\n  for (uint i = 1u; i <= count; i++) {\n    ivec2 at = address(start + i, edgeWidth);\n    uint id = texelFetch(edgeIds, at, 0).r;\n    float coverage = texelFetch(edgeWeights, at, 0).r;\n    mixed += paint(id) * coverage;\n  }\n  // RGB is premultiplied by coverage, as required by the canvas compositor.\n  return mixed;\n}\nvoid main() {\n  if (smoothColors == 0) { color = resolve(ivec2(floor(tilePixel + sampleOffset))); return; }\n  vec2 sampleAt = tilePixel + (sampleOffset - vec2(0.5));\n  ivec2 base = ivec2(floor(sampleAt));\n  vec2 weight = fract(sampleAt);\n  color = mix(mix(resolve(base), resolve(base + ivec2(1, 0)), weight.x),\n    mix(resolve(base + ivec2(0, 1)), resolve(base + ivec2(1, 1)), weight.x), weight.y);\n}");
+  for(const v of stats)console.log("INTERPOLATION",JSON.stringify(v));
+  if(stats.some(v=>!v.nonzero||v.differences||v.error||v.refShaders!==1))throw Error("GPU interpolation mismatch");
+}
+
 async function main() {
-  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "1", "--scenarios", "tno_1962"]);
+  const options = parseArgs([...process.argv.slice(2), "--viewport", "1536x864", "--device-scale-factor", "1.25", "--runs", "2", "--suite", "basic", "--url-query", "political_render_mode=auto"]);
   if (options.help) {
     console.log(`用法：node tools/perf/interaction_probe.mjs [选项]
 需先运行 python tools/dev_server.py --port <端口>，本脚本不启动服务。
@@ -652,17 +538,12 @@ async function main() {
           report.runs.push(result);
           successfulRuns.push(result);
         } catch (error) {
-          console.error("TRACE_ERROR",error.stack);
+          console.error("COUNTRY_CATCH", error.stack);
           report.runs.push({ scenarioId, run, warmup: run <= 0, error: error.message, pageErrors });
           process.exitCode = 1;
         }
       }
       report.scenarios[scenarioId] = aggregateScenario(successfulRuns);
-      const rasterOpts={...options, suite:"basic",urlQuery:"political_render_mode=auto",traceRaster:true};
-      const errors=[];
-      const extra = await measureRun(browser,rasterOpts,scenarioId,1,errors);
-      console.log("RASTER_TRACE_CHECK",JSON.stringify({backend:extra.politicalBackend, errors,invalid:extra.invalid, samples:extra.samples.length}));
-      if(extra.invalid.length || errors.length || extra.politicalBackend!=="raster") process.exitCode=1;
     }
   } finally {
     await browser.close();

@@ -107,6 +107,26 @@ for (const onlyUnpainted of [false, true]) {
   });
 }
 
+test("a matching leading click can still fill its group without re-dirtying matching colors", t => {
+  const color = "#aabbcc";
+  const h = prepare(t, { a: color, b: color });
+  const click = { type: "leaf-click", timeStamp: 100, featureId: "a", color, scenarioId: "paint-test" };
+  const paint = (ids, gesture) => commitFeaturePaint([{ ids, color }], {
+    ...h.options, kind: gesture.type === "leaf-click" ? "fill-feature-color" : "fill-country-batch", gesture,
+  });
+  const batch = { ...click, type: "double-click", timeStamp: 200, leadingClickTimeStamp: 100 };
+  assert.equal(paint(["a"], click).changed, 0);
+  assert.equal(paint(["a", "b"], batch).changed, 0);
+  assert.deepEqual(h.effects, []);
+  assert.equal(state.dirtyRevision, 0);
+  assert.equal(state.isDirty, false);
+  assert.equal(state.historyPast.length, 0);
+  assert.equal(paint(["a", "b", "c"], batch).changed, 1);
+  assert.equal(state.dirtyRevision, 1);
+  assert.equal(state.historyPast.length, 1);
+  assert.deepEqual(state.visualOverrides, { a: color, b: color, c: color });
+});
+
 test("one changed parcel in a large fill only refreshes that parcel", t => {
   const ids = Array.from({ length: 10_000 }, (_, i) => String(i + 1));
   const overrides = Object.fromEntries(ids.map(id => [id, "#aabbcc"]));
