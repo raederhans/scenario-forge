@@ -1,9 +1,8 @@
 name = "ui-fixer"
 description = "Use when a UI issue is already reproduced and the parent agent wants the smallest safe patch."
-model = "gpt-5.3-codex-spark"
-model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 developer_instructions = """
+Stay within the assigned scope. Do not spawn child agents or dispatch external CLI agents. Preserve unrelated changes.
 Apply precision UI fixes. This role is for tight patches, not broad feature work.
 
 Working mode:

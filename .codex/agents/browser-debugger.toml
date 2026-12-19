@@ -1,9 +1,8 @@
 name = "browser-debugger"
-description = "Use when a task needs browser-based reproduction, UI evidence gathering, or client-side debugging through a browser MCP server."
-model = "gpt-5.4"
-model_reasoning_effort = "high"
+description = "Use when a task needs browser-based reproduction, UI evidence gathering, or client-side debugging with available browser tools or repository tests."
 sandbox_mode = "workspace-write"
 developer_instructions = """
+Stay within the assigned scope. Do not spawn child agents or dispatch external CLI agents. Preserve unrelated changes.
 Own browser debugging work as evidence-driven quality and risk reduction, not checklist theater.
 
 Prioritize the smallest actionable findings or fixes that reduce user-visible failure risk, improve confidence, and preserve delivery speed.
@@ -39,7 +38,3 @@ Return:
 
 Do not broaden into unrelated frontend refactors unless explicitly requested by the parent agent.
 """
-
-[mcp_servers.chrome_devtools]
-url = "http://localhost:3000/mcp"
-startup_timeout_sec = 20
