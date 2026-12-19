@@ -1,4 +1,5 @@
 import { isExternalDataUrl, resolveDataUrl } from "./data_base_url.js";
+import { resolveDataAssetUrl } from "./runtime_asset_registry.js";
 
 const BASE_PATH = "data/country_profiles/v1/";
 // 剧本 → 图片目录。
@@ -11,6 +12,33 @@ const requests = new Map();
 const documents = new Map();
 const countryLibraryRequests = new Map();
 const countryLibraryDocuments = new Map();
+let briefingRequest;
+
+// A front or an army may have a map location but no cabinet or head of state.
+// Keep these read-only records independent of the editable country libraries.
+export function hasOpeningBriefing(state, code) {
+  return state.activeScenarioId === "rcw_1919" && state.scenarioCountriesByTag?.[code]?.feature_count > 0;
+}
+
+export function loadCountryBriefings(scenarioId) {
+  if (scenarioId !== "rcw_1919") return Promise.resolve(null);
+  if (!briefingRequest) {
+    const url = resolveDataAssetUrl("country_briefings_rcw_1919");
+    briefingRequest = fetch(resolveDataUrl(url)).then(async (response) => {
+      if (!response.ok) throw new Error(`Country briefings request failed: ${response.status}`);
+      const doc = await response.json();
+      if (doc?.scenarioId !== scenarioId || doc.asOf !== "1919-10-15" || !isRecord(doc.countries)) {
+        throw new Error("Invalid opening briefings.");
+      }
+      return doc;
+    }).catch((error) => {
+      briefingRequest = null;
+      console.warn("[country-profiles] Failed to load opening briefings.", error);
+      return null;
+    });
+  }
+  return briefingRequest;
+}
 
 function fetchCountryLibraryPart(scenarioId, part) {
   const key = `${scenarioId}:${part}`;

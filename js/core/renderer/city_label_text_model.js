@@ -236,10 +236,14 @@ export function createCityLabelTextModel(runtimeState, { getStrictGeoLabel, getP
     return runtimeState.cityNameOverrides?.[getCityOverrideId(feature)]?.[runtimeState.currentLanguage === "zh" ? "zh" : "en"];
   }
 
+  function getCityScenarioDisplayLabel(feature) {
+    return cleanCityMapLabelText(resolveScenarioCityDisplayLabel(feature), feature);
+  }
+
   function resolveCityDisplayLabel(feature, { showModernPlaceNames = !!runtimeState.showModernPlaceNames } = {}) {
     const projectName = getProjectCityName(feature);
     if (projectName) return projectName;
-    const label = cleanCityMapLabelText(resolveScenarioCityDisplayLabel(feature), feature);
+    const label = getCityScenarioDisplayLabel(feature);
     if (!showModernPlaceNames || !getCityOverrideDisplayLabel(feature)) return label;
     const props = feature?.properties || {};
     // 只给真正的改名加对照：英文名不同才算改名，简繁或译名差异不括注。
@@ -320,5 +324,6 @@ export function createCityLabelTextModel(runtimeState, { getStrictGeoLabel, getP
     return truncateCityLabelToWidth(abbreviatedLabel || cleanedLabel || rawLabel, maxWidthPx, measureWidth);
   }
 
-  return Object.freeze({ getCityFeatureKey, getCityFeatureAliases, getCityDisplayLabel: resolveCityDisplayLabel, formatCityMapLabel });
+  return Object.freeze({ getCityFeatureKey, getCityFeatureAliases, getCityScenarioDisplayLabel,
+    getCityDisplayLabel: resolveCityDisplayLabel, formatCityMapLabel });
 }

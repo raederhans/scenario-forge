@@ -1,4 +1,4 @@
-import { t } from "../core/i18n.js";
+import { getOwnershipDisplayName, t } from "../core/i18n.js";
 import { createButton } from "./components/button.js";
 import { createUiIcon } from "./components/ui_icons.js";
 
@@ -85,9 +85,84 @@ function createRegionChoices() {
   return { root, render };
 }
 
+const unchangedReasons = {
+  "already-owned": "Already belongs to destination",
+  protected: "Protected by paint settings",
+  unavailable: "Parcel unavailable or not editable",
+  "no-change": "No color change needed",
+};
+
+function createTransferDetails(getCountryColor, onAction) {
+  const summary = element("summary", "tt-detail-summary", tr("Transfer details"));
+  const list = element("div", "tt-detail-list");
+  const clearFocus = button("clear-preview-focus", "Show full preview");
+  clearFocus.hidden = true;
+  const details = element("details", "tt-transfer-details", summary, list, clearFocus);
+  details.open = true;
+  details.addEventListener("toggle", () => {
+    if (!details.open && !clearFocus.hidden) onAction("clear-preview-focus");
+  });
+  let previous, controls = [];
+
+  function createRow(key, label, ids, color) {
+    const name = element("span", "tt-detail-name", label);
+    const count = element("strong", "tt-detail-count", String(ids.length));
+    const node = createButton({
+      className: "tt-button tt-detail-row",
+      title: t("Highlight {region} · {count} parcels", "ui", { region: label, count: ids.length }),
+    });
+    node.dataset.action = "focus-preview";
+    node.dataset.region = key;
+    if (color) {
+      const swatch = element("span", "tt-detail-swatch");
+      swatch.style.backgroundColor = color;
+      swatch.setAttribute("aria-hidden", "true");
+      node.append(swatch);
+    }
+    node.append(name, count);
+    return node;
+  }
+
+  function render(preview, focusKey, busy) {
+    const breakdown = preview?.breakdown;
+    details.hidden = !breakdown;
+    if (previous !== breakdown) {
+      previous = breakdown;
+      controls = [];
+      list.replaceChildren();
+      if (breakdown) {
+        const { changes, unchanged } = breakdown;
+        if (changes.length) {
+          list.append(element("div", "tt-detail-heading", tr("Transfer from")));
+          for (const { owner, featureIds } of [...changes].sort((a, b) => b.featureIds.length - a.featureIds.length)) {
+            const label = owner ? getOwnershipDisplayName(owner) : tr("Unassigned");
+            controls.push(createRow("owner:" + owner, label, featureIds, getCountryColor(owner)));
+            list.append(controls.at(-1));
+          }
+        }
+        if (unchanged.length) {
+          list.append(element("div", "tt-detail-heading", tr("Unchanged parcels")));
+          for (const { reason, featureIds } of unchanged) {
+            controls.push(createRow("skip:" + reason, tr(unchangedReasons[reason]), featureIds));
+            list.append(controls.at(-1));
+          }
+        }
+      }
+    }
+    for (const node of controls) {
+      node.disabled = busy;
+      node.setAttribute("aria-pressed", String(node.dataset.region === focusKey));
+    }
+    clearFocus.disabled = busy;
+    clearFocus.hidden = !focusKey;
+  }
+  return { details, summary, render };
+}
+
 // Both map surfaces share the same controls. The caller owns the selection,
 // history and camera, and supplies a fresh state after each operation.
-export function createTerritoryPanel({ mount, countries, initialColor, globe, onAction }) {
+export function createTerritoryPanel({ mount, countries, initialColor, globe, onAction,
+  getCountryColor = tag => countries.find(country => country.tag === tag)?.color }) {
   const root = element("section", "territory-tools");
   root.hidden = true;
   root.setAttribute("aria-label", tr("Countries and territories"));
@@ -124,7 +199,9 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
   const cancel = button("cancel-preview", "Cancel");
   const transfer = button("transfer", "Confirm transfer", "territory");
   transfer.classList.add("tt-primary");
-  const approval = element("div", "tt-row tt-preview", previewColor, summary, cancel, transfer);
+  const breakdown = createTransferDetails(getCountryColor, onAction);
+  const approval = element("div", "tt-preview", element("div", "tt-row tt-preview-header", previewColor, summary),
+    breakdown.details, element("div", "tt-row tt-preview-actions", cancel, transfer));
   const color = element("input", "tt-color");
   color.type = "color";
   color.value = initialColor;
@@ -140,7 +217,9 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
   root.append(header, modes, hint, picked, editing, status);
   root.addEventListener("click", event => {
     const control = event.target.closest("button");
-    if (control?.dataset.action) onAction(control.dataset.action, control.dataset.region, event.detail > 0);
+    if (!control?.dataset.action) return;
+    onAction(control.dataset.action, control.dataset.region, event.detail > 0);
+    if (control.dataset.action === "clear-preview-focus") breakdown.summary.focus({ preventScroll: true });
   });
   target.addEventListener("change", () => onAction("target"));
   target.addEventListener("keydown", event => {
@@ -151,7 +230,7 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
   });
   mount.append(root);
 
-  function render({ mode, hit, selected, regions, preview, sampling, shape, ringSize, busy, canUndo, canRedo, message, error }) {
+  function render({ mode, hit, selected, regions, preview, focusKey, sampling, shape, ringSize, busy, canUndo, canRedo, message, error }) {
     root.hidden = !mode;
     if (!mode) return;
     const batch = mode === "edit";
@@ -188,12 +267,13 @@ export function createTerritoryPanel({ mount, countries, initialColor, globe, on
     approval.hidden = !target.value || !size || sampling;
     actions.hidden = !approval.hidden;
     cancel.disabled = busy;
-    transfer.disabled = !preview || busy;
+    transfer.disabled = !preview?.changed || busy;
     previewColor.hidden = !preview;
     previewColor.style.backgroundColor = preview?.color || "";
     previewCount.textContent = t("Preview · {count}", "ui", { count: preview?.changed || 0 });
     previewSkipped.hidden = !preview?.skipped;
     previewSkipped.textContent = preview?.skipped ? t("{count} unchanged", "ui", { count: preview.skipped }) : "";
+    breakdown.render(preview, focusKey, busy);
     undo.disabled = busy || !canUndo;
     redo.disabled = busy || !canRedo;
     status.textContent = message;

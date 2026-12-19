@@ -77,6 +77,7 @@ export function createCityPointsRenderOwner({
   let preparedRevealPlan = null;
   let privatePreparation = null;
   let visibleCityHoverEntries = [];
+  let visibleCityView = null;
   // City names placed by the last full labels pass: [{ id, screenPoint }].
   let lastDrawnCityLabels = [];
   let context = null;
@@ -326,19 +327,24 @@ export function createCityPointsRenderOwner({
     return Math.max(7, Number(entry?.markerSizePx || 0) * 0.92 + (entry?.isCapital ? 2.4 : 1.4));
   }
 
-  function cacheVisibleCityHoverEntries(entries = []) {
+  function cacheVisibleCityHoverEntries(entries = [], config = getCityRevealConfig()) {
     visibleCityHoverEntries = Array.isArray(entries)
       ? entries
         .filter((entry) => Array.isArray(entry?.screenPoint) && entry.screenPoint.length >= 2)
         .map((entry) => ({
           ...entry,
           hoverRadiusPx: getCityHoverRadiusPx(entry),
+          clickRadiusPx: Math.max(4, Number(entry.markerSizePx || getCityMarkerSizePx(entry, config) || 3) / 2 + 2),
           tooltipText: getCityTooltipText(entry),
         }))
       : [];
+    visibleCityView = visibleCityHoverEntries.length && (config.opacity ?? 1) > 0 ? {
+      key: getCityInteractionViewKey(),
+      style: Object.entries(runtimeState.styleConfig?.cityPoints || {}),
+    } : null;
   }
 
-  function getCityRevealViewKey(cityCollection, scale, transform, config, currentProjection = getProjection()) {
+  function getCitySceneViewKey(cityCollection, transform, currentProjection = getProjection()) {
     return [
       cityCollection, cityCollection?.features, cityCollection?.features?.length, runtimeState.cityLayerRevision,
       runtimeState.cityNameOverrides,
@@ -349,8 +355,15 @@ export function createCityPointsRenderOwner({
       runtimeState.sovereigntyByFeatureId,
       runtimeState.scenarioCountriesByTag, runtimeState.activeScenarioManifest,
       runtimeState.urbanData, currentProjection, getProjectionGeometryGeneration(currentProjection),
-      scale, transform?.x, transform?.y, transform?.k,
+      transform?.x, transform?.y, transform?.k,
       runtimeState.width, runtimeState.height, getCityPaintOverscanPx(),
+    ];
+  }
+
+  function getCityRevealViewKey(cityCollection, scale, transform, config, currentProjection = getProjection()) {
+    return [
+      ...getCitySceneViewKey(cityCollection, transform, currentProjection),
+      scale,
       // Normalization returns fresh objects. Compare their values, including
       // future normalized fields, rather than their allocation identity.
       JSON.stringify(Object.keys(config).sort().map((name) => [name, config[name]])),
@@ -359,6 +372,24 @@ export function createCityPointsRenderOwner({
 
   const sameViewKey = (left, right) => !!left && !!right && left.length === right.length
     && left.every((value, index) => Object.is(value, right[index]));
+
+  function getCityInteractionViewKey() {
+    return [
+      ...getCitySceneViewKey(getCachedEffectiveCityCollection(), runtimeState.zoomTransform || getZoomIdentity()),
+      runtimeState.colorRevision, runtimeState.visualOverrides, runtimeState.capitalOverrides,
+      runtimeState.projectCities, runtimeState.deferContextBasePass, runtimeState.topologyRevision,
+    ];
+  }
+
+  function hasCurrentVisibleCityView() {
+    if (!visibleCityView || !runtimeState.showCityPoints || runtimeState.deferContextBasePass
+      || !sameViewKey(visibleCityView.key, getCityInteractionViewKey())) return false;
+    // Check raw style values, including in-place edits, without normalizing or
+    // serializing style on each pointer move.
+    const currentStyle = runtimeState.styleConfig?.cityPoints || {};
+    return Object.keys(currentStyle).length === visibleCityView.style.length
+      && visibleCityView.style.every(([key, value]) => Object.is(currentStyle[key], value));
+  }
 
   function getCityRevealConfig() {
     const config = normalizeCityLayerStyleConfig(runtimeState.styleConfig?.cityPoints || {});
@@ -489,7 +520,7 @@ export function createCityPointsRenderOwner({
       };
     }
     if (cacheHoverEntries) {
-      cacheVisibleCityHoverEntries(markerEntries);
+      cacheVisibleCityHoverEntries(markerEntries, config);
     }
     return {
       featureCount,
@@ -579,7 +610,7 @@ export function createCityPointsRenderOwner({
       opacity: renderState.opacity,
       interactive,
     });
-    cacheVisibleCityHoverEntries(drawnEntries);
+    cacheVisibleCityHoverEntries(drawnEntries, renderState.config);
     collectContextMetric("drawCityPointsLayer", nowMs() - startedAt, {
       featureCount: renderState.featureCount,
       visibleFeatureCount: drawnEntries.length,
@@ -674,7 +705,7 @@ export function createCityPointsRenderOwner({
       ...drawCityMarkersFromEntries(renderState.markerEntries.filter((entry) => !getCityVisualCapitalState(entry, renderState.config)),
         { ...markerOptions, occupiedBoxes, avoidCollisions: true }),
     ] : drawCityMarkersFromEntries(renderState.markerEntries, { ...markerOptions, occupiedBoxes: markersReserved ? undefined : occupiedBoxes });
-    cacheVisibleCityHoverEntries(drawnEntries);
+    cacheVisibleCityHoverEntries(drawnEntries, renderState.config);
     const hierarchy = getMapLabelHierarchy(renderState.scale, runtimeState);
     const labelOptions = {
       config: renderState.config,
@@ -713,58 +744,75 @@ export function createCityPointsRenderOwner({
     });
   }
 
-  function getHoveredCityEntryFromEvent(event) {
+  function probeCityEntries(event, { hover = false, click = false } = {}) {
     syncRenderTargets();
     const startedAt = nowMs();
     const eventType = String(event?.type || "hover").toLowerCase() === "mousemove" ? "hover" : String(event?.type || "unknown").toLowerCase();
-    if (!visibleCityHoverEntries.length || !mapSvg) {
+    const report = (hit, skipped = false) => {
+      if (!hover) return;
       recordInteractionDurationMetric("interactionHoverCityProbeDuration", nowMs() - startedAt, {
         eventType,
         entryCount: visibleCityHoverEntries.length,
-        hit: false,
-        skipped: true,
+        hit,
+        ...(skipped ? { skipped: true } : {}),
       });
-      return null;
+    };
+    if (!visibleCityHoverEntries.length || !mapSvg || !hasCurrentVisibleCityView()) {
+      report(false, true);
+      return { hovered: null, clicked: null };
     }
     const pointer = getPointer(event, mapSvg);
     const [sx, sy] = Array.isArray(pointer) ? pointer : [];
     if (![sx, sy].every(Number.isFinite)) {
-      recordInteractionDurationMetric("interactionHoverCityProbeDuration", nowMs() - startedAt, {
-        eventType,
-        entryCount: visibleCityHoverEntries.length,
-        hit: false,
-        skipped: true,
-      });
-      return null;
+      report(false, true);
+      return { hovered: null, clicked: null };
     }
-    let bestEntry = null;
-    let bestDistance = Number.POSITIVE_INFINITY;
-    let bestPriority = -1;
-    visibleCityHoverEntries.forEach((entry) => {
+    let hovered = null;
+    let hoverDistance = Infinity;
+    let hoverPriority = -1;
+    let clicked = null;
+    let clickDistance = Infinity;
+    for (const entry of visibleCityHoverEntries) {
       const [entryX, entryY] = entry.screenPoint || [];
-      if (![entryX, entryY].every(Number.isFinite)) {
-        return;
-      }
-      const threshold = Math.max(6, Number(entry.hoverRadiusPx || 0));
+      if (!Number.isFinite(entryX) || !Number.isFinite(entryY)) continue;
       const distance = Math.hypot(sx - entryX, sy - entryY);
-      const hitPriority = getHoverEntryHitPriority(entry);
-      if (distance <= threshold && (hitPriority > bestPriority || (hitPriority === bestPriority && distance < bestDistance))) {
-        bestDistance = distance;
-        bestPriority = hitPriority;
-        bestEntry = entry;
+      if (hover && distance <= Math.max(6, Number(entry.hoverRadiusPx || 0))) {
+        const priority = getHoverEntryHitPriority(entry);
+        if (priority > hoverPriority || (priority === hoverPriority && distance < hoverDistance)) {
+          hoverDistance = distance;
+          hoverPriority = priority;
+          hovered = entry;
+        }
       }
-    });
-    recordInteractionDurationMetric("interactionHoverCityProbeDuration", nowMs() - startedAt, {
-      eventType,
-      entryCount: visibleCityHoverEntries.length,
-      hit: !!bestEntry,
-    });
-    return bestEntry;
+      if (click && entry.feature && !entry.feature.properties?.__city_hidden
+        && distance <= entry.clickRadiusPx && distance < clickDistance) {
+        clickDistance = distance;
+        clicked = entry;
+      }
+    }
+    report(!!(hovered || clicked));
+    return { hovered, clicked };
   }
 
-  function getHoveredCityTooltipEntry(event, hit) {
-    const entry = getHoveredCityEntryFromEvent(event);
-    return isCityEntryEligibleForLandHit(entry, hit) ? entry : null;
+  function getHoveredCityEntryFromEvent(event) {
+    return probeCityEntries(event, { hover: true }).hovered;
+  }
+
+  function getHoveredCityTooltipEntry(event, hit, canInspectCity) {
+    const supportsInspection = typeof canInspectCity === "function";
+    const { hovered, clicked } = probeCityEntries(event, { hover: true, click: supportsInspection });
+    // Match the click target before advertising an action. A broader hover
+    // hit can favour a different city or fall outside its actual marker.
+    if (clicked && supportsInspection && canInspectCity(event)) {
+      return { ...clicked, opensDossier: true };
+    }
+    return isCityEntryEligibleForLandHit(hovered, hit) ? hovered : null;
+  }
+
+  // The marker itself is a city inspection target, even on a small coastal
+  // parcel or before the underlying leaf topology has finished loading.
+  function getClickedCityEntryFromEvent(event) {
+    return probeCityEntries(event, { click: true }).clicked;
   }
 
   return {
@@ -782,6 +830,7 @@ export function createCityPointsRenderOwner({
     getCityMarkerVisualSpec,
     getHoveredCityEntryFromEvent,
     getHoveredCityTooltipEntry,
+    getClickedCityEntryFromEvent,
     resolveSettlementRank,
   };
 }

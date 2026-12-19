@@ -87,6 +87,7 @@ import { createScenarioInspectorController, renderCountryGroupButtons } from "./
 import { createRegionalPresetController } from "./sidebar/regional_preset_controller.js";
 import { createCountryInspectorController } from "./sidebar/country_inspector_controller.js";
 import { createRegionSearchController, focusLandFeatures } from "./sidebar/region_search_controller.js";
+import { addFlatTerritoryParcel } from "./territory_tools.js";
 import { createUiIcon } from "./components/ui_icons.js";
 import { isRenamedPlace, listRenamedPlacesInFeatures } from "../core/renderer/modern_place_name.js";
 import { createStrategicOverlayController } from "./sidebar/strategic_overlay_controller.js";
@@ -109,6 +110,7 @@ import {
   getLocalizedScenarioCountryName,
   getScenarioCountryDisplayName,
 } from "../core/scenario/scenario_country_display.js";
+import { lookupScenarioDistrict } from "../core/scenario/scenario_districts.js";
 import { createHgoIdentityResolver } from "../core/hgo_identity_resolver.js";
 import { resolveDataAssetUrl } from "../core/runtime_asset_registry.js";
 
@@ -1170,8 +1172,19 @@ function initSidebar({ render } = {}) {
     getFeatureOwnerCode: (id, feature) => callRuntimeHook(runtimeState, "resolveBorderIdentityFn", id, feature) || getFeatureOwnerCode(id),
     getOwnerLabel: getOwnershipDisplayName,
     getFeatureLabel: getGeoFeatureDisplayLabel,
+    getRegionLabel: (feature, id) => {
+      const properties = feature?.properties || {};
+      const geo = getSharedFeatureCountryCode(feature, { useIdFallback: false });
+      const district = lookupScenarioDistrict(runtimeState, id, geo)?.district;
+      if (district) return (runtimeState.currentLanguage === "zh" && district.name_zh) || district.name_en || district.name_zh || "";
+      const region = properties.admin1_group || properties.constituent_country || properties.anchor_county_name || "";
+      if (region) return getDirectGeoLabel(region) || region;
+      const group = geo && getGeographicHierarchyGroups(runtimeState, geo).find(candidate => candidate.children.includes(id));
+      return group ? getGroupDisplayLabel(group, runtimeState.currentLanguage, getDirectGeoLabel) : "";
+    },
     focusGeoBounds,
     selectLandFeatureById,
+    addRegionToSelection: addFlatTerritoryParcel,
   });
   regionSearchController.mount(searchInput.closest(".inspector-search-shell"), { input: searchInput });
 

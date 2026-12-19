@@ -41,3 +41,11 @@ test('explicit scenario city identity wins over unrelated host translations and 
   h.runtimeState.scenarioGeoLocalePatchData = null;
   assert.equal(h.model.getCityDisplayLabel(feature), '石家庄');
 });
+
+test('a renamed project city retains its scenario label for the dossier', () => {
+  const h = setup();
+  const feature = { properties: { id: 'city', name_en: 'Paris' } };
+  h.runtimeState.cityNameOverrides = { city: { en: 'New Paris' } };
+  assert.equal(h.model.getCityDisplayLabel(feature), 'New Paris');
+  assert.equal(h.model.getCityScenarioDisplayLabel(feature), 'Paris');
+});

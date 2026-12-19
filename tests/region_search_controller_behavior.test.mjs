@@ -36,7 +36,7 @@ class FakeElement extends EventTarget {
   remove() { this.parentNode.children = this.parentNode.children.filter((child) => child !== this); }
 }
 
-function setup({ selected = true } = {}) {
+function setup({ selected = true, add = null } = {}) {
   const document = { createElement: (tag) => new FakeElement(tag, document) };
   const container = document.createElement("div");
   const entries = [
@@ -48,24 +48,31 @@ function setup({ selected = true } = {}) {
   ];
   const owners = new Map(entries.map(([id, , owner]) => [id, ` ${owner.toLowerCase()} `]));
   const calls = [];
+  const additions = [];
+  const state = { activeScenarioId: "scenario-a", sceneGeneration: 1, landIndex: new Map(entries.map(([id, label, owner]) => [id, {
+    label, properties: { cntr_code: owner === "AA" ? "BB" : "AA" },
+  }])) };
   const controller = createRegionSearchController({
     documentRef: document,
-    state: { landIndex: new Map(entries.map(([id, label, owner]) => [id, {
-      label, properties: { cntr_code: owner === "AA" ? "BB" : "AA" },
-    }])) },
+    state,
     t: (key) => key,
     getFeatureOwnerCode: (id) => owners.get(id),
     getFeatureLabel: (feature) => feature.label,
     selectLandFeatureById: (id) => { calls.push(id); return selected; },
+    addRegionToSelection: add === null ? null : id => { additions.push(id); return add(id); },
   });
   controller.mount(container);
   controller.setCountry(" aa ");
   const block = container.children[0];
   const input = block.children[1].children[0];
-  const results = block.children[2];
-  const status = block.children[3];
+  const actionGroup = add === null ? null : block.children[2];
+  const results = block.children[add === null ? 2 : 3];
+  const status = block.children[add === null ? 3 : 4];
   return {
-    controller, container, block, input, results, status, calls, document,
+    controller, container, block, input, results, status, calls, document, state, owners, additions, actionGroup,
+    chooseMode(mode) {
+      actionGroup.children[mode === "add" ? 1 : 0].dispatchEvent(new Event("click"));
+    },
     search(value) { input.value = value; input.dispatchEvent(new Event("input")); },
     key(key) {
       const event = new Event("keydown", { cancelable: true, bubbles: true });
@@ -90,6 +97,101 @@ test("filters by scenario ownership and matches labels and IDs case-insensitivel
   h.controller.setCountry("BB");
   h.search("alpha");
   assert.deepEqual(h.ids(), ["foreign"]);
+});
+
+test("explicit add mode supports keyboard and pointer selection without locating or closing results", () => {
+  const h = setup({ add: () => true });
+  h.search("alpha");
+  assert.equal(h.actionGroup.getAttribute("role"), "group");
+  assert.equal(h.actionGroup.hidden, false);
+  assert.equal(h.actionGroup.children[0].getAttribute("aria-pressed"), "true");
+  assert.equal(h.actionGroup.parentNode, h.results.parentNode, "actions stay outside listbox options");
+
+  h.chooseMode("add");
+  assert.equal(h.actionGroup.children[1].getAttribute("aria-pressed"), "true");
+  assert.equal(h.document.activeElement, h.input);
+  h.key("ArrowDown");
+  h.key("Enter");
+  assert.deepEqual(h.additions, ["id-z"]);
+  assert.deepEqual(h.calls, []);
+  assert.equal(h.status.textContent, "Region added to selection: Alpha");
+  assert.equal(h.status.classList.contains("visually-hidden"), false);
+  assert.equal(h.input.value, "alpha");
+  assert.equal(h.input.getAttribute("aria-expanded"), "true");
+  assert.equal(h.results.children[0].getAttribute("aria-selected"), "true");
+
+  h.results.children[1].dispatchEvent(new Event("click"));
+  assert.deepEqual(h.additions, ["id-z", "alpha-id"]);
+  h.search("id-a");
+  h.key("Enter");
+  assert.deepEqual(h.additions, ["id-z", "alpha-id", "id-a"], "new query retains explicit add mode");
+  h.chooseMode("locate");
+  h.results.children[0].dispatchEvent(new Event("click"));
+  assert.deepEqual(h.calls, ["id-a"]);
+  assert.equal(h.actionGroup.hidden, true);
+  assert.equal(h.input.getAttribute("aria-expanded"), "false");
+});
+
+test("failed addition remains in the list and reports an editable/availability error", () => {
+  const h = setup({ add: () => false });
+  h.search("id-z");
+  h.chooseMode("add");
+  h.key("Enter");
+  assert.deepEqual(h.additions, ["id-z"]);
+  assert.deepEqual(h.calls, []);
+  assert.equal(h.status.textContent, "Region unavailable or not editable.");
+  assert.equal(h.input.getAttribute("aria-expanded"), "true");
+  assert.equal(h.input.value, "id-z");
+  h.key("Escape");
+  h.search("id-z");
+  assert.equal(h.actionGroup.children[0].getAttribute("aria-pressed"), "true");
+  assert.equal(h.status.classList.contains("visually-hidden"), true);
+  h.key("Enter");
+  assert.deepEqual(h.calls, ["id-z"], "closing the list restores its default locate operation");
+});
+
+test("stale scene, removed parcel and changed ownership cannot add the old result", () => {
+  for (const change of [h => { h.state.activeScenarioId = "scenario-b"; },
+    h => h.state.landIndex.delete("id-z"), h => h.owners.set("id-z", "BB")]) {
+    const h = setup({ add: () => true });
+    h.search("id-z");
+    h.chooseMode("add");
+    change(h);
+    h.key("Enter");
+    assert.deepEqual(h.additions, []);
+    assert.deepEqual(h.calls, []);
+    assert.equal(h.status.textContent, "Region unavailable or not editable.");
+  }
+});
+
+test("same-name result rows show their own region context even within one country", () => {
+  const document = { createElement: tag => new FakeElement(tag, document) };
+  const container = document.createElement("div");
+  const controller = createRegionSearchController({
+    documentRef: document,
+    state: { landIndex: new Map([
+      ["a", { label: "Springfield", properties: { admin1_group: "Illinois", owner: "AA" } }],
+      ["b", { label: "Springfield", properties: { admin1_group: "Missouri", owner: "AA" } }],
+      ["c", { label: "Springfield", properties: { admin1_group: "Province", owner: "BB" } }],
+    ]) },
+    t: key => key,
+    getFeatureOwnerCode: (_id, feature) => feature.properties.owner,
+    getFeatureLabel: feature => feature.label,
+    getOwnerLabel: owner => owner === "AA" ? "First country" : "Second country",
+    selectLandFeatureById: () => true,
+  });
+  controller.mount(container);
+  const block = container.children[0];
+  const input = block.children[1].children[0];
+  const results = block.children[2];
+  const search = () => { input.value = "Springfield"; input.dispatchEvent(new Event("input")); };
+  search();
+  assert.deepEqual(results.children.map(row => row.children[1].textContent), [
+    "First country · Illinois · a", "First country · Missouri · b", "Second country · Province · c",
+  ]);
+  controller.setCountry("AA");
+  search();
+  assert.deepEqual(results.children.map(row => row.children[1].textContent), ["Illinois · a", "Missouri · b"]);
 });
 
 test("limits results to 30 and appends a disabled refinement hint", () => {
@@ -258,4 +360,43 @@ test("shares the country search input: lists regions, keeps the query on select,
   input.dispatchEvent(escape);
   assert.equal(input.value, "");
   assert.equal(countryFilterRuns, runsBefore + 1, "clearing re-runs the country list filter");
+});
+
+test("shared search keeps its filter during additions and respects IME composition in add mode", () => {
+  const document = { createElement: tag => new FakeElement(tag, document) };
+  const container = document.createElement("div");
+  const input = document.createElement("input");
+  const additions = [];
+  let filterRuns = 0;
+  const controller = createRegionSearchController({
+    documentRef: document,
+    state: { landIndex: new Map([["SH1", { label: "上海", properties: { name: "Shanghai" } }]]) },
+    t: key => key,
+    getFeatureOwnerCode: () => "CHI",
+    getFeatureLabel: feature => feature.label,
+    selectLandFeatureById: () => assert.fail("add mode should not locate"),
+    addRegionToSelection: id => { additions.push(id); return true; },
+  });
+  controller.mount(container, { input });
+  input.addEventListener("input", () => { filterRuns++; });
+  const [actions, results, status] = container.children[0].children;
+  assert.equal(container.children[0].children.length, 3, "one external action group joins the existing results and status");
+  input.value = "shanghai";
+  input.dispatchEvent(new Event("input"));
+  actions.children[1].dispatchEvent(new Event("click"));
+  const composing = new Event("keydown", { cancelable: true });
+  composing.key = "Enter";
+  composing.isComposing = true;
+  input.dispatchEvent(composing);
+  assert.equal(composing.defaultPrevented, false);
+  assert.deepEqual(additions, []);
+  const enter = new Event("keydown", { cancelable: true });
+  enter.key = "Enter";
+  input.dispatchEvent(enter);
+  assert.equal(enter.defaultPrevented, true);
+  assert.deepEqual(additions, ["SH1"]);
+  assert.equal(input.value, "shanghai");
+  assert.equal(filterRuns, 1);
+  assert.equal(results.classList.contains("hidden"), false);
+  assert.equal(status.textContent, "Region added to selection: 上海");
 });

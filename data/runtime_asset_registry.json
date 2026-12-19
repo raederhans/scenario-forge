@@ -76,6 +76,11 @@
       "role": "country_profiles",
       "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
     },
+    "country_briefings_rcw_1919": {
+      "url": "data/country_profiles/v1/rcw_1919.briefings.json",
+      "role": "country_briefings",
+      "description": "Bilingual opening briefings and map locations for the Russian Civil War scenario."
+    },
     "country_leaders_hoi4_1936": {
       "url": "data/country_profiles/v1/hoi4_1936.leaders.json",
       "role": "country_leaders",

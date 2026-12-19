@@ -148,6 +148,30 @@ test("country dossiers and territory edits share one project across both map vie
   await expect(overlay).toBeVisible();
   await expect(page.locator("#map-svg .territory-preview-outline")).toBeVisible();
   await expect(flat.locator(".tt-preview-count")).toContainText("2");
+  const sourceGroup = flat.locator('.tt-detail-row[data-region^="owner:"]').first();
+  await expect(sourceGroup).toBeVisible();
+  const originalCountry = (await sourceGroup.getAttribute("data-region")).slice("owner:".length);
+  await sourceGroup.press("Enter");
+  await expect(sourceGroup).toHaveAttribute("aria-pressed", "true");
+  await expect(flat.locator(".tt-count")).toContainText("2");
+  await click(flat, "clear-preview-focus");
+  await expect(sourceGroup).toHaveAttribute("aria-pressed", "false");
+  await expect(flat.locator(".tt-detail-summary")).toBeFocused();
+  await flat.locator("select").selectOption(originalCountry);
+  const unchangedGroup = flat.locator('.tt-detail-row[data-region="skip:already-owned"]');
+  await expect(unchangedGroup).toBeVisible();
+  await unchangedGroup.click();
+  await expect(unchangedGroup).toHaveAttribute("aria-pressed", "true");
+  await expect(overlay).toHaveCount(0);
+  await expect(flat.locator(".tt-count")).toContainText("2");
+  // Closing the disclosure or changing the destination restores the complete
+  // visual preview and leaves the real selection untouched.
+  await flat.locator(".tt-detail-summary").click();
+  await expect(flat.locator('[data-action="clear-preview-focus"]')).toBeHidden();
+  await flat.locator(".tt-detail-summary").click();
+  await expect(unchangedGroup).toHaveAttribute("aria-pressed", "false");
+  await flat.locator("select").selectOption("IBR");
+  await expect(overlay).toBeVisible();
   expect(await editorState(page)).toEqual(before);
   await page.keyboard.press("Escape");
   await expect(overlay).toHaveCount(0);
@@ -225,6 +249,10 @@ test("country dossiers and territory edits share one project across both map vie
   await expect(panel.locator(".tt-preview")).toBeHidden();
   await expect(panel.locator(".tt-count")).toContainText("2");
   await panel.locator("select").selectOption("IBR");
+  const globeSourceGroup = panel.locator('.tt-detail-row[data-region^="owner:"]').first();
+  await globeSourceGroup.click();
+  await expect(globeSourceGroup).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator(".tt-count")).toContainText("2");
   await globe.locator("#globeZoomIn").click();
   expect(await editorState(page)).toEqual(beforePreview);
   await click(panel, "transfer");

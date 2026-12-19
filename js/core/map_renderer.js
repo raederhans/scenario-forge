@@ -317,6 +317,7 @@ import { createMapHoverInteractionOwner } from "./map_renderer/map_hover_interac
 import {
   createClickSelectionTransactionOwner,
   createPickedColorHandler,
+  isCityInspectionEnabled,
 } from "./map_renderer/click_selection_transaction_owner.js";
 import { createRendererTransactionResetOwner } from "./map_renderer/renderer_transaction_reset_owner.js";
 import { createScenarioRefreshRuntime } from "./map_renderer/scenario_refresh_runtime.js";
@@ -1336,6 +1337,7 @@ const getMapHoverInteractionOwner = lazyOwner(() => createMapHoverInteractionOwn
     getHoveredFacilityEntryFromEvent: getFacilityInteractionRuntime().getHoveredFacilityEntryFromEvent,
     isFacilityDetailsSurfaceActive: getFacilityInteractionRuntime().isFacilityDetailsSurfaceActive,
     getHoveredCityTooltipEntry: labelsRuntime.getHoveredCityTooltipEntry,
+    canInspectCity: event => isCityInspectionEnabled(runtimeState, territoryInteraction, event) && !getIntensityFieldTool().active,
     getTooltipTextForFeature: getTooltipText,
     getFillTargetPolicy,
     getFeatureForHit: (hit) => {
@@ -2900,6 +2902,7 @@ const getClickSelectionTransactionOwner = lazyOwner(() => createClickSelectionTr
       interactionGranularity: runtimeState.interactionGranularity,
       landData: runtimeState.landData,
       landIndex: runtimeState.landIndex,
+      divisionEditor: runtimeState.divisionEditor,
       operationalLineEditor: runtimeState.operationalLineEditor,
       operationGraphicsEditor: runtimeState.operationGraphicsEditor,
       scenarioSpecialRegionsData: runtimeState.scenarioSpecialRegionsData,
@@ -2949,6 +2952,7 @@ const getClickSelectionTransactionOwner = lazyOwner(() => createClickSelectionTr
   },
   services: {
     getTerritoryInteraction: () => territoryInteraction,
+    tryOpenCityDossier,
     appendOperationalLineVertexFromEvent,
     appendOperationGraphicVertexFromEvent,
     appendSpecialZoneVertexFromEvent,
@@ -12994,7 +12998,70 @@ function resolveBrushLandIds(hit) {
   return runtimeState.currentTool === "eraser" ? ids : getFillTargetPolicy().unprotectedIds(ids);
 }
 
+let cityDossierRequest = 0;
+
+function tryOpenCityDossier(event) {
+  const entry = labelsRuntime.getClickedCityEntryFromEvent(event);
+  if (!entry?.feature) return false;
+  const feature = entry.feature;
+  const props = feature.properties || {};
+  const hostId = String(props.__city_host_feature_id || props.host_feature_id || "").trim();
+  const coordinates = labelsRuntime.getCityGeoCoordinates(feature);
+  const request = cityDossierRequest;
+  const { activeScenarioId, sceneGeneration, projectFileBinding } = runtimeState;
+  const sourceTerritory = territoryInteraction;
+  const isCurrent = () => request === cityDossierRequest
+    && activeScenarioId === runtimeState.activeScenarioId
+    && sceneGeneration === runtimeState.sceneGeneration
+    && projectFileBinding === runtimeState.projectFileBinding;
+  const getHost = () => runtimeState.landIndex?.get(hostId);
+  const getCountryCode = () => {
+    if (hostId) return resolveBorderIdentity(hostId, getHost()) || "";
+    const modern = !activeScenarioId || activeScenarioId === "modern_world";
+    return String(props.__city_scenario_tag || (modern && props.__city_country_code) || "").trim();
+  };
+  const locate = () => {
+    if (!isCurrent()) return false;
+    const host = getHost();
+    if (host?.geometry && selectLandFeatureById(hostId)) {
+      const bounds = globalThis.d3.geoBounds(host).flat();
+      if (bounds.every(Number.isFinite)) {
+        return focusGeoBounds(bounds, { geometry: host, animate: true, maxScale: 12 });
+      }
+    }
+    if (!coordinates) return false;
+    const [lon, lat] = coordinates;
+    return focusGeoBounds([lon, lat, lon, lat], {
+      geometry: { type: "Point", coordinates }, animate: true, maxScale: 10,
+    });
+  };
+  event?.preventDefault?.();
+  void import("../ui/city_dossier.js").then(({ openCityDossier }) => {
+    if (!isCurrent() || sourceTerritory !== territoryInteraction || getIntensityFieldTool().active
+      || !isCityInspectionEnabled(runtimeState, territoryInteraction, event)) return;
+    openCityDossier({
+      readCity: () => ({
+        feature,
+        scenarioId: activeScenarioId,
+        language: runtimeState.currentLanguage,
+        name: labelsRuntime.getCityDisplayLabel(feature, { showModernPlaceNames: false }),
+        scenarioName: labelsRuntime.getCityScenarioDisplayLabel(feature),
+        countryCode: getCountryCode(),
+        parcelId: hostId,
+        parcelName: getHost() ? getGeoFeatureDisplayLabel(getHost(), hostId) : "",
+        canLocateParcel: !!getHost()?.geometry,
+        coordinates,
+        isCapital: props.__city_is_country_capital && labelsRuntime.isCapitalVisible(feature),
+      }),
+      isCurrent,
+      locate: getHost() || coordinates ? locate : null,
+    });
+  }).catch(error => console.warn("[city-dossier] Could not open city details.", error));
+  return true;
+}
+
 async function handleClick(event, interactionContext = null) {
+  cityDossierRequest++;
   if (runtimeState.divisionEditor?.borderPicking && divisionBorderHandlers) {
     const coord = getMapLonLatFromEvent(event);
     if (coord) divisionBorderHandlers.pick?.(coord, event);

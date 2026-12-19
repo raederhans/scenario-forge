@@ -286,6 +286,10 @@ def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dic
     for tag, country in countries.items():
         source = (source_tags or {}).get(tag) or tag
         story = story_for(scenario, source, game.text.tables, notes["countries"].get(tag), country.get("summary"))
+        if places := notes.get("places", {}).get(tag):
+            if not story:
+                raise ValueError(f"Missing story for {scenario} locations: {tag}")
+            story["places"] = places
         if story:
             stories[tag] = story
     if scenario == "modern_world":

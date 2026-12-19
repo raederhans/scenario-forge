@@ -626,8 +626,9 @@ export function createGlobeView(canvas, {
     if (disposed || !picker) return;
     cancelArea();
     const next = new Set(ids);
-    const color = normalizeHexColor(preview?.color);
-    const changed = color ? new Set(preview.featureIds.filter(id => next.has(id))) : null;
+    const color = preview?.focus?.kind === "unchanged" ? null : normalizeHexColor(preview?.color);
+    const previewIds = preview?.focus?.featureIds ?? (color ? preview.featureIds : null);
+    const changed = previewIds ? new Set(previewIds.filter(id => next.has(id))) : null;
     const previous = subset || selection;
     if (force || !sameIds(selection, next)) {
       releaseMask(selection);
@@ -635,7 +636,7 @@ export function createGlobeView(canvas, {
     }
     // Keep the original mask for instant cancellation. Reuse it for full
     // transfers, and recolor an unchanged subset without rasterizing again.
-    if (!changed || (changed.size === next.size && !selection.complexWater)) {
+    if (!changed || (changed.size === next.size && (!color || !selection.complexWater))) {
       releaseMask(subset);
       subset = null;
     } else if (force || !sameIds(subset, changed)) {

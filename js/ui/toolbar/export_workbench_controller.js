@@ -94,11 +94,11 @@ function setElementHidden(element, hidden) {
 }
 
 function resolveExportWorkbenchSampleContext(runtimeState, { t = identityT } = {}) {
-  const context = resolveSampleExportRecommendationContext(runtimeState);
+  const context = resolveSampleExportRecommendationContext(runtimeState, { t });
   if (!context) return null;
   return {
     sampleId: context.sampleId,
-    title: `${localize(t, "Exporting sample")}: ${context.sampleTitle}`,
+    title: `${localize(t, "Exporting sample")}: ${localize(t, context.sampleTitle)}`,
     recommendation: `${localize(t, "Recommended")}: ${context.recommendationSummary}`,
   };
 }

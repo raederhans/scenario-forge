@@ -163,9 +163,24 @@ test("a territory transfer previews only changed parcels and clears back to the 
   draw();
   assert.equal(previewPart("fill"), fill);
   assert.equal(fill.getAttribute("fill"), "#227744");
+  const fullPreview = preview;
+  preview = { ...fullPreview, focus: { kind: "change", featureIds: ["west"] } };
+  draw();
+  assert.equal(previewPart("fill").getAttribute("d"), path(features[0]));
+  assert.equal(previewPart("fill").getAttribute("fill"), "#227744");
+  preview = { ...fullPreview, focus: { kind: "unchanged", featureIds: ["unchanged"] } };
+  draw();
+  assert.equal(previewPart("fill"), undefined);
+  assert.equal(group.children.length, 1);
+  assert.equal(group.children[0].getAttribute("d"), path(features[2]));
+  assert.equal(group.children[0].getAttribute("fill"), "rgba(14, 165, 233, 0.14)");
+  preview = fullPreview;
+  draw();
+  const restoredFill = previewPart("fill");
+  assert.equal(restoredFill.getAttribute("d"), path(changedArea));
   path = d3.geoPath(d3.geoIdentity().scale(4));
   draw();
-  assert.equal(fill.getAttribute("d"), path(changedArea));
+  assert.equal(restoredFill.getAttribute("d"), path(changedArea));
   assert.equal(previewPart("outline").getAttribute("d"), path(edge));
 
   preview = null;

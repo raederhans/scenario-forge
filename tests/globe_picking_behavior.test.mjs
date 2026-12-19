@@ -560,6 +560,16 @@ test("transfer preview only fills changing land, clips local water, and restores
   assert.ok(fills.every(fill => fill.points.length && fill.points.every(([x]) => x < 300)));
   view.setSelection(ids, { color: "#987654", featureIds: ["west"] });
   assert.equal(fills[0].color, "#987654");
+  const preview = { color: "#987654", featureIds: ["west"] };
+  view.setSelection(ids, { ...preview, focus: { kind: "unchanged", featureIds: ["east"] } });
+  assert.equal(fills.length, 1);
+  assert.equal(fills[0].color, "rgba(63,203,255,.38)");
+  assert.ok(fills[0].points.every(([x]) => x > 300));
+  view.setSelection(ids, { ...preview, focus: { kind: "change", featureIds: ["west"] } });
+  assert.equal(fills[0].color, "#987654");
+  assert.ok(fills[0].points.every(([x]) => x < 300));
+  view.setSelection(ids, preview);
+  assert.equal(fills[0].color, "#987654");
   view.setSelection(ids, { color: "#987654", featureIds: [] });
   assert.equal(layer.hidden, true);
   view.setSelection(ids);

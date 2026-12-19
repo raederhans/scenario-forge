@@ -95,7 +95,7 @@ export function createSelectionOverlayOwner({
 
   function getDevSelectionOverlaySignature(preview) {
     const ids = getDevSelectionIds();
-    const previewIds = preview?.featureIds;
+    const previewIds = preview?.focus?.featureIds ?? preview?.featureIds;
     return [
       getOverlayProjectionSignature(),
       ids,
@@ -104,6 +104,7 @@ export function createSelectionOverlayOwner({
       getLandFeatures()?.length || 0,
       ids?.length > 50 || previewIds?.length ? getSelectionBoundaryRevision() : 0,
       preview?.color,
+      preview?.focus?.kind,
       previewIds,
       previewIds?.length || 0,
     ];
@@ -174,8 +175,9 @@ export function createSelectionOverlayOwner({
     const group = getDevGroup();
     const path = getPath();
     if (!group || !path) return;
-    const previewColor = preview?.featureIds?.length ? normalizeHexColor(preview.color) : null;
-    const orderedIds = normalizeIds(previewColor ? preview.featureIds : getDevSelectionIds());
+    const previewIds = preview?.focus?.featureIds ?? preview?.featureIds;
+    const previewColor = previewIds?.length && preview?.focus?.kind !== "unchanged" ? normalizeHexColor(preview.color) : null;
+    const orderedIds = normalizeIds(preview?.focus?.featureIds ?? (previewColor ? previewIds : getDevSelectionIds()));
     const landIndex = getLandIndex();
     const data = orderedIds
       .map((featureId) => landIndex?.get(featureId) || null)

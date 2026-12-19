@@ -2,7 +2,7 @@
 
 - generated_at: 2026-11-08T02:57:05Z
 - version: 1
-- entries: 1411
+- entries: 1412
 
 ## Counts by role
 
@@ -15,6 +15,7 @@
 | city_lights_source | 1 |
 | city_overrides | 1 |
 | context_layer | 8 |
+| country_briefings | 1 |
 | country_feature_policies | 1 |
 | country_leaders | 4 |
 | country_profile_weights | 4 |
@@ -112,6 +113,7 @@
 | country_leaders_modern_world | data/country_profiles/v1/modern_world.leaders.json | country_leaders | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_leaders_modern_world |  |
 | country_spirits_modern_world | data/country_profiles/v1/modern_world.spirits.json | country_spirits | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_spirits_modern_world |  |
 | country_profile_weights_modern_world | data/country_profiles/v1/modern_world.weights.json | country_profile_weights | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profile_weights_modern_world |  |
+| country_briefings_rcw_1919 | data/country_profiles/v1/rcw_1919.briefings.json | country_briefings | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_briefings_rcw_1919 |  |
 | country_profiles_tno_1962 | data/country_profiles/v1/tno_1962.json | country_profiles | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_profiles_tno_1962 |  |
 | country_leaders_tno_1962 | data/country_profiles/v1/tno_1962.leaders.json | country_leaders | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_leaders_tno_1962 |  |
 | country_spirits_tno_1962 | data/country_profiles/v1/tno_1962.spirits.json | country_spirits | json | json | schema://json/object/v1 |  | default | runtime_asset_registry.assets.country_spirits_tno_1962 |  |

@@ -1226,9 +1226,13 @@ input[type="range"].range-input {
   cursor: pointer;
 }
 .scenario-intro-close:hover { background: var(--surface-sunken); }
-.scenario-intro-powers { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-.scenario-intro-power { display: inline-flex; align-items: center; gap: 5px; }
-.scenario-intro-swatch { width: 10px; height: 10px; border: 1px solid var(--line-1); }
+.scenario-intro-tour { margin-bottom: var(--space-3); }
+.scenario-intro-powers { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.scenario-intro-hint { flex-basis: 100%; margin: 0 0 var(--space-1); color: var(--ink-500); }
+.scenario-intro-power { max-width: 100%; text-align: left; }
+.scenario-intro-power[aria-busy="true"] { color: var(--accent); cursor: progress; }
+.scenario-intro-power span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.scenario-intro-swatch { flex: none; width: 10px; height: 10px; border: 1px solid var(--line-1); }
 .scenario-intro-layers { margin-top: 12px; }
 .scenario-intro-layers ul { margin: 4px 0 0; padding-left: 18px; }
 

@@ -12,6 +12,16 @@ export function createPickedColorHandler(state, { selectTool, notifyPicked }) {
   };
 }
 
+export function isCityInspectionEnabled(state, territory, event) {
+  return state.currentTool === "select" && !state.startupReadonly
+    && !state.specialZoneEditor?.active && !state.operationalLineEditor?.active
+    && !state.operationGraphicsEditor?.active && !state.mapLabelEditor?.active
+    && !state.unitCounterEditor?.active && !state.divisionEditor?.active
+    && !isMapPointPickActive(state)
+    && !(event?.detail >= 2 || event?.ctrlKey || event?.metaKey || event?.shiftKey || event?.altKey)
+    && (!territory || (territory.mode === "inspect" && !territory.busy && !territory.sampling));
+}
+
 const RESOLVED_HIT_KEYS = [
   "targetType",
   "id",
@@ -176,6 +186,14 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
     return tool === "eyedropper" || (!!event?.altKey && (tool === "fill" || tool === "eraser"));
   }
 
+  function tryCityInspection(event, state, territory) {
+    if (!isCityInspectionEnabled(state, territory, event)) return false;
+    if (!services.tryOpenCityDossier?.(event)) return false;
+    territory?.cancelPendingDossier?.();
+    queueTooltipUpdate({ visible: false });
+    return true;
+  }
+
   async function handleClick(event, _interactionContext = null) {
     let state = getClickState();
     if (event?.detail >= 2 && pickingGesture) return;
@@ -229,6 +247,7 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
     if (territory) {
       event?.preventDefault?.();
       if (event?.detail >= 2) return;
+      if (tryCityInspection(event, state, territory)) return;
       const hit = getHitFromEvent(event, { enableSnap: false, snapPx: 0, eventType: "click" });
       const feature = hit?.targetType === "land" && state.landIndex.get(hit.id);
       queueTooltipUpdate({ visible: false });
@@ -271,6 +290,8 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
       renderHoverOverlayIfNeeded({ eventType: "facility-card-clear" });
     }
 
+    if (tryCityInspection(event, state)) return;
+
     const hit = getHitFromEvent(event, {
       enableSnap: true,
       snapPx: clickSnapRadiusPx,
@@ -289,8 +310,8 @@ export function createClickSelectionTransactionOwner({ constants = {}, getters =
       altKey: !!event?.altKey,
     });
     const { decision, target } = resolveClickSelectionDecision(resolvedHit, readonlyModifiers, state.currentTool);
-    // City points may influence hover messaging, but paint/select stays bound to
-    // the canonical land/water/special hit pipeline only.
+    // Paint and modifier-assisted selection stay bound to the canonical
+    // land/water/special hit pipeline.
     const id = target.id;
     if (target.kind === "empty" || !id) {
       if (state.selectedWaterRegionId) {

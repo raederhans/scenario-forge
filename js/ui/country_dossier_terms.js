@@ -45,18 +45,19 @@ export function getScenarioSubjectKindLabel(country, parent = "") {
   return parent ? t("{subject} of {parent}", "ui", { subject, parent }) : subject;
 }
 
-export function getDossierHeader(state, code, capitalName) {
+export function getDossierHeader(state, code, capitalName, { briefing = false, kind } = {}) {
   const political = getPoliticalIdentity(state, code);
   const currentIdeology = political.ideology && getIdeologyOption(political.ideology, state.currentLanguage === "zh");
   const alliance = political.alliance ? getAllianceOption(state, political.alliance).label
     : political.allianceSource === "override" && t("Unaligned", "ui");
+  const noCapital = state.capitalOverrides?.[code]?.cityId === null;
+  const capitalFact = !briefing && !noCapital && capitalName ? `${t("Capital", "ui")} · ${capitalName}` : "";
   const facts = [
-    currentIdeology && t("Current government · {name}", "ui", { name: currentIdeology.label }),
+    briefing ? kind : currentIdeology && t("Current government · {name}", "ui", { name: currentIdeology.label }),
     alliance && t("Alliance · {name}", "ui", { name: alliance }),
-    state.capitalOverrides?.[code]?.cityId === null ? t("No capital", "ui")
-      : capitalName && `${t("Capital", "ui")} · ${capitalName}`,
+    !briefing && noCapital ? t("No capital", "ui") : capitalFact,
   ].filter(Boolean);
-  return { currentIdeology, facts };
+  return { currentIdeology, facts, capitalFact };
 }
 
 export function getDossierPartyIdeology(id, entry, zh) {

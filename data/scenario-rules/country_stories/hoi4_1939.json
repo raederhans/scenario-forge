@@ -59,6 +59,90 @@
     "PRC": {
       "zh": "从各地来到延安的学生把行李放进窑洞，几个月后又带着课本和介绍信分赴前线。根据地需要教师、会计和能同地方士绅谈判的干部。重庆仍掌握着正式的军队番号与部分经费，延安派出去的人却要在远离后方的村庄里维持一套日常行政。",
       "en": "Students arriving in Yan’an unpack in cave dwellings and leave months later with textbooks and letters of introduction. The base areas need teachers, accountants and organizers able to negotiate with local notables. Chongqing still controls formal army designations and some funding. The people Yan’an sends out must keep village administrations running far from either centre."
+    },
+    "YUN": {
+      "zh": "1938年通车的滇缅公路越过高山与怒江，把腊戍同昆明连起来。广州港失守后，这条运输线和东南的滇越铁路承担着越来越重的抗战物资运输。昆明已成为西南联合大学师生的流寓之地，商旅、军车和空袭防护需求使省城不断改变。龙云必须同时维持本省军政力量与中央所需的国际运输。",
+      "en": "The Burma Road, opened in 1938, crosses mountain ranges and the Salween to connect Lashio and Kunming. After the fall of Canton, that route and the Yunnan–Indochina Railway carry a growing share of supplies for the war. Faculty and students of the National Southwestern Associated University have found a home in Kunming, reshaping a city also crowded with military traffic, traders and air-raid preparations. Long Yun must defend provincial authority while meeting national transport needs."
+    },
+    "SHX": {
+      "zh": "太原失守后的省政机关已无法直接使用旧兵工基地，晋西山路和黄河渡口成了第二战区的补给依靠。1939年春召开秋林会议后，阎锡山同牺盟会、新军之间的政治紧张明显上升。抗日需要各县大力动员，控制这些动员组织又是阎保持晋绥军指挥权的关键。",
+      "en": "The loss of Taiyuan has cut the provincial authorities off from their former arsenal. Western Shanxi's mountain roads and crossings of the Yellow River provide vital routes into the Second War Area. After the Qiulin meeting in the spring of 1939, political tensions between Yan Xishan and activists in the Sacrifice League and the New Army have deepened. Resistance demands county-level mobilization, while control of those organizations underpins Yan's command."
+    },
+    "NCP": {
+      "zh": "北平的临时政府通过中国联合准备银行发行的联银券，把占领区的经济逐步纳入与日元相联系的结算系统。就在今年7月，出口所得外汇的管理又进一步收紧。天津、青岛等港口的商人面对新的许可制度，铁路沿线的县城则要负担占领军的物资需求。乡村中的抵抗力量使地图上的行政边界与实际征收范围相互错开。",
+      "en": "The Provisional Government in Beiping, through the notes issued by the Federal Reserve Bank of China, ties the occupied region's economy increasingly to a yen-linked payments system. Controls over export foreign exchange tightened further this July. Merchants in ports such as Tianjin and Qingdao face new licensing rules, while towns along the railways bear the occupation's supply demands. Rural resistance means an administrative boundary on the map seldom matches the area from which taxes can actually be collected."
+    },
+    "RGC": {
+      "zh": "南京的新行政院借接收旧县署来维持日常治理，上海周边工商业则在租界、法币与新设银行之间寻找结算途径。长江航运的许多环节受日军控制，征税和恢复贸易都离不开占领当局许可。汪精卫已抵上海与日方商谈新的政权安排，梁鸿志的政府能否保留原有各部，仍充满疑问。",
+      "en": "The new Executive Yuan in Nanjing relies on inherited county offices for everyday administration, while businesses around Shanghai navigate foreign settlements, Nationalist currency and newly established banks. Military control over the Yangtze gives Japanese authorities leverage over taxation and commercial recovery. Wang Jingwei is already in Shanghai negotiating a new political arrangement with Japan, leaving the future of Liang Hongzhi's ministries uncertain."
+    },
+    "JSC": {
+      "zh": "广州自去年秋天失守后，驻军把珠江航道、通港道路和海岸码头当作推进华南战争的支点。海南岛的日军登陆使来自北部湾和南海的航线同样受到威胁。沿岸城市与邻近非占领地区仍存在复杂的商贸关系，驻军的封锁、征用与空袭给原有运输和民众生计带来很大破坏。",
+      "en": "Since Canton fell last autumn, occupying forces have used the Pearl River channels, port roads and coastal docks to support military operations in South China. The Japanese landing on Hainan has also threatened routes approaching from the Gulf of Tonkin and the South China Sea. Commerce between the coastal cities and neighboring unoccupied areas remains complex, and blockades, requisitions and air raids have severely disrupted local transport and livelihoods."
+    },
+    "JCC": {
+      "zh": "武汉三镇扼守长江与汉水的交汇处，向东的水路和铁路正被占领军用来供应内陆前线。船只、仓库和沿岸车站受到军事管制，民用运输空间也随战事缩小。国民政府部队已经向西南和其他战区撤退，长江中游的控制仍取决于驻军能否保住分散的据点。",
+      "en": "Wuhan's three cities command the meeting of the Han and Yangtze rivers. Water and rail links eastward supply Japanese operations farther inland. Military control of vessels, warehouses and stations restricts space for civilian transport. Nationalist forces have withdrawn toward the southwest and other war areas, leaving control of the middle Yangtze dependent on dispersed Japanese garrisons."
+    },
+    "SIK": {
+      "zh": "甘新公路已经成为苏联援华物资的关键陆路，从迪化经吐鲁番、哈密越过荒漠进入河西走廊。卡车维修、燃料和沿途供给的组织能力关乎远方抗日战场。盛世才借同莫斯科的关系加强省内行政，同时通过政治审查和整顿财政巩固自己的控制，沿途居民在这些制度中既提供劳力也承受压力。",
+      "en": "The Xinjiang–Gansu highway has become a key overland route for Soviet supplies, crossing the desert from Dihua through Turfan and Hami into the Hexi Corridor. Truck maintenance, fuel and roadside supplies matter to resistance forces far away. Sheng Shicai uses his relationship with Moscow to extend provincial administration and strengthens his authority through financial reorganization and political screening. Communities along the route provide labor and bear the pressures of these policies."
+    },
+    "MAN": {
+      "zh": "哈尔滨向北、东部延伸的铁路连接边境地带，西部的诺门罕交战则使关东军的增援和运输需求陡增。满洲国的重工业建设继续围绕鞍山、抚顺等资源基地集中，殖民开发对乡村土地和劳力的需求随之扩大。皇帝主持的国家机构与实际主导战争的日本军方仍然分处两套权力系统。",
+      "en": "Rail lines extending north and east from Harbin connect the frontier, while fighting at Nomonhan in the west has driven up the Kwantung Army's demand for reinforcements and transport. Heavy industrial development remains centered on the resources of Anshan and Fushun, expanding colonial demands on rural land and labor. The state's imperial institutions and the Japanese forces directing the war still function through separate structures of authority."
+    },
+    "GMA": {
+      "zh": "苏联物资经哈密、酒泉和武威东运到兰州，老驼道旁不断出现需要维修、补给的军用车辆。西北走廊的各个县份既要支持全国抗战，又须应付本地驻军的养兵和征粮。马步青控制的军政网络同中央转运机关的合作程度，会影响物资穿越长距离干旱地区的效率。",
+      "en": "Soviet supplies move east from Hami through Jiuquan and Wuwei toward Lanzhou, placing growing demands for maintenance and fuel on the old caravan route. Counties in the northwest must support the national war effort and feed their own garrisons. Cooperation between Ma Buqing's military network and central transport agencies affects the flow of goods across this long dry corridor."
+    },
+    "GXC": {
+      "zh": "广州和武汉相继失守后，桂林的街巷、学校与剧院容纳了大量沿江南迁的学生、作家和难民。从南宁通往法属印度支那的公路仍是重要的外来物资线路，桂军既在外省作战，又负担本省防务。新桂系长期经营的县乡动员组织，此刻同时服务于征兵、筹粮和战时救济。",
+      "en": "After the fall of Canton and Wuhan, Guilin's streets, schools and theaters have absorbed students, writers and refugees moving south. The road from Nanning toward French Indochina remains a significant supply route from abroad. Guangxi troops fight in other provinces while defending their own. The clique's long-established county and village organizations now serve recruitment, grain procurement and wartime relief."
+    },
+    "MEN": {
+      "zh": "归绥和张家口之间的平绥铁路连接着不同名义的自治行政区，统一办理金融、交通业务的蒙疆联合委员会已在后者运作。蒙古联盟自治政府仍有自己的主席和军队，同察南、晋北两个政府并存。在即将调整政权的设想中，草原各旗和铁路沿线县城如何分摊税收与军费，依然是现实难题。",
+      "en": "The Beiping–Suiyuan Railway between Guisui and Zhangjiakou links several nominally separate autonomous administrations. A joint Mengjiang committee at Zhangjiakou already centralizes financial and transport affairs. The Mongol Alliance Autonomous Government retains its own chairman and army alongside the South Chahar and North Shanxi governments. Any proposed political reorganization must address how the banners and railway towns share revenue and military costs."
+    },
+    "CNZ": {
+      "zh": "在张家口，铁路站场、旧市政机关和军队驻地集中了察南地区的重要税源。1937年设立的自治政府仍然办理由本地负责的政务，却同蒙疆联合委员会共用越来越多的交通、金融安排。日本方面谋求进一步整合这套制度，地方官员由此面临新的职务和税收划分问题。",
+      "en": "In Zhangjiakou, the railway yards, inherited municipal institutions and army garrisons concentrate much of South Chahar's revenue. The autonomous government established in 1937 still administers locally assigned affairs, while sharing more of its transport and financial arrangements with the joint Mengjiang committee. Japanese plans for further integration leave officials uncertain about future appointments and revenue divisions."
+    },
+    "JBZ": {
+      "zh": "大同煤田向东可经铁路通往张家口，矿区、车站及沿线驻军因而在晋北行政中占据重要位置。日本控制下的经济机构争取煤炭供应，地方县署又必须办理民事和赋税。离开铁路与矿区之后，抵抗部队的活动使自治政府很难将命令贯彻到偏远乡村。",
+      "en": "The Datong coalfields connect eastward by rail to Zhangjiakou. Mines, stations and their garrisons therefore hold an important position in northern Shanxi's administration. Japanese-controlled economic institutions seek coal supplies, while county offices still deal with civil affairs and taxes. Beyond the mines and railway, resistance activity makes the autonomous government's authority harder to enforce in remote villages."
+    },
+    "QMA": {
+      "zh": "从西宁东出的道路进入全国抗战的运输网络，向西、南则分别进入柴达木边缘和青藏高原的牧区。军用马匹和补充兵员来自这一横跨农业县与牧区的社会。马步芳已任省主席，骑兵奉调赴外省抗日后，省内税粮和地方驻军的资源更须在各方向之间重新安排。",
+      "en": "Roads east from Xining enter the national wartime transport network, while westward and southern routes reach the edge of the Qaidam Basin and the pastoral country of the Tibetan Plateau. Military mounts and recruits come from this society of farming districts and rangelands. With Ma Bufang now provincial chairman and cavalry deployed to fight elsewhere, local grain, taxes and garrisons must serve several different fronts."
+    },
+    "XSM": {
+      "zh": "宁夏东北的河套已成为临近前线的地区，黄河渡口和沿河渠道的粮食关系着绥西抗战。驻守银川一带的马部必须监视来自包头方向的军事威胁，也须向友邻部队提供粮草。各军接受国民政府的调遣，军饷与人事仍通过不同省区和家族关系安排。",
+      "en": "The Ordos region northeast of Ningxia now lies close to the front, and Yellow River crossings and grain from the canals matter to the resistance in western Suiyuan. Ma's forces around Yinchuan watch military threats from Baotou and must also support neighboring forces. The armies accept assignments from the National Government while pay and appointments still run through distinct provincial and family networks."
+    },
+    "SIC": {
+      "zh": "西康省于今年初正式成立，以康定为行政枢纽，东边的雅安、南边的山地谷地与更西的高原有不同的物产和交通方式。驻军需要粮草，省政府也需要县级税收和学校、道路，这些事务都离不开地方头人、寺院和商人的参与。刘文辉原有的第二十四军为新省提供了行政扩展的军事基础。",
+      "en": "Xikang formally became a province at the beginning of this year with Kangding as its administrative center. Ya'an to the east, the southern mountain valleys and the high plateau farther west have different resources and transport conditions. Garrisons need grain, while the provincial government needs county revenue, schools and roads. Local chiefs, monasteries and merchants are essential to these tasks. Liu Wenhui's Twenty-fourth Army supplies the military foundation for this expansion."
+    },
+    "MON": {
+      "zh": "哈拉哈河与诺门罕一带的战斗已持续数月，草原上的水源、燃料运输和远距离军车补给关系双方的行动能力。在乌兰巴托，乔巴山兼掌政府、军队和内务机关，此前的大规模镇压已破坏寺院组织与政治精英网络。苏蒙军队在边境共同作战，蒙古的军事和政治安全也日益依附苏联。",
+      "en": "Fighting around the Khalkhin Gol and Nomonhan has lasted for months. Water, fuel and long-distance motor transport across the steppe shape both sides' military capabilities. In Ulaanbaatar, Choibalsan controls the government, armed forces and interior apparatus. The previous waves of repression have devastated monasteries and political elite networks. Mongolian and Soviet troops fight together on the frontier, and Mongolia's military and political security is increasingly bound to the Soviet Union."
+    },
+    "JCJ": {
+      "zh": "太行山北端与冀中平原连接着村庄、山口和日军控制的铁路。晋察冀根据地依靠这些间隙，在敌军据点之外组织县级抗日政权、部队和群众动员。军事控制随着扫荡与反扫荡而不断变化，山地根据地通往平原的交通线也是情报、兵员与粮食的命脉。",
+      "en": "The northern Taihang Mountains meet the Hebei plains through villages, mountain passes and Japanese-held railways. The Jin-Cha-Ji base area uses the gaps between occupying garrisons to organize local resistance governments, troops and civilian mobilization. Control shifts with sweeps and counter-sweeps, and routes from mountain bases toward the plains carry information, recruits and grain."
+    },
+    "THG": {
+      "zh": "太行山区的山谷与交通隘口为部队提供了隐蔽和通行的条件，通往平汉铁路与晋东南的道路则使游击作战能够影响敌军供应。抗日军事力量与县乡组织在这里合作扩大根据地，可村庄须同时面对军粮征集、占领军报复和交通中断的压力。",
+      "en": "The valleys and passes of the Taihang Mountains offer concealment and routes for troops, while roads toward the Beiping–Hankou Railway and southeastern Shanxi allow guerrilla operations to affect Japanese supply. Resistance forces and county and village organizations work to extend their base areas. Villagers face demands for army food, reprisals by occupying troops and interrupted transport."
+    },
+    "MEX": {
+      "zh": "坦皮科等产油地区的生产设施已经收归国有，政府却仍要安排技术人员、海外销售和对原石油公司资产的处理。村社分地和农业信贷继续改变农村土地关系。随着欧洲冲突扩大，韦拉克鲁斯迎来来自西班牙的流亡者，国内改革也同日趋紧张的国际政治发生更多联系。",
+      "en": "Oil installations around Tampico and other producing districts are now nationalized, leaving the government to arrange technical staff, overseas sales and the handling of former companies' assets. Village land distribution and agricultural credit continue reshaping rural property. As conflict grows in Europe, refugees from Spain have arrived in Veracruz, linking domestic reforms more closely to international politics."
+    },
+    "ROM": {
+      "zh": "普洛耶什蒂的石油和多瑙河港口成为德国日益迫切的经济资源，1939年3月的经济协定进一步加强了两国关系。在布加勒斯特，卡罗尔二世的新政治体制把公开选举限制在官方组织范围内，铁卫团的反对活动仍遭镇压。德国和英法对罗马尼亚的不同承诺，使政府在保卫边疆时必须考虑它们各自能够提供什么。",
+      "en": "Oil around Ploiești and the ports on the Danube have become increasingly urgent economic interests for Germany. The agreement of March 1939 deepened that relationship. In Bucharest, Carol II's new political system restricts public elections to an official organization and suppresses the Iron Guard's opposition. The differing commitments from Germany and the Anglo-French powers raise practical questions about what support Romania can obtain for its frontiers."
     }
   },
   "openingBios": {
@@ -121,6 +205,90 @@
     "PRC": {
       "zh": "毛泽东在延安为干部讲授战争与政治，把分散在各地的经验写成文章送往前线。统一战线给了他同重庆谈判的机会，如何让外地组织服从延安的决策也占据着他的时间。",
       "en": "In Yan’an Mao lectures cadres on politics and war, turning reports from scattered districts into essays for organizers at the front. The united front gives him access to Chongqing, while much of his time goes to securing the allegiance of distant party organizations."
+    },
+    "YUN": {
+      "zh": "龙云主持云南省政已逾十年。全面抗战使他必须把军队与道路建设投入全国军事体系，他又以昆明的财政和人事网络留住本省的自主权，战争让这两方面变得更加相互依赖。",
+      "en": "Long Yun has governed Yunnan for more than a decade. The full-scale war has drawn his army and road-building program into the national military effort, while Kunming's financial and appointment networks preserve his provincial autonomy. The wartime economy makes these responsibilities increasingly interdependent."
+    },
+    "SHX": {
+      "zh": "阎锡山已从多年经营的太原撤到晋陕交界地区，以第二战区司令长官身份主持抗战。他在战前建立的地方行政网络遭到占领军破坏，处于前线的晋绥军又必须同其他抗日力量合作，权力关系因此比战前更为复杂。",
+      "en": "Driven from Taiyuan after years of provincial rule, Yan Xishan now directs the resistance in the Second War Area from the Shanxi–Shaanxi frontier. Occupation has damaged the administrative network he built before the war, and his Jin-Sui forces must cooperate at the front with other resistance organizations, complicating his political position."
+    },
+    "NCP": {
+      "zh": "王克敏是北洋时期的财政官员，累积了银行和政府人脉。南京失守次日，他在日方支持下主持临时政府的成立，此刻以行政委员会委员长身份经营新设机关，权力却受到驻华日军和经济主管部门的制约。",
+      "en": "Wang Kemin served as a finance official in the Beiyang era and built connections in banking and government. A day after the fall of Nanjing he inaugurated the Japanese-backed Provisional Government. As chairman of its administrative committee he manages the new institutions, under constraints imposed by Japanese military and economic authorities."
+    },
+    "RGC": {
+      "zh": "梁鸿志在北洋政界任职多年，1938年3月在日军支持下成为维新政府行政院院长。他借助旧官僚关系组织新政权，主要职务与税收来源却取决于占领军的许可及其同华北政权的安排。",
+      "en": "Liang Hongzhi served for years in Beiyang politics and became head of the Executive Yuan of the Japanese-backed Reformed Government in March 1938. His older official connections help staff the new administration. Its senior offices and revenue sources depend on Japanese military permission and on arrangements with the northern regime."
+    },
+    "JSC": {
+      "zh": "安藤利吉是日军陆军将领，本剧本由他指挥第二十一军。华南驻军要守住新占领的城市与交通节点，也承担切断中国南方补给线路的军事任务，征用物资与维持驻地供应成为指挥工作的一部分。",
+      "en": "Rikichi Andō is a Japanese army general commanding the Twenty-first Army in this scenario. Its tasks in South China include holding recently occupied cities and transport nodes and interdicting southern supply routes into China. Requisitions and garrison supply form part of that command's responsibilities."
+    },
+    "JCC": {
+      "zh": "山田乙三曾在日本骑兵系统和参谋机关任职，1938年获任华中派遣军司令官。此时他的部队依靠长江航运与已攻下的武汉等地，维系向内陆展开的军事行动。",
+      "en": "Otozō Yamada served in Japanese cavalry and staff appointments before becoming commander of the Central China Expeditionary Army in 1938. His forces now depend on Yangtze shipping and captured centers such as Wuhan to sustain operations inland."
+    },
+    "SIK": {
+      "zh": "盛世才已借苏联援助击败南疆反抗部队，并把新疆变成援华物资的通道。他依靠省政府新设的政治、警务和财政机构集中权力，战时交通的重要性又提高了他的谈判地位。",
+      "en": "Soviet aid has helped Sheng Shicai defeat rival forces in southern Xinjiang and turn the province into a channel for aid to China. New provincial political, police and financial institutions concentrate power in his hands. The importance of wartime transport increases his bargaining position."
+    },
+    "MAN": {
+      "zh": "溥仪在满洲国登基已逾五年，新京的宫廷和协和会等组织围绕帝制塑造政治仪式。面对诺门罕边境战争和经济建设，他的角色依旧以象征国家为主，重大军事决策由关东军左右。",
+      "en": "Puyi has reigned as emperor of Manchukuo for more than five years, while its court in Hsinking and organizations such as the Concordia Association shape ceremonial life around the throne. During the Nomonhan border conflict and industrial development, his role remains mainly symbolic and major military decisions rest with the Kwantung Army."
+    },
+    "GMA": {
+      "zh": "马步青仍掌河西骑兵力量，1937年西路军作战结束后在走廊继续经营自己的驻地。他如今必须协调中央的远距离运输需求和本部的马匹、粮草与军费。",
+      "en": "Ma Buqing retains cavalry forces in the Hexi Corridor and has maintained his garrison network there since the defeat of the Red Western Route Army in 1937. He must now coordinate national long-distance transport requirements with his own need for mounts, fodder and military funds."
+    },
+    "GXC": {
+      "zh": "李宗仁已在第五战区主持重要战事，去年台儿庄作战进一步提高了他在全国抗战中的声望。桂系的骨干仍掌握本省军队和地方政务，战时的跨省调动使李的政治活动与军事指挥范围远超广西。",
+      "en": "Li Zongren directs important operations in the Fifth War Area, and the fighting at Taierzhuang last year strengthened his standing in the national resistance. The Guangxi Clique's officers still command its provincial forces and administration, while wartime deployment extends his political and military responsibilities far beyond Guangxi."
+    },
+    "MEN": {
+      "zh": "德穆楚克栋鲁普在1937年后的华北战事中进一步依靠日本支持，以蒙古联盟自治政府主席的身份同李守信等军政人物合作。他的自治目标受到关东军及其他占领机关的强力制约，也须协调蒙古旗地和汉人农耕县城的利益。",
+      "en": "Demchugdongrub grew more dependent on Japanese backing after the fighting in northern China in 1937. As chairman of the Mongol Alliance Autonomous Government, he works with military figures including Li Shouxin. The Kwantung Army and other occupying institutions sharply constrain his autonomy ambitions, and he must reconcile banner interests with those of predominantly Han agricultural counties."
+    },
+    "CNZ": {
+      "zh": "于品卿原任地方官员，日军占领张家口后于1937年进入察南自治政府，参与主持行政事务。依靠城市和铁路沿线的县署维持政权，使他的工作同日军及蒙疆联合机构密切关联。",
+      "en": "Yu Pinqing had worked in local administration before joining the South Chahar Autonomous Government after the Japanese capture of Zhangjiakou in 1937. His administration depends on the city and the county offices along the railway, binding his work to the Japanese military and the joint Mengjiang institutions."
+    },
+    "JBZ": {
+      "zh": "夏恭曾在民国任地方行政职务，日军占领晋北后被推为晋北自治政府的最高委员。他依靠占领区的旧县署组织行政，在同蒙疆联合委员会及日军的交涉中维持地方职权。",
+      "en": "Xia Gong served in Republican local administration before being made chief commissioner of the North Shanxi Autonomous Government after the Japanese occupation. His administration relies on the inherited county offices and negotiates its local authority with the joint Mengjiang committee and Japanese forces."
+    },
+    "QMA": {
+      "zh": "马步芳在其父马麒的军事网络中成长，控制青海主要部队，现任青海省政府主席。此时他同时处理向中央提供骑兵和维持本省权力的任务，军官与地方官署的人事关系仍然是他的控制基础。",
+      "en": "Ma Bufang rose within his father Ma Qi's military network, secured the main Qinghai forces and now holds the provincial chairmanship. He now combines providing cavalry for the central war effort with keeping provincial power grounded in his own officers and administrators."
+    },
+    "XSM": {
+      "zh": "马鸿逵已任第十七集团军总司令，抗战使他的军政活动从宁夏地方防务扩展到同友军协防西北。他仍掌握本省行政与部队，但必须同马鸿宾所属部队以及中央战区机关持续协调。",
+      "en": "Ma Hongkui now commands the Seventeenth Group Army. The war has widened his responsibilities from the defense of Ningxia to cooperation with neighboring forces throughout the northwest. He keeps control of his own troops and provincial administration while coordinating with Ma Hongbin's command and central military authorities."
+    },
+    "SIC": {
+      "zh": "刘文辉从早年的四川军事竞争中退到西康，经过建省委员会的筹备，已经能够以正式的省政府主持边疆事务。抗战期间他须处理中央需求，同时维持第二十四军和康区各种地方势力之间的微妙关系。",
+      "en": "After losing the military contest in Sichuan, Liu Wenhui established his position in Xikang. With the preparatory committee's work completed and a formal province established, he now deals with national wartime demands while maintaining the balance between the Twenty-fourth Army and the frontier's local authorities."
+    },
+    "MON": {
+      "zh": "霍尔洛·乔巴山曾参加蒙古革命并在军队中担任要职，1939年3月出任政府总理。他此次面对的边境战事需要苏联直接军事支持，国内则由他掌握的内务机关集中推行政治控制。",
+      "en": "Khorloogiin Choibalsan participated in Mongolia's revolution and held senior military appointments before becoming prime minister in March 1939. The frontier struggle requires direct Soviet military support, while the interior apparatus under his command centralizes political control at home."
+    },
+    "JCJ": {
+      "zh": "聂荣臻参加过红军的早期军事活动与长征，全面抗战爆发后进入八路军第一一五师领导岗位，之后负责建设晋察冀军区。他的工作把正规军事行动、地方武装和边区政权的组织连接在一起。",
+      "en": "Nie Rongzhen took part in the Red Army's early campaigns and the Long March. After full-scale war began he assumed a leadership role in the Eighth Route Army's 115th Division and went on to organize the Jin-Cha-Ji Military Region, linking regular operations with local armed groups and administration."
+    },
+    "THG": {
+      "zh": "刘伯承在红军时期积累了军事指挥经验，全面抗战后任八路军第一二九师师长，带领部队进入太行一带。此刻他需要把机动部队的行动与地方游击力量和山地供给体系协调起来。",
+      "en": "Liu Bocheng gained extensive military command experience in the Red Army and became commander of the Eighth Route Army's 129th Division after full-scale war began. Operating in the Taihang region requires him to coordinate mobile units with local guerrillas and supply throughout the mountains."
+    },
+    "MEX": {
+      "zh": "卡德纳斯在1938年组织改建执政党、决定石油国有化，已经削弱了前总统卡列斯对政界的影响。他现在必须依靠工农组织巩固改革，同时解决企业管理、赔偿和国际贸易等具体难题。",
+      "en": "Cárdenas reorganized the governing party and decided on oil nationalization in 1938, after weakening the hold of former president Calles over politics. He now relies on labor and rural organizations to sustain reform while facing the practical challenges of industrial management, compensation and overseas trade."
+    },
+    "ROM": {
+      "zh": "卡罗尔二世于1930年返国登基，经过多年的党派和宫廷斗争后，以1938年新宪法强化王权。现在他要通过内阁、官方政治组织和军队维持统治，又必须面对日益强势的德国经济影响与邻国领土诉求。",
+      "en": "Carol II returned to Romania to claim the throne in 1930. After years of party and court struggles, he reinforced royal power through the new constitution of 1938. He now governs through the cabinet, the official political organization and the armed forces while facing growing German economic leverage and territorial claims from neighboring states."
     }
   },
   "candidates": {
@@ -196,5 +364,427 @@
       "zh": "法西斯大委员会把党的元老、政府重臣和各利益集团的代表召集到同一张长桌旁。平日里他们表决通过领袖的决定，到了危急关头，一份动议也足以使王室重新过问政府人选。",
       "en": "The Grand Council brings party veterans, senior ministers and representatives of organized interests to one table. They usually endorse the Duce’s decisions. In a crisis, a motion here could bring the crown back into the choice of a government."
     }
+  },
+  "places": {
+    "CHI": [
+      {
+        "zh": "重庆",
+        "en": "Chungking",
+        "lon": 106.5577,
+        "lat": 29.5603
+      },
+      {
+        "zh": "昆明（后方交通）",
+        "en": "Kunming (rear transport)",
+        "lon": 102.7183,
+        "lat": 25.0389
+      }
+    ],
+    "CNZ": [
+      {
+        "zh": "张家口",
+        "en": "Kalgan",
+        "lon": 114.8714,
+        "lat": 40.7834
+      },
+      {
+        "zh": "宣化（铁路通道）",
+        "en": "Xuanhua (railway link)",
+        "lon": 115.0646,
+        "lat": 40.6121
+      }
+    ],
+    "GER": [
+      {
+        "zh": "柏林",
+        "en": "Berlin",
+        "lon": 13.4105,
+        "lat": 52.5244
+      },
+      {
+        "zh": "布拉格（占领区）",
+        "en": "Prague (occupied territory)",
+        "lon": 14.4208,
+        "lat": 50.088
+      }
+    ],
+    "GMA": [
+      {
+        "zh": "兰州",
+        "en": "Lanchow",
+        "lon": 103.8399,
+        "lat": 36.057
+      },
+      {
+        "zh": "酒泉",
+        "en": "Jiuquan",
+        "lon": 98.5174,
+        "lat": 39.7432
+      }
+    ],
+    "GXC": [
+      {
+        "zh": "桂林",
+        "en": "Guilin",
+        "lon": 110.2964,
+        "lat": 25.2802
+      },
+      {
+        "zh": "南宁（南向运输路线）",
+        "en": "Nanning (southern transport route)",
+        "lon": 108.3167,
+        "lat": 22.8167
+      }
+    ],
+    "ITA": [
+      {
+        "zh": "罗马",
+        "en": "Rome",
+        "lon": 12.5113,
+        "lat": 41.8919
+      },
+      {
+        "zh": "地拉那（亚得里亚海对岸）",
+        "en": "Tirana (across the Adriatic)",
+        "lon": 19.8187,
+        "lat": 41.3274
+      }
+    ],
+    "JAP": [
+      {
+        "zh": "东京",
+        "en": "Tokyo",
+        "lon": 139.6917,
+        "lat": 35.6895
+      },
+      {
+        "zh": "武汉（中国战区）",
+        "en": "Wuhan (China theatre)",
+        "lon": 114.2667,
+        "lat": 30.5833
+      }
+    ],
+    "JBZ": [
+      {
+        "zh": "大同（煤田）",
+        "en": "Datong (coalfield)",
+        "lon": 113.2914,
+        "lat": 40.0936
+      },
+      {
+        "zh": "张家口（铁路另一端）",
+        "en": "Kalgan (railway link)",
+        "lon": 114.8714,
+        "lat": 40.7834
+      }
+    ],
+    "JCC": [
+      {
+        "zh": "武汉",
+        "en": "Wuhan",
+        "lon": 114.2667,
+        "lat": 30.5833
+      },
+      {
+        "zh": "九江（长江下游通道）",
+        "en": "Kiukiang (downriver link)",
+        "lon": 116.0021,
+        "lat": 29.7048
+      }
+    ],
+    "JCJ": [
+      {
+        "zh": "阜平县境（根据地区域）",
+        "en": "Fuping County (base area)",
+        "lon": 114.1113,
+        "lat": 38.9044
+      },
+      {
+        "zh": "平山县境（通往冀中方向）",
+        "en": "Pingshan County (route to the Hebei plain)",
+        "lon": 113.8545,
+        "lat": 38.4227
+      }
+    ],
+    "JSC": [
+      {
+        "zh": "广州",
+        "en": "Canton",
+        "lon": 113.25,
+        "lat": 23.1167
+      },
+      {
+        "zh": "海口（海南岛）",
+        "en": "Haikou (Hainan)",
+        "lon": 110.3465,
+        "lat": 20.0342
+      }
+    ],
+    "MAN": [
+      {
+        "zh": "哈尔滨",
+        "en": "Harbin",
+        "lon": 126.65,
+        "lat": 45.75
+      },
+      {
+        "zh": "哈拉哈河诺门罕战区",
+        "en": "Khalkhin Gol / Nomonhan front",
+        "lon": 118.59,
+        "lat": 47.7303
+      }
+    ],
+    "MEN": [
+      {
+        "zh": "归绥（厚和）",
+        "en": "Kweisui (Hohhot)",
+        "lon": 111.6522,
+        "lat": 40.8106
+      },
+      {
+        "zh": "张家口（联合委员会驻地）",
+        "en": "Kalgan (Joint Committee seat)",
+        "lon": 114.8714,
+        "lat": 40.7834
+      }
+    ],
+    "MEX": [
+      {
+        "zh": "坦皮科（产油地区）",
+        "en": "Tampico (oil district)",
+        "lon": -97.8778,
+        "lat": 22.2852
+      },
+      {
+        "zh": "韦拉克鲁斯",
+        "en": "Veracruz",
+        "lon": -96.1429,
+        "lat": 19.1809
+      }
+    ],
+    "MON": [
+      {
+        "zh": "乌兰巴托",
+        "en": "Ulaanbaatar",
+        "lon": 106.8832,
+        "lat": 47.9077
+      },
+      {
+        "zh": "哈拉哈河诺门罕战区",
+        "en": "Khalkhin Gol / Nomonhan front",
+        "lon": 118.59,
+        "lat": 47.7303
+      }
+    ],
+    "NCP": [
+      {
+        "zh": "北平",
+        "en": "Peiping",
+        "lon": 116.3972,
+        "lat": 39.9075
+      },
+      {
+        "zh": "天津",
+        "en": "Tientsin",
+        "lon": 117.1767,
+        "lat": 39.1422
+      }
+    ],
+    "POL": [
+      {
+        "zh": "华沙",
+        "en": "Warsaw",
+        "lon": 21.0118,
+        "lat": 52.2298
+      },
+      {
+        "zh": "但泽（争议方向）",
+        "en": "Danzig (disputed area)",
+        "lon": 18.6491,
+        "lat": 54.3523
+      }
+    ],
+    "QMA": [
+      {
+        "zh": "西宁",
+        "en": "Xining",
+        "lon": 101.7574,
+        "lat": 36.6255
+      },
+      {
+        "zh": "都兰（柴达木边缘）",
+        "en": "Dulan (Qaidam margin)",
+        "lon": 98.2666,
+        "lat": 36.1666
+      }
+    ],
+    "RGC": [
+      {
+        "zh": "南京",
+        "en": "Nanking",
+        "lon": 118.7778,
+        "lat": 32.0617
+      },
+      {
+        "zh": "上海",
+        "en": "Shanghai",
+        "lon": 121.4581,
+        "lat": 31.2222
+      }
+    ],
+    "ROM": [
+      {
+        "zh": "布加勒斯特",
+        "en": "Bucharest",
+        "lon": 26.1063,
+        "lat": 44.4323
+      },
+      {
+        "zh": "普洛耶什蒂",
+        "en": "Ploiești",
+        "lon": 26.0167,
+        "lat": 44.95
+      }
+    ],
+    "SHX": [
+      {
+        "zh": "离石（晋西山区）",
+        "en": "Lishi (western Shanxi)",
+        "lon": 111.1444,
+        "lat": 37.5192
+      },
+      {
+        "zh": "太原（失守的兵工基地）",
+        "en": "Taiyuan (former arms base)",
+        "lon": 112.5603,
+        "lat": 37.8694
+      }
+    ],
+    "SIC": [
+      {
+        "zh": "康定",
+        "en": "Kangding",
+        "lon": 101.9569,
+        "lat": 30.0022
+      },
+      {
+        "zh": "雅安",
+        "en": "Ya’an",
+        "lon": 103.08,
+        "lat": 29.9804
+      }
+    ],
+    "SIK": [
+      {
+        "zh": "迪化",
+        "en": "Dihua",
+        "lon": 87.6005,
+        "lat": 43.801
+      },
+      {
+        "zh": "哈密",
+        "en": "Hami",
+        "lon": 93.506,
+        "lat": 42.8339
+      }
+    ],
+    "THG": [
+      {
+        "zh": "武乡县境（太行山地区）",
+        "en": "Wuxiang County (Taihang mountains)",
+        "lon": 113.1041,
+        "lat": 36.7892
+      },
+      {
+        "zh": "涉县境内（山间通道）",
+        "en": "She County (mountain routes)",
+        "lon": 113.6711,
+        "lat": 36.5879
+      }
+    ],
+    "XSM": [
+      {
+        "zh": "银川",
+        "en": "Yinchuan",
+        "lon": 106.2731,
+        "lat": 38.4681
+      },
+      {
+        "zh": "包头（前线方向）",
+        "en": "Baotou (front direction)",
+        "lon": 109.8439,
+        "lat": 40.6516
+      }
+    ],
+    "YUN": [
+      {
+        "zh": "昆明",
+        "en": "Kunming",
+        "lon": 102.7183,
+        "lat": 25.0389
+      },
+      {
+        "zh": "腊戍（滇缅公路）",
+        "en": "Lashio (Burma Road)",
+        "lon": 97.7498,
+        "lat": 22.9359
+      }
+    ],
+    "ENG": [
+      {
+        "zh": "伦敦",
+        "en": "London",
+        "lon": -0.1257,
+        "lat": 51.5085
+      },
+      {
+        "zh": "莫斯科（外交谈判）",
+        "en": "Moscow (diplomatic talks)",
+        "lon": 37.6178,
+        "lat": 55.752
+      }
+    ],
+    "FRA": [
+      {
+        "zh": "巴黎",
+        "en": "Paris",
+        "lon": 2.3488,
+        "lat": 48.8534
+      },
+      {
+        "zh": "华沙（波兰）",
+        "en": "Warsaw (Poland)",
+        "lon": 21.0118,
+        "lat": 52.2298
+      }
+    ],
+    "SOV": [
+      {
+        "zh": "莫斯科",
+        "en": "Moscow",
+        "lon": 37.6178,
+        "lat": 55.752
+      },
+      {
+        "zh": "赤塔（外贝加尔）",
+        "en": "Chita (Transbaikal)",
+        "lon": 113.4917,
+        "lat": 52.0431
+      }
+    ],
+    "USA": [
+      {
+        "zh": "华盛顿",
+        "en": "Washington, D.C.",
+        "lon": -77.0364,
+        "lat": 38.8951
+      },
+      {
+        "zh": "纽约",
+        "en": "New York City",
+        "lon": -73.982,
+        "lat": 40.7519
+      }
+    ]
   }
 }

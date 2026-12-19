@@ -15158,5 +15158,188 @@ export const UI_COPY_CATALOG = Object.freeze({
   "Paper": {
     "zh": "纸色",
     "en": "Paper"
+  },
+  "Transfer details": {
+    "zh": "移交明细",
+    "en": "Transfer details"
+  },
+  "Transfer from": {
+    "zh": "原归属",
+    "en": "Transfer from"
+  },
+  "Unchanged parcels": {
+    "zh": "保持原状的地块",
+    "en": "Unchanged parcels"
+  },
+  "Already belongs to destination": {
+    "zh": "已属于接收国",
+    "en": "Already belongs to destination"
+  },
+  "Protected by paint settings": {
+    "zh": "受涂色保护",
+    "en": "Protected by paint settings"
+  },
+  "Parcel unavailable or not editable": {
+    "zh": "地块不可用或不可编辑",
+    "en": "Parcel unavailable or not editable"
+  },
+  "No color change needed": {
+    "zh": "无需改变颜色",
+    "en": "No color change needed"
+  },
+  "Show full preview": {
+    "zh": "查看完整预览",
+    "en": "Show full preview"
+  },
+  "Highlight {region} · {count} parcels": {
+    "zh": "高亮{region} · {count} 块地块",
+    "en": {
+      "one": "Highlight {region} · {count} parcel",
+      "other": "Highlight {region} · {count} parcels"
+    }
+  },
+  "Blank base starter": {
+    "zh": "空白地图 · 从零开始",
+    "en": "Blank base starter"
+  },
+  "Modern World Japan corridor": {
+    "zh": "现代世界 · 日本交通走廊",
+    "en": "Modern World Japan corridor"
+  },
+  "HOI4 1936 Europe briefing": {
+    "zh": "HOI4 1936 · 欧洲局势",
+    "en": "HOI4 1936 Europe briefing"
+  },
+  "HOI4 1939 Europe switch": {
+    "zh": "HOI4 1939 · 大战前夕的欧洲",
+    "en": "HOI4 1939 Europe switch"
+  },
+  "TNO 1962 Atlantropa briefing": {
+    "zh": "TNO 1962 · 亚特兰托帕工程",
+    "en": "TNO 1962 Atlantropa briefing"
+  },
+  "Russian Civil War 1919 briefing": {
+    "zh": "1919 · 俄国内战",
+    "en": "Russian Civil War 1919 briefing"
+  },
+  "2x PNG starter map": {
+    "zh": "2 倍 PNG 起步地图",
+    "en": "2x PNG starter map"
+  },
+  "2x PNG corridor map": {
+    "zh": "2 倍 PNG 交通走廊图",
+    "en": "2x PNG corridor map"
+  },
+  "2x per-layer PNG briefing set": {
+    "zh": "2 倍分层 PNG 局势图",
+    "en": "2x per-layer PNG briefing set"
+  },
+  "2x PNG comparison map": {
+    "zh": "2 倍 PNG 对照图",
+    "en": "2x PNG comparison map"
+  },
+  "2x PNG briefing map": {
+    "zh": "2 倍 PNG 局势图",
+    "en": "2x PNG briefing map"
+  },
+  "Follow the Po to the new coast": {
+    "zh": "沿波河走向新海岸",
+    "en": "Follow the Po to the new coast"
+  },
+  "Locate {name} and open the country dossier": {
+    "zh": "定位{name}并打开国家档案",
+    "en": "Locate {name} and open the country dossier"
+  },
+  "Choose a power to locate it and open its dossier.": {
+    "zh": "选择势力，在地图上定位并查看档案。",
+    "en": "Choose a power to locate it and open its dossier."
+  },
+  "The tour could not be loaded. Please try again.": {
+    "zh": "导览加载失败，请重试。",
+    "en": "The tour could not be loaded. Please try again."
+  },
+  "Tour stops": {
+    "zh": "导览站点",
+    "en": "Tour stops"
+  },
+  "Next stop": {
+    "zh": "下一站",
+    "en": "Next stop"
+  },
+  "Back to the first stop": {
+    "zh": "回到第一站",
+    "en": "Back to the first stop"
+  },
+  "Show these layers on my map": {
+    "zh": "在地图上应用这些图层",
+    "en": "Show these layers on my map"
+  },
+  "Preview layers": {
+    "zh": "预览图层",
+    "en": "Preview layers"
+  },
+  "Changing stops resets the preview layers.": {
+    "zh": "换站时会重置预览图层。",
+    "en": "Changing stops resets the preview layers."
+  },
+  "Northern Adriatic · TNO 1962": {
+    "zh": "北亚得里亚海 · TNO 1962",
+    "en": "Northern Adriatic · TNO 1962"
+  },
+  "The former coastline follows the base map. The new waterways, towns and engineering works are fictional.": {
+    "zh": "旧岸线来自底图，新河道、城镇与水利工程为剧本设定。",
+    "en": "The former coastline follows the base map. The new waterways, towns and engineering works are fictional."
+  },
+  "Tour map of the northern Adriatic": {
+    "zh": "北亚得里亚海导览图",
+    "en": "Tour map of the northern Adriatic"
+  },
+  "Use the numbered points to change stops.": {
+    "zh": "点地图上的编号也可以换站。",
+    "en": "Use the numbered points to change stops."
+  },
+  "Hide {layer}": {
+    "zh": "隐藏{layer}",
+    "en": "Hide {layer}"
+  },
+  "Show {layer}": {
+    "zh": "显示{layer}",
+    "en": "Show {layer}"
+  },
+  "Opening briefing": {
+    "zh": "开局简报",
+    "en": "Opening briefing"
+  },
+  "Locate {name} on the map": {
+    "zh": "在地图上定位{name}",
+    "en": "Locate {name} on the map"
+  },
+  "The opening briefing could not be loaded.": {
+    "zh": "开局简报加载失败，请重试。",
+    "en": "The opening briefing could not be loaded."
+  },
+  "Back to dossier": {
+    "zh": "返回档案",
+    "en": "Back to dossier"
+  },
+  "Key locations": {
+    "zh": "关键地点",
+    "en": "Key locations"
+  },
+  "Region search action": {
+    "zh": "区域搜索操作",
+    "en": "Region search action"
+  },
+  "Add region to selection": {
+    "zh": "加入选区",
+    "en": "Add region to selection"
+  },
+  "Region added to selection: {name}": {
+    "zh": "已加入选区：{name}",
+    "en": "Region added to selection: {name}"
+  },
+  "Region unavailable or not editable.": {
+    "zh": "地块暂不可用或无法编辑。",
+    "en": "Region unavailable or not editable."
   }
 });

@@ -8,16 +8,30 @@ export function focusLandFeatures(features, focusGeoBounds) {
 
 export function createRegionSearchController({
   documentRef, state, t, getFeatureOwnerCode, getFeatureLabel, getOwnerLabel = code => code,
-  selectLandFeatureById, focusGeoBounds, maxResults = 30,
+  getRegionLabel = feature => feature?.properties?.admin1_group || "",
+  selectLandFeatureById, focusGeoBounds, addRegionToSelection = null, maxResults = 30,
 }) {
   const tr = (key) => t(key, "ui");
   let country = "";
-  let block, input, results, status;
+  let block, input, results, status, actionGroup, locateAction, addAction;
   // 与国家搜索共用输入框时，国家列表靠 input 事件过滤：清空后要补发一次，选中地块也不改写查询词。
   let sharedInput = false;
   let matches = [];
   let activeIndex = -1;
+  let actionMode = "locate";
+  let searchContext = null;
   const normalizeCode = (code) => String(code || "").trim().toUpperCase();
+
+  function announce(text, visible = false) {
+    status.textContent = text;
+    status.classList.toggle("visually-hidden", !visible);
+  }
+
+  function setActionMode(mode) {
+    actionMode = mode;
+    locateAction?.setAttribute("aria-pressed", String(mode === "locate"));
+    addAction?.setAttribute("aria-pressed", String(mode === "add"));
+  }
 
   function setActive(index) {
     activeIndex = index;
@@ -28,18 +42,30 @@ export function createRegionSearchController({
     else input.setAttribute("aria-activedescendant", `regionSearchOption-${index}`);
   }
 
-  function close() {
+  function showMatches() {
+    results.classList.remove("hidden");
+    input.setAttribute("aria-expanded", "true");
+    if (actionGroup) actionGroup.hidden = false;
+  }
+
+  function close({ resetAction = true } = {}) {
     results.classList.add("hidden");
     input.setAttribute("aria-expanded", "false");
     setActive(-1);
+    if (actionGroup) actionGroup.hidden = true;
+    if (resetAction) {
+      setActionMode("locate");
+      status.classList.add("visually-hidden");
+    }
   }
 
   function clear() {
     const hadValue = !!input.value;
     input.value = "";
     matches = [];
+    searchContext = null;
     results.replaceChildren();
-    status.textContent = "";
+    announce("");
     close();
     if (sharedInput && hadValue) input.dispatchEvent(new Event("input"));
   }
@@ -49,12 +75,32 @@ export function createRegionSearchController({
     if (selectLandFeatureById(id)) {
       const feature = state.landIndex.get(id);
       if (feature?.geometry) focusLandFeatures([feature], focusGeoBounds);
-      status.textContent = tr("Selected {name}").replace("{name}", `${label} (${id})`);
+      announce(tr("Selected {name}").replace("{name}", `${label} (${id})`));
       if (!sharedInput) input.value = label;
       close();
     } else {
-      status.textContent = tr("Region is not loaded yet.");
+      announce(tr("Region is not loaded yet."));
     }
+    input.focus();
+  }
+
+  function activate(index) {
+    if (actionMode !== "add") return select(index);
+    const { id, label } = matches[index];
+    const feature = state.landIndex?.get(id);
+    const isCurrent = searchContext?.scenario === state.activeScenarioId
+      && searchContext?.scene === state.sceneGeneration
+      && searchContext?.project === state.projectFileBinding;
+    const ownerMatches = !country || (feature && normalizeCode(getFeatureOwnerCode(id, feature)) === country);
+    const added = !!feature && isCurrent && ownerMatches && addRegionToSelection(id);
+    if (!isCurrent || !feature || !ownerMatches) {
+      if (!isCurrent) setActionMode("locate");
+      search();
+    }
+    else if (matches[index]?.id === id) setActive(index);
+    announce(added
+      ? tr("Region added to selection: {name}").replace("{name}", label)
+      : tr("Region unavailable or not editable."), true);
     input.focus();
   }
 
@@ -62,9 +108,10 @@ export function createRegionSearchController({
     const query = input.value.trim().toLowerCase();
     matches = [];
     results.replaceChildren();
-    close();
-    status.textContent = "";
+    close({ resetAction: !query });
+    announce("");
     if (!query) return;
+    searchContext = { scenario: state.activeScenarioId, scene: state.sceneGeneration, project: state.projectFileBinding };
     for (const [id, feature] of state.landIndex) {
       const owner = getFeatureOwnerCode(id, feature) || "";
       if (country && normalizeCode(owner) !== country) continue;
@@ -95,9 +142,10 @@ export function createRegionSearchController({
       name.textContent = label;
       const detail = documentRef.createElement("span");
       detail.className = "region-search-id";
-      detail.textContent = [id, sourceName, !country && owner && getOwnerLabel(owner)].filter(Boolean).join(" · ");
+      const context = [!country && owner && getOwnerLabel(owner), getRegionLabel(state.landIndex.get(id), id)];
+      detail.textContent = [...new Set([...context, id, sourceName].filter(value => value && value !== label))].join(" · ");
       option.append(name, detail);
-      option.addEventListener("click", () => select(index));
+      option.addEventListener("click", () => activate(index));
       results.appendChild(option);
     });
     if (count > maxResults) {
@@ -108,14 +156,13 @@ export function createRegionSearchController({
       note.textContent = tr("Showing first {count} matches. Refine the search.").replace("{count}", maxResults);
       results.appendChild(note);
     }
-    status.textContent = count === 1
+    announce(count === 1
       ? tr("1 matching region")
       : count
         ? tr("{count} matching regions").replace("{count}", count)
-        : tr("No matching regions");
+        : tr("No matching regions"));
     if (matches.length) {
-      results.classList.remove("hidden");
-      input.setAttribute("aria-expanded", "true");
+      showMatches();
     }
   }
 
@@ -131,8 +178,7 @@ export function createRegionSearchController({
       else clear();
     } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && matches.length) {
       event.preventDefault();
-      results.classList.remove("hidden");
-      input.setAttribute("aria-expanded", "true");
+      showMatches();
       const next = activeIndex < 0
         ? (event.key === "ArrowDown" ? 0 : matches.length - 1)
         : (activeIndex + (event.key === "ArrowDown" ? 1 : -1) + matches.length) % matches.length;
@@ -140,8 +186,39 @@ export function createRegionSearchController({
       results.children[next].scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter" && open && (activeIndex >= 0 || matches.length === 1)) {
       event.preventDefault();
-      select(activeIndex >= 0 ? activeIndex : 0);
+      activate(activeIndex >= 0 ? activeIndex : 0);
     }
+  }
+
+  function createActionGroup() {
+    if (typeof addRegionToSelection !== "function") return null;
+    const group = documentRef.createElement("div");
+    group.className = "region-search-actions";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", tr("Region search action"));
+    group.setAttribute("data-i18n-aria-label", "Region search action");
+    group.hidden = true;
+
+    function modeButton(id, mode, label) {
+      const button = documentRef.createElement("button");
+      button.id = id;
+      button.type = "button";
+      button.className = "btn-secondary region-search-mode";
+      button.setAttribute("data-i18n", label);
+      button.setAttribute("aria-pressed", String(actionMode === mode));
+      button.textContent = tr(label);
+      button.addEventListener("click", () => {
+        setActionMode(mode);
+        announce(tr(label));
+        input.focus();
+      });
+      return button;
+    }
+
+    locateAction = modeButton("regionSearchLocateMode", "locate", "Locate");
+    addAction = modeButton("regionSearchAddMode", "add", "Add region to selection");
+    group.append(locateAction, addAction);
+    return group;
   }
 
   function mount(container, { input: existingInput = null } = {}) {
@@ -186,10 +263,12 @@ export function createRegionSearchController({
     results.setAttribute("data-i18n-aria-label", "Matching regions");
     status = documentRef.createElement("p");
     status.id = "regionSearchStatus";
-    status.className = "visually-hidden";
+    status.className = "region-search-status visually-hidden";
     status.setAttribute("aria-live", "polite");
-    if (sharedInput) block.append(results, status);
-    else block.append(label, row, results, status);
+    actionGroup = createActionGroup();
+    if (!sharedInput) block.append(label, row);
+    if (actionGroup) block.appendChild(actionGroup);
+    block.append(results, status);
     container.appendChild(block);
     input.addEventListener("input", search);
     input.addEventListener("keydown", onKeyDown);

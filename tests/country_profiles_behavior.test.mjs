@@ -4,11 +4,50 @@ import test from "node:test";
 
 import {
   COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getEffectiveLeader, getEffectiveSpiritIds, getRulingParty,
-  getLoadedCountryLibrary, loadCountryLibrary, normalizeCountryProfileOverrides,
+  getLoadedCountryLibrary, hasOpeningBriefing, loadCountryBriefings, loadCountryLibrary, normalizeCountryProfileOverrides,
 } from "../js/core/country_profiles.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(`../${path}`, import.meta.url), "utf8"));
 const bilingual = (name) => !!name?.zh && !!name?.en;
+
+test("1919 开局简报与实际有地块的势力一一对应，地名中英齐全且坐标有效", () => {
+  const doc = readJson("data/country_profiles/v1/rcw_1919.briefings.json");
+  const { countries } = readJson("data/scenarios/rcw_1919/countries.json");
+  const { owners } = readJson("data/scenarios/rcw_1919/owners.by_feature.json");
+  const tags = new Set(Object.values(owners));
+  const state = { activeScenarioId: "rcw_1919", scenarioCountriesByTag: countries };
+  assert.equal(doc.scenarioId, state.activeScenarioId);
+  assert.equal(doc.asOf, readJson("data/scenarios/rcw_1919/manifest.json").bookmark_date);
+  assert.deepEqual(new Set(Object.keys(doc.countries)), tags);
+  for (const tag of Object.keys(countries)) assert.equal(hasOpeningBriefing(state, tag), tags.has(tag), tag);
+  for (const [tag, record] of Object.entries(doc.countries)) {
+    assert.ok([record.kind, record.heading, record.body].every(bilingual), tag);
+    assert.ok(record.places.length && record.places.every(bilingual), tag);
+    for (const { lon, lat } of record.places) {
+      assert.ok(Number.isFinite(lon) && Math.abs(lon) <= 180 && Number.isFinite(lat) && Math.abs(lat) <= 90, tag);
+    }
+  }
+});
+
+test("简报按需加载，同一请求去重，错误剧本的响应不污染重试", async context => {
+  const doc = readJson("data/country_profiles/v1/rcw_1919.briefings.json");
+  const requests = [];
+  context.mock.method(globalThis, "fetch", async url => {
+    requests.push(url);
+    return { ok: true, json: async () => requests.length === 1 ? { ...doc, scenarioId: "hoi4_1939" } : doc };
+  });
+  const warn = context.mock.method(console, "warn", () => {});
+  assert.equal(await loadCountryBriefings("hoi4_1939"), null);
+  assert.equal(requests.length, 0);
+  const a = loadCountryBriefings("rcw_1919");
+  assert.equal(a, loadCountryBriefings("rcw_1919"));
+  assert.equal(await a, null);
+  assert.equal(warn.mock.callCount(), 1);
+  assert.equal(await loadCountryBriefings("rcw_1919"), doc);
+  assert.equal(await loadCountryBriefings("rcw_1919"), doc);
+  assert.equal(requests.length, 2);
+  assert.ok(requests.every(url => url.endsWith("rcw_1919.briefings.json")));
+});
 
 test("国家资料库分开并行加载，失败资源单独重试，成功内容缓存", async (t) => {
   let leaderCalls = 0;

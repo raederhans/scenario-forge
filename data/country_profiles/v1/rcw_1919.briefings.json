@@ -1,0 +1,2032 @@
+{
+  "scenarioId": "rcw_1919",
+  "asOf": "1919-10-15",
+  "countries": {
+    "AMRW": {
+      "kind": {
+        "zh": "哥萨克地方军队",
+        "en": "Cossack regional army"
+      },
+      "heading": {
+        "zh": "阿穆尔河边境的武装力量",
+        "en": "Armed forces along the Amur frontier"
+      },
+      "body": {
+        "zh": "阿穆尔哥萨克在内战中参与远东反布尔什维克一方，地方部队与驻扎于边境地带的外国军队存在复杂合作关系。海兰泡隔阿穆尔河与中国黑河相望，使河运、铁路支线和过境贸易在军事与经济上都具有意义。地图将阿穆尔地区单列，是为了表现有别于外贝加尔和滨海的地方军事控制。",
+        "en": "Amur Cossacks participated in the anti-Bolshevik forces in the Far East, where local units maintained complicated relations with foreign troops stationed near the border. Blagoveshchensk faces the Chinese town of Heihe across the Amur, making river navigation, railway connections and cross-border trade significant. The scenario depicts the Amur area separately from Transbaikal and the Maritime region to show these centres of regional military power."
+      },
+      "places": [
+        {
+          "zh": "海兰泡（布拉戈维申斯克）",
+          "en": "Blagoveshchensk",
+          "lon": 127.5264,
+          "lat": 50.2759
+        },
+        {
+          "zh": "黑河（中国一侧）",
+          "en": "Heihe (Chinese bank)",
+          "lon": 127.4902,
+          "lat": 50.2441
+        }
+      ]
+    },
+    "ARM": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "亚拉拉特平原与卡尔斯方向",
+        "en": "The Ararat plain and the Kars direction"
+      },
+      "body": {
+        "zh": "亚美尼亚共和国于 1918 年创建，1919 年由亚历山大·哈季相担任总理。在埃里温周边，政府既要安置战争与迫害留下的大量难民，也要维持山地之间的粮食和运输通道。亚历山德罗波尔连接北方铁路，卡尔斯则处在与奥斯曼帝国关系复杂的边境方向。纳希切万、赞格祖尔等地区的政治与军事归属仍存在争议。",
+        "en": "The Republic of Armenia was founded in 1918, with Alexander Khatisian serving as prime minister in 1919. Around Erivan the authorities had to provide for many refugees from war and persecution while maintaining food and transport routes through the mountains. Alexandropol linked the northern railways, and Kars lay near a frontier shaped by the complex relationship with the Ottoman Empire. The status of areas such as Nakhichevan and Zangezur remained disputed."
+      },
+      "places": [
+        {
+          "zh": "埃里温",
+          "en": "Erivan",
+          "lon": 44.5126,
+          "lat": 40.1776
+        },
+        {
+          "zh": "亚历山德罗波尔",
+          "en": "Alexandropol",
+          "lon": 43.8464,
+          "lat": 40.7931
+        },
+        {
+          "zh": "卡尔斯（边境地区）",
+          "en": "Kars (frontier region)",
+          "lon": 43.0855,
+          "lat": 40.5983
+        }
+      ]
+    },
+    "AZR": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "巴库石油港与高加索东部",
+        "en": "Baku’s oil port and the eastern Caucasus"
+      },
+      "body": {
+        "zh": "阿塞拜疆民主共和国于 1918 年成立，1919 年由纳西布·贝伊·尤西夫贝伊利领导内阁。巴库的油田、炼油设施和里海港口是国家经济的重要基础，甘贾则连接高加索内陆铁路和道路。共和国政府还必须应对与邻近亚美尼亚有关的卡拉巴赫、纳希切万等地的边界和地方武装争议。",
+        "en": "The Azerbaijan Democratic Republic was founded in 1918, and Nasib bey Yusifbeyli headed the cabinet in 1919. Baku’s oilfields, refining installations and Caspian port formed an important economic base, while Ganja connected the inland railways and roads of the Caucasus. The government also faced disputes with neighbouring Armenia over places including Karabakh and Nakhichevan, with local armed forces involved."
+      },
+      "places": [
+        {
+          "zh": "巴库",
+          "en": "Baku",
+          "lon": 49.892,
+          "lat": 40.3777
+        },
+        {
+          "zh": "甘贾",
+          "en": "Ganja",
+          "lon": 46.3613,
+          "lat": 40.6816
+        },
+        {
+          "zh": "纳希切万（争议地区）",
+          "en": "Nakhichevan (disputed area)",
+          "lon": 45.4122,
+          "lat": 39.2089
+        }
+      ]
+    },
+    "BKH": {
+      "kind": {
+        "zh": "埃米尔国",
+        "en": "Emirate"
+      },
+      "heading": {
+        "zh": "布哈拉古城与泽拉夫尚绿洲",
+        "en": "Bukhara and the Zeravshan oasis"
+      },
+      "body": {
+        "zh": "1919 年布哈拉仍由赛义德·米尔·阿利姆汗统治。以埃米尔政权为中心的传统政治体制受到青年布哈拉派改革运动的挑战，1918 年塔什干苏维埃方面曾试图用军事力量介入。布哈拉古城的商贸网络与泽拉夫尚河的灌溉农业支持地方经济，附近新布哈拉的铁路又把它与苏维埃控制的中亚城市相连。",
+        "en": "In 1919 Bukhara remained under Emir Sayyid Mir Alim Khan. The traditional political order faced pressure from the reformist Young Bukharans, and the Tashkent Soviet authorities had attempted military intervention in 1918. Trade in the old city and irrigated agriculture in the Zeravshan oasis supported the local economy, while the railway at nearby New Bukhara connected it to Soviet-held urban centres."
+      },
+      "places": [
+        {
+          "zh": "布哈拉",
+          "en": "Bukhara",
+          "lon": 64.4307,
+          "lat": 39.7703
+        },
+        {
+          "zh": "新布哈拉（今科贡）",
+          "en": "New Bukhara (Kogon)",
+          "lon": 64.5458,
+          "lat": 39.7211
+        },
+        {
+          "zh": "撒马尔罕（铁路另一端）",
+          "en": "Samarkand (railway connection)",
+          "lon": 66.9644,
+          "lat": 39.6546
+        }
+      ]
+    },
+    "BSEA": {
+      "kind": {
+        "zh": "白军沿岸部队",
+        "en": "White coastal forces"
+      },
+      "heading": {
+        "zh": "高加索西麓的港口链",
+        "en": "Ports on the western flank of the Caucasus"
+      },
+      "body": {
+        "zh": "剧本以黑海沿岸部队单独描绘索契、图阿普谢、新罗西斯克一线的狭长沿海地带。山脉贴近海岸，陆路联络受到地形限制，港口与海运因此成为南俄白军供应和人员往来的重要渠道。向南又接近格鲁吉亚方向，沿岸的军事控制牵涉到不同政治力量的边界争议。",
+        "en": "The scenario identifies the Black Sea Coast Forces along the narrow shore connecting Sochi, Tuapse and Novorossiysk. The mountains approach the sea, constraining overland connections and making the ports important for White supply and movement. The coast also approaches Georgia to the south, where military control became entangled with competing political claims."
+      },
+      "places": [
+        {
+          "zh": "索契",
+          "en": "Sochi",
+          "lon": 39.7248,
+          "lat": 43.597
+        },
+        {
+          "zh": "图阿普谢",
+          "en": "Tuapse",
+          "lon": 39.0833,
+          "lat": 44.1008
+        },
+        {
+          "zh": "新罗西斯克",
+          "en": "Novorossiysk",
+          "lon": 37.7618,
+          "lat": 44.7319
+        }
+      ]
+    },
+    "BSH": {
+      "kind": {
+        "zh": "自治苏维埃共和国",
+        "en": "Autonomous Soviet republic"
+      },
+      "heading": {
+        "zh": "南乌拉尔的自治道路",
+        "en": "Autonomy in the southern Urals"
+      },
+      "body": {
+        "zh": "巴什基尔民族运动在内战中寻求地方自治，曾与白军合作。1919 年巴什基尔领导人扎基·瓦利迪转向与苏维埃政府达成自治协议，巴什基尔苏维埃共和国随之建立。斯捷尔利塔马克周围的农牧地区介于乌法腹地、乌拉尔山脉和奥伦堡草原之间，民族自治与红军交通控制在此交织。",
+        "en": "The Bashkir national movement pursued local autonomy during the Civil War and had previously cooperated with White forces. In 1919 its leader Zeki Velidi reached an autonomy agreement with the Soviet government, leading to the establishment of the Bashkir Soviet Republic. Around Sterlitamak, farming and pastoral districts connect the Ufa hinterland, the Ural Mountains and the Orenburg steppe, placing autonomy alongside questions of military transport."
+      },
+      "places": [
+        {
+          "zh": "斯捷尔利塔马克",
+          "en": "Sterlitamak",
+          "lon": 55.9533,
+          "lat": 53.6379
+        },
+        {
+          "zh": "乌法",
+          "en": "Ufa",
+          "lon": 55.9678,
+          "lat": 54.7431
+        },
+        {
+          "zh": "奥伦堡",
+          "en": "Orenburg",
+          "lon": 55.0988,
+          "lat": 51.7671
+        }
+      ]
+    },
+    "BTUM": {
+      "kind": {
+        "zh": "外国占领区",
+        "en": "Foreign-occupied area"
+      },
+      "heading": {
+        "zh": "通往巴库的黑海油运出口",
+        "en": "The Black Sea outlet for Baku oil"
+      },
+      "body": {
+        "zh": "奥斯曼帝国在一战中停战后，英国军队自 1918 年末进入巴统，1919 年仍维持对该港的占领。巴统是巴库油品向黑海转运的重要港口，也有铁路通向高加索腹地。该地同时受到格鲁吉亚方面的政治诉求，英国军事占领与周边地方社会之间存在紧张关系。",
+        "en": "British troops entered Batum at the end of 1918 following the Ottoman armistice and continued to occupy the port in 1919. Batum was an important Black Sea outlet for petroleum from Baku, with a railway into the Caucasus hinterland. Georgian political claims to the area persisted, and the occupation created tensions with local communities and authorities."
+      },
+      "places": [
+        {
+          "zh": "巴统",
+          "en": "Batum",
+          "lon": 41.7,
+          "lat": 41.61
+        },
+        {
+          "zh": "波季（邻近港口）",
+          "en": "Poti (nearby port)",
+          "lon": 41.6738,
+          "lat": 42.1427
+        }
+      ]
+    },
+    "CAUA": {
+      "kind": {
+        "zh": "白军集团军",
+        "en": "White field army"
+      },
+      "heading": {
+        "zh": "察里津与伏尔加河下游",
+        "en": "Tsaritsyn and the lower Volga"
+      },
+      "body": {
+        "zh": "彼得尔·弗兰格尔指挥的高加索军在 1919 年夏季夺取察里津，打开了沿伏尔加河中下游作战的局面。察里津不仅扼住河运，还连接通往顿河与北高加索的交通线。到 10 月，白军需要对抗红军东南方面军的压力，在现有河岸据点和继续北进之间平衡兵力。",
+        "en": "Pyotr Wrangel’s Caucasus Army took Tsaritsyn in the summer of 1919, opening operations along the middle and lower Volga. The city commanded river transport and also connected with routes towards the Don and the North Caucasus. In October the Whites faced pressure from the Red South-Eastern Front and had to balance holding their river positions with further movement north."
+      },
+      "places": [
+        {
+          "zh": "察里津",
+          "en": "Tsaritsyn",
+          "lon": 44.4976,
+          "lat": 48.7138
+        },
+        {
+          "zh": "卡梅申（伏尔加河方向）",
+          "en": "Kamyshin (Volga direction)",
+          "lon": 45.4128,
+          "lat": 50.0885
+        },
+        {
+          "zh": "萨拉托夫（红军方面）",
+          "en": "Saratov (Red sector)",
+          "lon": 45.9901,
+          "lat": 51.5405
+        }
+      ]
+    },
+    "CERR": {
+      "kind": {
+        "zh": "铁路附属区",
+        "en": "Railway zone"
+      },
+      "heading": {
+        "zh": "哈尔滨的国际铁路交汇处",
+        "en": "Harbin at the international rail junction"
+      },
+      "body": {
+        "zh": "中东铁路穿越中国东北并在哈尔滨与南行支线交汇，使这里成为俄罗斯远东及西伯利亚的重要运输节点。1919 年协约国推动对西伯利亚铁路和中东铁路的国际协调与保护工作，白军、中国方面与外国军队均在这一交通体系中拥有不同利益。剧本以独立铁路区符号标出其狭窄地带，铁路区的活动不能等同于周边中国领土的主权归属。",
+        "en": "The Chinese Eastern Railway crossed northeastern China, with Harbin at the junction of its southern branch, making it an important transport link for Siberia and the Russian Far East. In 1919 the Allies pursued international coordination and railway protection, involving distinct interests among White authorities, China and foreign forces. The scenario marks the narrow railway zone separately to represent this transport authority within the wider Chinese territory."
+      },
+      "places": [
+        {
+          "zh": "哈尔滨",
+          "en": "Harbin",
+          "lon": 126.65,
+          "lat": 45.75
+        },
+        {
+          "zh": "满洲里（西线通道）",
+          "en": "Manzhouli (western route)",
+          "lon": 117.4333,
+          "lat": 49.6
+        }
+      ]
+    },
+    "DON": {
+      "kind": {
+        "zh": "哥萨克地方政府",
+        "en": "Cossack regional government"
+      },
+      "heading": {
+        "zh": "顿河故地与北面的骑兵战区",
+        "en": "The Don homeland and the cavalry front"
+      },
+      "body": {
+        "zh": "顿河哥萨克以新切尔卡斯克及顿河流域为基础，在内战中建立地方政权并维持自己的军队。1919 年顿河军在弗拉基米尔·西多林指挥下加入邓尼金的总体攻势，向沃罗涅日等地发展，骑兵能够穿插铁路和红军后方。顿河地方自治目标与白军全国性政治方案之间，也存在难以消除的分歧。",
+        "en": "The Don Cossacks established a regional government and maintained their own army in the Civil War, with Novocherkassk and the Don basin at their core. In 1919, the Don Army under Vladimir Sidorin took part in Denikin’s offensive towards Voronezh and elsewhere, using cavalry to penetrate railway corridors and the Red rear. The Host’s aspirations for regional autonomy also sat uneasily alongside the White movement’s all-Russian political aims."
+      },
+      "places": [
+        {
+          "zh": "新切尔卡斯克",
+          "en": "Novocherkassk",
+          "lon": 40.0937,
+          "lat": 47.4222
+        },
+        {
+          "zh": "顿河畔罗斯托夫",
+          "en": "Rostov-on-Don",
+          "lon": 39.7077,
+          "lat": 47.22
+        },
+        {
+          "zh": "沃罗涅日（前线）",
+          "en": "Voronezh (front line)",
+          "lon": 39.192,
+          "lat": 51.6683
+        }
+      ]
+    },
+    "EST": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "从雷瓦尔到纳尔瓦边境",
+        "en": "From Reval to the Narva frontier"
+      },
+      "body": {
+        "zh": "爱沙尼亚自 1918 年宣布独立以来，一直为建立自己的国家边界而战，军队由约翰·莱多内尔统率。1919 年秋，西北俄国白军借助爱沙尼亚方向的基地向彼得格勒进军，苏维埃军队则在东部保持军事压力。雷瓦尔是波罗的海港口，纳尔瓦扼住通往俄国的东西向通道，爱沙尼亚本身的目标是保护独立与边境。",
+        "en": "Since declaring independence in 1918, Estonia had fought to establish its own borders, with Johan Laidoner commanding its armed forces. In autumn 1919, the Russian North-Western Army used bases on the Estonian side to advance towards Petrograd, while Soviet forces remained a threat in the east. Reval was a Baltic port and Narva controlled the eastward route to Russia. Estonia’s own objective was to protect its independence and frontier."
+      },
+      "places": [
+        {
+          "zh": "雷瓦尔（塔林）",
+          "en": "Reval (Tallinn)",
+          "lon": 24.7535,
+          "lat": 59.437
+        },
+        {
+          "zh": "纳尔瓦",
+          "en": "Narva",
+          "lon": 28.1903,
+          "lat": 59.3772
+        },
+        {
+          "zh": "多尔帕特（塔尔图）",
+          "en": "Dorpat (Tartu)",
+          "lon": 26.7251,
+          "lat": 58.3806
+        }
+      ]
+    },
+    "FIN": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "芬兰湾北岸的新共和国",
+        "en": "A new republic north of the Gulf of Finland"
+      },
+      "body": {
+        "zh": "芬兰于 1917 年宣布独立，1918 年内战结束后逐步恢复议会政治。1919 年夏季通过共和宪法，法律学者卡洛·尤霍·斯托尔贝里当选首任总统。芬兰湾北岸的港口与维堡方向的陆路边境邻近俄国内战战区，新政府既要巩固国内政治制度，也要维护独立后的对外安全。",
+        "en": "Finland declared independence in 1917 and gradually restored parliamentary politics after its own civil war ended in 1918. A republican constitution was adopted in summer 1919, and legal scholar Kaarlo Juho Ståhlberg became the first president. The ports on the northern shore of the Gulf of Finland and the land frontier near Viborg bordered the Russian Civil War, leaving the new government to consolidate domestic institutions and secure its independence."
+      },
+      "places": [
+        {
+          "zh": "赫尔辛福斯（赫尔辛基）",
+          "en": "Helsingfors (Helsinki)",
+          "lon": 24.9354,
+          "lat": 60.1695
+        },
+        {
+          "zh": "维堡",
+          "en": "Viborg",
+          "lon": 28.7528,
+          "lat": 60.7076
+        },
+        {
+          "zh": "索尔塔瓦拉",
+          "en": "Sortavala",
+          "lon": 30.7095,
+          "lat": 61.7123
+        }
+      ]
+    },
+    "FRGN": {
+      "kind": {
+        "zh": "农民军与地方起义武装",
+        "en": "Peasant army and local insurgents"
+      },
+      "heading": {
+        "zh": "费尔干纳谷地的联合反抗",
+        "en": "Joint insurgency in the Fergana Valley"
+      },
+      "body": {
+        "zh": "1919 年费尔干纳谷地的反苏维埃武装包括马达明·别克指挥的地方力量和康斯坦丁·蒙斯特罗夫领导的俄裔农民军。两方曾联合行动，9 月进攻贾拉拉巴德和安集延方向。绿洲、山口与灌溉水渠构成了复杂的活动空间。剧本以同一符号标出相关武装的活动地区，联盟与具体控制范围仍随战局而改变。",
+        "en": "Anti-Soviet forces in the Fergana Valley in 1919 included local fighters led by Madamin Bek and a Russian settler peasant army under Konstantin Monstrov. The two forces cooperated, attacking in the Jalal-Abad and Andizhan direction in September. Oases, mountain passes and irrigation channels formed a complex operational landscape. The scenario groups these forces to show their area of activity, although both the alliance and local control shifted with the war."
+      },
+      "places": [
+        {
+          "zh": "贾拉拉巴德（活动地区）",
+          "en": "Jalal-Abad (area of activity)",
+          "lon": 72.9931,
+          "lat": 40.945
+        },
+        {
+          "zh": "奥什",
+          "en": "Osh",
+          "lon": 72.7985,
+          "lat": 40.5283
+        },
+        {
+          "zh": "浩罕（苏维埃交通方向）",
+          "en": "Kokand (Soviet transport route)",
+          "lon": 70.9425,
+          "lat": 40.5286
+        }
+      ]
+    },
+    "GEO": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "大高加索南麓与黑海港口",
+        "en": "South of the Greater Caucasus, towards the Black Sea"
+      },
+      "body": {
+        "zh": "格鲁吉亚民主共和国于 1918 年宣告独立，由诺伊·佐尔达尼亚领导的社会民主党政府组织国家制度。1919 年梯弗里斯的铁路向西连接库塔伊西、波季及黑海港口，向东连接巴库。北面山口靠近邓尼金白军活动区，南部又有边界和交通问题，新共和国的外交与防务因此同时面向多个邻近力量。",
+        "en": "The Democratic Republic of Georgia declared independence in 1918, and its Social Democratic government led by Noe Zhordania built new state institutions. In 1919, railways from Tiflis connected westwards with Kutaisi, Poti and the Black Sea ports, and eastwards with Baku. Mountain passes to the north approached Denikin’s White-controlled areas, while frontiers and transport links also mattered to the south. The new republic consequently faced several distinct diplomatic and security questions."
+      },
+      "places": [
+        {
+          "zh": "梯弗里斯",
+          "en": "Tiflis",
+          "lon": 44.8341,
+          "lat": 41.6914
+        },
+        {
+          "zh": "库塔伊西",
+          "en": "Kutaisi",
+          "lon": 42.6946,
+          "lat": 42.2679
+        },
+        {
+          "zh": "波季",
+          "en": "Poti",
+          "lon": 41.6738,
+          "lat": 42.1427
+        }
+      ]
+    },
+    "GER": {
+      "kind": {
+        "zh": "邻国共和国",
+        "en": "Neighbouring republic"
+      },
+      "heading": {
+        "zh": "东普鲁士与巴黎和约",
+        "en": "East Prussia and the Paris settlement"
+      },
+      "body": {
+        "zh": "德国帝制在 1918 年结束，1919 年共和国宪法生效，弗里德里希·艾伯特担任总统。6 月签署的《凡尔赛条约》将重塑德国东部边界，东普鲁士面对与波兰新划界相关的不确定性。剧本仅呈现德国邻近这一战区的部分，柯尼斯堡及其铁路通道有助于理解波罗的海与东欧交通的关系。",
+        "en": "The German monarchy ended in 1918, and in 1919 the republican constitution took effect with Friedrich Ebert as president. The Treaty of Versailles, signed in June, was to reshape Germany’s eastern borders, leaving East Prussia facing changes connected with the new Polish frontier. The scenario shows only the part of Germany adjoining this regional theatre. Königsberg and its railway routes illustrate connections between the Baltic and eastern Europe."
+      },
+      "places": [
+        {
+          "zh": "柯尼斯堡",
+          "en": "Königsberg",
+          "lon": 20.511,
+          "lat": 54.7064
+        },
+        {
+          "zh": "阿伦施泰因",
+          "en": "Allenstein",
+          "lon": 20.4927,
+          "lat": 53.7838
+        }
+      ]
+    },
+    "GLN": {
+      "kind": {
+        "zh": "地方抗争运动",
+        "en": "Regional resistance movement"
+      },
+      "heading": {
+        "zh": "拉什特附近的詹加里运动",
+        "en": "The Jangali movement around Rasht"
+      },
+      "body": {
+        "zh": "米尔扎·库切克汗领导的詹加里运动自一战时期兴起，反对外国军事干涉，也批评恺加王朝的地方政治。1919 年春，政府军与英军的压力一度打散其武装，夏秋间随着英波协定引发反对，运动重新组织。拉什特及吉兰的森林、山麓和港口是观察其活动的位置，剧本以一个地块表示这场地方性抗争。",
+        "en": "Led by Mirza Kuchik Khan, the Jangali movement arose during the First World War, opposing foreign intervention and challenging local political arrangements under the Qajars. Pressure from government and British forces scattered its fighters in spring 1919. Opposition to the Anglo-Persian Agreement then helped the movement regroup in summer and autumn. Rasht, the forests and the ports of Gilan locate its area of activity, represented in the scenario by one parcel."
+      },
+      "places": [
+        {
+          "zh": "拉什特（活动地区）",
+          "en": "Rasht (area of activity)",
+          "lon": 49.5886,
+          "lat": 37.2761
+        },
+        {
+          "zh": "恩泽利港",
+          "en": "Enzeli (Anzali)",
+          "lon": 49.4579,
+          "lat": 37.4732
+        }
+      ]
+    },
+    "KAZ": {
+      "kind": {
+        "zh": "民族自治运动",
+        "en": "National autonomy movement"
+      },
+      "heading": {
+        "zh": "阿拉什自治的草原据点",
+        "en": "Steppe centres of Alash autonomy"
+      },
+      "body": {
+        "zh": "阿拉什自治运动于 1917 年形成，由阿里汗·布克伊汗率领的阿拉什奥尔达政府寻求民族和地方自治。内战期间，其领导人与多方政治力量交涉，在 1919 年白军退势和红军推进下重新面临政治选择。剧本用斋桑及若干分散地区表示其活动范围，斋桑是地图定位点，历史上阿拉什奥尔达的重要政治中心在塞米巴拉金斯克一带。",
+        "en": "The Alash autonomy movement took shape in 1917, and its Alash Orda government led by Alikhan Bokeikhan sought national and territorial autonomy. Its leaders negotiated with several political forces during the Civil War and faced renewed political choices as the Whites retreated and the Reds advanced in 1919. The scenario marks Zaysan and scattered districts as areas of activity. Zaysan is a map location, while the Semipalatinsk area was historically an important political centre of the movement."
+      },
+      "places": [
+        {
+          "zh": "斋桑",
+          "en": "Zaysan",
+          "lon": 84.8714,
+          "lat": 47.4666
+        },
+        {
+          "zh": "塞米巴拉金斯克（政治中心一带）",
+          "en": "Semipalatinsk (political centre area)",
+          "lon": 80.2502,
+          "lat": 50.4206
+        },
+        {
+          "zh": "奥伦堡（早期会议地点）",
+          "en": "Orenburg (earlier congress site)",
+          "lon": 55.0988,
+          "lat": 51.7671
+        }
+      ]
+    },
+    "KHI": {
+      "kind": {
+        "zh": "汗国",
+        "en": "Khanate"
+      },
+      "heading": {
+        "zh": "阿姆河下游的绿洲政权",
+        "en": "An oasis polity on the lower Amu Darya"
+      },
+      "body": {
+        "zh": "1919 年希瓦汗国仍存在，但宫廷实际权力很大程度上掌握在朱奈德汗手中。青年希瓦派寻求政治变革，阿姆河三角洲的地方武装活动也使局势不稳。希瓦和乌尔根奇所在的花剌子模绿洲依靠灌溉农业和商路生活，向北的河口地区与苏维埃势力之间的交通联系越来越重要。",
+        "en": "The Khanate of Khiva still existed in 1919, although effective political power was largely in the hands of Junaid Khan. The Young Khivans sought reform, and armed activity in the Amu Darya delta added to the instability. Livelihoods in the Khwarazm oasis around Khiva and Urgench depended on irrigation and commerce. Connections northwards between the delta and Soviet-held areas were increasingly significant."
+      },
+      "places": [
+        {
+          "zh": "希瓦",
+          "en": "Khiva",
+          "lon": 60.3641,
+          "lat": 41.3856
+        },
+        {
+          "zh": "乌尔根奇",
+          "en": "Urgench",
+          "lon": 60.6314,
+          "lat": 41.5518
+        }
+      ]
+    },
+    "KIEV": {
+      "kind": {
+        "zh": "白军地区部队",
+        "en": "White regional forces"
+      },
+      "heading": {
+        "zh": "第聂伯河两岸的基辅战区",
+        "en": "The Kiev sector on the Dnieper"
+      },
+      "body": {
+        "zh": "1919 年夏末，进入基辅的白军与乌克兰民族运动争夺城市及其政治地位。剧本将有关白军地区部队单列，重点是第聂伯河两岸的铁路桥、交通线及通往切尔尼戈夫和波尔塔瓦的道路。10 月中旬基辅附近仍有红白交锋，读图时应留意城市控制与周边战区并不能简单等同。",
+        "en": "White forces entering Kiev at the end of the summer of 1919 competed with the Ukrainian national movement over the city and its political status. The scenario separates the corresponding White regional forces, highlighting the Dnieper crossings, railways and routes towards Chernigov and Poltava. Red–White fighting around Kiev continued in mid-October, so control of the city and that of the surrounding operational sector cannot be assumed to coincide."
+      },
+      "places": [
+        {
+          "zh": "基辅（争夺地）",
+          "en": "Kiev (contested)",
+          "lon": 30.5238,
+          "lat": 50.4547
+        },
+        {
+          "zh": "切尔尼戈夫",
+          "en": "Chernigov",
+          "lon": 31.2866,
+          "lat": 51.5054
+        },
+        {
+          "zh": "法斯托夫",
+          "en": "Fastov",
+          "lon": 29.9177,
+          "lat": 50.0767
+        }
+      ]
+    },
+    "KONE": {
+      "kind": {
+        "zh": "白军集团军",
+        "en": "White field army"
+      },
+      "heading": {
+        "zh": "托博尔河防线的北翼",
+        "en": "The northern flank of the Tobol line"
+      },
+      "body": {
+        "zh": "第 1 集团军是高尔察克东部白军的作战编组，剧本以托博尔斯克一带表示其北段战区。托博尔河汇入额尔齐斯河，河谷与林泽条件影响部队机动。10 月红军再度推进时，白军北翼需要守住河流渡口与通向西伯利亚内陆的道路，避免整条防线从侧面被切断。",
+        "en": "The 1st Army was a formation of Kolchak’s eastern White forces, represented in the scenario around Tobolsk in the northern sector. The Tobol flows into the Irtysh, and river valleys, woodland and marshes limit movement. As the Reds advanced again in October, the White northern flank needed to protect crossings and roads into Siberia against the risk of the wider line being outflanked."
+      },
+      "places": [
+        {
+          "zh": "托博尔斯克",
+          "en": "Tobolsk",
+          "lon": 68.2546,
+          "lat": 58.1981
+        },
+        {
+          "zh": "秋明（西侧战区）",
+          "en": "Tyumen (western sector)",
+          "lon": 65.5272,
+          "lat": 57.1522
+        }
+      ]
+    },
+    "KTHR": {
+      "kind": {
+        "zh": "白军集团军",
+        "en": "White field army"
+      },
+      "heading": {
+        "zh": "库尔干至彼得罗巴甫洛夫斯克",
+        "en": "From Kurgan to Petropavlovsk"
+      },
+      "body": {
+        "zh": "第 3 集团军在 10 月 10 日与奥伦堡军及草原部队编入萨哈罗夫指挥的联合集团。剧本所标区域沿西伯利亚铁路南段展开，将库尔干战区与彼得罗巴甫洛夫斯克连接起来。红军 10 月中旬重启攻势后，守住这条通向鄂木斯克的交通走廊尤为紧迫。",
+        "en": "On 10 October the 3rd Army, the Orenburg Army and steppe forces were brought together under General Sakharov. The scenario depicts its sector along the southern route of the Siberian railway between the Kurgan area and Petropavlovsk. With the renewed Red offensive in mid-October, maintaining that connection towards Omsk became especially urgent."
+      },
+      "places": [
+        {
+          "zh": "彼得罗巴甫洛夫斯克（今彼得罗巴甫尔）",
+          "en": "Petropavlovsk (Petropavl)",
+          "lon": 69.1506,
+          "lat": 54.8734
+        },
+        {
+          "zh": "库尔干（战区）",
+          "en": "Kurgan (front sector)",
+          "lon": 65.3434,
+          "lat": 55.449
+        },
+        {
+          "zh": "鄂木斯克",
+          "en": "Omsk",
+          "lon": 73.3686,
+          "lat": 54.9924
+        }
+      ]
+    },
+    "KTWO": {
+      "kind": {
+        "zh": "白军集团军",
+        "en": "White field army"
+      },
+      "heading": {
+        "zh": "两条河流之间的伊希姆战区",
+        "en": "The Ishim sector between the rivers"
+      },
+      "body": {
+        "zh": "高尔察克麾下第 2 集团军参与西西伯利亚防御，剧本以伊希姆及亚卢托罗夫斯克方向表示其中段。托博尔以东的河间地带与铁路决定了退却和调兵的可行路线。10 月中旬红军再次突破托博尔河一线后，向伊希姆方向的纵深交通成为白军保存战力的关键。",
+        "en": "Kolchak’s 2nd Army formed part of the western Siberian defence, represented in the scenario in the Ishim and Yalutorovsk sector. The land and routes between the rivers east of the Tobol shaped the available routes for withdrawal and troop movement. As the Reds crossed the Tobol line again in mid-October, connections further east towards Ishim became critical for preserving White military strength."
+      },
+      "places": [
+        {
+          "zh": "伊希姆",
+          "en": "Ishim",
+          "lon": 69.4872,
+          "lat": 56.1125
+        },
+        {
+          "zh": "亚卢托罗夫斯克（战区）",
+          "en": "Yalutorovsk (front sector)",
+          "lon": 66.3005,
+          "lat": 56.6532
+        }
+      ]
+    },
+    "KUB": {
+      "kind": {
+        "zh": "哥萨克地方共和国",
+        "en": "Cossack regional republic"
+      },
+      "heading": {
+        "zh": "库班河与高加索山前平原",
+        "en": "The Kuban River and the Caucasus foothills"
+      },
+      "body": {
+        "zh": "库班哥萨克在帝国解体后建立本地政府与议会，并与南俄白军合作抵抗红军。库班河流域的农牧生产和交通线提供兵员与粮食，叶卡捷琳诺达尔是重要政治中心。地方自治诉求与邓尼金强调统一俄罗斯的政治方案并不完全相容，这使军事联盟内部保留着制度上的分歧。",
+        "en": "The Kuban Cossacks established a regional government and representative institutions after the imperial collapse, cooperating with the southern Whites against the Red Army. The Kuban River basin supplied food and recruits, and Yekaterinodar was an important political centre. Regional aspirations for autonomy were difficult to reconcile with Denikin’s programme of a united Russia, leaving political tensions within the military alliance."
+      },
+      "places": [
+        {
+          "zh": "叶卡捷琳诺达尔",
+          "en": "Yekaterinodar",
+          "lon": 38.9818,
+          "lat": 45.0453
+        },
+        {
+          "zh": "阿尔马维尔",
+          "en": "Armavir",
+          "lon": 41.1147,
+          "lat": 44.9985
+        },
+        {
+          "zh": "新罗西斯克（沿海通道）",
+          "en": "Novorossiysk (coastal route)",
+          "lon": 37.7618,
+          "lat": 44.7319
+        }
+      ]
+    },
+    "KWT": {
+      "kind": {
+        "zh": "外国租借地",
+        "en": "Foreign-leased territory"
+      },
+      "heading": {
+        "zh": "辽东半岛的港铁节点",
+        "en": "The Liaodong port and railway connection"
+      },
+      "body": {
+        "zh": "日本在日俄战争后取得俄国原有的关东租借地权益，并控制南满铁路相关权利。1919 年大连是租借地的主要商港，经铁路与奉天、长春及东北铁路运输网络联系。关东州在剧本中单独显示，代表租借时期的特殊行政与军事安排，其地理范围位于中国辽东半岛。",
+        "en": "After the Russo-Japanese War, Japan obtained Russia’s lease rights in the Kwantung territory and rights associated with the South Manchurian Railway. In 1919 Dairen was the leased territory’s main commercial port, linked by rail to Mukden, Changchun and the northeastern railway network. The scenario displays Kwantung separately to represent the special administrative and military arrangements of the lease on China’s Liaodong Peninsula."
+      },
+      "places": [
+        {
+          "zh": "大连",
+          "en": "Dairen",
+          "lon": 121.6022,
+          "lat": 38.9122
+        },
+        {
+          "zh": "奉天（南满铁路方向）",
+          "en": "Mukden (South Manchurian Railway)",
+          "lon": 123.4328,
+          "lat": 41.7922
+        }
+      ]
+    },
+    "LAT": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "道加瓦河上的首都防线",
+        "en": "The capital’s defences on the Daugava"
+      },
+      "body": {
+        "zh": "由卡尔利斯·乌尔马尼斯领导的拉脱维亚临时政府在 1919 年夏季返回里加，独立战争仍未结束。10 月 8 日贝尔蒙特部队发起攻击，拉脱维亚军撤到道加瓦河北岸一侧的右岸阵地，保存了主力。10 月 15 日，围绕里加桥梁的争夺继续，东部拉特加莱还面对苏维埃力量的压力。这是两条不同战线夹击下的新共和国。",
+        "en": "The Latvian provisional government led by Kārlis Ulmanis returned to Riga in summer 1919, while the War of Independence continued. Bermondt’s troops attacked on 8 October and the Latvian army withdrew to positions on the Daugava’s right bank, preserving its main forces. On 15 October the struggle around Riga’s bridges continued, while Soviet forces remained in eastern Latgale. The republic faced two distinct military fronts."
+      },
+      "places": [
+        {
+          "zh": "里加（争夺地）",
+          "en": "Riga (contested)",
+          "lon": 24.1059,
+          "lat": 56.946
+        },
+        {
+          "zh": "利鲍（利耶帕亚）",
+          "en": "Libau (Liepāja)",
+          "lon": 21.0109,
+          "lat": 56.5047
+        },
+        {
+          "zh": "雷日察（东线）",
+          "en": "Rezhitsa (eastern front)",
+          "lon": 27.34,
+          "lat": 56.5103
+        }
+      ]
+    },
+    "LIT": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "科夫诺与西北部的贝尔蒙特军",
+        "en": "Kovno and the Bermondt forces"
+      },
+      "body": {
+        "zh": "立陶宛于 1918 年宣布恢复独立。1919 年安塔纳斯·斯梅托纳担任总统后，国家仍需应对波兰、红军及贝尔蒙特部队带来的多重边境压力。维尔纳在春季被波兰军夺取，政府以科夫诺为中心。10 月，贝尔蒙特部队在沙夫利等立陶宛西北部地区展开军事行动，威胁铁路及通往政府所在地的通道。",
+        "en": "Lithuania proclaimed the restoration of independence in 1918. During the presidency of Antanas Smetona in 1919 it still faced pressures from Polish, Red and Bermondt forces. Poland took Vilna in the spring, leaving the government based in Kovno. In October Bermondt’s forces operated in northwestern Lithuania around Shavli and elsewhere, threatening railway routes towards the government’s seat."
+      },
+      "places": [
+        {
+          "zh": "科夫诺（考纳斯）",
+          "en": "Kovno (Kaunas)",
+          "lon": 23.9091,
+          "lat": 54.9016
+        },
+        {
+          "zh": "维尔纳（争议城市）",
+          "en": "Vilna (disputed city)",
+          "lon": 25.2798,
+          "lat": 54.6892
+        },
+        {
+          "zh": "沙夫利（战区）",
+          "en": "Shavli (front sector)",
+          "lon": 23.3167,
+          "lat": 55.9333
+        }
+      ]
+    },
+    "LSSR": {
+      "kind": {
+        "zh": "苏维埃政权",
+        "en": "Soviet government"
+      },
+      "heading": {
+        "zh": "退向拉特加莱",
+        "en": "Retreat into Latgale"
+      },
+      "body": {
+        "zh": "彼得里斯·斯图奇卡领导的拉脱维亚苏维埃政权在 1919 年春季失去里加后，势力转向该国东部。铁路城镇雷日察和德文斯克是观察东部战区的位置。此时拉脱维亚共和国的部队忙于保卫里加，东线仍由红军与当地独立运动相持。",
+        "en": "Pēteris Stučka’s Latvian Soviet government shifted its base towards eastern Latvia after losing Riga in the spring of 1919. The railway towns of Rezhitsa and Dvinsk help locate that eastern sector. While the army of the Latvian Republic was occupied with the defence of Riga, the eastern front remained contested between Red forces and the independence movement."
+      },
+      "places": [
+        {
+          "zh": "雷日察（雷泽克内）",
+          "en": "Rezhitsa (Rēzekne)",
+          "lon": 27.34,
+          "lat": 56.5103
+        },
+        {
+          "zh": "德文斯克（陶格夫匹尔斯）",
+          "en": "Dvinsk (Daugavpils)",
+          "lon": 26.5333,
+          "lat": 55.8833
+        }
+      ]
+    },
+    "MAKF": {
+      "kind": {
+        "zh": "农民革命起义军",
+        "en": "Revolutionary peasant insurgent army"
+      },
+      "heading": {
+        "zh": "古利亚伊波列与白军后方",
+        "en": "Huliaipole and the White rear"
+      },
+      "body": {
+        "zh": "涅斯托尔·马赫诺领导的乌克兰革命起义军依托南乌克兰乡村，主张地方社会自我组织并反对白军恢复旧秩序。1919 年 9 月下旬起，起义军重新打击邓尼金后方。古利亚伊波列是马赫诺运动的重要中心，周边铁路和亚速海沿岸城镇成为军事活动的焦点。起义军的活动范围常随战局而变化，不能视为稳定的国家边界。",
+        "en": "Nestor Makhno’s Revolutionary Insurgent Army drew on rural southern Ukraine, advocating local self-organisation and resisting White attempts to restore the old order. From late September 1919 it struck again at Denikin’s rear. Huliaipole was a centre of the Makhnovist movement, and nearby railways and towns on the Sea of Azov became important in its operations. The insurgents’ area of activity shifted with the fighting and cannot be treated as a settled state frontier."
+      },
+      "places": [
+        {
+          "zh": "古利亚伊波列",
+          "en": "Huliaipole",
+          "lon": 36.26,
+          "lat": 47.66
+        },
+        {
+          "zh": "亚历山德罗夫斯克（今扎波罗热）",
+          "en": "Aleksandrovsk (Zaporizhzhia)",
+          "lon": 35.1171,
+          "lat": 47.8517
+        },
+        {
+          "zh": "别尔江斯克（亚速海方向）",
+          "en": "Berdiansk (Azov coast)",
+          "lon": 36.7882,
+          "lat": 46.7558
+        }
+      ]
+    },
+    "MILL": {
+      "kind": {
+        "zh": "白方地区政府",
+        "en": "White regional government"
+      },
+      "heading": {
+        "zh": "白海港口与协约国撤军后的北方",
+        "en": "The White Sea ports after the Allied withdrawal"
+      },
+      "body": {
+        "zh": "阿尔汉格尔斯克是北方地区白方政权与政府军的中心，耶夫根尼·米勒担任当地白军高级指挥官。英国等外国军队于 1919 年 9 月下旬撤离阿尔汉格尔斯克、10 月初撤离摩尔曼斯克，使北方白军必须更多依靠自身力量。港口通往北德维纳河、伏尔加河水路体系及南行铁路的交通关系，决定了与红军的对峙如何展开。",
+        "en": "Arkhangelsk was a centre of the White government and armed forces in the Northern Region, where Yevgeny Miller held senior military command. British and other foreign troops withdrew from Arkhangelsk in late September and from Murmansk in early October 1919, leaving the Northern Whites more dependent on their own resources. Links from the ports to the Northern Dvina, the inland waterways and southbound railways shaped the continuing confrontation with the Reds."
+      },
+      "places": [
+        {
+          "zh": "阿尔汉格尔斯克",
+          "en": "Arkhangelsk",
+          "lon": 40.5518,
+          "lat": 64.5461
+        },
+        {
+          "zh": "摩尔曼斯克",
+          "en": "Murmansk",
+          "lon": 33.0992,
+          "lat": 68.9678
+        },
+        {
+          "zh": "科特拉斯（红军交通方向）",
+          "en": "Kotlas (Red transport route)",
+          "lon": 46.6537,
+          "lat": 61.2566
+        }
+      ]
+    },
+    "MON": {
+      "kind": {
+        "zh": "自治汗国",
+        "en": "Autonomous khanate"
+      },
+      "heading": {
+        "zh": "库伦及其南北通道",
+        "en": "Urga and its north–south connections"
+      },
+      "body": {
+        "zh": "博克多汗于 1911 年建立蒙古政权，1915 年的中俄蒙协议规定外蒙古在中国宗主权下实行自治。俄国内战使北方保护力量削弱，中国政府在 1919 年加强对库伦的压力。10 月中旬自治前途仍未确定，首府库伦北通恰克图的贸易路线使蒙古与外贝加尔局势紧密联系。",
+        "en": "The Bogd Khan established the Mongolian government in 1911, and the 1915 agreement between China, Russia and Mongolia recognised Outer Mongolian autonomy under Chinese suzerainty. With the Russian Civil War weakening support from the north, the Chinese government increased pressure on Urga in 1919. In mid-October the future of autonomy remained uncertain. The trade route north from Urga to Kyakhta tied Mongolia closely to developments in Transbaikal."
+      },
+      "places": [
+        {
+          "zh": "库伦",
+          "en": "Urga",
+          "lon": 106.8832,
+          "lat": 47.9077
+        },
+        {
+          "zh": "恰克图（北方边境）",
+          "en": "Kyakhta (northern crossing)",
+          "lon": 106.451,
+          "lat": 50.3496
+        }
+      ]
+    },
+    "NCEM": {
+      "kind": {
+        "zh": "山地伊斯兰政权",
+        "en": "Mountain Islamic government"
+      },
+      "heading": {
+        "zh": "韦杰诺与北高加索山地",
+        "en": "Vedeno in the North Caucasus mountains"
+      },
+      "body": {
+        "zh": "谢赫乌尊·哈吉于 1919 年 9 月建立北高加索酋长国，组织山地居民抵抗邓尼金的白军。韦杰诺一带的谷地和山路为地方武装提供了立足点，行动范围延伸到邻近的车臣和达吉斯坦地区。剧本将酋长国的活动区域标出，以表现山中政治力量与北方平原白军据点之间的冲突。",
+        "en": "Sheikh Uzun Haji established the North Caucasian Emirate in September 1919, mobilising mountain communities against Denikin’s White forces. Valleys and mountain paths around Vedeno provided a base for local armed resistance, which extended into neighbouring Chechen and Dagestani areas. The scenario marks this area of activity to illustrate the conflict between powers in the mountains and White positions on the northern plains."
+      },
+      "places": [
+        {
+          "zh": "韦杰诺",
+          "en": "Vedeno",
+          "lon": 45.99,
+          "lat": 42.97
+        },
+        {
+          "zh": "格罗兹尼（白军方面）",
+          "en": "Grozny (White sector)",
+          "lon": 45.6889,
+          "lat": 43.312
+        }
+      ]
+    },
+    "NEA": {
+      "kind": {
+        "zh": "中国地方军政势力",
+        "en": "Chinese regional military-political authority"
+      },
+      "heading": {
+        "zh": "奉天与东北铁路网络",
+        "en": "Mukden and the northeastern rail network"
+      },
+      "body": {
+        "zh": "民国时期，张作霖以奉天为基础发展地方军政力量，在 1919 年已是东北的重要政治人物。通往长春、哈尔滨的铁路将东北中国与中东铁路体系相接，关东州则由日本租借并管理。俄国内战和外国对西伯利亚的军事干涉使这一交通网络更具战略意义，剧本以奉系符号表示其邻近活动区域。",
+        "en": "In the early Republic of China, Zhang Zuolin developed his military and political power from Mukden and had become a leading figure in the northeast by 1919. Railways to Changchun and Harbin connected northeastern China with the Chinese Eastern Railway, while the Kwantung territory was under Japanese lease and administration. The Russian Civil War and foreign intervention in Siberia increased the strategic importance of these connections. The scenario uses the Fengtian label to represent the neighbouring area of regional authority."
+      },
+      "places": [
+        {
+          "zh": "奉天",
+          "en": "Mukden",
+          "lon": 123.4328,
+          "lat": 41.7922
+        },
+        {
+          "zh": "长春",
+          "en": "Changchun",
+          "lon": 125.3228,
+          "lat": 43.88
+        },
+        {
+          "zh": "哈尔滨（中东铁路区）",
+          "en": "Harbin (railway zone)",
+          "lon": 126.65,
+          "lat": 45.75
+        }
+      ]
+    },
+    "NOVR": {
+      "kind": {
+        "zh": "白军地区部队",
+        "en": "White regional forces"
+      },
+      "heading": {
+        "zh": "敖德萨、尼古拉耶夫与克里米亚",
+        "en": "Odessa, Nikolayev and Crimea"
+      },
+      "body": {
+        "zh": "剧本以新俄罗斯州部队表示白军在黑海北岸及邻近地区的军事编组。敖德萨在 1919 年夏末再次落入白军手中，该港与尼古拉耶夫、克里米亚军港构成黑海交通上的重要节点。向内陆延伸的铁路既要输送补给，也要面对来自红军、乌克兰地方武装和游击队的威胁。",
+        "en": "The scenario uses the Novorossiya region forces to represent White military formations on the northern Black Sea coast and nearby territory. Odessa again fell to the Whites in late summer 1919, and the port formed an important link with Nikolayev and the naval harbours of Crimea. Railways extending inland carried supplies and faced threats from the Red Army, Ukrainian local forces and partisans."
+      },
+      "places": [
+        {
+          "zh": "敖德萨",
+          "en": "Odessa",
+          "lon": 30.7438,
+          "lat": 46.4857
+        },
+        {
+          "zh": "尼古拉耶夫",
+          "en": "Nikolayev",
+          "lon": 31.993,
+          "lat": 46.9763
+        },
+        {
+          "zh": "塞瓦斯托波尔",
+          "en": "Sevastopol",
+          "lon": 33.5213,
+          "lat": 44.608
+        }
+      ]
+    },
+    "ORN": {
+      "kind": {
+        "zh": "白军哥萨克军队",
+        "en": "White Cossack army"
+      },
+      "heading": {
+        "zh": "由奥伦堡转向草原",
+        "en": "From Orenburg into the steppe"
+      },
+      "body": {
+        "zh": "亚历山大·杜托夫领导的奥伦堡哥萨克力量是反布尔什维克战争在哈萨克草原的重要参与者。1919 年红军重新控制奥伦堡方向并打通塔什干铁路，白军南部集团向东转移。剧本将奥伦堡军的活动区域标在科克切塔夫一带，反映其已远离原来的奥伦堡故地。",
+        "en": "The Orenburg Cossacks led by Alexander Dutov were an important anti-Bolshevik force on the Kazakh steppe. During 1919 the Red capture of the Orenburg direction and reopening of the Tashkent railway drove the southern White group eastwards. The scenario places the Orenburg Army around Kokchetav, illustrating how far its military operations had moved from its original homeland."
+      },
+      "places": [
+        {
+          "zh": "科克切塔夫",
+          "en": "Kokchetav",
+          "lon": 69.3936,
+          "lat": 53.2841
+        },
+        {
+          "zh": "阿克莫林斯克（草原方向）",
+          "en": "Akmolinsk (steppe sector)",
+          "lon": 71.446,
+          "lat": 51.1801
+        },
+        {
+          "zh": "奥伦堡（原基地）",
+          "en": "Orenburg (former base)",
+          "lon": 55.0988,
+          "lat": 51.7671
+        }
+      ]
+    },
+    "PER": {
+      "kind": {
+        "zh": "邻国君主国",
+        "en": "Neighbouring monarchy"
+      },
+      "heading": {
+        "zh": "里海南岸与阿塞拜疆方向",
+        "en": "The southern Caspian and Iranian Azerbaijan"
+      },
+      "body": {
+        "zh": "恺加王朝艾哈迈德沙阿统治下的波斯在一战后仍受到列强干涉。1919 年 8 月签署的英波协定激起广泛反对，里海南岸吉兰地区的詹加里运动也重新活跃。地图只覆盖波斯北部邻近俄国战区的部分，大不里士是区域性贸易中心，通往拉什特和高加索的道路显示了北方局势如何影响波斯。",
+        "en": "Persia under the Qajar monarch Ahmad Shah remained subject to great-power pressures after the First World War. The Anglo-Persian Agreement signed in August 1919 provoked widespread opposition, and the Jangali movement on the southern Caspian became more active again. The scenario shows only the northern border region adjoining the Russian conflict. Tabriz was a regional trading centre, and routes towards Rasht and the Caucasus illustrate the northern influences on Persia."
+      },
+      "places": [
+        {
+          "zh": "大不里士",
+          "en": "Tabriz",
+          "lon": 46.2919,
+          "lat": 38.08
+        },
+        {
+          "zh": "拉什特（吉兰活动地区）",
+          "en": "Rasht (Gilan sector)",
+          "lon": 49.5886,
+          "lat": 37.2761
+        }
+      ]
+    },
+    "POL": {
+      "kind": {
+        "zh": "新独立共和国",
+        "en": "Newly independent republic"
+      },
+      "heading": {
+        "zh": "波兰东部边界与明斯克走廊",
+        "en": "Poland’s eastern frontier and the Minsk corridor"
+      },
+      "body": {
+        "zh": "1918 年波兰恢复独立，约瑟夫·毕苏斯基担任国家首脑并领导军事力量。1919 年波兰军向东推进，在春季进入维尔纳、夏季取得明斯克。战争与外交围绕前俄罗斯帝国西部地区的新边界展开，波兰国家的独立安全目标与当地其他民族政权的边界诉求相互碰撞。10 月的读图重点是华沙通往维尔纳和明斯克的铁路走向。",
+        "en": "Poland restored its independence in 1918, with Józef Piłsudski at the head of the state and its armed forces. Polish troops advanced east in 1919, entering Vilna in the spring and taking Minsk in the summer. Warfare and diplomacy centred on the new borders of the former empire’s western territories, where Poland’s security objectives rubbed against the claims of other national governments. In the October scenario, the rail routes from Warsaw towards Vilna and Minsk are particularly revealing."
+      },
+      "places": [
+        {
+          "zh": "华沙",
+          "en": "Warsaw",
+          "lon": 21.0118,
+          "lat": 52.2298
+        },
+        {
+          "zh": "维尔纳",
+          "en": "Vilna",
+          "lon": 25.2798,
+          "lat": 54.6892
+        },
+        {
+          "zh": "明斯克",
+          "en": "Minsk",
+          "lon": 27.5665,
+          "lat": 53.9002
+        }
+      ]
+    },
+    "RALT": {
+      "kind": {
+        "zh": "红方游击武装",
+        "en": "Red partisan forces"
+      },
+      "heading": {
+        "zh": "阿尔泰草原与西伯利亚后方",
+        "en": "The Altai steppe and the Siberian rear"
+      },
+      "body": {
+        "zh": "1919 年阿尔泰地区反对高尔察克政权的地方武装不断扩大，农村征集与游击行动相互联系。鲁布佐夫斯克一带的草原和铁路，向北通往巴尔瑙尔及西伯利亚干线。剧本以阿尔泰红色游击军标示活动地域，游击队的存在使白军后方交通与征集更加困难。",
+        "en": "Local armed resistance to Kolchak grew across the Altai in 1919, with rural recruitment and partisan operations closely connected. The steppe and railway around Rubtsovsk led north towards Barnaul and the Siberian main line. The scenario marks this area with the Altai Partisan Army, whose presence complicated White transport and recruitment in the rear."
+      },
+      "places": [
+        {
+          "zh": "鲁布佐夫斯克",
+          "en": "Rubtsovsk",
+          "lon": 81.2061,
+          "lat": 51.5147
+        },
+        {
+          "zh": "巴尔瑙尔（白军后方）",
+          "en": "Barnaul (White rear)",
+          "lon": 83.7279,
+          "lat": 53.362
+        }
+      ]
+    },
+    "REF": {
+      "kind": {
+        "zh": "红军方面军",
+        "en": "Red Army front"
+      },
+      "heading": {
+        "zh": "越过乌拉尔，渡过托博尔",
+        "en": "Beyond the Urals and the Tobol"
+      },
+      "body": {
+        "zh": "高尔察克的春季攻势失利后，红军东方面军在夏季夺回乌拉尔重要城市并继续向西西伯利亚推进。9 月白军沿托博尔河一线发动反击，短暂争取到整顿时间。10 月 14 日红军第 5 集团军再次渡过托博尔河，目标是打破白军防线并将战斗推进到通往鄂木斯克的铁路沿线。",
+        "en": "After Kolchak’s spring offensive failed, the Red Eastern Front recovered major towns in the Urals during the summer and pressed into western Siberia. A White counteroffensive along the Tobol in September temporarily bought time to regroup. On 14 October the Red 5th Army crossed the Tobol again, seeking to break the White line and advance along the railway routes towards Omsk."
+      },
+      "places": [
+        {
+          "zh": "叶卡捷琳堡",
+          "en": "Yekaterinburg",
+          "lon": 60.6153,
+          "lat": 56.8573
+        },
+        {
+          "zh": "秋明",
+          "en": "Tyumen",
+          "lon": 65.5272,
+          "lat": 57.1522
+        },
+        {
+          "zh": "库尔干（托博尔河战区）",
+          "en": "Kurgan (Tobol sector)",
+          "lon": 65.3434,
+          "lat": 55.449
+        }
+      ]
+    },
+    "RMIN": {
+      "kind": {
+        "zh": "红方游击区",
+        "en": "Red partisan area"
+      },
+      "heading": {
+        "zh": "叶尼塞河上游的反抗据点",
+        "en": "Resistance in the upper Yenisei"
+      },
+      "body": {
+        "zh": "1919 年南西伯利亚的游击部队在严酷的白军后方作战。克拉夫琴科与谢京金指挥的队伍于秋季转入米努辛斯克一带，在上叶尼塞河地区逐渐壮大。地图用游击共和国表示这一活动区域，米努辛斯克通往北方克拉斯诺亚尔斯克的河谷和道路是理解战局的地理线索。",
+        "en": "Partisan forces in southern Siberia operated behind White lines in 1919. Detachments led by Alexander Kravchenko and Pyotr Shchetinkin moved towards Minusinsk in the autumn and grew in the upper Yenisei area. The scenario depicts their area of activity as a partisan republic. The valleys and roads leading north from Minusinsk to Krasnoyarsk illustrate the geographical setting of their campaign."
+      },
+      "places": [
+        {
+          "zh": "米努辛斯克",
+          "en": "Minusinsk",
+          "lon": 91.708,
+          "lat": 53.7012
+        },
+        {
+          "zh": "克拉斯诺亚尔斯克（北方交通）",
+          "en": "Krasnoyarsk (northern route)",
+          "lon": 92.9314,
+          "lat": 56.0374
+        }
+      ]
+    },
+    "ROM": {
+      "kind": {
+        "zh": "邻国君主国",
+        "en": "Neighbouring monarchy"
+      },
+      "heading": {
+        "zh": "比萨拉比亚与德涅斯特河",
+        "en": "Bessarabia and the Dniester"
+      },
+      "body": {
+        "zh": "费迪南一世统治下的罗马尼亚在一战末期开始扩展版图，比萨拉比亚议会于 1918 年通过与罗马尼亚联合的决议。1919 年，东部新边界的国际地位尚在争论，德涅斯特河对岸的俄国内战让边境安全变得重要。布加勒斯特的外交与兵力安排必须兼顾基希讷乌和河岸交通。",
+        "en": "Under King Ferdinand I, Romania expanded territorially at the end of the First World War. In 1918 the assembly in Bessarabia voted for union with Romania. In 1919 the international status of the new eastern boundary remained disputed, and the Russian Civil War across the Dniester made border security important. Diplomatic and military planning in Bucharest therefore needed to take account of Chişinău and the river crossings."
+      },
+      "places": [
+        {
+          "zh": "布加勒斯特",
+          "en": "Bucharest",
+          "lon": 26.1063,
+          "lat": 44.4323
+        },
+        {
+          "zh": "基希讷乌",
+          "en": "Kishinev",
+          "lon": 28.8594,
+          "lat": 47.009
+        },
+        {
+          "zh": "本德尔",
+          "en": "Bender",
+          "lon": 29.4767,
+          "lat": 46.8316
+        }
+      ]
+    },
+    "RSEF": {
+      "kind": {
+        "zh": "红军方面军",
+        "en": "Red Army front"
+      },
+      "heading": {
+        "zh": "顿河与伏尔加河两道防线",
+        "en": "Defending the Don and Volga"
+      },
+      "body": {
+        "zh": "东南方面军于 1919 年 10 月 1 日由南方面军所属部队调整组建，指挥官为瓦西里·绍林。顿河哥萨克骑兵的袭扰与察里津方向的白军威胁彼此相连，要求红军保护伏尔加河中下游。10 月 14 日第 11 集团军划入该方面军，使阿斯特拉罕方向的防务与顿河战线进一步结合。",
+        "en": "The South-Eastern Front was established on 1 October 1919 from forces reassigned from the Southern Front, under Vasily Shorin. Don Cossack cavalry raids and White pressure around Tsaritsyn made it necessary to safeguard the middle and lower Volga. On 14 October the 11th Army was transferred to this front, tying the Astrakhan sector more closely to operations along the Don."
+      },
+      "places": [
+        {
+          "zh": "萨拉托夫",
+          "en": "Saratov",
+          "lon": 45.9901,
+          "lat": 51.5405
+        },
+        {
+          "zh": "察里津（白军方面）",
+          "en": "Tsaritsyn (White sector)",
+          "lon": 44.4976,
+          "lat": 48.7138
+        },
+        {
+          "zh": "阿斯特拉罕",
+          "en": "Astrakhan",
+          "lon": 48.0408,
+          "lat": 46.3497
+        }
+      ]
+    },
+    "RSIX": {
+      "kind": {
+        "zh": "红军集团军",
+        "en": "Red Army field army"
+      },
+      "heading": {
+        "zh": "北德维纳河与通海铁路",
+        "en": "The Northern Dvina and the railway to the sea"
+      },
+      "body": {
+        "zh": "第 6 集团军的战斗围绕北方铁路与河谷展开，面对以阿尔汉格尔斯克为中心的白军北方地区。协约国主力在 9 月下旬和 10 月初相继从北方撤出，但战线仍然存在。红军从沃洛格达、科特拉斯等交通节点组织补给，北德维纳河的航道则决定了北方水路能够提供多少支援。",
+        "en": "The 6th Army fought along northern railways and river valleys against the White Northern Region centred on Arkhangelsk. The main Allied contingents withdrew in late September and early October, but the Russian fronts remained. Red supplies moved through transport nodes such as Vologda and Kotlas, while the navigable Northern Dvina shaped what could be carried by river."
+      },
+      "places": [
+        {
+          "zh": "沃洛格达",
+          "en": "Vologda",
+          "lon": 39.884,
+          "lat": 59.2239
+        },
+        {
+          "zh": "科特拉斯",
+          "en": "Kotlas",
+          "lon": 46.6537,
+          "lat": 61.2566
+        },
+        {
+          "zh": "阿尔汉格尔斯克（白军方面）",
+          "en": "Arkhangelsk (White sector)",
+          "lon": 40.5518,
+          "lat": 64.5461
+        }
+      ]
+    },
+    "RSOF": {
+      "kind": {
+        "zh": "红军方面军",
+        "en": "Red Army front"
+      },
+      "heading": {
+        "zh": "奥廖尔与图拉之间",
+        "en": "Between Oryol and Tula"
+      },
+      "body": {
+        "zh": "邓尼金的南俄武装力量沿铁路走廊向莫斯科推进，奥廖尔在 10 月中旬成为威胁最直接的前沿。红军南方面军于 10 月 11 日开始反攻，并在 15 日被中央确定为重点战线。图拉兼有兵工生产和铁路枢纽的价值，红军需要阻断志愿军继续北进的路线，奥廖尔、库尔斯克之间的战斗因此格外关键。",
+        "en": "Denikin’s Armed Forces of South Russia advanced up the railway corridors towards Moscow. By mid-October, Oryol was the point at which that danger was most immediate. The Red Southern Front began its counteroffensive on 11 October and was made the central priority on the 15th. Tula mattered as both a weapons-producing centre and a railway junction. Cutting the Volunteer Army’s routes north made the fighting between Oryol and Kursk especially important."
+      },
+      "places": [
+        {
+          "zh": "图拉",
+          "en": "Tula",
+          "lon": 37.6182,
+          "lat": 54.1961
+        },
+        {
+          "zh": "奥廖尔（争夺地）",
+          "en": "Oryol (contested)",
+          "lon": 36.0791,
+          "lat": 52.9688
+        },
+        {
+          "zh": "库尔斯克（白军纵深）",
+          "en": "Kursk (White rear)",
+          "lon": 36.1846,
+          "lat": 51.7269
+        }
+      ]
+    },
+    "RTAS": {
+      "kind": {
+        "zh": "红方游击区",
+        "en": "Red partisan area"
+      },
+      "heading": {
+        "zh": "塔谢耶沃林区的地方武装",
+        "en": "Local resistance in the Taseyevo forest region"
+      },
+      "body": {
+        "zh": "塔谢耶沃是坎斯克县东北部的乡村据点，周围林地有利于游击武装藏匿和调动。1919 年当地反对白军的游击活动与叶尼塞河流域其他起义有联系。剧本以一个地块表达这处地方性据点，附近坎斯克的铁路则提供了观察其与白军后方关系的位置。",
+        "en": "Taseyevo was a rural centre in the northeastern part of Kansk district, where forests provided cover for partisan movement. Local resistance to White forces in 1919 formed part of the wider uprising in the Yenisei region. The scenario represents the locality with a single parcel. The railway at nearby Kansk shows where the partisan area met the White rear transport network."
+      },
+      "places": [
+        {
+          "zh": "塔谢耶沃",
+          "en": "Taseyevo",
+          "lon": 94.88,
+          "lat": 57.21
+        },
+        {
+          "zh": "坎斯克",
+          "en": "Kansk",
+          "lon": 95.7185,
+          "lat": 56.2022
+        }
+      ]
+    },
+    "RTKF": {
+      "kind": {
+        "zh": "红军方面军",
+        "en": "Red Army front"
+      },
+      "heading": {
+        "zh": "重接通往塔什干的铁路",
+        "en": "Reopening the railway to Tashkent"
+      },
+      "body": {
+        "zh": "米哈伊尔·伏龙芝率领的突厥斯坦方面军在 1919 年夏秋转向草原和中亚战区。9 月，红军打破阻隔突厥斯坦的白军封锁，与当地红军建立陆上联系。奥伦堡通往塔什干的铁路成为输送人员和补给的通道。地图上萨马拉所在的伏尔加河沿岸，是纵深交通与草原战线相连的地点。",
+        "en": "Mikhail Frunze’s Turkestan Front concentrated on the steppe and Central Asian sectors in the summer and autumn of 1919. In September, Soviet troops broke through the White blockade of Turkestan and made land contact with the local Red forces. The Orenburg–Tashkent railway provided a route for troops and supplies. Samara, on the Volga, illustrates how the steppe front connected with the wider Soviet transport network."
+      },
+      "places": [
+        {
+          "zh": "萨马拉",
+          "en": "Samara",
+          "lon": 50.1355,
+          "lat": 53.2077
+        },
+        {
+          "zh": "奥伦堡",
+          "en": "Orenburg",
+          "lon": 55.0988,
+          "lat": 51.7671
+        },
+        {
+          "zh": "阿克纠宾斯克",
+          "en": "Aktyubinsk",
+          "lon": 57.2072,
+          "lat": 50.2797
+        }
+      ]
+    },
+    "RUS": {
+      "kind": {
+        "zh": "白方中央政府",
+        "en": "White central government"
+      },
+      "heading": {
+        "zh": "鄂木斯克与西伯利亚干线",
+        "en": "Omsk and the Siberian trunk line"
+      },
+      "body": {
+        "zh": "海军上将亚历山大·高尔察克自 1918 年 11 月在鄂木斯克掌握白方政权，并以全俄罗斯最高执政官的身份寻求推翻苏维埃政府。1919 年春攻势失败后，军队已撤回西西伯利亚。10 月 14 日红军重渡托博尔河，白军面临来自西面的新压力。跨西伯利亚铁路向远方连接贝加尔湖和太平洋，但地方军阀与外国干涉力量使名义上的统辖难以完全落实。",
+        "en": "Admiral Alexander Kolchak took power in Omsk in November 1918 and, as Supreme Ruler of Russia, sought to overthrow the Soviet government. After the failed spring offensive of 1919, his armies withdrew into western Siberia. On 14 October the Reds crossed the Tobol again, putting renewed pressure on the White front. The Trans-Siberian Railway connected Omsk with Lake Baikal and the distant Pacific, but regional armed leaders and foreign intervention complicated Kolchak’s authority."
+      },
+      "places": [
+        {
+          "zh": "鄂木斯克",
+          "en": "Omsk",
+          "lon": 73.3686,
+          "lat": 54.9924
+        },
+        {
+          "zh": "托博尔斯克（北翼）",
+          "en": "Tobolsk (northern flank)",
+          "lon": 68.2546,
+          "lat": 58.1981
+        },
+        {
+          "zh": "伊尔库茨克（后方交通）",
+          "en": "Irkutsk (rear transport)",
+          "lon": 104.2908,
+          "lat": 52.2957
+        }
+      ]
+    },
+    "RWF": {
+      "kind": {
+        "zh": "红军方面军",
+        "en": "Red Army front"
+      },
+      "heading": {
+        "zh": "从斯摩棱斯克到彼得格勒",
+        "en": "From Smolensk to Petrograd"
+      },
+      "body": {
+        "zh": "西方面军承担苏维埃共和国西部跨度极大的防务。南段沿白俄罗斯通向波兰战线，北段必须守住普斯科夫、纳尔瓦方向和彼得格勒的外围。尤登尼奇在 10 月发动新一轮攻势，迫使红军调集援军保卫旧都。剧本以方面军标出作战区，斯摩棱斯克是观察两条战线之间交通的位置。",
+        "en": "The Western Front covered a wide span of the Soviet republic’s western defences. In its southern sector the roads through Belarus led towards the Polish front. In the north, Pskov and the Narva direction formed approaches to Petrograd. Yudenich’s October offensive forced the Reds to send reinforcements to the former capital. The scenario represents this command by its operational area. Smolensk offers a useful view of the routes between the two sectors."
+      },
+      "places": [
+        {
+          "zh": "斯摩棱斯克",
+          "en": "Smolensk",
+          "lon": 32.0509,
+          "lat": 54.7783
+        },
+        {
+          "zh": "普斯科夫",
+          "en": "Pskov",
+          "lon": 28.3318,
+          "lat": 57.8192
+        },
+        {
+          "zh": "彼得格勒",
+          "en": "Petrograd",
+          "lon": 30.3141,
+          "lat": 59.9386
+        }
+      ]
+    },
+    "SEMR": {
+      "kind": {
+        "zh": "白军地区军队",
+        "en": "White regional army"
+      },
+      "heading": {
+        "zh": "七河地区北部的山间通道",
+        "en": "The northern Semirechye corridors"
+      },
+      "body": {
+        "zh": "七河地区的白军与当地哥萨克力量从 1918 年起与苏维埃势力展开长期交战，山区、湖泊与草原通道使战线呈现许多独立据点。1919 年剧本将七河军标在巴尔喀什湖以东及谢尔吉奥波尔方向。沿山麓南行通向七河绿洲，向北则连接塞米巴拉金斯克所在的白军腹地。",
+        "en": "White and local Cossack forces in Semirechye fought the Soviet side from 1918, across a landscape of mountains, lakes and steppe routes that produced scattered positions. The scenario places the Semirechye Army east of Lake Balkhash around Sergiopol. Routes south along the foothills lead towards the Semirechye oases, while those north connect with the White hinterland around Semipalatinsk."
+      },
+      "places": [
+        {
+          "zh": "谢尔吉奥波尔（今阿亚古兹一带）",
+          "en": "Sergiopol (Ayagoz area)",
+          "lon": 80.4344,
+          "lat": 47.9645
+        },
+        {
+          "zh": "塞米巴拉金斯克",
+          "en": "Semipalatinsk",
+          "lon": 80.2502,
+          "lat": 50.4206
+        }
+      ]
+    },
+    "SIK": {
+      "kind": {
+        "zh": "中国地方行政区",
+        "en": "Chinese provincial administration"
+      },
+      "heading": {
+        "zh": "迪化与伊犁走廊",
+        "en": "Tihwa and the Ili corridor"
+      },
+      "body": {
+        "zh": "民国成立后，杨增新长期主政新疆。1919 年俄国内战使省界西北面的草原和中亚地区陷入战事，人员与商贸往来受到冲击。迪化是省内政治中心，伊犁河谷通往俄国旧边界，喀什则连接塔里木盆地西部的绿洲道路。新疆地方当局的实际关切之一是维持边境、运输和省内秩序。",
+        "en": "Yang Zengxin governed Xinjiang for many years after the establishment of the Republic of China. In 1919 the Russian Civil War spread across the steppe and Central Asian regions beyond the province’s northwestern boundary, disrupting movement and commerce. Tihwa was the provincial political centre, the Ili valley led towards the former Russian frontier, and Kashgar connected the western Tarim oases. Maintaining border security, transport and order was a practical concern for the provincial authorities."
+      },
+      "places": [
+        {
+          "zh": "迪化",
+          "en": "Tihwa",
+          "lon": 87.6005,
+          "lat": 43.801
+        },
+        {
+          "zh": "伊犁（伊宁）",
+          "en": "Ili (Kulja)",
+          "lon": 81.3215,
+          "lat": 43.9151
+        },
+        {
+          "zh": "喀什",
+          "en": "Kashgar",
+          "lon": 75.9868,
+          "lat": 39.4672
+        }
+      ]
+    },
+    "SOV": {
+      "kind": {
+        "zh": "苏维埃共和国",
+        "en": "Soviet republic"
+      },
+      "heading": {
+        "zh": "莫斯科与彼得格勒的两线防务",
+        "en": "Defending Moscow and Petrograd"
+      },
+      "body": {
+        "zh": "1919 年 10 月中旬，列宁领导的苏维埃政府以莫斯科为政治中心，依靠俄罗斯中部的铁路网在各方面军之间调配兵力。南面的白军已进至奥廖尔一带，图拉军工区成为保卫莫斯科的重要屏障。西北面的尤登尼奇正向彼得格勒推进，布尔什维克中央政治局在 10 月 15 日决定坚守该城。苏维埃政权要同时守住首都、北方旧都及连接各战区的运输线。",
+        "en": "In mid-October 1919, Lenin’s government in Moscow used central Russia’s railway network to move troops between fronts. White forces had approached Oryol in the south, placing the Tula arms-producing district on the threatened approaches to the capital. Yudenich was advancing towards Petrograd from the northwest, and on 15 October the Bolshevik Politburo resolved to defend that city. The government had to protect both cities and the transport links between its fronts."
+      },
+      "places": [
+        {
+          "zh": "莫斯科",
+          "en": "Moscow",
+          "lon": 37.6178,
+          "lat": 55.752
+        },
+        {
+          "zh": "图拉",
+          "en": "Tula",
+          "lon": 37.6182,
+          "lat": 54.1961
+        },
+        {
+          "zh": "彼得格勒",
+          "en": "Petrograd",
+          "lon": 30.3141,
+          "lat": 59.9386
+        }
+      ]
+    },
+    "TAN": {
+      "kind": {
+        "zh": "争夺中的边疆地区",
+        "en": "Contested frontier region"
+      },
+      "heading": {
+        "zh": "唐努山与叶尼塞河源区",
+        "en": "The Tannu range and upper Yenisei"
+      },
+      "body": {
+        "zh": "唐努乌梁海自 1914 年起处于俄国保护之下，俄国内战使其原有政治关系更加不稳定。1919 年俄罗斯地方力量、蒙古与中国方面均在这一边疆展开军事或政治活动，鄂木斯克政府难以持续提供支援。别洛察尔斯克位于叶尼塞河上游，地图单独标识唐努乌梁海以表达复杂的边疆处境。",
+        "en": "Uriankhai had been under Russian protection since 1914, and the Russian Civil War made its political position increasingly unstable. In 1919 Russian regional forces, Mongolian and Chinese authorities all played military or political roles along this frontier, while Kolchak’s government struggled to provide support. Belotsarsk stands in the upper Yenisei basin, and the scenario marks the region separately to represent its unsettled position."
+      },
+      "places": [
+        {
+          "zh": "别洛察尔斯克（今克孜勒）",
+          "en": "Belotsarsk (Kyzyl)",
+          "lon": 94.4378,
+          "lat": 51.7111
+        },
+        {
+          "zh": "米努辛斯克（北方联系）",
+          "en": "Minusinsk (northern link)",
+          "lon": 91.708,
+          "lat": 53.7012
+        }
+      ]
+    },
+    "TERC": {
+      "kind": {
+        "zh": "白军地区部队",
+        "en": "White regional forces"
+      },
+      "heading": {
+        "zh": "捷列克河谷与山口",
+        "en": "The Terek valley and mountain gateways"
+      },
+      "body": {
+        "zh": "北高加索部队是剧本中的白军地区军事编组，覆盖弗拉季高加索、捷列克河谷及通往里海的若干区域。1919 年白军在当地取得军事优势后，仍要面对山地居民与地方武装的抵抗。格罗兹尼油区、通往格鲁吉亚的山口以及沿海交通线，使控制这一地区具有军事和经济意义。",
+        "en": "The scenario represents White regional forces in the North Caucasus around Vladikavkaz, the Terek valley and routes towards the Caspian. White successes earlier in 1919 did not end resistance by mountain communities and local armed movements. The Grozny oil district, passes towards Georgia and coastal routes made control of the region important in military and economic terms."
+      },
+      "places": [
+        {
+          "zh": "弗拉季高加索",
+          "en": "Vladikavkaz",
+          "lon": 44.6699,
+          "lat": 43.041
+        },
+        {
+          "zh": "格罗兹尼",
+          "en": "Grozny",
+          "lon": 45.6889,
+          "lat": 43.312
+        },
+        {
+          "zh": "彼得罗夫斯克港",
+          "en": "Port Petrovsk",
+          "lon": 47.5003,
+          "lat": 42.9778
+        }
+      ]
+    },
+    "TSAR": {
+      "kind": {
+        "zh": "自治苏维埃共和国",
+        "en": "Autonomous Soviet republic"
+      },
+      "heading": {
+        "zh": "从塔什干联结中亚绿洲",
+        "en": "Tashkent and the oasis railways"
+      },
+      "body": {
+        "zh": "突厥斯坦苏维埃自治共和国于 1918 年建立，以塔什干为中心，与俄罗斯苏维埃联邦保持政治联系。1919 年当地革命政权既要维持绿洲城市及铁路补给，也要面对费尔干纳的武装反抗和里海东岸的白军。9 月与伏龙芝部队打通陆路，为塔什干接收俄罗斯方向的物资创造了条件。",
+        "en": "Established in 1918, the Turkestan Autonomous Soviet Republic was centred on Tashkent and politically linked to the Russian Soviet federation. In 1919 it sought to sustain the oasis cities and their rail supply routes while facing armed resistance in Fergana and White forces on the eastern shore of the Caspian. Reopening the land route to Frunze’s troops in September enabled supplies to reach Tashkent from Russia."
+      },
+      "places": [
+        {
+          "zh": "塔什干",
+          "en": "Tashkent",
+          "lon": 69.2163,
+          "lat": 41.2647
+        },
+        {
+          "zh": "撒马尔罕",
+          "en": "Samarkand",
+          "lon": 66.9644,
+          "lat": 39.6546
+        },
+        {
+          "zh": "浩罕（费尔干纳战区）",
+          "en": "Kokand (Fergana sector)",
+          "lon": 70.9425,
+          "lat": 40.5286
+        }
+      ]
+    },
+    "TUC": {
+      "kind": {
+        "zh": "白军地区军队",
+        "en": "White regional army"
+      },
+      "heading": {
+        "zh": "里海东岸的终点站",
+        "en": "The railway terminus on the eastern Caspian"
+      },
+      "body": {
+        "zh": "跨里海地区的反布尔什维克武装在 1919 年继续抵抗塔什干苏维埃政权。随着红军推进，白军的活动区域向里海东岸收缩。克拉斯诺沃茨克是跨里海铁路的终点港，沿线向东经过阿什哈巴德并深入中亚绿洲，港口、铁路和沿途水源是此战区的重要地理条件。",
+        "en": "Anti-Bolshevik forces in the Transcaspian region continued to resist the Tashkent Soviet authorities in 1919. As the Reds advanced, the White area of operations contracted towards the eastern Caspian. Krasnovodsk was the port terminus of the Transcaspian Railway, which led east through Ashkhabad towards the Central Asian oases. The coast, railway and water sources shaped operations in this sector."
+      },
+      "places": [
+        {
+          "zh": "克拉斯诺沃茨克",
+          "en": "Krasnovodsk",
+          "lon": 52.9552,
+          "lat": 40.0222
+        },
+        {
+          "zh": "阿什哈巴德（铁路战区）",
+          "en": "Ashkhabad (railway sector)",
+          "lon": 58.3833,
+          "lat": 37.95
+        }
+      ]
+    },
+    "TUR": {
+      "kind": {
+        "zh": "邻国旧帝国",
+        "en": "Neighbouring empire"
+      },
+      "heading": {
+        "zh": "埃尔祖鲁姆及安纳托利亚东部",
+        "en": "Erzurum and eastern Anatolia"
+      },
+      "body": {
+        "zh": "奥斯曼帝国于 1918 年签署穆德洛斯停战协定，战败后的政府面对协约国军事占领及新的边界安排。1919 年凯末尔在埃尔祖鲁姆与锡瓦斯推动全国抵抗运动的组织工作。地图仅呈现安纳托利亚东部邻近高加索战区的部分。山地道路连接卡尔斯及高加索方向，战后政治控制仍不稳定。",
+        "en": "The Ottoman Empire signed the Mudros Armistice in 1918 and its defeated government faced Allied occupations and proposals for new borders. In 1919 Mustafa Kemal worked to organise the national resistance through the Erzurum and Sivas congresses. The map shows only eastern Anatolia near the Caucasus theatre. Mountain roads lead towards Kars and the Caucasus, in a region whose postwar political control remained unsettled."
+      },
+      "places": [
+        {
+          "zh": "埃尔祖鲁姆",
+          "en": "Erzurum",
+          "lon": 41.2769,
+          "lat": 39.9086
+        },
+        {
+          "zh": "卡尔斯（邻近争议地区）",
+          "en": "Kars (disputed neighbouring area)",
+          "lon": 43.0855,
+          "lat": 40.5983
+        }
+      ]
+    },
+    "UNRP": {
+      "kind": {
+        "zh": "乌克兰民族政府",
+        "en": "Ukrainian national government"
+      },
+      "heading": {
+        "zh": "波多利亚高地的共和国",
+        "en": "The republic in Podolia"
+      },
+      "body": {
+        "zh": "谢苗·彼得留拉领导的乌克兰人民共和国在 1919 年为独立与领土控制同时作战。夏季政府和军队以卡缅涅茨-波多利斯基一带为据点，与越过兹布鲁奇河的加利西亚军合作。短暂的东向推进未能维持对基辅的控制，秋季又面临红军、邓尼金白军以及西侧波兰方面的压力。保存政府机关、维系军队与补给是当时的紧要问题。",
+        "en": "The Ukrainian People’s Republic led by Symon Petliura fought for both independence and territorial control in 1919. In summer its government and army operated from the Kamianets-Podilskyi area, cooperating with the Galician Army after it crossed the Zbruch River. A brief advance east did not secure Kiev, and autumn brought pressure from the Reds, Denikin’s Whites and Poland to the west. Preserving the government, army and supply routes was an immediate concern."
+      },
+      "places": [
+        {
+          "zh": "卡缅涅茨-波多利斯基",
+          "en": "Kamianets-Podilskyi",
+          "lon": 26.5809,
+          "lat": 48.6843
+        },
+        {
+          "zh": "普罗斯库罗夫（铁路枢纽）",
+          "en": "Proskurov (rail junction)",
+          "lon": 27.0015,
+          "lat": 49.4249
+        },
+        {
+          "zh": "基辅（政治与军事争夺方向）",
+          "en": "Kiev (political and military objective)",
+          "lon": 30.5238,
+          "lat": 50.4547
+        }
+      ]
+    },
+    "URAL": {
+      "kind": {
+        "zh": "哥萨克地方军队",
+        "en": "Cossack regional army"
+      },
+      "heading": {
+        "zh": "从乌拉尔城退向河口",
+        "en": "From Uralsk towards the river mouth"
+      },
+      "body": {
+        "zh": "乌拉尔哥萨克在内战中站在反布尔什维克阵营一方，活动区域横跨乌拉尔河下游草原。古里耶夫位于河流注入里海的方向，乌拉尔城则连接北方陆路交通。1919 年红军不断推进，地方军队必须在漫长河谷中维系补给与骑兵机动，南端的出海通道因而十分重要。",
+        "en": "The Ural Cossacks joined the anti-Bolshevik camp, operating across the steppe of the lower Ural River. Guryev stood near the route by which the river reaches the Caspian, while Uralsk connected with overland routes to the north. Red advances in 1919 obliged these regional forces to maintain supply and cavalry mobility along a long valley, increasing the importance of the southern outlet."
+      },
+      "places": [
+        {
+          "zh": "古里耶夫",
+          "en": "Guryev",
+          "lon": 51.8843,
+          "lat": 47.1048
+        },
+        {
+          "zh": "乌拉尔城（前线方向）",
+          "en": "Uralsk (front direction)",
+          "lon": 51.4256,
+          "lat": 51.246
+        }
+      ]
+    },
+    "USSU": {
+      "kind": {
+        "zh": "哥萨克地方军队",
+        "en": "Cossack regional army"
+      },
+      "heading": {
+        "zh": "伯力与乌苏里铁路",
+        "en": "Khabarovsk and the Ussuri railway"
+      },
+      "body": {
+        "zh": "伊万·卡尔梅科夫是乌苏里哥萨克的地方武装首领，在日本干涉军支持下活动。伯力位于阿穆尔河与乌苏里河交通汇合处，南面的铁路通往滨海港口。1919 年当地同时出现不同国家的驻军和俄国武装，外国铁路保护部队与哥萨克军队之间也曾发生尖锐冲突。",
+        "en": "Ivan Kalmykov was a regional leader of the Ussuri Cossacks who operated with Japanese support. Khabarovsk stood where the Amur and Ussuri transport routes meet, and the railway south led to the maritime ports. In 1919 the area contained foreign detachments as well as Russian forces, and tensions between railway protection troops and Cossack units could be acute."
+      },
+      "places": [
+        {
+          "zh": "伯力（哈巴罗夫斯克）",
+          "en": "Khabarovsk",
+          "lon": 135.0971,
+          "lat": 48.462
+        },
+        {
+          "zh": "伊曼（今达利涅列琴斯克）",
+          "en": "Iman (Dalnerechensk)",
+          "lon": 133.7391,
+          "lat": 45.9315
+        }
+      ]
+    },
+    "VLA": {
+      "kind": {
+        "zh": "白军军区",
+        "en": "White military district"
+      },
+      "heading": {
+        "zh": "海参崴的多方军事存在",
+        "en": "The competing forces at Vladivostok"
+      },
+      "body": {
+        "zh": "罗扎诺夫在白军远东军区的权力以海参崴及滨海铁路为基础。港口连接太平洋航线和西伯利亚陆路运输，也是协约国干涉部队的重要登陆与补给地点。日本、美国及其他协约国的目标各有不同，俄国地方军政当局在运送物资和保持铁路运行时不得不面对这种复杂关系。",
+        "en": "Rozanov’s authority in the White Far Eastern military district centred on Vladivostok and the coastal railway. The port connected Pacific shipping with the Siberian railway and served as a major landing and supply point for the Allied intervention. The Japanese, American and other Allied contingents had differing goals, complicating the Russian regional authorities’ management of supply and rail traffic."
+      },
+      "places": [
+        {
+          "zh": "海参崴",
+          "en": "Vladivostok",
+          "lon": 131.8735,
+          "lat": 43.1056
+        },
+        {
+          "zh": "尼科利斯克-乌苏里斯基（双城子）",
+          "en": "Nikolsk-Ussuriysky",
+          "lon": 131.9573,
+          "lat": 43.8047
+        }
+      ]
+    },
+    "VOLR": {
+      "kind": {
+        "zh": "白军集团军",
+        "en": "White field army"
+      },
+      "heading": {
+        "zh": "从哈尔科夫推进至奥廖尔",
+        "en": "From Kharkov to Oryol"
+      },
+      "body": {
+        "zh": "弗拉基米尔·迈-马耶夫斯基指挥的志愿军是邓尼金南俄武装力量的主力之一。夏秋攻势沿着哈尔科夫、库尔斯克、奥廖尔方向展开，10 月中旬已将莫斯科方向的威胁推到顶点。纵深越长，维持铁路补给和防守后方越困难，乌克兰地方武装的袭扰也使志愿军承受额外压力。",
+        "en": "The Volunteer Army under Vladimir May-Mayevsky was one of the principal formations of Denikin’s Armed Forces of South Russia. Its summer and autumn advance followed the Kharkov–Kursk–Oryol direction, reaching the high point of its threat to Moscow in mid-October. As the line of advance lengthened, supply by railway and protection of the rear became harder, with armed movements in Ukraine adding further pressure."
+      },
+      "places": [
+        {
+          "zh": "哈尔科夫",
+          "en": "Kharkov",
+          "lon": 36.2548,
+          "lat": 49.9818
+        },
+        {
+          "zh": "库尔斯克",
+          "en": "Kursk",
+          "lon": 36.1846,
+          "lat": 51.7269
+        },
+        {
+          "zh": "奥廖尔（争夺地）",
+          "en": "Oryol (contested)",
+          "lon": 36.0791,
+          "lat": 52.9688
+        }
+      ]
+    },
+    "WRVA": {
+      "kind": {
+        "zh": "俄德混合军队",
+        "en": "Mixed Russian–German army"
+      },
+      "heading": {
+        "zh": "米陶至里加的战线",
+        "en": "From Mitau to Riga"
+      },
+      "body": {
+        "zh": "帕维尔·贝尔蒙特-阿瓦洛夫领导的西俄志愿军吸纳了俄国战俘和德国志愿部队，宣称要反对布尔什维克。1919 年 10 月 8 日，该军却向拉脱维亚共和国的首都里加发起进攻，并占据道加瓦河左岸的部分城区。米陶是重要后方据点，立陶宛的沙夫利一带也面临其军事压力。10 月 15 日，里加跨河交战仍在继续。",
+        "en": "Pavel Bermondt-Avalov’s West Russian Volunteer Army incorporated former Russian prisoners of war and German volunteers, proclaiming an anti-Bolshevik objective. On 8 October 1919 it instead attacked Riga, capital of the Latvian Republic, and occupied parts of the city on the left bank of the Daugava. Mitau was a key rear position, and the force also pressed into Lithuania around Shavli. Fighting across the river in Riga continued on 15 October."
+      },
+      "places": [
+        {
+          "zh": "米陶（叶尔加瓦）",
+          "en": "Mitau (Jelgava)",
+          "lon": 23.7128,
+          "lat": 56.65
+        },
+        {
+          "zh": "里加（跨河战区）",
+          "en": "Riga (river crossing sector)",
+          "lon": 24.1059,
+          "lat": 56.946
+        },
+        {
+          "zh": "沙夫利（希奥利艾）",
+          "en": "Shavli (Šiauliai)",
+          "lon": 23.3167,
+          "lat": 55.9333
+        }
+      ]
+    },
+    "WUK": {
+      "kind": {
+        "zh": "乌克兰地区军队",
+        "en": "Ukrainian regional army"
+      },
+      "heading": {
+        "zh": "跨过兹布鲁奇河后的加利西亚军",
+        "en": "The Galician Army beyond the Zbruch"
+      },
+      "body": {
+        "zh": "乌克兰加利西亚军原是西乌克兰民族运动的主力，1919 年夏在对波兰战争受挫后撤过兹布鲁奇河，与乌克兰人民共和国军队联合行动。米龙·塔尔纳夫斯基自 7 月起担任高级指挥官。10 月部队面临物资和医疗短缺，剧本在文尼察一带标出其作战区，反映来自西部的军队已转入波多利亚与第聂伯河方向的战争。",
+        "en": "The Ukrainian Galician Army had been the principal army of the western Ukrainian national movement. After reverses in the war with Poland in summer 1919, it withdrew across the Zbruch and joined operations with the Ukrainian People’s Republic. Myron Tarnavsky held senior command from July. Supply and medical shortages weakened the army in autumn. The scenario marks its sector around Vinnytsia after its movement into the war in Podolia and towards the Dnieper."
+      },
+      "places": [
+        {
+          "zh": "文尼察",
+          "en": "Vinnytsia",
+          "lon": 28.4687,
+          "lat": 49.2322
+        },
+        {
+          "zh": "卡缅涅茨-波多利斯基（友军方面）",
+          "en": "Kamianets-Podilskyi (allied sector)",
+          "lon": 26.5809,
+          "lat": 48.6843
+        }
+      ]
+    },
+    "YDNC": {
+      "kind": {
+        "zh": "白军独立军队",
+        "en": "White independent army"
+      },
+      "heading": {
+        "zh": "通向彼得格勒的西南道路",
+        "en": "The southwestern road to Petrograd"
+      },
+      "body": {
+        "zh": "尼古拉·尤登尼奇的西北军在爱沙尼亚方向整补后，于 1919 年 10 月再次发动攻势，目标是夺取彼得格勒。白军沿亚姆堡、加特契纳方向逼近城区，铁路和道路成为推进轴线。10 月 15 日苏维埃中央决定固守彼得格勒。加特契纳是剧本的定位地点之一，城镇控制在这几天内迅速变动。",
+        "en": "After regrouping on the Estonian side, Nikolai Yudenich’s North-Western Army launched a renewed offensive in October 1919 with Petrograd as its objective. White forces approached along the Yamburg and Gatchina directions, using the roads and railways. On 15 October the Soviet leadership resolved to defend the city. Gatchina is a location for reading the scenario, amid rapidly shifting control of nearby towns."
+      },
+      "places": [
+        {
+          "zh": "加特契纳（攻势方向）",
+          "en": "Gatchina (offensive direction)",
+          "lon": 30.1283,
+          "lat": 59.5764
+        },
+        {
+          "zh": "亚姆堡（今金吉谢普）",
+          "en": "Yamburg (Kingisepp)",
+          "lon": 28.6141,
+          "lat": 59.3763
+        },
+        {
+          "zh": "彼得格勒（攻势目标）",
+          "en": "Petrograd (offensive objective)",
+          "lon": 30.3141,
+          "lat": 59.9386
+        }
+      ]
+    },
+    "ZBAI": {
+      "kind": {
+        "zh": "哥萨克地方军队",
+        "en": "Cossack regional army"
+      },
+      "heading": {
+        "zh": "赤塔与外贝加尔铁路",
+        "en": "Chita and the Transbaikal railway"
+      },
+      "body": {
+        "zh": "格里戈里·谢苗诺夫以外贝加尔为势力基础，有日本军事干涉力量的支持。他的部队在赤塔一带掌握铁路与交通要地，同鄂木斯克中央白军的关系却并非简单服从。通往贝加尔湖及满洲里方向的列车把地方势力、外国驻军与西伯利亚战事联在一起。",
+        "en": "Grigory Semyonov built his power in Transbaikal with support from the Japanese intervention. His forces controlled important transport points around Chita, while relations with Kolchak’s government in Omsk were frequently difficult. The rail routes towards Lake Baikal and Manchuria linked regional armed leaders, foreign troops and the wider Siberian campaign."
+      },
+      "places": [
+        {
+          "zh": "赤塔",
+          "en": "Chita",
+          "lon": 113.4917,
+          "lat": 52.0431
+        },
+        {
+          "zh": "满洲里（铁路口岸）",
+          "en": "Manzhouli (railway crossing)",
+          "lon": 117.4333,
+          "lat": 49.6
+        }
+      ]
+    }
+  }
+}

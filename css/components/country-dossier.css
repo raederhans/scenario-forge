@@ -115,12 +115,42 @@ dialog.country-dossier-overlay::backdrop {
   margin-top: 12px;
 }
 
-.cd-facts span {
+.cd-facts > * {
   padding: 4px 10px;
   background: color-mix(in srgb, var(--surface-app) 88%, transparent);
   border: 1px solid var(--cd-line);
   border-left: 3px solid var(--cd-nation);
 }
+
+.country-dossier.cd-briefing-dialog { width: min(720px, 100%); }
+.cd-briefing-dialog .cd-heading { max-width: 68%; }
+.cd-briefing-dialog .cd-heading h2 { font-size: clamp(20px, 3vw, 26px); line-height: 1.3; }
+.cd-briefing {
+  border-top: 1px solid var(--cd-line);
+  padding: 22px 26px 28px;
+  line-height: 1.75;
+}
+.cd-briefing h3 { font: 600 var(--type-dialog-title)/1.4 var(--font-brand); }
+.cd-briefing .cd-opening-summary { line-height: 1.8; }
+.cd-briefing > button { justify-self: start; }
+.cd-places { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cd-places small { margin-right: 4px; }
+.cd-locate {
+  cursor: pointer;
+  font: inherit;
+  color: var(--cd-brass);
+  text-decoration: underline;
+  text-decoration-color: var(--line-brass);
+  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.cd-places .cd-locate {
+  padding: 4px 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--cd-line);
+}
+.cd-locate:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+.cd-locate:focus-visible { outline: 2px solid var(--cd-brass); outline-offset: 2px; }
 
 .cd-close {
   position: absolute;
@@ -859,7 +889,7 @@ dialog.country-dossier-overlay::backdrop {
     font-size: 12px;
   }
 
-  .cd-facts span {
+  .cd-facts > * {
     padding: 2px 7px;
   }
 

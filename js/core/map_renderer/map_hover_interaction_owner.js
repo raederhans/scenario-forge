@@ -192,7 +192,8 @@ export function createMapHoverInteractionOwner({ state = {}, surfaceHost, consta
     // DOM currentTarget is cleared after dispatch. The hit path supplies its
     // own SVG target to d3.pointer, so retain only stable event coordinates.
     pendingPointer = { clientX: event.clientX, clientY: event.clientY,
-      pageX: event.pageX, pageY: event.pageY, shiftKey: event.shiftKey };
+      pageX: event.pageX, pageY: event.pageY, shiftKey: event.shiftKey,
+      ctrlKey: event.ctrlKey, metaKey: event.metaKey, altKey: event.altKey };
     if (hoverHitFrame) return;
     hoverHitFrame = scheduleFrame(() => {
       hoverHitFrame = null;
@@ -380,9 +381,14 @@ export function createMapHoverInteractionOwner({ state = {}, surfaceHost, consta
       return createSummary({ branch: "facility-blocked-underlying", hit, cursor });
     }
 
-    const hoveredCityEntry = getterApi.getHoveredCityTooltipEntry(event, hit);
+    const hoveredCityEntry = getterApi.getHoveredCityTooltipEntry(event, hit, getters.canInspectCity);
     if (hoveredCityEntry?.tooltipText) {
-      return queueVisibleTooltip(event, hoveredCityEntry.tooltipText, "city-tooltip", hit, cursor);
+      const cityCursor = hoveredCityEntry.opensDossier ? "pointer" : cursor;
+      if (hoveredCityEntry.opensDossier) setMapInteractionCursor(cityCursor);
+      const hint = hoveredCityEntry.opensDossier
+        ? (state.currentLanguage === "zh" ? "\n点击城市标记查看档案" : "\nClick the city marker for details")
+        : "";
+      return queueVisibleTooltip(event, hoveredCityEntry.tooltipText + hint, "city-tooltip", hit, cityCursor);
     }
 
     const feature = hit.id ? getterApi.getFeatureForHit(hit) : null;

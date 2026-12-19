@@ -3,13 +3,33 @@ import { callRuntimeHook } from "../../core/state/index.js";
 import { setAppearanceVisibilityState } from "../../core/state/actions/appearance_visibility_actions.js";
 import { focusGeoBounds } from "../../core/map_renderer/public.js";
 
-const labels = {
+export const atlantropaLayerLabels = {
   oldCoast: ["工程前海岸线", "Pre-project coastline"],
   hydrology: ["退海后水系", "Post-drainage rivers"],
   settlements: ["新城与交通", "Towns and connections"],
   landUse: ["围垦与盐碱地", "Reclamation and salt flats"],
   engineering: ["水利设施", "Waterworks"],
 };
+
+// The layer panel and the tour's explicit "apply" action must agree about
+// upstream river visibility. Merely previewing a tour never calls this.
+export function setAtlantropaLayers(state, layers, { documentRef = document, changedLayer } = {}) {
+  if (state.activeScenarioId !== "tno_1962") return false;
+  const next = normalizeAtlantropaLayers(layers);
+  const changed = geographyKeys.some(key => !!next[key] !== !!state.atlantropaLayers?.[key]);
+  const enableRivers = (!changedLayer || changedLayer === "hydrology") && !!next.hydrology && !state.showRivers;
+  const enableCoast = state.showScenarioAtlantropa === false && Object.keys(next).length > 0;
+  if (!changed && !enableRivers && !enableCoast) return false;
+  if (enableCoast) setAppearanceVisibilityState(state, "showScenarioAtlantropa", true);
+  state.atlantropaLayers = next;
+  if (enableRivers) {
+    setAppearanceVisibilityState(state, "showRivers", true);
+    const rivers = documentRef.getElementById("toggleRivers");
+    if (rivers) rivers.checked = true;
+    void callRuntimeHook(state, "ensureContextLayerDataFn", "rivers", { reason: "toolbar-toggle", renderNow: true });
+  }
+  return true;
+}
 
 export function createAtlantropaControls(state, renderDirty, documentRef = document) {
   const host = documentRef.getElementById("atlantropaGeography");
@@ -38,29 +58,26 @@ export function createAtlantropaControls(state, renderDirty, documentRef = docum
     stack.append(label);
     input.addEventListener("change", async () => {
       const checked = input.checked;
-      const manifest = state.activeScenarioManifest;
+      const { activeScenarioManifest, projectFileBinding, sceneGeneration } = state;
+      const current = () => state.activeScenarioId === "tno_1962" && !state.scenarioApplyInFlight
+        && state.activeScenarioManifest === activeScenarioManifest && state.projectFileBinding === projectFileBinding
+        && state.sceneGeneration === sceneGeneration && state.showScenarioAtlantropa !== false;
       message.textContent = "";
-      if (checked) {
+      let failed = false;
+      if (checked && current()) {
         input.disabled = true;
-        try {
-          await loadAtlantropaGeography();
-        } catch {
-          input.checked = false;
-          message.textContent = local(["图层加载失败，请重试。", "Layer unavailable. Try again."]);
-          return;
-        } finally {
-          input.disabled = false;
-        }
+        try { await loadAtlantropaGeography(); }
+        catch { failed = true; }
+        finally { input.disabled = false; }
       }
-      if (state.activeScenarioId !== "tno_1962" || manifest !== state.activeScenarioManifest) return;
-      state.atlantropaLayers = normalizeAtlantropaLayers({ ...state.atlantropaLayers, [key]: checked });
-      if (key === "hydrology" && checked && !state.showRivers) {
-        setAppearanceVisibilityState(state, "showRivers", true);
-        const rivers = documentRef.getElementById("toggleRivers");
-        if (rivers) rivers.checked = true;
-        void callRuntimeHook(state, "ensureContextLayerDataFn", "rivers", { reason: "toolbar-toggle", renderNow: true });
+      if (!current() || failed) {
+        input.checked = !!state.atlantropaLayers?.[key];
+        if (current()) message.textContent = local(["图层加载失败，请重试。", "Layer unavailable. Try again."]);
+        return;
       }
-      renderDirty("atlantropa-geography");
+      if (setAtlantropaLayers(state, { ...state.atlantropaLayers, [key]: checked }, { documentRef, changedLayer: key })) {
+        renderDirty("atlantropa-geography");
+      }
     });
     return { key, input, text };
   });
@@ -72,7 +89,7 @@ export function createAtlantropaControls(state, renderDirty, documentRef = docum
     title.textContent = local(["亚特兰托帕 · 地理推演", "Atlantropa · geographic scenario"]);
     focus.textContent = local(["定位北亚得里亚海", "Locate the northern Adriatic"]);
     for (const { key, input, text } of toggles) {
-      text.textContent = local(labels[key]);
+      text.textContent = local(atlantropaLayerLabels[key]);
       if (!input.disabled) input.checked = !!state.atlantropaLayers?.[key];
     }
   };

@@ -22,7 +22,7 @@ import { resolveDataUrl, isExternalDataUrl } from "../../core/data_base_url.js";
 import {
   COUNTRY_PROFILE_SCENARIOS, getCountryProfileImagePath, getUnificationFlag,
   getEffectiveLeader, getLoadedCountryLibrary, loadCountryLibrary,
-  getLoadedCountryProfiles, getRulingParty, loadCountryProfiles, setDataImageSource,
+  getLoadedCountryProfiles, getRulingParty, hasOpeningBriefing, loadCountryProfiles, setDataImageSource,
 } from "../../core/country_profiles.js";
 import { clearInspectorSelectionState, selectInspectorCountryState } from "../../core/state/actions/editor_input_actions.js";
 import { createUiIcon, setUiIcon } from "../components/ui_icons.js";
@@ -912,6 +912,7 @@ export function createCountryInspectorController({
 
   const getCountryProfile = (code) => {
     const scenarioId = runtimeState.activeScenarioId;
+    if (hasOpeningBriefing(runtimeState, code)) return { scenarioId, code, profile: null };
     if (!COUNTRY_PROFILE_SCENARIOS.includes(scenarioId)) return null;
     const doc = getLoadedCountryProfiles(scenarioId);
     if (!doc) {
@@ -973,8 +974,9 @@ export function createCountryInspectorController({
     }
     const more = document.createElement("span");
     more.className = "country-dossier-card-more";
-    more.textContent = `${t("Country details", "ui")} ›`;
+    more.textContent = `${profile ? t("Country details", "ui") : t("Opening briefing", "ui")} ›`;
     copy.appendChild(more);
+    if (!profile) return;
     const effective = getEffectiveLeader(profile, runtimeState.countryProfileOverrides, code, library);
     const leaderPath = getCountryProfileImagePath(scenarioId, effective.portrait);
     if (leaderPath) {
@@ -1006,7 +1008,7 @@ export function createCountryInspectorController({
       || getFlagTierUrl(identity, "full", { allowPreferredFallback: false })
       || getFlagTierUrl(identity, "small");
     const flagUrl = getUnificationFlag(runtimeState, countryState.code) || (!identity?.flag?.preferredVariantKey
-      && getCountryProfileImagePath(dossier?.scenarioId, dossier?.profile.flag)) || hgoFlagUrl;
+      && getCountryProfileImagePath(dossier?.scenarioId, dossier?.profile?.flag)) || hgoFlagUrl;
     if (flagUrl) {
       const flag = document.createElement("img");
       flag.className = "hgo-identity-detail-flag";
@@ -1076,7 +1078,7 @@ export function createCountryInspectorController({
       const options = [
         ...(hasBaseFlag ? [{
           key: "",
-          label: t(dossier?.profile.flag ? "Scenario default" : "Base flag", "ui"),
+          label: t(dossier?.profile?.flag ? "Scenario default" : "Base flag", "ui"),
         }] : []),
         ...variants.map((variant) => ({
           key: variant.key,

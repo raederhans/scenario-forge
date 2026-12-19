@@ -57,6 +57,7 @@ import { showAppDialog } from "./components/app_dialog.js";
 import { createUiSurfaceUrlState } from "./ui_surface_url_state.js";
 import { loadPublicSampleProjectIntoRuntime } from "../core/sample_project_import_workflow.js";
 import { loadPublicSampleProjectList } from "../core/sample_project_registry.js";
+import { startAtlantropaTour } from "./scenario_intro_card.js";
 import {
   applyDialogContract,
   createFocusReturnRegistry,
@@ -851,6 +852,11 @@ function initToolbar({ render } = {}) {
     titleNode: scenarioGuideSampleProjectTitle,
     bodyNode: scenarioGuideSampleProjectBody,
     recommendationNode: scenarioGuideSampleProjectRecommendation,
+    tourButton: document.getElementById("scenarioGuideTourBtn"),
+    onTour: () => {
+      closeScenarioGuidePopover({ restoreFocus: false });
+      startAtlantropaTour(document.getElementById("scenarioGuideBtn"));
+    },
     openExportButton: scenarioGuideSampleProjectOpenExportBtn,
     downloadOriginalLink: scenarioGuideSampleProjectDownloadOriginalLink,
     continueButton: scenarioGuideSampleProjectContinueBtn,

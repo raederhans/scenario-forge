@@ -158,6 +158,13 @@ test("preview includes only real changes, stays out of saves and matches a mixed
   const preview = previewTerritoryTransfer(ids, options);
   assert.deepEqual(preview, {
     tag: "FRA", color: "#111155", featureIds: ["c", "a"], changed: 2, skipped: 2,
+    breakdown: {
+      changes: [{ owner: "GER", featureIds: ["a", "c"] }],
+      unchanged: [
+        { reason: "already-owned", featureIds: ["b"] },
+        { reason: "unavailable", featureIds: ["missing"] },
+      ],
+    },
   });
   assert.deepEqual(getTerritoryIds("FRA", { entries }), ["b"]);
   assert.deepEqual(FileManager.buildProjectPayload({ ...state, styleConfig: {} }).visualOverrides, { a: "#557799" });
@@ -172,6 +179,56 @@ test("preview includes only real changes, stays out of saves and matches a mixed
   assert.equal(state.historyPast.length, 1);
   assert.ok(undoHistory());
   assert.deepEqual(state.visualOverrides, { a: "#557799" });
+});
+
+test("transfer details use current ownership and account for every selected parcel exactly once", t => {
+  const { entries } = prepare(t);
+  entries.push({ id: "d", feature: feature("d") }, { id: "e", feature: feature("e") },
+    { id: "f", feature: feature("f"), selectable: false });
+  state.scenarioBaselineOwnersByFeatureId = Object.freeze({ a: "FRA", b: "ITA", c: "GER", d: "FRA" });
+  state.visualOverrides = { a: "#88bb99", d: "#557799" };
+  state.onlyUnpainted = true;
+  const ids = ["a", "b", "c", "d", "e", "f", "missing", "c"];
+  const preview = previewTerritoryTransfer(ids, { tag: "GER", entries });
+  assert.deepEqual(preview.breakdown, {
+    changes: [
+      { owner: "ITA", featureIds: ["b"] },
+      { owner: "", featureIds: ["e"] },
+    ],
+    unchanged: [
+      { reason: "protected", featureIds: ["a"] },
+      { reason: "already-owned", featureIds: ["c", "d"] },
+      { reason: "unavailable", featureIds: ["f", "missing"] },
+    ],
+  });
+  assert.deepEqual(preview.featureIds, ["b", "e"]);
+  assert.equal(preview.changed + preview.skipped, new Set(ids).size);
+  const unchanged = previewTerritoryTransfer(["a", "c", "f"], { tag: "GER", entries });
+  assert.equal(unchanged.changed, 0);
+  assert.equal(unchanged.skipped, 3);
+  assert.equal(unchanged.breakdown.unchanged.length, 3);
+  state.onlyUnpainted = false;
+  const unprotected = previewTerritoryTransfer(["a", "b"], { tag: "GER", entries });
+  assert.deepEqual(unprotected.breakdown.changes, [{ owner: "ITA", featureIds: ["a", "b"] }]);
+});
+
+test("a changed owner or skip reason invalidates confirmation even when the changed parcel set is identical", t => {
+  const { entries, calls } = prepare(t);
+  state.onlyUnpainted = true;
+  state.visualOverrides = { c: "#88bb99" };
+  const ids = ["a", "b", "c"];
+  const options = { tag: "GER", entries };
+  const preview = previewTerritoryTransfer(ids, options);
+  assert.deepEqual(preview.featureIds, ["a", "b"]);
+  const commit = () => applyTerritoryEdit(ids, { ...options, action: "transfer", preview });
+  state.scenarioBaselineOwnersByFeatureId = Object.freeze({ a: "ITA", b: "FRA", c: "GER" });
+  assert.equal(commit().error, "stale");
+  state.scenarioBaselineOwnersByFeatureId = Object.freeze({ a: "FRA", b: "FRA", c: "GER" });
+  state.visualOverrides = {};
+  assert.equal(commit().error, "stale");
+  assert.equal(state.historyPast.length, 0);
+  assert.equal(calls.length, 0);
+  assert.equal(state.dirtyRevision, 0);
 });
 
 test("changed protection, destination, colors and same-size selections require a fresh preview", t => {

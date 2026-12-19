@@ -371,8 +371,8 @@ export function createLabelsRuntime({
     return !!hostFeatureId && hostFeatureId === String(hit?.id || "").trim();
   }
 
-  function getHoveredCityTooltipEntry(event, hit) {
-    return getCityPointsRenderOwner().getHoveredCityTooltipEntry(event, hit);
+  function getHoveredCityTooltipEntry(event, hit, canInspectCity) {
+    return getCityPointsRenderOwner().getHoveredCityTooltipEntry(event, hit, canInspectCity);
   }
 
   function drawCityPointsLayer(k, { interactive = false } = {}) {
@@ -768,6 +768,7 @@ export function createLabelsRuntime({
     getEffectiveUrbanMode,
     buildCityRevealPlan,
     getCityDisplayLabel,
+    getCityScenarioDisplayLabel: feature => getCityLabelTextModel().getCityScenarioDisplayLabel(feature),
     getCityVisualCapitalState,
     getCityLabelRenderStyle,
     getCityMarkerRenderStyle,
@@ -808,6 +809,8 @@ export function createLabelsRuntime({
     getFeatureGeoCentroid,
     getHoveredCityEntryFromEvent,
     getHoveredCityTooltipEntry,
+    getClickedCityEntryFromEvent: event => getCityPointsRenderOwner().getClickedCityEntryFromEvent(event),
+    isCapitalVisible,
     drawCityPointsLayer,
     prepareCityPointsPass,
     prepareLabelsPass,

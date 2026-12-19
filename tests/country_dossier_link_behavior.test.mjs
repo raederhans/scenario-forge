@@ -211,6 +211,56 @@ test("球面打开完整档案，保留已调整的政策档位，退出回到�
   doc.querySelector(".cd-close").click();
 });
 
+test("简报加载失败可以重试，关闭后返回的请求不会把弹窗重新打开", async context => {
+  const { doc, host, trigger } = nativeDossierHarness(context, "rcw_1919");
+  state.scenarioCountriesByTag = readJson(new URL("../data/scenarios/rcw_1919/countries.json", import.meta.url)).countries;
+  const fixture = readJson(new URL("../data/country_profiles/v1/rcw_1919.briefings.json", import.meta.url));
+  let finish;
+  const retry = new Promise(resolve => { finish = resolve; });
+  let first = true;
+  context.mock.method(console, "warn", () => {});
+  const fetch = context.mock.method(globalThis, "fetch", async () => {
+    if (first) { first = false; return { ok: false, status: 503 }; }
+    return retry;
+  });
+  const opening = await openCountryDossierForCode("SOV", { host, trigger });
+  const again = doc.querySelector(".cd-briefing").querySelector("button");
+  assert.equal(again.textContent, "重试");
+  again.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(fetch.mock.callCount(), 2);
+  assert.equal(again.disabled, true);
+  opening.close();
+  finish({ ok: true, json: async () => fixture });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(doc.querySelector(".country-dossier-overlay"), null);
+  assert.equal(doc.activeElement, trigger);
+});
+
+test("1919 军队档案显示简报，不显示政府、首都或编辑器，地球仪内只显示地名", async context => {
+  const { doc, host, trigger } = nativeDossierHarness(context, "rcw_1919");
+  const fixture = readJson(new URL("../data/country_profiles/v1/rcw_1919.briefings.json", import.meta.url));
+  state.scenarioCountriesByTag = readJson(new URL("../data/scenarios/rcw_1919/countries.json", import.meta.url)).countries;
+  context.mock.method(globalThis, "fetch", async () => ({ ok: true, json: async () => fixture }));
+  const army = fixture.countries.VOLR;
+  const globe = await openCountryDossierForCode("VOLR", { host, trigger, capitalName: "司令部" });
+  const facts = doc.querySelector(".cd-facts").children.map(item => item.textContent);
+  assert.ok(facts.includes(army.kind.zh));
+  assert.ok(!facts.some(fact => /首都|司令部|当前政体/.test(fact)));
+  assert.equal(doc.querySelector(".cd-opening-summary").textContent, army.body.zh);
+  assert.equal(doc.querySelector(".cd-tabs"), null);
+  assert.equal(doc.querySelector(".cd-locate"), null);
+  assert.equal(doc.querySelector(".cd-places").children[1].textContent, army.places[0].zh);
+  globe.close();
+  host.close();
+  state.currentLanguage = "en";
+  const flat = await openCountryDossierForCode("VOLR");
+  assert.equal(doc.querySelector(".cd-opening-summary").textContent, army.body.en);
+  assert.equal(doc.querySelectorAll(".cd-locate").length, army.places.length);
+  assert.equal(doc.querySelector(".cd-locate").textContent, army.places[0].en);
+  flat.close();
+});
+
 test("缺少完整档案时显示国家名称和基础国情，点击结束后不会打开过期档案", async (context) => {
   const { doc, host, trigger } = nativeDossierHarness(context, "rcw_1919");
   state.scenarioCountriesByTag = {

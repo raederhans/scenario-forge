@@ -363,10 +363,10 @@
       "geo_entry_count": 73431,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "9e0b6f0ed6591da3e58ae34d23f486718ae343bcf7a2574a9fdcb861976fdd1e",
-      "size_bytes": 8685710,
+      "sha256": "1bbb217114bbad4d1089b518f9550eee2f07d6db5fdf5634ed251925bdeff9f1",
+      "size_bytes": 8710616,
       "type": "locales",
-      "ui_entry_count": 3625
+      "ui_entry_count": 3851
     },
     "marine_regions.refined.source.geojson": {
       "artifact_class": "derived",
@@ -633,8 +633,8 @@
       "artifact_class": "manual",
       "owner": "data/runtime_asset_registry.json",
       "description": "Manual runtime asset registry shared by JS resolvers and build manifest generation.",
-      "size_bytes": 395505,
-      "sha256": "a9ae317893ddce762e0965edd2e5c387ee095959d9aed083200c861fe5a0cb9d"
+      "size_bytes": 395753,
+      "sha256": "690d146b03d7c23e29936eab81a942bed031eaf97e1c6b8bf680e6343f457506"
     },
     "thematic_layers/index.json": {
       "role": "thematic_layer_catalog",
@@ -7875,6 +7875,11 @@
         "url": "data/country_profiles/v1/tno_1962.json",
         "role": "country_profiles",
         "description": "Opening leaders, parties, cabinets and policies shown in the country dossier."
+      },
+      "country_briefings_rcw_1919": {
+        "url": "data/country_profiles/v1/rcw_1919.briefings.json",
+        "role": "country_briefings",
+        "description": "Bilingual opening briefings and map locations for the Russian Civil War scenario."
       },
       "country_leaders_hoi4_1936": {
         "url": "data/country_profiles/v1/hoi4_1936.leaders.json",

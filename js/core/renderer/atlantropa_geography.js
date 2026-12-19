@@ -12,10 +12,10 @@ const INK = "#493b30";
 const WATER_INK = "#184d71";
 const PAPER = "#fff7df";
 
-function labelPoints(context, entries, k, language) {
+function labelPoints(context, entries, k, language, reserved = []) {
   // Reserve every symbol before placing any text. Coordinates here are in
   // CSS pixels relative to the projected origin, independent of pan and DPR.
-  const boxes = [];
+  const boxes = reserved.map(([x, y]) => [x - 16, y - 16, x + 16, y + 16]);
   for (const { x, y, symbol } of entries) {
     if (symbol) boxes.push([x - 4, y - 4, x + 4, y + 4]);
   }
@@ -30,13 +30,15 @@ function labelPoints(context, entries, k, language) {
     const name = props.name?.[language] || props.name?.en;
     if (!name) continue;
     const water = props.layer === "hydrology";
-    const size = symbol || water ? 11 : 10;
+    const size = (symbol || water ? 11 : 10) + (reserved.length ? 1 : 0);
     context.font = water
       ? 'italic 12px Georgia, "Noto Serif SC", serif'
       : `500 ${size}px "Inter", "Microsoft YaHei", sans-serif`;
     const hw = context.measureText(name).width / 2 + 2;
     // The old city label sits immediately west of the new settlement.
-    const offsets = props.id === "new_venice" ? [[hw + 5, -16], [0, -18], [hw + 5, 16]]
+    const offsets = props.insetReference ? [[-hw - 7, -7], [-hw - 7, 8], [0, -15]]
+      : symbol && reserved.length ? [[hw + 18, 0], [-hw - 18, 0], [0, -26], [0, 26]]
+      : props.id === "new_venice" ? [[hw + 5, -16], [0, -18], [hw + 5, 16]]
       : symbol ? [[hw + 5, 0], [-hw - 5, 0], [0, -13], [0, 13]] : [[0, 0]];
     for (const [dx, dy] of offsets) {
       const cx = x + dx;
@@ -53,7 +55,7 @@ function labelPoints(context, entries, k, language) {
 }
 
 export function drawAtlantropaGeography({
-  context, projection, pathCanvas, k = 1, data, layers, language, riverStyle,
+  context, projection, pathCanvas, k = 1, data, layers, language, riverStyle, inset,
 }) {
   if (!context || !pathCanvas || !projection || !data?.features?.length || !(k > 0)) return;
   const enabled = LAYER_ORDER.filter(layer => layers?.[layer]);
@@ -103,15 +105,19 @@ export function drawAtlantropaGeography({
           label(props.anchor, props, 25);
         } else if (kind === "coast") {
           stroke("#fff5db92", 2.1, [4, 3]);
-          stroke("#574331da", 1, [4, 3]);
+          if (inset) stroke("#ab5032", 1.65, [5, 4]);
+          else stroke("#574331da", 1, [4, 3]);
         } else if (kind === "lake") {
           context.fillStyle = "#509abd45";
           context.fill();
           stroke(WATER_INK, 0.8);
           label(props.anchor, props, 12);
         } else if (kind === "rail") {
-          stroke(PAPER, 2.2);
-          stroke(INK, 1.2, [4, 2]);
+          stroke(PAPER, inset ? 3 : 2.2);
+          if (inset) {
+            stroke(INK, 1.6);
+            stroke(PAPER, 0.7, [1, 4]);
+          } else stroke(INK, 1.2, [4, 2]);
         } else if (kind === "levee") {
           stroke(INK, 1.8);
           stroke(PAPER, 0.8, [2, 3]);
@@ -119,16 +125,28 @@ export function drawAtlantropaGeography({
           const width = kind === "river" ? riverWidth : riverWidth * 0.82;
           stroke(riverStyle?.outlineColor || "#e2efff", width + 0.45);
           stroke(water, width);
+          if (inset && (props.id === "po" || props.id === "adige")) {
+            label(feature.geometry.coordinates[0], { ...props, insetReference: true }, 12);
+          }
         }
       }
     }
     // Render point symbols last so track endpoints cannot obscure them.
+    const reserved = [];
+    if (inset && layers.settlements) label(inset.venice, {
+      name: { en: "Venice", zh: "威尼斯" }, kind: "town", insetReference: true,
+    }, 12, true);
     for (const feature of data.features) {
       const props = feature.properties;
-      if (!layers[props?.layer] || feature.geometry.type !== "Point") continue;
+      if (feature.geometry.type !== "Point") continue;
+      if (inset?.pins.includes(props?.id)) {
+        const point = projection(feature.geometry.coordinates);
+        if (point) reserved.push(point.map(value => value * k));
+      }
+      if (!layers[props?.layer]) continue;
       label(feature.geometry.coordinates, props, props.kind === "town" ? 12 : 20, true);
     }
-    if (k >= 12 && labels.length) labelPoints(context, labels, k, language);
+    if (k >= 12 && labels.length) labelPoints(context, labels, k, language, reserved);
   } finally {
     context.restore();
   }

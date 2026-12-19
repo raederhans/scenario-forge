@@ -67,6 +67,14 @@ def load_notes(scenario, countries, candidates):
         for key, entry in notes[section].items():
             if key not in known or not all(entry.get(lang, "").strip() for lang in ("zh", "en")):
                 raise ValueError(f"Invalid {scenario} {section} entry: {key}")
+    for tag, places in notes.get("places", {}).items():
+        if tag not in countries or not isinstance(places, list) or not places:
+            raise ValueError(f"Invalid {scenario} story locations: {tag}")
+        for place in places:
+            if not (all(isinstance(place.get(lang), str) and place[lang].strip() for lang in ("zh", "en"))
+                    and type(place.get("lon")) in (int, float) and -180 <= place["lon"] <= 180
+                    and type(place.get("lat")) in (int, float) and -90 <= place["lat"] <= 90):
+                raise ValueError(f"Invalid {scenario} story location for {tag}: {place}")
     return notes
 
 

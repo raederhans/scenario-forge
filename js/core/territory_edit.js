@@ -129,7 +129,7 @@ function transferTarget(tag) {
 
 // Resolve eligibility once for both the preview and the final command. A
 // transfer back to the original country can include erasures as well as fills.
-function planTerritoryEdit(ids, { action, tag, color = state.selectedColor, entries }) {
+function planTerritoryEdit(ids, { action, tag, color = state.selectedColor, entries, includeBreakdown = false }) {
   const targets = new Set(Array.from(ids || [], text).filter(Boolean));
   const reject = error => ({ changed: 0, skipped: targets.size, featureIds: [], error });
   if (state.bootBlocking || state.startupReadonly || state.scenarioApplyInFlight) return reject("busy");
@@ -143,38 +143,83 @@ function planTerritoryEdit(ids, { action, tag, color = state.selectedColor, entr
   } else if (action !== "reset") return reject("action");
 
   const paint = [], reset = [];
+  const changes = includeBreakdown ? new Map() : null;
+  const unchanged = includeBreakdown ? new Map() : null;
+  function record(groups, key, id) {
+    if (!groups) return;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(id);
+  }
   const overrides = state.visualOverrides || {};
   for (const id of targets) {
     const feature = lookupFeature(id, entries);
-    if (!canEditTerritory(id, feature)) continue;
+    if (!canEditTerritory(id, feature)) {
+      record(unchanged, "unavailable", id);
+      continue;
+    }
+    const owner = action === "transfer" ? getTerritoryOwner(id, feature) : "";
+    if (action === "transfer" && owner === tag) {
+      record(unchanged, "already-owned", id);
+      continue;
+    }
     const edited = Object.hasOwn(overrides, id);
-    if (action !== "reset" && edited && state.onlyUnpainted) continue;
-    if (action === "transfer" && getTerritoryOwner(id, feature) === tag) continue;
+    if (action !== "reset" && edited && state.onlyUnpainted) {
+      record(unchanged, "protected", id);
+      continue;
+    }
     // A return to the original country follows its future palette changes.
+    let changed = false;
     if (action === "reset" || (action === "transfer" && reference.getBaseGroupCode(feature) === tag)) {
-      if (edited) reset.push(id);
-    } else if (!edited || normalizeHexColor(overrides[id]) !== color) paint.push(id);
+      if (edited) {
+        reset.push(id);
+        changed = true;
+      }
+    } else if (!edited || normalizeHexColor(overrides[id]) !== color) {
+      paint.push(id);
+      changed = true;
+    }
+    if (changed) record(changes, owner, id);
+    else record(unchanged, "no-change", id);
   }
   const featureIds = paint.concat(reset);
-  return { paint, reset, color, featureIds, skipped: targets.size - featureIds.length };
+  const breakdown = includeBreakdown ? {
+    changes: [...changes].map(([owner, featureIds]) => ({ owner, featureIds })),
+    unchanged: [...unchanged].map(([reason, featureIds]) => ({ reason, featureIds })),
+  } : undefined;
+  return { paint, reset, color, featureIds, skipped: targets.size - featureIds.length, breakdown };
 }
 
 export function previewTerritoryTransfer(ids, { tag, entries } = {}) {
-  const plan = planTerritoryEdit(ids, { action: "transfer", tag, entries });
+  const plan = planTerritoryEdit(ids, { action: "transfer", tag, entries, includeBreakdown: true });
   if (plan.error) return plan;
-  const { color, featureIds, skipped } = plan;
-  return { tag, color, featureIds, changed: featureIds.length, skipped };
+  const { color, featureIds, skipped, breakdown } = plan;
+  return { tag, color, featureIds, changed: featureIds.length, skipped, breakdown };
+}
+
+function sameIds(left, right) {
+  return left?.length === right.length && right.every((id, index) => id === left[index]);
+}
+
+function sameBreakdown(before, after) {
+  return ["changes", "unchanged"].every(key => {
+    const left = before[key], right = after[key];
+    return left?.length === right.length && right.every((group, index) => {
+      const previous = left[index];
+      return previous.owner === group.owner && previous.reason === group.reason && sameIds(previous.featureIds, group.featureIds);
+    });
+  });
 }
 
 // Revalidate when confirming. Another tool may have changed the palette or
 // protected some of the parcels while the preview was open.
 export function applyTerritoryEdit(ids, options = {}) {
   const { action, tag, preview } = options;
-  const plan = planTerritoryEdit(ids, options);
+  const plan = planTerritoryEdit(ids, { ...options, includeBreakdown: action === "transfer" && !!preview?.breakdown });
   if (plan.error) return plan;
   const { paint, reset, color, featureIds, skipped } = plan;
   if (action === "transfer" && preview && (preview.tag !== tag || preview.color !== color
-    || preview.featureIds.length !== featureIds.length || featureIds.some((id, i) => id !== preview.featureIds[i]))) {
+    || !sameIds(preview.featureIds, featureIds) || preview.skipped !== skipped
+    || (preview.breakdown && !sameBreakdown(preview.breakdown, plan.breakdown)))) {
     return { changed: 0, skipped: featureIds.length + skipped, featureIds: [], error: "stale" };
   }
   const kind = action === "reset" ? "erase-feature-color" : action === "transfer" ? "scenario-country-visual-fill" : "fill-feature-color";

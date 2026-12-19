@@ -59,11 +59,15 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
   const rings = [];
   let shape = "";
   let mode = "", lastHit = null, sampling = false, busy = false, message = "", error = false;
+  let transferPlan = null, previewFocus = null;
   let regions = [], regionRequest = 0, regionSources, regionId = "";
   let dossierRequest = 0;
   let language = state.currentLanguage;
   let countries = getDevSelectionCountryOptions();
-  const buildPanel = initialColor => createTerritoryPanel({ mount, countries, globe, initialColor, onAction: action });
+  const buildPanel = initialColor => createTerritoryPanel({
+    mount, countries, globe, initialColor, onAction: action,
+    getCountryColor: tag => state.sovereignBaseColors?.[tag],
+  });
   let panel = buildPanel(state.selectedColor || "#6684a0");
   const isCurrent = () => !signal.aborted && activeScenarioId === state.activeScenarioId
     && sceneGeneration === state.sceneGeneration;
@@ -74,6 +78,7 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
   });
   const api = {
     ids: [], preview: null, add, pick, close, escape, open, dispose, action,
+    cancelPendingDossier() { dossierRequest++; },
     get mode() { return mode; }, get busy() { return busy; },
     get selectionShape() { return mode === "edit" && !sampling && !busy ? shape : ""; },
     get sampling() { return sampling; },
@@ -112,11 +117,11 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
     trigger.setAttribute("aria-expanded", String(!!mode));
     if (api.selectionShape) focus.dataset.selectionShape = api.selectionShape;
     else delete focus.dataset.selectionShape;
-    onMode?.(mode, !!api.preview, api.selectionShape);
+    onMode?.(mode, !!transferPlan, api.selectionShape);
     panel.render({
       mode, hit: describeTerritory(lastHit), sampling, busy, message, error,
       shape, ringSize: rings.at(-1)?.length,
-      regions, selected, preview: api.preview,
+      regions, selected, preview: transferPlan, focusKey: previewFocus?.key,
       canUndo: ownEdits.has(getLatestHistoryEntry()), canRedo: ownEdits.has(state.historyFuture?.at(-1)),
     });
   }
@@ -132,12 +137,36 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
     const tag = panel.target.value;
     const plan = tag && api.ids.length && !sampling
       ? previewTerritoryTransfer(api.ids, { tag, entries: getSnapshot?.().entries }) : null;
-    api.preview = plan?.changed ? plan : null;
-    onSelection(api.ids, api.preview);
+    transferPlan = plan?.error ? null : plan;
+    previewFocus = null;
+    publishOverlay();
     void updateRegions();
     if (plan?.error) report(tr(errorKeys[plan.error]), true);
     else if (plan && !plan.changed) report(tr("No parcels changed. Check the selection and paint protection."));
     else report();
+  }
+
+  function publishOverlay() {
+    // The list can focus part of the preview without changing what will be
+    // transferred. Both renderers retain the full selection.
+    api.preview = previewFocus ? { ...transferPlan, focus: previewFocus }
+      : transferPlan?.changed ? transferPlan : null;
+    onSelection(api.ids, api.preview);
+  }
+
+  function focusPreview(key = "") {
+    if (key && key !== previewFocus?.key) {
+      const { changes, unchanged } = transferPlan?.breakdown || {};
+      const isChange = key.startsWith("owner:");
+      const group = isChange
+        ? changes?.find(item => "owner:" + item.owner === key)
+        : unchanged?.find(item => "skip:" + item.reason === key);
+      if (!group) return;
+      previewFocus = { key, kind: isChange ? "change" : "unchanged", featureIds: group.featureIds };
+    } else if (previewFocus) previewFocus = null;
+    else return;
+    publishOverlay();
+    render();
   }
 
   function refreshAfterHistory() {
@@ -352,9 +381,9 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
       if (!(undo ? undoHistory() : redoHistory())) return;
       result = tr(undo ? "Edit undone" : "Edit redone");
     } else {
-      if (!selected.size || (kind === "transfer" && !api.preview)) return;
+      if (!selected.size || (kind === "transfer" && !transferPlan?.changed)) return;
       const { changed, skipped, error: problem } = applyTerritoryEdit(selected, {
-        action: kind, tag: panel.target.value, preview: api.preview,
+        action: kind, tag: panel.target.value, preview: transferPlan,
         color: panel.color.value, entries: getSnapshot?.().entries,
       });
       if (problem) {
@@ -369,6 +398,8 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
     }
     sampling = false;
     panel.target.value = "";
+    transferPlan = null;
+    previewFocus = null;
     api.preview = null;
     regionRequest++;
     regionId = "";
@@ -390,7 +421,9 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
   }
 
   function action(key, regionKey, fromPointer = false) {
-    if (!isCurrent() || busy) return;
+    if (!isCurrent()) return;
+    if (key === "clear-preview-focus") return focusPreview();
+    if (busy) return;
     cancelArea();
     if (key === "close") return close();
     if (key === "inspect" || key === "edit") return open(key);
@@ -398,6 +431,7 @@ export function createTerritoryTools({ mount, trigger, focus, host, getSnapshot,
     // A pointer click on a panel button would leave Space targeting that
     // button (or the document if it becomes disabled) on the next drag.
     if (shape && fromPointer) focus.focus({ preventScroll: true });
+    if (key === "focus-preview") return focusPreview(regionKey);
     if (key === "point" || key === "rect" || key === "lasso") {
       shape = key === "point" ? "" : key;
       sampling = false;
@@ -465,4 +499,21 @@ export function toggleFlatTerritoryTools(trigger) {
   const selected = state.devSelectionOrder || [];
   flatTools.open(selected.length ? "edit" : "inspect");
   if (selected.length) flatTools.add(selected);
+}
+
+// Search can only add loaded land. It never toggles an existing selection or
+// uses a search result as the destination while the dropper is active.
+export function addFlatTerritoryParcel(id) {
+  const feature = state.landIndex?.get(id);
+  if (!feature || !canEditTerritory(id, feature) || state.startupReadonly || state.bootBlocking
+    || state.scenarioApplyInFlight || flatTools?.busy || flatTools?.sampling) return false;
+  if (!flatTools) {
+    const trigger = document.getElementById("workspaceTerritoryBtn");
+    if (!trigger || trigger.disabled) return false;
+    toggleFlatTerritoryTools(trigger);
+  }
+  if (!flatTools) return false;
+  flatTools.cancelPendingDossier();
+  if (!flatTools.ids.includes(id)) flatTools.add([id]);
+  return flatTools.ids.includes(id);
 }

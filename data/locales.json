@@ -293818,6 +293818,26 @@
       "en": "2026 · The world today",
       "zh": "2026 年 · 当今世界"
     },
+    "2x PNG briefing map": {
+      "en": "2x PNG briefing map",
+      "zh": "2 倍 PNG 局势图"
+    },
+    "2x PNG comparison map": {
+      "en": "2x PNG comparison map",
+      "zh": "2 倍 PNG 对照图"
+    },
+    "2x PNG corridor map": {
+      "en": "2x PNG corridor map",
+      "zh": "2 倍 PNG 交通走廊图"
+    },
+    "2x PNG starter map": {
+      "en": "2x PNG starter map",
+      "zh": "2 倍 PNG 起步地图"
+    },
+    "2x per-layer PNG briefing set": {
+      "en": "2x per-layer PNG briefing set",
+      "zh": "2 倍分层 PNG 局势图"
+    },
     "3 presets": {
       "en": "3 presets",
       "zh": "3 个预设"
@@ -294038,6 +294058,10 @@
       "en": "Add preset unit deployments",
       "zh": "加入预置部队部署"
     },
+    "Add region to selection": {
+      "en": "Add region to selection",
+      "zh": "加入选区"
+    },
     "Add ring": {
       "en": "Add ring",
       "zh": "扩一圈"
@@ -294110,9 +294134,17 @@
       "en": "Adjust the selection or change the destination. Esc cancels the preview.",
       "zh": "可继续调整选区或更换接收国，按 Esc 取消预览。"
     },
+    "Adjusted": {
+      "en": "Adjusted",
+      "zh": "已调整"
+    },
     "Adjusted location": {
       "en": "Adjusted location",
       "zh": "地块校正"
+    },
+    "Administrative Region": {
+      "en": "Administrative Region",
+      "zh": "行政区"
     },
     "Adriatic Sea": {
       "en": "Adriatic Sea",
@@ -294310,6 +294342,10 @@
       "en": "Alliance view: Reds, Whites, national governments, neighbours, intervention, partisans",
       "zh": "阵营视图：红方、白方、民族政权、邻国、干涉与占领、游击与起义"
     },
+    "Alliance · {name}": {
+      "en": "Alliance · {name}",
+      "zh": "阵营 · {name}"
+    },
     "Alliances": {
       "en": "Alliances",
       "zh": "阵营"
@@ -294354,6 +294390,10 @@
       "en": "Along line is only available for open lines.",
       "zh": "只有开放线条支持沿线排字。"
     },
+    "Alps": {
+      "en": "Alps",
+      "zh": "阿尔卑斯山脉"
+    },
     "Alps DEM shading": {
       "en": "Alps DEM shading",
       "zh": "阿尔卑斯 DEM 阴影"
@@ -294365,6 +294405,10 @@
     "Already applied in scenario baseline": {
       "en": "Already applied in scenario baseline",
       "zh": "已在剧本基线中应用"
+    },
+    "Already belongs to destination": {
+      "en": "Already belongs to destination",
+      "zh": "已属于接收国"
     },
     "Already using this boundary variant.": {
       "en": "Already using this boundary variant.",
@@ -294396,6 +294440,18 @@
       "en": "Aluminium",
       "zh": "铝"
     },
+    "Amazon estuary": {
+      "en": "Amazon estuary",
+      "zh": "亚马孙河口"
+    },
+    "Amazon · Floodplain": {
+      "en": "Amazon · Floodplain",
+      "zh": "亚马孙 · 洪泛平原"
+    },
+    "Amazon · Sediment plume": {
+      "en": "Amazon · Sediment plume",
+      "zh": "亚马孙 · 入海泥沙"
+    },
     "An alternate 1962 in which Germany won the Second World War. The Greater Germanic Reich rules Europe up to the Arkhangelsk–Astrakhan line through its Reichskommissariats, Japan leads the Co-Prosperity Sphere in Asia, and the United States heads the OFN. East of the line, Russia has collapsed into rival warlord states.": {
       "en": "An alternate 1962 in which Germany won the Second World War. The Greater Germanic Reich rules Europe up to the Arkhangelsk–Astrakhan line through its Reichskommissariats, Japan leads the Co-Prosperity Sphere in Asia, and the United States heads the OFN. East of the line, Russia has collapsed into rival warlord states.",
       "zh": "德国赢得第二次世界大战后的架空 1962 年。大日耳曼帝国通过各帝国专员辖区统治欧洲，直至阿尔汉格尔斯克—阿斯特拉罕一线；日本主导亚洲的共荣圈，美国领导自由国家组织（OFN）。这条线以东，俄罗斯已分裂为互相争斗的军阀政权。"
@@ -294423,6 +294479,10 @@
     "Anchor: Province / Free": {
       "en": "Anchor: Province / Free",
       "zh": "锚点：省份 / 自由"
+    },
+    "Andes": {
+      "en": "Andes",
+      "zh": "安第斯山脉"
     },
     "Annexation and country colors": {
       "en": "Annexation and country colors",
@@ -294579,6 +294639,10 @@
     "Approximate": {
       "en": "Approximate",
       "zh": "近似映射"
+    },
+    "Armed Forces": {
+      "en": "Armed Forces",
+      "zh": "军方"
     },
     "Armored": {
       "en": "Armored",
@@ -294744,9 +294808,17 @@
       "en": "Automatic country name",
       "zh": "自动国名"
     },
+    "Autonomous Oblast": {
+      "en": "Autonomous Oblast",
+      "zh": "自治州"
+    },
     "Autonomous Region": {
       "en": "Autonomous Region",
-      "zh": "自治区域"
+      "zh": "自治区"
+    },
+    "Autonomous Republic": {
+      "en": "Autonomous Republic",
+      "zh": "自治共和国"
     },
     "Autosave": {
       "en": "Autosave",
@@ -294804,6 +294876,10 @@
       "en": "Back to Parent",
       "zh": "返回母国"
     },
+    "Back to dossier": {
+      "en": "Back to dossier",
+      "zh": "返回档案"
+    },
     "Back to editor": {
       "en": "Back to editor",
       "zh": "返回编辑器"
@@ -294811,6 +294887,10 @@
     "Back to previous selection": {
       "en": "Back to previous selection",
       "zh": "返回上次选择"
+    },
+    "Back to the first stop": {
+      "en": "Back to the first stop",
+      "zh": "回到第一站"
     },
     "Backend": {
       "en": "Backend",
@@ -295024,6 +295104,10 @@
       "en": "Bay",
       "zh": "海湾（Bay）"
     },
+    "Bearing": {
+      "en": "Bearing",
+      "zh": "方位角"
+    },
     "Before a large edit or before loading another project, save a backup: open Project Management and download the current project JSON. Loading a project replaces the current map, notes, and export settings.": {
       "en": "Before a large edit or before loading another project, save a backup: open Project Management and download the current project JSON. Loading a project replaces the current map, notes, and export settings.",
       "zh": "做大范围修改或加载其他项目之前，先备份：打开“项目管理”，下载当前项目 JSON。加载项目会替换当前地图、备注和导出设置。"
@@ -295071,6 +295155,10 @@
     "Blank Map": {
       "en": "Blank Map",
       "zh": "空白地图"
+    },
+    "Blank base starter": {
+      "en": "Blank base starter",
+      "zh": "空白地图 · 从零开始"
     },
     "Blend Mode": {
       "en": "Blend Mode",
@@ -295280,9 +295368,25 @@
       "en": "By country ({count} on)",
       "zh": "按国家（已启用 {count} 个）"
     },
+    "Cabinet": {
+      "en": "Cabinet",
+      "zh": "内阁"
+    },
     "Cached": {
       "en": "Cached",
       "zh": "已缓存"
+    },
+    "Camera motion": {
+      "en": "Camera motion",
+      "zh": "运镜方式"
+    },
+    "Camera orbit": {
+      "en": "Camera orbit",
+      "zh": "镜头环绕"
+    },
+    "Camera settings": {
+      "en": "Camera settings",
+      "zh": "镜头设置"
     },
     "Can't import appearance preset: invalid JSON.": {
       "en": "Can't import appearance preset: invalid JSON.",
@@ -295372,6 +295476,10 @@
       "en": "Change command",
       "zh": "调整隶属"
     },
+    "Change country leader": {
+      "en": "Change country leader",
+      "zh": "更换国家领导人"
+    },
     "Change drafting grid": {
       "en": "Change drafting grid",
       "zh": "更改制图网格"
@@ -295448,6 +295556,10 @@
       "en": "Changes to this order stay in the workbench.",
       "zh": "此顺序的更改仅保留在工作台中。"
     },
+    "Changing stops resets the preview layers.": {
+      "en": "Changing stops resets the preview layers.",
+      "zh": "换站时会重置预览图层。"
+    },
     "Channel": {
       "en": "Channel",
       "zh": "水道"
@@ -295483,6 +295595,18 @@
     "Chevrons": {
       "en": "Chevrons",
       "zh": "箭纹"
+    },
+    "Chief of Air Force": {
+      "en": "Chief of Air Force",
+      "zh": "空军总长"
+    },
+    "Chief of Army": {
+      "en": "Chief of Army",
+      "zh": "陆军总长"
+    },
+    "Chief of Navy": {
+      "en": "Chief of Navy",
+      "zh": "海军总长"
     },
     "China": {
       "en": "China",
@@ -295580,6 +295704,10 @@
       "en": "Choose map data for this layer",
       "zh": "请选择适用于此图层的地图数据"
     },
+    "Choose a power to locate it and open its dossier.": {
+      "en": "Choose a power to locate it and open its dossier.",
+      "zh": "选择势力，在地图上定位并查看档案。"
+    },
     "Choose a quick color": {
       "en": "Choose a quick color",
       "zh": "选择快捷色"
@@ -295615,6 +295743,10 @@
     "Choose a valid country color.": {
       "en": "Choose a valid country color.",
       "zh": "请选择有效的国家色。"
+    },
+    "Choose a viewpoint to set the camera and local time.": {
+      "en": "Choose a viewpoint to set the camera and local time.",
+      "zh": "选择观景点会调整视角和当地时间。"
     },
     "Choose an active owner before changing political ownership or borders.": {
       "en": "Choose an active owner before changing political ownership or borders.",
@@ -295744,6 +295876,10 @@
       "en": "Chromium",
       "zh": "铬"
     },
+    "Cinema mode": {
+      "en": "Cinema mode",
+      "zh": "电影模式"
+    },
     "Cities in this country": {
       "en": "Cities in this country",
       "zh": "本国城市"
@@ -295764,9 +295900,21 @@
       "en": "City and map labels",
       "zh": "城市与地图标签"
     },
+    "City blocks": {
+      "en": "City blocks",
+      "zh": "城镇街区"
+    },
+    "City brightness": {
+      "en": "City brightness",
+      "zh": "城市灯光亮度"
+    },
     "City display name": {
       "en": "City display name",
       "zh": "城市显示名"
+    },
+    "City glow on clouds": {
+      "en": "City glow on clouds",
+      "zh": "云底漫反射"
     },
     "City hierarchy": {
       "en": "City hierarchy",
@@ -296073,7 +296221,7 @@
     },
     "Client State": {
       "en": "Client State",
-      "zh": "客户状态"
+      "zh": "附庸国"
     },
     "Clipboard API unavailable. The preview text is selected for manual copy.": {
       "en": "Clipboard API unavailable. The preview text is selected for manual copy.",
@@ -296139,9 +296287,25 @@
       "en": "Cloud Saves",
       "zh": "云端存档"
     },
+    "Cloud and aurora motion": {
+      "en": "Cloud and aurora motion",
+      "zh": "云层与极光流动"
+    },
+    "Cloud and aurora speed": {
+      "en": "Cloud and aurora speed",
+      "zh": "云层与极光速度"
+    },
+    "Cloud opacity": {
+      "en": "Cloud opacity",
+      "zh": "云层不透明度"
+    },
     "Cloud save created.": {
       "en": "Cloud save created.",
       "zh": "云端存档已创建。"
+    },
+    "Clouds and shadows": {
+      "en": "Clouds and shadows",
+      "zh": "云层与云影"
     },
     "Cluster": {
       "en": "Cluster",
@@ -296158,6 +296322,10 @@
     "Coastal Accent": {
       "en": "Coastal Accent",
       "zh": "海岸强调"
+    },
+    "Coastal light reflections": {
+      "en": "Coastal light reflections",
+      "zh": "沿岸灯光倒影"
     },
     "Coastlines": {
       "en": "Coastlines",
@@ -296361,7 +296529,7 @@
     },
     "Condominium": {
       "en": "Condominium",
-      "zh": "公寓"
+      "zh": "共管地"
     },
     "Confirm Clear": {
       "en": "Confirm Clear",
@@ -296645,7 +296813,11 @@
     },
     "Core": {
       "en": "Core",
-      "zh": "核"
+      "zh": "核心"
+    },
+    "Core Sharpness": {
+      "en": "Core Sharpness",
+      "zh": "亮点锐度"
     },
     "Core Sharpness (Modern only)": {
       "en": "Core Sharpness",
@@ -296823,6 +296995,10 @@
       "en": "Country colors were restored.",
       "zh": "国家颜色已恢复。"
     },
+    "Country details": {
+      "en": "Country details",
+      "zh": "国家详情"
+    },
     "Country display name": {
       "en": "Country display name",
       "zh": "国家显示名称"
@@ -296939,6 +297115,10 @@
       "en": "Cross hatch",
       "zh": "交叉斜线"
     },
+    "Crown Dependency": {
+      "en": "Crown Dependency",
+      "zh": "王室属地"
+    },
     "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools": {
       "en": "Ctrl+Z undo · Ctrl+Y redo · Esc leave tools",
       "zh": "Ctrl+Z 撤销 · Ctrl+Y 重做 · Esc 退出调整"
@@ -296990,6 +297170,10 @@
     "Current country color": {
       "en": "Current country color",
       "zh": "当前国家颜色"
+    },
+    "Current government · {name}": {
+      "en": "Current government · {name}",
+      "zh": "当前政体 · {name}"
     },
     "Current layer style": {
       "en": "Current layer style",
@@ -297075,6 +297259,10 @@
       "en": "Cyan Beacon",
       "zh": "青蓝灯塔"
     },
+    "Cycle": {
+      "en": "Cycle",
+      "zh": "循环"
+    },
     "Cycle Speed": {
       "en": "Cycle Speed",
       "zh": "循环速度"
@@ -297082,6 +297270,10 @@
     "Cycle quick fill level": {
       "en": "Cycle quick fill level",
       "zh": "切换快填层级"
+    },
+    "Cyclones": {
+      "en": "Cyclones",
+      "zh": "气旋"
     },
     "Dam": {
       "en": "Dam",
@@ -297150,6 +297342,10 @@
     "Day and night mode": {
       "en": "Day and night mode",
       "zh": "昼夜模式"
+    },
+    "Day length": {
+      "en": "Day length",
+      "zh": "昼夜周期"
     },
     "De Facto State": {
       "en": "De Facto State",
@@ -297355,6 +297551,10 @@
       "en": "Depth contrast",
       "zh": "深度对比度"
     },
+    "Deputy Leader": {
+      "en": "Deputy Leader",
+      "zh": "副手"
+    },
     "Derived from scenario state data and parcel area": {
       "en": "Derived from scenario state data and parcel area",
       "zh": "由剧本州数据与地块面积计算"
@@ -297406,6 +297606,10 @@
     "Detailed interactions are still loading. Pan and zoom remain available.": {
       "en": "Map details are loading. You can pan and zoom.",
       "zh": "地图细节仍在加载，暂时只能平移和缩放。"
+    },
+    "Detailed shores (14×+)": {
+      "en": "Detailed shores (14×+)",
+      "zh": "精细岸线（14× 起）"
     },
     "Details": {
       "en": "Details",
@@ -297605,7 +297809,7 @@
     },
     "Dominion": {
       "en": "Dominion",
-      "zh": "统治"
+      "zh": "自治领"
     },
     "Don't open": {
       "en": "Don't open",
@@ -297714,6 +297918,10 @@
     "Drag layers in the middle board to change their drawing order.": {
       "en": "Drag layers in the middle board to change their drawing order.",
       "zh": "在中间排序板拖动图层以调整绘制顺序。"
+    },
+    "Drag or zoom, then save at least two views to play a tour.": {
+      "en": "Drag or zoom, then save at least two views to play a tour.",
+      "zh": "拖动或缩放地球，记录至少两个视角后即可选择巡游。"
     },
     "Drag rows to define the transport layer order. Live transport families stay available here, and the board remains local to the workbench.": {
       "en": "Drag rows to define the transport layer order. Live transport families stay available here, and the board remains local to the workbench.",
@@ -297859,9 +298067,29 @@
       "en": "Each entry now shows nation, unit preset, echelon, and renderer at a glance.",
       "zh": "现在，每个条目都一目了然地显示国家、单位预设、梯队和渲染器。"
     },
+    "Earth rotation": {
+      "en": "Earth rotation",
+      "zh": "地球自转"
+    },
+    "Economic Policy": {
+      "en": "Economic Policy",
+      "zh": "经济"
+    },
+    "Economic System": {
+      "en": "Economic System",
+      "zh": "经济形态"
+    },
     "Economic development": {
       "en": "Economic development",
       "zh": "经济开发"
+    },
+    "Economy": {
+      "en": "Economy",
+      "zh": "经济"
+    },
+    "Economy Minister": {
+      "en": "Economy Minister",
+      "zh": "经济部长"
     },
     "Edit": {
       "en": "Edit",
@@ -297934,6 +298162,10 @@
     "Edit members on map": {
       "en": "Edit members on map",
       "zh": "在地图上编辑成员"
+    },
+    "Edit national spirits": {
+      "en": "Edit national spirits",
+      "zh": "编辑国家精神"
     },
     "Edit operation graphic": {
       "en": "Edit operation graphic",
@@ -298010,6 +298242,10 @@
     "Effects": {
       "en": "Effects",
       "zh": "效果"
+    },
+    "Elevation unavailable. Exit terrain view to return to the globe.": {
+      "en": "Elevation unavailable. Exit terrain view to return to the globe.",
+      "zh": "高程数据不可用。再次点击“地形视角”可返回地球仪。"
     },
     "Elite": {
       "en": "Elite",
@@ -298147,6 +298383,10 @@
       "en": "Entries",
       "zh": "条目"
     },
+    "Environment": {
+      "en": "Environment",
+      "zh": "环境"
+    },
     "Equipment": {
       "en": "Equipment",
       "zh": "设备"
@@ -298182,9 +298422,17 @@
       "en": "Established",
       "zh": "设立时间"
     },
+    "Estimated from territorial changes: transferred land keeps its former owner's per-capita level.": {
+      "en": "Estimated from territorial changes: transferred land keeps its former owner's per-capita level.",
+      "zh": "按领土变动估算：转手的地块按原主国的人均水平计入。"
+    },
     "Estimated population": {
       "en": "Estimated population",
       "zh": "估计人口"
+    },
+    "Estuary sediment": {
+      "en": "Estuary sediment",
+      "zh": "河口泥沙"
     },
     "Europe": {
       "en": "Europe",
@@ -298221,6 +298469,10 @@
     "Exit Tool": {
       "en": "Exit Tool",
       "zh": "退出工具"
+    },
+    "Exit cinema mode": {
+      "en": "Exit cinema mode",
+      "zh": "退出电影模式"
     },
     "Exit developer mode": {
       "en": "Exit developer mode",
@@ -298434,6 +298686,10 @@
       "en": "Expose port names only when the current zoom can carry them cleanly.",
       "zh": "仅在当前缩放能清晰承载时显示港口名称。"
     },
+    "Exposure": {
+      "en": "Exposure",
+      "zh": "曝光"
+    },
     "Extend selection": {
       "en": "Extend selection",
       "zh": "扩展选区"
@@ -298505,6 +298761,10 @@
     "Federal Subject": {
       "en": "Federal Subject",
       "zh": "联邦主体"
+    },
+    "Federation": {
+      "en": "Federation",
+      "zh": "联邦成员"
     },
     "Ferry": {
       "en": "Ferry",
@@ -298718,6 +298978,10 @@
       "en": "Follow style",
       "zh": "跟随"
     },
+    "Follow the Po to the new coast": {
+      "en": "Follow the Po to the new coast",
+      "zh": "沿波河走向新海岸"
+    },
     "Font size": {
       "en": "Font size",
       "zh": "字号"
@@ -298741,6 +299005,10 @@
     "Forces": {
       "en": "Forces",
       "zh": "部队"
+    },
+    "Foreign Minister": {
+      "en": "Foreign Minister",
+      "zh": "外交部长"
     },
     "Forest": {
       "en": "Forest",
@@ -298840,6 +299108,10 @@
       "en": "Future family mapping",
       "zh": "后续类别映射"
     },
+    "GDP": {
+      "en": "GDP",
+      "zh": "GDP"
+    },
     "GHSL 2020 population grid (1 km). Land area excludes mapped lakes; small parcels are estimated by overlap.": {
       "en": "GHSL 2020 population grid (1 km). Land area excludes mapped lakes; small parcels are estimated by overlap.",
       "zh": "GHSL 2020 人口格网（1 公里）。陆地面积扣除已映射湖泊，小地块按重叠面积估算。"
@@ -298863,6 +299135,10 @@
     "Game style": {
       "en": "Game style",
       "zh": "游戏风格"
+    },
+    "Ganges · Tidal flats": {
+      "en": "Ganges · Tidal flats",
+      "zh": "恒河 · 潮滩"
     },
     "Gansu Ma Clique": {
       "en": "Gansu Ma Clique",
@@ -299104,9 +299380,17 @@
       "en": "HGO unavailable",
       "zh": "HGO 不可用"
     },
+    "HOI4 1936 Europe briefing": {
+      "en": "HOI4 1936 Europe briefing",
+      "zh": "HOI4 1936 · 欧洲局势"
+    },
     "HOI4 1936 state data · scenario start · split states apportioned by 2020 population or area": {
       "en": "HOI4 1936 state data · scenario start · split states apportioned by 2020 population or area",
       "zh": "HOI4 1936 州数据 · 剧本开局 · 跨国州按 2020 人口或面积拆分"
+    },
+    "HOI4 1939 Europe switch": {
+      "en": "HOI4 1939 Europe switch",
+      "zh": "HOI4 1939 · 大战前夕的欧洲"
     },
     "HOI4 1939 state data · scenario start · split states apportioned by 2020 population or area": {
       "en": "HOI4 1939 state data · scenario start · split states apportioned by 2020 population or area",
@@ -299128,6 +299412,14 @@
       "en": "Has Override",
       "zh": "已有覆盖"
     },
+    "Head of Government": {
+      "en": "Head of Government",
+      "zh": "政府首脑"
+    },
+    "Head of State": {
+      "en": "Head of State",
+      "zh": "国家元首"
+    },
     "Headquarters": {
       "en": "Headquarters",
       "zh": "司令部"
@@ -299143,6 +299435,10 @@
     "Headquarters sites": {
       "en": "Headquarters sites",
       "zh": "显示司令部驻地"
+    },
+    "Height scale": {
+      "en": "Height scale",
+      "zh": "高程倍率"
     },
     "Help": {
       "en": "Help",
@@ -299208,6 +299504,10 @@
       "en": "Hide short or crowded road segments to keep major roads readable.",
       "zh": "隐藏过短或过密的路段，让主要道路更清晰。"
     },
+    "Hide {layer}": {
+      "en": "Hide {layer}",
+      "zh": "隐藏{layer}"
+    },
     "Hide {name}": {
       "en": "Hide {name}",
       "zh": "隐藏 {name}"
@@ -299223,6 +299523,10 @@
     "High (1.5×)": {
       "en": "High (1.5×)",
       "zh": "高（1.5×）"
+    },
+    "High Command": {
+      "en": "High Command",
+      "zh": "最高统帅部"
     },
     "High Relief Mountains": {
       "en": "High Relief Mountains",
@@ -299248,9 +299552,20 @@
       "en": "Highlight Capitals",
       "zh": "高亮首都"
     },
+    "Highlight {region} · {count} parcels": {
+      "en": {
+        "one": "Highlight {region} · {count} parcel",
+        "other": "Highlight {region} · {count} parcels"
+      },
+      "zh": "高亮{region} · {count} 块地块"
+    },
     "Highlighted": {
       "en": "Highlighted",
       "zh": "已高亮"
+    },
+    "Himalayas": {
+      "en": "Himalayas",
+      "zh": "喜马拉雅山脉"
     },
     "Historic Geographical Overhaul": {
       "en": "Historic Geographical Overhaul",
@@ -299271,6 +299586,10 @@
     "Historical only": {
       "en": "Historical only",
       "zh": "仅历史模式"
+    },
+    "Historical scenario: transport detail is reduced": {
+      "en": "Historical scenario: transport detail is reduced",
+      "zh": "历史剧本：交通按年代精简显示"
     },
     "Historical transfer already matches current ownership.": {
       "en": "Historical transfer already matches current ownership.",
@@ -299360,6 +299679,10 @@
       "en": "Hub category",
       "zh": "枢纽类别"
     },
+    "Hudson Bay · Northern lights": {
+      "en": "Hudson Bay · Northern lights",
+      "zh": "哈德孙湾 · 北极光"
+    },
     "Human Development Index": {
       "en": "Human Development Index",
       "zh": "人类发展指数"
@@ -299419,6 +299742,10 @@
     "Improvised": {
       "en": "Improvised",
       "zh": "临时组建"
+    },
+    "In power": {
+      "en": "In power",
+      "zh": "执政"
     },
     "In visual coloring mode, a subdivision painted in a country’s base color belongs to that country on the map.": {
       "en": "In visual coloring mode, a subdivision painted in a country’s base color belongs to that country on the map.",
@@ -299507,6 +299834,10 @@
     "Infantry": {
       "en": "Infantry",
       "zh": "步兵"
+    },
+    "Inferred from regime type: {name}": {
+      "en": "Inferred from regime type: {name}",
+      "zh": "按政体类型推定：{name}"
     },
     "Info": {
       "en": "Info",
@@ -299646,7 +299977,11 @@
     },
     "International": {
       "en": "International",
-      "zh": "国际的"
+      "zh": "国际"
+    },
+    "International Zone": {
+      "en": "International Zone",
+      "zh": "国际共管区"
     },
     "International hub": {
       "en": "International hub",
@@ -299731,6 +300066,14 @@
     "Jump To Parent": {
       "en": "Jump To Parent",
       "zh": "跳到父级"
+    },
+    "Jump to a mountain range": {
+      "en": "Jump to a mountain range",
+      "zh": "跳转到山脉"
+    },
+    "Jump to a viewpoint": {
+      "en": "Jump to a viewpoint",
+      "zh": "跳转到观景点"
     },
     "Kaiserreich": {
       "en": "Kaiserreich",
@@ -299828,6 +300171,10 @@
       "en": "Key countries first, then A-Z",
       "zh": "重点国家优先，其余按字母排序"
     },
+    "Key locations": {
+      "en": "Key locations",
+      "zh": "关键地点"
+    },
     "Key scenario countries first. Releasables appear under parent countries.": {
       "en": "Key scenario countries first. Releasables appear under parent countries.",
       "zh": "重要剧本国家优先，可释放国家显示在母国下方。"
@@ -299904,13 +300251,37 @@
       "en": "Labels use geographic anchors first, then category when the map can carry it.",
       "zh": "标签首先使用地理锚点，然后在地图可以承载它时进行分类。"
     },
+    "Labour": {
+      "en": "Labour",
+      "zh": "劳工"
+    },
+    "Labrador Sea · Ice margin": {
+      "en": "Labrador Sea · Ice margin",
+      "zh": "拉布拉多海 · 浮冰边缘"
+    },
     "Lake": {
       "en": "Lake",
       "zh": "湖泊"
     },
+    "Lake Baikal": {
+      "en": "Lake Baikal",
+      "zh": "贝加尔湖"
+    },
     "Lake Fill Color": {
       "en": "Lake Fill Color",
       "zh": "湖泊填充颜色"
+    },
+    "Lake Kariba": {
+      "en": "Lake Kariba",
+      "zh": "卡里巴水库"
+    },
+    "Lake Nasser": {
+      "en": "Lake Nasser",
+      "zh": "纳赛尔湖"
+    },
+    "Lake ice": {
+      "en": "Lake ice",
+      "zh": "湖冰"
     },
     "Lake interaction settings": {
       "en": "Lake interaction settings",
@@ -299947,6 +300318,10 @@
     "Landings/day": {
       "en": "Landings/day",
       "zh": "日均起降"
+    },
+    "Landmarks": {
+      "en": "Landmarks",
+      "zh": "地标"
     },
     "Language": {
       "en": "Language",
@@ -300048,6 +300423,10 @@
       "en": "Layer to copy members from",
       "zh": "要复制成员的来源图层"
     },
+    "Layer-based special zone fills, patterns, and outlines": {
+      "en": "Zone fills, patterns and outlines",
+      "zh": "特殊区填色、图案和轮廓"
+    },
     "Layer-based special zones": {
       "en": "Layer-based special zones",
       "zh": "分层特殊区域"
@@ -300108,6 +300487,10 @@
       "en": "Lens",
       "zh": "视图"
     },
+    "Lens flare": {
+      "en": "Lens flare",
+      "zh": "镜头光晕"
+    },
     "Less fields": {
       "en": "Less fields",
       "zh": "收起字段"
@@ -300155,6 +300538,18 @@
     "Light": {
       "en": "Light",
       "zh": "光"
+    },
+    "Light halo": {
+      "en": "Light halo",
+      "zh": "光晕强度"
+    },
+    "Lighting settings": {
+      "en": "Lighting settings",
+      "zh": "灯光设置"
+    },
+    "Lightweight globe · View only": {
+      "en": "Lightweight globe · View only",
+      "zh": "轻量地球仪 · 只读"
     },
     "Line Color": {
       "en": "Line Color",
@@ -300223,6 +300618,10 @@
     "Live Computer UTC": {
       "en": "Live Computer UTC",
       "zh": "本机 UTC 实时同步"
+    },
+    "Live UTC": {
+      "en": "Live UTC",
+      "zh": "实时"
     },
     "Live UTC sync updates once per minute.": {
       "en": "Live UTC sync updates once per minute.",
@@ -300360,6 +300759,10 @@
       "en": "Loading diagnostics…",
       "zh": "正在加载诊断…"
     },
+    "Loading elevation…": {
+      "en": "Loading elevation…",
+      "zh": "正在加载高程数据…"
+    },
     "Loading indicator data…": {
       "en": "Loading indicator data…",
       "zh": "正在加载指标数据…"
@@ -300468,6 +300871,14 @@
       "en": "Locate on Map",
       "zh": "在地图上定位"
     },
+    "Locate {name} and open the country dossier": {
+      "en": "Locate {name} and open the country dossier",
+      "zh": "定位{name}并打开国家档案"
+    },
+    "Locate {name} on the map": {
+      "en": "Locate {name} on the map",
+      "zh": "在地图上定位{name}"
+    },
     "Location context": {
       "en": "Location context",
       "zh": "位置背景"
@@ -300543,6 +300954,10 @@
     "Longitude Offset": {
       "en": "Longitude Offset",
       "zh": "经度偏移"
+    },
+    "Longitude sweep": {
+      "en": "Longitude sweep",
+      "zh": "经向巡航"
     },
     "Loose reveal": {
       "en": "Loose reveal",
@@ -300670,7 +301085,7 @@
     },
     "Mandate": {
       "en": "Mandate",
-      "zh": "授权"
+      "zh": "委任统治地"
     },
     "Manifest and audit stay read-only here so control tuning and source truth do not get mixed.": {
       "en": "Manifest and audit stay read-only here so control tuning and source truth do not get mixed.",
@@ -300750,6 +301165,10 @@
     "Map color": {
       "en": "Map color",
       "zh": "地图色"
+    },
+    "Map colors": {
+      "en": "Map colors",
+      "zh": "制图原色"
     },
     "Map command level": {
       "en": "Map command level",
@@ -300842,6 +301261,18 @@
     "Markers": {
       "en": "Markers",
       "zh": "标记"
+    },
+    "Marks show the option's position.": {
+      "en": "Marks show the option's position.",
+      "zh": "短线为所处档位"
+    },
+    "Marks show the option's position; percentages show enforcement.": {
+      "en": "Marks show the option's position; percentages show enforcement.",
+      "zh": "短线为所处档位，百分比为执行度"
+    },
+    "Marks show the option's position; the label shows how far it is enforced.": {
+      "en": "Marks show the option's position; the label shows how far it is enforced.",
+      "zh": "档位标记表示所处位置，文字表示贯彻程度。"
     },
     "Matched location": {
       "en": "Matched location",
@@ -300959,9 +301390,21 @@
       "en": "Migrated {updated} entries. Could not match {count} regions.",
       "zh": "已迁移 {updated} 处记录，{count} 个地块无法对应。"
     },
+    "Military Administration": {
+      "en": "Military Administration",
+      "zh": "军政区"
+    },
     "Military Factories": {
       "en": "Military Factories",
       "zh": "军用工厂"
+    },
+    "Military Policy": {
+      "en": "Military Policy",
+      "zh": "军事"
+    },
+    "Military Theorist": {
+      "en": "Military Theorist",
+      "zh": "军事理论家"
     },
     "Military factories": {
       "en": "Military factories",
@@ -301079,6 +301522,10 @@
       "en": "Modern World",
       "zh": "现代世界"
     },
+    "Modern World Japan corridor": {
+      "en": "Modern World Japan corridor",
+      "zh": "现代世界 · 日本交通走廊"
+    },
     "Modern administrative regions": {
       "en": "Modern administrative regions",
       "zh": "现代行政区"
@@ -301094,6 +301541,14 @@
     "Monarchism": {
       "en": "Monarchism",
       "zh": "君主制"
+    },
+    "Mongolia · Steppe": {
+      "en": "Mongolia · Steppe",
+      "zh": "蒙古 · 草原"
+    },
+    "Mont Blanc · Ridges": {
+      "en": "Mont Blanc · Ridges",
+      "zh": "勃朗峰 · 冰岩山脊"
     },
     "Mooring": {
       "en": "Mooring",
@@ -301118,6 +301573,10 @@
     "More points required": {
       "en": "More points required",
       "zh": "还需要更多顶点"
+    },
+    "Moscow · City centre": {
+      "en": "Moscow · City centre",
+      "zh": "莫斯科 · 市中心"
     },
     "Motorized": {
       "en": "Motorized",
@@ -301150,6 +301609,10 @@
     "Mountain Hills": {
       "en": "Mountain Hills",
       "zh": "山麓丘陵"
+    },
+    "Mountain viewpoints": {
+      "en": "Mountain viewpoints",
+      "zh": "山脉取景点"
     },
     "Mountains": {
       "en": "Mountains",
@@ -301251,6 +301714,10 @@
       "en": "Name list",
       "zh": "名称池"
     },
+    "Named landmarks appear up close from 32×, depending on the scenario.": {
+      "en": "Named landmarks appear up close from 32×, depending on the scenario.",
+      "zh": "32× 起，近处可见符合剧本年代的具名地标。"
+    },
     "Names & display": {
       "en": "Names & display",
       "zh": "名称与显示"
@@ -301275,6 +301742,18 @@
       "en": "National",
       "zh": "国家的"
     },
+    "National Development": {
+      "en": "National Development",
+      "zh": "国力水平"
+    },
+    "National Leader": {
+      "en": "National Leader",
+      "zh": "国家领导人"
+    },
+    "National Spirits": {
+      "en": "National Spirits",
+      "zh": "国家精神"
+    },
     "National core": {
       "en": "National core",
       "zh": "国家核心"
@@ -301290,6 +301769,10 @@
     "Native vector compatibility": {
       "en": "Native vector compatibility",
       "zh": "原生矢量兼容"
+    },
+    "Natural surface": {
+      "en": "Natural surface",
+      "zh": "自然地表"
     },
     "Naval": {
       "en": "Naval",
@@ -301383,9 +301866,21 @@
       "en": "Newer edits prevent undoing auto-fill.",
       "zh": "已有后续编辑，无法直接撤销这次自动填色。"
     },
+    "Next level: {name}": {
+      "en": "Next level: {name}",
+      "zh": "下一档：{name}"
+    },
     "Next page": {
       "en": "Next page",
       "zh": "下一页"
+    },
+    "Next stop": {
+      "en": "Next stop",
+      "zh": "下一站"
+    },
+    "Nile Delta": {
+      "en": "Nile Delta",
+      "zh": "尼罗河三角洲"
     },
     "Ningxia Ma Clique": {
       "en": "Ningxia Ma Clique",
@@ -301443,6 +301938,10 @@
       "en": "No changes",
       "zh": "没有变化"
     },
+    "No color change needed": {
+      "en": "No color change needed",
+      "zh": "无需改变颜色"
+    },
     "No color conflicts or fragments found.": {
       "en": "No color conflicts or fragments found.",
       "zh": "未发现近色冲突或同色碎片。"
@@ -301478,6 +301977,10 @@
     "No coverage in current data": {
       "en": "No coverage in current data",
       "zh": "当前数据未覆盖"
+    },
+    "No current territory": {
+      "en": "No current territory",
+      "zh": "当前无领土"
     },
     "No data yet.": {
       "en": "No data yet.",
@@ -301787,9 +302290,21 @@
       "en": "North America",
       "zh": "北美"
     },
+    "North Atlantic · Gulf Stream": {
+      "en": "North Atlantic · Gulf Stream",
+      "zh": "北大西洋 · 湾流"
+    },
+    "North Atlantic · Storm track": {
+      "en": "North Atlantic · Storm track",
+      "zh": "北大西洋 · 气旋路径"
+    },
     "Northeastern Army (source roster)": {
       "en": "Northeastern Army (source roster)",
       "zh": "东北军（开局名单）"
+    },
+    "Northern Adriatic · TNO 1962": {
+      "en": "Northern Adriatic · TNO 1962",
+      "zh": "北亚得里亚海 · TNO 1962"
     },
     "Not available yet": {
       "en": "Not available yet",
@@ -301859,9 +302374,17 @@
       "en": "Ocean",
       "zh": "海洋"
     },
+    "Ocean currents": {
+      "en": "Ocean currents",
+      "zh": "海洋环流"
+    },
     "Ocean depth field": {
       "en": "Ocean depth field",
       "zh": "海洋深度场"
+    },
+    "Ocean reflections": {
+      "en": "Ocean reflections",
+      "zh": "海面反光"
     },
     "Oceania": {
       "en": "Oceania",
@@ -302027,6 +302550,10 @@
       "en": "Open grid",
       "zh": "稀疏方格"
     },
+    "Open lightweight globe": {
+      "en": "Open lightweight globe",
+      "zh": "打开轻量地球仪"
+    },
     "Open project": {
       "en": "Open project",
       "zh": "打开项目"
@@ -302091,6 +302618,10 @@
       "en": "Open workbench",
       "zh": "打开工作台"
     },
+    "Opening briefing": {
+      "en": "Opening briefing",
+      "zh": "开局简报"
+    },
     "Opening loaded · {count}": {
       "en": "Opening loaded · {count}",
       "zh": "已载入开局名册 · {count} 师"
@@ -302098,6 +302629,14 @@
     "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions.": {
       "en": "Opening locations are reconstructed from source provinces. Generated commands are editable suggestions.",
       "zh": "开局驻地由原省份换算而来。按驻地生成的指挥关系可自由调整。"
+    },
+    "Opening political forces; the current government is now {name}": {
+      "en": "Opening political forces; the current government is now {name}",
+      "zh": "开局时的政治力量；当前政体已改为 {name}"
+    },
+    "Opening population and industry": {
+      "en": "Opening population and industry",
+      "zh": "开局人口与工业"
     },
     "Opening region {region}": {
       "en": "Opening region {region}",
@@ -302119,6 +302658,10 @@
       "en": "Opening roster · {country} {count} / {total}",
       "zh": "开局名册 · {country} {count} / 共 {total} 师"
     },
+    "Opening ruling party · {name}": {
+      "en": "Opening ruling party · {name}",
+      "zh": "开局执政党 · {name}"
+    },
     "Opening site has no map parcel": {
       "en": "Opening site has no map parcel",
       "zh": "开局驻地缺少对应地块"
@@ -302126,6 +302669,14 @@
     "Opening site on this map · {tag}": {
       "en": "Opening site on this map · {tag}",
       "zh": "开局驻地在底图中属于 {tag}"
+    },
+    "Opening situation, {date}": {
+      "en": "Opening situation, {date}",
+      "zh": "{date} 开局资料"
+    },
+    "Opening {value}": {
+      "en": "Opening {value}",
+      "zh": "开局 {value}"
     },
     "Operation Graphics": {
       "en": "Operation Graphics",
@@ -302162,6 +302713,10 @@
     "Operator type": {
       "en": "Operator type",
       "zh": "操作员类型"
+    },
+    "Orbit": {
+      "en": "Orbit",
+      "zh": "环绕"
     },
     "Order": {
       "en": "Order",
@@ -302291,6 +302846,10 @@
       "en": "Overlay off.",
       "zh": "覆盖层已关闭。"
     },
+    "Overlord": {
+      "en": "Overlord",
+      "zh": "宗主国"
+    },
     "Override": {
       "en": "Override",
       "zh": "覆盖"
@@ -302302,6 +302861,10 @@
     "Overrides Only": {
       "en": "Overrides Only",
       "zh": "仅显示覆盖"
+    },
+    "Overview families selected: {count}": {
+      "en": "Overview families selected: {count}",
+      "zh": "已选 {count} 类"
     },
     "Overwrite painted parcels": {
       "en": "Overwrite painted parcels",
@@ -302392,7 +302955,7 @@
       "zh": "着色"
     },
     "Paint only unpainted regions": {
-      "en": "Paint only unpainted regions",
+      "en": "Unpainted regions only",
       "zh": "仅涂未上色地块"
     },
     "Paint parcels": {
@@ -302418,6 +302981,10 @@
     "Paint with country colors": {
       "en": "Paint with country colors",
       "zh": "用国家底色填图"
+    },
+    "Paint with current color": {
+      "en": "Paint with current color",
+      "zh": "用当前颜色涂色"
     },
     "Paint {count} regions": {
       "en": {
@@ -302509,6 +303076,10 @@
       "en": "Parcel density",
       "zh": "地块人口密度"
     },
+    "Parcel unavailable or not editable": {
+      "en": "Parcel unavailable or not editable",
+      "zh": "地块不可用或不可编辑"
+    },
     "Parcels are selected by their center · Scroll to zoom": {
       "en": "Parcels are selected by their center · Scroll to zoom",
       "zh": "按地块中心选取 · 滚轮缩放"
@@ -302528,6 +303099,14 @@
     "Parent Unit Borders": {
       "en": "Parent Unit Borders",
       "zh": "上级单元边界"
+    },
+    "Paris · Seine": {
+      "en": "Paris · Seine",
+      "zh": "巴黎 · 塞纳河"
+    },
+    "Party Support": {
+      "en": "Party Support",
+      "zh": "政党支持率"
     },
     "Passengers/day": {
       "en": "Passengers/day",
@@ -302552,6 +303131,10 @@
     "Pattern first": {
       "en": "Pattern first",
       "zh": "图案优先"
+    },
+    "Pause": {
+      "en": "Pause",
+      "zh": "暂停"
     },
     "Paused": {
       "en": "Paused",
@@ -302580,6 +303163,10 @@
     "Phase:": {
       "en": "Phase:",
       "zh": "阶段："
+    },
+    "Philippine Commonwealth": {
+      "en": "Commonwealth",
+      "zh": "自治邦"
     },
     "Physical Regions": {
       "en": "Physical Regions",
@@ -302717,6 +303304,18 @@
       "en": "Plateaus",
       "zh": "高原"
     },
+    "Play": {
+      "en": "Play",
+      "zh": "播放"
+    },
+    "Play seasons": {
+      "en": "Play seasons",
+      "zh": "四季循环"
+    },
+    "Playback speed": {
+      "en": "Playback speed",
+      "zh": "播放速度"
+    },
     "Point": {
       "en": "Point",
       "zh": "点"
@@ -302749,6 +303348,18 @@
       "en": "Points",
       "zh": "点"
     },
+    "Polar lights": {
+      "en": "Polar lights",
+      "zh": "极光亮度"
+    },
+    "Policies": {
+      "en": "Policies",
+      "zh": "政策"
+    },
+    "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders.": {
+      "en": "Policies not written individually are inferred from regime type: {name}; they are outlined with dashed borders.",
+      "zh": "未逐项编写的政策按政体类型推定：{name}，以虚线框标出"
+    },
     "Political": {
       "en": "Political",
       "zh": "政治"
@@ -302776,6 +303387,10 @@
     "Political Pass": {
       "en": "Political Pass",
       "zh": "政治渲染"
+    },
+    "Political Rights": {
+      "en": "Political Rights",
+      "zh": "政治"
     },
     "Political actions read the current Active Owner. Check the Active chip in the top bar before you commit any change.": {
       "en": "Political actions read the current Active Owner. Check the Active chip in the top bar before you commit any change.",
@@ -302805,6 +303420,10 @@
       "en": "Political stability and absence of violence",
       "zh": "政治稳定与免于暴力"
     },
+    "Population": {
+      "en": "Population",
+      "zh": "人口"
+    },
     "Population (scenario start)": {
       "en": "Population (scenario start)",
       "zh": "人口（剧本开局）"
@@ -302820,6 +303439,10 @@
     "Population aged 65 and above": {
       "en": "Population aged 65 and above",
       "zh": "65岁及以上人口占比"
+    },
+    "Population and industry after territorial changes": {
+      "en": "Population and industry after territorial changes",
+      "zh": "领土变动后的人口与工业"
     },
     "Population data could not be loaded. Retry.": {
       "en": "Population data could not be loaded. Retry.",
@@ -303009,6 +303632,14 @@
       "en": "Preview controls",
       "zh": "预览控制"
     },
+    "Preview date": {
+      "en": "Preview date",
+      "zh": "预览日期"
+    },
+    "Preview layers": {
+      "en": "Preview layers",
+      "zh": "预览图层"
+    },
     "Preview layers, format, and resolution before export.": {
       "en": "Preview layers, format, and resolution before export.",
       "zh": "导出前先预览图层、格式和分辨率。"
@@ -303065,13 +303696,17 @@
       "en": "Preview · {count}",
       "zh": "预览 · {count} 块"
     },
+    "Previous level: {name}": {
+      "en": "Previous level: {name}",
+      "zh": "上一档：{name}"
+    },
     "Previous page": {
       "en": "Previous page",
       "zh": "上一页"
     },
     "Primary": {
       "en": "Primary",
-      "zh": "基本的"
+      "zh": "主要"
     },
     "Primary Action": {
       "en": "Primary Action",
@@ -303092,6 +303727,10 @@
     "Primary width": {
       "en": "Primary width",
       "zh": "主要宽度"
+    },
+    "Princely State": {
+      "en": "Princely State",
+      "zh": "土邦"
     },
     "Private": {
       "en": "Private",
@@ -303289,6 +303928,10 @@
       "en": "Properties",
       "zh": "属性"
     },
+    "Protected by paint settings": {
+      "en": "Protected by paint settings",
+      "zh": "受涂色保护"
+    },
     "Protectorate": {
       "en": "Protectorate",
       "zh": "保护国"
@@ -303312,6 +303955,10 @@
     "Publishable map tools": {
       "en": "Publishable map tools",
       "zh": "发布级地图工具"
+    },
+    "Puppet": {
+      "en": "Puppet",
+      "zh": "傀儡政权"
     },
     "Quick Actions": {
       "en": "Quick Actions",
@@ -303407,7 +304054,7 @@
     },
     "Raj": {
       "en": "Raj",
-      "zh": "拉吉"
+      "zh": "英属印度"
     },
     "Rally point": {
       "en": "Rally point",
@@ -303428,6 +304075,10 @@
     "Raster trial is off": {
       "en": "Raster trial is off",
       "zh": "栅格试用已关闭"
+    },
+    "Ravenna Lagoon": {
+      "en": "Ravenna Lagoon",
+      "zh": "拉文纳潟湖"
     },
     "Raw file URL": {
       "en": "Raw file URL",
@@ -303464,6 +304115,10 @@
     "Real-source derived metadata": {
       "en": "Real-source derived metadata",
       "zh": "真实来源派生元数据"
+    },
+    "Realistic": {
+      "en": "Realistic",
+      "zh": "写实"
     },
     "Reapply Core Territory": {
       "en": "Reapply Core Territory",
@@ -303581,6 +304236,10 @@
       "en": "Reference-only categories are listed in Data and do not appear on the map.",
       "zh": "仅供参考的类别列在“数据”页，不会显示在地图上。"
     },
+    "Reflections and fog": {
+      "en": "Reflections and fog",
+      "zh": "反光与雾效"
+    },
     "Refresh Community": {
       "en": "Refresh Community",
       "zh": "刷新社区"
@@ -303597,6 +304256,10 @@
       "en": "Region Details",
       "zh": "区域详情"
     },
+    "Region added to selection: {name}": {
+      "en": "Region added to selection: {name}",
+      "zh": "已加入选区：{name}"
+    },
     "Region is not loaded yet.": {
       "en": "Region is not loaded yet.",
       "zh": "该地块尚未加载。"
@@ -303605,9 +304268,17 @@
       "en": "Region only",
       "zh": "仅限地区"
     },
+    "Region search action": {
+      "en": "Region search action",
+      "zh": "区域搜索操作"
+    },
     "Region shading": {
       "en": "Region shading",
       "zh": "区域着色"
+    },
+    "Region unavailable or not editable.": {
+      "en": "Region unavailable or not editable.",
+      "zh": "地块暂不可用或无法编辑。"
     },
     "Region {number}": {
       "en": "Region {number}",
@@ -303683,6 +304354,10 @@
     },
     "Releasable Countries": {
       "en": "Releasable Countries",
+      "zh": "可释放国家"
+    },
+    "Releasable State": {
+      "en": "Releasable State",
       "zh": "可释放国家"
     },
     "Releasable from": {
@@ -303829,6 +304504,10 @@
       "en": "Replace zone members",
       "zh": "替换特殊区域成员"
     },
+    "Replaced by era railways": {
+      "en": "Replaced by era railways",
+      "zh": "由时代铁路替代"
+    },
     "Replaced by manual map text": {
       "en": "Replaced by manual map text",
       "zh": "有手动地图文字代替"
@@ -303913,6 +304592,10 @@
       "en": "Restore",
       "zh": "恢复"
     },
+    "Restore all opening levels": {
+      "en": "Restore all opening levels",
+      "zh": "全部还原为开局档位"
+    },
     "Restore opening command": {
       "en": "Restore opening command",
       "zh": "恢复开局指挥资料"
@@ -303920,6 +304603,10 @@
     "Restore opening details": {
       "en": "Restore opening details",
       "zh": "恢复开局资料"
+    },
+    "Restore opening level: {name}": {
+      "en": "Restore opening level: {name}",
+      "zh": "还原开局档位：{name}"
     },
     "Restore opening positions": {
       "en": "Restore opening positions",
@@ -304073,6 +304760,10 @@
       "en": "River Stroke",
       "zh": "河流描边"
     },
+    "River surfaces (14×+)": {
+      "en": "River surfaces (14×+)",
+      "zh": "近景河面与河岸（14× 起）"
+    },
     "Rivers": {
       "en": "Rivers",
       "zh": "河流"
@@ -304197,6 +304888,10 @@
       "en": "Russian Civil War",
       "zh": "俄国内战"
     },
+    "Russian Civil War 1919 briefing": {
+      "en": "Russian Civil War 1919 briefing",
+      "zh": "1919 · 俄国内战"
+    },
     "SIDC (e.g. 130310001412110000000000000000)": {
       "en": "SIDC (e.g. 130310001412110000000000000000)",
       "zh": "SIDC（例如 130310001412110000000000000000）"
@@ -304216,6 +304911,10 @@
     "Safe fixes": {
       "en": "Safe fixes",
       "zh": "安全修复"
+    },
+    "Sahara · Sand sea": {
+      "en": "Sahara · Sand sea",
+      "zh": "撒哈拉 · 沙海"
     },
     "Same Group": {
       "en": "Same Group",
@@ -304381,6 +305080,10 @@
       "en": "Save title",
       "zh": "存档标题"
     },
+    "Save view": {
+      "en": "Save view",
+      "zh": "记录视角"
+    },
     "Saved WGI data version is unavailable.": {
       "en": "Saved WGI data version is unavailable.",
       "zh": "此项目保存的 WGI 数据版本不可用。"
@@ -304412,6 +305115,10 @@
     "Saved to {file}": {
       "en": "Saved to {file}",
       "zh": "已保存到 {file}"
+    },
+    "Saved views": {
+      "en": "Saved views",
+      "zh": "已记录视角"
     },
     "Saving scenario special zone layers…": {
       "en": "Saving scenario special zone layers…",
@@ -304657,6 +305364,10 @@
       "en": "Scenario tag color palette",
       "zh": "剧本标签调色板"
     },
+    "Scenario time": {
+      "en": "Scenario time",
+      "zh": "剧本时间"
+    },
     "Scenario unavailable": {
       "en": "Scenario unavailable",
       "zh": "剧本不可用"
@@ -304704,6 +305415,10 @@
     "Sea": {
       "en": "Sea",
       "zh": "海域"
+    },
+    "Sea ice": {
+      "en": "Sea ice",
+      "zh": "海冰"
     },
     "Search Colors": {
       "en": "Search Colors",
@@ -304805,9 +305520,13 @@
       "en": "Search...",
       "zh": "搜索..."
     },
+    "Seasons and currents": {
+      "en": "Seasons and currents",
+      "zh": "季节与洋流"
+    },
     "Secondary": {
       "en": "Secondary",
-      "zh": "中学"
+      "zh": "次要"
     },
     "Secondary City Retention": {
       "en": "Secondary City Retention",
@@ -304824,6 +305543,10 @@
     "Sector {number}": {
       "en": "Sector {number}",
       "zh": "区段 {number}"
+    },
+    "Security Minister": {
+      "en": "Security Minister",
+      "zh": "安全部长"
     },
     "Select a bathymetry style to adjust these controls.": {
       "en": "Select a bathymetry style to adjust these controls.",
@@ -305261,6 +305984,10 @@
       "en": "Shallow Scenario Contour Exit",
       "zh": "浅层场景等高线退出"
     },
+    "Shanghai · The Bund": {
+      "en": "Shanghai · The Bund",
+      "zh": "上海 · 外滩"
+    },
     "Share link": {
       "en": "Share link",
       "zh": "分享链接"
@@ -305284,6 +306011,10 @@
     "Shift / Space + drag to pan": {
       "en": "Shift / Space + drag to pan",
       "zh": "Shift / 空格 + 拖动平移"
+    },
+    "Shift-drag to tilt and rotate · Esc to exit terrain view": {
+      "en": "Shift-drag to tilt and rotate · Esc to exit terrain view",
+      "zh": "按住 Shift 拖动调整倾角和方位 · Esc 退出地形视角"
     },
     "Short code (e.g. HQ / ARM / INF)": {
       "en": "Short code (e.g. HQ / ARM / INF)",
@@ -305397,6 +306128,10 @@
       "en": "Show divisions",
       "zh": "显示部队"
     },
+    "Show full preview": {
+      "en": "Show full preview",
+      "zh": "查看完整预览"
+    },
     "Show guide": {
       "en": "Show guide",
       "zh": "显示引导"
@@ -305461,6 +306196,14 @@
       "en": "Show thematic shading",
       "zh": "显示专题着色"
     },
+    "Show these layers on my map": {
+      "en": "Show these layers on my map",
+      "zh": "在地图上应用这些图层"
+    },
+    "Show {layer}": {
+      "en": "Show {layer}",
+      "zh": "显示{layer}"
+    },
     "Show {name}": {
       "en": "Show {name}",
       "zh": "显示 {name}"
@@ -305480,6 +306223,10 @@
     "Showing overview; refining this view…": {
       "en": "Showing overview; refining this view…",
       "zh": "已显示全局概览，正在细化当前视野…"
+    },
+    "Siberia · Taiga": {
+      "en": "Siberia · Taiga",
+      "zh": "西伯利亚 · 针叶林"
     },
     "Sichuan forces (source roster)": {
       "en": "Sichuan forces (source roster)",
@@ -305580,6 +306327,10 @@
       "en": "Snapshot note (optional)",
       "zh": "快照备注（可选）"
     },
+    "Snow cover": {
+      "en": "Snow cover",
+      "zh": "地表积雪"
+    },
     "Socialism ideology": {
       "en": "Socialism ideology",
       "zh": "社会主义意识形态"
@@ -305587,6 +306338,10 @@
     "Socialist monarchy": {
       "en": "Socialist monarchy",
       "zh": "社会主义君主制"
+    },
+    "Society": {
+      "en": "Society",
+      "zh": "社会"
     },
     "Soft Light": {
       "en": "Soft Light",
@@ -305716,6 +306471,18 @@
       "en": "South America",
       "zh": "南美"
     },
+    "South Pacific at dusk": {
+      "en": "South Pacific at dusk",
+      "zh": "南太平洋暮色"
+    },
+    "Southern Ocean · Southern lights": {
+      "en": "Southern Ocean · Southern lights",
+      "zh": "南大洋 · 南极光"
+    },
+    "Sovereign Ally": {
+      "en": "Sovereign Ally",
+      "zh": "主权盟国"
+    },
     "Sovereignty": {
       "en": "Political Ownership",
       "zh": "主权"
@@ -305824,6 +306591,10 @@
       "en": "Specific local",
       "zh": "具体当地"
     },
+    "Spin": {
+      "en": "Spin",
+      "zh": "自转"
+    },
     "Split": {
       "en": "Split",
       "zh": "分裂"
@@ -305851,6 +306622,10 @@
     "Star on GitHub": {
       "en": "Star on GitHub",
       "zh": "在 GitHub 点 Star"
+    },
+    "Stars and sun": {
+      "en": "Stars and sun",
+      "zh": "星空与太阳"
     },
     "Start Draw": {
       "en": "Start Draw",
@@ -306036,6 +306811,10 @@
       "en": "Subject Governments",
       "zh": "附属政府"
     },
+    "Subject territory": {
+      "en": "Territory",
+      "zh": "领地"
+    },
     "Submarine Flotilla": {
       "en": "Submarine Flotilla",
       "zh": "潜艇编队"
@@ -306148,6 +306927,10 @@
       "en": "System status",
       "zh": "系统状态"
     },
+    "TNO 1962 Atlantropa briefing": {
+      "en": "TNO 1962 Atlantropa briefing",
+      "zh": "TNO 1962 · 亚特兰托帕工程"
+    },
     "TNO 1962 state data · scenario start · split states apportioned by 2020 population or area": {
       "en": "TNO 1962 state data · scenario start · split states apportioned by 2020 population or area",
       "zh": "TNO 1962 州数据 · 剧本开局 · 跨国州按 2020 人口或面积拆分"
@@ -306220,6 +307003,10 @@
       "en": "Terrain shading",
       "zh": "地形阴影"
     },
+    "Terrain view": {
+      "en": "Terrain view",
+      "zh": "地形视角"
+    },
     "Territories & Presets": {
       "en": "Territories & Presets",
       "zh": "领土与预设"
@@ -306279,6 +307066,10 @@
     "Texture Tuning": {
       "en": "Texture Tuning",
       "zh": "纹理调节"
+    },
+    "The 3D preview stopped. You can continue in view-only mode.": {
+      "en": "The 3D preview stopped. You can continue in view-only mode.",
+      "zh": "三维预览已停止，可以切换到只读模式继续查看。"
     },
     "The Gathering Storm": {
       "en": "The Gathering Storm",
@@ -306392,6 +307183,10 @@
       "en": "The first live port pass stays on major legal designations only. Harbor polygons and district boundaries remain out of v1.",
       "zh": "第一版 live port pass 只覆盖主要法定等级。港区 polygon 和区域边界暂不进入 v1。"
     },
+    "The former coastline follows the base map. The new waterways, towns and engineering works are fictional.": {
+      "en": "The former coastline follows the base map. The new waterways, towns and engineering works are fictional.",
+      "zh": "旧岸线来自底图，新河道、城镇与水利工程为剧本设定。"
+    },
     "The image is not saved with the project. Upload it again after reopening.": {
       "en": "The image is not saved with the project. Upload it again after reopening.",
       "zh": "图片不会随项目保存，重新打开项目后需再次上传。"
@@ -306431,6 +307226,10 @@
     "The map needs clearer borders, softer terrain, visible cities, stronger coastlines, or a reusable visual style.": {
       "en": "The map needs clearer borders, softer terrain, visible cities, stronger coastlines, or a reusable visual style.",
       "zh": "地图需要更清楚的边界、更柔和的地形、可见城市、更强海岸线或可复用视觉风格时使用。"
+    },
+    "The opening briefing could not be loaded.": {
+      "en": "The opening briefing could not be loaded.",
+      "zh": "开局简报加载失败，请重试。"
     },
     "The political map needs readable conflict edges, arrows, planned operations, or visible unit counts.": {
       "en": "The political map needs readable conflict edges, arrows, planned operations, or visible unit counts.",
@@ -306511,6 +307310,10 @@
     "The top chips and Inspector should agree on mode, selected target, active owner, and split status.": {
       "en": "The top chips and Inspector should agree on mode, selected target, active owner, and split status.",
       "zh": "顶部状态片和检查器应在模式、选中目标、当前归属方和拆分状态上保持一致。"
+    },
+    "The tour could not be loaded. Please try again.": {
+      "en": "The tour could not be loaded. Please try again.",
+      "zh": "导览加载失败，请重试。"
     },
     "The visible name, flag option, ideology label, and active owner should match your scenario notes.": {
       "en": "The visible name, flag option, ideology label, and active owner should match your scenario notes.",
@@ -306776,6 +307579,10 @@
       "en": "Tier",
       "zh": "级别"
     },
+    "Tilt": {
+      "en": "Tilt",
+      "zh": "倾角"
+    },
     "Tint Color": {
       "en": "Tint Color",
       "zh": "倾向颜色"
@@ -306844,6 +307651,14 @@
       "en": "Toggle zone membership",
       "zh": "切换特殊区域成员资格"
     },
+    "Tokyo Bay at night": {
+      "en": "Tokyo Bay at night",
+      "zh": "东京湾夜景"
+    },
+    "Tokyo · Central districts": {
+      "en": "Tokyo · Central districts",
+      "zh": "东京 · 城区"
+    },
     "Tone Bias": {
       "en": "Tone Bias",
       "zh": "色调偏差"
@@ -306892,9 +307707,25 @@
       "en": "Total population",
       "zh": "总人口"
     },
+    "Tour": {
+      "en": "Tour",
+      "zh": "巡游"
+    },
+    "Tour map of the northern Adriatic": {
+      "en": "Tour map of the northern Adriatic",
+      "zh": "北亚得里亚海导览图"
+    },
+    "Tour stops": {
+      "en": "Tour stops",
+      "zh": "导览站点"
+    },
     "Town": {
       "en": "Town",
       "zh": "小镇"
+    },
+    "Town names": {
+      "en": "Town names",
+      "zh": "城镇名称"
     },
     "Trace shared border": {
       "en": "Trace shared border",
@@ -306907,6 +307738,14 @@
     "Transfer": {
       "en": "Transfer",
       "zh": "转交"
+    },
+    "Transfer details": {
+      "en": "Transfer details",
+      "zh": "移交明细"
+    },
+    "Transfer from": {
+      "en": "Transfer from",
+      "zh": "原归属"
     },
     "Transfer not applied": {
       "en": "Transfer not applied",
@@ -307020,6 +307859,10 @@
       "en": "Turns road reference labels on or off.",
       "zh": "打开或关闭道路参考标签。"
     },
+    "Tusi": {
+      "en": "Tusi",
+      "zh": "土司"
+    },
     "Twilight Width": {
       "en": "Twilight Width",
       "zh": "晨昏带宽度"
@@ -307098,7 +307941,7 @@
     },
     "Unaligned": {
       "en": "Unaligned",
-      "zh": "不结盟"
+      "zh": "未结盟"
     },
     "Unassigned": {
       "en": "Unassigned",
@@ -307111,6 +307954,10 @@
     "Unavailable saved metric": {
       "en": "Unavailable saved metric",
       "zh": "已保存的指标不可用"
+    },
+    "Unchanged parcels": {
+      "en": "Unchanged parcels",
+      "zh": "保持原状的地块"
     },
     "Unclaimed canvas · present-day provinces": {
       "en": "Unclaimed canvas · present-day provinces",
@@ -307151,6 +307998,10 @@
     "Undo: {action}": {
       "en": "Undo: {action}",
       "zh": "撤销：{action}"
+    },
+    "Union Republic": {
+      "en": "Union Republic",
+      "zh": "加盟共和国"
     },
     "Union with layer": {
       "en": "Union with layer",
@@ -307428,6 +308279,10 @@
       "en": "Use the network and status controls to focus the review.",
       "zh": "使用路网和状态控件缩小查看范围。"
     },
+    "Use the numbered points to change stops.": {
+      "en": "Use the numbered points to change stops.",
+      "zh": "点地图上的编号也可以换站。"
+    },
     "Use the wheel or +/− to zoom, 90° to rotate, and Reset View to start over.": {
       "en": "Use the wheel or +/− to zoom, 90° to rotate, and Reset View to start over.",
       "zh": "滚轮或 +/− 缩放，90° 旋转预览，“重置视图”复位。"
@@ -307484,6 +308339,10 @@
       "en": "Utilities",
       "zh": "实用工具"
     },
+    "Valley fog · Terrain view": {
+      "en": "Valley fog · Terrain view",
+      "zh": "山谷雾浓度 · 地形视角"
+    },
     "Vanguardism": {
       "en": "Vanguardism",
       "zh": "先锋主义"
@@ -307491,6 +308350,10 @@
     "Variant not applied": {
       "en": "Variant not applied",
       "zh": "未应用变体"
+    },
+    "Vegetation": {
+      "en": "Vegetation",
+      "zh": "植被"
     },
     "Vermilion Ledger": {
       "en": "Vermilion Ledger",
@@ -307532,9 +308395,17 @@
       "en": "Viewing a shared project (from {host})",
       "zh": "正在查看他人的项目（来自 {host}）"
     },
+    "Viewpoints": {
+      "en": "Viewpoints",
+      "zh": "观景点"
+    },
     "Viewport controls": {
       "en": "Viewport controls",
       "zh": "视口控制"
+    },
+    "Views open in local afternoon light.": {
+      "en": "Views open in local afternoon light.",
+      "zh": "选择山脉后，光照会切换到当地下午。"
     },
     "Visibility": {
       "en": "Visibility",
@@ -307708,6 +308579,10 @@
       "en": "Wave Hachure",
       "zh": "波纹排线"
     },
+    "Wave motion": {
+      "en": "Wave motion",
+      "zh": "动态波纹"
+    },
     "Wavy lines": {
       "en": "Wavy lines",
       "zh": "波浪线"
@@ -307715,6 +308590,10 @@
     "Wear": {
       "en": "Wear",
       "zh": "磨损"
+    },
+    "Weather and water": {
+      "en": "Weather and water",
+      "zh": "天气与水面"
     },
     "Western Mediterranean": {
       "en": "Western Mediterranean",
@@ -307767,6 +308646,10 @@
     "Will write {count} parcels": {
       "en": "Will write {count} parcels",
       "zh": "将为 {count} 个地块写入涂色"
+    },
+    "Wind on water": {
+      "en": "Wind on water",
+      "zh": "水面风力"
     },
     "Wing": {
       "en": "Wing",
@@ -307831,6 +308714,22 @@
     "Worn": {
       "en": "Worn",
       "zh": "疲惫"
+    },
+    "Yangtze estuary": {
+      "en": "Yangtze estuary",
+      "zh": "长江口"
+    },
+    "Yangtze · Sediment plume": {
+      "en": "Yangtze · Sediment plume",
+      "zh": "长江 · 入海泥沙"
+    },
+    "Yangtze, Amazon, Manaus, Ganges, Nile, Tokyo, Sydney and New York": {
+      "en": "Yangtze, Amazon, Manaus, Ganges, Nile, Tokyo, Sydney and New York",
+      "zh": "长江口、亚马孙河口、马瑙斯、恒河三角洲、尼罗河三角洲、东京湾、悉尼港和纽约港"
+    },
+    "Year duration": {
+      "en": "Year duration",
+      "zh": "一年时长"
     },
     "Yes": {
       "en": "Yes",
@@ -308003,6 +308902,10 @@
     "owners": {
       "en": "owners",
       "zh": "主权实体"
+    },
+    "partly estimated": {
+      "en": "partly estimated",
+      "zh": "部分估算"
     },
     "persons/km²": {
       "en": "persons/km²",
@@ -308238,6 +309141,10 @@
     "{sector} · {stations} positions · {skipped} skipped": {
       "en": "{sector} · {stations} positions · {skipped} skipped",
       "zh": "{sector} · {stations} 个落点 · 跳过 {skipped} 师"
+    },
+    "{subject} of {parent}": {
+      "en": "{subject} of {parent}",
+      "zh": "{parent}的{subject}"
     },
     "{total} divisions · {waiting} awaiting placement": {
       "en": "{total} divisions · {waiting} awaiting placement",

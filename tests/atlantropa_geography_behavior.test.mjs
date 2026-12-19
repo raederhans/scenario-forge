@@ -11,7 +11,7 @@ const data = JSON.parse(readFileSync(new URL(
 ), "utf8"));
 const all = { oldCoast: true, hydrology: true, landUse: true, settlements: true, engineering: true };
 
-function draw(layers, k = 35, language = "zh") {
+function draw(layers, k = 35, language = "zh", inset) {
   const texts = [];
   const strokes = [];
   const fills = [];
@@ -28,7 +28,7 @@ function draw(layers, k = 35, language = "zh") {
   const projection = d3.geoEqualEarth().scale(255).center([12.64, 44.94]);
   const pathCanvas = d3.geoPath(projection, context);
   drawAtlantropaGeography({
-    context, projection, pathCanvas, k, data, layers, language, riverStyle: { color: "#105ab9" },
+    context, projection, pathCanvas, k, data, layers, language, riverStyle: { color: "#105ab9" }, inset,
   });
   assert.equal(depth, 0);
   return { texts, strokes, fills, dots };
@@ -46,6 +46,16 @@ test("Atlas layers independently control comparison, river, urban, land-use and 
   assert.deepEqual(draw({ settlements: true }).dots, Array(5).fill("circle"));
   assert.deepEqual(draw({ engineering: true }).dots, ["square", "square"]);
   assert.equal(new Set(draw({ landUse: true }).fills).size, 5);
+});
+
+test("Tour references distinguish the old city and the two rivers without changing ordinary map labels", () => {
+  const inset = { pins: ["new_venice", "po_port", "lagoon_gate"], venice: [12.3326, 45.4371] };
+  const names = layers => draw(layers, 60, "zh", inset).texts.map(item => item.t);
+  assert.ok(names({ settlements: true }).includes("威尼斯"));
+  assert.ok(!names({ hydrology: true }).includes("威尼斯"));
+  assert.ok(names(all).includes("波河"));
+  assert.ok(names(all).includes("阿迪杰河"));
+  assert.ok(!draw(all, 60).texts.some(item => item.t === "威尼斯"));
 });
 
 test("Detail labels localize, avoid overlapping other geography labels and hide at world scale", () => {

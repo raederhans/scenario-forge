@@ -163,6 +163,106 @@
     "PER": {
       "zh": "从南部油田到德黑兰的部委，一笔石油收入在到账之前就有了好几个去处。王宫想用它兴建现代工业，地方显贵关心灌溉和道路，外国公司则要求合同如期履行。沙阿想要亲自主持国家建设，就必须先争取支配这些收入的权力。",
       "en": "By the time revenues from the southern oilfields reach Tehran, several claims have already been laid on them. The palace wants modern industry, provincial patrons want irrigation and roads, and foreign firms expect their contracts honoured. The shah needs control of the proceeds to direct development himself."
+    },
+    "NCP": {
+      "zh": "1962年的华北政务委员会以北京为中心，控制着冀鲁以及豫北的许多农产区与铁路节点。港口和张家口一带却分别归日方直接控制区及蒙疆管辖，内陆物资出海须跨越不同的行政边界。新民会官员需要从县政中获得财政与治安力量，华北政权在政治上仍依附于日本。地图上同属共荣圈的各地依然有各自的关卡与利益。",
+      "en": "In the 1962 scenario, the North China Political Council is based in Beijing and holds farming districts and rail hubs across Hebei, Shandong and northern Henan. Directly administered Japanese ports and the Mengjiang-controlled Zhangjiakou corridor interrupt its access to the sea. Xinminhui officials depend on county administrations for revenue and security while the regime remains politically subordinate to Japan. Even within the same sphere, different authorities control the routes across their boundaries."
+    },
+    "SHX": {
+      "zh": "太原的盆地与关中的平原隔着黄河，连接两地的道路将人口、粮食和煤铁产区纳入同一军政网络。大同一带已经划入蒙疆，陕西西面又有不同的军政力量活动。傅作义在剧本中接掌晋陕两地，名义上属于日方势力范围，却必须面对躲避镇压的抗日人士与合作政权官员之间的矛盾。",
+      "en": "Taiyuan's basin and the Guanzhong Plain lie on opposite sides of the Yellow River. Routes between them draw populations, grain and coal and iron districts into a common administrative network. Mengjiang holds the Datong area, while other military authorities operate west of Shaanxi. Fu Zuoyi governs Shanxi and Shaanxi in this scenario within Japan's sphere, facing tensions between those escaping suppression and officials of the collaborationist administration."
+    },
+    "ROM": {
+      "zh": "从喀尔巴阡山脉到普洛耶什蒂、康斯坦察，罗马尼亚的矿产、谷物和油运线路让它继续处于欧洲大陆经济的交会地带。剧本中安东内斯库的时代已结束，米哈拉凯的国家农民党在1960年胜选后组织多数派政府。德方主导的统一条约仍是它的外部政治环境，农民党改革、对外贸易和德涅斯特河方向的安全负担须由布加勒斯特一同处理。",
+      "en": "From the Carpathians through Ploiești to Constanța, minerals, grain and oil routes keep Romania at a junction of continental commerce. In the scenario, the Antonescu era is over and Ion Mihalache's National Peasants' Party leads a majority government after its 1960 election victory. The German-led Einheitspakt remains its external political framework. Bucharest must balance agrarian reforms, trade and the security burden along the Dniester."
+    },
+    "INS": {
+      "zh": "雅加达的行政与商业网络集中在爪哇岛，苏门答腊的油田和种植园、望加锡等港口以及遥远的东部岛屿却各有自己的利益。1962年剧本中的苏加诺已经建立共和国，并以同日本合作维持对外地位，中央集权却在外岛和军队中激起不满。跨海运力、地方税收和政治代表权是这个群岛政权尤其难以协调的问题。",
+      "en": "Jakarta's administrative and commercial networks concentrate power on Java, while Sumatra's oilfields and plantations, ports such as Makassar and the distant eastern islands have interests of their own. In the scenario Sukarno has established the republic and maintains its international standing through relations with Japan, but centralization breeds discontent on the outer islands and within the army. Shipping capacity, regional revenue and political representation pose particular challenges to this archipelagic state."
+    },
+    "GMA": {
+      "zh": "从兰州与白银向西进入武威、张掖，河西走廊以绿洲和交通站串起西北的农牧区。从兰州沿黄河向北，则可抵达银川平原。剧本中这些地区由西北绥靖公署统一经营，阿拉善旗地已划入蒙疆。驻军能否跨越荒漠取决于沿途粮草、水源和燃料，地区财政同维持这些交通线的开支紧密相连。",
+      "en": "West of Lanzhou and Baiyin, the Hexi Corridor connects the northwest's farming and pastoral districts through oases and transport stations. To the north lies the Yinchuan Plain. In this scenario these districts form the Northwest Pacification Government, with the Alxa banners ceded to Mengjiang. Garrisons can move across the desert only with access to grain, water and fuel, binding regional finance closely to transport expenditure."
+    },
+    "XIN": {
+      "zh": "迪化与伊犁面向中亚，塔里木盆地的南北缘却要穿越沙漠才能相互联系。1962年剧本以新疆边防督办公署标记控制当地的张治中政权，行政区在地图上属于日方势力范围。原国民革命军部队、其他政治力量和各民族社群的要求不同。迪化作出的财政与军事安排，须经漫长商路和地方关系才能贯彻到远方绿洲。",
+      "en": "Dihua and Ili face Central Asia, while routes between the northern and southern margins of the Tarim Basin must cross desert. The scenario represents Zhang Zhizhong's administration as the Xinjiang Frontier Defense Office and places it within Japan's sphere. Former National Revolutionary Army units, other political groups and the province's diverse communities have different interests. Decisions in Dihua travel through long trade corridors and local networks before reaching outlying oases."
+    },
+    "MEN": {
+      "zh": "从张家口、归绥一路向西到河套和阿拉善，蒙疆境内包含铁路城市、农田和分散牧场，剧本还将东部外蒙古的部分地区置于其控制下。不同的税制、生计和地方权力结构使得大幅扩展的行政版图难以统一治理。德王仍有自己的蒙古自治目标，却不得不依赖日本保护。与满洲及华北的边界也成为草原经济的政治约束。",
+      "en": "From Zhangjiakou and Guisui west toward Ordos and Alxa, Mengjiang contains railway cities, farmland and scattered grazing country. The scenario also places parts of eastern Outer Mongolia under its authority. Differences in taxes, livelihoods and local authority complicate administration across this larger territory. Prince De retains autonomy ambitions while depending on Japanese protection. Borders with Manchukuo and northern China constrain the economy of the steppe."
+    },
+    "XIK": {
+      "zh": "西昌附近的河谷、康定至理塘的高原道路和大渡河沿岸形成了剧本中第二十四军的主要活动空间。这片与日本支持的内地政权相邻的地方仍由刘文辉部独立控制。维持军队需要低地粮食与高原驮运，官兵若要重新进入四川腹地，先得解决交通和补给难题。当地社会也须在驻军需求与自身生计间维持平衡。",
+      "en": "The valleys around Xichang, highland roads from Kangding to Litang and the Dadu River corridor form the main operational space of the Twenty-fourth Army in this scenario. Liu Wenhui's force remains autonomous beside Japanese-backed administrations farther inland. Supplies depend on lowland grain and pack transport through the mountains. Before any return to the Sichuan interior can be contemplated, the troops need reliable routes and supplies, while local communities must balance garrison demands and their own livelihoods."
+    },
+    "OE03": {
+      "zh": "明斯克、维捷布斯克和戈梅利之间的铁路连通东部总区的广大内陆，林地、沼泽和平原则使基层交通条件差异很大。剧本中白鲁塞尼亚总区是东部专员辖区下的殖民行政单位，德国的军事及警务机关掌握重大事务。铁路枢纽的军需运输、村镇的强制征发和本地居民求生的需要，使政权的殖民控制成为日常冲突的来源。",
+      "en": "Railways between Minsk, Vitebsk and Gomel connect the large interior of Ostland, while woodland, marshes and plains make local transport conditions highly varied. In the scenario Generalbezirk Weißruthenien is a colonial administration within Reichskommissariat Ostland, dominated by German military and police institutions. Military traffic through rail hubs, coercive requisitions in villages and the needs of local communities make colonial rule a persistent source of conflict."
+    },
+    "LBA": {
+      "zh": "从的黎波里到班加西的地中海沿岸聚落与通往塞卜哈、库夫拉等荒漠绿洲的道路，构成利比亚总督府有限的交通骨架。剧本的亚特兰托帕变迁使地中海岸线需要重新认识，旧港口与新陆地的关系也变得格外重要。意大利殖民当局需要保障驻军与行政中心的补给，并面对当地居民的土地、劳动和通行需求。",
+      "en": "The Mediterranean settlements from Tripoli to Benghazi and roads toward desert oases such as Sabha and Kufra form the limited transport spine of the Libyan governorate. Atlantropa's geographic changes make old harbors and their relationships to new land especially important in this scenario. Italian colonial authorities need to supply their garrisons and administrative centers while local residents contend with demands on land, labor and movement."
+    },
+    "GXC": {
+      "zh": "南宁与柳州的道路通向边境山地，也向东部水运网络延伸。1962年设定中的广西在战败后由夏威保住旧军政机构，却成为日方势力范围的附属政权。军队扩充与征税压迫了普通农户。地方政权一方面依靠这些资源维持武装，一方面又不得不面对居民在战败体系中的长期生存压力。",
+      "en": "Roads from Nanning and Liuzhou lead both toward the frontier mountains and to the eastern river network. In the 1962 setting, Xia Wei has preserved much of Guangxi's former military administration through China's defeat, but the province is a client within Japan's sphere. Military expansion and taxation bear heavily on ordinary farmers. The government depends on these resources while its residents endure the long pressure of the postwar order."
+    },
+    "QMA": {
+      "zh": "西宁往北到青海湖、往西到柴达木边缘的道路，经过从河谷农田到高原牧场的急剧变化。剧本中的第十三军掌握这片军政区，玉树盆地及格尔木相关地区已划归西藏。部队补给依赖地方粮食、驮运和牧产，这些有限资源与附属政权的军事需求形成长期紧张关系。",
+      "en": "Routes from Xining north toward Qinghai Lake and west toward the edge of the Qaidam Basin cross an abrupt transition from cultivated valleys to highland grazing country. The scenario places the district under the Thirteenth Army, with the Yushu basin and related Golmud territories assigned to Tibet. Troops depend on local grain, pack animals and livestock products, creating persistent pressure as military demands compete for limited regional resources."
+    },
+    "SLO": {
+      "zh": "布拉迪斯拉发面向多瑙河，日利纳附近的道路与铁路又连接北部山地和中欧工业区，斯洛伐克经济对周边市场的变化很敏感。架空剧本中德国经济危机后，政府通过更严格的政治镇压维持秩序。到1962年蒂索健康恶化，党政官员在关心经济复苏的同时还必须考虑总统继任问题。",
+      "en": "Bratislava faces the Danube, while routes around Žilina connect the northern mountains to Central Europe's industrial districts. Slovakia is consequently sensitive to changes in neighboring markets. In the alternate-history scenario the government has tightened repression since Germany's economic crisis. Tiso's deteriorating health in 1962 adds a question of succession to the ongoing problems of economic recovery."
+    },
+    "OE01": {
+      "zh": "雷瓦尔的波罗的海港口和纳尔瓦河附近的边界，构成这片殖民总区的西北海运与东部通道。剧本还将原属俄国西北部的一些地区划入爱沙尼亚总区，海运城镇和内陆村庄面对同一套德国殖民行政。居民的通行、生产与地方组织均受占领机构限制，旧有国家边界和殖民机关的管辖并不重合。",
+      "en": "The Baltic port of Reval and the frontier around the Narva River provide this colony's northwestern sea access and eastern corridor. The scenario also adds parts of the former Russian northwest to the Estonian General District, placing coastal towns and inland villages under German colonial administration. Occupying institutions restrict movement, production and local organization, and the old national borders differ from the colonial jurisdiction."
+    },
+    "OE00": {
+      "zh": "里加在道加瓦河入海口汇集海运和内陆货物，沿铁路可通往道加瓦皮尔斯及东部地区。殖民总区既包括拉脱维亚主要区域，也沿那条交通线扩展到原俄国西北边缘。在1962年架空版图上，德国官员以总区与驻军系统掌管这一交通枢纽，当地居民的生产和迁移必须在殖民管制的条件下进行。",
+      "en": "Riga gathers maritime and inland goods at the mouth of the Daugava, with rail routes running toward Daugavpils and the eastern districts. In addition to much of Latvia, the colonial district includes territory toward the former Russian northwest. In the alternate 1962 map German officials and occupying forces control this transport hub through their district administration, subjecting local production and movement to colonial restrictions."
+    },
+    "OMO": {
+      "zh": "从科雷马河流域到楚科奇沿海，一片巨大的冻土和山地将居民点分隔开来。1962年剧本中的这里没有统一政府，地图将许多分散聚落以奥莫隆为名归为一处。交通随冻土、河冰与气候变化而中断，狩猎、放牧与小规模交换支撑着不同家庭和社群的生活。",
+      "en": "From the Kolyma basin to the Chukchi coast, immense expanses of frozen ground and mountain country separate the settlements. The 1962 scenario groups many communities under the map label Omolon, where no unified government has emerged. Seasonal ice, thawing ground and weather shape travel, while hunting, herding and small-scale exchanges sustain different households and communities."
+    },
+    "NRL": {
+      "zh": "从诺里尔斯克周边及泰梅尔半岛向南，叶尼塞河和其支流把相距遥远的居民点串在一起。冬季冰封能够阻断水运，陆路和通信也十分有限。在剧本的苏联崩溃后，这片大区没有统一政权，旧矿区的资源潜力要转化为生产仍需要可靠的能源、劳力及长距离运输条件。",
+      "en": "The Yenisei and its tributaries connect widely separated settlements southward from the Norilsk area and Taymyr Peninsula. Winter freezing can close rivers to shipping, and land transport and communications are sparse. After the Soviet collapse in the scenario, the area has no unified regime. Making use of its mineral potential would require reliable energy, labor and long-distance transport."
+    },
+    "KRS": {
+      "zh": "克拉斯诺亚尔斯克城市位于叶尼塞河与东西干线铁路的交会区域，向南到阿巴坎的道路则联系草原与山地资源。在剧本中，中西伯利亚共和国瓦解后军官集团重新控制这里，并承诺恢复贸易和选举。维持旧基础设施与给孤立政权争取通往外部的运输线是兑现承诺的前提。",
+      "en": "Krasnoyarsk stands near the junction of the Yenisei and the principal east-west railway, while routes south toward Abakan connect the steppe with mountain resources. In the scenario an officers' group retakes control after the collapse of the Central Siberian Republic and promises a return to trade and elections. Maintaining inherited infrastructure and securing transport to the outside world are prerequisites to fulfilling those promises."
+    },
+    "VOL": {
+      "zh": "沃洛格达的水运与铁路连接北部地区，在剧本中又处于西俄罗斯各势力与德国占领区相邻的缓冲地带。瓦西里·伊万诺夫在革命阵线分裂后宣布武装中立，地方政权须同时保障交通入口的防卫和城镇民生。向邻近各方维持有限往来，是防止缓冲地带重新卷入战事的一项重要条件。",
+      "en": "Vologda's water and rail links connect it to the northern regions, and the scenario places it in a buffer zone between western Russian factions and German-occupied territory. Vasily Ivanov declared armed neutrality when the revolutionary front broke apart. The administration must both defend its approaches and sustain the towns. Limited contacts with surrounding powers help keep the buffer from being drawn back into the fighting."
+    },
+    "KAZ": {
+      "zh": "阿拉木图位于山麓农产区，卡拉干达的煤田与更北的草原聚落则面对不同的工业和交通需求。剧本中的哈萨克斯坦保留了苏维埃政权，却在周边旧苏联领土分裂、难民迁入的情况下维持工业和民族关系。第一书记库纳耶夫希望发展本地产业与文化，社会内部仍在争论不同群体如何分享资源和政治地位。",
+      "en": "Alma-Ata lies beside agricultural foothills, while the Karaganda coalfield and northern steppe settlements face different industrial and transport needs. Kazakhstan retains a Soviet government in the scenario but must sustain industry and relations between communities amid the division of former Soviet territories and the arrival of refugees. First Secretary Kunaev wants to cultivate local industry and culture, while society debates how different groups will share resources and political standing."
+    },
+    "VIN": {
+      "zh": "顺化的朝廷与行政机构处在狭长海岸中段，北面的红河三角洲和南面的湄公河平原构成重要农业人口区。剧本中的越南帝国由日本扶持，周边老挝、柬埔寨拥有各自的政治当局。武玉英政府继承战争和救济问题，反对力量不断壮大，控制长距离海岸交通与维系各地区政治合作成为开局中的难题。",
+      "en": "The court and administrative offices in Huế lie midway along a narrow coastline, with the Red River Delta to the north and the Mekong plains to the south forming the major agricultural and population regions. In the scenario the Empire of Vietnam depends on Japanese backing, and Laos and Cambodia have separate administrations. Vu Ngoc Anh's government inherits the problems of war and relief and faces growing opposition, making coastal transport and cooperation among regions difficult."
+    },
+    "UPH": {
+      "zh": "从塔克洛班出发，莱特岛与萨马岛的航道再向西、南连接其他自由菲律宾地区。群岛地形使军队、粮食和行政人员都离不开船只和港口。剧本中的加西亚政府从战败后局部抵抗武装与原政府人员中形成，仍须应对日本军事威胁，同时处理长期战争所带来的财政压力和对外部援助的争议。",
+      "en": "From Tacloban, waterways between Leyte and Samar link the eastern islands to other districts of the Free Philippine Republic westward and southward. The archipelago makes troops, grain and officials dependent on ships and ports. In the scenario, Garcia's administration has emerged from surviving government personnel and resistance forces after defeat. It faces Japanese military pressure, financial strain after prolonged war and disputes over outside assistance."
+    },
+    "TNS": {
+      "zh": "巴尔塔坐落在德涅斯特河与更东一带的交通网络中。在剧本的罗马尼亚控制区内，谷物产区和河流渡口关系着地方财政与警备。不同居民的语言、地方组织及战争经历也使行政问题更加复杂。西米内尔政府依靠军队和警务压制游击活动，但维持此地统治的开支与政治压力仍反馈到布加勒斯特。",
+      "en": "Balta lies within the network of routes between the Dniester and areas farther east. Within the scenario's Romanian-controlled territory, grain districts and river crossings matter to local revenue and security, while different languages, community institutions and wartime experiences complicate administration. Siminel's government relies on military and police forces to suppress guerrilla activity, and the financial and political burden of maintaining control reaches back to Bucharest."
+    },
+    "KOR": {
+      "zh": "京城以南的铁路沿线通向釜山港，北部的山地和工业区又通过电力与运输网络连接在这条半岛上。剧本中的朝鲜仍处于日本殖民统治，地方人口的劳动、教育和迁移受到殖民机关控制。半岛本身的生活需求与帝国经济、军事体系对劳力和资源的要求持续发生冲突。",
+      "en": "Railways south from Keijō lead to the port of Busan, and northern mountain and industrial districts are linked to the rest of the peninsula by transport and electricity networks. Korea remains under Japanese colonial rule in the scenario. Colonial institutions control aspects of labor, education and migration, and local needs conflict continually with imperial demands for workers and resources."
+    },
+    "JTWN": {
+      "zh": "台北的行政枢纽、基隆与高雄的港口以及西部铁路将台湾不同的农业和工业区联系起来，东部山地交通却仍较为困难。在1962年架空剧本中，这些地区依然由日本总督府管理，糖业、稻作与港口输出联系着本地劳动和帝国市场。当地居民的政治地位仍受到殖民制度的限制。",
+      "en": "The administrative center at Taihoku, the ports at Keelung and Takao and the western railway connect Taiwan's agricultural and industrial districts, while travel through the eastern mountains remains more difficult. In the alternate 1962 scenario the island is still administered by a Japanese governor-general. Sugar, rice and port exports tie local labor to imperial markets, while colonial institutions restrict the political standing of Taiwan's residents."
     }
   },
   "openingBios": {
@@ -257,6 +357,42 @@
     "VYT": {
       "zh": "弗拉基米尔·基里洛维奇出身罗曼诺夫家族的流亡支系，在维亚特卡以弗拉基米尔三世的名号复立君主制。白军把他视为能暂时维持团结的人选，要求政治改革的民众也盯着宫廷。是否同议会分享权力，是他迟早要回答的问题。",
       "en": "Vladimir Kirillovich came from an exiled branch of the Romanov family and restored the monarchy in Vyatka as Vladimir III. White officers see him as a figure who can hold them together for now. Citizens seeking reform are also watching the palace, and sooner or later he must decide whether to share authority with a parliament."
+    },
+    "NCP": {
+      "zh": "王荫泰曾在北洋及华北合作政权的官僚系统任职。本剧本让他在1962年主持华北政务委员会，与苏体仁、汪时璟等官员共同经营日方控制下的行政机关，其权力依托县政与外部支持。",
+      "en": "Wang Yintai served in Beiyang and collaborationist administrations in northern China. In this scenario he heads the North China Political Council in 1962, working with officials including Su Tiren and Wang Shijing. County administration and outside backing are the foundations of his position."
+    },
+    "GMA": {
+      "zh": "张岚峰早年在国民革命军系统活动，后来进入华北、河南的对日合作军事组织。1962年架空剧本安排他主持西北绥靖公署，依托军政官员与共荣圈的外部支持管理兰州和走廊等地。",
+      "en": "Zhang Lanfeng served in National Revolutionary Army formations and later participated in collaborationist military organizations in northern China and Henan. In the 1962 scenario he heads the Northwest Pacification Government, relying on military and civil officials and backing from Japan's sphere to administer Lanzhou and the corridor."
+    },
+    "OE03": {
+      "zh": "库尔特·冯·戈特贝格曾是党卫队高级军官，在德国侵占白俄罗斯期间参与大规模镇压和屠杀。1962年架空剧本让他继续担任当地殖民行政首脑，权力建立在德国武装机构的强制统治之上。",
+      "en": "Curt von Gottberg was a senior SS officer implicated in mass repression and killings during Germany's occupation of Belarus. The 1962 alternate-history scenario places him in charge of the local colonial administration, whose authority rests on coercive German institutions."
+    },
+    "LBA": {
+      "zh": "安杰洛·皮乔利曾主管的黎波里塔尼亚的教育行政，并参与意大利对北非殖民政策的宣传。剧本采用他作为1962年利比亚总督府的首脑，负责意大利殖民体系内的地区行政，军事与对外政策仍归宗主管辖。",
+      "en": "Angelo Piccioli directed education in Tripolitania and promoted Italian colonial policies in North Africa. The scenario uses him as the head of the Libyan governorate in 1962, responsible for regional administration within Italy's colonial system, with military and foreign policy subject to the metropolitan power."
+    },
+    "QMA": {
+      "zh": "石觉曾在国民革命军中担任指挥职务，本剧本以他作为第十三军管辖青海部分地区的首脑。1962年的官署与部队构成一套军政权力体系，对外处于日本势力范围之中。",
+      "en": "Shi Jue held command positions in the National Revolutionary Army. The scenario designates him as head of the Thirteenth Army's territory in parts of Qinghai. Its offices and troops form a regional military-administrative system operating within Japan's wider sphere."
+    },
+    "OE01": {
+      "zh": "卡尔-西格蒙德·利茨曼是纳粹时期的德国官员，曾任德国占领下爱沙尼亚的总专员。架空剧本延续其殖民职务到1962年，其权力来源于东部总区的行政层级与占领机构。",
+      "en": "Karl-Siegmund Litzmann was a German official under the Nazi regime and served as General Commissioner in occupied Estonia. The alternate-history scenario extends his colonial office into 1962. His authority derives from Ostland's administrative hierarchy and occupation institutions."
+    },
+    "OE00": {
+      "zh": "奥托-海因里希·德雷克斯勒曾是吕贝克地方纳粹官员，德国侵占波罗的海后担任拉脱维亚总专员。1962年剧本让他在东部总区的殖民系统中继续任职。",
+      "en": "Otto-Heinrich Drechsler served as a local Nazi official in Lübeck and became General Commissioner of Latvia after Germany's occupation of the Baltic. The 1962 scenario keeps him in office within the colonial administration of Ostland."
+    },
+    "KOR": {
+      "zh": "田中武雄长期在朝鲜总督府的警务机关任职，1942年成为政务总监。他在剧本中出任1962年的朝鲜总督机关首长，所掌握的是日本殖民体制下的半岛行政权限。",
+      "en": "Takeo Tanaka served for many years in the colonial police in Korea and became superintendent-general in 1942. In the scenario he heads the colonial government of Korea in 1962, exercising administrative authority over the peninsula within Japan's imperial system."
+    },
+    "JTWN": {
+      "zh": "长谷川清是日本海军将领，1940年曾出任台湾总督。架空剧本将他安排在1962年的台湾总督府首脑位置，延续的是日本殖民行政与军事体系。",
+      "en": "Kiyoshi Hasegawa was a Japanese admiral appointed governor-general of Taiwan in 1940. The alternate-history scenario places him at the head of Taiwan's governor-generalship in 1962, within the continuing Japanese colonial administration and military system."
     }
   },
   "candidates": {
@@ -364,5 +500,441 @@
       "zh": "索尼奥在外交圈里结识了许多对意大利前途各有打算的人。他坚持君主制，也反对共产党，这使他能够联络一批很难在同一场公开会议上碰面的保守派。",
       "en": "Diplomatic service introduced Sogno to men with very different plans for Italy. His monarchism and hostility to communism let him bring together conservatives who would rarely be seen at the same public meeting."
     }
+  },
+  "places": {
+    "CHI": [
+      {
+        "zh": "南京",
+        "en": "Nanjing",
+        "lon": 118.7778,
+        "lat": 32.0617
+      },
+      {
+        "zh": "上海（沿海贸易通道）",
+        "en": "Shanghai (coastal trade route)",
+        "lon": 121.4581,
+        "lat": 31.2222
+      }
+    ],
+    "GER": [
+      {
+        "zh": "柏林（剧本名日耳曼尼亚）",
+        "en": "Berlin (Germania)",
+        "lon": 13.4105,
+        "lat": 52.5244
+      },
+      {
+        "zh": "明斯克（东部总区）",
+        "en": "Minsk (eastern commissariat)",
+        "lon": 27.5665,
+        "lat": 53.9002
+      }
+    ],
+    "GMA": [
+      {
+        "zh": "兰州",
+        "en": "Lanzhou",
+        "lon": 103.8399,
+        "lat": 36.057
+      },
+      {
+        "zh": "张掖",
+        "en": "Zhangye",
+        "lon": 100.4517,
+        "lat": 38.9342
+      }
+    ],
+    "GNG": [
+      {
+        "zh": "广州",
+        "en": "Guangzhou (Kōshū)",
+        "lon": 113.25,
+        "lat": 23.1167
+      },
+      {
+        "zh": "香港岛",
+        "en": "Hong Kong Island",
+        "lon": 114.1842,
+        "lat": 22.263
+      }
+    ],
+    "GXC": [
+      {
+        "zh": "南宁",
+        "en": "Nanning",
+        "lon": 108.3167,
+        "lat": 22.8167
+      },
+      {
+        "zh": "柳州",
+        "en": "Liuzhou",
+        "lon": 109.407,
+        "lat": 24.324
+      }
+    ],
+    "INS": [
+      {
+        "zh": "雅加达",
+        "en": "Jakarta",
+        "lon": 106.8451,
+        "lat": -6.2146
+      },
+      {
+        "zh": "望加锡",
+        "en": "Makassar",
+        "lon": 119.4319,
+        "lat": -5.1486
+      }
+    ],
+    "ITA": [
+      {
+        "zh": "罗马",
+        "en": "Rome",
+        "lon": 12.5113,
+        "lat": 41.8919
+      },
+      {
+        "zh": "塔兰托（历史港口城市）",
+        "en": "Taranto (historic port city)",
+        "lon": 17.2471,
+        "lat": 40.4644
+      }
+    ],
+    "JAP": [
+      {
+        "zh": "东京",
+        "en": "Tōkyō",
+        "lon": 139.6917,
+        "lat": 35.6895
+      },
+      {
+        "zh": "横须贺（海军基地）",
+        "en": "Yokosuka (naval base)",
+        "lon": 139.6672,
+        "lat": 35.2836
+      }
+    ],
+    "JTWN": [
+      {
+        "zh": "台北",
+        "en": "Taihoku",
+        "lon": 121.5264,
+        "lat": 25.0531
+      },
+      {
+        "zh": "高雄",
+        "en": "Takao",
+        "lon": 120.3133,
+        "lat": 22.6163
+      }
+    ],
+    "KAZ": [
+      {
+        "zh": "阿拉木图",
+        "en": "Alma-Ata",
+        "lon": 76.9115,
+        "lat": 43.2525
+      },
+      {
+        "zh": "卡拉干达",
+        "en": "Karaganda",
+        "lon": 73.1021,
+        "lat": 49.8019
+      }
+    ],
+    "KOR": [
+      {
+        "zh": "京城",
+        "en": "Keijō",
+        "lon": 126.9784,
+        "lat": 37.566
+      },
+      {
+        "zh": "釜山",
+        "en": "Fusan",
+        "lon": 129.03,
+        "lat": 35.1017
+      }
+    ],
+    "KRS": [
+      {
+        "zh": "克拉斯诺亚尔斯克",
+        "en": "Krasnoyarsk",
+        "lon": 92.9314,
+        "lat": 56.0374
+      },
+      {
+        "zh": "阿巴坎",
+        "en": "Abakan",
+        "lon": 91.4259,
+        "lat": 53.7154
+      }
+    ],
+    "LBA": [
+      {
+        "zh": "的黎波里（旧海岸方向）",
+        "en": "Tripoli (former coastline)",
+        "lon": 13.1873,
+        "lat": 32.8874
+      },
+      {
+        "zh": "班加西（旧海岸方向）",
+        "en": "Benghazi (former coastline)",
+        "lon": 20.0686,
+        "lat": 32.1149
+      }
+    ],
+    "MEN": [
+      {
+        "zh": "张家口",
+        "en": "Kalgan",
+        "lon": 114.8714,
+        "lat": 40.7834
+      },
+      {
+        "zh": "归绥（呼和浩特）",
+        "en": "Guisui (Hohhot)",
+        "lon": 111.6522,
+        "lat": 40.8106
+      }
+    ],
+    "NCP": [
+      {
+        "zh": "北京",
+        "en": "Beijing",
+        "lon": 116.3972,
+        "lat": 39.9075
+      },
+      {
+        "zh": "济南（冀鲁铁路枢纽）",
+        "en": "Jinan (Hebei–Shandong rail junction)",
+        "lon": 116.9972,
+        "lat": 36.6683
+      }
+    ],
+    "NRL": [
+      {
+        "zh": "诺里尔斯克",
+        "en": "Norilsk",
+        "lon": 88.2027,
+        "lat": 69.3535
+      },
+      {
+        "zh": "杜金卡（叶尼塞河）",
+        "en": "Dudinka (Yenisei)",
+        "lon": 86.1778,
+        "lat": 69.4058
+      }
+    ],
+    "OE00": [
+      {
+        "zh": "里加",
+        "en": "Riga",
+        "lon": 24.1059,
+        "lat": 56.946
+      },
+      {
+        "zh": "杜纳堡（道加瓦皮尔斯）",
+        "en": "Dünaburg (Daugavpils)",
+        "lon": 26.5333,
+        "lat": 55.8833
+      }
+    ],
+    "OE01": [
+      {
+        "zh": "雷瓦尔",
+        "en": "Reval",
+        "lon": 24.7535,
+        "lat": 59.437
+      },
+      {
+        "zh": "纳尔瓦",
+        "en": "Narva",
+        "lon": 28.1903,
+        "lat": 59.3772
+      }
+    ],
+    "OE03": [
+      {
+        "zh": "明斯克",
+        "en": "Minsk",
+        "lon": 27.5665,
+        "lat": 53.9002
+      },
+      {
+        "zh": "维捷布斯克",
+        "en": "Vitebsk",
+        "lon": 30.2049,
+        "lat": 55.1904
+      }
+    ],
+    "OMO": [
+      {
+        "zh": "奥莫隆",
+        "en": "Omolon",
+        "lon": 160.5,
+        "lat": 65.25
+      },
+      {
+        "zh": "普罗维杰尼亚（楚科奇沿海）",
+        "en": "Provideniya (Chukchi coast)",
+        "lon": -173.2258,
+        "lat": 64.4235
+      }
+    ],
+    "QMA": [
+      {
+        "zh": "西宁",
+        "en": "Xining",
+        "lon": 101.7574,
+        "lat": 36.6255
+      },
+      {
+        "zh": "都兰（柴达木边缘）",
+        "en": "Dulan (Qaidam margin)",
+        "lon": 98.2666,
+        "lat": 36.1666
+      }
+    ],
+    "ROM": [
+      {
+        "zh": "普洛耶什蒂",
+        "en": "Ploiești",
+        "lon": 26.0167,
+        "lat": 44.95
+      },
+      {
+        "zh": "康斯坦察",
+        "en": "Constanța",
+        "lon": 28.6343,
+        "lat": 44.1807
+      }
+    ],
+    "SHX": [
+      {
+        "zh": "太原",
+        "en": "Taiyuan",
+        "lon": 112.5603,
+        "lat": 37.8694
+      },
+      {
+        "zh": "西安（关中平原）",
+        "en": "Xi’an (Guanzhong Plain)",
+        "lon": 108.9286,
+        "lat": 34.2583
+      }
+    ],
+    "SLO": [
+      {
+        "zh": "布拉迪斯拉发",
+        "en": "Bratislava",
+        "lon": 17.1067,
+        "lat": 48.1482
+      },
+      {
+        "zh": "日利纳",
+        "en": "Žilina",
+        "lon": 18.7394,
+        "lat": 49.2231
+      }
+    ],
+    "TNS": [
+      {
+        "zh": "巴尔塔",
+        "en": "Balta",
+        "lon": 29.6223,
+        "lat": 47.936
+      },
+      {
+        "zh": "杜伯萨里（德涅斯特河）",
+        "en": "Dubăsari (Dniester)",
+        "lon": 29.1667,
+        "lat": 47.2656
+      }
+    ],
+    "UPH": [
+      {
+        "zh": "塔克洛班",
+        "en": "Tacloban",
+        "lon": 125.0047,
+        "lat": 11.2433
+      },
+      {
+        "zh": "卡特巴洛甘（萨马岛）",
+        "en": "Catbalogan (Samar)",
+        "lon": 124.8861,
+        "lat": 11.7753
+      }
+    ],
+    "VIN": [
+      {
+        "zh": "顺化",
+        "en": "Huế",
+        "lon": 107.5955,
+        "lat": 16.4619
+      },
+      {
+        "zh": "河内（红河三角洲）",
+        "en": "Hanoi (Red River delta)",
+        "lon": 105.8412,
+        "lat": 21.0245
+      }
+    ],
+    "VOL": [
+      {
+        "zh": "沃洛格达",
+        "en": "Vologda",
+        "lon": 39.884,
+        "lat": 59.2239
+      },
+      {
+        "zh": "沙里亚（铁路节点）",
+        "en": "Sharya (railway junction)",
+        "lon": 45.5094,
+        "lat": 58.3798
+      }
+    ],
+    "XIK": [
+      {
+        "zh": "西昌",
+        "en": "Xichang",
+        "lon": 102.2634,
+        "lat": 27.8964
+      },
+      {
+        "zh": "康定",
+        "en": "Kangding",
+        "lon": 101.9569,
+        "lat": 30.0022
+      }
+    ],
+    "XIN": [
+      {
+        "zh": "迪化",
+        "en": "Dihua",
+        "lon": 87.6005,
+        "lat": 43.801
+      },
+      {
+        "zh": "伊犁（伊宁）",
+        "en": "Ili (Yining)",
+        "lon": 81.3215,
+        "lat": 43.9151
+      }
+    ],
+    "USA": [
+      {
+        "zh": "华盛顿",
+        "en": "Washington, D.C.",
+        "lon": -77.0364,
+        "lat": 38.8951
+      },
+      {
+        "zh": "旧金山（太平洋沿岸）",
+        "en": "San Francisco (Pacific coast)",
+        "lon": -122.4194,
+        "lat": 37.7749
+      }
+    ]
   }
 }

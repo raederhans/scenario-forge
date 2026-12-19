@@ -90,7 +90,7 @@ export function resolveSampleProjectBannerView(sampleState, { t = identityT } = 
   }
 
   const sampleId = normalizeText(sampleState?.sampleId);
-  const sampleTitle = normalizeText(sampleState?.title) || sampleId || localize(t, "selected sample");
+  const sampleTitle = localize(t, normalizeText(sampleState?.title)) || sampleId || localize(t, "selected sample");
   const downloadHref = resolveOriginalDownloadUrl(sampleState);
   if (status === "success") {
     return {
@@ -172,7 +172,7 @@ export function resolveSampleProjectGuideContext(runtimeState, { t = identityT, 
 
   const sampleId = normalizeText(sampleState?.sampleId);
   const selectedSampleId = resolveCommittedSampleId(sampleState);
-  const sampleTitle = normalizeText(sampleState?.title) || sampleId || localize(t, "selected sample");
+  const sampleTitle = localize(t, normalizeText(sampleState?.title)) || sampleId || localize(t, "selected sample");
   const downloadHref = resolveOriginalDownloadUrl(sampleState);
   const exportRecommendation = resolveSampleExportRecommendationContext(runtimeState, {
     sampleProjects: publicSampleProjects,
@@ -193,7 +193,7 @@ export function resolveSampleProjectGuideContext(runtimeState, { t = identityT, 
         "This is an editable sample project. Export an image or save your own project copy when you are ready.",
       ),
       recommendedExportLabel: exportRecommendation
-        ? `${localize(t, "Recommended export")}: ${exportRecommendation.recommendationLabel}`
+        ? `${localize(t, "Recommended export")}: ${localize(t, exportRecommendation.recommendationLabel)}`
         : "",
       openExportLabel: localize(t, "Open export"),
       downloadOriginalLabel: localize(t, "Download original JSON"),
@@ -372,6 +372,8 @@ export function createSampleProjectGuideCardController(runtimeState, {
   titleNode,
   bodyNode,
   recommendationNode,
+  tourButton,
+  onTour,
   openExportButton,
   downloadOriginalLink,
   continueButton,
@@ -427,7 +429,7 @@ export function createSampleProjectGuideCardController(runtimeState, {
 
       const title = document.createElement("span");
       title.className = "scenario-guide-sample-choice__title";
-      title.textContent = entry.title || entry.id;
+      title.textContent = localize(t, entry.title) || entry.id;
       button.appendChild(title);
       button.addEventListener("click", () => {
         if (button.disabled) return;
@@ -492,6 +494,8 @@ export function createSampleProjectGuideCardController(runtimeState, {
         recommendationNode.textContent = view.recommendedExportLabel || "";
       }
       setElementHidden(recommendationNode, !view.recommendedExportLabel);
+      setActionHidden(tourButton, view.status !== "success" || view.scenarioId !== "tno_1962"
+        || runtimeState.activeScenarioId !== view.scenarioId || switcherStatus === "loading");
 
       if (openExportButton) {
         openExportButton.textContent = view.openExportLabel;
@@ -526,6 +530,9 @@ export function createSampleProjectGuideCardController(runtimeState, {
     bindEvents() {
       if (bound) return;
       bound = true;
+      tourButton?.addEventListener("click", () => {
+        if (!tourButton.hidden && runtimeState.activeScenarioId === "tno_1962") onTour?.();
+      });
       openExportButton?.addEventListener("click", () => {
         if (typeof openExportWorkbench === "function") {
           openExportWorkbench(openExportButton);

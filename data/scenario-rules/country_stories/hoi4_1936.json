@@ -59,6 +59,102 @@
     "PRC": {
       "zh": "长征队伍到了陕北，许多部队还要靠当地苏区供给。窑洞里开会的人争论怎样把抗日的主张传到平津和上海，村干部却得先想办法让伤员过冬。瓦窑堡会议提出扩大统一战线，接下来要找到愿意坐下来谈的各路力量。",
       "en": "The columns that reached northern Shaanxi after the Long March depend on local communities for supplies. Party organizers debate how to reach students and workers in distant cities while village cadres find winter quarters for the wounded. The Wayaobu conference has called for a broader united front. Now someone must find partners willing to talk."
+    },
+    "CHU": {
+      "zh": "1935年四川结束了群雄之间的大规模内战，省城的统一财政却还在起步。川江上的重庆码头连接下游的工商业市场，成都平原则提供粮食与税收。旧防区的将领虽然名义上接受省府整编，手中仍有自己的团营和人事关系。刘湘需要南京的贷款和军政支持，也担心这些支持成为中央深入四川腹地的凭借。",
+      "en": "Large-scale fighting among Sichuan's military factions has subsided, but a unified provincial treasury is still taking shape. Chongqing's docks connect the upper Yangtze to markets downstream, while the Chengdu Plain supplies grain and revenue. Commanders from the old defense districts formally accept provincial reorganization yet retain their own units and patronage. Liu Xiang needs financial and military support from Nanjing and fears the leverage it gives the central government."
+    },
+    "YUN": {
+      "zh": "昆明通往河内、海防的滇越铁路越过高山，把个旧的锡运到海外，也把云南财政的命脉系在外商掌握的运输线上。龙云倚重缪云台整顿矿业和地方企业，期望把更多利润留下来修路养兵。省外来说是服从南京的边疆省份，省内军队的调动和开支却仍由昆明决定。",
+      "en": "The Yunnan–Indochina Railway carries tin from the Gejiu district through steep mountains toward Hanoi and Haiphong, tying provincial revenue to transport dominated by foreign interests. Long Yun relies on economic adviser Miao Yuntai to reform mining and local enterprises so more of the proceeds can finance roads and troops. Nanjing claims a loyal border province, but Kunming still decides how its own army is paid and deployed."
+    },
+    "YUE": {
+      "zh": "沿珠江河道运出的蔗糖、纺织品及从港澳进入的货物，为广州提供了广东军政建设的收入。省府还组织农业合作和糖业改造，试图让农村生产更稳定。南京与西南两处党政机关的权力之争，最终也会落到谁有权任命粤军将领、支配商税这些问题上。",
+      "en": "Sugar, textiles and traffic entering through Hong Kong and Macao offer Guangzhou revenue for Guangdong's development and army. The provincial authorities also organize agricultural cooperatives and modernize sugar production in hopes of making rural output more reliable. Rivalry between the party offices in Nanjing and the Southwest ultimately comes down to who can appoint Guangdong's commanders and dispose of its commercial taxes."
+    },
+    "SHX": {
+      "zh": "太行山的道路通向河北，雁门关以北则可以沿铁路进入绥察。山西能把矿产和太原的机器制造、兵工生产连在一起，但这些企业首先要保障晋绥军的装备。阎锡山凭省内行政、金融和军队建立的秩序，既要应对日本在北方扩张带来的压力，也要防备南京逐渐接管晋军资源。",
+      "en": "The Taihang passes lead toward Hebei, while the route beyond Yanmen opens toward Suiyuan and Chahar. Shanxi can link its mines to machinery and arms production in Taiyuan, much of which serves the Jin-Sui forces. Yan Xishan's system of administration, finance and military power must withstand Japanese expansion in the north while guarding its autonomy against Nanjing."
+    },
+    "LUQ": {
+      "zh": "济南正处在津浦铁路与胶济铁路的交会处，从这里既可向天津、浦口输送货物，又可通往青岛港。韩复榘掌握铁路沿线驻军，也依赖沿途县市的税收。华北新兴的自治运动把山东拉进日本进一步扩大势力的设想里，省府必须在维系同南京的关系与保住第三路军之间周旋。",
+      "en": "Jinan stands at the junction of the Tianjin–Pukou and Qingdao–Jinan railways. Goods can move north and south from the city or reach the port of Qingdao. Han Fuju controls troops along these routes and relies on taxes from the towns they serve. The expanding North China autonomy movement has brought Shandong into Japan's plans for greater influence, testing the governor's relationship with Nanjing and the security of his own Third Route Army."
+    },
+    "HBC": {
+      "zh": "从北平向东到天津的交通纽带正成为华北政治的焦点。冀察政务委员会成立才两个星期，第二十九军守着这两座城市和重要铁路，委员会却已承受日方扩大自治的压力。学生上街要求抵抗侵略，南京在远处保留名义上的任免权，宋哲元必须设法让这几个彼此冲突的要求在同一座城内共存。",
+      "en": "The link from Beiping eastward to Tianjin has become a focus of northern China's politics. The Hopei–Chahar Political Council is only two weeks old. The Twenty-ninth Army holds the main cities and railway links, while Japanese pressure for greater autonomy already bears on the council. Students demand resistance to invasion and Nanjing still retains formal powers of appointment. Song Zheyuan has to manage these conflicting demands within the same cities."
+    },
+    "EHC": {
+      "zh": "通州的殷汝耕政权把塘沽协定留下的非武装区域变成了新的政治边界。山海关方向的铁路、渤海湾沿岸的运输和海关税差给走私货物创造了获利空间。名义上由本地机关办公的县城，实际上深受日本军事力量左右。商民要缴什么税、由谁保护生计，都在新旧机关的冲突中变得不确定。",
+      "en": "Yin Rugeng's authority at Tongzhou has turned the demilitarized zone left by the Tanggu Truce into a new political boundary. Rail links toward Shanhaiguan, traffic along the Bohai shore and differences in customs duties create opportunities for illicit trade. County offices operate in a local name under heavy Japanese military influence. Merchants and residents face uncertainty over who may levy taxes and protect their livelihoods."
+    },
+    "SIK": {
+      "zh": "天山把迪化、伊犁一带同塔里木盆地南缘的绿洲分隔开来，运输艰难，因此皮毛、牲畜同工业品的交换很大程度面向苏联边境。盛世才凭外援巩固了北疆政权，可远抵喀什、和田的行政力量仍要同地方驻军和商路争夺权威。反帝会在宣传联合各族，军费与外贸却不断加深省府对苏联的依赖。",
+      "en": "The Tian Shan separate Dihua and Ili from the oases along the southern Tarim Basin. Difficult transport makes trade in hides, livestock and manufactured goods look largely toward the Soviet frontier. Soviet aid has secured Sheng Shicai's position in the north, but authority as far away as Kashgar and Khotan is contested through garrisons and trade routes. The Anti-Imperialist Association calls for cooperation among nationalities even as military spending and commerce make the province more dependent on the Soviet Union."
+    },
+    "HNN": {
+      "zh": "湘江流经长沙，洞庭湖连接湖南的粮食产区与长江市场，往西的山地道路则通向湘西的军民动员地区。红二、六军团已从桑植转移，追堵和粮秣征发仍牵动各县。何键的省政既需要军队压制政治反对，也要让县署和乡间武装继续替长沙征粮、守路。",
+      "en": "The Xiang River runs through Changsha and Dongting Lake links Hunan's grain districts with Yangtze markets. Roads westward enter the mountains where soldiers and civilians are mobilized. The Red Second and Sixth Corps have moved out of Sangzhi, but pursuit and requisitioning still burden counties. He Jian's administration depends on troops to suppress political opposition and on local security forces to collect grain and guard roads."
+    },
+    "GXC": {
+      "zh": "桂林的山地和柳江、西江水路，把不同县份串成桂系能够独立动员的地区。省府以民团组织把乡村劳动力和兵役连接起来，修路与学校建设也服务于地方行政。广西在广州的西南党政机关有盟友，但桂军规模、军粮和财政仍须由本省筹措。",
+      "en": "The mountains around Guilin and the Liu and West river systems connect Guangxi's counties into a region its military leaders can mobilize independently. Provincial militia organization links village labor to military service, while roads and schools help extend local administration. Guangxi has allies in the southwestern political offices in Guangzhou, but much of the army's manpower, grain and funding still comes from the province itself."
+    },
+    "QMA": {
+      "zh": "青海湖与西宁之间的道路连接农业县和高原牧场。向玉树方向走，粮、茶、马匹和羊群的来源都更加分散，省府必须同当地头人及寺院交涉。马麟拥有省主席的名义，握有实际骑兵力量的马步芳也有自己的官员和筹饷办法。高原的行政边界并不能直接告诉人谁能在每条道路上发号施令。",
+      "en": "Roads between Qinghai Lake and Xining link farming districts to highland pastures. Toward Yushu, supplies of grain, tea, horses and sheep become dispersed, requiring negotiation with local chiefs and monasteries. Ma Lin holds the provincial chairmanship, while the forces of Ma Bufang have their own officers and channels of finance. An administrative line on the plateau reveals little about whose orders can be enforced along each road."
+    },
+    "GMA": {
+      "zh": "从兰州一路西行，河西走廊的武威、张掖、酒泉靠绿洲和山麓水源支撑交通。货运和骑兵补给都不能绕开这些人口稠密的小块耕地。马步青用骑兵控制走廊的要道，省内其他军队和青海的亲族则各有自己的驻地和筹款范围。",
+      "en": "West of Lanzhou, Wuwei, Zhangye and Jiuquan in the Hexi Corridor depend on oases and streams from the mountains. Neither commercial transport nor cavalry supply can bypass these concentrated patches of farmland. Ma Buqing holds key stretches of the corridor with cavalry. Other forces in Gansu and his relatives in Qinghai maintain their own stations and revenue districts."
+    },
+    "XSM": {
+      "zh": "银川平原依赖黄河引水，渠系灌溉出的粮食是宁夏驻军的重要来源。西面通向阿拉善的驼队和北面进河套的道路则承载盐、皮毛等货运。马鸿逵所能调动的骑兵也受制于水源、冬季牧草和军饷。亲族关系可以协助动员，却不能代替各部的指挥系统。",
+      "en": "The Yinchuan Plain relies on canals drawing water from the Yellow River, and its irrigated fields feed Ningxia's garrisons. Caravan routes west into Alxa and roads north toward the Ordos carry salt, hides and other goods. Ma Hongkui's cavalry depends on water, winter fodder and military pay. Kinship helps muster forces but leaves each command with its own chain of authority."
+    },
+    "KHM": {
+      "zh": "和田、于田的绿洲贸易依靠有限的河水与商队穿行于塔里木盆地南缘。一队骑兵能够控制渡口和集市，驻军的马匹、饷银却最终要从当地农牧民身上征集。马虎山维持第三十六师的独立指挥，迪化的行政命令难以越过沙漠和山地直接落到这里。",
+      "en": "Trade in Khotan and Keriya depends on scarce river water and caravans moving along the southern edge of the Tarim Basin. Cavalry can seize crossings and markets, but the garrison ultimately needs local farmers and herders to provide mounts and pay. Ma Hushan maintains the Thirty-sixth Division's independent command beyond the effective reach of orders from Dihua across mountains and desert."
+    },
+    "MEN": {
+      "zh": "锡林郭勒盟的草原以各旗的牧地和王公传统为基础，地方自治运动要把这些散布的权力中心联接起来。由北平、张家口通往草原的道路关系贸易与安全，百灵庙则成为自治活动的枢纽。1936年初新政权尚在形成，来往于各旗的德王正争取更广泛的政治和军事支持。",
+      "en": "The grasslands of Xilingol are organized around banner pastures and the traditions of their princes. The autonomy movement seeks to unite these dispersed centers of authority. Roads leading from Beiping and Zhangjiakou toward the steppe matter for trade and security, and Bailingmiao has become a center of autonomy activity. In early 1936 a new political order is still taking shape as Prince De seeks broader support among the banners."
+    },
+    "DMC": {
+      "zh": "百灵庙的蒙古地方自治政务委员会试图把分处察哈尔、绥远等地的蒙旗事务集中协调。秘书长德王向各旗争取意见，资深王公主持委员会名义上的政务。这一机构与新兴的军事性组织尚各有分工，地方牧户的实际生活仍由旗内的传统关系深刻塑造。",
+      "en": "The Mongol Local Autonomy Political Committee at Bailingmiao attempts to coordinate banner affairs across Chahar, Suiyuan and neighboring areas. Prince De gathers support among the banners as secretary-general, while senior princes preside over the committee. It still has a distinct role from the emerging military organizations. Pastoral households continue to live within the established relationships of each banner."
+    },
+    "MAN": {
+      "zh": "南满铁路沿线的抚顺煤矿、鞍山钢铁企业与新京的行政机关组成了满洲国经济的骨架。1935年收购北满铁路权益后，哈尔滨及向满洲里、绥芬河延伸的干线也更直接受日方支配。农民和城市工人面对移民、治安与征收制度的调整，关东军在重大决策中的地位则使皇帝的权力受到严格限制。",
+      "en": "The Fushun mines, the steelworks of Anshan and the offices of Hsinking form an economic axis along the South Manchuria Railway. The purchase of Soviet interests in the northern railway in 1935 has brought Harbin and its lines toward Manzhouli and Suifenhe more directly under Japanese control. Farmers and urban workers face changes in settlement, policing and extraction, while the Kwantung Army's role in major decisions restricts the emperor's authority."
+    },
+    "MON": {
+      "zh": "乌兰巴托之外的牧场经过此前激进政策的冲击，牧民重新经营自己的畜群。寺院依然是许多地区贸易和宗教活动的重要中心。东南部接近满洲国的草原却因边界冲突而提高了军事戒备。根登须在维持国内基层秩序、控制军费压力与保有苏联军事支持之间寻找余地。",
+      "en": "Outside Ulaanbaatar, herders have resumed managing their own livestock after the disruption of earlier radical policies. Monasteries remain centers of exchange and religious life in many districts. The southeastern steppe bordering Manchukuo has become increasingly militarized after boundary clashes. Genden needs to preserve domestic order, manage military expenditure and retain Soviet backing."
+    },
+    "SIC": {
+      "zh": "康定以东的山路通往成都平原，以西则进入理塘等高原聚落，茶叶、粮食和马匹的交易维系着当地生活。四川战争失败后，刘文辉把残存军力转到川康边缘，试图筹设新的省政机关。山地的距离和地方头人掌握的人力资源限制着建省委员会能够实际治理的范围。",
+      "en": "Mountain roads east from Kangding lead toward the Chengdu Plain, while routes west reach highland towns such as Litang. Exchanges in tea, grain and horses sustain local life. Defeated in the Sichuan war, Liu Wenhui has moved his remaining forces toward the western frontier and is organizing a prospective provincial government. Distances and the resources commanded by local chiefs limit how far that committee's authority can actually reach."
+    },
+    "CYS": {
+      "zh": "四川的防区制让军队的驻地兼有筹饷与地方行政的功能。杨森部所处的川东一路靠近渠江和嘉陵江的运输网络，市镇能供给粮食，也能替军队向外筹措物资。1935年省政开始统一之后，这支军队仍保留旧有的指挥官与部队关系，只是能够自行处理的地方事务正在减少。",
+      "en": "Sichuan's old defense-district system gave military garrisons revenue and administrative functions. Yang Sen's base in eastern Sichuan lies near the Qu and Jialing river networks, whose market towns supply grain and help the army obtain goods from outside the region. After provincial reorganization began in 1935, this force retains its established officers and units while its administrative discretion is shrinking."
+    },
+    "CSZ": {
+      "zh": "绵阳位于涪江河谷和四川北部道路的衔接地带，军队可以在那里筹粮、整训，再沿通道北上或返回成都平原。新的省级财政改革逐渐压缩老防区自行征收的空间，孙震所部已不能仅凭驻地收入安排长远的兵员与装备。",
+      "en": "Mianyang connects the Fu River valley to roads leading north through Sichuan. Troops can obtain supplies and train there before moving north or returning to the Chengdu Plain. Provincial fiscal reforms are reducing the revenue discretion of the old defense districts, and Sun Zhen's forces can no longer rely on garrison income alone for long-term manpower and equipment."
+    },
+    "NEA": {
+      "zh": "东北失守后的部分军队随张学良移驻陕甘，平凉等驻地已经远离他们的旧家乡。西北的运输依赖陇东道路与有限的补给站，驻军既要按国民政府命令围堵陕北红军，又不断面对官兵希望收复东北的要求。失乡之痛和现行军令间的矛盾正在军中加深。",
+      "en": "Some of Zhang Xueliang's Northeastern troops have moved into Shaanxi and Gansu after losing their home region. Garrisons such as Pingliang lie far from Manchuria, and transport depends on the roads and sparse supply stations of eastern Gansu. The troops are under orders to block Red forces in northern Shaanxi, while many speak of recovering the Northeast. That tension between homes lost and duties imposed is growing within the army."
+    },
+    "MEX": {
+      "zh": "北方铁路线把矿产与边境贸易带到美国市场，墨西哥中部则有大片农村仍在等待分地。总统卡德纳斯一面鼓励工人、农民组织，一面要削弱前总统卡列斯留下的政治和军人关系。韦拉克鲁斯的港口、墨西哥城的工业和村社土地问题，使改革的经济后果遍及不同地区。",
+      "en": "Northern railways connect minerals and border trade to US markets, while large parts of central Mexico's countryside still await land reform. President Cárdenas encourages worker and peasant organizations while seeking to weaken the political and military network inherited from former president Plutarco Elías Calles. From the port of Veracruz to the industries of Mexico City and the village lands, the reform program has consequences across the country."
+    },
+    "ROM": {
+      "zh": "普洛耶什蒂的油田、康斯坦察的港口和沿多瑙河输出的谷物，使罗马尼亚对欧洲贸易伙伴格外重要。布加勒斯特的政府则面临跨地区的领土争议与国内极右翼暴力。维持英法等国的联系以及与邻国的联盟，是罗马尼亚守住战后版图的一项重要外交策略。",
+      "en": "The oilfields around Ploiești, the port of Constanța and the grain exported along the Danube make Romania especially attractive to European trading partners. Its government in Bucharest faces border disputes as well as domestic far-right violence. Maintaining links with France and Britain and alliances with neighboring states is an important part of preserving the country's postwar borders."
     }
   },
   "openingBios": {
@@ -121,6 +217,102 @@
     "PRC": {
       "zh": "毛泽东在江西组织农民运动和根据地政权的经验，在长征途中重新受到重视。到达陕北后，他开始把争取抗日盟友和保存红军力量放进同一份政治议程。",
       "en": "Mao’s experience organizing peasants and local government in Jiangxi gained new weight during the Long March. In northern Shaanxi he is linking the search for allies against Japan to the survival of the Red Army."
+    },
+    "CHU": {
+      "zh": "刘湘从川军基层军官升任第二十一军军长，在与族叔刘文辉的交战中取得优势，1935年进一步掌握省政。他的军政基础在四川，能够协调各部将领的人事与饷源，却还无法让各支部队像一支统一军队那样行动。",
+      "en": "Liu Xiang rose through the Sichuan army to command the Twenty-first Army, prevailed against his kinsman Liu Wenhui and consolidated provincial authority in 1935. His political and military base remains Sichuan. He can bargain over the commanders' appointments and pay, but making their forces operate as one army is a different problem."
+    },
+    "YUN": {
+      "zh": "龙云出身彝族家庭，在滇军中成长，1927年军政变动后成为云南的实力人物。他把对南京的政治支持同经营本省结合起来，军官的提拔和建设经费共同维系着这套省内权力网络。",
+      "en": "Born into a Yi family, Long Yun made his career in the Yunnan army and emerged as the province's dominant military figure in the upheaval of 1927. He combines political support for Nanjing with the cultivation of his home province. Army appointments and development spending sustain his network of authority."
+    },
+    "YUE": {
+      "zh": "陈济棠从旧粤军升任国民革命军第一集团军总司令，1931年中央与西南公开冲突时进一步扩大了在广东的权力。他倚靠忠于自己的军官与财政官员推动建设，希望以省内治理成绩强化在党内的地位。",
+      "en": "Chen Jitang rose from the old Guangdong forces to command the First Group Army and widened his authority in the province during the political confrontation between Nanjing and the Southwest in 1931. Loyal officers and administrators support his development program, whose results also serve his position within the Kuomintang."
+    },
+    "SHX": {
+      "zh": "阎锡山在日本受过军事教育，辛亥革命后长期经营山西，参加1930年中原大战失败后重新回省掌握晋绥军。他在县乡推行的治理办法与省办工业，和他对军队的掌控同是政治资本。",
+      "en": "Yan Xishan studied military affairs in Japan and built his position in Shanxi after the 1911 Revolution. After defeat in the Central Plains War of 1930 he returned to the province and regained control of the Jin-Sui forces. His county administration and provincial industries are political resources alongside his command of the army."
+    },
+    "LUQ": {
+      "zh": "韩复榘出身冯玉祥部队，在北伐及其后的军事重组中地位上升，1930年后成为山东省政的实力人物。他的第三路军与地方官员构成了控制山东的基础，同南京的政治承诺则随北方局势变化不断受到考验。",
+      "en": "Han Fuju came up through Feng Yuxiang's forces and gained prominence in the Northern Expedition and subsequent military realignments. From 1930 he became the strongest provincial authority in Shandong. His Third Route Army and local administrators sustain his rule, while shifting conditions in northern China test his political commitments to Nanjing."
+    },
+    "HBC": {
+      "zh": "宋哲元出身西北军，后来率领第二十九军参加长城抗战。1935年华北政治格局急剧变化，他受命主持冀察政务委员会，把军队的地位同两省的地方行政捆在一起。",
+      "en": "Song Zheyuan came from the Northwestern Army and led the Twenty-ninth Army in the fighting along the Great Wall. Amid the rapid political changes of northern China in 1935, he was appointed to head the Hopei–Chahar Political Council, binding his military position to the administration of two provinces."
+    },
+    "EHC": {
+      "zh": "殷汝耕早年在日本求学，曾任冀东行政督察专员。他借日本在华北扩大影响的压力于1935年建立自治政权，权力依赖原有县署和保安力量，同时受到日本军方制约。",
+      "en": "Yin Rugeng studied in Japan and served as an administrative commissioner in eastern Hebei. In 1935 he used Japanese pressure for greater influence in North China to establish an autonomy regime. Existing county offices and security forces sustain his authority under Japanese military constraints."
+    },
+    "SIK": {
+      "zh": "盛世才在日本接受过军事教育，1933年迪化政局动荡后跃升为新疆边防督办。他在与地方武装交战时得到苏联支持，尝试用省军、政府机关和新政治团体维持各民族地区的统治。",
+      "en": "Sheng Shicai received military education in Japan and rose to the Xinjiang military governorship after upheaval in Dihua in 1933. Soviet help strengthened his position against regional armed forces. He seeks to govern the province's diverse communities through the provincial army, state offices and new political organizations."
+    },
+    "HNN": {
+      "zh": "何键先在湘军中建立军官网络，随军政变动逐步掌握湖南省政。他长期参与反共军事行动，能够指挥正规湘军，也以县级机关和地方武装巩固省内控制。",
+      "en": "He Jian built his network of officers in the Hunan forces and gradually secured the provincial administration through military and political upheaval. A long-standing commander in anti-Communist operations, he relies both on regular Hunan troops and on county institutions and local armed groups."
+    },
+    "GXC": {
+      "zh": "李宗仁在广西军事竞争中崛起，同白崇禧、黄绍竑合作建立新桂系，并率军参与北伐。与蒋介石的关系经过多次合作和交兵，如今他仍倚靠桂军的组织体系参与南京的政治竞争。",
+      "en": "Li Zongren rose in Guangxi's military struggles, joined Bai Chongxi and Huang Shaohong in building the New Guangxi Clique and commanded troops in the Northern Expedition. His relationship with Chiang Kai-shek has alternated between cooperation and fighting. The Guangxi army's organization remains his base in national politics."
+    },
+    "QMA": {
+      "zh": "马麟出身河州马氏军人家族，在兄长马麒之后出任青海省政府主席。他面对的是一套以家族军人、地方县署和部落关系交织而成的权力网络，侄子马步芳已掌握重要骑兵力量。",
+      "en": "Ma Lin belongs to the Ma military family of Hezhou and succeeded his elder brother Ma Qi as Qinghai's provincial chairman. His authority rests on a network of family officers, county offices and tribal relationships, while his nephew Ma Bufang already commands substantial cavalry."
+    },
+    "GMA": {
+      "zh": "马步青属于河州马氏的军事网络，身为第五师骑兵部队的指挥者，把武威一带作为军政据点。他的兄弟马步芳在青海掌握另一支军队，双方可以相助，各自仍须筹措本部给养。",
+      "en": "Ma Buqing belongs to the Ma military network of Hezhou. As a cavalry commander he makes Wuwei his military and administrative base. His brother Ma Bufang commands a separate force in Qinghai. They can assist one another while remaining responsible for supplying their respective troops."
+    },
+    "XSM": {
+      "zh": "马鸿逵是马福祥之子，曾在中央军政体系任职，1933年起在宁夏主持省政。他依靠官员和军官安排地方赋税、军粮与兵员，同族的马鸿宾则保有自己的部队。",
+      "en": "Ma Hongkui, son of Ma Fuxiang, served in the central military and political system before taking charge of Ningxia in 1933. His officials and officers organize taxation, grain and recruitment, while his kinsman Ma Hongbin retains a separate force."
+    },
+    "KHM": {
+      "zh": "马虎山原为马仲英所部军官，在马仲英于1934年进入苏联后接掌第三十六师。他的控制范围以南疆驻军为基础，名义上的国民革命军番号和远方南京的支持都无法解决日常补给问题。",
+      "en": "Ma Hushan served under Ma Zhongying and took command of the Thirty-sixth Division after Ma Zhongying entered the Soviet Union in 1934. His authority rests on his southern Xinjiang garrisons. A National Revolutionary Army designation and distant Nanjing cannot solve their everyday supply problems."
+    },
+    "MEN": {
+      "zh": "德穆楚克栋鲁普继承苏尼特右旗的王公头衔，后来参与锡林郭勒盟的地方政务与蒙古自治运动。他需要协调各旗在牧地、财政和军队上的利益，也日益受到日本势力的拉拢。",
+      "en": "Demchugdongrub inherited a princely title in the Right Sonid Banner and became active in the administration of Xilingol and the Mongol autonomy movement. He must reconcile the banners' interests in pasture, finance and armed forces, and is increasingly courted by Japanese authorities."
+    },
+    "DMC": {
+      "zh": "云端旺楚克是乌兰察布盟的资深王公，1934年成立蒙古地方自治政务委员会后担任委员长。他的资历有助于不同旗的王公合作，德王及较年轻的活动者则承担许多日常交涉和组织工作。",
+      "en": "Yondon Wangchug is a senior prince of the Ulanqab League who became chairman of the Mongol Local Autonomy Political Committee in 1934. His standing helps bring princes from different banners together, while Prince De and younger organizers conduct much of its everyday bargaining and organizing work."
+    },
+    "MAN": {
+      "zh": "溥仪幼年曾是清朝末代皇帝，民国建立后失去国家统治权，1932年在日本支持下出任满洲国执政，1934年改称皇帝。他主持典礼和宫廷事务，关键的军政和外交决定却离不开关东军及日本官员。",
+      "en": "Puyi became the last Qing emperor as a child, lost sovereign power with the establishment of the republic and accepted the position of chief executive in Japanese-backed Manchukuo in 1932. He took the imperial title in 1934. He presides over ceremonies and court affairs, while the Kwantung Army and Japanese officials dominate vital military and diplomatic decisions."
+    },
+    "MON": {
+      "zh": "博勒吉德·根登在蒙古人民革命党的体制中担任国家领导职务，1932年社会动荡后的政策转向使他成为政府首脑。他主张放缓对寺院的冲击，与苏联要求加强军事及政治控制的立场产生冲突。",
+      "en": "Peljidiin Genden rose through the governing institutions of the Mongolian People's Revolutionary Party and headed the government after the policy reversal of 1932. His resistance to faster attacks on monasteries brings him into conflict with Soviet demands for tighter military and political control."
+    },
+    "SIC": {
+      "zh": "刘文辉原掌第二十四军和四川省政，与同族的刘湘争夺四川失败后退到川康边缘。他仍保有自己的部队，通过建省筹备工作尝试把军事控制转化为持久的地方行政。",
+      "en": "Liu Wenhui formerly commanded the Twenty-fourth Army and chaired Sichuan's provincial government. After losing the contest for Sichuan to his kinsman Liu Xiang, he withdrew toward the Xikang frontier. He retains his troops and seeks to turn military control into lasting provincial administration through the preparations for a new province."
+    },
+    "CYS": {
+      "zh": "杨森在川军各派长期交战中形成自己的部队，曾多次通过联盟和驻防调整保存力量。此时他以第二十军军长的身份加入新的军政秩序，还必须保障本部的军饷与军官职位。",
+      "en": "Yang Sen built a force of his own during the long fighting among Sichuan's military factions and preserved it through shifting alliances and garrisons. He enters the new provincial order as commander of the Twentieth Army, with his soldiers' pay and officers' positions still to secure."
+    },
+    "CSZ": {
+      "zh": "孙震在四川军事系统中逐步取得指挥地位，在邓锡侯部的军官网络中有长期关系。作为第四十一军军长，他既须面对省府统一军政的要求，也要维持本部在川军联盟中的份量。",
+      "en": "Sun Zhen rose within Sichuan's military system with long-standing ties to Deng Xihou's officers. As commander of the Forty-first Army he faces pressure to accept unified provincial authority while preserving his army's influence within the Sichuan military coalition."
+    },
+    "NEA": {
+      "zh": "张学良在父亲张作霖遇刺后接掌东北军，1928年宣布易帜归附国民政府。九一八事变使他失去东北基地，如今担任西北剿匪副总司令，仍需面对部下收复失地的强烈愿望。",
+      "en": "Zhang Xueliang succeeded his father Zhang Zuolin after the latter's assassination and aligned the Northeast with the National Government in 1928. The Manchurian Incident deprived him of his base. As a senior commander of the anti-Communist campaign in the northwest, he still faces his soldiers' desire to recover their homeland."
+    },
+    "MEX": {
+      "zh": "拉萨罗·卡德纳斯曾参加墨西哥革命，后任米却肯州州长，于1934年出任总统。他尝试借土地改革和支持基层组织扩大政府的社会基础，也逐步挑战卡列斯仍然存在的党内影响力。",
+      "en": "Lázaro Cárdenas served in the Mexican Revolution and later governed Michoacán before becoming president in 1934. Through land reform and support for grassroots organizations he seeks to widen the government's social base while challenging the influence Calles still exercises within the revolutionary party."
+    },
+    "ROM": {
+      "zh": "格奥尔基·特特雷斯库出身国家自由党，杜卡遇刺后于1934年接任首相。内政上他要同卡罗尔二世的宫廷关系周旋，外交上则依赖外长蒂图列斯库维持的合作体系。",
+      "en": "Gheorghe Tătărescu rose through the National Liberal Party and became prime minister in 1934 after the assassination of Ion G. Duca. At home he must navigate Carol II's court politics, while foreign policy relies on the diplomatic partnerships cultivated by Nicolae Titulescu."
     }
   },
   "candidates": {
@@ -208,5 +400,469 @@
       "zh": "法西斯大委员会把党的元老、政府重臣和各利益集团的代表召集到同一张长桌旁。平日里他们表决通过领袖的决定，到了危急关头，一份动议也足以使王室重新过问政府人选。",
       "en": "The Grand Council brings party veterans, senior ministers and representatives of organized interests to one table. They usually endorse the Duce’s decisions. In a crisis, a motion here could bring the crown back into the choice of a government."
     }
+  },
+  "places": {
+    "CHI": [
+      {
+        "zh": "南京",
+        "en": "Nanking",
+        "lon": 118.7778,
+        "lat": 32.0617
+      },
+      {
+        "zh": "北平（学生运动）",
+        "en": "Peiping (student movement)",
+        "lon": 116.3972,
+        "lat": 39.9075
+      }
+    ],
+    "CHU": [
+      {
+        "zh": "重庆",
+        "en": "Chungking",
+        "lon": 106.5577,
+        "lat": 29.5603
+      },
+      {
+        "zh": "成都平原（相邻防区）",
+        "en": "Chengdu Plain (neighbouring sector)",
+        "lon": 104.0667,
+        "lat": 30.6667
+      }
+    ],
+    "CSZ": [
+      {
+        "zh": "绵阳",
+        "en": "Mianyang",
+        "lon": 104.6817,
+        "lat": 31.4678
+      },
+      {
+        "zh": "德阳",
+        "en": "Deyang",
+        "lon": 104.382,
+        "lat": 31.1302
+      }
+    ],
+    "CYS": [
+      {
+        "zh": "广安",
+        "en": "Guang’an",
+        "lon": 106.637,
+        "lat": 30.4741
+      },
+      {
+        "zh": "渠县境内（渠江流域）",
+        "en": "Qu County (Qujiang basin)",
+        "lon": 106.9445,
+        "lat": 30.9369
+      }
+    ],
+    "DMC": [
+      {
+        "zh": "百灵庙（自治活动地点）",
+        "en": "Bailingmiao (autonomy centre)",
+        "lon": 110.4356,
+        "lat": 41.6919
+      },
+      {
+        "zh": "苏尼特右旗（剧本旗地）",
+        "en": "Sönid Right Banner (scenario parcel)",
+        "lon": 112.9421,
+        "lat": 42.8595
+      }
+    ],
+    "EHC": [
+      {
+        "zh": "通州",
+        "en": "Tongzhou",
+        "lon": 116.6618,
+        "lat": 39.904
+      },
+      {
+        "zh": "山海关",
+        "en": "Shanhaiguan",
+        "lon": 119.754,
+        "lat": 40.0012
+      }
+    ],
+    "GER": [
+      {
+        "zh": "柏林",
+        "en": "Berlin",
+        "lon": 13.4105,
+        "lat": 52.5244
+      },
+      {
+        "zh": "埃森（鲁尔工业区）",
+        "en": "Essen (Ruhr industry)",
+        "lon": 7.0123,
+        "lat": 51.4566
+      }
+    ],
+    "GMA": [
+      {
+        "zh": "武威",
+        "en": "Wuwei",
+        "lon": 102.632,
+        "lat": 37.9267
+      },
+      {
+        "zh": "张掖",
+        "en": "Zhangye",
+        "lon": 100.4517,
+        "lat": 38.9342
+      }
+    ],
+    "GXC": [
+      {
+        "zh": "桂林",
+        "en": "Guilin",
+        "lon": 110.2964,
+        "lat": 25.2802
+      },
+      {
+        "zh": "柳州",
+        "en": "Liuzhou",
+        "lon": 109.407,
+        "lat": 24.324
+      }
+    ],
+    "HBC": [
+      {
+        "zh": "北平",
+        "en": "Peiping",
+        "lon": 116.3972,
+        "lat": 39.9075
+      },
+      {
+        "zh": "天津",
+        "en": "Tientsin",
+        "lon": 117.1767,
+        "lat": 39.1422
+      }
+    ],
+    "HNN": [
+      {
+        "zh": "长沙",
+        "en": "Changsha",
+        "lon": 112.9709,
+        "lat": 28.1987
+      },
+      {
+        "zh": "岳阳（洞庭湖东岸）",
+        "en": "Yueyang (Dongting Lake)",
+        "lon": 113.0948,
+        "lat": 29.3745
+      }
+    ],
+    "ITA": [
+      {
+        "zh": "罗马",
+        "en": "Rome",
+        "lon": 12.5113,
+        "lat": 41.8919
+      },
+      {
+        "zh": "苏伊士（东非航运通道）",
+        "en": "Suez (East African shipping route)",
+        "lon": 32.5263,
+        "lat": 29.9737
+      }
+    ],
+    "JAP": [
+      {
+        "zh": "东京",
+        "en": "Tokyo",
+        "lon": 139.6917,
+        "lat": 35.6895
+      },
+      {
+        "zh": "横须贺（海军基地）",
+        "en": "Yokosuka (naval base)",
+        "lon": 139.6672,
+        "lat": 35.2836
+      }
+    ],
+    "KHM": [
+      {
+        "zh": "和田",
+        "en": "Khotan",
+        "lon": 79.9343,
+        "lat": 37.1093
+      },
+      {
+        "zh": "于田绿洲",
+        "en": "Keriya oasis",
+        "lon": 81.667,
+        "lat": 36.85
+      }
+    ],
+    "LUQ": [
+      {
+        "zh": "济南",
+        "en": "Tsinan",
+        "lon": 116.9972,
+        "lat": 36.6683
+      },
+      {
+        "zh": "青岛",
+        "en": "Tsingtao",
+        "lon": 120.3804,
+        "lat": 36.0649
+      }
+    ],
+    "MAN": [
+      {
+        "zh": "新京",
+        "en": "Hsinking",
+        "lon": 125.3228,
+        "lat": 43.88
+      },
+      {
+        "zh": "抚顺（煤矿区）",
+        "en": "Fushun (coal district)",
+        "lon": 123.9436,
+        "lat": 41.8867
+      }
+    ],
+    "MEN": [
+      {
+        "zh": "锡林郭勒（锡林浩特一带）",
+        "en": "Xilingol (Xilinhot area)",
+        "lon": 116.0702,
+        "lat": 43.9389
+      },
+      {
+        "zh": "百灵庙（自治活动地点）",
+        "en": "Bailingmiao (autonomy centre)",
+        "lon": 110.4356,
+        "lat": 41.6919
+      }
+    ],
+    "MEX": [
+      {
+        "zh": "墨西哥城",
+        "en": "Mexico City",
+        "lon": -99.1277,
+        "lat": 19.4285
+      },
+      {
+        "zh": "韦拉克鲁斯",
+        "en": "Veracruz",
+        "lon": -96.1429,
+        "lat": 19.1809
+      }
+    ],
+    "MON": [
+      {
+        "zh": "乌兰巴托",
+        "en": "Ulaanbaatar",
+        "lon": 106.8832,
+        "lat": 47.9077
+      },
+      {
+        "zh": "哈拉哈河（东部边境）",
+        "en": "Khalkhin Gol (eastern frontier)",
+        "lon": 118.59,
+        "lat": 47.7303
+      }
+    ],
+    "NEA": [
+      {
+        "zh": "平凉",
+        "en": "Pingliang",
+        "lon": 106.6861,
+        "lat": 35.5392
+      },
+      {
+        "zh": "庆阳县境（陇东驻防区）",
+        "en": "Qingyang County (eastern Gansu garrison area)",
+        "lon": 107.6674,
+        "lat": 36.035
+      }
+    ],
+    "POL": [
+      {
+        "zh": "华沙",
+        "en": "Warsaw",
+        "lon": 21.0118,
+        "lat": 52.2298
+      },
+      {
+        "zh": "格丁尼亚",
+        "en": "Gdynia",
+        "lon": 18.5319,
+        "lat": 54.5189
+      }
+    ],
+    "QMA": [
+      {
+        "zh": "西宁",
+        "en": "Xining",
+        "lon": 101.7574,
+        "lat": 36.6255
+      },
+      {
+        "zh": "玉树方向（结古一带）",
+        "en": "Yushu direction (Jyekundo)",
+        "lon": 97.0089,
+        "lat": 33.0012
+      }
+    ],
+    "ROM": [
+      {
+        "zh": "普洛耶什蒂",
+        "en": "Ploiești",
+        "lon": 26.0167,
+        "lat": 44.95
+      },
+      {
+        "zh": "康斯坦察",
+        "en": "Constanța",
+        "lon": 28.6343,
+        "lat": 44.1807
+      }
+    ],
+    "SHX": [
+      {
+        "zh": "太原",
+        "en": "Taiyuan",
+        "lon": 112.5603,
+        "lat": 37.8694
+      },
+      {
+        "zh": "雁门关",
+        "en": "Yanmen Pass",
+        "lon": 112.8601,
+        "lat": 39.1887
+      }
+    ],
+    "SIC": [
+      {
+        "zh": "康定",
+        "en": "Kangding",
+        "lon": 101.9569,
+        "lat": 30.0022
+      },
+      {
+        "zh": "理塘",
+        "en": "Litang",
+        "lon": 100.2678,
+        "lat": 29.9956
+      }
+    ],
+    "SIK": [
+      {
+        "zh": "迪化",
+        "en": "Dihua",
+        "lon": 87.6005,
+        "lat": 43.801
+      },
+      {
+        "zh": "喀什",
+        "en": "Kashgar",
+        "lon": 75.9868,
+        "lat": 39.4672
+      }
+    ],
+    "XSM": [
+      {
+        "zh": "银川",
+        "en": "Yinchuan",
+        "lon": 106.2731,
+        "lat": 38.4681
+      },
+      {
+        "zh": "阿拉善旗地（巴彦浩特）",
+        "en": "Alashan (Bayanhot)",
+        "lon": 105.6686,
+        "lat": 38.8386
+      }
+    ],
+    "YUE": [
+      {
+        "zh": "广州",
+        "en": "Canton",
+        "lon": 113.25,
+        "lat": 23.1167
+      },
+      {
+        "zh": "香港岛（商贸通道）",
+        "en": "Hong Kong Island (trade link)",
+        "lon": 114.1842,
+        "lat": 22.263
+      }
+    ],
+    "YUN": [
+      {
+        "zh": "昆明",
+        "en": "Kunming",
+        "lon": 102.7183,
+        "lat": 25.0389
+      },
+      {
+        "zh": "个旧（锡矿区）",
+        "en": "Kochiu (tin district)",
+        "lon": 103.1537,
+        "lat": 23.3608
+      }
+    ],
+    "ENG": [
+      {
+        "zh": "伦敦",
+        "en": "London",
+        "lon": -0.1257,
+        "lat": 51.5085
+      },
+      {
+        "zh": "格拉斯哥（克莱德河畔）",
+        "en": "Glasgow (River Clyde)",
+        "lon": -4.2576,
+        "lat": 55.8651
+      }
+    ],
+    "FRA": [
+      {
+        "zh": "巴黎",
+        "en": "Paris",
+        "lon": 2.3488,
+        "lat": 48.8534
+      },
+      {
+        "zh": "里尔（法国北部）",
+        "en": "Lille (northern France)",
+        "lon": 3.0551,
+        "lat": 50.6339
+      }
+    ],
+    "SOV": [
+      {
+        "zh": "莫斯科",
+        "en": "Moscow",
+        "lon": 37.6178,
+        "lat": 55.752
+      },
+      {
+        "zh": "马格尼托哥尔斯克",
+        "en": "Magnitogorsk",
+        "lon": 59.0066,
+        "lat": 53.3981
+      }
+    ],
+    "USA": [
+      {
+        "zh": "华盛顿",
+        "en": "Washington, D.C.",
+        "lon": -77.0364,
+        "lat": 38.8951
+      },
+      {
+        "zh": "底特律",
+        "en": "Detroit",
+        "lon": -83.0457,
+        "lat": 42.3314
+      }
+    ]
   }
 }

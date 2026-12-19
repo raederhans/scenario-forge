@@ -6,7 +6,7 @@ import { callRuntimeHook, on, off, STATE_BUS_EVENTS } from "../core/state/index.
 import { getDossierHeader, getDossierPartyIdeology, getScenarioSubjectKindLabel } from "./country_dossier_terms.js";
 import {
   getCountryProfileImagePath, getEffectivePolicies, getLoadedCountryProfiles, getRulingParty,
-  getUnificationFlag, loadCountryLibrary, loadCountryProfiles, setDataImageSource,
+  getUnificationFlag, hasOpeningBriefing, loadCountryBriefings, loadCountryLibrary, loadCountryProfiles, setDataImageSource,
 } from "../core/country_profiles.js";
 import { estimateCountryFigures } from "../core/country_profile_estimates.js";
 import {
@@ -18,6 +18,7 @@ import { normalizeCountryCodeAlias } from "../core/country_code_aliases.js";
 import { resolveDataUrl } from "../core/data_base_url.js";
 import { getOwnershipDisplayName, t } from "../core/i18n.js";
 import { setUiIcon } from "./components/ui_icons.js";
+import { showToast } from "./components/toast.js";
 import { keyboardChord } from "./command_palette.js";
 import {
   applyDialogContract,
@@ -145,7 +146,52 @@ const FIGURE_FORMATS = {
   military_factories: (value) => [formatFactories(value), ""],
 };
 
-function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab }) {
+function openingDate(asOf, zh) {
+  const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(asOf));
+  return el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date }));
+}
+
+function placeButton(label, place, locate) {
+  const button = el("button", "cd-locate", label);
+  button.type = "button";
+  button.title = t("Locate {name} on the map", "ui", { name: place.name });
+  button.setAttribute("aria-label", button.title);
+  button.addEventListener("click", () => locate(place));
+  return button;
+}
+
+function appendPlaces(parent, places, text, locate) {
+  if (!places?.length) return;
+  const row = el("div", "cd-places");
+  row.appendChild(el("small", "", locate ? t("Locate on Map", "ui") : t("Key locations", "ui")));
+  for (const place of places) {
+    const name = text(place);
+    const valid = Number.isFinite(place.lon) && Number.isFinite(place.lat);
+    row.appendChild(locate && valid ? placeButton(name, { ...place, name }, locate) : el("span", "", name));
+  }
+  parent.appendChild(row);
+}
+
+function createBriefingView(briefing, zh, locate, retry) {
+  const section = el("section", "cd-body cd-page cd-briefing");
+  const text = pair => pair?.[zh ? "zh" : "en"] || pair?.en;
+  if (!briefing.record) {
+    const again = el("button", "btn--secondary btn--sm", t("Retry", "ui"));
+    again.type = "button";
+    again.addEventListener("click", async () => {
+      again.disabled = true;
+      try { await retry(); } finally { again.disabled = false; }
+    });
+    section.append(el("p", "cd-opening-summary", t("The opening briefing could not be loaded.", "ui")), again);
+    return section;
+  }
+  const { heading, body, places } = briefing.record;
+  section.append(openingDate(briefing.asOf, zh), el("h3", "", text(heading)), el("p", "cd-opening-summary", text(body)));
+  appendPlaces(section, places, text, locate);
+  return section;
+}
+
+function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab, locate, reading }) {
   const text = (value) => value?.[zh ? "zh" : "en"] || value?.en || value?.zh || "";
   const tr = (key) => t(key, "ui");
   const currentPolicies = () => editor?.getPolicies() || profile.policies;
@@ -479,17 +525,19 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
   let economyPanel = economySlot();
   top.appendChild(economyPanel);
   top.style.setProperty("--cd-top", profile.parties ? "196px minmax(0, 1fr) 232px" : "196px minmax(0, 1fr)");
-  const date = new Intl.DateTimeFormat(zh ? "zh-CN" : "en", { dateStyle: "long", timeZone: "UTC" }).format(new Date(doc.as_of));
-  overview.appendChild(el("small", "cd-opening-date", t("Opening situation, {date}", "ui", { date })));
+  overview.appendChild(openingDate(doc.as_of, zh));
   const story = library?.stories?.[code];
   const lead = text(profile.summary) || text(story?.intro);
   if (lead) overview.appendChild(el("p", "cd-opening-summary", lead));
   const chapters = (story?.chapters || []).filter(item => text(item?.title) && text(item?.body));
+  let archive;
+  let chapter = 0;
   if (text(profile.summary) && text(story?.intro)) {
     chapters.unshift({ title: { zh: "局势与背景", en: "The situation at home" }, body: story.intro });
   }
   if (chapters.length) {
-    const archive = el("details", "cd-archive");
+    archive = el("details", "cd-archive");
+    archive.open = !!reading?.expanded;
     const count = chapters.length;
     const caption = zh ? (count > 1 ? `阅读国家背景 · ${count} 篇` : "阅读国家背景")
       : (count > 1 ? `Read country background · ${count} chapters` : "Read country background");
@@ -507,6 +555,7 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
       const previous = button("cd-action", "‹", zh ? "上一篇" : "Previous chapter", "previous");
       const next = button("cd-action", "›", zh ? "下一篇" : "Next chapter", "next");
       const show = index => {
+        chapter = index;
         picker.value = String(index);
         previous.disabled = index === 0;
         next.disabled = index === count - 1;
@@ -517,11 +566,12 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
       next.addEventListener("click", () => show(Number(picker.value) + 1));
       controls.append(previous, picker, next);
       archive.appendChild(controls);
-      show(0);
+      show(reading?.chapter >= 0 && reading.chapter < count ? reading.chapter : 0);
     }
     archive.appendChild(article);
     overview.appendChild(archive);
   }
+  appendPlaces(overview, story?.places, text, locate);
   overview.append(top, libraryView.summary);
   officials.appendChild(libraryView.roster);
   spiritTab.appendChild(libraryView.spiritPage);
@@ -567,7 +617,8 @@ function createDossierView({ scenarioId, doc, profile, zh, currentIdeology, edit
     economyPanel = next;
   };
 
-  return { body, tabs, refresh, setEstimate, currentTab: () => activeTab };
+  return { body, tabs, refresh, setEstimate, currentTab: () => activeTab,
+    position: () => ({ expanded: !!archive?.open, chapter, scroll: body.scrollTop }) };
 }
 
 function getRings(geometry) {
@@ -643,19 +694,21 @@ function drawTerritory(canvas, { features, owned, color }) {
   drawLand(owned, color);
 }
 
-function getCapitalName(code) {
+function getCapitalPlace(code) {
   const override = state.capitalOverrides?.[code];
-  if (override?.cityId === null) return "";
+  if (override?.cityId === null) return null;
   const cities = callRuntimeHook(state, "getEffectiveCityCollectionFn")?.features || [];
   const capital = cities.find(feature => override
     ? getCityOverrideId(feature) === override.cityId
     : feature.properties?.__city_capital_tags?.includes(code));
-  if (!capital) return "";
+  if (!capital) return null;
   const id = getCityOverrideId(capital);
   const props = capital.properties;
   const language = state.currentLanguage === "zh" ? "zh" : "en";
-  return state.cityNameOverrides?.[id]?.[language] || props.__city_display_name_override?.[language]
+  const name = state.cityNameOverrides?.[id]?.[language] || props.__city_display_name_override?.[language]
     || props.__city_locale?.[language] || props[`label_${language}`] || props[`name_${language}`] || props.name || id;
+  const [lon, lat] = capital.geometry?.type === "Point" ? capital.geometry.coordinates : [];
+  return { name, lon, lat };
 }
 
 function getCountryTerritory(code) {
@@ -694,17 +747,21 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
   const code = /^color:#[0-9a-f]{6}$/i.test(rawCode) ? rawCode.toLowerCase() : normalizeCountryCodeAlias(rawCode);
   if (!code) return null;
   const { host, trigger, signal, isCurrent, readOnly = !!host } = options;
-  const canOpen = () => !signal?.aborted && (!host || (host.open && host.isConnected)) && (!isCurrent || isCurrent());
+  const canOpen = () => !signal?.aborted && (!host || (host.open && host.isConnected))
+    && (!options.replaceDialog || activeDossier?.dialog === options.replaceDialog) && (!isCurrent || isCurrent());
   if (!canOpen()) return null;
   const request = ++dossierRequest;
-  const { activeScenarioId: scenarioId, projectFileBinding } = state;
+  const { activeScenarioId: scenarioId, projectFileBinding, sceneGeneration } = state;
+  const stillCurrent = () => request === dossierRequest && canOpen() && scenarioId === state.activeScenarioId
+    && projectFileBinding === state.projectFileBinding && sceneGeneration === state.sceneGeneration;
   const doc = getLoadedCountryProfiles(scenarioId) || await loadCountryProfiles(scenarioId);
-  if (request !== dossierRequest || !canOpen() || scenarioId !== state.activeScenarioId
-    || projectFileBinding !== state.projectFileBinding) return null;
+  if (!stillCurrent()) return null;
   const profile = doc?.countries?.[code] || null;
+  const hasBriefing = !profile && hasOpeningBriefing(state, code);
+  const briefings = hasBriefing ? await loadCountryBriefings(scenarioId) : null;
+  const briefing = hasBriefing ? { record: briefings?.countries[code], asOf: briefings?.asOf } : null;
   const library = profile ? await loadCountryLibrary(scenarioId) : null;
-  if (request !== dossierRequest || !canOpen() || scenarioId !== state.activeScenarioId
-    || projectFileBinding !== state.projectFileBinding) return null;
+  if (!stillCurrent()) return null;
   const country = state.scenarioCountriesByTag?.[code];
   const localized = library?.stories?.[code]?.name?.[state.currentLanguage];
   const name = (typeof options.name === "function" ? options.name(localized) : options.name)
@@ -715,7 +772,10 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
   const lightColor = globalThis.d3?.hcl(rawColor);
   if (lightColor) lightColor.l = Math.max(lightColor.l, 50);
   const capital = typeof options.capitalName === "function" ? options.capitalName() : options.capitalName;
-  const header = getDossierHeader(state, code, capital || getCapitalName(code));
+  const capitalPlace = !briefing && !capital ? getCapitalPlace(code) : null;
+  const header = getDossierHeader(state, code, capital || capitalPlace?.name, {
+    briefing: hasBriefing, kind: briefing?.record?.kind?.[state.currentLanguage],
+  });
   if (!profile) {
     header.facts.unshift(code);
     if (country?.subject_kind && country.parent_owner_tag) {
@@ -725,8 +785,8 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
   return openCountryDossier({
     scenarioId, doc, profile, name, flagUrl, host, trigger, signal, readOnly, code, library, initialTab: options.initialTab,
     zh: state.currentLanguage === "zh", color: lightColor?.formatHex() || rawColor,
-    ...header,
-    reopen: initialTab => openCountryDossierForCode(code, { ...options, initialTab }),
+    ...header, briefing, capitalPlace, reading: options.reading,
+    reopen: (initialTab, replaceDialog) => openCountryDossierForCode(code, { ...options, initialTab, replaceDialog }),
     getTerritory: options.getTerritory || (() => getCountryTerritory(code)),
     editor: profile ? getDossierPolicyEditor(code, doc, profile) : null,
     estimateFigures: profile ? () => estimateCountryFigures(state, { scenarioId, doc, code }) : null,
@@ -734,16 +794,43 @@ export async function openCountryDossierForCode(rawCode, options = {}) {
 }
 
 export function openCountryDossier({
-  scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory,
+  scenarioId, doc, profile, zh, name, color, flagUrl, facts, currentIdeology, reopen, getTerritory, briefing, capitalFact, capitalPlace, reading,
   editor = null, estimateFigures = null, host = null, trigger = null, signal, readOnly = !!host, code, library, initialTab,
 }) {
   if (signal?.aborted || (host && (!host.open || !host.isConnected))) return null;
   activeDossier?.close();
+  document.querySelector("[data-dossier-return]")?.dismiss?.();
   const styled = loadStyles();
   const previouslyFocused = trigger || captureFocusOrigin(document);
   const overlay = el(host ? "dialog" : "div", "country-dossier-overlay");
   const dialog = el("div", "country-dossier");
+  if (briefing) dialog.classList.add("cd-briefing-dialog");
   const modal = host ? overlay : dialog;
+  // A dossier hosted by the globe must not navigate the flat map underneath it.
+  const projectBinding = state.projectFileBinding;
+  const manifest = state.activeScenarioManifest;
+  const generation = state.sceneGeneration;
+  const sameMap = () => state.activeScenarioId === scenarioId && !state.scenarioApplyInFlight
+    && state.activeScenarioManifest === manifest && state.projectFileBinding === projectBinding
+    && state.sceneGeneration === generation;
+  const locate = host ? null : async ({ lon, lat, name: placeName }) => {
+    const { focusGeoBounds } = await import("../core/map_renderer/public.js");
+    if (activeDossier?.dialog !== dialog || !sameMap()) return;
+    if (!focusGeoBounds([lon, lat, lon, lat], {
+      geometry: { type: "Point", coordinates: [lon, lat] }, animate: true, maxScale: 12,
+    })) return;
+    const position = view?.position();
+    const initialTab = view?.currentTab();
+    close();
+    const toast = showToast(placeName, {
+      duration: 15000, actionLabel: t("Back to dossier", "ui"),
+      onAction: () => openCountryDossierForCode(code, {
+        trigger: document.getElementById("mapContainer"), initialTab, reading: position,
+        isCurrent: () => sameMap() && !getActiveModal(),
+      }),
+    });
+    if (toast) toast.dataset.dossierReturn = code;
+  };
   dialog.style.setProperty("--cd-nation", color);
   applyDialogContract(modal, { labelledBy: "countryDossierTitle" });
 
@@ -754,7 +841,9 @@ export function openCountryDossier({
   const title = el("h2", "", name);
   title.id = "countryDossierTitle";
   const chips = el("div", "cd-facts");
-  facts.forEach((fact) => chips.appendChild(el("span", "", fact)));
+  const mapCapital = locate && Number.isFinite(capitalPlace?.lon) && Number.isFinite(capitalPlace?.lat);
+  facts.forEach(fact => chips.appendChild(mapCapital && fact === capitalFact
+    ? placeButton(fact, capitalPlace, locate) : el("span", "", fact)));
   copy.append(title, chips);
   header.appendChild(map);
   if (flagUrl) {
@@ -768,13 +857,13 @@ export function openCountryDossier({
   closeButton.setAttribute("aria-label", t("Close", "ui"));
   setUiIcon(closeButton, "close");
   header.append(copy, closeButton);
-  const view = profile ? createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab }) : null;
+  const view = profile ? createDossierView({ scenarioId, doc, profile, zh, currentIdeology, editor, readOnly, code, library, initialTab, locate, reading }) : null;
   dialog.appendChild(header);
   if (view) dialog.append(view.tabs, view.body);
+  if (briefing) dialog.appendChild(createBriefingView(briefing, zh, locate, () => reopen?.(null, dialog)));
   overlay.appendChild(dialog);
   (host || document.body).appendChild(overlay);
 
-  const projectBinding = state.projectFileBinding;
   // 估算是异步的：只采用本弹窗最近一次请求的结果。
   let estimateRequest = 0;
   const refreshEstimate = () => {
@@ -871,7 +960,10 @@ export function openCountryDossier({
   globalThis.requestAnimationFrame(() => {
     if (host ? overlay.open : getActiveModal() === modal) focusSurface(modal);
     // 先让档案出现，再画版图；画布尺寸来自样式表。
-    styled.then(() => setTimeout(drawMap, 30));
+    styled.then(() => {
+      if (view && reading?.scroll && dialog.isConnected) view.body.scrollTop = reading.scroll;
+      setTimeout(drawMap, 30);
+    });
   });
   return { close };
 }

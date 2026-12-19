@@ -108,13 +108,13 @@ export function getSampleExportTargetLabel(target) {
   return SAMPLE_EXPORT_TARGET_LABELS[normalizeToken(target)] || SAMPLE_EXPORT_TARGET_LABELS.composite;
 }
 
-export function getSampleExportRecommendationSummary(recommendation) {
+export function getSampleExportRecommendationSummary(recommendation, translate = key => key) {
   const normalized = normalizeSampleExportRecommendation(recommendation);
   if (!normalized) return "";
   return [
     normalized.format.toUpperCase(),
     getScaleLabel(normalized.scale),
-    getSampleExportTargetLabel(normalized.target),
+    translate(getSampleExportTargetLabel(normalized.target), "ui"),
   ].join(" · ");
 }
 
@@ -154,7 +154,7 @@ function resolveSampleStateRecommendation(sampleState, sampleId) {
   return null;
 }
 
-export function resolveSampleExportRecommendationContext(runtimeState, { sampleProjects = [] } = {}) {
+export function resolveSampleExportRecommendationContext(runtimeState, { sampleProjects = [], t } = {}) {
   const sampleState = runtimeState?.sampleProjectDeeplink;
   const sampleId = getCommittedSampleProjectId(sampleState);
   if (!sampleId) return null;
@@ -173,7 +173,7 @@ export function resolveSampleExportRecommendationContext(runtimeState, { sampleP
     sampleTitle: getCommittedSampleProjectTitle(sampleState, sampleProject, sampleId),
     recommendedExport,
     recommendationLabel: recommendedExport.label,
-    recommendationSummary: getSampleExportRecommendationSummary(recommendedExport),
+    recommendationSummary: getSampleExportRecommendationSummary(recommendedExport, t),
   };
 }
 
