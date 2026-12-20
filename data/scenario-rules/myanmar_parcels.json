@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "source_notes": [
+    "Source townships: data/scenario-rules/modern_world.sources/myanmar/geoBoundaries-MMR-ADM3.geojson, registered by unit_selection.json and modern_world.myanmar.geometry_splits.json.",
+    "Coarse original Chin province and the finer ADM3 clipping leave unpopulated strips along the outer border. Explicit review keeps each remaining political footprint and attaches only the primary contiguous matching-rights township.",
+    "Fragments bordering ARK Paletwa, MM Hakha/Tedim/Magway or other opening authorities with no clear matching primary township remain unchanged.",
+    "World maps of historical dates have their own geography and do not contain this specific modern Myanmar cut."
+  ],
+  "entries": [
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_MATUPI",
+      "anchor": [
+        94.02064903409473,
+        21.939319361000088
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        217.590136,
+        217.807835
+      ],
+      "min_shared_km": 41.16012,
+      "evidence": {
+        "reviewed_area_km2": 217.698985,
+        "shared_boundary_km": 41.57588,
+        "same_township_source_boundary_km": 41.57588,
+        "distance_from_main_km": 89.89,
+        "township_name": "Matupi",
+        "township_source_id": "66882298B44324373263157",
+        "contact_share": 0.2858,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_TONZANG",
+      "anchor": [
+        94.13308073286473,
+        23.582357878500048
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        209.387895,
+        209.597387
+      ],
+      "min_shared_km": 53.91412,
+      "evidence": {
+        "reviewed_area_km2": 209.492641,
+        "shared_boundary_km": 54.458702,
+        "same_township_source_boundary_km": 54.458702,
+        "distance_from_main_km": 269.775,
+        "township_name": "Tonzang",
+        "township_source_id": "66882298B34348354141761",
+        "contact_share": 0.32854,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_THANTLANG",
+      "anchor": [
+        93.10768339065444,
+        22.623973760500093
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        184.88403,
+        185.069006
+      ],
+      "min_shared_km": 103.99837,
+      "evidence": {
+        "reviewed_area_km2": 184.976518,
+        "shared_boundary_km": 105.048862,
+        "same_township_source_boundary_km": 103.294583,
+        "distance_from_main_km": 154.543,
+        "township_name": "Thantlang",
+        "township_source_id": "66882298B29817786092146",
+        "contact_share": 0.53695,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_FALAM",
+      "anchor": [
+        93.99437657421714,
+        23.11435701550006
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        97.862627,
+        97.960538
+      ],
+      "min_shared_km": 29.94263,
+      "evidence": {
+        "reviewed_area_km2": 97.911582,
+        "shared_boundary_km": 30.245079,
+        "same_township_source_boundary_km": 30.245079,
+        "distance_from_main_km": 229.014,
+        "township_name": "Falam",
+        "township_source_id": "66882298B80362939759062",
+        "contact_share": 0.39589,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_KANPETLET",
+      "anchor": [
+        94.09364683192992,
+        20.75236781400005
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        93.437927,
+        93.531412
+      ],
+      "min_shared_km": 33.17386,
+      "evidence": {
+        "reviewed_area_km2": 93.48467,
+        "shared_boundary_km": 33.508953,
+        "same_township_source_boundary_km": 33.508953,
+        "distance_from_main_km": 27.759,
+        "township_name": "Kanpetlet",
+        "township_source_id": "66882298B63813007351538",
+        "contact_share": 0.47005,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_TONZANG",
+      "anchor": [
+        93.38175279491885,
+        23.870341210000028
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        81.439601,
+        81.521081
+      ],
+      "min_shared_km": 50.70477,
+      "evidence": {
+        "reviewed_area_km2": 81.480341,
+        "shared_boundary_km": 51.216935,
+        "same_township_source_boundary_km": 51.216935,
+        "distance_from_main_km": 304.995,
+        "township_name": "Tonzang",
+        "township_source_id": "66882298B34348354141761",
+        "contact_share": 0.5022,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_KANPETLET",
+      "anchor": [
+        94.06629830788361,
+        21.017152430500083
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        76.336759,
+        76.413134
+      ],
+      "min_shared_km": 38.65512,
+      "evidence": {
+        "reviewed_area_km2": 76.374946,
+        "shared_boundary_km": 39.045571,
+        "same_township_source_boundary_km": 39.045571,
+        "distance_from_main_km": 31.509,
+        "township_name": "Kanpetlet",
+        "township_source_id": "66882298B63813007351538",
+        "contact_share": 0.54618,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_MINDAT",
+      "anchor": [
+        94.09071293695213,
+        21.487075580000003
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        38.654645,
+        38.693319
+      ],
+      "min_shared_km": 36.52587,
+      "evidence": {
+        "reviewed_area_km2": 38.673982,
+        "shared_boundary_km": 36.894816,
+        "same_township_source_boundary_km": 36.894816,
+        "distance_from_main_km": 59.504,
+        "township_name": "Mindat",
+        "township_source_id": "66882298B86048721832096",
+        "contact_share": 0.51787,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_TONZANG",
+      "anchor": [
+        93.58543639121672,
+        23.971253877000034
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        32.579812,
+        32.612409
+      ],
+      "min_shared_km": 41.28541,
+      "evidence": {
+        "reviewed_area_km2": 32.59611,
+        "shared_boundary_km": 41.702432,
+        "same_township_source_boundary_km": 29.800413,
+        "distance_from_main_km": 332.756,
+        "township_name": "Tonzang",
+        "township_source_id": "66882298B34348354141761",
+        "contact_share": 0.52068,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_THANTLANG",
+      "anchor": [
+        93.3238513504767,
+        23.057478177000036
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        18.803634,
+        18.822447
+      ],
+      "min_shared_km": 12.18366,
+      "evidence": {
+        "reviewed_area_km2": 18.813041,
+        "shared_boundary_km": 12.306732,
+        "same_township_source_boundary_km": 12.077848,
+        "distance_from_main_km": 233.527,
+        "township_name": "Thantlang",
+        "township_source_id": "66882298B29817786092146",
+        "contact_share": 0.39519,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_TONZANG",
+      "anchor": [
+        93.50910201735736,
+        23.95521726100005
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        7.626575,
+        7.634206
+      ],
+      "min_shared_km": 8.95239,
+      "evidence": {
+        "reviewed_area_km2": 7.630391,
+        "shared_boundary_km": 9.042821,
+        "same_township_source_boundary_km": 8.118489,
+        "distance_from_main_km": 335.032,
+        "township_name": "Tonzang",
+        "township_source_id": "66882298B34348354141761",
+        "contact_share": 0.54006,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    },
+    {
+      "maps": [
+        "modern_world"
+      ],
+      "source": "MMR-3274__SPLIT_REMAINDER",
+      "target": "MMR-3274__SPLIT_MATUPI",
+      "anchor": [
+        93.05097043694349,
+        22.11249294820597
+      ],
+      "owner": "CHR",
+      "controller": "CHR",
+      "cores": [
+        "MM"
+      ],
+      "area_range_km2": [
+        3.894709,
+        3.898709
+      ],
+      "min_shared_km": 3.36045,
+      "evidence": {
+        "reviewed_area_km2": 3.896709,
+        "shared_boundary_km": 3.394397,
+        "same_township_source_boundary_km": 3.394397,
+        "distance_from_main_km": 138.884,
+        "township_name": "Matupi",
+        "township_source_id": "66882298B44324373263157",
+        "contact_share": 0.3348,
+        "basis": "Primary exact shared edge with contiguous township from the same original Chin clipping; current CHR opening rights identical, with no protected city or military anchor. Existing outer border and pre-existing overlaps with external neighbors remain in place."
+      }
+    }
+  ]
+}

@@ -91,7 +91,9 @@ class CountryInstitutionsTest(unittest.TestCase):
         for label, proportions, center in (
             ("广州", "30% · 24% · 46%", (113.25, 23.11667)),
             ("香港", "29% · 23% · 48%", (114.17, 22.30)),
-            ("澳门", "33% · 26% · 41%", (113.50, 22.215)),
+            # GeoNames Macau city anchor from world_cities.geojson is
+            # inside the corrected Macao administrative land coverage.
+            ("澳门", "33% · 26% · 41%", (113.54611, 22.20056)),
         ):
             row = rows[label]
             self.assertEqual(row["value"]["en"], proportions)

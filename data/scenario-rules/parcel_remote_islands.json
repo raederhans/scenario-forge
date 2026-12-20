@@ -1,0 +1,8101 @@
+{
+  "version": 1,
+  "source_notes": [
+    "Whole-component geography measured on the five published scenario topologies. Every anchor is inside an existing component; no coastline or political authority is changed.",
+    "GeoNames country files ID, PH, PG, NC, SB and VU from https://download.geonames.org/export/dump/ (CC BY 4.0), matched by point-in-existing-polygon. Named groups follow actual islands and archipelago geography; original source states are analyzed separately.",
+    "Actual published existing component footprints in each scenario; isolated Arctic names verified against GeoNames island-class points, geographical archipelago identity, and raw state records. Per-scope anchor inventories preserve historical coastline differences. Taymyr HOI uses the existing REST branch to preserve the Khantayskoye Reservoir child. TNO George Land is partitioned only from RKM's independent existing Franz Josef Land feature, keeping WRS/RFA current rights separate.",
+    "All selected components are identical to complete polygons of the fixed original HGO hotspot masks; raw HGO registered raster explicitly confirmed its synthetic states contain detached pixel components.",
+    "HGO national and province/state data are preserved through split lineage. The regional fit has two city/state anchors and approximately 29.85 km RMS; the candidate preserves reviewed existing geometry and avoids treating the coarse georeference as a fresh border survey.",
+    "TNO already has connected replacements for these parent leaves; modern and common full/base use the underlying modern ADM polygons. The proposed splits apply only to blank_base and both HOI maps.",
+    "North and South American, Falkland and Australian island names checked against GeoNames country extracts CA, US, BR, CL, FK and AU. Small satellites retain the nearest principal landmass in the same original parcel. Canadian federal district and reservoir cuts, Alaskan borough boundaries and other prior subdivisions remain intact.",
+    "GeoNames CC BY 4.0, https://www.geonames.org/export/"
+  ],
+  "entries": [
+    {
+      "parent": "ID_ADM1_65028918B90323071856071",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "FLORES",
+          "en": "Flores and Komodo Islands",
+          "zh": "弗洛勒斯岛和科莫多群岛",
+          "component_anchors": [
+            [
+              120.6001293,
+              -8.5083229
+            ],
+            [
+              119.4256048,
+              -8.5890394
+            ],
+            [
+              119.6576764,
+              -8.7131518
+            ],
+            [
+              122.3783638,
+              -8.4562477
+            ]
+          ],
+          "area_range_km2": [
+            14435.187,
+            14551.132
+          ]
+        },
+        {
+          "suffix": "WEST_TIMOR",
+          "en": "West Timor and Rote",
+          "zh": "西帝汶和罗特岛",
+          "component_anchors": [
+            [
+              124.296643,
+              -9.6878251
+            ],
+            [
+              123.2174322,
+              -10.6894038
+            ],
+            [
+              123.3737837,
+              -10.2181237
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            15290.024,
+            15412.835
+          ]
+        },
+        {
+          "suffix": "SUMBA",
+          "en": "Sumba Island",
+          "zh": "松巴岛",
+          "component_anchors": [
+            [
+              120.1449942,
+              -9.7902395
+            ]
+          ],
+          "area_range_km2": [
+            10883.76,
+            10971.179
+          ]
+        },
+        {
+          "suffix": "ALOR",
+          "en": "Alor and Pantar Islands",
+          "zh": "阿洛岛和潘塔尔岛",
+          "component_anchors": [
+            [
+              124.7824791,
+              -8.2861356
+            ],
+            [
+              124.1751595,
+              -8.3720596
+            ]
+          ],
+          "area_range_km2": [
+            2850.78,
+            2873.678
+          ]
+        },
+        {
+          "suffix": "SOLOR",
+          "en": "Solor Islands",
+          "zh": "索洛尔群岛",
+          "component_anchors": [
+            [
+              123.5537793,
+              -8.3868142
+            ],
+            [
+              123.1866747,
+              -8.303494
+            ],
+            [
+              122.9504313,
+              -8.5083229
+            ]
+          ],
+          "area_range_km2": [
+            1918.294,
+            1933.702
+          ]
+        },
+        {
+          "suffix": "SAVU",
+          "en": "Savu Island",
+          "zh": "萨武岛",
+          "component_anchors": [
+            [
+              121.8869086,
+              -10.5244991
+            ]
+          ],
+          "area_range_km2": [
+            389.899,
+            393.031
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B48178230554278",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SERAM",
+          "en": "Seram and Western Offshore Islands",
+          "zh": "塞兰岛及西部近海岛屿",
+          "component_anchors": [
+            [
+              130.1973561,
+              -3.3216379
+            ],
+            [
+              127.9079767,
+              -2.9892248
+            ],
+            [
+              127.7361843,
+              -3.2062046
+            ],
+            [
+              127.5519017,
+              -3.3164304
+            ]
+          ],
+          "area_range_km2": [
+            17605.434,
+            17746.843
+          ]
+        },
+        {
+          "suffix": "BURU",
+          "en": "Buru and Ambelau",
+          "zh": "布鲁岛和安伯劳岛",
+          "component_anchors": [
+            [
+              126.6791768,
+              -3.4830708
+            ],
+            [
+              127.1939568,
+              -3.8632194
+            ]
+          ],
+          "area_range_km2": [
+            8610.223,
+            8679.381
+          ]
+        },
+        {
+          "suffix": "TANIMBAR",
+          "en": "Tanimbar Islands",
+          "zh": "塔宁巴尔群岛",
+          "component_anchors": [
+            [
+              131.4281248,
+              -7.5527439
+            ],
+            [
+              130.9819098,
+              -8.2097587
+            ],
+            [
+              131.7904779,
+              -7.1786707
+            ],
+            [
+              131.0669663,
+              -7.4529332
+            ],
+            [
+              131.0331846,
+              -7.6924789
+            ],
+            [
+              130.9077914,
+              -7.5388572
+            ]
+          ],
+          "area_range_km2": [
+            4073.827,
+            4106.549
+          ]
+        },
+        {
+          "suffix": "WETAR",
+          "en": "Wetar and Romang",
+          "zh": "韦塔岛和罗芒岛",
+          "component_anchors": [
+            [
+              126.2401182,
+              -7.7922896
+            ],
+            [
+              127.4238862,
+              -7.5544797
+            ]
+          ],
+          "area_range_km2": [
+            2779.548,
+            2801.874
+          ]
+        },
+        {
+          "suffix": "ARU_CENTRAL",
+          "en": "Central Aru Islands",
+          "zh": "阿鲁群岛中部",
+          "component_anchors": [
+            [
+              134.5016564,
+              -6.2473934
+            ]
+          ],
+          "area_range_km2": [
+            2595.761,
+            2616.611
+          ]
+        },
+        {
+          "suffix": "ARU_SOUTH",
+          "en": "Trangan and Southern Aru",
+          "zh": "特朗甘岛及阿鲁南部群岛",
+          "component_anchors": [
+            [
+              134.3518418,
+              -6.552901
+            ],
+            [
+              134.6946475,
+              -6.6657305
+            ],
+            [
+              134.8531521,
+              -6.3741096
+            ],
+            [
+              134.7059634,
+              -6.5129767
+            ]
+          ],
+          "area_range_km2": [
+            2785.81,
+            2808.186
+          ]
+        },
+        {
+          "suffix": "ARU_NORTH",
+          "en": "Wokam and Northern Aru",
+          "zh": "沃卡姆岛及阿鲁北部群岛",
+          "component_anchors": [
+            [
+              134.5696457,
+              -5.7778492
+            ],
+            [
+              134.577704,
+              -5.4992471
+            ]
+          ],
+          "area_range_km2": [
+            2161.297,
+            2178.657
+          ]
+        },
+        {
+          "suffix": "AMBON",
+          "en": "Ambon and Lease Islands",
+          "zh": "安汶岛和利斯群岛",
+          "component_anchors": [
+            [
+              128.0574792,
+              -3.6601264
+            ],
+            [
+              128.4892623,
+              -3.5811457
+            ],
+            [
+              128.6517954,
+              -3.5577119
+            ]
+          ],
+          "area_range_km2": [
+            998.078,
+            1006.095
+          ]
+        },
+        {
+          "suffix": "SOUTHWEST",
+          "en": "Babar, Damar and Leti Islands",
+          "zh": "巴巴尔岛、达马尔岛和莱蒂群岛",
+          "component_anchors": [
+            [
+              129.7266973,
+              -7.9129303
+            ],
+            [
+              127.9516382,
+              -8.1698344
+            ],
+            [
+              128.601161,
+              -7.1482935
+            ],
+            [
+              128.1566776,
+              -8.2340604
+            ],
+            [
+              127.6920519,
+              -8.1750419
+            ]
+          ],
+          "area_range_km2": [
+            1324.662,
+            1335.302
+          ]
+        },
+        {
+          "suffix": "KEI",
+          "en": "Kei Islands",
+          "zh": "卡伊群岛",
+          "component_anchors": [
+            [
+              133.0149589,
+              -5.6467934
+            ],
+            [
+              132.7360652,
+              -5.768302
+            ],
+            [
+              132.7798348,
+              -5.6268312
+            ]
+          ],
+          "area_range_km2": [
+            1060.202,
+            1068.718
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B10722647473585",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BANGKA",
+          "en": "Bangka and Lepar Islands",
+          "zh": "邦加岛和勒帕尔岛",
+          "component_anchors": [
+            [
+              106.0141558,
+              -2.2810028
+            ],
+            [
+              106.8075301,
+              -2.9484326
+            ]
+          ],
+          "area_range_km2": [
+            12219.084,
+            12317.229
+          ]
+        },
+        {
+          "suffix": "BELITUNG",
+          "en": "Belitung and Mendanau",
+          "zh": "勿里洞岛和门达瑙岛",
+          "component_anchors": [
+            [
+              107.9234508,
+              -2.8850745
+            ],
+            [
+              107.4185392,
+              -2.8963575
+            ]
+          ],
+          "area_range_km2": [
+            4746.87,
+            4784.997
+          ]
+        },
+        {
+          "suffix": "KARIMATA",
+          "en": "Karimata Island",
+          "zh": "卡里马塔岛",
+          "component_anchors": [
+            [
+              108.886573,
+              -1.6265917
+            ]
+          ],
+          "area_range_km2": [
+            150.475,
+            152.475
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B98829509874887",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "LOMBOK",
+          "en": "Lombok Island",
+          "zh": "龙目岛",
+          "component_anchors": [
+            [
+              116.3392508,
+              -8.6315674
+            ]
+          ],
+          "area_range_km2": [
+            4519.268,
+            4555.568
+          ]
+        },
+        {
+          "suffix": "SUMBAWA",
+          "en": "Sumbawa, Moyo and Sangeang",
+          "zh": "松巴哇岛、莫约岛和桑昂岛",
+          "component_anchors": [
+            [
+              117.2735912,
+              -8.5942469
+            ],
+            [
+              117.543865,
+              -8.2653055
+            ],
+            [
+              119.0657907,
+              -8.1871928
+            ]
+          ],
+          "area_range_km2": [
+            14913.36,
+            15033.146
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B43243108525571",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "EAST_JAVA",
+          "en": "East Java and Bawean",
+          "zh": "东爪哇和巴韦安岛",
+          "component_anchors": [
+            [
+              112.277728,
+              -7.7679878
+            ],
+            [
+              112.6570047,
+              -5.8090942
+            ],
+            [
+              113.3338583,
+              -8.4779457
+            ]
+          ],
+          "area_range_km2": [
+            42572.745,
+            42914.695
+          ]
+        },
+        {
+          "suffix": "MADURA",
+          "en": "Madura and Sapudi",
+          "zh": "马都拉岛和萨普迪岛",
+          "component_anchors": [
+            [
+              113.2979167,
+              -7.0615016
+            ],
+            [
+              114.3356434,
+              -7.1231239
+            ]
+          ],
+          "area_range_km2": [
+            4559.89,
+            4596.516
+          ]
+        },
+        {
+          "suffix": "KANGEAN",
+          "en": "Kangean Islands",
+          "zh": "坎厄安群岛",
+          "component_anchors": [
+            [
+              115.2686764,
+              -6.9269741
+            ],
+            [
+              115.8394616,
+              -7.1795386
+            ]
+          ],
+          "area_range_km2": [
+            426.207,
+            429.631
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B94007491868798",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Southeast Sulawesi Mainland and Wawonii",
+          "zh": "东南苏拉威西本土和沃沃尼岛",
+          "component_anchors": [
+            [
+              121.8028249,
+              -3.7885784
+            ],
+            [
+              123.0973681,
+              -4.0966897
+            ]
+          ],
+          "area_range_km2": [
+            27354.796,
+            27574.513
+          ]
+        },
+        {
+          "suffix": "BUTON",
+          "en": "Buton and Siumpu",
+          "zh": "布顿岛和休姆普岛",
+          "component_anchors": [
+            [
+              122.873659,
+              -5.0357783
+            ],
+            [
+              122.5159752,
+              -5.6554725
+            ]
+          ],
+          "area_range_km2": [
+            4330.908,
+            4365.694
+          ]
+        },
+        {
+          "suffix": "MUNA",
+          "en": "Muna Island",
+          "zh": "穆纳岛",
+          "component_anchors": [
+            [
+              122.5257057,
+              -5.048797
+            ]
+          ],
+          "area_range_km2": [
+            2825.507,
+            2848.202
+          ]
+        },
+        {
+          "suffix": "KABAENA",
+          "en": "Kabaena Island",
+          "zh": "卡巴埃纳岛",
+          "component_anchors": [
+            [
+              121.9422194,
+              -5.328267
+            ]
+          ],
+          "area_range_km2": [
+            863.072,
+            870.004
+          ]
+        },
+        {
+          "suffix": "WAKATOBI",
+          "en": "Wakatobi Islands",
+          "zh": "瓦卡托比群岛",
+          "component_anchors": [
+            [
+              123.591865,
+              -5.3369462
+            ],
+            [
+              124.0180688,
+              -5.9375463
+            ],
+            [
+              123.9475704,
+              -5.7526795
+            ],
+            [
+              123.7353689,
+              -5.5070584
+            ]
+          ],
+          "area_range_km2": [
+            276.326,
+            278.545
+          ]
+        },
+        {
+          "suffix": "MENUI",
+          "en": "Menui Island",
+          "zh": "梅努伊岛",
+          "component_anchors": [
+            [
+              123.1206848,
+              -3.5849342
+            ]
+          ],
+          "area_range_km2": [
+            90.561,
+            92.561
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B37605681672150",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "North Sumatra Mainland and Coastal Islets",
+          "zh": "北苏门答腊本土与沿海岛屿",
+          "component_anchors": [
+            [
+              99.2318423,
+              2.2399882
+            ],
+            [
+              98.4715369,
+              1.6662936
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            66844.104,
+            67381.005
+          ]
+        },
+        {
+          "suffix": "NIAS",
+          "en": "Nias Island",
+          "zh": "尼亚斯岛",
+          "component_anchors": [
+            [
+              97.6590766,
+              1.0005996
+            ]
+          ],
+          "area_range_km2": [
+            4112.153,
+            4145.183
+          ]
+        },
+        {
+          "suffix": "BATU",
+          "en": "Batu Islands",
+          "zh": "巴图群岛",
+          "component_anchors": [
+            [
+              98.4334934,
+              -0.44275
+            ],
+            [
+              98.4564343,
+              -0.1676196
+            ],
+            [
+              98.6736747,
+              0.1222654
+            ]
+          ],
+          "area_range_km2": [
+            1030.697,
+            1038.976
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B4119458748300",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "West Sumatra Mainland",
+          "zh": "西苏门答腊本土",
+          "component_anchors": [
+            [
+              100.8833551,
+              -0.7951251
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            36660.861,
+            36955.326
+          ]
+        },
+        {
+          "suffix": "SIBERUT",
+          "en": "Siberut Island",
+          "zh": "西比路岛",
+          "component_anchors": [
+            [
+              98.887276,
+              -1.3419142
+            ]
+          ],
+          "area_range_km2": [
+            3852.045,
+            3882.985
+          ]
+        },
+        {
+          "suffix": "SOUTH_MENTAWAI",
+          "en": "Sipora and Pagai Islands",
+          "zh": "锡波拉岛和帕盖群岛",
+          "component_anchors": [
+            [
+              100.3535475,
+              -3.0690734
+            ],
+            [
+              100.0938679,
+              -2.665491
+            ],
+            [
+              99.643407,
+              -2.2020221
+            ]
+          ],
+          "area_range_km2": [
+            2054.994,
+            2071.5
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B84835514626455",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "West Papua Mainland and Coastal Islands",
+          "zh": "西巴布亚本土和沿海岛屿",
+          "component_anchors": [
+            [
+              134.0431692,
+              -2.2957574
+            ],
+            [
+              133.4404773,
+              -4.1938967
+            ],
+            [
+              131.6672522,
+              -1.4972718
+            ],
+            [
+              134.3670151,
+              -2.0900606
+            ],
+            [
+              134.176789,
+              -1.8531186
+            ],
+            [
+              134.1056614,
+              -3.954351
+            ],
+            [
+              133.5740546,
+              -2.4762846
+            ],
+            [
+              134.5675457,
+              -2.3209271
+            ],
+            [
+              133.9186111,
+              -2.3443609
+            ]
+          ],
+          "area_range_km2": [
+            86792.992,
+            87490.125
+          ]
+        },
+        {
+          "suffix": "WAIGEO",
+          "en": "Waigeo and Nearby Islands",
+          "zh": "卫吉岛及附近岛屿",
+          "component_anchors": [
+            [
+              131.0481784,
+              -0.2205626
+            ],
+            [
+              130.6324428,
+              -0.4653159
+            ],
+            [
+              129.8807653,
+              -0.4479575
+            ]
+          ],
+          "area_range_km2": [
+            3210.426,
+            3236.213
+          ]
+        },
+        {
+          "suffix": "MISOOL",
+          "en": "Misool Island",
+          "zh": "米苏尔岛",
+          "component_anchors": [
+            [
+              130.1049012,
+              -1.8565903
+            ]
+          ],
+          "area_range_km2": [
+            1989.664,
+            2005.645
+          ]
+        },
+        {
+          "suffix": "SALAWATI_BATANTA",
+          "en": "Salawati and Batanta",
+          "zh": "萨拉瓦蒂岛和巴坦塔岛",
+          "component_anchors": [
+            [
+              130.8860945,
+              -1.1370853
+            ],
+            [
+              130.7164349,
+              -0.8367853
+            ],
+            [
+              131.1121283,
+              -1.0372746
+            ]
+          ],
+          "area_range_km2": [
+            2121.646,
+            2138.687
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B51364455052819",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "HALMAHERA",
+          "en": "Halmahera, Ternate and Tidore",
+          "zh": "哈马黑拉岛、特尔纳特岛和蒂多雷岛",
+          "component_anchors": [
+            [
+              127.9163349,
+              0.6907525
+            ],
+            [
+              127.4170479,
+              0.7081109
+            ],
+            [
+              127.3460376,
+              0.8027141
+            ],
+            [
+              127.4041258,
+              0.3505282
+            ],
+            [
+              128.3472562,
+              -0.9817278
+            ]
+          ],
+          "area_range_km2": [
+            18170.363,
+            18316.31
+          ]
+        },
+        {
+          "suffix": "TALIABU",
+          "en": "Taliabu Island",
+          "zh": "塔利亚布岛",
+          "component_anchors": [
+            [
+              124.8355449,
+              -1.838364
+            ]
+          ],
+          "area_range_km2": [
+            2903.961,
+            2927.286
+          ]
+        },
+        {
+          "suffix": "OBI",
+          "en": "Obi Islands",
+          "zh": "奥比群岛",
+          "component_anchors": [
+            [
+              127.711567,
+              -1.5094226
+            ],
+            [
+              127.54903,
+              -1.2082547
+            ],
+            [
+              127.3419258,
+              -1.4104798
+            ]
+          ],
+          "area_range_km2": [
+            2608.813,
+            2629.767
+          ]
+        },
+        {
+          "suffix": "MOROTAI",
+          "en": "Morotai and Rau",
+          "zh": "莫罗泰岛和劳岛",
+          "component_anchors": [
+            [
+              128.4394817,
+              2.3250443
+            ],
+            [
+              128.1607652,
+              2.3736478
+            ]
+          ],
+          "area_range_km2": [
+            2295.013,
+            2313.447
+          ]
+        },
+        {
+          "suffix": "BACAN",
+          "en": "Bacan and Kayoa Islands",
+          "zh": "巴占群岛和卡约阿岛",
+          "component_anchors": [
+            [
+              127.4908499,
+              -0.5677303
+            ],
+            [
+              127.1944561,
+              -0.4002219
+            ],
+            [
+              127.2453699,
+              -0.6909748
+            ],
+            [
+              127.4366941,
+              0.0745299
+            ]
+          ],
+          "area_range_km2": [
+            2500.901,
+            2520.989
+          ]
+        },
+        {
+          "suffix": "SULA",
+          "en": "Mangole and Sanana",
+          "zh": "芒奥莱岛和萨纳纳岛",
+          "component_anchors": [
+            [
+              125.8351296,
+              -1.8626657
+            ],
+            [
+              125.9705849,
+              -2.2853424
+            ]
+          ],
+          "area_range_km2": [
+            1750.568,
+            1764.629
+          ]
+        },
+        {
+          "suffix": "GEBE",
+          "en": "Gebe Island",
+          "zh": "格贝岛",
+          "component_anchors": [
+            [
+              129.4522303,
+              -0.0799597
+            ]
+          ],
+          "area_range_km2": [
+            140.418,
+            142.418
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B30993740608215",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "South Kalimantan Mainland",
+          "zh": "南加里曼丹本土",
+          "component_anchors": [
+            [
+              115.5443769,
+              -2.7314528
+            ]
+          ],
+          "area_range_km2": [
+            34988.985,
+            35270.021
+          ]
+        },
+        {
+          "suffix": "LAUT",
+          "en": "Laut and Sebuku Islands",
+          "zh": "劳特岛和塞布库岛",
+          "component_anchors": [
+            [
+              116.158238,
+              -3.6366925
+            ],
+            [
+              116.3686961,
+              -3.5073726
+            ]
+          ],
+          "area_range_km2": [
+            2297.541,
+            2315.995
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B93184959873838",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Aceh Mainland and Weh Islands",
+          "zh": "亚齐本土和韦岛群岛",
+          "component_anchors": [
+            [
+              97.1348995,
+              3.9011855
+            ],
+            [
+              95.3265747,
+              5.8704941
+            ],
+            [
+              95.0870433,
+              5.6960424
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            54448.068,
+            54885.402
+          ]
+        },
+        {
+          "suffix": "SIMEULUE",
+          "en": "Simeulue Island",
+          "zh": "锡默卢岛",
+          "component_anchors": [
+            [
+              96.022911,
+              2.6227406
+            ]
+          ],
+          "area_range_km2": [
+            1737.626,
+            1751.583
+          ]
+        },
+        {
+          "suffix": "BANYAK",
+          "en": "Banyak Islands",
+          "zh": "巴尼亚克群岛",
+          "component_anchors": [
+            [
+              97.3078308,
+              2.1288946
+            ],
+            [
+              97.1253713,
+              2.0368951
+            ]
+          ],
+          "area_range_km2": [
+            236.71,
+            238.71
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B11286430647546",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Riau Mainland and Coastal Islands",
+          "zh": "廖内本土和沿海岛屿",
+          "component_anchors": [
+            [
+              101.5476225,
+              0.7193938
+            ],
+            [
+              103.2178837,
+              0.6308661
+            ],
+            [
+              100.7460447,
+              2.1913847
+            ]
+          ],
+          "area_range_km2": [
+            82967.637,
+            83634.044
+          ]
+        },
+        {
+          "suffix": "RUPAT_BENGKALIS",
+          "en": "Rupat and Bengkalis",
+          "zh": "鲁帕岛和本卡利斯岛",
+          "component_anchors": [
+            [
+              101.584886,
+              1.9214619
+            ],
+            [
+              102.4475349,
+              1.3434277
+            ]
+          ],
+          "area_range_km2": [
+            2296.092,
+            2314.534
+          ]
+        },
+        {
+          "suffix": "MERANTI",
+          "en": "Meranti Islands",
+          "zh": "默兰蒂群岛",
+          "component_anchors": [
+            [
+              102.7153902,
+              0.8556571
+            ],
+            [
+              102.353338,
+              1.1403346
+            ],
+            [
+              102.9624205,
+              0.9815054
+            ],
+            [
+              102.5368123,
+              1.0240335
+            ]
+          ],
+          "area_range_km2": [
+            3488.038,
+            3516.054
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B90123187256494",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "NATUNA",
+          "en": "Natuna Islands",
+          "zh": "纳土纳群岛",
+          "component_anchors": [
+            [
+              108.2010804,
+              3.9315627
+            ],
+            [
+              108.8433425,
+              2.9169652
+            ],
+            [
+              109.0417154,
+              2.5255336
+            ]
+          ],
+          "area_range_km2": [
+            1797.761,
+            1812.201
+          ]
+        },
+        {
+          "suffix": "BINTAN_BATAM",
+          "en": "Bintan, Batam and Rempang",
+          "zh": "民丹岛、巴淡岛和伦邦岛",
+          "component_anchors": [
+            [
+              104.56399,
+              1.0231655
+            ],
+            [
+              104.0384377,
+              1.0873916
+            ],
+            [
+              104.1269818,
+              0.879091
+            ],
+            [
+              103.8874509,
+              0.9884488
+            ],
+            [
+              104.2284452,
+              0.7593181
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            1855.079,
+            1869.979
+          ]
+        },
+        {
+          "suffix": "LINGGA",
+          "en": "Lingga and Singkep Islands",
+          "zh": "林加岛和辛格岛",
+          "component_anchors": [
+            [
+              104.5987725,
+              -0.1606762
+            ],
+            [
+              104.4166536,
+              -0.4991647
+            ],
+            [
+              104.6403964,
+              0.0771336
+            ],
+            [
+              104.4537753,
+              0.0823411
+            ]
+          ],
+          "area_range_km2": [
+            1770.872,
+            1785.096
+          ]
+        },
+        {
+          "suffix": "KARIMUN",
+          "en": "Karimun and Kundur Islands",
+          "zh": "吉里汶岛和昆都尔岛",
+          "component_anchors": [
+            [
+              103.4013926,
+              0.8226762
+            ],
+            [
+              103.3548935,
+              1.071769
+            ],
+            [
+              103.782791,
+              0.8235441
+            ],
+            [
+              103.8394384,
+              0.8730155
+            ],
+            [
+              103.4717501,
+              0.8261479
+            ]
+          ],
+          "area_range_km2": [
+            544.929,
+            549.306
+          ]
+        },
+        {
+          "suffix": "ANAMBAS",
+          "en": "Anambas Islands",
+          "zh": "阿南巴斯群岛",
+          "component_anchors": [
+            [
+              105.7646983,
+              2.9273802
+            ],
+            [
+              106.2472949,
+              3.1417563
+            ],
+            [
+              106.2806908,
+              3.3318306
+            ]
+          ],
+          "area_range_km2": [
+            382.11,
+            385.179
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B26897900130576",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "North Sulawesi Mainland",
+          "zh": "北苏拉威西本土",
+          "component_anchors": [
+            [
+              124.6458335,
+              1.0769765
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            12576.236,
+            12677.25
+          ]
+        },
+        {
+          "suffix": "TALAUD",
+          "en": "Talaud Islands",
+          "zh": "塔劳群岛",
+          "component_anchors": [
+            [
+              126.8079681,
+              4.2683153
+            ],
+            [
+              126.6921931,
+              3.9246194
+            ],
+            [
+              126.7937881,
+              3.7848844
+            ]
+          ],
+          "area_range_km2": [
+            947.699,
+            955.311
+          ]
+        },
+        {
+          "suffix": "SANGIHE",
+          "en": "Sangihe Islands",
+          "zh": "桑义赫群岛",
+          "component_anchors": [
+            [
+              125.5454005,
+              3.5470745
+            ],
+            [
+              125.3901296,
+              2.7164759
+            ],
+            [
+              125.4265634,
+              2.3311197
+            ]
+          ],
+          "area_range_km2": [
+            701.549,
+            707.183
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "ID_ADM1_65028918B17554737605304",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "South Sulawesi Mainland",
+          "zh": "南苏拉威西本土",
+          "component_anchors": [
+            [
+              119.9444005,
+              -3.8154839
+            ],
+            [
+              119.4372248,
+              -3.2625767
+            ]
+          ],
+          "area_range_km2": [
+            44707.864,
+            45066.963
+          ]
+        },
+        {
+          "suffix": "SELAYAR",
+          "en": "Selayar and Taka Bonerate Islands",
+          "zh": "塞拉亚群岛和塔卡博内拉特群岛",
+          "component_anchors": [
+            [
+              120.49793,
+              -6.1310923
+            ],
+            [
+              120.6648973,
+              -7.0675771
+            ],
+            [
+              121.0992571,
+              -7.3288207
+            ],
+            [
+              120.9908349,
+              -7.3175378
+            ]
+          ],
+          "area_range_km2": [
+            882.88,
+            889.971
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PHL-2534",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PALAWAN",
+          "en": "Palawan Main Island and Coastal Islands",
+          "zh": "巴拉望主岛与沿海岛屿",
+          "component_anchors": [
+            [
+              117.8059163,
+              8.9707015
+            ],
+            [
+              119.4005067,
+              10.7351811
+            ],
+            [
+              119.8394127,
+              10.5520502
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            9512.43,
+            9588.835
+          ]
+        },
+        {
+          "suffix": "CALAMIAN",
+          "en": "Calamian Islands",
+          "zh": "卡拉棉群岛",
+          "component_anchors": [
+            [
+              120.0338796,
+              12.1516252
+            ],
+            [
+              119.9847691,
+              11.8400423
+            ],
+            [
+              119.8131038,
+              11.4512145
+            ],
+            [
+              120.2538025,
+              11.8773628
+            ]
+          ],
+          "area_range_km2": [
+            1414.916,
+            1426.281
+          ]
+        },
+        {
+          "suffix": "BALABAC",
+          "en": "Balabac and Bugsuk",
+          "zh": "巴拉巴克岛和布格苏克岛",
+          "component_anchors": [
+            [
+              117.018401,
+              7.976934
+            ],
+            [
+              117.3161732,
+              8.2598757
+            ]
+          ],
+          "area_range_km2": [
+            424.954,
+            428.368
+          ]
+        },
+        {
+          "suffix": "MAPUN",
+          "en": "Mapun Island",
+          "zh": "马蓬岛",
+          "component_anchors": [
+            [
+              118.4861849,
+              6.9987891
+            ]
+          ],
+          "area_range_km2": [
+            53.217,
+            55.217
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PHL-2593",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Surigao Mainland",
+          "zh": "北苏里高本土",
+          "component_anchors": [
+            [
+              125.6113525,
+              9.5478677
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            1269.833,
+            1280.033
+          ]
+        },
+        {
+          "suffix": "DINAGAT",
+          "en": "Dinagat Island",
+          "zh": "迪纳加特岛",
+          "component_anchors": [
+            [
+              125.5961595,
+              10.1866562
+            ]
+          ],
+          "area_range_km2": [
+            690.647,
+            696.194
+          ]
+        },
+        {
+          "suffix": "SIARGAO",
+          "en": "Siargao and Bucas Grande",
+          "zh": "锡亚高岛和布卡斯格兰德岛",
+          "component_anchors": [
+            [
+              126.0678607,
+              9.9783556
+            ],
+            [
+              125.9553596,
+              9.6511501
+            ]
+          ],
+          "area_range_km2": [
+            469.362,
+            473.132
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PHL-2540",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MASBATE",
+          "en": "Masbate Island",
+          "zh": "马斯巴特岛",
+          "component_anchors": [
+            [
+              123.7600015,
+              12.1472857
+            ]
+          ],
+          "area_range_km2": [
+            3320.058,
+            3346.725
+          ]
+        },
+        {
+          "suffix": "BURIAS",
+          "en": "Burias Island",
+          "zh": "布里亚斯岛",
+          "component_anchors": [
+            [
+              123.1653317,
+              12.91713
+            ]
+          ],
+          "area_range_km2": [
+            425.575,
+            428.993
+          ]
+        },
+        {
+          "suffix": "TICAO",
+          "en": "Ticao Island",
+          "zh": "蒂考岛",
+          "component_anchors": [
+            [
+              123.7330296,
+              12.4744912
+            ]
+          ],
+          "area_range_km2": [
+            260.668,
+            262.762
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PHL-2572",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Quezon Mainland and Alabat",
+          "zh": "奎松本土和阿拉巴特岛",
+          "component_anchors": [
+            [
+              121.6398164,
+              14.1894995
+            ],
+            [
+              122.060703,
+              14.1122547
+            ]
+          ],
+          "area_range_km2": [
+            7654.488,
+            7715.97
+          ]
+        },
+        {
+          "suffix": "POLILLO",
+          "en": "Polillo and Patnanongan",
+          "zh": "波利略岛和帕特纳农安岛",
+          "component_anchors": [
+            [
+              121.9513995,
+              14.828288
+            ],
+            [
+              122.232661,
+              14.7623261
+            ]
+          ],
+          "area_range_km2": [
+            622.549,
+            627.55
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PG_ADM1_PNG-1252",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAINLAND",
+          "en": "Milne Bay Mainland and Nearby Islands",
+          "zh": "米尔恩湾本土和近海岛屿",
+          "component_anchors": [
+            [
+              149.9534117,
+              -10.139143
+            ],
+            [
+              150.8584055,
+              -10.5739705
+            ],
+            [
+              151.0220592,
+              -10.6364607
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            8382.594,
+            8449.924
+          ]
+        },
+        {
+          "suffix": "D_ENTRECASTEAUX",
+          "en": "D’Entrecasteaux Islands",
+          "zh": "当特尔卡斯托群岛",
+          "component_anchors": [
+            [
+              150.6919109,
+              -9.5315996
+            ],
+            [
+              150.9666429,
+              -9.9455971
+            ],
+            [
+              150.2458956,
+              -9.3736383
+            ]
+          ],
+          "area_range_km2": [
+            2826.358,
+            2849.06
+          ]
+        },
+        {
+          "suffix": "WOODLARK",
+          "en": "Woodlark Island",
+          "zh": "伍德拉克岛",
+          "component_anchors": [
+            [
+              152.8096937,
+              -9.1141305
+            ]
+          ],
+          "area_range_km2": [
+            910.329,
+            917.641
+          ]
+        },
+        {
+          "suffix": "LOUISIADE",
+          "en": "Louisiade Archipelago",
+          "zh": "路易西亚德群岛",
+          "component_anchors": [
+            [
+              153.4247057,
+              -11.4766065
+            ],
+            [
+              154.1515255,
+              -11.3776637
+            ],
+            [
+              153.1562316,
+              -11.2144949
+            ]
+          ],
+          "area_range_km2": [
+            1036.075,
+            1044.397
+          ]
+        },
+        {
+          "suffix": "TROBRIAND",
+          "en": "Trobriand Islands",
+          "zh": "特罗布里恩群岛",
+          "component_anchors": [
+            [
+              151.1042773,
+              -8.6550012
+            ]
+          ],
+          "area_range_km2": [
+            241.753,
+            243.753
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PG_ADM1_PNG-1255",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "NEW_IRELAND",
+          "en": "New Ireland and Dyaul",
+          "zh": "新爱尔兰岛和迪奥尔岛",
+          "component_anchors": [
+            [
+              152.4664266,
+              -3.728692
+            ],
+            [
+              150.8924455,
+              -2.9310742
+            ]
+          ],
+          "area_range_km2": [
+            6987.694,
+            7043.82
+          ]
+        },
+        {
+          "suffix": "NEW_HANOVER",
+          "en": "New Hanover Island",
+          "zh": "新汉诺威岛",
+          "component_anchors": [
+            [
+              150.2786408,
+              -2.5804349
+            ]
+          ],
+          "area_range_km2": [
+            1173.492,
+            1182.917
+          ]
+        },
+        {
+          "suffix": "ST_MATTHIAS",
+          "en": "Saint Matthias Islands",
+          "zh": "圣马提亚斯群岛",
+          "component_anchors": [
+            [
+              149.6398986,
+              -1.4556116
+            ]
+          ],
+          "area_range_km2": [
+            405.455,
+            408.711
+          ]
+        },
+        {
+          "suffix": "LIHIR_TABAR",
+          "en": "Lihir and Tabar Islands",
+          "zh": "利希尔群岛和塔巴尔群岛",
+          "component_anchors": [
+            [
+              152.6239067,
+              -3.1662803
+            ],
+            [
+              151.9548083,
+              -2.773113
+            ],
+            [
+              152.0114301,
+              -2.9024329
+            ]
+          ],
+          "area_range_km2": [
+            394.695,
+            397.865
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "PG_ADM1_PNG-1245",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BOUGAINVILLE",
+          "en": "Bougainville Island",
+          "zh": "布干维尔岛",
+          "component_anchors": [
+            [
+              155.2261627,
+              -6.1579978
+            ]
+          ],
+          "area_range_km2": [
+            8708.876,
+            8778.827
+          ]
+        },
+        {
+          "suffix": "BUKA",
+          "en": "Buka Island",
+          "zh": "布卡岛",
+          "component_anchors": [
+            [
+              154.6445315,
+              -5.2258526
+            ]
+          ],
+          "area_range_km2": [
+            586.697,
+            591.41
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_SLB-3507",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "NEW_GEORGIA",
+          "en": "New Georgia and Kohinggo",
+          "zh": "新乔治亚岛和科欣戈岛",
+          "component_anchors": [
+            [
+              157.6828887,
+              -8.2890357
+            ],
+            [
+              157.1783624,
+              -8.2243792
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            2081.65,
+            2098.371
+          ]
+        },
+        {
+          "suffix": "VELLA_LAVELLA",
+          "en": "Vella Lavella and Ranongga",
+          "zh": "韦拉拉韦拉岛和拉农加岛",
+          "component_anchors": [
+            [
+              156.6889739,
+              -7.7579892
+            ],
+            [
+              156.5736035,
+              -8.0709775
+            ],
+            [
+              157.1094311,
+              -8.2620989
+            ],
+            [
+              156.8074942,
+              -8.0791155
+            ]
+          ],
+          "area_range_km2": [
+            932.834,
+            940.326
+          ]
+        },
+        {
+          "suffix": "KOLOMBANGARA",
+          "en": "Kolombangara Island",
+          "zh": "科隆班加拉岛",
+          "component_anchors": [
+            [
+              157.0745885,
+              -7.9902076
+            ]
+          ],
+          "area_range_km2": [
+            668.243,
+            673.61
+          ]
+        },
+        {
+          "suffix": "VANGUNU",
+          "en": "Vangunu and Nggatokae",
+          "zh": "旺乌努岛和恩加托卡埃岛",
+          "component_anchors": [
+            [
+              157.9933125,
+              -8.6329892
+            ],
+            [
+              158.1973888,
+              -8.7537981
+            ]
+          ],
+          "area_range_km2": [
+            629.061,
+            634.114
+          ]
+        },
+        {
+          "suffix": "RENDOVA",
+          "en": "Rendova and Tetepare",
+          "zh": "伦多瓦岛和特特帕雷岛",
+          "component_anchors": [
+            [
+              157.2907383,
+              -8.5708961
+            ],
+            [
+              157.5564582,
+              -8.7417945
+            ]
+          ],
+          "area_range_km2": [
+            493.714,
+            497.68
+          ]
+        },
+        {
+          "suffix": "SHORTLAND_TREASURY",
+          "en": "Shortland and Treasury Islands",
+          "zh": "肖特兰群岛和特雷热里群岛",
+          "component_anchors": [
+            [
+              155.7770844,
+              -7.0445135
+            ],
+            [
+              156.0951688,
+              -6.9003162
+            ],
+            [
+              155.5623993,
+              -7.3556048
+            ]
+          ],
+          "area_range_km2": [
+            353.05,
+            355.885
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_NCL-1258",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "LIFOU",
+          "en": "Lifou Island",
+          "zh": "利富岛",
+          "component_anchors": [
+            [
+              167.1794477,
+              -20.9274228
+            ]
+          ],
+          "area_range_km2": [
+            1161.142,
+            1170.469
+          ]
+        },
+        {
+          "suffix": "MARE",
+          "en": "Maré Island",
+          "zh": "马雷岛",
+          "component_anchors": [
+            [
+              167.9986903,
+              -21.4947242
+            ]
+          ],
+          "area_range_km2": [
+            676.545,
+            681.979
+          ]
+        },
+        {
+          "suffix": "OUVEA",
+          "en": "Ouvéa Island",
+          "zh": "乌韦阿岛",
+          "component_anchors": [
+            [
+              166.5699999,
+              -20.5476214
+            ]
+          ],
+          "area_range_km2": [
+            160.197,
+            162.197
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_VUT-563",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MALEKULA",
+          "en": "Malekula Island",
+          "zh": "马勒库拉岛",
+          "component_anchors": [
+            [
+              167.496081,
+              -16.2334579
+            ]
+          ],
+          "area_range_km2": [
+            2095.967,
+            2112.802
+          ]
+        },
+        {
+          "suffix": "AMBRYM",
+          "en": "Ambrym Island",
+          "zh": "安布里姆岛",
+          "component_anchors": [
+            [
+              168.0766871,
+              -16.2223425
+            ]
+          ],
+          "area_range_km2": [
+            688.448,
+            693.978
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_VUT-562",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ERROMANGO",
+          "en": "Erromango Island",
+          "zh": "埃罗芒阿岛",
+          "component_anchors": [
+            [
+              169.1067756,
+              -18.8083635
+            ]
+          ],
+          "area_range_km2": [
+            886.534,
+            893.654
+          ]
+        },
+        {
+          "suffix": "TANNA",
+          "en": "Tanna Island",
+          "zh": "塔纳岛",
+          "component_anchors": [
+            [
+              169.3183455,
+              -19.4871559
+            ]
+          ],
+          "area_range_km2": [
+            576.928,
+            581.562
+          ]
+        },
+        {
+          "suffix": "ANEITYUM",
+          "en": "Aneityum Island",
+          "zh": "阿内蒂乌姆岛",
+          "component_anchors": [
+            [
+              169.8164264,
+              -20.2006161
+            ]
+          ],
+          "area_range_km2": [
+            156.809,
+            158.809
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_VUT-564",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PENTECOST",
+          "en": "Pentecost Island",
+          "zh": "彭特科斯特岛",
+          "component_anchors": [
+            [
+              168.1745579,
+              -15.7206764
+            ]
+          ],
+          "area_range_km2": [
+            480.553,
+            484.413
+          ]
+        },
+        {
+          "suffix": "AMBAE",
+          "en": "Ambae Island",
+          "zh": "安巴岛",
+          "component_anchors": [
+            [
+              167.8396323,
+              -15.3815243
+            ]
+          ],
+          "area_range_km2": [
+            444.646,
+            448.218
+          ]
+        },
+        {
+          "suffix": "MAEWO",
+          "en": "Maewo Island",
+          "zh": "迈沃岛",
+          "component_anchors": [
+            [
+              168.1488248,
+              -15.1478004
+            ]
+          ],
+          "area_range_km2": [
+            284.195,
+            286.478
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BLANK_SOURCE_NE_VUT-565",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "EFATE",
+          "en": "Efate Island",
+          "zh": "埃法特岛",
+          "component_anchors": [
+            [
+              168.3541407,
+              -17.6775438
+            ]
+          ],
+          "area_range_km2": [
+            884.056,
+            891.157
+          ]
+        },
+        {
+          "suffix": "EPI",
+          "en": "Epi Island",
+          "zh": "埃皮岛",
+          "component_anchors": [
+            [
+              168.2238565,
+              -16.713759
+            ]
+          ],
+          "area_range_km2": [
+            458.479,
+            462.162
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B99340686489203",
+      "maps": [
+        "blank_base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BULUNSKY_MAINLAND",
+          "en": "Bulunsky mainland and Lena Delta",
+          "zh": "布伦陆地与勒拿河三角洲",
+          "component_anchors": [
+            [
+              125.9779923,
+              71.238695
+            ]
+          ],
+          "area_range_km2": [
+            174908,
+            178443
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "KOTELNY",
+          "en": "Kotelny and western Anzhu Islands",
+          "zh": "科捷利内岛与西安茹群岛",
+          "component_anchors": [
+            [
+              139.6754808,
+              75.4330578
+            ],
+            [
+              135.8647533,
+              75.6217952
+            ],
+            [
+              143.4300401,
+              75.0197217
+            ]
+          ],
+          "area_range_km2": [
+            23327,
+            23799
+          ]
+        },
+        {
+          "suffix": "NOVAYA_SIBIR",
+          "en": "New Siberia Island",
+          "zh": "新西伯利亚岛",
+          "component_anchors": [
+            [
+              148.2992272,
+              75.1705014
+            ]
+          ],
+          "area_range_km2": [
+            6167,
+            6292
+          ]
+        },
+        {
+          "suffix": "LYAKHOVSKY",
+          "en": "Lyakhovsky Islands",
+          "zh": "利亚霍夫群岛",
+          "component_anchors": [
+            [
+              142.0002821,
+              73.5376363
+            ],
+            [
+              140.6299172,
+              74.1263578
+            ],
+            [
+              135.8809588,
+              74.0767908
+            ]
+          ],
+          "area_range_km2": [
+            6892,
+            7033
+          ]
+        },
+        {
+          "suffix": "DE_LONG",
+          "en": "De Long Islands",
+          "zh": "德朗群岛",
+          "component_anchors": [
+            [
+              148.9214849,
+              76.6796884
+            ],
+            [
+              152.7349355,
+              76.132383
+            ]
+          ],
+          "area_range_km2": [
+            259,
+            265
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B66849950652275",
+      "maps": [
+        "blank_base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "TAYMYR_MAINLAND",
+          "en": "Taymyr mainland and coastal islands",
+          "zh": "泰梅尔半岛与沿岸岛屿",
+          "component_anchors": [
+            [
+              96.0097561,
+              72.4680158
+            ]
+          ],
+          "area_range_km2": [
+            792249,
+            808255
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "OCTOBER_REVOLUTION",
+          "en": "October Revolution Island",
+          "zh": "十月革命岛",
+          "component_anchors": [
+            [
+              97.0090637,
+              79.4810649
+            ],
+            [
+              94.923832,
+              80.0818553
+            ],
+            [
+              97.9070106,
+              79.8957179
+            ],
+            [
+              93.9493389,
+              79.5080614
+            ],
+            [
+              93.6764364,
+              79.5717435
+            ],
+            [
+              97.9876189,
+              80.0826075
+            ]
+          ],
+          "area_range_km2": [
+            13601,
+            13877
+          ]
+        },
+        {
+          "suffix": "BOLSHEVIK",
+          "en": "Bolshevik and southeast Severnaya Zemlya islands",
+          "zh": "布尔什维克岛与北地群岛东南诸岛",
+          "component_anchors": [
+            [
+              102.811817,
+              78.7212075
+            ],
+            [
+              107.1083366,
+              78.1303455
+            ],
+            [
+              106.5340653,
+              78.2775196
+            ]
+          ],
+          "area_range_km2": [
+            11152,
+            11378
+          ]
+        },
+        {
+          "suffix": "KOMSOMOLETS",
+          "en": "Komsomolets and Schmidt Islands",
+          "zh": "共青团员岛与施密特岛",
+          "component_anchors": [
+            [
+              95.0232196,
+              80.6138671
+            ],
+            [
+              90.7265597,
+              81.1343602
+            ],
+            [
+              92.7923278,
+              80.5078444
+            ],
+            [
+              91.6840783,
+              80.382391
+            ]
+          ],
+          "area_range_km2": [
+            8629,
+            8804
+          ]
+        },
+        {
+          "suffix": "PIONEER",
+          "en": "Pioneer Island",
+          "zh": "先锋岛",
+          "component_anchors": [
+            [
+              92.4620945,
+              79.8725362
+            ],
+            [
+              92.2274295,
+              79.4140087
+            ],
+            [
+              91.9554868,
+              79.6803822
+            ]
+          ],
+          "area_range_km2": [
+            1307,
+            1335
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B6686274683844",
+      "maps": [
+        "blank_base",
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PRIMORSKY_MAINLAND",
+          "en": "Primorsky mainland and White Sea islands",
+          "zh": "滨海区陆地与白海诸岛",
+          "component_anchors": [
+            [
+              41.0926109,
+              64.9150359
+            ]
+          ],
+          "area_range_km2": [
+            19973,
+            20378
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "GEORGE_LAND",
+          "en": "George Land",
+          "zh": "乔治地岛",
+          "component_anchors": [
+            [
+              48.9457475,
+              80.5011285
+            ]
+          ],
+          "area_range_km2": [
+            2707,
+            2762
+          ]
+        },
+        {
+          "suffix": "FRANZ_JOSEF_LAND",
+          "en": "Franz Josef Land",
+          "zh": "法兰士约瑟夫地群岛",
+          "component_anchors": [
+            [
+              60.7167072,
+              80.6382598
+            ],
+            [
+              64.2186203,
+              80.9384272
+            ],
+            [
+              46.3303156,
+              80.6477751
+            ],
+            [
+              56.4488374,
+              80.8699942
+            ],
+            [
+              57.7693345,
+              80.3009
+            ],
+            [
+              56.5574865,
+              80.223381
+            ],
+            [
+              53.1221312,
+              80.2980354
+            ],
+            [
+              57.1986968,
+              81.2882147
+            ],
+            [
+              55.0590467,
+              80.8121271
+            ],
+            [
+              57.5927041,
+              81.4719603
+            ],
+            [
+              60.8010678,
+              81.0105166
+            ],
+            [
+              57.3870906,
+              80.9824422
+            ],
+            [
+              59.3447682,
+              80.0171808
+            ],
+            [
+              58.7031999,
+              81.7855866
+            ],
+            [
+              58.5018664,
+              80.8289339
+            ],
+            [
+              63.0507338,
+              81.656329
+            ],
+            [
+              50.9620028,
+              80.0246409
+            ],
+            [
+              49.870983,
+              80.1504078
+            ],
+            [
+              58.304383,
+              81.0305592
+            ],
+            [
+              54.1712669,
+              80.5082601
+            ],
+            [
+              58.9075789,
+              81.3484278
+            ],
+            [
+              50.6619887,
+              81.107804
+            ],
+            [
+              57.6211642,
+              81.1912464
+            ],
+            [
+              55.2070113,
+              80.2731989
+            ],
+            [
+              54.2567828,
+              80.2541779
+            ],
+            [
+              58.674925,
+              79.9290377
+            ]
+          ],
+          "area_range_km2": [
+            11430,
+            11662
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B50212076410442",
+      "maps": [
+        "blank_base",
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PEVEK_MAINLAND",
+          "en": "Pevek mainland and coastal islands",
+          "zh": "佩韦克陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              170.55676,
+              68.5889378
+            ]
+          ],
+          "area_range_km2": [
+            59942,
+            61154
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "AYON",
+          "en": "Ayon Island",
+          "zh": "阿永岛",
+          "component_anchors": [
+            [
+              168.6668559,
+              69.7962134
+            ]
+          ],
+          "area_range_km2": [
+            2006,
+            2047
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B76144209526439",
+      "maps": [
+        "blank_base",
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "IULTINSKY_MAINLAND",
+          "en": "Iultinsky mainland and coastal islands",
+          "zh": "伊乌尔京斯基陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              178.0613806,
+              67.4250582
+            ]
+          ],
+          "area_range_km2": [
+            127033,
+            129600
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "WRANGEL",
+          "en": "Wrangel Island",
+          "zh": "弗兰格尔岛",
+          "component_anchors": [
+            [
+              -178.7366789,
+              71.2543196
+            ],
+            [
+              179.4159374,
+              71.1798105
+            ]
+          ],
+          "area_range_km2": [
+            7602,
+            7757
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B57421544908828",
+      "maps": [
+        "blank_base",
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "YAMAL_MAINLAND",
+          "en": "Yamal mainland and coastal islands",
+          "zh": "亚马尔半岛及沿岸岛屿",
+          "component_anchors": [
+            [
+              69.708674,
+              69.7338317
+            ]
+          ],
+          "area_range_km2": [
+            114255,
+            116564
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "BELY",
+          "en": "Bely and Bezymyannyy Islands",
+          "zh": "别雷岛与无名岛",
+          "component_anchors": [
+            [
+              70.5308109,
+              73.286949
+            ],
+            [
+              71.2546679,
+              73.3500419
+            ],
+            [
+              71.532096,
+              73.1440747
+            ]
+          ],
+          "area_range_km2": [
+            1849,
+            1887
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B29535697880201",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ANABAR_MAINLAND",
+          "en": "Anabar mainland and coastal islands",
+          "zh": "阿纳巴尔陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              115.6902343,
+              72.3791409
+            ]
+          ],
+          "area_range_km2": [
+            52250,
+            53307
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "BEGICHEV",
+          "en": "Begichev Islands",
+          "zh": "别吉切夫群岛",
+          "component_anchors": [
+            [
+              112.4099539,
+              74.3163758
+            ],
+            [
+              112.0394512,
+              74.1847845
+            ],
+            [
+              113.3707038,
+              74.3915091
+            ]
+          ],
+          "area_range_km2": [
+            1800,
+            1837
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "GL",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "GREENLAND_MAINLAND",
+          "en": "Greenland mainland and remaining islands",
+          "zh": "格陵兰本岛与其余岛屿",
+          "component_anchors": [
+            [
+              -37.6299763,
+              71.7073714
+            ]
+          ],
+          "area_range_km2": [
+            2137235,
+            2180412
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "DISKO",
+          "en": "Disko Island",
+          "zh": "迪斯科岛",
+          "component_anchors": [
+            [
+              -53.4587511,
+              69.7962134
+            ]
+          ],
+          "area_range_km2": [
+            8512,
+            8685
+          ]
+        },
+        {
+          "suffix": "MILNE_LAND",
+          "en": "Milne Land",
+          "zh": "米尔恩岛",
+          "component_anchors": [
+            [
+              -26.5723157,
+              70.7613395
+            ]
+          ],
+          "area_range_km2": [
+            3843,
+            3922
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B99340686489203",
+      "maps": [
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BULUNSKY_MAINLAND",
+          "en": "Bulunsky mainland and Lena Delta",
+          "zh": "布伦陆地与勒拿河三角洲",
+          "component_anchors": [
+            [
+              125.9779923,
+              71.238695
+            ]
+          ],
+          "area_range_km2": [
+            174908,
+            178443
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "KOTELNY",
+          "en": "Kotelny and western Anzhu Islands",
+          "zh": "科捷利内岛与西安茹群岛",
+          "component_anchors": [
+            [
+              139.6754808,
+              75.4330578
+            ],
+            [
+              135.8647533,
+              75.6217952
+            ],
+            [
+              143.4300401,
+              75.0197217
+            ]
+          ],
+          "area_range_km2": [
+            23327,
+            23799
+          ]
+        },
+        {
+          "suffix": "NOVAYA_SIBIR",
+          "en": "New Siberia Island",
+          "zh": "新西伯利亚岛",
+          "component_anchors": [
+            [
+              148.3024481,
+              75.1705014
+            ],
+            [
+              147.4424015,
+              75.3874968
+            ]
+          ],
+          "area_range_km2": [
+            5853,
+            5972
+          ]
+        },
+        {
+          "suffix": "LYAKHOVSKY",
+          "en": "Lyakhovsky Islands",
+          "zh": "利亚霍夫群岛",
+          "component_anchors": [
+            [
+              142.0002821,
+              73.5376363
+            ],
+            [
+              140.6299172,
+              74.1263578
+            ],
+            [
+              135.8809588,
+              74.0767908
+            ]
+          ],
+          "area_range_km2": [
+            6600,
+            6734
+          ]
+        },
+        {
+          "suffix": "DE_LONG",
+          "en": "De Long Islands",
+          "zh": "德朗群岛",
+          "component_anchors": [
+            [
+              148.9469025,
+              76.6796884
+            ],
+            [
+              152.7509658,
+              76.1607176
+            ]
+          ],
+          "area_range_km2": [
+            216,
+            221
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B66849950652275",
+      "maps": [
+        "modern_world"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "TAYMYR_MAINLAND",
+          "en": "Taymyr mainland and coastal islands",
+          "zh": "泰梅尔半岛与沿岸岛屿",
+          "component_anchors": [
+            [
+              96.0097561,
+              72.4680158
+            ]
+          ],
+          "area_range_km2": [
+            791829,
+            807826
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "OCTOBER_REVOLUTION",
+          "en": "October Revolution Island",
+          "zh": "十月革命岛",
+          "component_anchors": [
+            [
+              97.0090637,
+              79.4810649
+            ],
+            [
+              94.923832,
+              80.0818553
+            ],
+            [
+              97.9070106,
+              79.8957179
+            ],
+            [
+              93.9493389,
+              79.5080614
+            ],
+            [
+              93.6764364,
+              79.5717435
+            ],
+            [
+              97.9876189,
+              80.0826075
+            ]
+          ],
+          "area_range_km2": [
+            13601,
+            13877
+          ]
+        },
+        {
+          "suffix": "BOLSHEVIK",
+          "en": "Bolshevik and southeast Severnaya Zemlya islands",
+          "zh": "布尔什维克岛与北地群岛东南诸岛",
+          "component_anchors": [
+            [
+              102.811817,
+              78.7212075
+            ],
+            [
+              107.1083366,
+              78.1303455
+            ],
+            [
+              106.5340653,
+              78.2775196
+            ]
+          ],
+          "area_range_km2": [
+            11152,
+            11378
+          ]
+        },
+        {
+          "suffix": "KOMSOMOLETS",
+          "en": "Komsomolets and Schmidt Islands",
+          "zh": "共青团员岛与施密特岛",
+          "component_anchors": [
+            [
+              95.0232196,
+              80.6138671
+            ],
+            [
+              90.7265597,
+              81.1343602
+            ],
+            [
+              92.7923278,
+              80.5078444
+            ],
+            [
+              91.6840783,
+              80.382391
+            ],
+            [
+              97.379101,
+              80.3223058
+            ]
+          ],
+          "area_range_km2": [
+            8629,
+            8804
+          ]
+        },
+        {
+          "suffix": "PIONEER",
+          "en": "Pioneer Island",
+          "zh": "先锋岛",
+          "component_anchors": [
+            [
+              92.4620945,
+              79.8725362
+            ],
+            [
+              92.2274295,
+              79.4140087
+            ],
+            [
+              91.9554868,
+              79.6803822
+            ]
+          ],
+          "area_range_km2": [
+            1307,
+            1335
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B99340686489203",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BULUNSKY_MAINLAND",
+          "en": "Bulunsky mainland and Lena Delta",
+          "zh": "布伦陆地与勒拿河三角洲",
+          "component_anchors": [
+            [
+              125.9779923,
+              71.238695
+            ]
+          ],
+          "area_range_km2": [
+            174153,
+            177672
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "KOTELNY",
+          "en": "Kotelny and western Anzhu Islands",
+          "zh": "科捷利内岛与西安茹群岛",
+          "component_anchors": [
+            [
+              139.6754808,
+              75.4330578
+            ],
+            [
+              135.8647533,
+              75.6217952
+            ],
+            [
+              143.4300401,
+              75.0197217
+            ]
+          ],
+          "area_range_km2": [
+            23327,
+            23799
+          ]
+        },
+        {
+          "suffix": "NOVAYA_SIBIR",
+          "en": "New Siberia Island",
+          "zh": "新西伯利亚岛",
+          "component_anchors": [
+            [
+              148.3024481,
+              75.1705014
+            ],
+            [
+              147.4424015,
+              75.3874968
+            ]
+          ],
+          "area_range_km2": [
+            5873,
+            5992
+          ]
+        },
+        {
+          "suffix": "LYAKHOVSKY",
+          "en": "Lyakhovsky Islands",
+          "zh": "利亚霍夫群岛",
+          "component_anchors": [
+            [
+              142.0411886,
+              73.5376363
+            ],
+            [
+              140.6299172,
+              74.1263578
+            ],
+            [
+              135.8809588,
+              74.0767908
+            ]
+          ],
+          "area_range_km2": [
+            6303,
+            6431
+          ]
+        },
+        {
+          "suffix": "DE_LONG",
+          "en": "De Long Islands",
+          "zh": "德朗群岛",
+          "component_anchors": [
+            [
+              148.9469025,
+              76.6796884
+            ],
+            [
+              152.7509658,
+              76.1607176
+            ]
+          ],
+          "area_range_km2": [
+            216,
+            221
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B66849950652275",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "TAYMYR_MAINLAND",
+          "en": "Taymyr mainland and coastal islands",
+          "zh": "泰梅尔半岛与沿岸岛屿",
+          "component_anchors": [
+            [
+              96.0265192,
+              72.4754799
+            ]
+          ],
+          "area_range_km2": [
+            790251,
+            806217
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "OCTOBER_REVOLUTION",
+          "en": "October Revolution Island",
+          "zh": "十月革命岛",
+          "component_anchors": [
+            [
+              97.0090637,
+              79.4810649
+            ],
+            [
+              94.923832,
+              80.0818553
+            ],
+            [
+              97.9070106,
+              79.8957179
+            ],
+            [
+              93.9493389,
+              79.5080614
+            ],
+            [
+              93.6764364,
+              79.5717435
+            ],
+            [
+              97.9876189,
+              80.0826075
+            ]
+          ],
+          "area_range_km2": [
+            13601,
+            13877
+          ]
+        },
+        {
+          "suffix": "BOLSHEVIK",
+          "en": "Bolshevik and southeast Severnaya Zemlya islands",
+          "zh": "布尔什维克岛与北地群岛东南诸岛",
+          "component_anchors": [
+            [
+              102.811817,
+              78.7212075
+            ],
+            [
+              107.1083366,
+              78.1303455
+            ],
+            [
+              106.5340653,
+              78.2775196
+            ]
+          ],
+          "area_range_km2": [
+            11152,
+            11378
+          ]
+        },
+        {
+          "suffix": "KOMSOMOLETS",
+          "en": "Komsomolets and Schmidt Islands",
+          "zh": "共青团员岛与施密特岛",
+          "component_anchors": [
+            [
+              95.0232196,
+              80.6138671
+            ],
+            [
+              90.7265597,
+              81.1343602
+            ],
+            [
+              92.7923278,
+              80.5078444
+            ],
+            [
+              91.6840783,
+              80.382391
+            ]
+          ],
+          "area_range_km2": [
+            8612,
+            8787
+          ]
+        },
+        {
+          "suffix": "PIONEER",
+          "en": "Pioneer Island",
+          "zh": "先锋岛",
+          "component_anchors": [
+            [
+              92.5042638,
+              79.8838365
+            ],
+            [
+              92.2274295,
+              79.4140087
+            ],
+            [
+              91.9554868,
+              79.6803822
+            ]
+          ],
+          "area_range_km2": [
+            1273,
+            1300
+          ]
+        }
+      ],
+      "parents_by_map": {
+        "hoi4_1936": "RU_RAY_50074027B66849950652275__SPLIT_REST",
+        "hoi4_1939": "RU_RAY_50074027B66849950652275__SPLIT_REST"
+      }
+    },
+    {
+      "parent": "RU_RAY_50074027B6686274683844",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PRIMORSKY_MAINLAND",
+          "en": "Primorsky mainland and White Sea islands",
+          "zh": "滨海区陆地与白海诸岛",
+          "component_anchors": [
+            [
+              41.0926109,
+              64.9150359
+            ]
+          ],
+          "area_range_km2": [
+            19928,
+            20332
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "GEORGE_LAND",
+          "en": "George Land",
+          "zh": "乔治地岛",
+          "component_anchors": [
+            [
+              49.4840006,
+              80.4980985
+            ]
+          ],
+          "area_range_km2": [
+            2408,
+            2457
+          ]
+        },
+        {
+          "suffix": "FRANZ_JOSEF_LAND",
+          "en": "Franz Josef Land",
+          "zh": "法兰士约瑟夫地群岛",
+          "component_anchors": [
+            [
+              60.7167072,
+              80.6382598
+            ],
+            [
+              64.2923124,
+              80.9376557
+            ],
+            [
+              57.7693345,
+              80.3009
+            ],
+            [
+              46.6202342,
+              80.6490999
+            ],
+            [
+              56.1448127,
+              80.9069132
+            ],
+            [
+              56.6332501,
+              80.2073778
+            ],
+            [
+              53.1221312,
+              80.2980354
+            ],
+            [
+              57.1986968,
+              81.2882147
+            ],
+            [
+              60.8010678,
+              81.0105166
+            ],
+            [
+              57.3870906,
+              80.9824422
+            ],
+            [
+              57.5732799,
+              81.4760984
+            ],
+            [
+              59.3447682,
+              80.0171808
+            ],
+            [
+              56.2071575,
+              80.7121714
+            ],
+            [
+              58.7031999,
+              81.7855866
+            ],
+            [
+              55.1117295,
+              80.7941983
+            ],
+            [
+              58.5042282,
+              80.8248727
+            ],
+            [
+              63.0507338,
+              81.656329
+            ],
+            [
+              50.9620028,
+              80.0246409
+            ],
+            [
+              58.304383,
+              81.0305592
+            ],
+            [
+              54.1712669,
+              80.5082601
+            ],
+            [
+              49.8857159,
+              80.1303443
+            ],
+            [
+              58.9075789,
+              81.3484278
+            ],
+            [
+              50.6619887,
+              81.107804
+            ],
+            [
+              57.6822998,
+              81.1844727
+            ],
+            [
+              55.2070113,
+              80.2731989
+            ],
+            [
+              54.2567828,
+              80.2541779
+            ],
+            [
+              58.674925,
+              79.9290377
+            ],
+            [
+              56.4183849,
+              81.3595407
+            ],
+            [
+              57.4955339,
+              80.1376132
+            ],
+            [
+              59.2091054,
+              79.9442329
+            ],
+            [
+              56.2484219,
+              81.2221152
+            ],
+            [
+              58.0810913,
+              80.1734969
+            ]
+          ],
+          "area_range_km2": [
+            10746,
+            10964
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B50212076410442",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PEVEK_MAINLAND",
+          "en": "Pevek mainland and coastal islands",
+          "zh": "佩韦克陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              170.55676,
+              68.5889378
+            ]
+          ],
+          "area_range_km2": [
+            59828,
+            61038
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "AYON",
+          "en": "Ayon Island",
+          "zh": "阿永岛",
+          "component_anchors": [
+            [
+              168.6668559,
+              69.7962134
+            ]
+          ],
+          "area_range_km2": [
+            2006,
+            2047
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B76144209526439",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "IULTINSKY_MAINLAND",
+          "en": "Iultinsky mainland and coastal islands",
+          "zh": "伊乌尔京斯基陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              178.0559806,
+              67.4250582
+            ]
+          ],
+          "area_range_km2": [
+            126698,
+            129258
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "WRANGEL",
+          "en": "Wrangel Island",
+          "zh": "弗兰格尔岛",
+          "component_anchors": [
+            [
+              -178.7366789,
+              71.2543196
+            ],
+            [
+              179.4159374,
+              71.1798105
+            ]
+          ],
+          "area_range_km2": [
+            7602,
+            7757
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B57421544908828",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "YAMAL_MAINLAND",
+          "en": "Yamal mainland and coastal islands",
+          "zh": "亚马尔半岛及沿岸岛屿",
+          "component_anchors": [
+            [
+              69.708674,
+              69.7338317
+            ]
+          ],
+          "area_range_km2": [
+            114204,
+            116512
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "BELY",
+          "en": "Bely and Bezymyannyy Islands",
+          "zh": "别雷岛与无名岛",
+          "component_anchors": [
+            [
+              70.5308109,
+              73.286949
+            ],
+            [
+              71.2546679,
+              73.3500419
+            ],
+            [
+              71.532096,
+              73.1440747
+            ]
+          ],
+          "area_range_km2": [
+            1849,
+            1887
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B99340686489203",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BULUNSKY_MAINLAND",
+          "en": "Bulunsky mainland and Lena Delta",
+          "zh": "布伦陆地与勒拿河三角洲",
+          "component_anchors": [
+            [
+              125.9961195,
+              71.2446871
+            ]
+          ],
+          "area_range_km2": [
+            173850,
+            177363
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "KOTELNY",
+          "en": "Kotelny and western Anzhu Islands",
+          "zh": "科捷利内岛与西安茹群岛",
+          "component_anchors": [
+            [
+              139.6705891,
+              75.4261856
+            ],
+            [
+              135.8498684,
+              75.6430073
+            ],
+            [
+              141.0736416,
+              75.6557203
+            ],
+            [
+              142.4940162,
+              75.71843
+            ],
+            [
+              141.0736636,
+              75.6461426
+            ],
+            [
+              143.4300401,
+              75.0197217
+            ]
+          ],
+          "area_range_km2": [
+            22759,
+            23220
+          ]
+        },
+        {
+          "suffix": "NOVAYA_SIBIR",
+          "en": "New Siberia Island",
+          "zh": "新西伯利亚岛",
+          "component_anchors": [
+            [
+              148.3024481,
+              75.1705014
+            ],
+            [
+              147.4420357,
+              75.387436
+            ]
+          ],
+          "area_range_km2": [
+            5854,
+            5974
+          ]
+        },
+        {
+          "suffix": "LYAKHOVSKY",
+          "en": "Lyakhovsky Islands",
+          "zh": "利亚霍夫群岛",
+          "component_anchors": [
+            [
+              142.0411886,
+              73.5376363
+            ],
+            [
+              140.6155882,
+              74.0963165
+            ],
+            [
+              135.8903837,
+              74.0720248
+            ]
+          ],
+          "area_range_km2": [
+            6222,
+            6349
+          ]
+        },
+        {
+          "suffix": "DE_LONG",
+          "en": "De Long Islands",
+          "zh": "德朗群岛",
+          "component_anchors": [
+            [
+              148.9469025,
+              76.6796884
+            ],
+            [
+              152.7509658,
+              76.1607176
+            ]
+          ],
+          "area_range_km2": [
+            215,
+            221
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B66849950652275",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "TAYMYR_MAINLAND",
+          "en": "Taymyr mainland and coastal islands",
+          "zh": "泰梅尔半岛与沿岸岛屿",
+          "component_anchors": [
+            [
+              96.0626553,
+              72.4681581
+            ]
+          ],
+          "area_range_km2": [
+            789891,
+            805850
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "OCTOBER_REVOLUTION",
+          "en": "October Revolution Island",
+          "zh": "十月革命岛",
+          "component_anchors": [
+            [
+              97.0092118,
+              79.481279
+            ],
+            [
+              94.920991,
+              80.0837196
+            ],
+            [
+              97.9070106,
+              79.8957179
+            ],
+            [
+              93.9493389,
+              79.5080614
+            ],
+            [
+              93.6763345,
+              79.5718614
+            ],
+            [
+              97.9876189,
+              80.0826075
+            ]
+          ],
+          "area_range_km2": [
+            13601,
+            13877
+          ]
+        },
+        {
+          "suffix": "BOLSHEVIK",
+          "en": "Bolshevik and southeast Severnaya Zemlya islands",
+          "zh": "布尔什维克岛与北地群岛东南诸岛",
+          "component_anchors": [
+            [
+              102.8610217,
+              78.6919477
+            ],
+            [
+              107.1069649,
+              78.1301409
+            ],
+            [
+              106.4182506,
+              78.2677088
+            ],
+            [
+              103.482566,
+              79.1179354
+            ],
+            [
+              102.770374,
+              78.9598566
+            ]
+          ],
+          "area_range_km2": [
+            10669,
+            10886
+          ]
+        },
+        {
+          "suffix": "KOMSOMOLETS",
+          "en": "Komsomolets and Schmidt Islands",
+          "zh": "共青团员岛与施密特岛",
+          "component_anchors": [
+            [
+              95.0232196,
+              80.6138671
+            ],
+            [
+              90.8325507,
+              81.1273831
+            ],
+            [
+              92.7923278,
+              80.5078444
+            ],
+            [
+              91.6840783,
+              80.382391
+            ]
+          ],
+          "area_range_km2": [
+            8533,
+            8706
+          ]
+        },
+        {
+          "suffix": "PIONEER",
+          "en": "Pioneer Island",
+          "zh": "先锋岛",
+          "component_anchors": [
+            [
+              92.4620945,
+              79.8725362
+            ],
+            [
+              92.2274295,
+              79.4140087
+            ],
+            [
+              91.9554868,
+              79.6803822
+            ]
+          ],
+          "area_range_km2": [
+            1272,
+            1299
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B6686274683844",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "GEORGE_LAND",
+          "en": "George Land",
+          "zh": "乔治地岛",
+          "component_anchors": [
+            [
+              49.3893403,
+              80.4961783
+            ]
+          ],
+          "area_range_km2": [
+            2299,
+            2346
+          ]
+        },
+        {
+          "suffix": "FRANZ_JOSEF_LAND",
+          "en": "Franz Josef Land",
+          "zh": "法兰士约瑟夫地群岛",
+          "component_anchors": [
+            [
+              60.7303943,
+              80.6427095
+            ],
+            [
+              46.5642191,
+              80.6425249
+            ],
+            [
+              57.7458822,
+              80.2956611
+            ],
+            [
+              56.1448127,
+              80.9069132
+            ],
+            [
+              56.6281245,
+              80.2056515
+            ],
+            [
+              57.1775131,
+              81.2892259
+            ],
+            [
+              53.112343,
+              80.2763086
+            ],
+            [
+              60.8844193,
+              81.0221997
+            ],
+            [
+              57.5051134,
+              81.4741193
+            ],
+            [
+              54.8802219,
+              80.8069602
+            ],
+            [
+              58.6825337,
+              81.7804807
+            ],
+            [
+              59.3756984,
+              80.002306
+            ],
+            [
+              56.2993025,
+              80.6958315
+            ],
+            [
+              58.441924,
+              80.819106
+            ],
+            [
+              57.6981665,
+              80.9334694
+            ],
+            [
+              63.1056954,
+              81.6506333
+            ],
+            [
+              50.9410984,
+              80.0116509
+            ],
+            [
+              49.9008919,
+              80.1300193
+            ],
+            [
+              54.1565886,
+              80.5075673
+            ],
+            [
+              58.2585356,
+              81.0281871
+            ],
+            [
+              58.9341201,
+              81.3510872
+            ],
+            [
+              50.281438,
+              79.9685175
+            ],
+            [
+              58.02914,
+              80.9536733
+            ]
+          ],
+          "area_range_km2": [
+            7650,
+            7806
+          ]
+        }
+      ],
+      "parents_by_map": {
+        "tno_1962": "RU_RAY_50074027B6686274683844__tno1962_2"
+      }
+    },
+    {
+      "parent": "RU_RAY_50074027B50212076410442",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "PEVEK_MAINLAND",
+          "en": "Pevek mainland and coastal islands",
+          "zh": "佩韦克陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              170.5355009,
+              68.6474674
+            ]
+          ],
+          "area_range_km2": [
+            59453,
+            60655
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "AYON",
+          "en": "Ayon Island",
+          "zh": "阿永岛",
+          "component_anchors": [
+            [
+              168.6718652,
+              69.7974232
+            ]
+          ],
+          "area_range_km2": [
+            1894,
+            1934
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B76144209526439",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "IULTINSKY_MAINLAND",
+          "en": "Iultinsky mainland and coastal islands",
+          "zh": "伊乌尔京斯基陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              178.0570914,
+              67.4465184
+            ]
+          ],
+          "area_range_km2": [
+            127446,
+            130022
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "WRANGEL",
+          "en": "Wrangel Island",
+          "zh": "弗兰格尔岛",
+          "component_anchors": [
+            [
+              -178.7603478,
+              71.2567835
+            ],
+            [
+              179.4320182,
+              71.1882004
+            ],
+            [
+              179.995,
+              71.2782344
+            ],
+            [
+              -179.002957,
+              71.5950935
+            ],
+            [
+              -178.5524855,
+              71.5505384
+            ],
+            [
+              -179.1246548,
+              71.5898186
+            ],
+            [
+              -177.7421552,
+              71.3107567
+            ],
+            [
+              -178.0563114,
+              71.4551542
+            ],
+            [
+              -178.0597491,
+              71.4560058
+            ],
+            [
+              -178.9886703,
+              71.5950218
+            ],
+            [
+              -179.856499,
+              71.5338822
+            ]
+          ],
+          "area_range_km2": [
+            7200,
+            7347
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B57421544908828",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "YAMAL_MAINLAND",
+          "en": "Yamal mainland and coastal islands",
+          "zh": "亚马尔半岛及沿岸岛屿",
+          "component_anchors": [
+            [
+              69.744618,
+              69.829651
+            ]
+          ],
+          "area_range_km2": [
+            112340,
+            114611
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "BELY",
+          "en": "Bely and Bezymyannyy Islands",
+          "zh": "别雷岛与无名岛",
+          "component_anchors": [
+            [
+              70.5181675,
+              73.252685
+            ],
+            [
+              71.2700711,
+              73.3495273
+            ],
+            [
+              70.0418345,
+              73.3451491
+            ],
+            [
+              71.1999128,
+              73.3201041
+            ],
+            [
+              70.3470812,
+              73.4262169
+            ],
+            [
+              71.2886153,
+              73.3707617
+            ],
+            [
+              70.2099061,
+              73.3850206
+            ],
+            [
+              71.532096,
+              73.1440747
+            ],
+            [
+              71.2479267,
+              73.4103754
+            ],
+            [
+              71.1318955,
+              73.2921435
+            ],
+            [
+              71.357809,
+              73.3230268
+            ]
+          ],
+          "area_range_km2": [
+            1531,
+            1563
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "RU_RAY_50074027B29535697880201",
+      "maps": [
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ANABAR_MAINLAND",
+          "en": "Anabar mainland and coastal islands",
+          "zh": "阿纳巴尔陆地及沿岸岛屿",
+          "component_anchors": [
+            [
+              115.7069362,
+              72.371165
+            ]
+          ],
+          "area_range_km2": [
+            52350,
+            53408
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "BEGICHEV",
+          "en": "Begichev Islands",
+          "zh": "别吉切夫群岛",
+          "component_anchors": [
+            [
+              112.4073645,
+              74.3151321
+            ]
+          ],
+          "area_range_km2": [
+            1713,
+            1748
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "DZA-2188__SPLIT_IN_AMENAS",
+      "maps": [
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SOUTH",
+          "en": "West In Amenas · Southern sector",
+          "zh": "西因阿迈纳斯 · 南区",
+          "component_anchors": [
+            [
+              9.2274947,
+              27.2285308
+            ]
+          ],
+          "area_range_km2": [
+            15744.071,
+            16062.133
+          ],
+          "source_hgo_state": 6379
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "West In Amenas · Remainder",
+          "zh": "西因阿迈纳斯 · 余部",
+          "component_anchors": [
+            [
+              8.626462,
+              28.9849177
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            28504.232,
+            29080.075
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "LBY-2969__SPLIT_SABHA",
+      "maps": [
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "WEST",
+          "en": "Zuwaylah · Western sector",
+          "zh": "祖韦拉 · 西区",
+          "component_anchors": [
+            [
+              13.167379,
+              25.4575684
+            ]
+          ],
+          "area_range_km2": [
+            4005.445,
+            4086.363
+          ],
+          "source_hgo_state": 2369
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Zuwaylah · Remainder",
+          "zh": "祖韦拉 · 余部",
+          "component_anchors": [
+            [
+              15.1906313,
+              25.8088287
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            11083.897,
+            11307.814
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "LBY-2967__SPLIT_AWBARI",
+      "maps": [
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SOUTH",
+          "en": "Awbari · Southern sector",
+          "zh": "奥巴里 · 南区",
+          "component_anchors": [
+            [
+              10.7060125,
+              27.7509904
+            ]
+          ],
+          "area_range_km2": [
+            781.445,
+            797.231
+          ],
+          "source_hgo_state": 859
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Awbari · Remainder",
+          "zh": "奥巴里 · 余部",
+          "component_anchors": [
+            [
+              10.1017172,
+              28.5549497
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            3009.194,
+            3069.986
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "LBY-2967__SPLIT_EAST_ARBARI",
+      "maps": [
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "FAR_EAST",
+          "en": "East Awbari · Far eastern sector",
+          "zh": "东奥巴里 · 远东区",
+          "component_anchors": [
+            [
+              12.2534352,
+              28.3884982
+            ]
+          ],
+          "area_range_km2": [
+            720.021,
+            734.567
+          ],
+          "source_hgo_state": 8126
+        },
+        {
+          "suffix": "SOUTHWEST",
+          "en": "East Awbari · Southwestern sector",
+          "zh": "东奥巴里 · 西南区",
+          "component_anchors": [
+            [
+              10.8459476,
+              27.6397302
+            ]
+          ],
+          "area_range_km2": [
+            627.193,
+            639.863
+          ],
+          "source_hgo_state": 8126
+        },
+        {
+          "suffix": "CENTRAL_EAST",
+          "en": "East Awbari · Central eastern sector",
+          "zh": "东奥巴里 · 中东区",
+          "component_anchors": [
+            [
+              11.3070586,
+              28.3418962
+            ]
+          ],
+          "area_range_km2": [
+            624.661,
+            637.28
+          ],
+          "source_hgo_state": 8126
+        },
+        {
+          "suffix": "FAR_SOUTH",
+          "en": "East Awbari · Far southern sector",
+          "zh": "东奥巴里 · 远南区",
+          "component_anchors": [
+            [
+              11.2655724,
+              27.1386962
+            ]
+          ],
+          "area_range_km2": [
+            545.384,
+            556.402
+          ],
+          "source_hgo_state": 8126
+        },
+        {
+          "suffix": "SOUTHEAST",
+          "en": "East Awbari · Southeastern sector",
+          "zh": "东奥巴里 · 东南区",
+          "component_anchors": [
+            [
+              11.1617153,
+              27.622964
+            ]
+          ],
+          "area_range_km2": [
+            458.534,
+            467.797
+          ],
+          "source_hgo_state": 8126
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "East Awbari · Remainder",
+          "zh": "东奥巴里 · 余部",
+          "component_anchors": [
+            [
+              10.9224791,
+              28.4636782
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            1328.008,
+            1354.836
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_61001__SPLIT_INUVIK",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "INUVIK_MAINLAND",
+          "en": "Inuvik mainland and delta",
+          "zh": "伊努维克陆地与三角洲",
+          "component_anchors": [
+            [
+              -133.320946,
+              67.432002
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            181058.6,
+            184716.3
+          ]
+        },
+        {
+          "suffix": "VICTORIA_WEST",
+          "en": "Victoria Island (Northwest Territories)",
+          "zh": "维多利亚岛西部（西北地区）",
+          "component_anchors": [
+            [
+              -112.68141,
+              71.53552
+            ]
+          ],
+          "area_range_km2": [
+            84849.5,
+            86563.7
+          ]
+        },
+        {
+          "suffix": "BANKS",
+          "en": "Banks Island",
+          "zh": "班克斯岛",
+          "component_anchors": [
+            [
+              -121.64968,
+              72.82786
+            ]
+          ],
+          "area_range_km2": [
+            69846.5,
+            71257.5
+          ]
+        },
+        {
+          "suffix": "MELVILLE_WEST",
+          "en": "Melville Island (Northwest Territories)",
+          "zh": "梅尔维尔岛西部（西北地区）",
+          "component_anchors": [
+            [
+              -113.56404,
+              75.44984
+            ],
+            [
+              -114.1460142,
+              76.8090003
+            ],
+            [
+              -110.0720007,
+              76.382852
+            ],
+            [
+              -109.8415984,
+              75.9124398
+            ]
+          ],
+          "area_range_km2": [
+            27054.9,
+            27601.5
+          ]
+        },
+        {
+          "suffix": "PRINCE_PATRICK",
+          "en": "Prince Patrick Island",
+          "zh": "帕特里克王子岛",
+          "component_anchors": [
+            [
+              -119.72751,
+              76.67447
+            ],
+            [
+              -120.9927099,
+              75.8299875
+            ]
+          ],
+          "area_range_km2": [
+            15683.3,
+            16000.2
+          ]
+        },
+        {
+          "suffix": "MACKENZIE_KING",
+          "en": "Mackenzie King Island",
+          "zh": "麦肯齐金岛",
+          "component_anchors": [
+            [
+              -111.66552,
+              77.73073
+            ],
+            [
+              -114.3371648,
+              77.8956352
+            ]
+          ],
+          "area_range_km2": [
+            5601.6,
+            5714.8
+          ]
+        },
+        {
+          "suffix": "BORDEN",
+          "en": "Borden Island",
+          "zh": "博登岛",
+          "component_anchors": [
+            [
+              -111.13131,
+              78.52401
+            ]
+          ],
+          "area_range_km2": [
+            2445.2,
+            2494.6
+          ]
+        },
+        {
+          "suffix": "EGLINTON",
+          "en": "Eglinton Island",
+          "zh": "埃格林顿岛",
+          "component_anchors": [
+            [
+              -118.2917,
+              75.85516
+            ]
+          ],
+          "area_range_km2": [
+            1492.8,
+            1522.9
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_62001__SPLIT_KITIKMEOT",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KITIKMEOT_MAINLAND",
+          "en": "Western Kitikmeot mainland",
+          "zh": "基蒂克美奥特西部陆地",
+          "component_anchors": [
+            [
+              -101.870138,
+              67.029287
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            231284.6,
+            235957.0
+          ]
+        },
+        {
+          "suffix": "PRINCE_OF_WALES",
+          "en": "Prince of Wales Island",
+          "zh": "威尔士亲王岛",
+          "component_anchors": [
+            [
+              -99.4573,
+              72.61088
+            ],
+            [
+              -100.4867222,
+              70.5712652
+            ]
+          ],
+          "area_range_km2": [
+            32690.0,
+            33350.4
+          ]
+        },
+        {
+          "suffix": "KING_WILLIAM",
+          "en": "King William Island",
+          "zh": "威廉王岛",
+          "component_anchors": [
+            [
+              -97.54508,
+              69.15829
+            ],
+            [
+              -95.5302982,
+              69.4872341
+            ],
+            [
+              -100.4035898,
+              68.8848982
+            ],
+            [
+              -90.3336932,
+              69.3422916
+            ],
+            [
+              -101.1205112,
+              69.4872341
+            ],
+            [
+              -100.1245012,
+              69.0428595
+            ],
+            [
+              -90.6348853,
+              69.2919523
+            ]
+          ],
+          "area_range_km2": [
+            14431.6,
+            14723.2
+          ]
+        },
+        {
+          "suffix": "STEFANSSON",
+          "en": "Stefansson Island",
+          "zh": "斯特凡松岛",
+          "component_anchors": [
+            [
+              -105.4392,
+              73.33298
+            ]
+          ],
+          "area_range_km2": [
+            4322.1,
+            4409.4
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_62001__SPLIT_QIKIQTAALUK",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "QIKIQTAALUK_MAINLAND",
+          "en": "Melville Peninsula and adjacent islets",
+          "zh": "梅尔维尔半岛及近岸岛屿",
+          "component_anchors": [
+            [
+              -83.99615,
+              68.103771
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            66985.2,
+            68338.5
+          ]
+        },
+        {
+          "suffix": "SOMERSET",
+          "en": "Somerset Island",
+          "zh": "萨默塞特岛",
+          "component_anchors": [
+            [
+              -93.58007,
+              73.07087
+            ],
+            [
+              -96.8501474,
+              73.0517782
+            ]
+          ],
+          "area_range_km2": [
+            24386.1,
+            24878.7
+          ]
+        },
+        {
+          "suffix": "BATHURST",
+          "en": "Bathurst Island",
+          "zh": "巴瑟斯特岛",
+          "component_anchors": [
+            [
+              -99.51297,
+              75.83953
+            ],
+            [
+              -100.9706322,
+              76.6571145
+            ]
+          ],
+          "area_range_km2": [
+            16147.7,
+            16473.9
+          ]
+        },
+        {
+          "suffix": "MELVILLE_EAST",
+          "en": "Melville Island (Nunavut)",
+          "zh": "梅尔维尔岛东部（努纳武特）",
+          "component_anchors": [
+            [
+              -108.8224,
+              75.84127
+            ]
+          ],
+          "area_range_km2": [
+            14934.5,
+            15236.2
+          ]
+        },
+        {
+          "suffix": "ELLEF_RINGNES",
+          "en": "Ellef Ringnes Island",
+          "zh": "埃勒夫灵内斯岛",
+          "component_anchors": [
+            [
+              -101.55593,
+              78.57608
+            ],
+            [
+              -103.030116,
+              78.2011427
+            ]
+          ],
+          "area_range_km2": [
+            11284.8,
+            11512.8
+          ]
+        },
+        {
+          "suffix": "BYLOT",
+          "en": "Bylot Island",
+          "zh": "拜洛特岛",
+          "component_anchors": [
+            [
+              -78.59126,
+              73.26268
+            ]
+          ],
+          "area_range_km2": [
+            10925.2,
+            11145.9
+          ]
+        },
+        {
+          "suffix": "PRINCE_CHARLES",
+          "en": "Prince Charles Island",
+          "zh": "查尔斯王子岛",
+          "component_anchors": [
+            [
+              -76.17633,
+              67.80087
+            ]
+          ],
+          "area_range_km2": [
+            9345.9,
+            9534.7
+          ]
+        },
+        {
+          "suffix": "CORNWALLIS",
+          "en": "Cornwallis Island",
+          "zh": "康沃利斯岛",
+          "component_anchors": [
+            [
+              -95.02427,
+              75.11829
+            ],
+            [
+              -96.4749016,
+              75.523612
+            ],
+            [
+              -94.6201344,
+              75.8716476
+            ],
+            [
+              -95.5588556,
+              74.5602217
+            ]
+          ],
+          "area_range_km2": [
+            7747.0,
+            7903.5
+          ]
+        },
+        {
+          "suffix": "AMUND_RINGNES",
+          "en": "Amund Ringnes Island",
+          "zh": "阿蒙德灵内斯岛",
+          "component_anchors": [
+            [
+              -96.53287,
+              78.28707
+            ]
+          ],
+          "area_range_km2": [
+            5153.5,
+            5257.6
+          ]
+        },
+        {
+          "suffix": "MANSEL",
+          "en": "Mansel Island",
+          "zh": "曼塞尔岛",
+          "component_anchors": [
+            [
+              -79.80905,
+              62.00751
+            ],
+            [
+              -78.4841135,
+              60.7646464
+            ],
+            [
+              -80.0344333,
+              59.8168787
+            ],
+            [
+              -80.2639125,
+              59.6589174
+            ],
+            [
+              -78.0772808,
+              60.8149857
+            ],
+            [
+              -78.0316803,
+              62.3702969
+            ],
+            [
+              -78.1756818,
+              60.8193253
+            ]
+          ],
+          "area_range_km2": [
+            3591.4,
+            3664.0
+          ]
+        },
+        {
+          "suffix": "AKIMISKI",
+          "en": "Akimiski Island",
+          "zh": "阿基米斯基岛",
+          "component_anchors": [
+            [
+              -81.37912,
+              52.98375
+            ],
+            [
+              -79.4718087,
+              52.016889
+            ],
+            [
+              -80.0000557,
+              53.3135602
+            ],
+            [
+              -82.2016496,
+              53.5999736
+            ],
+            [
+              -81.3116656,
+              52.092398
+            ],
+            [
+              -79.9147134,
+              51.2036487
+            ],
+            [
+              -79.0822305,
+              53.6477091
+            ],
+            [
+              -80.2755412,
+              51.3112707
+            ],
+            [
+              -79.702097,
+              51.2826294
+            ],
+            [
+              -79.0326703,
+              53.9115566
+            ],
+            [
+              -82.3186442,
+              54.111178
+            ],
+            [
+              -82.4256649,
+              54.2960448
+            ],
+            [
+              -80.8951198,
+              51.9188141
+            ],
+            [
+              -78.9428494,
+              53.2094099
+            ],
+            [
+              -82.4092241,
+              54.1927624
+            ],
+            [
+              -78.801844,
+              51.9717572
+            ],
+            [
+              -82.2357724,
+              52.940355
+            ],
+            [
+              -82.2734227,
+              53.1243539
+            ],
+            [
+              -78.9897899,
+              53.9966126
+            ],
+            [
+              -79.5519643,
+              51.4805149
+            ],
+            [
+              -79.6162049,
+              51.4267039
+            ],
+            [
+              -80.0669713,
+              51.2687427
+            ],
+            [
+              -78.9502719,
+              53.2467305
+            ],
+            [
+              -79.0527405,
+              53.777897
+            ],
+            [
+              -79.0492905,
+              53.9610279
+            ],
+            [
+              -79.096391,
+              53.7266898
+            ],
+            [
+              -82.2691477,
+              52.9655247
+            ],
+            [
+              -79.0406547,
+              53.5643889
+            ],
+            [
+              -78.9648771,
+              53.3031452
+            ],
+            [
+              -82.1528215,
+              52.8952232
+            ],
+            [
+              -81.897219,
+              52.6869226
+            ],
+            [
+              -78.8431884,
+              52.972468
+            ],
+            [
+              -79.6804968,
+              51.3546667
+            ],
+            [
+              -78.7426874,
+              52.6678284
+            ],
+            [
+              -81.9809198,
+              52.7676391
+            ],
+            [
+              -80.5139051,
+              51.5525522
+            ],
+            [
+              -79.0551706,
+              53.9375941
+            ],
+            [
+              -82.2795942,
+              53.0019773
+            ],
+            [
+              -78.5248852,
+              52.3345474
+            ]
+          ],
+          "area_range_km2": [
+            3345.1,
+            3412.6
+          ]
+        },
+        {
+          "suffix": "BELCHER",
+          "en": "Belcher Islands",
+          "zh": "贝尔彻群岛",
+          "component_anchors": [
+            [
+              -79.33804,
+              56.20113
+            ],
+            [
+              -78.7521784,
+              56.2749005
+            ],
+            [
+              -79.8002494,
+              56.3373907
+            ],
+            [
+              -77.3691947,
+              55.5241504
+            ],
+            [
+              -79.766284,
+              57.5299116
+            ],
+            [
+              -79.5199802,
+              56.7236147
+            ],
+            [
+              -79.1466437,
+              54.8141925
+            ],
+            [
+              -79.8979468,
+              56.7965199
+            ],
+            [
+              -78.6751268,
+              54.9469841
+            ],
+            [
+              -78.3196287,
+              55.055474
+            ],
+            [
+              -79.6412346,
+              54.6996272
+            ],
+            [
+              -78.00378,
+              55.1934732
+            ],
+            [
+              -76.5330916,
+              56.4328618
+            ],
+            [
+              -76.5553935,
+              56.3156927
+            ],
+            [
+              -76.7173859,
+              56.032751
+            ],
+            [
+              -76.8304683,
+              55.9424874
+            ],
+            [
+              -76.958915,
+              55.8478842
+            ],
+            [
+              -79.4220558,
+              54.7560419
+            ],
+            [
+              -77.0749707,
+              55.7489415
+            ]
+          ],
+          "area_range_km2": [
+            3244.2,
+            3309.7
+          ]
+        },
+        {
+          "suffix": "MASSEY_VANIER",
+          "en": "Massey and Vanier Islands",
+          "zh": "马西岛和瓦尼耶岛",
+          "component_anchors": [
+            [
+              -103.04206,
+              76.02614
+            ]
+          ],
+          "area_range_km2": [
+            2195.5,
+            2239.9
+          ]
+        },
+        {
+          "suffix": "CORNWALL",
+          "en": "Cornwall Island",
+          "zh": "康沃尔岛",
+          "component_anchors": [
+            [
+              -94.81548,
+              77.61183
+            ]
+          ],
+          "area_range_km2": [
+            2191.3,
+            2235.6
+          ]
+        },
+        {
+          "suffix": "AIR_FORCE",
+          "en": "Air Force Island",
+          "zh": "空军岛",
+          "component_anchors": [
+            [
+              -74.06475,
+              67.938
+            ],
+            [
+              -68.0151244,
+              69.6044032
+            ],
+            [
+              -62.6919269,
+              67.0917772
+            ]
+          ],
+          "area_range_km2": [
+            1833.8,
+            1870.9
+          ]
+        },
+        {
+          "suffix": "NOTTINGHAM",
+          "en": "Nottingham Island",
+          "zh": "诺丁汉岛",
+          "component_anchors": [
+            [
+              -77.99081,
+              63.3224
+            ],
+            [
+              -77.7371004,
+              62.4822585
+            ]
+          ],
+          "area_range_km2": [
+            1358.4,
+            1385.9
+          ]
+        },
+        {
+          "suffix": "GRAHAM",
+          "en": "Graham Island",
+          "zh": "格雷厄姆岛",
+          "component_anchors": [
+            [
+              -90.44629,
+              77.43477
+            ]
+          ],
+          "area_range_km2": [
+            1281.8,
+            1307.7
+          ]
+        },
+        {
+          "suffix": "LOUGHEED",
+          "en": "Lougheed Island",
+          "zh": "洛希德岛",
+          "component_anchors": [
+            [
+              -105.31737,
+              77.4339
+            ]
+          ],
+          "area_range_km2": [
+            1210.2,
+            1234.7
+          ]
+        },
+        {
+          "suffix": "BYAM_MARTIN",
+          "en": "Byam Martin Island",
+          "zh": "拜厄姆马丁岛",
+          "component_anchors": [
+            [
+              -104.24461,
+              75.23112
+            ]
+          ],
+          "area_range_km2": [
+            1129.2,
+            1152.0
+          ]
+        },
+        {
+          "suffix": "WALES",
+          "en": "Wales Island",
+          "zh": "威尔士岛",
+          "component_anchors": [
+            [
+              -86.65044,
+              68.03868
+            ]
+          ],
+          "area_range_km2": [
+            1100.7,
+            1123.0
+          ]
+        },
+        {
+          "suffix": "ROWLEY",
+          "en": "Rowley Island",
+          "zh": "罗利岛",
+          "component_anchors": [
+            [
+              -78.76917,
+              69.11403
+            ],
+            [
+              -79.0024857,
+              68.2669398
+            ]
+          ],
+          "area_range_km2": [
+            1256.7,
+            1282.1
+          ]
+        },
+        {
+          "suffix": "CAMERON",
+          "en": "Cameron Island",
+          "zh": "卡梅伦岛",
+          "component_anchors": [
+            [
+              -103.96406,
+              76.50783
+            ]
+          ],
+          "area_range_km2": [
+            999.9,
+            1020.1
+          ]
+        },
+        {
+          "suffix": "RUSSELL",
+          "en": "Russell Island",
+          "zh": "拉塞尔岛",
+          "component_anchors": [
+            [
+              -98.47544,
+              73.95702
+            ],
+            [
+              -97.4985354,
+              74.5428634
+            ]
+          ],
+          "area_range_km2": [
+            1054.7,
+            1076.0
+          ]
+        },
+        {
+          "suffix": "RESOLUTION",
+          "en": "Resolution, Edgell and Loks Land",
+          "zh": "雷索卢申岛、埃杰尔岛与洛克斯兰岛",
+          "component_anchors": [
+            [
+              -64.96685,
+              61.50585
+            ],
+            [
+              -64.68745,
+              62.47184
+            ],
+            [
+              -65.0679,
+              61.83392
+            ]
+          ],
+          "area_range_km2": [
+            1554.3,
+            1585.7
+          ]
+        },
+        {
+          "suffix": "JENS_MUNK",
+          "en": "Jens Munk Island",
+          "zh": "延斯蒙克岛",
+          "component_anchors": [
+            [
+              -80.03783,
+              69.66342
+            ]
+          ],
+          "area_range_km2": [
+            912.2,
+            930.6
+          ]
+        },
+        {
+          "suffix": "MEIGHEN",
+          "en": "Meighen Island",
+          "zh": "米恩岛",
+          "component_anchors": [
+            [
+              -99.44548,
+              79.94913
+            ]
+          ],
+          "area_range_km2": [
+            821.0,
+            837.6
+          ]
+        },
+        {
+          "suffix": "BIG_ISLAND",
+          "en": "Big Island (Hudson Strait)",
+          "zh": "大岛（哈得孙海峡）",
+          "component_anchors": [
+            [
+              -70.651,
+              62.7192
+            ],
+            [
+              -72.1699217,
+              61.7662251
+            ],
+            [
+              -72.4423244,
+              61.9050922
+            ],
+            [
+              -73.9902799,
+              62.390259
+            ],
+            [
+              -73.5324068,
+              62.4110891
+            ]
+          ],
+          "area_range_km2": [
+            777.3,
+            793.0
+          ]
+        },
+        {
+          "suffix": "AKPATOK",
+          "en": "Akpatok Island",
+          "zh": "阿克帕托克岛",
+          "component_anchors": [
+            [
+              -68.05109,
+              60.42182
+            ],
+            [
+              -69.9224635,
+              60.8462308
+            ]
+          ],
+          "area_range_km2": [
+            729.1,
+            743.8
+          ]
+        },
+        {
+          "suffix": "FOXE",
+          "en": "Bray, Foley and Koch Islands",
+          "zh": "布雷岛、福利岛与科赫岛",
+          "component_anchors": [
+            [
+              -77.06314,
+              69.29282
+            ],
+            [
+              -75.10646,
+              68.50996
+            ],
+            [
+              -78.30503,
+              69.6235
+            ]
+          ],
+          "area_range_km2": [
+            1691.4,
+            1725.5
+          ]
+        },
+        {
+          "suffix": "SALISBURY",
+          "en": "Salisbury Island",
+          "zh": "索尔兹伯里岛",
+          "component_anchors": [
+            [
+              -76.98204,
+              63.53852
+            ],
+            [
+              -74.2985122,
+              62.6740686
+            ],
+            [
+              -77.8086067,
+              63.9846266
+            ],
+            [
+              -74.3693937,
+              62.2843729
+            ]
+          ],
+          "area_range_km2": [
+            942.5,
+            961.5
+          ]
+        },
+        {
+          "suffix": "KING_CHRISTIAN",
+          "en": "King Christian Island",
+          "zh": "克里斯蒂安王岛",
+          "component_anchors": [
+            [
+              -101.77659,
+              77.79582
+            ]
+          ],
+          "area_range_km2": [
+            598.4,
+            610.5
+          ]
+        },
+        {
+          "suffix": "NORTH_KENT",
+          "en": "North Kent Island",
+          "zh": "北肯特岛",
+          "component_anchors": [
+            [
+              -90.10945,
+              76.68142
+            ]
+          ],
+          "area_range_km2": [
+            584.8,
+            596.6
+          ]
+        },
+        {
+          "suffix": "COBURG",
+          "en": "Coburg Island",
+          "zh": "科堡岛",
+          "component_anchors": [
+            [
+              -79.28166,
+              75.97233
+            ]
+          ],
+          "area_range_km2": [
+            388.9,
+            396.7
+          ]
+        },
+        {
+          "suffix": "BORDEN_EAST",
+          "en": "Borden Island (Nunavut)",
+          "zh": "博登岛东部（努纳武特）",
+          "component_anchors": [
+            [
+              -109.5941,
+              78.47454
+            ],
+            [
+              -109.7425974,
+              78.0284268
+            ]
+          ],
+          "area_range_km2": [
+            378.9,
+            386.5
+          ]
+        },
+        {
+          "suffix": "KILLINIQ",
+          "en": "Killiniq and nearby islands",
+          "zh": "基利尼克岛及邻岛",
+          "component_anchors": [
+            [
+              -64.65088,
+              60.42008
+            ],
+            [
+              -64.9640772,
+              60.1935556
+            ],
+            [
+              -65.0145501,
+              60.1380087
+            ]
+          ],
+          "area_range_km2": [
+            282.5,
+            288.2
+          ]
+        },
+        {
+          "suffix": "HUDSON_SOUTH",
+          "en": "Southern Hudson Bay coastal islands",
+          "zh": "哈得孙湾南岸诸岛",
+          "component_anchors": [
+            [
+              -85.8311,
+              55.64045
+            ],
+            [
+              -84.09275,
+              55.27072
+            ],
+            [
+              -83.4165842,
+              55.227322
+            ],
+            [
+              -87.3094804,
+              55.9711288
+            ],
+            [
+              -82.8610286,
+              55.1587564
+            ],
+            [
+              -87.6697131,
+              56.150788
+            ],
+            [
+              -82.5594756,
+              55.1361905
+            ],
+            [
+              -82.2450014,
+              54.8801544
+            ],
+            [
+              -87.5766758,
+              56.0639961
+            ],
+            [
+              -82.9441094,
+              55.2186428
+            ]
+          ],
+          "area_range_km2": [
+            691.0,
+            705.0
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_62001__SPLIT_KIVALLIQ",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KIVALLIQ_MAINLAND",
+          "en": "Kivalliq mainland and coast",
+          "zh": "基瓦利克陆地与海岸",
+          "component_anchors": [
+            [
+              -96.430564,
+              63.397045
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            483457.7,
+            493224.5
+          ]
+        },
+        {
+          "suffix": "COATS",
+          "en": "Coats Island",
+          "zh": "科茨岛",
+          "component_anchors": [
+            [
+              -82.9474,
+              62.61071
+            ]
+          ],
+          "area_range_km2": [
+            5492.3,
+            5603.2
+          ]
+        },
+        {
+          "suffix": "VANSITTART_WHITE",
+          "en": "Vansittart and White Islands",
+          "zh": "范西塔特岛和怀特岛",
+          "component_anchors": [
+            [
+              -83.91599,
+              65.8845
+            ],
+            [
+              -84.91659,
+              65.80726
+            ]
+          ],
+          "area_range_km2": [
+            1663.3,
+            1696.9
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_24021",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "COTE_NORD",
+          "en": "Côte-Nord interior and shore",
+          "zh": "北岸内陆与沿海",
+          "component_anchors": [
+            [
+              -60.805508,
+              51.601156
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            258644.7,
+            263869.8
+          ]
+        },
+        {
+          "suffix": "ANTICOSTI",
+          "en": "Anticosti Island",
+          "zh": "安蒂科斯蒂岛",
+          "component_anchors": [
+            [
+              -62.99465,
+              49.49645
+            ]
+          ],
+          "area_range_km2": [
+            7813.9,
+            7971.8
+          ]
+        }
+      ],
+      "parents_by_map": {
+        "hoi4_1936": "CA_FED_24021__SPLIT_REST",
+        "hoi4_1939": "CA_FED_24021__SPLIT_REST"
+      }
+    },
+    {
+      "parent": "CA_FED_59021",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "POWELL_RIVER",
+          "en": "Powell River and coast",
+          "zh": "鲍威尔河与沿海",
+          "component_anchors": [
+            [
+              -125.133616,
+              50.887644
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            35319.3,
+            36032.8
+          ]
+        },
+        {
+          "suffix": "VANCOUVER_NORTH",
+          "en": "Northern Vancouver Island",
+          "zh": "温哥华岛北部",
+          "component_anchors": [
+            [
+              -126.60875,
+              50.18732
+            ],
+            [
+              -125.202472,
+              50.244598
+            ],
+            [
+              -126.797858,
+              49.740337
+            ],
+            [
+              -126.3231861,
+              49.6018415
+            ]
+          ],
+          "area_range_km2": [
+            17506.2,
+            17859.8
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_59031",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SKEENA_MAINTERRITORY",
+          "en": "Skeena and Bulkley valleys",
+          "zh": "斯基纳谷与巴尔克利谷",
+          "component_anchors": [
+            [
+              -127.198535,
+              55.897356
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            322448.3,
+            328962.4
+          ]
+        },
+        {
+          "suffix": "GRAHAM",
+          "en": "Graham Island (Haida Gwaii)",
+          "zh": "格雷厄姆岛（海达瓜依）",
+          "component_anchors": [
+            [
+              -132.10575,
+              53.67028
+            ]
+          ],
+          "area_range_km2": [
+            6255.1,
+            6381.5
+          ]
+        },
+        {
+          "suffix": "MORESBY",
+          "en": "Moresby Island",
+          "zh": "莫尔兹比岛",
+          "component_anchors": [
+            [
+              -131.7414,
+              52.66262
+            ],
+            [
+              -131.0635109,
+              52.0542095
+            ]
+          ],
+          "area_range_km2": [
+            3206.6,
+            3271.4
+          ]
+        },
+        {
+          "suffix": "PRINCESS_ROYAL",
+          "en": "Princess Royal Island and adjacent islands",
+          "zh": "皇家公主岛及邻岛",
+          "component_anchors": [
+            [
+              -128.75403,
+              52.78484
+            ],
+            [
+              -129.0717837,
+              52.6339795
+            ],
+            [
+              -129.2361854,
+              53.2354475
+            ]
+          ],
+          "area_range_km2": [
+            3171.0,
+            3235.0
+          ]
+        },
+        {
+          "suffix": "BANKS",
+          "en": "Banks Island (British Columbia)",
+          "zh": "班克斯岛（不列颠哥伦比亚）",
+          "component_anchors": [
+            [
+              -130.05718,
+              53.37692
+            ]
+          ],
+          "area_range_km2": [
+            942.8,
+            961.8
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CA_FED_12002",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "CAPE_BRETON",
+          "en": "Eastern Cape Breton Island",
+          "zh": "布雷顿角岛东部",
+          "component_anchors": [
+            [
+              -60.877935,
+              46.292962
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            9756.6,
+            9953.7
+          ]
+        },
+        {
+          "suffix": "CANSO",
+          "en": "Canso and Antigonish",
+          "zh": "坎索与安蒂戈尼什",
+          "component_anchors": [
+            [
+              -61.73276,
+              45.52485
+            ]
+          ],
+          "area_range_km2": [
+            3713.9,
+            3788.9
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_002__R__SPLIT_KENAI",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KENAI_PENINSULA",
+          "en": "Kenai Peninsula",
+          "zh": "基奈半岛",
+          "component_anchors": [
+            [
+              -150.51377,
+              60.105896
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            22347.3,
+            22798.7
+          ]
+        },
+        {
+          "suffix": "COOK_INLET_WEST",
+          "en": "Western Cook Inlet",
+          "zh": "库克湾西岸",
+          "component_anchors": [
+            [
+              -153.12405,
+              60.03039
+            ],
+            [
+              -153.4480499,
+              59.362089
+            ],
+            [
+              -151.9764198,
+              60.4166108
+            ],
+            [
+              -152.5833858,
+              60.1362729
+            ],
+            [
+              -154.0527405,
+              59.3638248
+            ],
+            [
+              -153.3888339,
+              59.0010346
+            ],
+            [
+              -153.4377344,
+              59.6380873
+            ],
+            [
+              -152.7220772,
+              60.2221969
+            ]
+          ],
+          "area_range_km2": [
+            19763.7,
+            20163.0
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_006",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KETCHIKAN_COAST",
+          "en": "Ketchikan and mainland coast",
+          "zh": "凯奇坎与大陆沿岸",
+          "component_anchors": [
+            [
+              -131.466683,
+              56.263295
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            26588.4,
+            27125.6
+          ]
+        },
+        {
+          "suffix": "PRINCE_OF_WALES",
+          "en": "Prince of Wales Island (Alaska)",
+          "zh": "威尔士亲王岛（阿拉斯加）",
+          "component_anchors": [
+            [
+              -132.85353,
+              55.50853
+            ],
+            [
+              -133.6103238,
+              55.3297365
+            ],
+            [
+              -132.7083071,
+              54.8523809
+            ],
+            [
+              -133.6929619,
+              55.496377
+            ],
+            [
+              -133.3597473,
+              55.5189429
+            ],
+            [
+              -133.49673,
+              55.4772828
+            ],
+            [
+              -133.8940818,
+              55.8843369
+            ],
+            [
+              -133.0297237,
+              56.0943733
+            ],
+            [
+              -133.2774371,
+              55.4260755
+            ],
+            [
+              -132.900844,
+              56.1360334
+            ],
+            [
+              -133.5302276,
+              54.8107208
+            ],
+            [
+              -132.9696679,
+              56.226297
+            ],
+            [
+              -132.9603191,
+              56.1855048
+            ],
+            [
+              -133.5529355,
+              55.6560741
+            ],
+            [
+              -132.904129,
+              55.0832474
+            ],
+            [
+              -132.9948699,
+              56.1698823
+            ],
+            [
+              -132.974144,
+              56.268825
+            ],
+            [
+              -133.5027,
+              55.8852048
+            ],
+            [
+              -132.9760298,
+              55.1700394
+            ],
+            [
+              -133.6189362,
+              55.5909802
+            ],
+            [
+              -133.6487749,
+              55.4295472
+            ],
+            [
+              -132.3418234,
+              55.4981128
+            ],
+            [
+              -133.1675471,
+              55.4842261
+            ],
+            [
+              -133.7057871,
+              55.5909802
+            ],
+            [
+              -132.1314913,
+              55.4443018
+            ],
+            [
+              -133.6844868,
+              55.8582993
+            ],
+            [
+              -132.1813218,
+              55.39917
+            ],
+            [
+              -133.704797,
+              56.3929375
+            ],
+            [
+              -133.6148861,
+              55.6473949
+            ],
+            [
+              -133.4850149,
+              55.9095065
+            ],
+            [
+              -131.9638196,
+              55.1483414
+            ],
+            [
+              -133.6723967,
+              55.656942
+            ],
+            [
+              -132.8620286,
+              54.9669463
+            ],
+            [
+              -132.7360274,
+              54.9843047
+            ],
+            [
+              -133.6445222,
+              55.6178857
+            ],
+            [
+              -133.6774368,
+              56.1030525
+            ],
+            [
+              -133.4119341,
+              55.7150926
+            ],
+            [
+              -133.696937,
+              55.8852048
+            ],
+            [
+              -133.1768818,
+              55.5562634
+            ],
+            [
+              -133.0753308,
+              56.0518453
+            ],
+            [
+              -133.7089371,
+              55.6673571
+            ],
+            [
+              -132.9166292,
+              56.1950519
+            ],
+            [
+              -132.0808208,
+              55.2958876
+            ],
+            [
+              -132.0736207,
+              55.0546061
+            ],
+            [
+              -132.8395284,
+              54.9626067
+            ],
+            [
+              -133.1122311,
+              55.4373585
+            ],
+            [
+              -132.8686287,
+              54.9530596
+            ],
+            [
+              -133.4393844,
+              55.6656212
+            ],
+            [
+              -133.6198362,
+              55.9129782
+            ],
+            [
+              -132.0126001,
+              55.0641532
+            ],
+            [
+              -132.5384754,
+              55.5875085
+            ],
+            [
+              -133.3446134,
+              55.7359227
+            ],
+            [
+              -132.8834488,
+              56.1672785
+            ],
+            [
+              -132.696727,
+              55.0901908
+            ],
+            [
+              -133.2631326,
+              55.1787186
+            ],
+            [
+              -132.5275253,
+              55.5849047
+            ],
+            [
+              -133.304653,
+              55.582301
+            ],
+            [
+              -131.9948699,
+              55.0580778
+            ],
+            [
+              -132.1204212,
+              55.2264541
+            ],
+            [
+              -133.3894339,
+              55.356642
+            ],
+            [
+              -132.9448294,
+              56.140373
+            ],
+            [
+              -132.5176252,
+              55.5831689
+            ],
+            [
+              -133.0240302,
+              56.236712
+            ]
+          ],
+          "area_range_km2": [
+            10150.4,
+            10355.5
+          ]
+        },
+        {
+          "suffix": "KUIU_KUPREANOF",
+          "en": "Kuiu, Kupreanof and Mitkof",
+          "zh": "奎尤岛、库普雷阿诺夫岛和米特科夫岛",
+          "component_anchors": [
+            [
+              -133.15245,
+              56.55003
+            ],
+            [
+              -134.2793891,
+              55.8643747
+            ],
+            [
+              -132.6071573,
+              56.4641069
+            ],
+            [
+              -134.6627666,
+              56.2011274
+            ],
+            [
+              -132.5440754,
+              56.5352762
+            ],
+            [
+              -133.0919809,
+              56.4615031
+            ],
+            [
+              -132.5914532,
+              56.5031632
+            ],
+            [
+              -134.1142505,
+              55.9676571
+            ],
+            [
+              -133.8164882,
+              56.4814652
+            ],
+            [
+              -133.8141323,
+              56.40856
+            ],
+            [
+              -133.9342393,
+              56.8763685
+            ],
+            [
+              -133.9823598,
+              57.1263292
+            ],
+            [
+              -132.9377794,
+              56.8928589
+            ],
+            [
+              -133.302583,
+              56.4615031
+            ],
+            [
+              -132.9106291,
+              56.8911231
+            ],
+            [
+              -133.8385384,
+              56.5396158
+            ],
+            [
+              -134.0122401,
+              56.9206324
+            ],
+            [
+              -133.0888309,
+              56.5187858
+            ],
+            [
+              -133.7690577,
+              56.5335404
+            ],
+            [
+              -133.0748807,
+              56.5144462
+            ],
+            [
+              -133.5505355,
+              56.4293901
+            ],
+            [
+              -132.7693277,
+              56.4936161
+            ]
+          ],
+          "area_range_km2": [
+            6056.7,
+            6179.1
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_004__R__SPLIT_SITKA_HOONAH",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "GLACIER_BAY",
+          "en": "Glacier Bay and the northern coast",
+          "zh": "冰川湾与北岸",
+          "component_anchors": [
+            [
+              -137.191474,
+              58.743873
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            8782.0,
+            8959.4
+          ]
+        },
+        {
+          "suffix": "CHICHAGOF",
+          "en": "Chichagof Island",
+          "zh": "奇恰戈夫岛",
+          "component_anchors": [
+            [
+              -135.71673,
+              57.83368
+            ],
+            [
+              -136.0882234,
+              58.2902088
+            ],
+            [
+              -136.3399293,
+              58.2433412
+            ],
+            [
+              -136.2564769,
+              57.7095709
+            ],
+            [
+              -135.8879714,
+              57.4084029
+            ],
+            [
+              -136.396589,
+              58.1964735
+            ],
+            [
+              -136.4036459,
+              58.1713039
+            ],
+            [
+              -135.4945549,
+              58.1869264
+            ],
+            [
+              -136.3815138,
+              57.8033062
+            ],
+            [
+              -135.496355,
+              58.1504738
+            ],
+            [
+              -136.2424624,
+              58.1990773
+            ]
+          ],
+          "area_range_km2": [
+            6249.3,
+            6375.6
+          ]
+        },
+        {
+          "suffix": "BARANOF",
+          "en": "Baranof Island",
+          "zh": "巴拉诺夫岛",
+          "component_anchors": [
+            [
+              -135.04469,
+              56.8538
+            ],
+            [
+              -135.6973141,
+              57.1723289
+            ],
+            [
+              -135.4466454,
+              57.2027061
+            ],
+            [
+              -135.5355954,
+              56.8503309
+            ],
+            [
+              -135.4819548,
+              56.8295008
+            ],
+            [
+              -135.449667,
+              57.0976879
+            ],
+            [
+              -135.4536045,
+              56.8216896
+            ],
+            [
+              -135.4111541,
+              57.0794616
+            ],
+            [
+              -135.3593736,
+              57.0464806
+            ],
+            [
+              -135.4227342,
+              57.1350084
+            ],
+            [
+              -135.7108571,
+              56.9857263
+            ],
+            [
+              -135.4375544,
+              56.8850477
+            ],
+            [
+              -135.4873549,
+              57.095952
+            ],
+            [
+              -135.4778148,
+              57.1098387
+            ],
+            [
+              -134.8906489,
+              57.4309688
+            ],
+            [
+              -135.4162542,
+              56.8442555
+            ],
+            [
+              -135.3253533,
+              57.0282543
+            ],
+            [
+              -135.402304,
+              56.924104
+            ],
+            [
+              -135.4243542,
+              56.849463
+            ],
+            [
+              -135.3424534,
+              57.0256506
+            ],
+            [
+              -135.3358534,
+              57.0256506
+            ],
+            [
+              -135.4482045,
+              57.5628925
+            ]
+          ],
+          "area_range_km2": [
+            5028.2,
+            5129.7
+          ]
+        },
+        {
+          "suffix": "ADMIRALTY",
+          "en": "Admiralty Island",
+          "zh": "阿德默勒尔蒂岛",
+          "component_anchors": [
+            [
+              -134.29969,
+              57.59501
+            ],
+            [
+              -134.8186008,
+              58.2537562
+            ],
+            [
+              -134.1490746,
+              57.8189287
+            ],
+            [
+              -134.2242961,
+              57.9248148
+            ],
+            [
+              -133.8580045,
+              57.2851584
+            ],
+            [
+              -134.0050401,
+              57.2938376
+            ],
+            [
+              -134.1256413,
+              58.0940591
+            ],
+            [
+              -134.731733,
+              58.2606996
+            ],
+            [
+              -134.2622626,
+              57.8900981
+            ],
+            [
+              -134.0610656,
+              57.8076458
+            ],
+            [
+              -134.0639906,
+              57.2599887
+            ],
+            [
+              -134.0518405,
+              57.7816082
+            ]
+          ],
+          "area_range_km2": [
+            4291.8,
+            4378.5
+          ]
+        },
+        {
+          "suffix": "TRACY_ARM",
+          "en": "Tracy Arm and mainland coast",
+          "zh": "特雷西峡湾与大陆沿岸",
+          "component_anchors": [
+            [
+              -133.23322,
+              57.86319
+            ],
+            [
+              -133.6483752,
+              57.8171929
+            ],
+            [
+              -132.8767171,
+              57.7174172
+            ]
+          ],
+          "area_range_km2": [
+            1308.7,
+            1335.2
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_003__R__SPLIT_NOME",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "NOME_MAINLAND",
+          "en": "Nome and Seward Peninsula",
+          "zh": "诺姆与苏厄德半岛",
+          "component_anchors": [
+            [
+              -163.918079,
+              64.792659
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            56084.5,
+            57217.6
+          ]
+        },
+        {
+          "suffix": "ST_LAWRENCE",
+          "en": "Saint Lawrence Island",
+          "zh": "圣劳伦斯岛",
+          "component_anchors": [
+            [
+              -170.03873,
+              63.3632
+            ]
+          ],
+          "area_range_km2": [
+            4938.4,
+            5038.1
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_002__R__SPLIT_KODIAK",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KODIAK_ISLAND",
+          "en": "Kodiak Island",
+          "zh": "科迪亚克岛",
+          "component_anchors": [
+            [
+              -153.657002,
+              57.377158
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            11099.0,
+            11323.2
+          ]
+        },
+        {
+          "suffix": "KODIAK_MAINLAND",
+          "en": "Kodiak borough mainland coast",
+          "zh": "科迪亚克区大陆沿岸",
+          "component_anchors": [
+            [
+              -155.12393,
+              58.01942
+            ],
+            [
+              -156.6691454,
+              56.0475057
+            ],
+            [
+              -156.7777947,
+              56.1750898
+            ],
+            [
+              -154.4925449,
+              58.0550027
+            ],
+            [
+              -156.2914229,
+              57.3589315
+            ],
+            [
+              -156.2702341,
+              57.3823654
+            ],
+            [
+              -156.3209432,
+              57.3398373
+            ],
+            [
+              -154.4316443,
+              58.0602102
+            ],
+            [
+              -153.5649356,
+              58.6009239
+            ],
+            [
+              -154.2790028,
+              58.2893409
+            ],
+            [
+              -156.1911619,
+              57.4144784
+            ],
+            [
+              -154.199262,
+              58.3162464
+            ],
+            [
+              -156.2483125,
+              57.3901766
+            ],
+            [
+              -153.9582396,
+              58.3891516
+            ],
+            [
+              -153.9915399,
+              58.4568493
+            ],
+            [
+              -154.4364444,
+              58.0793045
+            ],
+            [
+              -156.3405634,
+              57.3294223
+            ]
+          ],
+          "area_range_km2": [
+            4582.4,
+            4675.0
+          ]
+        },
+        {
+          "suffix": "AFOGNAK",
+          "en": "Afognak Island",
+          "zh": "阿福格纳克岛",
+          "component_anchors": [
+            [
+              -152.49572,
+              58.29715
+            ],
+            [
+              -151.8400319,
+              58.2225111
+            ],
+            [
+              -152.2590021,
+              58.9272615
+            ],
+            [
+              -152.0494264,
+              58.9333369
+            ],
+            [
+              -151.9823341,
+              58.922054
+            ],
+            [
+              -152.0418204,
+              58.8864693
+            ],
+            [
+              -152.5429754,
+              58.6460557
+            ],
+            [
+              -152.2125221,
+              58.8977522
+            ],
+            [
+              -152.1555216,
+              58.9689216
+            ],
+            [
+              -152.799928,
+              58.3162464
+            ]
+          ],
+          "area_range_km2": [
+            2507.3,
+            2557.9
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_002__R__SPLIT_BETHEL",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BETHEL_MAINLAND",
+          "en": "Bethel mainland and delta",
+          "zh": "伯特利陆地与三角洲",
+          "component_anchors": [
+            [
+              -162.264622,
+              60.415721
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            104458.1,
+            106568.4
+          ]
+        },
+        {
+          "suffix": "NUNIVAK",
+          "en": "Nunivak Island",
+          "zh": "努尼瓦克岛",
+          "component_anchors": [
+            [
+              -166.49863,
+              60.09374
+            ],
+            [
+              -165.8581586,
+              59.8637463
+            ]
+          ],
+          "area_range_km2": [
+            4205.7,
+            4290.7
+          ]
+        },
+        {
+          "suffix": "ST_MATTHEW",
+          "en": "Saint Matthew and Hall Islands",
+          "zh": "圣马修岛和霍尔岛",
+          "component_anchors": [
+            [
+              -172.75043,
+              60.42008
+            ],
+            [
+              -173.083365,
+              60.6787224
+            ]
+          ],
+          "area_range_km2": [
+            350.3,
+            357.4
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ALASKA_PENINSULA",
+          "en": "Western Alaska Peninsula",
+          "zh": "阿拉斯加半岛西部",
+          "component_anchors": [
+            [
+              -161.41377,
+              55.847884
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            13488.2,
+            13760.7
+          ]
+        },
+        {
+          "suffix": "UNIMAK",
+          "en": "Unimak Island",
+          "zh": "乌尼马克岛",
+          "component_anchors": [
+            [
+              -164.03968,
+              54.72046
+            ],
+            [
+              -165.95327,
+              54.1294043
+            ],
+            [
+              -165.5071551,
+              54.2049132
+            ],
+            [
+              -162.7175129,
+              54.433176
+            ],
+            [
+              -165.0671052,
+              54.1059705
+            ],
+            [
+              -165.2826911,
+              54.0669141
+            ],
+            [
+              -166.1470315,
+              53.9792543
+            ],
+            [
+              -162.4357244,
+              54.3967234
+            ],
+            [
+              -165.5297839,
+              54.0469519
+            ],
+            [
+              -164.7979006,
+              54.2161962
+            ],
+            [
+              -162.4859534,
+              54.3672141
+            ],
+            [
+              -164.9132616,
+              54.1467627
+            ],
+            [
+              -164.8381484,
+              54.185819
+            ]
+          ],
+          "area_range_km2": [
+            4932.5,
+            5032.1
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "BR_ADM1_BRA-594__SPLIT_BREVES",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "BREVES_INLAND",
+          "en": "Breves region and mainland channels",
+          "zh": "布雷维斯地区与大陆河道",
+          "component_anchors": [
+            [
+              -50.699097,
+              -2.182415
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            43733.7,
+            44617.2
+          ]
+        },
+        {
+          "suffix": "MARAJO",
+          "en": "Marajó Island",
+          "zh": "马拉若岛",
+          "component_anchors": [
+            [
+              -49.69012,
+              -0.9366
+            ],
+            [
+              -50.8657452,
+              -0.1702233
+            ],
+            [
+              -50.9478219,
+              -0.6883711
+            ],
+            [
+              -49.498695,
+              -1.7038365
+            ]
+          ],
+          "area_range_km2": [
+            39693.3,
+            40495.2
+          ]
+        },
+        {
+          "suffix": "GURUPA",
+          "en": "Ilha Grande de Gurupá",
+          "zh": "大古鲁帕岛",
+          "component_anchors": [
+            [
+              -51.46137,
+              -0.92878
+            ],
+            [
+              -51.2272623,
+              -0.2613549
+            ]
+          ],
+          "area_range_km2": [
+            4267.6,
+            4353.9
+          ]
+        },
+        {
+          "suffix": "CAVIANA",
+          "en": "Caviana Islands",
+          "zh": "卡维亚纳群岛",
+          "component_anchors": [
+            [
+              -50.04094,
+              0.17434
+            ],
+            [
+              -50.21223,
+              0.47204
+            ],
+            [
+              -50.3841222,
+              0.3539998
+            ],
+            [
+              -50.5328457,
+              0.0745299
+            ],
+            [
+              -50.1796105,
+              0.2689438
+            ]
+          ],
+          "area_range_km2": [
+            3638.6,
+            3712.1
+          ]
+        },
+        {
+          "suffix": "MEXIANA",
+          "en": "Mexiana Island",
+          "zh": "梅希亚纳岛",
+          "component_anchors": [
+            [
+              -49.56158,
+              -0.02788
+            ]
+          ],
+          "area_range_km2": [
+            877.0,
+            894.8
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CL_ADM1_CHL-2692",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MAGALLANES",
+          "en": "Continental Magallanes and fjords",
+          "zh": "麦哲伦大陆与峡湾",
+          "component_anchors": [
+            [
+              -73.011013,
+              -51.301078
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            65742.4,
+            67070.6
+          ]
+        },
+        {
+          "suffix": "TIERRA_DEL_FUEGO",
+          "en": "Tierra del Fuego (Chile)",
+          "zh": "火地岛（智利）",
+          "component_anchors": [
+            [
+              -69.33036,
+              -53.70001
+            ],
+            [
+              -70.6563447,
+              -53.9030997
+            ],
+            [
+              -70.4478453,
+              -55.0617718
+            ],
+            [
+              -71.0815663,
+              -54.8916597
+            ],
+            [
+              -70.3762552,
+              -54.2025318
+            ],
+            [
+              -70.57292,
+              -54.8673579
+            ],
+            [
+              -70.3909856,
+              -54.1087966
+            ],
+            [
+              -71.9767101,
+              -54.6903024
+            ]
+          ],
+          "area_range_km2": [
+            28721.5,
+            29301.7
+          ]
+        },
+        {
+          "suffix": "WELLINGTON",
+          "en": "Wellington Island",
+          "zh": "惠灵顿岛",
+          "component_anchors": [
+            [
+              -74.88991,
+              -49.36649
+            ],
+            [
+              -75.4855389,
+              -49.7388235
+            ],
+            [
+              -75.4591243,
+              -48.9420737
+            ],
+            [
+              -75.036606,
+              -49.1555818
+            ],
+            [
+              -75.4176696,
+              -49.1234688
+            ],
+            [
+              -75.1622547,
+              -48.8917344
+            ],
+            [
+              -74.3827164,
+              -49.5244475
+            ],
+            [
+              -75.1206655,
+              -48.7016601
+            ],
+            [
+              -74.9767334,
+              -48.7094714
+            ],
+            [
+              -75.4903486,
+              -49.4593535
+            ]
+          ],
+          "area_range_km2": [
+            7729.0,
+            7885.1
+          ]
+        },
+        {
+          "suffix": "HOSTE",
+          "en": "Hoste Island",
+          "zh": "奥斯特岛",
+          "component_anchors": [
+            [
+              -68.73049,
+              -55.32736
+            ],
+            [
+              -69.4694447,
+              -54.9498103
+            ],
+            [
+              -67.4962312,
+              -55.6771265
+            ],
+            [
+              -67.8355588,
+              -55.8672008
+            ],
+            [
+              -67.6373621,
+              -55.5634291
+            ],
+            [
+              -67.2938141,
+              -55.8576537
+            ],
+            [
+              -69.7607664,
+              -55.3568643
+            ]
+          ],
+          "area_range_km2": [
+            4904.6,
+            5003.7
+          ]
+        },
+        {
+          "suffix": "SANTA_INES",
+          "en": "Santa Inés Island",
+          "zh": "圣伊内斯岛",
+          "component_anchors": [
+            [
+              -72.78276,
+              -53.75989
+            ],
+            [
+              -74.0124111,
+              -53.0473314
+            ],
+            [
+              -73.521039,
+              -53.4830268
+            ],
+            [
+              -72.2948391,
+              -54.1539284
+            ],
+            [
+              -73.2606469,
+              -54.0853627
+            ],
+            [
+              -73.782975,
+              -53.5142719
+            ],
+            [
+              -74.1157192,
+              -53.2617074
+            ]
+          ],
+          "area_range_km2": [
+            5181.1,
+            5285.8
+          ]
+        },
+        {
+          "suffix": "NAVARINO",
+          "en": "Navarino Island",
+          "zh": "纳瓦里诺岛",
+          "component_anchors": [
+            [
+              -67.61934,
+              -55.09996
+            ],
+            [
+              -66.9624253,
+              -55.3047892
+            ],
+            [
+              -66.5514959,
+              -55.2310161
+            ],
+            [
+              -66.8838907,
+              -55.0687152
+            ]
+          ],
+          "area_range_km2": [
+            2655.5,
+            2709.1
+          ]
+        },
+        {
+          "suffix": "CLARENCE",
+          "en": "Clarence Island",
+          "zh": "克拉伦斯岛",
+          "component_anchors": [
+            [
+              -71.76046,
+              -54.09751
+            ],
+            [
+              -71.5912705,
+              -54.1608717
+            ],
+            [
+              -72.4506045,
+              -54.361361
+            ]
+          ],
+          "area_range_km2": [
+            2089.3,
+            2131.5
+          ]
+        },
+        {
+          "suffix": "MADRE_DE_DIOS",
+          "en": "Madre de Dios Island",
+          "zh": "马德雷德迪奥斯岛",
+          "component_anchors": [
+            [
+              -75.00955,
+              -50.21878
+            ],
+            [
+              -75.3795656,
+              -50.6327803
+            ],
+            [
+              -75.0325006,
+              -50.3706687
+            ],
+            [
+              -75.0320896,
+              -50.7187043
+            ]
+          ],
+          "area_range_km2": [
+            1580.4,
+            1612.4
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CL_ADM1_CHL-2704",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "LOS_LAGOS",
+          "en": "Continental Los Lagos",
+          "zh": "湖大区大陆部分",
+          "component_anchors": [
+            [
+              -72.24018,
+              -42.161889
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            38612.4,
+            39392.5
+          ]
+        },
+        {
+          "suffix": "CHILOE",
+          "en": "Chiloé Island",
+          "zh": "奇洛埃岛",
+          "component_anchors": [
+            [
+              -73.98321,
+              -42.57502
+            ],
+            [
+              -73.5067654,
+              -42.4700004
+            ],
+            [
+              -73.4881037,
+              -42.9647143
+            ],
+            [
+              -73.6723367,
+              -42.6166787
+            ]
+          ],
+          "area_range_km2": [
+            8288.0,
+            8455.4
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "FK",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "EAST_FALKLAND",
+          "en": "East Falkland",
+          "zh": "东福克兰岛",
+          "component_anchors": [
+            [
+              -58.736987,
+              -51.778434
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            6481.5,
+            6612.5
+          ]
+        },
+        {
+          "suffix": "WEST_FALKLAND",
+          "en": "West Falkland",
+          "zh": "西福克兰岛",
+          "component_anchors": [
+            [
+              -59.9595,
+              -51.76108
+            ],
+            [
+              -61.0080101,
+              -51.8652255
+            ],
+            [
+              -60.1800018,
+              -51.3184364
+            ]
+          ],
+          "area_range_km2": [
+            4865.0,
+            4963.3
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "AU_ADM1_AUS-2650__SPLIT_DARWIN",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "DARWIN_MAINLAND",
+          "en": "Darwin and Daly",
+          "zh": "达尔文与戴利",
+          "component_anchors": [
+            [
+              132.507479,
+              -13.0647
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            106776.5,
+            108933.6
+          ]
+        },
+        {
+          "suffix": "MELVILLE",
+          "en": "Melville Island (Tiwi Islands)",
+          "zh": "梅尔维尔岛（提维群岛）",
+          "component_anchors": [
+            [
+              130.96527,
+              -11.51827
+            ]
+          ],
+          "area_range_km2": [
+            5730.7,
+            5846.4
+          ]
+        },
+        {
+          "suffix": "BATHURST",
+          "en": "Bathurst Island (Tiwi Islands)",
+          "zh": "巴瑟斯特岛（提维群岛）",
+          "component_anchors": [
+            [
+              130.3111,
+              -11.55559
+            ]
+          ],
+          "area_range_km2": [
+            1653.1,
+            1686.5
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "AU_ADM1_AUS-2655__SPLIT_ADELAIDE",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ADELAIDE_MAINLAND",
+          "en": "Adelaide and Fleurieu Peninsula",
+          "zh": "阿德莱德与弗勒里厄半岛",
+          "component_anchors": [
+            [
+              138.759757,
+              -35.074461
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            5972.0,
+            6092.7
+          ]
+        },
+        {
+          "suffix": "KANGAROO",
+          "en": "Kangaroo Island",
+          "zh": "袋鼠岛",
+          "component_anchors": [
+            [
+              137.34477,
+              -35.83997
+            ]
+          ],
+          "area_range_km2": [
+            4420.5,
+            4509.8
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "AU_ADM1_AUS-2650__SPLIT_ARNHEM",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "EAST_ARNHEM",
+          "en": "East Arnhem mainland",
+          "zh": "东阿纳姆陆地",
+          "component_anchors": [
+            [
+              135.763851,
+              -13.030182
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            30628.0,
+            31246.8
+          ]
+        },
+        {
+          "suffix": "GROOTE_EYLANDT",
+          "en": "Groote Eylandt",
+          "zh": "格鲁特岛",
+          "component_anchors": [
+            [
+              136.59444,
+              -13.97187
+            ],
+            [
+              136.1859226,
+              -13.7540264
+            ]
+          ],
+          "area_range_km2": [
+            2512.9,
+            2563.6
+          ]
+        }
+      ]
+    }
+  ]
+}

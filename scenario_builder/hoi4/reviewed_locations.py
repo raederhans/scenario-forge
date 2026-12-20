@@ -6,6 +6,9 @@ is distinct from any city in the gazetteer.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
+from map_builder.json_source import read_json_source
 from map_builder.scenario_place_rules import (
     HOI4, TNO, additional_towns, city_hosts, gn, marker_point, ne, tno_places, town_id,
 )
@@ -65,7 +68,6 @@ HOI4_SITES = {
     (121, 6300): (-3.427, 56.024, "UK_MRG_6b5533cccee5"),  # Rosyth, Fife
     (148, 6142): (27.027, 68.906, "FI1D7__SPLIT_INARI"),  # Enare / Inari
     (191, 592): (27.0, 57.847, "EE008"),  # Võru
-    (631, 13052): (-177.366667, 28.2, ""),  # Midway atoll has no playable polygon
     (811, 185): (22.486, 58.252, "EE004"),  # Kuressaare
     (813, 11127): (26.36, 59.347, "EE009"),  # Rakvere
     (929, 3073): (28.90, 64.886, "FI1D8"),  # Suomussalmi
@@ -100,6 +102,54 @@ TNO_CITIES = {
     (1854, 9955): ne(1159149103),   # Karenkō
     (1856, 15897): ne(1159150459),  # Makō
 }
+
+
+PARCEL_SITES = Path(__file__).resolve().parents[2] / "data/scenario-rules/parcel_victory_hosts.json"
+
+
+def apply_parcel_sites(points, scenario_id, owners, *, rules=None, links=None):
+    """Attach verified cities and military sites to the active scenario geography.
+
+    The original province, value, source tag and state remain authoritative.
+    A full source build may precede island recovery. For a published snapshot
+    require reviewed IDs and economic states to agree before any changes.
+    """
+    rules = read_json_source(PARCEL_SITES)["entries"] if rules is None else rules
+    index = {(p["state_id"], p["province_id"]): p for p in points}
+    planned = []
+    for rule in rules:
+        if scenario_id not in rule["maps"] or rule.get("after_split") in owners:
+            continue
+        key = rule["state_id"], rule["province_id"]
+        row = index.get(key)
+        host = rule["host"]
+        allowed_names = (rule["name"], rule.get("source_name", rule["name"]))
+        if (not row or row.get("name") not in allowed_names or row.get("owner_tag") != rule["source_owner"]
+                or owners.get(host) != rule["target_owner"]):
+            if links is not None:
+                raise ValueError(f"Stale victory site {scenario_id}/{key}")
+            continue
+        if links is not None:
+            if links.get(host) != "s" + str(key[0]):
+                raise ValueError(f"Wrong strategic state for {scenario_id}/{host}")
+            if (row.get("host_feature_id") or "") not in ("", rule["previous"], host, rule.get("after_split")):
+                raise ValueError(f"Unreviewed host change at {scenario_id}/{key}")
+        update = {"host_feature_id": host, "name": rule["name"]}
+        if "located_at" in rule:
+            lon, lat = rule["located_at"]
+            update.update(lon=lon, lat=lat, confidence="high", match_method="reviewed_site")
+            if cid := rule.get("city_id"):
+                update.update(city_id=cid, stable_key="id::" + cid, match_method="reviewed_city")
+        standalone = update.get("match_method") == "reviewed_site"
+        if (any(row.get(k) != v for k, v in update.items())
+                or (standalone and ("city_id" in row or "stable_key" in row))):
+            planned.append((row, update, standalone))
+    for row, update, standalone in planned:
+        if standalone:
+            row.pop("city_id", None)
+            row.pop("stable_key", None)
+        row.update(update)
+    return len(planned)
 
 
 def review_victory_points(points, *, scenario_id, cities, owners, overrides=None):
@@ -153,6 +203,7 @@ def review_victory_points(points, *, scenario_id, cities, owners, overrides=None
             point["host_feature_id"] = override
         elif previous not in owners:
             point["host_feature_id"] = override if override in owners else ""
+    apply_parcel_sites(points, scenario_id, owners)
 
 
 # Smaller playable factions do not always have their own game state. Map
@@ -175,12 +226,17 @@ def reviewed_state_id(tag, key):
             "KYR": 732, "TAN": 329}.get(tag, REGIONAL_STATES.get(key))
 
 
-def refresh_state_links(payload, owners, reviewed):
-    """Relink features to existing metrics. Never unpack or estimate a pooled value."""
+def refresh_state_links(payload, owners, reviewed, *, protected_feature_ids=frozenset()):
+    """Relink legacy place-reviewed features without overriding source-state reviews."""
     links = payload["bucket_by_feature"]
     buckets = payload["buckets"]
+    independently_reviewed = {"reviewed_parcel_state", "reviewed_island_state", "unmodeled_island"}
     for fid, state_id in reviewed.items():
         if state_id is None:
+            continue
+        if fid not in owners or fid not in links:
+            raise ValueError(f"Reviewed place is missing its opening membership: {fid}")
+        if fid in protected_feature_ids or buckets[links[fid]].get("attribution") in independently_reviewed:
             continue
         key = f"s{state_id}"
         if key not in buckets:
@@ -189,7 +245,9 @@ def refresh_state_links(payload, owners, reviewed):
             if tag == "RKP":
                 tag = "GGN"
             key = f"pool:{tag}"
-        if key in buckets:
+        # Existence of a newly unpacked state does not authorize an old
+        # geographic crosswalk to assign additional unreviewed parcels to it.
+        if key in buckets and buckets[key].get("attribution") not in independently_reviewed:
             links[fid] = key
 
 

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "from_group": "DE_Baden_W_rttemberg",
+      "to_group": "DE_Bayern",
+      "label": "Bayern",
+      "label_zh": "巴伐利亚州",
+      "feature_ids": [
+        "DE26C"
+      ],
+      "sources": [
+        "https://www.landkreis-wuerzburg.de/Unser-Landkreis/Zahlen-Fakten",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL_202600195#page=10"
+      ]
+    },
+    {
+      "from_group": "UA_Kherson",
+      "to_group": "UA_Crimea",
+      "label": "Crimea",
+      "label_zh": "克里米亚",
+      "feature_ids": [
+        "UA_RAY_74538382B10810755627981",
+        "UA_RAY_74538382B12626856106214",
+        "UA_RAY_74538382B17328028725822",
+        "UA_RAY_74538382B24072865224387",
+        "UA_RAY_74538382B31597126471541",
+        "UA_RAY_74538382B47758211773177",
+        "UA_RAY_74538382B62014959099240",
+        "UA_RAY_74538382B73102854459711",
+        "UA_RAY_74538382B78065593112494",
+        "UA_RAY_74538382B80563569865238",
+        "UA_RAY_74538382B84040377374615",
+        "UA_RAY_74538382B84610439401970",
+        "UA_RAY_74538382B85800934600856",
+        "UA_RAY_74538382B91806639169097"
+      ],
+      "sources": [
+        "https://zakonst.rada.gov.ua/docs/en/constitution.pdf#page=40",
+        "https://www.ukrainefacility.me.gov.ua/wp-content/uploads/2024/03/ukraine-facility-plan.pdf#page=184"
+      ]
+    },
+    {
+      "from_group": "UA_Kherson",
+      "to_group": "UA_Sevastopol",
+      "label": "Sevastopol",
+      "label_zh": "塞瓦斯托波尔",
+      "feature_ids": [
+        "UA_RAY_74538382B18343308961646",
+        "UA_RAY_74538382B30799636343123",
+        "UA_RAY_74538382B3276437105714",
+        "UA_RAY_74538382B52948461958272"
+      ],
+      "sources": [
+        "https://zakonst.rada.gov.ua/docs/en/constitution.pdf#page=40",
+        "https://www.ukrainefacility.me.gov.ua/wp-content/uploads/2024/03/ukraine-facility-plan.pdf#page=184"
+      ]
+    }
+  ],
+  "projected_groups": [
+    {
+      "from_group": "UA_Ivano_Frankivsk",
+      "to_group": "UA_Chernivtsi",
+      "label": "Chernivtsi",
+      "label_zh": "切尔诺夫策州",
+      "feature_ids": [
+        "UA_RAY_74538382B20694939957091__SPLIT_BUKOVINA",
+        "UA_RAY_74538382B36952464312213__SPLIT_BUKOVINA"
+      ],
+      "basis": "The Vyzhnytsia and Vashkivtsi historic Bukovina-side split leaves overlap Chernivtsi Oblast 88.5% and 96.8%; both towns are in Chernivtsi Oblast according to the Ukrainian land administrative register. Apply the reviewed geographic grouping only to present split leaves, preserving Galician siblings and scenario-specific historical state/ownership.",
+      "sources": [
+        "https://land.gov.ua/wp-content/uploads/2025/01/1.1-administratyvno-terytorialni-obyekty-ukrayiny.pdf#page=1218",
+        "https://dream.gov.ua/community/62924/profile",
+        "https://decentralization.gov.ua/en/news/15373"
+      ]
+    }
+  ]
+}

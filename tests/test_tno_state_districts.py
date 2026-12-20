@@ -21,19 +21,27 @@ def test_new_tags_have_named_disjoint_owned_members_and_explicit_coverage():
     assert added
     for tag, record in added.items():
         assert len(record['districts']) >= 2
+        # The registered state grouping can include explicitly reviewed
+        # geographical composites or islands without a distinct source state.
+        # Verify each destination against its full reviewed match specification.
+        reviewed = {group['id']: group for group in spec[tag]['districts']}
+        assert set(record['districts']) == reviewed.keys()
         assigned = Counter()
         for district_id, district in record['districts'].items():
-            assert district_id.startswith('state_')
             assert district['name_en'].strip()
             assert district['name_zh'].strip()
             assert district['feature_ids']
+            expected = reviewed[district_id]
+            assert district['name_en'] == expected['name_en']
+            assert district['name_zh'] == expected['name_zh']
+            assert set(district['feature_ids']) == {
+                fid for clause in expected['match'] for fid in clause['id']
+            }
             assigned.update(district['feature_ids'])
             assert all(owners[fid] == tag for fid in district['feature_ids'])
         assert set(assigned.values()) == {1}
         assert len(assigned) >= 6
         assert set(assigned) == {fid for fid, owner in owners.items() if owner == tag}
-        explicit = {fid for group in spec[tag]['districts'] for clause in group['match'] for fid in clause['id']}
-        assert explicit == set(assigned)
     assert not {'OE00', 'OE01', 'OE02', 'OE03'} & added.keys()
 
 

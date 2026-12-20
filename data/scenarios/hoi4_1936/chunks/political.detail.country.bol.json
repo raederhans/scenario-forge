@@ -1002,6 +1002,10 @@
                 -12.23950744307443
               ],
               [
+                -64.58559895273439,
+                -12.20821854147466
+              ],
+              [
                 -64.66564665646656,
                 -12.182224777247768
               ],
@@ -2935,7 +2939,7 @@
       }
     },
     {
-      "id": 13381,
+      "id": 13346,
       "type": "Feature",
       "properties": {
         "id": "BO_ADM1_BOL-1937__SPLIT_PLAYA_SALAR_DE_UYUNI",
@@ -3002,7 +3006,7 @@
       }
     },
     {
-      "id": 13382,
+      "id": 13347,
       "type": "Feature",
       "properties": {
         "id": "BO_ADM1_BOL-1937__SPLIT_PLAYA_SALAR_DE_COIPASA",
@@ -3181,7 +3185,7 @@
       }
     },
     {
-      "id": 13383,
+      "id": 13348,
       "type": "Feature",
       "properties": {
         "id": "BO_ADM1_BOL-1937__SPLIT_REST",
@@ -3590,7 +3594,7 @@
       }
     },
     {
-      "id": 13384,
+      "id": 13349,
       "type": "Feature",
       "properties": {
         "id": "BO_ADM1_BOL-1939__SPLIT_PLAYA_SALAR_DE_UYUNI",
@@ -3909,7 +3913,7 @@
       }
     },
     {
-      "id": 13385,
+      "id": 13350,
       "type": "Feature",
       "properties": {
         "id": "BO_ADM1_BOL-1939__SPLIT_REST",

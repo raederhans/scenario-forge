@@ -330,6 +330,11 @@ def absorb_enclosed_fragments(canvas, rules, scope, *, owners=None, controllers=
         if dst.contains(point):
             continue
         parts = [part for part in sh.get_parts(src) if part.contains(point)]
+        # After aligning the Warta the former enclave can be part of its
+        # original mainland. Both anchors must lie in one connected polygon.
+        mainland = rule.get("joined_source_anchor")
+        if mainland and len(parts) == 1 and parts[0].contains(sh.Point(mainland)):
+            continue
         if len(parts) != 1 or parts[0].area > .06 * src.area:
             raise ValueError(f"Missing or oversized fragment of {source} at {point}")
         island = parts[0]

@@ -3,7 +3,7 @@
   "scenario": {
     "id": "modern_world",
     "version": 2,
-    "baselineHash": "09955650f4b36a765ccd2e022e695c43d1385265087daa5b2b2fc2350c882dd7",
+    "baselineHash": "06073bfc9c7b162bd5ff5d3dbd1a54588ae4dabcef6c7bed4ef224dec01227b2",
     "viewMode": "ownership"
   },
   "mapSemanticMode": "ownership",

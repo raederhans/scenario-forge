@@ -57,14 +57,20 @@ def resolve_presets(rules: dict, district_groups: dict, owners: dict[str, str], 
         districts = district_groups.get(tag, {}).get("districts", {})
         if isinstance(districts, dict):
             districts = list(districts.values())
-        district_ids = {str(d["name_en"]): list(d.get("feature_ids") or []) for d in districts}
+        districts_by_name = {}
+        for district in districts:
+            name = str(district["name_en"])
+            districts_by_name.setdefault(name, []).append(district)
         presets = []
         for spec in country_rule["presets"]:
             ids: set[str] = set()
             for name in spec.get("districts", []):
-                if name not in district_ids:
+                matches = districts_by_name.get(name, [])
+                if not matches:
                     raise ValueError(f"{tag} 预设「{spec['name']}」引用了不存在的剧本大区：{name}")
-                ids.update(district_ids[name])
+                if len(matches) != 1:
+                    raise ValueError(f"{tag} 预设「{spec['name']}」引用了重名的剧本大区：{name}")
+                ids.update(matches[0].get("feature_ids") or [])
             owner_tags = {str(t).upper() for t in spec.get("owner_tags", [])}
             if owner_tags:
                 allowed_codes = {str(c).upper() for c in spec.get("cntr_codes", [])}
@@ -80,16 +86,21 @@ def resolve_presets(rules: dict, district_groups: dict, owners: dict[str, str], 
 
 
 def apply_to_countries(countries: dict, rules: dict, resolved: dict[str, list[dict]]) -> dict:
-    """返回新的 countries 负载：规则管理的预设整体替换，规则外的既有预设（如德国「吞并某某」）保留在前。"""
+    """返回新的 countries 负载：替换现行规则管理的预设、移除明确退役的预设，保留规则外既有预设。"""
     updated = json.loads(json.dumps(countries))
     for tag, presets in resolved.items():
         entry = updated["countries"].get(tag)
         if entry is None:
             raise ValueError(f"countries.json 里没有 {tag}")
-        managed = {preset["name"] for preset in presets}
+        country_rule = rules["countries"][tag]
+        active = {preset["name"] for preset in presets}
+        retired = set(country_rule.get("retired_presets", []))
+        if active & retired:
+            raise ValueError(f"{tag} 有仍在使用的退役预设：{sorted(active & retired)}")
+        managed = active | retired
         kept = [preset for preset in entry.get("regional_presets") or [] if preset.get("name") not in managed]
         entry["regional_presets"] = kept + presets
-        if rules["countries"][tag].get("own_preset_key"):
+        if country_rule.get("own_preset_key"):
             # 只看本国剧本预设，不继承同一 ISO 查找代码下的现代静态预设。
             entry["preset_lookup_code"] = tag
     return updated

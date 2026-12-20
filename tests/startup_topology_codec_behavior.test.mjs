@@ -7,6 +7,33 @@ import "../js/core/json_resource_decoder_shared.js";
 const require = createRequire(import.meta.url);
 const codec = require("../js/core/startup_topology_codec_shared.js");
 
+test("absolute arcs preserve every coordinate and can consume private JSON without retaining two arc tables", () => {
+  const client = require("../vendor/topojson-client.min.js");
+  const input = {
+    type: "Topology",
+    transform: { scale: [1e-7, .25], translate: [5, 2] },
+    arcs: Array.from({ length: 4096 }, (_, i) => [[i, 2], [1, 1], [-1, -1]]),
+    objects: {
+      examples: { type: "GeometryCollection", geometries: [
+        { type: "LineString", arcs: [0] }, { type: "LineString", arcs: [1] },
+        { type: "Point", coordinates: [4, 3] }, { type: "MultiPoint", coordinates: [[-2, 4], [1, 1]] },
+      ] },
+    },
+  };
+  const expected = client.feature(input, input.objects.examples);
+  const original = structuredClone(input);
+  const expanded = codec.dequantizeTopology(input, client);
+  assert.deepEqual(input, original);
+  assert.deepEqual(client.feature(expanded, expanded.objects.examples), expected);
+  assert.equal(expanded.arcs[0][0], expanded.arcs[0][2]);
+  assert.notEqual(expanded.arcs[0][0], expanded.arcs[1][0], "nearby points sharing a lookup slot remain distinct");
+  const table = input.arcs;
+  const consumed = codec.dequantizeTopology(input, client, { consume: true });
+  assert.equal(consumed.arcs, table);
+  assert.deepEqual(consumed, expanded);
+  assert.equal(codec.dequantizeTopology(consumed, client, { consume: true }), consumed);
+});
+
 const v7Fixture = JSON.parse(readFileSync(new URL("./fixtures/startup_topology_v7.json", import.meta.url), "utf8"));
 
 const fixture = {

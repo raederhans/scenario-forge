@@ -95,6 +95,6 @@ def place_capital_markers(payload, countries, owners, features, *, coastal_toler
         override = payload.setdefault("cities", {}).setdefault(city_id, {"city_id": city_id})
         override["host_feature_id"] = placement[0]
         # Geometry changes stay scenario-scoped; base coordinates are retained.
-        if hint.get("coordinate_adjustment"):
+        if hint.get("coordinate_adjustment") or "lon" in override or "lat" in override:
             override["lon"], override["lat"] = lon, lat
     return conflicts

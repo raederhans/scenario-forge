@@ -3487,8 +3487,9 @@
       "scenarios": [
         "modern_world"
       ],
+      "notes": "保留已审阅的八个非交互联邦补壳 RU。按 Natural Earth 1:10m ADM1 等面积相交，4036 多数属 Orenburg；6160、6219 跨联邦主体；6317 多数属 Krasnoyarsk，7413 多数位于 Sakha 之外；5947、5955 在 Tuva 来源边界内仅约22%；5921 虽有96.4%位于 Tuva 来源面，仍跨俄罗斯外部国境边线。这些未具备独立区划身份的源边界补片在本轮保留开局联邦归属，避免新几何邻接改变原经审核的政治权利。",
       "adopt_shell_slivers": {
-        "id_pattern": "_(ARCTIC|SHELL)_FB_\\d+$",
+        "id_pattern": "^(?!RU_ARCTIC_FB_(?:4036|5921|5947|5955|6160|6219|6317|7413)$).*_(ARCTIC|SHELL)_FB_\\d+$",
         "max_area_km2": 3000,
         "only_from_owners": [
           "RU"

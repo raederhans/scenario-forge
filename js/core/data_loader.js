@@ -22,9 +22,11 @@ import {
   shouldUseStartupWorker,
 } from "./startup_worker_client.js";
 import "./political_chunk_binary_shared.js";
+import "./startup_topology_codec_shared.js";
 import {
   RUNTIME_ASSET_REGISTRY,
   resolveDataAssetUrl,
+  resolvePublishedJsonUrl,
 } from "./runtime_asset_registry.js";
 export {
   resolveDataAssetUrl,
@@ -39,7 +41,7 @@ const TOPOLOGY_VARIANT_URLS = Object.freeze({
   highres: "data/europe_topology.highres.json",
   legacy_bak: "data/europe_topology.json.bak",
   na_v1: "data/europe_topology.na_v1.json",
-  na_v2: "data/europe_topology.na_v2.json",
+  na_v2: resolvePublishedJsonUrl("data/europe_topology.na_v2.json"),
 });
 const DETAIL_SOURCES = { ...TOPOLOGY_VARIANT_URLS };
 // detail source 的 fallback 顺序属于 runtime 发布契约的一部分：
@@ -60,7 +62,9 @@ async function loadOptionalJsonCandidate(d3Client, candidateUrls, { label = "res
   let sawFailure = false;
   for (const url of urls.filter(Boolean)) {
     try {
-      const payload = await d3Client.json(resolveDataUrl(url));
+      const payload = url.endsWith(".gz")
+        ? (await loadMeasuredJsonResource(url, { label, d3Client })).payload
+        : await d3Client.json(resolveDataUrl(url));
       const normalized = await normalizer(payload, url);
       if (normalized !== null && normalized !== undefined) {
         return normalized;
@@ -182,9 +186,10 @@ function shouldDeferDetailLoad(renderProfile) {
 
 // These sidecars are opt-in at the Pages boundary. Keep source checkouts,
 // custom URLs and clients with stale registries on their original JSON paths.
-function sharedTopologyVariant(url) {
+function sharedTopologyVariant(deliveryUrl) {
+  const url = deliveryUrl.replace(/\.gz$/, "");
   const variant = RUNTIME_ASSET_REGISTRY.topology_delivery_v2?.[url];
-  if (!variant || (url !== DETAIL_SOURCES.na_v2 && url !== "data/europe_topology.runtime_political_v1.json")
+  if (!variant || (url !== "data/europe_topology.na_v2.json" && url !== "data/europe_topology.runtime_political_v1.json")
       || !globalThis.__scenarioForgePoliticalChunkBinaryShared?.supportsGrid
       || !globalThis.__scenarioForgeJsonResourceDecoderShared?.verifiesSharedTopology
       || typeof globalThis.fetch !== "function" || typeof globalThis.DecompressionStream !== "function"
@@ -220,10 +225,16 @@ async function loadSharedTopology(url, label, d3Client, useWorker = false) {
 
 async function loadRuntimePolitical(d3Client, url) {
   const result = await loadSharedTopology(url, "runtime_political", d3Client);
-  return result ? result.topology : d3Client.json(resolveDataUrl(url));
+  if (result) return result.topology;
+  return url.endsWith(".gz")
+    ? (await loadMeasuredJsonResource(url, { label: "runtime_political", d3Client })).payload
+    : d3Client.json(resolveDataUrl(url));
 }
 
 async function loadTopologyUrlWithMetrics(d3Client, url, label) {
+  // The native resource loader parses a private JSON response. A supplied
+  // legacy d3 loader can return a cached topology shared with another caller.
+  const freshJson = typeof globalThis.fetch === "function";
   const { payload: topology, metrics } = await loadMeasuredJsonResource(url, {
     d3Client,
     label: `${label}_topology`,
@@ -232,6 +243,7 @@ async function loadTopologyUrlWithMetrics(d3Client, url, label) {
   console.info(`[data_loader] Loaded ${label} topology ${url} (${count} features).`);
   return {
     topology,
+    freshJson,
     metrics: {
       ...(metrics || {}),
       featureCount: count,
@@ -393,7 +405,14 @@ async function loadTopologyBundle({
       metrics: prefetchedPrimaryMetrics || null,
     }
     : await loadTopologyUrlWithMetrics(d3Client, topologyUrl, "primary");
-  const topologyPrimary = topologyPrimaryResult.topology;
+  // The startup worker already publishes absolute arcs. Standalone maps
+  // can reach this loader directly. Expand those deltas once so GeoJSON
+  // context layers share the same positions as the retained arc table.
+  const topologyPrimary = !prefetchedPrimaryTopology && globalThis.topojson?.transform
+    ? globalThis.__scenarioForgeStartupTopologyCodecShared.dequantizeTopology(
+      topologyPrimaryResult.topology, globalThis.topojson, { consume: topologyPrimaryResult.freshJson },
+    )
+    : topologyPrimaryResult.topology;
 
   // primary coarse topology 是启动必需的基底；
   // detail 只是后续增强层，所以任何“关掉 detail / 延迟 detail”的路径都不能阻塞 primary 出图。
@@ -526,7 +545,7 @@ export function incompleteLocalizationResource(result) {
 }
 
 export async function loadMapData({
-  topologyUrl = "data/europe_topology.json",
+  topologyUrl = resolvePublishedJsonUrl("data/europe_topology.json"),
   localesUrl = null,
   geoAliasesUrl = null,
   currentLanguage = "en",

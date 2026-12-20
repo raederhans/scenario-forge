@@ -945,7 +945,7 @@
       }
     },
     {
-      "id": 8996,
+      "id": 8995,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3243__SPLIT_BKU",
@@ -1230,7 +1230,7 @@
       }
     },
     {
-      "id": 9490,
+      "id": 9489,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3049__SPLIT_ARBIL",
@@ -1377,7 +1377,7 @@
       }
     },
     {
-      "id": 9491,
+      "id": 9490,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3049__SPLIT_KIRKUK",
@@ -1536,7 +1536,7 @@
       }
     },
     {
-      "id": 9492,
+      "id": 9491,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3050__SPLIT_ARBIL",
@@ -1775,7 +1775,7 @@
       }
     },
     {
-      "id": 9493,
+      "id": 9492,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3050__SPLIT_KIRKUK",
@@ -1950,7 +1950,7 @@
       }
     },
     {
-      "id": 9494,
+      "id": 9493,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3050__SPLIT_SHAQLAWA",
@@ -2073,7 +2073,7 @@
       }
     },
     {
-      "id": 9495,
+      "id": 9494,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3050__SPLIT_SOUTH_SHAQLAWA",
@@ -2208,7 +2208,7 @@
       }
     },
     {
-      "id": 9496,
+      "id": 9495,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3050__SPLIT_SORAN",
@@ -2523,7 +2523,7 @@
       }
     },
     {
-      "id": 9497,
+      "id": 9496,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_AL_SHIRQAT",
@@ -2662,7 +2662,7 @@
       }
     },
     {
-      "id": 9498,
+      "id": 9497,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_BARDARASH",
@@ -2813,7 +2813,7 @@
       }
     },
     {
-      "id": 9499,
+      "id": 9498,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_HATRA",
@@ -3060,7 +3060,7 @@
       }
     },
     {
-      "id": 9500,
+      "id": 9499,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_MOSUL",
@@ -3175,7 +3175,7 @@
       }
     },
     {
-      "id": 9501,
+      "id": 9500,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_SHAYKHAN",
@@ -3298,7 +3298,7 @@
       }
     },
     {
-      "id": 9502,
+      "id": 9501,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_SOUTH_MOSUL",
@@ -3469,7 +3469,7 @@
       }
     },
     {
-      "id": 9503,
+      "id": 9502,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_SOUTH_SHAQLAWA",
@@ -3644,7 +3644,7 @@
       }
     },
     {
-      "id": 9504,
+      "id": 9503,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_SOUTH_SINJAR",
@@ -3767,7 +3767,7 @@
       }
     },
     {
-      "id": 9505,
+      "id": 9504,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_TAL_AFAR",
@@ -3874,7 +3874,7 @@
       }
     },
     {
-      "id": 9506,
+      "id": 9505,
       "type": "Feature",
       "properties": {
         "id": "IRQ-3051__SPLIT_QARYAT_AL_ASHIQ",

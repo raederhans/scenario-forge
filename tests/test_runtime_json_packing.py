@@ -13,6 +13,36 @@ from tools.scenario_chunk_format import feature_collection_to_topology
 
 
 class RuntimeJsonPackingTests(unittest.TestCase):
+    def test_runtime_packs_single_lossless_population_and_context_documents(self):
+        runtime = Path(__file__).resolve().parents[1] / ".runtime/tmp"
+        runtime.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=runtime) as tmp:
+            app = Path(tmp)
+            data = app / "data"
+            layer = data / "thematic_layers/population/ghsl_population_2020_v1"
+            (layer / "features").mkdir(parents=True)
+            paths = {"overview": layer / "overview.json", "population": layer / "features/modern_world.json",
+                     "rivers": data / "global_rivers.geojson", "contours": data / "global_contours.minor.topo.json"}
+            urls = {k: f.relative_to(app).as_posix() for k, f in paths.items()}
+            raw = b'{"value":9887.000000000000001}'
+            for path in paths.values():
+                path.write_bytes(raw)
+            (layer / "manifest.json").write_text(json.dumps({
+                "raster": {"overview_url": urls["overview"], "detail_tiles": []},
+                "scenarios": {"modern_world": {"features_url": urls["population"], "geometry_version": "v"}},
+            }))
+            registry = {"assets": {k: {"url": url} for k, url in urls.items()}}
+            (data / "runtime_asset_registry.json").write_text(json.dumps(registry))
+            pack_published_runtime_data(app)
+            manifest = json.loads((layer / "manifest.json").read_bytes())
+            registry = json.loads((data / "runtime_asset_registry.json").read_bytes())
+            self.assertEqual(manifest["raster"]["overview_url"], urls["overview"] + ".gz")
+            self.assertEqual(manifest["scenarios"]["modern_world"],
+                             {"features_url": urls["population"] + ".gz", "geometry_version": "v"})
+            for key, path in paths.items():
+                self.assertFalse(path.exists())
+                self.assertEqual(gzip.decompress((app / registry["assets"][key]["url"]).read_bytes()), raw)
+
     def test_only_identical_inactive_layers_fold_and_detail_attributes_remain_available(self):
         runtime = Path(__file__).resolve().parents[1] / ".runtime/tmp"
         runtime.mkdir(parents=True, exist_ok=True)

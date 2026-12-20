@@ -14,7 +14,7 @@ import { lookupScenarioDistrict } from "./scenario/scenario_districts.js";
 
 const hierarchyIndexes = new WeakMap();
 const originalParcelIndexes = new WeakMap();
-const blankCountryIndexes = new WeakMap();
+const geographyIndexes = new WeakMap();
 const blankHierarchies = new WeakMap();
 const fullFeatureIndexes = new WeakMap();
 
@@ -65,7 +65,7 @@ export function getQuickFillHierarchy(state) {
     const labelsZh = { ...base.labels_zh };
     for (const [key, group] of Object.entries(additions)) {
       if (!Array.isArray(group?.feature_ids) || (!groups[key] && !group.label)) continue;
-      groups[key] = [...(groups[key] || []), ...group.feature_ids];
+      groups[key] = [...new Set([...(groups[key] || []), ...group.feature_ids])];
       if (group.label) labels[key] = group.label;
       if (group.label_zh) labelsZh[key] = group.label_zh;
     }
@@ -75,7 +75,7 @@ export function getQuickFillHierarchy(state) {
 }
 
 export function getQuickFillHierarchyIndex(payload) {
-  if (!payload || typeof payload !== "object") return { countries: new Map() };
+  if (!payload || typeof payload !== "object") return { countries: new Map(), unavailableParentIds: new Set() };
   if (hierarchyIndexes.has(payload)) return hierarchyIndexes.get(payload);
   const countries = new Map();
   const ensureCountry = (countryCode) => {
@@ -90,6 +90,7 @@ export function getQuickFillHierarchyIndex(payload) {
   for (const [countryCode, spec] of Object.entries(payload.quick_fill?.countries || {})) {
     const country = ensureCountry(code(countryCode));
     country.noParent = spec.parent_available === false;
+    country.countryFallback = spec.country_fallback !== false;
     country.defaultLevel = text(spec.default_level) || "parent";
     for (const [levelId, raw] of Object.entries(spec.levels || {})) {
       const level = newLevel(text(raw.label) || levelId, text(raw.status) || "complete");
@@ -122,19 +123,19 @@ export function getQuickFillHierarchyIndex(payload) {
       country.levels.set(levelId, level);
     }
   }
-  const result = { countries };
+  const result = { countries, unavailableParentIds: new Set(payload.quick_fill?.no_parent_feature_ids || []) };
   hierarchyIndexes.set(payload, result);
   return result;
 }
 
-// Blank maps deliberately omit country and admin properties. A projected
-// hierarchy can still identify the geographic grouping of an exact member.
-// This lookup never assigns ownership or changes the country paint scope.
+// A projected hierarchy identifies a parcel's geography even when a
+// scenario replaces cntr_code with its historical owner (or omits it on
+// the blank map). Ownership and country-fill scope are resolved separately.
 export function getQuickFillGeography(state, id, fallback) {
-  if (!id || state.mapSemanticMode !== "blank") return fallback;
+  if (!id) return fallback;
   const hierarchy = getQuickFillHierarchy(state);
   if (!hierarchy || typeof hierarchy !== "object") return fallback;
-  if (!blankCountryIndexes.has(hierarchy)) {
+  if (!geographyIndexes.has(hierarchy)) {
     const byFeature = new Map();
     for (const [country, { levels }] of getQuickFillHierarchyIndex(hierarchy).countries) {
       for (const level of levels.values()) {
@@ -144,9 +145,10 @@ export function getQuickFillGeography(state, id, fallback) {
         }
       }
     }
-    blankCountryIndexes.set(hierarchy, byFeature);
+    geographyIndexes.set(hierarchy, byFeature);
   }
-  return blankCountryIndexes.get(hierarchy).get(id) ?? fallback;
+  const sourceCode = code(state.landIndex?.get(id)?.properties?.source_geo_iso2);
+  return geographyIndexes.get(hierarchy).get(id) ?? (sourceCode || fallback);
 }
 
 // Split manifests list final leaves at every depth. The largest containing
@@ -309,7 +311,7 @@ export function createQuickFillHierarchyResolver(state, {
     const districtScenario = text(state.scenarioDistrictGroupsData?.scenario_id);
     if (scenario && districtScenario && districtScenario !== scenario) return result("stale_scenario", metadata);
     if (scenario && scope === "parent") {
-      const match = lookupScenarioDistrict(state, id, countryCode, metadata.ownerTag);
+      const match = lookupScenarioDistrict(state, id, getQuickFillGeography(state, id, countryCode), metadata.ownerTag);
       if (match) {
         const context = { ...metadata, level: "scenario_district" };
         if (!match.district) return result(match.status, context);
@@ -322,8 +324,13 @@ export function createQuickFillHierarchyResolver(state, {
     }
     const hierarchy = getQuickFillHierarchy(state);
     const geography = getQuickFillGeography(state, id, countryCode);
-    const country = getQuickFillHierarchyIndex(hierarchy).countries.get(geography);
+    const hierarchyIndex = getQuickFillHierarchyIndex(hierarchy);
+    const country = hierarchyIndex.countries.get(geography);
     metadata.countryCode = geography;
+    if ((scope === "parent" || scope === "level:parent") && hierarchyIndex.unavailableParentIds.has(id)) {
+      if (scope === "parent" && getOriginalParcel(state, id)) return original();
+      return result("no_parent_level", { ...metadata, countryFallback: false });
+    }
     // Keep a direct district (such as divided South Jutland) ahead of a
     // wider statistical region. Both remain available as explicit choices.
     const defaultLevel = country?.levels.get("admin1")?.byFeature.has(id) ? "admin1" : country?.defaultLevel;
@@ -335,6 +342,11 @@ export function createQuickFillHierarchyResolver(state, {
     if (level) {
       const parentKey = country.levels.get("parent")?.byFeature.get(id);
       if (level.blockedParents.has(parentKey)) return result("incomplete_group", { ...metadata, level: levelId });
+      if (levelId === "nuts2" && parentKey && level.unmapped.has(id) && !level.byFeature.has(id)) {
+        return scope === "parent"
+          ? resolveLevel(country.levels.get("parent"), id, feature, { ...metadata, level: "parent" })
+          : result("unsupported_level", { ...metadata, level: levelId });
+      }
       if (scope === "parent" && level.status === "complete" && !level.byFeature.has(id) && !level.unmapped.has(id)) {
         // Overlay parcels can retain an administrative parent outside the
         // default statistical level (e.g. Greek admin-1 and NUTS-3 layers).
@@ -346,7 +358,10 @@ export function createQuickFillHierarchyResolver(state, {
       return resolveLevel(level, id, feature, { ...metadata, level: levelId });
     }
     if (scope.startsWith("level:")) return result("unsupported_level", { ...metadata, level: levelId });
-    if (country?.noParent) return result("no_parent_level", metadata);
+    if (country?.noParent) {
+      if (getOriginalParcel(state, id)) return original();
+      return result("no_parent_level", { ...metadata, countryFallback: country.countryFallback !== false });
+    }
     if (hierarchy == null) return result("loading", metadata);
 
     // Legacy direct attributes remain supported, independently of border visibility.

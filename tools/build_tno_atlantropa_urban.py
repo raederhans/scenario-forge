@@ -14,7 +14,8 @@ shoreline, ports on the final shoreline and a few near-shore inland towns.
 The interior of the large salt flats stays empty.
 
 Identical inputs and seed produce byte-identical output; nothing time-based
-is written.
+is written. For a reviewed layout whose host boundaries have changed,
+--refresh-existing clips the existing patches while preserving their IDs.
 """
 from __future__ import annotations
 
@@ -69,6 +70,7 @@ MIN_PIECE_KM2 = 3.0
 MIN_KEPT_SHARE = 0.55
 EDGE_INSET_KM = 0.02            # keeps rounded coordinates inside the mask
 COORD_PRECISION = 4
+REFRESH_EDGE_TOLERANCE_DEG = 2e-4  # accommodates the published coordinate precision
 
 
 def load_json(path: Path):
@@ -427,9 +429,63 @@ def serialize(collection):
     return json.dumps(collection, ensure_ascii=False, separators=(",", ":"))
 
 
-def write_overlays(output_path=DEFAULT_OUTPUT, **kwargs):
-    collection, report = build_overlays(**kwargs)
+def refresh_overlays(collection, layers, old_land):
+    """Keep reviewed settlement positions/IDs when a source boundary changes.
+
+    Only a patch outside its host's exposed dry land beyond coordinate
+    rounding tolerance is clipped. A vanished or substantially changed patch
+    requires a new settlement review because geography refers to these IDs.
+    """
+    hosts = {feature_id: geometry for feature_id, _, geometry in layers["land"]}
+    blocked = unary_union([geometry for _, _, geometry in layers["shoal"] + layers["water"]])
+    forward = Transformer.from_crs("EPSG:4326", LAEA, always_xy=True)
+    masks = {}
+    changed_ids = []
+    features = []
+    for feature in collection["features"]:
+        props = feature["properties"]
+        feature_id, host_id = props["id"], props["country_owner_id"]
+        if host_id not in hosts:
+            raise ValueError(f"Urban patch {feature_id} has no land host {host_id}")
+        if host_id not in masks:
+            mask = polygonal(hosts[host_id].difference(old_land).difference(blocked))
+            masks[host_id] = (mask, mask.buffer(REFRESH_EDGE_TOLERANCE_DEG))
+        mask, tolerance = masks[host_id]
+        geometry = shape(feature["geometry"])
+        if not geometry.is_valid or geometry.is_empty:
+            raise ValueError(f"Invalid reviewed urban patch {feature_id}")
+        if tolerance.covers(geometry):
+            features.append(feature)
+            continue
+
+        clipped = polygonal(geometry.intersection(mask.buffer(-REFRESH_EDGE_TOLERANCE_DEG)))
+        clipped_area = to_local(clipped, forward).area if not clipped.is_empty else 0.0
+        if clipped_area < MIN_PIECE_KM2 or clipped_area < MIN_KEPT_SHARE * to_local(geometry, forward).area:
+            raise ValueError(f"Urban patch {feature_id} requires settlement relocation review")
+        encoded = encode_geometry(clipped)
+        revised = shape(encoded)
+        if not revised.is_valid or revised.is_empty or not tolerance.covers(revised):
+            raise ValueError(f"Cannot safely clip and round urban patch {feature_id}")
+        features.append({
+            **feature,
+            "properties": {**props, "area_sqkm": round(to_local(revised, forward).area, 3)},
+            "geometry": encoded,
+        })
+        changed_ids.append(feature_id)
+    return {**collection, "features": features}, {"feature_count": len(features), "changed_ids": changed_ids}
+
+
+def write_overlays(output_path=DEFAULT_OUTPUT, *, refresh_existing=False, **kwargs):
     output_path = Path(output_path)
+    if refresh_existing:
+        layers, old_land, _, _ = load_inputs(
+            kwargs.get("atlantropa_path", DEFAULT_ATLANTROPA),
+            kwargs.get("old_land_path", DEFAULT_OLD_LAND),
+            kwargs.get("urban_path", DEFAULT_URBAN),
+        )
+        collection, report = refresh_overlays(load_json(output_path), layers, old_land)
+    else:
+        collection, report = build_overlays(**kwargs)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(serialize(collection), encoding="utf-8", newline="\n")
     return report
@@ -443,9 +499,12 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--coverage", type=float, default=DEFAULT_COVERAGE)
+    parser.add_argument("--refresh-existing", action="store_true",
+                        help="Clip the reviewed output in place, preserving settlement IDs")
     args = parser.parse_args()
     report = write_overlays(args.output, atlantropa_path=args.atlantropa, old_land_path=args.old_land,
-                            urban_path=args.urban, seed=args.seed, coverage=args.coverage)
+                            urban_path=args.urban, seed=args.seed, coverage=args.coverage,
+                            refresh_existing=args.refresh_existing)
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 

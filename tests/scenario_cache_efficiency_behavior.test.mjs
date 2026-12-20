@@ -10,7 +10,7 @@ test("texture pressure trims the oldest inactive bundle only after the switch, t
   const state = { activeScenarioId: "current", scenarioBundleCacheById: cache, scenarioApplyInFlight: true };
   let pressure = true;
   const controller = createScenarioBundleRuntimeController({
-    state, normalizeScenarioId: id => id, underMemoryPressure: () => pressure,
+    state, normalizeScenarioId: id => id, underMemoryPressure: () => pressure, constrainedDevice: () => false,
   });
   controller.trimScenarioBundleCaches();
   assert.deepEqual(Object.keys(cache), ["first", "recent", "current"]);
@@ -29,6 +29,25 @@ test("texture pressure trims the oldest inactive bundle only after the switch, t
   delete cache.recent.chunkPayloadPromisesById;
   controller.trimScenarioBundleCaches();
   assert.deepEqual(Object.keys(cache), ["current", "next"]);
+});
+
+test("low-memory devices release idle scenes after commit while protecting rollback and pending work", () => {
+  const live = { runtimeTopologyPayload: { arcs: [[1, 2]] } };
+  const cache = {
+    old: live, current: {}, loading: { chunkPayloadPromisesById: { a: Promise.resolve() } },
+  };
+  const state = { activeScenarioId: "current", scenarioBundleCacheById: cache, scenarioApplyInFlight: true };
+  const runtime = createScenarioBundleRuntimeController({
+    state, normalizeScenarioId: id => id, underMemoryPressure: () => false, constrainedDevice: () => true,
+  });
+  runtime.trimScenarioBundleCaches();
+  assert.equal(cache.old, live);
+  state.scenarioApplyInFlight = false;
+  runtime.trimScenarioBundleCaches();
+  assert.deepEqual(Object.keys(cache), ["current", "loading"]);
+  delete cache.loading.chunkPayloadPromisesById.a;
+  runtime.trimScenarioBundleCaches();
+  assert.deepEqual(Object.keys(cache), ["current"]);
 });
 
 test("actual rollback capture isolates topology coordinates from active state", () => {

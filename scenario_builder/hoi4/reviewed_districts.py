@@ -401,8 +401,9 @@ LOCAL_PARTS = {
 MEMEL = {"LT023__SPLIT_MEMEL", "LT027__SPLIT_POGEGEN"}
 
 
-def reviewed_assignments(owners, properties, data_dir: Path):
+def reviewed_assignments(owners, properties, data_dir: Path, *, excluded_feature_ids=frozenset()):
     """Return only reviewed parcel IDs; keep every other generated assignment."""
+    owners = {fid: tag for fid, tag in owners.items() if fid not in excluded_feature_ids}
     merged = load_feature_merge_members(data_dir)
     hierarchy = json.loads((data_dir / "hierarchy.json").read_text(encoding="utf-8"))
     konigsberg = set(hierarchy["groups"]["RU_Kaliningrad"]) | {"RU_MRG_742985642ff9"}
@@ -471,8 +472,8 @@ def district_order(key):
     return (0, int(key[6:])) if key.startswith("state_") else (1, key)
 
 
-def apply_reviewed_districts(payload, owners, properties, data_dir: Path):
-    assignments = reviewed_assignments(owners, properties, data_dir)
+def apply_reviewed_districts(payload, owners, properties, data_dir: Path, *, excluded_feature_ids=frozenset()):
+    assignments = reviewed_assignments(owners, properties, data_dir, excluded_feature_ids=excluded_feature_ids)
     by_tag = defaultdict(dict)
     for fid, key in assignments.items():
         by_tag[owners[fid]][fid] = key
@@ -480,7 +481,7 @@ def apply_reviewed_districts(payload, owners, properties, data_dir: Path):
         districts = payload["tags"].get(tag, {}).get("districts", {})
         records = {key: {**row, "feature_ids": []} for key, row in districts.items()}
         previous = {fid: key for key, row in districts.items() for fid in row["feature_ids"]}
-        for fid in sorted(f for f, owner in owners.items() if owner == tag):
+        for fid in sorted(f for f, owner in owners.items() if owner == tag and f not in excluded_feature_ids):
             if fid not in replacements:
                 records[previous[fid]]["feature_ids"].append(fid)
                 continue

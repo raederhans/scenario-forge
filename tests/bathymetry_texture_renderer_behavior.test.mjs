@@ -98,6 +98,53 @@ test('detail interpolates across ordinary tile boundaries', () => {
   assert.deepEqual(rgba(at(0, 0, { source, detail: true })), colorOf(120));
 });
 
+test('flat and sloped pixels retain the reference soft shading and contour colors', () => {
+  const projection = d3.geoEqualEarth().scale(10).translate([0, 0]);
+  const [px, py] = projection([10, 5]);
+  const maxDepth = 11000;
+  const strength = .12, exaggeration = 4, contourStrength = .7;
+  for (const overview of [image(8, 4, 128), image(8, 4, Array.from({ length: 32 },
+    (_, i) => 30 + i % 8 * 23 + Math.floor(i / 8) * 15))]) {
+    const depthAt = (dx, dy) => {
+      const [lon, lat] = projection.invert([px + dx, py + dy]);
+      const x = (lon + 180) / 360 * overview.width - .5;
+      const y = (90 - lat) / 180 * overview.height - .5;
+      const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+      const get = (xx, yy) => overview.data[Math.max(0, Math.min(overview.height - 1, yy)) * overview.width
+        + ((xx % overview.width) + overview.width) % overview.width];
+      const v = (get(ix, iy) * (1 - fx) + get(ix + 1, iy) * fx) * (1 - fy)
+        + (get(ix, iy + 1) * (1 - fx) + get(ix + 1, iy + 1) * fx) * fy;
+      return decodeBathymetryDepth(v, { max_depth_m: maxDepth });
+    };
+    const depth = depthAt(0, 0), left = depthAt(-1, 0), right = depthAt(1, 0);
+    const top = depthAt(0, -1), bottom = depthAt(0, 1);
+    const tone = depthToToneIndex(depth) * 4;
+    const base = [...ramp.slice(tone, tone + 3)];
+    for (const preset of ['bathymetry_soft', 'bathymetry_contours']) {
+      const colors = base.slice();
+      if (preset === 'bathymetry_soft') {
+        const dx = (Math.sqrt(right) - Math.sqrt(left)) * .5 * exaggeration;
+        const dy = (Math.sqrt(bottom) - Math.sqrt(top)) * .5 * exaggeration;
+        const light = (.5 * dx + .5 * dy + Math.SQRT1_2) / Math.hypot(dx, dy, 1);
+        const brightness = 1 + Math.max(-strength, Math.min(strength, light - Math.SQRT1_2));
+        // Top-left Bayer entry is zero.
+        for (let c = 0; c < 3; c++) colors[c] = colors[c] * brightness + (.5 / 16 - .5);
+      } else {
+        const derivative = Math.max(1e-6, (Math.abs(right - left) + Math.abs(bottom - top)) * .5);
+        for (const threshold of [200, 1000, 2000, 4000]) {
+          const alpha = Math.max(0, 1 - Math.abs(depth - threshold) / derivative) * contourStrength;
+          const contour = depthToToneIndex(threshold) * 4;
+          for (let c = 0; c < 3; c++) colors[c] += (ramp[contour + c] * .65 - colors[c]) * alpha;
+        }
+      }
+      const expected = [...Uint8ClampedArray.from(colors.map(Math.round)), 255];
+      const actual = at(10, 5, { source: sourceOf(overview), preset, contourStrength,
+        hillshadeStrength: strength, hillshadeExaggeration: exaggeration });
+      assert.deepEqual(rgba(actual), expected);
+    }
+  }
+});
+
 test('incremental CPU shading yields between rows and publishes the entire resized image atomically', t => {
   let time = 0;
   t.mock.method(performance, 'now', () => ++time);

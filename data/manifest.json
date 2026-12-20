@@ -2,15 +2,15 @@
   "generated_at": "2026-10-01T02:49:46.447775+00:00",
   "outputs": {
     "city_aliases.json": {
-      "alias_count": 189255,
-      "ambiguous_alias_count": 3935,
+      "alias_count": 189390,
+      "ambiguous_alias_count": 3948,
       "artifact_class": "publish",
       "description": "City alias lookup generated from world city build outputs.",
-      "entry_count": 21338,
+      "entry_count": 21348,
       "owner": "init_map_data.world_cities",
       "role": "city_aliases",
-      "sha256": "22e6ab8d30d5339cbb56571c8a2d939b9abf2bbb8ff98d16e937fc42d258634f",
-      "size_bytes": 30198721,
+      "sha256": "bd4a3e086c1d72ad5e9ac870cc8d74b72a2840b361160c7aa57dfc57848e23ae",
+      "size_bytes": 30217358,
       "type": "city_aliases"
     },
     "city_lights/modern_source_descriptor.json": {
@@ -35,8 +35,8 @@
       "size_bytes": 18561
     },
     "europe_topology.json": {
-      "arc_count": 296827,
-      "arc_point_count": 1538874,
+      "arc_count": 256561,
+      "arc_point_count": 1733025,
       "artifact_class": "derived",
       "description": "Primary political topology emitted by the coarse GIS pipeline.",
       "has_computed_neighbors": true,
@@ -55,9 +55,9 @@
       "raw_world_bounds_geometries": 0,
       "role": "primary_topology",
       "schema_ref": "schema://topology/political_bundle_v1",
-      "sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
+      "sha256": "5df552897b78c0256dab4b916359621fa5d003e81e55165a8f1e3000c1a98851",
       "simplification": "coarse_publish_v1",
-      "size_bytes": 21884375,
+      "size_bytes": 22322053,
       "target_zoom_range": [
         0,
         1.7
@@ -96,8 +96,8 @@
       "world_bounds_geometries": 1
     },
     "europe_topology.na_v2.json": {
-      "arc_count": 438905,
-      "arc_point_count": 2031289,
+      "arc_count": 393026,
+      "arc_point_count": 2247715,
       "artifact_class": "derived",
       "description": "Current detail political topology used for runtime enrichment.",
       "has_computed_neighbors": true,
@@ -112,23 +112,23 @@
         "water_regions"
       ],
       "owner": "init_map_data.detail_topology",
-      "political_geometries": 21281,
-      "raw_world_bounds_geometries": 18,
+      "political_geometries": 21726,
+      "raw_world_bounds_geometries": 19,
       "role": "detail_topology_na_v2",
       "schema_ref": "schema://topology/detail_political_bundle_v2",
-      "sha256": "c06ed3ad973e86c67effb2f7ee2a40648bec01d1996071bff48d644b1e8eb707",
+      "sha256": "a3065ba71bd4e298309114dc8637bc34066d57d2cac329c175126a5229374156",
       "simplification": "detail_publish_v2",
-      "size_bytes": 92104853,
+      "size_bytes": 99481657,
       "target_zoom_range": [
         1.7,
         20
       ],
       "type": "topology",
-      "world_bounds_geometries": 11
+      "world_bounds_geometries": 13
     },
     "europe_topology.runtime_political_v1.json": {
-      "arc_count": 164562,
-      "arc_point_count": 677874,
+      "arc_count": 162512,
+      "arc_point_count": 705787,
       "artifact_class": "publish",
       "description": "Unified runtime political topology consumed by the app and scenarios.",
       "has_computed_neighbors": true,
@@ -136,19 +136,19 @@
         "political"
       ],
       "owner": "init_map_data.runtime_political_topology",
-      "political_geometries": 22185,
-      "raw_world_bounds_geometries": 427,
+      "political_geometries": 22612,
+      "raw_world_bounds_geometries": 265,
       "role": "runtime_political_topology",
       "schema_ref": "schema://topology/runtime_political_v1",
-      "sha256": "2cef5406a2fdca5c321a8e9569a6c21bed8ac7a7c3bd93d843ef7b1adc984455",
+      "sha256": "571aa7275c806ff16924e20c1511eaf7c4a9fa5178fed9d0b83530542285084b",
       "simplification": "runtime_projection_v1",
-      "size_bytes": 34428240,
+      "size_bytes": 35490167,
       "target_zoom_range": [
         1.7,
         20
       ],
       "type": "topology",
-      "world_bounds_geometries": 140
+      "world_bounds_geometries": 98
     },
     "geo_aliases.json": {
       "alias_count": 50303,
@@ -307,13 +307,13 @@
     },
     "hierarchy.json": {
       "artifact_class": "publish",
-      "child_count": 8945,
+      "child_count": 8942,
       "description": "Hierarchy and grouping data consumed by scenario and inspector flows.",
-      "group_count": 1548,
+      "group_count": 1551,
       "owner": "init_map_data.hierarchy_locales",
       "role": "hierarchy",
-      "sha256": "170a7ba69a779ee122e642849b419874dea0c4436ae448508d1edfd1506cbba3",
-      "size_bytes": 637160,
+      "sha256": "23fe4c6802686675a4e86f38d5b4abeda0cf32bdce0c4749ed49a2468a1820a0",
+      "size_bytes": 893287,
       "type": "hierarchy"
     },
     "js/core/city_lights_historical_1930_asset.js": {
@@ -360,11 +360,11 @@
     "locales.json": {
       "artifact_class": "publish",
       "description": "Published locale bundle for UI and geo labels.",
-      "geo_entry_count": 73431,
+      "geo_entry_count": 73435,
       "owner": "init_map_data.hierarchy_locales",
       "role": "locales",
-      "sha256": "9e0b6f0ed6591da3e58ae34d23f486718ae343bcf7a2574a9fdcb861976fdd1e",
-      "size_bytes": 8685710,
+      "sha256": "cd2fa30ecf2026eeaf6fef07c0a52f06f0bc13901fe2bb02f8ce355628e07135",
+      "size_bytes": 8686176,
       "type": "locales",
       "ui_entry_count": 3625
     },
@@ -614,8 +614,8 @@
       "owner": "quick_fill_hierarchy",
       "role": "quick_fill_prefecture_crosswalk",
       "schema_ref": "schema://quick_fill/prefecture_crosswalk/v1",
-      "sha256": "ac42ea79fe06441799f8fd73534a44d94a7fe603f8aa1213cfdd158d8b04b6db",
-      "size_bytes": 143930,
+      "sha256": "da1909c2209383d19959b072e1c992e558986db10ee19bb94399534e9f52e854",
+      "size_bytes": 143795,
       "type": "json"
     },
     "quick_fill/reference/china-pca-2017.json": {
@@ -848,15 +848,15 @@
     },
     "world_cities.geojson": {
       "artifact_class": "publish",
-      "attached_feature_count": 21242,
+      "attached_feature_count": 21320,
       "attached_urban_count": 8107,
-      "country_capital_count": 233,
+      "country_capital_count": 243,
       "description": "Published world city dataset with stable feature links.",
-      "feature_count": 21338,
+      "feature_count": 21348,
       "owner": "init_map_data.world_cities",
       "role": "world_cities",
-      "sha256": "80cdb1b94e121c109f4d1f95fd5e663c470781b36c7609b2fd3f86844a0a34ef",
-      "size_bytes": 22922207,
+      "sha256": "2f15741bcf91b6fd9a9c52ca91e03058166b83fd27e6bd89d39d18896ce62403",
+      "size_bytes": 22936689,
       "type": "world_cities"
     },
     "thematic_layers/source_recipes/undp_hdi_v1.manual.json": {
@@ -965,8 +965,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_manifest.schema.json",
-      "size_bytes": 188766,
-      "sha256": "adcd5b807a815592e96647d43fbdc32a77d1968dec0e795661c7c859697222da",
+      "size_bytes": 187828,
+      "sha256": "1d01d68241f6401cd71f8519f116541122b17db0e698ece86264f34616bbce1e",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/overview.json": {
@@ -985,8 +985,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3677573,
-      "sha256": "975a14dccd4c780613d0f7c85a58f8d03ca90fa84f5810b7b5db62e578c1acb9",
+      "size_bytes": 3839597,
+      "sha256": "b24ad4433d7d3d4b093207bab1b3ad704d750cb1d2f9fdbdf3e8db86c1f380be",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1936.json": {
@@ -995,8 +995,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4367660,
-      "sha256": "fd34e92bf632e6a2cabded06723f124d26c56b672087e587a826d4dc9b7bf59e",
+      "size_bytes": 4457034,
+      "sha256": "2ab0982989cc8fdba956f0c9855528d23312b25270431daff26b2cc83025bdeb",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/hoi4_1939.json": {
@@ -1005,8 +1005,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 4368103,
-      "sha256": "b47076e10f67c3ac4c072727577a030172c36ea07653e5b22737cd1cb5f275a2",
+      "size_bytes": 4457651,
+      "sha256": "b7303d2c375a2773b31e39ecc7b2ed092a0fe2928820d17f468dbb49a65da060",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/features/tno_1962.json": {
@@ -1015,8 +1015,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "map_builder/schemas/population_spatial_features.schema.json",
-      "size_bytes": 3150633,
-      "sha256": "d70a18f71057e15e544bc8c49351f245cb34be6ee120d5816e01d03a9d9ba0e8",
+      "size_bytes": 3332725,
+      "sha256": "a85897d2232bba5d674eaad999db1b535ca6794d115c7727787ac5e4f914d294",
       "description": "GHSL 2020 spatial population. Full feature statistics; lazy count-conserving heatmap tiles."
     },
     "thematic_layers/population/ghsl_population_2020_v1/tiles/r384_c1152.json": {
@@ -7785,8 +7785,8 @@
       "artifact_class": "publish",
       "owner": "population_spatial",
       "schema_ref": "schema://json/object/v1",
-      "size_bytes": 6787056,
-      "sha256": "3f27e728c58b6ce3b5ad5ff7980971b45eecbdc26cc54059e54a6d4ceba5ca85"
+      "size_bytes": 6684785,
+      "sha256": "38bf1dc4efb20f5644c77a7ab95104c1ca23b0b56203b01ad352eb817aac836d"
     },
     "thematic_layers/population/ghsl_population_2020_v1/source_ledger.json": {
       "role": "population_spatial_provenance",
@@ -17220,5 +17220,82 @@
       "population_wdi_population_v1": "thematic_layer:population_wdi_population_v1"
     }
   },
-  "version": 1
+  "version": 1,
+  "parcel_attribution": {
+    "adaptations": "Selected boundaries have been simplified, regrouped and fitted to the map. Scenario territories and historical interpretations are independent of the source publishers.",
+    "licenses": {
+      "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+      "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+      "CC BY 3.0 IGO": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "Statistics Canada Open Licence": "https://www.statcan.gc.ca/en/reference/licence"
+    },
+    "sources": {
+      "ABS_SA3": {
+        "credit": "Australian Bureau of Statistics, ASGS Edition 3, 2021, CC BY 4.0",
+        "source": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA3_2021_AUST_SHP_GDA94.zip"
+      },
+      "ABS_SA4": {
+        "credit": "Australian Bureau of Statistics, ASGS Edition 3, 2021, CC BY 4.0",
+        "source": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA4_2021_AUST_SHP_GDA94.zip"
+      },
+      "US_CENSUS": {
+        "credit": "US Census Bureau 2024 Cartographic Boundary Files, county 1:500,000, public domain",
+        "source": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+      },
+      "IBGE": {
+        "credit": "IBGE, Rio de Janeiro, Regiões Geográficas Intermediárias, Malha Municipal 2022",
+        "source": "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_municipais/municipio_2022/Brasil/BR/BR_RG_Intermediarias_2022.zip"
+      },
+      "MLI": {
+        "credit": "DNCT - Direction Nationale des Colelctivités Territorielles, DNP - Direction Nationale de la Population, United Nations Office for the Coordination of Humanitarian Affairs, Mali, 2017, Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MLI/ADM2/geoBoundaries-MLI-ADM2_simplified.geojson"
+      },
+      "NER": {
+        "credit": "geoBoundaries, City Population, 2018, Creative Commons Attribution 3.0 License",
+        "source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NER/ADM2/geoBoundaries-NER-ADM2_simplified.geojson"
+      },
+      "MNG": {
+        "credit": "National Statistical Office of Mongolia, OCHA ROAP, 2021, Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+        "source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MNG/ADM2/geoBoundaries-MNG-ADM2_simplified.geojson"
+      },
+      "STATCAN_CD": {
+        "credit": "Statistics Canada, 2021 Census cartographic census division boundary files, Statistics Canada Open Licence",
+        "source": "https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcd_000b21a_e.zip"
+      },
+      "ALT_NE_ADM1": {
+        "credit": "Natural Earth 1:10m admin-1 states and provinces, public domain",
+        "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/"
+      },
+      "CUBA_NE_ADM1": {
+        "credit": "Natural Earth 1:10m admin-1 states and provinces, public domain",
+        "source": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/"
+      },
+      "COL": {
+        "credit": "Departamento Administrativo Nacional de Estadistica, Marco Geoestadístico Nacional, municipality boundaries (2020), via geoBoundaries gbOpen, Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/COL/ADM2/geoBoundaries-COL-ADM2.geojson"
+      },
+      "IDN": {
+        "credit": "Badan Pusat Statistik (BPS - Statistics Indonesia), World Food Programme, OCHA ROAP, 2020, via geoBoundaries, Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+        "source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM2/geoBoundaries-IDN-ADM2.geojson"
+      },
+      "HK": {
+        "credit": "District boundaries © Government of the Hong Kong Special Administrative Region, Home Affairs Department. Simplified and clipped to the mapped coastline.",
+        "source": "https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries",
+        "terms": "https://data.gov.hk/en/terms-and-conditions"
+      },
+      "land": {
+        "credit": "Natural Earth 1:10m land, islands and named geography, public domain",
+        "source": "https://www.naturalearthdata.com/"
+      },
+      "names": {
+        "credit": "GeoNames. Selected places, modified positions and translated names. CC BY 4.0.",
+        "source": "https://www.geonames.org/export/"
+      },
+      "historical_checks": {
+        "credit": "Instytut Historii PAN, Atlas Fontium. Tomasz Panecki, Polska – województwa (ok. 1934) and Atlas Polski Niepodległej, powiaty (1931). Historical boundary checks, CC BY 4.0.",
+        "source": "https://data.atlasfontium.pl/layers/geonode:a__1934_rp_wojewodztwa/metadata_detail",
+        "counties": "https://data.atlasfontium.pl/layers/geonode:p_19310/metadata_detail"
+      }
+    }
+  }
 }

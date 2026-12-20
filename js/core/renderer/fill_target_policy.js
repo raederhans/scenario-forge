@@ -81,7 +81,7 @@ export function createFillTargetPolicy(runtimeState, {
     if (!isBatchFillDoubleClickBaseEligible({ id: featureId }, feature)) return null;
     let resolution = resolveQuickFillPlan(feature, featureId, requestedScope, seedColor, originalSeed);
     let fallbackToCountry = false;
-    if (requestedScope === "parent" && resolution.status === "no_parent_level") {
+    if (requestedScope === "parent" && resolution.status === "no_parent_level" && resolution.countryFallback !== false) {
       resolution = resolveQuickFillPlan(feature, featureId, "country");
       fallbackToCountry = true;
     }

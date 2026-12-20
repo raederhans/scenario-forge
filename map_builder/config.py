@@ -600,7 +600,7 @@ GLOBAL_BASIC_NE_COUNTRY_RULES.update(
                 {
                     "source_id": "AU__2",
                     "target_id": "AU_REMOTE_INDIAN_OCEAN_TERRITORIES",
-                    "target_name": "Indian Ocean Territories",
+                    "target_name": "Christmas Island",
                     "detail_tier": "admin0_passthrough",
                 },
             ],

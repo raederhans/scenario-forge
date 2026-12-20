@@ -60,16 +60,18 @@ const publishedRuntimeAssetsPlugin = (appRoot) => ({
       const published = JSON.parse(await fs.promises.readFile(publishedPath, "utf8"));
       if (name === "CATALOG.json") {
         const bySourceUrl = new Map(published.entries
-          .filter((entry) => entry.role === "population_spatial_tile")
-          .map((entry) => [entry.url.replace(/\.gz$/, ""), entry]));
-        source.entries = source.entries.map((entry) => entry.role === "population_spatial_tile"
-          ? bySourceUrl.get(entry.url) : entry);
+          .filter((entry) => entry.url?.endsWith(".gz"))
+          .map((entry) => [entry.url.slice(0, -3), entry]));
+        source.entries = source.entries.map((entry) => bySourceUrl.get(entry.url) ?? entry);
       } else {
         // The shared geometry URLs are generated after the source registry
         // is checked in. Ship the same verified choices as the raw modules.
         if (published.topology_delivery_v2) source.topology_delivery_v2 = published.topology_delivery_v2;
+        if (published.gzip_json_urls) source.gzip_json_urls = published.gzip_json_urls;
         for (const [key, asset] of Object.entries(source.assets)) {
-          if (asset.role === "population_spatial_tile") source.assets[key] = published.assets[key];
+          if (published.assets[key]?.url === asset.url + ".gz") {
+            source.assets[key] = published.assets[key];
+          }
         }
       }
       return { contents: JSON.stringify(source), loader: "json" };

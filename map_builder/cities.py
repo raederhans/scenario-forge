@@ -4868,6 +4868,17 @@ def _load_geonames_source(zip_path: Path | None = None) -> pd.DataFrame:
     return load_geonames_frame(Path(zip_path))
 
 
+# These island capitals are below the general population cut and have no
+# matching national seat in the Natural Earth places used by the map.
+SMALL_ISLAND_SEATS = {
+    "AI": ("3573374", "瓦利"), "MF": ("3578851", "马里戈"),
+    "MS": ("3578069", "普利茅斯"), "NU": ("4036284", "阿洛菲"),
+    "PW": ("8063361", "恩吉鲁穆德"), "SX": ("3513392", "菲利普斯堡"),
+    "VG": ("3577430", "罗德城"), "WF": ("4034821", "马塔乌图"),
+    "BL": ("3579132", "古斯塔维亚"), "NR": ("7626461", "亚伦"),
+}
+
+
 def _normalize_geonames(frame: pd.DataFrame) -> gpd.GeoDataFrame:
     rows: list[dict[str, object]] = []
     for raw in frame.to_dict(orient="records"):
@@ -4875,12 +4886,20 @@ def _normalize_geonames(frame: pd.DataFrame) -> gpd.GeoDataFrame:
         if not re.fullmatch(r"[A-Z]{2}", country_code):
             continue
         population = _safe_int(raw.get("population"))
-        if population < cfg.WORLD_CITY_MIN_POPULATION:
+        seat = SMALL_ISLAND_SEATS.get(country_code)
+        is_seat = (seat and _clean_text(raw.get("geonameid")) == seat[0]
+                   and _clean_text(raw.get("feature_code")) == "PPLC")
+        if population < cfg.WORLD_CITY_MIN_POPULATION and not is_seat:
             continue
         lon = _safe_float(raw.get("longitude"))
         lat = _safe_float(raw.get("latitude"))
         if lon is None or lat is None:
             continue
+        if is_seat and country_code == "NR" and (lon, lat) == (166.9252, -0.55085):
+            # The GeoNames point is 176 m offshore at map precision. Use the
+            # nearest point 90 m inside the Yaren administrative district
+            # (Natural Earth NRU-4983), the island's seat of government.
+            lon, lat = 166.92565, -0.54851
         primary_name = _clean_text(raw.get("name"))
         ascii_name = _clean_text(raw.get("asciiname")) or primary_name
         aliases = _trim_aliases(
@@ -4891,7 +4910,7 @@ def _normalize_geonames(frame: pd.DataFrame) -> gpd.GeoDataFrame:
         capital_kind = _capital_kind_from_geonames(_clean_text(raw.get("feature_code")))
         city_id = _build_city_id("geonames", _clean_text(raw.get("geonameid")))
         stable_key = _stable_key_for_city(city_id)
-        name_zh = _pick_zh_name(*aliases)
+        name_zh = seat[1] if is_seat else _pick_zh_name(*aliases)
         base_tier = _guess_base_tier(
             population=population,
             capital_kind=capital_kind,

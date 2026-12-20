@@ -927,7 +927,7 @@
         "DE_Schleswig_Holstein": {
           "district_id": "DE_Schleswig_Holstein",
           "name_en": "Schleswig-Holstein",
-          "name_zh": "石勒苏益格-荷尔斯泰因州",
+          "name_zh": "石勒苏益格-荷尔斯泰因",
           "feature_ids": [
             "DEF01",
             "DEF02",
@@ -942,7 +942,8 @@
             "DEF0D",
             "DEF0E",
             "DEF0F",
-            "DE_MRG_d67a0e4a728d"
+            "DE_MRG_d67a0e4a728d",
+            "DE_PRIMARY_GAP_5"
           ]
         },
         "DE_Th_ringen": {
@@ -960,13 +961,12 @@
     "RU": {
       "tag": "RU",
       "districts": {
-        "RU_Altai_Republic": {
-          "district_id": "RU_Altai_Republic",
-          "name_en": "Altai Republic",
-          "name_zh": "阿尔泰共和国",
+        "RU_Altai_Krai": {
+          "district_id": "RU_Altai_Krai",
+          "name_en": "Altai Krai",
+          "name_zh": "阿尔泰边疆区",
           "feature_ids": [
-            "RU_MRG_15896b05bf16",
-            "RU_MRG_51e20b70b273",
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI",
             "RU_MRG_6ef7b6b55892",
             "RU_MRG_7973a5d85acb__SPLIT_E",
             "RU_MRG_7973a5d85acb__SPLIT_W",
@@ -977,11 +977,9 @@
             "RU_MRG_bb708c825b11",
             "RU_MRG_d08f911f009a",
             "RU_RAY_50074027B10943489160103",
-            "RU_RAY_50074027B11056050899621",
             "RU_RAY_50074027B14040427045082",
             "RU_RAY_50074027B25917769136183",
             "RU_RAY_50074027B36701865492404",
-            "RU_RAY_50074027B36737161681879",
             "RU_RAY_50074027B48281585258812",
             "RU_RAY_50074027B55370730174848",
             "RU_RAY_50074027B59422198546785__SPLIT_NORTH",
@@ -989,11 +987,23 @@
             "RU_RAY_50074027B65962797819795",
             "RU_RAY_50074027B68599046641011",
             "RU_RAY_50074027B81632682072915",
-            "RU_RAY_50074027B92064145614684",
             "RU_RAY_50074027B92925758050684",
             "RU_RAY_50074027B93515874590251",
             "RU_RAY_50074027B95632257634540__SPLIT_E",
             "RU_RAY_50074027B95632257634540__SPLIT_W"
+          ]
+        },
+        "RU_Altai_Republic": {
+          "district_id": "RU_Altai_Republic",
+          "name_en": "Altai Republic",
+          "name_zh": "阿尔泰共和国",
+          "feature_ids": [
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC",
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST",
+            "RU_MRG_51e20b70b273",
+            "RU_RAY_50074027B11056050899621",
+            "RU_RAY_50074027B36737161681879",
+            "RU_RAY_50074027B92064145614684"
           ]
         },
         "RU_Amur": {
@@ -1028,6 +1038,9 @@
           "name_en": "Arkhangelsk",
           "name_zh": "阿尔汉格尔斯克州",
           "feature_ids": [
+            "ISLAND_NE_RUS_2354_36c9e2d94154",
+            "ISLAND_NE_RUS_2354_4f95aaef19fe",
+            "ISLAND_NE_RUS_2354_b5d60f3eb2c8",
             "RU_CITY_ARKHANGELSK",
             "RU_MRG_922c55593d31",
             "RU_RAY_50074027B19660495817530",
@@ -1046,7 +1059,9 @@
             "RU_RAY_50074027B65009722286705",
             "RU_RAY_50074027B66121314478788",
             "RU_RAY_50074027B66770935409727",
-            "RU_RAY_50074027B6686274683844",
+            "RU_RAY_50074027B6686274683844__SPLIT_FRANZ_JOSEF_LAND",
+            "RU_RAY_50074027B6686274683844__SPLIT_GEORGE_LAND",
+            "RU_RAY_50074027B6686274683844__SPLIT_PRIMORSKY_MAINLAND",
             "RU_RAY_50074027B68127795941955",
             "RU_RAY_50074027B71591309638211",
             "RU_RAY_50074027B84622469833682",
@@ -1152,9 +1167,16 @@
           "name_en": "Chukotka Autonomous Okrug",
           "name_zh": "楚科奇自治区",
           "feature_ids": [
-            "RU_RAY_50074027B50212076410442",
+            "ISLAND_NE_RUS_2321_3e898cab52e1",
+            "ISLAND_NE_RUS_2321_6323d9d673d2",
+            "RU_RAY_50074027B2401368915177",
+            "RU_RAY_50074027B3022028163112",
+            "RU_RAY_50074027B50212076410442__SPLIT_AYON",
+            "RU_RAY_50074027B50212076410442__SPLIT_PEVEK_MAINLAND",
             "RU_RAY_50074027B679557218720",
             "RU_RAY_50074027B74375992228315",
+            "RU_RAY_50074027B76144209526439__SPLIT_IULTINSKY_MAINLAND",
+            "RU_RAY_50074027B76144209526439__SPLIT_WRANGEL",
             "RU_RAY_50074027B8751485821395"
           ]
         },
@@ -1478,6 +1500,7 @@
           "name_en": "Kherson",
           "name_zh": "赫尔松",
           "feature_ids": [
+            "ISLAND_NE_UKR_4827_24a8cef92603",
             "UA_PRIMARY_GAP_1",
             "UA_RAY_74538382B21297633796285",
             "UA_RAY_74538382B32095344223749",
@@ -1598,6 +1621,9 @@
           "name_en": "Krasnoyarsk Krai",
           "name_zh": "克拉斯诺亚尔斯克边疆区",
           "feature_ids": [
+            "ISLAND_NE_RUS_2603_71c05a966b18",
+            "ISLAND_NE_RUS_2603_75ccc6f0912e",
+            "ISLAND_NE_RUS_2603_f42de119029d",
             "RU_MRG_3bd4e545064b",
             "RU_MRG_89888850a4dc",
             "RU_MRG_8e0791d514f6",
@@ -1610,6 +1636,8 @@
             "RU_MRG_d6355d5ae5b0__SPLIT_NW",
             "RU_MRG_d6355d5ae5b0__SPLIT_S",
             "RU_MRG_e16562b59fcc",
+            "RU_PRIMARY_GAP_38",
+            "RU_PRIMARY_GAP_73",
             "RU_RAY_50074027B15872482411826",
             "RU_RAY_50074027B23914902368646",
             "RU_RAY_50074027B27229100203359",
@@ -1624,7 +1652,11 @@
             "RU_RAY_50074027B5869388987158__SPLIT_S",
             "RU_RAY_50074027B59423174958471",
             "RU_RAY_50074027B64298708996780",
-            "RU_RAY_50074027B66849950652275",
+            "RU_RAY_50074027B66849950652275__SPLIT_BOLSHEVIK",
+            "RU_RAY_50074027B66849950652275__SPLIT_KOMSOMOLETS",
+            "RU_RAY_50074027B66849950652275__SPLIT_OCTOBER_REVOLUTION",
+            "RU_RAY_50074027B66849950652275__SPLIT_PIONEER",
+            "RU_RAY_50074027B66849950652275__SPLIT_TAYMYR_MAINLAND",
             "RU_RAY_50074027B69764357402848",
             "RU_RAY_50074027B71368048698898",
             "RU_RAY_50074027B84010004825464",
@@ -1810,6 +1842,7 @@
           "name_en": "Murmansk",
           "name_zh": "摩尔曼斯克州",
           "feature_ids": [
+            "ISLAND_NE_RUS_2333_7623cd0fccb3",
             "RU_MRG_83744c263574",
             "RU_MRG_8ec2184da20a",
             "RU_RAY_50074027B24281986961151",
@@ -1819,7 +1852,6 @@
             "RU_RAY_50074027B47892582969199",
             "RU_RAY_50074027B55571784565288",
             "RU_RAY_50074027B59329255842991",
-            "RU_RAY_50074027B76144209526439",
             "RU_RAY_50074027B84839917007639",
             "RU_RAY_50074027B9218213171589"
           ]
@@ -2212,6 +2244,8 @@
           "name_en": "Sakhalin",
           "name_zh": "萨哈林州",
           "feature_ids": [
+            "ISLAND_NE_RUS_2616_5312d0179c91",
+            "ISLAND_NE_RUS_2616_6b1f6ef67c97",
             "RU_MRG_1a060b8af0ae",
             "RU_MRG_6d75fce89eb2",
             "RU_MRG_eefc121c2bf0",
@@ -2552,8 +2586,6 @@
             "RU_RAY_50074027B60205066083435",
             "RU_RAY_50074027B6068395788556",
             "RU_RAY_50074027B6123322766775",
-            "RU_RAY_50074027B61241799946425__SPLIT_EAST",
-            "RU_RAY_50074027B61241799946425__SPLIT_WEST",
             "RU_RAY_50074027B66955592022274",
             "RU_RAY_50074027B68742604318629",
             "RU_RAY_50074027B884948676219",
@@ -2615,6 +2647,7 @@
           "name_en": "Yamalo-Nenets Autonomous Okrug",
           "name_zh": "亚马尔—涅涅茨自治区",
           "feature_ids": [
+            "ISLAND_NE_RUS_2382_d48a6c0542bc",
             "RU_RAY_50074027B10379539839705",
             "RU_RAY_50074027B1644674550414",
             "RU_RAY_50074027B17917543280875",
@@ -2625,7 +2658,8 @@
             "RU_RAY_50074027B34738491600615",
             "RU_RAY_50074027B39292814865227",
             "RU_RAY_50074027B56233113775442",
-            "RU_RAY_50074027B57421544908828",
+            "RU_RAY_50074027B57421544908828__SPLIT_BELY",
+            "RU_RAY_50074027B57421544908828__SPLIT_YAMAL_MAINLAND",
             "RU_RAY_50074027B62501748698742__SPLIT_N",
             "RU_RAY_50074027B62501748698742__SPLIT_S",
             "RU_RAY_50074027B62501748698742__SPLIT_SW",

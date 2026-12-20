@@ -193109,8 +193109,8 @@
       "zh": "阿什莫尔和卡地亚群岛"
     },
     "id::AU_REMOTE_INDIAN_OCEAN_TERRITORIES": {
-      "en": "Indian Ocean Territories",
-      "zh": "印度洋领土"
+      "en": "Christmas Island",
+      "zh": "圣诞岛"
     },
     "id::AU__1": {
       "en": "id::AU__1",
@@ -210269,72 +210269,72 @@
       "zh": "中西区"
     },
     "id::HK_ADM1_HKG-5154": {
-      "en": "Wan Chai",
-      "zh": "湾仔"
+      "en": "Wan Chai District",
+      "zh": "湾仔区"
     },
     "id::HK_ADM1_HKG-5155": {
-      "en": "Siu Ma Shan",
-      "zh": "小马山"
+      "en": "Eastern District",
+      "zh": "东区"
     },
     "id::HK_ADM1_HKG-5156": {
       "en": "Southern District",
       "zh": "南区"
     },
     "id::HK_ADM1_HKG-5157": {
-      "en": "Yau Tsim Mong",
-      "zh": "油尖旺"
+      "en": "Yau Tsim Mong District",
+      "zh": "油尖旺区"
     },
     "id::HK_ADM1_HKG-5158": {
-      "en": "Kowloon City",
-      "zh": "九龙城"
+      "en": "Kowloon City District",
+      "zh": "九龙城区"
     },
     "id::HK_ADM1_HKG-5159": {
-      "en": "Sham Shui Po",
-      "zh": "深水埗"
+      "en": "Sham Shui Po District",
+      "zh": "深水埗区"
     },
     "id::HK_ADM1_HKG-5160": {
       "en": "Wong Tai Sin District",
       "zh": "黄大仙区"
     },
     "id::HK_ADM1_HKG-5161": {
-      "en": "Kwun Tong",
-      "zh": "观塘"
+      "en": "Kwun Tong District",
+      "zh": "观塘区"
     },
     "id::HK_ADM1_HKG-5162": {
-      "en": "Sai Kung",
-      "zh": "西贡"
+      "en": "Sai Kung District",
+      "zh": "西贡区"
     },
     "id::HK_ADM1_HKG-5163": {
-      "en": "Sha Tin",
-      "zh": "沙田"
+      "en": "Sha Tin District",
+      "zh": "沙田区"
     },
     "id::HK_ADM1_HKG-5164": {
-      "en": "Kwai Tsing",
+      "en": "Kwai Tsing District",
       "zh": "葵青区"
     },
     "id::HK_ADM1_HKG-5165": {
-      "en": "Tsuen Wan",
-      "zh": "荃湾"
+      "en": "Tsuen Wan District",
+      "zh": "荃湾区"
     },
     "id::HK_ADM1_HKG-5166": {
-      "en": "Tuen Mun",
-      "zh": "屯门"
+      "en": "Tuen Mun District",
+      "zh": "屯门区"
     },
     "id::HK_ADM1_HKG-5167": {
-      "en": "Yuen Long",
-      "zh": "元朗"
+      "en": "Yuen Long District",
+      "zh": "元朗区"
     },
     "id::HK_ADM1_HKG-5168": {
       "en": "North District",
       "zh": "北区"
     },
     "id::HK_ADM1_HKG-5169": {
-      "en": "Tai Po",
-      "zh": "大埔"
+      "en": "Tai Po District",
+      "zh": "大埔区"
     },
     "id::HK_ADM1_HKG-5170": {
-      "en": "Lantau Island",
-      "zh": "大屿山"
+      "en": "Islands District",
+      "zh": "离岛区"
     },
     "id::HM": {
       "en": "id::HM",
@@ -293727,6 +293727,22 @@
     "id::IN_MRG_30abc2f669f0": {
       "en": "Odisha · Southwest",
       "zh": "奥里萨邦·西南部"
+    },
+    "id::RE_PRIMARY": {
+      "en": "Réunion",
+      "zh": "留尼汪岛"
+    },
+    "id::YT_PRIMARY": {
+      "en": "Mayotte",
+      "zh": "马约特岛"
+    },
+    "id::MQ_PRIMARY": {
+      "en": "Martinique",
+      "zh": "马提尼克岛"
+    },
+    "id::GP_PRIMARY": {
+      "en": "Guadeloupe",
+      "zh": "瓜德罗普"
     }
   },
   "ui": {

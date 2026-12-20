@@ -169,6 +169,41 @@ def economic_system(tag, family, ideas):
     return "ZZZ_" + {"USA": "american_capitalism", "PRC": "socialist_market"}.get(tag, system)
 
 
+def reviewed_island_profile(rule, images):
+    # These geographic entries have independent contemporary leadership and statistics.
+    # They do not have opening TFR political or policy histories.
+    flag = rule["flag_asset"]
+    if not re.fullmatch(r"(?:flags/[a-z0-9_]+|f_fra)", flag):
+        raise ValueError(flag)
+    if flag.startswith("flags/") and not (images / f"{flag}.webp").is_file():
+        raise FileNotFoundError(flag)
+    profile = {
+        "leader": rule["leader"],
+        "flag": flag,
+        "flag_credits": rule["flag_credits"],
+        "ideology": rule["ideology"],
+    }
+    stats = rule["statistics"]
+    profile["statistics_sources"] = {
+        key: {name: value for name, value in row.items() if name != "value"}
+        for key, row in stats.items()
+    }
+    if "population" in stats:
+        profile["population"] = round(stats["population"]["value"])
+    if "gdp_usd" in stats:
+        profile["economy"] = {"gdp": round(stats["gdp_usd"]["value"] / 1e9, 6)}
+        if "note" in stats["gdp_usd"]:
+            profile["economy"]["gdp_estimated"] = True
+    return profile
+
+
+def merge_reviewed_islands(dossier, rules, images):
+    for code, rule in rules["countries"].items():
+        if rule.get("reviewed_island_profile"):
+            dossier["countries"][code] = reviewed_island_profile(rule, images)
+    return dossier
+
+
 class ModernProfiles:
     def __init__(self, rules, cache):
         self.rules = rules
@@ -287,6 +322,8 @@ class ModernProfiles:
 
     def profile(self, code):
         rule = self.rules["countries"][code]
+        if rule.get("reviewed_island_profile"):
+            return reviewed_island_profile(rule, OUTPUT / SCENARIO)
         tag = self.rules["tags"][code]
         entries = history_entries(self.histories[tag].values())
         ideas = opening_ideas(entries)
@@ -362,8 +399,17 @@ class ModernProfiles:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wdi-cache", type=Path, default=WDI)
+    parser.add_argument("--merge-reviewed-islands", action="store_true",
+                        help="Refresh reviewed island entries without opening local game files.")
+    options = parser.parse_args()
     rules = load(DATA / "scenario-rules/modern_world.country_profiles.json")
-    builder = ModernProfiles(rules, parser.parse_args().wdi_cache)
+    if options.merge_reviewed_islands:
+        destination = OUTPUT / f"{SCENARIO}.json"
+        dossier = merge_reviewed_islands(load(destination), rules, OUTPUT / SCENARIO)
+        destination.write_text(json.dumps(dossier, ensure_ascii=False, separators=(",", ":")) + "\n",
+                               encoding="utf-8", newline="\n")
+        return
+    builder = ModernProfiles(rules, options.wdi_cache)
     text = json.dumps(builder.build(), ensure_ascii=False, separators=(",", ":")) + "\n"
     builder.assets.write(text)
     (OUTPUT / f"{SCENARIO}.json").write_text(text, encoding="utf-8", newline="\n")

@@ -77,3 +77,48 @@ test("project import migrates merged members and reports the dropped ones", asyn
   assert.deepEqual(summaries, [{ migratedEntries: 2, ignoredEntries: 3 }]);
   assert.ok(urls.some((url) => url.endsWith("feature-migrations/political_feature_merges.v1.json")));
 });
+
+
+test("old RCW project import restores redirected paint and feature memberships", async () => {
+  const { migrateFeatureScopedProjectDataToCurrentTopology: migrate } =
+    await import("../js/core/sovereignty_manager.js?redirect-import");
+  const oldId = "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii";
+  const newId = "RU_RAY_50074027B87140445206542__RCW_Olonets_governorate_Povenetskii";
+  const scenarioManifest = { scenario_id: "rcw_1919", hierarchy_overrides: { feature_redirects: { [oldId]: newId } } };
+  const summaries = [];
+  const result = await migrate({
+    scenario: { id: "rcw_1919" }, visualOverrides: { [oldId]: "#abcdef" },
+    customPresets: { RU: [{ ids: [oldId] }] },
+  }, {
+    validFeatureIds: new Set([oldId, newId]), scenarioManifest,
+    fetchImpl: async () => ({ ok: true, json: async () => ({ plans: [] }) }),
+    onMigration: summary => summaries.push(summary),
+  });
+  assert.deepEqual(result.visualOverrides, { [newId]: "#abcdef" });
+  assert.deepEqual(result.customPresets.RU[0].ids, [newId]);
+  assert.deepEqual(summaries, [{ migratedEntries: 2, ignoredEntries: 0 }]);
+});
+
+test("cross-scenario paint only uses source redirects when the old ID is not valid in the target", async () => {
+  const { migrateScenarioPaintEntries: migrate } = await import("../js/core/sovereignty_manager.js?redirect-cross");
+  const sourceManifest = { hierarchy_overrides: { feature_redirects: { OLD: "CURRENT", LEGACY: "OTHER" } } };
+  const options = { sourceScenarioId: "source", lineageScenarioId: "target", sourceManifest,
+    scenarioManifest: { hierarchy_overrides: { feature_redirects: { TARGET_OLD: "TARGET_NEW" } } },
+    validFeatureIds: new Set(["OLD", "CURRENT", "OTHER", "TARGET_NEW", "TARGET_OLD"]) };
+  const result = migrate({ OLD: "#123456", LEGACY: "#abcdef", TARGET_OLD: "#111111", TARGET_NEW: "#222222" }, options);
+  assert.deepEqual(result.visualOverrides, { OLD: "#123456", OTHER: "#abcdef", TARGET_NEW: "#222222" });
+  assert.deepEqual(result.originsOf("OTHER"), ["LEGACY"]);
+  assert.deepEqual(result.originsOf("OLD"), ["OLD"]);
+});
+
+
+test("redirects for consumed merge IDs cannot bypass all-member paint agreement", () => {
+  const redirects = { DE_MRG_1: "DE_MRG_2" };
+  const resolved = resolveFeatureMergeLineage(lineage, "target", {}, redirects);
+  const valid = new Set(["DE_MRG_2"]);
+  const partial = migrateMergedFeatureProjectData({ visualOverrides: { DE_MRG_1: "red" } }, resolved, valid);
+  assert.deepEqual(partial.data.visualOverrides, {});
+  assert.equal(partial.summary.visualOverrides.droppedEntries, 1);
+  const full = migrateMergedFeatureProjectData({ visualOverrides: { DE_MRG_1: "red", DE_C: "red" } }, resolved, valid);
+  assert.deepEqual(full.data.visualOverrides, { DE_MRG_2: "red" });
+});

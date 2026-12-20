@@ -366,6 +366,7 @@ HOI4_SPLIT_CAPITALS = {
 }
 
 TNO_CAPITALS = {
+    "AAF": ("CITY::gn::1546102", "Port-aux-Français", "法兰西港"),
     'KRK': ('1159149341', 'Nukus', '努库斯'),
     'UTL': ('1159134335', 'Qarshi', '卡尔希'),
     'KLT': ('CITY::gn::1175296', 'Kalat', '卡拉特'),
@@ -670,6 +671,12 @@ ADDITIONAL_CAPITAL_CITIES = {
         "id": "CITY::gn::3424934", "name": "Saint-Pierre", "name_en": "Saint-Pierre", "name_zh": "圣皮埃尔",
         "lon": -56.17730, "lat": 46.77914, "country_code": "PM", "population": 6200,
         "base_tier": "regional", "capital_kind": "country_capital", "source": "geonames",
+    },
+    "CITY::gn::1546102": {
+        "id": "CITY::gn::1546102", "name": "Port-aux-Français",
+        "name_en": "Port-aux-Français", "name_zh": "法兰西港",
+        "lon": 70.21937, "lat": -49.34916, "country_code": "TF", "population": 45,
+        "base_tier": "regional", "capital_kind": "admin_capital", "source": "geonames",
     },
     "CITY::gn::3370903": {
         "id": "CITY::gn::3370903", "name": "Jamestown", "name_en": "Jamestown", "name_zh": "詹姆斯敦",

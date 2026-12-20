@@ -1,5 +1,6 @@
 import { normalizeCountryCodeAlias } from "./country_code_aliases.js";
-import { getEffectiveScenarioHierarchy, clipHierarchyGroupsToOwner } from "./scenario/scenario_hierarchy.js";
+import { clipHierarchyGroupsToOwner } from "./scenario/scenario_hierarchy.js";
+import { getQuickFillHierarchy, getQuickFillHierarchyIndex } from "./quick_fill_hierarchy.js";
 import { normalizeScenarioDistrictGroupsPayload } from "./scenario/scenario_districts.js";
 
 const hierarchyGroupsCache = new WeakMap();
@@ -7,7 +8,7 @@ const hierarchyGroupsCache = new WeakMap();
 export function getHierarchyGroupsForCode(runtimeState, code) {
   const normalizedCode = normalizeCountryCodeAlias(code);
   if (!normalizedCode) return [];
-  const hierarchy = getEffectiveScenarioHierarchy(runtimeState);
+  const hierarchy = getQuickFillHierarchy(runtimeState);
   if (hierarchy === runtimeState.hierarchyData && runtimeState.hierarchyGroupsByCode?.size > 0) {
     return runtimeState.hierarchyGroupsByCode.get(normalizedCode) || [];
   }
@@ -52,9 +53,34 @@ export function getHierarchyGroupsForCode(runtimeState, code) {
 }
 
 export function getCountryGroupSystems({ runtimeState, ownerCode, groupingCode, getOwnerCode }) {
-  const geographic = getHierarchyGroupsForCode(runtimeState, groupingCode);
+  const hierarchy = getQuickFillHierarchy(runtimeState);
+  const country = getQuickFillHierarchyIndex(hierarchy).countries.get(normalizeCountryCodeAlias(groupingCode));
+  const toGroups = level => [...level.groups.values()]
+    .filter(group => group.complete && !group.members.some(id => level.conflicts.has(id)))
+    .map(group => ({
+      id: group.id, label: group.label, labelZh: group.labelZh,
+      children: group.members,
+    })).sort((a, b) => a.label.localeCompare(b.label));
+  const level = country?.levels.get(country.defaultLevel);
+  const geographic = level ? toGroups(level) : getHierarchyGroupsForCode(runtimeState, groupingCode);
+  const geographicSystem = { id: "geographic", groups: geographic };
+  if (country?.defaultLevel && country.defaultLevel !== "parent" && level &&
+      level.groups !== country.levels.get("parent")?.groups) {
+    geographicSystem.label = level.label;
+    geographicSystem.labelZh = level.labelZh;
+  }
+  const systems = [geographicSystem];
+  const visited = new Set(level ? [level.groups] : []);
+  for (const [id, alternative] of country?.levels || []) {
+    if (visited.has(alternative.groups)) continue;
+    visited.add(alternative.groups);
+    const groups = toGroups(alternative);
+    if (groups.length) systems.push({
+      id: "geographic:" + id, label: alternative.label, labelZh: alternative.labelZh, groups,
+    });
+  }
   if (!runtimeState.activeScenarioId || runtimeState.mapSemanticMode === "blank") {
-    return [{ id: "geographic", groups: geographic }];
+    return systems;
   }
   const payload = normalizeScenarioDistrictGroupsPayload(runtimeState.scenarioDistrictGroupsData);
   const record = payload.scenario_id && payload.scenario_id !== runtimeState.activeScenarioId
@@ -71,7 +97,7 @@ export function getCountryGroupSystems({ runtimeState, ownerCode, groupingCode, 
   const groups = clipHierarchyGroupsToOwner(districts, ownerCode, getOwnerCode);
   return [
     ...(groups.length ? [{ id: "scenario_districts", groups }] : []),
-    { id: "geographic", groups: clipHierarchyGroupsToOwner(geographic, ownerCode, getOwnerCode) },
+    ...systems.map(system => ({ ...system, groups: clipHierarchyGroupsToOwner(system.groups, ownerCode, getOwnerCode) })),
   ];
 }
 

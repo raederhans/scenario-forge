@@ -18,6 +18,30 @@ from tools.check_scenario_contracts import write_json
 from tools.materialize_polar_scenarios import refresh_scenario
 
 
+def project_redirected_selectors(overlay, features, redirects):
+    def resolve(feature_id):
+        seen = set()
+        while feature_id not in features and feature_id in redirects:
+            if feature_id in seen:
+                raise ValueError(f"cyclic overlay feature redirect: {feature_id}")
+            seen.add(feature_id)
+            feature_id = redirects[feature_id]
+        return feature_id
+
+    entries = []
+    for entry in overlay["entries"]:
+        updated = dict(entry)
+        for field in ("select", "exclude"):
+            selector = entry.get(field, {})
+            if "feature_ids" in selector:
+                updated[field] = {
+                    **selector,
+                    "feature_ids": list(dict.fromkeys(resolve(fid) for fid in selector["feature_ids"])),
+                }
+        entries.append(updated)
+    return {**overlay, "entries": entries}
+
+
 def run_scenario(overlay, scenario_dir=ROOT / "data/scenarios/modern_world", *,
                  data_dir=ROOT / "data", dry_run=False,
                  read=read_json_source, write=write_json, refresh=refresh_scenario,
@@ -30,15 +54,18 @@ def run_scenario(overlay, scenario_dir=ROOT / "data/scenarios/modern_world", *,
     owners = read(scenario_dir / "owners.by_feature.json")["owners"]
     manifest = read(scenario_dir / "manifest.json")
     groups, meta = load_hierarchy(data_dir / "hierarchy.json")
+    features = {g["properties"]["id"]: g["properties"]
+                for g in topology["objects"]["political"]["geometries"]}
+    overrides = manifest.get("hierarchy_overrides", {})
+    overlay = project_redirected_selectors(overlay, features, overrides.get("feature_redirects", {}))
     countries, assignments, report = apply_overlay(
         overlay, "modern_world",
-        features={g["properties"]["id"]: g["properties"]
-                  for g in topology["objects"]["political"]["geometries"]},
+        features=features,
         owners=owners, cores=read(scenario_dir / "cores.by_feature.json")["cores"],
         countries=payload["countries"], default_country=manifest["default_country"],
         hierarchy_groups=groups, country_meta=meta, prefectures={}, bucket_by_feature={},
         plans=load_plans(data_dir),
-        feature_splits=manifest.get("hierarchy_overrides", {}).get("feature_splits", {}),
+        feature_splits=overrides.get("feature_splits", {}),
         topology=topology, point_for_feature=make_point_lookup(topology),
     )
     counts = Counter({**owners, **{fid: row["owner"] for fid, row in assignments.items()}}.values())

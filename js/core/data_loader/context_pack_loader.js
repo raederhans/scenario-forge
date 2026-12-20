@@ -1,6 +1,7 @@
 import { attachTransportCorridors } from "../transport_corridors.js";
 import { resolveDataUrl } from "../data_base_url.js";
 import { resolveDataAssetUrl } from "../runtime_asset_registry.js";
+import { fetchOptionalJson } from "./optional_json_resource.js";
 import {
   getTransportOverviewDataLayerKeys,
   listTransportOverviewCapabilityFamilyIds,
@@ -92,7 +93,7 @@ const EXPLICIT_CONTEXT_CATALOG_LAYER_NAMES = new Set(
 
 async function loadRiversFallbackCollection(d3Client) {
   try {
-    const payload = await d3Client.json(resolveDataUrl(GLOBAL_RIVERS_CONTEXT_PACK_URL));
+    const payload = await fetchOptionalJson(GLOBAL_RIVERS_CONTEXT_PACK_URL, { d3Client, label: "rivers" });
     if (!Array.isArray(payload?.features)) {
       console.warn(
         `[data_loader] Rivers fallback pack invalid at ${GLOBAL_RIVERS_CONTEXT_PACK_URL}.`
@@ -234,7 +235,7 @@ async function loadContextLayerPackInternal(layerName, d3Client) {
   }
   const { url, format = "geojson", objectName = "" } = descriptor;
   try {
-    const payload = await d3Client.json(resolveDataUrl(url));
+    const payload = await fetchOptionalJson(url, { d3Client, label: layerName });
     if (format === "topology") {
       const object = payload?.objects?.[objectName];
       const collection = object && globalThis.topojson

@@ -17,6 +17,14 @@
         "min_zoom": 3.0,
         "max_zoom": 99.0,
         "chunk_ids": [
+          "political.detail.country.aaf"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
           "political.detail.country.afg"
         ]
       },
@@ -194,6 +202,14 @@
         "max_zoom": 99.0,
         "chunk_ids": [
           "political.detail.country.bra"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
+          "political.detail.country.brb"
         ]
       },
       {
@@ -433,6 +449,14 @@
         "min_zoom": 3.0,
         "max_zoom": 99.0,
         "chunk_ids": [
+          "political.detail.country.fij"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
           "political.detail.country.fin"
         ]
       },
@@ -466,6 +490,14 @@
         "max_zoom": 99.0,
         "chunk_ids": [
           "political.detail.country.fra.part.3"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
+          "political.detail.country.fwi"
         ]
       },
       {
@@ -1569,6 +1601,14 @@
         "min_zoom": 3.0,
         "max_zoom": 99.0,
         "chunk_ids": [
+          "political.detail.country.skn"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
           "political.detail.country.slg"
         ]
       },
@@ -1618,6 +1658,14 @@
         "max_zoom": 99.0,
         "chunk_ids": [
           "political.detail.country.sur"
+        ]
+      },
+      {
+        "lod": "detail",
+        "min_zoom": 3.0,
+        "max_zoom": 99.0,
+        "chunk_ids": [
+          "political.detail.country.svi"
         ]
       },
       {

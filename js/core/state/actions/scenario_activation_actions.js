@@ -61,7 +61,7 @@ export function getScenarioCountryTags(countriesByTag) {
   return countriesByTag && typeof countriesByTag === "object" ? new Set(Object.keys(countriesByTag)) : null;
 }
 
-export function trimScenarioBundleCacheState(target, recencyOrder, targetId, { pressure = false } = {}) {
+export function trimScenarioBundleCacheState(target, recencyOrder, targetId, { pressure = false, activeOnly = false } = {}) {
   // The caller retains its Map identity; only a short string-ID order crosses
   // this write boundary. Published bundles are never copied.
   const recency = new Map(JSON.parse(JSON.stringify(recencyOrder)).map(id => [String(id), true]));
@@ -74,9 +74,9 @@ export function trimScenarioBundleCacheState(target, recencyOrder, targetId, { p
   // An apply can still need the outgoing bundle for rollback. Defer trimming
   // until a subsequent load/cache hit outside that transaction.
   if (target.scenarioApplyInFlight) return Array.from(recency.keys());
-  // Keep the active scene and a quick return to the previous one. Busy
-  // bundles remain pinned regardless of the retention target.
-  const limit = pressure ? 2 : SCENARIO_BUNDLE_CACHE_LIMIT;
+  // On small devices inactive scenes can retain more memory than all
+  // drawing surfaces combined. Never evict the target or a busy bundle.
+  const limit = activeOnly ? 1 : pressure ? 2 : SCENARIO_BUNDLE_CACHE_LIMIT;
   for (const id of recency.keys()) {
     const bundle = cache[id];
     if (id === targetId || id === String(target.activeScenarioId || "").trim()) continue;

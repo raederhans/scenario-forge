@@ -11,6 +11,8 @@ from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
+from pyproj import Geod
+import shapely as sh
 from shapely.ops import unary_union
 
 from map_builder import config as cfg
@@ -22,8 +24,10 @@ from map_builder.io.fetch import fetch_ne_zip, fetch_or_load_geojson
 BORDER_NEIGHBOR_CODES = ("PL", "LT", "LV", "RU")
 BELARUS_TARGET_FEATURE_COUNT_RANGE = range(35, 38)
 CITY_OF_MINSK_NAME = "Minsk City"
-MISSING_FRAGMENT_RESTORE_MIN_KM2 = 1.0
+# Keep small border strips now that they do not create remote inland islands.
+MISSING_FRAGMENT_RESTORE_MIN_KM2 = 0.01
 MISSING_FRAGMENT_VALIDATE_MAX_KM2 = 50.0
+GEOD = Geod(ellps="WGS84")
 
 HISTORICAL_GROUPS = {
     "BY_HIST_POL_MINSK_WEST": {
@@ -253,22 +257,35 @@ def _restore_missing_shell_fragments(
             joined_names.loc[index] = name
     fragments["__oblast_name"] = fragments.index.to_series().map(joined_names).fillna("").astype(str).str.strip().values
 
+    # The coarse oblast is evidence for detached land only. A frontier
+    # strip belongs on the actual adjoining district, even when the two
+    # sources disagree about which oblast contains its representative point.
     restored = restored.reset_index(drop=True)
-    for _, fragment in fragments.iterrows():
+    projected = restored.to_crs(cfg.AREA_CRS)
+    projected_tips = fragments.to_crs(cfg.AREA_CRS)
+    for tip_index, fragment in fragments.iterrows():
         oblast_name = str(fragment["__oblast_name"]).strip()
-        candidate_indexes = restored.index[restored["admin1_group"] == oblast_name].tolist()
-        if not candidate_indexes:
-            continue
-        target_index = None
-        for index in candidate_indexes:
-            if restored.at[index, "detail_tier"] == "adm2_hybrid_interior":
-                target_index = index
-                break
-        if target_index is None:
-            target_index = candidate_indexes[0]
-        merged = _make_valid_geom(
-            unary_union([restored.at[target_index, "geometry"], fragment["geometry"]])
-        )
+        tip = fragment["geometry"]
+        contacts = {}
+        for index in restored.sindex.query(tip, predicate="intersects"):
+            # Reuse clip vertices on coincident edges instead of growing
+            # either polygon with a buffer to bridge a possible water gap.
+            neighbor = sh.snap(restored.geometry[index], tip, 1e-12)
+            shared = neighbor.boundary.intersection(tip.boundary)
+            if shared.length:
+                contacts[index] = (GEOD.geometry_length(shared), neighbor)
+        if contacts:
+            target_index = min(contacts, key=lambda i: (
+                -contacts[i][0], restored.at[i, "admin1_group"] != oblast_name, restored.at[i, "id"],
+            ))
+            host = contacts[target_index][1]
+        else:
+            candidates = restored.index[restored["admin1_group"] == oblast_name].tolist()
+            target_index = min(candidates or restored.index.tolist(), key=lambda i: (
+                projected.geometry[i].distance(projected_tips.geometry[tip_index]), restored.at[i, "id"],
+            ))
+            host = restored.at[target_index, "geometry"]
+        merged = _make_valid_geom(host.union(tip))
         if merged is None or merged.is_empty:
             continue
         restored.at[target_index, "geometry"] = merged

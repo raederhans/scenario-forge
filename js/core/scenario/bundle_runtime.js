@@ -5,12 +5,13 @@ import { preferredPoliticalDelivery } from "./political_delivery.js";
 
 import { trimScenarioBundleCacheState } from "../state/actions/scenario_activation_actions.js";
 import { setStartupScenarioBootstrapCacheStatus } from "../state/actions/boot_actions.js";
-import { pageResourceBudget } from "../runtime_resource_budget.js";
+import { hasLimitedDeviceMemory, pageResourceBudget } from "../runtime_resource_budget.js";
 
 function createScenarioBundleRuntimeController({
   switchPrefetch,
   state,
   underMemoryPressure = () => globalThis.navigator?.deviceMemory <= 4 || pageResourceBudget.snapshot().pressure,
+  constrainedDevice = hasLimitedDeviceMemory,
   STARTUP_CACHE_KINDS,
   normalizeScenarioId,
   normalizeScenarioBundleLevel,
@@ -64,7 +65,9 @@ function createScenarioBundleRuntimeController({
     // lifted. Remember its pressure until inactive bundles are safe to drop.
     const pressure = pressureDuringApply || underMemoryPressure();
     pressureDuringApply = !!state.scenarioApplyInFlight && pressure;
-    const retainedIds = trimScenarioBundleCacheState(state, Array.from(bundleCacheRecency.keys()), targetId, { pressure });
+    const retainedIds = trimScenarioBundleCacheState(state, Array.from(bundleCacheRecency.keys()), targetId, {
+      pressure, activeOnly: constrainedDevice(),
+    });
     bundleCacheRecency.clear();
     for (const id of retainedIds) bundleCacheRecency.set(id, true);
   }

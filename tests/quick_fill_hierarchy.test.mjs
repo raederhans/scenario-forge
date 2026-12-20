@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createQuickFillHierarchyResolver } from "../js/core/quick_fill_hierarchy.js";
+import { createQuickFillHierarchyResolver, getQuickFillGeography } from "../js/core/quick_fill_hierarchy.js";
 import { getCountryCode } from "../js/core/feature_identity.js";
+import { createPoliticalCollectionOwner } from "../js/core/renderer/political_collection_owner.js";
 import { createRuntimePoliticalFeaturePolicy } from "../js/core/renderer/political_feature_policy.js";
 import { createFillTargetPolicy } from "../js/core/renderer/fill_target_policy.js";
 import { getPoliticalAggregateIds } from "../js/core/renderer/political_aggregate_tiers.js";
@@ -35,6 +36,17 @@ test("semantic parents do not depend on visible border cache or minimum group si
   const plan = f.policy.buildDoubleClickBatchPlan(f.features[2], "c");
   assert.deepEqual(plan.targetIds, ["c"]);
   assert.equal(plan.fallbackToCountry, false);
+});
+
+test("a territory outside the statistical series retains its own administrative selection", () => {
+  const { state, resolve } = fixture();
+  state.hierarchyData.quick_fill = { countries: { CN: { default_level: "nuts2", levels: {
+    nuts2: { groups: { sample: { feature_ids: ["a"] } }, unmapped_feature_ids: ["c"] },
+  } } } };
+  assert.deepEqual(resolve("c").targetIds, ["c"]);
+  assert.equal(resolve("c", "level:nuts2").status, "unsupported_level");
+  assert.equal(resolve("b", "level:nuts2").status, "missing_membership");
+  assert.deepEqual(resolve("a", "level:nuts2").targetIds, ["a"]);
 });
 
 test("upper levels reuse projected parents, preserve the default and reject incomplete regions", () => {
@@ -111,6 +123,17 @@ test("overlapping island and port coverage waits for each complete editable laye
   assert.deepEqual(excluded([...tw, ...hk], hk[4]), new Set([island]));
   assert.deepEqual(excluded([...hk, ...tw.slice(1)]), new Set([port]));
   assert.deepEqual(excluded([...hk, ...tw]), new Set([island, port]));
+});
+
+test("a dedicated archipelago takes over only its own loaded backing", () => {
+  const kinmen = "CN_CITY_17275852B81539652141986";
+  const aland = "FI200";
+  const wrap = (id, interactive = true) => ({ properties: { id, interactive } });
+  const base = [wrap(kinmen), wrap(aland)];
+  assert.deepEqual(getPoliticalAggregateIds(base), new Set());
+  assert.deepEqual(getPoliticalAggregateIds([...base, wrap("AX")]), new Set([aland]));
+  assert.deepEqual(getPoliticalAggregateIds([...base, wrap("AX", false), wrap("TWN-3415")]), new Set([kinmen]));
+  assert.deepEqual(getPoliticalAggregateIds([...base, wrap("TWN-3415"), wrap("AX")]), new Set([kinmen, aland]));
 });
 
 test("unloaded scenario members prevent partial fill, absent scenario IDs do not", () => {
@@ -326,4 +349,85 @@ test("a dated region respects split footprints, owner boundaries, and the scenar
   state.activeScenarioId = "tno_1962";
   state.activeScenarioManifest = null;
   assert.equal(resolve("AFG-1741").status, "scenario_level_unavailable");
+});
+
+test("unreviewed upper geography never silently becomes a whole-country fill", () => {
+  const f = fixture();
+  f.state.hierarchyData = { quick_fill: { countries: {
+    CN: { parent_available: false, country_fallback: false, levels: {} },
+  } } };
+  assert.equal(f.resolve().status, "no_parent_level");
+  assert.equal(f.policy.buildDoubleClickBatchPlan(f.features[0], "a", "parent"), null);
+  assert.deepEqual(f.policy.buildDoubleClickBatchPlan(f.features[0], "a", "country").targetIds, ["a", "b", "c"]);
+});
+
+
+
+test("scenario owner codes cannot replace reviewed geographic membership", () => {
+  const f = fixture();
+  f.state.activeScenarioId = "tno_1962";
+  for (const feature of f.features) feature.properties.cntr_code = "NCP";
+  f.state.scenarioBaselineOwnersByFeatureId = { a: "NCP", b: "NCP", c: "OTHER" };
+  f.state.hierarchyData.quick_fill = { countries: { CN: {
+    default_level: "province", levels: { province: { label: "Province", alias: "parent" } },
+  } } };
+  const result = f.resolve("a", "level:province");
+  assert.equal(getQuickFillGeography(f.state, "a", "NCP"), "CN");
+  assert.equal(result.countryCode, "CN");
+  assert.deepEqual(result.targetIds, ["a", "b"]);
+  assert.deepEqual(f.resolve("a", "country").targetIds, ["a", "b"]);
+});
+
+
+test("scope-specific reviewed parents replace mixed projected members without affecting the shared source", () => {
+  const f = fixture();
+  f.state.activeScenarioId = "modern_world";
+  f.state.scenarioBaselineOwnersByFeatureId = { a: "CN", b: "CN", c: "CN" };
+  f.state.activeScenarioManifest = { hierarchy_overrides: { feature_splits: { old: ["a", "b"] } } };
+  const shared = { groups: { CN_north: ["old"], CN_south: ["old", "c"] }, quick_fill: {
+    scope_groups: { modern_world: { remove_ids: ["a", "b"],
+      groups: { CN_north: { feature_ids: ["a"] }, CN_south: { feature_ids: ["b"] } },
+      no_parent_feature_ids: ["c"],
+    } },
+  } };
+  f.state.hierarchyData = shared;
+  assert.deepEqual(f.resolve("a").targetIds, ["a"]);
+  assert.deepEqual(f.resolve("b").targetIds, ["c", "b"]);
+  const missing = f.resolve("c");
+  assert.equal(missing.status, "no_parent_level");
+  assert.equal(missing.countryFallback, false);
+  assert.deepEqual(shared.groups.CN_north, ["old"]);
+  assert.deepEqual(shared.groups.CN_south, ["old", "c"]);
+});
+
+
+
+test("primary-source Cuba provinces remain interactive and have an explicit geographic parent", () => {
+  const ids = ["CU__SPLIT_HAVANA", "CU__SPLIT_ARTEMISA", "CU__SPLIT_CAMAGUEY"];
+  const [a, b, c] = ids.map(id => ({ type: "Polygon", properties: { id, __source: "primary" } }));
+  const state = {
+    activeScenarioId: "blank_base", mapSemanticMode: "blank", landIndex: new Map(),
+    countryToFeatureIds: new Map([["CU", ids]]), scenarioBaselineOwnersByFeatureId: {},
+    hierarchyData: { groups: {}, quick_fill: { countries: { CU: { parent_available: false, levels: {} } },
+      scope_groups: { blank_base: {
+        groups: { CU_West: { feature_ids: ids.slice(0, 2) }, CU_Central: { feature_ids: [ids[2]] } },
+        levels: { CU: { geographic_region: { label: "Geographic region", alias: "parent", groups: {} } } },
+      } } } },
+  };
+  const policy = createRuntimePoliticalFeaturePolicy(state);
+  const collection = createPoliticalCollectionOwner({ state, helpers: {
+    getFeatureId: feature => feature.properties.id, getFeatureCountryCodeNormalized: getCountryCode,
+    isPoliticalInteractionRenderableFeature: policy.isPoliticalInteractionRenderableFeature,
+  } });
+  state.landDataFull = { type: "FeatureCollection", features: [a, b, c] };
+  const interactive = collection.buildInteractiveLandData(state.landDataFull);
+  assert.equal(interactive.features.length, 3);
+  for (const feature of interactive.features) state.landIndex.set(feature.properties.id, feature);
+  const resolver = createQuickFillHierarchyResolver(state, {
+    getFeatureCountryCodeNormalized: getCountryCode, getAdmin1Group: () => "",
+    shouldExcludePoliticalInteractionFeature: policy.shouldExcludePoliticalInteractionFeature,
+  });
+  assert.deepEqual(resolver.resolve(a, ids[0], "parent").targetIds, ids.slice(0, 2));
+  assert.deepEqual(resolver.resolve(a, ids[0], "level:geographic_region").targetIds, ids.slice(0, 2));
+  assert.deepEqual(resolver.resolve(c, ids[2], "parent").targetIds, [ids[2]]);
 });

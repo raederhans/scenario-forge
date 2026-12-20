@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "volgograd_bank_duplicates",
+      "scopes": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "RU_CITY_VOLGOGRAD__SPLIT_EAST",
+          "remove": [
+            "RU_RAY_50074027B61241799946425__SPLIT_EAST"
+          ]
+        },
+        {
+          "survivor": "RU_CITY_VOLGOGRAD__SPLIT_WEST",
+          "remove": [
+            "RU_RAY_50074027B61241799946425__SPLIT_WEST"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "notes": {
+        "basis": "river_cities.geometry_splits.json independently cuts the same Volgograd urban footprints by the Volga. Preserve the canonical city bank IDs and original city bank partition, unique land from both rayon leaves, city anchor CITY::ne::1159150697, and HOI Stalingrad VP on the west bank."
+      }
+    },
+    {
+      "id": "suceava",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "RO215__SPLIT_SUCEAVA",
+          "remove": [
+            "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA",
+            "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "RO215__SPLIT_SUCEAVA": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        },
+        "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        },
+        "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "RO215__SPLIT_SUCEAVA",
+        "target_bucket": "s80",
+        "target_district": {
+          "tag": "ROM",
+          "district_id": "moldavia_bukovina"
+        },
+        "required_rights": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/80 (Bukovina)",
+        "basis": "Both UA-derived slices were copied from the same blank split, and each duplicates over 99.9% of the original RO215 Suceava leaf. The original host retains Suceava VP, six city anchors, ROM rights and state 80."
+      }
+    },
+    {
+      "id": "camenca",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "MDA-1652__SPLIT_LEFT",
+          "remove": [
+            "UA_RAY_74538382B19464931464269__SPLIT_LEFT"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "MDA-1652__SPLIT_LEFT": {
+          "owner": "TNS",
+          "controller": "TNS",
+          "cores": [
+            "TNS"
+          ]
+        },
+        "UA_RAY_74538382B19464931464269__SPLIT_LEFT": {
+          "owner": "TNS",
+          "controller": "TNS",
+          "cores": [
+            "TNS"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "MDA-1652__SPLIT_LEFT",
+        "target_bucket": "s1282",
+        "target_district": {
+          "tag": "TNS",
+          "district_id": "state_1282"
+        },
+        "required_rights": {
+          "owner": "TNS",
+          "controller": "TNS",
+          "cores": [
+            "TNS"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/1282 (Dniester Hills); hoi4_border_refinements.geometry_splits.json camenca_dniester, OSM relation 1702216",
+        "basis": "Both left-bank parcels are over 99.9% duplicated and have Transnistrian rights. The canonical Camenca leaf currently carries Bessarabia state 1286 from its previous ROM attribution. Redirect the UA leaf and move the canonical geography to Transnistrian state/district 1282."
+      }
+    },
+    {
+      "id": "mateszalka",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "HU323__SPLIT_SZATMARCSEKE",
+          "remove": [
+            "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "HU323__SPLIT_SZATMARCSEKE": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN"
+          ]
+        },
+        "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "HU323__SPLIT_SZATMARCSEKE",
+        "target_bucket": "s154",
+        "target_district": {
+          "tag": "HUN",
+          "district_id": "state_154"
+        },
+        "required_rights": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/154 (Northern Great Plain); hoi4_hgo_hotspots_2.geometry_splits.json",
+        "basis": "The original HU323 Mátészalka leaf hosts two city anchors. The later UA-derived leaf duplicates over 93% of its footprint. State 154 Northern Great Plain includes the relevant Hungarian plain geography; retain its existing bucket and district."
+      }
+    },
+    {
+      "id": "kessab",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "TR631__SPLIT_KESSAB",
+          "remove": [
+            "SYR-134__SPLIT_KESSAB"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "TR631__SPLIT_KESSAB": {
+          "owner": "TUR",
+          "controller": "TUR",
+          "cores": [
+            "TUR"
+          ]
+        },
+        "SYR-134__SPLIT_KESSAB": {
+          "owner": "TUR",
+          "controller": "TUR",
+          "cores": [
+            "TUR"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "TR631__SPLIT_KESSAB",
+        "target_bucket": "s1449",
+        "target_district": {
+          "tag": "TUR",
+          "district_id": "northern_syria"
+        },
+        "required_rights": {
+          "owner": "TUR",
+          "controller": "TUR",
+          "cores": [
+            "TUR"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/1449 (Latakia); hoi4_border_refinements.geometry_splits.json hatay_north_kessab; OHM relation 2801012, OSM relation 11030777",
+        "basis": "Both copies have identical Turkish rights. Original shared Kessab leaf is retained. Kessab remained in Syria after the 1939 Hatay cession; retain state 1449 and the Northern Syrian Administration district from the Syrian copy."
+      }
+    },
+    {
+      "id": "satu_mare",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "RO115__SPLIT_SATU_MARE",
+          "remove": [
+            "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "RO115__SPLIT_SATU_MARE": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        },
+        "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "RO115__SPLIT_SATU_MARE",
+        "target_bucket": "s1288",
+        "target_district": {
+          "tag": "HUN",
+          "district_id": "state_1288"
+        },
+        "required_rights": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN",
+            "ROM"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/1288 (Maramureş), VP 746 Satu Mare; hoi4_hgo_hotspots_2.geometry_splits.json; tno_1962.hoi4_border_sync.geometry_splits.json",
+        "basis": "The original Satu Mare leaf hosts its actual VP (22.86255, 47.79926) and CITY::ne::1159114839. The UA copy is almost completely enclosed. The source state has HUN owner/controller and HUN+ROM cores; update canonical rights, retain state 1288, and use a HUN Maramureş district."
+      }
+    },
+    {
+      "id": "maramures",
+      "scopes": [
+        "tno_1962"
+      ],
+      "action": "merge",
+      "groups": [
+        {
+          "survivor": "RO114__SPLIT_MARAMURES",
+          "remove": [
+            "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES"
+          ]
+        }
+      ],
+      "minimum_overlap_fraction": 0.9,
+      "expected_rights": {
+        "RO114__SPLIT_MARAMURES": {
+          "owner": "ROM",
+          "controller": "ROM",
+          "cores": [
+            "ROM"
+          ]
+        },
+        "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN"
+          ]
+        }
+      },
+      "notes": {
+        "survivor": "RO114__SPLIT_MARAMURES",
+        "target_bucket": "s1288",
+        "target_district": {
+          "tag": "HUN",
+          "district_id": "state_1288"
+        },
+        "required_rights": {
+          "owner": "HUN",
+          "controller": "HUN",
+          "cores": [
+            "HUN",
+            "ROM"
+          ]
+        },
+        "source": "TNO 1.10.0c history/states/1288 (Maramureş), VP 9704 Sighetu Marmaţiei; hoi4_hgo_hotspots_2.geometry_splits.json; tno_1962.hoi4_border_sync.geometry_splits.json",
+        "basis": "The original Maramureş leaf hosts Sighetu Marmaţiei VP (23.88603, 47.93195) and CITY::gn::667227. The UA copy is almost entirely enclosed. The source state has HUN owner/controller and HUN+ROM cores; update canonical rights, retain state 1288, and use the HUN Maramureş district."
+      }
+    }
+  ],
+  "deferred": [
+    {
+      "scopes": [
+        "tno_1962"
+      ],
+      "ids": [
+        "TRB21__SPLIT_AVACIQ",
+        "IRN-3237__SPLIT_AVACIQ",
+        "TRB21__SPLIT_RAVYAN",
+        "IRN-3237__SPLIT_RAVYAN"
+      ],
+      "basis": "TUR and PER rights differ; TNO source Van (352) and West Azerbaijan (973) are both legitimate neighboring states. Current source geography lacks conclusive local boundary evidence for the exact parcels; retain both pending evidence."
+    },
+    {
+      "scopes": [
+        "base",
+        "full"
+      ],
+      "ids": [
+        "RU_CITY_VOLGOGRAD",
+        "RU_RAY_50074027B61241799946425"
+      ],
+      "basis": "Base and full must keep their original IDs for historical replay. Subtracting the overlapping city would enlarge the original rayon component count from 7 to 53 in base and 4 to 28 in full. Resolve duplicate city coverage in the four scenarios with matching bank leaves. RCW has a separately documented historical residual rayon and TNO has an existing independent residual; leave those intentional partitions intact."
+    }
+  ]
+}

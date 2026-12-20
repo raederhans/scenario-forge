@@ -126,7 +126,7 @@ test("scenario merges and splits determine the geographic group without changing
   assert.deepEqual(groups.FR_north, ["oldA1", "oldA2", "oldBC"]);
 });
 
-test("the TNO Western Australia scenario district and geographic state have different two-parcel memberships", t => {
+test("TNO distinguishes the Pilbara district, former state parcel and geographic Western Australia", t => {
   const read = path => JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
   const manifest = read("data/scenarios/tno_1962/manifest.json");
   const owners = read(manifest.owners_url).owners;
@@ -137,12 +137,21 @@ test("the TNO Western Australia scenario district and geographic state have diff
     activeScenarioId: "tno_1962", activeScenarioManifest: manifest, hierarchyData: read("data/hierarchy.json"),
     scenarioBaselineOwnersByFeatureId: Object.freeze(owners), scenarioDistrictGroupsData: read(manifest.district_groups_url),
   });
-  const id = "AU_ADM1_AUS-2651";
+  const former = "AU_ADM1_AUS-2651";
+  const id = former + "__SPLIT_EAST_PILBARA";
   const groups = getTerritoryRegions(id, { entries });
-  assert.deepEqual(groups.map(group => new Set(group.ids)), [
-    new Set([id, "AU_REMOTE_INDIAN_OCEAN_TERRITORIES"]), new Set([id, "AU_CITY_PERTH"]),
-  ]);
-  assert.notEqual(groups[0].key, groups[1].key);
+  const members = new Map(groups.map(group => [group.key, new Set(group.ids)]));
+  assert.equal(groups[0].key, "district:AST:state_674");
+  const district = members.get(groups[0].key);
+  assert.ok(district.has(id) && district.has(former + "__SPLIT_WEST_PILBARA"));
+  assert.ok(!district.has(former + "__SPLIT_KIMBERLEY") && !district.has("AU_CITY_PERTH"));
+  const original = members.get("original:" + former);
+  assert.deepEqual(original, new Set(manifest.hierarchy_overrides.feature_splits[former]));
+  const state = members.get("geographic:AU:parent:AU_Western_Australia");
+  assert.ok(state.has("AU_CITY_PERTH") && [...original].every(child => state.has(child)));
+  for (const group of members.values()) {
+    assert.ok(!group.has("AU_REMOTE_INDIAN_OCEAN_TERRITORIES") && !group.has("ISLAND_AU_COCOS"));
+  }
 });
 
 test("blank maps allow geographic selection in both views without mixing arbitrary paint or loading a subset", t => {

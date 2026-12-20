@@ -1302,7 +1302,7 @@
       "feature_id": "ATLISL_aegean_GRE_5",
       "interactive": true,
       "join_mode": "none",
-      "planar_area": 0.175032,
+      "planar_area": 0.154097,
       "prefix": "ATLISL_",
       "render_layer": "land",
       "role": "donor_island",
@@ -2731,7 +2731,7 @@
       "feature_id": "ATLISL_west_med_balearics",
       "interactive": true,
       "join_mode": "none",
-      "planar_area": 2.111845,
+      "planar_area": 2.035888,
       "prefix": "ATLISL_",
       "render_layer": "land",
       "role": "donor_island",
@@ -20919,10 +20919,10 @@
     },
     {
       "bbox": [
-        14.333736,
+        14.424974,
         44.949987,
         14.491449,
-        45.085225
+        45.012589
       ],
       "chunk_ids": [
         "scenario_atlantropa.detail.r1c2"
@@ -20945,7 +20945,7 @@
       "feature_id": "ATLSHL_adriatica_6",
       "interactive": true,
       "join_mode": "gap_fill",
-      "planar_area": 0.005632,
+      "planar_area": 0.001306,
       "prefix": "",
       "render_layer": "shoal",
       "role": "shore_seal",
@@ -23176,8 +23176,8 @@
   ],
   "scenario_id": "tno_1962",
   "source": {
-    "detail_chunk_manifest_sha256": "a727343d97f9781d081a6f154b0923245c4babb3e38d8a17581deb2b6eca3db5",
-    "runtime_topology_sha256": "34a20167b542caf7c91d79ca978b790c1385166d6ef95960cb69d9e6a938643f",
+    "detail_chunk_manifest_sha256": "51b65780a97d43cacc208544a78cb05eaf76bd91768547c95381890bc1275bc3",
+    "runtime_topology_sha256": "414df812e0a70636d5347391aa686a0b5eb538c82a3bc97db70bc1388de8db8f",
     "scenario_atlantropa_metadata_sha256": "99b4a3065aef076c96bd386cdcab9f456ff41c896b63ea3198a09b0dff146a46"
   },
   "summary": {

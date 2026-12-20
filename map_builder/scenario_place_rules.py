@@ -299,4 +299,16 @@ def apply_place_rules(payload, cities, feature_ids, *, scenario_id, protected_ci
             entry["hidden"] = True
         if existing or len(entry) > 2:
             entries[city_id] = entry
+    # An earlier, simplified coastline may have forced a city label inland.
+    # After the coast is repaired, an explicit override must use the same
+    # point as the territory-checked capital, including when no snap remains.
+    for tag, hint in payload.get("capital_city_hints", {}).items():
+        city_id = hint.get("city_id")
+        entry = entries.get(city_id)
+        if (hint.get("resolution_method") == "reviewed_capital"
+                and payload.get("capitals_by_tag", {}).get(tag) == city_id
+                and entry and ("lon" in entry or "lat" in entry)
+                and hint.get("host_feature_id") in feature_ids
+                and hint.get("lon") is not None and hint.get("lat") is not None):
+            entry.update(host_feature_id=hint["host_feature_id"], lon=hint["lon"], lat=hint["lat"])
     return parcel_labels

@@ -36,7 +36,8 @@ const FEATURE_IDENTITY = globalThis.__scenarioForgeFeatureIdentityShared;
 // Resolved lazily: some harnesses load this worker without the startup codec.
 function dequantizeTopology(topology, topojsonClient) {
   const codec = globalThis.__scenarioForgeStartupTopologyCodecShared;
-  return typeof codec?.dequantizeTopology === "function" ? codec.dequantizeTopology(topology, topojsonClient) : topology;
+  return typeof codec?.dequantizeTopology === "function"
+    ? codec.dequantizeTopology(topology, topojsonClient, { consume: true }) : topology;
 }
 
 if (!FEATURE_IDENTITY) {

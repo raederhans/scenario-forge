@@ -1,7 +1,9 @@
 import test, { afterEach, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { prepareScenarioLocalizationState, syncScenarioLocalizationStateAsync } from "../js/core/scenario/scenario_localization_state.js";
+import { prepareScenarioLocalizationState, syncScenarioLocalizationState, syncScenarioLocalizationStateAsync } from "../js/core/scenario/scenario_localization_state.js";
 import { state } from "../js/core/state.js";
+import { prepareFullLocalizationData } from "../js/core/state/content_state.js";
+import { cloneScenarioStateValue } from "../js/core/scenario/shared.js";
 
 const LOCALIZATION_RUNTIME_KEYS = Object.freeze([
   "activeScenarioId", "activeScenarioManifest", "currentLanguage", "cityLayerRevision",
@@ -111,4 +113,112 @@ test("city translations respect reviewed hosts, hidden places, bank labels and s
   assert.deepEqual(geo.NEW, { en: "New name", zh: "旧译" });
   assert.equal(geo["id::BANK"].en, "River city · East bank");
   for (const id of ["OLD", "SHARED", "HIDDEN", "BANK"]) assert.equal(geo[id], undefined);
+});
+
+
+test("unchanged owned alias registry reuses a plain immutable snapshot", async () => {
+  const original = JSON.parse('{"__proto__":"id::p","constructor":"id::ctor","ordinary":"id::base"}');
+  const base = await prepareFullLocalizationData({ aliasToStableKey: original });
+  const aliases = base.baseGeoAliasToStableKey;
+  assert.notEqual(aliases, original);
+  assert.equal(Object.isFrozen(aliases), true);
+  const candidate = await prepareScenarioLocalizationState({ activeScenarioId: "empty" },
+    { baseGeoLocales: {}, baseAliasMap: aliases });
+  assert.equal(candidate.aliasToStableKey, aliases);
+  assert.equal(candidate.aliasToStableKey instanceof Object, true);
+  assert.equal(Object.getPrototypeOf(candidate.aliasToStableKey), Object.prototype);
+  assert.equal(Object.hasOwn(candidate.aliasToStableKey, "__proto__"), true);
+  assert.deepEqual(Object.keys(candidate.aliasToStableKey), Object.keys(original));
+  assert.deepEqual(JSON.parse(JSON.stringify(candidate.aliasToStableKey)), original);
+  assert.deepEqual(structuredClone(candidate.aliasToStableKey), original);
+  // The same table is the shared registry, so accidental edits fail closed.
+  assert.throws(() => { candidate.aliasToStableKey.ordinary = "changed"; }, TypeError);
+  assert.throws(() => { delete candidate.aliasToStableKey.ordinary; }, TypeError);
+  original.ordinary = "external";
+  assert.equal(aliases.ordinary, "id::base");
+});
+
+test("arbitrary caller-owned maps retain independent writable dictionary semantics", async () => {
+  const baseAliasMap = { a: "id::a" };
+  Object.defineProperty(baseAliasMap, "hidden", { value: "private" });
+  Object.freeze(baseAliasMap);
+  const candidate = await prepareScenarioLocalizationState({ activeScenarioId: "empty" },
+    { baseGeoLocales: {}, baseAliasMap });
+  assert.notEqual(candidate.aliasToStableKey, baseAliasMap);
+  assert.equal(Object.hasOwn(candidate.aliasToStableKey, "hidden"), false);
+  candidate.aliasToStableKey.a = "changed";
+  candidate.aliasToStableKey.b = "new";
+  delete candidate.aliasToStableKey.b;
+  assert.equal(baseAliasMap.a, "id::a");
+  assert.equal(Object.hasOwn(baseAliasMap, "b"), false);
+});
+
+test("a city alias that restores its base value cancels a simultaneous merge remap", async () => {
+  const base = await prepareFullLocalizationData({
+    aliasToStableKey: { x: "id::RU_D", "id::RU_D": "id::RU_D", city: "id::RU_D" },
+  });
+  const candidate = await prepareScenarioLocalizationState({
+    activeScenarioId: "city-cancel",
+    activeScenarioManifest: { hierarchy_overrides: { feature_merges: { RU_M: ["RU_D", "RU_E"] } } },
+    scenarioCityOverridesData: {
+      cities: { city: { city_id: "city", stable_key: "id::RU_D", aliases: ["x"] } },
+    },
+  }, { baseGeoLocales: {}, baseAliasMap: base.baseGeoAliasToStableKey });
+  assert.equal(candidate.aliasToStableKey, base.baseGeoAliasToStableKey);
+  assert.equal(candidate.aliasToStableKey.x, "id::RU_D");
+});
+
+test("geo-only edits reuse the same alias snapshot and a new scenario gets the correct projection", async () => {
+  const base = await prepareFullLocalizationData({
+    geoLocales: { "id::RU_D": { en: "Base name", zh: "旧名" } },
+    aliasToStableKey: { alias: "id::RU_D", untouched: "id::OTHER" },
+  });
+  const snapshot = bindRuntimeState({
+    activeScenarioId: "first", activeScenarioManifest: {
+      hierarchy_overrides: { feature_merges: { RU_M: ["RU_D", "RU_E"] } },
+    },
+    baseGeoLocales: base.baseGeoLocales,
+    baseGeoAliasToStableKey: base.baseGeoAliasToStableKey,
+    scenarioCityOverridesData: null, worldCitiesData: null, ruCityOverrides: null,
+    scenarioGeoLocalePatchData: { geo: { "id::RU_D": { en: "First name" } } },
+    cityLayerRevision: 0, locales: { ui: {}, geo: {} }, geoAliasToStableKey: {},
+  });
+  syncScenarioLocalizationState();
+  const previousAliases = snapshot.geoAliasToStableKey;
+  const previousGeo = snapshot.locales.geo;
+  assert.notEqual(previousAliases, base.baseGeoAliasToStableKey);
+  assert.equal(previousAliases.alias, "id::RU_M");
+  syncScenarioLocalizationState({ geoLocalePatchPayload: { geo: { "id::RU_D": { zh: "新名" } } } });
+  assert.equal(snapshot.geoAliasToStableKey, previousAliases);
+  assert.notEqual(snapshot.locales.geo, previousGeo);
+  assert.equal(snapshot.locales.geo["id::RU_D"].zh, "新名");
+  // Closing the first scenario changes its alias inputs and must discard
+  // the projection. An enumerated rollback copy retains independent values.
+  const rollbackAliases = cloneScenarioStateValue(previousAliases);
+  assert.deepEqual(rollbackAliases, { alias: "id::RU_M", untouched: "id::OTHER" });
+  rollbackAliases.alias = "rollback-only";
+  assert.equal(previousAliases.alias, "id::RU_M");
+  snapshot.activeScenarioId = "second";
+  snapshot.activeScenarioManifest = {};
+  syncScenarioLocalizationState({ geoLocalePatchPayload: null });
+  assert.equal(snapshot.geoAliasToStableKey, base.baseGeoAliasToStableKey);
+  assert.equal(snapshot.geoAliasToStableKey.alias, "id::RU_D");
+  assert.equal(snapshot.locales.geo["id::RU_D"].en, "Base name");
+  assert.equal(base.baseGeoAliasToStableKey.alias, "id::RU_D");
+});
+
+
+test("a redirect-only scenario resolves old aliases without modifying the shared registry", async () => {
+  const base = await prepareFullLocalizationData({ aliasToStableKey: { old: "id::OLD", current: "id::CURRENT" } });
+  const target = { activeScenarioId: "rcw_1919",
+    activeScenarioManifest: { hierarchy_overrides: { feature_redirects: { OLD: "CURRENT" } } } };
+  const candidate = await prepareScenarioLocalizationState(target, {
+    baseGeoLocales: base.baseGeoLocales, baseAliasMap: base.baseGeoAliasToStableKey,
+  });
+  assert.deepEqual(candidate.aliasToStableKey, { old: "id::CURRENT", current: "id::CURRENT" });
+  assert.equal(base.baseGeoAliasToStableKey.old, "id::OLD");
+  const returned = await prepareScenarioLocalizationState({ activeScenarioId: "modern_world" }, {
+    baseGeoLocales: base.baseGeoLocales, baseAliasMap: base.baseGeoAliasToStableKey,
+  });
+  assert.equal(returned.aliasToStableKey, base.baseGeoAliasToStableKey);
 });

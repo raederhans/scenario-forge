@@ -10,7 +10,9 @@ from pathlib import Path
 from map_builder.json_source import portable_gzip_bytes
 from tools.published_geometry_normalization import normalize_published_geometry, round_published_political_chunks
 from tools.scenario_chunk_format import decode_political_chunk
-from tools.political_chunk_binary import pack_political_base_chunks, pack_shared_topologies, pack_standalone_political_topologies
+from tools.political_chunk_binary import (
+    SHARED_TOPOLOGIES, pack_political_base_chunks, pack_shared_topologies, pack_standalone_political_topologies,
+)
 from tools.political_detail_delta import pack_political_detail_deltas
 from tools.political_detail_partition import (
     feature_bounds, geometry_coordinates, geometry_part_count,
@@ -67,13 +69,29 @@ def gzip_published_json(path: Path) -> tuple[int, bytes]:
     return len(decoded), encoded
 
 
-def _pack_population_detail_tiles(app_root: Path) -> set[str]:
+def _pack_population_data(app_root: Path) -> set[str]:
     layer = app_root / "data/thematic_layers/population/ghsl_population_2020_v1"
     manifest_path = layer / "manifest.json"
     if not manifest_path.is_file():
         return set()
     manifest = json.loads(manifest_path.read_bytes())
     packed_urls = set()
+    def pack_document(descriptor, key, expected):
+        url = descriptor[key]
+        path = _local_data_path(app_root, url)
+        if path not in (expected, expected.with_suffix(".json.gz")):
+            raise ValueError(f"Unexpected population layer document: {url}")
+        if path.suffix != ".gz":
+            gzip_published_json(path)
+            descriptor[key] = url + ".gz"
+            packed_urls.add(url)
+
+    if "overview_url" in manifest["raster"]:
+        pack_document(manifest["raster"], "overview_url", layer / "overview.json")
+    for scenario, descriptor in manifest.get("scenarios", {}).items():
+        if not re.fullmatch(r"[a-z0-9_]+", scenario):
+            raise ValueError(f"Unexpected population scenario: {scenario}")
+        pack_document(descriptor, "features_url", layer / "features" / (scenario + ".json"))
     for tile in manifest["raster"]["detail_tiles"]:
         url = tile["url"]
         path = _local_data_path(app_root, url)
@@ -89,7 +107,38 @@ def _pack_population_detail_tiles(app_root: Path) -> set[str]:
     return packed_urls
 
 
-def _update_population_registry_urls(registry: dict, packed_urls: set[str]) -> None:
+# Only loaders that can decode both transparent HTTP gzip and a gzip file.
+# Keep the standard JSON form of the political layers as an independent
+# fallback for legacy/corrupt binary variants, with no second plain copy.
+SHARED_JSON_URLS = (
+    *SHARED_TOPOLOGIES, "data/europe_topology.json", "data/world_cities.geojson",
+    "data/city_aliases.json", "data/geo_aliases.json", "data/locales.json",
+    "data/global_rivers.geojson", "data/europe_urban.geojson", "data/world_urban_lights.geojson",
+    "data/global_contours.major.topo.json", "data/global_contours.minor.topo.json",
+    "data/global_contours.low.major.topo.json", "data/global_contours.mid.major.topo.json",
+    "data/global_contours.mid.minor.topo.json", "data/global_physical_semantics.topo.json",
+    "data/global_physical_semantics.detail.topo.json",
+)
+
+
+def pack_shared_json(app_root: Path, excluded: set[Path]) -> set[str]:
+    packed = set()
+    for url in SHARED_JSON_URLS:
+        source = _local_data_path(app_root, url)
+        target = source.with_suffix(source.suffix + ".gz")
+        if source in excluded or not source.is_file():
+            continue
+        if target.is_symlink() or target.resolve() in excluded:
+            raise ValueError(f"Cannot replace protected JSON delivery file: {target}")
+        gzip_published_json(source)
+        packed.add(url)
+    return packed
+
+
+def _update_registry_urls(registry: dict, packed_urls: set[str]) -> None:
+    shared = packed_urls.intersection(SHARED_JSON_URLS)
+    if shared:
+        registry["gzip_json_urls"] = sorted(shared)
     for asset in registry.get("assets", {}).values():
         if asset.get("url") in packed_urls:
             asset["url"] += ".gz"
@@ -455,15 +504,17 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
         if plain.is_file() and plain.resolve() not in excluded:
             path.write_bytes(portable_gzip_bytes(plain.read_bytes()))
 
-    packed_urls = _pack_population_detail_tiles(app_root)
+    packed_urls = _pack_population_data(app_root)
     registry_path = data_root / "runtime_asset_registry.json"
     shared = pack_shared_topologies(app_root, excluded) if registry_path.is_file() else {}
+    if registry_path.is_file():
+        packed_urls.update(pack_shared_json(app_root, excluded))
     if (packed_urls or shared) and registry_path.is_file():
         registry = json.loads(registry_path.read_bytes())
         if shared:
             registry["topology_delivery_v2"] = shared
         if packed_urls:
-            _update_population_registry_urls(registry, packed_urls)
+            _update_registry_urls(registry, packed_urls)
         _write_json(registry_path, registry)
 
     catalog_path = data_root / "CATALOG.json"
@@ -473,7 +524,8 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
             if entry["url"] in packed_urls:
                 entry["url"] += ".gz"
                 output_key = entry["url"].removeprefix("data/")
-                entry["key"] = f"manifest_output:{output_key}"
+                if not entry.get("key") or entry["key"].startswith("manifest_output:"):
+                    entry["key"] = f"manifest_output:{output_key}"
                 entry["hashRef"] = f"data/manifest.json::outputs::{output_key}::sha256"
         _write_json(catalog_path, catalog)
 
@@ -488,7 +540,7 @@ def pack_published_runtime_data(app_root: Path, *, byte_exact_paths=()) -> dict:
                     "data_format": variant["data_format"],
                 }
         if packed_urls:
-            _update_population_registry_urls(manifest.get("runtime_asset_registry", {}), packed_urls)
+            _update_registry_urls(manifest.setdefault("runtime_asset_registry", {}), packed_urls)
             outputs = manifest.get("outputs", {})
             for url in sorted(packed_urls):
                 key = url.removeprefix("data/")

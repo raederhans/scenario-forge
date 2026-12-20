@@ -35,7 +35,7 @@ test("blank recovery and NUTS splits preserve country identity without changing 
   assert.notEqual(country("BLANK_SOURCE_NE_ABW-5150"), country("BLANK_SOURCE_NE_AIA-5114"));
   assert.equal(country("BLANK_SOURCE_NE_ABW-other"), "");
   assert.equal(country("BLANK_SOURCE_NE_UGA-2631"), "UG");
-  assert.equal(country("BLANK_SOURCE_NE_KAB+00?"), "KAB");
+  assert.equal(country("BLANK_SOURCE_NE_KAB+00?"), "KZ");
   assert.equal(country("BLANK_SOURCE_NE_UGA-2631__SPLIT_X"), "");
   assert.equal(country("JPN-1837"), "JP");
   assert.equal(country("VNM-1234__SPLIT_WEST"), "VN");
@@ -48,4 +48,11 @@ test("blank recovery and NUTS splits preserve country identity without changing 
   assert.equal(country("ITA-1234"), "ITA");
   assert.equal(country("ABC11"), "ABC");
   assert.equal(featureIdentity.getCountryCode({ properties: { id: "ITC11", cntr_code: "GB" } }), "GB");
+});
+
+test("restored islands use explicit source geography on ownerless maps", () => {
+  const id = "ISLAND_NE_ATA_99_8bc682fba354";
+  assert.equal(featureIdentity.getCountryCode({ properties: { id } }), "");
+  assert.equal(featureIdentity.getCountryCode({ properties: { id, source_geo_iso2: "AQ" } }), "AQ");
+  assert.equal(featureIdentity.getCountryCode({ properties: { id, cntr_code: "NO", source_geo_iso2: "AQ" } }), "NO");
 });

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createCityLightsAssetProvider } from "../js/core/renderer/city_lights_asset_provider.js";
+import { gzipSync } from "node:zlib";
 
 function createModernAsset() {
   return {
@@ -45,4 +46,16 @@ test("urban shape validation preserves multipolygon holes", async () => {
     fetchUrbanShapeAsset: async () => ({ ok: true, json: async () => collection }),
   });
   assert.equal(await provider.ensureUrbanShapeAssets(), collection);
+});
+
+test("urban shape delivery accepts both transparent HTTP gzip and stored gzip", async () => {
+  const shapes = createUrbanShapes();
+  const raw = JSON.stringify(shapes);
+  for (const body of [raw, gzipSync(raw)]) {
+    const provider = createCityLightsAssetProvider({
+      resolveUrbanShapeAssetUrl: () => "urban.geojson.gz",
+      fetchUrbanShapeAsset: async () => new Response(body),
+    });
+    assert.deepEqual(await provider.ensureUrbanShapeAssets(), shapes);
+  }
 });

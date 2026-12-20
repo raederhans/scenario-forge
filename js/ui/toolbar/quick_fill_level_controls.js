@@ -1,5 +1,5 @@
 import { lookupScenarioDistrict } from "../../core/scenario/scenario_districts.js";
-import { getOriginalParcel, getQuickFillGeography, getQuickFillHierarchy, getQuickFillLevels, normalizeQuickFillScope } from "../../core/quick_fill_hierarchy.js";
+import { getOriginalParcel, getQuickFillGeography, getQuickFillHierarchy, getQuickFillHierarchyIndex, getQuickFillLevels, normalizeQuickFillScope } from "../../core/quick_fill_hierarchy.js";
 import { t } from "../../core/i18n.js";
 import { getCountryCode } from "../../core/feature_identity.js";
 
@@ -24,13 +24,19 @@ export function getQuickFillUiCountry(state) {
 export function getQuickFillLevelModel(state) {
   const zh = String(state.currentLanguage || "en").startsWith("zh");
   const countryCode = getQuickFillUiCountry(state);
-  const levels = getQuickFillLevels(getQuickFillHierarchy(state), countryCode);
+  const hierarchy = getQuickFillHierarchy(state);
+  const hierarchyIndex = getQuickFillHierarchyIndex(hierarchy);
+  const country = hierarchyIndex.countries.get(countryCode);
+  const levels = getQuickFillLevels(hierarchy, countryCode);
   const selectedId = state.devSelectedHit?.targetType === "land" ? state.devSelectedHit.id : "";
   const district = selectedId && lookupScenarioDistrict(state, selectedId, countryCode)?.district;
   const districtName = district && ((zh && district.name_zh) || district.name_en || district.name_zh);
   const parentLabel = districtName
     ? (zh ? "剧本大区 · " : "Scenario district · ") + districtName
-    : (zh ? "默认上级" : "Default parent");
+    : (hierarchyIndex.unavailableParentIds.has(selectedId) || (country?.noParent && country.countryFallback === false))
+      && !getOriginalParcel(state, selectedId)
+      ? (zh ? "当前无经核实的上级分区" : "No reviewed upper region")
+      : (zh ? "默认上级" : "Default parent");
   const options = [{ value: "parent", label: parentLabel }];
   for (const level of levels) {
     let label = zh ? level.labelZh || ZH[level.label] || level.label : level.label;

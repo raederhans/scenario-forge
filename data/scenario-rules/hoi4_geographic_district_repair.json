@@ -1,0 +1,5011 @@
+{
+  "version": 1,
+  "description": "Reviewed HOI4 geographic parent regions. Rules change selection membership and names only and preserve opening ownership and strategic values.",
+  "entries": [
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_tripolitania",
+      "name_en": "Tripolitania",
+      "name_zh": "的黎波里塔尼亚",
+      "feature_ids": [],
+      "parent_ids": [
+        "LBY-2882",
+        "LBY-2966",
+        "LBY-2970",
+        "LBY-2973",
+        "LBY-2974",
+        "LBY-2975",
+        "LBY-2976",
+        "LBY-2978"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla states 448/661 Tripoli and Tripolitania; existing northwest Libyan geographic parents. This is a broad geographic group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_sirte",
+      "name_en": "Sirte and Gulf of Sidra",
+      "name_zh": "苏尔特湾",
+      "feature_ids": [
+        "LBY-2983__SPLIT_RAS_LANUF"
+      ],
+      "parent_ids": [
+        "LBY-2985"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 662 Sirte; the Gulf coast including the El Agheila subdivision."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_cyrenaica",
+      "name_en": "Cyrenaica",
+      "name_zh": "昔兰尼加",
+      "feature_ids": [],
+      "parent_ids": [
+        "LBY-2981",
+        "LBY-2982",
+        "LBY-2983",
+        "LBY-2984",
+        "LBY-2986",
+        "LBY-2987"
+      ],
+      "exclude_feature_ids": [
+        "LBY-2983__SPLIT_RAS_LANUF"
+      ],
+      "basis": "Vanilla states 450/451/663 Benghazi, Derna and Cyrenaica; geographic eastern Libya."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_fezzan",
+      "name_en": "Fezzan",
+      "name_zh": "费赞",
+      "feature_ids": [],
+      "parent_ids": [
+        "LBY-2967",
+        "LBY-2968",
+        "LBY-2969",
+        "LBY-2971",
+        "LBY-5488"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing southwestern Libyan geographic parents; broad Fezzan group, no claim to exact vanilla state border."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_jufrah",
+      "name_en": "Jufrah",
+      "name_zh": "朱夫拉",
+      "feature_ids": [],
+      "parent_ids": [
+        "LBY-2964"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing Jufrah geographic parent."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA",
+        "LBA"
+      ],
+      "district_id": "ly_kufra",
+      "name_en": "Kufra",
+      "name_zh": "库夫拉",
+      "feature_ids": [],
+      "parent_ids": [
+        "LBY-2965"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing southeastern Al Kufrah geographic parent."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MAD"
+      ],
+      "district_id": "state_708",
+      "name_en": "Comoro Islands",
+      "name_zh": "科摩罗群岛",
+      "feature_ids": [
+        "KM_ADM1_COM-4934",
+        "KM_ADM1_COM-4935",
+        "KM_ADM1_COM-4936",
+        "YT_PRIMARY"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 708 Comoro Islands; separate from Madagascar despite same opening colonial owner."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MAD"
+      ],
+      "district_id": "mad_southern_islands",
+      "name_en": "French Southern Islands",
+      "name_zh": "法国南部海岛",
+      "feature_ids": [
+        "TF"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "TF geographic feature in the Southern Indian Ocean; vanilla state 713 models Kerguelen. TF groups multiple islands, so do not call it Madagascar or a single game state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "STR"
+      ],
+      "district_id": "state_1021",
+      "name_en": "Singapore",
+      "name_zh": "新加坡",
+      "feature_ids": [],
+      "parent_ids": [
+        "SGP-4871",
+        "SGP-4872",
+        "SGP-4873",
+        "SGP-4874",
+        "SGP-4875"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 1021 Actual Singapore. The source state 1060 is Johor on the mainland."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "STR"
+      ],
+      "district_id": "state_1065",
+      "name_en": "Penang",
+      "name_zh": "槟城",
+      "feature_ids": [],
+      "parent_ids": [
+        "MYS-1139"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 1065 Penang."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "STR"
+      ],
+      "district_id": "str_malacca",
+      "name_en": "Malacca",
+      "name_zh": "马六甲",
+      "feature_ids": [],
+      "parent_ids": [
+        "MYS-1145"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing Melaka geographic parent; distinct from Kuala Lumpur."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "STR"
+      ],
+      "district_id": "str_labuan",
+      "name_en": "Labuan",
+      "name_zh": "纳闽",
+      "feature_ids": [],
+      "parent_ids": [
+        "MYS-4833"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing Labuan geographic parent; distinct island in Brunei Bay."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "STR"
+      ],
+      "district_id": "str_indian_ocean",
+      "name_en": "Indian Ocean Territories",
+      "name_zh": "印度洋属地",
+      "feature_ids": [],
+      "parent_ids": [
+        "AU_REMOTE_INDIAN_OCEAN_TERRITORIES"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Combined Christmas and Cocos islands feature; vanilla states 711 and 712. Same colonial owner but separate from Singapore/Johor."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NOR"
+      ],
+      "district_id": "state_914",
+      "name_en": "Jan Mayen",
+      "name_zh": "扬马延岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "NO0B1"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 914 JanMayen."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NOR"
+      ],
+      "district_id": "nor_svalbard",
+      "name_en": "Svalbard",
+      "name_zh": "斯瓦尔巴群岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "NO_PRIMARY_GAP_15",
+        "NO_PRIMARY_GAP_16",
+        "NO_PRIMARY_GAP_26",
+        "NO_PRIMARY_GAP_27",
+        "NO_PRIMARY_GAP_28",
+        "NO_PRIMARY_GAP_29",
+        "NO_PRIMARY_GAP_30",
+        "NO_PRIMARY_GAP_31",
+        "NO_PRIMARY_GAP_32"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Nine existing island IDs with confirmed anchors 74–80 degrees north within the Svalbard archipelago; omitted as a separate vanilla state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NOR"
+      ],
+      "district_id": "state_925",
+      "name_en": "Finnmark",
+      "name_zh": "芬马克",
+      "feature_ids": [
+        "NO074__SPLIT_FINNMARK",
+        "NO074__SPLIT_NORJA",
+        "NO074__SPLIT_ETELA_VARNANKI",
+        "NO074__SPLIT_VAGGE",
+        "NO074__SPLIT_VARDO",
+        "NO074__SPLIT_KUNES",
+        "NO074__SPLIT_NYELV",
+        "NO074__SPLIT_TANA"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 925 Finnmark; named reviewed northern sectors in geographic Finnmark. Dividalen, Helligskogen, Olderdalen and Troms remain in state 924."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_637",
+      "name_en": "Kamchatka",
+      "name_zh": "堪察加",
+      "feature_ids": [],
+      "parent_ids": [
+        "RU_MRG_18dd0a266ccd",
+        "RU_RAY_50074027B87755515311585",
+        "RU_RAY_50074027B69870482204976",
+        "RU_RAY_50074027B12038472396790",
+        "RU_RAY_50074027B68901726590521",
+        "RU_RAY_50074027B9338747963556",
+        "RU_RAY_50074027B70283628073032",
+        "RU_RAY_50074027B19177714198501",
+        "RU_RAY_50074027B8978578155052",
+        "RU_RAY_50074027B42112936923183",
+        "RU_RAY_50074027B13065478587985",
+        "RU_RAY_50074027B46545737215195"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 637 Kamchatka has no victory point: province raster bounds 153–171°E (approximation), with source admin membership and explicit merged southwest parcel. These had all fallen in Chukotka."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "ru_commander_islands",
+      "name_en": "Commander Islands",
+      "name_zh": "科曼多尔群岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "RU_RAY_50074027B95321834439264"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Aleutsky District comprises the Commander Islands offshore Kamchatka; separate from Magadan rather than inheriting its mainland group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_822",
+      "name_en": "Chukotka",
+      "name_zh": "楚科奇",
+      "feature_ids": [],
+      "parent_ids": [
+        "RU_RAY_50074027B8751485821395"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Bilibinsky District in Chukotka. Vanilla state 644 Kolyma maps west of the district (province raster eastern bound roughly 159°E); state 822 covers its longitude."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_874",
+      "name_en": "Magadan",
+      "name_zh": "马加丹",
+      "feature_ids": [],
+      "parent_ids": [
+        "RU_RAY_50074027B33340525070478"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Srednekansky District in Magadan, distinct from Srednekolymsk (the VP of source state 644 in Yakutia)."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_626",
+      "name_en": "Palawan",
+      "name_zh": "巴拉望",
+      "feature_ids": [],
+      "parent_ids": [
+        "PHL-2534",
+        "PHL-5533"
+      ],
+      "exclude_feature_ids": [
+        "PHL-2534__SPLIT_MAPUN"
+      ],
+      "basis": "Vanilla state 626 Palawan has no victory point; both Palawan and Puerto Princesa had been split between Manila and Zamboanga."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "ETH"
+      ],
+      "district_id": "state_835",
+      "name_en": "Hararghe",
+      "name_zh": "哈勒尔盖",
+      "feature_ids": [],
+      "parent_ids": [
+        "ET_ADM1_ETH-3136"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Harari is centred on Harar, adjacent to Dire Dawa in the existing Hararghe group, geographically distinct from Shewa."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "WNG"
+      ],
+      "district_id": "wng_birds_head",
+      "name_en": "Bird's Head Peninsula",
+      "name_zh": "鸟头半岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "ID_ADM1_65028918B84835514626455"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "West Papua is on New Guinea (source state 669 has Sorong), not Aru Islands (738 has Dobo). Keep a western geographical subdivision selectable."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "WNG"
+      ],
+      "district_id": "state_669",
+      "name_en": "Northern Dutch New Guinea",
+      "name_zh": "荷属新几内亚北部",
+      "feature_ids": [],
+      "parent_ids": [
+        "ID_ADM1_65028918B16658067687714"
+      ],
+      "exclude_feature_ids": [
+        "ID_ADM1_65028918B16658067687714__SPLIT_HIGHLANDS",
+        "ID_ADM1_65028918B16658067687714__SPLIT_SOUTH",
+        "ID_ADM1_65028918B16658067687714__SPLIT_KOMORAN",
+        "ID_ADM1_65028918B16658067687714__SPLIT_YOS_SUDARSO"
+      ],
+      "basis": "The northern shore, Cenderawasih Bay and the Timika region use the 669 Hollandia / Sorong source state. The south and the adjoining highlands are reviewed separately."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SUM"
+      ],
+      "district_id": "sum_riau_islands",
+      "name_en": "Riau Islands",
+      "name_zh": "廖内群岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "ID_ADM1_65028918B90123187256494"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Riau Islands lie north of Bangka-Belitung; vanilla 1047 is Bangka-Belitung, 1049 includes Medan and Riouw. The island group is kept geographically distinct."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "au_ashmore_cartier",
+      "name_en": "Ashmore and Cartier Islands",
+      "name_zh": "阿什莫尔和卡捷岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "AU_REMOTE_ASHMORE_CARTIER"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Offshore Australian dependency; Northern Territory mainland has separate NTR opening assignment."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "COL"
+      ],
+      "district_id": "col_san_andres",
+      "name_en": "San Andrés and Providencia",
+      "name_zh": "圣安德烈斯和普罗维登西亚",
+      "feature_ids": [],
+      "parent_ids": [
+        "CO_ADM1_COL-1342"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Western Caribbean geographic archipelago distinct from Colombia mainland state group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "COL"
+      ],
+      "district_id": "col_malpelo",
+      "name_en": "Malpelo Island",
+      "name_zh": "马尔佩洛岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "CO_ADM1_COL+99?"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing offshore Colombian parcel at 81.59°W 3.98°N; Malpelo Island distinct from Cundinamarca."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "VEN"
+      ],
+      "district_id": "ven_aves",
+      "name_en": "Aves Island",
+      "name_zh": "阿韦斯岛",
+      "feature_ids": [],
+      "parent_ids": [
+        "VE_ADM1_VEN+99?"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Existing Venezuela-owned offshore parcel at 63.64°W 15.70°N; Aves Island distinct from Miranda."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BRA"
+      ],
+      "district_id": "state_938",
+      "name_en": "Pará",
+      "name_zh": "帕拉",
+      "parent_ids": [
+        "BR_ADM1_BRA-594"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 938 Pará contains Belém (province 12853). The adjacent Macapá state 939 Amapá has its own source province set. The Pará parent and its Tucuruí reservoir had erroneously inherited Amapá."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CAN"
+      ],
+      "district_id": "state_867",
+      "name_en": "Northern Manitoba",
+      "name_zh": "北曼尼托巴",
+      "parent_ids": [
+        "CA_FED_46002"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The unanchored vanilla state 867 Northern Manitoba has eight province centers in approximately 52–59°N, while state 467 Manitoba centers lie south of 53°N; Churchill—Keewatinook Aski is the existing northern electoral geography."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "OMA"
+      ],
+      "district_id": "state_1013",
+      "name_en": "Musandam",
+      "name_zh": "穆桑达姆",
+      "parent_ids": [
+        "OMN-2425"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 1013 uniquely represents Musandam, with province 13369 and no victory point. This peninsula was included in the Muscat group across the separate United Arab Emirates land."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "OMA"
+      ],
+      "district_id": "oma_buraymi",
+      "name_en": "Al Buraymi",
+      "name_zh": "布赖米",
+      "parent_ids": [
+        "OMN-4836"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The northwestern Al Buraymi parent is near the United Arab Emirates border; it was the sole distant member of the Oman interior group. Source state 1015 is based on Nizwa and more southern interior provinces. Preserve the local geographic parcel as its own parent group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "VEN"
+      ],
+      "district_id": "state_488",
+      "name_en": "Bolívar and Amazonas",
+      "name_zh": "玻利瓦尔与亚马孙",
+      "parent_ids": [
+        "VE_ADM1_VEN-38",
+        "VE_ADM1_VEN-39"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Source state 488 includes eight provinces in eastern and southern Venezuela, with approximate raster province centers from 2°N to 8°N and 66°W to 61°W. Amazonas is within this southern mainland region, not the Caracas-centered state 307 Miranda."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "state_855",
+      "name_en": "Tabuk",
+      "name_zh": "塔布克",
+      "parent_ids": [
+        "SAU-848"
+      ],
+      "feature_ids": [
+        "SAU-862__SPLIT_HAQL",
+        "SAU-862__SPLIT_EAST_HAQL",
+        "SAU-862__SPLIT_MEEGOWA",
+        "SAU-862__SPLIT_HALAT_AMMAR",
+        "SAU-862__SPLIT_MAGNA",
+        "SAU-862__SPLIT_ALWASEI",
+        "SAU-862__SPLIT_NORTH_TABUK",
+        "SAU-862__SPLIT_OUTER_TAYMA"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "The unanchored source state 855 has eight province centers around the northwestern Saudi coastal and Tabuk corridor. Use the existing Tabuk parent and its extant northwestern frontier continuations."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "state_854",
+      "name_en": "Jawf",
+      "name_zh": "焦夫",
+      "parent_ids": [
+        "SAU-862"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [
+        "SAU-862__SPLIT_HAQL",
+        "SAU-862__SPLIT_EAST_HAQL",
+        "SAU-862__SPLIT_MEEGOWA",
+        "SAU-862__SPLIT_HALAT_AMMAR",
+        "SAU-862__SPLIT_MAGNA",
+        "SAU-862__SPLIT_ALWASEI",
+        "SAU-862__SPLIT_NORTH_TABUK",
+        "SAU-862__SPLIT_OUTER_TAYMA"
+      ],
+      "basis": "The five province centers of source state 854 Jawf lie roughly 38–42°E and 28–31°N. The Al Jawf parent contains the Nabk, Kaf and Sakakah districts. Its explicitly reviewed western Tabuk pieces are excluded."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "sa_northern_frontier",
+      "name_en": "Northern frontier",
+      "name_zh": "北部边境",
+      "parent_ids": [
+        "SAU-861"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The border split family around Arar, Rafha and Hafar Al Batin spans parts of the source Jawf and Al-Qassim districts and the Saudi neutral zone. Use the existing shared northern frontier geography as a broad parent instead of the Medina-centered state 679."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "sa_hail",
+      "name_en": "Ha'il",
+      "name_zh": "哈伊勒",
+      "parent_ids": [
+        "SAU-847"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The Ha'il geographic parent lies in the northern interior, between the unanchored Tabuk and Al-Qassim source regions. It is a distinct regional selection, not a subdivision assigned by proximity to Medina."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "state_857",
+      "name_en": "Al-Qassim",
+      "name_zh": "卡西姆",
+      "parent_ids": [
+        "SAU-846"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla source state 857 Al-Qassim has five provinces and no victory point; its approximate raster centers include the existing Al-Qassim parent."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SAU"
+      ],
+      "district_id": "state_858",
+      "name_en": "Najran",
+      "name_zh": "奈季兰",
+      "parent_ids": [
+        "SAU-1096"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla source state 858 Najiran has four provinces and no victory point; its raster extents are in the southern Najran inland corridor. Existing Al Makkah and Asir geography remains separate."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "TIB"
+      ],
+      "district_id": "state_758",
+      "name_en": "Ngari",
+      "name_zh": "阿里",
+      "parent_ids": [
+        "CN_CITY_17275852B19431539171013",
+        "CN_CITY_17275852B48907401127116",
+        "CN_CITY_17275852B83516810802653",
+        "CN_CITY_17275852B88683518272743",
+        "CN_CITY_17275852B88790719723390",
+        "CN_CITY_17275852B92038059893443",
+        "CN_CITY_17275852B93479592508554"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 758 Ngari has six provinces and no victory point; approximate province centers are 79–84°E. The reviewed western county IDs are Gar, Rutog, Zanda, Burang, Ge'gyai, Gerze and Coqen, the existing Ngari geographic county family."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "TIB"
+      ],
+      "district_id": "state_322",
+      "name_en": "Nagqu",
+      "name_zh": "那曲",
+      "parent_ids": [
+        "CN_CITY_17275852B22198079892765",
+        "CN_CITY_17275852B23491969357778",
+        "CN_CITY_17275852B34809223012088",
+        "CN_CITY_17275852B39613098673176",
+        "CN_CITY_17275852B45394941151938",
+        "CN_CITY_17275852B5554348593036",
+        "CN_CITY_17275852B77496833870125",
+        "CN_CITY_17275852B79550049615002",
+        "CN_CITY_17275852B80028860672410",
+        "CN_CITY_17275852B86280163600556"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 322 Nagqu has eight provinces with no victory point, centered on the northern Tibetan plateau. The named existing Naqu, Baqing, Nima, Biru, Jiali, Nierong, Bange, Shenzha, Anduo and Suo counties form the reviewed Nagqu geographic family. This is a broad named parent, not a claimed exact raster boundary."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NTR"
+      ],
+      "district_id": "state_674",
+      "name_en": "Central Australia",
+      "name_zh": "澳大利亚中部",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2650__SPLIT_ALICE_SPRINGS",
+        "AU_ADM1_AUS-2650__SPLIT_BARKLY"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Source state 674 Central Australia contains the Alice Springs VP, and both regional and locally corrected province-raster fits place the great majority of both inland children in that state. Existing Northern Territory political ownership is retained."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NTR"
+      ],
+      "district_id": "state_520",
+      "name_en": "Northern Territory",
+      "name_zh": "北领地",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2650__SPLIT_ARNHEM",
+        "AU_ADM1_AUS-2650__SPLIT_DARWIN",
+        "AU_ADM1_AUS-2650__SPLIT_KATHERINE"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Source state 520 Northern Territory contains Darwin and the northern coastal region. East Arnhem, Darwin and Katherine are clearly within that geographic parent after splitting mainland Central Australia."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "state_870",
+      "name_en": "Kimberley",
+      "name_zh": "金伯利",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2651__SPLIT_KIMBERLEY",
+        "AU_ADM1_AUS-2651__SPLIT_LAKE_ARGYLE"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Source state 870 Pilbara-Kimberley covers the majority of the geographically named Kimberley child in both raster fits. Lake Argyle lies within Kimberley, separate from the Perth-centered state 522."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "au_pilbara",
+      "name_en": "Pilbara",
+      "name_zh": "皮尔巴拉",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2651__SPLIT_EAST_PILBARA",
+        "AU_ADM1_AUS-2651__SPLIT_WEST_PILBARA",
+        "AU_ADM1_AUS-2651__SPLIT_PLAYA_FORTESCUE_RIVER_FLOODOUT"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "The named Pilbara geography spans source states 870, 522 and 1074. Keep both Pilbara children and the local Fortescue split together as a broad geographic parent, without asserting an exact game-state economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "au_esperance_goldfields",
+      "name_en": "Albany, Esperance and Goldfields",
+      "name_zh": "奥尔巴尼、埃斯佩兰斯与金矿区",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2651__SPLIT_GOLDFIELDS",
+        "AU_ADM1_AUS-2651__SPLIT_ALBANY_ESPERANCE"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Source state 871 Esperence-Goldfields overlaps these southeastern Western Australian children, but each crosses another source-state boundary. This explicitly named geographic group retains their regional identity without claiming precise economic-state membership."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "state_872",
+      "name_en": "North Queensland",
+      "name_zh": "北昆士兰",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2657__SPLIT_CAIRNS",
+        "AU_ADM1_AUS-2657__SPLIT_FAR_NORTH",
+        "ISLAND_NE_AUS_2657_95de51886f0e",
+        "ISLAND_NE_AUS_2657_6075913bad37"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "Both mainland raster fits place Cairns and Cape York predominantly in source state 872, which has no VP. The two restored Torres Strait islands at about 142°E, 9°S belong to this same northern geographic region even though their old Queensland host now has multiple districts."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "au_queensland_outback",
+      "name_en": "Western Queensland and Channel Country",
+      "name_zh": "昆士兰西部与河道地",
+      "parent_ids": [],
+      "feature_ids": [
+        "AU_ADM1_AUS-2657__SPLIT_OUTBACK_NORTH",
+        "AU_ADM1_AUS-2657__SPLIT_OUTBACK_SOUTH"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "The western outback children broadly span source states 1075 West Queensland, 873 Channel Country and 872 North Queensland. A local combined geographic group avoids assigning these large inland areas entirely to Brisbane's state 521."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AST"
+      ],
+      "district_id": "state_522",
+      "name_en": "Western Australia",
+      "name_zh": "西澳大利亚",
+      "parent_ids": [],
+      "feature_ids": [
+        "ISLAND_NE_AUS_2651_1209a9269114"
+      ],
+      "exclude_feature_ids": [],
+      "basis": "The restored island at 113.09°E, 25.15°S lies in Shark Bay off the Gascoyne coast, which remains in source state 522 geographic group. Its old Western Australia host was split across several newly reviewed districts."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MON"
+      ],
+      "district_id": "state_817",
+      "name_en": "Gobi",
+      "name_zh": "戈壁",
+      "parent_ids": [
+        "MNG-3298"
+      ],
+      "feature_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The six new southern Ömnögovi children overlap source state 817 Gobi at 98.7–100% of sampled land in the two source raster fits. The previous Ulaanbaatar source state 330 was a nearest-anchor misassignment."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "JAP"
+      ],
+      "district_id": "state_409",
+      "name_en": "Southern Kurils",
+      "name_zh": "南千岛",
+      "feature_ids": [
+        "RU_ARCTIC_FB_10170",
+        "RU_ARCTIC_FB_9071",
+        "RU_ARCTIC_FB_9074",
+        "RU_ARCTIC_FB_9075",
+        "RU_ARCTIC_FB_9082",
+        "RU_ARCTIC_FB_9388",
+        "RU_ARCTIC_FB_9390",
+        "RU_ARCTIC_FB_9391",
+        "RU_ARCTIC_FB_9394",
+        "RU_ARCTIC_FB_9608",
+        "RU_ARCTIC_FB_9609",
+        "RU_ARCTIC_FB_9610",
+        "RU_ARCTIC_FB_9613",
+        "RU_ARCTIC_FB_9807",
+        "RU_ARCTIC_FB_9808",
+        "RU_ARCTIC_FB_9809",
+        "RU_ARCTIC_FB_9812",
+        "RU_ARCTIC_FB_9993",
+        "RU_ARCTIC_FB_9994",
+        "RU_RAY_50074027B16974547320790",
+        "RU_RAY_50074027B75924608914452"
+      ],
+      "parent_ids": [],
+      "basis": "Keep the two existing Kuril selection districts when the common source economy is rebuilt as state 555."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "JAP"
+      ],
+      "district_id": "state_874",
+      "name_en": "Northern Kurils",
+      "name_zh": "北千岛",
+      "feature_ids": [
+        "ISLAND_NE_RUS_2616_5312d0179c91",
+        "ISLAND_NE_RUS_2616_6b1f6ef67c97",
+        "RU_ARCTIC_FB_10001",
+        "RU_ARCTIC_FB_10004",
+        "RU_ARCTIC_FB_10173",
+        "RU_ARCTIC_FB_10175",
+        "RU_ARCTIC_FB_7634",
+        "RU_ARCTIC_FB_9099",
+        "RU_ARCTIC_FB_9101",
+        "RU_ARCTIC_FB_9400",
+        "RU_ARCTIC_FB_9617",
+        "RU_ARCTIC_FB_9816",
+        "RU_ARCTIC_FB_9819",
+        "RU_ARCTIC_FB_9999",
+        "RU_RAY_50074027B80044850298489"
+      ],
+      "parent_ids": [],
+      "basis": "Keep the two existing Kuril selection districts when the common source economy is rebuilt as state 555."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NWT"
+      ],
+      "district_id": "state_472",
+      "name_en": "Northwest Territories",
+      "name_zh": "西北地区",
+      "feature_ids": [
+        "CA_FED_61001__SPLIT_BEHCHOKO",
+        "CA_FED_61001__SPLIT_FORT_SIMPSON",
+        "CA_FED_61001__SPLIT_FORT_SMITH",
+        "CA_FED_61001__SPLIT_INUVIK",
+        "CA_FED_61001__SPLIT_NORMAN_WELLS",
+        "CA_FED_61001__SPLIT_YELLOWKNIFE",
+        "ISLAND_NE_CAN_635_330ebda20da7",
+        "ISLAND_NE_CAN_635_912a8ee59f46",
+        "ISLAND_NE_CAN_635_92ed5a940564",
+        "ISLAND_NE_CAN_635_d5fba4e96080"
+      ],
+      "parent_ids": [],
+      "basis": "Use the source parcel's Northern Canada region, including restored Arctic islands. NWT opening ownership is preserved."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NWT"
+      ],
+      "district_id": "state_683",
+      "name_en": "Nunavut",
+      "name_zh": "努纳武特",
+      "feature_ids": [
+        "CA_FED_62001__SPLIT_AXEL_HEIBERG",
+        "CA_FED_62001__SPLIT_BAFFIN",
+        "CA_FED_62001__SPLIT_BOOTHIA",
+        "CA_FED_62001__SPLIT_DEVON",
+        "CA_FED_62001__SPLIT_ELLESMERE",
+        "CA_FED_62001__SPLIT_KITIKMEOT",
+        "CA_FED_62001__SPLIT_KIVALLIQ",
+        "CA_FED_62001__SPLIT_QIKIQTAALUK",
+        "CA_FED_62001__SPLIT_SOUTHAMPTON",
+        "CA_FED_62001__SPLIT_VICTORIA",
+        "ISLAND_NE_CAN_634_0915728a6e80",
+        "ISLAND_NE_CAN_634_0a9f067ab9a1",
+        "ISLAND_NE_CAN_634_0d7d9f697fec",
+        "ISLAND_NE_CAN_634_0ed5dec2a8dc",
+        "ISLAND_NE_CAN_634_150babb9a644",
+        "ISLAND_NE_CAN_634_1d5fd1b69402",
+        "ISLAND_NE_CAN_634_25f3fb704dd7",
+        "ISLAND_NE_CAN_634_29a649122f3b",
+        "ISLAND_NE_CAN_634_2eb044f89978",
+        "ISLAND_NE_CAN_634_3d55fe47f71a",
+        "ISLAND_NE_CAN_634_424b60b6bebc",
+        "ISLAND_NE_CAN_634_4a6d194b92be",
+        "ISLAND_NE_CAN_634_4ea964bd7dfd",
+        "ISLAND_NE_CAN_634_51f14f5cc2ce",
+        "ISLAND_NE_CAN_634_5459e8a32b5a",
+        "ISLAND_NE_CAN_634_5cc82f93a911",
+        "ISLAND_NE_CAN_634_5e143dedb154",
+        "ISLAND_NE_CAN_634_663e03e96f4e",
+        "ISLAND_NE_CAN_634_66a9938d0e97",
+        "ISLAND_NE_CAN_634_696b46516d6d",
+        "ISLAND_NE_CAN_634_6ff399c942db",
+        "ISLAND_NE_CAN_634_70352997bbc8",
+        "ISLAND_NE_CAN_634_7b1939a4de45",
+        "ISLAND_NE_CAN_634_8dce1cc9683d",
+        "ISLAND_NE_CAN_634_96e22dca5282",
+        "ISLAND_NE_CAN_634_98fe55baef52",
+        "ISLAND_NE_CAN_634_9bb784d70877",
+        "ISLAND_NE_CAN_634_a7800acbb646",
+        "ISLAND_NE_CAN_634_adcbd488acfd",
+        "ISLAND_NE_CAN_634_b4f8cf8f7e28",
+        "ISLAND_NE_CAN_634_bba1bdf8706c",
+        "ISLAND_NE_CAN_634_bcd2c654aeeb",
+        "ISLAND_NE_CAN_634_c69e0405a826",
+        "ISLAND_NE_CAN_634_c7cff613aae9",
+        "ISLAND_NE_CAN_634_ce0f76d7ed99",
+        "ISLAND_NE_CAN_634_d2dbf355e5a4",
+        "ISLAND_NE_CAN_634_eba069504728",
+        "ISLAND_NE_CAN_634_f22b5f668411",
+        "ISLAND_NE_CAN_634_f5cb9fc7dd7f"
+      ],
+      "parent_ids": [],
+      "basis": "Use the source parcel's Northern Canada region, including restored Arctic islands. NWT opening ownership is preserved."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_476",
+      "name_en": "Oaxaca",
+      "name_zh": "瓦哈卡",
+      "feature_ids": [
+        "MX_ZN_19_001",
+        "MX_ZN_19_002",
+        "MX_ZN_19_003",
+        "MX_ZN_19_004",
+        "MX_ZN_19_005",
+        "MX_ZN_19_006",
+        "MX_ZN_19_007",
+        "MX_ZN_19_008",
+        "MX_ZN_19_009",
+        "MX_ZN_19_010",
+        "MX_ZN_19_011",
+        "MX_ZN_19_012",
+        "MX_ZN_19_013",
+        "MX_ZN_19_014",
+        "MX_ZN_19_015",
+        "MX_ZN_19_016",
+        "MX_ZN_19_017",
+        "MX_ZN_19_018",
+        "MX_ZN_19_019",
+        "MX_ZN_19_020",
+        "MX_ZN_19_021",
+        "MX_ZN_19_022",
+        "MX_ZN_19_023",
+        "MX_ZN_19_024",
+        "MX_ZN_19_025",
+        "MX_ZN_19_026",
+        "MX_ZN_19_027",
+        "MX_ZN_19_028",
+        "MX_ZN_19_029",
+        "MX_ZN_19_030",
+        "MX_ZN_19_031",
+        "MX_ZN_19_032",
+        "MX_ZN_19_033",
+        "MX_ZN_19_034",
+        "MX_ZN_19_035",
+        "MX_ZN_19_036",
+        "MX_ZN_19_037",
+        "MX_ZN_19_038",
+        "MX_ZN_19_039",
+        "MX_ZN_19_040",
+        "MX_ZN_19_041",
+        "MX_ZN_19_042",
+        "MX_ZN_19_043",
+        "MX_ZN_19_044",
+        "MX_ZN_19_045",
+        "MX_ZN_19_046",
+        "MX_ZN_19_047",
+        "MX_ZN_19_048",
+        "MX_ZN_19_049",
+        "MX_ZN_19_050",
+        "MX_ZN_19_051",
+        "MX_ZN_19_052",
+        "MX_ZN_19_053",
+        "MX_ZN_19_054",
+        "MX_ZN_19_055",
+        "MX_ZN_19_056",
+        "MX_ZN_19_058",
+        "MX_ZN_19_059",
+        "MX_ZN_19_060",
+        "MX_ZN_19_061",
+        "MX_ZN_19_062"
+      ],
+      "parent_ids": [],
+      "basis": "The Mexican source municipality has this explicit state as its administrative parent. Select it with the rest of the same state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_477",
+      "name_en": "Veracruz",
+      "name_zh": "韦拉克鲁斯",
+      "feature_ids": [
+        "MX_ZN_30_002",
+        "MX_ZN_30_003",
+        "MX_ZN_30_021",
+        "MX_ZN_30_022",
+        "MX_ZN_30_023",
+        "MX_ZN_30_024"
+      ],
+      "parent_ids": [],
+      "basis": "The Mexican source municipality has this explicit state as its administrative parent. Select it with the rest of the same state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_479",
+      "name_en": "Tamaulipas",
+      "name_zh": "塔毛利帕斯",
+      "feature_ids": [
+        "MX_ZN_28_002",
+        "MX_ZN_28_006"
+      ],
+      "parent_ids": [],
+      "basis": "The Mexican source municipality has this explicit state as its administrative parent. Select it with the rest of the same state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_482",
+      "name_en": "Chihuahua",
+      "name_zh": "奇瓦瓦",
+      "feature_ids": [
+        "MX_ZN_06_007"
+      ],
+      "parent_ids": [],
+      "basis": "The Mexican source municipality has this explicit state as its administrative parent. Select it with the rest of the same state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_485",
+      "name_en": "Guerrero",
+      "name_zh": "格雷罗",
+      "feature_ids": [
+        "MX_ZN_11_008",
+        "MX_ZN_11_009",
+        "MX_ZN_11_010"
+      ],
+      "parent_ids": [],
+      "basis": "The Mexican source municipality has this explicit state as its administrative parent. Select it with the rest of the same state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_822",
+      "name_en": "Chukotka",
+      "name_zh": "楚科奇",
+      "feature_ids": [
+        "ISLAND_NE_RUS_2321_3e898cab52e1",
+        "ISLAND_NE_RUS_2321_6323d9d673d2",
+        "RU_ARCTIC_FB_001",
+        "RU_ARCTIC_FB_002",
+        "RU_ARCTIC_FB_10033",
+        "RU_ARCTIC_FB_10037",
+        "RU_ARCTIC_FB_10038",
+        "RU_ARCTIC_FB_10040",
+        "RU_ARCTIC_FB_8018",
+        "RU_ARCTIC_FB_8019",
+        "RU_ARCTIC_FB_8020",
+        "RU_ARCTIC_FB_8021",
+        "RU_ARCTIC_FB_8022",
+        "RU_ARCTIC_FB_8024",
+        "RU_ARCTIC_FB_8025",
+        "RU_ARCTIC_FB_8026",
+        "RU_ARCTIC_FB_8027",
+        "RU_ARCTIC_FB_8028",
+        "RU_ARCTIC_FB_8029",
+        "RU_ARCTIC_FB_8030",
+        "RU_ARCTIC_FB_8031",
+        "RU_ARCTIC_FB_9159",
+        "RU_ARCTIC_FB_9161",
+        "RU_ARCTIC_FB_9165",
+        "RU_ARCTIC_FB_9167",
+        "RU_ARCTIC_FB_9168",
+        "RU_ARCTIC_FB_9440",
+        "RU_ARCTIC_FB_9441",
+        "RU_ARCTIC_FB_9445",
+        "RU_ARCTIC_FB_9446",
+        "RU_ARCTIC_FB_9448",
+        "RU_ARCTIC_FB_9449",
+        "RU_ARCTIC_FB_9652",
+        "RU_ARCTIC_FB_9653",
+        "RU_ARCTIC_FB_9654",
+        "RU_ARCTIC_FB_9849",
+        "RU_ARCTIC_FB_9850",
+        "RU_RAY_50074027B2401368915177",
+        "RU_RAY_50074027B3022028163112"
+      ],
+      "parent_ids": [],
+      "basis": "Eastern Chukotka on the western-longitude side of the date line. Keep state 875 and state 822 within the existing Chukotka selection district."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHL"
+      ],
+      "district_id": "state_948",
+      "name_en": "Easter Island",
+      "name_zh": "复活节岛",
+      "feature_ids": [
+        "CL_ADM1_CHL-2699__SPLIT_RAPA_NUI"
+      ],
+      "parent_ids": [],
+      "basis": "Detached Rapa Nui. Source province 13294, geographically independent of the Santiago region."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHL"
+      ],
+      "district_id": "island_juan_fernandez",
+      "name_en": "Juan Fernández Islands",
+      "name_zh": "胡安·费尔南德斯群岛",
+      "feature_ids": [
+        "CL_ADM1_CHL-2699__SPLIT_JUAN_FERNANDEZ",
+        "ISLAND_NE_CHL_2699_460ceb69c70d"
+      ],
+      "parent_ids": [],
+      "basis": "The two Juan Fernández parcels share their remote group and keep the existing continental economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MAD"
+      ],
+      "district_id": "mad_southern_islands",
+      "name_en": "French Southern Islands",
+      "name_zh": "法属南部群岛",
+      "feature_ids": [
+        "ISLAND_TF_SAINT_PAUL"
+      ],
+      "parent_ids": [],
+      "basis": "Saint Paul and Amsterdam are in the same historical southern Indian Ocean district."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MAD"
+      ],
+      "district_id": "mad_scattered_islands",
+      "name_en": "Scattered Islands",
+      "name_zh": "印度洋散置群岛",
+      "feature_ids": [
+        "ISLAND_TF_BASSAS_DA_INDIA",
+        "ISLAND_TF_EUROPA",
+        "ISLAND_TF_GLORIOSO",
+        "ISLAND_TF_JUAN_DE_NOVA"
+      ],
+      "parent_ids": [],
+      "basis": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "BSH"
+      ],
+      "district_id": "state_582",
+      "name_en": "Magnitogorsk",
+      "name_zh": "马格尼托哥尔斯克",
+      "feature_ids": [
+        "RU_RAY_50074027B46234990239055"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "CZE"
+      ],
+      "district_id": "state_70",
+      "name_en": "Western Slovakia",
+      "name_zh": "西斯洛伐克",
+      "feature_ids": [
+        "SK_MRG_dac05b35b387"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "MAN"
+      ],
+      "district_id": "state_714",
+      "name_en": "Heilungkiang",
+      "name_zh": "黑龙江",
+      "feature_ids": [
+        "CN_CITY_17275852B35052748065606"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_577",
+      "name_en": "Surgut",
+      "name_zh": "苏尔古特",
+      "feature_ids": [
+        "RU_RAY_50074027B10637268431448",
+        "RU_RAY_50074027B23799547406598__SPLIT_E",
+        "RU_RAY_50074027B23799547406598__SPLIT_N",
+        "RU_RAY_50074027B28971786615675",
+        "RU_RAY_50074027B44152060141244",
+        "RU_RAY_50074027B52838111466804__SPLIT_N",
+        "RU_RAY_50074027B52838111466804__SPLIT_W",
+        "RU_RAY_50074027B54524544237793",
+        "RU_RAY_50074027B61219657375498",
+        "RU_RAY_50074027B71461018269487",
+        "RU_RAY_50074027B86003485610467",
+        "RU_RAY_50074027B95202300265125"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "TMS"
+      ],
+      "district_id": "state_584",
+      "name_en": "Ashkhabad",
+      "name_zh": "阿什哈巴德",
+      "feature_ids": [
+        "TKM-351",
+        "TKM-359"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "TSC"
+      ],
+      "district_id": "state_229",
+      "name_en": "Azerbaijan",
+      "name_zh": "阿塞拜疆",
+      "feature_ids": [
+        "AZE-1676",
+        "AZE-1677",
+        "AZE-1678",
+        "AZE-1679",
+        "AZE-1680",
+        "AZE-1681",
+        "AZE-1682",
+        "AZE-1683",
+        "AZE-1684",
+        "AZE-1685",
+        "AZE-1686",
+        "AZE-1687",
+        "AZE-1688",
+        "AZE-1689",
+        "AZE-1690",
+        "AZE-1691",
+        "AZE-1692",
+        "AZE-1693",
+        "AZE-1694",
+        "AZE-1695",
+        "AZE-1696",
+        "AZE-1697",
+        "AZE-1698",
+        "AZE-1699",
+        "AZE-1700",
+        "AZE-1701",
+        "AZE-1702",
+        "AZE-1703",
+        "AZE-1704",
+        "AZE-1705",
+        "AZE-1706",
+        "AZE-1707",
+        "AZE-1708",
+        "AZE-1709",
+        "AZE-1710",
+        "AZE-1711",
+        "AZE-1712",
+        "AZE-1713",
+        "AZE-1714",
+        "AZE-1715",
+        "AZE-1716",
+        "AZE-1717",
+        "AZE-1718",
+        "AZE-1719",
+        "AZE-1720",
+        "AZE-1721",
+        "AZE-1722",
+        "AZE-1723",
+        "AZE-1724",
+        "AZE-1725",
+        "AZE-1726",
+        "AZE-1727",
+        "AZE-1728",
+        "AZE-1729",
+        "AZE-1730",
+        "AZE-1731",
+        "AZE-1734",
+        "AZE-1735",
+        "AZE-1736",
+        "AZE-1737",
+        "AZE-1738",
+        "AZE-1739",
+        "AZE-1740",
+        "AZE-4838",
+        "AZE-5563",
+        "AZE-5564",
+        "AZE-5565",
+        "AZE-5566"
+      ],
+      "parent_ids": [],
+      "basis": "Source districts of the Azerbaijan republic under the opening Transcaucasian or Azerbaijani tag."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "TSC"
+      ],
+      "district_id": "nakhchivan",
+      "name_en": "Nakhchivan",
+      "name_zh": "纳希切万",
+      "feature_ids": [
+        "AZE-2415",
+        "AZE-2418",
+        "AZE-2419",
+        "AZE-2420",
+        "AZE-2421",
+        "AZE-2422",
+        "AZE-2423",
+        "AZE-5567"
+      ],
+      "parent_ids": [],
+      "basis": "Nakhchivan is the eight-part detached autonomous republic within Azerbaijan, separated from the mainland."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "ALW"
+      ],
+      "district_id": "latakia",
+      "name_en": "Latakia",
+      "name_zh": "拉塔基亚",
+      "feature_ids": [
+        "SYR-134"
+      ],
+      "parent_ids": [],
+      "basis": "Coastal governorate with Kessab when included in the opening Alawite territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "ALW"
+      ],
+      "district_id": "tartus",
+      "name_en": "Tartus",
+      "name_zh": "塔尔图斯",
+      "feature_ids": [
+        "SYR-135"
+      ],
+      "parent_ids": [],
+      "basis": "Tartus coastal district under the Alawite opening polity."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "FIN"
+      ],
+      "district_id": "state_147",
+      "name_en": "Salla",
+      "name_zh": "旧萨拉",
+      "feature_ids": [
+        "RU_RAY_50074027B55571784565288__SPLIT_SALLA"
+      ],
+      "parent_ids": [],
+      "basis": "The reviewed Old Salla district is distinct from Lappi on the Finnish border."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BSH"
+      ],
+      "district_id": "state_582",
+      "name_en": "Magnitogorsk",
+      "name_zh": "马格尼托哥尔斯克",
+      "feature_ids": [
+        "RU_RAY_50074027B46234990239055"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MAN"
+      ],
+      "district_id": "state_714",
+      "name_en": "Heilungkiang",
+      "name_zh": "黑龙江",
+      "feature_ids": [
+        "CN_CITY_17275852B35052748065606"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIC"
+      ],
+      "district_id": "state_751",
+      "name_en": "Liangshan",
+      "name_zh": "凉山",
+      "feature_ids": [
+        "CN_CITY_17275852B35342422356290"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_577",
+      "name_en": "Surgut",
+      "name_zh": "苏尔古特",
+      "feature_ids": [
+        "RU_RAY_50074027B10637268431448",
+        "RU_RAY_50074027B23799547406598__SPLIT_E",
+        "RU_RAY_50074027B23799547406598__SPLIT_N",
+        "RU_RAY_50074027B28971786615675",
+        "RU_RAY_50074027B44152060141244",
+        "RU_RAY_50074027B52838111466804__SPLIT_N",
+        "RU_RAY_50074027B52838111466804__SPLIT_W",
+        "RU_RAY_50074027B54524544237793",
+        "RU_RAY_50074027B61219657375498",
+        "RU_RAY_50074027B71461018269487",
+        "RU_RAY_50074027B86003485610467",
+        "RU_RAY_50074027B95202300265125"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "TMS"
+      ],
+      "district_id": "state_584",
+      "name_en": "Ashkhabad",
+      "name_zh": "阿什哈巴德",
+      "feature_ids": [
+        "TKM-351",
+        "TKM-359"
+      ],
+      "parent_ids": [],
+      "basis": "Source locality, historic state cores, existing regional membership and registered province map. Keep the historical opening polity unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AZR"
+      ],
+      "district_id": "state_229",
+      "name_en": "Azerbaijan",
+      "name_zh": "阿塞拜疆",
+      "feature_ids": [
+        "AZE-1676",
+        "AZE-1677",
+        "AZE-1678",
+        "AZE-1679",
+        "AZE-1680",
+        "AZE-1681",
+        "AZE-1682",
+        "AZE-1683",
+        "AZE-1684",
+        "AZE-1685",
+        "AZE-1686",
+        "AZE-1687",
+        "AZE-1688",
+        "AZE-1689",
+        "AZE-1690",
+        "AZE-1691",
+        "AZE-1692",
+        "AZE-1693",
+        "AZE-1694",
+        "AZE-1695",
+        "AZE-1696",
+        "AZE-1697",
+        "AZE-1698",
+        "AZE-1699",
+        "AZE-1700",
+        "AZE-1701",
+        "AZE-1702",
+        "AZE-1703",
+        "AZE-1704",
+        "AZE-1705",
+        "AZE-1706",
+        "AZE-1707",
+        "AZE-1708",
+        "AZE-1709",
+        "AZE-1710",
+        "AZE-1711",
+        "AZE-1712",
+        "AZE-1713",
+        "AZE-1714",
+        "AZE-1715",
+        "AZE-1716",
+        "AZE-1717",
+        "AZE-1718",
+        "AZE-1719",
+        "AZE-1720",
+        "AZE-1721",
+        "AZE-1722",
+        "AZE-1723",
+        "AZE-1724",
+        "AZE-1725",
+        "AZE-1726",
+        "AZE-1727",
+        "AZE-1728",
+        "AZE-1729",
+        "AZE-1730",
+        "AZE-1731",
+        "AZE-1734",
+        "AZE-1735",
+        "AZE-1736",
+        "AZE-1737",
+        "AZE-1738",
+        "AZE-1739",
+        "AZE-1740",
+        "AZE-4838",
+        "AZE-5563",
+        "AZE-5564",
+        "AZE-5565",
+        "AZE-5566"
+      ],
+      "parent_ids": [],
+      "basis": "Source districts of the Azerbaijan republic under the opening Transcaucasian or Azerbaijani tag."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AZR"
+      ],
+      "district_id": "nakhchivan",
+      "name_en": "Nakhchivan",
+      "name_zh": "纳希切万",
+      "feature_ids": [
+        "AZE-2415",
+        "AZE-2418",
+        "AZE-2419",
+        "AZE-2420",
+        "AZE-2421",
+        "AZE-2422",
+        "AZE-2423",
+        "AZE-5567"
+      ],
+      "parent_ids": [],
+      "basis": "Nakhchivan is the eight-part detached autonomous republic within Azerbaijan, separated from the mainland."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ALW"
+      ],
+      "district_id": "latakia",
+      "name_en": "Latakia",
+      "name_zh": "拉塔基亚",
+      "feature_ids": [
+        "SYR-134",
+        "TR631__SPLIT_KESSAB"
+      ],
+      "parent_ids": [],
+      "basis": "Coastal governorate with Kessab when included in the opening Alawite territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ALW"
+      ],
+      "district_id": "tartus",
+      "name_en": "Tartus",
+      "name_zh": "塔尔图斯",
+      "feature_ids": [
+        "SYR-135"
+      ],
+      "parent_ids": [],
+      "basis": "Tartus coastal district under the Alawite opening polity."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "FIN"
+      ],
+      "district_id": "state_147",
+      "name_en": "Salla",
+      "name_zh": "旧萨拉",
+      "feature_ids": [
+        "RU_RAY_50074027B55571784565288__SPLIT_SALLA"
+      ],
+      "parent_ids": [],
+      "basis": "The reviewed Old Salla district is distinct from Lappi on the Finnish border."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "AEF"
+      ],
+      "district_id": "aef_chad",
+      "name_en": "Chad",
+      "name_zh": "乍得",
+      "feature_ids": [
+        "TD_ADM1_TCD-1464__SPLIT_LAKE_CHAD",
+        "TD_ADM1_TCD-1464__SPLIT_REST",
+        "TD_ADM1_TCD-1465",
+        "TD_ADM1_TCD-1466__SPLIT_LAKE_CHAD",
+        "TD_ADM1_TCD-1466__SPLIT_REST",
+        "TD_ADM1_TCD-1472",
+        "TD_ADM1_TCD-1473",
+        "TD_ADM1_TCD-1474",
+        "TD_ADM1_TCD-1475",
+        "TD_ADM1_TCD-1484",
+        "TD_ADM1_TCD-1485",
+        "TD_ADM1_TCD-1486",
+        "TD_ADM1_TCD-1487",
+        "TD_ADM1_TCD-1488",
+        "TD_ADM1_TCD-1489",
+        "TD_ADM1_TCD-4857",
+        "TD_ADM1_TCD-4858",
+        "TD_ADM1_TCD-5577",
+        "TD_ADM1_TCD-5578",
+        "TD_ADM1_TCD-5579",
+        "TD_ADM1_TCD-5580",
+        "TD_ADM1_TCD-5581",
+        "TD_ADM1_TCD-5582",
+        "TD_ADM1_TCD-5583"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla states 774 Chad and 775 B.E.T., both core CHA."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AEF"
+      ],
+      "district_id": "aef_gabon",
+      "name_en": "Gabon",
+      "name_zh": "加蓬",
+      "feature_ids": [
+        "GA_ADM1_GAB-2168",
+        "GA_ADM1_GAB-2186",
+        "GA_ADM1_GAB-2187",
+        "GA_ADM1_GAB-2621",
+        "GA_ADM1_GAB-2622",
+        "GA_ADM1_GAB-2623",
+        "GA_ADM1_GAB-2624",
+        "GA_ADM1_GAB-2627",
+        "GA_ADM1_GAB-2628"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 539 Gabon core GAB."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AEF"
+      ],
+      "district_id": "aef_middle_congo",
+      "name_en": "Middle Congo",
+      "name_zh": "中刚果",
+      "feature_ids": [
+        "CG_ADM1_COG-2185",
+        "CG_ADM1_COG-2626",
+        "CG_ADM1_COG-2838",
+        "CG_ADM1_COG-2880",
+        "CG_ADM1_COG-3341",
+        "CG_ADM1_COG-3342",
+        "CG_ADM1_COG-3343",
+        "CG_ADM1_COG-3344",
+        "CG_ADM1_COG-3345",
+        "CG_ADM1_COG-3346",
+        "CG_ADM1_COG-4855",
+        "CG_ADM1_COG-5855"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 772 Middle Congo core RCG."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AEF"
+      ],
+      "district_id": "aef_oubangui_chari",
+      "name_en": "Oubangui-Chari",
+      "name_zh": "乌班吉沙里",
+      "feature_ids": [
+        "CF_ADM1_CAF-1460",
+        "CF_ADM1_CAF-4856",
+        "CF_ADM1_CAF-794",
+        "CF_ADM1_CAF-795",
+        "CF_ADM1_CAF-801",
+        "CF_ADM1_CAF-802",
+        "CF_ADM1_CAF-804",
+        "CF_ADM1_CAF-805",
+        "CF_ADM1_CAF-806",
+        "CF_ADM1_CAF-807",
+        "CF_ADM1_CAF-808",
+        "CF_ADM1_CAF-809",
+        "CF_ADM1_CAF-810",
+        "CF_ADM1_CAF-812",
+        "CF_ADM1_CAF-866",
+        "CF_ADM1_CAF-867",
+        "CF_ADM1_CAF-868"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 660 Equatorial Africa core CAR; geographic Oubangui-Chari territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ANG"
+      ],
+      "district_id": "ang_luanda_north",
+      "name_en": "Luanda and Northern-Central Angola",
+      "name_zh": "罗安达与安哥拉中北部",
+      "feature_ids": [
+        "AO_ADM1_AGO-1874",
+        "AO_ADM1_AGO-1875",
+        "AO_ADM1_AGO-1876",
+        "AO_ADM1_AGO-1877",
+        "AO_ADM1_AGO-1878",
+        "AO_ADM1_AGO-1879",
+        "AO_ADM1_AGO-1880",
+        "AO_ADM1_AGO-1881",
+        "AO_ADM1_AGO-1882"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 540 Luanda northern and central colonial territory; scope covers the northern and central geographic provinces. Group does not determine economic state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ANG"
+      ],
+      "district_id": "ang_southwest",
+      "name_en": "Southwestern Angola",
+      "name_zh": "安哥拉西南部",
+      "feature_ids": [
+        "AO_ADM1_AGO-1887",
+        "AO_ADM1_AGO-1889",
+        "AO_ADM1_AGO-1890",
+        "AO_ADM1_AGO-1891",
+        "AO_ADM1_AGO-1893"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 892 South West Angola, already approved source state for these named provinces."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ANG"
+      ],
+      "district_id": "ang_zambesi_interior",
+      "name_en": "Zambezi and Inland Angola",
+      "name_zh": "赞比西与安哥拉内陆",
+      "feature_ids": [
+        "AO_ADM1_AGO-1886",
+        "AO_ADM1_AGO-1888",
+        "AO_ADM1_AGO-1892"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 891 Zambesi core ANG; existing source geometry votes in these three inland provinces agree in both registrations."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_dahomey",
+      "name_en": "Dahomey",
+      "name_zh": "达荷美",
+      "feature_ids": [
+        "BJ_ADM1_BEN-2169",
+        "BJ_ADM1_BEN-2170",
+        "BJ_ADM1_BEN-2171",
+        "BJ_ADM1_BEN-2174",
+        "BJ_ADM1_BEN-2175",
+        "BJ_ADM1_BEN-2176",
+        "BJ_ADM1_BEN-2177",
+        "BJ_ADM1_BEN-2178",
+        "BJ_ADM1_BEN-2179",
+        "BJ_ADM1_BEN-2180",
+        "BJ_ADM1_BEN-2181",
+        "BJ_ADM1_BEN-2182"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 776 Dahomey, French West Africa; corresponding colonial territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_french_guinea",
+      "name_en": "French Guinea",
+      "name_zh": "法属几内亚",
+      "feature_ids": [
+        "GN_ADM1_385441B21537995001042",
+        "GN_ADM1_385441B29247776226513",
+        "GN_ADM1_385441B58689174477974",
+        "GN_ADM1_385441B61717407014046",
+        "GN_ADM1_385441B82784678606818",
+        "GN_ADM1_385441B8345275251802",
+        "GN_ADM1_385441B85233176952124",
+        "GN_ADM1_385441B97135885584055"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 780 Guinea, French West African territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_french_sudan",
+      "name_en": "French Sudan",
+      "name_zh": "法属苏丹（马里）",
+      "feature_ids": [
+        "ML_ADM1_MLI-2688__SPLIT_GOUNDAM",
+        "ML_ADM1_MLI-2688__SPLIT_GOURMA_RHAROUS",
+        "ML_ADM1_MLI-2688__SPLIT_TIMBUKTU",
+        "ML_ADM1_MLI-2689",
+        "ML_ADM1_MLI-2690",
+        "ML_ADM1_MLI-2792",
+        "ML_ADM1_MLI-2793",
+        "ML_ADM1_MLI-2794",
+        "ML_ADM1_MLI-2809",
+        "ML_ADM1_MLI-2810",
+        "ML_ADM1_MLI-4860"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla states 556 Bamako, 782 Tombouctou, 898 Gao, 899 Kayes-Koulikoro, all core MLI."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_ivory_coast",
+      "name_en": "Ivory Coast",
+      "name_zh": "科特迪瓦",
+      "feature_ids": [
+        "CI_ADM1_83157122B12160353323799",
+        "CI_ADM1_83157122B20352934117266__SPLIT_LAC_DE_KOSSOU",
+        "CI_ADM1_83157122B20352934117266__SPLIT_REST",
+        "CI_ADM1_83157122B28791092437733",
+        "CI_ADM1_83157122B30232425959699__SPLIT_LAC_DE_KOSSOU",
+        "CI_ADM1_83157122B30232425959699__SPLIT_REST",
+        "CI_ADM1_83157122B34711482467037",
+        "CI_ADM1_83157122B58892240487392__SPLIT_LAC_DE_KOSSOU",
+        "CI_ADM1_83157122B58892240487392__SPLIT_REST",
+        "CI_ADM1_83157122B62906982633778__SPLIT_LAC_DE_KOSSOU",
+        "CI_ADM1_83157122B62906982633778__SPLIT_REST",
+        "CI_ADM1_83157122B69310198422077",
+        "CI_ADM1_83157122B73612976130091",
+        "CI_ADM1_83157122B74959515955757__SPLIT_LAC_DE_KOSSOU",
+        "CI_ADM1_83157122B74959515955757__SPLIT_REST",
+        "CI_ADM1_83157122B76853064397847",
+        "CI_ADM1_83157122B79983119233374",
+        "CI_ADM1_83157122B96325295181308",
+        "CI_ADM1_83157122B96959932745266"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 779 Ivory Coast, historical French West African territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_mauritania",
+      "name_en": "Mauritania",
+      "name_zh": "毛里塔尼亚",
+      "feature_ids": [
+        "MR_ADM1_MRT-2783__SPLIT_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_CHEGGAA",
+        "MR_ADM1_MRT-2783__SPLIT_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_BIN_MOHGREIN",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_CENTRAL_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_EAST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_FORT_TRINQUET",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_NORTHEAST_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_INNER_WEST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_NORTHEAST_FDERIK",
+        "MR_ADM1_MRT-2783__SPLIT_NORTH_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_OUTER_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_OUTER_WEST_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_SOUTH_AIN_BEN_TILI",
+        "MR_ADM1_MRT-2783__SPLIT_SOUTH_BIR_MOGHREIN",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CENTRAL_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_CHEGGA",
+        "MR_ADM1_MRT-2783__SPLIT_WEST_TOURINE",
+        "MR_ADM1_MRT-2783__SPLIT_ZOUERAT",
+        "MR_ADM1_MRT-2784",
+        "MR_ADM1_MRT-2785",
+        "MR_ADM1_MRT-2786",
+        "MR_ADM1_MRT-2787",
+        "MR_ADM1_MRT-2788",
+        "MR_ADM1_MRT-2789",
+        "MR_ADM1_MRT-2790",
+        "MR_ADM1_MRT-2791",
+        "MR_ADM1_MRT-2795",
+        "MR_ADM1_MRT-2796",
+        "MR_ADM1_MRT-2797",
+        "MR_ADM1_MRT-2798"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla states 557 Mauritania and 786 Mauritanian Desert both core MRT."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_niger",
+      "name_en": "Niger",
+      "name_zh": "尼日尔",
+      "feature_ids": [
+        "NE_ADM1_NER-4859",
+        "NE_ADM1_NER-796__SPLIT_LAKE_CHAD",
+        "NE_ADM1_NER-796__SPLIT_REST",
+        "NE_ADM1_NER-800__SPLIT_ADERBISSINAT",
+        "NE_ADM1_NER-800__SPLIT_ARLIT",
+        "NE_ADM1_NER-800__SPLIT_BILMA",
+        "NE_ADM1_NER-800__SPLIT_IFEROUANE",
+        "NE_ADM1_NER-800__SPLIT_INGALL",
+        "NE_ADM1_NER-800__SPLIT_PLAYA_SALT_FLAT_18",
+        "NE_ADM1_NER-800__SPLIT_TCHIROZERINE",
+        "NE_ADM1_NER-91",
+        "NE_ADM1_NER-92",
+        "NE_ADM1_NER-93",
+        "NE_ADM1_NER-94",
+        "NE_ADM1_NER-95"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla states 781 Niger and 515 Southern Sahara both have the NGR core; this retains the geographic French Niger territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_senegal",
+      "name_en": "Senegal",
+      "name_zh": "塞内加尔",
+      "feature_ids": [
+        "SN_ADM1_SEN-5514",
+        "SN_ADM1_SEN-5515",
+        "SN_ADM1_SEN-5516",
+        "SN_ADM1_SEN-5517",
+        "SN_ADM1_SEN-759",
+        "SN_ADM1_SEN-763",
+        "SN_ADM1_SEN-764",
+        "SN_ADM1_SEN-765",
+        "SN_ADM1_SEN-766",
+        "SN_ADM1_SEN-767",
+        "SN_ADM1_SEN-768",
+        "SN_ADM1_SEN-774",
+        "SN_ADM1_SEN-775",
+        "SN_ADM1_SEN-779"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla state 272 Senegal, French West African territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AOF"
+      ],
+      "district_id": "aof_upper_volta",
+      "name_en": "Upper Volta",
+      "name_zh": "上沃尔特",
+      "feature_ids": [
+        "BF_ADM1_92566538B14190085014946",
+        "BF_ADM1_92566538B19127906733451",
+        "BF_ADM1_92566538B26761698110708",
+        "BF_ADM1_92566538B37033565003987",
+        "BF_ADM1_92566538B49759193106183",
+        "BF_ADM1_92566538B57532963969301",
+        "BF_ADM1_92566538B57875752774417",
+        "BF_ADM1_92566538B59117792838125",
+        "BF_ADM1_92566538B5930876876994",
+        "BF_ADM1_92566538B60283727543208",
+        "BF_ADM1_92566538B65696039363280",
+        "BF_ADM1_92566538B74906977122081",
+        "BF_ADM1_92566538B81581720767285"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Vanilla source state 778 Upper Volta geographical territory within the project’s AOF opening owner."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BEA"
+      ],
+      "district_id": "ke_eastern",
+      "name_en": "Eastern Kenya",
+      "name_zh": "肯尼亚东部",
+      "feature_ids": [
+        "KE_ADM1_KEN-889"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Existing explicitly named Eastern Kenya province; do not impute an economic state or merge with Garissa until reviewed source assignment is certain."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BEA"
+      ],
+      "district_id": "ke_garissa",
+      "name_en": "Garissa and North Eastern Kenya",
+      "name_zh": "加里萨与肯尼亚东北部",
+      "feature_ids": [
+        "KE_ADM1_KEN-893"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original game state 903 Garissa, corresponding northeastern Kenya province."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BEA"
+      ],
+      "district_id": "ke_mombasa_coast",
+      "name_en": "Mombasa and Coast",
+      "name_zh": "蒙巴萨与沿海",
+      "feature_ids": [
+        "KE_ADM1_KEN-1193"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original game state 905 Mombasa, exact coastal province."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BEA"
+      ],
+      "district_id": "ke_nairobi_central",
+      "name_en": "Nairobi and Central Kenya",
+      "name_zh": "内罗毕与肯尼亚中部",
+      "feature_ids": [
+        "KE_ADM1_KEN-1195",
+        "KE_ADM1_KEN-1196"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original game state 547 Nairobi; Central/Nairobi geography."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BEA"
+      ],
+      "district_id": "ke_nyanza_rift",
+      "name_en": "Nyanza and Rift Valley",
+      "name_zh": "尼安扎与裂谷",
+      "feature_ids": [
+        "KE_ADM1_KEN-1197",
+        "KE_ADM1_KEN-890",
+        "KE_ADM1_KEN-891"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 904 Nyanza-Rift Valley and established western Kenya geographic provinces."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHA"
+      ],
+      "district_id": "chad_bet",
+      "name_en": "Borkou-Ennedi-Tibesti",
+      "name_zh": "博尔库－恩内迪－提贝斯提",
+      "feature_ids": [
+        "TD_ADM1_TCD-5577",
+        "TD_ADM1_TCD-5578",
+        "TD_ADM1_TCD-5579"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 775 B.E.T. abbreviation and named northern administrative territories."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHA"
+      ],
+      "district_id": "chad_rest",
+      "name_en": "Chad outside B.E.T.",
+      "name_zh": "乍得中南部",
+      "feature_ids": [
+        "TD_ADM1_TCD-1464__SPLIT_LAKE_CHAD",
+        "TD_ADM1_TCD-1464__SPLIT_REST",
+        "TD_ADM1_TCD-1465",
+        "TD_ADM1_TCD-1466__SPLIT_LAKE_CHAD",
+        "TD_ADM1_TCD-1466__SPLIT_REST",
+        "TD_ADM1_TCD-1472",
+        "TD_ADM1_TCD-1473",
+        "TD_ADM1_TCD-1474",
+        "TD_ADM1_TCD-1475",
+        "TD_ADM1_TCD-1484",
+        "TD_ADM1_TCD-1485",
+        "TD_ADM1_TCD-1486",
+        "TD_ADM1_TCD-1487",
+        "TD_ADM1_TCD-1488",
+        "TD_ADM1_TCD-1489",
+        "TD_ADM1_TCD-4857",
+        "TD_ADM1_TCD-4858",
+        "TD_ADM1_TCD-5580",
+        "TD_ADM1_TCD-5581",
+        "TD_ADM1_TCD-5582",
+        "TD_ADM1_TCD-5583"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original source Chad state 774, geographic Chad departments outside northern B.E.T. For precise economic links retain reviewed evidence."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MZB"
+      ],
+      "district_id": "mz_lourenco_marques",
+      "name_en": "Lourenço Marques and Southern Mozambique",
+      "name_zh": "洛伦索-马贵斯与莫桑比克南部",
+      "feature_ids": [
+        "MZ_ADM1_MOZ-1207",
+        "MZ_ADM1_MOZ-1925",
+        "MZ_ADM1_MOZ-1927",
+        "MZ_ADM1_MOZ-5854"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 544 Lourenço Marques, existing source state for these geographical provinces."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MZB"
+      ],
+      "district_id": "mz_manica_sofala",
+      "name_en": "Manica, Sofala and Tete",
+      "name_zh": "马尼卡、索法拉与太特",
+      "feature_ids": [
+        "MZ_ADM1_MOZ-1190__SPLIT_LAGO_DE_CAHORA_BASSA",
+        "MZ_ADM1_MOZ-1190__SPLIT_REST",
+        "MZ_ADM1_MOZ-1192",
+        "MZ_ADM1_MOZ-1905"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 896 Manica e Sofala core MZB; both source registrations agree on the central Manica/Sofala/Tete parcels."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MZB"
+      ],
+      "district_id": "mz_zambezia_north",
+      "name_en": "Zambezia and Northern Mozambique",
+      "name_zh": "赞比西亚与莫桑比克北部",
+      "feature_ids": [
+        "MZ_ADM1_MOZ-1198",
+        "MZ_ADM1_MOZ-1199",
+        "MZ_ADM1_MOZ-1200",
+        "MZ_ADM1_MOZ-1906"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Original state 897 Zambezia-Moçambique core MZB; exact geography and two source registrations in all four provinces."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "JAP"
+      ],
+      "district_id": "state_1018",
+      "name_en": "Minami Kyūshū",
+      "name_zh": "南九州",
+      "feature_ids": [
+        "ISLAND_NE_JPN_1830_0c4ef7653060"
+      ],
+      "parent_ids": [],
+      "basis": "Nagashima is in Kagoshima Prefecture, South Kyushu, https://www.town.nagashima.lg.jp/town/to0002/."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NRH"
+      ],
+      "district_id": "state_771",
+      "name_en": "Zambia",
+      "name_zh": "赞比亚",
+      "feature_ids": [
+        "ZM_ADM1_ZMB-514",
+        "ZM_ADM1_ZMB-515",
+        "ZM_ADM1_ZMB-518",
+        "ZM_ADM1_ZMB-5511"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "These four existing Zambia provinces are geographically in Northern Rhodesia and not in Nyasaland. Vanilla 771-Zambia.txt has core ZAM and Fort Jameson (Chipata) and Lusaka victory points. State 770 Malawi has MLW core. Leave the existing two Barotseland parent members unchanged."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BOL"
+      ],
+      "district_id": "state_302",
+      "name_en": "La Paz",
+      "name_zh": "拉巴斯",
+      "feature_ids": [
+        "BO_ADM1_BOL-1292",
+        "BO_ADM1_BOL-1941"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Chuquisaca (including Sucre) and Tarija are the south-central Andean valleys, west/south of Santa Cruz. Original source state 302 covers that land; both registrations put at least 87% there. Existing eastern Santa Cruz grouping reverses the source division."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BOL"
+      ],
+      "district_id": "state_487",
+      "name_en": "Santa Cruz",
+      "name_zh": "圣克鲁兹",
+      "feature_ids": [
+        "BO_ADM1_BOL-1293",
+        "BO_ADM1_BOL-1938"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Beni and Pando are the northern/eastern tropical lowland regions of Bolivia; they belong to the original source Amazonian region 487-Amazinas.txt, localized Santa Cruz. Both original source registrations select 487 for most of the land, at ~99% for Beni and ~70% for Pando."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BOR"
+      ],
+      "district_id": "state_1022",
+      "name_en": "Interior Borneo",
+      "name_zh": "内婆罗洲",
+      "feature_ids": [
+        "ID_ADM1_65028918B28198720309323"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Central Kalimantan is central/interior Borneo. Both original maps put about 69–72% in the actual named Interior Borneo state 1022, with fewer points in East/West Kalimantan; the current East Kalimantan group is incorrect for this majority inland region."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "CHI"
+      ],
+      "district_id": "state_1046",
+      "name_en": "Yulin",
+      "name_zh": "榆林",
+      "feature_ids": [
+        "CN_CITY_17275852B71560826208449",
+        "CN_CITY_17275852B92543718728466"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Shenmu and Fugu are in the Yulin northern Shaanxi geographical prefecture, explicitly named by the original state 1046. Both independent maps overwhelmingly identify that source. Retain current CHI opening tag, which geographically neighbors the source PRC-tagged Yulin parcels."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHL"
+      ],
+      "district_id": "state_279",
+      "name_en": "Santiago",
+      "name_zh": "圣地亚哥",
+      "feature_ids": [
+        "CL_ADM1_CHL-20010"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Ñuble is north of Biobío in Chile’s central valleys, and both source registrations overwhelmingly identify the central source state 279 Santiago. Araucanía is a distinct southern region."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CHL"
+      ],
+      "district_id": "state_506",
+      "name_en": "Antofagasta",
+      "name_zh": "安托法加斯塔",
+      "feature_ids": [
+        "CL_ADM1_CHL-2695__SPLIT_PLAYA_SALAR_DE_ATACAMA",
+        "CL_ADM1_CHL-2695__SPLIT_PLAYA_SALAR_DE_PUNTA_NEGRA",
+        "CL_ADM1_CHL-2695__SPLIT_REST"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "All three descendants are inside the actual Antofagasta region, explicitly named by original state 506. Original source registrations place the two salar features 100% and the large remainder 80%+ into the same state; do not confuse the Salar de Atacama place name with Atacama Administrative Region."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "COL"
+      ],
+      "district_id": "state_486",
+      "name_en": "Meta",
+      "name_zh": "梅塔",
+      "feature_ids": [
+        "CO_ADM1_COL-1283",
+        "CO_ADM1_COL-1403",
+        "CO_ADM1_COL-1407",
+        "CO_ADM1_COL-1420",
+        "CO_ADM1_COL-1422",
+        "CO_ADM1_COL-1423",
+        "CO_ADM1_COL-1424",
+        "CO_ADM1_COL-1425",
+        "CO_ADM1_COL-1426",
+        "CO_ADM1_COL-1427"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "These are the eastern Colombian Llanos and Amazon basin departments, geographically east of the Andean cordillera. Meta itself is explicitly named in source state 486 and both source province registrations choose that source region for every parcel, including the northern Llanos frontier (Arauca/Casanare)."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "COL"
+      ],
+      "district_id": "state_493",
+      "name_en": "La Libertad",
+      "name_zh": "拉利伯塔德",
+      "feature_ids": [
+        "CO_ADM1_COL-1415"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Chocó is western Colombian Pacific coast adjoining Antioquia, and both source registrations assign original La Libertad state 493 almost unanimously (100% and 99.05% in 1936). This is the original game region covering the northwestern Colombian territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "IEA"
+      ],
+      "district_id": "state_426",
+      "name_en": "Orissa",
+      "name_zh": "奥里萨",
+      "feature_ids": [
+        "IN_MRG_4151783f27ba__SPLIT_ODISHA_STATES"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "These coastal and northeastern Odisha parcels contain Cuttack/Khordha and surrounding real Orissa administrative territory. Independent source registrations agree strongly that 426-Orissa.txt is the correct region, rather than West Bengal; retain the princely-state opening tag on its separate footprint."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_northern_moluccas",
+      "name_en": "Northern Moluccas",
+      "name_zh": "北马鲁古群岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B51364455052819"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "North Maluku is the northern Moluccas; the single geographic province should have its own named historical geography, separate from southern and southeastern Maluku."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southern_moluccas",
+      "name_en": "Southern Moluccas",
+      "name_zh": "南马鲁古群岛",
+      "feature_ids": [
+        "ISLAND_NE_IDN_554_118bd330d0f1",
+        "ISLAND_NE_IDN_554_8bbb2e2ee736",
+        "ISLAND_NE_IDN_554_bb6610947508",
+        "ISLAND_NE_IDN_554_e64e290202a3"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [
+        "ISLAND_NE_IDN_554_118bd330d0f1",
+        "ISLAND_NE_IDN_554_8bbb2e2ee736",
+        "ISLAND_NE_IDN_554_bb6610947508",
+        "ISLAND_NE_IDN_554_e64e290202a3"
+      ],
+      "basis": "Kisar, Sermata, Molu and Gorom Laut are named actual southwest, Tanimbar and Seram-associated Moluccan islands, longitude 127–131.6E. They are not the separate Aru Islands group east of 134E. State 668 The Moluccas is the source regional anchor for these separately restored real islands."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southern_moluccas",
+      "name_en": "Southern Moluccas",
+      "name_zh": "南马鲁古群岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B48178230554278"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [
+        "ID_ADM1_65028918B48178230554278__SPLIT_AMBON",
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_CENTRAL",
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_NORTH",
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_SOUTH",
+        "ID_ADM1_65028918B48178230554278__SPLIT_BURU",
+        "ID_ADM1_65028918B48178230554278__SPLIT_KEI",
+        "ID_ADM1_65028918B48178230554278__SPLIT_SERAM",
+        "ID_ADM1_65028918B48178230554278__SPLIT_SOUTHWEST",
+        "ID_ADM1_65028918B48178230554278__SPLIT_TANIMBAR",
+        "ID_ADM1_65028918B48178230554278__SPLIT_WETAR"
+      ],
+      "basis": "Maluku administrative parcel spans multiple actual archipelagos including Aru; broad Moluccas geographic grouping is appropriate, but assigning the entire parcel to one economic state would lose the only Aru Islands representation. A future island-component split is required."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NGN"
+      ],
+      "district_id": "state_1070",
+      "name_en": "Bougainville",
+      "name_zh": "布干维尔",
+      "feature_ids": [
+        "PG_ADM1_PNG-1245"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Bougainville is a distinct island explicitly named by original state 1070 (PNG/BOU/SOL cores), including source VP provinces 10234 and 4226. TPS identifies the island unanimously while affine fails for the coast. The actual island name and original file establish the source region independently of that projection weakness."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NGN"
+      ],
+      "district_id": "state_1073",
+      "name_en": "Interior Papua",
+      "name_zh": "内巴布亚",
+      "feature_ids": [
+        "PG_ADM1_PNG-1238",
+        "PG_ADM1_PNG-1242",
+        "PG_ADM1_PNG-1243",
+        "PG_ADM1_PNG-1247"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Enga, Chimbu, Eastern, Southern and Western Highlands are the actual interior New Guinea highlands. Source state 1073 Interior Papua and both independent raster registrations agree 91%–100%, while the project opening northern/southern colonial tags remain intact."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NGN"
+      ],
+      "district_id": "state_737",
+      "name_en": "Bismarck",
+      "name_zh": "俾斯麦群岛",
+      "feature_ids": [
+        "PG_ADM1_PNG-1251"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Manus is in the Admiralty Islands within the Bismarck Archipelago, geographically separate from mainland New Guinea. Original game source Bismarck is the appropriate geographic parent; the raster cannot establish its economic link."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NZL"
+      ],
+      "district_id": "island_nz",
+      "name_en": "New Zealand Subantarctic Islands",
+      "name_zh": "新西兰亚南极群岛",
+      "feature_ids": [
+        "ISLAND_NE_NZL_5477_55b54fc2ec7f",
+        "ISLAND_NE_NZL_5479_4c3aac4231bb"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Adams Island is immediately adjacent to Auckland Island, and Antipodes is an independent subantarctic island group. Both belong to existing New Zealand Subantarctic Islands geographic parent, rather than the South/North Island mainland groups."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NZL"
+      ],
+      "district_id": "nz_chatham",
+      "name_en": "Chatham Islands",
+      "name_zh": "查塔姆群岛",
+      "feature_ids": [
+        "NZ_ADM1_NZL-5470"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The separate Chatham Islands archipelago lies approximately 800km east of mainland New Zealand and bears its own regional identity; source raster does not represent it, so an explicit geographic parent has no economic-state claim."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PAP"
+      ],
+      "district_id": "state_1073",
+      "name_en": "Interior Papua",
+      "name_zh": "内巴布亚",
+      "feature_ids": [
+        "PG_ADM1_PNG-1246"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Enga, Chimbu, Eastern, Southern and Western Highlands are the actual interior New Guinea highlands. Source state 1073 Interior Papua and both independent raster registrations agree 91%–100%, while the project opening northern/southern colonial tags remain intact."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PAP"
+      ],
+      "district_id": "state_523",
+      "name_en": "Papua",
+      "name_zh": "巴布亚",
+      "feature_ids": [
+        "PG_ADM1_PNG-1244"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Gulf is a southern Gulf of Papua coastal province. Both original source registrations favor coastal Papua 523 and existing historical opening PAP is maintained. Its old mainland New Guinea northern group is inconsistent with both actual geographic coast and opening territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PAP"
+      ],
+      "district_id": "state_523",
+      "name_en": "Papua",
+      "name_zh": "巴布亚",
+      "feature_ids": [
+        "PG_ADM1_PNG-1248"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Western Province belongs to historical southern Papua rather than northern New Guinea, with southern Fly River/Torres Strait geography. The raw source fractions are split across 523 coastal Papua and 1073 interior Papua; use the southern geographic group but withhold economic reassignment until a defensible division."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PER"
+      ],
+      "district_id": "state_1004",
+      "name_en": "North Khorasan",
+      "name_zh": "北霍拉桑",
+      "feature_ids": [
+        "IRN-3246"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "North Khorasan is explicitly named by original state 1004 North Khorasan; both maps favor that source province."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PER"
+      ],
+      "district_id": "state_410",
+      "name_en": "Sistan",
+      "name_zh": "锡斯坦",
+      "feature_ids": [
+        "IRN-3247__SPLIT_PLAYA_DARYACHEH_YE_SISTAN",
+        "IRN-3247__SPLIT_PLAYA_HAMUN_E_JAZ_MURIAN",
+        "IRN-3247__SPLIT_PLAYA_HAMUN_E_SABERI",
+        "IRN-3247__SPLIT_PLAYA_HAMUN_I_MASHKEL",
+        "IRN-3247__SPLIT_REST"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "All five parcels share the current Iranian Sistan and Baluchestan geographic parent, independently confirmed on the main remainder by both source maps (76%/82%). Original state 410 Sistan carries PER/BLC cores; the adjacent Afghan/Pakistani raster matches on small desert and lakebed pieces reflect generalized border registration, so use the known Iranian source geography without crossing political coverage."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PER"
+      ],
+      "district_id": "state_421",
+      "name_en": "Ilam",
+      "name_zh": "伊拉姆",
+      "feature_ids": [
+        "IRN-3221"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Ilam province is explicitly named by original state 421 (Ilam), both independent maps favor this source state over Kurdistan."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_1026",
+      "name_en": "Northern Mindanao",
+      "name_zh": "北棉兰老",
+      "feature_ids": [
+        "PHL-2573",
+        "PHL-2574"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "These two Lanao provinces are in central/northern Mindanao, outside Davao. Existing economy is already Northern Mindanao; both source registrations support it most strongly, with 99%+ agreement in Lanao del Sur. The historical group from source is more appropriate than Davao."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_1027",
+      "name_en": "Bataan",
+      "name_zh": "巴丹",
+      "feature_ids": [
+        "PHL-2555"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "The parcel is explicitly named Bataan and both source registrations identify the identically named state with 100% modeled-land agreement."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_623",
+      "name_en": "Luzon",
+      "name_zh": "吕宋",
+      "feature_ids": [
+        "PHL-2548",
+        "PHL-2552",
+        "PHL-5537"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Ilocos Sur and Mountain Province are the northern Luzon coast and Cordillera, and Santiago is a city in Isabela. Both independently registered source maps overwhelmingly identify 623 Luzon, not state 1027 Bataan; these are existing named northern Luzon localities."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_624",
+      "name_en": "Central Islands",
+      "name_zh": "中央群岛",
+      "feature_ids": [
+        "PHL-2536",
+        "PHL-2537",
+        "PHL-2538",
+        "PHL-2539",
+        "PHL-2540",
+        "PHL-2541",
+        "PHL-2569",
+        "PHL-5536"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Bicol Peninsula and adjacent Catanduanes, Masbate and Marinduque historical central-island territory. Both original province registrations select source state 624 over 100% of modeled land; Naga is a city of Camarines Sur. The original state had been entirely absent from groups and economic buckets."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_625",
+      "name_en": "Eastern Visayas",
+      "name_zh": "东米沙鄢",
+      "feature_ids": [
+        "PHL-2581",
+        "PHL-2582",
+        "PHL-2583",
+        "PHL-2584",
+        "PHL-2585",
+        "PHL-2586",
+        "PHL-5534",
+        "PHL-5535"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Samar, Leyte and Biliran are the Eastern Visayas archipelago; Ormoc and Tacloban are cities on Leyte. Original file 625-Samar.txt and both source-land registrations unanimously or near-unanimously support this geographically separate source state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PRU"
+      ],
+      "district_id": "peru_north_coast",
+      "name_en": "Northern Coast",
+      "name_zh": "秘鲁北部沿海",
+      "feature_ids": [
+        "PE_ADM1_PER-566",
+        "PE_ADM1_PER-567",
+        "PE_ADM1_PER-580"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Lambayeque, Piura and La Libertad are on the northern Pacific coast, distinct from Amazonian Loreto. Both original source registrations place the large majority in 303 Lima, the source coastal region; keep opening PRU."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PRU"
+      ],
+      "district_id": "peru_north_coast",
+      "name_en": "Northern Coast",
+      "name_zh": "秘鲁北部沿海",
+      "feature_ids": [
+        "PE_ADM1_PER-568"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Tumbes is the northern Peruvian coastal department. The raw map puts most of it in Ecuador source state 305, reflecting a historical source-border conflict, so no transfer of the Ecuadorian economy is made. Group it with the actual northern Pacific coastal geography."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PRU"
+      ],
+      "district_id": "state_303",
+      "name_en": "Lima",
+      "name_zh": "利马",
+      "feature_ids": [
+        "PE_ADM1_PER-589"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Ica is a Pacific coast department, not the Ucayali basin. Its already reviewed economy is Lima; use the existing source economy group as geographic parent. The raw source boundary between Lima and Arequipa is coarse here."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PRU"
+      ],
+      "district_id": "state_492",
+      "name_en": "Arequipa",
+      "name_zh": "阿雷基帕",
+      "feature_ids": [
+        "PE_ADM1_PER-569",
+        "PE_ADM1_PER-586"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Apurímac and Ayacucho are Andean highlands, clearly outside the Ucayali basin. Both source registrations overwhelmingly choose source state 492 for these interior Andean parcels; preserve their political tags."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PRU"
+      ],
+      "district_id": "state_947",
+      "name_en": "Tacna-Moquegua",
+      "name_zh": "塔克纳-莫克瓜",
+      "feature_ids": [
+        "PE_ADM1_PER-574"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Moquegua is explicitly included in source state 947 Tacna-Moquegua and both original raster registrations choose that state most strongly; existing Arequipa bucket omits this source state member."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_424",
+      "name_en": "Northern Madras",
+      "name_zh": "北马德拉斯",
+      "feature_ids": [
+        "IN_ADM2_76128533B4481773749911",
+        "IN_ADM2_76128533B72541188260561",
+        "IN_MRG_4131800236a5"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Guntur and Krishna are historical northern Madras Presidency coastal districts, and the named Andhra Pradesh western cluster belongs to that region. Both independent source registrations favor original state 424-Andra Pradesh.txt, Northern Madras, rather than Mysore or Central Provinces."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_426",
+      "name_en": "Orissa",
+      "name_zh": "奥里萨",
+      "feature_ids": [
+        "IN_ADM2_76128533B52802748445403",
+        "IN_ADM2_76128533B70842759816811",
+        "IN_MRG_4151783f27ba__SPLIT_REST",
+        "IN_MRG_49c1611c85b6"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "These coastal and northeastern Odisha parcels contain Cuttack/Khordha and surrounding real Orissa administrative territory. Independent source registrations agree strongly that 426-Orissa.txt is the correct region, rather than West Bengal; retain the princely-state opening tag on its separate footprint."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIA"
+      ],
+      "district_id": "state_1077",
+      "name_en": "Central Siam",
+      "name_zh": "中暹罗",
+      "feature_ids": [
+        "THA-401"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Phichit belongs to the Chao Phraya basin central-northern region. Its existing reviewed economy is Central Siam, but current parent wrongly says Isan."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIA"
+      ],
+      "district_id": "state_1077",
+      "name_en": "Central Siam",
+      "name_zh": "中暹罗",
+      "feature_ids": [
+        "THA-396",
+        "THA-397"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Phitsanulok and Sukhothai are the central-northern Chao Phraya basin corridor; both original source registrations agree strongly on Central Siam, not Western Siam."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIA"
+      ],
+      "district_id": "state_289",
+      "name_en": "Western Siam",
+      "name_zh": "西暹罗",
+      "feature_ids": [
+        "THA-399",
+        "THA-403",
+        "THA-405",
+        "THA-419",
+        "THA-420"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Kanchanaburi, Suphan Buri, Uthai Thani, Phetchaburi and Prachuap Khiri Khan are the western central Siam/peninsula provinces. Both original maps favor source Western Siam (77%–99% modeled-land agreement)."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIA"
+      ],
+      "district_id": "state_868",
+      "name_en": "Isan",
+      "name_zh": "依善",
+      "feature_ids": [
+        "THA-441"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Nakhon Ratchasima (Korat) is genuinely northeastern Thailand/Isan, and both source maps agree 98%+ on the original Isan state rather than Central Siam."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SUM"
+      ],
+      "district_id": "state_1049",
+      "name_en": "Medan and Riouw",
+      "name_zh": "棉兰和廖内",
+      "feature_ids": [
+        "ID_ADM1_65028918B11286430647546"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Riau mainland is explicitly part of source Medan and Riouw geography (Dutch spelling of Riau). Both source maps choose 1049, 77.9% and 80.7%, instead of the west Sumatra Padang source state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AFG"
+      ],
+      "district_id": "state_1005",
+      "name_en": "Qataghan",
+      "name_zh": "卡塔汉",
+      "feature_ids": [
+        "AFG-1760",
+        "AFG-1765"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Badakhshan and Takhar belong to the historical Qataghan-Badakhshan region east of Kunduz; both source maps favor 1005 Qataghan (69–83%). The previous Maymanah parent is far to the west."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AFG"
+      ],
+      "district_id": "state_1006",
+      "name_en": "Khyber Pass",
+      "name_zh": "开伯尔山口",
+      "feature_ids": [
+        "AFG-1764",
+        "AFG-1770"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Nangarhar contains Jalalabad, explicit original Khyber Pass state 1006 VP province 12831. Laghman borders this same eastern Jalalabad region and existing reviewed economy is 1006, supported most strongly by both source maps. Move the parent while keeping the existing state link."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AFG"
+      ],
+      "district_id": "state_1007",
+      "name_en": "Maymanah",
+      "name_zh": "迈马纳",
+      "feature_ids": [
+        "AFG-1745"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Faryab contains its regional historic capital Maymana, explicitly named by original source state 1007. Both source registrations favor the state by 83–97%."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "AFG"
+      ],
+      "district_id": "state_1007",
+      "name_en": "Maymanah",
+      "name_zh": "迈马纳",
+      "feature_ids": [
+        "AFG-1746"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Jawzjan is part of the northern Afghan Turkestan western plains and source registrations independently place 83–95% in western Maymanah rather than the farther east Qataghan source region."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ARG"
+      ],
+      "district_id": "state_509",
+      "name_en": "Chaco Austral",
+      "name_zh": "南查科",
+      "feature_ids": [
+        "AR_ADM1_ARG-1304__SPLIT_PLAYA_SALINAS_DE_AMBARGASTA",
+        "AR_ADM1_ARG-1304__SPLIT_REST"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Santiago del Estero lies on the southwestern edge of the Gran Chaco and the source 509 Chaco Austral covers the great majority (87–90%) of its political footprint and 100% of the salt-pan descendant. The source is distinguishable from the current northwest Tucumán economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ARG"
+      ],
+      "district_id": "state_510",
+      "name_en": "Región Mesopotámica",
+      "name_zh": "美索不达米亚",
+      "feature_ids": [
+        "AR_ADM1_ARG-1309"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Entre Ríos is part of Mesopotamian Argentina and original state 510 carries Paraná VP province 1449 hosted by this exact parcel. Both original map registrations support 510. Current Santa Fe source geography lies on the opposite bank."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ARG"
+      ],
+      "district_id": "state_958",
+      "name_en": "San Luis y La Pampa",
+      "name_zh": "圣路易斯和拉潘帕",
+      "feature_ids": [
+        "AR_ADM1_ARG-1296"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "La Pampa is explicitly named by source 958 San Luis y La Pampa. Because the actual source raster splits its broad geographic parcel between two source states, restore the named geographic parent but defer economic reassignment."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ARG"
+      ],
+      "district_id": "state_958",
+      "name_en": "San Luis y La Pampa",
+      "name_zh": "圣路易斯和拉潘帕",
+      "feature_ids": [
+        "AR_ADM1_ARG-1298"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "San Luis is explicitly named in original 958-San Luis.txt and both original source registrations unanimously identify that state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_430",
+      "name_en": "East Bengal",
+      "name_zh": "东孟加拉",
+      "feature_ids": [
+        "BGD-2432",
+        "BGD-3255",
+        "BGD-5492"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Khulna, Rajshahi and Rangpur are Bengal plains rather than West Bengal’s original source territory/independent Sikkim. Source file 430-Bangladesh.txt bears BAN, PAK and RAJ cores; both registrations affirm this source state with 81.9–98.5% agreement."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_432",
+      "name_en": "Assam",
+      "name_zh": "阿萨姆",
+      "feature_ids": [
+        "BGD-2488"
+      ],
+      "parent_ids": [],
+      "exclude_feature_ids": [],
+      "basis": "Sylhet belonged to Assam Province in British India throughout both historical bookmarks. Both independent original state registrations identify Assam 432 (78.7%,75%), and the current RAJ owner is unchanged."
+    },
+    {
+      "tags": [
+        "WNG"
+      ],
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "district_id": "state_1057",
+      "name_en": "Dutch Papua",
+      "name_zh": "荷属巴布亚",
+      "feature_ids": [
+        "ID_ADM1_65028918B16658067687714__SPLIT_HIGHLANDS",
+        "ID_ADM1_65028918B16658067687714__SPLIT_SOUTH",
+        "ID_ADM1_65028918B16658067687714__SPLIT_KOMORAN",
+        "ID_ADM1_65028918B16658067687714__SPLIT_YOS_SUDARSO"
+      ],
+      "parent_ids": [],
+      "basis": "1057 Dutch Papua, VP 10505 Merauke. Includes the south coast and two thirds of the highlands by both source province registrations. Preserve WNG opening rights."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_disko",
+      "name_en": "Disko Island and Hare Island",
+      "name_zh": "迪斯科岛与野兔岛",
+      "feature_ids": [
+        "GL__SPLIT_DISKO",
+        "ISLAND_NE_GRL_2743_5831c3e699de"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_mainland",
+      "name_en": "Greenland mainland and Nuuk coast",
+      "name_zh": "格陵兰主岛与努克沿岸",
+      "feature_ids": [
+        "GL__SPLIT_GREENLAND_MAINLAND",
+        "ISLAND_NE_GRL_2739_312bb4e4671a"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_scoresby",
+      "name_en": "Milne Land and Scoresby Sound",
+      "name_zh": "米尔恩地与斯科斯比湾",
+      "feature_ids": [
+        "GL__SPLIT_MILNE_LAND"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_central_moluccas",
+      "name_en": "Central Moluccas",
+      "name_zh": "中部马鲁古群岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B48178230554278__SPLIT_AMBON",
+        "ID_ADM1_65028918B48178230554278__SPLIT_BURU",
+        "ID_ADM1_65028918B48178230554278__SPLIT_SERAM"
+      ],
+      "parent_ids": [],
+      "basis": "The actual central Moluccan islands all directly match original source state 668 in both registrations. Their current inherited 738 economy is incorrect."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southeast_moluccas",
+      "name_en": "Aru and Southeastern Moluccas",
+      "name_zh": "阿鲁群岛与东南马鲁古",
+      "feature_ids": [
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_CENTRAL",
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_NORTH",
+        "ID_ADM1_65028918B48178230554278__SPLIT_ARU_SOUTH",
+        "ID_ADM1_65028918B48178230554278__SPLIT_KEI",
+        "ID_ADM1_65028918B48178230554278__SPLIT_TANIMBAR"
+      ],
+      "parent_ids": [],
+      "basis": "Original file 738 Aru Islands includes both actual Aru and neighboring Tanimbar/Kei modeled land. Exact child geometries support 738 unanimously in both registrations (Tanimbar 37–48% land coverage; Kei lower 10–19%). Retain real original source economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southwest_moluccas",
+      "name_en": "Southwestern Moluccas",
+      "name_zh": "西南马鲁古群岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B48178230554278__SPLIT_SOUTHWEST",
+        "ID_ADM1_65028918B48178230554278__SPLIT_WETAR"
+      ],
+      "parent_ids": [],
+      "basis": "Wetar/Romang and Babar/Damar/Leti are separate southwestern Moluccan islands. Original map does not reliably model them; the two fits only put tiny Wetar samples in 1053 and neither covers the Southwest group. The exact geographical group is known; defer economic attribution rather than infer another source state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "LSI"
+      ],
+      "district_id": "lsi_sumba",
+      "name_en": "Sumba and Savu",
+      "name_zh": "松巴岛和萨武岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B90323071856071__SPLIT_SAVU"
+      ],
+      "parent_ids": [],
+      "basis": "Source TPS finds only sparse modeled land in 667 and affine finds none. Savu is an independent small island, no reliable original source province; preserve inherited economic link pending exact source proof."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "LSI"
+      ],
+      "district_id": "lsi_sumba",
+      "name_en": "Sumba and Savu",
+      "name_zh": "松巴岛和萨武岛",
+      "feature_ids": [
+        "ID_ADM1_65028918B90323071856071__SPLIT_SUMBA"
+      ],
+      "parent_ids": [],
+      "basis": "Original source state 667 contains Waingapu VP inside this exact Sumba island; both independent original map registrations agree 100% on modeled land. The original state includes Sumba despite the localized West Nusa Tenggara name."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "LSI"
+      ],
+      "district_id": "state_1054",
+      "name_en": "Dutch Timor",
+      "name_zh": "荷属帝汶",
+      "feature_ids": [
+        "ID_ADM1_65028918B90323071856071__SPLIT_WEST_TIMOR"
+      ],
+      "parent_ids": [],
+      "basis": "Original source state 1054 Dutch Timor contains Kupang VP and both independent registrations support this historic regional division. Rote and Semau are nearby same historical West Timor territory."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "CEL"
+      ],
+      "district_id": "state_1056",
+      "name_en": "Manado",
+      "name_zh": "万鸦老",
+      "feature_ids": [
+        "ID_ADM1_65028918B94007491868798__SPLIT_MENUI"
+      ],
+      "parent_ids": [],
+      "basis": "GeoNames Pulau Menui and ADM2 Morowali prove Central Sulawesi geography. Actual same-opening CEL Central Sulawesi host has reviewed regional anchor 1056 Manado. Neither source registration covers this small island; candidate geographic reassignment only."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "NOR"
+      ],
+      "district_id": "geo_bouvet_island",
+      "name_en": "Bouvet Island",
+      "name_zh": "布韦岛",
+      "feature_ids": [
+        "ISLAND_NE_BVT_00_1af909bf1cd8"
+      ],
+      "parent_ids": [],
+      "basis": "Norwegian Polar Institute records the distinct Norwegian dependency since 1930, 54.42° S, 3.33° E. Current group pairs only Agder, 12463 km away. Raw HOI raster land coverage is zero in both fits; the original state 922 only models mainland Agder."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ENG"
+      ],
+      "district_id": "state_120",
+      "name_en": "Scottish Highlands",
+      "name_zh": "苏格兰高地",
+      "feature_ids": [
+        "ISLAND_NE_GBR_2744_a0ab8c8b6d3d"
+      ],
+      "parent_ids": [],
+      "basis": "Orkney Islands Council confirms South Ronaldsay belongs to Orkney; NE source GBR-2744 Orkney; current primary Orkney parcel UKM65 is assigned to historical Highland state 120; valid HOI raw votes unanimous state 120."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ENG"
+      ],
+      "district_id": "state_120",
+      "name_en": "Scottish Highlands",
+      "name_zh": "苏格兰高地",
+      "feature_ids": [
+        "ISLAND_NE_GBR_2744_e87935f21f2e"
+      ],
+      "parent_ids": [],
+      "basis": "Orkney Islands Council confirms Rousay belongs to Orkney; NE source GBR-2744 Orkney; current main Orkney parcel UKM65 assigned to historical Highland state 120. No separate Rousay pixels in game raster; inherit the actual archipelago state."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ENG"
+      ],
+      "district_id": "state_120",
+      "name_en": "Scottish Highlands",
+      "name_zh": "苏格兰高地",
+      "feature_ids": [
+        "ISLAND_NE_GBR_2745_f77bb33cc231"
+      ],
+      "parent_ids": [],
+      "basis": "Raasay belongs to Highland/Inner Hebrides (NE source GBR-2745 Highland, Highland Council landscape survey); valid HOI raster land samples both unanimously vote state 120; nearby Inverness and Skye already state 120."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_southeast",
+      "name_en": "Southeastern Greenland islands",
+      "name_zh": "格陵兰东南沿岸岛屿",
+      "feature_ids": [
+        "ISLAND_NE_GRL_2739_132b2144f17f",
+        "ISLAND_NE_GRL_2739_8004d701cd8a",
+        "ISLAND_NE_GRL_2739_8e5ea12cd745"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_northeast",
+      "name_en": "Northeastern Greenland islands",
+      "name_zh": "格陵兰东北沿岸岛屿",
+      "feature_ids": [
+        "ISLAND_NE_GRL_2742_0b92951d5c93",
+        "ISLAND_NE_GRL_2742_14fdcfb34af6",
+        "ISLAND_NE_GRL_2742_365194608279",
+        "ISLAND_NE_GRL_2742_375bc1582856",
+        "ISLAND_NE_GRL_2742_408783410e0a",
+        "ISLAND_NE_GRL_2742_7635affb8840",
+        "ISLAND_NE_GRL_2742_8f6456615fc7",
+        "ISLAND_NE_GRL_2742_9a6c29769611",
+        "ISLAND_NE_GRL_2742_a6fce353d8ae",
+        "ISLAND_NE_GRL_2742_b5485d18262b",
+        "ISLAND_NE_GRL_2742_ddb480ccbf79",
+        "ISLAND_NE_GRL_2742_f95bb9b34be3"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRN"
+      ],
+      "district_id": "greenland_northwest",
+      "name_en": "Northwestern Greenland islands",
+      "name_zh": "格陵兰西北沿岸岛屿",
+      "feature_ids": [
+        "ISLAND_NE_GRL_2743_90a31aad0ac6",
+        "ISLAND_NE_GRL_2743_b6e5e7ff8fdb",
+        "ISLAND_NE_GRL_2743_badd99a8d476",
+        "ISLAND_NE_GRL_2743_bc63cae02807",
+        "ISLAND_NE_GRL_2743_ef5004ac1663"
+      ],
+      "parent_ids": [],
+      "basis": "Reviewed Greenland mainland, named Arctic islands and their geographic coastal sectors. Distinguish the two shores and keep Hare Island with Disko.",
+      "after_split": "GL"
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southwest_moluccas",
+      "name_en": "Southwestern Moluccas",
+      "name_zh": "西南马鲁古群岛",
+      "feature_ids": [
+        "ISLAND_NE_IDN_554_118bd330d0f1",
+        "ISLAND_NE_IDN_554_e64e290202a3"
+      ],
+      "parent_ids": [],
+      "basis": "Whole-island position in the source Northern, Central, Southwestern or Southeastern Moluccan group. Preserve the existing opening sovereignty."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_central_moluccas",
+      "name_en": "Central Moluccas",
+      "name_zh": "中部马鲁古群岛",
+      "feature_ids": [
+        "ISLAND_NE_IDN_554_8bbb2e2ee736"
+      ],
+      "parent_ids": [],
+      "basis": "Whole-island position in the source Northern, Central, Southwestern or Southeastern Moluccan group. Preserve the existing opening sovereignty."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MLK"
+      ],
+      "district_id": "mlk_southeast_moluccas",
+      "name_en": "Aru and Southeastern Moluccas",
+      "name_zh": "阿鲁群岛与东南马鲁古",
+      "feature_ids": [
+        "ISLAND_NE_IDN_554_bb6610947508"
+      ],
+      "parent_ids": [],
+      "basis": "Whole-island position in the source Northern, Central, Southwestern or Southeastern Moluccan group. Preserve the existing opening sovereignty."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "POR"
+      ],
+      "district_id": "state_698",
+      "name_en": "Azores",
+      "name_zh": "亚速尔群岛",
+      "feature_ids": [
+        "ISLAND_NE_PRT_735_862050240bde"
+      ],
+      "parent_ids": [],
+      "basis": "Natural Earth original island source PRT-735 Azores; Azores' tourism authority identifies Graciosa in its central group. All seven other Azores parcels already share historical HOI state 698, not mainland Lisbon. Raw HOI raster models the Azores through one province; Graciosa itself lacks separate source pixels."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "franz_josef",
+      "name_en": "Franz Josef Land",
+      "name_zh": "法兰士约瑟夫地群岛",
+      "feature_ids": [
+        "ISLAND_NE_RUS_2354_4f95aaef19fe",
+        "ISLAND_NE_RUS_2354_b5d60f3eb2c8"
+      ],
+      "parent_ids": [],
+      "basis": "Existing physical Pritchett or Hoffmann island in Franz Josef Land; same project ownership and original regional economic anchor as the newly divided archipelago."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "MEX"
+      ],
+      "district_id": "state_479",
+      "name_en": "Tamaulipas",
+      "name_zh": "塔毛利帕斯",
+      "feature_ids": [
+        "MX_ZN_18_007__SPLIT_MIER_Y_NORIEGA"
+      ],
+      "parent_ids": [],
+      "basis": "Exact detached municipal source Mier y Noriega (Nuevo León) is 993 km²; distinct from the northern original parent. Both HOI 1936 and 1939 full polygon sample sets are 100% modeled land, all valid TPS/affine votes state 479 Tamaulipas. The opening political owner remains MEX and geographic Nuevo León retained."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_1025",
+      "name_en": "Zamboanga",
+      "name_zh": "三宝颜",
+      "feature_ids": [
+        "PHL-2534__SPLIT_MAPUN"
+      ],
+      "parent_ids": [],
+      "basis": "Actual Mapun is Cagayan Sulu Island (GeoNames 1721071), geographically Tawi-Tawi province rather than Palawan. Original source raster omits it; existing Tawi-Tawi host PHL-2511 has source Zamboanga 1025 and PHI opening owner is the same. Use the verified same-admin source regional anchor."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "severnaya",
+      "name_en": "Severnaya Zemlya",
+      "name_zh": "北地群岛",
+      "feature_ids": [
+        "RU_RAY_50074027B66849950652275__SPLIT_BOLSHEVIK",
+        "RU_RAY_50074027B66849950652275__SPLIT_KOMSOMOLETS",
+        "RU_RAY_50074027B66849950652275__SPLIT_OCTOBER_REVOLUTION",
+        "RU_RAY_50074027B66849950652275__SPLIT_PIONEER"
+      ],
+      "parent_ids": [],
+      "basis": "Physically identified independent existing Arctic archipelago member. Current political rights remain; geographic parent should follow the island group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "franz_josef",
+      "name_en": "Franz Josef Land",
+      "name_zh": "法兰士约瑟夫地群岛",
+      "feature_ids": [
+        "RU_RAY_50074027B6686274683844__SPLIT_FRANZ_JOSEF_LAND",
+        "RU_RAY_50074027B6686274683844__SPLIT_GEORGE_LAND"
+      ],
+      "parent_ids": [],
+      "basis": "Physically identified independent existing Arctic archipelago member. Current political rights remain; geographic parent should follow the island group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "YAK"
+      ],
+      "district_id": "bulunsky",
+      "name_en": "New Siberian Islands",
+      "name_zh": "新西伯利亚群岛",
+      "feature_ids": [
+        "RU_RAY_50074027B99340686489203__SPLIT_DE_LONG",
+        "RU_RAY_50074027B99340686489203__SPLIT_KOTELNY",
+        "RU_RAY_50074027B99340686489203__SPLIT_LYAKHOVSKY",
+        "RU_RAY_50074027B99340686489203__SPLIT_NOVAYA_SIBIR"
+      ],
+      "parent_ids": [],
+      "basis": "Physically identified independent existing Arctic archipelago member. Current political rights remain; geographic parent should follow the island group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_516",
+      "name_en": "Dudinka",
+      "name_zh": "杜金卡",
+      "feature_ids": [
+        "RU_PRIMARY_GAP_38",
+        "ISLAND_NE_RUS_2603_f42de119029d",
+        "ISLAND_NE_RUS_2603_71c05a966b18",
+        "ISLAND_NE_RUS_2603_75ccc6f0912e"
+      ],
+      "parent_ids": [],
+      "basis": "Coastal islands at 74.5°–76.7°N, south of the Vilkitsky Strait, remain with the Taymyr District."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "severnaya",
+      "name_en": "Severnaya Zemlya",
+      "name_zh": "北地群岛",
+      "feature_ids": [
+        "RU_PRIMARY_GAP_73"
+      ],
+      "parent_ids": [],
+      "basis": "At 100.1°E, 79.6°N, close to October Revolution and Bolshevik islands north of the Vilkitsky Strait."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "PHI"
+      ],
+      "district_id": "state_626",
+      "name_en": "Palawan",
+      "name_zh": "巴拉望",
+      "feature_ids": [
+        "ISLAND_NE_PHL_2534_aa73ce660b13"
+      ],
+      "parent_ids": [],
+      "basis": "Cuyo remains in Palawan after Mapun is separated into the Tawi-Tawi group."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_156",
+      "name_en": "Calabria",
+      "name_zh": "卡拉布里亚",
+      "feature_ids": [
+        "ITF61"
+      ],
+      "parent_ids": [],
+      "basis": "All five Calabrian provinces; source bitmap confirms Calabria in both projections (Cosenza 96.7%/91.7%, the other four 100% of matched land). Reggio Calabria raw VP state 156."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_849",
+      "name_en": "Puglia",
+      "name_zh": "普利亚",
+      "feature_ids": [
+        "ITF46"
+      ],
+      "parent_ids": [],
+      "basis": "Foggia is the northernmost province of Puglia; exact source VP Foggia in state 849."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_159",
+      "name_en": "Lombardy",
+      "name_zh": "伦巴第",
+      "feature_ids": [
+        "ITC47"
+      ],
+      "parent_ids": [],
+      "basis": "Brescia belongs to Lombardy and exact source VP Brescia in state 159."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_160",
+      "name_en": "Veneto",
+      "name_zh": "威尼托",
+      "feature_ids": [
+        "ITH31"
+      ],
+      "parent_ids": [],
+      "basis": "Verona belongs to Veneto; exact source VP Verona in state 160."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_161",
+      "name_en": "Emilia Romagna",
+      "name_zh": "艾米利亚-罗马涅",
+      "feature_ids": [
+        "ITH52"
+      ],
+      "parent_ids": [],
+      "basis": "Parma belongs to Emilia-Romagna; exact source VP Parma in state 161."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "HUN"
+      ],
+      "district_id": "state_43",
+      "name_en": "Northern Hungary",
+      "name_zh": "北匈牙利",
+      "feature_ids": [
+        "HU311__SPLIT_MISKOLC",
+        "HU311__SPLIT_MEZOKOVESD"
+      ],
+      "parent_ids": [],
+      "basis": "Both original northern Hungarian Miskolc/Encs parcels, no 1938 territorial transfer. Raw source state 43 dual fits both >91%."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "HUN"
+      ],
+      "district_id": "state_43",
+      "name_en": "Northern Hungary",
+      "name_zh": "北匈牙利",
+      "feature_ids": [
+        "HU311__SPLIT_HRAN"
+      ],
+      "parent_ids": [],
+      "basis": "Sátoraljaújhely belonged to Hungary proper in both bookmarks. State 43 has the strongest overlap in both source registrations."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIK"
+      ],
+      "district_id": "state_617",
+      "name_en": "Urumqi",
+      "name_zh": "乌鲁木齐",
+      "feature_ids": [
+        "CN_CITY_17275852B23370591957325"
+      ],
+      "parent_ids": [],
+      "basis": "Aksu city source VP is in state 617, with exact matched host; Aksu northern Tarim basin among eastern neighbors in same group. Current s1042 Khotan is across southern basin; preserve source urban anchor."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRE"
+      ],
+      "district_id": "state_47",
+      "name_en": "Attica",
+      "name_zh": "阿提卡",
+      "feature_ids": [
+        "EL303"
+      ],
+      "parent_ids": [],
+      "basis": "Athens regional unit is central Attica. Exact raw VP Athens state 47; economic link already 47; Peloponnese is wrong geographic parent."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRE"
+      ],
+      "district_id": "state_184",
+      "name_en": "Thrace",
+      "name_zh": "色雷斯",
+      "feature_ids": [
+        "EL511"
+      ],
+      "parent_ids": [],
+      "basis": "Evros/Alexandroupolis is Western Thrace, the exact VP source state 184, already correct economic link. Central Macedonia geographically incorrect."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_80",
+      "name_en": "Bucovina",
+      "name_zh": "布科维纳",
+      "feature_ids": [
+        "UA_RAY_74538382B32943992723151"
+      ],
+      "parent_ids": [],
+      "basis": "Cernauti/Chernivtsi is historical capital of Bukovina, never interwar Stanislawow province. Exact source VP state 80 and current economy already 80."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "POL"
+      ],
+      "district_id": "state_95",
+      "name_en": "Nowogródek",
+      "name_zh": "新格鲁多克",
+      "feature_ids": [
+        "BY_INT_BREST__SPLIT_NOWOGRODEK"
+      ],
+      "parent_ids": [],
+      "basis": "The Baranowicze district was in Nowogrodek Voivodeship; the split ID explicitly denotes Nowogrodek. Exact source VP Baranowicze state 95."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ARG"
+      ],
+      "district_id": "state_512",
+      "name_en": "Río Negro",
+      "name_zh": "里奥内格罗",
+      "feature_ids": [
+        "AR_ADM1_ARG-1295"
+      ],
+      "parent_ids": [],
+      "basis": "Rio Negro Province with its capital Viedma. Exact game source VP Viedma state 512, unlike Buenos Aires several hundred km away."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BLR"
+      ],
+      "district_id": "state_241",
+      "name_en": "Gomel",
+      "name_zh": "戈梅利",
+      "feature_ids": [
+        "BY_INT_GOMEL__SPLIT_HOMIEL"
+      ],
+      "parent_ids": [],
+      "basis": "Source exact city VP Gomel state 241; parcel is actual Homiel city and distinct from Mozyr."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_824",
+      "name_en": "Yamalia",
+      "name_zh": "亚马利亚",
+      "feature_ids": [
+        "RU_RAY_50074027B10379539839705"
+      ],
+      "parent_ids": [],
+      "basis": "Tazovsky District is Yamalo-Nenets on Ob/Taz side, not Dudinka on Yenisei. Dual fits 83%/97% state 824 among landed pixels (affine weak at this latitude). New source state geographic parent; recommend separate source-bucket coverage review."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936"
+      ],
+      "tags": [
+        "CZE"
+      ],
+      "district_id": "state_664",
+      "name_en": "Southern Slovakia",
+      "name_zh": "南斯洛伐克",
+      "feature_ids": [
+        "SK_ADM2_56367889B27848609458937",
+        "SK_ADM2_56367889B62553648042075",
+        "SK_ADM2_56367889B78366861694162"
+      ],
+      "parent_ids": [],
+      "basis": "Komarno, Nove Zamky and Dunajska Streda are Hungarian-populated southern Slovakia districts in Czechoslovakia before Vienna Award. Both raw state fits favor 664 over 70/155, 71–94%."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_115",
+      "name_en": "Sicily",
+      "name_zh": "西西里岛",
+      "feature_ids": [
+        "ITG11",
+        "ITG12",
+        "ITG13",
+        "ITG14",
+        "ITG15",
+        "ITG16",
+        "ITG17",
+        "ITG18",
+        "ITG19"
+      ],
+      "parent_ids": [],
+      "basis": "All nine Sicilian provinces are on Sicily; source bitmap TPS and affine land pixels all in state 115. Source VPs Palermo/Messina/Catania/Siracusa all state 115."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ITA"
+      ],
+      "district_id": "state_156",
+      "name_en": "Calabria",
+      "name_zh": "卡拉布里亚",
+      "feature_ids": [
+        "ITF61",
+        "ITF62",
+        "ITF63",
+        "ITF64",
+        "ITF65"
+      ],
+      "parent_ids": [],
+      "basis": "All five Calabrian provinces; source bitmap confirms Calabria in both projections (Cosenza 96.7%/91.7%, the other four 100% of matched land). Reggio Calabria raw VP state 156."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GER"
+      ],
+      "district_id": "state_65",
+      "name_en": "Sachsen",
+      "name_zh": "萨克森",
+      "feature_ids": [
+        "DED2D",
+        "DED2F",
+        "DED42"
+      ],
+      "parent_ids": [],
+      "basis": "Original pre-1938 Saxon districts; 1936 correct. Source bitmap dual fit confirms state 65 (Gorlitz 86/80%, Sachsische Schweiz 88/94%, Erzgebirgskreis 84/62%). No territorial transfer of these original German districts in 1938."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GER"
+      ],
+      "district_id": "state_66",
+      "name_en": "Lower Silesia",
+      "name_zh": "下西里西亚",
+      "feature_ids": [
+        "PL_POW_0225"
+      ],
+      "parent_ids": [],
+      "basis": "Historical Lower Silesian territory east of Gorlitz (Zgorzelec), unchanged German ownership; 1936 correct and source bitmap dual fits 83/81% state 66."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "HUN"
+      ],
+      "district_id": "state_154",
+      "name_en": "Transtisza",
+      "name_zh": "特兰蒂萨",
+      "feature_ids": [
+        "HU311__SPLIT_CIGAND"
+      ],
+      "parent_ids": [],
+      "basis": "Original Hungarian Tiszaujvaros, unchanged sovereign land; original Hungarian state 154 in 1936. Two calibrations disagree between state 154 and 43, but both reject Southern Slovakia. Use existing 1936 anchor."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "HUN"
+      ],
+      "district_id": "state_154",
+      "name_en": "Transtisza",
+      "name_zh": "特兰蒂萨",
+      "feature_ids": [
+        "HU323__SPLIT_CIGAND",
+        "HU323__SPLIT_NYIREGYHAZA",
+        "HU323__SPLIT_SZATMARCSEKE"
+      ],
+      "parent_ids": [],
+      "basis": "Original Hungarian Szabolcs-Szatmar districts remained within Hungary; not acquired Carpathian Ruthenia. 1936 state 154 correct; both fits state 154 leads on each parcel."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "HUN"
+      ],
+      "district_id": "state_664",
+      "name_en": "Southern Slovakia",
+      "name_zh": "南斯洛伐克",
+      "feature_ids": [
+        "SK_ADM2_56367889B27848609458937",
+        "SK_ADM2_56367889B62553648042075",
+        "SK_ADM2_56367889B78366861694162"
+      ],
+      "parent_ids": [],
+      "basis": "Komarno, Nove Zamky and Dunajska Streda acquired southern Slovakia in 1938 First Vienna Award, state 664 ownership changes CZE to HUN. Dual fits favor state 664 over 155, 71–94%."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRE"
+      ],
+      "district_id": "state_47",
+      "name_en": "Attica",
+      "name_zh": "阿提卡",
+      "feature_ids": [
+        "EL301",
+        "EL302",
+        "EL304",
+        "EL305",
+        "EL306",
+        "EL307"
+      ],
+      "parent_ids": [],
+      "basis": "Attica metropolitan Athens sectors and Piraeus are the same Attica administrative area; original state 47 exact both fits for five metropolitan leaves. EL307 includes Kythira islands, retained with the present Piraeus administrative parcel and existing source bucket s47."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRE"
+      ],
+      "district_id": "state_47",
+      "name_en": "Attica",
+      "name_zh": "阿提卡",
+      "feature_ids": [
+        "EL613",
+        "EL641",
+        "EL642",
+        "EL644"
+      ],
+      "parent_ids": [],
+      "basis": "Magnesia/Sporades, Boeotia, Euboea, Phthiotis are central mainland Greece north/east of Corinth and not Peloponnese; all land pixels identify original broad Attica state 47 in both projections, matching existing economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "GRE"
+      ],
+      "district_id": "state_184",
+      "name_en": "Thrace",
+      "name_zh": "色雷斯",
+      "feature_ids": [
+        "EL512",
+        "EL513",
+        "EL515"
+      ],
+      "parent_ids": [],
+      "basis": "Xanthi and Rhodope are historical western Thrace; Kavala/Thasos are eastern Macedonia in the original broad Thrace state 184 (both fits 100% for EL515); all three existing economic links s184. The two north-border parcels partly intersect Bulgaria only due raw registration."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_80",
+      "name_en": "Bucovina",
+      "name_zh": "布科维纳",
+      "feature_ids": [
+        "UA_RAY_74538382B46813680897661",
+        "UA_RAY_74538382B50216081867244",
+        "UA_RAY_74538382B84300639272242",
+        "UA_RAY_74538382B90476934992990",
+        "UA_RAY_74538382B92550814183987",
+        "UA_RAY_74538382B95854535176158"
+      ],
+      "parent_ids": [],
+      "basis": "Romanian northern Bukovina region as represented by raw source state 80. These Romanian districts were not Polish Stanislawow; source state 80 leads both fits and current source bucket is 80."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_78",
+      "name_en": "Bessarabia",
+      "name_zh": "比萨拉比亚",
+      "feature_ids": [
+        "UA_RAY_74538382B59394362470608",
+        "UA_RAY_74538382B19402975726216",
+        "UA_RAY_74538382B31362091857930",
+        "UA_RAY_74538382B66987741978303"
+      ],
+      "parent_ids": [],
+      "basis": "Khotyn county and northern Bessarabian lands (Khotyn, Novoselytsia east, Kelmentsi, Sokyriany) were part of historic Bessarabia, not Bukovina or Poland. Two fits favor s78 on Khotyn 62/90%, Novoselytsia 81/83%, Sokyriany 75/100%; Kelmentsi is mixed with the neighboring Soviet state due border distortion, historical Romanian Bessarabia resolves the ambiguity."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_78",
+      "name_en": "Bessarabia",
+      "name_zh": "比萨拉比亚",
+      "feature_ids": [
+        "MDA-1613",
+        "MDA-1614",
+        "MDA-1615",
+        "MDA-1616",
+        "MDA-1617"
+      ],
+      "parent_ids": [],
+      "basis": "Briceni, Donduseni, Edinet, Ocnita and Riscani are in Bessarabia east of Prut. Both source fits lead state 78 for all five (59–100%); neither indicates Bukovina."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_79",
+      "name_en": "Moldova",
+      "name_zh": "摩尔多瓦",
+      "feature_ids": [
+        "RO212",
+        "RO215__SPLIT_INNER_MOLDOVA"
+      ],
+      "parent_ids": [],
+      "basis": "Botosani and inner Moldavia inland of Prut, not historic Bukovina; source fits state 79 72/78% and 100/100% respectively."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "ROM"
+      ],
+      "district_id": "state_766",
+      "name_en": "Southern Bessarabia",
+      "name_zh": "南比萨拉比亚",
+      "feature_ids": [
+        "MDA-1651"
+      ],
+      "parent_ids": [],
+      "basis": "Stefan Voda in southeastern Bessarabia; raw source s766 leads both fits (56/90%) and economy s766 already."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "YUG"
+      ],
+      "district_id": "state_105",
+      "name_en": "Montenegro",
+      "name_zh": "黑山",
+      "feature_ids": [
+        "ME_ADM1_MNE-1503",
+        "ME_ADM1_MNE-1508",
+        "ME_ADM1_MNE-1509__SPLIT_ANDRIJEVICA",
+        "ME_ADM1_MNE-1509__SPLIT_PETNIJCA",
+        "ME_ADM1_MNE-1509__SPLIT_SOUTH_KOLASIN",
+        "ME_ADM1_MNE-1510"
+      ],
+      "parent_ids": [],
+      "basis": "Plav, Andrijevica, Petnjica, Berane and Bijelo Polje were Montenegro; current economy s105 and source matches >97% for five leaves; Plav is on Albanian boundary but never Kosovo."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "YUG"
+      ],
+      "district_id": "state_108",
+      "name_en": "Morava",
+      "name_zh": "摩拉瓦",
+      "feature_ids": [
+        "RS217__SPLIT_DUBNICA",
+        "RS217__SPLIT_DRAGA",
+        "RS217__SPLIT_SJENICA"
+      ],
+      "parent_ids": [],
+      "basis": "Jošanicka Banja, Raska and Ušce are Serbian Ibar/Western Morava area. Both source fits s108 >99%; current geo Serbia is broad but economic Kosovo s802 wrong."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "POL"
+      ],
+      "district_id": "state_94",
+      "name_en": "Polesie",
+      "name_zh": "波莱谢",
+      "feature_ids": [
+        "UA_RAY_74538382B81176113996215",
+        "UA_RAY_74538382B51989583187875",
+        "UA_RAY_74538382B64329946545346"
+      ],
+      "parent_ids": [],
+      "basis": "Zarichne, Liubeshiv and Kamin-Kashyrskyi belonged to Polesie Voivodeship interwar. Both fits favor source s94, current economy already s94; remove current Wołyn membership."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_438",
+      "name_en": "United Provinces",
+      "name_zh": "联合省",
+      "feature_ids": [
+        "IN_ADM2_76128533B2761749808956"
+      ],
+      "parent_ids": [],
+      "basis": "Champawat was Kumaon within United Provinces, not Delhi; both source fits s438 100%, current economy s438."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_423",
+      "name_en": "Southern Madras",
+      "name_zh": "南马德拉斯",
+      "feature_ids": [
+        "IN_ADM2_76128533B15337568968545",
+        "IN_MRG_32d3e8bf17e8"
+      ],
+      "parent_ids": [],
+      "basis": "Erode (Coimbatore District) and northwest Kerala (Malabar district) were British Madras Presidency, not princely Madras States; source state423 leads both projections and has existing economy."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "RAJ"
+      ],
+      "district_id": "state_425",
+      "name_en": "Mysore",
+      "name_zh": "迈索尔",
+      "feature_ids": [
+        "IN_MRG_20e0c11ac976__SPLIT_REST"
+      ],
+      "parent_ids": [],
+      "basis": "South Karnataka remainder geographic Mysore; dual source s425 95/98% and existing economy s425."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SWI"
+      ],
+      "district_id": "state_845",
+      "name_en": "Jura Mountains",
+      "name_zh": "汝拉山脉",
+      "feature_ids": [
+        "CH025"
+      ],
+      "parent_ids": [],
+      "basis": "Jura canton is the Jura Mountains; source state845 75% both fits, same existing economy, not Swiss Plateau."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "BLR"
+      ],
+      "district_id": "state_241",
+      "name_en": "Gomel",
+      "name_zh": "戈梅利",
+      "feature_ids": [
+        "BY_RAY_67162791B52564132020414"
+      ],
+      "parent_ids": [],
+      "basis": "Krasnapolle source state241 Gomel 100% in both fits and existing economy s241; current Bobruysk geographically displaced."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_824",
+      "name_en": "Yamalia",
+      "name_zh": "亚马利亚",
+      "feature_ids": [
+        "RU_RAY_50074027B62501748698742__SPLIT_N",
+        "RU_RAY_50074027B17917543280875"
+      ],
+      "parent_ids": [],
+      "basis": "Northern Pur Basin (94/71% source Yamalia) and Novy Urengoy (100/100%) are the original s824 Yamalia, west of Yenisei/east of Ob."
+    },
+    {
+      "scenarios": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SOV"
+      ],
+      "district_id": "state_577",
+      "name_en": "Surgut",
+      "name_zh": "苏尔古特",
+      "feature_ids": [
+        "RU_RAY_50074027B63935727212307",
+        "RU_RAY_50074027B23262720042196",
+        "RU_RAY_50074027B39292814865227",
+        "RU_RAY_50074027B2325947694706",
+        "RU_RAY_50074027B62501748698742__SPLIT_S",
+        "RU_RAY_50074027B62501748698742__SPLIT_SW"
+      ],
+      "parent_ids": [],
+      "basis": "Southern Pur basin, Noyabrsk, Muravlenko, Gubkinsky, Krasnoselkupsky source s577 Surgut dual fits 70–100%; existing Salekhard/Dudinka group and economics wrong as original state selection; leave western Yamal peninsula and Salekhard group in s579."
+    },
+    {
+      "scenarios": [
+        "hoi4_1939"
+      ],
+      "tags": [
+        "SIC"
+      ],
+      "district_id": "state_751",
+      "name_en": "Liangshan",
+      "name_zh": "凉山",
+      "feature_ids": [
+        "CN_CITY_17275852B22487922789088",
+        "CN_CITY_17275852B77966044233531",
+        "CN_CITY_17275852B78456779133513"
+      ],
+      "parent_ids": [],
+      "basis": "Zhaojue, Ningnan and Yuexi belong to Liangshan, not Ganzi. Source state751 dual fits support Zhaojue/Yuexi; Ningnan mixed with Yunnan raw registration but current economy s751 and actual Liangshan administrative identity is clear."
+    }
+  ],
+  "collapse_single_state_tags": {
+    "QAT": {
+      "sole_state": 765,
+      "misassigned_feature": "QAT-1106",
+      "misassigned_group": "state_1014",
+      "basis": "Madinat ash Shamal is the tip of the same Qatar peninsula, geographically separate from Bahrain. Both source maps unanimously identify Qatar state 765, with QAT core, rather than Bahrain 1014 with BHR core.",
+      "feature_ids": [
+        "QAT-1099",
+        "QAT-1100",
+        "QAT-1101",
+        "QAT-1105",
+        "QAT-1106",
+        "QAT-1107",
+        "QAT-5487"
+      ]
+    }
+  }
+}

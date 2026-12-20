@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 0,
-    "feature_count": 5763,
+    "feature_count": 5774,
     "water_count": 1
   },
   "capital_coordinate_offsets": {},
@@ -2276,7 +2276,6 @@
       "RU_RAY_50074027B51176471238152": [
         "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Arkhangelskaia",
         "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Onezhskii",
-        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii",
         "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Pudozhskii"
       ],
       "RU_RAY_50074027B53792659884597": [
@@ -4030,17 +4029,17 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "rcw_1919",
-  "snapshot_fingerprint": "cdf23ce92d7348da6710a4cc72fd6481ddd328d670d298b0adeaad828989a44f",
+  "snapshot_fingerprint": "00e8b132fd69eaeaedb338f1265cc9710b1d9e295b38968d9751634d283db0a3",
   "source": {
     "base_scenario": "hoi4_1936",
     "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
-    "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "be8ac4caf6a95cac4e12b6c4225fcd35969c04b53c9812c47065d93482fd7ee2",
-    "runtime_topology_sha256": "463eb89298dbbcf7e4db79371cc250160409207faf4e133aeff8d58afa73d9a2"
+    "base_topology_sha256": "5df552897b78c0256dab4b916359621fa5d003e81e55165a8f1e3000c1a98851",
+    "build_snapshot_sha256": "a9396e90ecead745482cebed2988f32320f020a2a9ee5692e5f9efd77345fb38",
+    "runtime_topology_sha256": "f7a0d9428b31fe7641bf56c554164a963c3d825989f45b5d58d158fba49a3724"
   },
   "summary": {
     "controller_count": 64,
-    "feature_count": 5763,
+    "feature_count": 5774,
     "owner_count": 64,
     "shell_feature_count": 2118
   },

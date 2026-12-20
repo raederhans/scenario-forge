@@ -273,10 +273,9 @@ export function createStartupDataPipelineOwner({
                 baseGeoLocales: base.baseGeoLocales, baseAliasMap: base.baseGeoAliasToStableKey,
               }, prepareOptions)
             : await prepareLocalizationCandidate((function* () {
-                const geo = {}, aliasToStableKey = {};
+                const geo = {};
                 yield* copyLocalizationEntries(geo, base.baseGeoLocales);
-                yield* copyLocalizationEntries(aliasToStableKey, base.baseGeoAliasToStableKey);
-                return { geo, aliasToStableKey };
+                return { geo, aliasToStableKey: base.baseGeoAliasToStableKey };
               })(), prepareOptions);
           if (!final || !isCurrent()) continue;
           commitPreparedBaseCitySupportData(state, {
@@ -378,10 +377,8 @@ export function createStartupDataPipelineOwner({
               }, prepareOptions)
             : await prepareLocalizationCandidate((function* () {
                 const geo = {};
-                const aliasToStableKey = {};
                 yield* copyLocalizationEntries(geo, base.baseGeoLocales);
-                yield* copyLocalizationEntries(aliasToStableKey, base.baseGeoAliasToStableKey);
-                return { geo, aliasToStableKey };
+                return { geo, aliasToStableKey: base.baseGeoAliasToStableKey };
               })(), prepareOptions);
           if (!final || !isCurrent()) continue;
           // No yields or dictionary copies between this final identity check and

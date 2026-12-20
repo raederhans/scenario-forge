@@ -99,6 +99,100 @@ SERIES = {
         ("Plateau and Mountainous", "高原和山区", (1787, 1791, 1795, 1794, 1793, 1792)),
         ("Coastal", "沿海区", (1797, 1779, 1800, 1798)),
     )),
+    # The source years identify the geographic/statistical grouping rather
+    # than the opening political administration. Membership is by exact NE ID.
+    "MD": ("MDA", "2025 development region", "2025 年发展区", (
+        ("North", "北部", (1613,1614,1615,1616,1617,1618,1619,1620,1621,1622,1635,1653)),
+        ("Centre", "中部", (1623,1629,1632,1634,1639,1640,1642,1643,1644,1646,1647,1648)),
+        ("South", "南部", (1624,1625,1630,1631,1633,1641,1649,1651)),
+        ("Chisinau", "基希讷乌", (1627,)),
+        ("Gagauzia", "加告兹", (1626,)),
+        ("Dniester left bank and Bender", "德涅斯特河左岸与宾杰里", (1628,1637,1638,1645,1650,1652)),
+    )),
+    "MY": ("MYS", "DOSM geographic region", "统计局地理分区", (
+        ("Northern Peninsula", "半岛北部", (1137,1139,1140,1141)),
+        ("East Coast Peninsula", "半岛东海岸", (1144,1147,1149)),
+        ("Central Peninsula", "半岛中部", (1148,4831,4832)),
+        ("Southern Peninsula", "半岛南部", (1143,1145,1146)),
+        ("East Malaysia", "东马来西亚", (1186,1187,4833)),
+    )),
+    "TW": ("TWN", "2023 development statistics region", "2023 年发展统计区", (
+        ("North", "北部", (1161,1162,1163,1164,1166,1167,1168)),
+        ("Central", "中部", (1165,1169,1173,1174,1176)),
+        ("South", "南部", (1156,1158,1160,1170,1171,3414)),
+        ("East", "东部", (1172,1177)),
+        ("Kinmen and Matsu", "金门与马祖", (3415,)),
+    )),
+    "KZ": ("KAZ", "Economic geographic region", "经济地理分区", (
+        ("West", "西部", (3195,3198,3201,3236)),
+        ("North", "北部", (3196,3202,3204,3205,4830)),
+        ("Central", "中部", (3203,)),
+        ("East", "东部", (3206,)),
+        ("South", "南部", (3197,3207,3251,3252,4829)),
+    )),
+    "SA": ("SAU", "2019–20 geographic survey region", "2019–20 年地理调查区", (
+        ("Central", "中部", (1097,846)),
+        ("Western", "西部", (845,888)),
+        ("Eastern", "东部", (1098,)),
+        ("Southern", "南部", (1096,885,886,887)),
+        ("Northern", "北部", (847,848,861,862)),
+    )),
+    # The local Natural Earth ADM1 snapshot retains the source region code
+    # for Cape Verde and Guinea-Bissau. The remaining series below are
+    # explicit crosswalks to documented development/economic regions.
+    "CV": ("CV_ADM1_CPV", "Official island group", "官方群岛地理区", (
+        ("Barlavento", "向风群岛", (5055,5056,5057,5058,5059,5060,5061,5062)),
+        ("Sotavento", "背风群岛", (5041,5042,5043,5044,5045,5046,5047,5048,5049,5050,5051,5052,5053,5054)),
+    )),
+    "GW": ("GW_ADM1_GNB", "Natural Earth geographic region", "地理大区", (
+        ("North", "北部", (5500,771,772)),
+        ("East", "东部", (776,777)),
+        ("South", "南部", (770,773,778)),
+        ("Bissau", "比绍自治首都区", (769,)),
+    )),
+    "GT": ("GT_ADM1_GTM", "1986 development region", "1986 年发展区", (
+        ("Metropolitan", "首都区", (1951,)),
+        ("North", "北部", (1942,1948)),
+        ("Northeast", "东北部", (1959,1960,1963,1956)),
+        ("Southeast", "东南部", (1962,1961,1957)),
+        ("Central", "中部", (1949,1953,1950)),
+        ("Southwest", "西南部", (1947,1945,1955,1954,1946,1952)),
+        ("Northwest", "西北部", (1943,3467)),
+        ("Peten", "佩滕", (1944,)),
+    )),
+    # EHPM's Metropolitan Area crosses San Salvador/La Libertad
+    # departments. Their intact source polygons require combining the
+    # Metropolitan Area with Central I, preserving four department zones.
+    "SV": ("SV_ADM1_SLV", "2019 EHPM broad geographic zone (metro area merged)", "2019 年住户调查地理区（都会区合并）", (
+        ("Western", "西部", (1343,1358,1348)),
+        ("Central I including metropolitan area", "中部一区与首都都会区", (1357,1346,1349,1345)),
+        ("Central II", "中部二区", (1347,1344,1353)),
+        ("Eastern", "东部", (1354,1352,1351,1350)),
+    )),
+    "UZ": ("UZB", "2026 economic geography region", "2026 年经济地理区", (
+        ("Lower Amu Darya", "阿姆河下游", (355,356)),
+        ("Zarafshan", "泽拉夫尚", (354,357,358)),
+        ("Southern", "南部", (361,362)),
+        ("Mirzachul", "米尔扎丘利", (370,371)),
+        ("Tashkent", "塔什干", (372,4828)),
+        ("Fergana", "费尔干纳", (363,364,365)),
+    )),
+    "KG": ("KGZ", "2020 UNDP–ADB macroregion", "2020 年联合国开发计划署和亚行宏区", (
+        ("North", "北部", (1115,1116,1117,1118,1121)),
+        ("South", "南部", (1119,1120,1122)),
+    )),
+    "LY": ("LBY", "2021 UN COD geographic region", "2021 年联合国业务数据地理区", (
+        ("West Tripolitania", "西部的黎波里塔尼亚", (2882,2966,2970,2973,2974,2975,2976,2978,2985)),
+        ("East Cyrenaica", "东部昔兰尼加", (2965,2981,2982,2983,2984,2986,2987)),
+        ("South Fezzan", "南部费赞", (2964,2967,2968,2969,2971,5488)),
+    )),
+    "IR": ("IRN", "2014 interprovincial coordination region", "2014 年跨省协调区", (
+        ("Region 1", "第一区", (3213,3214,3215,3216,3232,3235,5490)),
+        ("Region 2", "第二区", (3209,3210,3211,3212,3218,3228)),
+        ("Region 3", "第三区", (3230,3234,3237,3238,3240,3241)),
+        ("Region 4", "第四区", (3219,3220,3221,3231,3233,3239)),
+        ("Region 5", "第五区", (3217,3244,3245,3246,3247,3248)),
+    )),
 }
 
 

@@ -713,6 +713,10 @@
                 2.397081594815944
               ],
               [
+                -55.70730103725681,
+                2.402098902251113
+              ],
+              [
                 -55.60795607956079,
                 2.4335342003419953
               ],
@@ -1679,7 +1683,7 @@
       }
     },
     {
-      "id": 13755,
+      "id": 13720,
       "type": "Feature",
       "properties": {
         "id": "SR_ADM1_SUR-66__SPLIT_PROFESSOR_DOCTOR_INGENIEUR_W_J_VAN_BLOMMESTEIN_MEER",
@@ -2118,7 +2122,7 @@
       }
     },
     {
-      "id": 13756,
+      "id": 13721,
       "type": "Feature",
       "properties": {
         "id": "SR_ADM1_SUR-66__SPLIT_REST",

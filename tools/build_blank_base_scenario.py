@@ -26,6 +26,7 @@ from map_builder import config as cfg
 from map_builder.json_source import (
     json_source_sha256, read_json_source, resolve_json_source_path, write_runtime_topology_source,
 )
+from map_builder.quick_fill_country_groups import known_source_properties, update_country_catalogs
 from map_builder.processors.arctic_recovery import _read, decoded_structure, polygonal
 from map_builder.regional_geometry import _absolute_topology, _encode_exact_coverage
 from tools.check_scenario_contracts import write_json
@@ -261,6 +262,17 @@ def build_blank_base_scenario(source_path: Path, scenario_dir: Path, *, restorat
     manifest["runtime_topology_url"] = actual_target.relative_to(ROOT).as_posix()
     source_metadata["runtime_topology_sha256"] = json_source_sha256(actual_target)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    countries_path = scenario_dir / "countries.json"
+    if countries_path.exists():
+        data_dir = ROOT / "data"
+        blank = read(countries_path)
+        modern = read(data_dir / "scenarios" / "modern_world" / "countries.json")
+        hierarchy = read(data_dir / "hierarchy.json")
+        properties = {row["properties"]["id"]: row["properties"] for row in political_rows(result, "blank")}
+        known = known_source_properties(data_dir)
+        known.update({row["properties"]["id"]: row["properties"] for row in political_rows(read(source_path), "source")})
+        update_country_catalogs(hierarchy, blank, modern, properties, known, data_dir)
+        write_json(countries_path, blank)
     fixes = refresh_scenario(scenario_dir, {})
     # audit.json is excluded from both snapshot inputs and outputs.
     refresh_blank_audit_diagnostics(scenario_dir)

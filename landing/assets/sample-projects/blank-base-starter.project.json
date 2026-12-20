@@ -3,7 +3,7 @@
   "scenario": {
     "id": "blank_base",
     "version": 2,
-    "baselineHash": "48343c00aa4ed47d98e58ec059cd75c0afbcffd09e78aef441d522c6872f36c5",
+    "baselineHash": "e3c839c982992f595e17c16c0d49ac3a10a12e0b437cdb264c566ad92c622d54",
     "viewMode": "ownership"
   },
   "mapSemanticMode": "ownership",

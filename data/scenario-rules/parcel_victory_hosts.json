@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "attribution": "GeoNames CC BY 4.0, https://www.geonames.org/export/. Settlement and island anchors use the supplied numeric IDs. City references use the existing scenario gazetteer.",
+  "entries": [
+    {
+      "state_id": 178,
+      "province_id": 13071,
+      "name": "Santa Cruz de Tenerife",
+      "source_owner": "SPR",
+      "target_owner": "SPR",
+      "host": "ES_PRIMARY_GAP_4",
+      "previous": "",
+      "city_id": "CITY::ne::1159149097",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 276,
+      "province_id": 3775,
+      "name": "Toronto",
+      "source_owner": "CAN",
+      "target_owner": "CAN",
+      "host": "CA_FED_35026",
+      "previous": "CA_MRG_f50bdee7dd4c",
+      "city_id": "CITY::ne::1159151557",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 432,
+      "province_id": 12366,
+      "name": "Dispur",
+      "source_owner": "RAJ",
+      "target_owner": "RAJ",
+      "host": "IN_ADM2_76128533B38230828972906",
+      "previous": "IN_MRG_bdd5d79e2c3c",
+      "city_id": "CITY::ne::1159150029",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 468,
+      "province_id": 4345,
+      "name": "Montréal",
+      "source_owner": "CAN",
+      "target_owner": "CAN",
+      "host": "CA_FED_24077",
+      "previous": "CA_FED_24053",
+      "city_id": "CITY::ne::1159151457",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 631,
+      "province_id": 13052,
+      "name": "Midway",
+      "source_owner": "USA",
+      "target_owner": "USA",
+      "host": "ISLAND_US_MIDWAY",
+      "previous": "",
+      "geonames_id": 5854944,
+      "located_at": [
+        -177.38064,
+        28.20172
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 632,
+      "province_id": 13047,
+      "name": "Wake",
+      "source_owner": "USA",
+      "target_owner": "USA",
+      "host": "ISLAND_US_WAKE",
+      "previous": "",
+      "geonames_id": 4041686,
+      "located_at": [
+        166.64344,
+        19.28109
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 635,
+      "province_id": 4268,
+      "name": "Noumea",
+      "source_owner": "FRA",
+      "target_owner": "FRA",
+      "host": "BLANK_SOURCE_NE_NCL-1259",
+      "previous": "",
+      "city_id": "CITY::ne::1159146907",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 636,
+      "province_id": 4286,
+      "name": "Suva",
+      "source_owner": "ENG",
+      "target_owner": "ENG",
+      "host": "BLANK_SOURCE_NE_FJI-2617",
+      "previous": "",
+      "city_id": "CITY::ne::1159150917",
+      "coastal_gap_km": 1.3863,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 638,
+      "province_id": 12140,
+      "name": "Hagatna",
+      "source_owner": "USA",
+      "target_owner": "USA",
+      "host": "BLANK_SOURCE_NE_GUM+00?",
+      "previous": "",
+      "city_id": "CITY::ne::1159149065",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 639,
+      "province_id": 13021,
+      "name": "Tarawa",
+      "source_owner": "ENG",
+      "target_owner": "ENG",
+      "host": "BLANK_SOURCE_NE_KIR+00?__GILBERT",
+      "previous": "",
+      "city_id": "CITY::ne::1159149079",
+      "coastal_gap_km": 3.9599,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 641,
+      "province_id": 12148,
+      "name": "Pape'ete",
+      "source_owner": "FRA",
+      "target_owner": "FRA",
+      "host": "BLANK_SOURCE_NE_PYF-4963",
+      "previous": "",
+      "city_id": "CITY::ne::1159150449",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 645,
+      "province_id": 13025,
+      "name": "Iwo Jima",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "ISLAND_JP_IWO",
+      "previous": "",
+      "geonames_id": 2112601,
+      "located_at": [
+        141.31627,
+        24.7858
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 646,
+      "province_id": 3995,
+      "name": "Saipan",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "BLANK_SOURCE_NE_MNP-4939",
+      "previous": "",
+      "city_id": "CITY::gn::7828758",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 647,
+      "province_id": 12103,
+      "name": "Koror",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "BLANK_SOURCE_NE_PLW-5249",
+      "previous": "",
+      "city_id": "CITY::ne::1159146053",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 650,
+      "province_id": 13067,
+      "name": "Attu",
+      "source_owner": "USA",
+      "target_owner": "ALK",
+      "host": "US_ZN_02_005__SPLIT_ATTU",
+      "previous": "",
+      "geonames_id": 4045759,
+      "located_at": [
+        173.25,
+        52.9403
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 658,
+      "province_id": 7960,
+      "name": "Abu Dhabi",
+      "source_owner": "ENG",
+      "target_owner": "ABD",
+      "host": "AE_PRIMARY_GAP_4",
+      "previous": "ARE-349__SPLIT_ABU_DHABI_CITY",
+      "city_id": "CITY::ne::1159150565",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 692,
+      "province_id": 11350,
+      "name": "Bridgetown",
+      "source_owner": "ENG",
+      "target_owner": "ENG",
+      "host": "BLANK_SOURCE_NE_BRB-1996",
+      "previous": "",
+      "city_id": "CITY::ne::1159150339",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 694,
+      "province_id": 9377,
+      "name": "Pointe-à-Pitre",
+      "source_owner": "FRA",
+      "target_owner": "GDL",
+      "host": "GP_PRIMARY",
+      "previous": "",
+      "city_id": "CITY::ne::1159143177",
+      "coastal_gap_km": 2.1871,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 695,
+      "province_id": 153,
+      "name": "Willemstad",
+      "source_owner": "HOL",
+      "target_owner": "HOL",
+      "host": "BLANK_SOURCE_NE_CUW-5151",
+      "previous": "",
+      "city_id": "CITY::ne::1159146055",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 696,
+      "province_id": 13010,
+      "name": "Hamilton",
+      "source_owner": "ENG",
+      "target_owner": "ENG",
+      "host": "BLANK_SOURCE_NE_BMU-5139",
+      "previous": "",
+      "city_id": "CITY::ne::1159151185",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 697,
+      "province_id": 3118,
+      "name": "Funchal",
+      "source_owner": "POR",
+      "target_owner": "POR",
+      "host": "PT_PRIMARY_GAP_1",
+      "previous": "",
+      "city_id": "CITY::ne::1159147945",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 698,
+      "province_id": 1751,
+      "name": "Ponta Delgada",
+      "source_owner": "POR",
+      "target_owner": "POR",
+      "host": "PT_PRIMARY_GAP_3",
+      "previous": "",
+      "city_id": "CITY::ne::1159149431",
+      "coastal_gap_km": 1.645,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 726,
+      "province_id": 7290,
+      "name": "Apia",
+      "source_owner": "NZL",
+      "target_owner": "NZL",
+      "host": "BLANK_SOURCE_NE_WSM-4984",
+      "previous": "",
+      "city_id": "CITY::ne::1159151197",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 729,
+      "province_id": 4189,
+      "name": "Macau",
+      "source_owner": "POR",
+      "target_owner": "MCU",
+      "host": "MO_ADMIN0_PASSTHROUGH",
+      "previous": "CN_CITY_17275852B21842931785294",
+      "city_id": "CITY::ne::1159149085",
+      "evidence": "Macao district contains the gazetteer point. Never use the neighbouring Zhuhai mainland for this enclave.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 733,
+      "province_id": 12251,
+      "name": "Port Blair",
+      "source_owner": "ENG",
+      "target_owner": "ENG",
+      "host": "IN_PRIMARY_GAP_4",
+      "previous": "",
+      "city_id": "CITY::ne::1159141859",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 875,
+      "province_id": 13204,
+      "name": "Lavrentiya",
+      "source_owner": "SOV",
+      "target_owner": "SOV",
+      "host": "RU_RAY_50074027B3022028163112",
+      "previous": "RU_ARCTIC_FB_002",
+      "city_id": "CITY::ne::1159128507",
+      "coastal_gap_km": 4.7966,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 1071,
+      "province_id": 12120,
+      "name": "Port Vila",
+      "source_owner": "FRA",
+      "target_owner": "FRA",
+      "host": "BLANK_SOURCE_NE_VUT-565__SPLIT_EFATE",
+      "after_split": "BLANK_SOURCE_NE_VUT-565",
+      "previous": "",
+      "city_id": "CITY::ne::1159150579",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 1072,
+      "province_id": 13080,
+      "name": "Pago Pago",
+      "source_owner": "USA",
+      "target_owner": "USA",
+      "host": "BLANK_SOURCE_NE_ASM-4998",
+      "previous": "",
+      "city_id": "CITY::ne::1159150429",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ]
+    },
+    {
+      "state_id": 632,
+      "province_id": 13047,
+      "name": "Wake Island Airfield",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "ISLAND_US_WAKE",
+      "previous": "",
+      "geonames_id": 4041686,
+      "located_at": [
+        166.64344,
+        19.28109
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 636,
+      "province_id": 4286,
+      "name": "Suva",
+      "source_owner": "FIJ",
+      "target_owner": "FIJ",
+      "host": "BLANK_SOURCE_NE_FJI-2617",
+      "previous": "",
+      "city_id": "CITY::ne::1159150917",
+      "located_at": [
+        178.43838833151088,
+        -18.137754011954293
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 647,
+      "province_id": 4357,
+      "name": "Koror",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "BLANK_SOURCE_NE_PLW-5249",
+      "previous": "",
+      "city_id": "CITY::ne::1159146053",
+      "located_at": [
+        134.469501,
+        7.345226
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 658,
+      "province_id": 7960,
+      "name": "Abu Dhabi",
+      "source_owner": "GUL",
+      "target_owner": "ARE",
+      "host": "AE_PRIMARY_GAP_4",
+      "previous": "ARE-349__SPLIT_ABU_DHABI_CITY",
+      "city_id": "CITY::ne::1159150565",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 698,
+      "province_id": 1751,
+      "name": "Ponta Delgada",
+      "source_owner": "IBR",
+      "target_owner": "IBR",
+      "host": "PT_PRIMARY_GAP_3",
+      "previous": "",
+      "city_id": "CITY::ne::1159149431",
+      "located_at": [
+        -25.66874,
+        37.73952
+      ],
+      "coastal_gap_km": 1.645,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 703,
+      "province_id": 13013,
+      "name": "Georgetown",
+      "source_owner": "CAN",
+      "target_owner": "CAN",
+      "host": "SH__SPLIT_ASCENSION",
+      "previous": "",
+      "geonames_id": 2411397,
+      "located_at": [
+        -14.41194,
+        -7.92861
+      ],
+      "coastal_gap_km": 0.2271,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 704,
+      "province_id": 13016,
+      "name": "Jamestown",
+      "source_owner": "CAN",
+      "target_owner": "CAN",
+      "host": "SH__SPLIT_SAINT_HELENA",
+      "previous": "",
+      "geonames_id": 3370903,
+      "located_at": [
+        -5.71816,
+        -15.92488
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 713,
+      "province_id": 2165,
+      "name": "Port-aux-Français",
+      "source_owner": "AAF",
+      "target_owner": "AAF",
+      "host": "TF__SPLIT_KERGUELEN",
+      "previous": "",
+      "geonames_id": 1546102,
+      "located_at": [
+        70.21937,
+        -49.34916
+      ],
+      "city_id": "CITY::gn::1546102",
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 729,
+      "province_id": 4189,
+      "name": "Macau",
+      "source_owner": "GNG",
+      "target_owner": "GNG",
+      "host": "MO_ADMIN0_PASSTHROUGH",
+      "previous": "CN_CITY_17275852B21842931785294",
+      "city_id": "CITY::ne::1159149085",
+      "evidence": "Macao district contains the gazetteer point. Never use the neighbouring Zhuhai mainland for this enclave.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 772,
+      "province_id": 13067,
+      "name": "Attu",
+      "source_owner": "USA",
+      "target_owner": "USA",
+      "host": "US_ZN_02_005__SPLIT_ATTU",
+      "previous": "",
+      "geonames_id": 4045759,
+      "located_at": [
+        173.25,
+        52.9403
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 1408,
+      "province_id": 10853,
+      "name": "Gómez Palacio",
+      "source_owner": "MEX",
+      "target_owner": "MEX",
+      "host": "MX_ZN_09_004",
+      "previous": "MX_ZN_09_005",
+      "after_split": "MX_ZN_09_005",
+      "city_id": "CITY::ne::1159129151",
+      "evidence": "The Gómez Palacio municipality now belongs to the contiguous Durango zone 4, within state 1408.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 1627,
+      "province_id": 15300,
+      "name": "Adamstown",
+      "source_owner": "NZL",
+      "target_owner": "NZL",
+      "host": "ISLAND_GB_PITCAIRN",
+      "previous": "",
+      "geonames_id": 4030723,
+      "located_at": [
+        -130.10147,
+        -25.06597
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2317,
+      "province_id": 12371,
+      "name": "Kota Baru",
+      "source_owner": "INS",
+      "target_owner": "INS",
+      "host": "ID_ADM1_65028918B16658067687714__SPLIT_NORTH",
+      "previous": "",
+      "city_id": "CITY::ne::1159149749",
+      "located_at": [
+        140.71813,
+        -2.53371
+      ],
+      "evidence": "TNO Kota Baru and HOI4 Hollandia are the same province 12371 and current Jayapura location.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2491,
+      "province_id": 13021,
+      "name": "Tarawa",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "BLANK_SOURCE_NE_KIR+00?__GILBERT",
+      "previous": "",
+      "city_id": "CITY::ne::1159149079",
+      "located_at": [
+        172.97696,
+        1.3278
+      ],
+      "coastal_gap_km": 3.9599,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2493,
+      "province_id": 19965,
+      "name": "Burnt Pine",
+      "source_owner": "AST",
+      "target_owner": "AST",
+      "host": "ISLAND_AU_NORFOLK",
+      "previous": "",
+      "geonames_id": 9883894,
+      "located_at": [
+        167.94641,
+        -29.03216
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2494,
+      "province_id": 13050,
+      "name": "Duke of York Group",
+      "source_owner": "NZL",
+      "target_owner": "NZL",
+      "host": "ISLAND_NZ_TOKELAU",
+      "previous": "",
+      "geonames_id": 7522183,
+      "located_at": [
+        -172.51591,
+        -8.54212
+      ],
+      "coastal_gap_km": 1.4756,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2510,
+      "province_id": 19977,
+      "name": "San Juan Bautista",
+      "source_owner": "CHL",
+      "target_owner": "CHL",
+      "host": "CL_ADM1_CHL-2699__SPLIT_JUAN_FERNANDEZ",
+      "previous": "",
+      "geonames_id": 3872004,
+      "located_at": [
+        -78.83169,
+        -33.63602
+      ],
+      "coastal_gap_km": 0.1757,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2511,
+      "province_id": 19986,
+      "name": "Edinburgh of the Seven Seas",
+      "source_owner": "CAN",
+      "target_owner": "CAN",
+      "host": "ISLAND_NE_SHN_4865_bc639cd6a0c2",
+      "previous": "",
+      "geonames_id": 3370726,
+      "located_at": [
+        -12.31155,
+        -37.06757
+      ],
+      "coastal_gap_km": 0.473,
+      "evidence": "Existing island or coastal seat lies just offshore in the generalized coastline. Preserve its source location and bind only to this reviewed district of the same historical state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2518,
+      "province_id": 19996,
+      "name": "Johnston Island Airfield",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "ISLAND_US_JOHNSTON",
+      "previous": "",
+      "geonames_id": 5854931,
+      "located_at": [
+        -169.53801,
+        16.72433
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2523,
+      "province_id": 20001,
+      "name": "Midway Island Airfield",
+      "source_owner": "JAP",
+      "target_owner": "JAP",
+      "host": "ISLAND_US_MIDWAY",
+      "previous": "",
+      "geonames_id": 5854944,
+      "located_at": [
+        -177.38064,
+        28.20172
+      ],
+      "evidence": "Observed position inside the active parcel and reviewed original strategic state.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2263,
+      "province_id": 19331,
+      "name": "Tapaktuan",
+      "source_owner": "INS",
+      "target_owner": "INS",
+      "host": "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_SOUTH_ACEH",
+      "previous": "",
+      "after_split": "ID_ADM1_65028918B93184959873838",
+      "geonames_id": 1213523,
+      "located_at": [
+        97.18,
+        3.2582
+      ],
+      "evidence": "Original state province and gazetteer point inside the reviewed Indonesian district.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 1557,
+      "province_id": 10263,
+      "name": "Makassar",
+      "source_owner": "INS",
+      "target_owner": "INS",
+      "host": "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR",
+      "previous": "",
+      "after_split": "ID_ADM1_65028918B17554737605304",
+      "geonames_id": 1622786,
+      "located_at": [
+        119.43194,
+        -5.14861
+      ],
+      "evidence": "Province 10263 is Makassar. Its name is empty in this bookmark. The city and original port location both fall in state 1557.",
+      "maps": [
+        "tno_1962"
+      ],
+      "source_name": "",
+      "city_id": "CITY::ne::1159150843"
+    },
+    {
+      "state_id": 1557,
+      "province_id": 19266,
+      "name": "Bantaeng",
+      "source_owner": "INS",
+      "target_owner": "INS",
+      "host": "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR",
+      "previous": "",
+      "after_split": "ID_ADM1_65028918B17554737605304",
+      "geonames_id": 1650184,
+      "located_at": [
+        119.9509,
+        -5.5475
+      ],
+      "evidence": "Original state province and gazetteer point inside the reviewed Indonesian district.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 738,
+      "province_id": 19231,
+      "name": "Tual",
+      "source_owner": "INS",
+      "target_owner": "INS",
+      "host": "ID_ADM1_65028918B48178230554278__SPLIT_KEI",
+      "previous": "",
+      "after_split": "ID_ADM1_65028918B48178230554278",
+      "geonames_id": 1623197,
+      "located_at": [
+        132.75229,
+        -5.62878
+      ],
+      "evidence": "Original state province and gazetteer point inside the reviewed Indonesian district.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 1529,
+      "province_id": 14798,
+      "name": "Porvenir",
+      "source_owner": "CHL",
+      "target_owner": "CHL",
+      "host": "CL_ADM1_CHL-2692__SPLIT_TIERRA_DEL_FUEGO",
+      "previous": "",
+      "after_split": "CL_ADM1_CHL-2692",
+      "geonames_id": 3875367,
+      "located_at": [
+        -70.36629,
+        -53.296
+      ],
+      "evidence": "GeoNames Porvenir, province seat on Tierra del Fuego. Original state 1529 and province 14798.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 1659,
+      "province_id": 1937,
+      "name": "Barranquilla",
+      "source_name": "Baranquilla",
+      "source_owner": "COL",
+      "target_owner": "COL",
+      "host": "CO_ADM1_COL-1412",
+      "previous": "",
+      "city_id": "CITY::ne::1159149845",
+      "located_at": [
+        -74.78132,
+        10.96854
+      ],
+      "evidence": "Natural Earth Barranquilla, located inside the Atlántico department. Correct the spelling of the original province name.",
+      "maps": [
+        "tno_1962"
+      ]
+    },
+    {
+      "state_id": 2524,
+      "province_id": 12790,
+      "name": "Cartagena",
+      "source_owner": "COL",
+      "target_owner": "COL",
+      "host": "CO_ADM1_COL-1413__SPLIT_CARTAGENA",
+      "previous": "CO_ADM1_COL-1413",
+      "after_split": "CO_ADM1_COL-1413",
+      "city_id": "CITY::ne::1159150857",
+      "located_at": [
+        -75.49328,
+        10.39817
+      ],
+      "evidence": "Natural Earth Cartagena, inside municipality 13001. Retain the city point on the active coastal parcel.",
+      "maps": [
+        "tno_1962"
+      ]
+    }
+  ]
+}

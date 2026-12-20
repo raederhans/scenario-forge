@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "source_notes": [
+    "Components and interior anchors were measured on the existing five scenario coastlines. Reference states are separately reviewed per scenario in parcel_state_attribution.json.",
+    "These partitions only regroup existing rings. The original Aleutians West area contains the Aleutian chain west of Unimak and two Pribilof islands. State 650 in the 1936 and 1939 source maps models Attu separately.",
+    "Tokyo Metropolitan Government, Izu islands (Oshima, Miyakejima, Hachijojima): https://www.kodomokoho.metro.tokyo.lg.jp/article/202305-1/",
+    "Kagoshima Prefecture, Oshima subprefecture and the inhabited islands of Amami: https://www.pref.kagoshima.jp/aq01/chiiki/oshima/",
+    "Okinawa Prefecture, register of remote islands: https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/033/624/01_chapter1_r7.pdf#page=6"
+  ],
+  "entries": [
+    {
+      "parent": "SH",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SAINT_HELENA",
+          "en": "Saint Helena",
+          "zh": "圣赫勒拿岛",
+          "component_anchors": [
+            [
+              -5.725857,
+              -15.961145
+            ]
+          ],
+          "area_range_km2": [
+            96,
+            104
+          ]
+        },
+        {
+          "suffix": "ASCENSION",
+          "en": "Ascension Island",
+          "zh": "阿森松岛",
+          "component_anchors": [
+            [
+              -14.363694,
+              -7.905119
+            ]
+          ],
+          "area_range_km2": [
+            88,
+            95
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "GS",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SOUTH_GEORGIA",
+          "en": "South Georgia",
+          "zh": "南乔治亚岛",
+          "component_anchors": [
+            [
+              -36.457565,
+              -54.434266
+            ]
+          ],
+          "area_range_km2": [
+            3550,
+            3650
+          ]
+        },
+        {
+          "suffix": "SOUTH_SANDWICH",
+          "en": "South Sandwich Islands",
+          "zh": "南桑威奇群岛",
+          "component_anchors": [
+            [
+              -26.345063,
+              -58.42843
+            ]
+          ],
+          "area_range_km2": [
+            73,
+            82
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "TF",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "KERGUELEN",
+          "en": "Kerguelen Islands",
+          "zh": "凯尔盖朗群岛",
+          "component_anchors": [
+            [
+              70.244352,
+              -49.174676
+            ],
+            [
+              69.288093,
+              -48.975055
+            ]
+          ],
+          "area_range_km2": [
+            6800,
+            6900
+          ]
+        },
+        {
+          "suffix": "CROZET",
+          "en": "Crozet Islands",
+          "zh": "克罗泽群岛",
+          "component_anchors": [
+            [
+              51.749917,
+              -46.404278
+            ]
+          ],
+          "area_range_km2": [
+            119,
+            127
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "CL_ADM1_CHL-2699",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "VALPARAISO",
+          "en": "Valparaíso",
+          "zh": "瓦尔帕莱索",
+          "component_anchors": [
+            [
+              -71.185334,
+              -32.966285
+            ],
+            [
+              -70.199345,
+              -32.449873
+            ]
+          ],
+          "area_range_km2": [
+            16500,
+            16800
+          ]
+        },
+        {
+          "suffix": "RAPA_NUI",
+          "en": "Easter Island",
+          "zh": "复活节岛",
+          "component_anchors": [
+            [
+              -109.370123,
+              -27.146019
+            ]
+          ],
+          "area_range_km2": [
+            154,
+            163
+          ]
+        },
+        {
+          "suffix": "JUAN_FERNANDEZ",
+          "en": "Juan Fernández Islands",
+          "zh": "胡安·费尔南德斯群岛",
+          "component_anchors": [
+            [
+              -78.877624,
+              -33.603338
+            ]
+          ],
+          "area_range_km2": [
+            63,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "US_ZN_02_005",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ALEUTIANS",
+          "en": "Aleutian Islands",
+          "zh": "阿留申群岛",
+          "component_anchors": [
+            [
+              -166.770318,
+              53.623407
+            ]
+          ],
+          "area_range_km2": [
+            10400,
+            10650
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "ATTU",
+          "en": "Attu Island",
+          "zh": "阿图岛",
+          "component_anchors": [
+            [
+              173.033287,
+              52.890884
+            ]
+          ],
+          "area_range_km2": [
+            930,
+            950
+          ]
+        },
+        {
+          "suffix": "PRIBILOF",
+          "en": "Pribilof Islands",
+          "zh": "普里比洛夫群岛",
+          "component_anchors": [
+            [
+              -170.290732,
+              57.181876
+            ],
+            [
+              -169.597321,
+              56.561314
+            ]
+          ],
+          "area_range_km2": [
+            205,
+            215
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "JPN-1860",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "TOKYO",
+          "en": "Tokyo mainland",
+          "zh": "东京都本土",
+          "component_anchors": [
+            [
+              139.472949,
+              35.675707
+            ]
+          ],
+          "area_range_km2": [
+            1780,
+            1800
+          ],
+          "keep_remaining": true
+        },
+        {
+          "suffix": "IZU",
+          "en": "Izu Ōshima",
+          "zh": "伊豆大岛",
+          "component_anchors": [
+            [
+              139.395436,
+              34.734882
+            ]
+          ],
+          "area_range_km2": [
+            81,
+            85
+          ]
+        },
+        {
+          "suffix": "HACHIJO",
+          "en": "Hachijō-jima",
+          "zh": "八丈岛",
+          "component_anchors": [
+            [
+              139.788249,
+              33.10927
+            ]
+          ],
+          "area_range_km2": [
+            49,
+            54
+          ]
+        }
+      ]
+    },
+    {
+      "parent": "JPN-3502",
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "OKINAWA",
+          "en": "Okinawa Island",
+          "zh": "冲绳岛",
+          "component_anchors": [
+            [
+              127.925809,
+              26.500065
+            ]
+          ],
+          "area_range_km2": [
+            1335,
+            1360
+          ]
+        },
+        {
+          "suffix": "KUME",
+          "en": "Kume Island",
+          "zh": "久米岛",
+          "component_anchors": [
+            [
+              126.758578,
+              26.356858
+            ]
+          ],
+          "area_range_km2": [
+            56,
+            61
+          ]
+        },
+        {
+          "suffix": "MIYAKO",
+          "en": "Miyako-jima",
+          "zh": "宫古岛",
+          "component_anchors": [
+            [
+              125.293853,
+              24.838868
+            ]
+          ],
+          "area_range_km2": [
+            105,
+            110
+          ]
+        },
+        {
+          "suffix": "ISHIGAKI",
+          "en": "Ishigaki Island",
+          "zh": "石垣岛",
+          "component_anchors": [
+            [
+              124.145216,
+              24.462191
+            ]
+          ],
+          "area_range_km2": [
+            207,
+            212
+          ]
+        },
+        {
+          "suffix": "IRIOMOTE",
+          "en": "Iriomote Island",
+          "zh": "西表岛",
+          "component_anchors": [
+            [
+              123.846696,
+              24.347626
+            ]
+          ],
+          "area_range_km2": [
+            252,
+            257
+          ]
+        },
+        {
+          "suffix": "AMAMI",
+          "en": "Amami Ōshima and Kakeroma",
+          "zh": "奄美大岛与加计吕麻岛",
+          "component_anchors": [
+            [
+              129.397894,
+              28.317488
+            ],
+            [
+              129.233422,
+              28.157791
+            ]
+          ],
+          "area_range_km2": [
+            642,
+            648
+          ]
+        },
+        {
+          "suffix": "TOKUNOSHIMA",
+          "en": "Tokunoshima",
+          "zh": "德之岛",
+          "component_anchors": [
+            [
+              128.95069,
+              27.821906
+            ]
+          ],
+          "area_range_km2": [
+            170,
+            175
+          ]
+        },
+        {
+          "suffix": "OKINOERABU",
+          "en": "Okinoerabu Island",
+          "zh": "冲永良部岛",
+          "component_anchors": [
+            [
+              128.590655,
+              27.393154
+            ]
+          ],
+          "area_range_km2": [
+            79,
+            84
+          ]
+        }
+      ]
+    }
+  ]
+}

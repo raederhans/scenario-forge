@@ -1,6 +1,16 @@
 // Shared accounting only. Owners retain/release their own data and decide what
 // may be evicted. Numbers are retention estimates, never a browser heap limit.
 export const RUNTIME_RESOURCE_SOFT_LIMIT_BYTES = 256 * 1024 * 1024;
+
+export function hasLimitedDeviceMemory(device = globalThis.navigator) {
+  const memory = Number(device?.deviceMemory);
+  if (Number.isFinite(memory) && memory > 0) return memory <= 4;
+  // Some browsers omit memory information. Only use an actual browser's
+  // reported core count, never the host CPU running a build or server.
+  const cores = Number(device?.hardwareConcurrency);
+  return !!device?.userAgent && !device.userAgent.startsWith("Node.js/")
+    && Number.isFinite(cores) && cores > 0 && cores <= 4;
+}
 export const RESOURCE_CATEGORIES = Object.freeze([
   "inFlight", "decodeTransient", "mainChunkPayload", "mainGeometry",
   "workerGeometry", "projectedPaths", "workerSurfaces", "bitmaps", "transport",

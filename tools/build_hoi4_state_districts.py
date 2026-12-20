@@ -18,6 +18,10 @@ if str(ROOT) not in sys.path:
 
 from scenario_builder.hoi4.reviewed_districts import apply_reviewed_districts
 from tools.scenario_topology_decode import topology_object_to_geojson
+from tools.hoi4_geographic_districts import (
+    apply_geographic_corrections, apply_restored_island_groups, load_restored_islands,
+    validate_district_coverage,
+)
 
 SCENARIO_IDS = ("hoi4_1936", "hoi4_1939")
 LOCALISATION_DIR = Path(
@@ -391,7 +395,20 @@ def refine_published_districts(directory, payload, *, geometries=None):
     topology = read_json(directory / "runtime_topology.topo.json")
     rows = topology["objects"]["political"]["geometries"]
     properties = {row["properties"]["id"]: row["properties"] for row in rows}
-    apply_reviewed_districts(payload, owners, properties, ROOT / "data")
+    data_dir = ROOT / "data"
+    hierarchy_overrides = read_json(directory / "manifest.json").get("hierarchy_overrides", {})
+    old_islands, highres_islands = load_restored_islands(data_dir, owners, directory.name, hierarchy_overrides)
+    managed = set(old_islands) | set(highres_islands)
+    apply_reviewed_districts(payload, owners, properties, data_dir, excluded_feature_ids=managed)
+    geographic_rules = read_json(data_dir / "scenario-rules/hoi4_geographic_district_repair.json")
+    explicit_geographic_groups = apply_geographic_corrections(
+        payload, owners, geographic_rules, hierarchy_overrides=hierarchy_overrides)
+    if managed:
+        ownership_rules = read_json(data_dir / "scenario-rules/parcel_island_ownership.json")
+        apply_restored_island_groups(payload, owners, old_islands, highres_islands, ownership_rules,
+                                     hierarchy_overrides=hierarchy_overrides,
+                                     explicit_geographic_groups=explicit_geographic_groups)
+    validate_district_coverage(payload, owners)
     for tag, record in payload["tags"].items():
         districts = record["districts"]
         if not any(all(map(is_seam, group["feature_ids"])) for group in districts.values()):

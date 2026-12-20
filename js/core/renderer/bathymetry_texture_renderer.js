@@ -241,11 +241,13 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     }
   }
   const wrap = (n, size) => ((n % size) + size) % size;
+  // Raster indices are integers. Interior samples need no modular arithmetic.
+  const wrapIndex = (n, size) => n >= 0 && n < size ? n : wrap(n, size);
   function bilinear(image, u, v, wrapX) {
     const x = u * image.width - 0.5, y = v * image.height - 0.5;
     const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
-    const x0 = wrapX ? wrap(ix, image.width) : Math.max(0, Math.min(image.width - 1, ix));
-    const x1 = wrapX ? wrap(ix + 1, image.width) : Math.max(0, Math.min(image.width - 1, ix + 1));
+    const x0 = wrapX ? wrapIndex(ix, image.width) : Math.max(0, Math.min(image.width - 1, ix));
+    const x1 = wrapX ? wrapIndex(ix + 1, image.width) : Math.max(0, Math.min(image.width - 1, ix + 1));
     const y0 = Math.max(0, Math.min(image.height - 1, iy)) * image.width;
     const y1 = Math.max(0, Math.min(image.height - 1, iy + 1)) * image.width;
     const data = image.data;
@@ -269,7 +271,7 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
       return grid[index];
     }
     function sample(x, y) {
-      const xx = wrap(x, worldWidth), yy = Math.max(0, Math.min(worldHeight - 1, y));
+      const xx = wrapIndex(x, worldWidth), yy = Math.max(0, Math.min(worldHeight - 1, y));
       const data = tileAt(Math.floor(xx / tileSize), Math.floor(yy / tileSize));
       return data ? data[(yy % tileSize) * tileSize + xx % tileSize] : data === null ? 0 : -1;
     }
@@ -624,7 +626,8 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
     const image = canvas.getContext('2d').createImageData(width, height);
     const shaded = preset === 'bathymetry_soft' || preset === 'bathymetry_contours';
     const lineOffsets = CONTOURS.map((depth) => depthToToneIndex(depth, ramp.scale) * 4);
-    const rgb = new Float64Array(3);
+    const soft = preset === 'bathymetry_soft';
+    const rgba = image.data;
     let above = shaded && newRow(-1), current = newRow(0), below = shaded && newRow(1);
     function paintRow(y) {
       if (y > 0) {
@@ -640,28 +643,38 @@ export function createBathymetryTextureRenderer({ createCanvas, getWebGL2Context
         const depth = depthAt(current, x);
         if (depth === OUTSIDE) continue;
         const tone = depthToToneIndex(depth, ramp.scale) * 4;
-        for (let c = 0; c < 3; c++) rgb[c] = ramp[tone + c];
+        let red = ramp[tone], green = ramp[tone + 1], blue = ramp[tone + 2];
         if (shaded) {
           const left = depthAt(current, x - 1, depth), right = depthAt(current, x + 1, depth);
           const top = depthAt(above, x, depth), bottom = depthAt(below, x, depth);
-          if (preset === 'bathymetry_soft') {
+          if (soft) {
             const dx = (Math.sqrt(right) - Math.sqrt(left)) * .5 * hillshadeExaggeration;
             const dy = (Math.sqrt(bottom) - Math.sqrt(top)) * .5 * hillshadeExaggeration;
-            const light = (.5 * dx + .5 * dy + Math.SQRT1_2) / Math.hypot(dx, dy, 1);
+            // A flat gradient has unit length and exactly neutral lighting.
+            const light = dx === 0 && dy === 0 ? Math.SQRT1_2
+              : (.5 * dx + .5 * dy + Math.SQRT1_2) / Math.hypot(dx, dy, 1);
             const brightness = 1 + Math.max(-hillshadeStrength, Math.min(hillshadeStrength, light - Math.SQRT1_2));
             const dither = (BAYER[(y % 4) * 4 + x % 4] + .5) / 16 - .5;
-            for (let c = 0; c < 3; c++) rgb[c] = rgb[c] * brightness + dither;
+            red = red * brightness + dither;
+            green = green * brightness + dither;
+            blue = blue * brightness + dither;
           } else {
             const derivative = Math.max(1e-6, (Math.abs(right - left) + Math.abs(bottom - top)) * .5);
             for (let i = 0; i < CONTOURS.length; i++) {
               const alpha = Math.max(0, 1 - Math.abs(depth - CONTOURS[i]) / derivative) * contourStrength;
-              for (let c = 0; c < 3; c++) rgb[c] += (ramp[lineOffsets[i] + c] * .65 - rgb[c]) * alpha;
+              if (alpha === 0) continue;
+              const offset = lineOffsets[i];
+              red += (ramp[offset] * .65 - red) * alpha;
+              green += (ramp[offset + 1] * .65 - green) * alpha;
+              blue += (ramp[offset + 2] * .65 - blue) * alpha;
             }
           }
         }
         const offset = (y * width + x) * 4;
-        for (let c = 0; c < 3; c++) image.data[offset + c] = Math.round(rgb[c]);
-        image.data[offset + 3] = 255;
+        rgba[offset] = Math.round(red);
+        rgba[offset + 1] = Math.round(green);
+        rgba[offset + 2] = Math.round(blue);
+        rgba[offset + 3] = 255;
       }
     }
     let nextRow = 0;

@@ -1,4 +1,5 @@
 import { resolveDataUrl } from "../data_base_url.js";
+import { fetchOptionalJson } from "../data_loader/optional_json_resource.js";
 import {
   HISTORICAL_1930_CITY_LIGHTS_ENTRIES,
 } from "../city_lights_historical_1930_asset.js";
@@ -89,13 +90,9 @@ export function createCityLightsAssetProvider({
       return urbanShapeAssetPromise;
     }
     urbanShapeAssetPromise = Promise.resolve()
-      .then(() => fetchUrbanShapeAsset(resolveUrbanShapeAssetUrl()))
-      .then((response) => {
-        if (!response?.ok || typeof response.json !== "function") {
-          throw new Error(`Modern City Lights urban shapes request failed (${response?.status ?? "invalid response"}).`);
-        }
-        return response.json();
-      })
+      .then(() => fetchOptionalJson(resolveUrbanShapeAssetUrl(), {
+        fetchAsset: fetchUrbanShapeAsset, label: "Modern City Lights urban shapes",
+      }))
       .then((collection) => {
         urbanShapeAssets = normalizeUrbanShapeAssets(collection);
         return urbanShapeAssets;

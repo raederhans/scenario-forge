@@ -222,8 +222,8 @@
     {"maps": ["tno_1962"], "target": "DEF06", "source": "DEF03", "anchor": [10.6464918, 53.773498]},
     {"maps": ["tno_1962"], "target": "DEE0C", "source": "DEE05", "anchor": [11.8855755, 51.8645482]},
     {"maps": ["base"], "target": "PL_MRG_ec5519b4d3cf", "source": "PL_MRG_18fdfa02eca5", "anchor": [16.7689677, 52.5549989]},
-    {"maps": ["base"], "target": "PL_MRG_18fdfa02eca5", "source": "PL_POW_3002", "anchor": [16.7181815, 52.7389977]},
+    {"maps": ["base"], "target": "PL_MRG_18fdfa02eca5", "source": "PL_POW_3002", "anchor": [16.7181815, 52.7389977], "joined_source_anchor": [16.38, 52.87]},
     {"maps": ["full"], "target": "PL_MRG_ec5519b4d3cf", "source": "PL_MRG_18fdfa02eca5", "anchor": [16.7689677, 52.5545336]},
-    {"maps": ["full"], "target": "PL_MRG_18fdfa02eca5", "source": "PL_POW_3002", "anchor": [16.7181815, 52.7385169]}
+    {"maps": ["full"], "target": "PL_MRG_18fdfa02eca5", "source": "PL_POW_3002", "anchor": [16.7181815, 52.7385169], "joined_source_anchor": [16.38, 52.87]}
   ]
 }

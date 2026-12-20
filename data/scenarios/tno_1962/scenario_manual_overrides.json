@@ -56,6 +56,13 @@
       ],
       "owner": "PAD"
     },
+    "AE_PRIMARY_GAP_4": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
     "AL011": {
       "controller": "ALB",
       "cores": [
@@ -916,6 +923,363 @@
         "ITA"
       ],
       "owner": "CRO"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_ALICE_SPRINGS": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_EAST_ARNHEM": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_GROOTE_EYLANDT": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_BARKLY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_BATHURST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_DARWIN_MAINLAND": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_MELVILLE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2650__SPLIT_KATHERINE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_ALBANY_ESPERANCE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_BUNBURY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_EAST_PILBARA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_GASCOYNE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_GOLDFIELDS": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_KIMBERLEY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_MID_WEST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_PERTH": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_WEST_PILBARA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2651__SPLIT_WHEATBELT": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_CAPITAL": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_CENTRAL_WEST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_FAR_WEST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_HUNTER": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_MURRAY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_NEW_ENGLAND": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_NORTH_COAST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_RIVERINA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2654__SPLIT_SYDNEY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_ADELAIDE_MAINLAND": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_KANGAROO": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_BAROSSA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_EYRE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_LIMESTONE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_MURRAY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2655__SPLIT_OUTBACK": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2656__SPLIT_BENDIGO": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2656__SPLIT_GIPPSLAND": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2656__SPLIT_HUME": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2656__SPLIT_MELBOURNE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2656__SPLIT_SOUTH_WEST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_BRISBANE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_CAIRNS": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_CENTRAL_QLD": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_DARLING_DOWNS": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_FAR_NORTH": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_GOLD_COAST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_MACKAY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_OUTBACK_NORTH": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_OUTBACK_SOUTH": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_TOWNSVILLE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_ADM1_AUS-2657__SPLIT_WIDE_BAY": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "AU_REMOTE_INDIAN_OCEAN_TERRITORIES": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
     },
     "AZE-1676": {
       "controller": "RKK",
@@ -2201,6 +2565,1352 @@
       ],
       "owner": "DAH"
     },
+    "BL": {
+      "controller": "FWI",
+      "cores": [
+        "FWI"
+      ],
+      "owner": "FWI"
+    },
+    "BLANK_SOURCE_NE_ABW-5150": {
+      "controller": "SUR",
+      "cores": [
+        "SUR"
+      ],
+      "owner": "SUR"
+    },
+    "BLANK_SOURCE_NE_AIA-5114": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5115": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5116": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5117": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5118": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5119": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5120": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5121": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5122": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5123": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5124": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5125": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5126": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_AIA-5127": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ASM-4998": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_ASM-5002": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_ATG-5091": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5093": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5094": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5095": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5096": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5097": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_ATG-5098": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_BMU-5134": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5135": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5136": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5137": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5138": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5139": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5140": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5141": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5142": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5143": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BMU-5144": {
+      "controller": "CAN",
+      "cores": [
+        "BRM",
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_BRB-1989": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1990": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1991": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1992": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1993": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1994": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1995": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1996": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1997": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1998": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_BRB-1999": {
+      "controller": "BRB",
+      "cores": [
+        "BRB"
+      ],
+      "owner": "BRB"
+    },
+    "BLANK_SOURCE_NE_COK-4953": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_CUW-5151": {
+      "controller": "SUR",
+      "cores": [
+        "SUR"
+      ],
+      "owner": "SUR"
+    },
+    "BLANK_SOURCE_NE_CYM+00?": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "BLANK_SOURCE_NE_DMA-1432": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1433": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1434": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1435": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1436": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1437": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1438": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1439": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1440": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_DMA-1441": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_FJI-2617": {
+      "controller": "FIJ",
+      "cores": [
+        "FIJ"
+      ],
+      "owner": "FIJ"
+    },
+    "BLANK_SOURCE_NE_FJI-2618": {
+      "controller": "FIJ",
+      "cores": [
+        "FIJ"
+      ],
+      "owner": "FIJ"
+    },
+    "BLANK_SOURCE_NE_FJI-2619": {
+      "controller": "FIJ",
+      "cores": [
+        "FIJ"
+      ],
+      "owner": "FIJ"
+    },
+    "BLANK_SOURCE_NE_FJI-2620": {
+      "controller": "FIJ",
+      "cores": [
+        "FIJ"
+      ],
+      "owner": "FIJ"
+    },
+    "BLANK_SOURCE_NE_FSM-4941": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_FSM-4943": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_FSM-4944": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_GRD-5070": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GRD-5071": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GRD-5072": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GRD-5073": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GRD-5074": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GRD-5075": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_GUM+00?": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_KIR+00?": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_KIR+00?__GILBERT": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_KNA-5099": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5100": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5101": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5102": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5103": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5104": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5105": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5106": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5107": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5108": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5109": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5110": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5111": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_KNA-5112": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_LCA-5076": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5077": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5078": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5079": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5080": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5081": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5082": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5083": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5084": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5085": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_LCA-5086": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_MAF-5145": {
+      "controller": "FWI",
+      "cores": [],
+      "owner": "FWI"
+    },
+    "BLANK_SOURCE_NE_MHL-4968": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MHL-4969": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MNP-4937": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MNP-4938": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MNP-4939": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MNP-4940": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_MSR-5087": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_MSR-5088": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_MSR-5089": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_LIFOU": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_MARE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_OUVEA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_NCL-1259": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_NCL-559": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_NIU-5481": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_PLW-5244": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5245": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5249": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5250": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5251": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5252": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5253": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5254": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5255": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5256": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PLW-5257": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_PYF-4963": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_PYF-4964": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_PYF-4965": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_PYF-4967": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_SLB-1260": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-1261": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-1262": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-1263": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-1264": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-1934": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_KOLOMBANGARA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_NEW_GEORGIA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_RENDOVA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_SHORTLAND_TREASURY": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_VANGUNU": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_VELLA_LAVELLA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3508": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-3509": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SLB-5130": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "BLANK_SOURCE_NE_SXM-5146": {
+      "controller": "SUR",
+      "cores": [
+        "SUR"
+      ],
+      "owner": "SUR"
+    },
+    "BLANK_SOURCE_NE_TCA-5003": {
+      "controller": "BAH",
+      "cores": [
+        "BAH"
+      ],
+      "owner": "BAH"
+    },
+    "BLANK_SOURCE_NE_TCA-5004": {
+      "controller": "BAH",
+      "cores": [
+        "BAH"
+      ],
+      "owner": "BAH"
+    },
+    "BLANK_SOURCE_NE_TCA-5005": {
+      "controller": "BAH",
+      "cores": [
+        "BAH"
+      ],
+      "owner": "BAH"
+    },
+    "BLANK_SOURCE_NE_TCA-5006": {
+      "controller": "BAH",
+      "cores": [
+        "BAH"
+      ],
+      "owner": "BAH"
+    },
+    "BLANK_SOURCE_NE_TCA-5007": {
+      "controller": "BAH",
+      "cores": [
+        "BAH"
+      ],
+      "owner": "BAH"
+    },
+    "BLANK_SOURCE_NE_TON-4945": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_TON-4946": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_TON-4949": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_VCT-5063": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_VCT-5065": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_VCT-5066": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_VCT-5067": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_VCT-5068": {
+      "controller": "SVI",
+      "cores": [
+        "SVI"
+      ],
+      "owner": "SVI"
+    },
+    "BLANK_SOURCE_NE_VGB+00?": {
+      "controller": "SKN",
+      "cores": [
+        "SKN"
+      ],
+      "owner": "SKN"
+    },
+    "BLANK_SOURCE_NE_VIR-4868": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_VIR-4869": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_VIR-4870": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_VUT-560": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-561": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_ANEITYUM": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_ERROMANGO": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_TANNA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-563__SPLIT_AMBRYM": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-563__SPLIT_MALEKULA": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_AMBAE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_MAEWO": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_PENTECOST": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-565__SPLIT_EFATE": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_VUT-565__SPLIT_EPI": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "BLANK_SOURCE_NE_WLF-4995": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_WLF-4996": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_WLF-4997": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "BLANK_SOURCE_NE_WSM-4984": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4985": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4986": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4987": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4988": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4989": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4990": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4991": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4992": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4993": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "BLANK_SOURCE_NE_WSM-4994": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
     "BN_ADM1_BRN-1181": {
       "controller": "NRB",
       "cores": [
@@ -2214,6 +3924,272 @@
         "BOL"
       ],
       "owner": "STC"
+    },
+    "BR_ADM1_BRA-592__SPLIT_LABREA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-592__SPLIT_MANAUS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-592__SPLIT_PARINTINS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-592__SPLIT_TEFE": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-593__SPLIT_CAXIAS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-593__SPLIT_IMPERATRIZ": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-593__SPLIT_SANTA_INES": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-593__SPLIT_SAO_LUIS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_ALTAMIRA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BELEM": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_BREVES_INLAND": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_CAVIANA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_GURUPA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MARAJO": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MEXIANA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_MARABA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_REDENCAO": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-594__SPLIT_SANTAREM": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-595__SPLIT_JI_PARANA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-595__SPLIT_PORTO_VELHO": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_BELO_HORIZONTE": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_DIVINOPOLIS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_JUIZ_DE_FORA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_MONTES_CLAROS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_PATOS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_RIO_DOCE": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_SOUTH_MINAS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_TEOFILO_OTONI": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-601__SPLIT_TRIANGULO": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_BARREIRAS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_FEIRA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_ILHEUS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_IRECE": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_JUAZEIRO": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_SALVADOR": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-624__SPLIT_VITORIA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-670__SPLIT_BOA_VISTA": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
+    },
+    "BR_ADM1_BRA-670__SPLIT_RORAINOPOLIS": {
+      "controller": "BRA",
+      "cores": [
+        "BRA"
+      ],
+      "owner": "BRA"
     },
     "BS": {
       "controller": "BAH",
@@ -2998,6 +4974,538 @@
         "RKO"
       ],
       "owner": "OE03"
+    },
+    "CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
+    "CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": {
+      "controller": "VIN",
+      "cores": [
+        "VIN"
+      ],
+      "owner": "VIN"
+    },
+    "CA_FED_12002__SPLIT_CANSO": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_12002__SPLIT_CAPE_BRETON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_24021__SPLIT_ANTICOSTI": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_24021__SPLIT_COTE_NORD": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59021__SPLIT_POWELL_RIVER": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59021__SPLIT_VANCOUVER_NORTH": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59031__SPLIT_BANKS": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59031__SPLIT_GRAHAM": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59031__SPLIT_MORESBY": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59031__SPLIT_PRINCESS_ROYAL": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_59031__SPLIT_SKEENA_MAINTERRITORY": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_BEHCHOKO": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_FORT_SIMPSON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_FORT_SMITH": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_BANKS": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_BORDEN": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_EGLINTON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_INUVIK_MAINLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_MACKENZIE_KING": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_MELVILLE_WEST": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_PRINCE_PATRICK": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_VICTORIA_WEST": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_NORMAN_WELLS": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_61001__SPLIT_YELLOWKNIFE": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_AXEL_HEIBERG": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_BAFFIN": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_BOOTHIA": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_DEVON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_ELLESMERE": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KING_WILLIAM": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KITIKMEOT_MAINLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_PRINCE_OF_WALES": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_STEFANSSON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_COATS": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_KIVALLIQ_MAINLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_VANSITTART_WHITE": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AIR_FORCE": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKIMISKI": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKPATOK": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AMUND_RINGNES": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BATHURST": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BELCHER": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BIG_ISLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BORDEN_EAST": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYAM_MARTIN": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYLOT": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CAMERON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_COBURG": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALL": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALLIS": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ELLEF_RINGNES": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_FOXE": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_GRAHAM": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_HUDSON_SOUTH": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_JENS_MUNK": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KILLINIQ": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KING_CHRISTIAN": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_LOUGHEED": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MANSEL": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MASSEY_VANIER": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MEIGHEN": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MELVILLE_EAST": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NORTH_KENT": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NOTTINGHAM": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_PRINCE_CHARLES": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_QIKIQTAALUK_MAINLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RESOLUTION": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ROWLEY": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RUSSELL": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SALISBURY": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SOMERSET": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_WALES": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_SOUTHAMPTON": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "CA_FED_62001__SPLIT_VICTORIA": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
     },
     "CA_MRG_02a592f4a083": {
       "controller": "CAN",
@@ -3915,6 +6423,97 @@
         "FFR"
       ],
       "owner": "FFR"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_CLARENCE": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_HOSTE": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_MADRE_DE_DIOS": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_MAGALLANES": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_NAVARINO": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_SANTA_INES": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_TIERRA_DEL_FUEGO": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2692__SPLIT_WELLINGTON": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2699__SPLIT_JUAN_FERNANDEZ": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2699__SPLIT_RAPA_NUI": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2699__SPLIT_VALPARAISO": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2704__SPLIT_CHILOE": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "CL_ADM1_CHL-2704__SPLIT_LOS_LAGOS": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
     },
     "CM_ADM1_CMR-1462": {
       "controller": "CAO",
@@ -5701,6 +8300,34 @@
       ],
       "owner": "CHI"
     },
+    "CN_PRIMARY_GAP_10": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "CN_PRIMARY_GAP_11": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "CN_PRIMARY_GAP_2": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "CN_PRIMARY_GAP_4": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
     "CO_ADM1_COL-1315": {
       "controller": "CLL",
       "cores": [
@@ -5714,6 +8341,20 @@
         "COL"
       ],
       "owner": "CLC"
+    },
+    "CO_ADM1_COL-1402__SPLIT_IBAGUE": {
+      "controller": "COL",
+      "cores": [
+        "COL"
+      ],
+      "owner": "COL"
+    },
+    "CO_ADM1_COL-1402__SPLIT_TOLIMA_REST": {
+      "controller": "COL",
+      "cores": [
+        "COL"
+      ],
+      "owner": "COL"
     },
     "CO_ADM1_COL-1404": {
       "controller": "CLC",
@@ -5735,6 +8376,20 @@
         "COL"
       ],
       "owner": "CLC"
+    },
+    "CO_ADM1_COL-1413__SPLIT_BOLIVAR_REST": {
+      "controller": "COL",
+      "cores": [
+        "COL"
+      ],
+      "owner": "COL"
+    },
+    "CO_ADM1_COL-1413__SPLIT_CARTAGENA": {
+      "controller": "COL",
+      "cores": [
+        "COL"
+      ],
+      "owner": "COL"
     },
     "CO_ADM1_COL-1420": {
       "controller": "CLL",
@@ -5784,6 +8439,118 @@
         "COL"
       ],
       "owner": "CLL"
+    },
+    "CU__SPLIT_ARTEMISA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_CAMAGUEY": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_CIEGO_DE_AVILA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_CIENFUEGOS": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_GRANMA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_GUANTANAMO": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_HAVANA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_HOLGUIN": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_ISLA_DE_LA_JUVENTUD": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_LAS_TUNAS": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_MATANZAS": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_MAYABEQUE": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_PINAR_DEL_RIO": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_SANCTI_SPIRITUS": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_SANTIAGO_DE_CUBA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
+    },
+    "CU__SPLIT_VILLA_CLARA": {
+      "controller": "CUB",
+      "cores": [
+        "CUB"
+      ],
+      "owner": "CUB"
     },
     "CV_ADM1_CPV-5041": {
       "controller": "ICVE",
@@ -6655,6 +9422,13 @@
       "owner": "GER"
     },
     "DE_MRG_f39dea3fad08": {
+      "controller": "GER",
+      "cores": [
+        "GER"
+      ],
+      "owner": "GER"
+    },
+    "DE_PRIMARY_GAP_5": {
       "controller": "GER",
       "cores": [
         "GER"
@@ -7610,6 +10384,55 @@
       ],
       "owner": "IBR"
     },
+    "ES_PRIMARY_GAP_1": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_2": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_3": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_4": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_5": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_6": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ES_PRIMARY_GAP_7": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
     "ET_ADM1_ETH-3109": {
       "controller": "IETH",
       "cores": [
@@ -7784,6 +10607,20 @@
         "FIN"
       ],
       "owner": "FIN"
+    },
+    "FK__SPLIT_EAST_FALKLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "FK__SPLIT_WEST_FALKLAND": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
     },
     "FR_ARR_06002__SPLIT_REST__SPLIT_NICE": {
       "controller": "ITA",
@@ -8520,6 +11357,27 @@
       ],
       "owner": "GHA"
     },
+    "GL__SPLIT_DISKO": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "GL__SPLIT_GREENLAND_MAINLAND": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "GL__SPLIT_MILNE_LAND": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
     "GM_ADM1_GMB-2151": {
       "controller": "SEN",
       "cores": [
@@ -8617,6 +11475,13 @@
         "GUI"
       ],
       "owner": "GUI"
+    },
+    "GP_PRIMARY": {
+      "controller": "FWI",
+      "cores": [
+        "FWI"
+      ],
+      "owner": "FWI"
     },
     "GR_ADM1_GRC-2883": {
       "controller": "ITA",
@@ -8863,6 +11728,20 @@
       ],
       "owner": "BUL"
     },
+    "GS__SPLIT_SOUTH_GEORGIA": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "GS__SPLIT_SOUTH_SANDWICH": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
     "GW_ADM1_GNB-5500": {
       "controller": "IGUI",
       "cores": [
@@ -8934,6 +11813,13 @@
         "IBR"
       ],
       "owner": "IGUI"
+    },
+    "HK_ADM1_HKG-5161": {
+      "controller": "GNG",
+      "cores": [
+        "GNG"
+      ],
+      "owner": "GNG"
     },
     "HR025__SPLIT_OSIJEK": {
       "controller": "CRO",
@@ -9298,6 +12184,580 @@
         "HUN"
       ],
       "owner": "HUN"
+    },
+    "ID_ADM1_65028918B10722647473585__SPLIT_BANGKA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B10722647473585__SPLIT_BELITUNG": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B10722647473585__SPLIT_KARIMATA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B11286430647546__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B11286430647546__SPLIT_MERANTI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B11286430647546__SPLIT_RUPAT_BENGKALIS": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_BIAK": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_CENTRAL": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_HIGHLANDS": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_KOMORAN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_NABIRE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_NORTH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_NUMFOR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_SOUTH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_WAROPEN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_YAPEN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B16658067687714__SPLIT_YOS_SUDARSO": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_BONE_PINRANG": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_LUWU_TORAJA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B17554737605304__SPLIT_SELAYAR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B26897900130576__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B26897900130576__SPLIT_SANGIHE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B26897900130576__SPLIT_TALAUD": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B30993740608215__SPLIT_LAUT": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B30993740608215__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B37605681672150__SPLIT_BATU": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B37605681672150__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B37605681672150__SPLIT_NIAS": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B4119458748300__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B4119458748300__SPLIT_SIBERUT": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B4119458748300__SPLIT_SOUTH_MENTAWAI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B43243108525571__SPLIT_EAST_JAVA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B43243108525571__SPLIT_KANGEAN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B43243108525571__SPLIT_MADURA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_AMBON": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_CENTRAL": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_NORTH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_SOUTH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_BURU": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_KEI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_SERAM": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_SOUTHWEST": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_TANIMBAR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B48178230554278__SPLIT_WETAR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_BACAN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_GEBE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_HALMAHERA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_MOROTAI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_OBI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_SULA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B51364455052819__SPLIT_TALIABU": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B55787629749874__SPLIT_BANGGAI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B55787629749874__SPLIT_PALU_POSO": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B84835514626455__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B84835514626455__SPLIT_MISOOL": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B84835514626455__SPLIT_SALAWATI_BATANTA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B84835514626455__SPLIT_WAIGEO": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90123187256494__SPLIT_ANAMBAS": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90123187256494__SPLIT_BINTAN_BATAM": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90123187256494__SPLIT_KARIMUN": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90123187256494__SPLIT_LINGGA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90123187256494__SPLIT_NATUNA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_ALOR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_FLORES": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_SAVU": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_SOLOR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_SUMBA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B90323071856071__SPLIT_WEST_TIMOR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B93184959873838__SPLIT_BANYAK": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_GREAT_ACEH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_NORTH_ACEH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_SOUTH_ACEH": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B93184959873838__SPLIT_SIMEULUE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_BUTON": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_KABAENA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_MENUI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_MUNA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B94007491868798__SPLIT_WAKATOBI": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B98829509874887__SPLIT_LOMBOK": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ID_ADM1_65028918B98829509874887__SPLIT_SUMBAWA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
     },
     "IE041__SPLIT_CAVAN_MONAGHAN": {
       "controller": "IRE",
@@ -10251,6 +13711,90 @@
       ],
       "owner": "AZH"
     },
+    "IN_PRIMARY_GAP_1": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_10": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_11": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_12": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_2": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_3": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_4": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_5": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_7": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_8": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IN_PRIMARY_GAP_9": {
+      "controller": "AZH",
+      "cores": [
+        "AZH"
+      ],
+      "owner": "AZH"
+    },
+    "IO": {
+      "controller": "RAJ",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "RAJ"
+    },
     "IRN-3237__SPLIT_AVACIQ": {
       "controller": "PER",
       "cores": [
@@ -10670,6 +14214,1533 @@
         "IRQ"
       ],
       "owner": "IRQ"
+    },
+    "ISLAND_AU_COCOS": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "ISLAND_AU_NORFOLK": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "ISLAND_GB_PITCAIRN": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "ISLAND_JP_IWO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_JP_MARCUS": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_KI_PHOENIX": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "ISLAND_NE_ARE_349_752f0ac9e3b4": {
+      "controller": "ARE",
+      "cores": [
+        "ARE"
+      ],
+      "owner": "ARE"
+    },
+    "ISLAND_NE_ATA_00_90b8ebff9052": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_00743ea48709": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_0e58ad5d5887": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_218d2256de66": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_2268f7176f25": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_2f26bff2db41": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_3c2c09269b2c": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_5000a3d00cb0": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_7bfcee9e2cd4": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_7d722d9aa0e1": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_8aead6a6b972": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_8bc682bfa354": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_9532de00a792": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_98c817d15e24": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_a2b426290f80": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_ad2782fdcab4": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_b62d69e321d6": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_c559525a73b4": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_cda93acde685": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_ce377a0f6346": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_ceae1c56c765": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_d3f221773c18": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_daabb157e568": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_de59019431a5": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_e685f43b46b5": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_f1212b6a5191": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_f91e2b57e1d3": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATA_99_ffc33531ce1a": {
+      "controller": "AQ",
+      "cores": [
+        "AQ"
+      ],
+      "owner": "AQ"
+    },
+    "ISLAND_NE_ATF_5917_df528306dba3": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_NE_ATF_5918_7a8004b93262": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_NE_AUS_2651_1209a9269114": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "ISLAND_NE_AUS_2657_6075913bad37": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "ISLAND_NE_AUS_2657_95de51886f0e": {
+      "controller": "AST",
+      "cores": [
+        "AST"
+      ],
+      "owner": "AST"
+    },
+    "ISLAND_NE_BGD_1806_69e18a628f34": {
+      "controller": "AZH",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "AZH"
+    },
+    "ISLAND_NE_BGD_2475_60d8313ebd0d": {
+      "controller": "AZH",
+      "cores": [
+        "RAJ"
+      ],
+      "owner": "AZH"
+    },
+    "ISLAND_NE_BHS_5032_60bda793ada5": {
+      "controller": "BAH",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "BAH"
+    },
+    "ISLAND_NE_BVT_00_1af909bf1cd8": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "ISLAND_NE_CAN_633_1cf6488cf5a4": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_3829091ba865": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_519801ad02f9": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_5a3cac3ccad7": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_5ad7c811077b": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_8824ac3ac04c": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_8a06375f61a7": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_95fc67f13425": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_9628edea015f": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_9fbbba7fd507": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_ad481c8274bd": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_b856e16e5964": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_dbac67c9bfd5": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_f4c55367e34a": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_633_f4f0c69da568": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_0915728a6e80": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_0a9f067ab9a1": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_0d7d9f697fec": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_0ed5dec2a8dc": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_150babb9a644": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_1d5fd1b69402": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_25f3fb704dd7": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_29a649122f3b": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_2eb044f89978": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_3d55fe47f71a": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_424b60b6bebc": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_4a6d194b92be": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_4ea964bd7dfd": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_51f14f5cc2ce": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_5459e8a32b5a": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_5cc82f93a911": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_5e143dedb154": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_663e03e96f4e": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_66a9938d0e97": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_696b46516d6d": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_6ff399c942db": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_70352997bbc8": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_7b1939a4de45": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_8dce1cc9683d": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_96e22dca5282": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_98fe55baef52": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_9bb784d70877": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_a7800acbb646": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_adcbd488acfd": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_b4f8cf8f7e28": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_bba1bdf8706c": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_bcd2c654aeeb": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_c69e0405a826": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_c7cff613aae9": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_ce0f76d7ed99": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_d2dbf355e5a4": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_eba069504728": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_f22b5f668411": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_634_f5cb9fc7dd7f": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_635_330ebda20da7": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_635_912a8ee59f46": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_635_92ed5a940564": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_635_d5fba4e96080": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_683_640c53de99b5": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_683_78a24af60e84": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_683_e00b34862290": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_686_408198d3d6ef": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_686_8c86f7753820": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_686_b1b51be808be": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_686_dd1c5a52c5af": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CAN_686_e61b19a3a376": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_CHL_2699_460ceb69c70d": {
+      "controller": "CHL",
+      "cores": [
+        "CHL"
+      ],
+      "owner": "CHL"
+    },
+    "ISLAND_NE_CHN_1180_63ec033f5456": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "ISLAND_NE_CHN_1180_669bf268d6c7": {
+      "controller": "GNG",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "GNG"
+    },
+    "ISLAND_NE_CHN_1813_93503cb8dcc1": {
+      "controller": "MAN",
+      "cores": [
+        "MAN"
+      ],
+      "owner": "MAN"
+    },
+    "ISLAND_NE_CHN_1819_0a3b37826136": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "ISLAND_NE_CHN_1819_3e130ac68180": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "ISLAND_NE_CHN_1820_2a1cd6bcd36d": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "ISLAND_NE_CHN_1820_c8ac6b53614e": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "ISLAND_NE_CHN_1820_f3ce7318c87e": {
+      "controller": "CHI",
+      "cores": [
+        "CHI"
+      ],
+      "owner": "CHI"
+    },
+    "ISLAND_NE_ECU_1270_32afbf399258": {
+      "controller": "ECU",
+      "cores": [
+        "ECU"
+      ],
+      "owner": "ECU"
+    },
+    "ISLAND_NE_ECU_1270_c0048becd244": {
+      "controller": "ECU",
+      "cores": [
+        "ECU"
+      ],
+      "owner": "ECU"
+    },
+    "ISLAND_NE_ECU_1270_ef48467c82b2": {
+      "controller": "ECU",
+      "cores": [
+        "ECU"
+      ],
+      "owner": "ECU"
+    },
+    "ISLAND_NE_EGY_1557_c55ae257e934": {
+      "controller": "EGY",
+      "cores": [
+        "EGY"
+      ],
+      "owner": "EGY"
+    },
+    "ISLAND_NE_FLK_5152_631cc65e14a0": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_FLK_5152_7c7dd8c555cd": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_FLK_5152_b69fec454644": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_GRL_2739_132b2144f17f": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2739_312bb4e4671a": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2739_8004d701cd8a": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2739_8e5ea12cd745": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_0b92951d5c93": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_14fdcfb34af6": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_365194608279": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_375bc1582856": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_408783410e0a": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_7635affb8840": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_8f6456615fc7": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_9a6c29769611": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_a6fce353d8ae": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_b5485d18262b": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_ddb480ccbf79": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2742_f95bb9b34be3": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_5831c3e699de": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_90a31aad0ac6": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_b6e5e7ff8fdb": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_badd99a8d476": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_bc63cae02807": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_GRL_2743_ef5004ac1663": {
+      "controller": "GRN",
+      "cores": [
+        "GRN"
+      ],
+      "owner": "GRN"
+    },
+    "ISLAND_NE_IDN_1185_843ca49261df": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_1231_6338c672e542": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_1233_0b058300addc": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_1236_df56d4b59660": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_1933_88a7ac40f629": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_1933_e4d012ee6851": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_554_118bd330d0f1": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_554_8bbb2e2ee736": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_554_bb6610947508": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IDN_554_e64e290202a3": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_IRN_3228_59d620740074": {
+      "controller": "PER",
+      "cores": [
+        "PER"
+      ],
+      "owner": "PER"
+    },
+    "ISLAND_NE_JPN_1830_0c4ef7653060": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_NE_JPN_1832_aa0fe36d6c46": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_NE_JPN_1860_3b1a05205b28": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_NE_JPN_3502_aa3bf2ab788d": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_NE_KOR_2498_f906f7024f99": {
+      "controller": "KOR",
+      "cores": [
+        "KOR"
+      ],
+      "owner": "KOR"
+    },
+    "ISLAND_NE_KOR_2505_845a3b0cd9e9": {
+      "controller": "KOR",
+      "cores": [
+        "KOR"
+      ],
+      "owner": "KOR"
+    },
+    "ISLAND_NE_KOR_2506_92894abad826": {
+      "controller": "KOR",
+      "cores": [
+        "KOR"
+      ],
+      "owner": "KOR"
+    },
+    "ISLAND_NE_LKA_2452_50f5930900b0": {
+      "controller": "CEY",
+      "cores": [
+        "CEY"
+      ],
+      "owner": "CEY"
+    },
+    "ISLAND_NE_MEX_2707_55e05c35f38c": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "ISLAND_NE_MEX_2711_e6bbf22a1fb6": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "ISLAND_NE_MEX_2721_c310a1f1a552": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "ISLAND_NE_MEX_99_91a88fab2a12": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "ISLAND_NE_MUS_5194_7c1e9204b365": {
+      "controller": "MAD",
+      "cores": [
+        "MAD"
+      ],
+      "owner": "MAD"
+    },
+    "ISLAND_NE_MYS_1140_bc0541506825": {
+      "controller": "SIA",
+      "cores": [
+        "SIA"
+      ],
+      "owner": "SIA"
+    },
+    "ISLAND_NE_NOR_901_86d09a9f3914": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "ISLAND_NE_NOR_901_a4ee520bb574": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "ISLAND_NE_NOR_910_77c8d0b8ab5b": {
+      "controller": "RKNO",
+      "cores": [
+        "RKNO"
+      ],
+      "owner": "RKNO"
+    },
+    "ISLAND_NE_NZL_5477_55b54fc2ec7f": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "ISLAND_NE_NZL_5479_4c3aac4231bb": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "ISLAND_NE_OMN_2411_f147d2510cf7": {
+      "controller": "OMA",
+      "cores": [
+        "OMA"
+      ],
+      "owner": "OMA"
+    },
+    "ISLAND_NE_PHL_2524_2f6bb2d83c92": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "ISLAND_NE_PHL_2524_9f021cfe0a24": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "ISLAND_NE_PHL_2534_aa73ce660b13": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "ISLAND_NE_PHL_2545_6bc493244388": {
+      "controller": "SPH",
+      "cores": [
+        "SPH"
+      ],
+      "owner": "SPH"
+    },
+    "ISLAND_NE_PHL_2570_c5e607754fd4": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "ISLAND_NE_PHL_2596_69bcdbb132ad": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "ISLAND_NE_PNG_1252_48d832e3e598": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_PNG_1255_6831c0e21feb": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "ISLAND_NE_PRT_735_862050240bde": {
+      "controller": "IBR",
+      "cores": [
+        "POR",
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "ISLAND_NE_RUS_2321_3e898cab52e1": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "ISLAND_NE_RUS_2333_7623cd0fccb3": {
+      "controller": "FIN",
+      "cores": [
+        "FIN"
+      ],
+      "owner": "FIN"
+    },
+    "ISLAND_NE_RUS_2354_36c9e2d94154": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "ISLAND_NE_RUS_2382_d48a6c0542bc": {
+      "controller": "BOP",
+      "cores": [
+        "BOP"
+      ],
+      "owner": "BOP"
+    },
+    "ISLAND_NE_RUS_2603_71c05a966b18": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "ISLAND_NE_RUS_2603_75ccc6f0912e": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "ISLAND_NE_RUS_2603_f42de119029d": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "ISLAND_NE_RUS_2612_17857bccd4bf": {
+      "controller": "YAK",
+      "cores": [
+        "YAK"
+      ],
+      "owner": "YAK"
+    },
+    "ISLAND_NE_RUS_2616_5312d0179c91": {
+      "controller": "PFC",
+      "cores": [
+        "PFC"
+      ],
+      "owner": "PFC"
+    },
+    "ISLAND_NE_RUS_2616_6b1f6ef67c97": {
+      "controller": "PFC",
+      "cores": [
+        "PFC"
+      ],
+      "owner": "PFC"
+    },
+    "ISLAND_NE_SHN_4865_121151f21450": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_SHN_4865_bc639cd6a0c2": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "ISLAND_NE_SWE_194_6433b84b618b": {
+      "controller": "SWE",
+      "cores": [
+        "SWE"
+      ],
+      "owner": "SWE"
+    },
+    "ISLAND_NE_SYC_5197_f5ee26c0388f": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
+    "ISLAND_NE_THA_378_78715bc67a0c": {
+      "controller": "SIA",
+      "cores": [
+        "SIA"
+      ],
+      "owner": "SIA"
+    },
+    "ISLAND_NE_THA_382_bb0caa7447f1": {
+      "controller": "SIA",
+      "cores": [
+        "SIA"
+      ],
+      "owner": "SIA"
+    },
+    "ISLAND_NE_VEN_44_da91ea412650": {
+      "controller": "VEN",
+      "cores": [
+        "VEN"
+      ],
+      "owner": "VEN"
+    },
+    "ISLAND_NE_VNM_4834_69c9bf118289": {
+      "controller": "VIN",
+      "cores": [
+        "VIN"
+      ],
+      "owner": "VIN"
+    },
+    "ISLAND_NE_VNM_508_629e9ca47ab3": {
+      "controller": "VIN",
+      "cores": [
+        "VIN"
+      ],
+      "owner": "VIN"
+    },
+    "ISLAND_NE_YEM_151_2115c406c223": {
+      "controller": "YEM",
+      "cores": [
+        "YEM"
+      ],
+      "owner": "YEM"
+    },
+    "ISLAND_NZ_TOKELAU": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "ISLAND_TF_BASSAS_DA_INDIA": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_TF_EUROPA": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_TF_GLORIOSO": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_TF_JUAN_DE_NOVA": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_TF_SAINT_PAUL": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_TF_TROMELIN": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "ISLAND_US_JOHNSTON": {
+      "controller": "JAP",
+      "cores": [
+        "USA"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_US_MIDWAY": {
+      "controller": "JAP",
+      "cores": [
+        "USA"
+      ],
+      "owner": "JAP"
+    },
+    "ISLAND_US_WAKE": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
     },
     "ISR-3053__SPLIT_DIMONA": {
       "controller": "IME",
@@ -11133,6 +16204,97 @@
       ],
       "owner": "JOR"
     },
+    "JPN-1860__SPLIT_HACHIJO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-1860__SPLIT_IZU": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-1860__SPLIT_TOKYO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_AMAMI": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_IRIOMOTE": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_ISHIGAKI": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_KUME": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_MIYAKO": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_OKINAWA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_OKINOERABU": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JPN-3502__SPLIT_TOKUNOSHIMA": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JP_PRIMARY_GAP_14": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "JP_PRIMARY_GAP_2": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
     "KE_ADM1_KEN-1193": {
       "controller": "IKEN",
       "cores": [
@@ -11209,6 +16371,13 @@
         "GEA"
       ],
       "owner": "GEA"
+    },
+    "KR_PRIMARY_GAP_4": {
+      "controller": "KOR",
+      "cores": [
+        "KOR"
+      ],
+      "owner": "KOR"
     },
     "LBY-2882__SPLIT_AL_JAWSH": {
       "controller": "LBA",
@@ -12528,7 +17697,21 @@
       ],
       "owner": "BUL"
     },
-    "ML_ADM1_MLI-2688": {
+    "ML_ADM1_MLI-2688__SPLIT_GOUNDAM": {
+      "controller": "AZW",
+      "cores": [
+        "AZW"
+      ],
+      "owner": "AZW"
+    },
+    "ML_ADM1_MLI-2688__SPLIT_GOURMA_RHAROUS": {
+      "controller": "AZW",
+      "cores": [
+        "AZW"
+      ],
+      "owner": "AZW"
+    },
+    "ML_ADM1_MLI-2688__SPLIT_TIMBUKTU": {
       "controller": "AZW",
       "cores": [
         "AZW"
@@ -12591,12 +17774,61 @@
       ],
       "owner": "MLI"
     },
+    "MM_PRIMARY_GAP_10": {
+      "controller": "BUR",
+      "cores": [
+        "BUR"
+      ],
+      "owner": "BUR"
+    },
     "MNG-3208": {
       "controller": "XIN",
       "cores": [
         "XIN"
       ],
       "owner": "XIN"
+    },
+    "MNG-3298__SPLIT_BAYANDALAI": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
+    },
+    "MNG-3298__SPLIT_DALANZADGAD": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
+    },
+    "MNG-3298__SPLIT_GURVANTES": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
+    },
+    "MNG-3298__SPLIT_KHANBOGD": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
+    },
+    "MNG-3298__SPLIT_MANDAL_OVOO": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
+    },
+    "MNG-3298__SPLIT_TSOGTTSETSII": {
+      "controller": "MEN",
+      "cores": [
+        "MEN"
+      ],
+      "owner": "MEN"
     },
     "MNG-3315": {
       "controller": "MEN",
@@ -12688,6 +17920,13 @@
         "MON"
       ],
       "owner": "MON"
+    },
+    "MQ_PRIMARY": {
+      "controller": "FWI",
+      "cores": [
+        "FWI"
+      ],
+      "owner": "FWI"
     },
     "MR_ADM1_MRT-2783__SPLIT_AIN_BEN_TILI": {
       "controller": "IBR",
@@ -12979,6 +18218,90 @@
       ],
       "owner": "GEA"
     },
+    "MX_ZN_09_005__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_09_005__SPLIT_SUCHIL_VICENTE_GUERRERO": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_11_010__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_11_010__SPLIT_XOCHISTLAHUACA": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_13_011__SPLIT_HUEJUCAR_SANTA_MARIA": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_13_011__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_17_003__SPLIT_ACAPONETA_HUAJICORI": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_17_003__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_18_007__SPLIT_MIER_Y_NORIEGA": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_18_007__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_26_015__SPLIT_AMECAMECA_OZUMBA": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
+    "MX_ZN_26_015__SPLIT_REMAINDER": {
+      "controller": "MEX",
+      "cores": [
+        "MEX"
+      ],
+      "owner": "MEX"
+    },
     "MYS-1137": {
       "controller": "MLY",
       "cores": [
@@ -13158,7 +18481,42 @@
       ],
       "owner": "AYR"
     },
-    "NE_ADM1_NER-800": {
+    "NE_ADM1_NER-800__SPLIT_ADERBISSINAT": {
+      "controller": "AYR",
+      "cores": [
+        "AYR"
+      ],
+      "owner": "AYR"
+    },
+    "NE_ADM1_NER-800__SPLIT_ARLIT": {
+      "controller": "AYR",
+      "cores": [
+        "AYR"
+      ],
+      "owner": "AYR"
+    },
+    "NE_ADM1_NER-800__SPLIT_BILMA": {
+      "controller": "AYR",
+      "cores": [
+        "AYR"
+      ],
+      "owner": "AYR"
+    },
+    "NE_ADM1_NER-800__SPLIT_IFEROUANE": {
+      "controller": "AYR",
+      "cores": [
+        "AYR"
+      ],
+      "owner": "AYR"
+    },
+    "NE_ADM1_NER-800__SPLIT_INGALL": {
+      "controller": "AYR",
+      "cores": [
+        "AYR"
+      ],
+      "owner": "AYR"
+    },
+    "NE_ADM1_NER-800__SPLIT_TCHIROZERINE": {
       "controller": "AYR",
       "cores": [
         "AYR"
@@ -13552,6 +18910,13 @@
       ],
       "owner": "RKN"
     },
+    "NL_PRIMARY_GAP_1": {
+      "controller": "SUR",
+      "cores": [
+        "SUR"
+      ],
+      "owner": "SUR"
+    },
     "NO074__SPLIT_DIVIDALEN": {
       "controller": "RKNO",
       "cores": [
@@ -13699,6 +19064,27 @@
       ],
       "owner": "RKNO"
     },
+    "NR": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
+    },
+    "NZ_PRIMARY_GAP_5": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
+    "NZ_PRIMARY_GAP_9": {
+      "controller": "NZL",
+      "cores": [
+        "NZL"
+      ],
+      "owner": "NZL"
+    },
     "PAK-1108__SPLIT_KLT__SPLIT_BALUCHISTAN_STATES": {
       "controller": "KLT",
       "cores": [
@@ -13790,6 +19176,83 @@
       ],
       "owner": "PAN"
     },
+    "PG_ADM1_PNG-1245__SPLIT_BOUGAINVILLE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1245__SPLIT_BUKA": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1252__SPLIT_D_ENTRECASTEAUX": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1252__SPLIT_LOUISIADE": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1252__SPLIT_MAINLAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1252__SPLIT_TROBRIAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1252__SPLIT_WOODLARK": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1255__SPLIT_LIHIR_TABAR": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1255__SPLIT_NEW_HANOVER": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1255__SPLIT_NEW_IRELAND": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
+    "PG_ADM1_PNG-1255__SPLIT_ST_MATTHIAS": {
+      "controller": "INS",
+      "cores": [
+        "INS"
+      ],
+      "owner": "INS"
+    },
     "PHL-2511": {
       "controller": "UPH",
       "cores": [
@@ -13853,6 +19316,34 @@
       ],
       "owner": "UPH"
     },
+    "PHL-2534__SPLIT_BALABAC": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "PHL-2534__SPLIT_CALAMIAN": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "PHL-2534__SPLIT_MAPUN": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "PHL-2534__SPLIT_PALAWAN": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
     "PHL-2536": {
       "controller": "UPH",
       "cores": [
@@ -13881,7 +19372,21 @@
       ],
       "owner": "UPH"
     },
-    "PHL-2540": {
+    "PHL-2540__SPLIT_BURIAS": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "PHL-2540__SPLIT_MASBATE": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "PHL-2540__SPLIT_TICAO": {
       "controller": "UPH",
       "cores": [
         "UPH"
@@ -13971,6 +19476,20 @@
         "SPH"
       ],
       "owner": "SPH"
+    },
+    "PHL-2572__SPLIT_MAINLAND": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
+    },
+    "PHL-2572__SPLIT_POLILLO": {
+      "controller": "PHI",
+      "cores": [
+        "PHI"
+      ],
+      "owner": "PHI"
     },
     "PHL-2573": {
       "controller": "UPH",
@@ -14084,7 +19603,21 @@
       ],
       "owner": "UPH"
     },
-    "PHL-2593": {
+    "PHL-2593__SPLIT_DINAGAT": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "PHL-2593__SPLIT_MAINLAND": {
+      "controller": "UPH",
+      "cores": [
+        "UPH"
+      ],
+      "owner": "UPH"
+    },
+    "PHL-2593__SPLIT_SIARGAO": {
       "controller": "UPH",
       "cores": [
         "UPH"
@@ -15211,6 +20744,69 @@
       ],
       "owner": "GER"
     },
+    "PT_PRIMARY_GAP_1": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_2": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_3": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_4": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_5": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_6": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_7": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "PT_PRIMARY_GAP_8": {
+      "controller": "IBR",
+      "cores": [
+        "IBR"
+      ],
+      "owner": "IBR"
+    },
+    "RE_PRIMARY": {
+      "controller": "MAD",
+      "cores": [
+        "MAD"
+      ],
+      "owner": "MAD"
+    },
     "RO111__SPLIT_ALESD": {
       "controller": "ROM",
       "cores": [
@@ -15331,11 +20927,12 @@
       "owner": "ROM"
     },
     "RO114__SPLIT_MARAMURES": {
-      "controller": "ROM",
+      "controller": "HUN",
       "cores": [
+        "HUN",
         "ROM"
       ],
-      "owner": "ROM"
+      "owner": "HUN"
     },
     "RO114__SPLIT_NORTH_IEUD": {
       "controller": "ROM",
@@ -15380,11 +20977,12 @@
       "owner": "ROM"
     },
     "RO115__SPLIT_SATU_MARE": {
-      "controller": "ROM",
+      "controller": "HUN",
       "cores": [
+        "HUN",
         "ROM"
       ],
-      "owner": "ROM"
+      "owner": "HUN"
     },
     "RO115__SPLIT_ZALAU": {
       "controller": "ROM",
@@ -16071,7 +21669,14 @@
       ],
       "owner": "KRS"
     },
-    "RU_MRG_2953c850d23a": {
+    "RU_MRG_2953c850d23a__SPLIT_ALTAI_KRAI": {
+      "controller": "ALT",
+      "cores": [
+        "ALT"
+      ],
+      "owner": "ALT"
+    },
+    "RU_MRG_2953c850d23a__SPLIT_ALTAI_REPUBLIC": {
       "controller": "ALT",
       "cores": [
         "ALT"
@@ -17429,7 +23034,14 @@
       ],
       "owner": "RUR"
     },
-    "RU_MRG_b706be984552": {
+    "RU_MRG_b706be984552__SPLIT_ALTAI_KRAI": {
+      "controller": "RUR",
+      "cores": [
+        "RUR"
+      ],
+      "owner": "RUR"
+    },
+    "RU_MRG_b706be984552__SPLIT_ALTAI_REPUBLIC": {
       "controller": "RUR",
       "cores": [
         "RUR"
@@ -18114,6 +23726,20 @@
         "VOL"
       ],
       "owner": "VOL"
+    },
+    "RU_PRIMARY_GAP_38": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "RU_PRIMARY_GAP_73": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
     },
     "RU_RAY_50074027B10379539839705": {
       "controller": "NRL",
@@ -18841,7 +24467,14 @@
       ],
       "owner": "YAK"
     },
-    "RU_RAY_50074027B29535697880201": {
+    "RU_RAY_50074027B29535697880201__SPLIT_ANABAR_MAINLAND": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B29535697880201__SPLIT_BEGICHEV": {
       "controller": "OMO",
       "cores": [
         "OMO"
@@ -19448,7 +25081,14 @@
       ],
       "owner": "RKM"
     },
-    "RU_RAY_50074027B50212076410442": {
+    "RU_RAY_50074027B50212076410442__SPLIT_AYON": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B50212076410442__SPLIT_PEVEK_MAINLAND": {
       "controller": "OMO",
       "cores": [
         "OMO"
@@ -19819,7 +25459,14 @@
       ],
       "owner": "KRS"
     },
-    "RU_RAY_50074027B57421544908828": {
+    "RU_RAY_50074027B57421544908828__SPLIT_BELY": {
+      "controller": "BOP",
+      "cores": [
+        "BOP"
+      ],
+      "owner": "BOP"
+    },
+    "RU_RAY_50074027B57421544908828__SPLIT_YAMAL_MAINLAND": {
       "controller": "BOP",
       "cores": [
         "BOP"
@@ -20239,7 +25886,35 @@
       ],
       "owner": "WRS"
     },
-    "RU_RAY_50074027B66849950652275": {
+    "RU_RAY_50074027B66849950652275__SPLIT_BOLSHEVIK": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "RU_RAY_50074027B66849950652275__SPLIT_KOMSOMOLETS": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "RU_RAY_50074027B66849950652275__SPLIT_OCTOBER_REVOLUTION": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "RU_RAY_50074027B66849950652275__SPLIT_PIONEER": {
+      "controller": "NRL",
+      "cores": [
+        "NRL"
+      ],
+      "owner": "NRL"
+    },
+    "RU_RAY_50074027B66849950652275__SPLIT_TAYMYR_MAINLAND": {
       "controller": "NRL",
       "cores": [
         "NRL"
@@ -20253,19 +25928,26 @@
       ],
       "owner": "TOM"
     },
+    "RU_RAY_50074027B6686274683844__SPLIT_FRANZ_JOSEF_LAND": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
+    "RU_RAY_50074027B6686274683844__SPLIT_GEORGE_LAND": {
+      "controller": "RKM",
+      "cores": [
+        "RKM"
+      ],
+      "owner": "RKM"
+    },
     "RU_RAY_50074027B6686274683844__tno1962_1": {
       "controller": "RFA",
       "cores": [
         "RFA"
       ],
       "owner": "RFA"
-    },
-    "RU_RAY_50074027B6686274683844__tno1962_2": {
-      "controller": "RKM",
-      "cores": [
-        "RKM"
-      ],
-      "owner": "RKM"
     },
     "RU_RAY_50074027B66955592022274": {
       "controller": "RKM",
@@ -20519,7 +26201,14 @@
       ],
       "owner": "KRS"
     },
-    "RU_RAY_50074027B76144209526439": {
+    "RU_RAY_50074027B76144209526439__SPLIT_IULTINSKY_MAINLAND": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B76144209526439__SPLIT_WRANGEL": {
       "controller": "OMO",
       "cores": [
         "OMO"
@@ -21191,7 +26880,35 @@
       ],
       "owner": "OE01"
     },
-    "RU_RAY_50074027B99340686489203": {
+    "RU_RAY_50074027B99340686489203__SPLIT_BULUNSKY_MAINLAND": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B99340686489203__SPLIT_DE_LONG": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B99340686489203__SPLIT_KOTELNY": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B99340686489203__SPLIT_LYAKHOVSKY": {
+      "controller": "OMO",
+      "cores": [
+        "OMO"
+      ],
+      "owner": "OMO"
+    },
+    "RU_RAY_50074027B99340686489203__SPLIT_NOVAYA_SIBIR": {
       "controller": "OMO",
       "cores": [
         "OMO"
@@ -21497,6 +27214,20 @@
       ],
       "owner": "SAU"
     },
+    "SA_PRIMARY_GAP_4": {
+      "controller": "SAU",
+      "cores": [
+        "SAU"
+      ],
+      "owner": "SAU"
+    },
+    "SC": {
+      "controller": "ITA",
+      "cores": [
+        "ITA"
+      ],
+      "owner": "ITA"
+    },
     "SE332__SPLIT_HAPARANDA": {
       "controller": "SWE",
       "cores": [
@@ -21594,6 +27325,20 @@
         "SHO"
       ],
       "owner": "SHO"
+    },
+    "SH__SPLIT_ASCENSION": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
+    },
+    "SH__SPLIT_SAINT_HELENA": {
+      "controller": "CAN",
+      "cores": [
+        "CAN"
+      ],
+      "owner": "CAN"
     },
     "SI031": {
       "controller": "HUN",
@@ -22248,13 +27993,6 @@
       ],
       "owner": "ISTP"
     },
-    "SYR-134__SPLIT_KESSAB": {
-      "controller": "TUR",
-      "cores": [
-        "TUR"
-      ],
-      "owner": "TUR"
-    },
     "SYR-134__SPLIT_REST": {
       "controller": "TUR",
       "cores": [
@@ -22843,6 +28581,20 @@
       ],
       "owner": "CAO"
     },
+    "TF__SPLIT_CROZET": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
+    "TF__SPLIT_KERGUELEN": {
+      "controller": "AAF",
+      "cores": [
+        "AAF"
+      ],
+      "owner": "AAF"
+    },
     "TG_ADM1_TGO-86": {
       "controller": "DAH",
       "cores": [
@@ -23401,6 +29153,13 @@
         "CAN"
       ],
       "owner": "TRI"
+    },
+    "TV": {
+      "controller": "JAP",
+      "cores": [
+        "JAP"
+      ],
+      "owner": "JAP"
     },
     "TWN-1156": {
       "controller": "JTWN",
@@ -24594,13 +30353,6 @@
       ],
       "owner": "RKP"
     },
-    "UA_RAY_74538382B19464931464269__SPLIT_LEFT": {
-      "controller": "TNS",
-      "cores": [
-        "TNS"
-      ],
-      "owner": "TNS"
-    },
     "UA_RAY_74538382B19464931464269__SPLIT_REST": {
       "controller": "TNS",
       "cores": [
@@ -24677,13 +30429,6 @@
         "RKU"
       ],
       "owner": "RKU"
-    },
-    "UA_RAY_74538382B22557738225705__SPLIT_MARAMURES": {
-      "controller": "HUN",
-      "cores": [
-        "HUN"
-      ],
-      "owner": "HUN"
     },
     "UA_RAY_74538382B22557738225705__SPLIT_REST": {
       "controller": "HUN",
@@ -25253,13 +30998,6 @@
       "owner": "RKU"
     },
     "UA_RAY_74538382B49148069101278__SPLIT_REST": {
-      "controller": "HUN",
-      "cores": [
-        "HUN"
-      ],
-      "owner": "HUN"
-    },
-    "UA_RAY_74538382B49148069101278__SPLIT_SATU_MARE": {
       "controller": "HUN",
       "cores": [
         "HUN"
@@ -26099,13 +31837,6 @@
       ],
       "owner": "ROM"
     },
-    "UA_RAY_74538382B92550814183987__SPLIT_SUCEAVA": {
-      "controller": "ROM",
-      "cores": [
-        "ROM"
-      ],
-      "owner": "ROM"
-    },
     "UA_RAY_74538382B92678915216320": {
       "controller": "RKU",
       "cores": [
@@ -26169,21 +31900,7 @@
       ],
       "owner": "ROM"
     },
-    "UA_RAY_74538382B95854535176158__SPLIT_SUCEAVA": {
-      "controller": "ROM",
-      "cores": [
-        "ROM"
-      ],
-      "owner": "ROM"
-    },
     "UA_RAY_74538382B96313823976943__SPLIT_REST": {
-      "controller": "HUN",
-      "cores": [
-        "HUN"
-      ],
-      "owner": "HUN"
-    },
-    "UA_RAY_74538382B96313823976943__SPLIT_SZATMARCSEKE": {
       "controller": "HUN",
       "cores": [
         "HUN"
@@ -26971,6 +32688,265 @@
       ],
       "owner": "USA"
     },
+    "US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_ALASKA_PENINSULA": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_UNIMAK": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_BETHEL_MAINLAND": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_NUNIVAK": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_ST_MATTHEW": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_BRISTOL_BAY": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_DILLINGHAM": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_KENAI__SPLIT_COOK_INLET_WEST": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_KENAI__SPLIT_KENAI_PENINSULA": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_AFOGNAK": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_ISLAND": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_MAINLAND": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_002__R__SPLIT_LAKE_PENINSULA": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_DENALI": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_MATANUSKA": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_NOME__SPLIT_NOME_MAINLAND": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_NOME__SPLIT_ST_LAWRENCE": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_NORTHWEST_ARCTIC": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_NORTH_SLOPE": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_003__R__SPLIT_YUKON_KOYUKUK": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_ANCHORAGE": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_CHUGACH": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_COPPER_RIVER": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_FAIRBANKS": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_ADMIRALTY": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_BARANOF": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_CHICHAGOF": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_GLACIER_BAY": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_TRACY_ARM": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_SOUTHEAST_FAIRBANKS": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_004__R__SPLIT_YAKUTAT": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_005__SPLIT_ALEUTIANS": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_005__SPLIT_ATTU": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_005__SPLIT_PRIBILOF": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_006__SPLIT_KETCHIKAN_COAST": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_006__SPLIT_KUIU_KUPREANOF": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
+    "US_ZN_02_006__SPLIT_PRINCE_OF_WALES": {
+      "controller": "USA",
+      "cores": [
+        "USA"
+      ],
+      "owner": "USA"
+    },
     "US_ZN_27_013__SPLIT_NORTH": {
       "controller": "USA",
       "cores": [
@@ -27054,6 +33030,13 @@
         "VMT"
       ],
       "owner": "VMT"
+    },
+    "VN_PRIMARY_GAP_6": {
+      "controller": "VIN",
+      "cores": [
+        "VIN"
+      ],
+      "owner": "VIN"
     },
     "WEB+00?": {
       "controller": "IME",
@@ -27229,6 +33212,13 @@
         "SER"
       ],
       "owner": "BUL"
+    },
+    "YT_PRIMARY": {
+      "controller": "GEA",
+      "cores": [
+        "GEA"
+      ],
+      "owner": "GEA"
     },
     "ZM_ADM1_ZMB-514": {
       "controller": "GEA",

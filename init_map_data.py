@@ -141,6 +141,7 @@ from map_builder import (
 )
 from map_builder.contracts import DATA_ARTIFACT_SPECS_BY_PATH
 from map_builder.runtime_asset_registry import load_runtime_asset_registry
+from map_builder.parcel_attribution import parcel_attribution
 
 if REQUESTED_MODE != "palettes":
     from map_builder.cities import (
@@ -2934,6 +2935,8 @@ def write_data_manifest(output_dir: Path) -> Path:
         "outputs": outputs,
         "runtime_asset_registry": load_runtime_asset_registry(),
     }
+    if credits := parcel_attribution(output_dir):
+        manifest["parcel_attribution"] = credits
     manifest_path = output_dir / "manifest.json"
     write_json_atomic(manifest_path, manifest, ensure_ascii=False, indent=2)
     print(f"[Manifest] Wrote {manifest_path}")

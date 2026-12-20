@@ -17,6 +17,9 @@ var SCENARIO_FORGE_FEATURE_IDENTITY_SHARED = (() => {
     "ADM0_A2",
     "country_code",
     "countryCode",
+    // Ownerless island restoration carries geographic provenance without
+    // assigning any scenario owner, controller or core.
+    "source_geo_iso2",
     "__city_country_code",
   ]);
   const STABLE_KEY_KEYS = Object.freeze([
@@ -79,12 +82,16 @@ var SCENARIO_FORGE_FEATURE_IDENTITY_SHARED = (() => {
     GUM: "GU", KIR: "KI", KNA: "KN", LCA: "LC", MAF: "MF", MEX: "MX", MHL: "MH",
     MNP: "MP", MSR: "MS", MUS: "MU", NCL: "NC", NIU: "NU", NZL: "NZ", PLW: "PW",
     PYF: "PF", SHN: "SH", SLB: "SB", SXM: "SX", SYC: "SC", TCA: "TC", TON: "TO",
-    UGA: "UG", VCT: "VC", VGB: "VG", VIR: "VI", VUT: "VU", WLF: "WF", WSM: "WS",
+    // KAB is the Baikonur lease within Qyzylorda, Kazakhstan.
+    KAB: "KZ", UGA: "UG", VCT: "VC", VGB: "VG", VIR: "VI", VUT: "VU", WLF: "WF", WSM: "WS",
   });
 
   function extractCountryCodeFromId(value) {
     const text = normalizeText(value).toUpperCase();
     if (!text) return "";
+    // This namespace contains arbitrary Natural Earth source IDs, not a
+    // country prefix. It must carry explicit source_geo_iso2 provenance.
+    if (text.startsWith("ISLAND_NE_") || text.startsWith("CAPITAL_ISLAND_NE_")) return "";
     // Blank-map recovery preserves the original Natural Earth admin-1 code.
     // The recovery namespace itself cannot identify a geographic country.
     const recovered = text.startsWith("BLANK_SOURCE_NE_");

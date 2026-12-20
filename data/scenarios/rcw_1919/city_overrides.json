@@ -2820,7 +2820,7 @@
     "CITY::gn::1499163": {
       "city_id": "CITY::gn::1499163",
       "stable_key": "id::CITY::gn::1499163",
-      "host_feature_id": "RU_MRG_15896b05bf16"
+      "host_feature_id": "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST"
     },
     "CITY::gn::1501141": {
       "city_id": "CITY::gn::1501141",
@@ -7806,7 +7806,7 @@
     "CITY::ne::1159137781": {
       "city_id": "CITY::ne::1159137781",
       "stable_key": "id::CITY::ne::1159137781",
-      "host_feature_id": "RU_MRG_15896b05bf16"
+      "host_feature_id": "RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI"
     },
     "CITY::ne::1159137787": {
       "city_id": "CITY::ne::1159137787",
@@ -8656,7 +8656,7 @@
     "CITY::ne::1159146581": {
       "city_id": "CITY::ne::1159146581",
       "stable_key": "id::CITY::ne::1159146581",
-      "host_feature_id": "RU_MRG_15896b05bf16"
+      "host_feature_id": "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST"
     },
     "CITY::ne::1159146583": {
       "city_id": "CITY::ne::1159146583",
@@ -9992,6 +9992,31 @@
       "city_id": "CITY::ne::1159148127",
       "stable_key": "id::CITY::ne::1159148127",
       "hidden": true
+    },
+    "CITY::gn::535330": {
+      "city_id": "CITY::gn::535330",
+      "stable_key": "id::CITY::gn::535330",
+      "host_feature_id": "RU_CITY_MOSCOW__SPLIT_CITY"
+    },
+    "CITY::gn::555111": {
+      "city_id": "CITY::gn::555111",
+      "stable_key": "id::CITY::gn::555111",
+      "host_feature_id": "RU_RAY_50074027B25224023728003"
+    },
+    "CITY::ne::1159149711": {
+      "city_id": "CITY::ne::1159149711",
+      "stable_key": "id::CITY::ne::1159149711",
+      "host_feature_id": "MNG-3298__SPLIT_DALANZADGAD"
+    },
+    "CITY::gn::558082": {
+      "city_id": "CITY::gn::558082",
+      "stable_key": "id::CITY::gn::558082",
+      "host_feature_id": "RU_RAY_50074027B36318854676634"
+    },
+    "CITY::gn::6417459": {
+      "city_id": "CITY::gn::6417459",
+      "stable_key": "id::CITY::gn::6417459",
+      "host_feature_id": "RU_MRG_2c45c936fe0d"
     }
   }
 }
