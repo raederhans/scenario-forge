@@ -63,6 +63,30 @@ class ModernWorldOverlayTests(unittest.TestCase):
         self.repairs.assert_called_once()
 
 
+    def test_retired_feature_redirects_and_existing_feature_priority(self):
+        manifest = self.read("manifest.json")
+        manifest["hierarchy_overrides"] = {
+            "feature_redirects": {
+                "old_a": "other_a", "other_a": "a",
+                "old_b": "b", "b": "a",
+            }
+        }
+        (self.directory / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        entry = self.rules["entries"][0]
+        entry["select"] = {"feature_ids": ["old_a", "b"]}
+        entry["exclude"] = {"feature_ids": ["old_b"]}
+        before = json.dumps(self.rules)
+        self.assertEqual(self.run_overlay()["changed_count"], 1)
+        self.assertEqual(self.read("owners.by_feature.json")["owners"], {"a": "NEW", "b": "AA"})
+        self.assertEqual(json.dumps(self.rules), before)
+        self.assertEqual(self.run_overlay()["changed_count"], 0)
+
+    def test_unknown_feature_still_fails(self):
+        self.rules["entries"][0]["select"] = {"feature_ids": ["unknown"]}
+        with self.assertRaisesRegex(ValueError, "unknown feature unknown"):
+            self.run_overlay(dry_run=True)
+
+
 class ModernBatchTwoIntegrationTests(unittest.TestCase):
     def test_overlay_replay_has_no_assignments(self):
         root = Path(__file__).resolve().parents[1]
@@ -70,3 +94,6 @@ class ModernBatchTwoIntegrationTests(unittest.TestCase):
         report = overlay.run_scenario(rules,dry_run=True)
         self.assertEqual(report['changed_count'],0)
         self.assertTrue(all(row['changed_count']==0 for row in report['entries']))
+        owners = json.loads((root / "data/scenarios/modern_world/owners.by_feature.json").read_bytes())["owners"]
+        retained = ("4036", "5921", "5947", "5955", "6160", "6219", "6317", "7413")
+        self.assertEqual({owners["RU_ARCTIC_FB_" + suffix] for suffix in retained}, {"RU"})

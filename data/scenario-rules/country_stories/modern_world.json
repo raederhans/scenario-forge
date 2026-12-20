@@ -1,5 +1,157 @@
 {
   "countries": {
+    "AG": {
+      "zh": "安提瓜与巴布达组成加勒比海独立国家，首都圣约翰位于安提瓜岛。两岛的交通和公共服务需要兼顾各自的社区。",
+      "en": "Antigua and Barbuda is an independent Caribbean state with its capital, St John's, on Antigua. Transport and public services must account for communities on both islands."
+    },
+    "AI": {
+      "zh": "安圭拉位于背风群岛，是英国海外领地，行政中心为瓦利。当地政府负责本地行政事务。",
+      "en": "Anguilla lies in the Leeward Islands and is a British overseas territory administered from The Valley. Its local government manages domestic affairs."
+    },
+    "AS": {
+      "zh": "美属萨摩亚位于南太平洋，主要聚居于图图伊拉岛。群岛作为美国领地拥有本地政府和议会。",
+      "en": "American Samoa is a U.S. territory in the South Pacific, with much of its population on Tutuila. It has a local government and legislature."
+    },
+    "AW": {
+      "zh": "阿鲁巴位于加勒比海南部，是荷兰王国内的自治构成国，首府为奥拉涅斯塔德。",
+      "en": "Aruba is an autonomous constituent country of the Kingdom of the Netherlands in the southern Caribbean, with its capital at Oranjestad."
+    },
+    "BB": {
+      "zh": "巴巴多斯位于小安的列斯群岛东侧，首都布里奇敦。国家在2021年转为共和国，继续实行议会政府体制。",
+      "en": "Barbados lies east of the Lesser Antilles, with Bridgetown as its capital. It became a republic in 2021 and retains parliamentary government."
+    },
+    "BL": {
+      "zh": "圣巴泰勒米是法国位于加勒比海小安的列斯群岛北部的海外集体，行政中心为古斯塔维亚。旅游业是当地经济的重要组成部分。",
+      "en": "Saint Barthélemy is a French overseas collectivity in the northern Lesser Antilles of the Caribbean, administered from Gustavia. Tourism is a major sector of its economy."
+    },
+    "BM": {
+      "zh": "百慕大位于北大西洋，是英国海外领地，行政中心汉密尔顿。各岛由桥梁和海上交通相连。",
+      "en": "Bermuda is a British overseas territory in the North Atlantic centered on Hamilton. Its islands are connected by bridges and maritime services."
+    },
+    "CK": {
+      "zh": "库克群岛横跨南太平洋，以拉罗汤加岛的阿瓦鲁阿为行政中心，在与新西兰自由联系的框架内实行自治。",
+      "en": "The Cook Islands span the South Pacific, with Avarua on Rarotonga as the administrative center. They are self-governing in free association with New Zealand."
+    },
+    "CW": {
+      "zh": "库拉索位于委内瑞拉近海，首府威廉斯塔德。它是荷兰王国的自治构成国。",
+      "en": "Curaçao lies off the Venezuelan coast, with Willemstad as its capital. It is an autonomous constituent country of the Kingdom of the Netherlands."
+    },
+    "DM": {
+      "zh": "多米尼克位于瓜德罗普与马提尼克之间，首都罗索。山地纵贯本岛，沿岸城镇构成重要聚居带。",
+      "en": "Dominica lies between Guadeloupe and Martinique, with Roseau as its capital. Mountains cross the island and coastal towns form its main settlement corridors."
+    },
+    "FJ": {
+      "zh": "斐济在南太平洋由诸多岛屿组成，首都苏瓦位于维提岛。主岛与外岛的联系依赖海空交通。",
+      "en": "Fiji is a South Pacific archipelago with Suva on Viti Levu as its capital. Sea and air services link its main and outer islands."
+    },
+    "FM": {
+      "zh": "密克罗尼西亚联邦由雅浦、丘克、波纳佩和科斯雷四州组成；联邦首都帕利基尔位于波纳佩。",
+      "en": "The Federated States of Micronesia comprises Yap, Chuuk, Pohnpei and Kosrae. Its federal capital, Palikir, is on Pohnpei."
+    },
+    "GD": {
+      "zh": "格林纳达位于向风群岛南端，首都圣乔治。卡里亚库和小马提尼克也属于该国行政范围。",
+      "en": "Grenada lies in the southern Windward Islands, with St George's as its capital. Its territory also includes Carriacou and Petite Martinique."
+    },
+    "GU": {
+      "zh": "关岛是美国在马里亚纳群岛南部的领地，首府阿加尼亚。岛上本地行政机关与联邦机构分别承担职责。",
+      "en": "Guam is a U.S. territory at the southern end of the Mariana Islands, with Hagåtña as its capital. Territorial and federal institutions have distinct responsibilities."
+    },
+    "KI": {
+      "zh": "基里巴斯的吉尔伯特、菲尼克斯和莱恩群岛横跨太平洋，首都所在的南塔拉瓦位于吉尔伯特群岛。",
+      "en": "Kiribati's Gilbert, Phoenix and Line island groups stretch across the Pacific, with the capital in South Tarawa in the Gilberts."
+    },
+    "KN": {
+      "zh": "圣基茨与尼维斯组成加勒比海联邦，首都巴斯特尔位于圣基茨，尼维斯另有自己的岛级行政机构。",
+      "en": "Saint Kitts and Nevis forms a Caribbean federation. Basseterre is on Saint Kitts, while Nevis also has its own island-level administration."
+    },
+    "KY": {
+      "zh": "开曼群岛由大开曼、开曼布拉克和小开曼组成，是英国海外领地，行政中心乔治敦位于大开曼。",
+      "en": "The Cayman Islands comprise Grand Cayman, Cayman Brac and Little Cayman. The British overseas territory's administrative center is George Town on Grand Cayman."
+    },
+    "LC": {
+      "zh": "圣卢西亚位于小安的列斯群岛，首都卡斯特里。岛上沿岸社区与山区聚居点通过岛内道路相连。",
+      "en": "Saint Lucia is in the Lesser Antilles, with Castries as its capital. Roads connect its coastal communities and mountain settlements."
+    },
+    "MF": {
+      "zh": "法国的圣马丁海外集体位于圣马丁岛北部，以马里戈为行政中心。南部属于荷兰王国内的圣马丁构成国。",
+      "en": "The French overseas collectivity of Saint Martin occupies the island's northern part and is centered on Marigot. The south is the Dutch Kingdom's constituent country of Sint Maarten."
+    },
+    "MH": {
+      "zh": "马绍尔群岛主要由两列珊瑚环礁组成，首都马朱罗位于拉塔克群岛，是国家行政中心。",
+      "en": "The Marshall Islands consist mainly of two chains of coral atolls, with the capital, Majuro, in the Ratak chain."
+    },
+    "MP": {
+      "zh": "北马里亚纳群岛是与美国政治联合的自治邦，以塞班岛为行政中心。岛链延伸至北方火山岛。",
+      "en": "The Northern Mariana Islands are a commonwealth in political union with the United States, centered on Saipan. The chain extends northward through volcanic islands."
+    },
+    "MS": {
+      "zh": "蒙特塞拉特是英国海外领地。苏弗里耶尔火山活动改变了南部聚居格局，政府在布莱兹办公。",
+      "en": "Montserrat is a British overseas territory. Volcanic activity at Soufrière Hills changed settlement patterns in the south, and the government operates at Brades."
+    },
+    "NC": {
+      "zh": "新喀里多尼亚位于西南太平洋，行政中心努美阿位于大岛，另辖洛亚蒂群岛等岛屿，具有法国框架下的特殊地位。",
+      "en": "New Caledonia lies in the southwest Pacific. Nouméa is on Grande Terre, with the Loyalty Islands among its other territories. It has a special status within France."
+    },
+    "NR": {
+      "zh": "瑙鲁是位于赤道以南的太平洋岛国。国家没有法定首都，政府行政机构集中在亚伦区。",
+      "en": "Nauru is a Pacific island state lying just south of the equator. It has no official capital, and its government offices are located in Yaren District."
+    },
+    "NU": {
+      "zh": "纽埃是与新西兰自由联系的自治岛屿，行政中心阿洛菲位于本岛西岸。",
+      "en": "Niue is a self-governing island in free association with New Zealand, with Alofi on its western coast as the administrative center."
+    },
+    "PF": {
+      "zh": "法属波利尼西亚包括社会群岛、土阿莫土、马克萨斯等群岛，以塔希提岛的帕皮提为行政中心，是法国海外集体。",
+      "en": "French Polynesia includes the Society, Tuamotu and Marquesas island groups among others. The French overseas collectivity is centered on Papeete, Tahiti."
+    },
+    "PW": {
+      "zh": "帕劳位于西太平洋，政府驻地恩吉鲁穆德在巴伯尔道布岛，而科罗尔是重要聚居中心。",
+      "en": "Palau lies in the western Pacific. Its governmental capital, Ngerulmud, is on Babeldaob, while Koror is a major population center."
+    },
+    "SB": {
+      "zh": "所罗门群岛位于西南太平洋，首都霍尼亚拉在瓜达尔卡纳尔岛。各主要岛屿之间没有连续陆路，依靠海空联系。",
+      "en": "The Solomon Islands lie in the southwest Pacific, with Honiara on Guadalcanal. Sea and air links connect the main islands."
+    },
+    "SX": {
+      "zh": "荷属圣马丁占据圣马丁岛南部，是荷兰王国的自治构成国，首府菲利普斯堡。北部由法国管辖。",
+      "en": "Sint Maarten occupies the southern part of Saint Martin island. It is an autonomous constituent country of the Kingdom of the Netherlands, centered on Philipsburg; the north is French-administered."
+    },
+    "TC": {
+      "zh": "特克斯和凯科斯群岛位于巴哈马群岛东南，是英国海外领地；行政中心科伯恩城位于大特克岛。",
+      "en": "The Turks and Caicos Islands are a British overseas territory southeast of the Bahamas. Cockburn Town on Grand Turk is the administrative center."
+    },
+    "TO": {
+      "zh": "汤加是南太平洋的君主国，首都努库阿洛法位于汤加塔布岛，此外还包括瓦瓦乌、哈派等群岛。",
+      "en": "Tonga is a South Pacific monarchy, with Nuku'alofa on Tongatapu as its capital. Its islands also include the Vava'u and Ha'apai groups."
+    },
+    "TV": {
+      "zh": "图瓦卢由南太平洋上九座低地岛屿和环礁组成，首都为富纳富提。其地势低平，面对海平面变化带来的挑战。",
+      "en": "Tuvalu consists of nine low-lying islands and atolls in the South Pacific, with Funafuti as its capital. Its low elevation leaves it exposed to rising sea levels."
+    },
+    "VC": {
+      "zh": "圣文森特与格林纳丁斯北部岛屿组成加勒比海国家，首都金斯敦位于圣文森特岛。",
+      "en": "Saint Vincent and the northern Grenadines form a Caribbean state, with Kingstown on Saint Vincent as its capital."
+    },
+    "VG": {
+      "zh": "英属维尔京群岛位于波多黎各以东，行政中心罗德城位于托尔托拉岛。群岛作为英国海外领地设有本地政府。",
+      "en": "The British Virgin Islands lie east of Puerto Rico, with Road Town on Tortola as the administrative center. The British overseas territory has its own local government."
+    },
+    "VI": {
+      "zh": "美属维尔京群岛以圣托马斯、圣约翰和圣克罗伊等岛屿构成，首府夏洛特阿马利亚在圣托马斯。",
+      "en": "The U.S. Virgin Islands include Saint Thomas, Saint John and Saint Croix. Charlotte Amalie on Saint Thomas is the territory's capital."
+    },
+    "VU": {
+      "zh": "瓦努阿图的岛链位于西南太平洋，首都维拉港设在埃法特岛。各岛分属多个行政省份。",
+      "en": "Vanuatu is a southwest Pacific island chain. Port Vila, its capital, is on Efate, and the islands span several provinces."
+    },
+    "WF": {
+      "zh": "法国海外集体瓦利斯和富图纳由相隔较远的瓦利斯岛群和富图纳、阿洛菲组成。行政中心马塔乌图位于瓦利斯岛。",
+      "en": "The French overseas collectivity of Wallis and Futuna comprises the distant Wallis group and the islands of Futuna and Alofi. Its administrative center, Mata Utu, is on Wallis."
+    },
+    "WS": {
+      "zh": "萨摩亚独立国位于萨摩亚群岛西部，以乌波卢岛的阿皮亚为首都，萨瓦伊岛也是其主要组成部分。",
+      "en": "The independent state of Samoa occupies the western Samoa islands, with Apia on Upolu as its capital and Savai'i as its other major island."
+    },
     "ABK": {
       "zh": "苏呼米沿海的度假生意依赖入境旅客与跨境支付，内陆社区仍需要稳定供电和通行。当地预算与俄罗斯的往来联系很深，外来投资扩大时，本地居民也关心土地和住房由谁支配。",
       "en": "Coastal resorts around Sukhumi depend on visitors and cross-border payments, while inland communities need reliable power and transport. The budget is closely tied to Russia, and rising outside investment brings questions about local control of land and housing."
@@ -1030,6 +1182,158 @@
     }
   },
   "openingBios": {
+    "AG": {
+      "zh": "布朗担任安提瓜和巴布达总理，主持该国议会政府。",
+      "en": "Gaston Browne serves as prime minister of Antigua and Barbuda and heads its parliamentary government."
+    },
+    "AI": {
+      "zh": "科拉·理查森-霍奇在2025年换届后担任安圭拉总理，主持领地政府。",
+      "en": "Cora Mae Richardson-Hodge became Anguilla's premier after the 2025 change of government and leads the territory's local administration."
+    },
+    "AS": {
+      "zh": "普拉阿利伊·尼科劳·普拉于2025年就任美属萨摩亚总督，主管本地行政机关。",
+      "en": "Pulaali'i Nikolao Pula took office as governor of American Samoa in 2025 and leads its territorial executive."
+    },
+    "AW": {
+      "zh": "迈克·埃曼在2025年回任阿鲁巴总理，主持构成国政府。",
+      "en": "Mike Eman returned to the office of prime minister of Aruba in 2025, heading its constituent-country government."
+    },
+    "BB": {
+      "zh": "米娅·莫特利是巴巴多斯总理，在共和国体制下主持内阁。",
+      "en": "Mia Amor Mottley is the prime minister of Barbados and leads its cabinet under the republican constitution."
+    },
+    "BL": {
+      "zh": "格扎维埃·莱代于2022年4月3日当选圣巴泰勒米领地议会主席，任期五年，负责领地行政工作。",
+      "en": "Xavier Lédée was elected president of the Territorial Council of Saint Barthélemy on April 3, 2022, for a five-year term. He leads the collectivity's executive administration."
+    },
+    "BM": {
+      "zh": "戴维·伯特在2025年的选举后继续担任百慕大总理，领导领地行政工作。",
+      "en": "E. David Burt continued as premier of Bermuda after the 2025 election and directs the territory's domestic administration."
+    },
+    "CK": {
+      "zh": "马克·布朗担任库克群岛总理并主持政府；群岛拥有自己的议会和行政机构。",
+      "en": "Mark Brown serves as prime minister and heads the Cook Islands government, which has its own parliament and administration."
+    },
+    "CW": {
+      "zh": "吉尔马·皮萨斯担任库拉索总理，领导其本地内阁。",
+      "en": "Gilmar Pisas serves as prime minister of Curaçao and leads the constituent country's cabinet."
+    },
+    "DM": {
+      "zh": "罗斯福·斯凯里特担任多米尼克总理，是议会政府首脑。",
+      "en": "Roosevelt Skerrit is the prime minister of Dominica and heads its parliamentary government."
+    },
+    "FJ": {
+      "zh": "西蒂韦尼·拉布卡担任斐济总理，并代表该国参加2025年太平洋岛国论坛领导人会议。",
+      "en": "Sitiveni Rabuka serves as prime minister of Fiji and represented the country at the 2025 Pacific Islands Forum leaders' meeting."
+    },
+    "FM": {
+      "zh": "韦斯利·西米纳是密克罗尼西亚联邦总统，负责联邦层面的行政事务。",
+      "en": "Wesley Simina serves as president of the Federated States of Micronesia and heads the federal executive."
+    },
+    "GD": {
+      "zh": "迪肯·米切尔担任格林纳达总理；内阁负责国家行政工作。",
+      "en": "Dickon Mitchell serves as prime minister of Grenada and heads its cabinet."
+    },
+    "GU": {
+      "zh": "卢尔德斯·莱昂·格雷罗担任关岛总督，主持领地行政机关。",
+      "en": "Lourdes Leon Guerrero serves as governor of Guam and directs the territorial executive."
+    },
+    "KI": {
+      "zh": "塔内蒂·马茂担任基里巴斯总统，同时承担国家元首和政府首脑职务。",
+      "en": "Taneti Maamau serves as president of Kiribati, combining the roles of head of state and head of government."
+    },
+    "KN": {
+      "zh": "特伦斯·德鲁领导圣基茨和尼维斯联邦政府，负责联邦层面的政策。",
+      "en": "Terrance Drew leads the federal government of Saint Kitts and Nevis and is responsible for federal policy."
+    },
+    "KY": {
+      "zh": "安德烈·埃班克斯在2025年出任开曼群岛总理，主持领地政府。",
+      "en": "André Ebanks became premier of the Cayman Islands in 2025 and leads its local government."
+    },
+    "LC": {
+      "zh": "菲利普·皮埃尔在2025年12月再次宣誓就任圣卢西亚总理。",
+      "en": "Philip J. Pierre was sworn in again as prime minister of Saint Lucia in December 2025."
+    },
+    "MF": {
+      "zh": "路易斯·穆辛顿担任法属圣马丁领地议会主席，负责本地集体行政事务。",
+      "en": "Louis Mussington serves as president of the Territorial Council of French Saint Martin, leading its local collectivity administration."
+    },
+    "MH": {
+      "zh": "希尔达·海因任马绍尔群岛总统，领导该国行政机关。",
+      "en": "Hilda C. Heine serves as president of the Marshall Islands and heads its national executive."
+    },
+    "MP": {
+      "zh": "戴维·阿帕唐于2025年7月接任北马里亚纳群岛总督。",
+      "en": "David M. Apatang succeeded to the governorship of the Northern Mariana Islands in July 2025."
+    },
+    "MS": {
+      "zh": "鲁本·米德担任蒙特塞拉特总理，主持领地本地政府。",
+      "en": "Reuben Meade serves as premier of Montserrat and heads the territory's local government."
+    },
+    "NC": {
+      "zh": "阿尔西德·蓬加于2025年1月当选新喀里多尼亚政府主席。",
+      "en": "Alcide Ponga was elected president of the Government of New Caledonia in January 2025."
+    },
+    "NR": {
+      "zh": "戴维·阿迪昂于2025年10月14日连任瑙鲁总统。总统同时担任国家元首和政府首脑。",
+      "en": "David Adeang was re-elected president of Nauru on October 14, 2025. The president serves as both head of state and head of government."
+    },
+    "NU": {
+      "zh": "道尔顿·塔格拉吉担任纽埃总理，主持岛内政府和行政事务。",
+      "en": "Dalton Tagelagi serves as premier of Niue and directs the island's government and administration."
+    },
+    "PF": {
+      "zh": "莫埃泰·布罗瑟森是法属波利尼西亚主席，领导自治政府。",
+      "en": "Moetai Brotherson serves as president of French Polynesia and heads its autonomous government."
+    },
+    "PW": {
+      "zh": "小苏兰格尔·惠普斯担任帕劳总统，领导共和国行政机关。",
+      "en": "Surangel S. Whipps Jr. serves as president of Palau and heads the republic's executive."
+    },
+    "SB": {
+      "zh": "杰里迈亚·马内莱担任所罗门群岛总理，并在2025年于霍尼亚拉接待太平洋岛国论坛各国领导人。",
+      "en": "Jeremiah Manele serves as prime minister of the Solomon Islands and hosted Pacific Islands Forum leaders in Honiara in 2025."
+    },
+    "SX": {
+      "zh": "吕克·梅尔塞利纳担任荷属圣马丁总理，主管构成国政府。",
+      "en": "Luc Mercelina serves as prime minister of Sint Maarten and leads its constituent-country government."
+    },
+    "TC": {
+      "zh": "查尔斯·华盛顿·米西克担任特克斯和凯科斯群岛总理，主持领地内阁。",
+      "en": "Charles Washington Misick serves as premier of the Turks and Caicos Islands and leads its territorial cabinet."
+    },
+    "TO": {
+      "zh": "法卡法努阿勋爵于2025年12月18日受任汤加第20任首相。",
+      "en": "Lord Fakafanua was appointed Tonga's twentieth prime minister on December 18, 2025."
+    },
+    "TV": {
+      "zh": "费莱蒂·特奥于2024年2月26日由议会选举出任图瓦卢总理，负责领导政府。",
+      "en": "Feleti Teo was chosen prime minister by Tuvalu's parliament on February 26, 2024, and leads the government."
+    },
+    "VC": {
+      "zh": "戈德温·弗赖迪在2025年11月选举后就任圣文森特和格林纳丁斯总理。",
+      "en": "Godwin Friday assumed office as prime minister of Saint Vincent and the Grenadines following the November 2025 election."
+    },
+    "VG": {
+      "zh": "纳塔利奥·惠特利担任英属维尔京群岛总理，并主持领地行政工作。",
+      "en": "Natalio D. Wheatley serves as premier of the British Virgin Islands and heads its territorial administration."
+    },
+    "VI": {
+      "zh": "小阿尔伯特·布赖恩担任美属维尔京群岛总督，负责领地行政机构。",
+      "en": "Albert Bryan Jr. serves as governor of the U.S. Virgin Islands and directs its territorial executive."
+    },
+    "VU": {
+      "zh": "乔塔姆·纳帕特在2025年出任瓦努阿图总理，领导议会政府。",
+      "en": "Jotham Napat became prime minister of Vanuatu in 2025 and heads its parliamentary government."
+    },
+    "WF": {
+      "zh": "穆尼波埃塞·穆利阿卡阿卡担任领地议会主席，在2025年11月领地预算会议上履行本地代表机构职务。",
+      "en": "Munipoese Muli'aka'aka serves as president of the Territorial Assembly and carried out his local representative role at the November 2025 budget session."
+    },
+    "WS": {
+      "zh": "拉乌利·莱乌阿泰阿·施密特于2025年9月就任萨摩亚总理。",
+      "en": "Laauli Leuatea Schmidt became prime minister of Samoa in September 2025."
+    },
     "ABK": {
       "zh": "贡巴曾主管文化事务，后任副总统，并在2025年总统决选中胜出。他要协调前一届政府留下的对俄项目，也要回应本地社会对投资条件的争议。",
       "en": "Gunba previously oversaw cultural affairs and served as vice president before winning the 2025 runoff. He inherits projects involving Russia and domestic disagreements over the terms of investment."
@@ -4628,6 +4932,44 @@
     ]
   },
   "countryNameZh": {
+    "AG": "安提瓜和巴布达",
+    "AI": "安圭拉",
+    "AS": "美属萨摩亚",
+    "AW": "阿鲁巴",
+    "BB": "巴巴多斯",
+    "BL": "圣巴泰勒米",
+    "BM": "百慕大",
+    "CK": "库克群岛",
+    "CW": "库拉索",
+    "DM": "多米尼克",
+    "FJ": "斐济",
+    "FM": "密克罗尼西亚联邦",
+    "GD": "格林纳达",
+    "GU": "关岛",
+    "KI": "基里巴斯",
+    "KN": "圣基茨和尼维斯",
+    "KY": "开曼群岛",
+    "LC": "圣卢西亚",
+    "MF": "法属圣马丁",
+    "MH": "马绍尔群岛",
+    "MP": "北马里亚纳群岛",
+    "MS": "蒙特塞拉特",
+    "NC": "新喀里多尼亚",
+    "NR": "瑙鲁",
+    "NU": "纽埃",
+    "PF": "法属波利尼西亚",
+    "PW": "帕劳",
+    "SB": "所罗门群岛",
+    "SX": "荷属圣马丁",
+    "TC": "特克斯和凯科斯群岛",
+    "TO": "汤加",
+    "TV": "图瓦卢",
+    "VC": "圣文森特和格林纳丁斯",
+    "VG": "英属维尔京群岛",
+    "VI": "美属维尔京群岛",
+    "VU": "瓦努阿图",
+    "WF": "瓦利斯和富图纳",
+    "WS": "萨摩亚",
     "GE": "格鲁吉亚",
     "GF": "法属圭亚那",
     "GP": "瓜德罗普",

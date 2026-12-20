@@ -49,6 +49,34 @@ def _scenario(tmp_path, scenario_id, *, ids, owners):
     return directory
 
 
+@pytest.mark.parametrize(("scenario", "expected_quality", "expected_source"), [
+    ("hoi4_1936", {"direct_country_copy": 1, "manual_reviewed": 2},
+     {"direct_active_owner": 1, "manual_rule": 2}),
+    ("tno_1962", {"direct_country_copy": 1, "approx_existing_geometry": 2},
+     {"direct_active_owner": 1, "scenario_generated": 2}),
+])
+def test_recovery_counts_active_leaves_and_keeps_prior_evidence(scenario, expected_quality, expected_source):
+    summary = {"quality_counts": {"retired": 200}, "synthetic_count": 15}
+    countries = {
+        "A": {"source": "direct_active_owner", "quality": "direct_country_copy"},
+        "B": {"source": "scenario_generated", "quality": "approx_existing_geometry", "synthetic_owner": True},
+    }
+    stats = {"A": {"feature_count": 30}, "B": {"quality_breakdown": {"manual_reviewed": 4}}}
+    owners = {"mainland": "A", "west": "B", "east": "B"}
+    changes = {key: {"quality": "manual_reviewed", "source": "manual_rule"}
+               for key in ["retired", "west", "east"]}
+    for _ in range(2):
+        subject.recount_parcel_sources(scenario, summary, stats, countries, owners, changes)
+        assert summary["quality_counts"] == expected_quality
+        assert summary["source_counts"] == expected_source
+        assert summary["manual_reviewed_feature_count"] == expected_quality.get("manual_reviewed", 0)
+        assert summary["approximate_count"] == expected_quality.get("approx_existing_geometry", 0)
+        assert summary["synthetic_owner_feature_count"] == summary["synthetic_count"] == 2
+        assert stats["A"]["feature_count"] == 1
+        assert sum(stats["B"]["quality_breakdown"].values()) == stats["B"]["feature_count"] == 2
+        assert changes["retired"]["source"] == "manual_rule"
+
+
 def test_blank_base_refresh_keeps_empty_assignments_and_counts_runtime(tmp_path, monkeypatch):
     directory = _scenario(tmp_path, "blank_base", ids=["a", "b"], owners={})
     calls = []
@@ -62,6 +90,22 @@ def test_blank_base_refresh_keeps_empty_assignments_and_counts_runtime(tmp_path,
     assert subject.load_json(directory / "owners.by_feature.json")["owners"] == {}
     with pytest.raises(ValueError, match="ownerless"):
         subject.refresh_scenario(directory, {"c": {}})
+
+
+def test_refresh_retains_only_declared_reviewed_island_buckets(tmp_path, monkeypatch):
+    directory = _scenario(tmp_path, "hoi4_1936", ids=["island"], owners={})
+    _write(directory / "strategic_values.by_feature.json", {
+        "bucket_by_feature": {"island": "s7"}, "buckets": {"s7": {}, "s8": {}}
+    })
+    monkeypatch.setattr(subject, "apply_safe_scenario_contract_repairs", lambda *a, **kw: [])
+    record = {"owner": "NOR", "controller": "NOR", "cores": ["NOR"], "bucket_id": "s8"}
+    with pytest.raises(ValueError, match="Unverified strategic bucket"):
+        subject.refresh_scenario(directory, {"island": record})
+    record["bucket_id"] = "s7"
+    subject.refresh_scenario(directory, {"island": record})
+    published = subject.load_json(directory / "strategic_values.by_feature.json")
+    assert published["bucket_by_feature"] == {"island": "s7"}
+    assert set(published["buckets"]) == {"s7", "s8"}
 
 
 def test_refresh_copies_parent_strategic_bucket(tmp_path, monkeypatch):

@@ -13,10 +13,10 @@
     },
     {
       "country_code": "AE",
-      "host_feature_id": "ARE-349__SPLIT_ABU_DHABI_CITY",
+      "host_feature_id": "AE_PRIMARY_GAP_4",
       "urban_match_id": "",
-      "lon": 54.433609419711146,
-      "lat": 24.533351824984454,
+      "lon": 54.39696,
+      "lat": 24.45118,
       "population": 1807000,
       "base_tier": "major",
       "source": "merged",
@@ -32,12 +32,7 @@
       "capital_kind": "country_capital",
       "resolution_method": "reviewed_capital",
       "confidence": "high",
-      "candidate_count": 1,
-      "source_coordinates": [
-        54.39696,
-        24.45118
-      ],
-      "coordinate_adjustment": "simplified_coastline"
+      "candidate_count": 1
     },
     {
       "country_code": "YE",
@@ -810,7 +805,7 @@
     },
     {
       "country_code": "ID",
-      "host_feature_id": "ID_ADM1_65028918B30993740608215",
+      "host_feature_id": "ID_ADM1_65028918B30993740608215__SPLIT_MAINLAND",
       "urban_match_id": "",
       "lon": 114.59075,
       "lat": -3.31987,
@@ -1137,7 +1132,7 @@
     },
     {
       "country_code": "ID",
-      "host_feature_id": "ID_ADM1_65028918B17554737605304",
+      "host_feature_id": "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR",
       "urban_match_id": "",
       "lon": 119.43194,
       "lat": -5.14861,
@@ -1494,7 +1489,7 @@
       "base_tier": "major",
       "population": 2174000,
       "country_code": "CU",
-      "host_feature_id": "CU",
+      "host_feature_id": "CU__SPLIT_HAVANA",
       "urban_match_id": "",
       "lon": -82.38304,
       "lat": 23.13302,
@@ -1924,7 +1919,7 @@
     },
     {
       "country_code": "FK",
-      "host_feature_id": "FK",
+      "host_feature_id": "FK__SPLIT_EAST_FALKLAND",
       "urban_match_id": "",
       "lon": -57.849968,
       "lat": -51.700011,
@@ -2429,7 +2424,7 @@
       "base_tier": "regional",
       "population": 14798,
       "country_code": "GL",
-      "host_feature_id": "GL",
+      "host_feature_id": "GL__SPLIT_GREENLAND_MAINLAND",
       "urban_match_id": "",
       "lon": -51.71990070766818,
       "lat": 64.206811848944,
@@ -2608,8 +2603,8 @@
       "country_code": "HK",
       "host_feature_id": "HK_ADM1_HKG-5154",
       "urban_match_id": "",
-      "lon": 114.17109072836105,
-      "lat": 22.274587651474373,
+      "lon": 114.17469,
+      "lat": 22.27832,
       "population": 7396076,
       "base_tier": "major",
       "source": "merged",
@@ -2625,12 +2620,7 @@
       "capital_kind": "country_capital",
       "resolution_method": "reviewed_capital",
       "confidence": "high",
-      "candidate_count": 1,
-      "source_coordinates": [
-        114.17469,
-        22.27832
-      ],
-      "coordinate_adjustment": "simplified_coastline"
+      "candidate_count": 1
     },
     {
       "country_code": "NL",
@@ -3214,7 +3204,7 @@
     },
     {
       "country_code": "JP",
-      "host_feature_id": "JPN-1860",
+      "host_feature_id": "JPN-1860__SPLIT_TOKYO",
       "urban_match_id": "",
       "lon": 139.69171,
       "lat": 35.6895,
@@ -4340,8 +4330,8 @@
       "country_code": "MO",
       "host_feature_id": "MO_ADMIN0_PASSTHROUGH",
       "urban_match_id": "",
-      "lon": 113.5332949338323,
-      "lat": 22.225872154719767,
+      "lon": 113.54611,
+      "lat": 22.20056,
       "population": 649335,
       "base_tier": "major",
       "source": "merged",
@@ -4357,12 +4347,7 @@
       "capital_kind": "country_capital",
       "resolution_method": "reviewed_capital",
       "confidence": "high",
-      "candidate_count": 1,
-      "source_coordinates": [
-        113.54611,
-        22.20056
-      ],
-      "coordinate_adjustment": "simplified_coastline"
+      "candidate_count": 1
     },
     {
       "country_code": "CN",
@@ -4463,7 +4448,7 @@
     },
     {
       "country_code": "ID",
-      "host_feature_id": "ID_ADM1_65028918B48178230554278",
+      "host_feature_id": "ID_ADM1_65028918B48178230554278__SPLIT_AMBON",
       "urban_match_id": "",
       "lon": 128.18475322313583,
       "lat": -3.6972229317618437,
@@ -5081,7 +5066,7 @@
     },
     {
       "country_code": "AU",
-      "host_feature_id": "AU_ADM1_AUS-2650",
+      "host_feature_id": "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_DARWIN_MAINLAND",
       "urban_match_id": "",
       "lon": 130.84258424211615,
       "lat": -12.44894776868381,
@@ -6404,7 +6389,7 @@
     },
     {
       "country_code": "SH",
-      "host_feature_id": "SH",
+      "host_feature_id": "SH__SPLIT_SAINT_HELENA",
       "urban_match_id": null,
       "lon": -5.71816,
       "lat": -15.92488,
@@ -6542,7 +6527,7 @@
     },
     {
       "country_code": "ID",
-      "host_feature_id": "ID_ADM1_65028918B37605681672150",
+      "host_feature_id": "ID_ADM1_65028918B37605681672150__SPLIT_MAINLAND",
       "urban_match_id": "",
       "lon": 98.66667,
       "lat": 3.58333,
@@ -7321,7 +7306,7 @@
     },
     {
       "country_code": "ID",
-      "host_feature_id": "ID_ADM1_65028918B84835514626455",
+      "host_feature_id": "ID_ADM1_65028918B84835514626455__SPLIT_MAINLAND",
       "urban_match_id": "",
       "lon": 134.06402,
       "lat": -0.86291,

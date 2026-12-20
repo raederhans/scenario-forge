@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "features": [
     {
-      "id": 8983,
+      "id": 8982,
       "type": "Feature",
       "properties": {
         "id": "PA_ADM1_PAN-1337__SPLIT_PCZ",
@@ -103,7 +103,7 @@
       }
     },
     {
-      "id": 8985,
+      "id": 8984,
       "type": "Feature",
       "properties": {
         "id": "PA_ADM1_PAN-1340__SPLIT_PCZ",

@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "features": [
     {
-      "id": 13565,
+      "id": 13530,
       "type": "Feature",
       "properties": {
         "id": "PAK-1108__SPLIT_BALUCHISTAN_STATES__SPLIT_PLAYA_HAMUN_I_MASHKEL",
@@ -239,7 +239,7 @@
       }
     },
     {
-      "id": 13566,
+      "id": 13531,
       "type": "Feature",
       "properties": {
         "id": "PAK-1108__SPLIT_BALUCHISTAN_STATES__SPLIT_PLAYA_HAMUN_I_LORA",
@@ -332,7 +332,7 @@
       }
     },
     {
-      "id": 13567,
+      "id": 13532,
       "type": "Feature",
       "properties": {
         "id": "PAK-1108__SPLIT_BALUCHISTAN_STATES__SPLIT_REST",

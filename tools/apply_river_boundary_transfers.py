@@ -261,7 +261,7 @@ def apply_face(topology, rows, shapes, a, b, face, adjacent, memberships, arc_us
 
 
 def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=None,
-                      groups=(), excluded=frozenset(), settings):
+                      groups=(), excluded=frozenset(), settings, assess_transfer=None):
     absolute = _absolute_topology(topology) if "transform" in topology else topology
     political = absolute["objects"]["political"]
     rows = political["geometries"]
@@ -285,12 +285,22 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
         for row in _geometries(obj):
             if "arcs" in row:
                 index_arcs(arc_users, row)
-    shapes = [polygonal(decode_political(absolute, row)[0]) for row in rows]
+    shapes = []
+    invalid_sources = set()
+    for index, row in enumerate(rows):
+        geometry, skipped_rings = decode_political(absolute, row)
+        if settings.get("require_valid_source") and (skipped_rings or not geometry.is_valid):
+            invalid_sources.add(index)
+        shapes.append(polygonal(geometry))
     named = [("", river) if hasattr(river, "geom_type") else river for river in rivers]
     lines = [line for _, line in named]
     river_tree = STRtree(lines)
     transfers = []
-    # 一对地块之间只按第一次的方向转移：河道穿过转出的面时，接收方会再切出一面还回来，来回不止。
+    # Unless the caller enforces a monotonically increasing objective, block
+    # reverse transfers across the same pair during this invocation.
+    allow_reverse = settings.get("allow_reverse_transfers", False)
+    if allow_reverse and assess_transfer is None:
+        raise ValueError("Reverse transfers require a monotonic assessment")
     moved = set()
     for _ in range(settings.get("max_passes", 20)):
         skipped = Counter()
@@ -298,7 +308,7 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
         tree = STRtree(shapes)
         candidates = sorted(set(map(int, tree.query(lines, predicate="intersects")[1])), key=ids.__getitem__)
         for a in candidates:
-            if ids[a] in excluded or FRAGMENT.search(ids[a]):
+            if a in invalid_sources or ids[a] in excluded or FRAGMENT.search(ids[a]):
                 continue
             source = shapes[a]
             hits = sorted(river_tree.query(source, predicate="intersects"))
@@ -323,7 +333,8 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
                 eligible = []
                 reason = "no_shared_edge"
                 for b in adjacent:
-                    if b == a or ids[b] in excluded or FRAGMENT.search(ids[b]) or (b, a) in moved:
+                    if (b == a or b in invalid_sources or ids[b] in excluded
+                            or FRAGMENT.search(ids[b]) or (not allow_reverse and (b, a) in moved)):
                         continue
                     # 接收方最多长到原来的 1 + max_receiver_growth 倍，避免小地块吞下大片对岸。
                     if area > settings.get("max_receiver_growth", 1.0) * area_km2(shapes[b]):
@@ -338,12 +349,13 @@ def transfer_topology(topology, rivers, *, owners=None, controllers=None, cores=
                     eligible.append((-length, ids[b], b))
                 for _, key, b in sorted(eligible):
                     try:
+                        assessment = assess_transfer(ids[a], key, shapes[a], shapes[b], face, water) if assess_transfer else {}
                         apply_face(absolute, rows, shapes, a, b, face, adjacent, memberships, arc_users)
                     except (ValueError, GEOSException) as exc:
                         reason = "geometry_overlay" if isinstance(exc, GEOSException) else str(exc)
                         continue
                     k = max(hits, key=lambda k: face.boundary.intersection(lines[k]).length)
-                    transfers.append({"from": ids[a], "to": key, "km2": area, "river": named[k][0]})
+                    transfers.append({"from": ids[a], "to": key, "km2": area, "river": named[k][0], **assessment})
                     moved.add((a, b))
                     tree = STRtree(shapes)
                     break

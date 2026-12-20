@@ -1,5 +1,5 @@
-import { resolveDataUrl } from "../data_base_url.js";
-import "../json_resource_decoder_shared.js";
+import { fetchOptionalJson } from "../data_loader/optional_json_resource.js";
+import { hasLimitedDeviceMemory } from "../runtime_resource_budget.js";
 export const POPULATION_LAYER_ID = "population_ghsl_2020_v1";
 export const POPULATION_DATA_VERSION = "ghsl-r2023a-e2020-v1";
 export const POPULATION_YEAR = 2020;
@@ -12,15 +12,7 @@ const detailIndexes = new WeakMap();
 const ROW_STATUSES = Object.freeze(["ok", "partial_coverage", "no_data", "invalid_geometry",
   "overlapping_geometry", "unestimated_scenario_land", "water_not_applicable"]);
 
-async function defaultFetchJson(url) {
-  const response = await fetch(resolveDataUrl(url));
-  if (!response.ok) throw new Error(`Population data request failed: ${response.status}`);
-  const decoder = globalThis.__scenarioForgeJsonResourceDecoderShared;
-  if (decoder.isExplicitGzipJsonUrl(url)) {
-    return (await decoder.decodeResponsePayload(response, { url, label: "population tile" })).payload;
-  }
-  return response.json();
-}
+const defaultFetchJson = (url) => fetchOptionalJson(url, { label: "Population data" });
 
 function requireCondition(condition, message) {
   if (!condition) throw new Error(`Invalid population data: ${message}`);
@@ -32,6 +24,42 @@ function frozenCopy(value) {
   if (value && typeof value === "object") return Object.freeze(Object.fromEntries(
     Object.entries(value).map(([key, child]) => [key, frozenCopy(child)])));
   return value;
+}
+
+// Native fetch returns a private JSON tree. Freeze it directly instead of
+// allocating a second set of rows and cell arrays. Injected data stays owned
+// by the caller and must still be copied before publication.
+function freezeOwned(value) {
+  if (value && typeof value === "object") {
+    if (Array.isArray(value)) {
+      for (const item of value) freezeOwned(item);
+    } else {
+      for (const item of Object.values(value)) freezeOwned(item);
+    }
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function loadCached(cache, key, limit, load) {
+  const entry = cache.get(key);
+  if (entry) {
+    cache.delete(key);
+    cache.set(key, entry);
+    return entry.request;
+  }
+  const added = { settled: false, request: Promise.resolve().then(load) };
+  cache.set(key, added);
+  added.request.then(() => {
+    added.settled = true;
+    if (cache.size <= limit) return;
+    // Never drop an in-flight promise, even when many tiles are requested.
+    for (const [id, item] of cache) {
+      if (item.settled) cache.delete(id);
+      if (cache.size <= limit) break;
+    }
+  }, () => cache.delete(key));
+  return added.request;
 }
 function assetUrl(value) {
   requireCondition(typeof value === "string" && value.length > 0
@@ -68,9 +96,8 @@ function validateManifest(manifest) {
   return manifest;
 }
 
-function normalizePayload(manifest, document, scenarioId, geometryVersion) {
+function normalizePayload(manifest, document, scenarioId, owned) {
   const scenario = manifest.scenarios[scenarioId];
-  requireCondition(!geometryVersion || scenario.geometry_version === geometryVersion, "requested geometry version mismatch");
   requireCondition(document?.schema_version === 1 && document.layer_id === POPULATION_LAYER_ID
     && document.data_version === POPULATION_DATA_VERSION && document.scenario_id === scenarioId
     && document.source_epoch === POPULATION_YEAR && document.geometry_version === scenario.geometry_version,
@@ -108,12 +135,17 @@ function normalizePayload(manifest, document, scenarioId, geometryVersion) {
         counts.unestimated += 1;
       } else counts.missing += 1;
     }
-    byFeatureId[id] = frozenCopy({ ...row, feature_id: id });
+    if (owned) {
+      row.feature_id = id;
+      byFeatureId[id] = freezeOwned(row);
+    } else {
+      byFeatureId[id] = frozenCopy({ ...row, feature_id: id });
+    }
   }
   return Object.freeze({ layerId: POPULATION_LAYER_ID, dataVersion: POPULATION_DATA_VERSION,
     scenarioId, geometryVersion: scenario.geometry_version, year: POPULATION_YEAR,
     byFeatureId: Object.freeze(byFeatureId), counts: Object.freeze(counts),
-    source: frozenCopy(manifest.source), raster: frozenCopy(manifest.raster || null),
+    source: manifest.source, raster: manifest.raster || null,
     areaMethod: String(manifest.provenance?.land_area_method || "Political geometry minus Natural Earth lake geometry"),
     partitionMethod: String(manifest.provenance?.partition_method || ""),
     sourceResolution: manifest.source.resolution_m,
@@ -130,17 +162,15 @@ export async function loadPopulationData({ scenarioId = "modern_world", geometry
     requestsByFetcher.set(fetchJson, cache);
     cache.manifest.catch(() => { if (requestsByFetcher.get(fetchJson) === cache) requestsByFetcher.delete(fetchJson); });
   }
-  const key = JSON.stringify([scenarioId, geometryVersion]);
-  if (!cache.payloads.has(key)) {
-    const request = cache.manifest.then(async (manifest) => normalizePayload(manifest,
-      await fetchJson(assetUrl(manifest.scenarios[scenarioId].features_url)), scenarioId, geometryVersion));
-    cache.payloads.set(key, request);
-    request.catch(() => { if (requestsByFetcher.get(fetchJson) === cache) requestsByFetcher.delete(fetchJson); });
-  }
-  return cache.payloads.get(key);
+  const manifest = await cache.manifest;
+  const scenario = manifest.scenarios[scenarioId];
+  requireCondition(!geometryVersion || scenario.geometry_version === geometryVersion, "requested geometry version mismatch");
+  return loadCached(cache.payloads, scenarioId, hasLimitedDeviceMemory() ? 1 : POPULATION_SCENARIO_IDS.length,
+    async () => normalizePayload(manifest, await fetchJson(assetUrl(scenario.features_url)),
+      scenarioId, fetchJson === defaultFetchJson));
 }
 
-export function normalizePopulationTile(raw) {
+function prepareTile(raw, owned) {
   requireCondition(raw?.schema_version === 1 && raw.layer_id === POPULATION_LAYER_ID && raw.data_version === POPULATION_DATA_VERSION
     && raw.source_epoch === POPULATION_YEAR && raw.crs === "ESRI:54009", "raster tile identity");
   requireCondition(Number.isInteger(raw.width) && raw.width > 0 && raw.width <= 4096
@@ -159,7 +189,11 @@ export function normalizePopulationTile(raw) {
       && cell[2] <= raw.cell_size_m * raw.cell_size_m / 1e6 + 1e-6, "raster count/covered-area cell");
     indices.add(cell[0]);
   }
-  return frozenCopy(raw);
+  return owned ? freezeOwned(raw) : frozenCopy(raw);
+}
+
+export function normalizePopulationTile(raw) {
+  return prepareTile(raw, false);
 }
 
 export async function loadPopulationRasterTile(url, { fetchJson = defaultFetchJson } = {}) {
@@ -167,15 +201,8 @@ export async function loadPopulationRasterTile(url, { fetchJson = defaultFetchJs
   const path = assetUrl(url);
   let cache = tilesByFetcher.get(fetchJson);
   if (!cache) { cache = new Map(); tilesByFetcher.set(fetchJson, cache); }
-  if (!cache.has(path)) {
-    const request = Promise.resolve().then(() => fetchJson(path)).then(normalizePopulationTile);
-    cache.set(path, request);
-    request.catch(() => { if (cache.get(path) === request) cache.delete(path); });
-    while (cache.size > 64) cache.delete(cache.keys().next().value);
-  }
-  const request = cache.get(path);
-  cache.delete(path); cache.set(path, request);
-  return request;
+  return loadCached(cache, path, hasLimitedDeviceMemory() ? 16 : 64,
+    async () => prepareTile(await fetchJson(path), fetchJson === defaultFetchJson));
 }
 
 export async function loadPopulationRasterTiles(raster, { detailTileIds = [], ...options } = {}) {

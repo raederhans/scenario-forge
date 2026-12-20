@@ -130,7 +130,7 @@ def expand_members(value, splits):
 def project_memberships(directory, splits):
     children = {fid for group in splits.values() for fid in group}
     files = ["district_groups.manual.json", "countries.json", "scenario_manual_overrides.json",
-             "scenario_mutations.json"]
+             "scenario_mutations.json", "special_zone_layers.json"]
     paths = [directory / name for name in files]
     if directory.name in (TNO, "rcw_1919"):
         paths.append(ROOT / "tools/district_specs" / (directory.name + ".json"))
@@ -138,6 +138,9 @@ def project_memberships(directory, splits):
         if not path.exists():
             continue
         doc = expand_members(read(path), splits)
+        if path.name == "special_zone_layers.json":
+            for layer in doc["layers"]:
+                layer["memberFeatureIds"] = sorted(set(layer["memberFeatureIds"]))
         if path.name == "district_groups.manual.json":
             for tag in doc["tags"].values():
                 for district in tag["districts"].values():

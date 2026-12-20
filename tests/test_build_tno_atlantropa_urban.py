@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from shapely.geometry import shape
+from shapely.geometry import Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 from tools.build_tno_atlantropa_urban import (
@@ -12,6 +12,7 @@ from tools.build_tno_atlantropa_urban import (
     DEFAULT_URBAN,
     load_inputs,
     polygon_parts,
+    refresh_overlays,
 )
 
 # Rounded output may move a vertex by ~6 m; allow that, nothing more.
@@ -37,6 +38,30 @@ class TnoAtlantropaUrbanTests(unittest.TestCase):
             self.assertEqual(props["country_owner_code"], "ATL")
             self.assertEqual(props["featurecla"], "Urban area")
             self.assertGreater(props["area_sqkm"], 0)
+
+    def test_refresh_clips_only_changed_host_and_preserves_ids(self):
+        host = box(3.0, 39.8, 3.10, 39.9)
+        layers = {"land": [("ATL", {}, host)], "shoal": [], "water": []}
+
+        def patch(feature_id, geometry):
+            return {"type": "Feature",
+                    "properties": {"id": feature_id, "country_owner_id": "ATL", "area_sqkm": 40},
+                    "geometry": mapping(geometry)}
+
+        intact = patch("UA_ATL_intact", box(3.005, 39.805, 3.03, 39.83))
+        previous = patch("UA_ATL_reviewed", box(3.04, 39.82, 3.12, 39.88))
+        collection = {"type": "FeatureCollection", "features": [intact, previous]}
+        revised, report = refresh_overlays(collection, layers, Polygon())
+        self.assertEqual(report["changed_ids"], ["UA_ATL_reviewed"])
+        self.assertEqual(revised["features"][0], intact)
+        refreshed = revised["features"][1]
+        self.assertEqual(refreshed["properties"]["id"], previous["properties"]["id"])
+        self.assertEqual(refreshed["properties"]["country_owner_id"], "ATL")
+        self.assertTrue(host.contains(shape(refreshed["geometry"])))
+        self.assertGreater(refreshed["properties"]["area_sqkm"], 0)
+        replay, replay_report = refresh_overlays(revised, layers, Polygon())
+        self.assertEqual(replay, revised)
+        self.assertEqual(replay_report["changed_ids"], [])
 
     def test_geometry_stays_on_new_land_of_its_host(self):
         blocked = unary_union([geometry for _, _, geometry in self.layers["shoal"] + self.layers["water"]])

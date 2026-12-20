@@ -1,10 +1,11 @@
+import { resolveFeatureRedirect } from "../feature_merge_migration.js";
 import { state as runtimeState } from "../state.js";
 import {
   buildCityLocalizationPatch,
   normalizeCityText,
 } from "../data_loader.js";
 import { applyScenarioChunkCityExternalEffectState } from "../state/actions/scenario_presentation_actions.js";
-import { copyLocalizationEntries, prepareLocalizationCandidate, isCityRevisionFromLocalizationPublication } from "../state/content_state.js";
+import { copyLocalizationEntries, prepareLocalizationCandidate, isCityRevisionFromLocalizationPublication, freezeAliasRegistrySnapshot, isImmutableAliasRegistrySnapshot } from "../state/content_state.js";
 const state = runtimeState;
 
 function getScenarioOverrideLocaleEntry(overrideEntry) {
@@ -206,36 +207,57 @@ function* buildScenarioGeoLocalization(target, { baseGeoLocales = target.baseGeo
   });
   const synchronizedNamePatch = yield* prepareScenarioCityNameSyncPatch({ baseGeoLocales, scenarioGeoPatch }, target);
   const geo = {};
-  const aliasToStableKey = {};
   for (const source of [baseGeoLocales, patch.geo, synchronizedNamePatch.geo, scenarioGeoPatch]) {
     yield* copyLocalizationEntries(geo, source);
   }
-  yield* copyLocalizationEntries(aliasToStableKey, baseAliasMap);
-  yield* remapScenarioMergedAliases(aliasToStableKey, target.activeScenarioManifest?.hierarchy_overrides);
-  yield* copyLocalizationEntries(aliasToStableKey, patch.aliasToStableKey);
+  const aliasToStableKey = getConfirmedScenarioAliases(target, baseAliasMap)
+    || (yield* prepareScenarioAliases(baseAliasMap, patch.aliasToStableKey, target.activeScenarioManifest?.hierarchy_overrides));
   return { geo, aliasToStableKey, synchronizedNamePatch };
 }
 
-// Scenario-scoped merges keep their members in the shared alias map; in this
-// scenario those aliases, and those of an earlier scoped merge merged again,
-// name the final merged feature. The shared map itself stays unprojected.
-function* remapScenarioMergedAliases(aliasToStableKey, overrides) {
-  const featureMerges = overrides?.feature_merges;
-  if (!featureMerges || typeof featureMerges !== "object") return;
+// Scenario-scoped merges keep member aliases in the shared table. Build
+// only their actual differences first so an unchanged immutable registry
+// can be reused directly and no partial projection can touch the base.
+function* prepareScenarioAliases(baseAliasMap, cityAliases, overrides) {
   const merged = new Map();
-  Object.entries(featureMerges).forEach(([mergedId, members]) => {
-    if (Array.isArray(members)) members.forEach((member) => merged.set(`id::${member}`, `id::${mergedId}`));
-  });
-  Object.entries(overrides.feature_redirects || {}).forEach(([source, mergedId]) => {
-    if (typeof mergedId === "string") merged.set(`id::${source}`, `id::${mergedId}`);
-  });
-  const aliases = Object.keys(aliasToStableKey);
-  for (let index = 0; index < aliases.length; index += 1) {
-    const alias = aliases[index];
-    const stableKey = aliasToStableKey[alias];
-    if (merged.has(stableKey)) aliasToStableKey[alias] = merged.get(stableKey);
+  const featureMerges = overrides?.feature_merges;
+  if (featureMerges && typeof featureMerges === "object") {
+    Object.entries(featureMerges).forEach(([mergedId, members]) => {
+      if (Array.isArray(members)) members.forEach((member) => merged.set(`id::${member}`, `id::${mergedId}`));
+    });
+  }
+  for (const source of Object.keys(overrides?.feature_redirects || {})) {
+    const target = resolveFeatureRedirect(source, overrides.feature_redirects);
+    if (target !== source) merged.set(`id::${source}`, `id::${target}`);
+  }
+  const changes = Object.create(null);
+  if (merged.size) {
+    const keys = Object.keys(baseAliasMap);
+    for (let index = 0; index < keys.length; index += 1) {
+      const key = keys[index];
+      const stableKey = baseAliasMap[key];
+      if (merged.has(stableKey) && merged.get(stableKey) !== stableKey) changes[key] = merged.get(stableKey);
+      if ((index + 1) % 512 === 0) yield;
+    }
+  }
+  // City aliases are the final source, including cases where they restore
+  // the original base value and cancel an earlier merge projection.
+  const keys = Object.keys(cityAliases || {});
+  for (let index = 0; index < keys.length; index += 1) {
+    const key = keys[index];
+    const value = cityAliases[key];
+    if (Object.hasOwn(baseAliasMap, key) && baseAliasMap[key] === value) delete changes[key];
+    else changes[key] = value;
     if ((index + 1) % 512 === 0) yield;
   }
+  const immutableBase = isImmutableAliasRegistrySnapshot(baseAliasMap);
+  if (immutableBase && Object.keys(changes).length === 0) return baseAliasMap;
+  const aliasToStableKey = {};
+  yield* copyLocalizationEntries(aliasToStableKey, baseAliasMap);
+  yield* copyLocalizationEntries(aliasToStableKey, changes);
+  // Unowned callers can still supply a mutable fixture or private table:
+  // preserve that API's ordinary independent dictionary semantics.
+  return immutableBase ? freezeAliasRegistrySnapshot(aliasToStableKey) : aliasToStableKey;
 }
 
 // The caller retains the live localization while this private snapshot is built.
@@ -275,6 +297,24 @@ function getLocalizationInputIdentity(target) {
 
 let confirmedLocalization = null;
 
+function getScenarioAliasInputs(target, baseAliasMap = target.baseGeoAliasToStableKey) {
+  return [
+    target.activeScenarioId, target.activeScenarioManifest?.hierarchy_overrides, baseAliasMap,
+    target.scenarioCityOverridesData, target.scenarioCityOverridesData?.cities,
+    target.scenarioCityOverridesData?.featureCollection,
+  ];
+}
+
+function getConfirmedScenarioAliases(target, baseAliasMap) {
+  const confirmed = confirmedLocalization;
+  const aliases = confirmed?.candidate.aliasToStableKey;
+  return aliases && isImmutableAliasRegistrySnapshot(aliases) && isImmutableAliasRegistrySnapshot(baseAliasMap)
+    && runtimeState.geoAliasToStableKey === aliases
+    && getScenarioAliasInputs(target, baseAliasMap).every((input, index) => input === confirmed.aliasInputs[index])
+    ? aliases : null;
+}
+
+
 function getConfirmedLocalization(inputs) {
   const confirmed = confirmedLocalization;
   return confirmed
@@ -292,7 +332,7 @@ function commitScenarioLocalization(cityOverridesPayload, geoLocalePatchPayload,
   applyScenarioGeoLocalization(candidate);
   confirmedLocalization = {
     inputs: getLocalizationInputIdentity(runtimeState), candidate,
-    locales: runtimeState.locales, cityLayerRevision: runtimeState.cityLayerRevision,
+    aliasInputs: getScenarioAliasInputs(runtimeState), locales: runtimeState.locales, cityLayerRevision: runtimeState.cityLayerRevision,
   };
 }
 

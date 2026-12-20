@@ -489,25 +489,157 @@
     "AT342": [
       "AT"
     ],
-    "AU_ADM1_AUS-2650": [
+    "AU_ADM1_AUS-2650__SPLIT_ALICE_SPRINGS": [
       "AU"
     ],
-    "AU_ADM1_AUS-2651": [
+    "AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_EAST_ARNHEM": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_GROOTE_EYLANDT": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_BARKLY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_BATHURST": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_DARWIN_MAINLAND": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_MELVILLE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2650__SPLIT_KATHERINE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_ALBANY_ESPERANCE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_BUNBURY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_EAST_PILBARA": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_GASCOYNE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_GOLDFIELDS": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_KIMBERLEY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_MID_WEST": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_PERTH": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_WEST_PILBARA": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2651__SPLIT_WHEATBELT": [
       "AU"
     ],
     "AU_ADM1_AUS-2653": [
       "AU"
     ],
-    "AU_ADM1_AUS-2654": [
+    "AU_ADM1_AUS-2654__SPLIT_CAPITAL": [
       "AU"
     ],
-    "AU_ADM1_AUS-2655": [
+    "AU_ADM1_AUS-2654__SPLIT_CENTRAL_WEST": [
       "AU"
     ],
-    "AU_ADM1_AUS-2656": [
+    "AU_ADM1_AUS-2654__SPLIT_FAR_WEST": [
       "AU"
     ],
-    "AU_ADM1_AUS-2657": [
+    "AU_ADM1_AUS-2654__SPLIT_HUNTER": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2654__SPLIT_MURRAY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2654__SPLIT_NEW_ENGLAND": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2654__SPLIT_NORTH_COAST": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2654__SPLIT_RIVERINA": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2654__SPLIT_SYDNEY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_ADELAIDE_MAINLAND": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_KANGAROO": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_BAROSSA": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_EYRE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_LIMESTONE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_MURRAY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2655__SPLIT_OUTBACK": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2656__SPLIT_BENDIGO": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2656__SPLIT_GIPPSLAND": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2656__SPLIT_HUME": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2656__SPLIT_MELBOURNE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2656__SPLIT_SOUTH_WEST": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_BRISBANE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_CAIRNS": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_CENTRAL_QLD": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_DARLING_DOWNS": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_FAR_NORTH": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_GOLD_COAST": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_MACKAY": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_OUTBACK_NORTH": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_OUTBACK_SOUTH": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_TOWNSVILLE": [
+      "AU"
+    ],
+    "AU_ADM1_AUS-2657__SPLIT_WIDE_BAY": [
       "AU"
     ],
     "AU_ADM1_AUS-2660": [
@@ -1086,6 +1218,579 @@
     "BJ_ADM1_BEN-2182": [
       "BJ"
     ],
+    "BL": [
+      "BL"
+    ],
+    "BLANK_SOURCE_NE_ABW-5150": [
+      "AW"
+    ],
+    "BLANK_SOURCE_NE_AIA-5114": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5115": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5116": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5117": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5118": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5119": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5120": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5121": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5122": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5123": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5124": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5125": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5126": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_AIA-5127": [
+      "AI"
+    ],
+    "BLANK_SOURCE_NE_ASM-4998": [
+      "AS"
+    ],
+    "BLANK_SOURCE_NE_ASM-5002": [
+      "AS"
+    ],
+    "BLANK_SOURCE_NE_ATG-5091": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5093": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5094": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5095": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5096": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5097": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_ATG-5098": [
+      "AG"
+    ],
+    "BLANK_SOURCE_NE_BMU-5134": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5135": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5136": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5137": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5138": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5139": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5140": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5141": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5142": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5143": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BMU-5144": [
+      "BM"
+    ],
+    "BLANK_SOURCE_NE_BRB-1989": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1990": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1991": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1992": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1993": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1994": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1995": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1996": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1997": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1998": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_BRB-1999": [
+      "BB"
+    ],
+    "BLANK_SOURCE_NE_COK-4953": [
+      "CK"
+    ],
+    "BLANK_SOURCE_NE_CUW-5151": [
+      "CW"
+    ],
+    "BLANK_SOURCE_NE_CYM+00?": [
+      "KY"
+    ],
+    "BLANK_SOURCE_NE_DMA-1432": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1433": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1434": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1435": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1436": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1437": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1438": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1439": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1440": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_DMA-1441": [
+      "DM"
+    ],
+    "BLANK_SOURCE_NE_FJI-2617": [
+      "FJ"
+    ],
+    "BLANK_SOURCE_NE_FJI-2618": [
+      "FJ"
+    ],
+    "BLANK_SOURCE_NE_FJI-2619": [
+      "FJ"
+    ],
+    "BLANK_SOURCE_NE_FJI-2620": [
+      "FJ"
+    ],
+    "BLANK_SOURCE_NE_FSM-4941": [
+      "FM"
+    ],
+    "BLANK_SOURCE_NE_FSM-4943": [
+      "FM"
+    ],
+    "BLANK_SOURCE_NE_FSM-4944": [
+      "FM"
+    ],
+    "BLANK_SOURCE_NE_GRD-5070": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GRD-5071": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GRD-5072": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GRD-5073": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GRD-5074": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GRD-5075": [
+      "GD"
+    ],
+    "BLANK_SOURCE_NE_GUM+00?": [
+      "GU"
+    ],
+    "BLANK_SOURCE_NE_KIR+00?": [
+      "KI"
+    ],
+    "BLANK_SOURCE_NE_KIR+00?__GILBERT": [
+      "KI"
+    ],
+    "BLANK_SOURCE_NE_KNA-5099": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5100": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5101": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5102": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5103": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5104": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5105": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5106": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5107": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5108": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5109": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5110": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5111": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_KNA-5112": [
+      "KN"
+    ],
+    "BLANK_SOURCE_NE_LCA-5076": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5077": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5078": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5079": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5080": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5081": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5082": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5083": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5084": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5085": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_LCA-5086": [
+      "LC"
+    ],
+    "BLANK_SOURCE_NE_MAF-5145": [
+      "MF"
+    ],
+    "BLANK_SOURCE_NE_MHL-4968": [
+      "MH"
+    ],
+    "BLANK_SOURCE_NE_MHL-4969": [
+      "MH"
+    ],
+    "BLANK_SOURCE_NE_MNP-4937": [
+      "MP"
+    ],
+    "BLANK_SOURCE_NE_MNP-4938": [
+      "MP"
+    ],
+    "BLANK_SOURCE_NE_MNP-4939": [
+      "MP"
+    ],
+    "BLANK_SOURCE_NE_MNP-4940": [
+      "MP"
+    ],
+    "BLANK_SOURCE_NE_MSR-5087": [
+      "MS"
+    ],
+    "BLANK_SOURCE_NE_MSR-5088": [
+      "MS"
+    ],
+    "BLANK_SOURCE_NE_MSR-5089": [
+      "MS"
+    ],
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_LIFOU": [
+      "NC"
+    ],
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_MARE": [
+      "NC"
+    ],
+    "BLANK_SOURCE_NE_NCL-1258__SPLIT_OUVEA": [
+      "NC"
+    ],
+    "BLANK_SOURCE_NE_NCL-1259": [
+      "NC"
+    ],
+    "BLANK_SOURCE_NE_NCL-559": [
+      "NC"
+    ],
+    "BLANK_SOURCE_NE_NIU-5481": [
+      "NU"
+    ],
+    "BLANK_SOURCE_NE_PLW-5244": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5245": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5249": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5250": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5251": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5252": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5253": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5254": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5255": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5256": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PLW-5257": [
+      "PW"
+    ],
+    "BLANK_SOURCE_NE_PYF-4963": [
+      "PF"
+    ],
+    "BLANK_SOURCE_NE_PYF-4964": [
+      "PF"
+    ],
+    "BLANK_SOURCE_NE_PYF-4965": [
+      "PF"
+    ],
+    "BLANK_SOURCE_NE_PYF-4967": [
+      "PF"
+    ],
+    "BLANK_SOURCE_NE_SLB-1260": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-1261": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-1262": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-1263": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-1264": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-1934": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_KOLOMBANGARA": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_NEW_GEORGIA": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_RENDOVA": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_SHORTLAND_TREASURY": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_VANGUNU": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3507__SPLIT_VELLA_LAVELLA": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3508": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-3509": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SLB-5130": [
+      "SB"
+    ],
+    "BLANK_SOURCE_NE_SXM-5146": [
+      "SX"
+    ],
+    "BLANK_SOURCE_NE_TCA-5003": [
+      "TC"
+    ],
+    "BLANK_SOURCE_NE_TCA-5004": [
+      "TC"
+    ],
+    "BLANK_SOURCE_NE_TCA-5005": [
+      "TC"
+    ],
+    "BLANK_SOURCE_NE_TCA-5006": [
+      "TC"
+    ],
+    "BLANK_SOURCE_NE_TCA-5007": [
+      "TC"
+    ],
+    "BLANK_SOURCE_NE_TON-4945": [
+      "TO"
+    ],
+    "BLANK_SOURCE_NE_TON-4946": [
+      "TO"
+    ],
+    "BLANK_SOURCE_NE_TON-4949": [
+      "TO"
+    ],
+    "BLANK_SOURCE_NE_VCT-5063": [
+      "VC"
+    ],
+    "BLANK_SOURCE_NE_VCT-5065": [
+      "VC"
+    ],
+    "BLANK_SOURCE_NE_VCT-5066": [
+      "VC"
+    ],
+    "BLANK_SOURCE_NE_VCT-5067": [
+      "VC"
+    ],
+    "BLANK_SOURCE_NE_VCT-5068": [
+      "VC"
+    ],
+    "BLANK_SOURCE_NE_VGB+00?": [
+      "VG"
+    ],
+    "BLANK_SOURCE_NE_VIR-4868": [
+      "VI"
+    ],
+    "BLANK_SOURCE_NE_VIR-4869": [
+      "VI"
+    ],
+    "BLANK_SOURCE_NE_VIR-4870": [
+      "VI"
+    ],
+    "BLANK_SOURCE_NE_VUT-560": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-561": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_ANEITYUM": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_ERROMANGO": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-562__SPLIT_TANNA": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-563__SPLIT_AMBRYM": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-563__SPLIT_MALEKULA": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_AMBAE": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_MAEWO": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-564__SPLIT_PENTECOST": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-565__SPLIT_EFATE": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_VUT-565__SPLIT_EPI": [
+      "VU"
+    ],
+    "BLANK_SOURCE_NE_WLF-4995": [
+      "WF"
+    ],
+    "BLANK_SOURCE_NE_WLF-4996": [
+      "WF"
+    ],
+    "BLANK_SOURCE_NE_WLF-4997": [
+      "WF"
+    ],
+    "BLANK_SOURCE_NE_WSM-4984": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4985": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4986": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4987": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4988": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4989": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4990": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4991": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4992": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4993": [
+      "WS"
+    ],
+    "BLANK_SOURCE_NE_WSM-4994": [
+      "WS"
+    ],
     "BN_ADM1_BRN-1181": [
       "BN"
     ],
@@ -1137,16 +1842,64 @@
     "BR_ADM1_BRA-576": [
       "BR"
     ],
-    "BR_ADM1_BRA-592": [
+    "BR_ADM1_BRA-592__SPLIT_LABREA": [
       "BR"
     ],
-    "BR_ADM1_BRA-593": [
+    "BR_ADM1_BRA-592__SPLIT_MANAUS": [
       "BR"
     ],
-    "BR_ADM1_BRA-594": [
+    "BR_ADM1_BRA-592__SPLIT_PARINTINS": [
       "BR"
     ],
-    "BR_ADM1_BRA-595": [
+    "BR_ADM1_BRA-592__SPLIT_TEFE": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-593__SPLIT_CAXIAS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-593__SPLIT_IMPERATRIZ": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-593__SPLIT_SANTA_INES": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-593__SPLIT_SAO_LUIS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_ALTAMIRA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BELEM": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_BREVES_INLAND": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_CAVIANA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_GURUPA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MARAJO": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MEXIANA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_MARABA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_REDENCAO": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-594__SPLIT_SANTAREM": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-595__SPLIT_JI_PARANA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-595__SPLIT_PORTO_VELHO": [
       "BR"
     ],
     "BR_ADM1_BRA-596": [
@@ -1158,7 +1911,31 @@
     "BR_ADM1_BRA-600": [
       "BR"
     ],
-    "BR_ADM1_BRA-601": [
+    "BR_ADM1_BRA-601__SPLIT_BELO_HORIZONTE": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_DIVINOPOLIS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_JUIZ_DE_FORA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_MONTES_CLAROS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_PATOS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_RIO_DOCE": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_SOUTH_MINAS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_TEOFILO_OTONI": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-601__SPLIT_TRIANGULO": [
       "BR"
     ],
     "BR_ADM1_BRA-602": [
@@ -1182,7 +1959,25 @@
     "BR_ADM1_BRA-623": [
       "BR"
     ],
-    "BR_ADM1_BRA-624": [
+    "BR_ADM1_BRA-624__SPLIT_BARREIRAS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_FEIRA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_ILHEUS": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_IRECE": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_JUAZEIRO": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_SALVADOR": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-624__SPLIT_VITORIA": [
       "BR"
     ],
     "BR_ADM1_BRA-625": [
@@ -1200,7 +1995,10 @@
     "BR_ADM1_BRA-629": [
       "BR"
     ],
-    "BR_ADM1_BRA-670": [
+    "BR_ADM1_BRA-670__SPLIT_BOA_VISTA": [
+      "BR"
+    ],
+    "BR_ADM1_BRA-670__SPLIT_RORAINOPOLIS": [
       "BR"
     ],
     "BR_ADM1_BRA-681": [
@@ -1479,6 +2277,15 @@
     "BZ_ADM1_BLZ-1356": [
       "BZ"
     ],
+    "CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": [
+      "IN"
+    ],
+    "CAPITAL_ISLAND_NE_ITA_5397_ISCHIA": [
+      "IT"
+    ],
+    "CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": [
+      "VN"
+    ],
     "CA_FED_10001": [
       "CA"
     ],
@@ -1515,7 +2322,10 @@
     "CA_FED_12001": [
       "CA"
     ],
-    "CA_FED_12002": [
+    "CA_FED_12002__SPLIT_CANSO": [
+      "CA"
+    ],
+    "CA_FED_12002__SPLIT_CAPE_BRETON": [
       "CA"
     ],
     "CA_FED_12004": [
@@ -1602,7 +2412,10 @@
     "CA_FED_24020": [
       "CA"
     ],
-    "CA_FED_24021": [
+    "CA_FED_24021__SPLIT_ANTICOSTI": [
+      "CA"
+    ],
+    "CA_FED_24021__SPLIT_COTE_NORD": [
       "CA"
     ],
     "CA_FED_24024": [
@@ -2097,7 +2910,10 @@
     "CA_FED_59018": [
       "CA"
     ],
-    "CA_FED_59021": [
+    "CA_FED_59021__SPLIT_POWELL_RIVER": [
+      "CA"
+    ],
+    "CA_FED_59021__SPLIT_VANCOUVER_NORTH": [
       "CA"
     ],
     "CA_FED_59022": [
@@ -2121,7 +2937,19 @@
     "CA_FED_59030": [
       "CA"
     ],
-    "CA_FED_59031": [
+    "CA_FED_59031__SPLIT_BANKS": [
+      "CA"
+    ],
+    "CA_FED_59031__SPLIT_GRAHAM": [
+      "CA"
+    ],
+    "CA_FED_59031__SPLIT_MORESBY": [
+      "CA"
+    ],
+    "CA_FED_59031__SPLIT_PRINCESS_ROYAL": [
+      "CA"
+    ],
+    "CA_FED_59031__SPLIT_SKEENA_MAINTERRITORY": [
       "CA"
     ],
     "CA_FED_59032": [
@@ -2154,10 +2982,193 @@
     "CA_FED_60001": [
       "CA"
     ],
-    "CA_FED_61001": [
+    "CA_FED_61001__SPLIT_BEHCHOKO": [
       "CA"
     ],
-    "CA_FED_62001": [
+    "CA_FED_61001__SPLIT_FORT_SIMPSON": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_FORT_SMITH": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_BANKS": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_BORDEN": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_EGLINTON": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_INUVIK_MAINLAND": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_MACKENZIE_KING": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_MELVILLE_WEST": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_PRINCE_PATRICK": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_INUVIK__SPLIT_VICTORIA_WEST": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_NORMAN_WELLS": [
+      "CA"
+    ],
+    "CA_FED_61001__SPLIT_YELLOWKNIFE": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_AXEL_HEIBERG": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_BAFFIN": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_BOOTHIA": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_DEVON": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_ELLESMERE": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KING_WILLIAM": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KITIKMEOT_MAINLAND": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_PRINCE_OF_WALES": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_STEFANSSON": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_COATS": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_KIVALLIQ_MAINLAND": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_VANSITTART_WHITE": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AIR_FORCE": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKIMISKI": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKPATOK": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AMUND_RINGNES": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BATHURST": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BELCHER": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BIG_ISLAND": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BORDEN_EAST": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYAM_MARTIN": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYLOT": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CAMERON": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_COBURG": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALL": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALLIS": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ELLEF_RINGNES": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_FOXE": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_GRAHAM": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_HUDSON_SOUTH": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_JENS_MUNK": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KILLINIQ": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KING_CHRISTIAN": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_LOUGHEED": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MANSEL": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MASSEY_VANIER": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MEIGHEN": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MELVILLE_EAST": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NORTH_KENT": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NOTTINGHAM": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_PRINCE_CHARLES": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_QIKIQTAALUK_MAINLAND": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RESOLUTION": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ROWLEY": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RUSSELL": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SALISBURY": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SOMERSET": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_WALES": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_SOUTHAMPTON": [
+      "CA"
+    ],
+    "CA_FED_62001__SPLIT_VICTORIA": [
       "CA"
     ],
     "CA_MRG_02a592f4a083": [
@@ -2574,7 +3585,28 @@
     "CL_ADM1_CHL-2691": [
       "CL"
     ],
-    "CL_ADM1_CHL-2692": [
+    "CL_ADM1_CHL-2692__SPLIT_CLARENCE": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_HOSTE": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_MADRE_DE_DIOS": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_MAGALLANES": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_NAVARINO": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_SANTA_INES": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_TIERRA_DEL_FUEGO": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2692__SPLIT_WELLINGTON": [
       "CL"
     ],
     "CL_ADM1_CHL-2693": [
@@ -2595,7 +3627,13 @@
     "CL_ADM1_CHL-2698": [
       "CL"
     ],
-    "CL_ADM1_CHL-2699": [
+    "CL_ADM1_CHL-2699__SPLIT_JUAN_FERNANDEZ": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2699__SPLIT_RAPA_NUI": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2699__SPLIT_VALPARAISO": [
       "CL"
     ],
     "CL_ADM1_CHL-2700": [
@@ -2610,7 +3648,10 @@
     "CL_ADM1_CHL-2703": [
       "CL"
     ],
-    "CL_ADM1_CHL-2704": [
+    "CL_ADM1_CHL-2704__SPLIT_CHILOE": [
+      "CL"
+    ],
+    "CL_ADM1_CHL-2704__SPLIT_LOS_LAGOS": [
       "CL"
     ],
     "CL_ADM1_CHL-2705": [
@@ -4210,9 +5251,6 @@
       "CN"
     ],
     "CN_CITY_17275852B34955312985722": [
-      "CN"
-    ],
-    "CN_CITY_17275852B34966799109471": [
       "CN"
     ],
     "CN_CITY_17275852B34982159967792": [
@@ -9204,7 +10242,10 @@
     "CO_ADM1_COL-1401": [
       "CO"
     ],
-    "CO_ADM1_COL-1402": [
+    "CO_ADM1_COL-1402__SPLIT_IBAGUE": [
+      "CO"
+    ],
+    "CO_ADM1_COL-1402__SPLIT_TOLIMA_REST": [
       "CO"
     ],
     "CO_ADM1_COL-1403": [
@@ -9228,7 +10269,10 @@
     "CO_ADM1_COL-1412": [
       "CO"
     ],
-    "CO_ADM1_COL-1413": [
+    "CO_ADM1_COL-1413__SPLIT_BOLIVAR_REST": [
+      "CO"
+    ],
+    "CO_ADM1_COL-1413__SPLIT_CARTAGENA": [
       "CO"
     ],
     "CO_ADM1_COL-1414": [
@@ -9288,7 +10332,52 @@
     "CR_ADM1_CRI-1334": [
       "CR"
     ],
-    "CU": [
+    "CU__SPLIT_ARTEMISA": [
+      "CU"
+    ],
+    "CU__SPLIT_CAMAGUEY": [
+      "CU"
+    ],
+    "CU__SPLIT_CIEGO_DE_AVILA": [
+      "CU"
+    ],
+    "CU__SPLIT_CIENFUEGOS": [
+      "CU"
+    ],
+    "CU__SPLIT_GRANMA": [
+      "CU"
+    ],
+    "CU__SPLIT_GUANTANAMO": [
+      "CU"
+    ],
+    "CU__SPLIT_HAVANA": [
+      "CU"
+    ],
+    "CU__SPLIT_HOLGUIN": [
+      "CU"
+    ],
+    "CU__SPLIT_ISLA_DE_LA_JUVENTUD": [
+      "CU"
+    ],
+    "CU__SPLIT_LAS_TUNAS": [
+      "CU"
+    ],
+    "CU__SPLIT_MATANZAS": [
+      "CU"
+    ],
+    "CU__SPLIT_MAYABEQUE": [
+      "CU"
+    ],
+    "CU__SPLIT_PINAR_DEL_RIO": [
+      "CU"
+    ],
+    "CU__SPLIT_SANCTI_SPIRITUS": [
+      "CU"
+    ],
+    "CU__SPLIT_SANTIAGO_DE_CUBA": [
+      "CU"
+    ],
+    "CU__SPLIT_VILLA_CLARA": [
       "CU"
     ],
     "CV_ADM1_CPV-5041": [
@@ -11802,7 +12891,10 @@
     "FI200": [
       "FI"
     ],
-    "FK": [
+    "FK__SPLIT_EAST_FALKLAND": [
+      "FK"
+    ],
+    "FK__SPLIT_WEST_FALKLAND": [
       "FK"
     ],
     "FO": [
@@ -12999,9 +14091,6 @@
     "GB_SHELL_FB_098": [
       "GB"
     ],
-    "GB_SHELL_FB_102": [
-      "GB"
-    ],
     "GB_SHELL_FB_103": [
       "GB"
     ],
@@ -13012,9 +14101,6 @@
       "GB"
     ],
     "GB_SHELL_FB_109": [
-      "GB"
-    ],
-    "GB_SHELL_FB_110": [
       "GB"
     ],
     "GB_SHELL_FB_111": [
@@ -13152,9 +14238,6 @@
     "GB_SHELL_FB_184": [
       "GB"
     ],
-    "GB_SHELL_FB_185": [
-      "GB"
-    ],
     "GB_SHELL_FB_186": [
       "GB"
     ],
@@ -13218,9 +14301,6 @@
     "GB_SHELL_FB_213": [
       "GB"
     ],
-    "GB_SHELL_FB_216": [
-      "GB"
-    ],
     "GB_SHELL_FB_217": [
       "GB"
     ],
@@ -13269,9 +14349,6 @@
     "GB_SHELL_FB_241": [
       "GB"
     ],
-    "GB_SHELL_FB_244": [
-      "GB"
-    ],
     "GB_SHELL_FB_245": [
       "GB"
     ],
@@ -13312,9 +14389,6 @@
       "GB"
     ],
     "GB_SHELL_FB_266": [
-      "GB"
-    ],
-    "GB_SHELL_FB_269": [
       "GB"
     ],
     "GB_SHELL_FB_270": [
@@ -13359,9 +14433,6 @@
     "GB_SHELL_FB_291": [
       "GB"
     ],
-    "GB_SHELL_FB_294": [
-      "GB"
-    ],
     "GB_SHELL_FB_295": [
       "GB"
     ],
@@ -13402,9 +14473,6 @@
       "GB"
     ],
     "GB_SHELL_FB_316": [
-      "GB"
-    ],
-    "GB_SHELL_FB_319": [
       "GB"
     ],
     "GB_SHELL_FB_320": [
@@ -13503,7 +14571,13 @@
     "GH_ADM1_GHA-2173": [
       "GH"
     ],
-    "GL": [
+    "GL__SPLIT_DISKO": [
+      "GL"
+    ],
+    "GL__SPLIT_GREENLAND_MAINLAND": [
+      "GL"
+    ],
+    "GL__SPLIT_MILNE_LAND": [
       "GL"
     ],
     "GM_ADM1_GMB-2151": [
@@ -13614,7 +14688,10 @@
     "GR_ADM1_GRC-3013": [
       "GR"
     ],
-    "GS": [
+    "GS__SPLIT_SOUTH_GEORGIA": [
+      "GS"
+    ],
+    "GS__SPLIT_SOUTH_SANDWICH": [
       "GS"
     ],
     "GT_ADM1_GTM-1942": [
@@ -14007,10 +15084,22 @@
     "HU333": [
       "HU"
     ],
-    "ID_ADM1_65028918B10722647473585": [
+    "ID_ADM1_65028918B10722647473585__SPLIT_BANGKA": [
       "ID"
     ],
-    "ID_ADM1_65028918B11286430647546": [
+    "ID_ADM1_65028918B10722647473585__SPLIT_BELITUNG": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B10722647473585__SPLIT_KARIMATA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B11286430647546__SPLIT_MAINLAND": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B11286430647546__SPLIT_MERANTI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B11286430647546__SPLIT_RUPAT_BENGKALIS": [
       "ID"
     ],
     "ID_ADM1_65028918B13838862025135": [
@@ -14019,16 +15108,61 @@
     "ID_ADM1_65028918B14696209246677": [
       "ID"
     ],
-    "ID_ADM1_65028918B16658067687714": [
+    "ID_ADM1_65028918B16658067687714__SPLIT_BIAK": [
       "ID"
     ],
-    "ID_ADM1_65028918B17554737605304": [
+    "ID_ADM1_65028918B16658067687714__SPLIT_CENTRAL": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_HIGHLANDS": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_KOMORAN": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_NABIRE": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_NORTH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_NUMFOR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_SOUTH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_WAROPEN": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_YAPEN": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B16658067687714__SPLIT_YOS_SUDARSO": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_BONE_PINRANG": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_LUWU_TORAJA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B17554737605304__SPLIT_SELAYAR": [
       "ID"
     ],
     "ID_ADM1_65028918B19721185942402": [
       "ID"
     ],
-    "ID_ADM1_65028918B26897900130576": [
+    "ID_ADM1_65028918B26897900130576__SPLIT_MAINLAND": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B26897900130576__SPLIT_SANGIHE": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B26897900130576__SPLIT_TALAUD": [
       "ID"
     ],
     "ID_ADM1_65028918B28198720309323": [
@@ -14040,34 +15174,103 @@
     "ID_ADM1_65028918B29194895292819": [
       "ID"
     ],
-    "ID_ADM1_65028918B30993740608215": [
+    "ID_ADM1_65028918B30993740608215__SPLIT_LAUT": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B30993740608215__SPLIT_MAINLAND": [
       "ID"
     ],
     "ID_ADM1_65028918B30999004822283": [
       "ID"
     ],
-    "ID_ADM1_65028918B37605681672150": [
+    "ID_ADM1_65028918B37605681672150__SPLIT_BATU": [
       "ID"
     ],
-    "ID_ADM1_65028918B4119458748300": [
+    "ID_ADM1_65028918B37605681672150__SPLIT_MAINLAND": [
       "ID"
     ],
-    "ID_ADM1_65028918B43243108525571": [
+    "ID_ADM1_65028918B37605681672150__SPLIT_NIAS": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B4119458748300__SPLIT_MAINLAND": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B4119458748300__SPLIT_SIBERUT": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B4119458748300__SPLIT_SOUTH_MENTAWAI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B43243108525571__SPLIT_EAST_JAVA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B43243108525571__SPLIT_KANGEAN": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B43243108525571__SPLIT_MADURA": [
       "ID"
     ],
     "ID_ADM1_65028918B46678513676023": [
       "ID"
     ],
-    "ID_ADM1_65028918B48178230554278": [
+    "ID_ADM1_65028918B48178230554278__SPLIT_AMBON": [
       "ID"
     ],
-    "ID_ADM1_65028918B51364455052819": [
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_CENTRAL": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_NORTH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_ARU_SOUTH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_BURU": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_KEI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_SERAM": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_SOUTHWEST": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_TANIMBAR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B48178230554278__SPLIT_WETAR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_BACAN": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_GEBE": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_HALMAHERA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_MOROTAI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_OBI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_SULA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B51364455052819__SPLIT_TALIABU": [
       "ID"
     ],
     "ID_ADM1_65028918B52923737893214": [
       "ID"
     ],
-    "ID_ADM1_65028918B55787629749874": [
+    "ID_ADM1_65028918B55787629749874__SPLIT_BANGGAI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B55787629749874__SPLIT_PALU_POSO": [
       "ID"
     ],
     "ID_ADM1_65028918B6070530336190": [
@@ -14079,22 +15282,85 @@
     "ID_ADM1_65028918B68445169823185": [
       "ID"
     ],
-    "ID_ADM1_65028918B84835514626455": [
+    "ID_ADM1_65028918B84835514626455__SPLIT_MAINLAND": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B84835514626455__SPLIT_MISOOL": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B84835514626455__SPLIT_SALAWATI_BATANTA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B84835514626455__SPLIT_WAIGEO": [
       "ID"
     ],
     "ID_ADM1_65028918B88589358118692": [
       "ID"
     ],
-    "ID_ADM1_65028918B90123187256494": [
+    "ID_ADM1_65028918B90123187256494__SPLIT_ANAMBAS": [
       "ID"
     ],
-    "ID_ADM1_65028918B90323071856071": [
+    "ID_ADM1_65028918B90123187256494__SPLIT_BINTAN_BATAM": [
       "ID"
     ],
-    "ID_ADM1_65028918B93184959873838": [
+    "ID_ADM1_65028918B90123187256494__SPLIT_KARIMUN": [
       "ID"
     ],
-    "ID_ADM1_65028918B94007491868798": [
+    "ID_ADM1_65028918B90123187256494__SPLIT_LINGGA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90123187256494__SPLIT_NATUNA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_ALOR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_FLORES": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_SAVU": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_SOLOR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_SUMBA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B90323071856071__SPLIT_WEST_TIMOR": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B93184959873838__SPLIT_BANYAK": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_GREAT_ACEH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_NORTH_ACEH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_SOUTH_ACEH": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B93184959873838__SPLIT_SIMEULUE": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_BUTON": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_KABAENA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_MAINLAND": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_MENUI": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_MUNA": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B94007491868798__SPLIT_WAKATOBI": [
       "ID"
     ],
     "ID_ADM1_65028918B94020759558104": [
@@ -14103,7 +15369,10 @@
     "ID_ADM1_65028918B9551391119865": [
       "ID"
     ],
-    "ID_ADM1_65028918B98829509874887": [
+    "ID_ADM1_65028918B98829509874887__SPLIT_LOMBOK": [
+      "ID"
+    ],
+    "ID_ADM1_65028918B98829509874887__SPLIT_SUMBAWA": [
       "ID"
     ],
     "ID_ADM1_65028918B99918739720671": [
@@ -15468,6 +16737,711 @@
     "IS002": [
       "IS"
     ],
+    "ISLAND_AU_COCOS": [
+      "AU"
+    ],
+    "ISLAND_AU_NORFOLK": [
+      "AU"
+    ],
+    "ISLAND_GB_PITCAIRN": [
+      "GB"
+    ],
+    "ISLAND_JP_IWO": [
+      "JP"
+    ],
+    "ISLAND_JP_MARCUS": [
+      "JP"
+    ],
+    "ISLAND_KI_PHOENIX": [
+      "KI"
+    ],
+    "ISLAND_NE_ARE_349_752f0ac9e3b4": [
+      "AE"
+    ],
+    "ISLAND_NE_ATA_00_90b8ebff9052": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_00743ea48709": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_0e58ad5d5887": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_218d2256de66": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_2268f7176f25": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_2f26bff2db41": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_3c2c09269b2c": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_5000a3d00cb0": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_7bfcee9e2cd4": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_7d722d9aa0e1": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_8aead6a6b972": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_8bc682bfa354": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_9532de00a792": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_98c817d15e24": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_a2b426290f80": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_ad2782fdcab4": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_b62d69e321d6": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_c559525a73b4": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_cda93acde685": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_ce377a0f6346": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_ceae1c56c765": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_d3f221773c18": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_daabb157e568": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_de59019431a5": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_e685f43b46b5": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_f1212b6a5191": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_f91e2b57e1d3": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATA_99_ffc33531ce1a": [
+      "AQ"
+    ],
+    "ISLAND_NE_ATF_5917_df528306dba3": [
+      "TF"
+    ],
+    "ISLAND_NE_ATF_5918_7a8004b93262": [
+      "TF"
+    ],
+    "ISLAND_NE_AUS_2651_1209a9269114": [
+      "AU"
+    ],
+    "ISLAND_NE_AUS_2657_6075913bad37": [
+      "AU"
+    ],
+    "ISLAND_NE_AUS_2657_95de51886f0e": [
+      "AU"
+    ],
+    "ISLAND_NE_BGD_1806_69e18a628f34": [
+      "BD"
+    ],
+    "ISLAND_NE_BGD_2475_60d8313ebd0d": [
+      "BD"
+    ],
+    "ISLAND_NE_BHS_5032_60bda793ada5": [
+      "BS"
+    ],
+    "ISLAND_NE_BVT_00_1af909bf1cd8": [
+      "NO"
+    ],
+    "ISLAND_NE_CAN_633_1cf6488cf5a4": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_3829091ba865": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_519801ad02f9": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_5a3cac3ccad7": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_5ad7c811077b": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_8824ac3ac04c": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_8a06375f61a7": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_95fc67f13425": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_9628edea015f": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_9fbbba7fd507": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_ad481c8274bd": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_b856e16e5964": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_dbac67c9bfd5": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_f4c55367e34a": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_633_f4f0c69da568": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_0915728a6e80": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_0a9f067ab9a1": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_0d7d9f697fec": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_0ed5dec2a8dc": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_150babb9a644": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_1d5fd1b69402": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_25f3fb704dd7": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_29a649122f3b": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_2eb044f89978": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_3d55fe47f71a": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_424b60b6bebc": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_4a6d194b92be": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_4ea964bd7dfd": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_51f14f5cc2ce": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_5459e8a32b5a": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_5cc82f93a911": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_5e143dedb154": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_663e03e96f4e": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_66a9938d0e97": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_696b46516d6d": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_6ff399c942db": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_70352997bbc8": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_7b1939a4de45": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_8dce1cc9683d": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_96e22dca5282": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_98fe55baef52": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_9bb784d70877": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_a7800acbb646": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_adcbd488acfd": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_b4f8cf8f7e28": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_bba1bdf8706c": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_bcd2c654aeeb": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_c69e0405a826": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_c7cff613aae9": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_ce0f76d7ed99": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_d2dbf355e5a4": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_eba069504728": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_f22b5f668411": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_634_f5cb9fc7dd7f": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_635_330ebda20da7": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_635_912a8ee59f46": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_635_92ed5a940564": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_635_d5fba4e96080": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_683_640c53de99b5": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_683_78a24af60e84": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_683_e00b34862290": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_686_408198d3d6ef": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_686_8c86f7753820": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_686_b1b51be808be": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_686_dd1c5a52c5af": [
+      "CA"
+    ],
+    "ISLAND_NE_CAN_686_e61b19a3a376": [
+      "CA"
+    ],
+    "ISLAND_NE_CHL_2699_460ceb69c70d": [
+      "CL"
+    ],
+    "ISLAND_NE_CHN_1180_63ec033f5456": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1180_669bf268d6c7": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1811_f7dd639f418d": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1813_93503cb8dcc1": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1819_0a3b37826136": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1819_3e130ac68180": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1820_2a1cd6bcd36d": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1820_c8ac6b53614e": [
+      "CN"
+    ],
+    "ISLAND_NE_CHN_1820_f3ce7318c87e": [
+      "CN"
+    ],
+    "ISLAND_NE_ECU_1270_32afbf399258": [
+      "EC"
+    ],
+    "ISLAND_NE_ECU_1270_c0048becd244": [
+      "EC"
+    ],
+    "ISLAND_NE_ECU_1270_ef48467c82b2": [
+      "EC"
+    ],
+    "ISLAND_NE_EGY_1557_c55ae257e934": [
+      "EG"
+    ],
+    "ISLAND_NE_FLK_5152_631cc65e14a0": [
+      "FK"
+    ],
+    "ISLAND_NE_FLK_5152_7c7dd8c555cd": [
+      "FK"
+    ],
+    "ISLAND_NE_FLK_5152_b69fec454644": [
+      "FK"
+    ],
+    "ISLAND_NE_GBR_2744_a0ab8c8b6d3d": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2744_e87935f21f2e": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2745_f77bb33cc231": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2746_44e743897880": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2746_b764c960c45f": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2746_fbd9f366f82e": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2772_ce1fb4fb308f": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_2772_fa1889bebd33": [
+      "GB"
+    ],
+    "ISLAND_NE_GBR_3409_63d1373a030f": [
+      "GB"
+    ],
+    "ISLAND_NE_GNB_770_a7067ce99d87": [
+      "GW"
+    ],
+    "ISLAND_NE_GRL_2739_132b2144f17f": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2739_312bb4e4671a": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2739_8004d701cd8a": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2739_8e5ea12cd745": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_0b92951d5c93": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_14fdcfb34af6": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_365194608279": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_375bc1582856": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_408783410e0a": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_7635affb8840": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_8f6456615fc7": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_9a6c29769611": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_a6fce353d8ae": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_b5485d18262b": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_ddb480ccbf79": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2742_f95bb9b34be3": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_5831c3e699de": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_90a31aad0ac6": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_b6e5e7ff8fdb": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_badd99a8d476": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_bc63cae02807": [
+      "GL"
+    ],
+    "ISLAND_NE_GRL_2743_ef5004ac1663": [
+      "GL"
+    ],
+    "ISLAND_NE_IDN_1185_843ca49261df": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_1231_6338c672e542": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_1233_0b058300addc": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_1236_df56d4b59660": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_1933_88a7ac40f629": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_1933_e4d012ee6851": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_554_118bd330d0f1": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_554_8bbb2e2ee736": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_554_bb6610947508": [
+      "ID"
+    ],
+    "ISLAND_NE_IDN_554_e64e290202a3": [
+      "ID"
+    ],
+    "ISLAND_NE_IRN_3228_59d620740074": [
+      "IR"
+    ],
+    "ISLAND_NE_JPN_1830_0c4ef7653060": [
+      "JP"
+    ],
+    "ISLAND_NE_JPN_1832_aa0fe36d6c46": [
+      "JP"
+    ],
+    "ISLAND_NE_JPN_1860_3b1a05205b28": [
+      "JP"
+    ],
+    "ISLAND_NE_JPN_3502_aa3bf2ab788d": [
+      "JP"
+    ],
+    "ISLAND_NE_KOR_2498_f906f7024f99": [
+      "KR"
+    ],
+    "ISLAND_NE_KOR_2505_845a3b0cd9e9": [
+      "KR"
+    ],
+    "ISLAND_NE_KOR_2506_92894abad826": [
+      "KR"
+    ],
+    "ISLAND_NE_LKA_2452_50f5930900b0": [
+      "LK"
+    ],
+    "ISLAND_NE_MEX_2707_55e05c35f38c": [
+      "MX"
+    ],
+    "ISLAND_NE_MEX_2711_e6bbf22a1fb6": [
+      "MX"
+    ],
+    "ISLAND_NE_MEX_2721_c310a1f1a552": [
+      "MX"
+    ],
+    "ISLAND_NE_MEX_99_91a88fab2a12": [
+      "MX"
+    ],
+    "ISLAND_NE_MUS_5194_7c1e9204b365": [
+      "MU"
+    ],
+    "ISLAND_NE_MYS_1140_bc0541506825": [
+      "MY"
+    ],
+    "ISLAND_NE_NOR_901_86d09a9f3914": [
+      "NO"
+    ],
+    "ISLAND_NE_NOR_901_a4ee520bb574": [
+      "NO"
+    ],
+    "ISLAND_NE_NOR_910_77c8d0b8ab5b": [
+      "NO"
+    ],
+    "ISLAND_NE_NZL_5477_55b54fc2ec7f": [
+      "NZ"
+    ],
+    "ISLAND_NE_NZL_5479_4c3aac4231bb": [
+      "NZ"
+    ],
+    "ISLAND_NE_OMN_2411_f147d2510cf7": [
+      "OM"
+    ],
+    "ISLAND_NE_PHL_2524_2f6bb2d83c92": [
+      "PH"
+    ],
+    "ISLAND_NE_PHL_2524_9f021cfe0a24": [
+      "PH"
+    ],
+    "ISLAND_NE_PHL_2534_aa73ce660b13": [
+      "PH"
+    ],
+    "ISLAND_NE_PHL_2545_6bc493244388": [
+      "PH"
+    ],
+    "ISLAND_NE_PHL_2570_c5e607754fd4": [
+      "PH"
+    ],
+    "ISLAND_NE_PHL_2596_69bcdbb132ad": [
+      "PH"
+    ],
+    "ISLAND_NE_PNG_1252_48d832e3e598": [
+      "PG"
+    ],
+    "ISLAND_NE_PNG_1255_6831c0e21feb": [
+      "PG"
+    ],
+    "ISLAND_NE_PRT_735_862050240bde": [
+      "PT"
+    ],
+    "ISLAND_NE_RUS_2321_3e898cab52e1": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2321_6323d9d673d2": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2333_7623cd0fccb3": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2354_36c9e2d94154": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2354_4f95aaef19fe": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2354_b5d60f3eb2c8": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2382_d48a6c0542bc": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2417_dba63bb78f05": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2603_71c05a966b18": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2603_75ccc6f0912e": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2603_f42de119029d": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2612_17857bccd4bf": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2616_5312d0179c91": [
+      "RU"
+    ],
+    "ISLAND_NE_RUS_2616_6b1f6ef67c97": [
+      "RU"
+    ],
+    "ISLAND_NE_SHN_4865_121151f21450": [
+      "SH"
+    ],
+    "ISLAND_NE_SHN_4865_bc639cd6a0c2": [
+      "SH"
+    ],
+    "ISLAND_NE_SWE_194_6433b84b618b": [
+      "SE"
+    ],
+    "ISLAND_NE_SYC_5197_f5ee26c0388f": [
+      "SC"
+    ],
+    "ISLAND_NE_THA_378_78715bc67a0c": [
+      "TH"
+    ],
+    "ISLAND_NE_THA_382_bb0caa7447f1": [
+      "TH"
+    ],
+    "ISLAND_NE_TZA_3382_c2bd20275b0b": [
+      "TZ"
+    ],
+    "ISLAND_NE_UKR_4827_24a8cef92603": [
+      "UA"
+    ],
+    "ISLAND_NE_VEN_44_da91ea412650": [
+      "VE"
+    ],
+    "ISLAND_NE_VNM_4834_69c9bf118289": [
+      "VN"
+    ],
+    "ISLAND_NE_VNM_508_629e9ca47ab3": [
+      "VN"
+    ],
+    "ISLAND_NE_YEM_151_2115c406c223": [
+      "YE"
+    ],
+    "ISLAND_NZ_TOKELAU": [
+      "NZ"
+    ],
+    "ISLAND_TF_BASSAS_DA_INDIA": [
+      "TF"
+    ],
+    "ISLAND_TF_EUROPA": [
+      "TF"
+    ],
+    "ISLAND_TF_GLORIOSO": [
+      "TF"
+    ],
+    "ISLAND_TF_JUAN_DE_NOVA": [
+      "TF"
+    ],
+    "ISLAND_TF_SAINT_PAUL": [
+      "TF"
+    ],
+    "ISLAND_TF_TROMELIN": [
+      "TF"
+    ],
+    "ISLAND_US_JOHNSTON": [
+      "US"
+    ],
+    "ISLAND_US_MIDWAY": [
+      "US"
+    ],
+    "ISLAND_US_WAKE": [
+      "US"
+    ],
     "ISR-3053": [
       "IL"
     ],
@@ -15960,7 +17934,13 @@
     "JPN-1859": [
       "JP"
     ],
-    "JPN-1860": [
+    "JPN-1860__SPLIT_HACHIJO": [
+      "JP"
+    ],
+    "JPN-1860__SPLIT_IZU": [
+      "JP"
+    ],
+    "JPN-1860__SPLIT_TOKYO": [
       "JP"
     ],
     "JPN-1861": [
@@ -15993,7 +17973,28 @@
     "JPN-3501": [
       "JP"
     ],
-    "JPN-3502": [
+    "JPN-3502__SPLIT_AMAMI": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_IRIOMOTE": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_ISHIGAKI": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_KUME": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_MIYAKO": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_OKINAWA": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_OKINOERABU": [
+      "JP"
+    ],
+    "JPN-3502__SPLIT_TOKUNOSHIMA": [
       "JP"
     ],
     "JPN-3503": [
@@ -16953,7 +18954,13 @@
     "MK008": [
       "MK"
     ],
-    "ML_ADM1_MLI-2688": [
+    "ML_ADM1_MLI-2688__SPLIT_GOUNDAM": [
+      "ML"
+    ],
+    "ML_ADM1_MLI-2688__SPLIT_GOURMA_RHAROUS": [
+      "ML"
+    ],
+    "ML_ADM1_MLI-2688__SPLIT_TIMBUKTU": [
       "ML"
     ],
     "ML_ADM1_MLI-2689": [
@@ -17118,7 +19125,22 @@
     "MNG-3297": [
       "MN"
     ],
-    "MNG-3298": [
+    "MNG-3298__SPLIT_BAYANDALAI": [
+      "MN"
+    ],
+    "MNG-3298__SPLIT_DALANZADGAD": [
+      "MN"
+    ],
+    "MNG-3298__SPLIT_GURVANTES": [
+      "MN"
+    ],
+    "MNG-3298__SPLIT_KHANBOGD": [
+      "MN"
+    ],
+    "MNG-3298__SPLIT_MANDAL_OVOO": [
+      "MN"
+    ],
+    "MNG-3298__SPLIT_TSOGTTSETSII": [
       "MN"
     ],
     "MNG-3315": [
@@ -17367,7 +19389,10 @@
     "MX_ZN_09_004": [
       "MX"
     ],
-    "MX_ZN_09_005": [
+    "MX_ZN_09_005__SPLIT_REMAINDER": [
+      "MX"
+    ],
+    "MX_ZN_09_005__SPLIT_SUCHIL_VICENTE_GUERRERO": [
       "MX"
     ],
     "MX_ZN_10_001": [
@@ -17415,7 +19440,10 @@
     "MX_ZN_11_009": [
       "MX"
     ],
-    "MX_ZN_11_010": [
+    "MX_ZN_11_010__SPLIT_REMAINDER": [
+      "MX"
+    ],
+    "MX_ZN_11_010__SPLIT_XOCHISTLAHUACA": [
       "MX"
     ],
     "MX_ZN_12_001": [
@@ -17478,7 +19506,10 @@
     "MX_ZN_13_010": [
       "MX"
     ],
-    "MX_ZN_13_011": [
+    "MX_ZN_13_011__SPLIT_HUEJUCAR_SANTA_MARIA": [
+      "MX"
+    ],
+    "MX_ZN_13_011__SPLIT_REMAINDER": [
       "MX"
     ],
     "MX_ZN_13_012": [
@@ -17562,7 +19593,10 @@
     "MX_ZN_17_002": [
       "MX"
     ],
-    "MX_ZN_17_003": [
+    "MX_ZN_17_003__SPLIT_ACAPONETA_HUAJICORI": [
+      "MX"
+    ],
+    "MX_ZN_17_003__SPLIT_REMAINDER": [
       "MX"
     ],
     "MX_ZN_18_001": [
@@ -17583,7 +19617,10 @@
     "MX_ZN_18_006": [
       "MX"
     ],
-    "MX_ZN_18_007": [
+    "MX_ZN_18_007__SPLIT_MIER_Y_NORIEGA": [
+      "MX"
+    ],
+    "MX_ZN_18_007__SPLIT_REMAINDER": [
       "MX"
     ],
     "MX_ZN_19_001": [
@@ -17961,7 +19998,10 @@
     "MX_ZN_26_014": [
       "MX"
     ],
-    "MX_ZN_26_015": [
+    "MX_ZN_26_015__SPLIT_AMECAMECA_OZUMBA": [
+      "MX"
+    ],
+    "MX_ZN_26_015__SPLIT_REMAINDER": [
       "MX"
     ],
     "MX_ZN_27_001": [
@@ -18270,7 +20310,22 @@
     "NE_ADM1_NER-796": [
       "NE"
     ],
-    "NE_ADM1_NER-800": [
+    "NE_ADM1_NER-800__SPLIT_ADERBISSINAT": [
+      "NE"
+    ],
+    "NE_ADM1_NER-800__SPLIT_ARLIT": [
+      "NE"
+    ],
+    "NE_ADM1_NER-800__SPLIT_BILMA": [
+      "NE"
+    ],
+    "NE_ADM1_NER-800__SPLIT_IFEROUANE": [
+      "NE"
+    ],
+    "NE_ADM1_NER-800__SPLIT_INGALL": [
+      "NE"
+    ],
+    "NE_ADM1_NER-800__SPLIT_TCHIROZERINE": [
       "NE"
     ],
     "NE_ADM1_NER-91": [
@@ -18645,6 +20700,9 @@
     "NPL-373": [
       "NP"
     ],
+    "NR": [
+      "NR"
+    ],
     "NZ_ADM1_NZL-3334": [
       "NZ"
     ],
@@ -18894,7 +20952,10 @@
     "PG_ADM1_PNG-1244": [
       "PG"
     ],
-    "PG_ADM1_PNG-1245": [
+    "PG_ADM1_PNG-1245__SPLIT_BOUGAINVILLE": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1245__SPLIT_BUKA": [
       "PG"
     ],
     "PG_ADM1_PNG-1246": [
@@ -18915,7 +20976,19 @@
     "PG_ADM1_PNG-1251": [
       "PG"
     ],
-    "PG_ADM1_PNG-1252": [
+    "PG_ADM1_PNG-1252__SPLIT_D_ENTRECASTEAUX": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1252__SPLIT_LOUISIADE": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1252__SPLIT_MAINLAND": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1252__SPLIT_TROBRIAND": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1252__SPLIT_WOODLARK": [
       "PG"
     ],
     "PG_ADM1_PNG-1253": [
@@ -18924,7 +20997,16 @@
     "PG_ADM1_PNG-1254": [
       "PG"
     ],
-    "PG_ADM1_PNG-1255": [
+    "PG_ADM1_PNG-1255__SPLIT_LIHIR_TABAR": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1255__SPLIT_NEW_HANOVER": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1255__SPLIT_NEW_IRELAND": [
+      "PG"
+    ],
+    "PG_ADM1_PNG-1255__SPLIT_ST_MATTHIAS": [
       "PG"
     ],
     "PG_ADM1_PNG-1256": [
@@ -18984,7 +21066,16 @@
     "PHL-2530": [
       "PH"
     ],
-    "PHL-2534": [
+    "PHL-2534__SPLIT_BALABAC": [
+      "PH"
+    ],
+    "PHL-2534__SPLIT_CALAMIAN": [
+      "PH"
+    ],
+    "PHL-2534__SPLIT_MAPUN": [
+      "PH"
+    ],
+    "PHL-2534__SPLIT_PALAWAN": [
       "PH"
     ],
     "PHL-2535": [
@@ -19002,7 +21093,13 @@
     "PHL-2539": [
       "PH"
     ],
-    "PHL-2540": [
+    "PHL-2540__SPLIT_BURIAS": [
+      "PH"
+    ],
+    "PHL-2540__SPLIT_MASBATE": [
+      "PH"
+    ],
+    "PHL-2540__SPLIT_TICAO": [
       "PH"
     ],
     "PHL-2541": [
@@ -19092,7 +21189,10 @@
     "PHL-2571": [
       "PH"
     ],
-    "PHL-2572": [
+    "PHL-2572__SPLIT_MAINLAND": [
+      "PH"
+    ],
+    "PHL-2572__SPLIT_POLILLO": [
       "PH"
     ],
     "PHL-2573": [
@@ -19146,7 +21246,13 @@
     "PHL-2592": [
       "PH"
     ],
-    "PHL-2593": [
+    "PHL-2593__SPLIT_DINAGAT": [
+      "PH"
+    ],
+    "PHL-2593__SPLIT_MAINLAND": [
+      "PH"
+    ],
+    "PHL-2593__SPLIT_SIARGAO": [
       "PH"
     ],
     "PHL-2594": [
@@ -20454,9 +22560,6 @@
     "RS229": [
       "RS"
     ],
-    "RU_ARCTIC_FB_001": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_002": [
       "RU"
     ],
@@ -20763,19 +22866,10 @@
     "RU_ARCTIC_FB_10034": [
       "RU"
     ],
-    "RU_ARCTIC_FB_10035": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_10036": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_10037": [
       "RU"
     ],
     "RU_ARCTIC_FB_10038": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_10039": [
       "RU"
     ],
     "RU_ARCTIC_FB_10040": [
@@ -25446,9 +27540,6 @@
     "RU_ARCTIC_FB_6529": [
       "RU"
     ],
-    "RU_ARCTIC_FB_6532": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_6534": [
       "RU"
     ],
@@ -25642,9 +27733,6 @@
       "RU"
     ],
     "RU_ARCTIC_FB_6719": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_6720": [
       "RU"
     ],
     "RU_ARCTIC_FB_6725": [
@@ -26259,16 +28347,10 @@
     "RU_ARCTIC_FB_8019": [
       "RU"
     ],
-    "RU_ARCTIC_FB_8020": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_8021": [
       "RU"
     ],
     "RU_ARCTIC_FB_8022": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_8023": [
       "RU"
     ],
     "RU_ARCTIC_FB_8026": [
@@ -26757,9 +28839,6 @@
     "RU_ARCTIC_FB_8869": [
       "RU"
     ],
-    "RU_ARCTIC_FB_8876": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_8877": [
       "RU"
     ],
@@ -26977,21 +29056,6 @@
       "RU"
     ],
     "RU_ARCTIC_FB_9161": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9162": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9163": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9164": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9165": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9166": [
       "RU"
     ],
     "RU_ARCTIC_FB_9167": [
@@ -27267,22 +29331,10 @@
     "RU_ARCTIC_FB_9441": [
       "RU"
     ],
-    "RU_ARCTIC_FB_9442": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9443": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9444": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_9445": [
       "RU"
     ],
     "RU_ARCTIC_FB_9446": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9447": [
       "RU"
     ],
     "RU_ARCTIC_FB_9448": [
@@ -27507,15 +29559,6 @@
     "RU_ARCTIC_FB_9654": [
       "RU"
     ],
-    "RU_ARCTIC_FB_9655": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9656": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9657": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_9661": [
       "RU"
     ],
@@ -27586,9 +29629,6 @@
       "RU"
     ],
     "RU_ARCTIC_FB_9740": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9744": [
       "RU"
     ],
     "RU_ARCTIC_FB_9745": [
@@ -27675,18 +29715,6 @@
     "RU_ARCTIC_FB_9851": [
       "RU"
     ],
-    "RU_ARCTIC_FB_9852": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9853": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9854": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9855": [
-      "RU"
-    ],
     "RU_ARCTIC_FB_9857": [
       "RU"
     ],
@@ -27760,9 +29788,6 @@
       "RU"
     ],
     "RU_ARCTIC_FB_9939": [
-      "RU"
-    ],
-    "RU_ARCTIC_FB_9942": [
       "RU"
     ],
     "RU_ARCTIC_FB_9943": [
@@ -27930,7 +29955,13 @@
     "RU_MRG_156fc7a0f469__SPLIT_W": [
       "RU"
     ],
-    "RU_MRG_15896b05bf16": [
+    "RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI": [
+      "RU"
+    ],
+    "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC": [
+      "RU"
+    ],
+    "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST": [
       "RU"
     ],
     "RU_MRG_1696ac5066c8": [
@@ -29316,6 +31347,9 @@
     "RU_RAY_50074027B23946396037184": [
       "RU"
     ],
+    "RU_RAY_50074027B2401368915177": [
+      "RU"
+    ],
     "RU_RAY_50074027B24067170808668": [
       "RU"
     ],
@@ -29487,7 +31521,10 @@
     "RU_RAY_50074027B29424671559681": [
       "RU"
     ],
-    "RU_RAY_50074027B29535697880201": [
+    "RU_RAY_50074027B29535697880201__SPLIT_ANABAR_MAINLAND": [
+      "RU"
+    ],
+    "RU_RAY_50074027B29535697880201__SPLIT_BEGICHEV": [
       "RU"
     ],
     "RU_RAY_50074027B29861544165905": [
@@ -29497,6 +31534,9 @@
       "RU"
     ],
     "RU_RAY_50074027B30219941944137": [
+      "RU"
+    ],
+    "RU_RAY_50074027B3022028163112": [
       "RU"
     ],
     "RU_RAY_50074027B30333853270950": [
@@ -30102,7 +32142,10 @@
     "RU_RAY_50074027B50111125626076": [
       "RU"
     ],
-    "RU_RAY_50074027B50212076410442": [
+    "RU_RAY_50074027B50212076410442__SPLIT_AYON": [
+      "RU"
+    ],
+    "RU_RAY_50074027B50212076410442__SPLIT_PEVEK_MAINLAND": [
       "RU"
     ],
     "RU_RAY_50074027B50382103456040": [
@@ -30369,7 +32412,10 @@
     "RU_RAY_50074027B57393083089327": [
       "RU"
     ],
-    "RU_RAY_50074027B57421544908828": [
+    "RU_RAY_50074027B57421544908828__SPLIT_BELY": [
+      "RU"
+    ],
+    "RU_RAY_50074027B57421544908828__SPLIT_YAMAL_MAINLAND": [
       "RU"
     ],
     "RU_RAY_50074027B57630745445526": [
@@ -30496,12 +32542,6 @@
       "RU"
     ],
     "RU_RAY_50074027B6123322766775": [
-      "RU"
-    ],
-    "RU_RAY_50074027B61241799946425__SPLIT_EAST": [
-      "RU"
-    ],
-    "RU_RAY_50074027B61241799946425__SPLIT_WEST": [
       "RU"
     ],
     "RU_RAY_50074027B61282999994048": [
@@ -30711,13 +32751,31 @@
     "RU_RAY_50074027B66770935409727": [
       "RU"
     ],
-    "RU_RAY_50074027B66849950652275": [
+    "RU_RAY_50074027B66849950652275__SPLIT_BOLSHEVIK": [
+      "RU"
+    ],
+    "RU_RAY_50074027B66849950652275__SPLIT_KOMSOMOLETS": [
+      "RU"
+    ],
+    "RU_RAY_50074027B66849950652275__SPLIT_OCTOBER_REVOLUTION": [
+      "RU"
+    ],
+    "RU_RAY_50074027B66849950652275__SPLIT_PIONEER": [
+      "RU"
+    ],
+    "RU_RAY_50074027B66849950652275__SPLIT_TAYMYR_MAINLAND": [
       "RU"
     ],
     "RU_RAY_50074027B66856367478499": [
       "RU"
     ],
-    "RU_RAY_50074027B6686274683844": [
+    "RU_RAY_50074027B6686274683844__SPLIT_FRANZ_JOSEF_LAND": [
+      "RU"
+    ],
+    "RU_RAY_50074027B6686274683844__SPLIT_GEORGE_LAND": [
+      "RU"
+    ],
+    "RU_RAY_50074027B6686274683844__SPLIT_PRIMORSKY_MAINLAND": [
       "RU"
     ],
     "RU_RAY_50074027B66955592022274": [
@@ -30951,7 +33009,10 @@
     "RU_RAY_50074027B75983799969403": [
       "RU"
     ],
-    "RU_RAY_50074027B76144209526439": [
+    "RU_RAY_50074027B76144209526439__SPLIT_IULTINSKY_MAINLAND": [
+      "RU"
+    ],
+    "RU_RAY_50074027B76144209526439__SPLIT_WRANGEL": [
       "RU"
     ],
     "RU_RAY_50074027B76149607922366": [
@@ -31602,7 +33663,19 @@
     "RU_RAY_50074027B99284789446769": [
       "RU"
     ],
-    "RU_RAY_50074027B99340686489203": [
+    "RU_RAY_50074027B99340686489203__SPLIT_BULUNSKY_MAINLAND": [
+      "RU"
+    ],
+    "RU_RAY_50074027B99340686489203__SPLIT_DE_LONG": [
+      "RU"
+    ],
+    "RU_RAY_50074027B99340686489203__SPLIT_KOTELNY": [
+      "RU"
+    ],
+    "RU_RAY_50074027B99340686489203__SPLIT_LYAKHOVSKY": [
+      "RU"
+    ],
+    "RU_RAY_50074027B99340686489203__SPLIT_NOVAYA_SIBIR": [
       "RU"
     ],
     "RU_RAY_50074027B99360860809249": [
@@ -31812,7 +33885,10 @@
     "SGP-4875": [
       "SG"
     ],
-    "SH": [
+    "SH__SPLIT_ASCENSION": [
+      "SH"
+    ],
+    "SH__SPLIT_SAINT_HELENA": [
       "SH"
     ],
     "SI031": [
@@ -32439,7 +34515,10 @@
     "TD_ADM1_TCD-5583": [
       "TD"
     ],
-    "TF": [
+    "TF__SPLIT_CROZET": [
+      "TF"
+    ],
+    "TF__SPLIT_KERGUELEN": [
       "TF"
     ],
     "TG_ADM1_TGO-86": [
@@ -33074,6 +35153,9 @@
     ],
     "TUN-98": [
       "TN"
+    ],
+    "TV": [
+      "TV"
     ],
     "TWN-1156": [
       "TW"
@@ -36429,22 +38511,118 @@
     "US_ZN_01_011__R": [
       "US"
     ],
-    "US_ZN_02_002__R": [
+    "US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_ALASKA_PENINSULA": [
       "US"
     ],
-    "US_ZN_02_003__R": [
+    "US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_UNIMAK": [
       "US"
     ],
-    "US_ZN_02_004__R": [
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_BETHEL_MAINLAND": [
       "US"
     ],
-    "US_ZN_02_005": [
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_NUNIVAK": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_ST_MATTHEW": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_BRISTOL_BAY": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_DILLINGHAM": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_KENAI__SPLIT_COOK_INLET_WEST": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_KENAI__SPLIT_KENAI_PENINSULA": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_AFOGNAK": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_ISLAND": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_MAINLAND": [
+      "US"
+    ],
+    "US_ZN_02_002__R__SPLIT_LAKE_PENINSULA": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_DENALI": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_MATANUSKA": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_NOME__SPLIT_NOME_MAINLAND": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_NOME__SPLIT_ST_LAWRENCE": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_NORTHWEST_ARCTIC": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_NORTH_SLOPE": [
+      "US"
+    ],
+    "US_ZN_02_003__R__SPLIT_YUKON_KOYUKUK": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_ANCHORAGE": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_CHUGACH": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_COPPER_RIVER": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_FAIRBANKS": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_ADMIRALTY": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_BARANOF": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_CHICHAGOF": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_GLACIER_BAY": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_TRACY_ARM": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_SOUTHEAST_FAIRBANKS": [
+      "US"
+    ],
+    "US_ZN_02_004__R__SPLIT_YAKUTAT": [
       "US"
     ],
     "US_ZN_02_005__R": [
       "US"
     ],
-    "US_ZN_02_006": [
+    "US_ZN_02_005__SPLIT_ALEUTIANS": [
+      "US"
+    ],
+    "US_ZN_02_005__SPLIT_ATTU": [
+      "US"
+    ],
+    "US_ZN_02_005__SPLIT_PRIBILOF": [
+      "US"
+    ],
+    "US_ZN_02_006__SPLIT_KETCHIKAN_COAST": [
+      "US"
+    ],
+    "US_ZN_02_006__SPLIT_KUIU_KUPREANOF": [
+      "US"
+    ],
+    "US_ZN_02_006__SPLIT_PRINCE_OF_WALES": [
       "US"
     ],
     "US_ZN_05_001__R": [

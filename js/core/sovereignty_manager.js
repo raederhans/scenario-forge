@@ -254,10 +254,19 @@ async function loadFeatureMergeLineage({ fetchImpl = globalThis.fetch } = {}) {
   return lineage;
 }
 
-function scenarioLineage(lineage, scenarioId, manifest) {
+function scenarioLineage(lineage, scenarioId, manifest, sourceRedirects = {}) {
   const hierarchy = manifest?.hierarchy_overrides;
   return resolveFeatureMergeLineage(lineage || { plans: [{ groups: hierarchy?.feature_merges }] },
-    scenarioId, hierarchy?.feature_splits);
+    scenarioId, hierarchy?.feature_splits, { ...sourceRedirects, ...hierarchy?.feature_redirects });
+}
+
+// A redirect from another scenario is relevant only when its old identity is
+// missing here. The target's own manifest is authoritative for its retired IDs.
+function targetScenarioLineage(lineage, sourceId, targetId, sourceManifest, targetManifest, validFeatureIds) {
+  const sourceRedirects = sourceId === targetId ? {} : Object.fromEntries(
+    Object.entries(sourceManifest?.hierarchy_overrides?.feature_redirects || {})
+      .filter(([id]) => !validFeatureIds.has(id)));
+  return scenarioLineage(lineage, targetId, targetManifest, sourceRedirects);
 }
 
 export function migrateScenarioPaintEntries(entries, {
@@ -295,7 +304,8 @@ export function migrateScenarioPaintEntries(entries, {
       }
     }
   }
-  const target = scenarioLineage(lineage, lineageScenarioId, scenarioManifest);
+  const target = targetScenarioLineage(lineage, sourceScenarioId, lineageScenarioId,
+    sourceManifest, scenarioManifest, validFeatureIds);
   const merged = migrateMergedFeatureProjectData({ visualOverrides: Object.fromEntries(paint) },
     target, validFeatureIds, discard, remap).data.visualOverrides;
   const mapped = new Map(Object.entries(merged).filter(([id]) => validFeatureIds.has(id)));
@@ -422,7 +432,7 @@ async function migrateFeatureScopedProjectDataToCurrentTopology(
       onDiscard(id, candidates) { ignored.add(id); onDiscard?.(id, candidates); },
     });
     const auxiliary = migrateMergedFeatureProjectData({ ...payload, visualOverrides: {} },
-      scenarioLineage(lineage, targetId, scenarioManifest),
+      targetScenarioLineage(lineage, sourceId, targetId, sourceManifest, scenarioManifest, normalizedValidFeatureIds),
       normalizedValidFeatureIds, onDiscard);
     onMigration?.({ migratedEntries: migrated.migratedEntries + auxiliary.summary.auxiliary.migratedEntries
       + (explicitMigration?.summary.migratedEntries || 0), ignoredEntries: ignored.size + auxiliary.summary.auxiliary.droppedEntries });
@@ -437,10 +447,11 @@ async function migrateFeatureScopedProjectDataToCurrentTopology(
   const scopedMembers = new Set(Object.values(scenarioManifest?.hierarchy_overrides?.feature_merges || {})
     .flatMap((members) => (Array.isArray(members) ? members : [])));
   Object.keys(scenarioManifest?.hierarchy_overrides?.feature_splits || {}).forEach((id) => scopedMembers.add(id));
+  Object.keys(scenarioManifest?.hierarchy_overrides?.feature_redirects || {}).forEach((id) => scopedMembers.add(id));
   const mergeMigration = collectProjectFeatureIds(payload).some((id) => !normalizedValidFeatureIds.has(id) || scopedMembers.has(id))
-    ? migrateMergedFeatureProjectData(payload, resolveFeatureMergeLineage(await loadFeatureMergeLineage({ fetchImpl }),
-      String(payload.scenario?.id || scenarioManifest?.scenario_id || "").trim(),
-      scenarioManifest?.hierarchy_overrides?.feature_splits || {}), normalizedValidFeatureIds, onDiscard)
+    ? migrateMergedFeatureProjectData(payload, scenarioLineage(await loadFeatureMergeLineage({ fetchImpl }),
+      String(payload.scenario?.id || scenarioManifest?.scenario_id || "").trim(), scenarioManifest),
+      normalizedValidFeatureIds, onDiscard)
     : null;
   if (mergeMigration) payload = mergeMigration.data;
   const mergedVisual = mergeMigration?.summary.visualOverrides || { migratedEntries: 0, droppedEntries: 0, createdEntries: 0 };

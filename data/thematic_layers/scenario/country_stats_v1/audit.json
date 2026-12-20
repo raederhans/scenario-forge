@@ -4,8 +4,8 @@
       "metrics": {
         "manpower": {
           "source_total": 2075053129.0,
-          "allocated_total": 2074793829.0,
-          "unallocated_total": 259300.0
+          "allocated_total": 2075048447.0,
+          "unallocated_total": 4682.0
         },
         "factories_total": {
           "source_total": 1121.0,
@@ -25,71 +25,146 @@
         "steel": {
           "source_total": 2591.0,
           "allocated_total": 2591.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "oil": {
           "source_total": 1209.0,
           "allocated_total": 1209.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "aluminium": {
           "source_total": 1201.0,
           "allocated_total": 1201.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "rubber": {
           "source_total": 1032.0,
           "allocated_total": 1032.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "tungsten": {
           "source_total": 1346.0,
           "allocated_total": 1346.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "chromium": {
           "source_total": 1345.0,
           "allocated_total": 1345.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "coal": {
           "source_total": 1463.0,
           "allocated_total": 1463.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "resources_total": {
           "source_total": 10187.0,
           "allocated_total": 10187.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "land_area_km2": {
-          "source_total": 145391095.25691852,
-          "allocated_total": 145391095.25691918,
+          "source_total": 145526343.96231654,
+          "allocated_total": 145526343.96231714,
           "unallocated_total": 0
         }
       },
       "unallocated_buckets": [
         {
-          "id": "s281",
-          "owner_tag": "ENG",
-          "manpower": 79300.0
+          "id": "island_unmodeled:AAT",
+          "owner_tag": "AAT",
+          "manpower": 0.0
         },
         {
-          "id": "s636",
+          "id": "island_unmodeled:ATA",
+          "owner_tag": "ATA",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:MAD",
+          "owner_tag": "MAD",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:NOR",
+          "owner_tag": "NOR",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:RE",
+          "owner_tag": "RE",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:GF",
+          "owner_tag": "GF",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:GP",
+          "owner_tag": "GP",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:MAD",
+          "owner_tag": "MAD",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:MQ",
+          "owner_tag": "MQ",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:RE",
+          "owner_tag": "RE",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:YT",
+          "owner_tag": "YT",
+          "manpower": 0.0
+        },
+        {
+          "id": "s630",
+          "owner_tag": "USA",
+          "manpower": 100.0
+        },
+        {
+          "id": "s631",
+          "owner_tag": "USA",
+          "manpower": 2159.0
+        },
+        {
+          "id": "s632",
+          "owner_tag": "USA",
+          "manpower": 150.0
+        },
+        {
+          "id": "s710",
           "owner_tag": "ENG",
-          "manpower": 180000.0
+          "manpower": 2147.0
+        },
+        {
+          "id": "s713",
+          "owner_tag": "FRA",
+          "manpower": 96.0
+        },
+        {
+          "id": "s720",
+          "owner_tag": "ENG",
+          "manpower": 30.0
         }
       ],
-      "cross_country_buckets": 215,
-      "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "0b610fb43c816b58a5de46a2e53b5c7d1f4a0b7b8447a5836ba0b6e1297c6af7"
+      "cross_country_buckets": 194,
+      "unallocated_manpower_zero_population_weight": 4682.0,
+      "geometry_version": "0c56ae6b3934a8fcdd16970fb151ad2ac6ac02222a242d60aaeaf43bc3ba814c"
     },
     "hoi4_1939": {
       "metrics": {
         "manpower": {
           "source_total": 2075053129.0,
-          "allocated_total": 2074793829.0,
-          "unallocated_total": 259300.0
+          "allocated_total": 2075048447.0,
+          "unallocated_total": 4682.0
         },
         "factories_total": {
           "source_total": 1293.0,
@@ -109,71 +184,146 @@
         "steel": {
           "source_total": 2591.0,
           "allocated_total": 2591.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "oil": {
           "source_total": 1209.0,
           "allocated_total": 1209.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "aluminium": {
           "source_total": 1201.0,
           "allocated_total": 1201.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "rubber": {
           "source_total": 1032.0,
           "allocated_total": 1032.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "tungsten": {
           "source_total": 1346.0,
           "allocated_total": 1346.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "chromium": {
           "source_total": 1345.0,
           "allocated_total": 1345.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "coal": {
           "source_total": 1463.0,
           "allocated_total": 1463.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "resources_total": {
           "source_total": 10187.0,
           "allocated_total": 10187.0,
-          "unallocated_total": 0
+          "unallocated_total": 0.0
         },
         "land_area_km2": {
-          "source_total": 145391095.2603754,
-          "allocated_total": 145391095.26037613,
+          "source_total": 145526343.9247501,
+          "allocated_total": 145526343.9247506,
           "unallocated_total": 0
         }
       },
       "unallocated_buckets": [
         {
-          "id": "s281",
-          "owner_tag": "ENG",
-          "manpower": 79300.0
+          "id": "island_unmodeled:AAT",
+          "owner_tag": "AAT",
+          "manpower": 0.0
         },
         {
-          "id": "s636",
+          "id": "island_unmodeled:ATA",
+          "owner_tag": "ATA",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:MAD",
+          "owner_tag": "MAD",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:NOR",
+          "owner_tag": "NOR",
+          "manpower": 0.0
+        },
+        {
+          "id": "island_unmodeled:RE",
+          "owner_tag": "RE",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:GF",
+          "owner_tag": "GF",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:GP",
+          "owner_tag": "GP",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:MAD",
+          "owner_tag": "MAD",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:MQ",
+          "owner_tag": "MQ",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:RE",
+          "owner_tag": "RE",
+          "manpower": 0.0
+        },
+        {
+          "id": "pool:YT",
+          "owner_tag": "YT",
+          "manpower": 0.0
+        },
+        {
+          "id": "s630",
+          "owner_tag": "USA",
+          "manpower": 100.0
+        },
+        {
+          "id": "s631",
+          "owner_tag": "USA",
+          "manpower": 2159.0
+        },
+        {
+          "id": "s632",
+          "owner_tag": "USA",
+          "manpower": 150.0
+        },
+        {
+          "id": "s710",
           "owner_tag": "ENG",
-          "manpower": 180000.0
+          "manpower": 2147.0
+        },
+        {
+          "id": "s713",
+          "owner_tag": "FRA",
+          "manpower": 96.0
+        },
+        {
+          "id": "s720",
+          "owner_tag": "ENG",
+          "manpower": 30.0
         }
       ],
-      "cross_country_buckets": 237,
-      "unallocated_manpower_zero_population_weight": 259300.0,
-      "geometry_version": "805584216d9e9d6d7f8180440c1965c0f2286b122f748c9f31cdcc7af6a01d0a"
+      "cross_country_buckets": 216,
+      "unallocated_manpower_zero_population_weight": 4682.0,
+      "geometry_version": "e63d09eb9cb8f0a4f08462603b59fa05fce04b5d9e05a8ff1d758337a4a33c19"
     },
     "tno_1962": {
       "metrics": {
         "manpower": {
           "source_total": 3110913022.0,
-          "allocated_total": 3099498089.0,
-          "unallocated_total": 11414933.0
+          "allocated_total": 3102566122.0,
+          "unallocated_total": 8346900.0
         },
         "factories_total": {
           "source_total": 0.0,
@@ -231,8 +381,8 @@
           "unallocated_total": 0.0
         },
         "land_area_km2": {
-          "source_total": 144484738.2461824,
-          "allocated_total": 144484738.2461824,
+          "source_total": 144619989.23584598,
+          "allocated_total": 144619989.23584604,
           "unallocated_total": 0
         }
       },
@@ -255,7 +405,7 @@
         {
           "id": "pool:AAF",
           "owner_tag": "AAF",
-          "manpower": 152.0
+          "manpower": 0.0
         },
         {
           "id": "pool:AAG",
@@ -298,11 +448,6 @@
           "manpower": 0.0
         },
         {
-          "id": "pool:BRB",
-          "owner_tag": "BRB",
-          "manpower": 234547.0
-        },
-        {
           "id": "pool:BUL",
           "owner_tag": "BUL",
           "manpower": 413442.0
@@ -320,17 +465,7 @@
         {
           "id": "pool:EGY",
           "owner_tag": "EGY",
-          "manpower": 1299968.0
-        },
-        {
-          "id": "pool:FIJ",
-          "owner_tag": "FIJ",
-          "manpower": 180000.0
-        },
-        {
-          "id": "pool:FWI",
-          "owner_tag": "FWI",
-          "manpower": 598127.0
+          "manpower": 1262263.0
         },
         {
           "id": "pool:GRE",
@@ -345,7 +480,7 @@
         {
           "id": "pool:IBR",
           "owner_tag": "IBR",
-          "manpower": 2016208.0
+          "manpower": 461795.0
         },
         {
           "id": "pool:IME",
@@ -355,7 +490,7 @@
         {
           "id": "pool:ITA",
           "owner_tag": "ITA",
-          "manpower": 2738312.0
+          "manpower": 2732268.0
         },
         {
           "id": "pool:LBA",
@@ -378,19 +513,9 @@
           "manpower": 0.0
         },
         {
-          "id": "pool:SKN",
-          "owner_tag": "SKN",
-          "manpower": 136145.0
-        },
-        {
           "id": "pool:SNS",
           "owner_tag": "SNS",
           "manpower": 70236.0
-        },
-        {
-          "id": "pool:SVI",
-          "owner_tag": "SVI",
-          "manpower": 337882.0
         },
         {
           "id": "pool:TUN",
@@ -406,11 +531,116 @@
           "id": "pool:ZZZ",
           "owner_tag": "ZZZ",
           "manpower": 104.0
+        },
+        {
+          "id": "s1724",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2088",
+          "owner_tag": "CAN",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2089",
+          "owner_tag": "NOR",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2090",
+          "owner_tag": "AAF",
+          "manpower": 15.0
+        },
+        {
+          "id": "s2091",
+          "owner_tag": "AST",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2094",
+          "owner_tag": "NZL",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2095",
+          "owner_tag": "NZL",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2477",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2478",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2479",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2480",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2481",
+          "owner_tag": "AAF",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2486",
+          "owner_tag": "NZL",
+          "manpower": 1.0
+        },
+        {
+          "id": "s2506",
+          "owner_tag": "USA",
+          "manpower": 11628.0
+        },
+        {
+          "id": "s2518",
+          "owner_tag": "JAP",
+          "manpower": 250.0
+        },
+        {
+          "id": "s2523",
+          "owner_tag": "JAP",
+          "manpower": 2450.0
+        },
+        {
+          "id": "s632",
+          "owner_tag": "JAP",
+          "manpower": 150.0
+        },
+        {
+          "id": "s710",
+          "owner_tag": "IND",
+          "manpower": 2316.0
+        },
+        {
+          "id": "s713",
+          "owner_tag": "AAF",
+          "manpower": 130.0
+        },
+        {
+          "id": "s720",
+          "owner_tag": "CAN",
+          "manpower": 30.0
+        },
+        {
+          "id": "s722",
+          "owner_tag": "AAF",
+          "manpower": 1.0
         }
       ],
       "cross_country_buckets": 263,
-      "unallocated_manpower_zero_population_weight": 9927988.0,
-      "geometry_version": "34a20167b542caf7c91d79ca978b790c1385166d6ef95960cb69d9e6a938643f"
+      "unallocated_manpower_zero_population_weight": 8346656.0,
+      "geometry_version": "414df812e0a70636d5347391aa686a0b5eb538c82a3bc97db70bc1388de8db8f"
     }
   }
 }

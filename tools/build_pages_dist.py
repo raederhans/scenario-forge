@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 
 from tools.rasterize_landing_assets import ALL_RASTER_TARGETS
 from tools.political_chunk_binary import SHARED_TOPOLOGIES
-from tools.runtime_json_packing import gzip_published_json, pack_published_runtime_data
+from tools.runtime_json_packing import SHARED_JSON_URLS, gzip_published_json, pack_published_runtime_data
 from apps.hgo.tools.build_app import build_app as build_hgo_app
 from tools.app_entry_resolver import (
     repo_display_path,
@@ -666,7 +666,8 @@ PAGES_PRODUCT_INVENTORY_RULES = (
         "id": "editor-product-data",
         "category": "on-demand-product",
         "owner": "editor-data-runtime",
-        "paths": tuple(f"app/data/{file_name}" for file_name in DATA_RUNTIME_FILES),
+        "paths": (*[f"app/data/{file_name}" for file_name in DATA_RUNTIME_FILES],
+                  *[f"app/{url}.gz" for url in SHARED_JSON_URLS]),
         "prefixes": tuple(
             f"app/data/{directory_name}/"
             for directory_name in DATA_RUNTIME_DIRS
@@ -1357,11 +1358,25 @@ def validate_shared_topology_delivery() -> set[str]:
     manifest = json.loads(manifest_path.read_bytes()) if manifest_path.is_file() else {}
     if variants != manifest.get("runtime_asset_registry", {}).get("topology_delivery_v2", {}):
         raise ValueError("Shared topology registries disagree")
+    packed = registry.get("gzip_json_urls", [])
+    if (packed != manifest.get("runtime_asset_registry", {}).get("gzip_json_urls", [])
+            or not set(packed).issubset(SHARED_JSON_URLS)):
+        raise ValueError("Shared JSON registries disagree")
+    for url in packed:
+        if not (APP_DIST_ROOT / (url + ".gz")).is_file() or (APP_DIST_ROOT / url).exists():
+            raise ValueError(f"Missing or redundant compressed JSON asset: {url}")
+
+    def json_digest(url):
+        path = APP_DIST_ROOT / (url + ".gz" if url in packed else url)
+        source = gzip.open if url in packed else open
+        with source(path, "rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
     for url, variant in variants.items():
         digest = variant.get("decoded_sha256", "")
         if (url not in SHARED_TOPOLOGIES or not re.fullmatch("[a-f0-9]{64}", digest)
                 or variant["url"] != url.removesuffix(".json") + f".{digest}.v2.pgeom.gz"
-                or variant["base_sha256"] != hashlib.sha256((APP_DIST_ROOT / url).read_bytes()).hexdigest()):
+                or variant["base_sha256"] != json_digest(url)):
             raise ValueError(f"Invalid shared topology variant: {url}")
         _validate_political_topology_delivery(variant["url"], variant["sha256"], chunk=variant)
         output = manifest["outputs"].get(variant["url"].removeprefix("data/"), {})

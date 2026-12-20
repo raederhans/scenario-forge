@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from build_modern_country_profiles import allocate, statistics
+from build_modern_country_profiles import allocate, merge_reviewed_islands, statistics
 
 
 @pytest.fixture(scope="module")
@@ -17,7 +17,7 @@ def dossier():
 
 def test_scenario_coverage(dossier):
     countries = json.loads((ROOT / "data/scenarios/modern_world/countries.json").read_bytes())["countries"]
-    assert len(countries) == 259
+    assert len(countries) == 297
     assert set(dossier["countries"]) == countries.keys() - {"AQ", "HM"}
     assert dossier["scenario_id"] == "modern_world" and dossier["as_of"] == "2026-01-01"
     g20 = set("AR AU BR CA CN DE FR GB ID IN IT JP KR MX RU SA TR US ZA".split())
@@ -77,7 +77,11 @@ def test_policy_and_image_references(dossier):
         assert all(m["post"] in {"army_chief", "navy_chief", "air_chief", "high_command"}
                    for m in profile.get("military", []))
         for person in [profile["leader"], *profile.get("cabinet", []), *profile.get("military", [])]:
-            assert person.get("portrait"), (code, person["name"])
+            if not person.get("portrait"):
+                assert person is profile["leader"] and person.get("sources"), (code, person["name"])
+                assert all(url.startswith("https://") for url in person["sources"])
+                assert profile.get("flag") and profile.get("flag_credits"), code
+                continue
             files.add(person["portrait"])
             if person["portrait"].startswith("portraits/"):
                 assert person["portrait_credits"]
@@ -93,6 +97,7 @@ def test_policy_and_image_references(dossier):
             assert len(positions) == 1 and 0 <= positions[0] < len(dossier["policies"][category]["options"]), code
     packaged = {p.stem for p in images.glob("*.webp")}
     packaged.update(f"portraits/{p.stem}" for p in (images / "portraits").glob("*.webp"))
+    packaged.update(f"flags/{p.stem}" for p in (images / "flags").glob("*.webp"))
     assert packaged == {"icons", *files}
     for name in files:
         with Image.open(images / f"{name}.webp") as image:
@@ -127,3 +132,26 @@ def test_prior_year_gdp_uses_the_same_scenario_boundaries(tmp_path):
     assert sum(gdp.values()) == pytest.approx(300)
     assert sum(population.values()) == pytest.approx(3000)
     assert gdp["IL"] > 200 and estimated == gdp.keys()
+
+
+def test_reviewed_island_profiles_are_replayable(dossier):
+    rules = json.loads((ROOT / "data/scenario-rules/modern_world.country_profiles.json").read_bytes())
+    images = ROOT / "data/country_profiles/v1/modern_world"
+    generated = merge_reviewed_islands({"countries": {}}, rules, images)["countries"]
+    expected = set("AG AI AS AW BB BL BM CK CW DM FJ FM GD GU KI KN KY LC MF MH MP MS NC NR NU PF PW SB SX TC TO TV VC VG VI VU WF WS".split())
+    assert set(generated) == expected
+    assert generated == {tag: dossier["countries"][tag] for tag in expected}
+    for tag, profile in generated.items():
+        assert profile["leader"]["name"]["zh"] and profile["leader"]["title"]["en"], tag
+        assert profile["leader"]["sources"] and profile["population"] > 0, tag
+        assert profile["economy"]["gdp"] > 0, tag
+        assert set(profile["statistics_sources"]) == {"population", "gdp_usd"}, tag
+        for row in profile["statistics_sources"].values():
+            assert row["year"] <= 2024 and row["source"].startswith("https://"), tag
+    assert generated["BL"]["leader"]["name"]["en"] == "Xavier Lédée"
+    assert generated["BL"]["flag"] == "f_fra"
+    assert generated["NR"]["leader"]["name"]["en"] == "David Adeang"
+    assert generated["TV"]["leader"]["name"]["en"] == "Feleti Teo"
+    assert generated["MP"]["leader"]["name"]["en"] == "David M. Apatang"
+    assert generated["TO"]["leader"]["name"]["en"] == "Lord Fakafanua"
+    assert generated["VC"]["leader"]["name"]["en"] == "Godwin Friday"

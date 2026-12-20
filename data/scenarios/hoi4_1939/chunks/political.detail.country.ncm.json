@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "features": [
     {
-      "id": 13221,
+      "id": 13186,
       "type": "Feature",
       "properties": {
         "id": "NG_ADM1_NGA-2881__SPLIT_NCM",
@@ -253,7 +253,7 @@
       }
     },
     {
-      "id": 13223,
+      "id": 13188,
       "type": "Feature",
       "properties": {
         "id": "NG_ADM1_NGA-2848__SPLIT_NCM",
@@ -426,7 +426,7 @@
       }
     },
     {
-      "id": 13554,
+      "id": 13519,
       "type": "Feature",
       "properties": {
         "id": "NG_ADM1_NGA-2839__SPLIT_NCM__SPLIT_LAKE_CHAD",
@@ -595,7 +595,7 @@
       }
     },
     {
-      "id": 13555,
+      "id": 13520,
       "type": "Feature",
       "properties": {
         "id": "NG_ADM1_NGA-2839__SPLIT_NCM__SPLIT_REST",

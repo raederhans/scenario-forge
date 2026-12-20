@@ -1,0 +1,2312 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "old_salla_remote_coastal_components",
+      "source": "hoi4_border_refinements.sources.geojson",
+      "source_unit": "old_salla_salla",
+      "from": "RU_RAY_50074027B55571784565288__SPLIT_SALLA",
+      "to": "RU_RAY_50074027B55571784565288__SPLIT_REST",
+      "remote_source_bounds": [
+        32.2,
+        66.34,
+        33.11,
+        66.75
+      ],
+      "max_source_parts": 3,
+      "max_source_km2": 2.5,
+      "max_transfer_parts": 5,
+      "max_transfer_km2": 2.05,
+      "min_separation_km": 90,
+      "scopes": {
+        "blank_base": null,
+        "hoi4_1936": [
+          "FIN",
+          "SOV"
+        ],
+        "hoi4_1939": [
+          "FIN",
+          "SOV"
+        ],
+        "tno_1962": [
+          "FIN",
+          "FIN"
+        ]
+      },
+      "evidence": "HOI split entry old_salla identifies the former Salla parish east of the Finnish border. The three small outliers of its clipped OHM relation/2959045 lie on the White Sea coast near Kandalaksha, over 97 km east of the actual Salla parcel. All were parts of the original Kandalaksha district. Preserve the actual land and return the remote pieces to that district."
+    },
+    {
+      "id": "terijoki_remote_municipal_components",
+      "source": "hoi4_border_refinements.sources.geojson",
+      "source_unit": "karelian_isthmus_coast_terijoki",
+      "from": "RU_CITY_SAINT_PETERSBURG__SPLIT_TERIJOKI",
+      "to": "RU_CITY_SAINT_PETERSBURG__SPLIT_REST",
+      "remote_source_bounds": [
+        29.68,
+        59.73,
+        30.76,
+        60.1
+      ],
+      "max_source_parts": 4,
+      "max_source_km2": 0.6,
+      "max_transfer_parts": 4,
+      "max_transfer_km2": 0.5,
+      "min_separation_km": 20,
+      "scopes": {
+        "blank_base": null,
+        "hoi4_1936": [
+          "FIN",
+          "SOV"
+        ],
+        "hoi4_1939": [
+          "FIN",
+          "SOV"
+        ],
+        "tno_1962": [
+          "RKM",
+          "RKM"
+        ]
+      },
+      "evidence": "HOI split entry karelian_isthmus_coast explicitly defines the former Finnish settlements north of the Sestra. Four clipped municipal outliers at least 21 km away and south of the Sestra, at 59.73–60.09 N, are unrelated Saint Petersburg fragments. Preserve these pieces of the original city and assign them to its remainder."
+    },
+    {
+      "id": "wilno_historically_polish_disconnected_remainders",
+      "from": "LT011__SPLIT_REST",
+      "to": "LT011__SPLIT_WILNO",
+      "max_transfer_parts": 55,
+      "max_transfer_km2": 274.7,
+      "min_separation_km": 10,
+      "scopes": {
+        "hoi4_1936": [
+          "LIT",
+          "POL"
+        ],
+        "hoi4_1939": [
+          "LIT",
+          "POL"
+        ],
+        "blank_base": null
+      },
+      "sources": [
+        {
+          "title": "Polska - województwa (ok. 1934), Tomasz Panecki, Instytut Historii PAN / Atlas Fontium",
+          "url": "https://data.atlasfontium.pl/layers/geonode:a__1934_rp_wojewodztwa/metadata_detail",
+          "license": "CC BY 4.0",
+          "role": "1934 Polish historical frontier, based on WIG 1:1,000,000 historical map; spatial verification only"
+        },
+        {
+          "title": "1923/1931 census historical county GIS",
+          "url": "https://services.arcgis.com/XdDVrnFqA9CT3JgB/ArcGIS/rest/services/1923_tautos/FeatureServer/134",
+          "role": "Independent spatial cross-check; no external dataset geometry redistributed"
+        },
+        {
+          "title": "Nowa granica Polski na Wileńszczyźnie, February 1923, Polish Academy of Sciences",
+          "url": "https://rcin.org.pl/publication/38470",
+          "role": "Contemporary historical border map"
+        },
+        {
+          "title": "Statystyki dla powiatów w 1931 r., Atlas Polski Niepodległej, Instytut Historii PAN / Atlas Fontium",
+          "url": "https://data.atlasfontium.pl/layers/geonode:p_19310/metadata_detail",
+          "license": "CC BY 4.0",
+          "role": "High-detail 1931 historic county boundary corroboration, notably the Oszmiana county fragment"
+        }
+      ],
+      "evidence": "All selected complete polygons are at least 10 km from the Lithuanian donor mainland and share an edge with their Wilno sibling. Fifty-one have >=99% overlap with the corrected blank_base Wilno leaf and two historical maps place >=99% of the whole polygon inside interwar Poland, >=2 km inside their outer boundary. Four still-retained components in both blank_base and HOI (including a 75.49 km² fragment of the historical Oszmiana county) are likewise entirely inside Poland according to three historical maps; their original source extent and both split topologies agree. Keep remaining uncertain frontier pieces. Source references: Tomasz Panecki, IH PAN / Atlas Fontium (CC BY 4.0); Atlas Polski Niepodległej, IH PAN (CC BY 4.0). No external source geometry copied.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            25.754430625288002,
+            54.761417
+          ],
+          "bounds": [
+            25.7303024,
+            54.58482715193598,
+            25.90457922304255,
+            54.9366705
+          ],
+          "km2": 42.180205750799736,
+          "contact_km": 51.65954067477179,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 18.578,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 19.153
+          }
+        },
+        {
+          "anchor": [
+            24.90998798655885,
+            54.1433221
+          ],
+          "bounds": [
+            24.788047880478814,
+            54.09549113224465,
+            25.012093712749742,
+            54.19152334975058
+          ],
+          "km2": 28.599422666506534,
+          "contact_km": 22.322849345220742,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 15.521,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 15.24
+          }
+        },
+        {
+          "anchor": [
+            26.541154699961737,
+            55.141948549999995
+          ],
+          "bounds": [
+            26.464052141792674,
+            55.12143589235892,
+            26.610491934402294,
+            55.1609396
+          ],
+          "km2": 22.866684281374813,
+          "contact_km": 14.255529524915252,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 33.633,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 34.624
+          }
+        },
+        {
+          "anchor": [
+            25.762298056372778,
+            54.2580446
+          ],
+          "bounds": [
+            25.684499915838682,
+            54.195153190618285,
+            25.796057960579617,
+            54.319478570785705
+          ],
+          "km2": 16.601938393221207,
+          "contact_km": 22.859294942238776,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 62.24,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 37.447
+          }
+        },
+        {
+          "anchor": [
+            24.964433214991157,
+            54.42049695
+          ],
+          "bounds": [
+            24.912315904611017,
+            54.39694973128212,
+            25.024981,
+            54.4415080701967
+          ],
+          "km2": 14.922714348336399,
+          "contact_km": 16.21131557474501,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 11.148,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 12.141
+          }
+        },
+        {
+          "anchor": [
+            26.284854365131245,
+            55.12331879617946
+          ],
+          "bounds": [
+            26.2293038,
+            55.09346406698283,
+            26.460282226453703,
+            55.1505726
+          ],
+          "km2": 14.862036090623226,
+          "contact_km": 24.774178459672445,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 27.107,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 26.883
+          }
+        },
+        {
+          "anchor": [
+            26.49394603472276,
+            55.224330699999996
+          ],
+          "bounds": [
+            26.410887678178085,
+            55.2094118,
+            26.61473163532534,
+            55.23967993841409
+          ],
+          "km2": 12.409383263414123,
+          "contact_km": 17.11615834062143,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 25.145,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 26.221
+          }
+        },
+        {
+          "anchor": [
+            25.679225332629954,
+            54.521752
+          ],
+          "bounds": [
+            25.6022932,
+            54.45539856988549,
+            25.75274525826918,
+            54.56960893262431
+          ],
+          "km2": 10.900092782964848,
+          "contact_km": 19.263935535918694,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 54.042,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 38.505
+          }
+        },
+        {
+          "anchor": [
+            25.565477938966723,
+            54.32887465
+          ],
+          "bounds": [
+            25.5319352,
+            54.3103586,
+            25.623573945704482,
+            54.3424643
+          ],
+          "km2": 7.053240175435245,
+          "contact_km": 10.604025408675549,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 52.028,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 50.762
+          }
+        },
+        {
+          "anchor": [
+            25.73743043137273,
+            55.05727465
+          ],
+          "bounds": [
+            25.7045821,
+            55.0355838,
+            25.7606433,
+            55.0811452
+          ],
+          "km2": 6.763067505317067,
+          "contact_km": 15.230636839310584,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 2.021,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 2.434
+          }
+        },
+        {
+          "anchor": [
+            24.916556357055818,
+            54.31034475
+          ],
+          "bounds": [
+            24.896341947322913,
+            54.293977822146694,
+            24.9339468,
+            54.33789414143491
+          ],
+          "km2": 5.861045617030024,
+          "contact_km": 7.795934837447593,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 13.882,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 14.107
+          }
+        },
+        {
+          "anchor": [
+            25.71626875008525,
+            54.1575256
+          ],
+          "bounds": [
+            25.687427,
+            54.146548980090344,
+            25.7646934848899,
+            54.1692361
+          ],
+          "km2": 4.9458127062000035,
+          "contact_km": 8.892134167780636,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 67.753,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 32.949
+          }
+        },
+        {
+          "anchor": [
+            24.886481570679905,
+            54.412801599999995
+          ],
+          "bounds": [
+            24.84701588986304,
+            54.406950405412566,
+            24.90667765376144,
+            54.4187235
+          ],
+          "km2": 2.351173939158201,
+          "contact_km": 5.981104797644293,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 7.186,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 8.068
+          }
+        },
+        {
+          "anchor": [
+            25.958609223638632,
+            54.94890075000001
+          ],
+          "bounds": [
+            25.930706160976477,
+            54.93913558469683,
+            25.9904219,
+            54.9578911
+          ],
+          "km2": 1.5915207943426035,
+          "contact_km": 5.290315576153794,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 20.536,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 21.448
+          }
+        },
+        {
+          "anchor": [
+            26.68281097923804,
+            55.19208745
+          ],
+          "bounds": [
+            26.6749184,
+            55.18384012888406,
+            26.696875028040925,
+            55.2055883
+          ],
+          "km2": 1.5317954883640408,
+          "contact_km": 3.545045119156833,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 40.742,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 39.221
+          }
+        },
+        {
+          "anchor": [
+            26.652308576138996,
+            55.155794482975814
+          ],
+          "bounds": [
+            26.6241509,
+            55.14985202446029,
+            26.66296312766371,
+            55.160993
+          ],
+          "km2": 1.2319175289990156,
+          "contact_km": 3.195324381308396,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 40.655,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 41.762
+          }
+        },
+        {
+          "anchor": [
+            25.227111505423522,
+            54.256424542844236
+          ],
+          "bounds": [
+            25.214394,
+            54.249387172627465,
+            25.2415128654422,
+            54.2633517
+          ],
+          "km2": 1.0119438161462546,
+          "contact_km": 3.3988357842925994,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 35.012,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 35.122
+          }
+        },
+        {
+          "anchor": [
+            26.170718510833098,
+            55.225558750000005
+          ],
+          "bounds": [
+            26.153029,
+            55.2220029,
+            26.187617045305213,
+            55.22971843910714
+          ],
+          "km2": 0.7209994851203728,
+          "contact_km": 3.1629183937747216,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 14.538,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 14.364
+          }
+        },
+        {
+          "anchor": [
+            24.878981193394587,
+            54.27856629307905
+          ],
+          "bounds": [
+            24.866267111700452,
+            54.27333701153055,
+            24.8891294,
+            54.281775586158105
+          ],
+          "km2": 0.6867782446551323,
+          "contact_km": 2.506416536925237,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 14.161,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 13.515
+          }
+        },
+        {
+          "anchor": [
+            24.85320313649255,
+            54.262032531459084
+          ],
+          "bounds": [
+            24.839785891516925,
+            54.254489,
+            24.85724329818325,
+            54.26724556291817
+          ],
+          "km2": 0.6166157439816278,
+          "contact_km": 2.5744918374456796,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 13.594,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 12.912
+          }
+        },
+        {
+          "anchor": [
+            24.993288695821057,
+            54.38585490542301
+          ],
+          "bounds": [
+            24.97969744132578,
+            54.38122873589356,
+            24.9974433,
+            54.38875031084602
+          ],
+          "km2": 0.37990658496189117,
+          "contact_km": 1.8193147639227787,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 16.242,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 17.04
+          }
+        },
+        {
+          "anchor": [
+            26.40195197080105,
+            55.217836250000005
+          ],
+          "bounds": [
+            26.394242549775033,
+            55.2161337,
+            26.4075847,
+            55.219118866292085
+          ],
+          "km2": 0.18950281373452396,
+          "contact_km": 1.259888884845527,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 24.304,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 25.361
+          }
+        },
+        {
+          "anchor": [
+            26.345230259435592,
+            55.219564899999995
+          ],
+          "bounds": [
+            26.341417437504266,
+            55.2188957,
+            26.363809033349607,
+            55.22093821032397
+          ],
+          "km2": 0.15829769868576526,
+          "contact_km": 1.7172323174366615,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 21.66,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 22.647
+          }
+        },
+        {
+          "anchor": [
+            25.6429309897836,
+            54.31221540428416
+          ],
+          "bounds": [
+            25.639358439928696,
+            54.3108225,
+            25.649324764427455,
+            54.314809680468166
+          ],
+          "km2": 0.11442220316791535,
+          "contact_km": 0.9989182981609699,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 59.519,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 49.094
+          }
+        },
+        {
+          "anchor": [
+            24.81253812015425,
+            54.23629458561061
+          ],
+          "bounds": [
+            24.8071622536064,
+            54.233438779465445,
+            24.8141312,
+            54.23753857122121
+          ],
+          "km2": 0.10497769526356458,
+          "contact_km": 0.884989601414269,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 12.737,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 12.418
+          }
+        },
+        {
+          "anchor": [
+            24.788803730536742,
+            54.40350495171597
+          ],
+          "bounds": [
+            24.77947578774101,
+            54.40276335085523,
+            24.80340086308099,
+            54.4053973
+          ],
+          "km2": 0.10032505076333881,
+          "contact_km": 1.699852356984468,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 3.107,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 3.847
+          }
+        },
+        {
+          "anchor": [
+            25.077347575565923,
+            54.14081629075691
+          ],
+          "bounds": [
+            25.0755633332263,
+            54.13895138151382,
+            25.082322660360063,
+            54.14394120860598
+          ],
+          "km2": 0.08218647842401267,
+          "contact_km": 0.8097211450446506,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 33.024,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 32.678
+          }
+        },
+        {
+          "anchor": [
+            26.32725117174299,
+            55.22077189744728
+          ],
+          "bounds": [
+            26.31995811771282,
+            55.2200744,
+            26.331239,
+            55.22167728845769
+          ],
+          "km2": 0.07405008327153326,
+          "contact_km": 0.8757253610262065,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 20.644,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 21.578
+          }
+        },
+        {
+          "anchor": [
+            25.773858939359364,
+            54.18488138694577
+          ],
+          "bounds": [
+            25.7704791,
+            54.181607409415705,
+            25.775420377916564,
+            54.18655867389154
+          ],
+          "km2": 0.06542756065130234,
+          "contact_km": 0.758693806817659,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 71.775,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 36.015
+          }
+        },
+        {
+          "anchor": [
+            25.621977156257632,
+            54.4506585
+          ],
+          "bounds": [
+            25.6196699,
+            54.44848291284167,
+            25.625208081597684,
+            54.4529745
+          ],
+          "km2": 0.06412133998319507,
+          "contact_km": 0.8254456730470288,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 55.429,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 52.41
+          }
+        },
+        {
+          "anchor": [
+            26.11799325553764,
+            54.98803413997376
+          ],
+          "bounds": [
+            26.1159197,
+            54.987492179947516,
+            26.1234299152653,
+            54.9894356
+          ],
+          "km2": 0.04572021241223812,
+          "contact_km": 0.6488024826607149,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 25.67,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 21.949
+          }
+        },
+        {
+          "anchor": [
+            25.27659700349713,
+            54.4650378
+          ],
+          "bounds": [
+            25.2629102,
+            54.46466952851025,
+            25.29838272384817,
+            54.4651843
+          ],
+          "km2": 0.02667271188789606,
+          "contact_km": 4.606155377525944,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 32.344,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 33.772
+          }
+        },
+        {
+          "anchor": [
+            25.062929755581578,
+            54.5513387
+          ],
+          "bounds": [
+            25.0397478,
+            54.550541,
+            25.0833364,
+            54.5522914
+          ],
+          "km2": 0.013719897283673286,
+          "contact_km": 5.654784244638714,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 17.504,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 18.484
+          }
+        },
+        {
+          "anchor": [
+            24.862983274498088,
+            54.27082588782174
+          ],
+          "bounds": [
+            24.860767356201897,
+            54.26962444832917,
+            24.863809283719426,
+            54.2716778756435
+          ],
+          "km2": 0.01298896153140068,
+          "contact_km": 0.34878297211079967,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 14.153,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 13.409
+          }
+        },
+        {
+          "anchor": [
+            25.91898817432471,
+            54.93626224813023
+          ],
+          "bounds": [
+            25.917907543724393,
+            54.935818596260454,
+            25.923142737297113,
+            54.93717538943591
+          ],
+          "km2": 0.012220815747439861,
+          "contact_km": 0.3971571929761435,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 20.206,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 21.056
+          }
+        },
+        {
+          "anchor": [
+            24.83602709081746,
+            54.25277746429111
+          ],
+          "bounds": [
+            24.834710410448263,
+            54.2520169,
+            24.838521407918886,
+            54.25460751003128
+          ],
+          "km2": 0.007680570283591748,
+          "contact_km": 0.39011370195888456,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 13.413,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 12.826
+          }
+        },
+        {
+          "anchor": [
+            25.167789488020304,
+            54.530782099999996
+          ],
+          "bounds": [
+            25.166406803559397,
+            54.5288788273349,
+            25.1689213,
+            54.5320677
+          ],
+          "km2": 0.0054271991355605426,
+          "contact_km": 0.7880760381591945,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 25.888,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 26.996
+          }
+        },
+        {
+          "anchor": [
+            25.14136174806928,
+            54.490570899999994
+          ],
+          "bounds": [
+            25.1377165,
+            54.4889684,
+            25.145440571999384,
+            54.49246259570675
+          ],
+          "km2": 0.005185411268636584,
+          "contact_km": 1.2720149177073194,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 23.999,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 25.417
+          }
+        },
+        {
+          "anchor": [
+            25.743674113068565,
+            54.828990250000004
+          ],
+          "bounds": [
+            25.7433938,
+            54.82808236824232,
+            25.7439601,
+            54.82984299007949
+          ],
+          "km2": 0.0030519438897669317,
+          "contact_km": 0.3992532589161819,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 26.645,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 26.313
+          }
+        },
+        {
+          "anchor": [
+            25.746618338216983,
+            54.856863149999995
+          ],
+          "bounds": [
+            25.745865091482376,
+            54.8559907,
+            25.7468527,
+            54.858788469504304
+          ],
+          "km2": 0.0029445197938084604,
+          "contact_km": 0.6379494989414887,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 23.456,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 23.168
+          }
+        },
+        {
+          "anchor": [
+            25.74091674906035,
+            54.865481383807555
+          ],
+          "bounds": [
+            25.7395589,
+            54.8653455,
+            25.743101213852956,
+            54.8657749
+          ],
+          "km2": 0.0025369862532019613,
+          "contact_km": 0.4668339078901914,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 22.654,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 22.359
+          }
+        },
+        {
+          "anchor": [
+            25.13808432301195,
+            54.484753399503816
+          ],
+          "bounds": [
+            25.137567120816843,
+            54.484523699007624,
+            25.1392569,
+            54.4850234
+          ],
+          "km2": 0.0023626396819651126,
+          "contact_km": 0.26549461675436375,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 24.035,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 25.457
+          }
+        },
+        {
+          "anchor": [
+            25.74555100310303,
+            54.8646812
+          ],
+          "bounds": [
+            25.74430276190737,
+            54.8643457,
+            25.7460881,
+            54.86527753993953
+          ],
+          "km2": 0.0014079598305225373,
+          "contact_km": 0.3135694369340133,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 22.724,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 22.438
+          }
+        },
+        {
+          "anchor": [
+            25.477708218961755,
+            54.68563185
+          ],
+          "bounds": [
+            25.4752618,
+            54.6852504,
+            25.480350206395237,
+            54.686070227467255
+          ],
+          "km2": 0.0009285753205604851,
+          "contact_km": 0.6840316188740914,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 34.696,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 34.486
+          }
+        },
+        {
+          "anchor": [
+            25.13813982386271,
+            54.48422019851445
+          ],
+          "bounds": [
+            25.1374215,
+            54.484093197028905,
+            25.13864958539122,
+            54.484451019865176
+          ],
+          "km2": 0.0005384076283872128,
+          "contact_km": 0.18136557149406018,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 24.028,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 25.45
+          }
+        },
+        {
+          "anchor": [
+            25.1674548565016,
+            54.52366715
+          ],
+          "bounds": [
+            25.1670921,
+            54.5231768,
+            25.168059,
+            54.5245853
+          ],
+          "km2": 0.0005308464180529118,
+          "contact_km": 0.3382171691596662,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 25.879,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 27.079
+          }
+        },
+        {
+          "anchor": [
+            25.744023251497467,
+            54.82716647030192
+          ],
+          "bounds": [
+            25.74386992127824,
+            54.82677449706455,
+            25.74444812358488,
+            54.827393340603834
+          ],
+          "km2": 0.0005192695273756981,
+          "contact_km": 0.1612501401783979,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 26.918,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 26.584
+          }
+        },
+        {
+          "anchor": [
+            25.140511246009346,
+            54.484363653189185
+          ],
+          "bounds": [
+            25.139296453192422,
+            54.4839389,
+            25.1416486,
+            54.4847679
+          ],
+          "km2": 0.000463156999014318,
+          "contact_km": 0.35658601257541217,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 24.153,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 25.575
+          }
+        },
+        {
+          "anchor": [
+            25.11589334245384,
+            54.6731128888391
+          ],
+          "bounds": [
+            25.11507607980179,
+            54.6730796,
+            25.11633914414862,
+            54.67319285475316
+          ],
+          "km2": 0.00037426974722743037,
+          "contact_km": 0.16556551826605417,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 15.754,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 14.8
+          }
+        },
+        {
+          "anchor": [
+            25.111328231403903,
+            54.603181
+          ],
+          "bounds": [
+            25.1073421,
+            54.60125892148403,
+            25.1153265,
+            54.6050943
+          ],
+          "km2": 0.0003348703013528138,
+          "contact_km": 1.339559656436372,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 18.241,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 19.599
+          }
+        },
+        {
+          "anchor": [
+            25.74615606503999,
+            54.8638062
+          ],
+          "bounds": [
+            25.7460881,
+            54.86317325119355,
+            25.746262,
+            54.8643457
+          ],
+          "km2": 0.00031821652825176716,
+          "contact_km": 0.2625988610605413,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "poland_share": 1.0,
+            "boundary_margin_km": 22.842,
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 22.564
+          }
+        },
+        {
+          "anchor": [
+            25.54302513189714,
+            54.223005549999996
+          ],
+          "bounds": [
+            25.256204350670796,
+            54.138477971052424,
+            25.601938,
+            54.3100981
+          ],
+          "km2": 75.49217066830171,
+          "contact_km": 62.825988312420876,
+          "historical_evidence": {
+            "poland_share": 0.9999999999999982,
+            "arcgis_share": 0.9999999999999982,
+            "atlasfontium_1931_county_share": 0.9999999999999982,
+            "boundary_margin_km": 37.43026151133199,
+            "arcgis_margin_km": 32.74652274873058,
+            "atlasfontium_1931_county_margin_km": 37.206138549557465
+          }
+        },
+        {
+          "anchor": [
+            25.758996800910772,
+            54.580791151253074
+          ],
+          "bounds": [
+            25.7587633,
+            54.58067620250615,
+            25.759500591807413,
+            54.5811156816198
+          ],
+          "km2": 0.0007769717323929072,
+          "contact_km": 0.08239742185355232,
+          "historical_evidence": {
+            "poland_share": 1.0000000000000002,
+            "arcgis_share": 1.0000000000000002,
+            "atlasfontium_1931_county_share": 1.0000000000000002,
+            "boundary_margin_km": 54.23059208189552,
+            "arcgis_margin_km": 37.37872901910663,
+            "atlasfontium_1931_county_margin_km": 52.401044852187866
+          }
+        },
+        {
+          "anchor": [
+            25.71982367487476,
+            54.85747540151199
+          ],
+          "bounds": [
+            25.71948850234174,
+            54.8574471,
+            25.720335629450457,
+            54.857559311375354
+          ],
+          "km2": 0.00024415300446748735,
+          "contact_km": 0.112416693909493,
+          "historical_evidence": {
+            "poland_share": 0.9999999999999999,
+            "arcgis_share": 0.9999999999999999,
+            "atlasfontium_1931_county_share": 0.9999999999999999,
+            "boundary_margin_km": 23.37799349964887,
+            "arcgis_margin_km": 22.959035989198153,
+            "atlasfontium_1931_county_margin_km": 22.661042214462615
+          }
+        },
+        {
+          "anchor": [
+            25.626597837514346,
+            54.45481213246909
+          ],
+          "bounds": [
+            25.6265955,
+            54.45480956493817,
+            25.62660268900786,
+            54.45481684005029
+          ],
+          "km2": 1.4765888988040388e-07,
+          "contact_km": 0.0011078424946320844,
+          "historical_evidence": {
+            "poland_share": 1.0000000000000002,
+            "arcgis_share": 1.0000000000000002,
+            "atlasfontium_1931_county_share": 1.0000000000000002,
+            "boundary_margin_km": 55.74983009425315,
+            "arcgis_margin_km": 52.36912042664456,
+            "atlasfontium_1931_county_margin_km": 54.52202183195543
+          }
+        }
+      ]
+    },
+    {
+      "id": "memel_historic_county_interior_remainders",
+      "from": "LT023__SPLIT_REST",
+      "to": "LT023__SPLIT_MEMEL",
+      "max_transfer_parts": 14,
+      "max_transfer_km2": 1.75,
+      "min_separation_km": 20,
+      "scopes": {
+        "hoi4_1936": [
+          "LIT",
+          "LIT"
+        ],
+        "hoi4_1939": [
+          "LIT",
+          "GER"
+        ]
+      },
+      "sources": [
+        {
+          "title": "Klaipėdos kraštas, Visuotinė lietuvių enciklopedija",
+          "url": "https://www.vle.lt/straipsnis/klaipedos-krastas/",
+          "role": "Former Memel Territory included Klaipėda city and the Klaipėda, Šilutė, Pagėgiai counties; historical verification"
+        },
+        {
+          "title": "Klaipėdos kraštas, Mažosios Lietuvos enciklopedija",
+          "url": "https://www.mle.lt/straipsniai/klaipedos-krastas",
+          "role": "Historical boundary description from Nemunas to Nemirseta"
+        },
+        {
+          "title": "Priekulė, Visuotinė lietuvių enciklopedija",
+          "url": "https://www.vle.lt/straipsnis/priekule/",
+          "role": "Local historical jurisdiction in the Klaipėda region"
+        },
+        {
+          "title": "Usėnai eldership",
+          "url": "https://usenai.lt/seniunija/",
+          "role": "Local historic Lithuania Minor geographic region"
+        },
+        {
+          "title": "Historical 1923/1925 census county GIS",
+          "url": "https://services.arcgis.com/XdDVrnFqA9CT3JgB/ArcGIS/rest/services/1923_tautos/FeatureServer/133",
+          "role": "Spatial cross-check only; no external geometry redistributed"
+        },
+        {
+          "title": "Lithuanian Migration Department, appendix 2: territory 1920–1939",
+          "url": "https://migracija.lrv.lt/uploads/migracija/documents/files/LR%20pilietyb%C4%97s%20atk%C5%ABrimo%20metodika.pdf#page=8",
+          "role": "Official historical map of the Memel region"
+        }
+      ],
+      "evidence": "The selected complete polygons are in the historic Klaipėda/Šilutė counties, near Priekulė and Usėnai, >=6 km inside the census-based historical Memel extent and >20 km from the Kretinga/Skuodas donor mainland. All share a boundary with their Memel sibling and overlap the corrected blank_base sibling >=99%. Preserve the remaining pieces where boundary evidence disagrees.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            21.744019918452096,
+            55.2241449
+          ],
+          "bounds": [
+            21.730339,
+            55.21748196729348,
+            21.763973124231928,
+            55.228527
+          ],
+          "km2": 1.2373866944026948,
+          "contact_km": 3.0750347004498737,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 6.219
+          }
+        },
+        {
+          "anchor": [
+            21.79222412521054,
+            55.22652452475397
+          ],
+          "bounds": [
+            21.78279493725219,
+            55.22356858608858,
+            21.810724320442272,
+            55.2300473
+          ],
+          "km2": 0.429150543897748,
+          "contact_km": 2.255903645522707,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 6.338
+          }
+        },
+        {
+          "anchor": [
+            21.7670165301785,
+            55.22834415
+          ],
+          "bounds": [
+            21.765035864122062,
+            55.22663123748005,
+            21.77261366844775,
+            55.229149
+          ],
+          "km2": 0.04990973209914565,
+          "contact_km": 0.7379224370352657,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 6.185
+          }
+        },
+        {
+          "anchor": [
+            21.390792374152948,
+            55.5327786
+          ],
+          "bounds": [
+            21.386765230955636,
+            55.53205920529784,
+            21.3937819,
+            55.5332089
+          ],
+          "km2": 0.00587350295612216,
+          "contact_km": 0.933008286057108,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.035
+          }
+        },
+        {
+          "anchor": [
+            21.38051882019029,
+            55.52187735
+          ],
+          "bounds": [
+            21.3800812,
+            55.519938804900036,
+            21.381178271410704,
+            55.5227337
+          ],
+          "km2": 0.003988751517767087,
+          "contact_km": 0.6417524540785957,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.814
+          }
+        },
+        {
+          "anchor": [
+            21.348502223003926,
+            55.504801900000004
+          ],
+          "bounds": [
+            21.3470909,
+            55.503835931339786,
+            21.3496699,
+            55.5055658
+          ],
+          "km2": 0.002965056862592697,
+          "contact_km": 0.5056002008640967,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 6.524
+          }
+        },
+        {
+          "anchor": [
+            21.3784665885361,
+            55.519318128247114
+          ],
+          "bounds": [
+            21.3771564,
+            55.5184609,
+            21.379975521936093,
+            55.5200999
+          ],
+          "km2": 0.0022907839794754983,
+          "contact_km": 0.5115494447875062,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.913
+          }
+        },
+        {
+          "anchor": [
+            21.385386383544088,
+            55.52436155019519
+          ],
+          "bounds": [
+            21.383579459058094,
+            55.52426380039038,
+            21.388184880607902,
+            55.524598324818754
+          ],
+          "km2": 0.0021696703911647203,
+          "contact_km": 0.5966415176081036,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.352
+          }
+        },
+        {
+          "anchor": [
+            21.356324190991707,
+            55.515215600000005
+          ],
+          "bounds": [
+            21.3555258,
+            55.5145745,
+            21.357453792295846,
+            55.515938955727684
+          ],
+          "km2": 0.002062962802827358,
+          "contact_km": 0.397727605002665,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.383
+          }
+        },
+        {
+          "anchor": [
+            21.35912769442575,
+            55.51561793553095
+          ],
+          "bounds": [
+            21.357910738048275,
+            55.5152281,
+            21.3600958,
+            55.5160643
+          ],
+          "km2": 0.001463462092012167,
+          "contact_km": 0.3350216994938902,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.577
+          }
+        },
+        {
+          "anchor": [
+            21.354205549121577,
+            55.513346350000006
+          ],
+          "bounds": [
+            21.3537502,
+            55.5126435,
+            21.3545498,
+            55.51410781277588
+          ],
+          "km2": 0.0011441951056718827,
+          "contact_km": 0.34596208581174487,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.253
+          }
+        },
+        {
+          "anchor": [
+            21.38882233410608,
+            55.525965399388795
+          ],
+          "bounds": [
+            21.388613810370227,
+            55.52546029877758,
+            21.3891165,
+            55.52684376902099
+          ],
+          "km2": 0.0008330811569541692,
+          "contact_km": 0.3152056550941572,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.292
+          }
+        },
+        {
+          "anchor": [
+            21.38142992770482,
+            55.52382695
+          ],
+          "bounds": [
+            21.3805103,
+            55.5234899,
+            21.3825719180261,
+            55.52419061553984
+          ],
+          "km2": 0.0007097498078346252,
+          "contact_km": 0.30586904072250654,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 7.707
+          }
+        },
+        {
+          "anchor": [
+            21.375364574007264,
+            55.5221674
+          ],
+          "bounds": [
+            21.3749394,
+            55.52203143267833,
+            21.37603359692104,
+            55.5222251
+          ],
+          "km2": 0.0002701220376342535,
+          "contact_km": 0.14904154579382828,
+          "blank_target_overlap": 1.0,
+          "historical_evidence": {
+            "arcgis_share": 1.0,
+            "arcgis_margin_km": 8.129
+          }
+        }
+      ]
+    },
+    {
+      "id": "hgo_contiguous_irn_3238__split_sahand",
+      "from": "IRN-3238__SPLIT_SAHAND",
+      "to": "IRN-3238__SPLIT_SOUTH_TIBRIZ",
+      "min_separation_km": 5,
+      "max_transfer_parts": 1,
+      "max_transfer_km2": 219.63406858755644,
+      "scopes": {
+        "hoi4_1936": [
+          "PER",
+          "PER"
+        ],
+        "hoi4_1939": [
+          "PER",
+          "PER"
+        ]
+      },
+      "require_matching_groups": true,
+      "evidence": "Both HOI maps contain these exactly reviewed detached components from the same HGO source parent. Both siblings share the current opening rights, geographic parent, district, and original strategic bucket s1000. Each reviewed pin is already in the contiguous target sibling on the published TNO map, confirming cross-scenario geographic consistency without changing any historical state. The protected city/division/starting anchor audit found no protected points.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            46.90648590758376,
+            36.80840895
+          ],
+          "bounds": [
+            46.8079386,
+            36.73543600036,
+            47.21987219872199,
+            36.8840884
+          ],
+          "km2": 218.54136177866314,
+          "contact_km": 53.97860810791926,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 17.1336744957898
+        }
+      ],
+      "source_evidence": {
+        "geometry": "hoi4_hgo_hotspots_3.sources.geojson",
+        "source_unit": "IRN-3238_6997",
+        "target_unit": "IRN-3238_7117",
+        "tno_confirmation": "same anchor in target and outside donor",
+        "current_hoi_original_state_bucket": "s1000"
+      }
+    },
+    {
+      "id": "hgo_contiguous_mr_adm1_mrt_2783__split_inner_west_tourine",
+      "from": "MR_ADM1_MRT-2783__SPLIT_INNER_WEST_TOURINE",
+      "to": "MR_ADM1_MRT-2783__SPLIT_WEST_TOURINE",
+      "min_separation_km": 5,
+      "max_transfer_parts": 1,
+      "max_transfer_km2": 177.62812616583125,
+      "scopes": {
+        "hoi4_1936": [
+          "AOF",
+          "AOF"
+        ],
+        "hoi4_1939": [
+          "AOF",
+          "AOF"
+        ]
+      },
+      "require_matching_groups": true,
+      "evidence": "Both HOI maps contain these exactly reviewed detached components from the same HGO source parent. Both siblings share the current opening rights, geographic parent, district, and original strategic bucket s786. Each reviewed pin is already in the contiguous target sibling on the published TNO map, confirming cross-scenario geographic consistency without changing any historical state. The protected city/division/starting anchor audit found no protected points.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            -7.945378414182585,
+            23.9850417
+          ],
+          "bounds": [
+            -8.0186,
+            23.9418717,
+            -7.8743865,
+            24.095337
+          ],
+          "km2": 176.74440414510573,
+          "contact_km": 45.01091033686292,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 7.109913741909847
+        }
+      ],
+      "source_evidence": {
+        "geometry": "hoi4_hgo_hotspots_3.sources.geojson",
+        "source_unit": "MR_ADM1_MRT-2783_10234",
+        "target_unit": "MR_ADM1_MRT-2783_6881",
+        "tno_confirmation": "same anchor in target and outside donor",
+        "current_hoi_original_state_bucket": "s786"
+      }
+    },
+    {
+      "id": "hgo_contiguous_mr_adm1_mrt_2783__split_south_bir_moghrein",
+      "from": "MR_ADM1_MRT-2783__SPLIT_SOUTH_BIR_MOGHREIN",
+      "to": "MR_ADM1_MRT-2783__SPLIT_OUTER_BIR_MOGHREIN",
+      "min_separation_km": 5,
+      "max_transfer_parts": 1,
+      "max_transfer_km2": 59.41574263635337,
+      "scopes": {
+        "hoi4_1936": [
+          "AOF",
+          "AOF"
+        ],
+        "hoi4_1939": [
+          "AOF",
+          "AOF"
+        ]
+      },
+      "require_matching_groups": true,
+      "evidence": "Both HOI maps contain these exactly reviewed detached components from the same HGO source parent. Both siblings share the current opening rights, geographic parent, district, and original strategic bucket s786. Each reviewed pin is already in the contiguous target sibling on the published TNO map, confirming cross-scenario geographic consistency without changing any historical state. The protected city/division/starting anchor audit found no protected points.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            -8.042903319790296,
+            23.752654
+          ],
+          "bounds": [
+            -8.0789561,
+            23.7131352,
+            -8.0068494,
+            23.792096
+          ],
+          "km2": 59.12014192671978,
+          "contact_km": 22.556900763010255,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 41.47527852766433
+        }
+      ],
+      "source_evidence": {
+        "geometry": "hoi4_hgo_hotspots_3.sources.geojson",
+        "source_unit": "MR_ADM1_MRT-2783_6788",
+        "target_unit": "MR_ADM1_MRT-2783_10235",
+        "tno_confirmation": "same anchor in target and outside donor",
+        "current_hoi_original_state_bucket": "s786"
+      }
+    },
+    {
+      "id": "hgo_contiguous_sau_848__split_south_al_qalibah",
+      "from": "SAU-848__SPLIT_SOUTH_AL_QALIBAH",
+      "to": "SAU-848__SPLIT_OUTER_TAYMA",
+      "min_separation_km": 5,
+      "max_transfer_parts": 3,
+      "max_transfer_km2": 219.615542915365,
+      "scopes": {
+        "hoi4_1936": [
+          "SAU",
+          "SAU"
+        ],
+        "hoi4_1939": [
+          "SAU",
+          "SAU"
+        ]
+      },
+      "require_matching_groups": true,
+      "evidence": "Both HOI maps contain these exactly reviewed detached components from the same HGO source parent. Both siblings share the current opening rights, geographic parent, district, and original strategic bucket s855. Each reviewed pin is already in the contiguous target sibling on the published TNO map, confirming cross-scenario geographic consistency without changing any historical state. The protected city/division/starting anchor audit found no protected points.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            38.79982072156608,
+            28.16127305
+          ],
+          "bounds": [
+            38.670487589831666,
+            28.1124567,
+            39.0657131,
+            28.207262145621456
+          ],
+          "km2": 135.81510413057666,
+          "contact_km": 47.99634131520808,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 93.95278851573981
+        },
+        {
+          "anchor": [
+            38.57768391826484,
+            28.22608221460265
+          ],
+          "bounds": [
+            38.36018360183601,
+            28.1890497,
+            38.6214949,
+            28.26454481144812
+          ],
+          "km2": 61.17262231730682,
+          "contact_km": 35.13322479734271,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 61.92115789964007
+        },
+        {
+          "anchor": [
+            39.314529004484015,
+            28.05811945
+          ],
+          "bounds": [
+            39.2866488,
+            28.026734956349557,
+            39.476194761947625,
+            28.0711343
+          ],
+          "km2": 21.535201826111585,
+          "contact_km": 42.06224562591556,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": 0.0,
+          "min_separation_km_observed": 153.61159764029136
+        }
+      ],
+      "source_evidence": {
+        "geometry": "hoi4_hgo_hotspots_3.sources.geojson",
+        "source_unit": "SAU-848_8082",
+        "target_unit": "SAU-848_8081",
+        "tno_confirmation": "same anchor in target and outside donor",
+        "current_hoi_original_state_bucket": "s855"
+      }
+    },
+    {
+      "id": "hgo_contiguous_sau_862__split_south_kaf",
+      "from": "SAU-862__SPLIT_SOUTH_KAF",
+      "to": "SAU-862__SPLIT_AL_QALIBAH",
+      "min_separation_km": 5,
+      "max_transfer_parts": 1,
+      "max_transfer_km2": 21.34035990660047,
+      "scopes": {
+        "hoi4_1936": [
+          "SAU",
+          "SAU"
+        ],
+        "hoi4_1939": [
+          "SAU",
+          "SAU"
+        ]
+      },
+      "require_matching_groups": true,
+      "evidence": "Both HOI maps contain these exactly reviewed detached components from the same HGO source parent. Both siblings share the current opening rights, geographic parent, district, and original strategic bucket s854. Each reviewed pin is already in the contiguous target sibling on the published TNO map, confirming cross-scenario geographic consistency without changing any historical state. The protected city/division/starting anchor audit found no protected points.",
+      "reviewed_components": [
+        {
+          "anchor": [
+            37.89019772236127,
+            30.6206803
+          ],
+          "bounds": [
+            37.8436947,
+            30.5914698,
+            37.906757,
+            30.6549663
+          ],
+          "km2": 21.234188961791514,
+          "contact_km": 15.802146902217263,
+          "same_source_hgo_mask_fraction": 1.0,
+          "target_hgo_mask_fraction": null,
+          "min_separation_km_observed": 13.429616592322024
+        }
+      ],
+      "source_evidence": {
+        "geometry": "hoi4_hgo_hotspots_3.sources.geojson",
+        "source_unit": "SAU-862_3351",
+        "target_unit": "original parent remainder",
+        "tno_confirmation": "same anchor in target and outside donor",
+        "current_hoi_original_state_bucket": "s854"
+      }
+    }
+  ],
+  "blank_retained_sites": [
+    {
+      "anchor": [
+        25.8248613441272,
+        55.289129849999995
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 4.434415449142366,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        4.099909200044676,
+        3.866284595341898,
+        4.230483276045734
+      ]
+    },
+    {
+      "anchor": [
+        25.658883446737615,
+        55.218394270214205
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 1.0179056891293823,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        8.478937421100307,
+        7.166754781885898,
+        7.6921531496410696
+      ]
+    },
+    {
+      "anchor": [
+        25.69629758690192,
+        55.24443117177371
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.9071781885167658,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        6.987991291434512,
+        6.845240697675976,
+        6.937291462545726
+      ]
+    },
+    {
+      "anchor": [
+        24.4306381902214,
+        54.4559646
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.8977750640479997,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        19.628123929888226,
+        18.847156108651113,
+        18.277040494653587
+      ]
+    },
+    {
+      "anchor": [
+        24.434670231389696,
+        54.428744297022696
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.1940111674210578,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        18.008538912429966,
+        18.45011740277765,
+        17.862561041057127
+      ]
+    },
+    {
+      "anchor": [
+        24.62166358046173,
+        54.44060025074151
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.1050849135465622,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        7.295400845682754,
+        6.372204597924724,
+        6.219766278841424
+      ]
+    },
+    {
+      "anchor": [
+        25.706832549527405,
+        55.17041947801674
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.07480794847028516,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        4.825413656311498,
+        3.487413441192272,
+        3.958955330736743
+      ]
+    },
+    {
+      "anchor": [
+        24.439143011725704,
+        54.42685858452015
+      ],
+      "historic_feature_id": "LT011__SPLIT_REST",
+      "area_km2": 0.017892919569432734,
+      "historical_shares": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "historical_margin_km": [
+        17.775144952569264,
+        18.144552214238622,
+        17.5511738939635
+      ]
+    },
+    {
+      "anchor": [
+        21.652474520086663,
+        55.7633217
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 6.762874539411416,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        15.552755314854927
+      ]
+    },
+    {
+      "anchor": [
+        21.833583911612518,
+        55.5621934
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 3.097038836580664,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        17.38806863480235
+      ]
+    },
+    {
+      "anchor": [
+        21.8291095050918,
+        55.51906515
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 2.312913260797918,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        16.48891580862239
+      ]
+    },
+    {
+      "anchor": [
+        21.8776633904834,
+        55.43112899822401
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.8845002098622322,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        11.49006901468027
+      ]
+    },
+    {
+      "anchor": [
+        21.955403465454904,
+        55.335127581396165
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.39674682017999885,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        5.673451323441026
+      ]
+    },
+    {
+      "anchor": [
+        22.01246444195715,
+        55.3739061
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.18365783853423595,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        10.594602119649974
+      ]
+    },
+    {
+      "anchor": [
+        21.78707573466355,
+        55.645674549999995
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.17806558750918508,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        19.573766644324653
+      ]
+    },
+    {
+      "anchor": [
+        21.813194196439355,
+        55.62013651681934
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.126271385376215,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        20.10967328050399
+      ]
+    },
+    {
+      "anchor": [
+        21.969338338026176,
+        55.42411113856133
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.07453540290627629,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        13.46157937457365
+      ]
+    },
+    {
+      "anchor": [
+        21.584450640913516,
+        55.56881174595482
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0031371194273233415,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        5.1197362488189295
+      ]
+    },
+    {
+      "anchor": [
+        21.808946985161278,
+        55.55715375
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0027740024737641215,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        17.474722427638945
+      ]
+    },
+    {
+      "anchor": [
+        21.67971366140506,
+        55.534279099658534
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.00237862021073699,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.48324386135938
+      ]
+    },
+    {
+      "anchor": [
+        21.653767687193604,
+        55.55044162620207
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0015699348935484887,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.272914483938816
+      ]
+    },
+    {
+      "anchor": [
+        21.615477477075096,
+        55.56572986638523
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0014850129270106555,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        7.052991686722219
+      ]
+    },
+    {
+      "anchor": [
+        21.667243971059577,
+        55.54174275
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0008713459476232529,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.333833356422263
+      ]
+    },
+    {
+      "anchor": [
+        21.680399644299975,
+        55.53379565854584
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0008102160573750734,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.553162283783793
+      ]
+    },
+    {
+      "anchor": [
+        21.660023132363293,
+        55.54735743371967
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0006630522477030754,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.330853378149172
+      ]
+    },
+    {
+      "anchor": [
+        21.663494230265805,
+        55.54290718067531
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0005501600533127785,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.201418670739873
+      ]
+    },
+    {
+      "anchor": [
+        21.65365073234684,
+        55.5495089
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.0005424772156327963,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.193728896790041
+      ]
+    },
+    {
+      "anchor": [
+        21.658729160880455,
+        55.54751961305077
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 0.00019004163265228273,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.310869446849424
+      ]
+    },
+    {
+      "anchor": [
+        21.661489222635634,
+        55.5435990043604
+      ],
+      "historic_feature_id": "LT023__SPLIT_REST",
+      "area_km2": 2.1572718462441117e-05,
+      "historical_shares": [
+        0.0
+      ],
+      "historical_margin_km": [
+        9.188968859203696
+      ]
+    }
+  ],
+  "blank_retained_sites_evidence": {
+    "Wilno": "The original Lithuanian-side split components are wholly outside three independent historical Poland boundaries, at least 3.48 km from the frontier. Historical datasets: 1934 province and 1931 county reconstructions, IH PAN / Atlas Fontium (CC BY 4.0), and historic Lithuanian census county map.",
+    "Memel": "The original Kretinga and Skuodas components are wholly outside the historic Memel county area, at least 5.12 km from its boundary, supported by historic county reconstruction and Lithuania's official historical territorial descriptions.",
+    "sources": [
+      "https://data.atlasfontium.pl/layers/geonode:a__1934_rp_wojewodztwa/metadata_detail",
+      "https://data.atlasfontium.pl/layers/geonode:p_19310/metadata_detail",
+      "https://services.arcgis.com/XdDVrnFqA9CT3JgB/ArcGIS/rest/services/1923_tautos/FeatureServer",
+      "https://www.mle.lt/straipsniai/klaipedos-krastas",
+      "https://migracija.lrv.lt/uploads/migracija/documents/files/LR%20pilietyb%C4%97s%20atk%C5%ABrimo%20metodika.pdf#page=8"
+    ]
+  }
+}

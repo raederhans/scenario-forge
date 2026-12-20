@@ -32,6 +32,10 @@ const alternateCoverages = [
     backing: ["CN_CITY_17275852B66204891178522"],
     detail: Array.from({ length: 18 }, (_, n) => `HK_ADM1_HKG-${5153 + n}`),
   },
+  // These are separate from the mainland detail sets above. A partial
+  // bundle can contain either island even before its mainland is present.
+  { backing: ["CN_CITY_17275852B81539652141986"], detail: ["TWN-3415"] },
+  { backing: ["FI200"], detail: ["AX"] },
 ];
 const alternateBackingIds = new Set(alternateCoverages.flatMap(({ backing }) => backing));
 const alternateIds = new Set(alternateCoverages.flatMap(({ backing, detail }) => [...backing, ...detail]));

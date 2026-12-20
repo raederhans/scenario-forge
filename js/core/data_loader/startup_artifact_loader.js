@@ -1,6 +1,6 @@
 import { createResourceError as createDataLoaderError } from "./resource_error.js";
 import { resolveDataUrl } from "../data_base_url.js";
-import { resolveDataAssetUrl } from "../runtime_asset_registry.js";
+import { resolveDataAssetUrl, resolvePublishedJsonUrl } from "../runtime_asset_registry.js";
 import {
   createSerializableStartupBaseTopologyPayload,
   createSerializableStartupLocalizationPayload,
@@ -202,7 +202,7 @@ function createDefaultStartupBootCacheState(enabled = false) {
 }
 
 export async function loadStartupBootArtifacts({
-  topologyUrl = "data/europe_topology.json",
+  topologyUrl = resolvePublishedJsonUrl("data/europe_topology.json"),
   localesUrl = null,
   geoAliasesUrl = null,
   localeLevel = "startup",

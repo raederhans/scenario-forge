@@ -36,6 +36,16 @@ def refresh_scenario(
     Returns the safe repair steps performed by the existing contract builder.
     """
     scenario_dir = Path(scenario_dir)
+    update_scenario_assignments(scenario_dir, assignments, removed_ids)
+    fixes = apply_safe_scenario_contract_repairs(
+        scenario_dir, rebuild_chunk_assets=rebuild_chunk_assets
+    )
+    synchronize_scenario_snapshot(scenario_dir)
+    return fixes
+
+
+def update_scenario_assignments(scenario_dir, assignments, removed_ids, *, recovery=None):
+    """Publish assignment sources before rebuilding dependent districts and chunks."""
     scenario_id = scenario_dir.name
     blank = scenario_id == "blank_base"
     if blank and assignments:
@@ -162,7 +172,12 @@ def refresh_scenario(
         missing_buckets = []
         for feature_id, assignment in assignments.items():
             parent_id = str(assignment.get("parent_id") or "")
-            if parent_id:
+            reviewed = assignment.get("bucket_id")
+            if reviewed:
+                if reviewed != buckets.get(feature_id) or reviewed not in strategic["buckets"]:
+                    raise ValueError(f"Unverified strategic bucket for {feature_id}: {reviewed}")
+                bucket = reviewed
+            elif parent_id:
                 bucket = buckets.get(parent_id) or buckets.get(feature_id)
                 if bucket is None:
                     missing_buckets.append(feature_id)
@@ -195,13 +210,100 @@ def refresh_scenario(
     write_json(countries_path, countries_payload)
     if strategic is not None:
         write_json(strategic_path, strategic)
-    _refresh_summary_metadata(scenario_dir, manifest, countries, assignments, removed)
+    if recovery is None:
+        _refresh_summary_metadata(scenario_dir, manifest, countries, assignments, removed)
+    else:
+        _refresh_recovered_history(scenario_dir, manifest, countries, owners, assignments, removed, recovery, strategic)
     write_json(manifest_path, manifest)
-    fixes = apply_safe_scenario_contract_repairs(
-        scenario_dir, rebuild_chunk_assets=rebuild_chunk_assets
-    )
-    synchronize_scenario_snapshot(scenario_dir)
-    return fixes
+
+
+def recount_parcel_sources(scenario_id, summary, stats, countries, owners, changes):
+    """Rebuild the release counters from active leaves, preserving the source history.
+
+    HOI4's compiler records exceptions to direct inheritance. TNO counts the
+    final country's classification, including for parcels with older HOI4
+    decisions still in the history. Applying deltas to those historic counters
+    counted retired parents and made totals depend on the order of splitting.
+    """
+    quality, sources = Counter(), Counter()
+    by_owner = {tag: Counter() for tag in countries}
+    synthetic = 0
+    for fid, owner in owners.items():
+        country = countries[owner]
+        record = country if scenario_id == "tno_1962" else changes.get(fid, {})
+        level = record.get("quality") or "direct_country_copy"
+        quality[level] += 1
+        sources[record.get("source") or "direct_active_owner"] += 1
+        by_owner[owner][level] += 1
+        synthetic += bool(country.get("synthetic_owner"))
+
+    summary.update(quality_counts=dict(sorted(quality.items())), source_counts=dict(sorted(sources.items())),
+                   approximate_count=quality["approx_existing_geometry"],
+                   manual_reviewed_feature_count=quality["manual_reviewed"],
+                   synthetic_count=synthetic, synthetic_owner_feature_count=synthetic)
+    for tag, stat in stats.items():
+        if tag in countries:
+            stat["feature_count"] = sum(by_owner[tag].values())
+            stat["quality_breakdown"] = dict(sorted(by_owner[tag].items()))
+            if "controller_feature_count" in stat:
+                stat["controller_feature_count"] = countries[tag].get("controller_feature_count", stat["feature_count"])
+
+
+def _refresh_recovered_history(directory, manifest, countries, owners, assignments, removed, recovery, strategic):
+    """Preserve source decisions through splits and record reviewed island openings."""
+    audit_path = directory / "audit.json"
+    audit = load_json(audit_path)
+    summary = manifest["summary"]
+    changes = {row["feature_id"]: row for row in audit["feature_changes"]}
+    old = {key: changes.pop(key) for key in removed if key in changes}
+    stats = audit["owner_stats"]
+    labels = recovery["labels"]
+    evidence = recovery["evidence"]
+    replaced = recovery.get("previous_owners", {})
+    redirects = recovery.get("redirects", {})
+    if not redirects.keys() <= removed or not replaced.keys() <= (redirects.keys() | assignments.keys()):
+        raise ValueError("Unexpected historical assignment replacement")
+
+    for fid in replaced:
+        changes.pop(fid, None)
+    counted = set()
+    for fid, assignment in sorted(assignments.items()):
+        parent = assignment.get("parent_id")
+        owner = assignment["owner"]
+        if owner not in stats:
+            stats[owner] = {
+                k: v for k, v in countries[owner].items() if k in {
+                    "base_iso2", "continent_label", "display_name", "entry_kind", "historical_fidelity",
+                    "lookup_iso2", "parent_owner_tag", "quality", "source_type", "subregion_label",
+                    "synthetic_owner", "scenario_only", "controller_feature_count",
+                }
+            }
+        parent_row = old.get(parent) or changes.get(parent)
+        if parent_row and parent_row["to_tag"] == owner and fid not in evidence:
+            changes[fid] = {**parent_row, "feature_id": fid, "feature_name": labels[fid]["en"]}
+        elif fid in evidence:
+            rule = evidence[fid]
+            changes[fid] = {
+                "feature_id": fid, "feature_name": labels[fid]["en"],
+                "country_code": recovery["codes"][fid], "from_tag": rule["source_owner"], "to_tag": owner,
+                "critical": False, "quality": "manual_reviewed", "source": "manual_rule",
+                "rule_id": rule.get("rule_id", "parcel_island_ownership"), "notes": rule["evidence"],
+                "synthetic_owner": bool(countries[owner].get("synthetic_owner")),
+            }
+        if parent in removed:
+            counted.add(parent)
+
+    if missing := removed - counted - redirects.keys():
+        raise ValueError(f"Retired historical feature without a successor: {missing}")
+    summary["changed_feature_count"] += len(changes) - len(audit["feature_changes"])
+    audit["feature_changes"] = list(changes.values())
+    recount_parcel_sources(directory.name, summary, stats, countries, owners, changes)
+    if strategic is not None:
+        diagnostics = strategic["diagnostics"]
+        for key in ("vp_matched", "vp_total", "states_anchored", "states_pooled", "resource_point_count"):
+            if key in diagnostics and "strategic_" + key in summary:
+                summary["strategic_" + key] = diagnostics[key]
+    write_json(audit_path, audit)
 
 
 def synchronize_scenario_snapshot(scenario_dir: Path) -> None:

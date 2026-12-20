@@ -290,6 +290,28 @@ def readable_color(color: list[int]) -> str:
     return "#" + "".join(f"{round(value):02x}" for value in rgb)
 
 
+def exclusive_opening_population(strategic: dict, owners: dict, tag: str) -> int | None:
+    """Sum original state population only if every state has one verified opening owner."""
+    buckets = strategic["buckets"]
+    states = {
+        bid: row for bid, row in buckets.items()
+        if row["owner_tag"] == tag and row.get("state_id") is not None
+    }
+    if not states or len({row["state_id"] for row in states.values()}) != len(states):
+        return None
+    hosts = defaultdict(set)
+    for fid, bid in strategic["bucket_by_feature"].items():
+        owner = owners.get(fid)
+        if bid in states:
+            hosts[bid].add(owner)
+        elif owner == tag and buckets[bid]["manpower"]:
+            return None
+    if any(hosts[bid] != {tag} for bid in states):
+        return None
+    total = sum(row["manpower"] for row in states.values())
+    return round(total) if total > 0 else None
+
+
 class ProfileBuilder:
     def __init__(self):
         self.game = GameFiles()
@@ -298,6 +320,14 @@ class ProfileBuilder:
         self.countries = json.loads(read(ROOT / f"data/scenarios/{SCENARIO}/countries.json"))["countries"]
         stats = json.loads(read(ROOT / f"data/thematic_layers/scenario/country_stats_v1/{SCENARIO}.json"))["countries"]
         self.population = {tag: row.get("scenario_population") for tag, row in stats.items()}
+        if "AAF" in self.countries and self.population.get("AAF") is None:
+            # The French Southern and Antarctic Lands have no positive 2020
+            # GHSL weights. Their opening states nevertheless have explicit
+            # TNO manpower and exclusively AAF-controlled parcel membership.
+            scenario = ROOT / "data/scenarios" / SCENARIO
+            strategic = json.loads(read(scenario / "strategic_values.by_feature.json"))
+            owners = json.loads(read(scenario / "owners.by_feature.json"))["owners"]
+            self.population["AAF"] = exclusive_opening_population(strategic, owners, "AAF")
         self.ideologies, self.subtypes, self.spirits, self.policies = {}, {}, {}, {}
         self.game_tags = GAME_TAG_ALIASES[SCENARIO]
         # Suzerains dress their subjects: `NOR = { set_cosmetic_tag = NOR_GER }` sits in the German history.
@@ -336,20 +366,21 @@ class ProfileBuilder:
             }
         return ideology
 
-    def subtype(self, subtype: str) -> dict:
+    def subtype(self, subtype: str, fallback_ideology: str | None = None) -> dict:
         name = self.game.text.get(subtype)
         if not name:
             return {}
         if subtype not in self.subtypes:
-            icon = self.assets.icon(self.game.sprite(f"GFX_ideology_{subtype}"))
+            icon = (self.ideologies[fallback_ideology]["icon"] if fallback_ideology else
+                    self.assets.icon(self.game.sprite(f"GFX_ideology_{subtype}")))
             self.subtypes[subtype] = {"name": name, "icon": icon}
         return {"subtype": subtype}
 
-    def person(self, character: str, size: str) -> dict:
+    def person(self, character: str, size: str, include_portrait: bool = True) -> dict:
         body = self.game.characters[character]
         name = self.game.text.get(first(body, "name") or character, character)
         person = {"name": name or {"zh": character, "en": character}}
-        portrait = self.assets.image(self.game.portrait(character, size), size)
+        portrait = self.assets.image(self.game.portrait(character, size), size) if include_portrait else None
         return {**person, "portrait": portrait} if portrait else person
 
     def flag(self, *names: str) -> dict:
@@ -365,7 +396,7 @@ class ProfileBuilder:
             person["portrait"] = self.assets.image(path, size)
         return person
 
-    def opening_leader(self, entries: list, ruling: str) -> dict | None:
+    def opening_leader(self, entries: list, ruling: str, opening_only: bool = False) -> dict | None:
         """The first recruited leader of the ruling ideology, unless the history then appoints another one."""
         game, leader = self.game, None
         for key, value in entries:
@@ -373,18 +404,20 @@ class ProfileBuilder:
                 subtype = first(value, "ideology")
                 if game.subtypes.get(subtype) == ruling:
                     name = first(value, "name")
-                    leader = {"name": game.text.get(name) or {"zh": name, "en": name}, **self.subtype(subtype)}
-                    if path := self.game.sprite(first(value, "picture")):
+                    leader = {"name": game.text.get(name) or {"zh": name, "en": name},
+                              **self.subtype(subtype, ruling if opening_only else None)}
+                    if not opening_only and (path := self.game.sprite(first(value, "picture"))):
                         leader["portrait"] = self.assets.image(path, "large")
             elif key == "promote_character" or (key == "recruit_character" and not leader):
                 character, chosen = (first(value, "character"), first(value, "ideology")) if isinstance(value, list) else (value, None)
                 subtypes = [chosen] if chosen else [first(role, "ideology") for role in game.roles(character, "country_leader")]
                 subtype = next((item for item in subtypes if game.subtypes.get(item) == ruling), None)
                 if subtype:
-                    leader = {**self.person(character, "large"), **self.subtype(subtype)}
+                    leader = {**self.person(character, "large", not opening_only),
+                              **self.subtype(subtype, ruling if opening_only else None)}
         return leader
 
-    def from_game(self, game_tag: str) -> dict:
+    def from_game(self, game_tag: str, *, opening_only: bool = False) -> dict:
         game = self.game
         entries = opening_entries(game.histories[game_tag])
         profile: dict = {}
@@ -394,8 +427,16 @@ class ProfileBuilder:
             profile["ideology"] = self.ideology(ruling)
         cosmetic = [value for key, value in entries if key == "set_cosmetic_tag"]
         flag_tags = [tag for tag in (self.cosmetics.get(game_tag), *cosmetic[-1:], game_tag) if tag]
-        profile.update(self.flag(*(name for tag in flag_tags for name in (f"{tag}_{ruling}", tag))))
-        if ruling and (leader := self.opening_leader(entries, ruling)):
+        if not opening_only:
+            profile.update(self.flag(*(name for tag in flag_tags for name in (f"{tag}_{ruling}", tag))))
+        elif reviewed_flag := getattr(self, "rules", {}).get("opening_data_flags", {}).get(game_tag):
+            asset = reviewed_flag["asset"]
+            if not re.fullmatch(r"flags/[a-z0-9_]+", asset):
+                raise ValueError(asset)
+            if not (OUTPUT / SCENARIO / f"{asset}.webp").is_file():
+                raise FileNotFoundError(asset)
+            profile.update(flag=asset, flag_credits=reviewed_flag["credits"])
+        if ruling and (leader := self.opening_leader(entries, ruling, opening_only)):
             profile["leader"] = leader
         popularity = [value for key, value in entries if key == "set_popularities"]
         if popularity:
@@ -415,10 +456,10 @@ class ProfileBuilder:
             economy["gdp"] = round(game.gdp[game_tag], 3)
         if economy:
             profile["economy"] = economy
-        self.add_ideas(profile, entries, variables)
+        self.add_ideas(profile, entries, variables, opening_only=opening_only)
         return profile
 
-    def add_ideas(self, profile: dict, entries: list, variables: dict):
+    def add_ideas(self, profile: dict, entries: list, variables: dict, *, opening_only: bool = False):
         game = self.game
         ideas: dict[str, None] = {}
         for key, value in entries:
@@ -432,13 +473,14 @@ class ProfileBuilder:
             if idea in game.advisors:
                 character, slot = game.advisors[idea]
                 if slot in CABINET + MILITARY:
-                    posts[slot].append(self.person(character, "small"))
+                    posts[slot].append(self.person(character, "small", not opening_only))
                 continue
             category = game.ideas.get(idea, ("", None))[0]
             if category == "country":
                 name = game.text.get(idea)
-                if name:
-                    self.spirits.setdefault(idea, {"name": name, "image": self.assets.image(self.idea_icon(idea), "icon")})
+                if name and (not opening_only or idea in self.spirits):
+                    if idea not in self.spirits:
+                        self.spirits[idea] = {"name": name, "image": self.assets.image(self.idea_icon(idea), "icon")}
                     spirits.append(idea)
             elif any(category in items for items in POLICY_GROUPS.values()):
                 effect = variables.get(f"{category}_effectiveness")
@@ -487,12 +529,22 @@ class ProfileBuilder:
 
     def build(self) -> dict:
         profiles, missing = {}, []
+        opening_only = set(self.rules.get("opening_data_only", ()))
         for tag in self.countries:
-            if tag in SKIP or tag in self.rules["custom"]:
+            if (tag in SKIP or tag in self.rules["custom"] or tag in opening_only
+                    or (tag in self.rules.get("unprofiled_core_tags", ())
+                        and not self.countries[tag].get("feature_count"))):
                 continue
             game_tag = self.game_tags.get(tag, tag)
             if game_tag in self.game.histories:
                 profiles[tag] = self.from_game(game_tag)
+            else:
+                missing.append(tag)
+        for tag in sorted(opening_only & self.countries.keys()):
+            game_tag = self.game_tags.get(tag, tag)
+            if game_tag in self.game.histories:
+                profiles[tag] = self.from_game(game_tag, opening_only=True)
+                profiles[tag]["source"] = self.rules["opening_data_only"][tag]
             else:
                 missing.append(tag)
         if missing:
@@ -509,7 +561,8 @@ class ProfileBuilder:
         for tag, profile in profiles.items():
             if self.population.get(tag):
                 profile["population"] = self.population[tag]
-            if "gdp" not in profile.get("economy", {}):
+            if ("gdp" not in profile.get("economy", {})
+                    and tag not in self.rules.get("no_estimated_gdp", ())):
                 self.estimate_gdp(tag, profile, profiles)
         return {
             "schema_version": 1, "scenario_id": SCENARIO, "as_of": AS_OF,

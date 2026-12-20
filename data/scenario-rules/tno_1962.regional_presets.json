@@ -1,10 +1,11 @@
 {
   "version": 1,
   "scenario_id": "tno_1962",
-  "description": "TNO 1962 区域预设：用剧本大区（district_groups.manual.json，按 name_en 引用）或现存国家标签拼成的架空历史方案。由 tools/apply_tno_regional_presets.py 解析为地块 id 写入 countries.json 与启动包；own_preset_key 为 true 的国家只显示自己的剧本预设，不再继承同一 ISO 查找代码下的现代静态预设。",
+  "description": "TNO 1962 区域预设：用剧本大区（district_groups.manual.json，按 name_en 引用）或现存国家标签拼成的架空历史方案。由 tools/apply_tno_regional_presets.py 解析为地块 id 写入 countries.json 与启动包；own_preset_key 为 true 的国家只显示自己的剧本预设，不再继承同一 ISO 查找代码下的现代静态预设。retired_presets 记录需从既有产物移除的历史预设名称。",
   "countries": {
     "ENG": {
       "own_preset_key": true,
+      "retired_presets": ["海外剥离·印度洋属地"],
       "presets": [
         { "name": "七国古地·诺森布里亚", "districts": ["North East", "Yorkshire & Humber", "North West"] },
         { "name": "七国古地·麦西亚", "districts": ["West Midlands", "East Midlands"] },
@@ -14,8 +15,7 @@
         { "name": "南北分治·北方抵抗区", "districts": ["North East", "North West", "Yorkshire & Humber"] },
         { "name": "南北分治·中部缓冲区", "districts": ["West Midlands", "East Midlands"] },
         { "name": "南北分治·南方占领区", "districts": ["London", "South East", "South West", "East of England"] },
-        { "name": "海外剥离·英格兰本土", "districts": ["North East", "North West", "Yorkshire & Humber", "West Midlands", "East Midlands", "East of England", "London", "South East", "South West"] },
-        { "name": "海外剥离·印度洋属地", "districts": ["Indian Ocean Territories"] }
+        { "name": "海外剥离·英格兰本土", "districts": ["North East", "North West", "Yorkshire & Humber", "West Midlands", "East Midlands", "East of England", "London", "South East", "South West"] }
       ]
     },
     "BRG": {
@@ -34,7 +34,7 @@
     "RKM": {
       "own_preset_key": true,
       "presets": [
-        { "name": "军阀割据·北方", "districts": ["Generalbezirk Ingermanland", "Generalbezirk Jaroslawl", "Generalbezirk Gorki"] },
+        { "name": "军阀割据·北方", "districts": ["Generalbezirk Ingermanland", "Generalbezirk Jaroslawl", "Generalbezirk Gorki", "White Sea and Arctic Coast", "Franz Josef Land"] },
         { "name": "军阀割据·中央", "districts": ["Generalbezirk Moskau", "Generalbezirk Tula", "Generalbezirk Smolensk"] },
         { "name": "军阀割据·南方", "districts": ["Generalbezirk Woronesch", "Generalbezirk Saratow", "Generalbezirk Don-Wolga"] },
         { "name": "历史公国·莫斯科大公国", "districts": ["Generalbezirk Moskau", "Generalbezirk Tula", "Generalbezirk Jaroslawl", "Generalbezirk Gorki"] },
@@ -43,7 +43,7 @@
         { "name": "历史公国·伏尔加—黑土地", "districts": ["Generalbezirk Woronesch", "Generalbezirk Saratow"] },
         { "name": "历史公国·顿河哥萨克地", "districts": ["Generalbezirk Don-Wolga"] },
         { "name": "两线·西部占领带", "districts": ["Generalbezirk Ingermanland", "Generalbezirk Smolensk", "Generalbezirk Moskau", "Generalbezirk Tula", "Generalbezirk Woronesch"] },
-        { "name": "两线·东部前线区", "districts": ["Generalbezirk Jaroslawl", "Generalbezirk Gorki", "Generalbezirk Saratow", "Generalbezirk Don-Wolga"] }
+        { "name": "两线·东部前线区", "districts": ["Generalbezirk Jaroslawl", "Generalbezirk Gorki", "Generalbezirk Saratow", "Generalbezirk Don-Wolga", "White Sea and Arctic Coast", "Franz Josef Land"] }
       ]
     },
     "RKO": {
@@ -62,6 +62,10 @@
     "GER": {
       "own_preset_key": false,
       "presets": [
+        { "name": "吞并东方总督辖区", "owner_tags": ["RKO", "OE00", "OE01", "OE02", "OE03"] },
+        { "name": "吞并波兰总督辖区", "owner_tags": ["RKP"] },
+        { "name": "吞并勃艮第国", "owner_tags": ["BRG"] },
+        { "name": "吞并荷兰总督府", "owner_tags": ["RKN"] },
         { "name": "邦国复辟·普鲁士", "districts": ["Gau East Prussia", "Reichsgau Danzig-West Prussia", "Gau Pomerania", "Gau March of Brandenburg & Germania", "Gau Lower Silesia", "Gau Upper Silesia", "Gau Magdeburg-Anhalt & Halle-Merseburg", "Gau Westphalia", "Gau Rhineland (Düsseldorf & Cologne-Aachen)", "Gau Schleswig-Holstein & Hamburg", "Gau Hanover & Weser-Ems", "Gau Hesse-Nassau & Electoral Hesse", "Reichsgau Wartheland"] },
         { "name": "邦国复辟·巴伐利亚", "districts": ["Gau Munich-Upper Bavaria & Swabia", "Gau Bayreuth (Bavarian Ostmark)", "Gau Franconia & Main-Franconia", "Gau Westmark"] },
         { "name": "邦国复辟·萨克森与图林根", "districts": ["Gau Saxony", "Gau Thuringia"] },

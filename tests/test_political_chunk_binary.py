@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class PoliticalChunkBinaryTests(unittest.TestCase):
-    def test_shared_topologies_keep_json_and_verify_optional_delivery(self):
+    def test_shared_topologies_keep_lossless_gzip_json_and_verify_optional_delivery(self):
         runtime = ROOT / ".runtime/tmp"
         runtime.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=runtime) as directory:
@@ -40,7 +40,9 @@ class PoliticalChunkBinaryTests(unittest.TestCase):
             packed = pack_published_runtime_data(app)["shared_topologies"]
             self.assertEqual(len(packed), 2)
             for url, variant in packed.items():
-                self.assertEqual(hashlib.sha256((app / url).read_bytes()).hexdigest(), variant["base_sha256"])
+                self.assertFalse((app / url).exists())
+                self.assertEqual(hashlib.sha256(gzip.decompress((app / (url + ".gz")).read_bytes())).hexdigest(),
+                                 variant["base_sha256"])
                 self.assertFalse((app / url).with_suffix(".pgeom.gz").exists())
             with patch.object(build_pages_dist, "APP_DIST_ROOT", app):
                 self.assertEqual(build_pages_dist.validate_shared_topology_delivery(),

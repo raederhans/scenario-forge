@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "source_notes": [
+    "World Bank (2012), geoBoundaries gbOpen MEX ADM2 source, fixed 9469f09, CC BY 4.0 – William & Mary geoLab. https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MEX/ADM2/geoBoundaries-MEX-ADM2.geojson",
+    "Run repair_mexico_parcels before these whole-component partitions; inherit opening rights, geographic and strategic data from the parent."
+  ],
+  "entries": [
+    {
+      "parent": "MX_ZN_17_003",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "ACAPONETA_HUAJICORI",
+          "en": "Acaponeta, Huajicori and Rosamorada",
+          "zh": "阿卡波内塔、瓦希科里与罗萨莫拉达",
+          "component_anchors": [
+            [
+              -105.22907434956701,
+              22.50937273422734
+            ]
+          ],
+          "area_range_km2": [
+            5434.625227516956,
+            5600.266832203346
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Nayarit Zone 3 · Remainder",
+          "zh": "纳亚里特第3区 · 余部",
+          "component_anchors": [
+            [
+              -104.0994567280854,
+              21.302686200638114
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            5798.823275915416,
+            5978.909664082712
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B78255939037142",
+          "name": "Huajicori",
+          "iso": "",
+          "area_km2": 2237.4218744039,
+          "overlap_km2": 2210.675704991294,
+          "municipality_share": 0.9880459873399013
+        },
+        {
+          "id": "50627088B89463158641858",
+          "name": "Rosamorada",
+          "iso": "",
+          "area_km2": 1840.643927533589,
+          "overlap_km2": 1806.6988178974018,
+          "municipality_share": 0.9815580248148957
+        },
+        {
+          "id": "50627088B8986621841937",
+          "name": "Acaponeta",
+          "iso": "",
+          "area_km2": 1427.256132872626,
+          "overlap_km2": 1405.6693654441856,
+          "municipality_share": 0.9848753374175433
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    },
+    {
+      "parent": "MX_ZN_09_005",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "SUCHIL_VICENTE_GUERRERO",
+          "en": "Súchil and Vicente Guerrero",
+          "zh": "苏奇尔与维森特·格雷罗",
+          "component_anchors": [
+            [
+              -104.15995274875561,
+              23.489253487534874
+            ]
+          ],
+          "area_range_km2": [
+            1800.4412787371905,
+            1855.7455102646206
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Durango Zone 5 · Remainder",
+          "zh": "杜兰戈第5区 · 余部",
+          "component_anchors": [
+            [
+              -103.15704934914321,
+              24.75641548915489
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            5510.853711158993,
+            5685.339537603961
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B52283797196470",
+          "name": "Súchil",
+          "iso": "",
+          "area_km2": 1468.3045452035399,
+          "overlap_km2": 1442.5984400068453,
+          "municipality_share": 0.9824926611576135
+        },
+        {
+          "id": "50627088B72339914666987",
+          "name": "Vicente Guerrero",
+          "iso": "",
+          "area_km2": 369.70891364508736,
+          "overlap_km2": 359.13912713117304,
+          "municipality_share": 0.9714105175076707
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    },
+    {
+      "parent": "MX_ZN_18_007",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "MIER_Y_NORIEGA",
+          "en": "Mier y Noriega",
+          "zh": "米耶尔-诺列加",
+          "component_anchors": [
+            [
+              -100.13454252189581,
+              23.416348276482758
+            ]
+          ],
+          "area_range_km2": [
+            978.2850135328325,
+            1009.6872718155071
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Nuevo León Zone 7 · Remainder",
+          "zh": "新莱昂第7区 · 余部",
+          "component_anchors": [
+            [
+              -99.00963355906774,
+              25.6557755840955
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            8097.983804292749,
+            8346.17732179529
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B47586163134003",
+          "name": "Mier y Noriega",
+          "iso": "",
+          "area_km2": 997.9143217334312,
+          "overlap_km2": 977.1629866069779,
+          "municipality_share": 0.9792052938067799
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    },
+    {
+      "parent": "MX_ZN_13_011",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "HUEJUCAR_SANTA_MARIA",
+          "en": "Huejúcar and Santa María de los Ángeles",
+          "zh": "韦胡卡尔与圣玛丽亚-德洛斯安赫莱斯",
+          "component_anchors": [
+            [
+              -103.18841327948164,
+              22.256477617204744
+            ]
+          ],
+          "area_range_km2": [
+            566.7710088882505,
+            585.1332984897866
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Jalisco Zone 11 · Remainder",
+          "zh": "哈利斯科第11区 · 余部",
+          "component_anchors": [
+            [
+              -102.38652386852112,
+              21.419909160546563
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            4523.647823648744,
+            4663.549750798822
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B78900582914746",
+          "name": "Huejúcar",
+          "iso": "",
+          "area_km2": 309.2414078181723,
+          "overlap_km2": 301.29471929785717,
+          "municipality_share": 0.9743026376177034
+        },
+        {
+          "id": "50627088B16620739147386",
+          "name": "Santa María de los Ángeles",
+          "iso": "",
+          "area_km2": 260.82027361930705,
+          "overlap_km2": 248.84777128869612,
+          "municipality_share": 0.9540967342589097
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    },
+    {
+      "parent": "MX_ZN_26_015",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "AMECAMECA_OZUMBA",
+          "en": "Amecameca and Ozumba municipalities",
+          "zh": "阿梅卡梅卡与奥苏姆巴市镇",
+          "component_anchors": [
+            [
+              -98.72678726787268,
+              19.04897896678966
+            ]
+          ],
+          "area_range_km2": [
+            501.9506031599649,
+            517.9565314250152
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "State of Mexico Zone 15 · Remainder",
+          "zh": "墨西哥州第15区 · 余部",
+          "component_anchors": [
+            [
+              -98.77820445575435,
+              19.77809843096918
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            593.8128013482818,
+            612.4724223994124
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B19477271407019",
+          "name": "Amecameca",
+          "iso": "",
+          "area_km2": 176.24840381013055,
+          "overlap_km2": 174.152888104229,
+          "municipality_share": 0.9881104415098192
+        },
+        {
+          "id": "50627088B45951855748023",
+          "name": "Atlautla",
+          "iso": "",
+          "area_km2": 167.70466799791654,
+          "overlap_km2": 165.06629664585407,
+          "municipality_share": 0.9842677524510215
+        },
+        {
+          "id": "50627088B21817072647094",
+          "name": "Ecatzingo",
+          "iso": "",
+          "area_km2": 53.16931061388341,
+          "overlap_km2": 53.14977010976779,
+          "municipality_share": 0.9996324852835216
+        },
+        {
+          "id": "50627088B15580973923265",
+          "name": "Ayapango",
+          "iso": "",
+          "area_km2": 50.67265936634071,
+          "overlap_km2": 49.26069119414989,
+          "municipality_share": 0.972135502856029
+        },
+        {
+          "id": "50627088B81799122508207",
+          "name": "Ozumba",
+          "iso": "",
+          "area_km2": 47.54833237596729,
+          "overlap_km2": 46.451380297237364,
+          "municipality_share": 0.9769297465564877
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    },
+    {
+      "parent": "MX_ZN_11_010",
+      "maps": [
+        "modern_world",
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "whole_components": true,
+      "regions": [
+        {
+          "suffix": "XOCHISTLAHUACA",
+          "en": "Xochistlahuaca",
+          "zh": "索奇斯特拉瓦卡",
+          "component_anchors": [
+            [
+              -98.12339674417152,
+              16.89653940239402
+            ]
+          ],
+          "area_range_km2": [
+            450.2661252092663,
+            464.0435523658082
+          ]
+        },
+        {
+          "suffix": "REMAINDER",
+          "en": "Guerrero Zone 10 · Remainder",
+          "zh": "格雷罗第10区 · 余部",
+          "component_anchors": [
+            [
+              -98.45412692540819,
+              17.803984843286237
+            ]
+          ],
+          "keep_remaining": true,
+          "area_range_km2": [
+            1195.168433183264,
+            1232.9421668216332
+          ]
+        }
+      ],
+      "source_municipalities": [
+        {
+          "id": "50627088B15605967871825",
+          "name": "Xochistlahuaca",
+          "iso": "",
+          "area_km2": 453.2214679127334,
+          "overlap_km2": 432.9556647691766,
+          "municipality_share": 0.9552849885136975
+        }
+      ],
+      "notes": "Complete disconnected municipality group from existing synthetic Mexico zone. No consistent same-state opening-rights, strategic bucket and area-balanced neighboring zone across the five scenarios. Keep the parent's opening rights and economic and geographic group through split lineage."
+    }
+  ]
+}

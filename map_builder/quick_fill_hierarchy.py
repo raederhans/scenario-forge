@@ -117,6 +117,52 @@ def resolve_fr_department(feature_id: str, merged_members: dict[str, list[str]] 
     return department
 
 
+POLAR_REGIONS = {
+    "East_Antarctica": ("East Antarctic sectors", "东南极地理分区", (
+        "AQ_AAT_EAST", "AQ_AAT_WEST", "AQ_ADELIE", "AQ_QML",
+    )),
+    "Ross_Marie_Byrd": ("Ross and Marie Byrd sectors", "罗斯与玛丽·伯德地理分区", (
+        "AQ_ROSS", "AQ_MARIE_BYRD",
+    )),
+    "Peninsula": ("Antarctic Peninsula", "南极半岛地理分区", (
+        "AQ_PEN_EAST", "AQ_PEN_OVERLAP_CORE", "AQ_PEN_OVERLAP_EAST",
+        "AQ_PEN_OVERLAP_WEST", "AQ_PEN_WEST",
+    )),
+}
+
+
+def is_recovered_source(row):
+    feature_id = str(row.get("id", ""))
+    return feature_id.startswith(("ISLAND_NE_", "BLANK_SOURCE_NE_", "CAPITAL_ISLAND_NE_")) or (
+        row.get("__source") == "modern_world_primary_island"
+    )
+
+
+def first_level_leaf(row):
+    feature_id = str(row.get("id", ""))
+    return bool(re.fullmatch(r"[A-Z]{3}(?:-\d+|\+\d{2}\?)", feature_id)) or (
+        row.get("detail_tier") == "adm1_basic" or "_ADM1_" in feature_id
+    )
+
+
+def add_polar_regions(countries, rows):
+    present = {row["id"] for row in rows}
+    if not present or present == {"AQ"}:
+        return
+    expected = {fid for _, _, ids in POLAR_REGIONS.values() for fid in ids}
+    if present != expected:
+        raise ValueError("Review Antarctic geographic sector inventory")
+    groups = {
+        "AQ_polar_region_" + key: {"label": en, "label_zh": zh, "feature_ids": list(ids)}
+        for key, (en, zh, ids) in POLAR_REGIONS.items()
+    }
+    countries["AQ"] = {"default_level": "polar_region", "levels": {"polar_region": {
+        "label": "Antarctic geographic sectors",
+        "label_zh": "南极地理分区",
+        "groups": groups,
+    }}}
+
+
 def build_quick_fill_metadata(
     hierarchy: dict, properties: list[dict], crosswalk: dict | None = None,
     merged_members: dict[str, list[str]] | None = None, *, data_dir: Path | None = None,
@@ -125,6 +171,10 @@ def build_quick_fill_metadata(
     countries = {}
     by_country: dict[str, list[dict]] = defaultdict(list)
     for row in properties:
+        # Restored islands are entered by scope from reviewed geographic
+        # provenance. They must not change the pinned source crosswalks.
+        if is_recovered_source(row):
+            continue
         country = str(row.get("cntr_code", "")).upper()
         if country == "UK": country = "GB"
         by_country[country].append(row)
@@ -154,6 +204,7 @@ def build_quick_fill_metadata(
         countries.update(build_region_levels(by_country, region_keys, merged_members or {}))
 
     countries.update(build_regional_series(by_country))
+    add_polar_regions(countries, by_country.get("AQ", []))
     add_macroregions(countries, groups)
 
     for country in NUTS2_COUNTRIES:
@@ -162,6 +213,11 @@ def build_quick_fill_metadata(
             countries[country] = {"default_level": "nuts2", "levels": {
                 "nuts2": {"label": "Statistical region (NUTS 2)", "groups": regions},
             }}
+            # GISCO 2021 NUTS 2 has no corresponding unit for either
+            # administrative territory. Do not attach them to a nearby region.
+            outside = {"GR": "GR_ADM1_GRC-2992", "NO": "ISLAND_NE_BVT_00_1af909bf1cd8"}.get(country)
+            if outside and any(row["id"] == outside for row in properties):
+                countries[country]["levels"]["nuts2"]["unmapped_feature_ids"] = [outside]
 
     # Preserve direct administrative membership even on the blank map,
     # whose topology deliberately strips all admin1_group attributes.
@@ -227,8 +283,19 @@ def build_quick_fill_metadata(
     # Only truly single-leaf countries receive an explicit country-fallback contract.
     # Coarse geometry never implies that a missing multi-leaf hierarchy is valid.
     for country, rows in by_country.items():
-        if len(rows) == 1 and country not in countries and not any(key.startswith(country + "_") for key in groups):
+        if not country or country in countries or any(key.startswith(country + "_") for key in groups):
+            continue
+        if len(rows) == 1:
             countries[country] = {"parent_available": False, "levels": {}}
+        elif all(first_level_leaf(row) for row in rows) or (
+            country in {"EE", "LV", "MK"}
+            and all(re.fullmatch(country + r"[0-9A-Z]{3}", row["id"]) for row in rows)
+            and len({row["id"][:4] for row in rows}) == 1
+        ):
+            # Existing leaves are first-level units. Without a reviewed
+            # higher geographic grouping, do not substitute an entire country.
+            countries[country] = {"parent_available": False, "country_fallback": False,
+                                  "reason": "no_reviewed_upper_geographic_region", "levels": {}}
     result = {"version": 1, "semantics": "geographic_editing_groups_not_historical_administration", "countries": countries}
     if data_dir is not None:
         result["blank_base_groups"] = build_blank_region_groups(region_keys, groups)

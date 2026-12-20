@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { loadPopulationData, POPULATION_LAYER_ID, POPULATION_DATA_VERSION, POPULATION_SCENARIO_IDS, normalizePopulationTile, samplePopulationDensityLonLat } from "../js/core/thematic/population_spatial_data.js";
+import { loadPopulationData, loadPopulationRasterTile, POPULATION_LAYER_ID, POPULATION_DATA_VERSION, POPULATION_SCENARIO_IDS, normalizePopulationTile, samplePopulationDensityLonLat } from "../js/core/thematic/population_spatial_data.js";
 
 const geometry = "a".repeat(64);
 function fixture() {
@@ -64,4 +64,46 @@ test("covered detail no-data stays unknown while an unloaded detail region uses 
   const snapshot = { status: "ready", overview, detail: [normalizePopulationTile(empty)] };
   assert.equal(samplePopulationDensityLonLat(snapshot, -0.001, 0.001, { lod: "detail" }).density, null);
   assert.equal(samplePopulationDensityLonLat({ ...snapshot, detail: [] }, -0.001, 0.001, { lod: "detail" }).density, 0);
+});
+
+test("optional geometry pin shares the same scenario and never admits an obsolete layer", async () => {
+  const source = fixture();
+  let count = 0;
+  const fetchJson = async (path) => { count++; return fetcher(source)(path); };
+  const a = await loadPopulationData({ fetchJson });
+  const b = await loadPopulationData({ fetchJson, geometryVersion: geometry });
+  assert.equal(a, b);
+  await assert.rejects(loadPopulationData({ fetchJson, geometryVersion: "b".repeat(64) }), /geometry version mismatch/);
+  assert.equal(count, 2);
+});
+
+test("constrained device drops idle population layers and tiles but coalesces pending requests", async (t) => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  t.after(() => {
+    if (descriptor) Object.defineProperty(globalThis, "navigator", descriptor);
+    else delete globalThis.navigator;
+  });
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { deviceMemory: 4 } });
+  const source = fixture();
+  const fetchJson = async (path) => path.endsWith("manifest.json") ? source.manifest
+    : { ...source.document, scenario_id: path.split("/").pop().slice(0, -5) };
+  const first = await loadPopulationData({ fetchJson });
+  const other = await loadPopulationData({ fetchJson, scenarioId: "hoi4_1939" });
+  assert.equal(first.raster, other.raster);
+  assert.notEqual(first, await loadPopulationData({ fetchJson }));
+  assert.equal(first.byFeatureId.A.population, 0);
+
+  const calls = new Map();
+  const options = { fetchJson: async (path) => {
+    const name = path.split("/").pop();
+    calls.set(name, (calls.get(name) ?? 0) + 1);
+    return tile();
+  } };
+  const urls = Array.from({ length: 20 }, (_, n) => n + ".json");
+  const requests = [...urls, urls[0]].map((url) => loadPopulationRasterTile(url, options));
+  const results = await Promise.all(requests);
+  assert.equal(results[0], results.at(-1));
+  assert.equal(calls.get(urls[0]), 1);
+  await loadPopulationRasterTile(urls[1], options);
+  assert.equal(calls.get(urls[1]), 2);
 });

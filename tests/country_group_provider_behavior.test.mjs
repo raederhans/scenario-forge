@@ -71,3 +71,22 @@ test("modern Russia drills down and fills Crimea using its starting owners", () 
   assert.deepEqual(new Set(fill.targetIds), new Set(crimea.children));
   assert.ok(fill.targetIds.every(id => owners[id] === "RU"));
 });
+
+
+
+test("inspector exposes reviewed explicit levels and supplemental overseas regions", () => {
+  const input = fixture({ activeScenarioId: "blank_base", mapSemanticMode: "blank" });
+  input.runtimeState.hierarchyData = {
+    groups: { NO_coast: ["a"] }, labels: { NO_coast: "Coast" },
+    quick_fill: { countries: { NO: { default_level: "nuts2", levels: {
+      nuts2: { label: "Statistical region", groups: { NO_NUTS2_NO09: { label: "Arctic", feature_ids: ["b"] } } },
+    } } }, scope_groups: { blank_base: {
+      groups: { NO_Bouvet: { label: "Bouvet", feature_ids: ["c"] } },
+    } } },
+  };
+  input.groupingCode = "NO";
+  const systems = getCountryGroupSystems(input);
+  assert.deepEqual(systems.map(system => system.id), ["geographic", "geographic:parent"]);
+  assert.deepEqual(systems[0].groups.map(group => group.children), [["b"]]);
+  assert.deepEqual(systems[1].groups.map(group => group.children), [["c"], ["a"]]);
+});

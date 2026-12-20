@@ -51,3 +51,29 @@ test("entries of other scenarios are not resolved against the active scenario's 
     assert.deepEqual(warnings, []);
   });
 });
+
+
+test("feature list projection and inverse recognize redirects with or without splits", () => {
+  const override = { feature_redirects: { OLD_E: "E", OLD_W: "W" }, feature_splits: { PARENT: ["E", "W"] } };
+  assert.deepEqual(projectScenarioFeatureIds(["OLD_E", "PARENT", "E"], override), { ids: ["E", "W"], partial: [] });
+  assert.deepEqual(expandScenarioFeatureIds(["OLD_E", "OLD_W"], override), ["PARENT"]);
+  assert.deepEqual(projectScenarioFeatureIds(["OLD_E"], { feature_redirects: { OLD_E: "E" } }), { ids: ["E"], partial: [] });
+  assert.deepEqual(projectScenarioFeatureIds(["OLD_E"], null), { ids: ["OLD_E"], partial: [] });
+});
+
+
+test("releasable preset feature and exclusion lists canonicalize aliases in the active scenario", () => {
+  const entry = { tag: "RKU", release_lookup_iso2: "UA", scenario_ids: ["tno_1962"],
+    preset_source: { type: "feature_selection", feature_ids: ["OLD", "EXCLUDED"], exclude_feature_ids: ["CURRENT_EXCLUDED"] } };
+  withRuntime({
+    activeScenarioId: "tno_1962",
+    activeScenarioManifest: { hierarchy_overrides: { feature_redirects: {
+      OLD: "CURRENT", EXCLUDED: "CURRENT_EXCLUDED",
+    } } },
+    releasableCatalog: { entries: [entry] },
+  }, warnings => {
+    rebuildPresetState();
+    assert.deepEqual(state.scenarioReleasablePresetOverlays.RKU[0].ids, ["CURRENT"]);
+    assert.deepEqual(warnings, []);
+  });
+});

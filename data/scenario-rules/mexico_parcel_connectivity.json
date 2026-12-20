@@ -1,0 +1,5312 @@
+{
+  "version": 1,
+  "source": {
+    "name": "geoBoundaries gbOpen Mexico ADM2",
+    "path": "geoBoundaries-MEX-ADM2.geojson",
+    "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MEX/ADM2/geoBoundaries-MEX-ADM2.geojson",
+    "source_sha256": "91546fe7ebc6cc02e5a6acc8d5aadd3fb082d99429f6e884db0fc327f9c1aa9b",
+    "license": "CC BY 4.0",
+    "attribution": "World Bank (2012), geoBoundaries / William & Mary geoLab; original municipalities reviewed against existing coverage",
+    "license_metadata": "https://github.com/wmgeolab/geoBoundaries/blob/9469f09/releaseData/gbOpen/MEX/ADM2/geoBoundaries-MEX-ADM2-metaData.json"
+  },
+  "moves": [
+    {
+      "from": "MX_ZN_25_009",
+      "to": "MX_ZN_25_005",
+      "anchor": [
+        -109.34296991872739,
+        28.15171531815318
+      ],
+      "bounds": [
+        -109.68769687696877,
+        27.681303123031228,
+        -108.47808478084781,
+        28.644693411934114
+      ],
+      "km2": 6190.163021729698,
+      "distance_km": 7.3358074111281075,
+      "whole_municipality_coverage": 0.9873678140356623,
+      "source_municipalities": [
+        {
+          "id": "50627088B12360956562142",
+          "name": "Rosario",
+          "iso": "",
+          "area_km2": 3519.7712266838935,
+          "overlap_km2": 3486.775339288439,
+          "municipality_share": 0.990625559085969
+        },
+        {
+          "id": "50627088B85218670408267",
+          "name": "Yécora",
+          "iso": "",
+          "area_km2": 2667.6640499671416,
+          "overlap_km2": 2625.1923920012027,
+          "municipality_share": 0.9840790829840579
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445724582114,
+          "source_components": 8,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 2,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 2,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 2,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 6187.99914963302,
+          "bounds": [
+            -109.68769687696877,
+            27.680502322023216,
+            -108.47808478084781,
+            28.64430457304573
+          ],
+          "contact_km": 198.72919355613095,
+          "overlap_km2": 0.212219406722188,
+          "recipient_area_km2": 16409.894130631845,
+          "source_area_km2": 18722.298634585815,
+          "source_components": 7,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 6190.163021729698,
+          "bounds": [
+            -109.68769687696877,
+            27.681303123031228,
+            -108.47808478084781,
+            28.644693411934114
+          ],
+          "contact_km": 197.91232425285304,
+          "overlap_km2": 0.20053379641667007,
+          "recipient_area_km2": 16409.441613759685,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.8033111893236575
+    },
+    {
+      "from": "MX_ZN_09_005",
+      "to": "MX_ZN_09_004",
+      "anchor": [
+        -103.56830695378777,
+        26.21365179101791
+      ],
+      "bounds": [
+        -104.04284042840428,
+        25.53580691206912,
+        -103.26163261632617,
+        26.754365439654393
+      ],
+      "km2": 5559.903579492257,
+      "distance_km": 28.49643056496748,
+      "whole_municipality_coverage": 0.993400235391519,
+      "source_municipalities": [
+        {
+          "id": "50627088B18924906437301",
+          "name": "Tlahualilo",
+          "iso": "",
+          "area_km2": 4741.613744922217,
+          "overlap_km2": 4693.662745519543,
+          "municipality_share": 0.9898871983290447
+        },
+        {
+          "id": "50627088B6714837082613",
+          "name": "Gómez Palacio",
+          "iso": "",
+          "area_km2": 842.4091456993914,
+          "overlap_km2": 829.5467791022143,
+          "municipality_share": 0.9847314494829013
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 5559.903579492257,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620538523,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        },
+        "modern_world": {
+          "area_km2": 5559.903579492257,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620538523,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        },
+        "hoi4_1936": {
+          "area_km2": 5559.903579492257,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620538523,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s481",
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        },
+        "hoi4_1939": {
+          "area_km2": 5559.903579492257,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620538523,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s481",
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        },
+        "tno_1962": {
+          "area_km2": 5559.903579870311,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620916577,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s1408",
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ],
+            [
+              -103.4996,
+              25.56871
+            ]
+          ]
+        },
+        "full": {
+          "area_km2": 5559.714690492624,
+          "bounds": [
+            -104.04284042840428,
+            25.535156155561552,
+            -103.26163261632617,
+            26.753834308343087
+          ],
+          "contact_km": 181.79627313074963,
+          "overlap_km2": 5.298116832336426,
+          "recipient_area_km2": 23168.463473877055,
+          "source_area_km2": 12988.89359820501,
+          "source_components": 4,
+          "target_components": 4,
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        },
+        "base": {
+          "area_km2": 5559.903579492257,
+          "bounds": [
+            -104.04284042840428,
+            25.53580691206912,
+            -103.26163261632617,
+            26.754365439654393
+          ],
+          "contact_km": 181.6817370568163,
+          "overlap_km2": 5.289032323951244,
+          "recipient_area_km2": 23168.473697025547,
+          "source_area_km2": 12982.999620538523,
+          "source_components": 4,
+          "target_components": 3,
+          "protected_sites": [
+            [
+              -103.4996,
+              25.5687
+            ]
+          ]
+        }
+      },
+      "target_source_ratio_after_move": 3.870134121620312
+    },
+    {
+      "from": "MX_ZN_25_009",
+      "to": "MX_ZN_25_008",
+      "anchor": [
+        -108.91421855395023,
+        29.62283832688327
+      ],
+      "bounds": [
+        -109.18729187291872,
+        29.267859382593826,
+        -108.53568535685356,
+        29.96295680132411
+      ],
+      "km2": 2843.8795411507517,
+      "distance_km": 167.02920008562486,
+      "whole_municipality_coverage": 0.9847860580556488,
+      "source_municipalities": [
+        {
+          "id": "50627088B84390839219422",
+          "name": "Nácori Chico",
+          "iso": "",
+          "area_km2": 2832.6674032756187,
+          "overlap_km2": 2800.612922914956,
+          "municipality_share": 0.9886839943427189
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 2843.880242640165,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.962956801324108
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81619198687911,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445724582114,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 2843.8795411507517,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.96295680132411
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81638669729513,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 2843.8795411507517,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.96295680132411
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81638669729513,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 2843.8795411507517,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.96295680132411
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81638669729513,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 2843.8795411507517,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.96295680132411
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81638669729513,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 2845.291655535425,
+          "bounds": [
+            -109.18729187291872,
+            29.26714700847009,
+            -108.53568535685356,
+            29.963055149323942
+          ],
+          "contact_km": 67.7996105571292,
+          "overlap_km2": 13.299819058941841,
+          "recipient_area_km2": 15055.016406825951,
+          "source_area_km2": 18722.298634585815,
+          "source_components": 7,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 2843.8795411507517,
+          "bounds": [
+            -109.18729187291872,
+            29.267859382593826,
+            -108.53568535685356,
+            29.96295680132411
+          ],
+          "contact_km": 70.27323777614723,
+          "overlap_km2": 11.81638669729513,
+          "recipient_area_km2": 15057.691510517354,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.8477319500038565
+    },
+    {
+      "from": "MX_ZN_13_014",
+      "to": "MX_ZN_13_015",
+      "anchor": [
+        -102.44441857952415,
+        20.624396930219298
+      ],
+      "bounds": [
+        -102.68922689226892,
+        20.335235190351895,
+        -102.00882008820088,
+        20.909797686976873
+      ],
+      "km2": 2330.4422598758288,
+      "distance_km": 53.48987084440066,
+      "whole_municipality_coverage": 0.9737624601620765,
+      "source_municipalities": [
+        {
+          "id": "50627088B62957650950334",
+          "name": "Arandas",
+          "iso": "",
+          "area_km2": 949.8503906505623,
+          "overlap_km2": 938.7758951385412,
+          "municipality_share": 0.9883408001712395
+        },
+        {
+          "id": "50627088B13476229601831",
+          "name": "Atotonilco el Alto",
+          "iso": "",
+          "area_km2": 510.8909967679803,
+          "overlap_km2": 495.1736170261021,
+          "municipality_share": 0.9692353557974007
+        },
+        {
+          "id": "50627088B2305212977001",
+          "name": "Ayotlán",
+          "iso": "",
+          "area_km2": 430.8657841308767,
+          "overlap_km2": 425.6992980534284,
+          "municipality_share": 0.9880090592761503
+        },
+        {
+          "id": "50627088B18786392741824",
+          "name": "Degollado",
+          "iso": "",
+          "area_km2": 426.72689760067163,
+          "overlap_km2": 409.6483780242848,
+          "municipality_share": 0.9599778695169836
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "modern_world": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "hoi4_1936": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": "s478",
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "hoi4_1939": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": "s478",
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "tno_1962": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": "s1419",
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "full": {
+          "area_km2": 2328.4964144277496,
+          "bounds": [
+            -102.68922689226892,
+            20.33467500775008,
+            -102.00882008820088,
+            20.910255686556866
+          ],
+          "contact_km": 69.06965237885973,
+          "overlap_km2": 6.1814701499561515,
+          "recipient_area_km2": 7057.3189347852,
+          "source_area_km2": 6557.866355641935,
+          "source_components": 2,
+          "target_components": 3,
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        },
+        "base": {
+          "area_km2": 2330.4422598758288,
+          "bounds": [
+            -102.68922689226892,
+            20.335235190351895,
+            -102.00882008820088,
+            20.909797686976873
+          ],
+          "contact_km": 64.93211517950103,
+          "overlap_km2": 6.228491191249747,
+          "recipient_area_km2": 7055.02867270391,
+          "source_area_km2": 6554.698673290222,
+          "source_components": 5,
+          "target_components": 2,
+          "protected_sites": [
+            [
+              -102.5082,
+              20.5508
+            ],
+            [
+              -102.3451,
+              20.7055
+            ]
+          ]
+        }
+      },
+      "target_source_ratio_after_move": 2.2218042689775133
+    },
+    {
+      "from": "MX_ZN_09_004",
+      "to": "MX_ZN_09_001",
+      "anchor": [
+        -104.99691582281676,
+        24.85796203312033
+      ],
+      "bounds": [
+        -105.32085320853209,
+        24.558529916299165,
+        -104.72324723247232,
+        25.133092412924128
+      ],
+      "km2": 1858.0172609398908,
+      "distance_km": 8.196627419938467,
+      "whole_municipality_coverage": 0.981538583358603,
+      "source_municipalities": [
+        {
+          "id": "50627088B12062769498923",
+          "name": "Nuevo Ideal",
+          "iso": "",
+          "area_km2": 1851.6479181561779,
+          "overlap_km2": 1823.7156301587722,
+          "municipality_share": 0.9849149032472545
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s481",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s481",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s1408",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 1859.8016116295644,
+          "bounds": [
+            -105.32085320853209,
+            24.55785054550546,
+            -104.72324723247232,
+            25.133431224312247
+          ],
+          "contact_km": 89.44356760983845,
+          "overlap_km2": 4.40289964732933,
+          "recipient_area_km2": 33469.34353013239,
+          "source_area_km2": 23168.463473877055,
+          "source_components": 4,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 1858.0172609398908,
+          "bounds": [
+            -105.32085320853209,
+            24.558529916299165,
+            -104.72324723247232,
+            25.133092412924128
+          ],
+          "contact_km": 80.48358217400197,
+          "overlap_km2": 4.4852145216527735,
+          "recipient_area_km2": 33473.01434042243,
+          "source_area_km2": 23168.473697025547,
+          "source_components": 3,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.3148700494105547
+    },
+    {
+      "from": "MX_ZN_07_005",
+      "to": "MX_ZN_07_002",
+      "anchor": [
+        -100.68416627023412,
+        25.350940126901264
+      ],
+      "bounds": [
+        -100.95040950409503,
+        25.153922473224725,
+        -100.23040230402303,
+        25.53580691206912
+      ],
+      "km2": 1673.1438604722755,
+      "distance_km": 208.03496311196017,
+      "whole_municipality_coverage": 0.9652956930217566,
+      "source_municipalities": [
+        {
+          "id": "50627088B72985207362422",
+          "name": "Arteaga",
+          "iso": "",
+          "area_km2": 1635.335312484089,
+          "overlap_km2": 1615.0785623196823,
+          "municipality_share": 0.9876130907161563
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018709,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018711,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018711,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "bucket": "s480",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018711,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "bucket": "s480",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018709,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "bucket": "s480",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 1672.7847583996888,
+          "bounds": [
+            -100.95040950409503,
+            25.15368626286262,
+            -100.23040230402303,
+            25.535156155561552
+          ],
+          "contact_km": 99.16312356086,
+          "overlap_km2": 6.574995954547882,
+          "recipient_area_km2": 39288.133136754244,
+          "source_area_km2": 12816.278185965566,
+          "source_components": 3,
+          "target_components": 4,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 1673.1438604722755,
+          "bounds": [
+            -100.95040950409503,
+            25.153922473224725,
+            -100.23040230402303,
+            25.53580691206912
+          ],
+          "contact_km": 98.41080307951695,
+          "overlap_km2": 6.7611411706085205,
+          "recipient_area_km2": 39295.41333018709,
+          "source_area_km2": 12814.254797934977,
+          "source_components": 3,
+          "target_components": 5,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 3.677241652167737
+    },
+    {
+      "from": "MX_ZN_05_004",
+      "to": "MX_ZN_05_002",
+      "anchor": [
+        -93.2116463530092,
+        17.762833541420516
+      ],
+      "bounds": [
+        -93.39033390333903,
+        17.554422140221405,
+        -93.01233012330123,
+        17.984910053100535
+      ],
+      "km2": 1187.3156113786238,
+      "distance_km": 31.6061032850407,
+      "whole_municipality_coverage": 0.9715237550975715,
+      "source_municipalities": [
+        {
+          "id": "50627088B99297205497031",
+          "name": "Juárez",
+          "iso": "",
+          "area_km2": 742.7984337390311,
+          "overlap_km2": 728.5007571862752,
+          "municipality_share": 0.980751606487933
+        },
+        {
+          "id": "50627088B2456269013516",
+          "name": "Reforma",
+          "iso": "",
+          "area_km2": 434.8975906723768,
+          "overlap_km2": 425.0045640662544,
+          "municipality_share": 0.9772520546944691
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 1186.819178973594,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 46.38155561223093,
+          "overlap_km2": 1.6733355245884358,
+          "recipient_area_km2": 3606.4884467549377,
+          "source_area_km2": 2423.137092846553,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "modern_world": {
+          "area_km2": 1187.3156113786238,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 45.879141495798955,
+          "overlap_km2": 1.6733355246128738,
+          "recipient_area_km2": 3605.9959396787085,
+          "source_area_km2": 2423.6335252515833,
+          "source_components": 2,
+          "target_components": 4,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "hoi4_1936": {
+          "area_km2": 1187.3156113786238,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 45.879141495798955,
+          "overlap_km2": 1.6733355246128738,
+          "recipient_area_km2": 3605.9959396787085,
+          "source_area_km2": 2423.6335252515833,
+          "source_components": 2,
+          "target_components": 4,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "hoi4_1939": {
+          "area_km2": 1187.3156113786238,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 45.879141495798955,
+          "overlap_km2": 1.6733355246128738,
+          "recipient_area_km2": 3605.9959396787085,
+          "source_area_km2": 2423.6335252515833,
+          "source_components": 2,
+          "target_components": 4,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "tno_1962": {
+          "area_km2": 1187.3156113786238,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 45.879141495798955,
+          "overlap_km2": 1.6733355246128738,
+          "recipient_area_km2": 3605.9959396787085,
+          "source_area_km2": 2423.6335252515833,
+          "source_components": 2,
+          "target_components": 4,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "full": {
+          "area_km2": 1185.578202522148,
+          "bounds": [
+            -93.39033390333903,
+            17.554670966709665,
+            -93.01233012330123,
+            17.985090535905357
+          ],
+          "contact_km": 43.133115456633035,
+          "overlap_km2": 1.6951697191730588,
+          "recipient_area_km2": 3609.4876293115035,
+          "source_area_km2": 2427.849396721351,
+          "source_components": 3,
+          "target_components": 2,
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        },
+        "base": {
+          "area_km2": 1186.819178973594,
+          "bounds": [
+            -93.39033390333903,
+            17.554422140221405,
+            -93.01233012330123,
+            17.984910053100535
+          ],
+          "contact_km": 46.38155561223093,
+          "overlap_km2": 1.6733355245884358,
+          "recipient_area_km2": 3606.4884467549377,
+          "source_area_km2": 2423.137092846553,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": [
+            [
+              -93.1538,
+              17.859
+            ]
+          ]
+        }
+      },
+      "target_source_ratio_after_move": 3.877086546486683
+    },
+    {
+      "from": "MX_ZN_19_042",
+      "to": "MX_ZN_19_041",
+      "anchor": [
+        -96.56964339821236,
+        18.394567905679054
+      ],
+      "bounds": [
+        -96.85356853568535,
+        18.184531464314645,
+        -96.31716317163172,
+        18.60286850868509
+      ],
+      "km2": 1124.5968996417723,
+      "distance_km": 13.754588414289234,
+      "whole_municipality_coverage": 0.9445894775360986,
+      "source_municipalities": [
+        {
+          "id": "50627088B62934424626213",
+          "name": "Acatlán de Pérez Figueroa",
+          "iso": "",
+          "area_km2": 754.5668354973986,
+          "overlap_km2": 733.3214190805146,
+          "municipality_share": 0.9718442218536156
+        },
+        {
+          "id": "50627088B76224876004944",
+          "name": "Santa María Chilchotla",
+          "iso": "",
+          "area_km2": 283.5536511999553,
+          "overlap_km2": 278.87570314134973,
+          "municipality_share": 0.9835024234785579
+        },
+        {
+          "id": "50627088B65589511194358",
+          "name": "San José Independencia",
+          "iso": "",
+          "area_km2": 53.92685081609952,
+          "overlap_km2": 50.08527564947352,
+          "municipality_share": 0.9287632207612777
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.964022536861,
+          "source_area_km2": 3569.721202349905,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.9605860272522,
+          "source_area_km2": 3569.721188678918,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.964022289373,
+          "source_area_km2": 3569.7211886789173,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.964022289373,
+          "source_area_km2": 3569.7211886789173,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.964022289373,
+          "source_area_km2": 3569.7211886789173,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 1117.9074563053398,
+          "bounds": [
+            -96.85356853568535,
+            18.18426508165082,
+            -96.31716317163172,
+            18.60286921169211
+          ],
+          "contact_km": 90.4122474775617,
+          "overlap_km2": 1.2622414253100156,
+          "recipient_area_km2": 2255.156676207874,
+          "source_area_km2": 3567.5865935672396,
+          "source_components": 6,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 1124.5968996417723,
+          "bounds": [
+            -96.85356853568535,
+            18.184531464314645,
+            -96.31716317163172,
+            18.60286850868509
+          ],
+          "contact_km": 85.13593819680557,
+          "overlap_km2": 1.261511525038004,
+          "recipient_area_km2": 2251.964022536861,
+          "source_area_km2": 3569.7211886789173,
+          "source_components": 4,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.3809349082204174
+    },
+    {
+      "from": "MX_ZN_20_011",
+      "to": "MX_ZN_20_005",
+      "anchor": [
+        -97.9136934226485,
+        18.099475384753845
+      ],
+      "bounds": [
+        -98.21438214382144,
+        17.908533165331647,
+        -97.69957699576996,
+        18.285210089100886
+      ],
+      "km2": 871.883964299155,
+      "distance_km": 11.399077734269124,
+      "whole_municipality_coverage": 0.9439740463918944,
+      "source_municipalities": [
+        {
+          "id": "50627088B13668938425489",
+          "name": "Petlalcingo",
+          "iso": "",
+          "area_km2": 232.85818422136728,
+          "overlap_km2": 230.06046990758725,
+          "municipality_share": 0.9879853296840948
+        },
+        {
+          "id": "50627088B18760877714878",
+          "name": "San Pedro Yeloixtlahuaca",
+          "iso": "",
+          "area_km2": 175.07191142159027,
+          "overlap_km2": 170.44414125868454,
+          "municipality_share": 0.9735664612025534
+        },
+        {
+          "id": "50627088B57891806628735",
+          "name": "San Jerónimo Xayacatlán",
+          "iso": "",
+          "area_km2": 142.99321449919162,
+          "overlap_km2": 136.60977460984327,
+          "municipality_share": 0.9553584419253374
+        },
+        {
+          "id": "50627088B98885492847663",
+          "name": "Chila",
+          "iso": "",
+          "area_km2": 128.78801138741517,
+          "overlap_km2": 126.55737701142843,
+          "municipality_share": 0.9826797979722147
+        },
+        {
+          "id": "50627088B54927007097368",
+          "name": "San Pablo Anicano",
+          "iso": "",
+          "area_km2": 96.88437620119684,
+          "overlap_km2": 92.04079319766497,
+          "municipality_share": 0.9500065625289948
+        },
+        {
+          "id": "50627088B6450542910055",
+          "name": "San Miguel Ixitlán",
+          "iso": "",
+          "area_km2": 72.78242884870599,
+          "overlap_km2": 67.32327777847081,
+          "municipality_share": 0.9249935574205251
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s1411",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 869.1720614550272,
+          "bounds": [
+            -98.21438214382144,
+            17.90913414134141,
+            -97.69957699576996,
+            18.28554027440275
+          ],
+          "contact_km": 63.96903823948024,
+          "overlap_km2": 14.39608354171455,
+          "recipient_area_km2": 1848.0567485482054,
+          "source_area_km2": 2208.5160811738897,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 871.883964299155,
+          "bounds": [
+            -98.21438214382144,
+            17.908533165331647,
+            -97.69957699576996,
+            18.285210089100886
+          ],
+          "contact_km": 62.22457222573376,
+          "overlap_km2": 14.19933498341912,
+          "recipient_area_km2": 1843.2074612838105,
+          "source_area_km2": 2212.358678287073,
+          "source_components": 3,
+          "target_components": 3,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 2.025470079555292
+    },
+    {
+      "from": "MX_ZN_31_013",
+      "to": "MX_ZN_31_012",
+      "anchor": [
+        -88.24674155832467,
+        21.504322324723248
+      ],
+      "bounds": [
+        -88.50148501485015,
+        21.385417397173967,
+        -87.86427864278643,
+        21.616283898838986
+      ],
+      "km2": 761.6475717517367,
+      "distance_km": 44.64221221305094,
+      "whole_municipality_coverage": 0.958748133512107,
+      "source_municipalities": [
+        {
+          "id": "50627088B38726210466963",
+          "name": "San Felipe",
+          "iso": "",
+          "area_km2": 452.1111642675212,
+          "overlap_km2": 433.5964647711357,
+          "municipality_share": 0.9590483470445113
+        },
+        {
+          "id": "50627088B51809073979104",
+          "name": "Río Lagartos",
+          "iso": "",
+          "area_km2": 337.5626721984966,
+          "overlap_km2": 296.6317230398704,
+          "municipality_share": 0.8787456299831705
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346229562743,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 762.9660678066053,
+          "bounds": [
+            -88.50148501485015,
+            21.386249092490928,
+            -87.86427864278643,
+            21.615806196061953
+          ],
+          "contact_km": 110.24643472238974,
+          "overlap_km2": 0.5620476117737293,
+          "recipient_area_km2": 7077.240490039796,
+          "source_area_km2": 5129.720863242546,
+          "source_components": 5,
+          "target_components": 3,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 761.6475717517367,
+          "bounds": [
+            -88.50148501485015,
+            21.385417397173967,
+            -87.86427864278643,
+            21.616283898838986
+          ],
+          "contact_km": 110.21150580112479,
+          "overlap_km2": 0.5435467106386423,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.7951314820729654
+    },
+    {
+      "from": "MX_ZN_25_009",
+      "to": "MX_ZN_25_007",
+      "anchor": [
+        -109.05984716990028,
+        28.871220317703177
+      ],
+      "bounds": [
+        -109.2988929889299,
+        28.741900360003598,
+        -108.84168841688417,
+        28.972766861668617
+      ],
+      "km2": 738.0628077722382,
+      "distance_km": 107.90317358950657,
+      "whole_municipality_coverage": 0.96791465181428,
+      "source_municipalities": [
+        {
+          "id": "50627088B87528295570068",
+          "name": "Arivechi",
+          "iso": "",
+          "area_km2": 726.3112804255869,
+          "overlap_km2": 714.3818056019359,
+          "municipality_share": 0.9835752587834504
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445724582114,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 739.9957676231661,
+          "bounds": [
+            -109.2988929889299,
+            28.742203926039267,
+            -108.84168841688417,
+            28.973448949489494
+          ],
+          "contact_km": 132.47513723107997,
+          "overlap_km2": 0.39453998942041396,
+          "recipient_area_km2": 13030.14683109161,
+          "source_area_km2": 18722.298634585815,
+          "source_components": 7,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 738.0628077722382,
+          "bounds": [
+            -109.2988929889299,
+            28.741900360003598,
+            -108.84168841688417,
+            28.972766861668617
+          ],
+          "contact_km": 132.3068551288182,
+          "overlap_km2": 0.40574353830575943,
+          "recipient_area_km2": 13033.183777176753,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.5386283521472817
+    },
+    {
+      "from": "MX_ZN_25_009",
+      "to": "MX_ZN_25_006",
+      "anchor": [
+        -109.36559477549994,
+        29.68185683106831
+      ],
+      "bounds": [
+        -109.52209522095221,
+        29.523027621276213,
+        -109.19449194491945,
+        29.875402808028085
+      ],
+      "km2": 724.6317729215141,
+      "distance_km": 197.1569508156244,
+      "whole_municipality_coverage": 0.9881524864004546,
+      "source_municipalities": [
+        {
+          "id": "50627088B51411213680248",
+          "name": "Divisaderos",
+          "iso": "",
+          "area_km2": 385.7000195034786,
+          "overlap_km2": 376.3636399084705,
+          "municipality_share": 0.9757936761138175
+        },
+        {
+          "id": "50627088B73920432154329",
+          "name": "Granados",
+          "iso": "",
+          "area_km2": 363.8893174897366,
+          "overlap_km2": 339.6830482286933,
+          "municipality_share": 0.9334790330531589
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445724582114,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445175408066,
+          "source_components": 8,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 724.4488057121396,
+          "bounds": [
+            -109.52209522095221,
+            29.5237108301083,
+            -109.19449194491945,
+            29.874798164981655
+          ],
+          "contact_km": 56.451942149072394,
+          "overlap_km2": 0.18193583265399932,
+          "recipient_area_km2": 7319.272552416917,
+          "source_area_km2": 18722.298634585815,
+          "source_components": 7,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 724.6317729215141,
+          "bounds": [
+            -109.52209522095221,
+            29.523027621276213,
+            -109.19449194491945,
+            29.875402808028085
+          ],
+          "contact_km": 56.68753713810488,
+          "overlap_km2": 0.17282334872126578,
+          "recipient_area_km2": 7320.566589315748,
+          "source_area_km2": 18722.445023092703,
+          "source_components": 8,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.9780554246639899
+    },
+    {
+      "from": "MX_ZN_30_004",
+      "to": "MX_ZN_30_002",
+      "anchor": [
+        -97.87506907327138,
+        21.294078702651547
+      ],
+      "bounds": [
+        -97.96597965979659,
+        21.06602313923139,
+        -97.56637566375663,
+        21.526020304203044
+      ],
+      "km2": 645.7138258848548,
+      "distance_km": 18.597132843152934,
+      "whole_municipality_coverage": 0.9417775466132972,
+      "source_municipalities": [
+        {
+          "id": "50627088B30686520493878",
+          "name": "Tantima",
+          "iso": "",
+          "area_km2": 333.57832437219014,
+          "overlap_km2": 318.56451975296574,
+          "municipality_share": 0.954991666057796
+        },
+        {
+          "id": "50627088B67284311995984",
+          "name": "Tepetzintla",
+          "iso": "",
+          "area_km2": 227.32486655369732,
+          "overlap_km2": 216.75308462206198,
+          "municipality_share": 0.953494828384126
+        },
+        {
+          "id": "50627088B61699317845767",
+          "name": "Citlaltépetl",
+          "iso": "",
+          "area_km2": 81.25135560496601,
+          "overlap_km2": 72.80117838109658,
+          "municipality_share": 0.8959995539649438
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 645.7138258848548,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.721331501185325,
+          "overlap_km2": 2.3174651617559197,
+          "recipient_area_km2": 5955.002578530678,
+          "source_area_km2": 3242.8318587247127,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 645.7138258848548,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.721331501185325,
+          "overlap_km2": 2.3174651617559197,
+          "recipient_area_km2": 5955.002578530678,
+          "source_area_km2": 3242.8318587247127,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 645.7133656436191,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.72133150118603,
+          "overlap_km2": 2.317465161753297,
+          "recipient_area_km2": 5955.002045929091,
+          "source_area_km2": 3242.831398483477,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 645.7133656436191,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.72133150118603,
+          "overlap_km2": 2.317465161753297,
+          "recipient_area_km2": 5955.002045929091,
+          "source_area_km2": 3242.831398483477,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 645.7138258848548,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.721331501185325,
+          "overlap_km2": 2.3174651617559197,
+          "recipient_area_km2": 5955.002045929091,
+          "source_area_km2": 3242.8318587247127,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 645.7133656436191,
+          "bounds": [
+            -97.96597965979659,
+            21.06602313923139,
+            -97.56637566375663,
+            21.526020304203044
+          ],
+          "contact_km": 50.72133150118603,
+          "overlap_km2": 2.317465161753297,
+          "recipient_area_km2": 5955.002045929091,
+          "source_area_km2": 3242.831398483477,
+          "source_components": 2,
+          "target_components": 3,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 2.541554261666683
+    },
+    {
+      "from": "MX_ZN_05_014",
+      "to": "MX_ZN_05_010",
+      "anchor": [
+        -92.20849935772085,
+        14.8682122806228
+      ],
+      "bounds": [
+        -92.31752317523176,
+        14.544478426784266,
+        -92.07632076320763,
+        15.190210296102961
+      ],
+      "km2": 645.3629802734472,
+      "distance_km": 162.19677198324396,
+      "whole_municipality_coverage": 0.9197191696169629,
+      "source_municipalities": [
+        {
+          "id": "50627088B714151448233",
+          "name": "Suchiate",
+          "iso": "",
+          "area_km2": 236.11966368864486,
+          "overlap_km2": 190.6858585345639,
+          "municipality_share": 0.8075814422046972
+        },
+        {
+          "id": "50627088B46673290590082",
+          "name": "Cacahoatán",
+          "iso": "",
+          "area_km2": 174.15672203479087,
+          "overlap_km2": 152.88238620246074,
+          "municipality_share": 0.8778437284316811
+        },
+        {
+          "id": "50627088B6965194159018",
+          "name": "Tuxtla Chico",
+          "iso": "",
+          "area_km2": 165.84736986286947,
+          "overlap_km2": 143.9886512765542,
+          "municipality_share": 0.868199787525186
+        },
+        {
+          "id": "50627088B52793228533805",
+          "name": "Frontera Hidalgo",
+          "iso": "",
+          "area_km2": 94.04215905255676,
+          "overlap_km2": 85.09098906069933,
+          "municipality_share": 0.9048174767355677
+        },
+        {
+          "id": "50627088B53896362948042",
+          "name": "Metapa",
+          "iso": "",
+          "area_km2": 22.75597056499086,
+          "overlap_km2": 20.90481924434504,
+          "municipality_share": 0.918652060330323
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.812868186097,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "modern_world": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.812868186097,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "hoi4_1936": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.813676492873,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "hoi4_1939": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.813676492873,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "tno_1962": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.812868186097,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s475",
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "full": {
+          "area_km2": 644.8281355736658,
+          "bounds": [
+            -92.31752317523176,
+            14.545109822098226,
+            -92.07632076320763,
+            15.189895215952163
+          ],
+          "contact_km": 44.54078910593068,
+          "overlap_km2": 1.7059129106487037,
+          "recipient_area_km2": 3364.6021508270787,
+          "source_area_km2": 2654.737514338837,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        },
+        "base": {
+          "area_km2": 645.3629802734472,
+          "bounds": [
+            -92.31752317523176,
+            14.544478426784266,
+            -92.07632076320763,
+            15.190210296102961
+          ],
+          "contact_km": 44.4459183275066,
+          "overlap_km2": 1.7537000131848752,
+          "recipient_area_km2": 3361.813676492873,
+          "source_area_km2": 2683.794201365,
+          "source_components": 4,
+          "target_components": 2,
+          "protected_sites": [
+            [
+              -92.1642,
+              14.992
+            ]
+          ]
+        }
+      },
+      "target_source_ratio_after_move": 1.9658136153908372
+    },
+    {
+      "from": "MX_ZN_31_002",
+      "to": "MX_ZN_31_001",
+      "anchor": [
+        -90.25157887942515,
+        20.583460075600755
+      ],
+      "bounds": [
+        -90.38790387903879,
+        20.42549878498785,
+        -89.99549995499954,
+        20.746628881288814
+      ],
+      "km2": 597.6436087576781,
+      "distance_km": 5.063327985846989,
+      "whole_municipality_coverage": 0.9569061887443117,
+      "source_municipalities": [
+        {
+          "id": "50627088B14474633080003",
+          "name": "Halachó",
+          "iso": "",
+          "area_km2": 586.3081346972506,
+          "overlap_km2": 571.8888678837062,
+          "municipality_share": 0.9754066744767408
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 597.658469401315,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.38084942334355,
+          "overlap_km2": 1.6286474039366245,
+          "recipient_area_km2": 3845.0355469089864,
+          "source_area_km2": 2758.977071208999,
+          "source_components": 5,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "modern_world": {
+          "area_km2": 597.6436087576781,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.12461553460219,
+          "overlap_km2": 1.6286474039156438,
+          "recipient_area_km2": 3846.240703154823,
+          "source_area_km2": 2757.7718558323963,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "hoi4_1936": {
+          "area_km2": 597.6436087576781,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.12461553460219,
+          "overlap_km2": 1.6286474039156438,
+          "recipient_area_km2": 3846.240703157014,
+          "source_area_km2": 2757.7718558323963,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "hoi4_1939": {
+          "area_km2": 597.6436087576781,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.12461553460219,
+          "overlap_km2": 1.6286474039156438,
+          "recipient_area_km2": 3846.240703157014,
+          "source_area_km2": 2757.7718558323963,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "tno_1962": {
+          "area_km2": 597.6436087576781,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.12461553460219,
+          "overlap_km2": 1.6286474039156438,
+          "recipient_area_km2": 3846.240703154823,
+          "source_area_km2": 2757.7718558323963,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "full": {
+          "area_km2": 595.5746985955021,
+          "bounds": [
+            -90.38790387903879,
+            20.425822681226805,
+            -89.99549995499954,
+            20.746527458274585
+          ],
+          "contact_km": 76.41578186851912,
+          "overlap_km2": 1.7192945743311643,
+          "recipient_area_km2": 3847.6928399105286,
+          "source_area_km2": 2755.734535419179,
+          "source_components": 4,
+          "target_components": 2,
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        },
+        "base": {
+          "area_km2": 597.6436087576781,
+          "bounds": [
+            -90.38790387903879,
+            20.42549878498785,
+            -89.99549995499954,
+            20.746628881288814
+          ],
+          "contact_km": 77.12461553460219,
+          "overlap_km2": 1.6286474039156438,
+          "recipient_area_km2": 3846.240703157014,
+          "source_area_km2": 2757.7718558323963,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": [
+            [
+              -90.08,
+              20.48
+            ]
+          ]
+        }
+      },
+      "target_source_ratio_after_move": 2.057231702761391
+    },
+    {
+      "from": "MX_ZN_23_004",
+      "to": "MX_ZN_23_003",
+      "anchor": [
+        -100.80246338177668,
+        22.664629895696923
+      ],
+      "bounds": [
+        -100.94680946809468,
+        22.505033138331385,
+        -100.66240662406624,
+        22.822691557915576
+      ],
+      "km2": 593.9888824771566,
+      "distance_km": 15.569829608713851,
+      "whole_municipality_coverage": 0.9647784863120901,
+      "source_municipalities": [
+        {
+          "id": "50627088B5681346085282",
+          "name": "Villa de Arista",
+          "iso": "",
+          "area_km2": 586.7456261180937,
+          "overlap_km2": 573.0676949225211,
+          "municipality_share": 0.9766884820495967
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.470924862282,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.471078920436,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.471078920436,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s479",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.471078920436,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s479",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.471078920405,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s1410",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 594.8459668464216,
+          "bounds": [
+            -100.94680946809468,
+            22.505339972399725,
+            -100.66240662406624,
+            22.8226689096891
+          ],
+          "contact_km": 76.14163635052414,
+          "overlap_km2": 2.762990918800354,
+          "recipient_area_km2": 14184.967181058657,
+          "source_area_km2": 9667.558589183313,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 593.9888824771566,
+          "bounds": [
+            -100.94680946809468,
+            22.505033138331385,
+            -100.66240662406624,
+            22.822691557915576
+          ],
+          "contact_km": 76.08318819425968,
+          "overlap_km2": 2.9014949262504577,
+          "recipient_area_km2": 14185.528865986236,
+          "source_area_km2": 9664.471078920364,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.6294081646793532
+    },
+    {
+      "from": "MX_ZN_06_008",
+      "to": "MX_ZN_06_004",
+      "anchor": [
+        -105.82748113195417,
+        28.61605207902079
+      ],
+      "bounds": [
+        -105.97965979659796,
+        28.460694545945458,
+        -105.68805688056881,
+        28.726277814778143
+      ],
+      "km2": 495.4075212378385,
+      "distance_km": 9.473921101818313,
+      "whole_municipality_coverage": 0.9676750540901466,
+      "source_municipalities": [
+        {
+          "id": "50627088B18240025112531",
+          "name": "Aquiles Serdán",
+          "iso": "",
+          "area_km2": 495.37724553659757,
+          "overlap_km2": 479.39349991049085,
+          "municipality_share": 0.9677341949592517
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578168367843,
+          "source_area_km2": 32310.044874731684,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578126757016,
+          "source_area_km2": 32310.044874731673,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578126757016,
+          "source_area_km2": 32310.044874731673,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s482",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578126757016,
+          "source_area_km2": 32310.044874731673,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s482",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578126757016,
+          "source_area_km2": 32310.044874731684,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s482",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 496.0939740639398,
+          "bounds": [
+            -105.97965979659796,
+            28.46032130621306,
+            -105.68805688056881,
+            28.72701264712647
+          ],
+          "contact_km": 58.11651388110386,
+          "overlap_km2": 3.0049728940191267,
+          "recipient_area_km2": 29006.543699705806,
+          "source_area_km2": 32312.48046940399,
+          "source_components": 2,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 495.4075212378385,
+          "bounds": [
+            -105.97965979659796,
+            28.460694545945458,
+            -105.68805688056881,
+            28.726277814778143
+          ],
+          "contact_km": 57.988539274035276,
+          "overlap_km2": 3.0901635011281967,
+          "recipient_area_km2": 29009.578126757016,
+          "source_area_km2": 32310.044874731684,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.9274028592614041
+    },
+    {
+      "from": "MX_ZN_05_013",
+      "to": "MX_ZN_05_007",
+      "anchor": [
+        -92.14803254101741,
+        15.554736351363509
+      ],
+      "bounds": [
+        -92.3211232112321,
+        15.407190090900912,
+        -91.99711997119971,
+        15.697075096750964
+      ],
+      "km2": 488.0812222004987,
+      "distance_km": 56.866581351414894,
+      "whole_municipality_coverage": 0.9687269384841827,
+      "source_municipalities": [
+        {
+          "id": "50627088B96340136292286",
+          "name": "Amatenango de la Frontera",
+          "iso": "",
+          "area_km2": 253.56415319445102,
+          "overlap_km2": 218.17883428267234,
+          "municipality_share": 0.8604482594799482
+        },
+        {
+          "id": "50627088B83427563919964",
+          "name": "Bella Vista",
+          "iso": "",
+          "area_km2": 213.7229012072848,
+          "overlap_km2": 206.37456892854968,
+          "municipality_share": 0.9656174783459067
+        },
+        {
+          "id": "50627088B79475458377656",
+          "name": "La Grandeza",
+          "iso": "",
+          "area_km2": 48.690794177474245,
+          "overlap_km2": 48.26402490268521,
+          "municipality_share": 0.9912351137006824
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 488.0812014319984,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.2775611126535,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 488.0812222004987,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.277581881154,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 488.0812222004987,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.277581881154,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s475",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 488.0812222004987,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.277581881154,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s475",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 488.0812222004987,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.277581881154,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s475",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 486.8011069220648,
+          "bounds": [
+            -92.3211232112321,
+            15.407636880368798,
+            -91.99711997119971,
+            15.6962711797118
+          ],
+          "contact_km": 25.46432756092608,
+          "overlap_km2": 0.45449557631844284,
+          "recipient_area_km2": 6633.821057049435,
+          "source_area_km2": 5928.8690436435745,
+          "source_components": 2,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 488.0812222004987,
+          "bounds": [
+            -92.3211232112321,
+            15.407190090900912,
+            -91.99711997119971,
+            15.697075096750964
+          ],
+          "contact_km": 26.559828577356264,
+          "overlap_km2": 0.4658132237802148,
+          "recipient_area_km2": 6634.793564254022,
+          "source_area_km2": 5929.277581881154,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.309064094660345
+    },
+    {
+      "from": "MX_ZN_23_005",
+      "to": "MX_ZN_23_002",
+      "anchor": [
+        -100.53329724473716,
+        21.633642282422826
+      ],
+      "bounds": [
+        -100.64080640806408,
+        21.522548627486273,
+        -100.27720277202772,
+        21.767301836018362
+      ],
+      "km2": 459.17522467421196,
+      "distance_km": 20.165008651674654,
+      "whole_municipality_coverage": 0.9700955270722821,
+      "source_municipalities": [
+        {
+          "id": "50627088B99864279855032",
+          "name": "Tierra Nueva",
+          "iso": "",
+          "area_km2": 478.64864080979146,
+          "overlap_km2": 445.4438315988632,
+          "municipality_share": 0.9306280089822225
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s479",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s479",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "bucket": "s1410",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 459.9380593202308,
+          "bounds": [
+            -100.64080640806408,
+            21.522970602706025,
+            -100.27720277202772,
+            21.767718985189845
+          ],
+          "contact_km": 90.90653625209893,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7050.061524088784,
+          "source_area_km2": 6589.404092079946,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 459.17522467421196,
+          "bounds": [
+            -100.64080640806408,
+            21.522548627486273,
+            -100.27720277202772,
+            21.767301836018362
+          ],
+          "contact_km": 83.87706112291583,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 7052.714504147254,
+          "source_area_km2": 6589.99131843047,
+          "source_components": 3,
+          "target_components": 3,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.225267503370672
+    },
+    {
+      "from": "MX_ZN_19_057",
+      "to": "MX_ZN_19_042",
+      "anchor": [
+        -95.88770159546254,
+        18.002268436684368
+      ],
+      "bounds": [
+        -95.98955989559896,
+        17.84777882278823,
+        -95.79875798757988,
+        18.158493888938892
+      ],
+      "km2": 457.27081573268,
+      "distance_km": 16.2997128638391,
+      "whole_municipality_coverage": 0.9793388723925648,
+      "source_municipalities": [
+        {
+          "id": "50627088B96812513465333",
+          "name": "Loma Bonita",
+          "iso": "",
+          "area_km2": 485.84610947515296,
+          "overlap_km2": 447.8230850576711,
+          "municipality_share": 0.9217385429749408
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.721202349905,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.721188678918,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.7211886789173,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.7211886789173,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.7211886789173,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 456.0434810512543,
+          "bounds": [
+            -95.98955989559896,
+            17.84836902569026,
+            -95.79875798757988,
+            18.15894628346284
+          ],
+          "contact_km": 42.89061466009613,
+          "overlap_km2": 1.7234085554242133,
+          "recipient_area_km2": 3567.5865935672396,
+          "source_area_km2": 6068.457367471906,
+          "source_components": 7,
+          "target_components": 6,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 457.27081573268,
+          "bounds": [
+            -95.98955989559896,
+            17.84777882278823,
+            -95.79875798757988,
+            18.158493888938892
+          ],
+          "contact_km": 42.64137045980493,
+          "overlap_km2": 1.7659469623184205,
+          "recipient_area_km2": 3569.7211886789173,
+          "source_area_km2": 6062.727521000942,
+          "source_components": 7,
+          "target_components": 4,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.5177803089696551
+    },
+    {
+      "from": "MX_ZN_12_010",
+      "to": "MX_ZN_12_008",
+      "anchor": [
+        -98.18966533235769,
+        20.56523377283773
+      ],
+      "bounds": [
+        -98.289982899829,
+        20.387310341103415,
+        -97.9839798397984,
+        20.739685527855272
+      ],
+      "km2": 447.5132098138988,
+      "distance_km": 8.340935181577096,
+      "whole_municipality_coverage": 0.9201941707697392,
+      "source_municipalities": [
+        {
+          "id": "50627088B33396950786450",
+          "name": "Tlachichilco",
+          "iso": "",
+          "area_km2": 225.74571990236043,
+          "overlap_km2": 211.9773462867308,
+          "municipality_share": 0.9390093702702992
+        },
+        {
+          "id": "50627088B94198813487846",
+          "name": "Huehuetla",
+          "iso": "",
+          "area_km2": 213.91804561748947,
+          "overlap_km2": 199.82170072647415,
+          "municipality_share": 0.9341039936564247
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s277",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s277",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "bucket": "s1415",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 446.40001202086665,
+          "bounds": [
+            -98.289982899829,
+            20.387000524005245,
+            -97.9839798397984,
+            20.73977577875779
+          ],
+          "contact_km": 59.012814054063156,
+          "overlap_km2": 0.8717301860645413,
+          "recipient_area_km2": 2236.8806920224856,
+          "source_area_km2": 1928.158029336267,
+          "source_components": 6,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 447.5132098138988,
+          "bounds": [
+            -98.289982899829,
+            20.387310341103415,
+            -97.9839798397984,
+            20.739685527855272
+          ],
+          "contact_km": 45.805069448652176,
+          "overlap_km2": 0.9622558302345275,
+          "recipient_area_km2": 2236.999225471962,
+          "source_area_km2": 1935.2518073994743,
+          "source_components": 4,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.8044248093331101
+    },
+    {
+      "from": "MX_ZN_25_003",
+      "to": "MX_ZN_25_002",
+      "anchor": [
+        -111.5515236785021,
+        30.83358558185582
+      ],
+      "bounds": [
+        -111.64971649716497,
+        30.694718513185137,
+        -111.41931419314193,
+        30.96377345873458
+      ],
+      "km2": 297.3504236504127,
+      "distance_km": 32.60970595402766,
+      "whole_municipality_coverage": 0.9753578220479471,
+      "source_municipalities": [
+        {
+          "id": "50627088B76785012932059",
+          "name": "Atil",
+          "iso": "",
+          "area_km2": 300.43002028487643,
+          "overlap_km2": 290.0230615967009,
+          "municipality_share": 0.9653597910145353
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.87106524355,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.868609235735,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.868609235735,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.868609235735,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.868609235735,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s483",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 296.65254365523475,
+          "bounds": [
+            -111.64971649716497,
+            30.695127226272263,
+            -111.41931419314193,
+            30.963506487064876
+          ],
+          "contact_km": 51.92693532222171,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15263.480677295194,
+          "source_area_km2": 12970.711454097293,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 297.3504236504127,
+          "bounds": [
+            -111.64971649716497,
+            30.694718513185137,
+            -111.41931419314193,
+            30.96377345873458
+          ],
+          "contact_km": 51.992478440936964,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 15260.868609235735,
+          "source_area_km2": 12973.772994572779,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.2273351527878338
+    },
+    {
+      "from": "MX_ZN_30_019",
+      "to": "MX_ZN_30_016",
+      "anchor": [
+        -96.59069209739715,
+        18.831131252812526
+      ],
+      "bounds": [
+        -96.70236702367023,
+        18.755622284222838,
+        -96.46476464764648,
+        18.889281837818373
+      ],
+      "km2": 253.9378752289368,
+      "distance_km": 22.03140305992363,
+      "whole_municipality_coverage": 0.9512437913403161,
+      "source_municipalities": [
+        {
+          "id": "50627088B27800936058187",
+          "name": "Carrillo Puerto",
+          "iso": "",
+          "area_km2": 249.66059962394016,
+          "overlap_km2": 241.556827197678,
+          "municipality_share": 0.9675408436955261
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 253.76947344075762,
+          "bounds": [
+            -96.70236702367023,
+            18.75478200082,
+            -96.46476464764648,
+            18.88981559115591
+          ],
+          "contact_km": 19.71814156925154,
+          "overlap_km2": 1.1104966660603284,
+          "recipient_area_km2": 2295.2636991861705,
+          "source_area_km2": 2385.9591782051357,
+          "source_components": 2,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 253.9378752289368,
+          "bounds": [
+            -96.70236702367023,
+            18.755622284222838,
+            -96.46476464764648,
+            18.889281837818373
+          ],
+          "contact_km": 19.53577389947193,
+          "overlap_km2": 1.1430719025050997,
+          "recipient_area_km2": 2287.201686663984,
+          "source_area_km2": 2388.6977757844256,
+          "source_components": 2,
+          "target_components": 3,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.1903631697558528
+    },
+    {
+      "from": "MX_ZN_19_059",
+      "to": "MX_ZN_19_057",
+      "anchor": [
+        -95.62472624726246,
+        16.92778449284493
+      ],
+      "bounds": [
+        -95.74475744757447,
+        16.865294311943117,
+        -95.49275492754927,
+        16.997218027180267
+      ],
+      "km2": 229.5532368308573,
+      "distance_km": 6.092542134478087,
+      "whole_municipality_coverage": 0.9273931020407042,
+      "source_municipalities": [
+        {
+          "id": "50627088B58864234392064",
+          "name": "Santiago Ixcuintepec",
+          "iso": "",
+          "area_km2": 122.07903872730871,
+          "overlap_km2": 115.19690839347419,
+          "municipality_share": 0.943625618242233
+        },
+        {
+          "id": "50627088B23894321184997",
+          "name": "San Lucas Camotlán",
+          "iso": "",
+          "area_km2": 101.59716576346521,
+          "overlap_km2": 97.68917999457898,
+          "municipality_share": 0.9615345001061874
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470016687626,
+          "source_components": 6,
+          "target_components": 7,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470031197554,
+          "source_components": 6,
+          "target_components": 7,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470016687626,
+          "source_components": 6,
+          "target_components": 7,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470016687626,
+          "source_components": 6,
+          "target_components": 7,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470031197554,
+          "source_components": 6,
+          "target_components": 7,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 229.59199241218948,
+          "bounds": [
+            -95.74475744757447,
+            16.86599965599656,
+            -95.49275492754927,
+            16.997657406574064
+          ],
+          "contact_km": 23.22984737258339,
+          "overlap_km2": 1.0070479344693422,
+          "recipient_area_km2": 6068.457367471906,
+          "source_area_km2": 2500.9522674730442,
+          "source_components": 6,
+          "target_components": 7,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 229.5532368308573,
+          "bounds": [
+            -95.74475744757447,
+            16.865294311943117,
+            -95.49275492754927,
+            16.997218027180267
+          ],
+          "contact_km": 34.49446038589832,
+          "overlap_km2": 0.8775185190316439,
+          "recipient_area_km2": 6062.727521000942,
+          "source_area_km2": 2498.470016687626,
+          "source_components": 6,
+          "target_components": 7,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 2.571716140753322
+    },
+    {
+      "from": "MX_ZN_32_006",
+      "to": "MX_ZN_32_003",
+      "anchor": [
+        -102.79553180147187,
+        22.99887915129151
+      ],
+      "bounds": [
+        -102.90522905229052,
+        22.95635111151111,
+        -102.6820268202682,
+        23.074388119881192
+      ],
+      "km2": 203.67265146395147,
+      "distance_km": 6.590330946249931,
+      "whole_municipality_coverage": 0.9518351676219371,
+      "source_municipalities": [
+        {
+          "id": "50627088B25057749099085",
+          "name": "General Enrique Estrada",
+          "iso": "",
+          "area_km2": 197.70651220451728,
+          "overlap_km2": 193.86279234619462,
+          "municipality_share": 0.9805584559888118
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124897661516,
+          "source_area_km2": 3505.9245023482727,
+          "source_components": 3,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124897661516,
+          "source_area_km2": 3505.9245023482727,
+          "source_components": 3,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124884580098,
+          "source_area_km2": 3505.9245023482727,
+          "source_components": 3,
+          "target_components": 1,
+          "bucket": "s478",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124884580098,
+          "source_area_km2": 3505.9245023482727,
+          "source_components": 3,
+          "target_components": 1,
+          "bucket": "s478",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124884524424,
+          "source_area_km2": 3505.924894278048,
+          "source_components": 3,
+          "target_components": 1,
+          "bucket": "s1423",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 203.369323588114,
+          "bounds": [
+            -102.90522905229052,
+            22.956014580145805,
+            -102.6820268202682,
+            23.074168971689716
+          ],
+          "contact_km": 15.99379950526168,
+          "overlap_km2": 2.097252365591526,
+          "recipient_area_km2": 7420.546696244922,
+          "source_area_km2": 3503.652610336485,
+          "source_components": 3,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 203.67265146395147,
+          "bounds": [
+            -102.90522905229052,
+            22.95635111151111,
+            -102.6820268202682,
+            23.074388119881192
+          ],
+          "contact_km": 18.219528363388488,
+          "overlap_km2": 1.943260308060944,
+          "recipient_area_km2": 7416.124884580098,
+          "source_area_km2": 3505.924502348276,
+          "source_components": 3,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 2.307455001375784
+    },
+    {
+      "from": "MX_ZN_20_023",
+      "to": "MX_ZN_20_021",
+      "anchor": [
+        -97.21110234358157,
+        20.110444122941225
+      ],
+      "bounds": [
+        -97.30357303573035,
+        20.00889757897579,
+        -97.12357123571235,
+        20.19116060660606
+      ],
+      "km2": 202.75822423227913,
+      "distance_km": 68.29506920702967,
+      "whole_municipality_coverage": 0.8761657500696166,
+      "source_municipalities": [
+        {
+          "id": "50627088B68645229361242",
+          "name": "Acateno",
+          "iso": "",
+          "area_km2": 180.82380354048993,
+          "overlap_km2": 177.64981161725837,
+          "municipality_share": 0.9824470459027765
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600756845184,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600756845184,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600274798986,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600274798986,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600810405772,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "bucket": "s1411",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 202.08584884974533,
+          "bounds": [
+            -97.30357303573035,
+            20.008906471064705,
+            -97.12357123571235,
+            20.191201818018186
+          ],
+          "contact_km": 22.99670216090408,
+          "overlap_km2": 2.216633187139392,
+          "recipient_area_km2": 1056.4356113684044,
+          "source_area_km2": 1557.5246057209981,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 202.75822423227913,
+          "bounds": [
+            -97.30357303573035,
+            20.00889757897579,
+            -97.12357123571235,
+            20.19116060660606
+          ],
+          "contact_km": 22.935278759788318,
+          "overlap_km2": 1.70307915662086,
+          "recipient_area_km2": 1058.7600756845184,
+          "source_area_km2": 1556.0695760283313,
+          "source_components": 5,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.932171520058979
+    },
+    {
+      "from": "MX_ZN_20_016",
+      "to": "MX_ZN_20_015",
+      "anchor": [
+        -97.62171791958764,
+        20.09055013251749
+      ],
+      "bounds": [
+        -97.7319773197732,
+        20.00195422554225,
+        -97.45837458374584,
+        20.18768892988929
+      ],
+      "km2": 200.6124325686355,
+      "distance_km": 24.431804282106075,
+      "whole_municipality_coverage": 0.8951307852790431,
+      "source_municipalities": [
+        {
+          "id": "50627088B77344252061017",
+          "name": "Huehuetla",
+          "iso": "",
+          "area_km2": 47.60727767556833,
+          "overlap_km2": 45.60957339963611,
+          "municipality_share": 0.9580378384677639
+        },
+        {
+          "id": "50627088B78446998147057",
+          "name": "Hueytlalpan",
+          "iso": "",
+          "area_km2": 42.13013961079133,
+          "overlap_km2": 38.04686801034751,
+          "municipality_share": 0.903079561611566
+        },
+        {
+          "id": "50627088B82923584373412",
+          "name": "Tuzamapan de Galeana",
+          "iso": "",
+          "area_km2": 41.92328295700835,
+          "overlap_km2": 37.12660790826069,
+          "municipality_share": 0.8855844602230561
+        },
+        {
+          "id": "50627088B1268038266758",
+          "name": "Jonotla",
+          "iso": "",
+          "area_km2": 29.991182089079565,
+          "overlap_km2": 25.57748902650401,
+          "municipality_share": 0.852833641252751
+        },
+        {
+          "id": "50627088B58089687429718",
+          "name": "Ixtepec",
+          "iso": "",
+          "area_km2": 19.64869226659642,
+          "overlap_km2": 19.22344788859963,
+          "municipality_share": 0.9783576244043618
+        },
+        {
+          "id": "50627088B49115347423872",
+          "name": "Caxhuacan",
+          "iso": "",
+          "area_km2": 13.990378068553849,
+          "overlap_km2": 13.990378068553849,
+          "municipality_share": 1.0
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1158.3471734628065,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1158.3471734628065,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1158.3471734628065,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1158.3471734628065,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1160.6759106202928,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s1415",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 203.17185515284157,
+          "bounds": [
+            -97.7319773197732,
+            20.00215479154791,
+            -97.45837458374584,
+            20.18782597825978
+          ],
+          "contact_km": 16.811979505339213,
+          "overlap_km2": 2.7680569760416747,
+          "recipient_area_km2": 802.8023597879303,
+          "source_area_km2": 1160.16519963106,
+          "source_components": 3,
+          "target_components": 2,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 200.6124325686355,
+          "bounds": [
+            -97.7319773197732,
+            20.00195422554225,
+            -97.45837458374584,
+            20.18768892988929
+          ],
+          "contact_km": 5.309961230401003,
+          "overlap_km2": 2.85387969926095,
+          "recipient_area_km2": 801.1030021602483,
+          "source_area_km2": 1158.3471734628065,
+          "source_components": 2,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.0459215813698595
+    },
+    {
+      "from": "MX_ZN_19_060",
+      "to": "MX_ZN_19_058",
+      "anchor": [
+        -95.60855474176242,
+        15.976545072450719
+      ],
+      "bounds": [
+        -95.71235712357124,
+        15.907111538115373,
+        -95.51435514355143,
+        16.063336990369905
+      ],
+      "km2": 193.4121868072834,
+      "distance_km": 27.612154235138842,
+      "whole_municipality_coverage": 0.926859638146985,
+      "source_municipalities": [
+        {
+          "id": "50627088B52540056379408",
+          "name": "Santiago Astata",
+          "iso": "",
+          "area_km2": 186.011063572972,
+          "overlap_km2": 179.26594947741577,
+          "municipality_share": 0.9637381026375879
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.8563416557245,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.856350148534,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.856350148534,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.856350148534,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.856350148534,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 192.03273772640182,
+          "bounds": [
+            -95.71235712357124,
+            15.90726116461164,
+            -95.51435514355143,
+            16.062549793497936
+          ],
+          "contact_km": 39.3612923841163,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4500.503063220599,
+          "source_area_km2": 1431.399318142935,
+          "source_components": 3,
+          "target_components": 3,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 193.4121868072834,
+          "bounds": [
+            -95.71235712357124,
+            15.907111538115373,
+            -95.51435514355143,
+            16.063336990369905
+          ],
+          "contact_km": 39.55343152463094,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 4503.8563416557245,
+          "source_area_km2": 1432.942851867637,
+          "source_components": 3,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 3.7895541186365924
+    },
+    {
+      "from": "MX_ZN_15_007",
+      "to": "MX_ZN_15_005",
+      "anchor": [
+        -101.99681996819967,
+        20.22761321213212
+      ],
+      "bounds": [
+        -102.08442084420844,
+        20.107840365403646,
+        -101.9080190801908,
+        20.343914382143822
+      ],
+      "km2": 184.0137178453613,
+      "distance_km": 12.063624763678488,
+      "whole_municipality_coverage": 0.9539429725507763,
+      "source_municipalities": [
+        {
+          "id": "50627088B92928656414913",
+          "name": "Zináparo",
+          "iso": "",
+          "area_km2": 113.18046990029598,
+          "overlap_km2": 106.25272024036897,
+          "municipality_share": 0.9387902376971057
+        },
+        {
+          "id": "50627088B90395598020447",
+          "name": "Numarán",
+          "iso": "",
+          "area_km2": 76.90528063228194,
+          "overlap_km2": 69.28587275115483,
+          "municipality_share": 0.9009247763159611
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2426.3830630941234,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2423.3100403123162,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2423.3100403123162,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s478",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2423.3100403123162,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s478",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2423.3100403123162,
+          "source_components": 2,
+          "target_components": 2,
+          "bucket": "s1418",
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 184.0137178453613,
+          "bounds": [
+            -102.08442084420844,
+            20.107840365403646,
+            -101.9080190801908,
+            20.343914382143822
+          ],
+          "contact_km": 28.119957790449543,
+          "overlap_km2": 3.647217110675037,
+          "recipient_area_km2": 1998.737134588275,
+          "source_area_km2": 2423.3100403123162,
+          "source_components": 2,
+          "target_components": 2,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.9747485540587034
+    },
+    {
+      "from": "MX_ZN_29_007",
+      "to": "MX_ZN_29_006",
+      "anchor": [
+        -97.92441852989958,
+        19.227770317703175
+      ],
+      "bounds": [
+        -97.99837998379984,
+        19.16528013680137,
+        -97.85077850778508,
+        19.291996336963365
+      ],
+      "km2": 126.72239421878696,
+      "distance_km": 6.1681683763551804,
+      "whole_municipality_coverage": 0.9378740506643841,
+      "source_municipalities": [
+        {
+          "id": "50627088B10378773175156",
+          "name": "Ziltlaltépec de Trinidad Sánchez Santos",
+          "iso": "",
+          "area_km2": 77.09137225079103,
+          "overlap_km2": 75.21438119481027,
+          "municipality_share": 0.975652384940372
+        },
+        {
+          "id": "50627088B21449588442490",
+          "name": "Ixtenco",
+          "iso": "",
+          "area_km2": 44.40054280390224,
+          "overlap_km2": 43.6352639810524,
+          "municipality_share": 0.9827642011893921
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7242859634412,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 4,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s1414",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 126.25704378538943,
+          "bounds": [
+            -97.99837998379984,
+            19.16494653146532,
+            -97.85077850778508,
+            19.291540522405228
+          ],
+          "contact_km": 17.31962686490221,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.9934272051391,
+          "source_area_km2": 601.2631989744488,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 126.72239421878696,
+          "bounds": [
+            -97.99837998379984,
+            19.16528013680137,
+            -97.85077850778508,
+            19.291996336963365
+          ],
+          "contact_km": 17.433718838375327,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7242859634412,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 4,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.706583801777842
+    },
+    {
+      "from": "MX_ZN_19_058",
+      "to": "MX_ZN_19_056",
+      "anchor": [
+        -95.91945087850047,
+        16.50597577175772
+      ],
+      "bounds": [
+        -96.00036000360004,
+        16.453900621006213,
+        -95.84555845558455,
+        16.563605605256054
+      ],
+      "km2": 109.64432884900408,
+      "distance_km": 10.821517604940249,
+      "whole_municipality_coverage": 0.9197653301268285,
+      "source_municipalities": [
+        {
+          "id": "50627088B50944578891285",
+          "name": "San Juan Lajarcia",
+          "iso": "",
+          "area_km2": 106.2786915413872,
+          "overlap_km2": 100.84705232033879,
+          "municipality_share": 0.9488924906557283
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 109.64432035619426,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256058
+          ],
+          "contact_km": 2.6964946865635335,
+          "overlap_km2": 1.1511115264726877,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.8563416557245,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 109.64432884900408,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256054
+          ],
+          "contact_km": 4.370335065767156,
+          "overlap_km2": 1.1511115264900327,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.856350148534,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 109.64432884900408,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256054
+          ],
+          "contact_km": 4.370335065767156,
+          "overlap_km2": 1.1511115264900327,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.856350148534,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 109.64432884900408,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256054
+          ],
+          "contact_km": 4.370335065767156,
+          "overlap_km2": 1.1511115264900327,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.856350148534,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 109.64432884900408,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256054
+          ],
+          "contact_km": 4.370335065767156,
+          "overlap_km2": 1.1511115264900327,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.856350148534,
+          "source_components": 2,
+          "target_components": 1,
+          "bucket": "s476",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 107.67112686295839,
+          "bounds": [
+            -96.00036000360004,
+            16.454147205472054,
+            -95.84555845558455,
+            16.562174077740778
+          ],
+          "contact_km": 2.696112755705119,
+          "overlap_km2": 1.0249702556049227,
+          "recipient_area_km2": 1599.4256925926254,
+          "source_area_km2": 4500.503063220599,
+          "source_components": 3,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 109.64432035619426,
+          "bounds": [
+            -96.00036000360004,
+            16.453900621006213,
+            -95.84555845558455,
+            16.563605605256058
+          ],
+          "contact_km": 2.6964946865635335,
+          "overlap_km2": 1.1511115264726877,
+          "recipient_area_km2": 1597.4797509419327,
+          "source_area_km2": 4503.8563416557245,
+          "source_components": 2,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 0.3721150648682753
+    },
+    {
+      "from": "MX_ZN_31_013",
+      "to": "MX_ZN_31_012",
+      "anchor": [
+        -88.62129602157265,
+        20.83602455674557
+      ],
+      "bounds": [
+        -88.68868688686887,
+        20.76225142651427,
+        -88.56628566285663,
+        20.91326936369363
+      ],
+      "km2": 109.16679558941925,
+      "distance_km": 24.28075420313891,
+      "whole_municipality_coverage": 0.887714449959622,
+      "source_municipalities": [
+        {
+          "id": "50627088B14192360660462",
+          "name": "Quintana Roo",
+          "iso": "",
+          "area_km2": 103.45654041098156,
+          "overlap_km2": 96.9089419005158,
+          "municipality_share": 0.9367116038826023
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346229562743,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "bucket": "s474",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 109.75920682586992,
+          "bounds": [
+            -88.68868688686887,
+            20.761718737187365,
+            -88.56628566285663,
+            20.913631526315257
+          ],
+          "contact_km": 12.952424989860162,
+          "overlap_km2": 1.1587987816624938,
+          "recipient_area_km2": 7077.240490039796,
+          "source_area_km2": 5129.720863242546,
+          "source_components": 5,
+          "target_components": 3,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 109.16679558941925,
+          "bounds": [
+            -88.68868688686887,
+            20.76225142651427,
+            -88.56628566285663,
+            20.91326936369363
+          ],
+          "contact_km": 13.007694124238242,
+          "overlap_km2": 1.1037462179769575,
+          "recipient_area_km2": 7079.346241931986,
+          "source_area_km2": 5129.569304498116,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 1.8667804855144994
+    },
+    {
+      "from": "MX_ZN_29_007",
+      "to": "MX_ZN_29_006",
+      "anchor": [
+        -98.08370128036256,
+        19.369241143911438
+      ],
+      "bounds": [
+        -98.16038160381603,
+        19.318033912339118,
+        -97.99117991179912,
+        19.416976698766987
+      ],
+      "km2": 78.12509323807907,
+      "distance_km": 12.23994745568297,
+      "whole_municipality_coverage": 0.8761786616284442,
+      "source_municipalities": [
+        {
+          "id": "50627088B59818276904858",
+          "name": "Tzompantepec",
+          "iso": "",
+          "area_km2": 38.402591928500534,
+          "overlap_km2": 31.741352128436464,
+          "municipality_share": 0.8265419216373148
+        },
+        {
+          "id": "50627088B88725263381209",
+          "name": "Santa Cruz Tlaxcala",
+          "iso": "",
+          "area_km2": 25.889030938022707,
+          "overlap_km2": 23.799103537435784,
+          "municipality_share": 0.9192736334708655
+        },
+        {
+          "id": "50627088B10833441398777",
+          "name": "Tocatlán",
+          "iso": "",
+          "area_km2": 14.252168258799621,
+          "overlap_km2": 12.911083967065295,
+          "municipality_share": 0.9059031392710152
+        }
+      ],
+      "scopes": {
+        "blank_base": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "modern_world": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7242859634412,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 4,
+          "bucket": null,
+          "protected_sites": []
+        },
+        "hoi4_1936": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "hoi4_1939": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s477",
+          "protected_sites": []
+        },
+        "tno_1962": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7158233883965,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 3,
+          "bucket": "s1414",
+          "protected_sites": []
+        },
+        "full": {
+          "area_km2": 78.51239305048156,
+          "bounds": [
+            -98.16038160381603,
+            19.318547240472398,
+            -97.99117991179911,
+            19.416446593465935
+          ],
+          "contact_km": 26.112277608826144,
+          "overlap_km2": 6.556510925292969e-12,
+          "recipient_area_km2": 679.9934272051391,
+          "source_area_km2": 601.2631989744488,
+          "source_components": 4,
+          "target_components": 1,
+          "protected_sites": []
+        },
+        "base": {
+          "area_km2": 78.12509323807907,
+          "bounds": [
+            -98.16038160381603,
+            19.318033912339118,
+            -97.99117991179912,
+            19.416976698766987
+          ],
+          "contact_km": 19.71865670328259,
+          "overlap_km2": 0.0,
+          "recipient_area_km2": 679.7242859634412,
+          "source_area_km2": 599.2726899277397,
+          "source_components": 4,
+          "target_components": 4,
+          "protected_sites": []
+        }
+      },
+      "target_source_ratio_after_move": 2.2426857307264187
+    }
+  ]
+}

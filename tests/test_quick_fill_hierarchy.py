@@ -8,6 +8,7 @@ from map_builder.quick_fill_macroregions import add_macroregions
 from map_builder.quick_fill_regions import build_region_levels
 from map_builder.quick_fill_hierarchy import (
     build_quick_fill_metadata,
+    is_recovered_source,
     load_feature_merge_members,
     resolve_fr_department,
 )
@@ -20,7 +21,8 @@ class QuickFillBuildContractTest(unittest.TestCase):
         cls.hierarchy = json.loads((ROOT / "data/hierarchy.json").read_text(encoding="utf-8"))
         cls.crosswalk = json.loads((ROOT / "data/quick_fill/china_prefecture_crosswalk.v1.json").read_text(encoding="utf-8"))
         topology = json.loads((ROOT / "data/europe_topology.runtime_political_v1.json").read_text(encoding="utf-8"))
-        cls.properties = [g.get("properties", {}) for g in topology["objects"]["political"]["geometries"]]
+        cls.all_properties = [g.get("properties", {}) for g in topology["objects"]["political"]["geometries"]]
+        cls.properties = [row for row in cls.all_properties if not is_recovered_source(row)]
         cls.merged_members = load_feature_merge_members(ROOT / "data")
 
     def test_merged_france_features_resolve_only_within_one_department(self):
@@ -112,6 +114,10 @@ class QuickFillBuildContractTest(unittest.TestCase):
         self.assertEqual(len(set(members)), 18)
         self.assertTrue(set(members) <= rows.keys())
         self.assertTrue(set(members).isdisjoint(row["id"] for row in self.properties))
+        # A recovery can now occur in the shared layer too, but it must
+        # retain its recovery identity rather than enter the original inventory.
+        restored_shared = {row["id"] for row in self.all_properties if is_recovered_source(row)}
+        self.assertTrue(set(members) & {row["id"] for row in self.all_properties} <= restored_shared)
         states = gpd.read_file(ROOT / "data/ne_10m_admin_1_states_provinces.shp", where="iso_a2 = 'IN'")
         for state in ("Assam", "Karnataka"):
             fid, = additions["IN_" + state]["feature_ids"]
@@ -122,11 +128,13 @@ class QuickFillBuildContractTest(unittest.TestCase):
     def test_china_unresolved_provinces_are_not_published_as_complete(self):
         level = self.hierarchy["quick_fill"]["countries"]["CN"]["levels"]["prefecture"]
         self.assertEqual(level["status"], "partial")
-        # 353 unresolved leaves before merges; merged unresolved leaves collapse to one ID.
+        # 352 unresolved leaves before merges after retiring the mislocated Macao ID.
+        # Merged unresolved leaves collapse to one ID.
         china_merges = [members for merged, members in self.merged_members.items() if merged.startswith("CN_")]
         unresolved = {row["feature_id"] for row in self.crosswalk["unresolved"]}
-        self.assertEqual(len(level["unmapped_feature_ids"]), 353 - sum(len(members) - 1 for merged, members in
+        self.assertEqual(len(level["unmapped_feature_ids"]), 352 - sum(len(members) - 1 for merged, members in
                                                                         self.merged_members.items() if merged in unresolved))
+        self.assertEqual(set(level["unmapped_feature_ids"]), unresolved)
         self.assertTrue(china_merges)
         self.assertEqual(len(level["blocked_parent_groups"]), 26)
         self.assertEqual(len(level["groups"]), 12)

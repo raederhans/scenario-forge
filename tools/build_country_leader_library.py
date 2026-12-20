@@ -164,12 +164,14 @@ def opening_names(profile: dict) -> dict[str, set[str]]:
     return result
 
 
-def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dict[str, str] | None = None) -> tuple[dict, dict[str, Path]]:
+def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dict[str, str] | None = None,
+                   opening_only_tags: frozenset[str] = frozenset()) -> tuple[dict, dict[str, Path]]:
     profile = json.loads(read(OUTPUT / f"{scenario}.json"))
     countries = profile["countries"]
     tags = set(countries)
-    source_to_scenario = {source: scenario_tag for scenario_tag, source in (source_tags or {}).items() if source}
-    source_tags_available = set(tags) | set(source_to_scenario)
+    source_to_scenario = {source: scenario_tag for scenario_tag, source in (source_tags or {}).items()
+                          if source and scenario_tag not in opening_only_tags}
+    source_tags_available = (tags - opening_only_tags) | set(source_to_scenario)
     openings = opening_names(profile)
 
     candidates: dict[str, list[dict]] = {tag: [] for tag in sorted(tags)}
@@ -179,7 +181,7 @@ def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dic
     for character in sorted(game.characters):
         source_tag = char_country(character, source_tags_available)
         tag = source_to_scenario.get(source_tag, source_tag)
-        if not tag:
+        if not tag or tag in opening_only_tags:
             continue
         roles = role_entries(game, character)
         if not roles:
@@ -262,6 +264,8 @@ def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dic
 
     opening_bios = {}
     for tag, country in countries.items():
+        if tag in opening_only_tags:
+            continue
         name = country.get("leader", {}).get("name", {}).get("en")
         matching_name = next((key for key in (*OPENING_BIOS, *(name for sc, name in SCENARIO_OPENING_BIOS if sc == scenario))
                               if canonical_name(key) == canonical_name(name or "")), None)
@@ -284,6 +288,12 @@ def build_scenario(scenario: str, game: GameFiles, folder: str, source_tags: dic
     legacy = apply_candidate_notes(candidates, notes)
     stories = {}
     for tag, country in countries.items():
+        if scenario == "tno_1962" and tag in opening_only_tags:
+            # Reviewed opening-only entries use independently written prose.
+            # Keep original mod descriptions and portraits out of that path.
+            if intro := notes["countries"].get(tag):
+                stories[tag] = {"intro": intro}
+            continue
         source = (source_tags or {}).get(tag) or tag
         story = story_for(scenario, source, game.text.tables, notes["countries"].get(tag), country.get("summary"))
         if story:
@@ -342,7 +352,14 @@ def main() -> None:
     base_game = GameFiles(GAME, GAME / "localisation/simp_chinese")
     tno = GameFiles(TNO, TNO_ZH / "localisation")
     tfr = GameFiles(TFR, TFR / "localisation/simp_chinese")
-    modern_tags = json.loads(read(ROOT / "data/scenario-rules/modern_world.country_profiles.json"))["tags"]
+    modern_rules = json.loads(read(ROOT / "data/scenario-rules/modern_world.country_profiles.json"))
+    tno_rules = json.loads(read(ROOT / "data/scenario-rules/tno_1962.country_profiles.json"))
+    modern_tags = modern_rules["tags"]
+    opening_only = {
+        "modern_world": frozenset(tag for tag, row in modern_rules["countries"].items()
+                                  if row.get("reviewed_island_profile")),
+        "tno_1962": frozenset(tno_rules.get("opening_data_only", ())),
+    }
     scenarios = {
         "hoi4_1936": (base_game, "hoi4", None),
         "hoi4_1939": (base_game, "hoi4", None),
@@ -351,7 +368,7 @@ def main() -> None:
     }
     built = {}
     for scenario, (game, folder, aliases) in scenarios.items():
-        built[scenario] = build_scenario(scenario, game, folder, aliases)
+        built[scenario] = build_scenario(scenario, game, folder, aliases, opening_only.get(scenario, frozenset()))
     if args.text_only:
         for scenario, (payload, images) in built.items():
             folder = scenarios[scenario][1]

@@ -1,5 +1,6 @@
 {
   "province_tags": [
+    "AMRW",
     "ARM",
     "AZR",
     "CAUA",
@@ -939,6 +940,14 @@
     "RUS": {
       "pechora": [
         "RU_RAY_50074027B96103137717036__RCW_REMAINDER"
+      ],
+      "Enisei governorate": [
+        "RU_PRIMARY_GAP_38",
+        "RU_PRIMARY_GAP_73"
+      ],
+      "Primorskaya region": [
+        "ISLAND_NE_RUS_2321_3e898cab52e1",
+        "ISLAND_NE_RUS_2321_6323d9d673d2"
       ]
     },
     "TSAR": {

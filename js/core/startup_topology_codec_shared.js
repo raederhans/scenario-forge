@@ -251,9 +251,31 @@ var SCENARIO_FORGE_STARTUP_TOPOLOGY_CODEC_SHARED = globalThis.__scenarioForgeSta
     return decoded;
   }
 
-  function dequantizeTopology(topology, topojsonClient) {
+  function dequantizeTopology(topology, topojsonClient, { consume = false } = {}) {
     if (!topology?.transform) return topology;
     const transform = topojsonClient.transform(topology.transform);
+    // Only fresh JSON may be consumed. Replace one arc at a time so its
+    // integer points become collectible before the rest of the map expands.
+    const arcs = consume ? topology.arcs : new Array(topology.arcs.length);
+    const endpoints = arcs.length >= 4096 ? new Array(65536) : null;
+    function shareEnd(point) {
+      if (!endpoints || point.length !== 2) return point;
+      // Bounded lookup. A collision just replaces the slot. Coordinates are
+      // compared exactly, never snapped to the lookup grid.
+      const key = (Math.imul(point[0] * 1e5, 73856093) ^ Math.imul(point[1] * 1e5, 19349663)) & 65535;
+      const previous = endpoints[key];
+      if (previous && Object.is(previous[0], point[0]) && Object.is(previous[1], point[1])) return previous;
+      endpoints[key] = point;
+      return point;
+    }
+    for (let index = 0; index < arcs.length; index++) {
+      const points = topology.arcs[index].map(transform);
+      if (points.length > 1) {
+        points[0] = shareEnd(points[0]);
+        points[points.length - 1] = shareEnd(points[points.length - 1]);
+      }
+      arcs[index] = points;
+    }
     function dequantizeGeometry(geometry) {
       switch (geometry.type) {
         case "Point":
@@ -266,13 +288,11 @@ var SCENARIO_FORGE_STARTUP_TOPOLOGY_CODEC_SHARED = globalThis.__scenarioForgeSta
           return geometry;
       }
     }
-    const decoded = {
-      ...topology,
-      arcs: topology.arcs.map((arc) => arc.map(transform)),
-      objects: Object.fromEntries(Object.entries(topology.objects).map(([name, geometry]) => [
-        name, dequantizeGeometry(geometry),
-      ])),
-    };
+    const decoded = consume ? topology : { ...topology };
+    decoded.arcs = arcs;
+    decoded.objects = Object.fromEntries(Object.entries(topology.objects).map(([name, geometry]) => [
+      name, dequantizeGeometry(geometry),
+    ]));
     delete decoded.transform;
     return decoded;
   }

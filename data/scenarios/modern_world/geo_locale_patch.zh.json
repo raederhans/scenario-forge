@@ -1,6 +1,10 @@
 {
   "generated_at": "2026-09-27T13:55:57.885587+00:00",
   "geo": {
+    "id::AE_PRIMARY_GAP_4": {
+      "en": "Abu Dhabi Island",
+      "zh": "阿布扎比岛"
+    },
     "id::AT130__SPLIT_EAST": {
       "en": "Wien · East bank",
       "zh": "维也纳 · 东岸"
@@ -8,6 +12,1126 @@
     "id::AT130__SPLIT_WEST": {
       "en": "Wien · West bank",
       "zh": "维也纳 · 西岸"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_ALICE_SPRINGS": {
+      "en": "Alice Springs",
+      "zh": "艾利斯斯普林斯"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_EAST_ARNHEM": {
+      "en": "East Arnhem mainland",
+      "zh": "东阿纳姆陆地"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_ARNHEM__SPLIT_GROOTE_EYLANDT": {
+      "en": "Groote Eylandt",
+      "zh": "格鲁特岛"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_BARKLY": {
+      "en": "Barkly",
+      "zh": "巴克利"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_BATHURST": {
+      "en": "Bathurst Island (Tiwi Islands)",
+      "zh": "巴瑟斯特岛（提维群岛）"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_DARWIN_MAINLAND": {
+      "en": "Darwin and Daly",
+      "zh": "达尔文与戴利"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_DARWIN__SPLIT_MELVILLE": {
+      "en": "Melville Island (Tiwi Islands)",
+      "zh": "梅尔维尔岛（提维群岛）"
+    },
+    "id::AU_ADM1_AUS-2650__SPLIT_KATHERINE": {
+      "en": "Katherine",
+      "zh": "凯瑟琳"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_ALBANY_ESPERANCE": {
+      "en": "Albany & Esperance",
+      "zh": "奥尔巴尼与埃斯佩兰斯"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_BUNBURY": {
+      "en": "Bunbury & South West",
+      "zh": "班伯里与西南部"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_EAST_PILBARA": {
+      "en": "East Pilbara",
+      "zh": "东皮尔巴拉"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_GASCOYNE": {
+      "en": "Gascoyne",
+      "zh": "加斯科因"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_GOLDFIELDS": {
+      "en": "Goldfields",
+      "zh": "金矿区"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_KIMBERLEY": {
+      "en": "Kimberley",
+      "zh": "金伯利"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_MID_WEST": {
+      "en": "Mid West",
+      "zh": "中西部"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_PERTH": {
+      "en": "Perth & Mandurah",
+      "zh": "珀斯与曼杜拉"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_WEST_PILBARA": {
+      "en": "West Pilbara",
+      "zh": "西皮尔巴拉"
+    },
+    "id::AU_ADM1_AUS-2651__SPLIT_WHEATBELT": {
+      "en": "Wheat Belt",
+      "zh": "小麦带"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_CAPITAL": {
+      "en": "Capital Region & South Coast",
+      "zh": "首都区与南海岸"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_CENTRAL_WEST": {
+      "en": "Central West",
+      "zh": "中西部"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_FAR_WEST": {
+      "en": "Far West & Orana",
+      "zh": "远西与奥拉纳"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_HUNTER": {
+      "en": "Hunter Valley & Newcastle",
+      "zh": "亨特谷与纽卡斯尔"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_MURRAY": {
+      "en": "Murray",
+      "zh": "墨累"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_NEW_ENGLAND": {
+      "en": "New England & North West",
+      "zh": "新英格兰与西北部"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_NORTH_COAST": {
+      "en": "North Coast",
+      "zh": "北海岸"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_RIVERINA": {
+      "en": "Riverina",
+      "zh": "里弗赖纳"
+    },
+    "id::AU_ADM1_AUS-2654__SPLIT_SYDNEY": {
+      "en": "Sydney & Central Coast",
+      "zh": "悉尼与中央海岸"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_ADELAIDE_MAINLAND": {
+      "en": "Adelaide and Fleurieu Peninsula",
+      "zh": "阿德莱德与弗勒里厄半岛"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_ADELAIDE__SPLIT_KANGAROO": {
+      "en": "Kangaroo Island",
+      "zh": "袋鼠岛"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_BAROSSA": {
+      "en": "Barossa, Yorke & Mid North",
+      "zh": "巴罗萨、约克与中北部"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_EYRE": {
+      "en": "Eyre Peninsula & South West",
+      "zh": "艾尔半岛与西南部"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_LIMESTONE": {
+      "en": "Limestone Coast",
+      "zh": "石灰岩海岸"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_MURRAY": {
+      "en": "Murray & Mallee",
+      "zh": "墨累与马利"
+    },
+    "id::AU_ADM1_AUS-2655__SPLIT_OUTBACK": {
+      "en": "Northern & Eastern Outback",
+      "zh": "北部与东部内陆"
+    },
+    "id::AU_ADM1_AUS-2656__SPLIT_BENDIGO": {
+      "en": "Bendigo & North West",
+      "zh": "本迪戈与西北部"
+    },
+    "id::AU_ADM1_AUS-2656__SPLIT_GIPPSLAND": {
+      "en": "Latrobe & Gippsland",
+      "zh": "拉特罗布与吉普斯兰"
+    },
+    "id::AU_ADM1_AUS-2656__SPLIT_HUME": {
+      "en": "Hume & Shepparton",
+      "zh": "休姆与谢珀顿"
+    },
+    "id::AU_ADM1_AUS-2656__SPLIT_MELBOURNE": {
+      "en": "Melbourne & Mornington Peninsula",
+      "zh": "墨尔本与莫宁顿半岛"
+    },
+    "id::AU_ADM1_AUS-2656__SPLIT_SOUTH_WEST": {
+      "en": "Geelong, Ballarat & South West",
+      "zh": "吉朗、巴拉瑞特与西南部"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_BRISBANE": {
+      "en": "Brisbane & Moreton Bay",
+      "zh": "布里斯班与摩顿湾"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_CAIRNS": {
+      "en": "Cairns",
+      "zh": "凯恩斯"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_CENTRAL_QLD": {
+      "en": "Central Queensland",
+      "zh": "中昆士兰"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_DARLING_DOWNS": {
+      "en": "Darling Downs & Maranoa",
+      "zh": "达令丘陵与马拉诺阿"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_FAR_NORTH": {
+      "en": "Cape York & Far North",
+      "zh": "约克角与远北部"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_GOLD_COAST": {
+      "en": "Gold Coast & Logan",
+      "zh": "黄金海岸与洛根"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_MACKAY": {
+      "en": "Mackay & Whitsunday",
+      "zh": "麦凯与惠森迪"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_OUTBACK_NORTH": {
+      "en": "Northern Outback",
+      "zh": "北部内陆"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_OUTBACK_SOUTH": {
+      "en": "Southern Outback",
+      "zh": "南部内陆"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_TOWNSVILLE": {
+      "en": "Townsville",
+      "zh": "汤斯维尔"
+    },
+    "id::AU_ADM1_AUS-2657__SPLIT_WIDE_BAY": {
+      "en": "Sunshine Coast & Wide Bay",
+      "zh": "阳光海岸与宽湾"
+    },
+    "id::AU_REMOTE_INDIAN_OCEAN_TERRITORIES": {
+      "en": "Christmas Island",
+      "zh": "圣诞岛"
+    },
+    "id::BL": {
+      "en": "Saint Barthélemy",
+      "zh": "圣巴泰勒米"
+    },
+    "id::BLANK_SOURCE_NE_ABW-5150": {
+      "en": "Aruba",
+      "zh": "阿鲁巴"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5114": {
+      "en": "Blowing Point",
+      "zh": "布洛英角"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5115": {
+      "en": "East End",
+      "zh": "东区"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5116": {
+      "en": "George Hill",
+      "zh": "乔治山"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5117": {
+      "en": "Island Harbour",
+      "zh": "艾兰港"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5118": {
+      "en": "North Hill",
+      "zh": "北山"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5119": {
+      "en": "North Side",
+      "zh": "北区"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5120": {
+      "en": "Sandy Ground",
+      "zh": "沙地"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5121": {
+      "en": "Sandy Hill",
+      "zh": "桑迪山"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5122": {
+      "en": "South Hill",
+      "zh": "南希尔"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5123": {
+      "en": "Stoney Ground",
+      "zh": "斯托尼地"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5124": {
+      "en": "The Farrington",
+      "zh": "法灵顿"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5125": {
+      "en": "The Quarter",
+      "zh": "夸特"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5126": {
+      "en": "The Valley",
+      "zh": "瓦利"
+    },
+    "id::BLANK_SOURCE_NE_AIA-5127": {
+      "en": "West End",
+      "zh": "西区"
+    },
+    "id::BLANK_SOURCE_NE_ASM-4998": {
+      "en": "Eastern",
+      "zh": "东区"
+    },
+    "id::BLANK_SOURCE_NE_ASM-5002": {
+      "en": "Western",
+      "zh": "西部"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5091": {
+      "en": "Barbuda",
+      "zh": "巴布达岛"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5093": {
+      "en": "Saint George",
+      "zh": "圣乔治区"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5094": {
+      "en": "Saint Peter",
+      "zh": "圣彼得区"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5095": {
+      "en": "Saint Philip",
+      "zh": "圣菲利普区"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5096": {
+      "en": "Saint Paul",
+      "zh": "圣保罗区"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5097": {
+      "en": "Saint Mary",
+      "zh": "圣玛丽区"
+    },
+    "id::BLANK_SOURCE_NE_ATG-5098": {
+      "en": "Saint John",
+      "zh": "圣约翰区"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5134": {
+      "en": "City of Hamilton",
+      "zh": "汉密尔顿市"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5135": {
+      "en": "City of Saint George",
+      "zh": "圣乔治市"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5136": {
+      "en": "Devonshire",
+      "zh": "德文郡"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5137": {
+      "en": "Hamilton",
+      "zh": "哈密尔顿"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5138": {
+      "en": "Paget",
+      "zh": "佩吉特"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5139": {
+      "en": "Pembroke",
+      "zh": "彭布罗克"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5140": {
+      "en": "Saint George's",
+      "zh": "圣乔治"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5141": {
+      "en": "Sandys",
+      "zh": "桑迪斯"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5142": {
+      "en": "Smith's",
+      "zh": "史密斯"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5143": {
+      "en": "Southampton",
+      "zh": "南安普敦"
+    },
+    "id::BLANK_SOURCE_NE_BMU-5144": {
+      "en": "Warwick",
+      "zh": "沃里克"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1989": {
+      "en": "Christ Church",
+      "zh": "基督城教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1990": {
+      "en": "Saint Andrew",
+      "zh": "圣安德鲁区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1991": {
+      "en": "Saint George",
+      "zh": "圣乔治教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1992": {
+      "en": "Saint James",
+      "zh": "圣詹姆斯教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1993": {
+      "en": "Saint John",
+      "zh": "圣约翰教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1994": {
+      "en": "Saint Joseph",
+      "zh": "圣约瑟夫教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1995": {
+      "en": "Saint Lucy",
+      "zh": "圣露西教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1996": {
+      "en": "Saint Michael",
+      "zh": "圣迈克尔区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1997": {
+      "en": "Saint Peter",
+      "zh": "圣彼得教区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1998": {
+      "en": "Saint Philip",
+      "zh": "圣菲利普区"
+    },
+    "id::BLANK_SOURCE_NE_BRB-1999": {
+      "en": "Saint Thomas",
+      "zh": "圣托马斯区"
+    },
+    "id::BLANK_SOURCE_NE_COK-4953": {
+      "en": "Rarotonga",
+      "zh": "拉罗汤加岛"
+    },
+    "id::BLANK_SOURCE_NE_CUW-5151": {
+      "en": "Curaçao",
+      "zh": "库拉索"
+    },
+    "id::BLANK_SOURCE_NE_CYM+00?": {
+      "en": "Cayman Islands",
+      "zh": "开曼群岛"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1432": {
+      "en": "Saint Andrew",
+      "zh": "圣安德鲁区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1433": {
+      "en": "Saint David",
+      "zh": "圣戴维堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1434": {
+      "en": "Saint George",
+      "zh": "圣乔治堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1435": {
+      "en": "Saint John",
+      "zh": "圣约翰堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1436": {
+      "en": "Saint Joseph",
+      "zh": "圣约瑟夫堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1437": {
+      "en": "Saint Luke",
+      "zh": "圣卢克堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1438": {
+      "en": "Saint Mark",
+      "zh": "圣马克堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1439": {
+      "en": "Saint Patrick",
+      "zh": "圣帕特里克堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1440": {
+      "en": "Saint Paul",
+      "zh": "圣保罗堂区"
+    },
+    "id::BLANK_SOURCE_NE_DMA-1441": {
+      "en": "Saint Peter",
+      "zh": "圣彼得堂区"
+    },
+    "id::BLANK_SOURCE_NE_FJI-2617": {
+      "en": "Central",
+      "zh": "中央大区"
+    },
+    "id::BLANK_SOURCE_NE_FJI-2618": {
+      "en": "Eastern",
+      "zh": "东部大区"
+    },
+    "id::BLANK_SOURCE_NE_FJI-2619": {
+      "en": "Northern",
+      "zh": "北部大区"
+    },
+    "id::BLANK_SOURCE_NE_FJI-2620": {
+      "en": "Western",
+      "zh": "西部大区"
+    },
+    "id::BLANK_SOURCE_NE_FSM-4941": {
+      "en": "Pohnpei",
+      "zh": "波纳佩州"
+    },
+    "id::BLANK_SOURCE_NE_FSM-4943": {
+      "en": "Yap",
+      "zh": "雅浦州"
+    },
+    "id::BLANK_SOURCE_NE_FSM-4944": {
+      "en": "Kosrae",
+      "zh": "科斯雷"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5070": {
+      "en": "Saint Andrew",
+      "zh": "圣安德鲁区"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5071": {
+      "en": "Saint David",
+      "zh": "圣戴维区"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5072": {
+      "en": "Saint George",
+      "zh": "圣乔治区"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5073": {
+      "en": "Saint John",
+      "zh": "圣约翰区"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5074": {
+      "en": "Saint Mark",
+      "zh": "圣马克区"
+    },
+    "id::BLANK_SOURCE_NE_GRD-5075": {
+      "en": "Saint Patrick",
+      "zh": "圣帕特里克区"
+    },
+    "id::BLANK_SOURCE_NE_GUM+00?": {
+      "en": "Guam",
+      "zh": "关岛"
+    },
+    "id::BLANK_SOURCE_NE_KIR+00?": {
+      "en": "Line Islands",
+      "zh": "莱恩群岛"
+    },
+    "id::BLANK_SOURCE_NE_KIR+00?__GILBERT": {
+      "en": "Gilbert Islands",
+      "zh": "吉尔伯特群岛"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5099": {
+      "en": "Christ Church Nichola Town",
+      "zh": "基督教会尼古拉镇区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5100": {
+      "en": "Saint Anne Sandy Point",
+      "zh": "圣安娜沙角区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5101": {
+      "en": "Saint George Basseterre",
+      "zh": "圣乔治巴塞特莱区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5102": {
+      "en": "Saint George Gingerland",
+      "zh": "圣乔治金哲兰区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5103": {
+      "en": "Saint James Windward",
+      "zh": "圣詹姆斯温沃德区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5104": {
+      "en": "Saint John Capesterre",
+      "zh": "圣约翰卡皮斯特莱区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5105": {
+      "en": "Saint John Figtree",
+      "zh": "圣约翰费格特里区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5106": {
+      "en": "Saint Mary Cayon",
+      "zh": "圣玛丽卡永区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5107": {
+      "en": "Saint Paul Capesterre",
+      "zh": "圣保罗卡皮斯特莱区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5108": {
+      "en": "Saint Paul Charlestown",
+      "zh": "圣保罗查尔斯敦区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5109": {
+      "en": "Saint Peter Basseterre",
+      "zh": "圣彼得巴塞特莱区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5110": {
+      "en": "Saint Thomas Lowland",
+      "zh": "圣托马斯低地区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5111": {
+      "en": "Saint Thomas Middle Island",
+      "zh": "圣托马斯米德艾兰区"
+    },
+    "id::BLANK_SOURCE_NE_KNA-5112": {
+      "en": "Trinity Palmetto Point",
+      "zh": "特立尼提帕美托角区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5076": {
+      "en": "Anse-la-Raye",
+      "zh": "昂斯拉雷区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5077": {
+      "en": "Castries",
+      "zh": "卡斯特里区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5078": {
+      "en": "Choiseul",
+      "zh": "舒瓦瑟尔区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5079": {
+      "en": "Dauphin",
+      "zh": "多芬区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5080": {
+      "en": "Dennery",
+      "zh": "登内里区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5081": {
+      "en": "Gros Islet",
+      "zh": "格罗斯伊斯勒区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5082": {
+      "en": "Laborie",
+      "zh": "拉博列区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5083": {
+      "en": "Micoud",
+      "zh": "米库区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5084": {
+      "en": "Praslin",
+      "zh": "普拉兰区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5085": {
+      "en": "Soufrière",
+      "zh": "苏弗里耶尔区"
+    },
+    "id::BLANK_SOURCE_NE_LCA-5086": {
+      "en": "Vieux Fort",
+      "zh": "伯堡区"
+    },
+    "id::BLANK_SOURCE_NE_MAF-5145": {
+      "en": "St. Martin",
+      "zh": "法属圣马丁"
+    },
+    "id::BLANK_SOURCE_NE_MHL-4968": {
+      "en": "Railik Chain",
+      "zh": "拉利克礁链"
+    },
+    "id::BLANK_SOURCE_NE_MHL-4969": {
+      "en": "Ratak Chain",
+      "zh": "拉塔克礁链"
+    },
+    "id::BLANK_SOURCE_NE_MNP-4937": {
+      "en": "Rota",
+      "zh": "罗塔"
+    },
+    "id::BLANK_SOURCE_NE_MNP-4938": {
+      "en": "Tinian",
+      "zh": "提尼安岛"
+    },
+    "id::BLANK_SOURCE_NE_MNP-4939": {
+      "en": "Saipan",
+      "zh": "塞班岛"
+    },
+    "id::BLANK_SOURCE_NE_MNP-4940": {
+      "en": "Northern Islands",
+      "zh": "北马里亚纳群岛"
+    },
+    "id::BLANK_SOURCE_NE_MSR-5087": {
+      "en": "Saint Anthony",
+      "zh": "圣安东尼"
+    },
+    "id::BLANK_SOURCE_NE_MSR-5088": {
+      "en": "Saint Georges",
+      "zh": "圣乔治教区"
+    },
+    "id::BLANK_SOURCE_NE_MSR-5089": {
+      "en": "Saint Peter",
+      "zh": "圣彼得"
+    },
+    "id::BLANK_SOURCE_NE_NCL-1258__SPLIT_LIFOU": {
+      "en": "Lifou Island",
+      "zh": "利富岛"
+    },
+    "id::BLANK_SOURCE_NE_NCL-1258__SPLIT_MARE": {
+      "en": "Maré Island",
+      "zh": "马雷岛"
+    },
+    "id::BLANK_SOURCE_NE_NCL-1258__SPLIT_OUVEA": {
+      "en": "Ouvéa Island",
+      "zh": "乌韦阿岛"
+    },
+    "id::BLANK_SOURCE_NE_NCL-1259": {
+      "en": "Sud",
+      "zh": "南部省"
+    },
+    "id::BLANK_SOURCE_NE_NCL-559": {
+      "en": "Nord",
+      "zh": "北部省"
+    },
+    "id::BLANK_SOURCE_NE_NIU-5481": {
+      "en": "Niue",
+      "zh": "纽埃岛"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5244": {
+      "en": "Aimeliik",
+      "zh": "艾梅利克州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5245": {
+      "en": "Airai",
+      "zh": "艾拉伊州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5249": {
+      "en": "Koror",
+      "zh": "科罗尔州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5250": {
+      "en": "Melekeok",
+      "zh": "梅莱凯奥克州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5251": {
+      "en": "Ngaraard",
+      "zh": "雅拉尔德州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5252": {
+      "en": "Ngarchelong",
+      "zh": "雅切隆州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5253": {
+      "en": "Ngardmau",
+      "zh": "雅德马乌州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5254": {
+      "en": "Ngatpang",
+      "zh": "雅庞"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5255": {
+      "en": "Ngchesar",
+      "zh": "恩切萨尔州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5256": {
+      "en": "Ngeremlengui",
+      "zh": "埃雷姆伦维州"
+    },
+    "id::BLANK_SOURCE_NE_PLW-5257": {
+      "en": "Ngiwal",
+      "zh": "宜瓦尔州"
+    },
+    "id::BLANK_SOURCE_NE_PYF-4963": {
+      "en": "Windward Islands",
+      "zh": "向风群岛"
+    },
+    "id::BLANK_SOURCE_NE_PYF-4964": {
+      "en": "Leeward Islands",
+      "zh": "背风群岛"
+    },
+    "id::BLANK_SOURCE_NE_PYF-4965": {
+      "en": "Tuamotu-Gambier",
+      "zh": "图阿莫图·甘比亚"
+    },
+    "id::BLANK_SOURCE_NE_PYF-4967": {
+      "en": "Marquesas Islands",
+      "zh": "马克萨斯群岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1260": {
+      "en": "Malaita",
+      "zh": "马莱塔省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1261": {
+      "en": "Rennell and Bellona",
+      "zh": "拉纳尔和贝罗纳省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1262": {
+      "en": "Central",
+      "zh": "中部群岛省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1263": {
+      "en": "Guadalcanal",
+      "zh": "瓜达尔卡纳尔省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1264": {
+      "en": "Isabel",
+      "zh": "伊莎贝尔省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-1934": {
+      "en": "Temotu",
+      "zh": "泰莫图省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_KOLOMBANGARA": {
+      "en": "Kolombangara Island",
+      "zh": "科隆班加拉岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_NEW_GEORGIA": {
+      "en": "New Georgia and Kohinggo",
+      "zh": "新乔治亚岛和科欣戈岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_RENDOVA": {
+      "en": "Rendova and Tetepare",
+      "zh": "伦多瓦岛和特特帕雷岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_SHORTLAND_TREASURY": {
+      "en": "Shortland and Treasury Islands",
+      "zh": "肖特兰群岛和特雷热里群岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_VANGUNU": {
+      "en": "Vangunu and Nggatokae",
+      "zh": "旺乌努岛和恩加托卡埃岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3507__SPLIT_VELLA_LAVELLA": {
+      "en": "Vella Lavella and Ranongga",
+      "zh": "韦拉拉韦拉岛和拉农加岛"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3508": {
+      "en": "Choiseul",
+      "zh": "舒瓦瑟尔省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-3509": {
+      "en": "Makira",
+      "zh": "马基拉-乌拉瓦省"
+    },
+    "id::BLANK_SOURCE_NE_SLB-5130": {
+      "en": "Capital Territory (Honiara)",
+      "zh": "霍尼亚拉"
+    },
+    "id::BLANK_SOURCE_NE_SXM-5146": {
+      "en": "Sint Maarten",
+      "zh": "荷属圣马丁"
+    },
+    "id::BLANK_SOURCE_NE_TCA-5003": {
+      "en": "Middle Caicos",
+      "zh": "中凯科斯岛"
+    },
+    "id::BLANK_SOURCE_NE_TCA-5004": {
+      "en": "North Caicos",
+      "zh": "北凯科斯岛"
+    },
+    "id::BLANK_SOURCE_NE_TCA-5005": {
+      "en": "Providenciales and West Caicos",
+      "zh": "普罗维登夏莱斯和西凯科斯群岛"
+    },
+    "id::BLANK_SOURCE_NE_TCA-5006": {
+      "en": "South Caicos and East Caicos",
+      "zh": "南凯科斯和东凯科斯"
+    },
+    "id::BLANK_SOURCE_NE_TCA-5007": {
+      "en": "Grand Turk",
+      "zh": "大特克岛"
+    },
+    "id::BLANK_SOURCE_NE_TON-4945": {
+      "en": "Tongatapu",
+      "zh": "汤加塔布岛"
+    },
+    "id::BLANK_SOURCE_NE_TON-4946": {
+      "en": "Vava'u",
+      "zh": "瓦瓦乌群岛"
+    },
+    "id::BLANK_SOURCE_NE_TON-4949": {
+      "en": "Eua",
+      "zh": "埃瓦岛"
+    },
+    "id::BLANK_SOURCE_NE_VCT-5063": {
+      "en": "Charlotte",
+      "zh": "夏洛特区"
+    },
+    "id::BLANK_SOURCE_NE_VCT-5065": {
+      "en": "Saint Andrew",
+      "zh": "圣安德鲁区"
+    },
+    "id::BLANK_SOURCE_NE_VCT-5066": {
+      "en": "Saint David",
+      "zh": "圣大卫区"
+    },
+    "id::BLANK_SOURCE_NE_VCT-5067": {
+      "en": "Saint George",
+      "zh": "圣乔治区"
+    },
+    "id::BLANK_SOURCE_NE_VCT-5068": {
+      "en": "Saint Patrick",
+      "zh": "圣派屈克区"
+    },
+    "id::BLANK_SOURCE_NE_VGB+00?": {
+      "en": "British Virgin Islands",
+      "zh": "英属维尔京群岛"
+    },
+    "id::BLANK_SOURCE_NE_VIR-4868": {
+      "en": "Saint Thomas",
+      "zh": "圣托马斯岛"
+    },
+    "id::BLANK_SOURCE_NE_VIR-4869": {
+      "en": "Saint John",
+      "zh": "圣约翰区"
+    },
+    "id::BLANK_SOURCE_NE_VIR-4870": {
+      "en": "Saint Croix",
+      "zh": "圣克洛伊岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-560": {
+      "en": "Torba",
+      "zh": "托尔巴省"
+    },
+    "id::BLANK_SOURCE_NE_VUT-561": {
+      "en": "Sanma",
+      "zh": "桑马省"
+    },
+    "id::BLANK_SOURCE_NE_VUT-562__SPLIT_ANEITYUM": {
+      "en": "Aneityum Island",
+      "zh": "阿内蒂乌姆岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-562__SPLIT_ERROMANGO": {
+      "en": "Erromango Island",
+      "zh": "埃罗芒阿岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-562__SPLIT_TANNA": {
+      "en": "Tanna Island",
+      "zh": "塔纳岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-563__SPLIT_AMBRYM": {
+      "en": "Ambrym Island",
+      "zh": "安布里姆岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-563__SPLIT_MALEKULA": {
+      "en": "Malekula Island",
+      "zh": "马勒库拉岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-564__SPLIT_AMBAE": {
+      "en": "Ambae Island",
+      "zh": "安巴岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-564__SPLIT_MAEWO": {
+      "en": "Maewo Island",
+      "zh": "迈沃岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-564__SPLIT_PENTECOST": {
+      "en": "Pentecost Island",
+      "zh": "彭特科斯特岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-565__SPLIT_EFATE": {
+      "en": "Efate Island",
+      "zh": "埃法特岛"
+    },
+    "id::BLANK_SOURCE_NE_VUT-565__SPLIT_EPI": {
+      "en": "Epi Island",
+      "zh": "埃皮岛"
+    },
+    "id::BLANK_SOURCE_NE_WLF-4995": {
+      "en": "Sigave",
+      "zh": "锡加韦"
+    },
+    "id::BLANK_SOURCE_NE_WLF-4996": {
+      "en": "`Uvea",
+      "zh": "乌韦阿"
+    },
+    "id::BLANK_SOURCE_NE_WLF-4997": {
+      "en": "Alo",
+      "zh": "阿洛"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4984": {
+      "en": "Tuamasaga",
+      "zh": "图阿马萨加"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4985": {
+      "en": "A'ana",
+      "zh": "阿纳"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4986": {
+      "en": "Aiga-i-le-Tai",
+      "zh": "艾加伊勒泰"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4987": {
+      "en": "Atua",
+      "zh": "阿图阿"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4988": {
+      "en": "Va'a-o-Fonoti",
+      "zh": "瓦奥福诺蒂"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4989": {
+      "en": "Fa'asaleleaga",
+      "zh": "法塞莱莱阿加"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4990": {
+      "en": "Gaga'emauga",
+      "zh": "加加埃毛加"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4991": {
+      "en": "Gaga'ifomauga",
+      "zh": "加盖福毛加"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4992": {
+      "en": "Vaisigano",
+      "zh": "韦西加诺"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4993": {
+      "en": "Satupa'itea",
+      "zh": "萨图帕伊泰阿"
+    },
+    "id::BLANK_SOURCE_NE_WSM-4994": {
+      "en": "Palauli",
+      "zh": "帕劳利"
+    },
+    "id::BR_ADM1_BRA-592__SPLIT_LABREA": {
+      "en": "Lábrea",
+      "zh": "拉布雷亚"
+    },
+    "id::BR_ADM1_BRA-592__SPLIT_MANAUS": {
+      "en": "Manaus",
+      "zh": "马瑙斯"
+    },
+    "id::BR_ADM1_BRA-592__SPLIT_PARINTINS": {
+      "en": "Parintins",
+      "zh": "帕林廷斯"
+    },
+    "id::BR_ADM1_BRA-592__SPLIT_TEFE": {
+      "en": "Tefé",
+      "zh": "泰费"
+    },
+    "id::BR_ADM1_BRA-593__SPLIT_CAXIAS": {
+      "en": "Caxias & Presidente Dutra",
+      "zh": "卡希亚斯与普雷西登特杜特拉"
+    },
+    "id::BR_ADM1_BRA-593__SPLIT_IMPERATRIZ": {
+      "en": "Imperatriz",
+      "zh": "因佩拉特里斯"
+    },
+    "id::BR_ADM1_BRA-593__SPLIT_SANTA_INES": {
+      "en": "Santa Inês & Bacabal",
+      "zh": "圣伊内斯与巴卡巴尔"
+    },
+    "id::BR_ADM1_BRA-593__SPLIT_SAO_LUIS": {
+      "en": "São Luís",
+      "zh": "圣路易斯"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_ALTAMIRA": {
+      "en": "Altamira",
+      "zh": "阿尔塔米拉"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BELEM": {
+      "en": "Belém & Castanhal",
+      "zh": "贝伦与卡斯塔尼亚尔"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_BREVES_INLAND": {
+      "en": "Breves region and mainland channels",
+      "zh": "布雷维斯地区与大陆河道"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_CAVIANA": {
+      "en": "Caviana Islands",
+      "zh": "卡维亚纳群岛"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_GURUPA": {
+      "en": "Ilha Grande de Gurupá",
+      "zh": "大古鲁帕岛"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MARAJO": {
+      "en": "Marajó Island",
+      "zh": "马拉若岛"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_BREVES__SPLIT_MEXIANA": {
+      "en": "Mexiana Island",
+      "zh": "梅希亚纳岛"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_MARABA": {
+      "en": "Marabá",
+      "zh": "马拉巴"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_REDENCAO": {
+      "en": "Redenção",
+      "zh": "雷登桑"
+    },
+    "id::BR_ADM1_BRA-594__SPLIT_SANTAREM": {
+      "en": "Santarém",
+      "zh": "圣塔伦"
+    },
+    "id::BR_ADM1_BRA-595__SPLIT_JI_PARANA": {
+      "en": "Ji-Paraná",
+      "zh": "日帕拉纳"
+    },
+    "id::BR_ADM1_BRA-595__SPLIT_PORTO_VELHO": {
+      "en": "Porto Velho",
+      "zh": "波多韦柳"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_BELO_HORIZONTE": {
+      "en": "Belo Horizonte",
+      "zh": "贝洛奥里藏特"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_DIVINOPOLIS": {
+      "en": "Divinópolis",
+      "zh": "迪维诺波利斯"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_JUIZ_DE_FORA": {
+      "en": "Juiz de Fora & Barbacena",
+      "zh": "茹伊斯迪福拉与巴巴塞纳"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_MONTES_CLAROS": {
+      "en": "Montes Claros",
+      "zh": "蒙蒂斯克拉鲁斯"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_PATOS": {
+      "en": "Patos de Minas",
+      "zh": "帕图斯迪米纳斯"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_RIO_DOCE": {
+      "en": "Governador Valadares & Ipatinga",
+      "zh": "瓦拉达里斯州长市与伊帕廷加"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_SOUTH_MINAS": {
+      "en": "Varginha & Pouso Alegre",
+      "zh": "瓦尔任尼亚与波苏阿莱格里"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_TEOFILO_OTONI": {
+      "en": "Teófilo Otoni",
+      "zh": "特奥菲卢奥托尼"
+    },
+    "id::BR_ADM1_BRA-601__SPLIT_TRIANGULO": {
+      "en": "Uberaba & Uberlândia",
+      "zh": "乌贝拉巴与乌贝兰迪亚"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_BARREIRAS": {
+      "en": "Barreiras",
+      "zh": "巴雷拉斯"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_FEIRA": {
+      "en": "Feira de Santana",
+      "zh": "费拉迪圣安娜"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_ILHEUS": {
+      "en": "Ilhéus & Itabuna",
+      "zh": "伊列乌斯与伊塔布纳"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_IRECE": {
+      "en": "Irecê",
+      "zh": "伊雷塞"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_JUAZEIRO": {
+      "en": "Juazeiro & Paulo Afonso",
+      "zh": "茹阿泽鲁与保罗阿丰索"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_SALVADOR": {
+      "en": "Salvador & Santo Antônio de Jesus",
+      "zh": "萨尔瓦多与圣安东尼奥－迪热苏斯"
+    },
+    "id::BR_ADM1_BRA-624__SPLIT_VITORIA": {
+      "en": "Vitória da Conquista & Guanambi",
+      "zh": "维多利亚达孔基斯塔与瓜南比"
+    },
+    "id::BR_ADM1_BRA-670__SPLIT_BOA_VISTA": {
+      "en": "Boa Vista",
+      "zh": "博阿维斯塔"
+    },
+    "id::BR_ADM1_BRA-670__SPLIT_RORAINOPOLIS": {
+      "en": "Rorainópolis & Caracaraí",
+      "zh": "罗赖诺波利斯与卡拉卡赖"
     },
     "id::BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA": {
       "en": "Maladzyechna & Vileyka",
@@ -89,6 +1213,314 @@
       "en": "Orsha",
       "zh": "奥尔沙"
     },
+    "id::CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": {
+      "en": "Kavaratti",
+      "zh": "卡瓦拉蒂岛"
+    },
+    "id::CAPITAL_ISLAND_NE_ITA_5397_ISCHIA": {
+      "en": "Ischia",
+      "zh": "伊斯基亚岛"
+    },
+    "id::CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": {
+      "en": "Phú Quý",
+      "zh": "富贵岛"
+    },
+    "id::CA_FED_12002__SPLIT_CANSO": {
+      "en": "Canso and Antigonish",
+      "zh": "坎索与安蒂戈尼什"
+    },
+    "id::CA_FED_12002__SPLIT_CAPE_BRETON": {
+      "en": "Eastern Cape Breton Island",
+      "zh": "布雷顿角岛东部"
+    },
+    "id::CA_FED_24021__SPLIT_ANTICOSTI": {
+      "en": "Anticosti Island",
+      "zh": "安蒂科斯蒂岛"
+    },
+    "id::CA_FED_24021__SPLIT_COTE_NORD": {
+      "en": "Côte-Nord interior and shore",
+      "zh": "北岸内陆与沿海"
+    },
+    "id::CA_FED_59021__SPLIT_POWELL_RIVER": {
+      "en": "Powell River and coast",
+      "zh": "鲍威尔河与沿海"
+    },
+    "id::CA_FED_59021__SPLIT_VANCOUVER_NORTH": {
+      "en": "Northern Vancouver Island",
+      "zh": "温哥华岛北部"
+    },
+    "id::CA_FED_59031__SPLIT_BANKS": {
+      "en": "Banks Island (British Columbia)",
+      "zh": "班克斯岛（不列颠哥伦比亚）"
+    },
+    "id::CA_FED_59031__SPLIT_GRAHAM": {
+      "en": "Graham Island (Haida Gwaii)",
+      "zh": "格雷厄姆岛（海达瓜依）"
+    },
+    "id::CA_FED_59031__SPLIT_MORESBY": {
+      "en": "Moresby Island",
+      "zh": "莫尔兹比岛"
+    },
+    "id::CA_FED_59031__SPLIT_PRINCESS_ROYAL": {
+      "en": "Princess Royal Island and adjacent islands",
+      "zh": "皇家公主岛及邻岛"
+    },
+    "id::CA_FED_59031__SPLIT_SKEENA_MAINTERRITORY": {
+      "en": "Skeena and Bulkley valleys",
+      "zh": "斯基纳谷与巴尔克利谷"
+    },
+    "id::CA_FED_61001__SPLIT_BEHCHOKO": {
+      "en": "Region 3 · Behchokǫ̀",
+      "zh": "第三区·贝乔科"
+    },
+    "id::CA_FED_61001__SPLIT_FORT_SIMPSON": {
+      "en": "Region 4 · Fort Simpson",
+      "zh": "第四区·辛普森堡"
+    },
+    "id::CA_FED_61001__SPLIT_FORT_SMITH": {
+      "en": "Region 5 · Fort Smith & Hay River",
+      "zh": "第五区·史密斯堡与海河"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_BANKS": {
+      "en": "Banks Island",
+      "zh": "班克斯岛"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_BORDEN": {
+      "en": "Borden Island",
+      "zh": "博登岛"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_EGLINTON": {
+      "en": "Eglinton Island",
+      "zh": "埃格林顿岛"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_INUVIK_MAINLAND": {
+      "en": "Inuvik mainland and delta",
+      "zh": "伊努维克陆地与三角洲"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_MACKENZIE_KING": {
+      "en": "Mackenzie King Island",
+      "zh": "麦肯齐金岛"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_MELVILLE_WEST": {
+      "en": "Melville Island (Northwest Territories)",
+      "zh": "梅尔维尔岛西部（西北地区）"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_PRINCE_PATRICK": {
+      "en": "Prince Patrick Island",
+      "zh": "帕特里克王子岛"
+    },
+    "id::CA_FED_61001__SPLIT_INUVIK__SPLIT_VICTORIA_WEST": {
+      "en": "Victoria Island (Northwest Territories)",
+      "zh": "维多利亚岛西部（西北地区）"
+    },
+    "id::CA_FED_61001__SPLIT_NORMAN_WELLS": {
+      "en": "Region 2 · Norman Wells",
+      "zh": "第二区·诺曼韦尔斯"
+    },
+    "id::CA_FED_61001__SPLIT_YELLOWKNIFE": {
+      "en": "Region 6 · Yellowknife",
+      "zh": "第六区·耶洛奈夫"
+    },
+    "id::CA_FED_62001__SPLIT_AXEL_HEIBERG": {
+      "en": "Axel Heiberg Island",
+      "zh": "阿克塞尔海伯格岛"
+    },
+    "id::CA_FED_62001__SPLIT_BAFFIN": {
+      "en": "Baffin Island",
+      "zh": "巴芬岛"
+    },
+    "id::CA_FED_62001__SPLIT_BOOTHIA": {
+      "en": "Boothia Peninsula & eastern Kitikmeot",
+      "zh": "布西亚半岛与东基蒂克美奥特"
+    },
+    "id::CA_FED_62001__SPLIT_DEVON": {
+      "en": "Devon Island",
+      "zh": "德文岛"
+    },
+    "id::CA_FED_62001__SPLIT_ELLESMERE": {
+      "en": "Ellesmere Island",
+      "zh": "埃尔斯米尔岛"
+    },
+    "id::CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KING_WILLIAM": {
+      "en": "King William Island",
+      "zh": "威廉王岛"
+    },
+    "id::CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_KITIKMEOT_MAINLAND": {
+      "en": "Western Kitikmeot mainland",
+      "zh": "基蒂克美奥特西部陆地"
+    },
+    "id::CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_PRINCE_OF_WALES": {
+      "en": "Prince of Wales Island",
+      "zh": "威尔士亲王岛"
+    },
+    "id::CA_FED_62001__SPLIT_KITIKMEOT__SPLIT_STEFANSSON": {
+      "en": "Stefansson Island",
+      "zh": "斯特凡松岛"
+    },
+    "id::CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_COATS": {
+      "en": "Coats Island",
+      "zh": "科茨岛"
+    },
+    "id::CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_KIVALLIQ_MAINLAND": {
+      "en": "Kivalliq mainland and coast",
+      "zh": "基瓦利克陆地与海岸"
+    },
+    "id::CA_FED_62001__SPLIT_KIVALLIQ__SPLIT_VANSITTART_WHITE": {
+      "en": "Vansittart and White Islands",
+      "zh": "范西塔特岛和怀特岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AIR_FORCE": {
+      "en": "Air Force Island",
+      "zh": "空军岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKIMISKI": {
+      "en": "Akimiski Island",
+      "zh": "阿基米斯基岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AKPATOK": {
+      "en": "Akpatok Island",
+      "zh": "阿克帕托克岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_AMUND_RINGNES": {
+      "en": "Amund Ringnes Island",
+      "zh": "阿蒙德灵内斯岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BATHURST": {
+      "en": "Bathurst Island",
+      "zh": "巴瑟斯特岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BELCHER": {
+      "en": "Belcher Islands",
+      "zh": "贝尔彻群岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BIG_ISLAND": {
+      "en": "Big Island (Hudson Strait)",
+      "zh": "大岛（哈得孙海峡）"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BORDEN_EAST": {
+      "en": "Borden Island (Nunavut)",
+      "zh": "博登岛东部（努纳武特）"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYAM_MARTIN": {
+      "en": "Byam Martin Island",
+      "zh": "拜厄姆马丁岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_BYLOT": {
+      "en": "Bylot Island",
+      "zh": "拜洛特岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CAMERON": {
+      "en": "Cameron Island",
+      "zh": "卡梅伦岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_COBURG": {
+      "en": "Coburg Island",
+      "zh": "科堡岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALL": {
+      "en": "Cornwall Island",
+      "zh": "康沃尔岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_CORNWALLIS": {
+      "en": "Cornwallis Island",
+      "zh": "康沃利斯岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ELLEF_RINGNES": {
+      "en": "Ellef Ringnes Island",
+      "zh": "埃勒夫灵内斯岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_FOXE": {
+      "en": "Bray, Foley and Koch Islands",
+      "zh": "布雷岛、福利岛与科赫岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_GRAHAM": {
+      "en": "Graham Island",
+      "zh": "格雷厄姆岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_HUDSON_SOUTH": {
+      "en": "Southern Hudson Bay coastal islands",
+      "zh": "哈得孙湾南岸诸岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_JENS_MUNK": {
+      "en": "Jens Munk Island",
+      "zh": "延斯蒙克岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KILLINIQ": {
+      "en": "Killiniq and nearby islands",
+      "zh": "基利尼克岛及邻岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_KING_CHRISTIAN": {
+      "en": "King Christian Island",
+      "zh": "克里斯蒂安王岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_LOUGHEED": {
+      "en": "Lougheed Island",
+      "zh": "洛希德岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MANSEL": {
+      "en": "Mansel Island",
+      "zh": "曼塞尔岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MASSEY_VANIER": {
+      "en": "Massey and Vanier Islands",
+      "zh": "马西岛和瓦尼耶岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MEIGHEN": {
+      "en": "Meighen Island",
+      "zh": "米恩岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_MELVILLE_EAST": {
+      "en": "Melville Island (Nunavut)",
+      "zh": "梅尔维尔岛东部（努纳武特）"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NORTH_KENT": {
+      "en": "North Kent Island",
+      "zh": "北肯特岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_NOTTINGHAM": {
+      "en": "Nottingham Island",
+      "zh": "诺丁汉岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_PRINCE_CHARLES": {
+      "en": "Prince Charles Island",
+      "zh": "查尔斯王子岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_QIKIQTAALUK_MAINLAND": {
+      "en": "Melville Peninsula and adjacent islets",
+      "zh": "梅尔维尔半岛及近岸岛屿"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RESOLUTION": {
+      "en": "Resolution, Edgell and Loks Land",
+      "zh": "雷索卢申岛、埃杰尔岛与洛克斯兰岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_ROWLEY": {
+      "en": "Rowley Island",
+      "zh": "罗利岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_RUSSELL": {
+      "en": "Russell Island",
+      "zh": "拉塞尔岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SALISBURY": {
+      "en": "Salisbury Island",
+      "zh": "索尔兹伯里岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_SOMERSET": {
+      "en": "Somerset Island",
+      "zh": "萨默塞特岛"
+    },
+    "id::CA_FED_62001__SPLIT_QIKIQTAALUK__SPLIT_WALES": {
+      "en": "Wales Island",
+      "zh": "威尔士岛"
+    },
+    "id::CA_FED_62001__SPLIT_SOUTHAMPTON": {
+      "en": "Southampton Island",
+      "zh": "南安普敦岛"
+    },
+    "id::CA_FED_62001__SPLIT_VICTORIA": {
+      "en": "Victoria Island (Nunavut)",
+      "zh": "维多利亚岛（努纳武特部分）"
+    },
     "id::CD_ADM1_COD-1894__SPLIT_KALEHE_BUKAVU_UVIRA": {
       "en": "South Kivu · Kalehe, Bukavu and Uvira",
       "zh": "南基伍省 · 卡莱亥—布卡武—乌维拉"
@@ -112,6 +1544,58 @@
     "id::CH013__SPLIT_WEST": {
       "en": "Genève · West bank",
       "zh": "日内瓦 · 西岸"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_CLARENCE": {
+      "en": "Clarence Island",
+      "zh": "克拉伦斯岛"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_HOSTE": {
+      "en": "Hoste Island",
+      "zh": "奥斯特岛"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_MADRE_DE_DIOS": {
+      "en": "Madre de Dios Island",
+      "zh": "马德雷德迪奥斯岛"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_MAGALLANES": {
+      "en": "Continental Magallanes and fjords",
+      "zh": "麦哲伦大陆与峡湾"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_NAVARINO": {
+      "en": "Navarino Island",
+      "zh": "纳瓦里诺岛"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_SANTA_INES": {
+      "en": "Santa Inés Island",
+      "zh": "圣伊内斯岛"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_TIERRA_DEL_FUEGO": {
+      "en": "Tierra del Fuego (Chile)",
+      "zh": "火地岛（智利）"
+    },
+    "id::CL_ADM1_CHL-2692__SPLIT_WELLINGTON": {
+      "en": "Wellington Island",
+      "zh": "惠灵顿岛"
+    },
+    "id::CL_ADM1_CHL-2699__SPLIT_JUAN_FERNANDEZ": {
+      "en": "Juan Fernández Islands",
+      "zh": "胡安·费尔南德斯群岛"
+    },
+    "id::CL_ADM1_CHL-2699__SPLIT_RAPA_NUI": {
+      "en": "Easter Island",
+      "zh": "复活节岛"
+    },
+    "id::CL_ADM1_CHL-2699__SPLIT_VALPARAISO": {
+      "en": "Valparaíso",
+      "zh": "瓦尔帕莱索"
+    },
+    "id::CL_ADM1_CHL-2704__SPLIT_CHILOE": {
+      "en": "Chiloé Island",
+      "zh": "奇洛埃岛"
+    },
+    "id::CL_ADM1_CHL-2704__SPLIT_LOS_LAGOS": {
+      "en": "Continental Los Lagos",
+      "zh": "湖大区大陆部分"
     },
     "id::CN_CITY_17275852B1441354643708__SPLIT_NORTH": {
       "en": "Luzhou · North bank",
@@ -201,6 +1685,102 @@
       "en": "Foshan · South bank",
       "zh": "佛山 · 南岸"
     },
+    "id::CN_PRIMARY_GAP_10": {
+      "en": "Shangchuan Island",
+      "zh": "上川岛"
+    },
+    "id::CN_PRIMARY_GAP_11": {
+      "en": "Xiachuan Island",
+      "zh": "下川岛"
+    },
+    "id::CN_PRIMARY_GAP_2": {
+      "en": "Zhujiajian Island",
+      "zh": "朱家尖岛"
+    },
+    "id::CN_PRIMARY_GAP_4": {
+      "en": "Liuheng Island",
+      "zh": "六横岛"
+    },
+    "id::CO_ADM1_COL-1402__SPLIT_IBAGUE": {
+      "en": "Ibagué",
+      "zh": "伊瓦格"
+    },
+    "id::CO_ADM1_COL-1402__SPLIT_TOLIMA_REST": {
+      "en": "Tolima · Remainder",
+      "zh": "托利马其余地区"
+    },
+    "id::CO_ADM1_COL-1413__SPLIT_BOLIVAR_REST": {
+      "en": "Bolívar · Remainder",
+      "zh": "玻利瓦尔其余地区"
+    },
+    "id::CO_ADM1_COL-1413__SPLIT_CARTAGENA": {
+      "en": "Cartagena",
+      "zh": "卡塔赫纳"
+    },
+    "id::CU__SPLIT_ARTEMISA": {
+      "en": "Artemisa",
+      "zh": "阿尔特米萨"
+    },
+    "id::CU__SPLIT_CAMAGUEY": {
+      "en": "Camagüey",
+      "zh": "卡马圭"
+    },
+    "id::CU__SPLIT_CIEGO_DE_AVILA": {
+      "en": "Ciego de Ávila",
+      "zh": "谢戈德阿维拉"
+    },
+    "id::CU__SPLIT_CIENFUEGOS": {
+      "en": "Cienfuegos",
+      "zh": "西恩富戈斯"
+    },
+    "id::CU__SPLIT_GRANMA": {
+      "en": "Granma",
+      "zh": "格拉玛"
+    },
+    "id::CU__SPLIT_GUANTANAMO": {
+      "en": "Guantánamo",
+      "zh": "关塔那摩"
+    },
+    "id::CU__SPLIT_HAVANA": {
+      "en": "Havana",
+      "zh": "哈瓦那"
+    },
+    "id::CU__SPLIT_HOLGUIN": {
+      "en": "Holguín",
+      "zh": "奥尔金"
+    },
+    "id::CU__SPLIT_ISLA_DE_LA_JUVENTUD": {
+      "en": "Isla de la Juventud",
+      "zh": "青年岛"
+    },
+    "id::CU__SPLIT_LAS_TUNAS": {
+      "en": "Las Tunas",
+      "zh": "拉斯图纳斯"
+    },
+    "id::CU__SPLIT_MATANZAS": {
+      "en": "Matanzas",
+      "zh": "马坦萨斯"
+    },
+    "id::CU__SPLIT_MAYABEQUE": {
+      "en": "Mayabeque",
+      "zh": "马亚韦克"
+    },
+    "id::CU__SPLIT_PINAR_DEL_RIO": {
+      "en": "Pinar del Río",
+      "zh": "比那尔德里奥"
+    },
+    "id::CU__SPLIT_SANCTI_SPIRITUS": {
+      "en": "Sancti Spíritus",
+      "zh": "圣斯皮里图斯"
+    },
+    "id::CU__SPLIT_SANTIAGO_DE_CUBA": {
+      "en": "Santiago de Cuba",
+      "zh": "圣地亚哥-德古巴"
+    },
+    "id::CU__SPLIT_VILLA_CLARA": {
+      "en": "Villa Clara",
+      "zh": "比亚克拉拉"
+    },
     "id::CY000__SPLIT_NORTHERN_CYPRUS": {
       "en": "Cyprus · Northern Cyprus",
       "zh": "塞浦路斯 · 北塞浦路斯"
@@ -269,6 +1849,10 @@
       "en": "Dresden, Kreisfreie Stadt · West bank",
       "zh": "德累斯顿, 自由城 · 西岸"
     },
+    "id::DE_PRIMARY_GAP_5": {
+      "en": "Föhr",
+      "zh": "弗尔岛"
+    },
     "id::ES300__SPLIT_CITY": {
       "en": "Madrid city",
       "zh": "马德里市"
@@ -276,6 +1860,42 @@
     "id::ES300__SPLIT_REST": {
       "en": "Community of Madrid",
       "zh": "马德里自治区"
+    },
+    "id::ES_PRIMARY_GAP_1": {
+      "en": "El Hierro",
+      "zh": "耶罗岛"
+    },
+    "id::ES_PRIMARY_GAP_2": {
+      "en": "Gran Canaria",
+      "zh": "大加那利岛"
+    },
+    "id::ES_PRIMARY_GAP_3": {
+      "en": "La Gomera",
+      "zh": "拉戈梅拉岛"
+    },
+    "id::ES_PRIMARY_GAP_4": {
+      "en": "Tenerife",
+      "zh": "特内里费岛"
+    },
+    "id::ES_PRIMARY_GAP_5": {
+      "en": "Fuerteventura",
+      "zh": "富埃特文图拉岛"
+    },
+    "id::ES_PRIMARY_GAP_6": {
+      "en": "La Palma",
+      "zh": "拉帕尔马岛"
+    },
+    "id::ES_PRIMARY_GAP_7": {
+      "en": "Lanzarote",
+      "zh": "兰萨罗特岛"
+    },
+    "id::FK__SPLIT_EAST_FALKLAND": {
+      "en": "East Falkland",
+      "zh": "东福克兰岛"
+    },
+    "id::FK__SPLIT_WEST_FALKLAND": {
+      "en": "West Falkland",
+      "zh": "西福克兰岛"
     },
     "id::FR_ARR_31003__SPLIT_EAST": {
       "en": "Toulouse · East bank",
@@ -341,6 +1961,102 @@
       "en": "Shida Kartli · South Ossetia",
       "zh": "什达·卡尔特利 · 南奥塞梯"
     },
+    "id::GL__SPLIT_DISKO": {
+      "en": "Disko Island",
+      "zh": "迪斯科岛"
+    },
+    "id::GL__SPLIT_GREENLAND_MAINLAND": {
+      "en": "Greenland mainland and remaining islands",
+      "zh": "格陵兰本岛与其余岛屿"
+    },
+    "id::GL__SPLIT_MILNE_LAND": {
+      "en": "Milne Land",
+      "zh": "米尔恩岛"
+    },
+    "id::GP_PRIMARY": {
+      "en": "Guadeloupe",
+      "zh": "瓜德罗普"
+    },
+    "id::GS__SPLIT_SOUTH_GEORGIA": {
+      "en": "South Georgia",
+      "zh": "南乔治亚岛"
+    },
+    "id::GS__SPLIT_SOUTH_SANDWICH": {
+      "en": "South Sandwich Islands",
+      "zh": "南桑威奇群岛"
+    },
+    "id::HK_ADM1_HKG-5153": {
+      "en": "Central and Western District",
+      "zh": "中西区"
+    },
+    "id::HK_ADM1_HKG-5154": {
+      "en": "Wan Chai District",
+      "zh": "湾仔区"
+    },
+    "id::HK_ADM1_HKG-5155": {
+      "en": "Eastern District",
+      "zh": "东区"
+    },
+    "id::HK_ADM1_HKG-5156": {
+      "en": "Southern District",
+      "zh": "南区"
+    },
+    "id::HK_ADM1_HKG-5157": {
+      "en": "Yau Tsim Mong District",
+      "zh": "油尖旺区"
+    },
+    "id::HK_ADM1_HKG-5158": {
+      "en": "Kowloon City District",
+      "zh": "九龙城区"
+    },
+    "id::HK_ADM1_HKG-5159": {
+      "en": "Sham Shui Po District",
+      "zh": "深水埗区"
+    },
+    "id::HK_ADM1_HKG-5160": {
+      "en": "Wong Tai Sin District",
+      "zh": "黄大仙区"
+    },
+    "id::HK_ADM1_HKG-5161": {
+      "en": "Kwun Tong District",
+      "zh": "观塘区"
+    },
+    "id::HK_ADM1_HKG-5162": {
+      "en": "Sai Kung District",
+      "zh": "西贡区"
+    },
+    "id::HK_ADM1_HKG-5163": {
+      "en": "Sha Tin District",
+      "zh": "沙田区"
+    },
+    "id::HK_ADM1_HKG-5164": {
+      "en": "Kwai Tsing District",
+      "zh": "葵青区"
+    },
+    "id::HK_ADM1_HKG-5165": {
+      "en": "Tsuen Wan District",
+      "zh": "荃湾区"
+    },
+    "id::HK_ADM1_HKG-5166": {
+      "en": "Tuen Mun District",
+      "zh": "屯门区"
+    },
+    "id::HK_ADM1_HKG-5167": {
+      "en": "Yuen Long District",
+      "zh": "元朗区"
+    },
+    "id::HK_ADM1_HKG-5168": {
+      "en": "North District",
+      "zh": "北区"
+    },
+    "id::HK_ADM1_HKG-5169": {
+      "en": "Tai Po District",
+      "zh": "大埔区"
+    },
+    "id::HK_ADM1_HKG-5170": {
+      "en": "Islands District",
+      "zh": "离岛区"
+    },
     "id::HU110__SPLIT_EAST": {
       "en": "Budapest · East bank",
       "zh": "布达佩斯 · 东岸"
@@ -348,6 +2064,1318 @@
     "id::HU110__SPLIT_WEST": {
       "en": "Budapest · West bank",
       "zh": "布达佩斯 · 西岸"
+    },
+    "id::ID_ADM1_65028918B10722647473585__SPLIT_BANGKA": {
+      "en": "Bangka and Lepar Islands",
+      "zh": "邦加岛和勒帕尔岛"
+    },
+    "id::ID_ADM1_65028918B10722647473585__SPLIT_BELITUNG": {
+      "en": "Belitung and Mendanau",
+      "zh": "勿里洞岛和门达瑙岛"
+    },
+    "id::ID_ADM1_65028918B10722647473585__SPLIT_KARIMATA": {
+      "en": "Karimata Island",
+      "zh": "卡里马塔岛"
+    },
+    "id::ID_ADM1_65028918B11286430647546__SPLIT_MAINLAND": {
+      "en": "Riau Mainland and Coastal Islands",
+      "zh": "廖内本土和沿海岛屿"
+    },
+    "id::ID_ADM1_65028918B11286430647546__SPLIT_MERANTI": {
+      "en": "Meranti Islands",
+      "zh": "默兰蒂群岛"
+    },
+    "id::ID_ADM1_65028918B11286430647546__SPLIT_RUPAT_BENGKALIS": {
+      "en": "Rupat and Bengkalis",
+      "zh": "鲁帕岛和本卡利斯岛"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_BIAK": {
+      "en": "Biak and Supiori",
+      "zh": "比亚克岛与苏皮奥里岛"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_CENTRAL": {
+      "en": "Central Papua · Timika",
+      "zh": "中巴布亚与蒂米卡"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_HIGHLANDS": {
+      "en": "Highland Papua",
+      "zh": "巴布亚高地"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_KOMORAN": {
+      "en": "Komoran Island",
+      "zh": "科莫兰岛"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_NABIRE": {
+      "en": "Nabire",
+      "zh": "纳比雷"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_NORTH": {
+      "en": "Papua · Jayapura",
+      "zh": "巴布亚北岸与查亚普拉"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_NUMFOR": {
+      "en": "Numfor Island",
+      "zh": "农福尔岛"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_SOUTH": {
+      "en": "South Papua",
+      "zh": "南巴布亚"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_WAROPEN": {
+      "en": "Waropen",
+      "zh": "瓦罗彭"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_YAPEN": {
+      "en": "Yapen Island",
+      "zh": "亚彭岛"
+    },
+    "id::ID_ADM1_65028918B16658067687714__SPLIT_YOS_SUDARSO": {
+      "en": "Yos Sudarso Island",
+      "zh": "约斯苏达索岛"
+    },
+    "id::ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_BONE_PINRANG": {
+      "en": "Bone and Pinrang",
+      "zh": "博内与平朗"
+    },
+    "id::ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_LUWU_TORAJA": {
+      "en": "Luwu and Toraja",
+      "zh": "卢武与托拉查"
+    },
+    "id::ID_ADM1_65028918B17554737605304__SPLIT_MAINLAND__SPLIT_MAKASSAR": {
+      "en": "Makassar and Southern Peninsula",
+      "zh": "望加锡与南部半岛"
+    },
+    "id::ID_ADM1_65028918B17554737605304__SPLIT_SELAYAR": {
+      "en": "Selayar and Taka Bonerate Islands",
+      "zh": "塞拉亚群岛和塔卡博内拉特群岛"
+    },
+    "id::ID_ADM1_65028918B26897900130576__SPLIT_MAINLAND": {
+      "en": "North Sulawesi Mainland",
+      "zh": "北苏拉威西本土"
+    },
+    "id::ID_ADM1_65028918B26897900130576__SPLIT_SANGIHE": {
+      "en": "Sangihe Islands",
+      "zh": "桑义赫群岛"
+    },
+    "id::ID_ADM1_65028918B26897900130576__SPLIT_TALAUD": {
+      "en": "Talaud Islands",
+      "zh": "塔劳群岛"
+    },
+    "id::ID_ADM1_65028918B30993740608215__SPLIT_LAUT": {
+      "en": "Laut and Sebuku Islands",
+      "zh": "劳特岛和塞布库岛"
+    },
+    "id::ID_ADM1_65028918B30993740608215__SPLIT_MAINLAND": {
+      "en": "South Kalimantan Mainland",
+      "zh": "南加里曼丹本土"
+    },
+    "id::ID_ADM1_65028918B37605681672150__SPLIT_BATU": {
+      "en": "Batu Islands",
+      "zh": "巴图群岛"
+    },
+    "id::ID_ADM1_65028918B37605681672150__SPLIT_MAINLAND": {
+      "en": "North Sumatra Mainland and Coastal Islets",
+      "zh": "北苏门答腊本土与沿海岛屿"
+    },
+    "id::ID_ADM1_65028918B37605681672150__SPLIT_NIAS": {
+      "en": "Nias Island",
+      "zh": "尼亚斯岛"
+    },
+    "id::ID_ADM1_65028918B4119458748300__SPLIT_MAINLAND": {
+      "en": "West Sumatra Mainland",
+      "zh": "西苏门答腊本土"
+    },
+    "id::ID_ADM1_65028918B4119458748300__SPLIT_SIBERUT": {
+      "en": "Siberut Island",
+      "zh": "西比路岛"
+    },
+    "id::ID_ADM1_65028918B4119458748300__SPLIT_SOUTH_MENTAWAI": {
+      "en": "Sipora and Pagai Islands",
+      "zh": "锡波拉岛和帕盖群岛"
+    },
+    "id::ID_ADM1_65028918B43243108525571__SPLIT_EAST_JAVA": {
+      "en": "East Java and Bawean",
+      "zh": "东爪哇和巴韦安岛"
+    },
+    "id::ID_ADM1_65028918B43243108525571__SPLIT_KANGEAN": {
+      "en": "Kangean Islands",
+      "zh": "坎厄安群岛"
+    },
+    "id::ID_ADM1_65028918B43243108525571__SPLIT_MADURA": {
+      "en": "Madura and Sapudi",
+      "zh": "马都拉岛和萨普迪岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_AMBON": {
+      "en": "Ambon and Lease Islands",
+      "zh": "安汶岛和利斯群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_ARU_CENTRAL": {
+      "en": "Central Aru Islands",
+      "zh": "阿鲁群岛中部"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_ARU_NORTH": {
+      "en": "Wokam and Northern Aru",
+      "zh": "沃卡姆岛及阿鲁北部群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_ARU_SOUTH": {
+      "en": "Trangan and Southern Aru",
+      "zh": "特朗甘岛及阿鲁南部群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_BURU": {
+      "en": "Buru and Ambelau",
+      "zh": "布鲁岛和安伯劳岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_KEI": {
+      "en": "Kei Islands",
+      "zh": "卡伊群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_SERAM": {
+      "en": "Seram and Western Offshore Islands",
+      "zh": "塞兰岛及西部近海岛屿"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_SOUTHWEST": {
+      "en": "Babar, Damar and Leti Islands",
+      "zh": "巴巴尔岛、达马尔岛和莱蒂群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_TANIMBAR": {
+      "en": "Tanimbar Islands",
+      "zh": "塔宁巴尔群岛"
+    },
+    "id::ID_ADM1_65028918B48178230554278__SPLIT_WETAR": {
+      "en": "Wetar and Romang",
+      "zh": "韦塔岛和罗芒岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_BACAN": {
+      "en": "Bacan and Kayoa Islands",
+      "zh": "巴占群岛和卡约阿岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_GEBE": {
+      "en": "Gebe Island",
+      "zh": "格贝岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_HALMAHERA": {
+      "en": "Halmahera, Ternate and Tidore",
+      "zh": "哈马黑拉岛、特尔纳特岛和蒂多雷岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_MOROTAI": {
+      "en": "Morotai and Rau",
+      "zh": "莫罗泰岛和劳岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_OBI": {
+      "en": "Obi Islands",
+      "zh": "奥比群岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_SULA": {
+      "en": "Mangole and Sanana",
+      "zh": "芒奥莱岛和萨纳纳岛"
+    },
+    "id::ID_ADM1_65028918B51364455052819__SPLIT_TALIABU": {
+      "en": "Taliabu Island",
+      "zh": "塔利亚布岛"
+    },
+    "id::ID_ADM1_65028918B55787629749874__SPLIT_BANGGAI": {
+      "en": "Banggai",
+      "zh": "邦盖"
+    },
+    "id::ID_ADM1_65028918B55787629749874__SPLIT_PALU_POSO": {
+      "en": "Palu and Poso",
+      "zh": "帕卢与波索"
+    },
+    "id::ID_ADM1_65028918B84835514626455__SPLIT_MAINLAND": {
+      "en": "West Papua Mainland and Coastal Islands",
+      "zh": "西巴布亚本土和沿海岛屿"
+    },
+    "id::ID_ADM1_65028918B84835514626455__SPLIT_MISOOL": {
+      "en": "Misool Island",
+      "zh": "米苏尔岛"
+    },
+    "id::ID_ADM1_65028918B84835514626455__SPLIT_SALAWATI_BATANTA": {
+      "en": "Salawati and Batanta",
+      "zh": "萨拉瓦蒂岛和巴坦塔岛"
+    },
+    "id::ID_ADM1_65028918B84835514626455__SPLIT_WAIGEO": {
+      "en": "Waigeo and Nearby Islands",
+      "zh": "卫吉岛及附近岛屿"
+    },
+    "id::ID_ADM1_65028918B90123187256494__SPLIT_ANAMBAS": {
+      "en": "Anambas Islands",
+      "zh": "阿南巴斯群岛"
+    },
+    "id::ID_ADM1_65028918B90123187256494__SPLIT_BINTAN_BATAM": {
+      "en": "Bintan, Batam and Rempang",
+      "zh": "民丹岛、巴淡岛和伦邦岛"
+    },
+    "id::ID_ADM1_65028918B90123187256494__SPLIT_KARIMUN": {
+      "en": "Karimun and Kundur Islands",
+      "zh": "吉里汶岛和昆都尔岛"
+    },
+    "id::ID_ADM1_65028918B90123187256494__SPLIT_LINGGA": {
+      "en": "Lingga and Singkep Islands",
+      "zh": "林加岛和辛格岛"
+    },
+    "id::ID_ADM1_65028918B90123187256494__SPLIT_NATUNA": {
+      "en": "Natuna Islands",
+      "zh": "纳土纳群岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_ALOR": {
+      "en": "Alor and Pantar Islands",
+      "zh": "阿洛岛和潘塔尔岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_FLORES": {
+      "en": "Flores and Komodo Islands",
+      "zh": "弗洛勒斯岛和科莫多群岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_SAVU": {
+      "en": "Savu Island",
+      "zh": "萨武岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_SOLOR": {
+      "en": "Solor Islands",
+      "zh": "索洛尔群岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_SUMBA": {
+      "en": "Sumba Island",
+      "zh": "松巴岛"
+    },
+    "id::ID_ADM1_65028918B90323071856071__SPLIT_WEST_TIMOR": {
+      "en": "West Timor and Rote",
+      "zh": "西帝汶和罗特岛"
+    },
+    "id::ID_ADM1_65028918B93184959873838__SPLIT_BANYAK": {
+      "en": "Banyak Islands",
+      "zh": "巴尼亚克群岛"
+    },
+    "id::ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_GREAT_ACEH": {
+      "en": "Great Aceh and Banda Aceh",
+      "zh": "大亚齐与班达亚齐"
+    },
+    "id::ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_NORTH_ACEH": {
+      "en": "North Aceh",
+      "zh": "北亚齐"
+    },
+    "id::ID_ADM1_65028918B93184959873838__SPLIT_MAINLAND__SPLIT_SOUTH_ACEH": {
+      "en": "South Aceh and Gayo",
+      "zh": "南亚齐与加约高地"
+    },
+    "id::ID_ADM1_65028918B93184959873838__SPLIT_SIMEULUE": {
+      "en": "Simeulue Island",
+      "zh": "锡默卢岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_BUTON": {
+      "en": "Buton and Siumpu",
+      "zh": "布顿岛和休姆普岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_KABAENA": {
+      "en": "Kabaena Island",
+      "zh": "卡巴埃纳岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_MAINLAND": {
+      "en": "Southeast Sulawesi Mainland and Wawonii",
+      "zh": "东南苏拉威西本土和沃沃尼岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_MENUI": {
+      "en": "Menui Island",
+      "zh": "梅努伊岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_MUNA": {
+      "en": "Muna Island",
+      "zh": "穆纳岛"
+    },
+    "id::ID_ADM1_65028918B94007491868798__SPLIT_WAKATOBI": {
+      "en": "Wakatobi Islands",
+      "zh": "瓦卡托比群岛"
+    },
+    "id::ID_ADM1_65028918B98829509874887__SPLIT_LOMBOK": {
+      "en": "Lombok Island",
+      "zh": "龙目岛"
+    },
+    "id::ID_ADM1_65028918B98829509874887__SPLIT_SUMBAWA": {
+      "en": "Sumbawa, Moyo and Sangeang",
+      "zh": "松巴哇岛、莫约岛和桑昂岛"
+    },
+    "id::IN_PRIMARY_GAP_1": {
+      "en": "Car Nicobar Island",
+      "zh": "卡尔尼科巴岛"
+    },
+    "id::IN_PRIMARY_GAP_10": {
+      "en": "Camorta Island",
+      "zh": "卡莫尔塔岛"
+    },
+    "id::IN_PRIMARY_GAP_11": {
+      "en": "Teressa Island",
+      "zh": "特雷萨岛"
+    },
+    "id::IN_PRIMARY_GAP_12": {
+      "en": "Havelock Island",
+      "zh": "哈夫洛克岛"
+    },
+    "id::IN_PRIMARY_GAP_2": {
+      "en": "Little Andaman",
+      "zh": "小安达曼岛"
+    },
+    "id::IN_PRIMARY_GAP_3": {
+      "en": "Rutland Island",
+      "zh": "拉特兰岛"
+    },
+    "id::IN_PRIMARY_GAP_4": {
+      "en": "Andaman Islands",
+      "zh": "安达曼群岛"
+    },
+    "id::IN_PRIMARY_GAP_5": {
+      "en": "Northern Andaman Islands",
+      "zh": "安达曼群岛北部"
+    },
+    "id::IN_PRIMARY_GAP_7": {
+      "en": "Great Nicobar Island",
+      "zh": "大尼科巴岛"
+    },
+    "id::IN_PRIMARY_GAP_8": {
+      "en": "Little Nicobar Island",
+      "zh": "小尼科巴岛"
+    },
+    "id::IN_PRIMARY_GAP_9": {
+      "en": "Katchall Island",
+      "zh": "卡查尔岛"
+    },
+    "id::ISLAND_AU_COCOS": {
+      "en": "Cocos (Keeling) Islands",
+      "zh": "科科斯（基林）群岛"
+    },
+    "id::ISLAND_AU_NORFOLK": {
+      "en": "Norfolk Island",
+      "zh": "诺福克岛"
+    },
+    "id::ISLAND_GB_PITCAIRN": {
+      "en": "Pitcairn Islands",
+      "zh": "皮特凯恩群岛"
+    },
+    "id::ISLAND_JP_IWO": {
+      "en": "Iwo Jima (Iōtō)",
+      "zh": "硫黄岛"
+    },
+    "id::ISLAND_JP_MARCUS": {
+      "en": "Marcus Island (Minamitorishima)",
+      "zh": "南鸟岛"
+    },
+    "id::ISLAND_KI_PHOENIX": {
+      "en": "Phoenix Islands",
+      "zh": "菲尼克斯群岛"
+    },
+    "id::ISLAND_NE_ARE_349_752f0ac9e3b4": {
+      "en": "Abu Dhabi · Island (24.27°N, 54.15°E)",
+      "zh": "阿布扎比酋长国 · 岛屿 (24.27°N, 54.15°E)"
+    },
+    "id::ISLAND_NE_ATA_00_90b8ebff9052": {
+      "en": "Laurie Island",
+      "zh": "劳里岛"
+    },
+    "id::ISLAND_NE_ATA_99_00743ea48709": {
+      "en": "Antarctica · Island (66.93°S, 120.59°E)",
+      "zh": "南极洲岛屿 (66.93°S, 120.59°E)"
+    },
+    "id::ISLAND_NE_ATA_99_0e58ad5d5887": {
+      "en": "Low Island",
+      "zh": "洛岛"
+    },
+    "id::ISLAND_NE_ATA_99_218d2256de66": {
+      "en": "Antarctica · Island (66.82°S, 121.06°E)",
+      "zh": "南极洲岛屿 (66.82°S, 121.06°E)"
+    },
+    "id::ISLAND_NE_ATA_99_2268f7176f25": {
+      "en": "Blaiklock Island",
+      "zh": "布莱克洛克岛"
+    },
+    "id::ISLAND_NE_ATA_99_2f26bff2db41": {
+      "en": "Horseshoe Island",
+      "zh": "马蹄岛"
+    },
+    "id::ISLAND_NE_ATA_99_3c2c09269b2c": {
+      "en": "Eklund Islands",
+      "zh": "埃克隆群岛"
+    },
+    "id::ISLAND_NE_ATA_99_5000a3d00cb0": {
+      "en": "Antarctica · Island (70.27°S, 5.64°E)",
+      "zh": "南极洲岛屿 (70.27°S, 5.64°E)"
+    },
+    "id::ISLAND_NE_ATA_99_7bfcee9e2cd4": {
+      "en": "Nolan Island",
+      "zh": "诺兰岛"
+    },
+    "id::ISLAND_NE_ATA_99_7d722d9aa0e1": {
+      "en": "Carpenter Island",
+      "zh": "卡彭特岛"
+    },
+    "id::ISLAND_NE_ATA_99_8aead6a6b972": {
+      "en": "Antarctica · Island (70.04°S, 72.62°E)",
+      "zh": "南极洲岛屿 (70.04°S, 72.62°E)"
+    },
+    "id::ISLAND_NE_ATA_99_8bc682bfa354": {
+      "en": "Greenwich Island",
+      "zh": "格林尼治岛"
+    },
+    "id::ISLAND_NE_ATA_99_9532de00a792": {
+      "en": "Antarctica · Island (70.04°S, 10.79°E)",
+      "zh": "南极洲岛屿 (70.04°S, 10.79°E)"
+    },
+    "id::ISLAND_NE_ATA_99_98c817d15e24": {
+      "en": "Antarctica · Island (77.11°S, 154.30°W)",
+      "zh": "南极洲岛屿 (77.11°S, 154.30°W)"
+    },
+    "id::ISLAND_NE_ATA_99_a2b426290f80": {
+      "en": "Antarctica · Island (70.19°S, 6.45°E)",
+      "zh": "南极洲岛屿 (70.19°S, 6.45°E)"
+    },
+    "id::ISLAND_NE_ATA_99_ad2782fdcab4": {
+      "en": "Nunn Island",
+      "zh": "纳恩岛"
+    },
+    "id::ISLAND_NE_ATA_99_b62d69e321d6": {
+      "en": "Francis Island",
+      "zh": "弗朗西斯岛"
+    },
+    "id::ISLAND_NE_ATA_99_c559525a73b4": {
+      "en": "Antarctica · Island (79.79°S, 163.08°W)",
+      "zh": "南极洲岛屿 (79.79°S, 163.08°W)"
+    },
+    "id::ISLAND_NE_ATA_99_cda93acde685": {
+      "en": "Hannah Island",
+      "zh": "汉纳岛"
+    },
+    "id::ISLAND_NE_ATA_99_ce377a0f6346": {
+      "en": "Snow Island",
+      "zh": "雪岛"
+    },
+    "id::ISLAND_NE_ATA_99_ceae1c56c765": {
+      "en": "Antarctica · Island (77.81°S, 49.08°W)",
+      "zh": "南极洲岛屿 (77.81°S, 49.08°W)"
+    },
+    "id::ISLAND_NE_ATA_99_d3f221773c18": {
+      "en": "Antarctica · Island (65.83°S, 100.74°E)",
+      "zh": "南极洲岛屿 (65.83°S, 100.74°E)"
+    },
+    "id::ISLAND_NE_ATA_99_daabb157e568": {
+      "en": "Day Island",
+      "zh": "戴岛"
+    },
+    "id::ISLAND_NE_ATA_99_de59019431a5": {
+      "en": "Seymour Island",
+      "zh": "西摩岛"
+    },
+    "id::ISLAND_NE_ATA_99_e685f43b46b5": {
+      "en": "Antarctica · Island (67.58°S, 47.84°E)",
+      "zh": "南极洲岛屿 (67.58°S, 47.84°E)"
+    },
+    "id::ISLAND_NE_ATA_99_f1212b6a5191": {
+      "en": "Robertson Island",
+      "zh": "罗伯逊岛"
+    },
+    "id::ISLAND_NE_ATA_99_f91e2b57e1d3": {
+      "en": "Antarctica · Island (72.59°S, 93.25°W)",
+      "zh": "南极洲岛屿 (72.59°S, 93.25°W)"
+    },
+    "id::ISLAND_NE_ATA_99_ffc33531ce1a": {
+      "en": "Henderson Island",
+      "zh": "亨德森岛"
+    },
+    "id::ISLAND_NE_ATF_5917_df528306dba3": {
+      "en": "Île aux Cochons",
+      "zh": "科雄岛"
+    },
+    "id::ISLAND_NE_ATF_5918_7a8004b93262": {
+      "en": "Amsterdam Island",
+      "zh": "阿姆斯特丹岛"
+    },
+    "id::ISLAND_NE_AUS_2651_1209a9269114": {
+      "en": "Dorre Island",
+      "zh": "多尔岛"
+    },
+    "id::ISLAND_NE_AUS_2657_6075913bad37": {
+      "en": "Boigu Island",
+      "zh": "博伊古岛"
+    },
+    "id::ISLAND_NE_AUS_2657_95de51886f0e": {
+      "en": "Saibai Island",
+      "zh": "赛拜岛"
+    },
+    "id::ISLAND_NE_BGD_1806_69e18a628f34": {
+      "en": "Dhaka · Island (23.34°N, 90.50°E)",
+      "zh": "达卡专区 · 岛屿 (23.34°N, 90.50°E)"
+    },
+    "id::ISLAND_NE_BGD_2475_60d8313ebd0d": {
+      "en": "Barisal · Island (21.93°N, 90.34°E)",
+      "zh": "巴里萨尔专区 · 岛屿 (21.93°N, 90.34°E)"
+    },
+    "id::ISLAND_NE_BHS_5032_60bda793ada5": {
+      "en": "Rum Cay",
+      "zh": "拉姆岛"
+    },
+    "id::ISLAND_NE_BVT_00_1af909bf1cd8": {
+      "en": "Bouvet Island",
+      "zh": "布韦岛"
+    },
+    "id::ISLAND_NE_CAN_633_1cf6488cf5a4": {
+      "en": "Trutch Island",
+      "zh": "特鲁奇岛"
+    },
+    "id::ISLAND_NE_CAN_633_3829091ba865": {
+      "en": "Lasqueti Island",
+      "zh": "拉斯奎蒂岛"
+    },
+    "id::ISLAND_NE_CAN_633_519801ad02f9": {
+      "en": "Denman Island",
+      "zh": "登曼岛"
+    },
+    "id::ISLAND_NE_CAN_633_5a3cac3ccad7": {
+      "en": "Gabriola Island",
+      "zh": "加布里奥拉岛"
+    },
+    "id::ISLAND_NE_CAN_633_5ad7c811077b": {
+      "en": "Somerville Island",
+      "zh": "萨默维尔岛"
+    },
+    "id::ISLAND_NE_CAN_633_8824ac3ac04c": {
+      "en": "British Columbia · Island (53.80°N, 130.53°W)",
+      "zh": "不列颠哥伦比亚 · 岛屿 (53.80°N, 130.53°W)"
+    },
+    "id::ISLAND_NE_CAN_633_8a06375f61a7": {
+      "en": "Malcolm Island",
+      "zh": "马尔科姆岛"
+    },
+    "id::ISLAND_NE_CAN_633_95fc67f13425": {
+      "en": "Stephens Island",
+      "zh": "斯蒂芬斯岛"
+    },
+    "id::ISLAND_NE_CAN_633_9628edea015f": {
+      "en": "Nigei Island",
+      "zh": "尼盖岛"
+    },
+    "id::ISLAND_NE_CAN_633_9fbbba7fd507": {
+      "en": "Nelson Island",
+      "zh": "纳尔逊岛"
+    },
+    "id::ISLAND_NE_CAN_633_ad481c8274bd": {
+      "en": "Hardwicke Island",
+      "zh": "哈德威克岛"
+    },
+    "id::ISLAND_NE_CAN_633_b856e16e5964": {
+      "en": "West Thurlow Island",
+      "zh": "西瑟洛岛"
+    },
+    "id::ISLAND_NE_CAN_633_dbac67c9bfd5": {
+      "en": "East Thurlow Island",
+      "zh": "东瑟洛岛"
+    },
+    "id::ISLAND_NE_CAN_633_f4c55367e34a": {
+      "en": "Broughton Island",
+      "zh": "布劳顿岛"
+    },
+    "id::ISLAND_NE_CAN_633_f4f0c69da568": {
+      "en": "Meares Island",
+      "zh": "米尔斯岛"
+    },
+    "id::ISLAND_NE_CAN_634_0915728a6e80": {
+      "en": "Edinburgh Island",
+      "zh": "爱丁堡岛"
+    },
+    "id::ISLAND_NE_CAN_634_0a9f067ab9a1": {
+      "en": "South Twin Island",
+      "zh": "南双子岛"
+    },
+    "id::ISLAND_NE_CAN_634_0d7d9f697fec": {
+      "en": "Nunavut · Island (68.74°N, 67.96°W)",
+      "zh": "努纳武特 · 岛屿 (68.74°N, 67.96°W)"
+    },
+    "id::ISLAND_NE_CAN_634_0ed5dec2a8dc": {
+      "en": "Angijak Island",
+      "zh": "安吉亚克岛"
+    },
+    "id::ISLAND_NE_CAN_634_150babb9a644": {
+      "en": "South Tweedsmuir Island",
+      "zh": "南特威兹缪尔岛"
+    },
+    "id::ISLAND_NE_CAN_634_1d5fd1b69402": {
+      "en": "Pandora Island",
+      "zh": "潘多拉岛"
+    },
+    "id::ISLAND_NE_CAN_634_25f3fb704dd7": {
+      "en": "Castle Island",
+      "zh": "卡斯尔岛"
+    },
+    "id::ISLAND_NE_CAN_634_29a649122f3b": {
+      "en": "Igloolik Island",
+      "zh": "伊格卢利克岛"
+    },
+    "id::ISLAND_NE_CAN_634_2eb044f89978": {
+      "en": "Nunavut · Island (68.35°N, 82.14°W)",
+      "zh": "努纳武特 · 岛屿 (68.35°N, 82.14°W)"
+    },
+    "id::ISLAND_NE_CAN_634_3d55fe47f71a": {
+      "en": "Nunavut · Island (64.25°N, 64.98°W)",
+      "zh": "努纳武特 · 岛屿 (64.25°N, 64.98°W)"
+    },
+    "id::ISLAND_NE_CAN_634_424b60b6bebc": {
+      "en": "Kilian Island",
+      "zh": "基利安岛"
+    },
+    "id::ISLAND_NE_CAN_634_4a6d194b92be": {
+      "en": "Nunavut · Island (65.84°N, 83.43°W)",
+      "zh": "努纳武特 · 岛屿 (65.84°N, 83.43°W)"
+    },
+    "id::ISLAND_NE_CAN_634_4ea964bd7dfd": {
+      "en": "North Spicer Island",
+      "zh": "北斯派塞岛"
+    },
+    "id::ISLAND_NE_CAN_634_51f14f5cc2ce": {
+      "en": "Nunavut · Island (64.44°N, 73.58°W)",
+      "zh": "努纳武特 · 岛屿 (64.44°N, 73.58°W)"
+    },
+    "id::ISLAND_NE_CAN_634_5459e8a32b5a": {
+      "en": "Easter Island (Canada)",
+      "zh": "伊斯特岛（加拿大）"
+    },
+    "id::ISLAND_NE_CAN_634_5cc82f93a911": {
+      "en": "Taylor Island",
+      "zh": "泰勒岛"
+    },
+    "id::ISLAND_NE_CAN_634_5e143dedb154": {
+      "en": "Nunavut · Island (63.78°N, 64.28°W)",
+      "zh": "努纳武特 · 岛屿 (63.78°N, 64.28°W)"
+    },
+    "id::ISLAND_NE_CAN_634_663e03e96f4e": {
+      "en": "Chase Island",
+      "zh": "蔡斯岛"
+    },
+    "id::ISLAND_NE_CAN_634_66a9938d0e97": {
+      "en": "Innetalling Island",
+      "zh": "伊内塔林岛"
+    },
+    "id::ISLAND_NE_CAN_634_696b46516d6d": {
+      "en": "Aulitiving Island",
+      "zh": "奥利蒂维克岛"
+    },
+    "id::ISLAND_NE_CAN_634_6ff399c942db": {
+      "en": "Nunavut · Island (69.91°N, 97.42°W)",
+      "zh": "努纳武特 · 岛屿 (69.91°N, 97.42°W)"
+    },
+    "id::ISLAND_NE_CAN_634_70352997bbc8": {
+      "en": "Algak Island",
+      "zh": "阿尔加克岛"
+    },
+    "id::ISLAND_NE_CAN_634_7b1939a4de45": {
+      "en": "Ormonde Island",
+      "zh": "奥蒙德岛"
+    },
+    "id::ISLAND_NE_CAN_634_8dce1cc9683d": {
+      "en": "Nunavut · Island (62.57°N, 77.98°W)",
+      "zh": "努纳武特 · 岛屿 (62.57°N, 77.98°W)"
+    },
+    "id::ISLAND_NE_CAN_634_96e22dca5282": {
+      "en": "Nunavut · Island (67.14°N, 107.53°W)",
+      "zh": "努纳武特 · 岛屿 (67.14°N, 107.53°W)"
+    },
+    "id::ISLAND_NE_CAN_634_98fe55baef52": {
+      "en": "North Tweedsmuir Island",
+      "zh": "北特威兹缪尔岛"
+    },
+    "id::ISLAND_NE_CAN_634_9bb784d70877": {
+      "en": "Long Island (Nunavut)",
+      "zh": "长岛（努纳武特）"
+    },
+    "id::ISLAND_NE_CAN_634_a7800acbb646": {
+      "en": "Nunavut · Island (62.57°N, 64.96°W)",
+      "zh": "努纳武特 · 岛屿 (62.57°N, 64.96°W)"
+    },
+    "id::ISLAND_NE_CAN_634_adcbd488acfd": {
+      "en": "Nunavut · Island (68.09°N, 110.02°W)",
+      "zh": "努纳武特 · 岛屿 (68.09°N, 110.02°W)"
+    },
+    "id::ISLAND_NE_CAN_634_b4f8cf8f7e28": {
+      "en": "Nunavut · Island (61.81°N, 65.82°W)",
+      "zh": "努纳武特 · 岛屿 (61.81°N, 65.82°W)"
+    },
+    "id::ISLAND_NE_CAN_634_bba1bdf8706c": {
+      "en": "Nunavut · Island (69.47°N, 96.30°W)",
+      "zh": "努纳武特 · 岛屿 (69.47°N, 96.30°W)"
+    },
+    "id::ISLAND_NE_CAN_634_bcd2c654aeeb": {
+      "en": "Fishers Island",
+      "zh": "费希尔斯岛"
+    },
+    "id::ISLAND_NE_CAN_634_c69e0405a826": {
+      "en": "Nunavut · Island (67.68°N, 97.44°W)",
+      "zh": "努纳武特 · 岛屿 (67.68°N, 97.44°W)"
+    },
+    "id::ISLAND_NE_CAN_634_c7cff613aae9": {
+      "en": "Brevoort Island",
+      "zh": "布雷沃特岛"
+    },
+    "id::ISLAND_NE_CAN_634_ce0f76d7ed99": {
+      "en": "Nunavut · Island (56.87°N, 79.77°W)",
+      "zh": "努纳武特 · 岛屿 (56.87°N, 79.77°W)"
+    },
+    "id::ISLAND_NE_CAN_634_d2dbf355e5a4": {
+      "en": "Nunavut · Island (68.27°N, 111.70°W)",
+      "zh": "努纳武特 · 岛屿 (68.27°N, 111.70°W)"
+    },
+    "id::ISLAND_NE_CAN_634_eba069504728": {
+      "en": "Amherst Island",
+      "zh": "阿默斯特岛"
+    },
+    "id::ISLAND_NE_CAN_634_f22b5f668411": {
+      "en": "South Island",
+      "zh": "南岛"
+    },
+    "id::ISLAND_NE_CAN_634_f5cb9fc7dd7f": {
+      "en": "Ulvingen Island",
+      "zh": "乌尔温根岛"
+    },
+    "id::ISLAND_NE_CAN_635_330ebda20da7": {
+      "en": "George Island",
+      "zh": "乔治岛"
+    },
+    "id::ISLAND_NE_CAN_635_912a8ee59f46": {
+      "en": "Pitt Island",
+      "zh": "皮特岛"
+    },
+    "id::ISLAND_NE_CAN_635_92ed5a940564": {
+      "en": "Northwest Territories · Island (70.60°N, 128.21°W)",
+      "zh": "西北地区 · 岛屿 (70.60°N, 128.21°W)"
+    },
+    "id::ISLAND_NE_CAN_635_d5fba4e96080": {
+      "en": "Niglintgak Island",
+      "zh": "尼格林特加克岛"
+    },
+    "id::ISLAND_NE_CAN_683_640c53de99b5": {
+      "en": "Québec · Island (51.13°N, 58.52°W)",
+      "zh": "魁北克 · 岛屿 (51.13°N, 58.52°W)"
+    },
+    "id::ISLAND_NE_CAN_683_78a24af60e84": {
+      "en": "Île de Salaberry",
+      "zh": "萨拉贝里岛"
+    },
+    "id::ISLAND_NE_CAN_683_e00b34862290": {
+      "en": "Île Qikirtajuaq",
+      "zh": "基基尔塔朱阿克岛"
+    },
+    "id::ISLAND_NE_CAN_686_408198d3d6ef": {
+      "en": "Paul Island",
+      "zh": "保罗岛"
+    },
+    "id::ISLAND_NE_CAN_686_8c86f7753820": {
+      "en": "Huntingdon Island",
+      "zh": "亨廷登岛"
+    },
+    "id::ISLAND_NE_CAN_686_b1b51be808be": {
+      "en": "Cod Island",
+      "zh": "科德岛"
+    },
+    "id::ISLAND_NE_CAN_686_dd1c5a52c5af": {
+      "en": "Dog Island",
+      "zh": "多格岛"
+    },
+    "id::ISLAND_NE_CAN_686_e61b19a3a376": {
+      "en": "Long Island (Newfoundland)",
+      "zh": "长岛（纽芬兰）"
+    },
+    "id::ISLAND_NE_CHL_2699_460ceb69c70d": {
+      "en": "Alejandro Selkirk Island",
+      "zh": "亚历杭德罗塞尔扣克岛"
+    },
+    "id::ISLAND_NE_CHN_1180_63ec033f5456": {
+      "en": "Sanzao Island",
+      "zh": "三灶岛"
+    },
+    "id::ISLAND_NE_CHN_1180_669bf268d6c7": {
+      "en": "Dalin Island",
+      "zh": "大霖岛"
+    },
+    "id::ISLAND_NE_CHN_1811_f7dd639f418d": {
+      "en": "Hebei · Island (38.99°N, 118.54°E)",
+      "zh": "河北省 · 岛屿 (38.99°N, 118.54°E)"
+    },
+    "id::ISLAND_NE_CHN_1813_93503cb8dcc1": {
+      "en": "Xizhong Island",
+      "zh": "西中岛"
+    },
+    "id::ISLAND_NE_CHN_1819_0a3b37826136": {
+      "en": "Changxing Island",
+      "zh": "长兴岛"
+    },
+    "id::ISLAND_NE_CHN_1819_3e130ac68180": {
+      "en": "Hengsha Island",
+      "zh": "横沙岛"
+    },
+    "id::ISLAND_NE_CHN_1820_2a1cd6bcd36d": {
+      "en": "Qushan Island",
+      "zh": "衢山岛"
+    },
+    "id::ISLAND_NE_CHN_1820_c8ac6b53614e": {
+      "en": "Nantian Island",
+      "zh": "南田岛"
+    },
+    "id::ISLAND_NE_CHN_1820_f3ce7318c87e": {
+      "en": "Jintang Island",
+      "zh": "金塘岛"
+    },
+    "id::ISLAND_NE_ECU_1270_32afbf399258": {
+      "en": "Española Island",
+      "zh": "埃斯帕尼奥拉岛"
+    },
+    "id::ISLAND_NE_ECU_1270_c0048becd244": {
+      "en": "Pinta Island",
+      "zh": "平塔岛"
+    },
+    "id::ISLAND_NE_ECU_1270_ef48467c82b2": {
+      "en": "Marchena Island",
+      "zh": "马切纳岛"
+    },
+    "id::ISLAND_NE_EGY_1557_c55ae257e934": {
+      "en": "Tiran Island",
+      "zh": "蒂朗岛"
+    },
+    "id::ISLAND_NE_FLK_5152_631cc65e14a0": {
+      "en": "Falkland Islands · Island (52.35°S, 59.77°W)",
+      "zh": "福克兰群岛 · 岛屿 (52.35°S, 59.77°W)"
+    },
+    "id::ISLAND_NE_FLK_5152_7c7dd8c555cd": {
+      "en": "Pebble Island",
+      "zh": "佩布尔岛"
+    },
+    "id::ISLAND_NE_FLK_5152_b69fec454644": {
+      "en": "Falkland Islands · Island (51.37°S, 59.68°W)",
+      "zh": "福克兰群岛 · 岛屿 (51.37°S, 59.68°W)"
+    },
+    "id::ISLAND_NE_GBR_2744_a0ab8c8b6d3d": {
+      "en": "South Ronaldsay",
+      "zh": "南罗纳德赛岛"
+    },
+    "id::ISLAND_NE_GBR_2744_e87935f21f2e": {
+      "en": "Rousay",
+      "zh": "劳赛岛"
+    },
+    "id::ISLAND_NE_GBR_2745_f77bb33cc231": {
+      "en": "Island of Raasay",
+      "zh": "拉塞岛"
+    },
+    "id::ISLAND_NE_GBR_2746_44e743897880": {
+      "en": "Coll Island",
+      "zh": "科尔岛"
+    },
+    "id::ISLAND_NE_GBR_2746_b764c960c45f": {
+      "en": "Tiree",
+      "zh": "泰里岛"
+    },
+    "id::ISLAND_NE_GBR_2746_fbd9f366f82e": {
+      "en": "Isle of Bute",
+      "zh": "比特岛"
+    },
+    "id::ISLAND_NE_GBR_2772_ce1fb4fb308f": {
+      "en": "Isle of Barra",
+      "zh": "巴拉岛"
+    },
+    "id::ISLAND_NE_GBR_2772_fa1889bebd33": {
+      "en": "Benbecula Island",
+      "zh": "本贝丘拉岛"
+    },
+    "id::ISLAND_NE_GBR_3409_63d1373a030f": {
+      "en": "Isle of Sheppey",
+      "zh": "谢佩岛"
+    },
+    "id::ISLAND_NE_GNB_770_a7067ce99d87": {
+      "en": "Ilha de Bubaque",
+      "zh": "布巴克岛"
+    },
+    "id::ISLAND_NE_GRL_2739_132b2144f17f": {
+      "en": "Turner Ø",
+      "zh": "特纳岛"
+    },
+    "id::ISLAND_NE_GRL_2739_312bb4e4671a": {
+      "en": "Kommuneqarfik Sermersooq · Island (64.15°N, 51.99°W)",
+      "zh": "塞梅索克 · 岛屿 (64.15°N, 51.99°W)"
+    },
+    "id::ISLAND_NE_GRL_2739_8004d701cd8a": {
+      "en": "Søkongen Ø",
+      "zh": "瑟孔恩岛"
+    },
+    "id::ISLAND_NE_GRL_2739_8e5ea12cd745": {
+      "en": "Griffenfeld Ø",
+      "zh": "格里芬费尔德岛"
+    },
+    "id::ISLAND_NE_GRL_2742_0b92951d5c93": {
+      "en": "Lille Pendulum",
+      "zh": "小彭德卢姆岛"
+    },
+    "id::ISLAND_NE_GRL_2742_14fdcfb34af6": {
+      "en": "Nationalparken · Island (82.84°N, 48.03°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (82.84°N, 48.03°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_365194608279": {
+      "en": "Nationalparken · Island (78.28°N, 19.54°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (78.28°N, 19.54°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_375bc1582856": {
+      "en": "Sabine Ø",
+      "zh": "萨宾岛"
+    },
+    "id::ISLAND_NE_GRL_2742_408783410e0a": {
+      "en": "Nationalparken · Island (77.92°N, 21.27°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (77.92°N, 21.27°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_7635affb8840": {
+      "en": "Nationalparken · Island (79.07°N, 17.66°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (79.07°N, 17.66°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_8f6456615fc7": {
+      "en": "Hagen Ø",
+      "zh": "哈根岛"
+    },
+    "id::ISLAND_NE_GRL_2742_9a6c29769611": {
+      "en": "Nationalparken · Island (78.19°N, 20.55°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (78.19°N, 20.55°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_a6fce353d8ae": {
+      "en": "Schnauder Ø",
+      "zh": "施瑙德岛"
+    },
+    "id::ISLAND_NE_GRL_2742_b5485d18262b": {
+      "en": "Lynn Ø",
+      "zh": "林恩岛"
+    },
+    "id::ISLAND_NE_GRL_2742_ddb480ccbf79": {
+      "en": "Nationalparken · Island (81.66°N, 17.79°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (81.66°N, 17.79°W)"
+    },
+    "id::ISLAND_NE_GRL_2742_f95bb9b34be3": {
+      "en": "Nationalparken · Island (78.57°N, 18.47°W)",
+      "zh": "东北格陵兰国家公园 · 岛屿 (78.57°N, 18.47°W)"
+    },
+    "id::ISLAND_NE_GRL_2743_5831c3e699de": {
+      "en": "Hareø",
+      "zh": "黑尔岛"
+    },
+    "id::ISLAND_NE_GRL_2743_90a31aad0ac6": {
+      "en": "Storøen",
+      "zh": "斯托勒岛"
+    },
+    "id::ISLAND_NE_GRL_2743_b6e5e7ff8fdb": {
+      "en": "Qeqertarsuaq",
+      "zh": "凯凯塔苏阿克岛"
+    },
+    "id::ISLAND_NE_GRL_2743_badd99a8d476": {
+      "en": "Qutdlikorssuit",
+      "zh": "库特利科尔苏伊特岛"
+    },
+    "id::ISLAND_NE_GRL_2743_bc63cae02807": {
+      "en": "Holm Ø",
+      "zh": "霍尔姆岛"
+    },
+    "id::ISLAND_NE_GRL_2743_ef5004ac1663": {
+      "en": "Saunders Island",
+      "zh": "桑德斯岛"
+    },
+    "id::ISLAND_NE_IDN_1185_843ca49261df": {
+      "en": "Kalimantan Timur · Island (2.25°N, 118.58°E)",
+      "zh": "东加里曼丹省 · 岛屿 (2.25°N, 118.58°E)"
+    },
+    "id::ISLAND_NE_IDN_1231_6338c672e542": {
+      "en": "Pulau Liat",
+      "zh": "利亚特岛"
+    },
+    "id::ISLAND_NE_IDN_1233_0b058300addc": {
+      "en": "Pulau Ra'as",
+      "zh": "拉阿斯岛"
+    },
+    "id::ISLAND_NE_IDN_1236_df56d4b59660": {
+      "en": "Pulau Kalaotoa",
+      "zh": "卡拉奥托阿岛"
+    },
+    "id::ISLAND_NE_IDN_1933_88a7ac40f629": {
+      "en": "Pulau Kofiau",
+      "zh": "科菲奥岛"
+    },
+    "id::ISLAND_NE_IDN_1933_e4d012ee6851": {
+      "en": "Pulau Karas",
+      "zh": "卡拉斯岛"
+    },
+    "id::ISLAND_NE_IDN_554_118bd330d0f1": {
+      "en": "Pulau Sermata",
+      "zh": "塞尔马塔岛"
+    },
+    "id::ISLAND_NE_IDN_554_8bbb2e2ee736": {
+      "en": "Pulau Gorom (Goran) Laut",
+      "zh": "戈罗姆岛"
+    },
+    "id::ISLAND_NE_IDN_554_bb6610947508": {
+      "en": "Pulau Molu",
+      "zh": "莫卢岛"
+    },
+    "id::ISLAND_NE_IDN_554_e64e290202a3": {
+      "en": "Pulau Kisar",
+      "zh": "基萨尔岛"
+    },
+    "id::ISLAND_NE_IRN_3228_59d620740074": {
+      "en": "Lavan Island",
+      "zh": "拉万岛"
+    },
+    "id::ISLAND_NE_JPN_1830_0c4ef7653060": {
+      "en": "Nagashima",
+      "zh": "长岛"
+    },
+    "id::ISLAND_NE_JPN_1832_aa0fe36d6c46": {
+      "en": "Ōmishima",
+      "zh": "大三岛"
+    },
+    "id::ISLAND_NE_JPN_1860_3b1a05205b28": {
+      "en": "Miyakejima",
+      "zh": "三宅岛"
+    },
+    "id::ISLAND_NE_JPN_3502_aa3bf2ab788d": {
+      "en": "Kikai Island",
+      "zh": "喜界岛"
+    },
+    "id::ISLAND_NE_KOR_2498_f906f7024f99": {
+      "en": "Baengnyeong Island",
+      "zh": "白翎岛"
+    },
+    "id::ISLAND_NE_KOR_2505_845a3b0cd9e9": {
+      "en": "Changseondo",
+      "zh": "昌善岛"
+    },
+    "id::ISLAND_NE_KOR_2506_92894abad826": {
+      "en": "Geogeumdo",
+      "zh": "居金岛"
+    },
+    "id::ISLAND_NE_LKA_2452_50f5930900b0": {
+      "en": "Maḍakalapuva · Island (7.61°N, 81.79°E)",
+      "zh": "拜蒂克洛區 · 岛屿 (7.61°N, 81.79°E)"
+    },
+    "id::ISLAND_NE_MEX_2707_55e05c35f38c": {
+      "en": "Isla Espíritu Santo",
+      "zh": "圣灵岛"
+    },
+    "id::ISLAND_NE_MEX_2711_e6bbf22a1fb6": {
+      "en": "Isla San Ignacio",
+      "zh": "圣伊格纳西奥岛"
+    },
+    "id::ISLAND_NE_MEX_2721_c310a1f1a552": {
+      "en": "Isla María Magdalena",
+      "zh": "玛丽亚马格达莱纳岛"
+    },
+    "id::ISLAND_NE_MEX_99_91a88fab2a12": {
+      "en": "MX · Island (22.48°N, 89.64°W)",
+      "zh": "MX · Island (22.48°N, 89.64°W)"
+    },
+    "id::ISLAND_NE_MUS_5194_7c1e9204b365": {
+      "en": "Rodrigues Island",
+      "zh": "罗德里格斯岛"
+    },
+    "id::ISLAND_NE_MYS_1140_bc0541506825": {
+      "en": "Pulau Dayang Bunting",
+      "zh": "孕妇岛"
+    },
+    "id::ISLAND_NE_NOR_901_86d09a9f3914": {
+      "en": "Svalbard · Island (76.58°N, 25.24°E)",
+      "zh": "斯瓦尔巴 · 岛屿 (76.58°N, 25.24°E)"
+    },
+    "id::ISLAND_NE_NOR_901_a4ee520bb574": {
+      "en": "Svalbard · Island (79.37°N, 19.89°E)",
+      "zh": "斯瓦尔巴 · 岛屿 (79.37°N, 19.89°E)"
+    },
+    "id::ISLAND_NE_NOR_910_77c8d0b8ab5b": {
+      "en": "Sula",
+      "zh": "叙拉岛"
+    },
+    "id::ISLAND_NE_NZL_5477_55b54fc2ec7f": {
+      "en": "Antipodes Island",
+      "zh": "安蒂波德斯岛"
+    },
+    "id::ISLAND_NE_NZL_5479_4c3aac4231bb": {
+      "en": "Adams Island",
+      "zh": "亚当斯岛"
+    },
+    "id::ISLAND_NE_OMN_2411_f147d2510cf7": {
+      "en": "Al Hallaniyah",
+      "zh": "哈拉尼亚岛"
+    },
+    "id::ISLAND_NE_PHL_2524_2f6bb2d83c92": {
+      "en": "Siasi Island",
+      "zh": "锡亚西岛"
+    },
+    "id::ISLAND_NE_PHL_2524_9f021cfe0a24": {
+      "en": "Tongkil Island",
+      "zh": "通基尔岛"
+    },
+    "id::ISLAND_NE_PHL_2534_aa73ce660b13": {
+      "en": "Cuyo Island",
+      "zh": "库约岛"
+    },
+    "id::ISLAND_NE_PHL_2545_6bc493244388": {
+      "en": "Babuyan Island",
+      "zh": "巴布延岛"
+    },
+    "id::ISLAND_NE_PHL_2570_c5e607754fd4": {
+      "en": "Ilin Island",
+      "zh": "伊林岛"
+    },
+    "id::ISLAND_NE_PHL_2596_69bcdbb132ad": {
+      "en": "Balut Island",
+      "zh": "巴卢特岛"
+    },
+    "id::ISLAND_NE_PNG_1252_48d832e3e598": {
+      "en": "Misima Island",
+      "zh": "米西马岛"
+    },
+    "id::ISLAND_NE_PNG_1255_6831c0e21feb": {
+      "en": "Ambitle Island",
+      "zh": "安比特尔岛"
+    },
+    "id::ISLAND_NE_PRT_735_862050240bde": {
+      "en": "Graciosa Island",
+      "zh": "格拉西奥萨岛"
+    },
+    "id::ISLAND_NE_RUS_2321_3e898cab52e1": {
+      "en": "Yttygran Island",
+      "zh": "伊特格兰岛"
+    },
+    "id::ISLAND_NE_RUS_2321_6323d9d673d2": {
+      "en": "Arakamchechen Island",
+      "zh": "阿喇勘车臣岛"
+    },
+    "id::ISLAND_NE_RUS_2333_7623cd0fccb3": {
+      "en": "Kildin Island",
+      "zh": "基利金岛"
+    },
+    "id::ISLAND_NE_RUS_2354_36c9e2d94154": {
+      "en": "Ostrov Kusova Zemlya",
+      "zh": "库索瓦地岛"
+    },
+    "id::ISLAND_NE_RUS_2354_4f95aaef19fe": {
+      "en": "Hoffmann Island",
+      "zh": "霍夫曼岛"
+    },
+    "id::ISLAND_NE_RUS_2354_b5d60f3eb2c8": {
+      "en": "Pritchett Island",
+      "zh": "普里切特岛"
+    },
+    "id::ISLAND_NE_RUS_2382_d48a6c0542bc": {
+      "en": "Yamal-Nenets · Island (70.91°N, 66.55°E)",
+      "zh": "亚马尔-涅涅茨自治区 · 岛屿 (70.91°N, 66.55°E)"
+    },
+    "id::ISLAND_NE_RUS_2417_dba63bb78f05": {
+      "en": "Chechen Island",
+      "zh": "车臣岛"
+    },
+    "id::ISLAND_NE_RUS_2603_71c05a966b18": {
+      "en": "Kolchak Island",
+      "zh": "高尔察克岛"
+    },
+    "id::ISLAND_NE_RUS_2603_75ccc6f0912e": {
+      "en": "Tyrtov Island",
+      "zh": "特尔托夫岛"
+    },
+    "id::ISLAND_NE_RUS_2603_f42de119029d": {
+      "en": "Krasnoyarsk · Island (76.24°N, 94.82°E)",
+      "zh": "克拉斯诺亚尔斯克边疆区 · 岛屿 (76.24°N, 94.82°E)"
+    },
+    "id::ISLAND_NE_RUS_2612_17857bccd4bf": {
+      "en": "Peschany Island",
+      "zh": "佩斯恰内岛"
+    },
+    "id::ISLAND_NE_RUS_2616_5312d0179c91": {
+      "en": "Matua",
+      "zh": "松轮岛"
+    },
+    "id::ISLAND_NE_RUS_2616_6b1f6ef67c97": {
+      "en": "Makanrushi",
+      "zh": "磨勘留岛"
+    },
+    "id::ISLAND_NE_SHN_4865_121151f21450": {
+      "en": "Gough Island",
+      "zh": "戈夫岛"
+    },
+    "id::ISLAND_NE_SHN_4865_bc639cd6a0c2": {
+      "en": "Tristan da Cunha",
+      "zh": "特里斯坦-达库尼亚岛"
+    },
+    "id::ISLAND_NE_SWE_194_6433b84b618b": {
+      "en": "Ornö",
+      "zh": "厄尔讷岛"
+    },
+    "id::ISLAND_NE_SYC_5197_f5ee26c0388f": {
+      "en": "Aldabra Atoll",
+      "zh": "阿尔达布拉环礁"
+    },
+    "id::ISLAND_NE_THA_378_78715bc67a0c": {
+      "en": "Ko Kho Khao",
+      "zh": "考考岛"
+    },
+    "id::ISLAND_NE_THA_382_bb0caa7447f1": {
+      "en": "Ko Lanta Noi",
+      "zh": "小兰塔岛"
+    },
+    "id::ISLAND_NE_TZA_3382_c2bd20275b0b": {
+      "en": "Pwani · Island (8.04°S, 39.74°E)",
+      "zh": "滨海区 · 岛屿 (8.04°S, 39.74°E)"
+    },
+    "id::ISLAND_NE_UKR_4827_24a8cef92603": {
+      "en": "Dzharylhach Island",
+      "zh": "贾雷尔加奇岛"
+    },
+    "id::ISLAND_NE_VEN_44_da91ea412650": {
+      "en": "Isla Blanquilla",
+      "zh": "布兰基亚岛"
+    },
+    "id::ISLAND_NE_VNM_4834_69c9bf118289": {
+      "en": "Cù Lao Lợi Quán",
+      "zh": "利关洲"
+    },
+    "id::ISLAND_NE_VNM_508_629e9ca47ab3": {
+      "en": "Côn Sơn Island",
+      "zh": "昆山岛"
+    },
+    "id::ISLAND_NE_YEM_151_2115c406c223": {
+      "en": "Greater Hanish Island",
+      "zh": "大哈尼什岛"
+    },
+    "id::ISLAND_NZ_TOKELAU": {
+      "en": "Tokelau",
+      "zh": "托克劳群岛"
+    },
+    "id::ISLAND_TF_BASSAS_DA_INDIA": {
+      "en": "Bassas da India",
+      "zh": "印度礁"
+    },
+    "id::ISLAND_TF_EUROPA": {
+      "en": "Europa Island",
+      "zh": "欧罗巴岛"
+    },
+    "id::ISLAND_TF_GLORIOSO": {
+      "en": "Glorioso Islands",
+      "zh": "格洛里厄斯群岛"
+    },
+    "id::ISLAND_TF_JUAN_DE_NOVA": {
+      "en": "Juan de Nova Island",
+      "zh": "新胡安岛"
+    },
+    "id::ISLAND_TF_SAINT_PAUL": {
+      "en": "Saint Paul Island",
+      "zh": "圣保罗岛"
+    },
+    "id::ISLAND_TF_TROMELIN": {
+      "en": "Tromelin Island",
+      "zh": "特罗姆兰岛"
+    },
+    "id::ISLAND_US_JOHNSTON": {
+      "en": "Johnston Atoll",
+      "zh": "约翰斯顿环礁"
+    },
+    "id::ISLAND_US_MIDWAY": {
+      "en": "Midway Atoll",
+      "zh": "中途岛"
+    },
+    "id::ISLAND_US_WAKE": {
+      "en": "Wake Island",
+      "zh": "威克岛"
     },
     "id::ISR-3056__SPLIT_GOLAN_HEIGHTS": {
       "en": "HaZafon · Golan Heights",
@@ -364,6 +3392,78 @@
     "id::ITI43__SPLIT_PROVINCE": {
       "en": "Province of Rome",
       "zh": "罗马省"
+    },
+    "id::IT_PRIMARY_GAP_7": {
+      "en": "Asinara",
+      "zh": "阿西纳拉岛"
+    },
+    "id::JPN-1860__SPLIT_HACHIJO": {
+      "en": "Hachijō-jima",
+      "zh": "八丈岛"
+    },
+    "id::JPN-1860__SPLIT_IZU": {
+      "en": "Izu Ōshima",
+      "zh": "伊豆大岛"
+    },
+    "id::JPN-1860__SPLIT_TOKYO": {
+      "en": "Tokyo mainland",
+      "zh": "东京都本土"
+    },
+    "id::JPN-3502__SPLIT_AMAMI": {
+      "en": "Amami Ōshima and Kakeroma",
+      "zh": "奄美大岛与加计吕麻岛"
+    },
+    "id::JPN-3502__SPLIT_IRIOMOTE": {
+      "en": "Iriomote Island",
+      "zh": "西表岛"
+    },
+    "id::JPN-3502__SPLIT_ISHIGAKI": {
+      "en": "Ishigaki Island",
+      "zh": "石垣岛"
+    },
+    "id::JPN-3502__SPLIT_KUME": {
+      "en": "Kume Island",
+      "zh": "久米岛"
+    },
+    "id::JPN-3502__SPLIT_MIYAKO": {
+      "en": "Miyako-jima",
+      "zh": "宫古岛"
+    },
+    "id::JPN-3502__SPLIT_OKINAWA": {
+      "en": "Okinawa Island",
+      "zh": "冲绳岛"
+    },
+    "id::JPN-3502__SPLIT_OKINOERABU": {
+      "en": "Okinoerabu Island",
+      "zh": "冲永良部岛"
+    },
+    "id::JPN-3502__SPLIT_TOKUNOSHIMA": {
+      "en": "Tokunoshima",
+      "zh": "德之岛"
+    },
+    "id::JP_PRIMARY_GAP_14": {
+      "en": "Kurahashi Island",
+      "zh": "仓桥岛"
+    },
+    "id::JP_PRIMARY_GAP_2": {
+      "en": "Hahajima",
+      "zh": "母岛"
+    },
+    "id::KR_PRIMARY_GAP_4": {
+      "en": "Southwest Korean islands",
+      "zh": "韩国西南部诸岛"
+    },
+    "id::ML_ADM1_MLI-2688__SPLIT_GOUNDAM": {
+      "en": "Goundam, Diré & Niafunké",
+      "zh": "贡达姆、迪雷与尼亚富恩凯"
+    },
+    "id::ML_ADM1_MLI-2688__SPLIT_GOURMA_RHAROUS": {
+      "en": "Gourma-Rharous",
+      "zh": "古尔马－拉鲁斯"
+    },
+    "id::ML_ADM1_MLI-2688__SPLIT_TIMBUKTU": {
+      "en": "Timbuktu",
+      "zh": "廷巴克图"
     },
     "id::MMR-3273__SPLIT_KYAUKPYU": {
       "en": "Rakhine · Township Kyaukpyu",
@@ -497,6 +3597,218 @@
       "en": "Kachin · Waingmaw strongpoint",
       "zh": "克钦邦 · 威茂据点"
     },
+    "id::MM_PRIMARY_GAP_10": {
+      "en": "Myengun Kyun",
+      "zh": "明贡岛"
+    },
+    "id::MNG-3298__SPLIT_BAYANDALAI": {
+      "en": "Bayandalai, Khurmen & Nomgon",
+      "zh": "巴彦达赖、呼尔门与诺木冈"
+    },
+    "id::MNG-3298__SPLIT_DALANZADGAD": {
+      "en": "Dalanzadgad & Khankhongor",
+      "zh": "达兰扎德嘎德与汗洪戈尔"
+    },
+    "id::MNG-3298__SPLIT_GURVANTES": {
+      "en": "Gurvantes, Noyon & Sevrei",
+      "zh": "古尔班特斯、诺彦与色布雷"
+    },
+    "id::MNG-3298__SPLIT_KHANBOGD": {
+      "en": "Khanbogd & Manlai",
+      "zh": "汗博格德与曼莱"
+    },
+    "id::MNG-3298__SPLIT_MANDAL_OVOO": {
+      "en": "Mandal-Ovoo, Bulgan & Tsogt-Ovoo",
+      "zh": "曼达勒敖包、布尔干与朝格特敖包"
+    },
+    "id::MNG-3298__SPLIT_TSOGTTSETSII": {
+      "en": "Tsogttsetsii & Bayan-Ovoo",
+      "zh": "朝格特策齐与巴彦敖包"
+    },
+    "id::MQ_PRIMARY": {
+      "en": "Martinique",
+      "zh": "马提尼克岛"
+    },
+    "id::MX_ZN_09_005__SPLIT_REMAINDER": {
+      "en": "Durango Zone 5 · Remainder",
+      "zh": "杜兰戈第5区 · 余部"
+    },
+    "id::MX_ZN_09_005__SPLIT_SUCHIL_VICENTE_GUERRERO": {
+      "en": "Súchil and Vicente Guerrero",
+      "zh": "苏奇尔与维森特·格雷罗"
+    },
+    "id::MX_ZN_11_010__SPLIT_REMAINDER": {
+      "en": "Guerrero Zone 10 · Remainder",
+      "zh": "格雷罗第10区 · 余部"
+    },
+    "id::MX_ZN_11_010__SPLIT_XOCHISTLAHUACA": {
+      "en": "Xochistlahuaca",
+      "zh": "索奇斯特拉瓦卡"
+    },
+    "id::MX_ZN_13_011__SPLIT_HUEJUCAR_SANTA_MARIA": {
+      "en": "Huejúcar and Santa María de los Ángeles",
+      "zh": "韦胡卡尔与圣玛丽亚-德洛斯安赫莱斯"
+    },
+    "id::MX_ZN_13_011__SPLIT_REMAINDER": {
+      "en": "Jalisco Zone 11 · Remainder",
+      "zh": "哈利斯科第11区 · 余部"
+    },
+    "id::MX_ZN_17_003__SPLIT_ACAPONETA_HUAJICORI": {
+      "en": "Acaponeta, Huajicori and Rosamorada",
+      "zh": "阿卡波内塔、瓦希科里与罗萨莫拉达"
+    },
+    "id::MX_ZN_17_003__SPLIT_REMAINDER": {
+      "en": "Nayarit Zone 3 · Remainder",
+      "zh": "纳亚里特第3区 · 余部"
+    },
+    "id::MX_ZN_18_007__SPLIT_MIER_Y_NORIEGA": {
+      "en": "Mier y Noriega",
+      "zh": "米耶尔-诺列加"
+    },
+    "id::MX_ZN_18_007__SPLIT_REMAINDER": {
+      "en": "Nuevo León Zone 7 · Remainder",
+      "zh": "新莱昂第7区 · 余部"
+    },
+    "id::MX_ZN_26_015__SPLIT_AMECAMECA_OZUMBA": {
+      "en": "Amecameca and Ozumba municipalities",
+      "zh": "阿梅卡梅卡与奥苏姆巴市镇"
+    },
+    "id::MX_ZN_26_015__SPLIT_REMAINDER": {
+      "en": "State of Mexico Zone 15 · Remainder",
+      "zh": "墨西哥州第15区 · 余部"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_ADERBISSINAT": {
+      "en": "Aderbissinat",
+      "zh": "阿代尔比西纳特"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_ARLIT": {
+      "en": "Arlit",
+      "zh": "阿尔利特"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_BILMA": {
+      "en": "Bilma",
+      "zh": "比尔马"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_IFEROUANE": {
+      "en": "Iférouane",
+      "zh": "伊费鲁安"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_INGALL": {
+      "en": "In-Gall",
+      "zh": "因加尔"
+    },
+    "id::NE_ADM1_NER-800__SPLIT_TCHIROZERINE": {
+      "en": "Tchirozérine",
+      "zh": "奇罗泽里纳"
+    },
+    "id::NL_PRIMARY_GAP_1": {
+      "en": "Bonaire",
+      "zh": "博奈尔岛"
+    },
+    "id::NR": {
+      "en": "Nauru",
+      "zh": "瑙鲁"
+    },
+    "id::NZ_PRIMARY_GAP_5": {
+      "en": "Campbell Island",
+      "zh": "坎贝尔岛"
+    },
+    "id::NZ_PRIMARY_GAP_9": {
+      "en": "Auckland Island",
+      "zh": "奥克兰岛"
+    },
+    "id::PG_ADM1_PNG-1245__SPLIT_BOUGAINVILLE": {
+      "en": "Bougainville Island",
+      "zh": "布干维尔岛"
+    },
+    "id::PG_ADM1_PNG-1245__SPLIT_BUKA": {
+      "en": "Buka Island",
+      "zh": "布卡岛"
+    },
+    "id::PG_ADM1_PNG-1252__SPLIT_D_ENTRECASTEAUX": {
+      "en": "D’Entrecasteaux Islands",
+      "zh": "当特尔卡斯托群岛"
+    },
+    "id::PG_ADM1_PNG-1252__SPLIT_LOUISIADE": {
+      "en": "Louisiade Archipelago",
+      "zh": "路易西亚德群岛"
+    },
+    "id::PG_ADM1_PNG-1252__SPLIT_MAINLAND": {
+      "en": "Milne Bay Mainland and Nearby Islands",
+      "zh": "米尔恩湾本土和近海岛屿"
+    },
+    "id::PG_ADM1_PNG-1252__SPLIT_TROBRIAND": {
+      "en": "Trobriand Islands",
+      "zh": "特罗布里恩群岛"
+    },
+    "id::PG_ADM1_PNG-1252__SPLIT_WOODLARK": {
+      "en": "Woodlark Island",
+      "zh": "伍德拉克岛"
+    },
+    "id::PG_ADM1_PNG-1255__SPLIT_LIHIR_TABAR": {
+      "en": "Lihir and Tabar Islands",
+      "zh": "利希尔群岛和塔巴尔群岛"
+    },
+    "id::PG_ADM1_PNG-1255__SPLIT_NEW_HANOVER": {
+      "en": "New Hanover Island",
+      "zh": "新汉诺威岛"
+    },
+    "id::PG_ADM1_PNG-1255__SPLIT_NEW_IRELAND": {
+      "en": "New Ireland and Dyaul",
+      "zh": "新爱尔兰岛和迪奥尔岛"
+    },
+    "id::PG_ADM1_PNG-1255__SPLIT_ST_MATTHIAS": {
+      "en": "Saint Matthias Islands",
+      "zh": "圣马提亚斯群岛"
+    },
+    "id::PHL-2534__SPLIT_BALABAC": {
+      "en": "Balabac and Bugsuk",
+      "zh": "巴拉巴克岛和布格苏克岛"
+    },
+    "id::PHL-2534__SPLIT_CALAMIAN": {
+      "en": "Calamian Islands",
+      "zh": "卡拉棉群岛"
+    },
+    "id::PHL-2534__SPLIT_MAPUN": {
+      "en": "Mapun Island",
+      "zh": "马蓬岛"
+    },
+    "id::PHL-2534__SPLIT_PALAWAN": {
+      "en": "Palawan Main Island and Coastal Islands",
+      "zh": "巴拉望主岛与沿海岛屿"
+    },
+    "id::PHL-2540__SPLIT_BURIAS": {
+      "en": "Burias Island",
+      "zh": "布里亚斯岛"
+    },
+    "id::PHL-2540__SPLIT_MASBATE": {
+      "en": "Masbate Island",
+      "zh": "马斯巴特岛"
+    },
+    "id::PHL-2540__SPLIT_TICAO": {
+      "en": "Ticao Island",
+      "zh": "蒂考岛"
+    },
+    "id::PHL-2572__SPLIT_MAINLAND": {
+      "en": "Quezon Mainland and Alabat",
+      "zh": "奎松本土和阿拉巴特岛"
+    },
+    "id::PHL-2572__SPLIT_POLILLO": {
+      "en": "Polillo and Patnanongan",
+      "zh": "波利略岛和帕特纳农安岛"
+    },
+    "id::PHL-2593__SPLIT_DINAGAT": {
+      "en": "Dinagat Island",
+      "zh": "迪纳加特岛"
+    },
+    "id::PHL-2593__SPLIT_MAINLAND": {
+      "en": "Surigao Mainland",
+      "zh": "北苏里高本土"
+    },
+    "id::PHL-2593__SPLIT_SIARGAO": {
+      "en": "Siargao and Bucas Grande",
+      "zh": "锡亚高岛和布卡斯格兰德岛"
+    },
     "id::PL_POW_0264__SPLIT_EAST": {
       "en": "Wrocław · East bank",
       "zh": "弗罗茨瓦夫 · 东岸"
@@ -520,6 +3832,42 @@
     "id::PL_POW_1465__SPLIT_PRAGA": {
       "en": "Warsaw · Praga (right bank)",
       "zh": "华沙 · 普拉加（右岸）"
+    },
+    "id::PT_PRIMARY_GAP_1": {
+      "en": "Madeira Island",
+      "zh": "马德拉岛"
+    },
+    "id::PT_PRIMARY_GAP_2": {
+      "en": "Santa Maria Island",
+      "zh": "圣玛丽亚岛"
+    },
+    "id::PT_PRIMARY_GAP_3": {
+      "en": "São Miguel Island",
+      "zh": "圣米格尔岛"
+    },
+    "id::PT_PRIMARY_GAP_4": {
+      "en": "Pico Island",
+      "zh": "皮库岛"
+    },
+    "id::PT_PRIMARY_GAP_5": {
+      "en": "Faial",
+      "zh": "法亚尔岛"
+    },
+    "id::PT_PRIMARY_GAP_6": {
+      "en": "São Jorge",
+      "zh": "圣若热岛"
+    },
+    "id::PT_PRIMARY_GAP_7": {
+      "en": "Terceira Island",
+      "zh": "特塞拉岛"
+    },
+    "id::PT_PRIMARY_GAP_8": {
+      "en": "Flores (Azores)",
+      "zh": "弗洛雷斯岛"
+    },
+    "id::RE_PRIMARY": {
+      "en": "Réunion",
+      "zh": "留尼汪岛"
     },
     "id::RU_CITY_ARKHANGELSK": {
       "en": "Arkhangelsk",
@@ -564,6 +3912,18 @@
     "id::RU_MRG_156fc7a0f469__SPLIT_W": {
       "en": "Omsk District · West",
       "zh": "鄂木斯克地区 · 西部"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI": {
+      "en": "Altai Krai · Biysk and foothills",
+      "zh": "阿尔泰边疆区·比斯克与山麓"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC": {
+      "en": "Altai Republic · Turochak area",
+      "zh": "阿尔泰共和国·图罗恰克地区"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST": {
+      "en": "Altai Republic · Gorno-Altaysk hinterland",
+      "zh": "阿尔泰共和国·戈尔诺-阿尔泰斯克腹地"
     },
     "id::RU_MRG_1eaf8a737333__SPLIT_E": {
       "en": "Ingoda Valley · East",
@@ -721,6 +4081,14 @@
       "en": "Zeya–Bureya Plain · West",
       "zh": "结雅布列亚平原 · 西部"
     },
+    "id::RU_PRIMARY_GAP_38": {
+      "en": "Podkova Island",
+      "zh": "波德科瓦岛"
+    },
+    "id::RU_PRIMARY_GAP_73": {
+      "en": "Russian Arctic island",
+      "zh": "俄罗斯北极岛屿"
+    },
     "id::RU_RAY_50074027B10637268431448": {
       "en": "Megion",
       "zh": "梅吉翁"
@@ -821,6 +4189,10 @@
       "en": "Kansk",
       "zh": "坎斯克"
     },
+    "id::RU_RAY_50074027B2401368915177": {
+      "en": "Providensky urban district",
+      "zh": "普罗维杰尼亚城区"
+    },
     "id::RU_RAY_50074027B25917769136183": {
       "en": "Novoaltaysk",
       "zh": "新阿尔泰斯克"
@@ -864,6 +4236,18 @@
     "id::RU_RAY_50074027B29341937409288": {
       "en": "Ob",
       "zh": "鄂毕"
+    },
+    "id::RU_RAY_50074027B29535697880201__SPLIT_ANABAR_MAINLAND": {
+      "en": "Anabar mainland and coastal islands",
+      "zh": "阿纳巴尔陆地及沿岸岛屿"
+    },
+    "id::RU_RAY_50074027B29535697880201__SPLIT_BEGICHEV": {
+      "en": "Begichev Islands",
+      "zh": "别吉切夫群岛"
+    },
+    "id::RU_RAY_50074027B3022028163112": {
+      "en": "Chukotsky District",
+      "zh": "楚科奇区"
     },
     "id::RU_RAY_50074027B31496942337081": {
       "en": "Yugorsk",
@@ -944,6 +4328,14 @@
     "id::RU_RAY_50074027B46854326262553": {
       "en": "Uralsky",
       "zh": "乌拉尔斯基"
+    },
+    "id::RU_RAY_50074027B50212076410442__SPLIT_AYON": {
+      "en": "Ayon Island",
+      "zh": "阿永岛"
+    },
+    "id::RU_RAY_50074027B50212076410442__SPLIT_PEVEK_MAINLAND": {
+      "en": "Pevek mainland and coastal islands",
+      "zh": "佩韦克陆地及沿岸岛屿"
     },
     "id::RU_RAY_50074027B51538172041047": {
       "en": "Leninsk-Kuznetsky",
@@ -1037,6 +4429,14 @@
       "en": "Yaroslavl · West bank",
       "zh": "雅罗斯拉夫尔 · 西岸"
     },
+    "id::RU_RAY_50074027B57421544908828__SPLIT_BELY": {
+      "en": "Bely and Bezymyannyy Islands",
+      "zh": "别雷岛与无名岛"
+    },
+    "id::RU_RAY_50074027B57421544908828__SPLIT_YAMAL_MAINLAND": {
+      "en": "Yamal mainland and coastal islands",
+      "zh": "亚马尔半岛及沿岸岛屿"
+    },
     "id::RU_RAY_50074027B57723797898160__SPLIT_N": {
       "en": "North Baikal · North",
       "zh": "北贝加尔 · 北部"
@@ -1085,14 +4485,6 @@
       "en": "Kogalym",
       "zh": "科加雷姆"
     },
-    "id::RU_RAY_50074027B61241799946425__SPLIT_EAST": {
-      "en": "Volgograd · East bank",
-      "zh": "Volgograd · 东岸"
-    },
-    "id::RU_RAY_50074027B61241799946425__SPLIT_WEST": {
-      "en": "Volgograd · West bank",
-      "zh": "Volgograd · 西岸"
-    },
     "id::RU_RAY_50074027B62501748698742__SPLIT_N": {
       "en": "Pur Basin · North",
       "zh": "普尔河流域 · 北部"
@@ -1136,6 +4528,38 @@
     "id::RU_RAY_50074027B66597444347097": {
       "en": "Ak-Dovurak",
       "zh": "阿克多武拉克"
+    },
+    "id::RU_RAY_50074027B66849950652275__SPLIT_BOLSHEVIK": {
+      "en": "Bolshevik and southeast Severnaya Zemlya islands",
+      "zh": "布尔什维克岛与北地群岛东南诸岛"
+    },
+    "id::RU_RAY_50074027B66849950652275__SPLIT_KOMSOMOLETS": {
+      "en": "Komsomolets and Schmidt Islands",
+      "zh": "共青团员岛与施密特岛"
+    },
+    "id::RU_RAY_50074027B66849950652275__SPLIT_OCTOBER_REVOLUTION": {
+      "en": "October Revolution Island",
+      "zh": "十月革命岛"
+    },
+    "id::RU_RAY_50074027B66849950652275__SPLIT_PIONEER": {
+      "en": "Pioneer Island",
+      "zh": "先锋岛"
+    },
+    "id::RU_RAY_50074027B66849950652275__SPLIT_TAYMYR_MAINLAND": {
+      "en": "Taymyr mainland and coastal islands",
+      "zh": "泰梅尔半岛与沿岸岛屿"
+    },
+    "id::RU_RAY_50074027B6686274683844__SPLIT_FRANZ_JOSEF_LAND": {
+      "en": "Franz Josef Land",
+      "zh": "法兰士约瑟夫地群岛"
+    },
+    "id::RU_RAY_50074027B6686274683844__SPLIT_GEORGE_LAND": {
+      "en": "George Land",
+      "zh": "乔治地岛"
+    },
+    "id::RU_RAY_50074027B6686274683844__SPLIT_PRIMORSKY_MAINLAND": {
+      "en": "Primorsky mainland and White Sea islands",
+      "zh": "滨海区陆地与白海诸岛"
     },
     "id::RU_RAY_50074027B67860704242461__SPLIT_EAST": {
       "en": "городской округ Ульяновск · East bank",
@@ -1184,6 +4608,14 @@
     "id::RU_RAY_50074027B75983799969403": {
       "en": "Khanty-Mansiysk",
       "zh": "汉特-曼西斯克"
+    },
+    "id::RU_RAY_50074027B76144209526439__SPLIT_IULTINSKY_MAINLAND": {
+      "en": "Iultinsky mainland and coastal islands",
+      "zh": "伊乌尔京斯基陆地及沿岸岛屿"
+    },
+    "id::RU_RAY_50074027B76144209526439__SPLIT_WRANGEL": {
+      "en": "Wrangel Island",
+      "zh": "弗兰格尔岛"
     },
     "id::RU_RAY_50074027B76835864360350": {
       "en": "Yekaterinburg",
@@ -1309,6 +4741,38 @@
       "en": "Yurga",
       "zh": "尤尔加"
     },
+    "id::RU_RAY_50074027B99340686489203__SPLIT_BULUNSKY_MAINLAND": {
+      "en": "Bulunsky mainland and Lena Delta",
+      "zh": "布伦陆地与勒拿河三角洲"
+    },
+    "id::RU_RAY_50074027B99340686489203__SPLIT_DE_LONG": {
+      "en": "De Long Islands",
+      "zh": "德朗群岛"
+    },
+    "id::RU_RAY_50074027B99340686489203__SPLIT_KOTELNY": {
+      "en": "Kotelny and western Anzhu Islands",
+      "zh": "科捷利内岛与西安茹群岛"
+    },
+    "id::RU_RAY_50074027B99340686489203__SPLIT_LYAKHOVSKY": {
+      "en": "Lyakhovsky Islands",
+      "zh": "利亚霍夫群岛"
+    },
+    "id::RU_RAY_50074027B99340686489203__SPLIT_NOVAYA_SIBIR": {
+      "en": "New Siberia Island",
+      "zh": "新西伯利亚岛"
+    },
+    "id::SA_PRIMARY_GAP_4": {
+      "en": "Ash Shaykh Mirbāţ",
+      "zh": "谢赫米尔巴特岛"
+    },
+    "id::SH__SPLIT_ASCENSION": {
+      "en": "Ascension Island",
+      "zh": "阿森松岛"
+    },
+    "id::SH__SPLIT_SAINT_HELENA": {
+      "en": "Saint Helena",
+      "zh": "圣赫勒拿岛"
+    },
     "id::SYR-137__SPLIT_ALEPPO_NEIGHBORHOODS": {
       "en": "Aleppo · Sheikh Maqsoud and Ashrafieh",
       "zh": "阿勒颇 · 谢赫马克苏德及阿什拉菲耶"
@@ -1333,6 +4797,14 @@
       "en": "UNDOF · Remainder",
       "zh": "观察员部队 · 余区"
     },
+    "id::TF__SPLIT_CROZET": {
+      "en": "Crozet Islands",
+      "zh": "克罗泽群岛"
+    },
+    "id::TF__SPLIT_KERGUELEN": {
+      "en": "Kerguelen Islands",
+      "zh": "凯尔盖朗群岛"
+    },
     "id::TR100__SPLIT_ASIA": {
       "en": "İstanbul · Asian side",
       "zh": "伊斯坦布尔 · 亚洲侧"
@@ -1340,6 +4812,162 @@
     "id::TR100__SPLIT_EUROPE": {
       "en": "İstanbul · European side",
       "zh": "伊斯坦布尔 · 欧洲侧"
+    },
+    "id::TV": {
+      "en": "Tuvalu",
+      "zh": "图瓦卢"
+    },
+    "id::UA_PRIMARY_GAP_1": {
+      "en": "Tendra Spit",
+      "zh": "滕德拉沙嘴"
+    },
+    "id::US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_ALASKA_PENINSULA": {
+      "en": "Western Alaska Peninsula",
+      "zh": "阿拉斯加半岛西部"
+    },
+    "id::US_ZN_02_002__R__SPLIT_ALEUTIAN_EAST__SPLIT_UNIMAK": {
+      "en": "Unimak Island",
+      "zh": "乌尼马克岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_BETHEL_MAINLAND": {
+      "en": "Bethel mainland and delta",
+      "zh": "伯特利陆地与三角洲"
+    },
+    "id::US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_NUNIVAK": {
+      "en": "Nunivak Island",
+      "zh": "努尼瓦克岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_BETHEL__SPLIT_ST_MATTHEW": {
+      "en": "Saint Matthew and Hall Islands",
+      "zh": "圣马修岛和霍尔岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_BRISTOL_BAY": {
+      "en": "Bristol Bay",
+      "zh": "布里斯托尔湾"
+    },
+    "id::US_ZN_02_002__R__SPLIT_DILLINGHAM": {
+      "en": "Dillingham",
+      "zh": "迪林厄姆"
+    },
+    "id::US_ZN_02_002__R__SPLIT_KENAI__SPLIT_COOK_INLET_WEST": {
+      "en": "Western Cook Inlet",
+      "zh": "库克湾西岸"
+    },
+    "id::US_ZN_02_002__R__SPLIT_KENAI__SPLIT_KENAI_PENINSULA": {
+      "en": "Kenai Peninsula",
+      "zh": "基奈半岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_AFOGNAK": {
+      "en": "Afognak Island",
+      "zh": "阿福格纳克岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_ISLAND": {
+      "en": "Kodiak Island",
+      "zh": "科迪亚克岛"
+    },
+    "id::US_ZN_02_002__R__SPLIT_KODIAK__SPLIT_KODIAK_MAINLAND": {
+      "en": "Kodiak borough mainland coast",
+      "zh": "科迪亚克区大陆沿岸"
+    },
+    "id::US_ZN_02_002__R__SPLIT_LAKE_PENINSULA": {
+      "en": "Lake and Peninsula",
+      "zh": "湖泊与半岛"
+    },
+    "id::US_ZN_02_003__R__SPLIT_DENALI": {
+      "en": "Denali",
+      "zh": "迪纳利"
+    },
+    "id::US_ZN_02_003__R__SPLIT_MATANUSKA": {
+      "en": "Matanuska-Susitna",
+      "zh": "马塔努斯卡－苏西特纳"
+    },
+    "id::US_ZN_02_003__R__SPLIT_NOME__SPLIT_NOME_MAINLAND": {
+      "en": "Nome and Seward Peninsula",
+      "zh": "诺姆与苏厄德半岛"
+    },
+    "id::US_ZN_02_003__R__SPLIT_NOME__SPLIT_ST_LAWRENCE": {
+      "en": "Saint Lawrence Island",
+      "zh": "圣劳伦斯岛"
+    },
+    "id::US_ZN_02_003__R__SPLIT_NORTHWEST_ARCTIC": {
+      "en": "Northwest Arctic",
+      "zh": "西北北极"
+    },
+    "id::US_ZN_02_003__R__SPLIT_NORTH_SLOPE": {
+      "en": "North Slope",
+      "zh": "北坡"
+    },
+    "id::US_ZN_02_003__R__SPLIT_YUKON_KOYUKUK": {
+      "en": "Yukon-Koyukuk & Kusilvak",
+      "zh": "育空－科尤库克与库西尔瓦克"
+    },
+    "id::US_ZN_02_004__R__SPLIT_ANCHORAGE": {
+      "en": "Anchorage",
+      "zh": "安克雷奇"
+    },
+    "id::US_ZN_02_004__R__SPLIT_CHUGACH": {
+      "en": "Chugach",
+      "zh": "楚加奇"
+    },
+    "id::US_ZN_02_004__R__SPLIT_COPPER_RIVER": {
+      "en": "Copper River",
+      "zh": "科珀河"
+    },
+    "id::US_ZN_02_004__R__SPLIT_FAIRBANKS": {
+      "en": "Fairbanks North Star",
+      "zh": "费尔班克斯北星"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_ADMIRALTY": {
+      "en": "Admiralty Island",
+      "zh": "阿德默勒尔蒂岛"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_BARANOF": {
+      "en": "Baranof Island",
+      "zh": "巴拉诺夫岛"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_CHICHAGOF": {
+      "en": "Chichagof Island",
+      "zh": "奇恰戈夫岛"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_GLACIER_BAY": {
+      "en": "Glacier Bay and the northern coast",
+      "zh": "冰川湾与北岸"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SITKA_HOONAH__SPLIT_TRACY_ARM": {
+      "en": "Tracy Arm and mainland coast",
+      "zh": "特雷西峡湾与大陆沿岸"
+    },
+    "id::US_ZN_02_004__R__SPLIT_SOUTHEAST_FAIRBANKS": {
+      "en": "Southeast Fairbanks",
+      "zh": "东南费尔班克斯"
+    },
+    "id::US_ZN_02_004__R__SPLIT_YAKUTAT": {
+      "en": "Yakutat",
+      "zh": "亚库塔特"
+    },
+    "id::US_ZN_02_005__SPLIT_ALEUTIANS": {
+      "en": "Aleutian Islands",
+      "zh": "阿留申群岛"
+    },
+    "id::US_ZN_02_005__SPLIT_ATTU": {
+      "en": "Attu Island",
+      "zh": "阿图岛"
+    },
+    "id::US_ZN_02_005__SPLIT_PRIBILOF": {
+      "en": "Pribilof Islands",
+      "zh": "普里比洛夫群岛"
+    },
+    "id::US_ZN_02_006__SPLIT_KETCHIKAN_COAST": {
+      "en": "Ketchikan and mainland coast",
+      "zh": "凯奇坎与大陆沿岸"
+    },
+    "id::US_ZN_02_006__SPLIT_KUIU_KUPREANOF": {
+      "en": "Kuiu, Kupreanof and Mitkof",
+      "zh": "奎尤岛、库普雷阿诺夫岛和米特科夫岛"
+    },
+    "id::US_ZN_02_006__SPLIT_PRINCE_OF_WALES": {
+      "en": "Prince of Wales Island (Alaska)",
+      "zh": "威尔士亲王岛（阿拉斯加）"
     },
     "id::US_ZN_27_013__SPLIT_NORTH": {
       "en": "Ramsey County · North bank",
@@ -1356,6 +4984,14 @@
     "id::US_ZN_29_012__SPLIT_SOUTH": {
       "en": "St. Louis · South bank",
       "zh": "圣路易斯 · 南岸"
+    },
+    "id::VN_PRIMARY_GAP_6": {
+      "en": "Hải Phòng coastal island",
+      "zh": "海防沿海岛屿"
+    },
+    "id::YT_PRIMARY": {
+      "en": "Mayotte",
+      "zh": "马约特岛"
     }
   },
   "language": "zh",

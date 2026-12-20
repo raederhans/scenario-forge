@@ -4,22 +4,22 @@
   "contract_version": "2026-05-01.v1",
   "durations": {},
   "environment": {},
-  "feature_count": 12772,
+  "feature_count": 13498,
   "generated_at": "2026-09-27T13:55:57.885587+00:00",
   "input_sha": {
-    "capital_hints.json": "fceb18ac5a5fa9b333ad72093c3796bc7a8f400215fb76d3429ef4fc569f2da6",
-    "city_overrides.json": "6d33805bd3b50d9d6d0dcc4ca21257fc8415231ab0e309c0bfbd082b6002a375",
-    "cores.by_feature.json": "a82b50902aa916151c0c04c2c905208df50bd394e7cfdb9073db5f0e6b5f589e",
-    "countries.json": "693cb3bb2225dea57609b0c5c7cdacf5705b05eb862f3788ed560f35ce0868b6",
-    "geo_locale_patch.json": "3d1fef7f8b36c5f1d850976828c864e3ae1f78a5e9a14fbd39db314bb90477f0",
-    "owners.by_feature.json": "6ca615c7df885a384420b6040e4cd45ce54c77338feb455386a629866dec8b95",
-    "runtime_topology.topo.json": "c152a3bb74f94c7625f481c60a03bafc3aefb9146fd9ac71ccacaca7a2673939",
-    "special_zone_layers.json": "2dc725d3ccaa7453286f8381e6b4c151e53a7274e730ca6ce84eee17563080f0"
+    "capital_hints.json": "812b400987a2b735aacdbf85b754e0ae9e92ec6fa59a279a16a874e6425dfcc2",
+    "city_overrides.json": "501328b226ea87c91b864152ab16cc28e6e94e8854d6bf60d153e3c1e1ada4f2",
+    "cores.by_feature.json": "3f9e5ec214362243eb37248febe470b2b0458dfd937e6d9b440770d46e3b0aa4",
+    "countries.json": "2cfec5c8dff22e0518083c19b2978683f187311179908fbfe729e133c6b60933",
+    "geo_locale_patch.json": "23a92f49371ed8024334a781d8a12fc5b47a72093fadd05de80a8a90b7802a51",
+    "owners.by_feature.json": "9c5aab20fb1ba7b700b9576f8f2b8eb59998cbb5379f6749cf73c82c5e21f105",
+    "runtime_topology.topo.json": "aa7de85f431c51d1912e46504631b0722371420a744e315e6c772bf73c727fd5",
+    "special_zone_layers.json": "cc14c2cb0c77d6c1ddc085605a209b064676982964e81f496aafff0ccd9f239e"
   },
   "output_sha": {},
   "profile": "lightweight_base",
   "report_paths": {},
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "880ada7b4b22258d00adbc14ec48d82306456c1c8bdb9df8ad811e77d0ed34ea",
+  "snapshot_fingerprint": "0aa732bb73d9351bf245e0e488292f577af645955a182ea4d8b51f95c3393542",
   "water_count": 0
 }

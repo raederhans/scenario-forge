@@ -71,6 +71,7 @@ class TnoUnificationTest(unittest.TestCase):
             self.assertEqual(r[claim], self.territory(tag))
         self.assertTrue(r["kola"].isdisjoint(r["karelia"]))
         self.assertIn("RU_RAY_50074027B59329255842991", r["kola"])  # Petsamo
+        self.assertIn("ISLAND_NE_RUS_2333_7623cd0fccb3", r["kola"])  # Kildin Island
         self.assertIn("RU_RAY_50074027B13545966526097", r["karelia"])  # Vyborg
         self.assertEqual(r["kola"] | r["karelia"], self.territory("FIN") & r["ussr_1991"])
         self.assertEqual(r["urajio"], {"RU_MRG_79a4de3821cf__SPLIT_URAJIO"})
@@ -87,6 +88,16 @@ class TnoUnificationTest(unittest.TestCase):
         self.assertIn("TJK-366", r["ussr_1991"])  # Gorno-Badakhshan, held by Afghanistan
         self.assertIn("AZE-2422", r["ussr_1991"])  # Nakhchivan, held by Iran
         self.assertFalse(self.territory("MON", "MEN", "CHI", "KOR") & r["ussr_1991"])
+
+    def test_recovered_russian_islands_follow_geographic_source(self):
+        r = self.regions
+        islands = {
+            "ISLAND_NE_RUS_2321_3e898cab52e1",  # Yttygran
+            "ISLAND_NE_RUS_2603_71c05a966b18",  # Kolchak
+            "ISLAND_NE_RUS_2616_5312d0179c91",  # Matua
+        }
+        self.assertTrue(islands <= r["russia"] <= r["ussr_1991"])
+        self.assertIn("ISLAND_NE_RUS_2354_36c9e2d94154", r["moskowien"] & r["ussr_1991"])
 
 
 if __name__ == "__main__":

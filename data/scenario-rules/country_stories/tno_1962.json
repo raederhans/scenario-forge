@@ -163,6 +163,10 @@
     "PER": {
       "zh": "从南部油田到德黑兰的部委，一笔石油收入在到账之前就有了好几个去处。王宫想用它兴建现代工业，地方显贵关心灌溉和道路，外国公司则要求合同如期履行。沙阿想要亲自主持国家建设，就必须先争取支配这些收入的权力。",
       "en": "By the time revenues from the southern oilfields reach Tehran, several claims have already been laid on them. The palace wants modern industry, provincial patrons want irrigation and roads, and foreign firms expect their contracts honoured. The shah needs control of the proceeds to direct development himself."
+    },
+    "AAF": {
+      "zh": "在TNO的1962年开局，法属南部和南极领地由法兰西国管辖，行政中心设在凯尔盖朗群岛。这里的驻地承担通往南极洲的后勤任务，领地事务由咨询理事会负责。",
+      "en": "In TNO's 1962 opening, the French Southern and Antarctic Lands remain a dependency of the French State, with their administrative centre on Kerguelen. The islands support Antarctic logistics, and a consultative council governs the territory."
     }
   },
   "openingBios": {
@@ -257,6 +261,10 @@
     "VYT": {
       "zh": "弗拉基米尔·基里洛维奇出身罗曼诺夫家族的流亡支系，在维亚特卡以弗拉基米尔三世的名号复立君主制。白军把他视为能暂时维持团结的人选，要求政治改革的民众也盯着宫廷。是否同议会分享权力，是他迟早要回答的问题。",
       "en": "Vladimir Kirillovich came from an exiled branch of the Romanov family and restored the monarchy in Vyatka as Vladimir III. White officers see him as a figure who can hold them together for now. Citizens seeking reform are also watching the palace, and sooner or later he must decide whether to share authority with a parliament."
+    },
+    "AAF": {
+      "zh": "格扎维埃·里歇尔是TNO设定中的开局领地负责人，领导法属南部和南极领地咨询理事会。在现实历史中，他曾于1955年至1959年担任该领地首任高级行政长官。",
+      "en": "Xavier Richert heads the territory in TNO's opening and leads its consultative council. Historically, he was the territory's first senior administrator, serving from 1955 to 1959."
     }
   },
   "candidates": {

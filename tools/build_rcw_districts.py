@@ -102,8 +102,16 @@ def build_published_districts(directory):
     spec = read(SPEC)
     if spec["provinces"].keys() != ownership["provinces"].keys():
         raise ValueError("RCW province names no longer match the ownership source")
-    return build_districts(read(directory / "runtime_topology.topo.json"),
-                           read(directory / "owners.by_feature.json")["owners"], units, membership, spec)
+    from tools.repair_historical_parent_regions import (
+        RULE_PATH, append_rcw_geographic_parents, prepare_rcw_spec,
+    )
+
+    topology = read(directory / "runtime_topology.topo.json")
+    owners = read(directory / "owners.by_feature.json")["owners"]
+    repairs = read(RULE_PATH)[SCENARIO]
+    spec = prepare_rcw_spec(spec, owners, rules=repairs)
+    districts = build_districts(topology, owners, units, membership, spec)
+    return append_rcw_geographic_parents(districts, topology, owners, rules=repairs)
 
 
 def main():

@@ -1,0 +1,704 @@
+{
+  "scope": "BY_INT detached strips only. Polygon footprints are pinned by an interior point and geodesic area. No whole feature or tag changes.",
+  "basis": {
+    "hoi4": "Belarus ADM2 hybrid rebuilt with contiguous shell repair and a local shared edge. The receiving district supplies its opening tag.",
+    "rcw_1919": "Majority intersection with rcw.sources/units_1897.geojson, interpreted through rcw_1919.ownership.json. Match the receiving government and require a shared land edge."
+  },
+  "entries": [
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_LAHOYSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.57901691,
+        54.68602977
+      ],
+      "area_km2": 10.732346,
+      "evidence": "BY_HIST_POL_MINSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_LAHOYSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.52122628,
+        54.77079654
+      ],
+      "area_km2": 7.736529,
+      "evidence": "BY_HIST_POL_MINSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_LAHOYSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        27.3788032,
+        54.86887141
+      ],
+      "area_km2": 4.782831,
+      "evidence": "BY_HIST_POL_VITEBSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_LAHOYSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_MALADZYECHNA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.31644316,
+        54.91660697
+      ],
+      "area_km2": 2.763972,
+      "evidence": "BY_HIST_POL_MINSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_LAHOYSK",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.47376474,
+        54.95566333
+      ],
+      "area_km2": 1.87002,
+      "evidence": "BY_RAY_67162791B41761210959552"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_SLUTSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.34587974,
+        53.15907063
+      ],
+      "area_km2": 10.866722,
+      "evidence": "BY_HIST_POL_MINSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_SLUTSK",
+      "target": "BY_INT_BREST__SPLIT_NOWOGRODEK",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.51999461,
+        53.07005716
+      ],
+      "area_km2": 3.072286,
+      "evidence": "BY_INT_BREST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_SLUTSK",
+      "target": "BY_INT_BREST__SPLIT_NOWOGRODEK",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.5132015,
+        53.04710905
+      ],
+      "area_km2": 1.738378,
+      "evidence": "BY_INT_BREST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_DZYARZHYNSK",
+      "target": "BY_RAY_67162791B89656925241953",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.2795143,
+        53.86342662
+      ],
+      "area_km2": 11.027016,
+      "evidence": "BY_RAY_67162791B89656925241953"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_DZYARZHYNSK",
+      "target": "BY_HIST_POL_MINSK_WEST__SPLIT_STOWBTSY",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.56192732,
+        53.43333309
+      ],
+      "area_km2": 5.482533,
+      "evidence": "BY_HIST_POL_MINSK_WEST"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_MINSK__SPLIT_DZYARZHYNSK",
+      "target": "BY_INT_GRODNO__SPLIT_OSZMIANA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.64448952,
+        54.51389247
+      ],
+      "area_km2": 3.079749,
+      "evidence": "BY_INT_GRODNO"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.82761251,
+        55.28407059
+      ],
+      "area_km2": 151.328995,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.62244718,
+        55.63611197
+      ],
+      "area_km2": 31.424155,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        27.46687467,
+        55.80188453
+      ],
+      "area_km2": 30.353439,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        27.2988653,
+        54.95305957
+      ],
+      "area_km2": 14.771207,
+      "evidence": "BY_RAY_67162791B41761210959552"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        27.01936638,
+        55.28035695
+      ],
+      "area_km2": 12.372732,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.75132534,
+        55.68818712
+      ],
+      "area_km2": 10.890069,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B54270193950847",
+      "after_neris": "BY_INT_GRODNO__SPLIT_OSZMIANA",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.24969295,
+        54.95913501
+      ],
+      "area_km2": 6.106988,
+      "evidence": "BY_RAY_67162791B54270193950847"
+    },
+    {
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362",
+      "from": "BLR",
+      "to": "POL",
+      "anchor": [
+        26.95765833,
+        55.79572973
+      ],
+      "area_km2": 5.369953,
+      "evidence": "BY_RAY_67162791B18102707107362"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_BABRUYSK",
+      "target": "BY_INT_MINSK__SPLIT_SLUTSK",
+      "from": "POL",
+      "to": "POL",
+      "anchor": [
+        28.47547048,
+        52.69155273
+      ],
+      "area_km2": 0.272518,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_BYKHAW",
+      "target": "BY_INT_GOMEL__SPLIT_ZHLOBIN",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.0744062,
+        53.21635329
+      ],
+      "area_km2": 0.790472,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B58533541453403",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        32.41634845,
+        53.6340394
+      ],
+      "area_km2": 20.325258,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B58533541453403",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        32.30402561,
+        53.50016287
+      ],
+      "area_km2": 12.610584,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B14569635979911",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        32.24189707,
+        53.12956138
+      ],
+      "area_km2": 5.648974,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B11584975294724",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        32.62262623,
+        53.47586113
+      ],
+      "area_km2": 5.540268,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B10713618148259",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.21554157,
+        54.06083866
+      ],
+      "area_km2": 4.159535,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B10713618148259",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.26334835,
+        54.34985574
+      ],
+      "area_km2": 3.685189,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B52564132020414",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.6904569,
+        53.3988767
+      ],
+      "area_km2": 2.56291,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_INT_GOMEL__SPLIT_ZHLOBIN",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.13288633,
+        53.16080647
+      ],
+      "area_km2": 2.171787,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B52564132020414",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.73593736,
+        53.27276804
+      ],
+      "area_km2": 1.31992,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B52564132020414",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.37510787,
+        53.12956138
+      ],
+      "area_km2": 1.177239,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_MOGILEV__SPLIT_KRYCHAW",
+      "target": "BY_RAY_67162791B10713618148259",
+      "from": "POL",
+      "to": "RWF",
+      "anchor": [
+        31.31254741,
+        54.19276237
+      ],
+      "area_km2": 1.021831,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        26.82761251,
+        55.28407059
+      ],
+      "area_km2": 151.333497,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362__RCW_Kovno_governorate_Novoaleksandrovskii",
+      "from": "RWF",
+      "to": "LIT",
+      "anchor": [
+        26.62244718,
+        55.63611197
+      ],
+      "area_km2": 31.424155,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362__RCW_Vilna_governorate_Disnenskii",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.47800924,
+        55.80012747
+      ],
+      "area_km2": 30.359151,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.2988653,
+        54.95305957
+      ],
+      "area_km2": 14.771207,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.01936638,
+        55.28035695
+      ],
+      "area_km2": 12.372732,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362__RCW_Kovno_governorate_Novoaleksandrovskii",
+      "from": "RWF",
+      "to": "LIT",
+      "anchor": [
+        26.75132534,
+        55.68818712
+      ],
+      "area_km2": 10.890229,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B41761210959552",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        26.24969295,
+        54.95913501
+      ],
+      "area_km2": 6.106988,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B18102707107362__RCW_Kovno_governorate_Novoaleksandrovskii",
+      "from": "RWF",
+      "to": "LIT",
+      "anchor": [
+        26.95765833,
+        55.79572973
+      ],
+      "area_km2": 5.369953,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.50188764,
+        55.75903963
+      ],
+      "area_km2": 4.73378,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.38999042,
+        55.26565177
+      ],
+      "area_km2": 4.490595,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_RAY_67162791B82603429459213",
+      "from": "RWF",
+      "to": "RWF",
+      "anchor": [
+        28.32579554,
+        55.53282958
+      ],
+      "area_km2": 4.028095,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        27.27004409,
+        55.29484337
+      ],
+      "area_km2": 1.550007,
+      "evidence": "1897 districts"
+    },
+    {
+      "maps": [
+        "rcw_1919"
+      ],
+      "source": "BY_INT_VITEBSK__SPLIT_LEPEL",
+      "target": "BY_HIST_POL_VITEBSK_WEST__SPLIT_HLYBOKAYE",
+      "from": "RWF",
+      "to": "POL",
+      "anchor": [
+        28.29416794,
+        55.23114088
+      ],
+      "area_km2": 1.360344,
+      "evidence": "1897 districts"
+    }
+  ]
+}

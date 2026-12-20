@@ -22,6 +22,9 @@ REPUBLIC_PREFIXES = (
     "RU_", "UA_", "BY_", "MDA-", "EE0", "LV0", "LT0", "GEO-", "ARM-", "AZE-",
     "KAZ-", "KGZ-", "TKM-", "TJK-", "UZB-",
 )
+REPUBLIC_SOURCE_CODES = frozenset({
+    "RU", "UA", "BY", "MD", "EE", "LV", "LT", "GE", "AM", "AZ", "KZ", "KG", "TM", "TJ", "UZ",
+})
 
 
 def read(path: Path) -> dict:
@@ -91,7 +94,7 @@ def split_regions(rules, owners, countries, districts, buckets):
     return home, dict(groups)
 
 
-def claims(owners, districts):
+def claims(owners, districts, geographic_sources):
     by_tag = defaultdict(set)
     for fid, owner in owners.items():
         by_tag[owner].add(fid)
@@ -99,7 +102,11 @@ def claims(owners, districts):
     # State 148 also covers Finnish Lapland. Limit both claims to the parcels
     # from the Russian base map to avoid transferring mainland Finland.
     northern = districts["FIN"]["districts"]
-    frontier = {fid for fid in by_tag["FIN"] if fid.startswith("RU_")}
+    # Recovered islands have stable source-neutral IDs. Their explicit
+    # geographic source still identifies the Russian base-map territory.
+    russian_source = {fid for fid in owners
+                      if fid.startswith("RU_") or geographic_sources.get(fid) == "RU"}
+    frontier = by_tag["FIN"] & russian_source
     kola = frontier.intersection(
         northern["state_1359"]["feature_ids"] + northern["state_148"]["feature_ids"]
     )
@@ -107,8 +114,8 @@ def claims(owners, districts):
     japan = districts["JAP"]["districts"]
     urajio = set(japan["urajio"]["feature_ids"])
     islands = {fid for key in ("karafuto", "hokkaido_chishima")
-               for fid in japan[key]["feature_ids"] if fid.startswith("RU_")}
-    if islands & urajio or islands | urajio != {fid for fid in by_tag["JAP"] if fid.startswith("RU_")}:
+               for fid in japan[key]["feature_ids"] if fid in russian_source}
+    if islands & urajio or islands | urajio != by_tag["JAP"] & russian_source:
         raise ValueError("Review the Japanese port and island claims")
     return {
         "moskowien": by_tag["RKM"],
@@ -116,11 +123,12 @@ def claims(owners, districts):
         "karelia": frontier - kola,
         "kola": kola,
         "amur_frontier": set(amur),
-        "outer_manchuria": {fid for fid in by_tag["MAN"] if fid.startswith("RU_")},
+        "outer_manchuria": by_tag["MAN"] & russian_source,
         "urajio": urajio,
         "sakhalin_kurils": islands,
         "kazakhstan": by_tag["KAZ"],
-        "ussr_1991": {fid for fid in owners if fid.startswith(REPUBLIC_PREFIXES)},
+        "ussr_1991": {fid for fid in owners if fid.startswith(REPUBLIC_PREFIXES)
+                      or geographic_sources.get(fid) in REPUBLIC_SOURCE_CODES},
     }
 
 
@@ -130,10 +138,15 @@ def build() -> dict:
     countries = read(SCENARIO / "countries.json")["countries"]
     districts = read(SCENARIO / "district_groups.manual.json")["tags"]
     buckets = read(SCENARIO / "strategic_values.by_feature.json")["bucket_by_feature"]
+    geographic_sources = {
+        row["properties"]["id"]: row["properties"]["source_geo_iso2"]
+        for row in read(SCENARIO / "runtime_topology.topo.json")["objects"]["political"]["geometries"]
+        if row["properties"].get("source_geo_iso2")
+    }
     home, groups = split_regions(rules, owners, countries, districts, buckets)
     for key, spec in rules["unions"].items():
         groups[key] = set().union(*(groups[member] for member in spec["members"]))
-    groups.update(claims(owners, districts))
+    groups.update(claims(owners, districts, geographic_sources))
     if not groups["amur_frontier"] < groups["outer_manchuria"]:
         raise ValueError("Amur frontier must be a proper subset of Outer Manchuria")
 

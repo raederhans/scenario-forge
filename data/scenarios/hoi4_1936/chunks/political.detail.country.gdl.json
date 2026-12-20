@@ -12,7 +12,9 @@
         "legacy_name": "",
         "anchor_county_name": "",
         "detail_tier": "primary_gap",
-        "__source": "primary_gap"
+        "__source": "primary_gap",
+        "name_en": "Guadeloupe",
+        "name_zh": "瓜德罗普"
       },
       "geometry": {
         "type": "MultiPolygon",

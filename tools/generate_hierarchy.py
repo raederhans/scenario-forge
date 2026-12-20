@@ -712,7 +712,6 @@ def build_russia_groups_hybrid(adm2_path: Path, adm1_path: Path):
     if "shapeID" not in adm2.columns:
         raise ValueError("RU ADM2 missing shapeID column.")
     adm2 = ensure_crs(adm2)
-    centroids = centroid_points(adm2)
 
     adm1 = gpd.read_file(adm1_path)
     adm1 = ensure_crs(adm1)
@@ -723,27 +722,35 @@ def build_russia_groups_hybrid(adm2_path: Path, adm1_path: Path):
     if not name_col:
         raise ValueError("RU ADM1 missing name columns.")
 
+    # Equal-area overlap remains correct for districts spanning the
+    # antimeridian, where a Web Mercator centroid can lie on the other side
+    # of Russia. ISO federal-subject codes disambiguate the two Altai regions.
+    iso_subject = pick_column(adm1_country.columns, ["iso_3166_2", "ISO_3166_2"])
+    if iso_subject:
+        for code, name in {"RU-ALT": "Altai Krai", "RU-AL": "Altai Republic",
+                           "RU-CHU": "Chukotka Autonomous Okrug"}.items():
+            adm1_country.loc[adm1_country[iso_subject] == code, name_col] = name
     adm1_country = adm1_country[[name_col, "geometry"]].copy()
-    joined = gpd.sjoin(centroids, adm1_country, how="left", predicate="within")
-
-    if joined[name_col].isna().any():
-        try:
-            missing = joined[name_col].isna()
-            nearest = nearest_join_projected(
-                centroids.loc[missing].copy(),
-                adm1_country,
-                distance_col="distance",
-            )
-            joined.loc[missing, name_col] = nearest[name_col].values
-        except Exception:
-            pass
+    names = largest_overlap_names(adm2, adm1_country, name_col)
+    joined = adm2.copy()
+    joined[name_col] = joined.index.to_series().map(names)
+    # Source coastlines sometimes disagree on islets. For zero overlap, use
+    # a point on the actual geometry and accept only a nearby source region.
+    missing = joined[name_col].isna()
+    if missing.any():
+        representative = ensure_crs(adm2.loc[missing].copy()).to_crs("EPSG:6933")
+        representative["geometry"] = representative.geometry.representative_point()
+        nearest = gpd.sjoin_nearest(representative, adm1_country.to_crs("EPSG:6933"),
+                                   how="left", max_distance=50_000, distance_col="distance")
+        nearest = nearest.sort_values("distance").loc[lambda frame: ~frame.index.duplicated()]
+        joined.loc[missing, name_col] = nearest[name_col].reindex(joined.index[missing])
 
     groups = defaultdict(list)
     labels = {}
 
     for _, row in joined.iterrows():
         region = row.get(name_col)
-        if not region or str(region).strip() == "":
+        if not isinstance(region, str) or not region.strip():
             continue
         group_id = f"RU_{slugify(region)}"
         child_id = f"RU_RAY_{row['shapeID']}"
@@ -1152,6 +1159,8 @@ def main():
         "country_groups": country_groups,
     }
     from map_builder.quick_fill_hierarchy import build_quick_fill_metadata, load_crosswalk, load_feature_merge_members
+    from map_builder.quick_fill_supplements import repair_shared_parents
+    repair_shared_parents(output)
     if authoritative_path is not None:
         authoritative_topology = json.loads(authoritative_path.read_text(encoding="utf-8"))
         properties = [row.get("properties", {}) for row in authoritative_topology.get("objects", {}).get("political", {}).get("geometries", [])]

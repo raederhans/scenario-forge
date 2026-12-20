@@ -1,11 +1,53 @@
 {
   "color_source": {
     "inherited": {
+      "AI": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
+      "AS": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "US",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "USA"
+      },
+      "AW": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "NL",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "HOL"
+      },
       "AX": {
         "file": "common/countries/colors.txt",
         "from_iso2": "FI",
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
         "tag": "FIN"
+      },
+      "BL": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "FR",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "FRA"
+      },
+      "BM": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
+      "CK": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "NZ",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "NZL"
+      },
+      "CW": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "NL",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "HOL"
       },
       "FK": {
         "file": "common/countries/colors.txt",
@@ -49,6 +91,12 @@
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
         "tag": "ENG"
       },
+      "GU": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "US",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "USA"
+      },
       "HM": {
         "file": "common/countries/colors.txt",
         "from_iso2": "AU",
@@ -73,7 +121,49 @@
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
         "tag": "ENG"
       },
+      "KY": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
+      "MF": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "FR",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "FRA"
+      },
+      "MP": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "US",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "USA"
+      },
       "MQ": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "FR",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "FRA"
+      },
+      "MS": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
+      "NC": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "FR",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "FRA"
+      },
+      "NU": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "NZ",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "NZL"
+      },
+      "PF": {
         "file": "common/countries/colors.txt",
         "from_iso2": "FR",
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
@@ -97,7 +187,37 @@
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
         "tag": "ENG"
       },
+      "SX": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "NL",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "HOL"
+      },
+      "TC": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
       "TF": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "FR",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "FRA"
+      },
+      "VG": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "GB",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "ENG"
+      },
+      "VI": {
+        "file": "common/countries/colors.txt",
+        "from_iso2": "US",
+        "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
+        "tag": "USA"
+      },
+      "WF": {
         "file": "common/countries/colors.txt",
         "from_iso2": "FR",
         "policy": "Color reference only; the territory keeps its canonical ISO2 identity.",
@@ -788,21 +908,39 @@
     "policy": "Explicit TFR map colors; colors.txt overrides country-file color. Territories without a direct tag may reference the recorded parent color without changing identity; other entities retain defaults. Antarctica uses a neutral ice color.",
     "unmatched": [
       "AD",
+      "AG",
       "AQ",
+      "BB",
       "BH",
       "BS",
+      "DM",
+      "FJ",
+      "FM",
+      "GD",
+      "KI",
+      "KN",
+      "LC",
       "LI",
       "LS",
       "MC",
+      "MH",
       "MO",
       "MV",
+      "NR",
+      "PW",
+      "SB",
       "SC",
       "SM",
       "ST",
       "SZ",
       "TL",
+      "TO",
       "TT",
-      "VA"
+      "TV",
+      "VA",
+      "VC",
+      "VU",
+      "WS"
     ],
     "version": "1.0.9.1c",
     "workshop_id": "3350890356"
@@ -855,12 +993,12 @@
       "color_hex": "#585bb1",
       "continent_id": "continent_asia",
       "continent_label": "Asia",
-      "controller_feature_count": 1,
+      "controller_feature_count": 5,
       "display_name": "Aceh Special Region",
       "display_name_en": "Aceh Special Region",
       "display_name_zh": "亚齐特别地区",
       "entry_kind": "scenario_subject",
-      "feature_count": 1,
+      "feature_count": 5,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -975,7 +1113,7 @@
       "continent_label": "Asia",
       "display_name": "United Arab Emirates",
       "entry_kind": "",
-      "feature_count": 10,
+      "feature_count": 11,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -1034,6 +1172,74 @@
       "subregion_label": "Southern Asia",
       "synthetic_owner": false,
       "tag": "AF"
+    },
+    "AG": {
+      "base_iso2": "AG",
+      "capital_state_id": null,
+      "color_hex": "#e15870",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Antigua and Barbuda",
+      "entry_kind": "",
+      "feature_count": 7,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "AG",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "AG",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "AG"
+    },
+    "AI": {
+      "base_iso2": "AI",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Anguilla",
+      "entry_kind": "",
+      "feature_count": 14,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "AI",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "AI",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "AI"
     },
     "AJK": {
       "base_iso2": "PK",
@@ -1229,7 +1435,7 @@
       "continent_label": "Antarctica",
       "display_name": "Antarctica",
       "entry_kind": "",
-      "feature_count": 11,
+      "feature_count": 39,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -1330,6 +1536,40 @@
       "synthetic_owner": false,
       "tag": "ARK"
     },
+    "AS": {
+      "base_iso2": "AS",
+      "capital_state_id": null,
+      "color_hex": "#4782af",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "American Samoa",
+      "entry_kind": "",
+      "feature_count": 2,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "AS",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "AS",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "AS"
+    },
     "AT": {
       "base_iso2": "AT",
       "capital_state_id": null,
@@ -1372,7 +1612,7 @@
       "continent_label": "Oceania",
       "display_name": "Australia",
       "entry_kind": "",
-      "feature_count": 12,
+      "feature_count": 61,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -1397,6 +1637,40 @@
       "subregion_label": "Australia and New Zealand",
       "synthetic_owner": false,
       "tag": "AU"
+    },
+    "AW": {
+      "base_iso2": "AW",
+      "capital_state_id": null,
+      "color_hex": "#d4893f",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Aruba",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "AW",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "AW",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "AW"
     },
     "AX": {
       "base_iso2": "AX",
@@ -1631,6 +1905,40 @@
       "synthetic_owner": false,
       "tag": "BAS"
     },
+    "BB": {
+      "base_iso2": "BB",
+      "capital_state_id": null,
+      "color_hex": "#647daf",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Barbados",
+      "entry_kind": "",
+      "feature_count": 11,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "BB",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "BB",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "BB"
+    },
     "BD": {
       "base_iso2": "BD",
       "capital_state_id": null,
@@ -1639,7 +1947,7 @@
       "continent_label": "Asia",
       "display_name": "Bangladesh",
       "entry_kind": "",
-      "feature_count": 7,
+      "feature_count": 9,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -1773,12 +2081,12 @@
       "color_hex": "#7d2d1c",
       "continent_id": "continent_oceania",
       "continent_label": "Oceania",
-      "controller_feature_count": 1,
+      "controller_feature_count": 2,
       "display_name": "Autonomous Region of Bougainville",
       "display_name_en": "Autonomous Region of Bougainville",
       "display_name_zh": "布干维尔自治区",
       "entry_kind": "scenario_subject",
-      "feature_count": 1,
+      "feature_count": 2,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -1911,6 +2219,74 @@
       "synthetic_owner": false,
       "tag": "BJ"
     },
+    "BL": {
+      "base_iso2": "BL",
+      "capital_state_id": null,
+      "color_hex": "#3b508c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Saint Barthélemy",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "BL",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "BL",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "BL"
+    },
+    "BM": {
+      "base_iso2": "BM",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Bermuda",
+      "entry_kind": "",
+      "feature_count": 11,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "BM",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "BM",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_northern_america",
+      "subregion_label": "Northern America",
+      "synthetic_owner": false,
+      "tag": "BM"
+    },
     "BN": {
       "base_iso2": "BN",
       "capital_state_id": null,
@@ -1987,7 +2363,7 @@
       "continent_label": "South America",
       "display_name": "Brazil",
       "entry_kind": "",
-      "feature_count": 27,
+      "feature_count": 58,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2021,7 +2397,7 @@
       "continent_label": "North America",
       "display_name": "The Bahamas",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 2,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2275,7 +2651,7 @@
       "continent_label": "North America",
       "display_name": "Canada",
       "entry_kind": "",
-      "feature_count": 217,
+      "feature_count": 259,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2640,6 +3016,40 @@
       "synthetic_owner": false,
       "tag": "CI"
     },
+    "CK": {
+      "base_iso2": "CK",
+      "capital_state_id": null,
+      "color_hex": "#9882bf",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Cook Islands",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "CK",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "CK",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "CK"
+    },
     "CL": {
       "base_iso2": "CL",
       "capital_state_id": null,
@@ -2648,7 +3058,7 @@
       "continent_label": "South America",
       "display_name": "Chile",
       "entry_kind": "",
-      "feature_count": 16,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2716,7 +3126,7 @@
       "continent_label": "Asia",
       "display_name": "China",
       "entry_kind": "",
-      "feature_count": 2173,
+      "feature_count": 2181,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2750,7 +3160,7 @@
       "continent_label": "South America",
       "display_name": "Colombia",
       "entry_kind": "",
-      "feature_count": 34,
+      "feature_count": 36,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2860,7 +3270,7 @@
       "continent_label": "North America",
       "display_name": "Cuba",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 16,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -2919,6 +3329,40 @@
       "subregion_label": "Western Africa",
       "synthetic_owner": false,
       "tag": "CV"
+    },
+    "CW": {
+      "base_iso2": "CW",
+      "capital_state_id": null,
+      "color_hex": "#d4893f",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Curaçao",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "CW",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "CW",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "CW"
     },
     "CY": {
       "base_iso2": "CY",
@@ -2994,12 +3438,12 @@
       "color_hex": "#366138",
       "continent_id": "continent_europe",
       "continent_label": "Europe",
-      "controller_feature_count": 124,
+      "controller_feature_count": 125,
       "display_name": "Republic of Dagestan",
       "display_name_en": "Republic of Dagestan",
       "display_name_zh": "达吉斯坦共和国",
       "entry_kind": "scenario_subject",
-      "feature_count": 124,
+      "feature_count": 125,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -3132,6 +3576,40 @@
       "synthetic_owner": false,
       "tag": "DK"
     },
+    "DM": {
+      "base_iso2": "DM",
+      "capital_state_id": null,
+      "color_hex": "#277446",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Dominica",
+      "entry_kind": "",
+      "feature_count": 10,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "DM",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "DM",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "DM"
+    },
     "DO": {
       "base_iso2": "DO",
       "capital_state_id": null,
@@ -3208,7 +3686,7 @@
       "continent_label": "South America",
       "display_name": "Ecuador",
       "entry_kind": "",
-      "feature_count": 24,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3276,7 +3754,7 @@
       "continent_label": "Africa",
       "display_name": "Egypt",
       "entry_kind": "",
-      "feature_count": 26,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3520,6 +3998,40 @@
       "synthetic_owner": false,
       "tag": "FI"
     },
+    "FJ": {
+      "base_iso2": "FJ",
+      "capital_state_id": null,
+      "color_hex": "#7f9edc",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Fiji",
+      "entry_kind": "",
+      "feature_count": 4,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "FJ",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "FJ",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_melanesia",
+      "subregion_label": "Melanesia",
+      "synthetic_owner": false,
+      "tag": "FJ"
+    },
     "FK": {
       "base_iso2": "FK",
       "capital_state_id": null,
@@ -3528,7 +4040,7 @@
       "continent_label": "South America",
       "display_name": "Falkland Islands",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 5,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3595,6 +4107,40 @@
       "subregion_label": "Western Europe",
       "synthetic_owner": false,
       "tag": "FLA"
+    },
+    "FM": {
+      "base_iso2": "FM",
+      "capital_state_id": null,
+      "color_hex": "#585bb1",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Federated States of Micronesia",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "FM",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "FM",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "FM"
     },
     "FO": {
       "base_iso2": "FO",
@@ -3755,7 +4301,7 @@
       "continent_label": "Europe",
       "display_name": "United Kingdom",
       "entry_kind": "",
-      "feature_count": 146,
+      "feature_count": 148,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -3823,6 +4369,40 @@
       "synthetic_owner": false,
       "tag": "GBT"
     },
+    "GD": {
+      "base_iso2": "GD",
+      "capital_state_id": null,
+      "color_hex": "#fa6455",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Grenada",
+      "entry_kind": "",
+      "feature_count": 6,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "GD",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "GD",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "GD"
+    },
     "GE": {
       "base_iso2": "GE",
       "capital_state_id": null,
@@ -3861,8 +4441,8 @@
       "base_iso2": "GF",
       "capital_state_id": null,
       "color_hex": "#3b508c",
-      "continent_id": "continent_unclassified",
-      "continent_label": "Unclassified",
+      "continent_id": "continent_south_america",
+      "continent_label": "South America",
       "display_name": "French Guiana",
       "entry_kind": "",
       "feature_count": 1,
@@ -3886,8 +4466,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_south_america",
+      "subregion_label": "South America",
       "synthetic_owner": false,
       "tag": "GF"
     },
@@ -3967,7 +4547,7 @@
       "continent_label": "North America",
       "display_name": "Greenland",
       "entry_kind": "scenario_subject",
-      "feature_count": 1,
+      "feature_count": 25,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4072,8 +4652,8 @@
       "base_iso2": "GP",
       "capital_state_id": null,
       "color_hex": "#3b508c",
-      "continent_id": "continent_unclassified",
-      "continent_label": "Unclassified",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
       "display_name": "Guadeloupe",
       "entry_kind": "",
       "feature_count": 1,
@@ -4097,8 +4677,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
       "synthetic_owner": false,
       "tag": "GP"
     },
@@ -4174,11 +4754,11 @@
       "base_iso2": "GS",
       "capital_state_id": null,
       "color_hex": "#b9364c",
-      "continent_id": "continent_other",
-      "continent_label": "Other",
+      "continent_id": "continent_south_america",
+      "continent_label": "South America",
       "display_name": "South Georgia and the Islands",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 2,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4199,8 +4779,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_south_america",
+      "subregion_label": "South America",
       "synthetic_owner": false,
       "tag": "GS"
     },
@@ -4238,6 +4818,40 @@
       "synthetic_owner": false,
       "tag": "GT"
     },
+    "GU": {
+      "base_iso2": "GU",
+      "capital_state_id": null,
+      "color_hex": "#4782af",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Guam",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "GU",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "GU",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "GU"
+    },
     "GW": {
       "base_iso2": "GW",
       "capital_state_id": null,
@@ -4246,7 +4860,7 @@
       "continent_label": "Africa",
       "display_name": "Guinea-Bissau",
       "entry_kind": "",
-      "feature_count": 9,
+      "feature_count": 10,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4351,8 +4965,8 @@
       "base_iso2": "HM",
       "capital_state_id": null,
       "color_hex": "#589048",
-      "continent_id": "continent_africa",
-      "continent_label": "Africa",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
       "display_name": "Heard Island and McDonald Islands",
       "entry_kind": "",
       "feature_count": 1,
@@ -4376,8 +4990,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_australia_and_new_zealand",
+      "subregion_label": "Australia and New Zealand",
       "synthetic_owner": false,
       "tag": "HM"
     },
@@ -4421,12 +5035,12 @@
       "color_hex": "#6fa04a",
       "continent_id": "continent_asia",
       "continent_label": "Asia",
-      "controller_feature_count": 12,
+      "controller_feature_count": 13,
       "display_name": "Supreme Political Council (Houthis)",
       "display_name_en": "Supreme Political Council (Houthis)",
       "display_name_zh": "也门最高政治委员会（胡塞武装）",
       "entry_kind": "",
-      "feature_count": 12,
+      "feature_count": 13,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -4566,7 +5180,7 @@
       "continent_label": "Asia",
       "display_name": "Indonesia",
       "entry_kind": "",
-      "feature_count": 33,
+      "feature_count": 103,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4705,7 +5319,7 @@
       "continent_label": "Asia",
       "display_name": "India",
       "entry_kind": "",
-      "feature_count": 359,
+      "feature_count": 360,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4802,8 +5416,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_eastern_africa",
+      "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "IO"
     },
@@ -4849,7 +5463,7 @@
       "continent_label": "Asia",
       "display_name": "Iran",
       "entry_kind": "",
-      "feature_count": 31,
+      "feature_count": 32,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -4917,7 +5531,7 @@
       "continent_label": "Europe",
       "display_name": "Italy",
       "entry_kind": "",
-      "feature_count": 108,
+      "feature_count": 109,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -5095,7 +5709,7 @@
       "continent_label": "Asia",
       "display_name": "Japan",
       "entry_kind": "",
-      "feature_count": 49,
+      "feature_count": 64,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -5265,6 +5879,40 @@
       "synthetic_owner": false,
       "tag": "KH"
     },
+    "KI": {
+      "base_iso2": "KI",
+      "capital_state_id": null,
+      "color_hex": "#c46946",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Kiribati",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "KI",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "KI",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "KI"
+    },
     "KIO": {
       "base_iso2": "MM",
       "capital_state_id": null,
@@ -5339,6 +5987,40 @@
       "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "KM"
+    },
+    "KN": {
+      "base_iso2": "KN",
+      "capital_state_id": null,
+      "color_hex": "#679b4b",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Saint Kitts and Nevis",
+      "entry_kind": "",
+      "feature_count": 14,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "KN",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "KN",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "KN"
     },
     "KOK": {
       "base_iso2": "MM",
@@ -5423,7 +6105,7 @@
       "continent_label": "Asia",
       "display_name": "South Korea",
       "entry_kind": "",
-      "feature_count": 18,
+      "feature_count": 21,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -5524,6 +6206,40 @@
       "subregion_label": "Western Asia",
       "synthetic_owner": false,
       "tag": "KW"
+    },
+    "KY": {
+      "base_iso2": "KY",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Cayman Islands",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "KY",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "KY",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "KY"
     },
     "KZ": {
       "base_iso2": "KZ",
@@ -5627,6 +6343,40 @@
       "synthetic_owner": false,
       "tag": "LB"
     },
+    "LC": {
+      "base_iso2": "LC",
+      "capital_state_id": null,
+      "color_hex": "#835dc8",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Saint Lucia",
+      "entry_kind": "",
+      "feature_count": 11,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "LC",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "LC",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "LC"
+    },
     "LDK": {
       "base_iso2": "IN",
       "capital_state_id": null,
@@ -5711,7 +6461,7 @@
       "continent_label": "Asia",
       "display_name": "Sri Lanka",
       "entry_kind": "",
-      "feature_count": 25,
+      "feature_count": 26,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6159,6 +6909,40 @@
       "synthetic_owner": false,
       "tag": "ME"
     },
+    "MF": {
+      "base_iso2": "MF",
+      "capital_state_id": null,
+      "color_hex": "#3b508c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Saint Martin",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "MF",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "MF",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "MF"
+    },
     "MG": {
       "base_iso2": "MG",
       "capital_state_id": null,
@@ -6192,6 +6976,40 @@
       "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "MG"
+    },
+    "MH": {
+      "base_iso2": "MH",
+      "capital_state_id": null,
+      "color_hex": "#689853",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Marshall Islands",
+      "entry_kind": "",
+      "feature_count": 2,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "MH",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "MH",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "MH"
     },
     "MK": {
       "base_iso2": "MK",
@@ -6235,7 +7053,7 @@
       "continent_label": "Africa",
       "display_name": "Mali",
       "entry_kind": "",
-      "feature_count": 9,
+      "feature_count": 11,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6305,7 +7123,7 @@
       "continent_label": "Asia",
       "display_name": "Mongolia",
       "entry_kind": "",
-      "feature_count": 22,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6372,12 +7190,46 @@
       "synthetic_owner": false,
       "tag": "MO"
     },
+    "MP": {
+      "base_iso2": "MP",
+      "capital_state_id": null,
+      "color_hex": "#4782af",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Northern Mariana Islands",
+      "entry_kind": "",
+      "feature_count": 4,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "MP",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "MP",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "MP"
+    },
     "MQ": {
       "base_iso2": "MQ",
       "capital_state_id": null,
       "color_hex": "#3b508c",
-      "continent_id": "continent_unclassified",
-      "continent_label": "Unclassified",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
       "display_name": "Martinique",
       "entry_kind": "",
       "feature_count": 1,
@@ -6401,8 +7253,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
       "synthetic_owner": false,
       "tag": "MQ"
     },
@@ -6439,6 +7291,40 @@
       "subregion_label": "Western Africa",
       "synthetic_owner": false,
       "tag": "MR"
+    },
+    "MS": {
+      "base_iso2": "MS",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Montserrat",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "MS",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "MS",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "MS"
     },
     "MT": {
       "base_iso2": "MT",
@@ -6482,7 +7368,7 @@
       "continent_label": "Africa",
       "display_name": "Mauritius",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 2,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6584,7 +7470,7 @@
       "continent_label": "North America",
       "display_name": "Mexico",
       "entry_kind": "",
-      "feature_count": 300,
+      "feature_count": 310,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6618,7 +7504,7 @@
       "continent_label": "Asia",
       "display_name": "Malaysia",
       "entry_kind": "",
-      "feature_count": 16,
+      "feature_count": 17,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -6754,6 +7640,40 @@
       "synthetic_owner": false,
       "tag": "NAG"
     },
+    "NC": {
+      "base_iso2": "NC",
+      "capital_state_id": null,
+      "color_hex": "#3b508c",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "New Caledonia",
+      "entry_kind": "",
+      "feature_count": 5,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "NC",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "NC",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_melanesia",
+      "subregion_label": "Melanesia",
+      "synthetic_owner": false,
+      "tag": "NC"
+    },
     "NCY": {
       "base_iso2": "CY",
       "capital_state_id": null,
@@ -6803,7 +7723,7 @@
       "continent_label": "Africa",
       "display_name": "Niger",
       "entry_kind": "",
-      "feature_count": 8,
+      "feature_count": 13,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7025,7 +7945,7 @@
       "continent_label": "Europe",
       "display_name": "Norway",
       "entry_kind": "",
-      "feature_count": 21,
+      "feature_count": 25,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7085,18 +8005,86 @@
       "synthetic_owner": false,
       "tag": "NP"
     },
+    "NR": {
+      "base_iso2": "NR",
+      "capital_state_id": null,
+      "color_hex": "#406392",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Nauru",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "NR",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "NR",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "NR"
+    },
+    "NU": {
+      "base_iso2": "NU",
+      "capital_state_id": null,
+      "color_hex": "#9882bf",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Niue",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "NU",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "NU",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "NU"
+    },
     "NUN": {
       "base_iso2": "CA",
       "capital_state_id": null,
       "color_hex": "#773027",
       "continent_id": "continent_north_america",
       "continent_label": "North America",
-      "controller_feature_count": 1,
+      "controller_feature_count": 89,
       "display_name": "Government of Nunavut",
       "display_name_en": "Government of Nunavut",
       "display_name_zh": "努纳武特地区政府",
       "entry_kind": "scenario_subject",
-      "feature_count": 1,
+      "feature_count": 89,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -7135,7 +8123,7 @@
       "continent_label": "Oceania",
       "display_name": "New Zealand",
       "entry_kind": "",
-      "feature_count": 19,
+      "feature_count": 22,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7169,7 +8157,7 @@
       "continent_label": "Asia",
       "display_name": "Oman",
       "entry_kind": "",
-      "feature_count": 11,
+      "feature_count": 12,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7263,6 +8251,40 @@
       "synthetic_owner": false,
       "tag": "PE"
     },
+    "PF": {
+      "base_iso2": "PF",
+      "capital_state_id": null,
+      "color_hex": "#3b508c",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "French Polynesia",
+      "entry_kind": "",
+      "feature_count": 4,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "PF",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "PF",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "PF"
+    },
     "PG": {
       "base_iso2": "PG",
       "capital_state_id": null,
@@ -7271,7 +8293,7 @@
       "continent_label": "Oceania",
       "display_name": "Papua New Guinea",
       "entry_kind": "",
-      "feature_count": 19,
+      "feature_count": 28,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7305,7 +8327,7 @@
       "continent_label": "Asia",
       "display_name": "Philippines",
       "entry_kind": "",
-      "feature_count": 112,
+      "feature_count": 126,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7597,7 +8619,7 @@
       "continent_label": "Europe",
       "display_name": "Portugal",
       "entry_kind": "",
-      "feature_count": 31,
+      "feature_count": 32,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7622,6 +8644,40 @@
       "subregion_label": "Southern Europe",
       "synthetic_owner": false,
       "tag": "PT"
+    },
+    "PW": {
+      "base_iso2": "PW",
+      "capital_state_id": null,
+      "color_hex": "#d4a44a",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Palau",
+      "entry_kind": "",
+      "feature_count": 11,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "PW",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "PW",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_micronesia",
+      "subregion_label": "Micronesia",
+      "synthetic_owner": false,
+      "tag": "PW"
     },
     "PY": {
       "base_iso2": "PY",
@@ -7697,12 +8753,12 @@
       "color_hex": "#773027",
       "continent_id": "continent_north_america",
       "continent_label": "North America",
-      "controller_feature_count": 62,
+      "controller_feature_count": 66,
       "display_name": "Quebec",
       "display_name_en": "Quebec",
       "display_name_zh": "魁北克",
       "entry_kind": "scenario_subject",
-      "feature_count": 62,
+      "feature_count": 66,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -7737,8 +8793,8 @@
       "base_iso2": "RE",
       "capital_state_id": null,
       "color_hex": "#3b508c",
-      "continent_id": "continent_unclassified",
-      "continent_label": "Unclassified",
+      "continent_id": "continent_africa",
+      "continent_label": "Africa",
       "display_name": "Reunion",
       "entry_kind": "",
       "feature_count": 1,
@@ -7762,8 +8818,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_eastern_africa",
+      "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "RE"
     },
@@ -7884,7 +8940,7 @@
       "continent_label": "Europe",
       "display_name": "Russia",
       "entry_kind": "",
-      "feature_count": 2793,
+      "feature_count": 2792,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -7990,12 +9046,12 @@
       "color_hex": "#366138",
       "continent_id": "continent_europe",
       "continent_label": "Europe",
-      "controller_feature_count": 326,
+      "controller_feature_count": 330,
       "display_name": "Sakha Republic (Yakutia)",
       "display_name_en": "Sakha Republic (Yakutia)",
       "display_name_zh": "萨哈（雅库特）共和国",
       "entry_kind": "scenario_subject",
-      "feature_count": 326,
+      "feature_count": 330,
       "featured": false,
       "historical_fidelity": "extended",
       "historical_fidelity_summary": [
@@ -8026,6 +9082,40 @@
       "synthetic_owner": false,
       "tag": "SAK"
     },
+    "SB": {
+      "base_iso2": "SB",
+      "capital_state_id": null,
+      "color_hex": "#508750",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Solomon Islands",
+      "entry_kind": "",
+      "feature_count": 15,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "SB",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "SB",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_melanesia",
+      "subregion_label": "Melanesia",
+      "synthetic_owner": false,
+      "tag": "SB"
+    },
     "SC": {
       "base_iso2": "SC",
       "capital_state_id": null,
@@ -8034,7 +9124,7 @@
       "continent_label": "Africa",
       "display_name": "Seychelles",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 2,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -8187,7 +9277,7 @@
       "continent_label": "Europe",
       "display_name": "Sweden",
       "entry_kind": "",
-      "feature_count": 21,
+      "feature_count": 22,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -8255,7 +9345,7 @@
       "continent_label": "Africa",
       "display_name": "Saint Helena",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 4,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -8909,6 +9999,40 @@
       "synthetic_owner": false,
       "tag": "SWD"
     },
+    "SX": {
+      "base_iso2": "SX",
+      "capital_state_id": null,
+      "color_hex": "#d4893f",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Sint Maarten",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "SX",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "SX",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "SX"
+    },
     "SY": {
       "base_iso2": "SY",
       "capital_state_id": null,
@@ -9019,6 +10143,40 @@
       "synthetic_owner": false,
       "tag": "TAT"
     },
+    "TC": {
+      "base_iso2": "TC",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Turks and Caicos Islands",
+      "entry_kind": "",
+      "feature_count": 5,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "TC",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "TC",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "TC"
+    },
     "TD": {
       "base_iso2": "TD",
       "capital_state_id": null,
@@ -9061,7 +10219,7 @@
       "continent_label": "Africa",
       "display_name": "French Southern and Antarctic Lands",
       "entry_kind": "",
-      "feature_count": 1,
+      "feature_count": 10,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9082,8 +10240,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_eastern_africa",
+      "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "TF"
     },
@@ -9129,7 +10287,7 @@
       "continent_label": "Asia",
       "display_name": "Thailand",
       "entry_kind": "",
-      "feature_count": 77,
+      "feature_count": 79,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9333,6 +10491,40 @@
       "synthetic_owner": false,
       "tag": "TN"
     },
+    "TO": {
+      "base_iso2": "TO",
+      "capital_state_id": null,
+      "color_hex": "#b94748",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Tonga",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "TO",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "TO",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "TO"
+    },
     "TR": {
       "base_iso2": "TR",
       "capital_state_id": null,
@@ -9443,6 +10635,40 @@
       "synthetic_owner": false,
       "tag": "TUV"
     },
+    "TV": {
+      "base_iso2": "TV",
+      "capital_state_id": null,
+      "color_hex": "#4698a4",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Tuvalu",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "TV",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "TV",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "TV"
+    },
     "TW": {
       "base_iso2": "TW",
       "capital_state_id": null,
@@ -9485,7 +10711,7 @@
       "continent_label": "Africa",
       "display_name": "United Republic of Tanzania",
       "entry_kind": "",
-      "feature_count": 25,
+      "feature_count": 26,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9587,7 +10813,7 @@
       "continent_label": "North America",
       "display_name": "United States of America",
       "entry_kind": "",
-      "feature_count": 830,
+      "feature_count": 865,
       "featured": true,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9715,6 +10941,40 @@
       "synthetic_owner": false,
       "tag": "VA"
     },
+    "VC": {
+      "base_iso2": "VC",
+      "capital_state_id": null,
+      "color_hex": "#d4a44a",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "Saint Vincent and the Grenadines",
+      "entry_kind": "",
+      "feature_count": 5,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "VC",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "VC",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "VC"
+    },
     "VE": {
       "base_iso2": "VE",
       "capital_state_id": null,
@@ -9723,7 +10983,7 @@
       "continent_label": "South America",
       "display_name": "Venezuela",
       "entry_kind": "",
-      "feature_count": 26,
+      "feature_count": 27,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9749,6 +11009,74 @@
       "synthetic_owner": false,
       "tag": "VE"
     },
+    "VG": {
+      "base_iso2": "VG",
+      "capital_state_id": null,
+      "color_hex": "#b9364c",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "British Virgin Islands",
+      "entry_kind": "",
+      "feature_count": 1,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "VG",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "VG",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "VG"
+    },
+    "VI": {
+      "base_iso2": "VI",
+      "capital_state_id": null,
+      "color_hex": "#4782af",
+      "continent_id": "continent_north_america",
+      "continent_label": "North America",
+      "display_name": "United States Virgin Islands",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "VI",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "VI",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_caribbean",
+      "subregion_label": "Caribbean",
+      "synthetic_owner": false,
+      "tag": "VI"
+    },
     "VN": {
       "base_iso2": "VN",
       "capital_state_id": null,
@@ -9757,7 +11085,7 @@
       "continent_label": "Asia",
       "display_name": "Vietnam",
       "entry_kind": "",
-      "feature_count": 64,
+      "feature_count": 67,
       "featured": false,
       "historical_fidelity": "modern",
       "historical_fidelity_summary": [
@@ -9782,6 +11110,40 @@
       "subregion_label": "South-Eastern Asia",
       "synthetic_owner": false,
       "tag": "VN"
+    },
+    "VU": {
+      "base_iso2": "VU",
+      "capital_state_id": null,
+      "color_hex": "#d4893f",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Vanuatu",
+      "entry_kind": "",
+      "feature_count": 12,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "VU",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "VU",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_melanesia",
+      "subregion_label": "Melanesia",
+      "synthetic_owner": false,
+      "tag": "VU"
     },
     "WAS": {
       "base_iso2": "MM",
@@ -9823,6 +11185,40 @@
       "subregion_label": "South-Eastern Asia",
       "synthetic_owner": false,
       "tag": "WAS"
+    },
+    "WF": {
+      "base_iso2": "WF",
+      "capital_state_id": null,
+      "color_hex": "#3b508c",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Wallis and Futuna",
+      "entry_kind": "",
+      "feature_count": 3,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "WF",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "WF",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "WF"
     },
     "WLS": {
       "base_iso2": "GB",
@@ -9867,6 +11263,40 @@
       "subregion_label": "Northern Europe",
       "synthetic_owner": false,
       "tag": "WLS"
+    },
+    "WS": {
+      "base_iso2": "WS",
+      "capital_state_id": null,
+      "color_hex": "#8c41a6",
+      "continent_id": "continent_oceania",
+      "continent_label": "Oceania",
+      "display_name": "Samoa",
+      "entry_kind": "",
+      "feature_count": 11,
+      "featured": false,
+      "historical_fidelity": "modern",
+      "historical_fidelity_summary": [
+        "modern"
+      ],
+      "lookup_iso2": "WS",
+      "notes": "",
+      "parent_owner_tag": "",
+      "parent_owner_tags": [],
+      "primary_rule_source": "",
+      "provenance_iso2": "WS",
+      "quality": "direct_country_copy",
+      "rule_sources": [],
+      "scenario_only": false,
+      "source": "canonical_baseline",
+      "source_type": "canonical_baseline",
+      "source_types": [
+        "canonical_baseline"
+      ],
+      "subject_kind": "",
+      "subregion_id": "subregion_polynesia",
+      "subregion_label": "Polynesia",
+      "synthetic_owner": false,
+      "tag": "WS"
     },
     "XK": {
       "base_iso2": "XK",
@@ -9940,8 +11370,8 @@
       "base_iso2": "YT",
       "capital_state_id": null,
       "color_hex": "#3b508c",
-      "continent_id": "continent_unclassified",
-      "continent_label": "Unclassified",
+      "continent_id": "continent_africa",
+      "continent_label": "Africa",
       "display_name": "Mayotte",
       "entry_kind": "",
       "feature_count": 1,
@@ -9965,8 +11395,8 @@
         "canonical_baseline"
       ],
       "subject_kind": "",
-      "subregion_id": "subregion_unclassified",
-      "subregion_label": "Unclassified",
+      "subregion_id": "subregion_eastern_africa",
+      "subregion_label": "Eastern Africa",
       "synthetic_owner": false,
       "tag": "YT"
     },

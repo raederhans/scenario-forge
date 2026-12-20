@@ -69,7 +69,11 @@
         "revision": 1
       },
       "memberFeatureIds": [
-        "FK"
+        "FK__SPLIT_EAST_FALKLAND",
+        "FK__SPLIT_WEST_FALKLAND",
+        "ISLAND_NE_FLK_5152_631cc65e14a0",
+        "ISLAND_NE_FLK_5152_7c7dd8c555cd",
+        "ISLAND_NE_FLK_5152_b69fec454644"
       ],
       "note": "英国实控、阿根廷主张；采用 FK 群岛地块"
     },
@@ -191,6 +195,7 @@
         "revision": 1
       },
       "memberFeatureIds": [
+        "ISLAND_NE_UKR_4827_24a8cef92603",
         "UA_MRG_1a8aac8d6778",
         "UA_MRG_30161412737f",
         "UA_MRG_456d7658c3df",

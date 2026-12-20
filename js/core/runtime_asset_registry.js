@@ -1,6 +1,12 @@
 import runtimeAssetRegistry from "../../data/runtime_asset_registry.json" with { type: "json" };
 
 export const RUNTIME_ASSET_REGISTRY = Object.freeze(runtimeAssetRegistry);
+// Authoring and local servers keep canonical JSON. Pages publishes a
+// single gzipped copy for these exact logical URLs, including fallbacks.
+export function resolvePublishedJsonUrl(url) {
+  return RUNTIME_ASSET_REGISTRY.gzip_json_urls?.includes(url) ? url + ".gz" : url;
+}
+
 export const RUNTIME_ASSET_URLS = Object.freeze(
   Object.fromEntries(
     Object.entries(RUNTIME_ASSET_REGISTRY?.assets || {})

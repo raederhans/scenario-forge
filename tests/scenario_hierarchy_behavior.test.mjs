@@ -39,3 +39,23 @@ test("a scenario country lists only hierarchy groups it owns, cut to its own par
   assert.deepEqual(groups[0].children, ["msk_1", "msk_2", "msk_3"], "the shared hierarchy is not mutated");
   assert.equal(clipHierarchyGroupsToOwner(groups, "", () => "RKM"), groups);
 });
+
+
+test("retired hierarchy aliases fill missing membership without duplicating an existing current group", () => {
+  const base = {
+    groups: { RU_old: ["OLD", "ALIAS"], RU_current: ["CURRENT"] },
+    quick_fill: { countries: { RU: { default_level: "district", levels: { district: {
+      groups: { old: { feature_ids: ["OLD", "ALIAS"] }, current: { feature_ids: ["CURRENT"] } },
+    } } } } },
+  };
+  const runtime = { hierarchyData: base, activeScenarioId: "rcw_1919",
+    activeScenarioManifest: { hierarchy_overrides: { feature_redirects: { OLD: "CURRENT", ALIAS: "NEW" } } } };
+  const result = getEffectiveScenarioHierarchy(runtime);
+  assert.deepEqual(result.groups, { RU_old: ["NEW"], RU_current: ["CURRENT"] });
+  assert.deepEqual(result.quick_fill.countries.RU.levels.district.groups, {
+    old: { feature_ids: ["NEW"] }, current: { feature_ids: ["CURRENT"] },
+  });
+  assert.deepEqual(base.groups, { RU_old: ["OLD", "ALIAS"], RU_current: ["CURRENT"] });
+  runtime.activeScenarioManifest = {};
+  assert.equal(getEffectiveScenarioHierarchy(runtime), base);
+});

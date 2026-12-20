@@ -198,9 +198,9 @@ def class_c_mandates(data: ScenarioData):
 
 def new_territories(data: ScenarioData):
     # 1898 年《展拓香港界址专条》租借新界及离岛，按现有九个新界行政区近似（约 844 km²）。
-    return data.by_names(["Sai Kung", "Sha Tin", "Kwai Tsing", "Tsuen Wan", "Tuen Mun", "Yuen Long",
-                          "North District", "Tai Po", "Lantau Island"],
-                         cntr_code="HK", bbox=(113.8, 22.1, 114.5, 22.6))
+    # The same nine IDs survive the coastal repair and the change from
+    # "Lantau Island" to the complete Islands District.
+    return data.require([f"HK_ADM1_HKG-{code}" for code in range(5162, 5171)])
 
 
 def sudetenland(data: ScenarioData):

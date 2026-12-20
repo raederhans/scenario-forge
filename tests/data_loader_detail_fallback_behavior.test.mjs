@@ -1,7 +1,40 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { loadDeferredDetailBundle } from "../js/core/data_loader.js";
+import { createRequire } from "node:module";
+import { loadDeferredDetailBundle, loadMapData } from "../js/core/data_loader.js";
+
+test("direct primary loads share the absolute coordinates with the context layer and preserve custom sources", async () => {
+  const primary = {
+    type: "Topology", transform: { scale: [.5, .25], translate: [-20, -10] },
+    objects: { water_regions: { type: "GeometryCollection", geometries: [
+      { type: "LineString", arcs: [0] },
+    ] } },
+    arcs: [[[4, 8], [2, 4], [2, -4]]],
+  };
+  const previous = { topojson: globalThis.topojson, fetch: globalThis.fetch };
+  const client = createRequire(import.meta.url)("../vendor/topojson-client.min.js");
+  globalThis.topojson = client;
+  globalThis.fetch = undefined;
+  try {
+    const result = await loadMapData({
+      d3Client: { json: async (url) => url.includes("europe_topology") ? primary : {} },
+      includeContextLayers: false, includeCityData: false,
+      startupBootArtifactsOverride: {
+        hasScenarioRuntimeBootstrap: true, locales: { ui: {}, geo: {} }, geoAliases: { alias_to_stable_key: {} },
+      },
+    });
+    const topology = result.topologyPrimary;
+    const water = client.feature(topology, topology.objects.water_regions);
+    assert.deepEqual(water, client.feature(primary, primary.objects.water_regions));
+    assert.equal(water.features[0].geometry.coordinates[1], topology.arcs[0][1]);
+    assert.deepEqual(topology.arcs[0][1], [-17, -7]);
+    assert.deepEqual(primary.arcs[0][1], [2, 4]);
+    assert.equal(result.topology, topology);
+  } finally {
+    Object.assign(globalThis, previous);
+  }
+});
 
 const sources = {
   na_v2: "data/europe_topology.na_v2.json",

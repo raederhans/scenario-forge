@@ -5,7 +5,22 @@
 
 const isRecord = (value) => !!value && typeof value === "object" && !Array.isArray(value);
 
-export function resolveFeatureMergeLineage(lineage, scenarioId = "", splits = {}) {
+// A redirect retires one ID in the manifest's scenario. Follow chains but
+// leave malformed cycles untouched; a source may still be valid elsewhere.
+export function resolveFeatureRedirect(id, redirects) {
+  if (!isRecord(redirects) || !Object.hasOwn(redirects, id)) return id;
+  const seen = new Set();
+  let current = id;
+  while (Object.hasOwn(redirects, current)) {
+    const next = redirects[current];
+    if (typeof next !== "string" || !next || next.trim() !== next || next === current || seen.has(next)) return id;
+    seen.add(current);
+    current = next;
+  }
+  return current;
+}
+
+export function resolveFeatureMergeLineage(lineage, scenarioId = "", splits = {}, redirects = {}) {
   const next = new Map();
   const leaves = new Map();
   for (const plan of Array.isArray(lineage?.plans) ? lineage.plans : []) {
@@ -21,7 +36,7 @@ export function resolveFeatureMergeLineage(lineage, scenarioId = "", splits = {}
     while (next.has(current)) current = next.get(current);
     return current;
   };
-  return { isMerged: (id) => next.has(id), resolve, leavesOf: (id) => leaves.get(id) || new Set([id]), splits };
+  return { isMerged: (id) => next.has(id), resolve, leavesOf: (id) => leaves.get(id) || new Set([id]), splits, redirects };
 }
 
 // A merged feature takes a saved value only when the saved IDs cover all of its
@@ -30,14 +45,20 @@ export function resolveFeatureMergeLineage(lineage, scenarioId = "", splits = {}
 // A member stays valid in the shared base topology after a scenario-scoped
 // merge, so membership in this scenario's lineage decides, not ID validity.
 export function migrateMergedFeatureProjectData(data, lineage, validFeatureIds, onDiscard, onPaintRemap) {
-  const { isMerged, resolve, leavesOf, splits = {} } = lineage;
+  const { isMerged, resolve, leavesOf, splits = {}, redirects = {} } = lineage;
   const counts = () => ({ migratedEntries: 0, droppedEntries: 0 });
   const summary = { visualOverrides: { ...counts(), createdEntries: 0 }, auxiliary: counts() };
   const { visualOverrides: visual, auxiliary } = summary;
+  const isUsable = id => validFeatureIds.has(id) || splits[id]?.every(child => validFeatureIds.has(child));
+  const redirectTargetOf = id => {
+    if (typeof id !== "string") return null;
+    const target = resolveFeatureRedirect(id, redirects);
+    return target !== id && isUsable(target) ? target : null;
+  };
   const targetOf = (id) => {
     if (typeof id !== "string" || !isMerged(id)) return null;
     const target = resolve(id);
-    return validFeatureIds.has(target) || splits[target]?.every((child) => validFeatureIds.has(child)) ? target : null;
+    return isUsable(target) || redirectTargetOf(target) ? target : null;
   };
   const covers = (sources, target) => {
     const found = new Set(sources.flatMap((source) => [...leavesOf(source)]));
@@ -70,6 +91,32 @@ export function migrateMergedFeatureProjectData(data, lineage, validFeatureIds, 
       } else {
         visual.droppedEntries += sources.length;
         sources.forEach(id => onDiscard?.(id, splits[target] || [target]));
+      }
+    }
+    // Move reviewed one-to-one replacements before inheriting parent paint.
+    // A current leaf wins over all aliases; conflicting old aliases are
+    // ambiguous and may not depend on their order in a saved file.
+    const aliases = new Map();
+    for (const id of Object.keys(result)) {
+      const target = redirectTargetOf(id);
+      if (target) aliases.set(target, [...(aliases.get(target) || []), id]);
+    }
+    for (const [target, sources] of aliases) {
+      const value = result[sources[0]];
+      const canMove = !Object.hasOwn(result, target)
+        && sources.every(id => JSON.stringify(result[id]) === JSON.stringify(value));
+      for (const id of sources) {
+        delete result[id];
+        if (created.delete(id)) visual.createdEntries -= 1;
+        else if (canMove) visual.migratedEntries += 1;
+        else visual.droppedEntries += 1;
+        if (!canMove) onDiscard?.(id, splits[target] || [target]);
+      }
+      if (canMove) {
+        result[target] = value;
+        onPaintRemap?.(target, sources);
+        created.add(target);
+        visual.createdEntries += 1;
       }
     }
     const nearestFirst = Object.entries(splits).sort(([a, aLeaves], [b, bLeaves]) =>
@@ -110,21 +157,23 @@ export function migrateMergedFeatureProjectData(data, lineage, validFeatureIds, 
       }
     }
     return [...new Set(result.flatMap((id) => {
-      if (!splits[id]) return [id];
-      if (saved.delete(id)) auxiliary.migratedEntries += 1;
-      return splits[id].filter((child) => validFeatureIds.has(child));
+      const target = redirectTargetOf(id) || id;
+      if (target !== id || splits[target]) {
+        if (saved.delete(id)) auxiliary.migratedEntries += 1;
+      }
+      return splits[target] ? splits[target].filter(child => validFeatureIds.has(child)) : [target];
     }))];
   }
   // A point anchor inside a member stays inside the merged feature.
   function remapAnchor(id) {
-    const target = targetOf(id);
-    if (splits[target || id]) {
+    const merged = targetOf(id) || id;
+    const target = redirectTargetOf(merged) || merged;
+    if (splits[target]) {
       auxiliary.droppedEntries += 1;
-      onDiscard?.(id, splits[target || id]);
+      onDiscard?.(id, splits[target]);
       return "";
     }
-    if (!target) return id;
-    auxiliary.migratedEntries += 1;
+    if (target !== id) auxiliary.migratedEntries += 1;
     return target;
   }
 

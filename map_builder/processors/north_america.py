@@ -4,7 +4,7 @@ from __future__ import annotations
 import csv
 import math
 import os
-from collections import deque
+from collections import Counter, deque
 from pathlib import Path
 import tempfile
 
@@ -647,6 +647,52 @@ def _component_floor(gdf: gpd.GeoDataFrame) -> int:
     return len(components)
 
 
+def _stabilize_mexico_zone_groups(
+    groups: list[list[int]], adjacency: list[set[int]], areas: list[float]
+) -> list[list[int]]:
+    """Keep each synthetic zone connected in the original municipality graph.
+
+    The quota-based growth can exhaust its frontier after earlier zones divide
+    the remaining graph. Preserve each zone's largest connected component and
+    assign its disconnected municipalities to an adjoining zone, keeping the
+    original zone indices and avoiding needless growth of already large zones.
+    """
+    connected = []
+    pending = []
+    assignment = {}
+    zone_areas = []
+    for index, members in enumerate(groups):
+        components = _connected_components(set(members), adjacency)
+        components.sort(key=lambda part: (-sum(areas[i] for i in part), min(part)))
+        main = components[0]
+        connected.append(main)
+        zone_areas.append(sum(areas[i] for i in main))
+        assignment.update((i, index) for i in main)
+        pending.extend(components[1:])
+    while pending:
+        available = []
+        for index, part in enumerate(pending):
+            contacts = Counter(
+                assignment[j] for i in part for j in adjacency[i] if j in assignment
+            )
+            if contacts:
+                area = sum(areas[i] for i in part)
+                recipient = max(
+                    contacts,
+                    key=lambda zone: (contacts[zone] / math.sqrt(max(zone_areas[zone], area, 1)),
+                                      -zone_areas[zone], -zone),
+                )
+                available.append((area, -min(part), index, recipient))
+        if not available:
+            raise ValueError("Mexican zone components have no connected recipient")
+        area, _, index, recipient = max(available)
+        part = pending.pop(index)
+        connected[recipient].extend(part)
+        zone_areas[recipient] += area
+        assignment.update((i, recipient) for i in part)
+    return [sorted(members) for members in connected]
+
+
 def _select_us_locked_indices(
     state_df: gpd.GeoDataFrame,
     quota: int,
@@ -855,6 +901,15 @@ def _build_mexico_zones() -> gpd.GeoDataFrame:
         quota = max(1, min(quota, len(part)))
         state_name = str(part["state_name"].iloc[0]).strip() or state_code
         groups = _partition_indices(part, quota)
+        adjacency = _build_adjacency(part)
+        # A one-zone quota can still contain geographically disconnected source
+        # components (for example separate islands). Keep those source regions
+        # independent rather than silently grouping distant municipalities.
+        if len(groups) == 1:
+            groups = _connected_components(set(groups[0]), adjacency)
+        else:
+            areas = part.to_crs(cfg.AREA_CRS).geometry.area.tolist()
+            groups = _stabilize_mexico_zone_groups(groups, adjacency, areas)
 
         for idx, members in enumerate(groups, start=1):
             if not members:

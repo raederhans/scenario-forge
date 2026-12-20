@@ -1,5 +1,37 @@
 {
   "comment": "国家档案的手写部分。leaders：替换游戏里空缺或占位的领导人，可附执政势力名称。flags：换用另一面游戏旗帜。gdp_like：缺少 GDP 的国家按所列国家的人均水平估算。custom：游戏里没有对应国家，政策、支持率和经济形态沿用 based_on 指定的国家，这里只写不同的地方。flag 为空时不用游戏旗帜。portrait 是游戏或模组 gfx/leaders 下的路径，character 引用游戏里已有的人物。",
+  "opening_data_only": {
+    "AAF": "workshop/2438003901/history/countries/AAF - French Antartica.txt",
+    "BRB": "workshop/2438003901/history/countries/BRB - Barbados.txt",
+    "FIJ": "workshop/2438003901/history/countries/FIJ - Fiji.txt",
+    "FWI": "workshop/2438003901/history/countries/FWI - French West Indies.txt",
+    "SKN": "workshop/2438003901/history/countries/SKN - Leeward Islands - St. Kitts and Nevis.txt",
+    "SVI": "workshop/2438003901/history/countries/SVI - Windward Islands - Saint Vincent.txt"
+  },
+  "opening_data_basis": "TNO 1.10.0c，1962-01-01 开局史；仅事实字段、复用现有档案资源，不新导入游戏肖像、旗帜或剧情。独立授权旗帜与手写开局介绍另设来源。",
+  "opening_data_flags": {
+    "AAF": {
+      "asset": "flags/aaf",
+      "credits": {
+        "source": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Senior_Administrator_of_the_French_Southern_and_Antarctic_Lands.svg",
+        "author": "Académie de Grenoble / Xrmap flag collection",
+        "license": "Public domain",
+        "license_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Senior_Administrator_of_the_French_Southern_and_Antarctic_Lands.svg#Licensing",
+        "note": "1958 three-star Senior Administrator flag matches the opening scenario's AAF design. Public-domain raster preview converted to WebP; no game artwork imported."
+      }
+    }
+  },
+  "opening_data_evidence": {
+    "AAF": {
+      "leader": "workshop/2438003901/common/characters/Antarctica - AAF.txt",
+      "localisation": "workshop/2438003901/localisation/english/TNO_Antarctica_core_l_english.yml",
+      "opening_context": "workshop/2438003901/history/countries/AAF - French Antartica.txt",
+      "actual_history_reference": "https://taaf.fr/collectivites/le-prefet-administrateur-superieur/",
+      "note": "The game has Xavier Richert in office in its alternate 1962 opening. His real-world tenure ended in 1959. Opening history supplies no AAF GDP figure."
+    }
+  },
+  "no_estimated_gdp": ["AAF"],
+  "unprofiled_core_tags": ["BRM"],
   "leaders": {
     "ARE": { "zh": "沙赫布特·本·苏丹·阿勒纳哈扬", "en": "Shakhbut bin Sultan Al Nahyan", "party": { "zh": "阿勒纳哈扬王室", "en": "House of Nahyan" }, "portrait": "SAU/Portrait_Arabia_Generic_1.dds" },
     "KOR": { "zh": "田中武雄", "en": "Tanaka Takeo", "party": { "zh": "朝鲜总督府", "en": "Government-General of Korea" }, "portrait": "Generics/Asia_generic_1.png" },

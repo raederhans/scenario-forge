@@ -1,0 +1,4886 @@
+{
+  "version": 1,
+  "description": "Reviewed ownership and strategic attribution of restored island parcels. State numbers are tied to the actual installed scenario source. Where the source lacks a distinct island, the historical administration or established project assignment is recorded without assigning another state's economy.",
+  "scenarios": {
+    "hoi4_1936": {
+      "source": "Hearts of Iron IV base game",
+      "as_of": "1936.1.1.12",
+      "countries": {
+        "AG": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "AI": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "AS": {
+          "state_id": 1072,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "SAM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "SAM"
+          ],
+          "evidence": "history/states/1072 - American Samoa.txt"
+        },
+        "AW": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "BB": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "BM": {
+          "state_id": 696,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "history/states/696-Bermuda.txt"
+        },
+        "CK": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/pacific-islands-and-new-zealand/page-5",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "CW": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "DM": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ES": {
+          "state_id": 178,
+          "source_owner": "SPR",
+          "source_controller": "SPR",
+          "source_cores": [
+            "SPR"
+          ],
+          "owner": "SPR",
+          "controller": "SPR",
+          "cores": [
+            "SPR"
+          ],
+          "evidence": "history/states/178-Canary islands.txt"
+        },
+        "FJ": {
+          "state_id": 636,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/636-Fiji.txt"
+        },
+        "FM": {
+          "state_id": 684,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/684-Caroline Islands.txt"
+        },
+        "GD": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "GU": {
+          "state_id": 638,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "GUM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "GUM"
+          ],
+          "evidence": "history/states/638-Guam.txt"
+        },
+        "IN": {
+          "state_id": 733,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "RAJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "history/states/733-Andaman.txt"
+        },
+        "IT": {
+          "state_id": 114,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "SPM"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA",
+            "SPM"
+          ],
+          "evidence": "history/states/114-Sardinia.txt"
+        },
+        "KN": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "KY": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "LC": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "MF": {
+          "state_id": 694,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "GDL"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "GDL"
+          ],
+          "evidence": "history/states/694-French Caribbean.txt"
+        },
+        "MH": {
+          "state_id": 633,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/633-Marshall Islands.txt"
+        },
+        "MP": {
+          "state_id": 646,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "GUM",
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "GUM",
+            "JAP"
+          ],
+          "evidence": "history/states/646-Saipan.txt"
+        },
+        "MS": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "NC": {
+          "state_id": 635,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "TAH"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "TAH"
+          ],
+          "evidence": "history/states/635-New Caledonia.txt"
+        },
+        "NL": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "NU": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/pacific-islands-and-new-zealand/page-5",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "PF": {
+          "state_id": 641,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "TAH"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "TAH"
+          ],
+          "evidence": "history/states/641-Tahiti.txt"
+        },
+        "PW": {
+          "state_id": 647,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM",
+            "PLU"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM",
+            "PLU"
+          ],
+          "evidence": "history/states/647-Palau.txt"
+        },
+        "RU": {
+          "state_id": 516,
+          "source_owner": "SOV",
+          "source_controller": "SOV",
+          "source_cores": [
+            "SOV",
+            "TAY"
+          ],
+          "owner": "SOV",
+          "controller": "SOV",
+          "cores": [
+            "SOV"
+          ],
+          "evidence": "history/states/516-Northern Siberia.txt",
+          "project_parent_id": "RU_RAY_50074027B66849950652275__SPLIT_REST"
+        },
+        "SA": {
+          "state_id": 679,
+          "source_owner": "SAU",
+          "source_controller": "SAU",
+          "source_cores": [
+            "SAU"
+          ],
+          "owner": "SAU",
+          "controller": "SAU",
+          "cores": [
+            "SAU"
+          ],
+          "evidence": "history/states/679-Hejaz.txt",
+          "project_parent_id": "SAU-848__SPLIT_TABUK"
+        },
+        "SB": {
+          "state_id": 634,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "SOL"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "SOL"
+          ],
+          "evidence": "history/states/634-Solomon Islands.txt"
+        },
+        "SX": {
+          "state_id": null,
+          "source_owner": "HOL",
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [],
+          "evidence": "https://digitallibrary.un.org/nanna/record/828622/files/A_323-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "TC": {
+          "state_id": 693,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAH"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "BHM"
+          ],
+          "evidence": "history/states/693-Southern Bahamas.txt"
+        },
+        "TO": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://history.state.gov/countries/tonga",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VC": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "VG": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VI": {
+          "state_id": null,
+          "source_owner": "USA",
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [],
+          "evidence": "https://www.doi.gov/oia/islands/virgin-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VU": {
+          "state_id": 1071,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "VAN"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "VAN"
+          ],
+          "evidence": "history/states/1071 - Vanuatu.txt"
+        },
+        "WF": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "https://www.senat.fr/rap/r14-103/r14-103_mono.html",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "WS": {
+          "state_id": 726,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "SAM"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "SAM"
+          ],
+          "evidence": "history/states/726-Samoa.txt"
+        }
+      },
+      "features": {
+        "AE_PRIMARY_GAP_4": {
+          "state_id": 658,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "UAE"
+          ],
+          "owner": "ABD",
+          "controller": "ABD",
+          "cores": [
+            "ABD"
+          ],
+          "evidence": "history/states/658-Arab UK 1.txt",
+          "project_parent_id": "ARE-349__SPLIT_ABU_DHABI_CITY"
+        },
+        "BL": {
+          "state_id": 694,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "GDL"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "GDL"
+          ],
+          "evidence": "history/states/694-French Caribbean.txt"
+        },
+        "BLANK_SOURCE_NE_FSM-4943": {
+          "state_id": 684,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/684-Caroline Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?": {
+          "state_id": 727,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/727-Line Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?__GILBERT": {
+          "state_id": 639,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/639-Maiana.txt"
+        },
+        "BLANK_SOURCE_NE_PYF-4965": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "BLANK_SOURCE_NE_PYF-4966": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "BLANK_SOURCE_NE_PYF-4967": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": {
+          "state_id": null,
+          "source_owner": "RAJ",
+          "owner": "RAJ",
+          "controller": "RAJ",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "https://lakshadweep.gov.in/about-lakshadweep/history/",
+          "attribution": "historical_administration_without_source_state",
+          "project_parent_id": "IN_ADM2_76128533B3985531353014"
+        },
+        "CAPITAL_ISLAND_NE_ITA_5397_ISCHIA": {
+          "state_id": 117,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "TTS"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA"
+          ],
+          "evidence": "history/states/117-Napoli.txt",
+          "project_parent_id": "ITF33"
+        },
+        "CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": {
+          "state_id": 286,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "CHM",
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/286-Indochina.txt",
+          "project_parent_id": "VNM-496"
+        },
+        "CN_PRIMARY_GAP_10": {
+          "state_id": 592,
+          "source_owner": "GXC",
+          "source_controller": "GXC",
+          "source_cores": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "owner": "YUE",
+          "controller": "YUE",
+          "cores": [
+            "YUE"
+          ],
+          "evidence": "history/states/592-Guangzhou.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_11": {
+          "state_id": 592,
+          "source_owner": "GXC",
+          "source_controller": "GXC",
+          "source_cores": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "owner": "YUE",
+          "controller": "YUE",
+          "cores": [
+            "YUE"
+          ],
+          "evidence": "history/states/592-Guangzhou.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_2": {
+          "state_id": 596,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI",
+            "PRC"
+          ],
+          "owner": "CHI",
+          "controller": "CHI",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/596-Zhejiang.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "CN_PRIMARY_GAP_4": {
+          "state_id": 596,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI",
+            "PRC"
+          ],
+          "owner": "CHI",
+          "controller": "CHI",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/596-Zhejiang.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "DE_PRIMARY_GAP_5": {
+          "state_id": 909,
+          "source_owner": "GER",
+          "source_controller": "GER",
+          "source_cores": [
+            "GER",
+            "PRE",
+            "SHL"
+          ],
+          "owner": "GER",
+          "controller": "GER",
+          "cores": [
+            "GER"
+          ],
+          "evidence": "history/states/909-South Schleswig.txt",
+          "project_parent_id": "DEF07__SPLIT_RUDBOL"
+        },
+        "ISLAND_AU_COCOS": {
+          "state_id": 712,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "STR",
+          "controller": "STR",
+          "cores": [
+            "STR"
+          ],
+          "evidence": "history/states/712-Cocos Islands.txt",
+          "project_parent_id": "AU_REMOTE_INDIAN_OCEAN_TERRITORIES",
+          "attribution": "Preserve the existing Straits Settlements scenario overlay for the Indian Ocean territories."
+        },
+        "ISLAND_AU_NORFOLK": {
+          "state_id": null,
+          "source_owner": "AST",
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [],
+          "evidence": "https://www.infrastructure.gov.au/territories-regions-cities/territories/norfolk-island/governance-administration",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_GB_PITCAIRN": {
+          "state_id": 270,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "history/states/270-Pitcarin Island.txt"
+        },
+        "ISLAND_JP_IWO": {
+          "state_id": 645,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/645-Iwo Jima.txt"
+        },
+        "ISLAND_JP_MARCUS": {
+          "state_id": 648,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/648-Marcus Island.txt"
+        },
+        "ISLAND_KI_PHOENIX": {
+          "state_id": 642,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/642-Phoenix Island.txt"
+        },
+        "ISLAND_NZ_TOKELAU": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1954/NZOYB_1954.html",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_BASSAS_DA_INDIA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_EUROPA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_GLORIOSO": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_JUAN_DE_NOVA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_SAINT_PAUL": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "Apply the existing Amsterdam Island colonial overlay to Saint Paul in the same district. https://taaf.fr/collectivites/presentation/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_TROMELIN": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "RE",
+          "controller": "RE",
+          "cores": [
+            "RE"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_US_JOHNSTON": {
+          "state_id": 630,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/630-Johnston Atoll.txt"
+        },
+        "ISLAND_US_MIDWAY": {
+          "state_id": 631,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/631-Midway Island.txt"
+        },
+        "ISLAND_US_WAKE": {
+          "state_id": 632,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "GUM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "GUM"
+          ],
+          "evidence": "history/states/632-Wake Island.txt"
+        },
+        "IT_PRIMARY_GAP_7": {
+          "state_id": 114,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "SPM"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA"
+          ],
+          "evidence": "history/states/114-Sardinia.txt",
+          "project_parent_id": "ITG2D"
+        },
+        "JP_PRIMARY_GAP_14": {
+          "state_id": 529,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/529-Hiroshima.txt",
+          "project_parent_id": "JPN-1821"
+        },
+        "JP_PRIMARY_GAP_2": {
+          "state_id": null,
+          "source_owner": "JAP",
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [],
+          "evidence": "Chichijima (Bonin Islands) belonged to Japan; vanilla 645 lists only Iwo Jima, so its economy is independent of this omitted island.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "KR_PRIMARY_GAP_4": {
+          "state_id": 1031,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "KOR"
+          ],
+          "owner": "KOR",
+          "controller": "KOR",
+          "cores": [
+            "KOR"
+          ],
+          "evidence": "history/states/1031 - Chungcheong Jeolla.txt",
+          "project_parent_id": "KOR-2506"
+        },
+        "MM_PRIMARY_GAP_10": {
+          "state_id": 997,
+          "source_owner": "BRM",
+          "source_controller": "BRM",
+          "source_cores": [
+            "BRM"
+          ],
+          "owner": "RAJ",
+          "controller": "RAJ",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "history/states/997-Arakan.txt",
+          "project_parent_id": "MMR-3273"
+        },
+        "NR": {
+          "state_id": 725,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/725-Nauru.txt"
+        },
+        "NZ_PRIMARY_GAP_5": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/subantarctic-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "NZ_PRIMARY_GAP_9": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/subantarctic-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "PT_PRIMARY_GAP_1": {
+          "state_id": 697,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/697-Madeira.txt"
+        },
+        "PT_PRIMARY_GAP_2": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_3": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_4": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_5": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_6": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_7": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_8": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "TV": {
+          "state_id": 643,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/643-Fongafale.txt"
+        },
+        "VN_PRIMARY_GAP_6": {
+          "state_id": 671,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/671-Annam.txt",
+          "project_parent_id": "VNM-4600"
+        }
+      },
+      "country_metadata": {
+        "CRC": {
+          "tag": "CRC",
+          "display_name": "Curaçao and Dependencies",
+          "color_hex": "#ff6666",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Curaçao and Dependencies",
+          "display_name_zh": "库拉索及属地",
+          "controller_feature_count": 0,
+          "base_iso2": "CW",
+          "lookup_iso2": "CW",
+          "provenance_iso2": "CW",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 695,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FIJ": {
+          "tag": "FIJ",
+          "display_name": "Fiji",
+          "color_hex": "#00cccc",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Fiji",
+          "display_name_zh": "斐济",
+          "controller_feature_count": 0,
+          "base_iso2": "FJ",
+          "lookup_iso2": "FJ",
+          "provenance_iso2": "FJ",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 636,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FSM": {
+          "tag": "FSM",
+          "display_name": "Micronesia",
+          "color_hex": "#76b3de",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Micronesia",
+          "display_name_zh": "密克罗尼西亚",
+          "controller_feature_count": 0,
+          "base_iso2": "FM",
+          "lookup_iso2": "FM",
+          "provenance_iso2": "FM",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 684,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "GUM": {
+          "tag": "GUM",
+          "display_name": "Mariana Islands",
+          "color_hex": "#3cf064",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Mariana Islands",
+          "display_name_zh": "马里亚纳群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "GU",
+          "lookup_iso2": "GU",
+          "provenance_iso2": "GU",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 638,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "PLU": {
+          "tag": "PLU",
+          "display_name": "Palau",
+          "color_hex": "#3399ff",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Palau",
+          "display_name_zh": "帕劳",
+          "controller_feature_count": 0,
+          "base_iso2": "PW",
+          "lookup_iso2": "PW",
+          "provenance_iso2": "PW",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 647,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SAM": {
+          "tag": "SAM",
+          "display_name": "Samoa",
+          "color_hex": "#cd145f",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Samoa",
+          "display_name_zh": "萨摩亚",
+          "controller_feature_count": 0,
+          "base_iso2": "WS",
+          "lookup_iso2": "WS",
+          "provenance_iso2": "WS",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 726,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_polynesia",
+          "subregion_label": "Polynesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SOL": {
+          "tag": "SOL",
+          "display_name": "Solomon Islands",
+          "color_hex": "#14145a",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Solomon Islands",
+          "display_name_zh": "所罗门群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "SB",
+          "lookup_iso2": "SB",
+          "provenance_iso2": "SB",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 634,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "TAH": {
+          "tag": "TAH",
+          "display_name": "Tahiti",
+          "color_hex": "#4921f8",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "neutrality",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Tahiti",
+          "display_name_zh": "塔希提",
+          "controller_feature_count": 0,
+          "base_iso2": "PF",
+          "lookup_iso2": "PF",
+          "provenance_iso2": "PF",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 641,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_polynesia",
+          "subregion_label": "Polynesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "VAN": {
+          "tag": "VAN",
+          "display_name": "Vanuatu",
+          "color_hex": "#b3003b",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Vanuatu",
+          "display_name_zh": "瓦努阿图",
+          "controller_feature_count": 0,
+          "base_iso2": "VU",
+          "lookup_iso2": "VU",
+          "provenance_iso2": "VU",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 1071,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "WIF": {
+          "tag": "WIF",
+          "display_name": "British Antilles",
+          "color_hex": "#ff6666",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history:BAS",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "British Antilles",
+          "display_name_zh": "英属安的列斯",
+          "controller_feature_count": 0,
+          "base_iso2": "BB",
+          "lookup_iso2": "BB",
+          "provenance_iso2": "BB",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 692,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        }
+      },
+      "previous_bucket_misassignments": {
+        "AQ_AAT_EAST": "s636",
+        "AQ_ADELIE": "s636",
+        "AQ_MARIE_BYRD": "s636",
+        "PM": "s694"
+      }
+    },
+    "hoi4_1939": {
+      "source": "Hearts of Iron IV base game",
+      "as_of": "1939.8.14.12",
+      "countries": {
+        "AG": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "AI": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "AS": {
+          "state_id": 1072,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "SAM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "SAM"
+          ],
+          "evidence": "history/states/1072 - American Samoa.txt"
+        },
+        "AW": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "BB": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "BM": {
+          "state_id": 696,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "history/states/696-Bermuda.txt"
+        },
+        "CK": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/pacific-islands-and-new-zealand/page-5",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "CW": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "DM": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ES": {
+          "state_id": 178,
+          "source_owner": "SPR",
+          "source_controller": "SPR",
+          "source_cores": [
+            "SPR"
+          ],
+          "owner": "SPR",
+          "controller": "SPR",
+          "cores": [
+            "SPR"
+          ],
+          "evidence": "history/states/178-Canary islands.txt"
+        },
+        "FJ": {
+          "state_id": 636,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/636-Fiji.txt"
+        },
+        "FM": {
+          "state_id": 684,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/684-Caroline Islands.txt"
+        },
+        "GD": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "GU": {
+          "state_id": 638,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "GUM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "GUM"
+          ],
+          "evidence": "history/states/638-Guam.txt"
+        },
+        "IN": {
+          "state_id": 733,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "RAJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "history/states/733-Andaman.txt"
+        },
+        "IT": {
+          "state_id": 114,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "SPM"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA",
+            "SPM"
+          ],
+          "evidence": "history/states/114-Sardinia.txt"
+        },
+        "KN": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "KY": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "LC": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "MF": {
+          "state_id": 694,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "GDL"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "GDL"
+          ],
+          "evidence": "history/states/694-French Caribbean.txt"
+        },
+        "MH": {
+          "state_id": 633,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/633-Marshall Islands.txt"
+        },
+        "MP": {
+          "state_id": 646,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "GUM",
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "GUM",
+            "JAP"
+          ],
+          "evidence": "history/states/646-Saipan.txt"
+        },
+        "MS": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "NC": {
+          "state_id": 635,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "TAH"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "TAH"
+          ],
+          "evidence": "history/states/635-New Caledonia.txt"
+        },
+        "NL": {
+          "state_id": 695,
+          "source_owner": "HOL",
+          "source_controller": "HOL",
+          "source_cores": [
+            "CRC"
+          ],
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [
+            "CRC"
+          ],
+          "evidence": "history/states/695-Curacao.txt"
+        },
+        "NU": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/pacific-islands-and-new-zealand/page-5",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "PF": {
+          "state_id": 641,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "TAH"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "TAH"
+          ],
+          "evidence": "history/states/641-Tahiti.txt"
+        },
+        "PW": {
+          "state_id": 647,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM",
+            "PLU"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM",
+            "PLU"
+          ],
+          "evidence": "history/states/647-Palau.txt"
+        },
+        "RU": {
+          "state_id": 516,
+          "source_owner": "SOV",
+          "source_controller": "SOV",
+          "source_cores": [
+            "SOV",
+            "TAY"
+          ],
+          "owner": "SOV",
+          "controller": "SOV",
+          "cores": [
+            "SOV"
+          ],
+          "evidence": "history/states/516-Northern Siberia.txt",
+          "project_parent_id": "RU_RAY_50074027B66849950652275__SPLIT_REST"
+        },
+        "SA": {
+          "state_id": 679,
+          "source_owner": "SAU",
+          "source_controller": "SAU",
+          "source_cores": [
+            "SAU"
+          ],
+          "owner": "SAU",
+          "controller": "SAU",
+          "cores": [
+            "SAU"
+          ],
+          "evidence": "history/states/679-Hejaz.txt",
+          "project_parent_id": "SAU-848__SPLIT_TABUK"
+        },
+        "SB": {
+          "state_id": 634,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "SOL"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "SOL"
+          ],
+          "evidence": "history/states/634-Solomon Islands.txt"
+        },
+        "SX": {
+          "state_id": null,
+          "source_owner": "HOL",
+          "owner": "HOL",
+          "controller": "HOL",
+          "cores": [],
+          "evidence": "https://digitallibrary.un.org/nanna/record/828622/files/A_323-EN.pdf?registerDownload=1&version=1&withMetadata=0&withWatermark=0",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "TC": {
+          "state_id": 693,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAH"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "BHM"
+          ],
+          "evidence": "history/states/693-Southern Bahamas.txt"
+        },
+        "TO": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://history.state.gov/countries/tonga",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VC": {
+          "state_id": 692,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "BAS"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "WIF"
+          ],
+          "evidence": "history/states/692-Windward Islands.txt"
+        },
+        "VG": {
+          "state_id": null,
+          "source_owner": "ENG",
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/caribbean-social-and-cultural-history/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VI": {
+          "state_id": null,
+          "source_owner": "USA",
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [],
+          "evidence": "https://www.doi.gov/oia/islands/virgin-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "VU": {
+          "state_id": 1071,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "VAN"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "VAN"
+          ],
+          "evidence": "history/states/1071 - Vanuatu.txt"
+        },
+        "WF": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "https://www.senat.fr/rap/r14-103/r14-103_mono.html",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "WS": {
+          "state_id": 726,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "SAM"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "SAM"
+          ],
+          "evidence": "history/states/726-Samoa.txt"
+        }
+      },
+      "features": {
+        "AE_PRIMARY_GAP_4": {
+          "state_id": 658,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "UAE"
+          ],
+          "owner": "ABD",
+          "controller": "ABD",
+          "cores": [
+            "ABD"
+          ],
+          "evidence": "history/states/658-Arab UK 1.txt",
+          "project_parent_id": "ARE-349__SPLIT_ABU_DHABI_CITY"
+        },
+        "BL": {
+          "state_id": 694,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "GDL"
+          ],
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [
+            "GDL"
+          ],
+          "evidence": "history/states/694-French Caribbean.txt"
+        },
+        "BLANK_SOURCE_NE_FSM-4943": {
+          "state_id": 684,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "FSM"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "FSM"
+          ],
+          "evidence": "history/states/684-Caroline Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?": {
+          "state_id": 727,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/727-Line Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?__GILBERT": {
+          "state_id": 639,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/639-Maiana.txt"
+        },
+        "BLANK_SOURCE_NE_PYF-4965": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "BLANK_SOURCE_NE_PYF-4966": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "BLANK_SOURCE_NE_PYF-4967": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "FRA",
+          "controller": "FRA",
+          "cores": [],
+          "evidence": "French Polynesia, beyond the two modelled Society Islands. Historical administration preserved without borrowing state 641 economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": {
+          "state_id": null,
+          "source_owner": "RAJ",
+          "owner": "RAJ",
+          "controller": "RAJ",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "https://lakshadweep.gov.in/about-lakshadweep/history/",
+          "attribution": "historical_administration_without_source_state",
+          "project_parent_id": "IN_ADM2_76128533B3985531353014"
+        },
+        "CAPITAL_ISLAND_NE_ITA_5397_ISCHIA": {
+          "state_id": 117,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "TTS"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA"
+          ],
+          "evidence": "history/states/117-Napoli.txt",
+          "project_parent_id": "ITF33"
+        },
+        "CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": {
+          "state_id": 286,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "CHM",
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/286-Indochina.txt",
+          "project_parent_id": "VNM-496"
+        },
+        "CN_PRIMARY_GAP_10": {
+          "state_id": 592,
+          "source_owner": "CHI",
+          "source_controller": "GXC",
+          "source_cores": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "owner": "JSC",
+          "controller": "JSC",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/592-Guangzhou.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_11": {
+          "state_id": 592,
+          "source_owner": "CHI",
+          "source_controller": "GXC",
+          "source_cores": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "owner": "JSC",
+          "controller": "JSC",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/592-Guangzhou.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_2": {
+          "state_id": 596,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI",
+            "PRC"
+          ],
+          "owner": "RGC",
+          "controller": "RGC",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/596-Zhejiang.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "CN_PRIMARY_GAP_4": {
+          "state_id": 596,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI",
+            "PRC"
+          ],
+          "owner": "RGC",
+          "controller": "RGC",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/596-Zhejiang.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "DE_PRIMARY_GAP_5": {
+          "state_id": 909,
+          "source_owner": "GER",
+          "source_controller": "GER",
+          "source_cores": [
+            "GER",
+            "PRE",
+            "SHL"
+          ],
+          "owner": "GER",
+          "controller": "GER",
+          "cores": [
+            "GER"
+          ],
+          "evidence": "history/states/909-South Schleswig.txt",
+          "project_parent_id": "DEF07__SPLIT_RUDBOL"
+        },
+        "ISLAND_AU_COCOS": {
+          "state_id": 712,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "STR",
+          "controller": "STR",
+          "cores": [
+            "STR"
+          ],
+          "evidence": "history/states/712-Cocos Islands.txt",
+          "project_parent_id": "AU_REMOTE_INDIAN_OCEAN_TERRITORIES",
+          "attribution": "Preserve the existing Straits Settlements scenario overlay for the Indian Ocean territories."
+        },
+        "ISLAND_AU_NORFOLK": {
+          "state_id": null,
+          "source_owner": "AST",
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [],
+          "evidence": "https://www.infrastructure.gov.au/territories-regions-cities/territories/norfolk-island/governance-administration",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_GB_PITCAIRN": {
+          "state_id": 270,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [],
+          "evidence": "history/states/270-Pitcarin Island.txt"
+        },
+        "ISLAND_JP_IWO": {
+          "state_id": 645,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/645-Iwo Jima.txt"
+        },
+        "ISLAND_JP_MARCUS": {
+          "state_id": 648,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/648-Marcus Island.txt"
+        },
+        "ISLAND_KI_PHOENIX": {
+          "state_id": 642,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/642-Phoenix Island.txt"
+        },
+        "ISLAND_NZ_TOKELAU": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://www3.stats.govt.nz/New_Zealand_Official_Yearbooks/1954/NZOYB_1954.html",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_BASSAS_DA_INDIA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_EUROPA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_GLORIOSO": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_JUAN_DE_NOVA": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_SAINT_PAUL": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "Apply the existing Amsterdam Island colonial overlay to Saint Paul in the same district. https://taaf.fr/collectivites/presentation/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_TF_TROMELIN": {
+          "state_id": null,
+          "source_owner": "FRA",
+          "owner": "RE",
+          "controller": "RE",
+          "cores": [
+            "RE"
+          ],
+          "evidence": "https://taaf.fr/collectivites/presentation-des-territoires/les-iles-eparses/",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "ISLAND_US_JOHNSTON": {
+          "state_id": 630,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/630-Johnston Atoll.txt"
+        },
+        "ISLAND_US_MIDWAY": {
+          "state_id": 631,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "HAW"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "HAW"
+          ],
+          "evidence": "history/states/631-Midway Island.txt"
+        },
+        "ISLAND_US_WAKE": {
+          "state_id": 632,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "GUM"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "GUM"
+          ],
+          "evidence": "history/states/632-Wake Island.txt"
+        },
+        "IT_PRIMARY_GAP_7": {
+          "state_id": 114,
+          "source_owner": "ITA",
+          "source_controller": "ITA",
+          "source_cores": [
+            "ITA",
+            "SPM"
+          ],
+          "owner": "ITA",
+          "controller": "ITA",
+          "cores": [
+            "ITA"
+          ],
+          "evidence": "history/states/114-Sardinia.txt",
+          "project_parent_id": "ITG2D"
+        },
+        "JP_PRIMARY_GAP_14": {
+          "state_id": 529,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/529-Hiroshima.txt",
+          "project_parent_id": "JPN-1821"
+        },
+        "JP_PRIMARY_GAP_2": {
+          "state_id": null,
+          "source_owner": "JAP",
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [],
+          "evidence": "Chichijima (Bonin Islands) belonged to Japan; vanilla 645 lists only Iwo Jima, so its economy is independent of this omitted island.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "KR_PRIMARY_GAP_4": {
+          "state_id": 1031,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "KOR"
+          ],
+          "owner": "KOR",
+          "controller": "KOR",
+          "cores": [
+            "KOR"
+          ],
+          "evidence": "history/states/1031 - Chungcheong Jeolla.txt",
+          "project_parent_id": "KOR-2506"
+        },
+        "MM_PRIMARY_GAP_10": {
+          "state_id": 997,
+          "source_owner": "BRM",
+          "source_controller": "BRM",
+          "source_cores": [
+            "BRM"
+          ],
+          "owner": "BRM",
+          "controller": "BRM",
+          "cores": [
+            "BRM"
+          ],
+          "evidence": "history/states/997-Arakan.txt",
+          "project_parent_id": "MMR-3273"
+        },
+        "NR": {
+          "state_id": 725,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/725-Nauru.txt"
+        },
+        "NZ_PRIMARY_GAP_5": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/subantarctic-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "NZ_PRIMARY_GAP_9": {
+          "state_id": null,
+          "source_owner": "NZL",
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [],
+          "evidence": "https://teara.govt.nz/en/subantarctic-islands",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "PT_PRIMARY_GAP_1": {
+          "state_id": 697,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/697-Madeira.txt"
+        },
+        "PT_PRIMARY_GAP_2": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_3": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_4": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_5": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_6": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_7": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_8": {
+          "state_id": 698,
+          "source_owner": "POR",
+          "source_controller": "POR",
+          "source_cores": [
+            "POR"
+          ],
+          "owner": "POR",
+          "controller": "POR",
+          "cores": [
+            "POR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "TV": {
+          "state_id": 643,
+          "source_owner": "ENG",
+          "source_controller": "ENG",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "ENG",
+          "controller": "ENG",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/643-Fongafale.txt"
+        },
+        "VN_PRIMARY_GAP_6": {
+          "state_id": 671,
+          "source_owner": "FRA",
+          "source_controller": "FRA",
+          "source_cores": [
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/671-Annam.txt",
+          "project_parent_id": "VNM-4600"
+        }
+      },
+      "country_metadata": {
+        "CRC": {
+          "tag": "CRC",
+          "display_name": "Curaçao and Dependencies",
+          "color_hex": "#ff6666",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Curaçao and Dependencies",
+          "display_name_zh": "库拉索及属地",
+          "controller_feature_count": 0,
+          "base_iso2": "CW",
+          "lookup_iso2": "CW",
+          "provenance_iso2": "CW",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 695,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FIJ": {
+          "tag": "FIJ",
+          "display_name": "Fiji",
+          "color_hex": "#00cccc",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Fiji",
+          "display_name_zh": "斐济",
+          "controller_feature_count": 0,
+          "base_iso2": "FJ",
+          "lookup_iso2": "FJ",
+          "provenance_iso2": "FJ",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 636,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FSM": {
+          "tag": "FSM",
+          "display_name": "Micronesia",
+          "color_hex": "#76b3de",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Micronesia",
+          "display_name_zh": "密克罗尼西亚",
+          "controller_feature_count": 0,
+          "base_iso2": "FM",
+          "lookup_iso2": "FM",
+          "provenance_iso2": "FM",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 684,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "GUM": {
+          "tag": "GUM",
+          "display_name": "Mariana Islands",
+          "color_hex": "#3cf064",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Mariana Islands",
+          "display_name_zh": "马里亚纳群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "GU",
+          "lookup_iso2": "GU",
+          "provenance_iso2": "GU",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 638,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "PLU": {
+          "tag": "PLU",
+          "display_name": "Palau",
+          "color_hex": "#3399ff",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Palau",
+          "display_name_zh": "帕劳",
+          "controller_feature_count": 0,
+          "base_iso2": "PW",
+          "lookup_iso2": "PW",
+          "provenance_iso2": "PW",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 647,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_micronesia",
+          "subregion_label": "Micronesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SAM": {
+          "tag": "SAM",
+          "display_name": "Samoa",
+          "color_hex": "#cd145f",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Samoa",
+          "display_name_zh": "萨摩亚",
+          "controller_feature_count": 0,
+          "base_iso2": "WS",
+          "lookup_iso2": "WS",
+          "provenance_iso2": "WS",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 726,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_polynesia",
+          "subregion_label": "Polynesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SOL": {
+          "tag": "SOL",
+          "display_name": "Solomon Islands",
+          "color_hex": "#14145a",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Solomon Islands",
+          "display_name_zh": "所罗门群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "SB",
+          "lookup_iso2": "SB",
+          "provenance_iso2": "SB",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 634,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "TAH": {
+          "tag": "TAH",
+          "display_name": "Tahiti",
+          "color_hex": "#4921f8",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "neutrality",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Tahiti",
+          "display_name_zh": "塔希提",
+          "controller_feature_count": 0,
+          "base_iso2": "PF",
+          "lookup_iso2": "PF",
+          "provenance_iso2": "PF",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 641,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_polynesia",
+          "subregion_label": "Polynesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "VAN": {
+          "tag": "VAN",
+          "display_name": "Vanuatu",
+          "color_hex": "#b3003b",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Vanuatu",
+          "display_name_zh": "瓦努阿图",
+          "controller_feature_count": 0,
+          "base_iso2": "VU",
+          "lookup_iso2": "VU",
+          "provenance_iso2": "VU",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 1071,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "WIF": {
+          "tag": "WIF",
+          "display_name": "British Antilles",
+          "color_hex": "#ff6666",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "democratic",
+          "ruling_ideology_source": "game_history:BAS",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "British Antilles",
+          "display_name_zh": "英属安的列斯",
+          "controller_feature_count": 0,
+          "base_iso2": "BB",
+          "lookup_iso2": "BB",
+          "provenance_iso2": "BB",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 692,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "hoi4_owner",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "hoi4_owner"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        }
+      },
+      "previous_bucket_misassignments": {
+        "AQ_AAT_EAST": "s636",
+        "AQ_ADELIE": "s636",
+        "AQ_MARIE_BYRD": "s636",
+        "PM": "s694"
+      }
+    },
+    "tno_1962": {
+      "source": "TNO 1.10.0c workshop 2438003901",
+      "as_of": "1962.1.1.1",
+      "countries": {
+        "AG": {
+          "state_id": 308,
+          "source_owner": "SKN",
+          "source_controller": "SKN",
+          "source_cores": [
+            "SKN"
+          ],
+          "owner": "SKN",
+          "controller": "SKN",
+          "cores": [
+            "SKN"
+          ],
+          "evidence": "history/states/308-Antigua and Barbuda.txt"
+        },
+        "AI": {
+          "state_id": 904,
+          "source_owner": "SKN",
+          "source_controller": "SKN",
+          "source_cores": [
+            "SKN"
+          ],
+          "owner": "SKN",
+          "controller": "SKN",
+          "cores": [
+            "SKN"
+          ],
+          "evidence": "history/states/904-Anguilla.txt"
+        },
+        "AS": {
+          "state_id": 2495,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2495-American Samoa.txt"
+        },
+        "AW": {
+          "state_id": 695,
+          "source_owner": "SUR",
+          "source_controller": "SUR",
+          "source_cores": [
+            "SUR"
+          ],
+          "owner": "SUR",
+          "controller": "SUR",
+          "cores": [
+            "SUR"
+          ],
+          "evidence": "history/states/695-Aruba.txt"
+        },
+        "BB": {
+          "state_id": 901,
+          "source_owner": "BRB",
+          "source_controller": "BRB",
+          "source_cores": [
+            "BRB"
+          ],
+          "owner": "BRB",
+          "controller": "BRB",
+          "cores": [
+            "BRB"
+          ],
+          "evidence": "history/states/901-Barbados.txt"
+        },
+        "BM": {
+          "state_id": 696,
+          "source_owner": "CAN",
+          "source_controller": "CAN",
+          "source_cores": [
+            "BRM",
+            "CAN"
+          ],
+          "owner": "CAN",
+          "controller": "CAN",
+          "cores": [
+            "BRM",
+            "CAN"
+          ],
+          "evidence": "history/states/696-Bermuda.txt"
+        },
+        "CK": {
+          "state_id": 2504,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2504-Cook Islands.txt"
+        },
+        "CW": {
+          "state_id": 2515,
+          "source_owner": "SUR",
+          "source_controller": "SUR",
+          "source_cores": [
+            "SUR"
+          ],
+          "owner": "SUR",
+          "controller": "SUR",
+          "cores": [
+            "SUR"
+          ],
+          "evidence": "history/states/2515-Curacao.txt"
+        },
+        "DM": {
+          "state_id": 903,
+          "source_owner": "SVI",
+          "source_controller": "SVI",
+          "source_cores": [
+            "SVI"
+          ],
+          "owner": "SVI",
+          "controller": "SVI",
+          "cores": [
+            "SVI"
+          ],
+          "evidence": "history/states/903-Dominica.txt"
+        },
+        "ES": {
+          "state_id": 178,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/178-Canary islands.txt"
+        },
+        "FJ": {
+          "state_id": 636,
+          "source_owner": "FIJ",
+          "source_controller": "FIJ",
+          "source_cores": [
+            "FIJ"
+          ],
+          "owner": "FIJ",
+          "controller": "FIJ",
+          "cores": [
+            "FIJ"
+          ],
+          "evidence": "history/states/636-Fiji.txt"
+        },
+        "FM": {
+          "state_id": 684,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/684-Caroline Islands.txt"
+        },
+        "GD": {
+          "state_id": 900,
+          "source_owner": "SVI",
+          "source_controller": "SVI",
+          "source_cores": [
+            "SVI"
+          ],
+          "owner": "SVI",
+          "controller": "SVI",
+          "cores": [
+            "SVI"
+          ],
+          "evidence": "history/states/900-Grenada.txt"
+        },
+        "GP": {
+          "state_id": 694,
+          "source_owner": "FWI",
+          "source_controller": "FWI",
+          "source_cores": [
+            "FWI"
+          ],
+          "owner": "FWI",
+          "controller": "FWI",
+          "cores": [
+            "FWI"
+          ],
+          "evidence": "history/states/694-Guadaloupe.txt"
+        },
+        "GU": {
+          "state_id": 638,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/638-Guam.txt"
+        },
+        "IN": {
+          "state_id": 733,
+          "source_owner": "AZH",
+          "source_controller": "AZH",
+          "source_cores": [
+            "AZH"
+          ],
+          "owner": "AZH",
+          "controller": "AZH",
+          "cores": [
+            "AZH"
+          ],
+          "evidence": "history/states/733-Andaman and Nicobar Islands.txt"
+        },
+        "KN": {
+          "state_id": 907,
+          "source_owner": "SKN",
+          "source_controller": "SKN",
+          "source_cores": [
+            "SKN"
+          ],
+          "owner": "SKN",
+          "controller": "SKN",
+          "cores": [
+            "SKN"
+          ],
+          "evidence": "history/states/907-St. Kitts and Nevis.txt"
+        },
+        "KY": {
+          "state_id": 2513,
+          "source_owner": "CAN",
+          "source_controller": "CAN",
+          "source_cores": [
+            "CAN"
+          ],
+          "owner": "CAN",
+          "controller": "CAN",
+          "cores": [
+            "CAN"
+          ],
+          "evidence": "history/states/2513-Cayman Islands.txt"
+        },
+        "LC": {
+          "state_id": 902,
+          "source_owner": "SVI",
+          "source_controller": "SVI",
+          "source_cores": [
+            "SVI"
+          ],
+          "owner": "SVI",
+          "controller": "SVI",
+          "cores": [
+            "SVI"
+          ],
+          "evidence": "history/states/902-Saint Lucia.txt"
+        },
+        "MF": {
+          "state_id": null,
+          "source_owner": "FWI",
+          "owner": "FWI",
+          "controller": "FWI",
+          "cores": [],
+          "evidence": "TNO 694 and 1329 French West Indies; 2521 is the separately named Dutch Sint Maarten. French Saint Martin is absent as a separate province and is attributed to French West Indies without state economy.",
+          "attribution": "historical_administration_without_source_state"
+        },
+        "MH": {
+          "state_id": 633,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/633-Marshall Islands.txt"
+        },
+        "MP": {
+          "state_id": 646,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/646-Northern Mariana Islands.txt"
+        },
+        "MQ": {
+          "state_id": 1329,
+          "source_owner": "FWI",
+          "source_controller": "FWI",
+          "source_cores": [
+            "FWI"
+          ],
+          "owner": "FWI",
+          "controller": "FWI",
+          "cores": [
+            "FWI"
+          ],
+          "evidence": "history/states/1329-Martinique.txt"
+        },
+        "MS": {
+          "state_id": 2522,
+          "source_owner": "SKN",
+          "source_controller": "SKN",
+          "source_cores": [
+            "SKN"
+          ],
+          "owner": "SKN",
+          "controller": "SKN",
+          "cores": [
+            "SKN"
+          ],
+          "evidence": "history/states/2522-Montserrat.txt"
+        },
+        "NC": {
+          "state_id": 635,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "AST"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "AST"
+          ],
+          "evidence": "history/states/635-New Caledonia.txt"
+        },
+        "NL": {
+          "state_id": 2516,
+          "source_owner": "SUR",
+          "source_controller": "SUR",
+          "source_cores": [
+            "SUR"
+          ],
+          "owner": "SUR",
+          "controller": "SUR",
+          "cores": [
+            "SUR"
+          ],
+          "evidence": "history/states/2516-Bonaire.txt"
+        },
+        "NU": {
+          "state_id": 2497,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2497-Niue.txt"
+        },
+        "PF": {
+          "state_id": 641,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/641-Society Islands.txt"
+        },
+        "PW": {
+          "state_id": 647,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/647-Palau.txt"
+        },
+        "RE": {
+          "state_id": 706,
+          "source_owner": "MAD",
+          "source_controller": "MAD",
+          "source_cores": [
+            "MAD"
+          ],
+          "owner": "MAD",
+          "controller": "MAD",
+          "cores": [
+            "MAD"
+          ],
+          "evidence": "history/states/706-Reunion.txt"
+        },
+        "RU": {
+          "state_id": 516,
+          "source_owner": "NRL",
+          "source_controller": "NRL",
+          "source_cores": [
+            "NRL"
+          ],
+          "owner": "NRL",
+          "controller": "NRL",
+          "cores": [
+            "NRL"
+          ],
+          "evidence": "history/states/516-Norilsk.txt",
+          "project_parent_id": "RU_RAY_50074027B66849950652275"
+        },
+        "SA": {
+          "state_id": 679,
+          "source_owner": "SAU",
+          "source_controller": "SAU",
+          "source_cores": [
+            "SAU"
+          ],
+          "owner": "SAU",
+          "controller": "SAU",
+          "cores": [
+            "SAU"
+          ],
+          "evidence": "history/states/679-Medina.txt",
+          "project_parent_id": "SAU-848__SPLIT_TABUK"
+        },
+        "SB": {
+          "state_id": 634,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/634-Solomon Islands.txt"
+        },
+        "SX": {
+          "state_id": 2521,
+          "source_owner": "SUR",
+          "source_controller": "SUR",
+          "source_cores": [
+            "SUR"
+          ],
+          "owner": "SUR",
+          "controller": "SUR",
+          "cores": [
+            "SUR"
+          ],
+          "evidence": "history/states/2521-Sint Maarten.txt"
+        },
+        "TC": {
+          "state_id": 2512,
+          "source_owner": "BAH",
+          "source_controller": "BAH",
+          "source_cores": [
+            "BAH"
+          ],
+          "owner": "BAH",
+          "controller": "BAH",
+          "cores": [
+            "BAH"
+          ],
+          "evidence": "history/states/2512-Turks and Caicos Islands.txt"
+        },
+        "TO": {
+          "state_id": 2496,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2496-Tonga.txt"
+        },
+        "VC": {
+          "state_id": 692,
+          "source_owner": "SVI",
+          "source_controller": "SVI",
+          "source_cores": [
+            "SVI"
+          ],
+          "owner": "SVI",
+          "controller": "SVI",
+          "cores": [
+            "SVI"
+          ],
+          "evidence": "history/states/692-Saint Vincent.txt"
+        },
+        "VG": {
+          "state_id": 2444,
+          "source_owner": "SKN",
+          "source_controller": "SKN",
+          "source_cores": [
+            "SKN"
+          ],
+          "owner": "SKN",
+          "controller": "SKN",
+          "cores": [
+            "SKN"
+          ],
+          "evidence": "history/states/2444-British Virgin Islands.txt"
+        },
+        "VI": {
+          "state_id": 2106,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2106-U.S. Virgin Islands.txt"
+        },
+        "VU": {
+          "state_id": 2492,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "AST"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "AST"
+          ],
+          "evidence": "history/states/2492-New Hebrides.txt"
+        },
+        "WF": {
+          "state_id": 2498,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2498-Wallis and Futuna.txt"
+        },
+        "WS": {
+          "state_id": 726,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/726-Western Samoa.txt"
+        },
+        "YT": {
+          "state_id": 708,
+          "source_owner": "GRO",
+          "source_controller": "GRO",
+          "source_cores": [
+            "GRO"
+          ],
+          "owner": "GEA",
+          "controller": "GEA",
+          "cores": [
+            "GEA"
+          ],
+          "evidence": "history/states/708-Comoro Islands.txt"
+        }
+      },
+      "features": {
+        "AE_PRIMARY_GAP_4": {
+          "state_id": 658,
+          "source_owner": "GUL",
+          "source_controller": "GUL",
+          "source_cores": [
+            "GUL",
+            "UAE"
+          ],
+          "owner": "ARE",
+          "controller": "ARE",
+          "cores": [
+            "ARE"
+          ],
+          "evidence": "history/states/658-Abu Dhabi.txt",
+          "project_parent_id": "ARE-349__SPLIT_ABU_DHABI_CITY"
+        },
+        "BL": {
+          "state_id": 694,
+          "source_owner": "FWI",
+          "source_controller": "FWI",
+          "source_cores": [
+            "FWI"
+          ],
+          "owner": "FWI",
+          "controller": "FWI",
+          "cores": [
+            "FWI"
+          ],
+          "evidence": "history/states/694-Guadaloupe.txt"
+        },
+        "BLANK_SOURCE_NE_FSM-4943": {
+          "state_id": 2490,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/2490-Yap Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?": {
+          "state_id": 727,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/727-Line Islands.txt"
+        },
+        "BLANK_SOURCE_NE_KIR+00?__GILBERT": {
+          "state_id": 2491,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/2491-Gilbert Islands.txt"
+        },
+        "BLANK_SOURCE_NE_PYF-4965": {
+          "state_id": 2506,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2506-Tuamotu.txt"
+        },
+        "BLANK_SOURCE_NE_PYF-4966": {
+          "state_id": 2505,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2505-Austral Islands.txt"
+        },
+        "BLANK_SOURCE_NE_PYF-4967": {
+          "state_id": 2507,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2507-Marquesas Islands.txt"
+        },
+        "CAPITAL_ISLAND_NE_IND_2443_KAVARATTI": {
+          "state_id": 2210,
+          "source_owner": "IND",
+          "source_controller": "IND",
+          "source_cores": [
+            "IND"
+          ],
+          "owner": "RAJ",
+          "controller": "RAJ",
+          "cores": [
+            "RAJ"
+          ],
+          "evidence": "history/states/2210-Lakshadweep.txt",
+          "project_parent_id": "IN_ADM2_76128533B3985531353014"
+        },
+        "CAPITAL_ISLAND_NE_VNM_496_PHU_QUY": {
+          "state_id": 1747,
+          "source_owner": "VIN",
+          "source_controller": "VIN",
+          "source_cores": [
+            "VIC",
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/1747-Binh Thuan.txt",
+          "project_parent_id": "VNM-496"
+        },
+        "CN_PRIMARY_GAP_10": {
+          "state_id": 1017,
+          "source_owner": "GNG",
+          "source_controller": "GNG",
+          "source_cores": [
+            "GNG"
+          ],
+          "owner": "GNG",
+          "controller": "GNG",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/1017-Maoming.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_11": {
+          "state_id": 1017,
+          "source_owner": "GNG",
+          "source_controller": "GNG",
+          "source_cores": [
+            "GNG"
+          ],
+          "owner": "GNG",
+          "controller": "GNG",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/1017-Maoming.txt",
+          "project_parent_id": "CN_CITY_17275852B64916188375107"
+        },
+        "CN_PRIMARY_GAP_2": {
+          "state_id": 2333,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI"
+          ],
+          "owner": "CHI",
+          "controller": "CHI",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/2333-Ningbo.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "CN_PRIMARY_GAP_4": {
+          "state_id": 2333,
+          "source_owner": "CHI",
+          "source_controller": "CHI",
+          "source_cores": [
+            "CHI"
+          ],
+          "owner": "CHI",
+          "controller": "CHI",
+          "cores": [
+            "CHI"
+          ],
+          "evidence": "history/states/2333-Ningbo.txt",
+          "project_parent_id": "CN_CITY_17275852B13333769593378"
+        },
+        "DE_PRIMARY_GAP_5": {
+          "state_id": 58,
+          "source_owner": "GER",
+          "source_controller": "GER",
+          "source_cores": [
+            "GER"
+          ],
+          "owner": "GER",
+          "controller": "GER",
+          "cores": [
+            "GER"
+          ],
+          "evidence": "history/states/58-Schleswig-Holstein.txt",
+          "project_parent_id": "DEF07__SPLIT_RUDBOL"
+        },
+        "ISLAND_AU_COCOS": {
+          "state_id": 712,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "AST"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "AST"
+          ],
+          "evidence": "history/states/712-Cocos Islands.txt"
+        },
+        "ISLAND_AU_NORFOLK": {
+          "state_id": 2493,
+          "source_owner": "AST",
+          "source_controller": "AST",
+          "source_cores": [
+            "AST"
+          ],
+          "owner": "AST",
+          "controller": "AST",
+          "cores": [
+            "AST"
+          ],
+          "evidence": "history/states/2493-Norfolk Island.txt"
+        },
+        "ISLAND_GB_PITCAIRN": {
+          "state_id": 1627,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/1627-Pitcairn Islands.txt"
+        },
+        "ISLAND_JP_IWO": {
+          "state_id": 645,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/645-Bonin and Volcano Islands.txt"
+        },
+        "ISLAND_JP_MARCUS": {
+          "state_id": 648,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/648-Marcus Island.txt"
+        },
+        "ISLAND_KI_PHOENIX": {
+          "state_id": 2500,
+          "source_owner": "USA",
+          "source_controller": "USA",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "USA",
+          "controller": "USA",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2500-Phoenix Islands.txt"
+        },
+        "ISLAND_NZ_TOKELAU": {
+          "state_id": 2494,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2494-Union Islands.txt"
+        },
+        "ISLAND_TF_BASSAS_DA_INDIA": {
+          "state_id": 2480,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/2480-Bassas da India.txt"
+        },
+        "ISLAND_TF_EUROPA": {
+          "state_id": 2481,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/2481-Europa Island.txt"
+        },
+        "ISLAND_TF_GLORIOSO": {
+          "state_id": 722,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/722-Glorioso Islands.txt"
+        },
+        "ISLAND_TF_JUAN_DE_NOVA": {
+          "state_id": 1724,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/1724-Juan de Nova Island.txt"
+        },
+        "ISLAND_TF_SAINT_PAUL": {
+          "state_id": 2477,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/2477-Saint Paul Island.txt"
+        },
+        "ISLAND_TF_TROMELIN": {
+          "state_id": 2479,
+          "source_owner": "AAF",
+          "source_controller": "AAF",
+          "source_cores": [
+            "AAF"
+          ],
+          "owner": "AAF",
+          "controller": "AAF",
+          "cores": [
+            "AAF"
+          ],
+          "evidence": "history/states/2479-Tromelin Island.txt"
+        },
+        "ISLAND_US_JOHNSTON": {
+          "state_id": 2518,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2518-Johnston Atoll.txt"
+        },
+        "ISLAND_US_MIDWAY": {
+          "state_id": 2523,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "USA"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "USA"
+          ],
+          "evidence": "history/states/2523-Midway and Kure.txt"
+        },
+        "ISLAND_US_WAKE": {
+          "state_id": 632,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/632-Wake Island.txt"
+        },
+        "JP_PRIMARY_GAP_14": {
+          "state_id": 650,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/650-Hiroshima.txt",
+          "project_parent_id": "JPN-1821"
+        },
+        "JP_PRIMARY_GAP_2": {
+          "state_id": 645,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/645-Bonin and Volcano Islands.txt"
+        },
+        "KR_PRIMARY_GAP_4": {
+          "state_id": 655,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP",
+            "KOR"
+          ],
+          "owner": "KOR",
+          "controller": "KOR",
+          "cores": [
+            "KOR"
+          ],
+          "evidence": "history/states/655-Zennan.txt",
+          "project_parent_id": "KOR-2506"
+        },
+        "MM_PRIMARY_GAP_10": {
+          "state_id": 1307,
+          "source_owner": "BUR",
+          "source_controller": "BUR",
+          "source_cores": [
+            "BUR"
+          ],
+          "owner": "BUR",
+          "controller": "BUR",
+          "cores": [
+            "BUR"
+          ],
+          "evidence": "history/states/1307-Arakan.txt",
+          "project_parent_id": "MMR-3273"
+        },
+        "NR": {
+          "state_id": 725,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/725-Nauru.txt"
+        },
+        "NZ_PRIMARY_GAP_5": {
+          "state_id": 2486,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2486-Campbell Island.txt"
+        },
+        "NZ_PRIMARY_GAP_9": {
+          "state_id": 2094,
+          "source_owner": "NZL",
+          "source_controller": "NZL",
+          "source_cores": [
+            "NZL"
+          ],
+          "owner": "NZL",
+          "controller": "NZL",
+          "cores": [
+            "NZL"
+          ],
+          "evidence": "history/states/2094-Auckland Island.txt"
+        },
+        "PT_PRIMARY_GAP_1": {
+          "state_id": 697,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/697-Madeira.txt"
+        },
+        "PT_PRIMARY_GAP_2": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_3": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_4": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_5": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_6": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_7": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "PT_PRIMARY_GAP_8": {
+          "state_id": 698,
+          "source_owner": "IBR",
+          "source_controller": "IBR",
+          "source_cores": [
+            "IBR"
+          ],
+          "owner": "IBR",
+          "controller": "IBR",
+          "cores": [
+            "IBR"
+          ],
+          "evidence": "history/states/698-Azores.txt"
+        },
+        "SA_PRIMARY_GAP_4": {
+          "state_id": 292,
+          "source_owner": "SAU",
+          "source_controller": "SAU",
+          "source_cores": [
+            "SAU"
+          ],
+          "owner": "SAU",
+          "controller": "SAU",
+          "cores": [
+            "SAU"
+          ],
+          "evidence": "history/states/292-Ha'il.txt",
+          "project_parent_id": "SAU-848__SPLIT_TABUK"
+        },
+        "TV": {
+          "state_id": 643,
+          "source_owner": "JAP",
+          "source_controller": "JAP",
+          "source_cores": [
+            "JAP"
+          ],
+          "owner": "JAP",
+          "controller": "JAP",
+          "cores": [
+            "JAP"
+          ],
+          "evidence": "history/states/643-Ellice Islands.txt"
+        },
+        "VN_PRIMARY_GAP_6": {
+          "state_id": 1452,
+          "source_owner": "VIN",
+          "source_controller": "VIN",
+          "source_cores": [
+            "VIC",
+            "VIN"
+          ],
+          "owner": "VIN",
+          "controller": "VIN",
+          "cores": [
+            "VIN"
+          ],
+          "evidence": "history/states/1452-Haiphong.txt",
+          "project_parent_id": "VNM-4600"
+        }
+      },
+      "country_metadata": {
+        "BRB": {
+          "tag": "BRB",
+          "display_name": "Barbados",
+          "color_hex": "#3862a5",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "liberalism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "organization_of_free_nations",
+          "alliance_source": "game_history",
+          "display_name_en": "Barbados",
+          "display_name_zh": "巴巴多斯",
+          "controller_feature_count": 0,
+          "base_iso2": "BB",
+          "lookup_iso2": "BB",
+          "provenance_iso2": "BB",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 901,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "BRM": {
+          "tag": "BRM",
+          "display_name": "Bermuda",
+          "color_hex": "#40839e",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "conservatism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "Bermuda",
+          "display_name_zh": "百慕大",
+          "controller_feature_count": 0,
+          "base_iso2": "BM",
+          "lookup_iso2": "BM",
+          "provenance_iso2": "BM",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 1335,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_northern_america",
+          "subregion_label": "Northern America",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FIJ": {
+          "tag": "FIJ",
+          "display_name": "Fiji",
+          "color_hex": "#212dcc",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "progressivism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "organization_of_free_nations",
+          "alliance_source": "game_history",
+          "display_name_en": "Fiji",
+          "display_name_zh": "斐济",
+          "controller_feature_count": 0,
+          "base_iso2": "FJ",
+          "lookup_iso2": "FJ",
+          "provenance_iso2": "FJ",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 636,
+          "continent_id": "continent_oceania",
+          "continent_label": "Oceania",
+          "subregion_id": "subregion_melanesia",
+          "subregion_label": "Melanesia",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "FWI": {
+          "tag": "FWI",
+          "display_name": "French West Indies",
+          "color_hex": "#6a85cd",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "despotism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "",
+          "alliance_source": "",
+          "display_name_en": "French West Indies",
+          "display_name_zh": "法属西印度群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "GP",
+          "lookup_iso2": "GP",
+          "provenance_iso2": "GP",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 694,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SKN": {
+          "tag": "SKN",
+          "display_name": "Leeward Islands",
+          "color_hex": "#faa519",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "despotism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "organization_of_free_nations",
+          "alliance_source": "game_history",
+          "display_name_en": "Leeward Islands",
+          "display_name_zh": "背风群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "KN",
+          "lookup_iso2": "KN",
+          "provenance_iso2": "KN",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 308,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "SVI": {
+          "tag": "SVI",
+          "display_name": "Windward Islands",
+          "color_hex": "#2dbc6b",
+          "feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "despotism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "organization_of_free_nations",
+          "alliance_source": "game_history",
+          "display_name_en": "Windward Islands",
+          "display_name_zh": "向风群岛",
+          "controller_feature_count": 0,
+          "base_iso2": "VC",
+          "lookup_iso2": "VC",
+          "provenance_iso2": "VC",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 692,
+          "continent_id": "continent_north_america",
+          "continent_label": "North America",
+          "subregion_id": "subregion_caribbean",
+          "subregion_label": "Caribbean",
+          "notes": "Recovered from scenario source country and state history.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "",
+          "parent_owner_tags": [],
+          "subject_kind": "",
+          "entry_kind": ""
+        },
+        "AAF": {
+          "tag": "AAF",
+          "display_name": "French Southern and Antarctic Lands",
+          "display_name_en": "French Southern and Antarctic Lands",
+          "display_name_zh": "法属南部和南极领地",
+          "color_hex": "#79a0de",
+          "feature_count": 0,
+          "controller_feature_count": 0,
+          "quality": "manual_reviewed",
+          "source": "manual_rule",
+          "ruling_ideology": "despotism",
+          "ruling_ideology_source": "game_history",
+          "alliance": "einheitspakt",
+          "alliance_source": "inherited:FRA",
+          "base_iso2": "TF",
+          "lookup_iso2": "TF",
+          "provenance_iso2": "TF",
+          "scenario_only": true,
+          "featured": false,
+          "capital_state_id": 713,
+          "continent_id": "continent_africa",
+          "continent_label": "Africa",
+          "subregion_id": "subregion_eastern_africa",
+          "subregion_label": "Eastern Africa",
+          "notes": "TNO state 713 is the seat of this Antarctic territory of FRS (project FRA). Country history records autonomy and despotism. Alliance is inherited from the parent.",
+          "synthetic_owner": false,
+          "source_type": "tno_baseline",
+          "historical_fidelity": "vanilla",
+          "primary_rule_source": "parcel_island_history",
+          "rule_sources": [
+            "parcel_island_history"
+          ],
+          "source_types": [
+            "tno_baseline"
+          ],
+          "historical_fidelity_summary": [
+            "vanilla"
+          ],
+          "parent_owner_tag": "FRA",
+          "parent_owner_tags": [
+            "FRA"
+          ],
+          "subject_kind": "territory",
+          "entry_kind": "scenario_subject"
+        }
+      },
+      "opening_corrections": {
+        "TF__SPLIT_KERGUELEN": {
+          "previous_owner": "FRA",
+          "owner": "AAF",
+          "source_owner": "AAF",
+          "state_id": 713,
+          "evidence": "TNO history/states/713-Kerguelen Islands.txt and the reviewed AAF to AAF identity mapping."
+        },
+        "TF__SPLIT_CROZET": {
+          "previous_owner": "FRA",
+          "owner": "AAF",
+          "source_owner": "AAF",
+          "state_id": 2090,
+          "evidence": "TNO history/states/2090-Crouzet Islands.txt and the reviewed AAF to AAF identity mapping."
+        },
+        "ISLAND_NE_ATF_5917_df528306dba3": {
+          "previous_owner": "FRA",
+          "owner": "AAF",
+          "source_owner": "AAF",
+          "state_id": 2090,
+          "evidence": "TNO history/states/2090-Crouzet Islands.txt and the reviewed AAF to AAF identity mapping."
+        },
+        "ISLAND_NE_ATF_5918_7a8004b93262": {
+          "previous_owner": "FRA",
+          "owner": "AAF",
+          "source_owner": "AAF",
+          "state_id": 2478,
+          "evidence": "TNO history/states/2478-Amsterdam Island.txt and the reviewed AAF to AAF identity mapping."
+        },
+        "IO": {
+          "previous_owner": "ENG",
+          "owner": "RAJ",
+          "source_owner": "IND",
+          "state_id": 710,
+          "evidence": "TNO history/states/710-Diego Garcia.txt and the reviewed IND to RAJ identity mapping."
+        },
+        "SC": {
+          "previous_owner": "ENG",
+          "owner": "ITA",
+          "source_owner": "ITA",
+          "state_id": 709,
+          "evidence": "TNO history/states/709-Seychelles.txt and the reviewed ITA to ITA identity mapping."
+        },
+        "ISLAND_NE_SYC_5197_f5ee26c0388f": {
+          "previous_owner": "ENG",
+          "owner": "ITA",
+          "source_owner": "ITA",
+          "state_id": 709,
+          "evidence": "TNO history/states/709-Seychelles.txt and the reviewed ITA to ITA identity mapping."
+        }
+      }
+    }
+  }
+}

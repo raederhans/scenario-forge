@@ -1,0 +1,667 @@
+{
+  "description": "Additional European rivers, including the Dnipro sections omitted by the older local-name match. Source: Natural Earth rivers in europe_topology.json. River-assisted transfers preserve city locations and mapped strategic-state boundaries.",
+  "rivers": [
+    {
+      "name": "Tagus",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Douro",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Ebro",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Guadiana",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Guadalquivir",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Minho",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Thames",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Severn",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Trent",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Shannon",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Meuse",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Scheldt",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Marne",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Vienne",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Tarn",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Durance",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Yonne",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Doubs",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Po",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Tiber",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Adige",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Ticino",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Inn",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Vltava",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Ems",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Warta",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Western Bug",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Neman",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Daugava",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Neris",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Tisza",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Sava",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Drava",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Mur",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Mureș",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Olt",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Prut",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Drina",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Great Morava",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Maritsa",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Struma",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Haliacmon",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Drin",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Glomma",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Klarälven",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Dalälven",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Kemijoki",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Tornelven",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Muonio",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Indalsälven",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Kalix",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Skellefte",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Ångerman",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Dnieper",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Southern Bug",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Donets",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Seym",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Kuban",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Khopyor",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Moskva",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Sura",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Vyatka",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Vychegda",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Sukhona",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Mezen",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Msta",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Onega",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Pinega",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Unzha",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Svir",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Volkhov",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    },
+    {
+      "name": "Neva",
+      "bbox": [
+        -13,
+        35,
+        62,
+        73
+      ]
+    }
+  ],
+  "settings": {
+    "min_face_km2": 20,
+    "min_face_fraction": 0.03,
+    "core_buffer_km": 1.5,
+    "min_shared_km": 2,
+    "max_face_km2": 5000,
+    "max_receiver_growth": 0.8,
+    "min_river_gain_km": 8,
+    "max_prior_river_loss_km": 0.5,
+    "min_compactness_ratio": 0.7,
+    "require_valid_source": true,
+    "max_passes": 30,
+    "allow_reverse_transfers": true
+  }
+}

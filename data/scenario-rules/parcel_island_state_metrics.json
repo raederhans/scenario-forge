@@ -1,0 +1,4630 @@
+{
+  "version": 1,
+  "description": "Small reviewed snapshot of only the state identities and strategic metrics used by restored islands, with source-pooled balances and maximum remaining infrastructure. Captured from local state history at each scenario opening date; permits offline replay without distributing original game files.",
+  "scenarios": {
+    "hoi4_1936": {
+      "source": "Hearts of Iron IV base game",
+      "as_of": "1936.1.1.12",
+      "states": {
+        "114": {
+          "file_name": "114-Sardinia.txt",
+          "owner_tag": "ITA",
+          "controller_tag": "ITA",
+          "core_tags": [
+            "ITA",
+            "SPM"
+          ],
+          "metrics": {
+            "manpower": 991921.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 1.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "117": {
+          "file_name": "117-Napoli.txt",
+          "owner_tag": "ITA",
+          "controller_tag": "ITA",
+          "core_tags": [
+            "ITA",
+            "TTS"
+          ],
+          "metrics": {
+            "manpower": 4240000.0,
+            "steel": 15.0,
+            "oil": 0.0,
+            "aluminium": 10.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 1.0,
+            "civilian_factories": 2.0,
+            "factories_total": 3.0
+          }
+        },
+        "178": {
+          "file_name": "178-Canary islands.txt",
+          "owner_tag": "SPR",
+          "controller_tag": "SPR",
+          "core_tags": [
+            "SPR"
+          ],
+          "metrics": {
+            "manpower": 561347.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "270": {
+          "file_name": "270-Pitcarin Island.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 40.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "286": {
+          "file_name": "286-Indochina.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "CHM",
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 2045000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 22.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "516": {
+          "file_name": "516-Northern Siberia.txt",
+          "owner_tag": "SOV",
+          "controller_tag": "SOV",
+          "core_tags": [
+            "SOV",
+            "TAY"
+          ],
+          "metrics": {
+            "manpower": 6004.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "529": {
+          "file_name": "529-Hiroshima.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 4431000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 2.0,
+            "civilian_factories": 1.0,
+            "factories_total": 3.0
+          }
+        },
+        "555": {
+          "file_name": "555-Lagos.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "ANU",
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 15000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "592": {
+          "file_name": "592-Guangzhou.txt",
+          "owner_tag": "GXC",
+          "controller_tag": "GXC",
+          "core_tags": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "metrics": {
+            "manpower": 17835200.0,
+            "steel": 15.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 8.0,
+            "chromium": 3.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 2.0,
+            "civilian_factories": 2.0,
+            "factories_total": 4.0
+          }
+        },
+        "596": {
+          "file_name": "596-Zhejiang.txt",
+          "owner_tag": "CHI",
+          "controller_tag": "CHI",
+          "core_tags": [
+            "CHI",
+            "PRC"
+          ],
+          "metrics": {
+            "manpower": 21230700.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "630": {
+          "file_name": "630-Johnston Atoll.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "631": {
+          "file_name": "631-Midway Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 2159.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "632": {
+          "file_name": "632-Wake Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "GUM"
+          ],
+          "metrics": {
+            "manpower": 150.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "633": {
+          "file_name": "633-Marshall Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM"
+          ],
+          "metrics": {
+            "manpower": 52517.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "634": {
+          "file_name": "634-Solomon Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "SOL"
+          ],
+          "metrics": {
+            "manpower": 120000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "635": {
+          "file_name": "635-New Caledonia.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "TAH"
+          ],
+          "metrics": {
+            "manpower": 31876.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 90.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "636": {
+          "file_name": "636-Fiji.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 180000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "638": {
+          "file_name": "638-Guam.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "GUM"
+          ],
+          "metrics": {
+            "manpower": 75153.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "639": {
+          "file_name": "639-Maiana.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 1035.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "641": {
+          "file_name": "641-Tahiti.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "TAH"
+          ],
+          "metrics": {
+            "manpower": 105786.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "642": {
+          "file_name": "642-Phoenix Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 24.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "643": {
+          "file_name": "643-Fongafale.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 493.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "645": {
+          "file_name": "645-Iwo Jima.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 1018.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "646": {
+          "file_name": "646-Saipan.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "GUM",
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 21657.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "647": {
+          "file_name": "647-Palau.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM",
+            "PLU"
+          ],
+          "metrics": {
+            "manpower": 12100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 5.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "648": {
+          "file_name": "648-Marcus Island.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 42.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "658": {
+          "file_name": "658-Arab UK 1.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "UAE"
+          ],
+          "metrics": {
+            "manpower": 170200.0,
+            "steel": 0.0,
+            "oil": 5.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "671": {
+          "file_name": "671-Annam.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 8528000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 20.0,
+            "chromium": 2.0,
+            "coal": 3.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "679": {
+          "file_name": "679-Hejaz.txt",
+          "owner_tag": "SAU",
+          "controller_tag": "SAU",
+          "core_tags": [
+            "SAU"
+          ],
+          "metrics": {
+            "manpower": 511000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "684": {
+          "file_name": "684-Caroline Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM"
+          ],
+          "metrics": {
+            "manpower": 42357.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "692": {
+          "file_name": "692-Windward Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "BAS"
+          ],
+          "metrics": {
+            "manpower": 76485.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "693": {
+          "file_name": "693-Southern Bahamas.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "BAH"
+          ],
+          "metrics": {
+            "manpower": 15000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "694": {
+          "file_name": "694-French Caribbean.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "GDL"
+          ],
+          "metrics": {
+            "manpower": 444290.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "695": {
+          "file_name": "695-Curacao.txt",
+          "owner_tag": "HOL",
+          "controller_tag": "HOL",
+          "core_tags": [
+            "CRC"
+          ],
+          "metrics": {
+            "manpower": 76299.0,
+            "steel": 0.0,
+            "oil": 35.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "696": {
+          "file_name": "696-Bermuda.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 37516.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "697": {
+          "file_name": "697-Madeira.txt",
+          "owner_tag": "POR",
+          "controller_tag": "POR",
+          "core_tags": [
+            "POR"
+          ],
+          "metrics": {
+            "manpower": 211600.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "698": {
+          "file_name": "698-Azores.txt",
+          "owner_tag": "POR",
+          "controller_tag": "POR",
+          "core_tags": [
+            "POR"
+          ],
+          "metrics": {
+            "manpower": 212012.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "712": {
+          "file_name": "712-Cocos Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 42.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "725": {
+          "file_name": "725-Nauru.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 5785.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "726": {
+          "file_name": "726-Samoa.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "SAM"
+          ],
+          "metrics": {
+            "manpower": 113214.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "727": {
+          "file_name": "727-Line Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 5367.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "733": {
+          "file_name": "733-Andaman.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "RAJ"
+          ],
+          "metrics": {
+            "manpower": 29500.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "870": {
+          "file_name": "870-Pilbara-Kimberley.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 25000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "872": {
+          "file_name": "872-North Queensland.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 220000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "909": {
+          "file_name": "909-South Schleswig.txt",
+          "owner_tag": "GER",
+          "controller_tag": "GER",
+          "core_tags": [
+            "GER",
+            "PRE",
+            "SHL"
+          ],
+          "metrics": {
+            "manpower": 152520.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 1.0,
+            "civilian_factories": 0.0,
+            "factories_total": 1.0
+          }
+        },
+        "997": {
+          "file_name": "997-Arakan.txt",
+          "owner_tag": "BRM",
+          "controller_tag": "BRM",
+          "core_tags": [
+            "BRM"
+          ],
+          "metrics": {
+            "manpower": 530980.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 3.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1031": {
+          "file_name": "1031 - Chungcheong Jeolla.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "KOR"
+          ],
+          "metrics": {
+            "manpower": 3761368.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "1065": {
+          "file_name": "1065 - Penang.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "MAL"
+          ],
+          "metrics": {
+            "manpower": 201100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1071": {
+          "file_name": "1071 - Vanuatu.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "VAN"
+          ],
+          "metrics": {
+            "manpower": 21876.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1072": {
+          "file_name": "1072 - American Samoa.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "SAM"
+          ],
+          "metrics": {
+            "manpower": 43214.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        }
+      },
+      "pools": {
+        "ENG": {
+          "initial_metrics": {
+            "manpower": 6637709.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            270,
+            634,
+            643,
+            693,
+            712,
+            1065
+          ],
+          "other_infrastructure": 2.0
+        },
+        "JAP": {
+          "initial_metrics": {
+            "manpower": 110934.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            555,
+            633,
+            645,
+            648,
+            684
+          ],
+          "other_infrastructure": 0.0
+        },
+        "USA": {
+          "initial_metrics": {
+            "manpower": 231225.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 7.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            630,
+            632,
+            642,
+            727
+          ],
+          "other_infrastructure": 2.0
+        },
+        "AST": {
+          "initial_metrics": {
+            "manpower": 822785.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            725,
+            870,
+            872
+          ],
+          "other_infrastructure": 1.0
+        }
+      }
+    },
+    "hoi4_1939": {
+      "source": "Hearts of Iron IV base game",
+      "as_of": "1939.8.14.12",
+      "states": {
+        "114": {
+          "file_name": "114-Sardinia.txt",
+          "owner_tag": "ITA",
+          "controller_tag": "ITA",
+          "core_tags": [
+            "ITA",
+            "SPM"
+          ],
+          "metrics": {
+            "manpower": 991921.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 1.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "117": {
+          "file_name": "117-Napoli.txt",
+          "owner_tag": "ITA",
+          "controller_tag": "ITA",
+          "core_tags": [
+            "ITA",
+            "TTS"
+          ],
+          "metrics": {
+            "manpower": 4240000.0,
+            "steel": 15.0,
+            "oil": 0.0,
+            "aluminium": 10.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 2.0,
+            "civilian_factories": 3.0,
+            "factories_total": 5.0
+          }
+        },
+        "178": {
+          "file_name": "178-Canary islands.txt",
+          "owner_tag": "SPR",
+          "controller_tag": "SPR",
+          "core_tags": [
+            "SPR"
+          ],
+          "metrics": {
+            "manpower": 561347.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "270": {
+          "file_name": "270-Pitcarin Island.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 40.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "286": {
+          "file_name": "286-Indochina.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "CHM",
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 2045000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 22.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "516": {
+          "file_name": "516-Northern Siberia.txt",
+          "owner_tag": "SOV",
+          "controller_tag": "SOV",
+          "core_tags": [
+            "SOV",
+            "TAY"
+          ],
+          "metrics": {
+            "manpower": 6004.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "529": {
+          "file_name": "529-Hiroshima.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 4431000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 3.0,
+            "civilian_factories": 2.0,
+            "factories_total": 5.0
+          }
+        },
+        "555": {
+          "file_name": "555-Lagos.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "ANU",
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 15000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "592": {
+          "file_name": "592-Guangzhou.txt",
+          "owner_tag": "CHI",
+          "controller_tag": "GXC",
+          "core_tags": [
+            "CHI",
+            "GDC",
+            "PRC"
+          ],
+          "metrics": {
+            "manpower": 17835200.0,
+            "steel": 15.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 8.0,
+            "chromium": 3.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 2.0,
+            "civilian_factories": 2.0,
+            "factories_total": 4.0
+          }
+        },
+        "596": {
+          "file_name": "596-Zhejiang.txt",
+          "owner_tag": "CHI",
+          "controller_tag": "CHI",
+          "core_tags": [
+            "CHI",
+            "PRC"
+          ],
+          "metrics": {
+            "manpower": 21230700.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "630": {
+          "file_name": "630-Johnston Atoll.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "631": {
+          "file_name": "631-Midway Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 2159.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "632": {
+          "file_name": "632-Wake Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "GUM"
+          ],
+          "metrics": {
+            "manpower": 150.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "633": {
+          "file_name": "633-Marshall Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM"
+          ],
+          "metrics": {
+            "manpower": 52517.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "634": {
+          "file_name": "634-Solomon Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "SOL"
+          ],
+          "metrics": {
+            "manpower": 120000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "635": {
+          "file_name": "635-New Caledonia.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "TAH"
+          ],
+          "metrics": {
+            "manpower": 31876.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 90.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "636": {
+          "file_name": "636-Fiji.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 180000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "638": {
+          "file_name": "638-Guam.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "GUM"
+          ],
+          "metrics": {
+            "manpower": 75153.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "639": {
+          "file_name": "639-Maiana.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 1035.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "641": {
+          "file_name": "641-Tahiti.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "TAH"
+          ],
+          "metrics": {
+            "manpower": 105786.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "642": {
+          "file_name": "642-Phoenix Island.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 24.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "643": {
+          "file_name": "643-Fongafale.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 493.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "645": {
+          "file_name": "645-Iwo Jima.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 1018.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "646": {
+          "file_name": "646-Saipan.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "GUM",
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 21657.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "647": {
+          "file_name": "647-Palau.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM",
+            "PLU"
+          ],
+          "metrics": {
+            "manpower": 12100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 5.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "648": {
+          "file_name": "648-Marcus Island.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 42.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "658": {
+          "file_name": "658-Arab UK 1.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "UAE"
+          ],
+          "metrics": {
+            "manpower": 170200.0,
+            "steel": 0.0,
+            "oil": 5.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "671": {
+          "file_name": "671-Annam.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 8528000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 20.0,
+            "chromium": 2.0,
+            "coal": 3.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "679": {
+          "file_name": "679-Hejaz.txt",
+          "owner_tag": "SAU",
+          "controller_tag": "SAU",
+          "core_tags": [
+            "SAU"
+          ],
+          "metrics": {
+            "manpower": 511000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "684": {
+          "file_name": "684-Caroline Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "FSM"
+          ],
+          "metrics": {
+            "manpower": 42357.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "692": {
+          "file_name": "692-Windward Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "BAS"
+          ],
+          "metrics": {
+            "manpower": 76485.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "693": {
+          "file_name": "693-Southern Bahamas.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "BAH"
+          ],
+          "metrics": {
+            "manpower": 15000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "694": {
+          "file_name": "694-French Caribbean.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "GDL"
+          ],
+          "metrics": {
+            "manpower": 444290.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "695": {
+          "file_name": "695-Curacao.txt",
+          "owner_tag": "HOL",
+          "controller_tag": "HOL",
+          "core_tags": [
+            "CRC"
+          ],
+          "metrics": {
+            "manpower": 76299.0,
+            "steel": 0.0,
+            "oil": 35.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "696": {
+          "file_name": "696-Bermuda.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 37516.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "697": {
+          "file_name": "697-Madeira.txt",
+          "owner_tag": "POR",
+          "controller_tag": "POR",
+          "core_tags": [
+            "POR"
+          ],
+          "metrics": {
+            "manpower": 211600.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "698": {
+          "file_name": "698-Azores.txt",
+          "owner_tag": "POR",
+          "controller_tag": "POR",
+          "core_tags": [
+            "POR"
+          ],
+          "metrics": {
+            "manpower": 212012.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "712": {
+          "file_name": "712-Cocos Islands.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [],
+          "metrics": {
+            "manpower": 42.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "725": {
+          "file_name": "725-Nauru.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 5785.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "726": {
+          "file_name": "726-Samoa.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "SAM"
+          ],
+          "metrics": {
+            "manpower": 113214.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "727": {
+          "file_name": "727-Line Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "HAW"
+          ],
+          "metrics": {
+            "manpower": 5367.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "733": {
+          "file_name": "733-Andaman.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "RAJ"
+          ],
+          "metrics": {
+            "manpower": 29500.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "870": {
+          "file_name": "870-Pilbara-Kimberley.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 25000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "872": {
+          "file_name": "872-North Queensland.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 220000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "909": {
+          "file_name": "909-South Schleswig.txt",
+          "owner_tag": "GER",
+          "controller_tag": "GER",
+          "core_tags": [
+            "GER",
+            "PRE",
+            "SHL"
+          ],
+          "metrics": {
+            "manpower": 152520.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 1.0,
+            "civilian_factories": 0.0,
+            "factories_total": 1.0
+          }
+        },
+        "997": {
+          "file_name": "997-Arakan.txt",
+          "owner_tag": "BRM",
+          "controller_tag": "BRM",
+          "core_tags": [
+            "BRM"
+          ],
+          "metrics": {
+            "manpower": 530980.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 3.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1031": {
+          "file_name": "1031 - Chungcheong Jeolla.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "KOR"
+          ],
+          "metrics": {
+            "manpower": 3761368.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 1.0,
+            "factories_total": 1.0
+          }
+        },
+        "1065": {
+          "file_name": "1065 - Penang.txt",
+          "owner_tag": "ENG",
+          "controller_tag": "ENG",
+          "core_tags": [
+            "MAL"
+          ],
+          "metrics": {
+            "manpower": 201100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1071": {
+          "file_name": "1071 - Vanuatu.txt",
+          "owner_tag": "FRA",
+          "controller_tag": "FRA",
+          "core_tags": [
+            "VAN"
+          ],
+          "metrics": {
+            "manpower": 21876.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1072": {
+          "file_name": "1072 - American Samoa.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "SAM"
+          ],
+          "metrics": {
+            "manpower": 43214.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        }
+      },
+      "pools": {
+        "ENG": {
+          "initial_metrics": {
+            "manpower": 6637709.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            270,
+            634,
+            643,
+            693,
+            712,
+            1065
+          ],
+          "other_infrastructure": 2.0
+        },
+        "JAP": {
+          "initial_metrics": {
+            "manpower": 110934.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            555,
+            633,
+            645,
+            648,
+            684
+          ],
+          "other_infrastructure": 0.0
+        },
+        "USA": {
+          "initial_metrics": {
+            "manpower": 231225.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 7.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            630,
+            632,
+            642,
+            727
+          ],
+          "other_infrastructure": 2.0
+        },
+        "AST": {
+          "initial_metrics": {
+            "manpower": 822785.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            725,
+            870,
+            872
+          ],
+          "other_infrastructure": 1.0
+        }
+      }
+    },
+    "tno_1962": {
+      "source": "TNO 1.10.0c workshop 2438003901",
+      "as_of": "1962.1.1.1",
+      "states": {
+        "58": {
+          "file_name": "58-Schleswig-Holstein.txt",
+          "owner_tag": "GER",
+          "controller_tag": "GER",
+          "core_tags": [
+            "GER"
+          ],
+          "metrics": {
+            "manpower": 2309409.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 5.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "178": {
+          "file_name": "178-Canary islands.txt",
+          "owner_tag": "IBR",
+          "controller_tag": "IBR",
+          "core_tags": [
+            "IBR"
+          ],
+          "metrics": {
+            "manpower": 971484.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "292": {
+          "file_name": "292-Ha'il.txt",
+          "owner_tag": "SAU",
+          "controller_tag": "SAU",
+          "core_tags": [
+            "SAU"
+          ],
+          "metrics": {
+            "manpower": 114096.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "308": {
+          "file_name": "308-Antigua and Barbuda.txt",
+          "owner_tag": "SKN",
+          "controller_tag": "SKN",
+          "core_tags": [
+            "SKN"
+          ],
+          "metrics": {
+            "manpower": 59653.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "516": {
+          "file_name": "516-Norilsk.txt",
+          "owner_tag": "NRL",
+          "controller_tag": "NRL",
+          "core_tags": [
+            "NRL"
+          ],
+          "metrics": {
+            "manpower": 36350.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "632": {
+          "file_name": "632-Wake Island.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 150.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "633": {
+          "file_name": "633-Marshall Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 53517.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "634": {
+          "file_name": "634-Solomon Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 206774.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "635": {
+          "file_name": "635-New Caledonia.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 86877.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 178.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "636": {
+          "file_name": "636-Fiji.txt",
+          "owner_tag": "FIJ",
+          "controller_tag": "FIJ",
+          "core_tags": [
+            "FIJ"
+          ],
+          "metrics": {
+            "manpower": 180000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "638": {
+          "file_name": "638-Guam.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 75153.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "641": {
+          "file_name": "641-Society Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 105786.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "643": {
+          "file_name": "643-Ellice Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 5340.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "645": {
+          "file_name": "645-Bonin and Volcano Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 1018.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "646": {
+          "file_name": "646-Northern Mariana Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 21657.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "647": {
+          "file_name": "647-Palau.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 12100.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "648": {
+          "file_name": "648-Marcus Island.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 42.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "650": {
+          "file_name": "650-Hiroshima.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 2387537.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 6.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "655": {
+          "file_name": "655-Zennan.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP",
+            "KOR"
+          ],
+          "metrics": {
+            "manpower": 3726918.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "658": {
+          "file_name": "658-Abu Dhabi.txt",
+          "owner_tag": "GUL",
+          "controller_tag": "GUL",
+          "core_tags": [
+            "GUL",
+            "UAE"
+          ],
+          "metrics": {
+            "manpower": 59193.0,
+            "steel": 0.0,
+            "oil": 38.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "679": {
+          "file_name": "679-Medina.txt",
+          "owner_tag": "SAU",
+          "controller_tag": "SAU",
+          "core_tags": [
+            "SAU"
+          ],
+          "metrics": {
+            "manpower": 300979.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "684": {
+          "file_name": "684-Caroline Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 42357.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "692": {
+          "file_name": "692-Saint Vincent.txt",
+          "owner_tag": "SVI",
+          "controller_tag": "SVI",
+          "core_tags": [
+            "SVI"
+          ],
+          "metrics": {
+            "manpower": 85076.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "694": {
+          "file_name": "694-Guadaloupe.txt",
+          "owner_tag": "FWI",
+          "controller_tag": "FWI",
+          "core_tags": [
+            "FWI"
+          ],
+          "metrics": {
+            "manpower": 302156.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "695": {
+          "file_name": "695-Aruba.txt",
+          "owner_tag": "SUR",
+          "controller_tag": "SUR",
+          "core_tags": [
+            "SUR"
+          ],
+          "metrics": {
+            "manpower": 53199.0,
+            "steel": 0.0,
+            "oil": 16.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "696": {
+          "file_name": "696-Bermuda.txt",
+          "owner_tag": "CAN",
+          "controller_tag": "CAN",
+          "core_tags": [
+            "BRM",
+            "CAN"
+          ],
+          "metrics": {
+            "manpower": 48900.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "697": {
+          "file_name": "697-Madeira.txt",
+          "owner_tag": "IBR",
+          "controller_tag": "IBR",
+          "core_tags": [
+            "IBR"
+          ],
+          "metrics": {
+            "manpower": 262857.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "698": {
+          "file_name": "698-Azores.txt",
+          "owner_tag": "IBR",
+          "controller_tag": "IBR",
+          "core_tags": [
+            "IBR"
+          ],
+          "metrics": {
+            "manpower": 320072.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "706": {
+          "file_name": "706-Reunion.txt",
+          "owner_tag": "MAD",
+          "controller_tag": "MAD",
+          "core_tags": [
+            "MAD"
+          ],
+          "metrics": {
+            "manpower": 186637.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "708": {
+          "file_name": "708-Comoro Islands.txt",
+          "owner_tag": "GRO",
+          "controller_tag": "GRO",
+          "core_tags": [
+            "GRO"
+          ],
+          "metrics": {
+            "manpower": 126703.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "712": {
+          "file_name": "712-Cocos Islands.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 242.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "722": {
+          "file_name": "722-Glorioso Islands.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "725": {
+          "file_name": "725-Nauru.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 5785.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "726": {
+          "file_name": "726-Western Samoa.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 120163.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "727": {
+          "file_name": "727-Line Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 5391.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "733": {
+          "file_name": "733-Andaman and Nicobar Islands.txt",
+          "owner_tag": "AZH",
+          "controller_tag": "AZH",
+          "core_tags": [
+            "AZH"
+          ],
+          "metrics": {
+            "manpower": 64538.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "900": {
+          "file_name": "900-Grenada.txt",
+          "owner_tag": "SVI",
+          "controller_tag": "SVI",
+          "core_tags": [
+            "SVI"
+          ],
+          "metrics": {
+            "manpower": 94066.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "901": {
+          "file_name": "901-Barbados.txt",
+          "owner_tag": "BRB",
+          "controller_tag": "BRB",
+          "core_tags": [
+            "BRB"
+          ],
+          "metrics": {
+            "manpower": 234547.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "902": {
+          "file_name": "902-Saint Lucia.txt",
+          "owner_tag": "SVI",
+          "controller_tag": "SVI",
+          "core_tags": [
+            "SVI"
+          ],
+          "metrics": {
+            "manpower": 94814.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "903": {
+          "file_name": "903-Dominica.txt",
+          "owner_tag": "SVI",
+          "controller_tag": "SVI",
+          "core_tags": [
+            "SVI"
+          ],
+          "metrics": {
+            "manpower": 63926.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "904": {
+          "file_name": "904-Anguilla.txt",
+          "owner_tag": "SKN",
+          "controller_tag": "SKN",
+          "core_tags": [
+            "SKN"
+          ],
+          "metrics": {
+            "manpower": 6060.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "907": {
+          "file_name": "907-St. Kitts and Nevis.txt",
+          "owner_tag": "SKN",
+          "controller_tag": "SKN",
+          "core_tags": [
+            "SKN"
+          ],
+          "metrics": {
+            "manpower": 49152.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1017": {
+          "file_name": "1017-Maoming.txt",
+          "owner_tag": "GNG",
+          "controller_tag": "GNG",
+          "core_tags": [
+            "GNG"
+          ],
+          "metrics": {
+            "manpower": 12021411.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 14.0,
+            "chromium": 8.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1307": {
+          "file_name": "1307-Arakan.txt",
+          "owner_tag": "BUR",
+          "controller_tag": "BUR",
+          "core_tags": [
+            "BUR"
+          ],
+          "metrics": {
+            "manpower": 1333120.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1329": {
+          "file_name": "1329-Martinique.txt",
+          "owner_tag": "FWI",
+          "controller_tag": "FWI",
+          "core_tags": [
+            "FWI"
+          ],
+          "metrics": {
+            "manpower": 295971.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1452": {
+          "file_name": "1452-Haiphong.txt",
+          "owner_tag": "VIN",
+          "controller_tag": "VIN",
+          "core_tags": [
+            "VIC",
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 2246610.0,
+            "steel": 8.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1627": {
+          "file_name": "1627-Pitcairn Islands.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 32.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1724": {
+          "file_name": "1724-Juan de Nova Island.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "1747": {
+          "file_name": "1747-Binh Thuan.txt",
+          "owner_tag": "VIN",
+          "controller_tag": "VIN",
+          "core_tags": [
+            "VIC",
+            "VIN"
+          ],
+          "metrics": {
+            "manpower": 1476354.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 11.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2094": {
+          "file_name": "2094-Auckland Island.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2095": {
+          "file_name": "2095-Antipodes Island.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2106": {
+          "file_name": "2106-U.S. Virgin Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 37551.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2210": {
+          "file_name": "2210-Lakshadweep.txt",
+          "owner_tag": "IND",
+          "controller_tag": "IND",
+          "core_tags": [
+            "IND"
+          ],
+          "metrics": {
+            "manpower": 42162.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2333": {
+          "file_name": "2333-Ningbo.txt",
+          "owner_tag": "CHI",
+          "controller_tag": "CHI",
+          "core_tags": [
+            "CHI"
+          ],
+          "metrics": {
+            "manpower": 3694788.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2444": {
+          "file_name": "2444-British Virgin Islands.txt",
+          "owner_tag": "SKN",
+          "controller_tag": "SKN",
+          "core_tags": [
+            "SKN"
+          ],
+          "metrics": {
+            "manpower": 7902.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2477": {
+          "file_name": "2477-Saint Paul Island.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2479": {
+          "file_name": "2479-Tromelin Island.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2480": {
+          "file_name": "2480-Bassas da India.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2481": {
+          "file_name": "2481-Europa Island.txt",
+          "owner_tag": "AAF",
+          "controller_tag": "AAF",
+          "core_tags": [
+            "AAF"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2486": {
+          "file_name": "2486-Campbell Island.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 1.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2490": {
+          "file_name": "2490-Yap Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 6162.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2491": {
+          "file_name": "2491-Gilbert Islands.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "JAP"
+          ],
+          "metrics": {
+            "manpower": 17627.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2492": {
+          "file_name": "2492-New Hebrides.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 68174.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2493": {
+          "file_name": "2493-Norfolk Island.txt",
+          "owner_tag": "AST",
+          "controller_tag": "AST",
+          "core_tags": [
+            "AST"
+          ],
+          "metrics": {
+            "manpower": 816.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2494": {
+          "file_name": "2494-Union Islands.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 1617.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2495": {
+          "file_name": "2495-American Samoa.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 12908.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2496": {
+          "file_name": "2496-Tonga.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 71388.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2497": {
+          "file_name": "2497-Niue.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 4849.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2498": {
+          "file_name": "2498-Wallis and Futuna.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 5617.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2500": {
+          "file_name": "2500-Phoenix Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 84.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2504": {
+          "file_name": "2504-Cook Islands.txt",
+          "owner_tag": "NZL",
+          "controller_tag": "NZL",
+          "core_tags": [
+            "NZL"
+          ],
+          "metrics": {
+            "manpower": 18284.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2505": {
+          "file_name": "2505-Austral Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 3674.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2506": {
+          "file_name": "2506-Tuamotu.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 11628.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2507": {
+          "file_name": "2507-Marquesas Islands.txt",
+          "owner_tag": "USA",
+          "controller_tag": "USA",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 6342.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2512": {
+          "file_name": "2512-Turks and Caicos Islands.txt",
+          "owner_tag": "BAH",
+          "controller_tag": "BAH",
+          "core_tags": [
+            "BAH"
+          ],
+          "metrics": {
+            "manpower": 5668.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 0.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2513": {
+          "file_name": "2513-Cayman Islands.txt",
+          "owner_tag": "CAN",
+          "controller_tag": "CAN",
+          "core_tags": [
+            "CAN"
+          ],
+          "metrics": {
+            "manpower": 8511.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2515": {
+          "file_name": "2515-Curacao.txt",
+          "owner_tag": "SUR",
+          "controller_tag": "SUR",
+          "core_tags": [
+            "SUR"
+          ],
+          "metrics": {
+            "manpower": 133148.0,
+            "steel": 0.0,
+            "oil": 12.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2516": {
+          "file_name": "2516-Bonaire.txt",
+          "owner_tag": "SUR",
+          "controller_tag": "SUR",
+          "core_tags": [
+            "SUR"
+          ],
+          "metrics": {
+            "manpower": 5950.0,
+            "steel": 0.0,
+            "oil": 5.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2518": {
+          "file_name": "2518-Johnston Atoll.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 250.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 1.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2521": {
+          "file_name": "2521-Sint Maarten.txt",
+          "owner_tag": "SUR",
+          "controller_tag": "SUR",
+          "core_tags": [
+            "SUR"
+          ],
+          "metrics": {
+            "manpower": 10378.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2522": {
+          "file_name": "2522-Montserrat.txt",
+          "owner_tag": "SKN",
+          "controller_tag": "SKN",
+          "core_tags": [
+            "SKN"
+          ],
+          "metrics": {
+            "manpower": 13378.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        },
+        "2523": {
+          "file_name": "2523-Midway and Kure.txt",
+          "owner_tag": "JAP",
+          "controller_tag": "JAP",
+          "core_tags": [
+            "USA"
+          ],
+          "metrics": {
+            "manpower": 2450.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          }
+        }
+      },
+      "pools": {
+        "AST": {
+          "initial_metrics": {
+            "manpower": 226131.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 178.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            635,
+            712,
+            2492,
+            2493
+          ],
+          "other_infrastructure": 2.0
+        },
+        "AZH": {
+          "initial_metrics": {
+            "manpower": 1356532.0,
+            "steel": 27.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            733
+          ],
+          "other_infrastructure": 3.0
+        },
+        "BAH": {
+          "initial_metrics": {
+            "manpower": 38545.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            2512
+          ],
+          "other_infrastructure": 3.0
+        },
+        "BRB": {
+          "initial_metrics": {
+            "manpower": 234547.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            901
+          ],
+          "other_infrastructure": 0
+        },
+        "CAN": {
+          "initial_metrics": {
+            "manpower": 66266.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            696,
+            2513
+          ],
+          "other_infrastructure": 2.0
+        },
+        "FIJ": {
+          "initial_metrics": {
+            "manpower": 180000.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            636
+          ],
+          "other_infrastructure": 0
+        },
+        "FWI": {
+          "initial_metrics": {
+            "manpower": 598127.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            694,
+            1329
+          ],
+          "other_infrastructure": 0
+        },
+        "IBR": {
+          "initial_metrics": {
+            "manpower": 2016208.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 5.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            178,
+            697,
+            698
+          ],
+          "other_infrastructure": 5.0
+        },
+        "IND": {
+          "initial_metrics": {
+            "manpower": 27676143.0,
+            "steel": 13.0,
+            "oil": 0.0,
+            "aluminium": 64.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            2210
+          ],
+          "other_infrastructure": 4.0
+        },
+        "JAP": {
+          "initial_metrics": {
+            "manpower": 7985372.0,
+            "steel": 3.0,
+            "oil": 34.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 7.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            632,
+            633,
+            638,
+            643,
+            645,
+            646,
+            647,
+            648,
+            684,
+            725,
+            2490,
+            2491,
+            2518,
+            2523
+          ],
+          "other_infrastructure": 7.0
+        },
+        "MAD": {
+          "initial_metrics": {
+            "manpower": 2005758.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            706
+          ],
+          "other_infrastructure": 2.0
+        },
+        "NZL": {
+          "initial_metrics": {
+            "manpower": 216350.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            726,
+            1627,
+            2094,
+            2095,
+            2486,
+            2494,
+            2496,
+            2497,
+            2504
+          ],
+          "other_infrastructure": 2.0
+        },
+        "SKN": {
+          "initial_metrics": {
+            "manpower": 136145.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 4.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            308,
+            904,
+            907,
+            2444,
+            2522
+          ],
+          "other_infrastructure": 0
+        },
+        "SUR": {
+          "initial_metrics": {
+            "manpower": 202675.0,
+            "steel": 0.0,
+            "oil": 33.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            695,
+            2515,
+            2516,
+            2521
+          ],
+          "other_infrastructure": 0
+        },
+        "SVI": {
+          "initial_metrics": {
+            "manpower": 337882.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 3.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            692,
+            900,
+            902,
+            903
+          ],
+          "other_infrastructure": 0
+        },
+        "USA": {
+          "initial_metrics": {
+            "manpower": 210945.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 5.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            641,
+            727,
+            2106,
+            2495,
+            2498,
+            2500,
+            2505,
+            2506,
+            2507
+          ],
+          "other_infrastructure": 5.0
+        },
+        "AAF": {
+          "initial_metrics": {
+            "manpower": 152.0,
+            "steel": 0.0,
+            "oil": 0.0,
+            "aluminium": 0.0,
+            "rubber": 0.0,
+            "tungsten": 0.0,
+            "chromium": 0.0,
+            "coal": 0.0,
+            "infrastructure": 2.0,
+            "military_factories": 0.0,
+            "civilian_factories": 0.0,
+            "factories_total": 0.0
+          },
+          "target_state_ids": [
+            722,
+            1724,
+            2477,
+            2479,
+            2480,
+            2481
+          ],
+          "other_infrastructure": 2.0
+        }
+      }
+    }
+  }
+}

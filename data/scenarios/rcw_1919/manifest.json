@@ -1,6 +1,6 @@
 {
   "audit_url": "data/scenarios/rcw_1919/audit.json",
-  "baseline_hash": "3d6b5f836e6fe5275f8561ad38719ba6826a01a91704cd10bd67214d20383a3e",
+  "baseline_hash": "188c323336ec3ac4b5c29b74db799c49c9e62a947eda7e72de7f54d6cbc827e7",
   "bookmark_date": "1919-10-15",
   "bookmark_description": "Mid-October 1919. Denikin's Volunteer Army has taken Orel and stands some 350 km from Moscow; Yudenich's North-Western Army is at the gates of Petrograd; Kolchak still holds Siberia behind the Tobol. Around the collapsing empire, Finland, the Baltic states, Poland, Ukraine and the Caucasus republics fight for their own borders, while Makhno's insurgents cut through the White rear. This is a regional scenario: only the former Russian Empire and its neighbours are included, in finer detail than the world maps.",
   "bookmark_name": "Russian Civil War",
@@ -1494,6 +1494,10 @@
         "RU_RAY_50074027B40508596999373"
       ]
     },
+    "feature_redirects": {
+      "RU_ARCTIC_FB_9655": "RU_ARCTIC_FB_9443",
+      "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii": "RU_RAY_50074027B87140445206542__RCW_Olonets_governorate_Povenetskii"
+    },
     "feature_splits": {
       "ARM-1555": [
         "ARM-1555__SPLIT_BASKOY",
@@ -2275,6 +2279,14 @@
         "MDA-1652__SPLIT_LEFT",
         "MDA-1652__SPLIT_RIGHT"
       ],
+      "MNG-3298": [
+        "MNG-3298__SPLIT_GURVANTES",
+        "MNG-3298__SPLIT_BAYANDALAI",
+        "MNG-3298__SPLIT_MANDAL_OVOO",
+        "MNG-3298__SPLIT_DALANZADGAD",
+        "MNG-3298__SPLIT_TSOGTTSETSII",
+        "MNG-3298__SPLIT_KHANBOGD"
+      ],
       "MNG-3319": [
         "MNG-3319__SPLIT_PLAYA_TSAGAAN_NUUR",
         "MNG-3319__SPLIT_REST"
@@ -2522,6 +2534,11 @@
       "RU_MRG_06348d287b63": [
         "RU_MRG_06348d287b63__SPLIT_RYBINSK_RESERVOIR",
         "RU_MRG_06348d287b63__SPLIT_REST"
+      ],
+      "RU_MRG_15896b05bf16": [
+        "RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI",
+        "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC",
+        "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST"
       ],
       "RU_MRG_17e4b5e02ee0": [
         "RU_MRG_17e4b5e02ee0__SPLIT_VOTKINSK_RESERVOIR",
@@ -2954,7 +2971,6 @@
       "RU_RAY_50074027B51176471238152": [
         "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Arkhangelskaia",
         "RU_RAY_50074027B51176471238152__RCW_Arkhangelsk_governorate_Onezhskii",
-        "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii",
         "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Pudozhskii"
       ],
       "RU_RAY_50074027B5223158268211": [
@@ -3770,12 +3786,12 @@
   "runtime_topology_url": "data/scenarios/rcw_1919/runtime_topology.topo.json",
   "scenario_contract_profile": "lightweight_base",
   "scenario_id": "rcw_1919",
-  "snapshot_fingerprint": "cdf23ce92d7348da6710a4cc72fd6481ddd328d670d298b0adeaad828989a44f",
+  "snapshot_fingerprint": "00e8b132fd69eaeaedb338f1265cc9710b1d9e295b38968d9751634d283db0a3",
   "source": {
     "base_scenario": "hoi4_1936",
     "base_scenario_runtime_topology_sha256": "f212dc2bab9df88b7abd0bb23e83a70a9efca8cc62cf94764503b98bb2bf4326",
-    "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "runtime_topology_sha256": "463eb89298dbbcf7e4db79371cc250160409207faf4e133aeff8d58afa73d9a2"
+    "base_topology_sha256": "5df552897b78c0256dab4b916359621fa5d003e81e55165a8f1e3000c1a98851",
+    "runtime_topology_sha256": "f7a0d9428b31fe7641bf56c554164a963c3d825989f45b5d58d158fba49a3724"
   },
   "special_zone_layers_url": "data/scenarios/rcw_1919/special_zone_layers.json",
   "style_defaults": {
@@ -3785,7 +3801,7 @@
   },
   "summary": {
     "controller_count": 64,
-    "feature_count": 5763,
+    "feature_count": 5774,
     "owner_count": 64,
     "shell_feature_count": 2118
   },

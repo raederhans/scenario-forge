@@ -1,7 +1,7 @@
 {
   "artifact_counts": {
     "chunk_count": 0,
-    "feature_count": 12772,
+    "feature_count": 13498,
     "water_count": 0
   },
   "diagnostics": {
@@ -645,38 +645,38 @@
   "profile": "lightweight_base",
   "reverse_coverage_gap_count": 0,
   "scenario_id": "modern_world",
-  "snapshot_fingerprint": "880ada7b4b22258d00adbc14ec48d82306456c1c8bdb9df8ad811e77d0ed34ea",
+  "snapshot_fingerprint": "0aa732bb73d9351bf245e0e488292f577af645955a182ea4d8b51f95c3393542",
   "source": {
-    "base_topology_sha256": "75ee6aef7e8dd2368e940ce357bd79e5a337cdc9ac7b1dacd4cdb36af5257ec7",
-    "build_snapshot_sha256": "73d93f7e29d8e13bfb197c304840abd7c1e3cc3eb81efee726966f46e1355812",
+    "base_topology_sha256": "5df552897b78c0256dab4b916359621fa5d003e81e55165a8f1e3000c1a98851",
+    "build_snapshot_sha256": "48b69f43bb9f53ab308a7d8e1a0d1efbcc7b4c40d7079ec1ae08028eec1dca19",
     "canonical_runtime_topology_sha256": "e4a9046db2c70895427a9d190cba67bfe4e7dd7a853eefaaaefb2b083ff3208f",
     "reviewed_island_source_sha256": "5fed433373581fa648920435f937d95f2d3c0200e067409c6478dcdf1b853139",
-    "runtime_topology_sha256": "c152a3bb74f94c7625f481c60a03bafc3aefb9146fd9ac71ccacaca7a2673939",
+    "runtime_topology_sha256": "aa7de85f431c51d1912e46504631b0722371420a744e315e6c772bf73c727fd5",
     "unquantized_country_source_sha256": "8dcc3f2137b3e25c323eba84baf2cc24495c9bb61eb0f10c727fbd3b7786870a"
   },
   "summary": {
     "approximate_count": 0,
     "blocker_count": 0,
     "changed_feature_count": 0,
-    "controller_count": 259,
+    "controller_count": 297,
     "controller_rule_count": 0,
     "critical_region_check_count": 0,
     "critical_unresolved_count": 0,
     "failed_region_check_count": 0,
-    "feature_count": 12772,
+    "feature_count": 13498,
     "geometry_blocker_count": 0,
     "manual_reviewed_feature_count": 0,
     "manual_reviewed_region_count": 0,
     "owner_controller_split_feature_count": 0,
-    "owner_count": 259,
+    "owner_count": 297,
     "quality_counts": {
-      "direct_country_copy": 11190,
-      "manual_reviewed": 1582
+      "direct_country_copy": 11813,
+      "manual_reviewed": 1685
     },
     "scenario_rule_blocker_count": 0,
     "source_counts": {
-      "canonical_baseline": 11190,
-      "manual_rule": 1582
+      "canonical_baseline": 11813,
+      "manual_rule": 1685
     },
     "synthetic_count": 0,
     "synthetic_owner_feature_count": 0,

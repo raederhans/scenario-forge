@@ -1,11 +1,13 @@
 import { commitRendererDprStageState } from '../state/actions/renderer_phase_actions.js';
 import { resolveDisplayPixelRatio } from './display_quality_policy.js';
+import { hasLimitedDeviceMemory } from '../runtime_resource_budget.js';
 
 // Display density reads the live device DPR; stage updates do not change it.
 export function createPixelRatioPolicy({ runtimeState, nowMs, getDevicePixelRatio }) {
   function getDisplayDpr(quality, width, height) {
     return resolveDisplayPixelRatio({
       quality,
+      limitedMemory: hasLimitedDeviceMemory(),
       devicePixelRatio: getDevicePixelRatio(),
       width,
       height,

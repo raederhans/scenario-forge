@@ -6,21 +6,24 @@ export function renderCountryGroupButtons(container, countryState, {
   t, language, translateGeo, selectedSystemId, selectSystem,
   createInspectorActionButton, renderGroupRow, createEmptyNote,
 }) {
-  const systems = countryState.groupSystems;
+  const available = countryState.groupSystems.filter(system => system.groups.length);
+  const systems = available.length ? available : countryState.groupSystems;
   const selected = systems.find((system) => system.id === selectedSystemId) || systems[0];
-  const sourceLabel = (id) => id === "scenario_districts"
-    ? t("Scenario districts", "ui") : t("Modern administrative regions", "ui");
+  const sourceLabel = (system) => system.id === "scenario_districts"
+    ? t("Scenario districts", "ui")
+    : (language === "zh" ? system.labelZh || t(system.label || "Modern administrative regions", "ui")
+      : system.label || t("Modern administrative regions", "ui"));
   if (selected && systems.filter((system) => system.groups.length).length <= 1) {
     const note = document.createElement("small");
     note.className = "scenario-action-hint";
-    note.textContent = sourceLabel(selected.id);
+    note.textContent = sourceLabel(selected);
     container.appendChild(note);
   }
   if (systems.filter((system) => system.groups.length).length > 1) {
     const toggle = document.createElement("div");
     toggle.className = "frontline-segmented-field country-group-system-toggle";
     systems.forEach((system) => {
-      const button = createInspectorActionButton(sourceLabel(system.id), () => {
+      const button = createInspectorActionButton(sourceLabel(system), () => {
         selectSystem(system.id);
         container.replaceChildren();
         renderCountryGroupButtons(container, countryState, {

@@ -16,8 +16,13 @@ import json
 from pathlib import Path
 import re
 import unicodedata
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from map_builder.quick_fill_supplements import repair_macao_geographic_parent
+from map_builder.quick_fill_hierarchy import is_recovered_source
 REFERENCE_SHA256 = "3da1a40dd9395ac8a55673a41d2308b56f3e4fe3a6e55cc93fc55fefb1fba561"
 PROVINCE_BY_CODE = dict(zip(
     "11 12 13 14 15 21 22 23 31 32 33 34 35 36 37 41 42 43 44 45 46 50 51 52 53 54 61 62 63 64 65".split(),
@@ -54,7 +59,8 @@ def aliases(name: str) -> set[str]:
 
 
 def build_crosswalk(hierarchy: dict, features: list[dict], reference: list[dict]) -> dict:
-    by_id = {str(p.get("id", "")): p for p in features if p.get("cntr_code") == "CN"}
+    by_id = {str(p.get("id", "")): p for p in features
+             if p.get("cntr_code") == "CN" and not is_recovered_source(p)}
     province_results = {}
     groups = {}
     unresolved = []
@@ -126,6 +132,7 @@ def main() -> None:
     hierarchy = json.loads((root / "data/hierarchy.json").read_text(encoding="utf-8"))
     topology = json.loads((root / "data/europe_topology.runtime_political_v1.json").read_text(encoding="utf-8"))
     features = [row.get("properties", {}) for row in topology["objects"]["political"]["geometries"]]
+    repair_macao_geographic_parent(hierarchy, {row["id"]: row for row in features})
     output = build_crosswalk(hierarchy, features, reference)
     output["reference_sha256"] = hashlib.sha256(reference_path.read_bytes()).hexdigest()
     path = root / "data/quick_fill/china_prefecture_crosswalk.v1.json"

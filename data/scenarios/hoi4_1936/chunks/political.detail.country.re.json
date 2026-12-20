@@ -6,13 +6,15 @@
       "type": "Feature",
       "properties": {
         "id": "RE_PRIMARY",
-        "name": "Reunion",
+        "name": "Réunion",
         "cntr_code": "RE",
         "admin1_group": "",
         "legacy_name": "",
         "anchor_county_name": "",
         "detail_tier": "primary_gap",
-        "__source": "primary_gap"
+        "__source": "primary_gap",
+        "name_en": "Réunion",
+        "name_zh": "留尼汪岛"
       },
       "geometry": {
         "type": "Polygon",
@@ -73,6 +75,42 @@
             [
               55.319953199531994,
               -21.212055917559184
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": 15247,
+      "type": "Feature",
+      "properties": {
+        "id": "ISLAND_TF_TROMELIN",
+        "name": "Tromelin Island",
+        "cntr_code": "TF",
+        "source_geo_iso2": "TF",
+        "detail_tier": "source_recovery",
+        "__source": "reviewed_modeled_island_ne_10m_admin1_and_land",
+        "name_zh": "特罗姆兰岛"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              54.514496290000125,
+              -15.889580987999864
+            ],
+            [
+              54.52133222700007,
+              -15.894056898999906
+            ],
+            [
+              54.520925326000054,
+              -15.885186455999872
+            ],
+            [
+              54.514496290000125,
+              -15.889580987999864
             ]
           ]
         ]

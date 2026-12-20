@@ -12,7 +12,9 @@
         "legacy_name": "",
         "anchor_county_name": "",
         "detail_tier": "primary_gap",
-        "__source": "primary_gap"
+        "__source": "primary_gap",
+        "name_en": "Martinique",
+        "name_zh": "马提尼克岛"
       },
       "geometry": {
         "type": "Polygon",

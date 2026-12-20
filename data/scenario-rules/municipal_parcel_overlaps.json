@@ -1,0 +1,361 @@
+{
+  "description": "Remove duplicated land where an individually mapped municipality or enclave is also included in the surrounding district. No renaming or ownership lookup by strings. Only listed extents are eligible.",
+  "pairs": [
+    {
+      "specific": "MO_ADMIN0_PASSTHROUGH",
+      "surrounding": "CN_CITY_17275852B21842931785294",
+      "names": [
+        "Macao S.A.R",
+        "Zhuhai"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ],
+      "distinct_administration": true
+    },
+    {
+      "specific": "RU_RAY_50074027B98084620101308",
+      "surrounding": "RU_MRG_2c45c936fe0d",
+      "names": [
+        "Vlasikha",
+        "Moscow · Northwest 1"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "ES640",
+      "surrounding": "MAR-1454__SPLIT_SPANISH",
+      "names": [
+        "Melilla",
+        "Nador and Driouch (Spanish zone)"
+      ],
+      "maps": [
+        "blank_base",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962"
+      ],
+      "distinct_administration": true
+    },
+    {
+      "specific": "AZE-5565",
+      "surrounding": "AZE-1739",
+      "names": [
+        "Şuşa",
+        "Xocalı"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B57103542258327",
+      "surrounding": "RU_MRG_1aa982125dc7",
+      "names": [
+        "городской округ Магас",
+        "Nazranovsky District"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B88319864093041",
+      "surrounding": "RU_MRG_2c45c936fe0d",
+      "names": [
+        "Krasnoznamensk",
+        "Moscow · Northwest 1"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B83535390579003",
+      "surrounding": "RU_RAY_50074027B58467356693682",
+      "names": [
+        "городской округ Кизляр",
+        "Kizlyarsky District"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919",
+        "full",
+        "base"
+      ],
+      "max_detached_km2": 0.5
+    },
+    {
+      "specific": "RU_RAY_50074027B77142948304680",
+      "surrounding": "RU_MRG_745a97b6a49a",
+      "names": [
+        "Pervomaysky",
+        "Kirov · Central"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "LBN-3024",
+      "surrounding": "LBN-3025",
+      "names": [
+        "Beirut",
+        "Mount Lebanon"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "PHL-5559",
+      "surrounding": "PHL-5558",
+      "names": [
+        "Pateros",
+        "Taguig"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B36318854676634",
+      "surrounding": "RU_RAY_50074027B33024478162838",
+      "names": [
+        "городской округ Гуково",
+        "Krasnosulinsky District"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B25224023728003",
+      "surrounding": "RU_RAY_50074027B8291962289284",
+      "names": [
+        "Ivanteyevka",
+        "Pushkinsky District"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919",
+        "full",
+        "base"
+      ],
+      "max_detached_km2": 0.5
+    },
+    {
+      "specific": "AZE-5565",
+      "surrounding": "AZE-1737",
+      "names": [
+        "Şuşa",
+        "Şuşa"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B3226583010199",
+      "surrounding": "RU_RAY_50074027B68349842384732",
+      "names": [
+        "Shikhany",
+        "Volsky District"
+      ],
+      "maps": [
+        "blank_base"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B85308151104910",
+      "surrounding": "RU_MRG_742985642ff9",
+      "names": [
+        "Yantarny",
+        "Kaliningrad · West"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B4169206169632",
+      "surrounding": "RU_MRG_742985642ff9",
+      "names": [
+        "Svetlogorsky District",
+        "Kaliningrad · West"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "PHL-5554",
+      "surrounding": "PHL-5555",
+      "names": [
+        "Pasay",
+        "Paranaque"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "PHL-5544",
+      "surrounding": "PHL-5546",
+      "names": [
+        "Navotas",
+        "Malabon"
+      ],
+      "maps": [
+        "blank_base",
+        "modern_world",
+        "hoi4_1936",
+        "hoi4_1939",
+        "tno_1962",
+        "full",
+        "base"
+      ]
+    },
+    {
+      "specific": "MC_ADMIN0_PASSTHROUGH",
+      "surrounding": "FR_ARR_06002",
+      "names": [
+        "Monaco",
+        "Nice"
+      ],
+      "maps": [
+        "modern_world",
+        "full",
+        "base"
+      ],
+      "distinct_administration": true
+    },
+    {
+      "specific": "ES640",
+      "surrounding": "MAR-1454",
+      "names": [
+        "Melilla",
+        "Oriental"
+      ],
+      "maps": [
+        "modern_world",
+        "full",
+        "base"
+      ],
+      "distinct_administration": true
+    },
+    {
+      "specific": "RU_RAY_50074027B3226583010199",
+      "surrounding": "RU_RAY_50074027B68349842384732__SPLIT_REST",
+      "names": [
+        "Shikhany",
+        "Volsky District"
+      ],
+      "maps": [
+        "hoi4_1936",
+        "hoi4_1939",
+        "rcw_1919"
+      ]
+    },
+    {
+      "specific": "RU_RAY_50074027B66648864289993__RCW_KAZ_9891525B90796593834175",
+      "surrounding": "KAZ-3201__RCW_KAZ_9891525B90796593834175__Ural_region_Uralskii",
+      "names": [
+        "Zelenovskiy",
+        "Uralskii"
+      ],
+      "maps": [
+        "rcw_1919"
+      ],
+      "max_detached_km2": 4.0
+    },
+    {
+      "specific": "RU_RAY_50074027B11464632928939__RCW_KAZ_9891525B12497549856029",
+      "surrounding": "KAZ-3204__RCW_KAZ_9891525B12497549856029__Akmola_region_Petropavlovskii",
+      "names": [
+        "Bulaevskiy",
+        "Petropavlovskii"
+      ],
+      "maps": [
+        "rcw_1919"
+      ],
+      "max_detached_km2": 4.0
+    }
+  ]
+}

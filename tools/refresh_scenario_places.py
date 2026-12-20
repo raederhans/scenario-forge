@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 from pathlib import Path
 import sys
 
@@ -21,6 +22,11 @@ from scenario_builder.hoi4.strategic import load_world_city_index
 from tools.apply_hoi4_era_city_names import apply_era_names, build_alias_index
 from tools.check_scenario_contracts import _build_language_geo_locale_patch, apply_safe_scenario_contract_repairs
 from tools.materialize_polar_scenarios import synchronize_scenario_snapshot
+from tools.hoi4_geographic_districts import (
+    apply_geographic_corrections, apply_restored_island_groups, group_index,
+    load_restored_islands, validate_district_coverage,
+)
+from tools.reconcile_parcel_states import reconcile
 from tools.repair_scenario_capitals import read, write_if_changed
 
 SCENARIOS = (*HOI4, TNO, "rcw_1919", "modern_world", "blank_base")
@@ -49,24 +55,78 @@ def reviewed_states(scenario_id, directory, owners, properties):
             if owners.get(fid) == change["owner"]:
                 reviewed[fid] = change["state_id"]
         return reviewed
-    assignments = reviewed_assignments(owners, properties, DATA)
+    # The detailed island restoration has its own reviewed historical source
+    # state and district. Use exactly the same lineage-aware set as the
+    # published HOI district builder before checking the old crosswalk.
+    lineage = read(directory / "manifest.json").get("hierarchy_overrides", {})
+    old_islands, highres_islands = load_restored_islands(DATA, owners, scenario_id, lineage)
+    managed_islands = set(old_islands) | set(highres_islands)
+    assignments = reviewed_assignments(
+        owners, properties, DATA, excluded_feature_ids=managed_islands,
+    )
+    districts = read(directory / "district_groups.manual.json")
+    validate_district_coverage(districts, owners)
+    # Excluding independently managed islands is only valid when their
+    # published district links agree with the same source review used by the
+    # district builder. An unknown parcel or a stale island group still fails.
+    if managed_islands:
+        projected = deepcopy(districts)
+        geographic_rules = read(DATA / "scenario-rules/hoi4_geographic_district_repair.json")
+        explicit = apply_geographic_corrections(
+            projected, owners, geographic_rules, hierarchy_overrides=lineage,
+        )
+        apply_restored_island_groups(
+            projected, owners, old_islands, highres_islands,
+            read(DATA / "scenario-rules/parcel_island_ownership.json"),
+            hierarchy_overrides=lineage, explicit_geographic_groups=explicit,
+        )
+        validate_district_coverage(projected, owners)
+        actual, expected = group_index(districts), group_index(projected)
+        stale = sorted(fid for fid in managed_islands if actual.get(fid) != expected.get(fid))
+        if stale:
+            raise ValueError(f"{scenario_id}: restored island district links require review: {stale}")
     reviewed = {fid: reviewed_state_id(owners[fid], key) for fid, key in assignments.items()}
     for fid, tag in owners.items():
-        if tag in {"KUT", "KPU"}:
+        if tag in {"KUT", "KPU"} and fid not in managed_islands:
             reviewed[fid] = reviewed_state_id(tag, None)
     # A Scottish filler inherited the erroneous Bermuda anchor too.
-    for group in read(directory / "district_groups.manual.json")["tags"]["ENG"]["districts"].values():
+    for group in districts["tags"]["ENG"]["districts"].values():
         for fid in group["feature_ids"]:
-            if fid.startswith("GB_SHELL_FB_"):
+            if fid.startswith("GB_SHELL_FB_") and fid not in managed_islands:
                 reviewed[fid] = int(group["district_id"][6:])
     return reviewed
+
+
+def reconciled_state_features(scenario_id, directory, owners, data):
+    """Protect the exact source-state decisions already materialized in the bundle."""
+    rules = read(DATA / "scenario-rules/parcel_state_attribution.json")
+    config = rules["scenarios"][scenario_id]
+    splits = read(directory / "manifest.json").get("hierarchy_overrides", {}).get("feature_splits", {})
+
+    def require_state_reconciliation(_):
+        raise ValueError(f"{scenario_id}: source state promotion must be reconciled before refreshing places")
+
+    # The state reconciliation tool owns pool unpacking, source ownership,
+    # subdivision and per-state totals. Refreshing a place cannot repeat or
+    # silently undo a stale source-state decision.
+    checked, _ = reconcile(data, owners, rules, require_state_reconciliation, splits=splits)
+    if checked != data:
+        raise ValueError(f"{scenario_id}: published economic state attribution requires reconciliation")
+
+    reviewed = rules["reviews"][config["review"]].keys() | config.get("additional_reviews", {}).keys()
+    protected = {fid for root in reviewed for fid in ([root] if root in owners else splits[root])}
+    protected.update(config.get("unmodeled_islands", {}))
+    return protected
 
 
 def refresh_strategic(scenario_id, directory, owners, properties, city_index, overrides, outputs, data):
     review_victory_points(data["victory_points"], scenario_id=scenario_id, cities=city_index["cities"],
                           owners=owners, overrides=overrides["cities"])
     refresh_anchor_metadata(data)
-    refresh_state_links(data, owners, reviewed_states(scenario_id, directory, owners, properties))
+    refresh_state_links(
+        data, owners, reviewed_states(scenario_id, directory, owners, properties),
+        protected_feature_ids=reconciled_state_features(scenario_id, directory, owners, data),
+    )
     if set(data["bucket_by_feature"]) != owners.keys() or set(data["bucket_by_feature"].values()) - data["buckets"].keys():
         raise ValueError(f"{scenario_id}: invalid state links")
     outputs["strategic_values.by_feature.json"] = data

@@ -89,6 +89,38 @@
       "en": "Haerbin · South bank",
       "zh": "哈尔滨 · 南岸"
     },
+    "id::ISLAND_NE_RUS_2321_3e898cab52e1": {
+      "en": "Yttygran Island",
+      "zh": "伊特格兰岛"
+    },
+    "id::ISLAND_NE_RUS_2321_6323d9d673d2": {
+      "en": "Arakamchechen Island",
+      "zh": "阿喇勘车臣岛"
+    },
+    "id::MNG-3298__SPLIT_BAYANDALAI": {
+      "en": "Bayandalai, Khurmen & Nomgon",
+      "zh": "巴彦达赖、呼尔门与诺木冈"
+    },
+    "id::MNG-3298__SPLIT_DALANZADGAD": {
+      "en": "Dalanzadgad & Khankhongor",
+      "zh": "达兰扎德嘎德与汗洪戈尔"
+    },
+    "id::MNG-3298__SPLIT_GURVANTES": {
+      "en": "Gurvantes, Noyon & Sevrei",
+      "zh": "古尔班特斯、诺彦与色布雷"
+    },
+    "id::MNG-3298__SPLIT_KHANBOGD": {
+      "en": "Khanbogd & Manlai",
+      "zh": "汗博格德与曼莱"
+    },
+    "id::MNG-3298__SPLIT_MANDAL_OVOO": {
+      "en": "Mandal-Ovoo, Bulgan & Tsogt-Ovoo",
+      "zh": "曼达勒敖包、布尔干与朝格特敖包"
+    },
+    "id::MNG-3298__SPLIT_TSOGTTSETSII": {
+      "en": "Tsogttsetsii & Bayan-Ovoo",
+      "zh": "朝格特策齐与巴彦敖包"
+    },
     "id::PL_POW_1261__SPLIT_NORTH": {
       "en": "Kraków · North bank",
       "zh": "克拉科夫 · 北岸"
@@ -128,6 +160,18 @@
     "id::RU_MRG_04ecf80cba32__SPLIT_S": {
       "en": "Central Kuzbass · South",
       "zh": "库兹巴斯中部 · 南部"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI": {
+      "en": "Altai Krai · Biysk and foothills",
+      "zh": "阿尔泰边疆区·比斯克与山麓"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC": {
+      "en": "Altai Republic · Turochak area",
+      "zh": "阿尔泰共和国·图罗恰克地区"
+    },
+    "id::RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST": {
+      "en": "Altai Republic · Gorno-Altaysk hinterland",
+      "zh": "阿尔泰共和国·戈尔诺-阿尔泰斯克腹地"
     },
     "id::RU_MRG_1eaf8a737333__SPLIT_E": {
       "en": "Ingoda Valley · East",
@@ -269,6 +313,14 @@
       "en": "Zeya–Bureya Plain · West",
       "zh": "结雅布列亚平原 · 西部"
     },
+    "id::RU_PRIMARY_GAP_38": {
+      "en": "Podkova Island",
+      "zh": "波德科瓦岛"
+    },
+    "id::RU_PRIMARY_GAP_73": {
+      "en": "Russian Arctic island",
+      "zh": "俄罗斯北极岛屿"
+    },
     "id::RU_RAY_50074027B10637268431448": {
       "en": "Megion",
       "zh": "梅吉翁"
@@ -365,6 +417,10 @@
       "en": "Kansk",
       "zh": "坎斯克"
     },
+    "id::RU_RAY_50074027B2401368915177": {
+      "en": "Providensky urban district",
+      "zh": "普罗维杰尼亚城区"
+    },
     "id::RU_RAY_50074027B25917769136183": {
       "en": "Chesnokovka",
       "zh": "切斯诺科夫卡"
@@ -412,6 +468,10 @@
     "id::RU_RAY_50074027B29341937409288": {
       "en": "Tolmachyovo",
       "zh": "托尔马乔沃"
+    },
+    "id::RU_RAY_50074027B3022028163112": {
+      "en": "Chukotsky District",
+      "zh": "楚科奇区"
     },
     "id::RU_RAY_50074027B31496942337081": {
       "en": "Upper Konda",

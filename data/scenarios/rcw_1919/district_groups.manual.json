@@ -3,6 +3,52 @@
   "generated_at": "2026-11-22T00:00:00Z",
   "scenario_id": "rcw_1919",
   "tags": {
+    "AMRW": {
+      "tag": "AMRW",
+      "districts": {
+        "rcw_amur_region": {
+          "district_id": "rcw_amur_region",
+          "name_en": "Amur Oblast",
+          "name_zh": "阿穆尔州",
+          "feature_ids": [
+            "RCW_FILL_Amur_region_Amurskaia",
+            "RU_MRG_b255df743ce5",
+            "RU_MRG_c84f2ed9c6ef",
+            "RU_MRG_f59762cc8677__SPLIT_E",
+            "RU_MRG_f59762cc8677__SPLIT_W",
+            "RU_RAY_50074027B12241106743918",
+            "RU_RAY_50074027B13114681801765",
+            "RU_RAY_50074027B18749905524628",
+            "RU_RAY_50074027B3624981658238__SPLIT_E",
+            "RU_RAY_50074027B42733914964900",
+            "RU_RAY_50074027B46082532996443",
+            "RU_RAY_50074027B49850892466546",
+            "RU_RAY_50074027B52585131638206",
+            "RU_RAY_50074027B55786266429174",
+            "RU_RAY_50074027B57903229029345",
+            "RU_RAY_50074027B59835640460134",
+            "RU_RAY_50074027B6589051982906",
+            "RU_RAY_50074027B77893052282022",
+            "RU_RAY_50074027B81556625456237",
+            "RU_RAY_50074027B8567553383469",
+            "RU_RAY_50074027B86870758219567",
+            "RU_RAY_50074027B88724749460683__SPLIT_E",
+            "RU_RAY_50074027B88724749460683__SPLIT_W",
+            "RU_RAY_50074027B90244452662579__SPLIT_REST",
+            "RU_RAY_50074027B90244452662579__SPLIT_ZEYA_RESERVOIR",
+            "RU_RAY_50074027B91760241420643"
+          ]
+        },
+        "rcw_yakutsk_region": {
+          "district_id": "rcw_yakutsk_region",
+          "name_en": "Yakutsk Oblast",
+          "name_zh": "雅库茨克州",
+          "feature_ids": [
+            "RU_RAY_50074027B3624981658238__SPLIT_W"
+          ]
+        }
+      }
+    },
     "ARM": {
       "tag": "ARM",
       "districts": {
@@ -161,6 +207,218 @@
             "AZE-1723",
             "AZE-1726",
             "AZE-1731"
+          ]
+        }
+      }
+    },
+    "BKH": {
+      "tag": "BKH",
+      "districts": {
+        "geo_kgz_1122": {
+          "district_id": "geo_kgz_1122",
+          "name_en": "Osh (geographic)",
+          "name_zh": "奥什（地理分区）",
+          "feature_ids": [
+            "KGZ-1122__RCW_KGZ_92254566B65536554507768__Bukhara_Bukhara"
+          ]
+        },
+        "geo_tjk_366": {
+          "district_id": "geo_tjk_366",
+          "name_en": "Gorno-Badakhshan (geographic)",
+          "name_zh": "山地巴达赫尚自治州（地理分区）",
+          "feature_ids": [
+            "TJK-366__RCW_TJK_16282066B11451591144202__Bukhara_Bukhara",
+            "TJK-366__RCW_TJK_16282066B16686410577714__Bukhara_Bukhara",
+            "TJK-366__RCW_TJK_16282066B28036456763405",
+            "TJK-366__RCW_TJK_16282066B67507686696316__Bukhara_Bukhara",
+            "TJK-366__RCW_TJK_16282066B67507686696316__REMAINDER",
+            "TJK-366__RCW_TJK_16282066B70033230103640__Bukhara_Bukhara",
+            "TJK-366__RCW_TJK_16282066B75905457590964__Bukhara_Bukhara",
+            "TJK-366__RCW_TJK_16282066B84799714594258__Bukhara_Bukhara"
+          ]
+        },
+        "geo_tjk_367": {
+          "district_id": "geo_tjk_367",
+          "name_en": "Khatlon (geographic)",
+          "name_zh": "哈特隆州（地理分区）",
+          "feature_ids": [
+            "TJK-367__RCW_TJK_16282066B12337308871344",
+            "TJK-367__RCW_TJK_16282066B18617461158044",
+            "TJK-367__RCW_TJK_16282066B23180237533892",
+            "TJK-367__RCW_TJK_16282066B24878365760731",
+            "TJK-367__RCW_TJK_16282066B29350614893000__Bukhara_Bukhara",
+            "TJK-367__RCW_TJK_16282066B29350614893000__REMAINDER",
+            "TJK-367__RCW_TJK_16282066B29862957146199",
+            "TJK-367__RCW_TJK_16282066B30218976566428__Bukhara_Bukhara",
+            "TJK-367__RCW_TJK_16282066B30218976566428__REMAINDER",
+            "TJK-367__RCW_TJK_16282066B36674591611238",
+            "TJK-367__RCW_TJK_16282066B4049549671764",
+            "TJK-367__RCW_TJK_16282066B44711875302411",
+            "TJK-367__RCW_TJK_16282066B49983472993835",
+            "TJK-367__RCW_TJK_16282066B59205536320691",
+            "TJK-367__RCW_TJK_16282066B61264330221622",
+            "TJK-367__RCW_TJK_16282066B64291455675046",
+            "TJK-367__RCW_TJK_16282066B75483976473554",
+            "TJK-367__RCW_TJK_16282066B9263642408144",
+            "TJK-367__RCW_TJK_16282066B93073619052009",
+            "TJK-367__RCW_TJK_16282066B93255092957093__Bukhara_Bukhara",
+            "TJK-367__RCW_TJK_16282066B93255092957093__REMAINDER",
+            "TJK-367__RCW_TJK_16282066B93565945438282",
+            "TJK-367__RCW_TJK_16282066B9795593157075"
+          ]
+        },
+        "geo_tjk_368": {
+          "district_id": "geo_tjk_368",
+          "name_en": "Tadzhikistan Territories (geographic)",
+          "name_zh": "国家直辖区（地理分区）",
+          "feature_ids": [
+            "TJK-368__RCW_TJK_16282066B14620359228188__Bukhara_Bukhara",
+            "TJK-368__RCW_TJK_16282066B21622581905056",
+            "TJK-368__RCW_TJK_16282066B42853000788658",
+            "TJK-368__RCW_TJK_16282066B50587073780273",
+            "TJK-368__RCW_TJK_16282066B61410458799891",
+            "TJK-368__RCW_TJK_16282066B63470098096953",
+            "TJK-368__RCW_TJK_16282066B70165182377284",
+            "TJK-368__RCW_TJK_16282066B72950436230144",
+            "TJK-368__RCW_TJK_16282066B73921551904477",
+            "TJK-368__RCW_TJK_16282066B85282984712387__Bukhara_Bukhara",
+            "TJK-368__RCW_TJK_16282066B88100265425771__Bukhara_Bukhara",
+            "TJK-368__RCW_TJK_16282066B89680526344847",
+            "TJK-368__RCW_TJK_16282066B95450197588643"
+          ]
+        },
+        "geo_tjk_369": {
+          "district_id": "geo_tjk_369",
+          "name_en": "Leninabad (geographic)",
+          "name_zh": "苦盏（地理分区）",
+          "feature_ids": [
+            "TJK-369__RCW_TJK_16282066B22139868689936__Bukhara_Bukhara"
+          ]
+        },
+        "geo_tjk_5491": {
+          "district_id": "geo_tjk_5491",
+          "name_en": "Dushanbe (geographic)",
+          "name_zh": "杜尚别（地理分区）",
+          "feature_ids": [
+            "TJK-5491"
+          ]
+        },
+        "geo_tkm_359": {
+          "district_id": "geo_tkm_359",
+          "name_en": "Chardzhou (geographic)",
+          "name_zh": "列巴普州（地理分区）",
+          "feature_ids": [
+            "TKM-359__RCW_TKM_10190150B13703090222147__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B1660542161476",
+            "TKM-359__RCW_TKM_10190150B33787597924926__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B55240389541589__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B64529450546528__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B84447090793547__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B85284171000924__Bukhara_Bukhara",
+            "TKM-359__RCW_TKM_10190150B91732086642718__Bukhara_Bukhara"
+          ]
+        },
+        "geo_uzb_354": {
+          "district_id": "geo_uzb_354",
+          "name_en": "Bukhoro (geographic)",
+          "name_zh": "布哈拉州（地理分区）",
+          "feature_ids": [
+            "UZB-354__RCW_UZB_79887680B12609316203717",
+            "UZB-354__RCW_UZB_79887680B15595975584782",
+            "UZB-354__RCW_UZB_79887680B37320061840085",
+            "UZB-354__RCW_UZB_79887680B39876155507460",
+            "UZB-354__RCW_UZB_79887680B40306907655933__Bukhara_Bukhara",
+            "UZB-354__RCW_UZB_79887680B42366565573671",
+            "UZB-354__RCW_UZB_79887680B6404412845327",
+            "UZB-354__RCW_UZB_79887680B67164743475948",
+            "UZB-354__RCW_UZB_79887680B68174345072699",
+            "UZB-354__RCW_UZB_79887680B78868749126062__Bukhara_Bukhara"
+          ]
+        },
+        "geo_uzb_355": {
+          "district_id": "geo_uzb_355",
+          "name_en": "Khorezm (geographic)",
+          "name_zh": "花拉子模州（地理分区）",
+          "feature_ids": [
+            "UZB-355__RCW_UZB_79887680B22974802062613__Bukhara_Bukhara"
+          ]
+        },
+        "geo_uzb_357": {
+          "district_id": "geo_uzb_357",
+          "name_en": "Navoi (geographic)",
+          "name_zh": "纳沃伊州（地理分区）",
+          "feature_ids": [
+            "UZB-357__RCW_UZB_79887680B28423618609803__Bukhara_Bukhara",
+            "UZB-357__RCW_UZB_79887680B37906364425566__Bukhara_Bukhara",
+            "UZB-357__RCW_UZB_79887680B53513489447097__Bukhara_Bukhara"
+          ]
+        },
+        "geo_uzb_358": {
+          "district_id": "geo_uzb_358",
+          "name_en": "Samarkand (geographic)",
+          "name_zh": "撒马尔罕州（地理分区）",
+          "feature_ids": [
+            "UZB-358__RCW_UZB_79887680B24658662729517",
+            "UZB-358__RCW_UZB_79887680B26985573212547",
+            "UZB-358__RCW_UZB_79887680B3077995484164",
+            "UZB-358__RCW_UZB_79887680B42303592957509__Bukhara_Bukhara",
+            "UZB-358__RCW_UZB_79887680B475609361313__Bukhara_Bukhara",
+            "UZB-358__RCW_UZB_79887680B60529301489463__Bukhara_Bukhara",
+            "UZB-358__RCW_UZB_79887680B84985398573177__Bukhara_Bukhara"
+          ]
+        },
+        "geo_uzb_361": {
+          "district_id": "geo_uzb_361",
+          "name_en": "Kashkadarya (geographic)",
+          "name_zh": "卡什卡达里亚州（地理分区）",
+          "feature_ids": [
+            "UZB-361__RCW_UZB_79887680B27619716135754",
+            "UZB-361__RCW_UZB_79887680B27761464779200",
+            "UZB-361__RCW_UZB_79887680B29394566639719",
+            "UZB-361__RCW_UZB_79887680B34481827361029",
+            "UZB-361__RCW_UZB_79887680B36641058684147",
+            "UZB-361__RCW_UZB_79887680B39289348705167",
+            "UZB-361__RCW_UZB_79887680B4185016404575",
+            "UZB-361__RCW_UZB_79887680B51602053820604",
+            "UZB-361__RCW_UZB_79887680B57210975668042",
+            "UZB-361__RCW_UZB_79887680B77871690978000",
+            "UZB-361__RCW_UZB_79887680B82153546012261",
+            "UZB-361__RCW_UZB_79887680B89374870504997",
+            "UZB-361__RCW_UZB_79887680B91386955898676",
+            "UZB-361__RCW_UZB_79887680B94594709209403"
+          ]
+        },
+        "geo_uzb_362": {
+          "district_id": "geo_uzb_362",
+          "name_en": "Surkhandarya (geographic)",
+          "name_zh": "苏尔汉河州（地理分区）",
+          "feature_ids": [
+            "UZB-362__RCW_UZB_79887680B11166150999612",
+            "UZB-362__RCW_UZB_79887680B13108405395902",
+            "UZB-362__RCW_UZB_79887680B28452062330935",
+            "UZB-362__RCW_UZB_79887680B39986035389422",
+            "UZB-362__RCW_UZB_79887680B59449198277137",
+            "UZB-362__RCW_UZB_79887680B61721126470320__Bukhara_Bukhara",
+            "UZB-362__RCW_UZB_79887680B61721126470320__REMAINDER",
+            "UZB-362__RCW_UZB_79887680B75578252058464",
+            "UZB-362__RCW_UZB_79887680B82153546012261",
+            "UZB-362__RCW_UZB_79887680B83701806850214",
+            "UZB-362__RCW_UZB_79887680B8984486268693",
+            "UZB-362__RCW_UZB_79887680B9573461396891",
+            "UZB-362__RCW_UZB_79887680B98909134943467"
+          ]
+        }
+      }
+    },
+    "BTUM": {
+      "tag": "BTUM",
+      "districts": {
+        "geo_geo_3027": {
+          "district_id": "geo_geo_3027",
+          "name_en": "Ajaria (geographic)",
+          "name_zh": "阿扎尔（地理分区）",
+          "feature_ids": [
+            "GEO-3027"
           ]
         }
       }
@@ -552,6 +810,19 @@
             "GEO-3038__SPLIT_SAMTSKHE",
             "GEO-3038__SPLIT_TURKGOZU",
             "GEO-3039"
+          ]
+        }
+      }
+    },
+    "GLN": {
+      "tag": "GLN",
+      "districts": {
+        "geo_irn_3240": {
+          "district_id": "geo_irn_3240",
+          "name_en": "Gilan (geographic)",
+          "name_zh": "吉兰省（地理分区）",
+          "feature_ids": [
+            "IRN-3240"
           ]
         }
       }
@@ -1147,7 +1418,6 @@
             "RU_RAY_50074027B39999494546000__SPLIT_SOVIET__RCW_Olonets_governorate_Povenetskii",
             "RU_RAY_50074027B40927192458411__RCW_Olonets_governorate_Povenetskii",
             "RU_RAY_50074027B49390035135032__RCW_Olonets_governorate_Povenetskii",
-            "RU_RAY_50074027B51176471238152__RCW_Olonets_governorate_Povenetskii",
             "RU_RAY_50074027B69838123012622__RCW_Olonets_governorate_Povenetskii",
             "RU_RAY_50074027B81486764830115__RCW_Olonets_governorate_Povenetskii",
             "RU_RAY_50074027B87140445206542__RCW_Olonets_governorate_Povenetskii"
@@ -1362,6 +1632,97 @@
             "KAZ-3204__RCW_KAZ_9891525B74289585516310__Akmola_region_Kokchetavskii",
             "KAZ-3204__RCW_KAZ_9891525B79097177662278__Akmola_region_Kokchetavskii",
             "KAZ-3204__RCW_KAZ_9891525B85189731955038__Akmola_region_Kokchetavskii"
+          ]
+        }
+      }
+    },
+    "PER": {
+      "tag": "PER",
+      "districts": {
+        "geo_irn_3213": {
+          "district_id": "geo_irn_3213",
+          "name_en": "Golestan (geographic)",
+          "name_zh": "戈勒斯坦省（地理分区）",
+          "feature_ids": [
+            "IRN-3213"
+          ]
+        },
+        "geo_irn_3214": {
+          "district_id": "geo_irn_3214",
+          "name_en": "Mazandaran (geographic)",
+          "name_zh": "马赞德兰省（地理分区）",
+          "feature_ids": [
+            "IRN-3214"
+          ]
+        },
+        "geo_irn_3215": {
+          "district_id": "geo_irn_3215",
+          "name_en": "Semnan (geographic)",
+          "name_zh": "塞姆南省（地理分区）",
+          "feature_ids": [
+            "IRN-3215__SPLIT_REST"
+          ]
+        },
+        "geo_irn_3230": {
+          "district_id": "geo_irn_3230",
+          "name_en": "Ardebil (geographic)",
+          "name_zh": "阿尔达比勒省（地理分区）",
+          "feature_ids": [
+            "IRN-3230"
+          ]
+        },
+        "geo_irn_3234": {
+          "district_id": "geo_irn_3234",
+          "name_en": "Zanjan (geographic)",
+          "name_zh": "贊詹省（地理分区）",
+          "feature_ids": [
+            "IRN-3234"
+          ]
+        },
+        "geo_irn_3237": {
+          "district_id": "geo_irn_3237",
+          "name_en": "West Azarbaijan (geographic)",
+          "name_zh": "西亚塞拜然省（地理分区）",
+          "feature_ids": [
+            "IRN-3237__SPLIT_AVACIQ",
+            "IRN-3237__SPLIT_DUSTAN",
+            "IRN-3237__SPLIT_KAPUT",
+            "IRN-3237__SPLIT_KHOY",
+            "IRN-3237__SPLIT_MAKU",
+            "IRN-3237__SPLIT_NANAS",
+            "IRN-3237__SPLIT_NORTH_TIBRIZ",
+            "IRN-3237__SPLIT_RAVYAN",
+            "IRN-3237__SPLIT_SHOWT",
+            "IRN-3237__SPLIT_WESTERN_NANAS"
+          ]
+        },
+        "geo_irn_3238": {
+          "district_id": "geo_irn_3238",
+          "name_en": "East Azarbaijan (geographic)",
+          "name_zh": "东阿塞拜疆省（地理分区）",
+          "feature_ids": [
+            "IRN-3238__SPLIT_MARAND",
+            "IRN-3238__SPLIT_NORTH_MARAND",
+            "IRN-3238__SPLIT_NORTH_TIBRIZ",
+            "IRN-3238__SPLIT_SOUTH_MARAND",
+            "IRN-3238__SPLIT_SOUTH_TIBRIZ",
+            "IRN-3238__SPLIT_TIBRIZ"
+          ]
+        },
+        "geo_irn_3245": {
+          "district_id": "geo_irn_3245",
+          "name_en": "Razavi Khorasan (geographic)",
+          "name_zh": "礼萨呼罗珊省（地理分区）",
+          "feature_ids": [
+            "IRN-3245__SPLIT_REST"
+          ]
+        },
+        "geo_irn_3246": {
+          "district_id": "geo_irn_3246",
+          "name_en": "North Khorasan (geographic)",
+          "name_zh": "北呼罗珊省（地理分区）",
+          "feature_ids": [
+            "IRN-3246"
           ]
         }
       }
@@ -1675,7 +2036,6 @@
             "PL_POW_1424",
             "PL_POW_1428",
             "PL_POW_1432",
-            "PL_POW_1435",
             "PL_POW_1465__SPLIT_LEFT",
             "PL_POW_1465__SPLIT_PRAGA"
           ]
@@ -1845,6 +2205,7 @@
             "PL_POW_1411",
             "PL_POW_1415",
             "PL_POW_1416",
+            "PL_POW_1435",
             "PL_POW_1461",
             "PL_POW_2004",
             "PL_POW_2006"
@@ -2698,6 +3059,8 @@
             "RU_MRG_d6355d5ae5b0__SPLIT_NW",
             "RU_MRG_d6355d5ae5b0__SPLIT_S",
             "RU_MRG_e16562b59fcc",
+            "RU_PRIMARY_GAP_38",
+            "RU_PRIMARY_GAP_73",
             "RU_RAY_50074027B10379539839705",
             "RU_RAY_50074027B15872482411826",
             "RU_RAY_50074027B2325947694706",
@@ -2771,11 +3134,15 @@
           "name_en": "Maritime Oblast",
           "name_zh": "滨海州",
           "feature_ids": [
+            "ISLAND_NE_RUS_2321_3e898cab52e1",
+            "ISLAND_NE_RUS_2321_6323d9d673d2",
             "RU_MRG_18dd0a266ccd",
             "RU_MRG_1ff20bc12a63",
             "RU_RAY_50074027B12038472396790",
             "RU_RAY_50074027B13065478587985",
             "RU_RAY_50074027B19177714198501",
+            "RU_RAY_50074027B2401368915177",
+            "RU_RAY_50074027B3022028163112",
             "RU_RAY_50074027B30359858923795",
             "RU_RAY_50074027B39972680453550",
             "RU_RAY_50074027B42112936923183",
@@ -2910,7 +3277,9 @@
             "RU_MRG_04ecf80cba32__SPLIT_N",
             "RU_MRG_04ecf80cba32__SPLIT_S",
             "RU_MRG_04f6e9aa1398",
-            "RU_MRG_15896b05bf16",
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_KRAI",
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC",
+            "RU_MRG_15896b05bf16__SPLIT_ALTAI_REPUBLIC_WEST",
             "RU_MRG_44ea1332b6c4__SPLIT_E",
             "RU_MRG_44ea1332b6c4__SPLIT_S",
             "RU_MRG_44ea1332b6c4__SPLIT_W",

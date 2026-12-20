@@ -621,7 +621,8 @@ function buildScenarioRegionalPresetOverlays() {
 
 // Historical display presets are shared by every scenario and name member IDs.
 function projectStaticPresets() {
-  if (!getActiveFeatureMergeOverride()?.feature_merges && !getActiveFeatureMergeOverride()?.feature_splits) return countryPresets;
+  const override = getActiveFeatureMergeOverride();
+  if (!override?.feature_merges && !override?.feature_splits && !override?.feature_redirects) return countryPresets;
   return Object.fromEntries(Object.entries(countryPresets || {}).map(([code, presets]) => [
     code,
     (Array.isArray(presets) ? presets : []).map((preset) => ({

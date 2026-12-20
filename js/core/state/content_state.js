@@ -129,6 +129,21 @@ function ensureLocalesContainer(target) {
   return target.locales;
 }
 
+// Only private, JSON-style alias dictionaries become shared registry
+// snapshots. A generic caller-supplied frozen object need not have that
+// contract (it could have inherited or non-enumerable properties).
+const immutableAliasRegistrySnapshots = new WeakSet();
+
+export function freezeAliasRegistrySnapshot(snapshot) {
+  Object.freeze(snapshot);
+  immutableAliasRegistrySnapshots.add(snapshot);
+  return snapshot;
+}
+
+export function isImmutableAliasRegistrySnapshot(snapshot) {
+  return !!snapshot && typeof snapshot === "object" && immutableAliasRegistrySnapshots.has(snapshot);
+}
+
 // Startup pipeline still owns the fetch flow; these helpers only collapse the
 // repeated root-state writes for base city/localization hydration.
 export function applyBaseLocalizationSnapshot(
@@ -155,7 +170,8 @@ export function applyBaseLocalizationSnapshot(
   }
   target.locales = locales;
   if (aliasToStableKey && typeof aliasToStableKey === "object") {
-    target.geoAliasToStableKey = { ...aliasToStableKey };
+    target.geoAliasToStableKey = aliasToStableKey === target.baseGeoAliasToStableKey
+      && isImmutableAliasRegistrySnapshot(aliasToStableKey) ? aliasToStableKey : { ...aliasToStableKey };
   }
   if (bumpCityLayerRevision) {
     target.cityLayerRevision = (Number(target.cityLayerRevision) || 0) + 1;
@@ -216,13 +232,11 @@ export function commitBaseCitySupportData(
         : (target.baseGeoLocales || {})
     ),
   };
-  target.baseGeoAliasToStableKey = {
-    ...(
-      result?.geoAliases?.alias_to_stable_key && typeof result.geoAliases.alias_to_stable_key === "object"
-        ? result.geoAliases.alias_to_stable_key
-        : (target.baseGeoAliasToStableKey || {})
-    ),
-  };
+  const aliasSource = result?.geoAliases?.alias_to_stable_key
+    && typeof result.geoAliases.alias_to_stable_key === "object"
+    ? result.geoAliases.alias_to_stable_key : target.baseGeoAliasToStableKey || {};
+  target.baseGeoAliasToStableKey = aliasSource === target.baseGeoAliasToStableKey
+    && isImmutableAliasRegistrySnapshot(aliasSource) ? aliasSource : freezeAliasRegistrySnapshot({ ...aliasSource });
   if (!scenarioActive) {
     applyBaseLocalizationSnapshot(target, {
       geoLocales: target.baseGeoLocales,
@@ -287,7 +301,8 @@ export function commitPreparedBaseCitySupportData(target, candidate) {
   target.baseGeoLocales = candidate.baseGeoLocales;
   target.baseGeoAliasToStableKey = candidate.baseGeoAliasToStableKey;
   target.locales = candidate.locales;
-  target.geoAliasToStableKey = candidate.geoAliasToStableKey;
+  target.geoAliasToStableKey = !target.activeScenarioId && isImmutableAliasRegistrySnapshot(candidate.baseGeoAliasToStableKey)
+    ? candidate.baseGeoAliasToStableKey : candidate.geoAliasToStableKey;
   target.cityLayerRevision = (Number(target.cityLayerRevision) || 0) + 1;
   target.baseCityLocalizationReady = true;
   target.baseCityDataState = "loaded";
@@ -369,6 +384,9 @@ export function prepareFullLocalizationData({ uiLocales, geoLocales, aliasToStab
     yield* copyLocalizationEntries(candidate.baseGeoLocales, cityPatch?.geo);
     yield* copyLocalizationEntries(candidate.baseGeoAliasToStableKey, aliasToStableKey);
     yield* copyLocalizationEntries(candidate.baseGeoAliasToStableKey, cityPatch?.aliasToStableKey);
+    // Alias tables are primitive-valued registry snapshots. Once prepared,
+    // callers replace the whole table; a scenario must never mutate the base.
+    freezeAliasRegistrySnapshot(candidate.baseGeoAliasToStableKey);
     return candidate;
   }
   return prepareLocalizationCandidate(prepare(), options);
@@ -380,7 +398,8 @@ export function commitPreparedFullLocalizationData(target, candidate) {
   target.baseGeoLocales = candidate.baseGeoLocales;
   target.baseGeoAliasToStableKey = candidate.baseGeoAliasToStableKey;
   target.locales = candidate.locales;
-  target.geoAliasToStableKey = candidate.geoAliasToStableKey;
+  target.geoAliasToStableKey = candidate.scenarioActive === false && isImmutableAliasRegistrySnapshot(candidate.baseGeoAliasToStableKey)
+    ? candidate.baseGeoAliasToStableKey : candidate.geoAliasToStableKey;
   target.baseLocalizationLevel = "full";
   target.baseLocalizationDataState = "loaded";
   target.baseLocalizationDataError = "";
@@ -407,9 +426,9 @@ export function commitFullLocalizationData(
   target.baseGeoLocales = geoLocales && typeof geoLocales === "object"
     ? { ...geoLocales }
     : {};
-  target.baseGeoAliasToStableKey = aliasToStableKey && typeof aliasToStableKey === "object"
+  target.baseGeoAliasToStableKey = freezeAliasRegistrySnapshot(aliasToStableKey && typeof aliasToStableKey === "object"
     ? { ...aliasToStableKey }
-    : {};
+    : {});
   target.baseLocalizationLevel = "full";
   applyBaseLocalizationSnapshot(target, {
     uiLocales,
@@ -655,8 +674,10 @@ export function hydrateStartupBaseContentState(
   target.baseLocalizationDataError = "";
   target.baseLocalizationDataPromise = null;
   target.baseGeoLocales = { ...(target.locales?.geo || {}) };
-  target.geoAliasToStableKey = geoAliases?.alias_to_stable_key || {};
-  target.baseGeoAliasToStableKey = { ...target.geoAliasToStableKey };
+  // Keep the parsed bundle independent of runtime state. The private,
+  // read-only base alias snapshot is also the initial effective table.
+  target.baseGeoAliasToStableKey = freezeAliasRegistrySnapshot({ ...(geoAliases?.alias_to_stable_key || {}) });
+  target.geoAliasToStableKey = target.baseGeoAliasToStableKey;
   target.worldCitiesData = null;
   target.baseCityAliasesData = null;
   target.baseCityLocalizationReady = false;
