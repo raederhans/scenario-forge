@@ -1,5 +1,7 @@
 """Numerical contracts for the offline GHSL population builder."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from rasterio.io import MemoryFile
@@ -12,6 +14,7 @@ from map_builder.population_spatial import (
     make_feature_records,
     prepare_features,
     tile_document,
+    write_json,
 )
 
 
@@ -24,6 +27,12 @@ def topology(rectangles):
 
 
 class PopulationSpatialTests(unittest.TestCase):
+    def test_publication_bytes_match_lf_checkout_on_all_platforms(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "features.json"
+            write_json(path, {"name": "列佩利"})
+            self.assertEqual(path.read_bytes(), '{"name":"列佩利"}\n'.encode("utf-8"))
+
     def raster(self, values):
         memory = MemoryFile()
         self.addCleanup(memory.close)
